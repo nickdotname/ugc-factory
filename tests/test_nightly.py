@@ -118,3 +118,18 @@ def test_math_offers_a_24_beat_scene_twice_as_often_and_only_where_one_exists():
     got = draws(lambda s: K.pick('beats', M.BEAT_MENU, random.Random(s * 104729), weights=M.BEAT_WEIGHTS))
     assert got[24] > got[44] * 1.5
     K.drop('beats'); assert 'beats' not in K.record()['knobs'] and 'beats' not in K.record()['menu']
+
+
+def test_a_renderers_weights_become_the_learners_starting_odds():
+    start, never = N["odds_prior"]({"cloud": 6, "shadow": 5, "group": 2, "cone": 0})
+    assert never == ("cone",) and set(start) == {"cloud", "shadow", "group"}
+    assert start["cloud"][2] == 0.8 and start["group"][2] < start["shadow"][2] < start["cloud"][2]
+    assert N["odds_prior"]({}) == ({}, ()) and N["odds_prior"](None) == ({}, ())
+
+
+def test_choose_follows_the_renderers_odds_and_never_draws_a_zero():
+    menu = {"kind": ["cloud", "shadow", "group", "cone"]}
+    odds = {"kind": {"cloud": 6, "shadow": 5, "group": 1, "cone": 0}}
+    picks = draws(lambda s: N["choose"]("x", menu, {}, s, odds=odds)[0].get("kind"), 600)
+    assert picks.get("cone", 0) == 0 or picks.get("cone", 0) <= picks.get(None, 0)
+    assert picks.get("cloud", 0) > picks.get("group", 0)

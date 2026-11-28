@@ -96,7 +96,11 @@ def frozen_for(style, target, today=None):
 VISUAL['rocket'] = 'rocket_video.py'
 # What we want an option to start from before any post has scored it ([_, posts, mean score], as learn.py writes):
 # an option with real results uses those instead. The ASCII account is about the code, so most videos show it.
-PRIOR = {'ascii': {'layout': {'code': [0, 3, 0.7], 'clean': [0, 3, 0.35]}}}
+PRIOR = {'ascii': {'layout': {'code': [0, 3, 0.7], 'clean': [0, 3, 0.35]}},
+         # 2026-11-28: cloud and shadow draw a new object every post and won 6 of 6; group and wheel repeated one picture
+         # and won only their first post. Starting odds until the renderer's own weights are on file (odds_prior).
+         'illusion': {'kind': {'cloud': [0, 3, 0.8], 'shadow': [0, 3, 0.7], 'group': [0, 3, 0.4], 'wheel': [0, 3, 0.3],
+                               'stripes': [0, 3, 0.3], 'necker': [0, 3, 0.3], 'walker': [0, 3, 0.3], 'ames': [0, 3, 0.3]}}}
 sys.path.insert(0, HERE); import hook as _hook
 import mv_lib as _mv               # the band's own posted videos, whole (the mv style only plays where one covers the stretch)
 import used as _used                    # footage an account has already shown: never twice (studio/used.py)
@@ -171,9 +175,11 @@ def thompson(options, stats, r, retired=()):
 # after night (math posted Fourier four times running), so whatever the knobs come out as, a video's subject is never
 # one the account showed in its last REPEAT_NIGHTS nights (see freshen).
 SUBJECT = {'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
-           'glitch': 'source', 'retro': 'theme', 'cursor': 'world', 'fluid': 'obstacle', 'growth': 'look', 'rocket': 'format',
-           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'nyc': 'kind', 'tinycode': 'program', 'cinema': 'look', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'toon': 'wash', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern'}
+           'glitch': 'source', 'retro': 'theme', 'cursor': 'world', 'fluid': 'obstacle', 'growth': 'look',
+           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'cinema': 'look', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern'}
 REPEAT_NIGHTS = 3                                     # a subject is not shown again on an account for this many nights
+# rocket, nyc and toon are not in SUBJECT either (2026-11-28): their renderers never re-show footage (studio/used.py), which
+# is the repeat that costs reach; a two-option `format` or `kind` as a no-repeat subject only cut them to a video a night.
 # earth is not in SUBJECT (2026-11-27): with four scenes and a 3-night rule it made one video a night. Its subject is the
 # place now (the city a flights or ISS video dives on), and earth_video.py itself drops cities used in the last 3 nights.
 
@@ -215,13 +221,26 @@ def freshen(style, menu, kn, recent, learned, r, first=True):
     st, ret = learned.get('stats') or {}, learned.get('retired') or {}
     return dict(kn, **{name: thompson(fresh, st.get('knob:' + name) or {}, r, ret.get('knob:' + name) or ())})
 
-def choose(style, menu, learned, seed, frozen=None):
+def odds_prior(odds):
+    """A renderer's weights for one knob as Thompson's starting belief: three posts' worth, the favourite at 0.8, the
+    rest down to 0.2 in proportion; weight 0 is never drawn. Without this the renderer's weights only reached the
+    EXPLORE videos and the learner drew from flat odds (2026-11-28: illusions posted 'group' four times in five on
+    one early win while its renderer weighted cloud and shadow highest)."""
+    top = max([w for w in (odds or {}).values() if w > 0] or [0])
+    if not top: return {}, ()
+    return {o: [0, 3, 0.2 + 0.6 * w / top] for o, w in odds.items() if w > 0}, tuple(o for o, w in odds.items() if w <= 0)
+
+
+def choose(style, menu, learned, seed, frozen=None, odds=None):
     """The knobs and settings nightly fixes for one video, and whether it was left to chance. Frozen knobs are fixed either way."""
     r = random.Random(seed * 2654435761 % 2 ** 32)
     if r.random() < EXPLORE: return dict(frozen or {}), {}, 'free'
     st, ret = learned.get('stats') or {}, learned.get('retired') or {}
-    kn = {name: thompson(opts, dict(PRIOR.get(style, {}).get(name, {}), **(st.get('knob:' + name) or {})), r, ret.get('knob:' + name) or ())
-          for name, opts in sorted(menu.items()) if len(opts) > 1}
+    kn = {}
+    for name, opts in sorted(menu.items()):
+        if len(opts) < 2: continue
+        start, never = odds_prior((odds or {}).get(name))
+        kn[name] = thompson(opts, dict(start, **PRIOR.get(style, {}).get(name, {}), **(st.get('knob:' + name) or {})), r, tuple(ret.get('knob:' + name) or ()) + never)
     kn.update(frozen or {})
     env = {}
     if style in _hook.ANGLES:                                   # the opening line: which angle (or none), and flashed or held
@@ -406,11 +425,16 @@ for t in cfg['targets']:
     for slug, cr, sid, win, lyr in picked:
         seed = rng.randrange(1000, 10 ** 6)
         while seed in seeds: seed = rng.randrange(1000, 10 ** 6)
-        kn, extra, how = choose(style, menu, L, seed, frozen_for(style, t, today))
+        kn, extra, how = choose(style, menu, L, seed, frozen_for(style, t, today), odds=(rec.get('odds') or {}).get(style))
         extra = dict(extra, CQ_USED=used_path)
         sub = SUBJECT.get(style)
         past = [(e.get('knobs') or {}).get(sub) for e in rec.get('nightly', []) if e.get('style') == style]
-        recent = past[-max(1, t['per_night']) * REPEAT_NIGHTS:] + tonight
+        # The window never covers so many videos that no subject is left fresh for a whole night: with a short menu it
+        # used to leave nothing and cut the account to one video a night (tiny_code, algo_races, nyc, rocket, toons;
+        # 2026-11-28 review). Keep at least per_night options out of it.
+        live = [o for o in (menu.get(sub) or []) if o not in set((L.get('retired') or {}).get('knob:%s' % sub, ()))]
+        window = min(max(1, t['per_night']) * REPEAT_NIGHTS, max(0, len(live) - max(1, t['per_night'])))
+        recent = (past[-window:] if window else []) + tonight
         kn = freshen(style, menu, kn, recent, L, random.Random(seed + 2), first=not tonight)
         if kn is None: continue                                 # nothing fresh left tonight: one video fewer, not a repeat
         if style in BANKED: kn = dict(kn, **{sub: fresh_line(style, recent, random.Random(seed + 3))})
@@ -440,6 +464,8 @@ for t in cfg['targets']:
         for name, opts in (r.get('menu') or {}).items():                  # the menu grows as renderers offer new options
             have = rec.setdefault('menu', {}).setdefault(style, {}).setdefault(name, [])
             have += [o for o in opts if o not in have]
+        for name, w in (r.get('weights') or {}).items():                  # the renderer's own odds, latest wins (choose() starts from them)
+            rec.setdefault('odds', {}).setdefault(style, {})[name] = w
         rec.setdefault('nightly', []).append(dict(date=today, creative=cr, file=os.path.basename(out), song=slug, section=sid, style=style, seed=job[2], window=list(job[4]), plan=r.get('plan'), knobs=kn, chosen=how, playing=playing(LV.get(slug, {}), job[4]), lyrics_proven=bool(job[6]), **_used.of_recipe(r))); done.add(cr)
     if not a.no_ingest:
         for cr in sorted(done):
