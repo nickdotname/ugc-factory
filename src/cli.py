@@ -1023,8 +1023,8 @@ def _render(
         # A bank written for the clip's style beats the song's or the
         # campaign's: on physics_sims "count the bounces" went out under
         # wind-tunnel videos and the wind-tunnel lines under balls (11-26).
-        style = clip_styles.get(creative_name, {}).get(selection.hook)
-        style_bank = style_banks.get((creative_name, style or "")) if pinned is None else None
+        clip_style = clip_styles.get(creative_name, {}).get(selection.hook)
+        style_bank = style_banks.get((creative_name, clip_style or "")) if pinned is None else None
         if style_bank:
             chosen = pick_by_recency(
                 [d.body for d in style_bank], style_last_used, today, rng,
@@ -1032,7 +1032,7 @@ def _render(
             )
             style_last_used[chosen] = today + timedelta(microseconds=index + 1)
             selection = selection.model_copy(update={"caption": chosen})
-            log.info("caption_by_style", creative=creative_name, clip=selection.hook, style=style)
+            log.info("caption_by_style", creative=creative_name, clip=selection.hook, style=clip_style)
         record = (
             next((d for d in style_bank if d.body == selection.caption), None) if style_bank
             else res.record_for(selection.caption)
@@ -1235,8 +1235,8 @@ def _render(
                 caption = _with_cta(caption, config.buffer.service, creative, turn)
         if selection.hook in voiced.get(creative_name, ()):
             # A narrated clip says so, on every caption it can go out with.
-            caption = _disclosed(caption)
-            net_captions = {k: _disclosed(v) for k, v in net_captions.items()}
+            caption = _disclosed(caption) or caption
+            net_captions = {k: _disclosed(v) or v for k, v in net_captions.items()}
             files = [(a, p, v.model_copy(update={"caption": _disclosed(v.caption)})) for a, p, v in files]
         comments = [
             line for line in (_fill(c, creative) for c in funnel.first_comment)
@@ -2547,7 +2547,7 @@ def _visual_pools(config: CampaignConfig, resources: Mapping[str, Any]) -> dict[
     }
 
 
-def _recipes(config: CampaignConfig) -> list[dict]:
+def _recipes(config: CampaignConfig) -> list[dict[str, Any]]:
     """The campaign's recipes.json `nightly` entries (the studio job writes one as it ingests each video). Empty when
     there is no such file: a campaign that is not studio-made has no recipes."""
     try:
@@ -2562,7 +2562,8 @@ def _trial_clips(config: CampaignConfig) -> dict[str, set[str]]:
     footage is tried on non-followers first, while the band account itself posts normal reels."""
     out: dict[str, set[str]] = {}
     for entry in _recipes(config):
-        plan = entry.get("plan") if isinstance(entry.get("plan"), dict) else {}
+        raw = entry.get("plan")
+        plan: dict[str, Any] = raw if isinstance(raw, dict) else {}
         if plan.get("trial") and entry.get("creative") and entry.get("clip"):
             out.setdefault(str(entry["creative"]), set()).add(str(entry["clip"]))
     return out
