@@ -323,7 +323,10 @@ def frame(i):
         k = np.clip((t - 5) / 9, 0, 1)[..., None] * (kind == 0)[..., None]
         tex = tex * (1 - k) + avg * k
     lit = light_at(pz, flick)
-    if place == 'lab': lit = .45 * lit                                       # after hours: the overheads off, the screens on
+    # after hours: the overheads off, the screens on. Not behind a fact reel's cards: there the screens sit under the card
+    # and the frame read as a grey-black corridor; 7 lab fact reels got 3-60 views, 1 a test batch, against 6 of 6 in lit
+    # rooms (nostalgia.hub.vhs, 2026-11-22..27; docs/brain/styles.md)
+    if place == 'lab' and not _cards.CARDS: lit = .45 * lit
     if place == 'rink': lit = .75 + .45 * (lit - .55) / .45 * .4 + .25 * DRUM[i]   # dim, with the room breathing on the drums
     col = tex * lit[..., None] * hum * occlusion(kind, px, py)[..., None]
     if P['gloss']:                                                             # the lights reflected in a polished floor
