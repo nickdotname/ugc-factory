@@ -41,9 +41,9 @@ def campaign(tmp_path, rows):
         p['sent_at'] = (NOW - datetime.timedelta(days=2)).replace(hour=hour).isoformat()
         entries.append(dict(creative='talk', hook=clip, post_ids={'ig': pid}, timestamp=p['sent_at'], caption='a line'))
         nightly.append(dict(creative='talk', clip=clip, section='v1', window=[0, 8], style='psy', knobs=knobs, plan={}))
-    json.dump(dict(posts=posts), open(cdir / 'posts.json', 'w'))
-    json.dump(dict(entries=entries), open(cdir / 'history.json', 'w'))
-    json.dump(dict(nightly=nightly), open(cdir / 'recipes.json', 'w'))
+    (cdir / 'posts.json').write_text(json.dumps(dict(posts=posts)))
+    (cdir / 'history.json').write_text(json.dumps(dict(entries=entries)))
+    (cdir / 'recipes.json').write_text(json.dumps(dict(nightly=nightly)))
     return cdir
 
 

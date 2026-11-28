@@ -37,14 +37,15 @@ def gather(entries):
 
 
 def write(entries, path):
-    json.dump(gather(entries), open(path, 'w'))
+    with open(path, 'w') as fh: json.dump(gather(entries), fh)
     return path
 
 
 def load():
     p = os.environ.get('CQ_USED')
     if not p or not os.path.exists(p): return {}
-    try: return json.load(open(p))
+    try:
+        with open(p) as fh: return json.load(fh)
     except ValueError: return {}
 
 

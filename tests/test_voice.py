@@ -1,5 +1,10 @@
 """studio/voice.py without the model: a fake Kokoro pipeline (no download), the timing fallback, the ffmpeg filter
 graph, the mute ranges, the disclosure line, and one real ffmpeg mix on synthetic audio when ffmpeg is installed."""
+
+import pytest
+
+pytest.importorskip("numpy")              # the studio's own packages (studio/requirements.txt); the posting-core CI job has none
+
 import os, subprocess, sys, types
 
 import numpy as np

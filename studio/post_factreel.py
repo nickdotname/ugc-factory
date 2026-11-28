@@ -17,10 +17,18 @@ import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE); CDIR = os.path.join(HERE, 'carousels')
 ap = argparse.ArgumentParser(); ap.add_argument('--spec', default=''); ap.add_argument('--account', default=''); ap.add_argument('--no-post', action='store_true'); a = ap.parse_args()
-posted = json.load(open(os.path.join(CDIR, 'posted.json'))) if os.path.exists(os.path.join(CDIR, 'posted.json')) else []
-RP = os.path.join(CDIR, 'reeled.json'); reeled = json.load(open(RP)) if os.path.exists(RP) else []
-specs = {json.load(open(f))['slug']: f for f in glob.glob(os.path.join(CDIR, '**', '*.json'), recursive=True) if os.path.basename(f) not in ('posted.json', 'reeled.json') and json.load(open(f)).get('theme') != 'band'}
-ACCTS = {x['name']: x for x in yaml.safe_load(open(os.path.join(REPO, 'accounts.yaml')))['accounts']}
+def _json(path):
+    with open(path) as fh: return json.load(fh)
+
+
+def _yaml(path):
+    with open(path) as fh: return yaml.safe_load(fh)
+
+
+posted = _json(os.path.join(CDIR, 'posted.json')) if os.path.exists(os.path.join(CDIR, 'posted.json')) else []
+RP = os.path.join(CDIR, 'reeled.json'); reeled = _json(RP) if os.path.exists(RP) else []
+specs = {_json(f)['slug']: f for f in glob.glob(os.path.join(CDIR, '**', '*.json'), recursive=True) if os.path.basename(f) not in ('posted.json', 'reeled.json') and _json(f).get('theme') != 'band'}
+ACCTS = {x['name']: x for x in _yaml(os.path.join(REPO, 'accounts.yaml'))['accounts']}
 # Per look: the renderer that draws the visuals and the tags the caption ends on.
 LOOKS = {'retro': ('liminal_video.py', '#nostalgia #2000s #90skids #liminalspaces #y2k'),
          '':      ('psy_video.py',     '#psychedelic #declassified #rabbithole #conspiracy #history')}
@@ -39,7 +47,7 @@ ACCOUNTS = ('nostalgia_ig', 'psychedelic_station_ig')     # the only accounts fa
 DRUGS = re.compile(r"\b(LSD|acid|psilocybin|magic mushrooms?|mushrooms|DMT|MDMA|ketamine|dos(?:e|ed|es|ing)|MK-?Ultra|Leary)\b", re.I)
 
 def drug_spec(slug):
-    sp = json.load(open(specs[slug]))
+    sp = _json(specs[slug])
     return bool(DRUGS.search(' '.join([sp['headline']] + [s[1] for s in sp['slides']])))
 
 def carousel_up(slug, name):
@@ -48,7 +56,7 @@ def carousel_up(slug, name):
     for p in posted:
         if p.get('slug') != slug or p.get('account') != name: continue
         f = os.path.join(REPO, 'outbox', '%s.json' % p.get('post'))
-        if not os.path.exists(f) or json.load(open(f)).get('status') == 'published': return True
+        if not os.path.exists(f) or _json(f).get('status') == 'published': return True
     return False
 
 def plan_cards(spec, part, pointer):
@@ -94,7 +102,7 @@ def queue(name):
         if p.get('account') == name and s in specs and s not in seen: out.append((count.get(s, 0), i, s)); seen.add(s)
     for j, s in enumerate(sorted(specs)):
         if s in seen: continue
-        try: own = json.load(open(specs[s])).get('account')
+        try: own = _json(specs[s]).get('account')
         except (OSError, ValueError): continue
         if own == name: out.append((count.get(s, 0), len(posted) + j, s))
     # a part 2 goes out in the order its part 1 did best: the stories people watched come back first (nostalgia's toy,
@@ -110,7 +118,7 @@ def part1_views(post):
     if _VIEWS is None:
         _VIEWS = {}
         for f in glob.glob(os.path.join(REPO, 'campaigns', '*', 'posts.json')):
-            try: d = json.load(open(f))
+            try: d = _json(f)
             except (OSError, ValueError): continue
             for pid, v in (d.get('posts', d) if isinstance(d, dict) else {}).items():
                 if isinstance(v, dict) and isinstance(v.get('metrics'), list):
@@ -124,7 +132,7 @@ def clear_slot(channel_id, now, gap_min=60):
     of 88 posts within 45 minutes of another (docs/brain/reviews/2026-11-26). The same helper is in post_carousel.py."""
     times = []
     for f in glob.glob(os.path.join(REPO, 'outbox', '*.json')):
-        it = json.load(open(f))
+        it = _json(f)
         if str(it.get('channel_id')) != str(channel_id) or it.get('status') not in ('queued', 'publishing', 'published'): continue
         try: t = datetime.datetime.fromisoformat(it.get('published_at') if it.get('status') == 'published' else it.get('scheduled_for'))
         except (TypeError, ValueError): continue
@@ -137,7 +145,7 @@ def reel(slug, name):
     """Each posted carousel gets two reels: part 1 tells the first one or two slides, part 2 the next for people who
     saw part 1 (and its own hook for people who didn't)."""
     part = count.get(slug, 0) + 1
-    spec = json.load(open(specs[slug])); acct = ACCTS.get(name)
+    spec = _json(specs[slug]); acct = ACCTS.get(name)
     if not acct: print('skip %s: account %r is not set up yet' % (slug, name)); return None
     renderer, tags = LOOKS.get(spec.get('theme', ''), LOOKS[''])
     rng = random.Random(slug + datetime.date.today().isoformat() + str(part))
@@ -152,7 +160,7 @@ def reel(slug, name):
     for sd in sorted(glob.glob(os.path.join(HERE, 'songs', '*'))):
         sj = os.path.join(sd, 'song.json')
         if not os.path.exists(sj): continue
-        s = json.load(open(sj))
+        s = _json(sj)
         for sec in s.get('sections', []):
             if sec['end'] - sec['start'] >= dur + 1: songs.append((sd, s.get('title') or os.path.basename(sd), sec))
     if not songs: sys.exit('no song stretch long enough')
@@ -172,7 +180,7 @@ def reel(slug, name):
     if subprocess.run(['gh', 'release', 'view', tag], capture_output=True, cwd=REPO).returncode != 0:
         subprocess.run(['gh', 'release', 'create', tag, '--title', tag, '--notes', 'Fact reels, served to Instagram by the site.'], check=True, cwd=REPO)
     subprocess.run(['gh', 'release', 'upload', tag, os.path.join(tmp, nm)], check=True, cwd=REPO)
-    base = yaml.safe_load(open(os.path.join(REPO, 'site.yaml')))['media_base_url'].rstrip('/')
+    base = _yaml(os.path.join(REPO, 'site.yaml'))['media_base_url'].rstrip('/')
     first = reel_line(spec) if part == 1 else 'part 2 of ' + spec['headline'].rstrip('.').lower()
     caption = '%s\n%s🎧 %s – @close__quarters %s' % (first, 'the full story, with sources, is the carousel on our page\n' if up else '', title, tags)
     pid = 'igo-' + str(uuid.uuid4()); due = clear_slot(acct['channel_id'], now)
@@ -189,7 +197,7 @@ def reel(slug, name):
 
 if a.spec:
     if drug_spec(a.spec): sys.exit('%s is about a regulated substance (DRUGS in post_factreel.py): no fact reel' % a.spec)
-    made = [reel(a.spec, a.account or json.load(open(specs[a.spec])).get('account', ''))]
+    made = [reel(a.spec, a.account or _json(specs[a.spec]).get('account', ''))]
 else:
     best = {n: c[0] for n in ACCOUNTS if n in ACCTS and (not a.account or n == a.account) for c in [queue(n)] if c}
     if not best: print('no spec waiting for a reel'); sys.exit(0)

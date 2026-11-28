@@ -68,7 +68,8 @@ NAMES = {'done': 'completion', 'sends': 'sends per reach', 'talk': 'comments per
 
 def load(path, default):
     try:
-        return json.load(open(path)) if os.path.exists(path) else default
+        if not os.path.exists(path): return default
+        with open(path) as fh: return json.load(fh)
     except (OSError, ValueError) as exc:
         print('::warning::could not read %s: %s' % (path, exc))
         return default

@@ -29,6 +29,8 @@ def test_trial_clips_come_from_the_recipes_plan(tmp_path, monkeypatch) -> None:
 
 def _lofi(monkeypatch):
     """studio/lofi_video.py reads its song from argv when imported: give it a real one."""
+    import pytest
+    pytest.importorskip("numpy"); pytest.importorskip("cv2")       # studio packages: not in the posting-core CI job
     sys.path.insert(0, str(REPO / "studio")); sys.path.insert(0, str(REPO / "studio" / "mathviz"))
     monkeypatch.setattr(sys, "argv", ["lofi_video.py", str(REPO / "studio" / "songs" / "wont-be-the-same-again")])
     import lofi_video as LV

@@ -2,14 +2,26 @@
 
 nightly.py is a script (it parses argv, warms librosa and renders at import), so its definitions are loaded on their
 own: every import, function and UPPER_CASE constant at the top level, nothing that runs the job."""
+
+import pytest
+
+pytest.importorskip("numpy")              # the studio's own packages (studio/requirements.txt); the posting-core CI job has none
+
 import ast, os, random, sys
 
 STUDIO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'studio')
+
+
+def _read(path, *a, **k):
+    """A file's text, closed after (the suite fails on unclosed files)."""
+    with open(path, *a, **k) as fh:
+        return fh.read()
+
 sys.path.insert(0, STUDIO)
 
 
 def load():
-    src = open(os.path.join(STUDIO, 'nightly.py')).read()
+    src = _read(os.path.join(STUDIO, 'nightly.py'))
     ns = {'__name__': 'nightly_defs', '__file__': os.path.join(STUDIO, 'nightly.py')}
     for node in ast.parse(src).body:
         keep = isinstance(node, (ast.Import, ast.ImportFrom, ast.FunctionDef)) or (
@@ -69,7 +81,7 @@ def test_every_frozen_knob_is_one_the_renderer_offers():
     import glob, json
     menus = {}
     for f in glob.glob(os.path.join(os.path.dirname(STUDIO), 'campaigns', '*', 'recipes.json')):
-        try: rec = json.load(open(f))
+        try: rec = json.loads(_read(f))
         except (OSError, ValueError): continue
         for style, m in (rec.get('menu') or {}).items():
             for knob, opts in m.items(): menus.setdefault(style, {}).setdefault(knob, set()).update(opts)

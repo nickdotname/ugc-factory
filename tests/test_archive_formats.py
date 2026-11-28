@@ -1,4 +1,5 @@
 """The archive cluster's formats after docs/brain/reviews/2026-11-26/archive.md: glitch.archive as the NASA + own-footage
+
 page, fact reels of at most 12 s, liminal tapes with something wrong in the room, and the caption banks."""
 import ast, json, os, re, sys
 
@@ -8,7 +9,14 @@ import yaml
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STUDIO = os.path.join(REPO, 'studio')
 sys.path.insert(0, STUDIO); sys.path.insert(0, os.path.join(STUDIO, 'mathviz'))
-NIGHTLY = yaml.safe_load(open(os.path.join(STUDIO, 'nightly.yaml')))['targets']
+
+
+def _read(path, *a, **k):
+    """A file's text, closed after (the suite fails on unclosed files)."""
+    with open(path, *a, **k) as fh:
+        return fh.read()
+
+NIGHTLY = yaml.safe_load(_read(os.path.join(STUDIO, 'nightly.yaml')))['targets']
 BAIT = re.compile(r"\b(comment|tag a|tag your|tag someone|like this|follow|share this|send this|save this|drop your|be honest)\b", re.I)
 
 
@@ -17,13 +25,13 @@ def target(camp, style):
 
 
 def bank(camp):
-    text = open(os.path.join(REPO, 'campaigns', camp, 'captions.txt'), encoding='utf-8').read()
+    text = _read(os.path.join(REPO, 'campaigns', camp, 'captions.txt'), encoding='utf-8')
     return [b.strip().split('\n')[0] for b in text.split('\n---\n') if b.strip()]
 
 
 def script_defs(name):
     """A studio script's top-level imports, functions and UPPER_CASE constants, without running it (they parse argv)."""
-    src = open(os.path.join(STUDIO, name)).read(); ns = {'__name__': name[:-3] + '_defs', '__file__': os.path.join(STUDIO, name)}
+    src = _read(os.path.join(STUDIO, name)); ns = {'__name__': name[:-3] + '_defs', '__file__': os.path.join(STUDIO, name)}
     for node in ast.parse(src).body:
         keep = isinstance(node, (ast.Import, ast.ImportFrom, ast.FunctionDef)) or (
             isinstance(node, ast.Assign) and all(n.id.isupper() for t in node.targets
@@ -54,7 +62,7 @@ class TestGlitch:
 
     def test_every_space_clip_has_a_short_readable_name(self):
         G = self.G
-        idx = json.load(open(os.path.join(STUDIO, 'footage', 'index.json')))['clips']
+        idx = json.loads(_read(os.path.join(STUDIO, 'footage', 'index.json')))['clips']
         names = {G.name(e) for e in idx if e.get('theme') == 'space' and G.usable(e)}
         assert 'Antares launch, NASA' in names and 'Artemis II launch, NASA' in names
         for n in names: assert 6 <= len(n) <= 42 and '.webm' not in n and 'SVS' not in n, n
@@ -83,7 +91,7 @@ def _specs():
     import glob
     for f in sorted(glob.glob(os.path.join(STUDIO, 'carousels', '**', '*.json'), recursive=True)):
         if os.path.basename(f) in ('posted.json', 'reeled.json'): continue
-        sp = json.load(open(f))
+        sp = json.loads(_read(f))
         if sp.get('slides') and sp.get('theme') != 'band': yield sp
 
 
@@ -116,7 +124,7 @@ def test_a_reel_points_at_a_carousel_only_when_it_is_up():
 
 # ---------------------------------------------------------------- liminal tapes (nostalgia.hub.vhs)
 def _liminal_consts():
-    tree = ast.parse(open(os.path.join(STUDIO, 'liminal_video.py')).read()); out = {}
+    tree = ast.parse(_read(os.path.join(STUDIO, 'liminal_video.py'))); out = {}
     for node in tree.body:
         if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name) and node.targets[0].id in ('RETIRED', 'PLACES', 'LINES', 'OUT'):
             out[node.targets[0].id] = eval(compile(ast.Expression(node.value), 'liminal_video.py', 'eval'), {})   # literals and list arithmetic only
@@ -147,7 +155,7 @@ def test_nostalgia_and_psy_caption_banks():
         assert not BAIT.search(ln) and '?' not in ln, ln
     drugs = script_defs('post_factreel.py')['DRUGS']
     for camp in ('psy_station', 'nostalgia', 'glitch_archive'):
-        text = open(os.path.join(REPO, 'campaigns', camp, 'captions.txt'), encoding='utf-8').read()
+        text = _read(os.path.join(REPO, 'campaigns', camp, 'captions.txt'), encoding='utf-8')
         assert not drugs.search(text) and not re.search(r'trip|\bhigh\b|stoned|microdos|shroom', text, re.I), camp
         # no stale per-song copy of an old bank overrides the campaign's (src/cli.py _creative_bank_path)
         assert not os.path.exists(os.path.join(REPO, 'campaigns', camp, 'creatives', 'talk', 'captions.txt')), camp
@@ -161,7 +169,7 @@ def test_fact_reels_keep_coming_without_the_carousel_job():
     import glob
     F = script_defs('post_factreel.py')
     files = [f for f in glob.glob(os.path.join(STUDIO, 'carousels', '**', '*.json'), recursive=True) if os.path.basename(f) not in ('posted.json', 'reeled.json')]
-    F['specs'] = {sp['slug']: next(f for f in files if json.load(open(f)).get('slug') == sp['slug']) for sp in _specs()}
+    F['specs'] = {sp['slug']: next(f for f in files if json.loads(_read(f)).get('slug') == sp['slug']) for sp in _specs()}
     F['_VIEWS'] = {'p-chuck': 244, 'p-aim': 7}
     F['posted'] = [dict(slug='aim', account='nostalgia_ig', post='c1'), dict(slug='chuck-e-cheese', account='nostalgia_ig', post='c2')]
     F['reeled'] = [dict(slug='aim', part=1, account='nostalgia_ig', post='p-aim'),
@@ -178,7 +186,7 @@ def test_fact_reels_keep_coming_without_the_carousel_job():
 
 def test_ascii_menu_follows_the_posts():
     ns = {}
-    for line in open(os.path.join(STUDIO, 'ascii_video.py')).read().splitlines():
+    for line in _read(os.path.join(STUDIO, 'ascii_video.py')).splitlines():
         if line.startswith(('SCENES =', 'WEIGHTS =')): exec(line, ns)
     w = dict(zip(ns['SCENES'], ns['WEIGHTS']))
     t = target('ascii_art', 'ascii')
@@ -188,7 +196,7 @@ def test_ascii_menu_follows_the_posts():
 
 
 def test_cinema_opens_on_neither_abstract_nor_stage_films():
-    src = open(os.path.join(STUDIO, 'cinema_video.py')).read()
+    src = _read(os.path.join(STUDIO, 'cinema_video.py'))
     stage = re.compile(re.search(r'STAGE = re\.compile\(r"(.*?)"', src).group(1), re.I)
     for t in ('A Trip To The Moon George Méliès', 'The Haunted Castle', 'Le Monstre', 'The Impossible Voyage'): assert stage.search(t), t
     for t in ('Nosferatu_DVD_quality', 'The Lost World 1925', 'The Crowd (1928)'): assert not stage.search(t), t
@@ -196,7 +204,7 @@ def test_cinema_opens_on_neither_abstract_nor_stage_films():
 
 
 def test_a_fact_reel_in_the_lab_keeps_the_lights_on():
-    src = open(os.path.join(STUDIO, 'liminal_video.py')).read()
+    src = _read(os.path.join(STUDIO, 'liminal_video.py'))
     assert "if place == 'lab' and not _cards.CARDS: lit = .45 * lit" in src
 
 
@@ -205,6 +213,7 @@ def test_a_fact_reel_in_the_lab_keeps_the_lights_on():
 def test_footage_renderers_never_reuse_a_shown_stretch(mod, monkeypatch):
     """studio/used.py: a stretch this account showed is skipped, a wholly shown clip is skipped, the record is in seconds
     of the source file (the clip's index `start` added)."""
+    pytest.importorskip("numpy"); pytest.importorskip("cv2")       # studio packages: not in the posting-core CI job
     import random
     import numpy as np
     M = pytest.importorskip(mod)
