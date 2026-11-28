@@ -116,8 +116,8 @@ def abstract(e):
 
 
 # Méliès' stage films: one fixed wide shot of painted flats, and in type a soft blob nobody can read. The three posts
-# that opened on one were the account's floor (109, 40 and 11 views, 2026-11-24); a figure (Nosferatu), a launch or a
-# train opens instead, and the stage films may follow it.
+# that opened on one were the account's floor (109, 40 and 11 views, 2026-11-24; the 11 was also the 40's footage shown
+# again, which used.py now prevents); a figure (Nosferatu), a launch or a train opens instead, and the stage films may follow it.
 STAGE = re.compile(r"m[eé]li[eè]s|haunted castle|impossible voyage|le monstre|trip to the moon", re.I)
 
 
