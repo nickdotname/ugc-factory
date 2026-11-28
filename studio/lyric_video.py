@@ -750,7 +750,8 @@ def plan_story(story):
     while (sol + add * (steps - 1)) * SPB > 0.55 * L and sol > 2: sol //= 2; add = max(2, add // 2)
     # the part has to be playing in that stretch: a solo of a silent stem is an empty video
     other = 'Drums' if first == 'Vocals' else 'Vocals'
-    if _seg_energy(first, T0, b2t(b0 + sol)) < 0.12 and _seg_energy(other, T0, b2t(b0 + sol)) >= 0.12: first = other
+    if _seg_energy(first, T0, b2t(b0 + sol)) < 0.12 and _seg_energy(other, T0, b2t(b0 + sol)) >= 0.12:
+        first = other; K.CHOSEN['first'] = first        # the recipe's knob says what played (it said Drums on a vocal-first build)
     if story == 'build':
         rest = ['Drums', 'Bass'] if first == 'Vocals' else ['Bass', 'Other']
         sets = [{first}, {first, rest[0]}, {first, rest[0], rest[1]}, ALL]
