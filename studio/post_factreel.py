@@ -7,8 +7,9 @@ A fact reel is a carousel told in at most 12 seconds (MAX_S): the headline and o
 cards over the visuals, with a stretch of a Close Quarters song under it, ending on the last fact. A pointer to the
 carousel ("the rest is in the carousel on our page") is added, card and caption line, only when that carousel is
 really up on the account (posted.json and its outbox item published) and the card still fits in 12 s. Reels under
-10 s completed at 0.41-0.50, 20 s ones at 0.16 (docs/brain/reviews/2026-11-26). For every account in ACCOUNTS, it takes the oldest carousel already posted that has no reel yet, so every
-reel has a carousel on the profile to send people to; specs about drugs (DRUGS) are skipped. Recorded in
+10 s completed at 0.41-0.50, 20 s ones at 0.16 (docs/brain/reviews/2026-11-26). For every account in ACCOUNTS, it takes the next spec in queue(): the oldest carousel already posted that has no reel
+yet, then the account's specs that never became carousels (the carousel job is off), part 1s before part 2s; specs
+about drugs (DRUGS) are skipped. Recorded in
 studio/carousels/reeled.json.
 """
 import argparse, datetime, glob, json, os, random, re, subprocess, sys, tempfile, uuid
@@ -31,8 +32,11 @@ ACCOUNTS = ('nostalgia_ig', 'psychedelic_station_ig')     # the only accounts fa
 # (docs/brain/reviews/2026-11-26). A spec whose headline or slides match this gets no reel (its carousel may be up
 # already; that is left alone). The words are the review's list plus the ways our specs say them ("acid trip", Leary).
 # "mushrooms" is plural on purpose: project-a119's mushroom cloud is not a drug. Captions are not read (every psy
-# caption ends in #psychedelic). Loosen by editing this one line.
-DRUGS = re.compile(r"\b(LSD|acid|psilocybin|magic mushrooms?|mushrooms|DMT|MDMA|ketamine|dos(?:e|ed|es|ing)|CIA|MK-?Ultra|Leary)\b", re.I)
+# caption ends in #psychedelic). Loosen by editing this one line. "CIA" was on it until 2026-11-28 and kept four specs
+# with no drug in them off the account (kryptos, acoustic-kitty, project-azorian, stargate). For the record, the drug
+# stories did not do worse once posted: huxley 186 views and 16 shares, leary-escape 129 (2026-11-26/27), against a
+# median of 139 for the others; this line is a policy precaution, not something the numbers showed.
+DRUGS = re.compile(r"\b(LSD|acid|psilocybin|magic mushrooms?|mushrooms|DMT|MDMA|ketamine|dos(?:e|ed|es|ing)|MK-?Ultra|Leary)\b", re.I)
 
 def drug_spec(slug):
     sp = json.load(open(specs[slug]))
@@ -77,6 +81,41 @@ def reel_line(spec):
 
 count = {}
 for r in reeled: count[r['slug']] = count.get(r['slug'], 0) + 1
+
+def queue(name):
+    """The specs waiting for a reel on one account, next first, as (part already told, order, slug): every part 1 before
+    any part 2; the carousels already posted first (oldest first), then the specs written for the account that never
+    became a carousel. The carousel job is off since 2026-11-26, so without the second group the account's reels would
+    stop once the posted carousels each had two (psychedelic.station: tunguska, habakkuk, numbers-stations, paperclip,
+    gulf-of-tonkin, snow-white were waiting). Drug specs are skipped."""
+    out, seen = [], set()
+    for i, p in enumerate(posted):
+        s = p.get('slug')
+        if p.get('account') == name and s in specs and s not in seen: out.append((count.get(s, 0), i, s)); seen.add(s)
+    for j, s in enumerate(sorted(specs)):
+        if s in seen: continue
+        try: own = json.load(open(specs[s])).get('account')
+        except (OSError, ValueError): continue
+        if own == name: out.append((count.get(s, 0), len(posted) + j, s))
+    # a part 2 goes out in the order its part 1 did best: the stories people watched come back first (nostalgia's toy,
+    # arcade and shop stories got test batches 6 of 6; its internet-shutdown dates 2 of 9)
+    first = {r['slug']: part1_views(r.get('post')) for r in reeled if r.get('account') == name and r.get('part', 1) == 1}
+    out = [(c, -first.get(s, 0) if c == 1 else i, s) for c, i, s in out]
+    return sorted(k for k in out if k[0] < 2 and not drug_spec(k[2]))
+
+_VIEWS = None
+def part1_views(post):
+    """A posted reel's views, from its campaign's posts.json (0 while the numbers are not in)."""
+    global _VIEWS
+    if _VIEWS is None:
+        _VIEWS = {}
+        for f in glob.glob(os.path.join(REPO, 'campaigns', '*', 'posts.json')):
+            try: d = json.load(open(f))
+            except (OSError, ValueError): continue
+            for pid, v in (d.get('posts', d) if isinstance(d, dict) else {}).items():
+                if isinstance(v, dict) and isinstance(v.get('metrics'), list):
+                    _VIEWS[pid] = next((m.get('value') or 0 for m in v['metrics'] if m.get('type') == 'views'), 0)
+    return _VIEWS.get(post, 0)
 
 def clear_slot(channel_id, now, gap_min=60):
     """The first minute from now at least gap_min from every post the account holds or has sent (outbox/). topup keeps
@@ -152,14 +191,8 @@ if a.spec:
     if drug_spec(a.spec): sys.exit('%s is about a regulated substance (DRUGS in post_factreel.py): no fact reel' % a.spec)
     made = [reel(a.spec, a.account or json.load(open(specs[a.spec])).get('account', ''))]
 else:
-    # one reel per account per run: oldest carousel first, part 1 before any part 2; drug specs skipped
-    best = {}
-    for i, p in enumerate(posted):
-        n = p.get('account', '')
-        if p['slug'] in specs and count.get(p['slug'], 0) < 2 and n in ACCOUNTS and n in ACCTS and (not a.account or n == a.account) and not drug_spec(p['slug']):
-            k = (count.get(p['slug'], 0), i, p['slug'])
-            if n not in best or k < best[n]: best[n] = k
-    if not best: print('no carousel waiting for a reel'); sys.exit(0)
+    best = {n: c[0] for n in ACCOUNTS if n in ACCTS and (not a.account or n == a.account) for c in [queue(n)] if c}
+    if not best: print('no spec waiting for a reel'); sys.exit(0)
     made = [reel(k[2], n) for n, k in sorted(best.items())]
 made = [m for m in made if m]
 if os.environ.get('GITHUB_OUTPUT'): open(os.environ['GITHUB_OUTPUT'], 'a').write('accounts=%s\n' % ' '.join(made))
