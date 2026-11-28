@@ -87,7 +87,7 @@ def facing_start(T0, T1):
     that opened on someone's back (full_ride hook_05) or on a figure sliding in from the edge (wont_be_the_same_again
     hook_13) had no face in the first second, where every dance video that worked (the hand-made lofi ones, 350 and
     171 views) opens on one. Only to a stretch the footage still covers; left alone if none of them opens better."""
-    used = set(LV.USED)
+    keep = LV.looks()
     def opens(t): return max((min(facing(w, t + d) for d in (0.0, 0.25, 0.5)) for w in LV.present(t + 0.05)), default=0.0)
     def covered(a, b): ts = np.arange(a, b, 0.25); return len(ts) and np.mean([bool(LV.present(t)) for t in ts]) >= 0.9
     try:
@@ -99,7 +99,7 @@ def facing_start(T0, T1):
             if s >= 0 and covered(s, s + L) and opens(s) >= FACING: return s, s + L
         return T0, T1
     finally:
-        LV.USED.clear(); LV.USED.update(used)          # looking is not using: the recipe names only the footage drawn
+        LV.forget_looks(keep)                          # looking is not using: the recipe names only the footage drawn
 
 
 def sticker(im, width):
@@ -121,7 +121,7 @@ class Video:
         if not LV.CLIPS: sys.exit('no footage for %s in studio/lofi/index.json' % LV.SLUG)
         w = os.environ.get('CQ_WINDOW'); first = LV.CLIPS[sorted(LV.CLIPS)[0]][0][1]
         T0, T1 = (float(x) for x in w.split(',')) if w else (first + 1, first + 16)
-        self.T0, self.T1 = LV.fit_window(T0, T1, seed)
+        self.T0, self.T1 = LV.fresh_window(*LV.fit_window(T0, T1, seed))     # fewer seconds this account has shown already
         self.T0, self.T1 = facing_start(self.T0, self.T1)
         r = random.Random(seed); self.r = r
         self.stage = K.pick('stage', ['mix', 'big', 'echo', 'grid', 'duo'], r, weights=[3, 1, 1, 1, 1])
@@ -298,7 +298,7 @@ class Video:
         return a
 
     def render(self, out):
-        LV.USED.clear()                                   # only the footage the frames below draw goes in the recipe
+        LV.forget_looks((set(), {}))                      # only the footage the frames below draw goes in the recipe
         n = int((self.T1 - self.T0) * FPS); draw = LV.looped(self.frame, n, LV.loop_wanted(self.T0, self.T1))
         if '--frames' in sys.argv:
             fs = [min(int(x), n - 1) for x in sys.argv[sys.argv.index('--frames') + 1].split(',')]
@@ -320,7 +320,7 @@ class Video:
         if p.returncode: sys.exit('encode failed')
         os.replace(tmp, out)
         json.dump(dict(K.record(), plan=dict(hook=self.hook, window=[round(self.T0, 2), round(self.T1, 2)], scenes=[s['kind'] for s in self.plan],
-                                              people=sorted({s['who'] for s in self.plan}), **LV.footage_record())), open(out[:-4] + '.json', 'w'))
+                                              people=sorted({s['who'] for s in self.plan}), **LV.footage_record()), **LV.used_record()), open(out[:-4] + '.json', 'w'))
         print('done', out, K.record()['knobs'])
 
 

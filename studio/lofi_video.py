@@ -69,12 +69,28 @@ LINES = [[e, [list(x) for x in ws]] for e, ws in sync_check.load_lines(SONG_DIR,
 SHOW_LYRICS = os.environ.get('CQ_LYRICS') != 'none' and bool(LINES)     # nightly says none where the words do not measure as in sync (own lines too)
 CLIPS = {}                                       # who -> [(clip id, song time of frame 1, frames)], filled in main()
 USED = set()                                     # the clips a video drew from (its recipe says so: a `trial` clip makes it a trial reel)
+SPAN = {}                                        # clip id -> [first, last] song time drawn from it (the recipe's `segments`)
+import used as _used                             # what this account has shown already (studio/used.py, CQ_USED from nightly)
 
 
 def footage_record():
     """What the recipe says about the footage: which clips, and whether any is marked trial in studio/lofi/index.json."""
     trial = {c['id'] for c in LIB.index()['clips'] if c.get('trial')}
     return dict(footage=sorted(USED), trial=bool(USED & trial))
+
+
+def used_record():
+    """The recipe's top-level footage record (studio/used.py): the clips and the stretch of each this video showed."""
+    return dict(footage=sorted(USED), segments=[[c, round(a, 2), round(b, 2)] for c, (a, b) in sorted(SPAN.items())])
+
+
+def forget_looks(keep):
+    """Put the used record back to `keep` (USED, SPAN): frames looked at to choose a stretch were not shown."""
+    USED.clear(); USED.update(keep[0]); SPAN.clear(); SPAN.update({k: list(v) for k, v in keep[1].items()})
+
+
+def looks():
+    return set(USED), {k: list(v) for k, v in SPAN.items()}
 
 def _dur(path):
     out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path], capture_output=True, text=True).stdout
@@ -86,7 +102,7 @@ def person(who, T):
     """The RGBA cut-out of `who` at song time T (10 per second), or None where none of their clips reach."""
     for cid, off, n, fps in reversed(CLIPS.get(who, ())):         # newest footage first where two clips of one person overlap
         if off <= T <= off + (n - 0.5) / fps:
-            USED.add(cid)
+            USED.add(cid); sp = SPAN.setdefault(cid, [T, T]); sp[0] = min(sp[0], T); sp[1] = max(sp[1], T + 1.0 / fps)
             k = int(np.clip(math.floor((T - off) * fps), 0, n - 1)) + 1
             key = (cid, k)
             if key not in _cache:
@@ -351,6 +367,37 @@ def fit_window(T0, T1, seed):
     s = min(downs, key=lambda x: abs(x - T0)) if downs else a + 0.1     # as near the asked-for start as the footage allows
     return s, s + L
 
+def shown_share(T0, T1, U):
+    """How much of the dance in [T0, T1] this account has already shown (0..1), by clip and second (studio/used.py)."""
+    tot = rep = 0.0
+    for v in CLIPS.values():
+        for cid, off, n, fps in v:
+            a, b = max(T0, off), min(T1, off + n / fps)
+            if b > a: tot += b - a; rep += min(b - a, _used.overlap(U, cid, a, b))
+    return rep / tot if tot else 0.0
+
+def fresh_window(T0, T1, U=None):
+    """The stretch, or one of the same length in the same song's footage (on a bar line) that shows fewer seconds this
+    account has already shown, when the asked one is mostly a repeat. Instagram recommends only the first of
+    near-identical videos (rocket.league.lit, 2026-11-28). On close__quarters the recoloured, re-staged dance has not
+    measurably suffered from repeats yet (lofi posts of already-shown seconds: 108-138 views; of unseen ones: 17-171),
+    so this only prefers fresh seconds, it never refuses to render: there are ~45 s of unseen dance left (2026-11-28)."""
+    U = _used.load() if U is None else U
+    if not U: return T0, T1
+    keep = looks()
+    try:
+        here = shown_share(T0, T1, U)
+        if here <= 0.5: return T0, T1
+        L = T1 - T0
+        spans = [(off, off + (n - 0.5) / fps) for v in CLIPS.values() for _, off, n, fps in v]
+        def covered(a, b): ts = np.arange(a, b, 0.25); return len(ts) and np.mean([any(s <= t <= e for s, e in spans) for t in ts]) >= 0.9
+        cands = [(round(shown_share(x, x + L, U), 2), abs(x - T0), x) for x in map(float, BEATS[::4]) if covered(x, x + L)]
+        if not cands: return T0, T1
+        s, _, x = min(cands)
+        return (x, x + L) if s <= here - 0.25 else (T0, T1)
+    finally:
+        forget_looks(keep)
+
 def frame(i, T0, st, scenes):
     T = T0 + i / FPS; t = i / FPS
     sc = next((s for s in scenes if s['t0'] <= T < s['t1']), scenes[-1])
@@ -370,7 +417,7 @@ def main():
         CLIPS.setdefault(c['who'], []).append((c['id'], c['offset'], c['frames'], c['fps']))
     if not CLIPS: sys.exit('no footage for %s in studio/lofi/index.json' % SLUG)
     w = os.environ.get('CQ_WINDOW'); T0, T1 = (float(x) for x in w.split(',')) if w else (CLIPS[sorted(CLIPS)[0]][0][1] + 1, CLIPS[sorted(CLIPS)[0]][0][1] + 21)
-    T0, T1 = fit_window(T0, T1, seed)
+    T0, T1 = fresh_window(*fit_window(T0, T1, seed))
     r = random.Random(seed)
     st = dict(chrome=K.pick('chrome', ['win95', 'mac'], r), wall=K.pick('wall', ['plasma', 'rings', 'grad', 'stars', 'tiles'], r),
               theme=K.pick('theme', sorted(THEMES), r), pop=int(K.pick('pop', [0, 1, 3], r, weights=[1, 2, 2])),
@@ -383,7 +430,7 @@ def main():
         sheet = Image.new('RGB', (360 * len(ims), 640))
         for k, im in enumerate(ims): sheet.paste(im, (360 * k, 0))
         sheet.save(out); print('sheet', out, round(T0, 2), round(T1, 2), K.record()['knobs'], [s['kind'] for s in scenes]); return
-    tmp = out[:-4] + '.part.mp4'
+    tmp = out[:-4] + '.part.mp4'; forget_looks((set(), {}))        # only the footage the frames below draw goes in the recipe
     p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
                           '-ss', '%.3f' % T0, '-t', '%.3f' % (T1 - T0), '-i', MASTER,
                           '-af', 'afade=t=in:d=0.04,afade=t=out:st=%.2f:d=0.5' % max(0, T1 - T0 - 0.5),
@@ -397,7 +444,7 @@ def main():
     if p.returncode: sys.exit('encode failed')
     os.replace(tmp, out)
     json.dump(dict(K.record(), plan=dict(hook='', window=[round(T0, 2), round(T1, 2)], scenes=[s['kind'] for s in scenes],
-                                          people=sorted({s['who'] for s in scenes}), **footage_record())), open(out[:-4] + '.json', 'w'))
+                                          people=sorted({s['who'] for s in scenes}), **footage_record()), **used_record()), open(out[:-4] + '.json', 'w'))
     print('done', out, K.record()['knobs'])
 
 
