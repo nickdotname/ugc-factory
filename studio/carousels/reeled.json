@@ -503,5 +503,33 @@
   ],
   "seed": 158930,
   "collab": []
+ },
+ {
+  "slug": "last-blockbuster",
+  "part": 2,
+  "date": "2026-11-28",
+  "post": "igo-3f68426c-6634-420e-950f-d01500cf6bee",
+  "account": "nostalgia_ig",
+  "song": "prologue",
+  "window": [
+   170.85,
+   190.05
+  ],
+  "seed": 870457,
+  "collab": []
+ },
+ {
+  "slug": "kryptos",
+  "part": 1,
+  "date": "2026-11-28",
+  "post": "igo-bcb1efcc-2572-4c08-be19-4da6ba029c98",
+  "account": "psychedelic_station_ig",
+  "song": "wont-be-the-same-again",
+  "window": [
+   87.98,
+   106.92
+  ],
+  "seed": 932563,
+  "collab": []
  }
 ]
