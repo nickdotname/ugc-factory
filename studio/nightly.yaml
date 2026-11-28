@@ -82,6 +82,11 @@ targets:
     join: 30
   - campaign: physics_sims  # wind-tunnel fluid sims (studio/fluid_video.py): the song title, a guitar or a wing in real Navier-Stokes flow
     style: fluid
+    # 2026-11-28: every fluid post over 600 views was a known shape (guitar 1,369, plane 1,280, headphones 632; the wing in
+    # speed 623); the cylinder (138, 3.5 s watch) and the smoke view (131, 3.2 s, the account's shortest watch) were the floor.
+    # fluid_video.py added five shapes the same night: 12 live obstacles is what nightly's 3-night fresh-subject rule needs
+    # for 3 a night (with 8 it made 2, and was about to make 1).
+    retire: {obstacle: [cylinder], view: [smoke]}
     per_night: 3               # 2 until 2026-11-26
     join: 30
   - campaign: physics_sims  # "can you stop this?" (studio/stopit_video.py): our own low-poly street, a thing thrown through a red line on a beat
@@ -115,7 +120,9 @@ targets:
   - campaign: tiny_code     # tiny.code.loops: a few lines of numpy shown in an editor, and what they draw (studio/tinycode_video.py)
     style: tinycode
     retire: {program: [lissajous, galaxy, ridges, orbits]}   # the thin programs (docs/brain/reviews/2026-11-26, science.md)
-    per_night: 3               # 5 until 2026-11-26
+    # 2 (not 3) on purpose: nightly never repeats a program shown in the last per_night x 3 videos, and 9 live programs
+    # are all inside a window of 9, so 3 made ONE video a night (1 a night since 2026-11-26); a window of 6 leaves 3 fresh.
+    per_night: 2               # 3 until 2026-11-28, 5 until 2026-11-26
     join: 30
   - campaign: ascii_cinema  # ascii.cinema.tty: a public-domain film clip as coloured ASCII in a terminal (studio/cinema_video.py)
     style: cinema
