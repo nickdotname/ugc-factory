@@ -84,6 +84,14 @@ class Video:
         self.credit = '♪ %s — %s' % (song.get('title', self.slug).lower(), song.get('artist', 'Close Quarters').lower())
         sans = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
         self.f_credit = ImageFont.truetype(sans, 30) if os.path.exists(sans) else font(30)
+        # 2026-11-28: the posted covers said only "WHAT IF" (the chunks come one or two words a beat), so frame 0 asked
+        # nothing. The first shot's words, whole, sit at the top while it plays.
+        self.premise = ' '.join(self.shots[0]['chunks']).lower() if self.shots else ''
+        self.f_premise = font(60); self.premise_rows = []
+        for w in self.premise.split():
+            t = (self.premise_rows[-1] + ' ' + w) if self.premise_rows else w
+            if self.premise_rows and self.f_premise.getlength(t) <= W - 200: self.premise_rows[-1] = t
+            else: self.premise_rows.append(w)
 
     @staticmethod
     def plan_beats(story, beats, n):
@@ -155,7 +163,17 @@ class Video:
         im = Image.open(p).convert('RGB') if os.path.exists(p) else Image.new('RGB', (RW, RH), (120, 170, 230))
         im = ImageEnhance.Color(im).enhance(1.45); im = ImageEnhance.Contrast(im).enhance(1.08)
         im = im.resize((W, H), Image.BICUBIC)
+        # the picture moves from frame 0: a slow push through the first shot (its camera stands still for 2-3 s) and a
+        # small punch on every kick
+        first = self.shots[0]; z = 1.0 + 0.035 * float(self.kick[min(i, len(self.kick) - 1)])
+        if i < first['end']: z += 0.08 * i / max(1, first['end'])
+        if z > 1.001:
+            cw, ch = W / z, H / z; im = im.crop((int((W - cw) / 2), int((H - ch) / 2), int((W + cw) / 2), int((H + ch) / 2))).resize((W, H), Image.BICUBIC)
         d = ImageDraw.Draw(im)
+        if i < first['end'] and self.premise:                                         # the whole question on the cover, held over the first shot
+            y = SAFE_TOP + 40
+            for row in self.premise_rows:
+                d.text((W / 2, y), row, font=self.f_premise, fill=(255, 255, 255), anchor='mm', stroke_width=7, stroke_fill=(0, 0, 0)); y += 74
         cur = [(f, c) for f, c in self.captions if f <= i]
         if cur:
             f, c = cur[-1]; age = i - f
