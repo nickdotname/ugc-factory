@@ -40,6 +40,37 @@ import beat as audio
 import knobs as K
 import footage
 import rocket_lib
+import used as _used
+
+# What this account has already shown (studio/used.py, from nightly's CQ_USED): no stretch of a clip goes out twice,
+# whatever the tint or the song (Instagram's 2026 rule recommends only the first of near-identical videos;
+# rocket.league.lit's repeats got 7-17 views against 136-381). Empty for a contact sheet made by hand.
+USED = _used.load()
+SKIP_EXIT = 3                                    # nightly's code for "no video from this stretch": nothing unseen fits
+_FPS = {}
+
+
+def src_fps(e):
+    """The clip's own frame rate (offsets are source frames; the record is in source seconds)."""
+    k = e['asset']
+    if k not in _FPS:
+        cap = cv2.VideoCapture(path_of(e)); f = cap.get(cv2.CAP_PROP_FPS) or 0; cap.release()
+        _FPS[k] = f if 1 <= f <= 120 else float(FPS)
+    return _FPS[k]
+
+
+def key_of(e):
+    return e.get('key') or e['asset']
+
+
+def avoid(e):
+    """The stretches of this clip the account has shown, in this clip's frames: [] for none, None for all of it."""
+    k = key_of(e)
+    if not _used.seen(USED, k): return []
+    segs = (USED.get('segments') or {}).get(k)
+    if not segs: return None
+    f, st = src_fps(e), float(e.get('start') or 0)       # the record is in seconds of the source file; this clip starts `start` into it
+    return [((a - st) * f, (b - st) * f) for a, b in segs]
 
 W, H, FPS = 1080, 1920, 30
 # What a video is made of (knob `source`): NASA's footage, our Rocket League clips, or our own New York clips. The
@@ -220,13 +251,16 @@ def survey(e):
     return out
 
 
-def best_window(s, L, rng, lead=0):
-    """The start of one of the liveliest L-frame stretches with `lead` clean frames before it (None if there is none)."""
+def best_window(s, L, rng, lead=0, skip=()):
+    """The start of one of the liveliest L-frame stretches with `lead` clean frames before it (None if there is none),
+    touching none of the `skip` stretches (source frames this account has shown; None: the whole clip is shown)."""
+    if skip is None: return None
     n = s['n']; L = max(1, min(L, n - lead))
     cs = np.concatenate([[0], np.cumsum(s['mot'])]); bs = np.concatenate([[0], np.cumsum(s['bad'])])
     starts = np.arange(lead, n - L + 1)
     if not len(starts): return None
     ok = (bs[starts + L] - bs[starts - lead]) == 0
+    for a, b in skip: ok &= (starts + L <= a) | (starts - lead >= b)
     if not ok.any(): return None
     score = np.where(ok, (cs[starts + L] - cs[starts]) / L, -1)
     top = [int(t) for t in np.argsort(score)[::-1][:3] if score[t] >= 0]
@@ -235,12 +269,14 @@ def best_window(s, L, rng, lead=0):
 
 def window(e, s, L, rng, lead=0):
     """best_window, except that a clip with known moments (our Rocket League clips) is placed so its biggest moment
-    lands 60% of the way into the shot: the goal is seen, not cut away from."""
+    lands 60% of the way into the shot: the goal is seen, not cut away from. Never a stretch the account has shown."""
+    skip = avoid(e)
+    if skip is None: return None
     for t, _score in (e.get('moments') or [])[:1]:
-        n = s['n']; L2 = max(1, min(L, n - lead)); off = int(round(t * FPS - 0.6 * L2))
+        n = s['n']; L2 = max(1, min(L, n - lead)); off = int(round(t * src_fps(e) - 0.6 * L2))
         off = max(lead, min(off, n - L2))
-        if not s['bad'][max(0, off - lead):off + L2].any(): return off
-    return best_window(s, L, rng, lead)
+        if not s['bad'][max(0, off - lead):off + L2].any() and all(off + L2 <= a or off - lead >= b for a, b in skip): return off
+    return best_window(s, L, rng, lead, skip)
 
 
 def film(e):
@@ -274,18 +310,20 @@ class Plan:
         hooks.sort(key=lambda h: -h[0]); best = []
         for h in hooks:
             if film(h[1]) not in [film(b[1]) for b in best]: best.append(h)
-        if not best: sys.exit('no clip can open the video')
+        if not best:
+            if USED: print('nothing unseen on this account can open the video'); sys.exit(SKIP_EXIT)
+            sys.exit('no clip can open the video')
         _, first, off0 = rng.choice(best[:3])
         self.plan = [(0, first, off0, rng.uniform(1.0, 1.1), rng.uniform(-0.2, 0.2))]; used = {first['asset']}; last = film(first)
         for k, (c, L) in enumerate(segs[1:], 1):
             others = [e for e in lib if film(e) != film(first)] if k == len(segs) - 1 else lib     # the end melts into the opener: not the same film
             pool = [e for e in others if film(e) != last and e['asset'] not in used] or [e for e in others if film(e) != last] or lib
             e, off = first, None
-            for _ in range(6):
-                w = [(mot[x['asset']] if motion_first else mot[x['asset']] ** 0.5) + 1e-4 for x in pool]
-                e = rng.choices(pool, weights=w)[0]; off = window(e, stats[e['asset']], L, rng)
-                if off is not None: break
-            if off is None: e, off = first, off0
+            left = pool[:]
+            while left and off is None:                                  # weighted, without replacement, until one has an unseen stretch
+                w = [(mot[x['asset']] if motion_first else mot[x['asset']] ** 0.5) + 1e-4 for x in left]
+                e = rng.choices(left, weights=w)[0]; left.remove(e); off = window(e, stats[e['asset']], L, rng)
+            if off is None: e, off = first, off0                         # the opener again: this video's own footage, not an old one
             self.plan.append((c, e, off, rng.uniform(1.0, 1.1), rng.uniform(-0.2, 0.2))); used.add(e['asset']); last = film(e)
         self.lead = lead; self.lead_frames = None
 
@@ -638,8 +676,17 @@ class Video:
         r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', out])
         os.remove(tmp); os.remove(aud)
         if r.returncode: sys.exit('mux failed')
-        used = sorted({p[1]['key'] for p in self.plan.plan})
-        json.dump(dict(K.record(), footage=used), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
+        json.dump(dict(K.record(), **self.shown()), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
+
+    def shown(self):
+        """What this video shows, for the account's record (studio/used.py): each shot as [key, start, end] in seconds
+        of its source, the opener from the frames the end melts through."""
+        segs = []
+        for k, (c, e, off, *_r) in enumerate(self.plan.plan):
+            L = (self.plan.plan[k + 1][0] if k + 1 < len(self.plan.plan) else self.n) - c
+            a = off - (self.lead if k == 0 else 0); f, st = src_fps(e), float(e.get('start') or 0)
+            segs.append([key_of(e), round(st + max(0, a) / f, 2), round(st + (off + L) / f, 2)])
+        return dict(footage=sorted({s[0] for s in segs}), segments=segs)
 
 
 if __name__ == '__main__':

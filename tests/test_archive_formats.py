@@ -198,3 +198,26 @@ def test_cinema_opens_on_neither_abstract_nor_stage_films():
 def test_a_fact_reel_in_the_lab_keeps_the_lights_on():
     src = open(os.path.join(STUDIO, 'liminal_video.py')).read()
     assert "if place == 'lab' and not _cards.CARDS: lit = .45 * lit" in src
+
+
+
+@pytest.mark.parametrize('mod', ['glitch_video', 'cinema_video'])
+def test_footage_renderers_never_reuse_a_shown_stretch(mod, monkeypatch):
+    """studio/used.py: a stretch this account showed is skipped, a wholly shown clip is skipped, the record is in seconds
+    of the source file (the clip's index `start` added)."""
+    import random
+    import numpy as np
+    M = pytest.importorskip(mod)
+    s = dict(n=300, mot=np.linspace(1, 2, 300), bad=np.zeros(300, bool))       # liveliest at the end
+    lead = (0,) if mod == 'glitch_video' else ()
+    free = M.best_window(s, 60, random.Random(1), *lead)
+    assert free >= 230
+    off = M.best_window(s, 60, random.Random(1), *lead, [(200, 300)])           # the end was shown: an earlier stretch
+    assert off is not None and off + 60 <= 200
+    assert M.best_window(s, 60, random.Random(1), *lead, None) is None          # the whole clip was shown
+    e = dict(asset='x.mp4', key='commons:File:X.webm', start=100.0)
+    monkeypatch.setattr(M, 'USED', {'keys': {'commons:File:X.webm': 1}, 'segments': {'commons:File:X.webm': [[102.0, 104.0]]}})
+    monkeypatch.setitem(M._FPS, 'x.mp4', 30.0)
+    assert M.avoid(e) == [(60.0, 120.0)]                                        # 2-4 s into this clip
+    monkeypatch.setattr(M, 'USED', {'keys': {'commons:File:X.webm': 1}})
+    assert M.avoid(e) is None and M.avoid(dict(e, key='other')) == []
