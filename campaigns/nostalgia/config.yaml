@@ -67,6 +67,10 @@ accounts:
 
 posting:
   posts_per_day: 1            # tapes; fact reels (2 a day, factreel.yml) carry the account: 3 a day in all (3 tapes until 2026-11-27, 4 before, 6 before that)
+  # 2026-11-28: the old tapes are dead (0 test batches in 9 since 11-26, median 5 views); the fact reels about a thing
+  # (a toy, a shop, a game) are not (6 of 6 batches, 223-255 views). The one tape a day is a last test of the new tape
+  # (second-person line, the lights die in second 1), none of which has posted yet: if its first 5 get no batch
+  # (>= 100 views), set this to 0 and the nostalgia liminal target's per_night to 0 in studio/nightly.yaml.
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 10
