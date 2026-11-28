@@ -229,8 +229,9 @@ def frame(i):
         a = 1 - float(ease_out((k - TITLE) / 0.5))
         paste(c, text('4 sorting algorithms.', F(FONT, 76), ST.fg), W / 2, 325, e1, a * min(1, e1))
         paste(c, text('the same %d numbers.' % N, F(FONT, 60), ST.muted), W / 2, 405, e2, a * min(1, e2))
-        paste(c, text('which one', F(FONT, 92), ST.a, stroke=3), W / 2, 1600, e3 * (1 + 0.04 * kick), a * min(1, e3))
-        paste(c, text('finishes first?', F(FONT, 92), ST.a, stroke=3), W / 2, 1700, e3 * (1 + 0.04 * kick), a * min(1, e3))
+        # over the lanes, where the countdown follows it (it was at y 1600-1700, under Instagram's caption; 2026-11-28)
+        paste(c, text('which one', F(FONT, 92), ST.a, stroke=6), W / 2, 930, e3 * (1 + 0.04 * kick), a * min(1, e3))
+        paste(c, text('finishes first?', F(FONT, 92), ST.a, stroke=6), W / 2, 1040, e3 * (1 + 0.04 * kick), a * min(1, e3))
     else:
         paste(c, text(q, F(FONT, 58), ST.a), W / 2, 330, 1, window(k, TITLE + 0.4, RES + 0.5))
     show = 1 if k < RES else 1 - 0.9 * float(ease_out((k - RES) / 0.8))

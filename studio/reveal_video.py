@@ -8,8 +8,8 @@ renderer (the "Reveal" idea in docs/brain/backlog.md; paused until its Instagram
 The outline is a real country's coastline and borders (Natural Earth 1:110m, public domain: studio/reveal/shapes.json,
 built by studio/reveal/build_shapes.py). Its Fourier series is computed here; stage one draws it with 3 circles in
 one bar (two beats on a slow song), so a hint of the shape is there inside ~2 s, and every stage adds more (the biggest
-terms first) until ~150 circles trace it almost exactly. Each stage is one full turn of the circles, a whole number of
-beats long, starting on a beat. The number of circles and how far the
+terms first) until ~150 circles trace it almost exactly. Each later stage is one full turn of the circles, two beats
+long, starting on a beat, and the video ends 3-4 beats after the answer (~8-12 s, whatever stretch nightly hands it). The number of circles and how far the
 drawing is from the real outline (mean distance as a share of the country's longer side) are computed, never made up.
 Then the answer: the real outline fills in and the name appears. The last frames fade back into frame 0 (loop).
 Knobs (studio/knobs.py): country (its level, easy or hard, follows from it), palette, ask (the opening line).
@@ -88,11 +88,19 @@ class Video:
         if B < 12: print('not rendered: %d beats is too short for the circles to get anywhere (%s %.1f-%.1f s)' % (B, self.slug, t0, t1)); sys.exit(3)
         rev = 4 if B >= 18 else 3
         one = 4 if bf[4] <= 2.5 * FPS else 2                                  # stage one: one bar of 3 circles (two beats on a slow song)
-        per = max(2, min(8, (B - rev - one) // 6))                            # up to six more turns fill the stretch; the answer takes what is left
+        # every later stage is two beats, and the video ends a few beats after the name (2026-11-28): the 1,435-view Finland
+        # was a 12 s cut whose circles reached 17 by ~3 s and 150 by ~5 s; the 157-view Great Britain was a 23 s cut that sat
+        # on 2 circles for 3 s and stepped every 3 s (up to 8 beats a stage), naming the country at 20 s. A longer stretch
+        # is not filled any more: it is cut after the answer, so every video has Finland's pace (~8-12 s).
+        per = 2
         st = 1 + max(1, min(6, (B - rev - one) // per))
         ladder = sorted(set(int(round(x)) for x in np.geomspace(3, 150, st)))
         self.ladder = ladder
         ends = np.cumsum([one] + [per] * (len(ladder) - 1))
+        last = int(ends[-1]) + rev                                            # the beat the answer's hold ends on: 3-4 beats,
+        while last < B - 1 and ends[-1] < B and bf[last] - bf[int(ends[-1])] < 2.4 * FPS: last += 1   # and at least 2.4 s
+        if last < B:                                                          # stop there: the stretch is cut to the reveal
+            self.n = n = bf[last]; self.t1 = t0 + n / FPS; self.kick = self.kick[:n]
         cuts = [0] + [bf[min(B - 1, int(e))] for e in ends]
         self.stages = [(cuts[j], cuts[j + 1], ladder[j]) for j in range(len(ladder))]
         self.reveal = cuts[-1]

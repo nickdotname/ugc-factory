@@ -215,6 +215,10 @@ class Video:
         self.spin = K.pick('spin', ['slow', 'fast'], r)
         self.hook = K.pick('hook', ['fact', 'question'], r, weights=[1, 2])   # the question opener made the 1112-view post
         a = audio.load(self.slug, t0, t1); self.n = n = a['n']
+        # the camera's dive onto the city takes 70% of the video, but never more than 4.5 s (2026-11-28): the 1,113-view
+        # flights post was a 7.7 s cut, already closing in at 1 s; the same data in a 22 s cut (128 views) and a 12 s cut
+        # (146) showed a still globe for the first 3-5 s, past the account's median watch (5.6 s).
+        self.dive = max(1.0, min(n * 0.7, 4.5 * FPS))
         ht = a.get('hit_times') or []
         f_of = lambda x: int(round(x * FPS))
         self.kicks = thin([(f_of(x), st) for x, k, st in ht if k == 'kick'], n, 6)
@@ -391,7 +395,7 @@ class Video:
     # ---------------------------------------------------------------- drawing
     def view(self, i):
         if self.scene in ('flights', 'iss'):                                        # swing in and settle over the busy sky (or the city)
-            p = 0.5 - 0.5 * math.cos(math.pi * min(1, i / (self.n * 0.7)))
+            p = 0.5 - 0.5 * math.cos(math.pi * min(1, i / self.dive))
             lon0 = math.radians(self.lon0 - (1 - p) * (20 if self.spin == 'slow' else 40)); lat0 = math.radians(self.lat0 - (1 - p) * 10)
         elif self.scene == 'quakes' and len(self.way) > 1:
             k = max(j for j, w in enumerate(self.way) if w[0] <= i)
@@ -409,7 +413,7 @@ class Video:
 
     def radius(self, i):
         R = R0
-        if self.scene in ('flights', 'iss'): R = R0 + (self.zoom - R0) * (0.5 - 0.5 * math.cos(math.pi * min(1, i / (self.n * 0.7))))   # in close to the busy sky
+        if self.scene in ('flights', 'iss'): R = R0 + (self.zoom - R0) * (0.5 - 0.5 * math.cos(math.pi * min(1, i / self.dive)))   # in close to the busy sky
         return R * (1 + 0.035 * self.snare[i])
 
     def globe(self, img, i, view, R, sun):
@@ -560,7 +564,7 @@ class Video:
                 if vis[k]:                                                          # named only when it is on our side of the globe
                     labels.append((sx[k], sy[k], 'M%.1f' % self.qm[k])); labels.append((None, None, 'M%.1f · %s' % (self.qm[k], self.qplace[k][:46])))
         self.globe(img, i, view, R, sun)
-        moving = self.scene in ('flights', 'iss') and i < self.n * 0.7                  # no streaks smeared across the screen while the camera dives in
+        moving = self.scene in ('flights', 'iss') and i < self.dive                     # no streaks smeared across the screen while the camera dives in
         self.trail *= 0.35 if moving else 0.8; self.trail += layer * self.keep                      # crisp points now, a fainter streak behind them
         lit = layer + self.trail; glow = cv2.GaussianBlur(lit, (0, 0), 5); lit = lit + marks
         img = (img - (lit + glow * 0.6)) if paper else (img + lit + glow * (0.6 + 0.5 * self.kick[i]))
