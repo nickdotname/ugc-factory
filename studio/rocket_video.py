@@ -18,6 +18,11 @@ Two formats (the knob `format`), so the learner finds out which one people watch
 The line (knob `line`, asis only): `situ` holds the situation from frame 0 to the end, a statement read off the
 clip's scoreboard ("0:45 left. 3-3."), typed by us into the index (situation()); `none` shows nothing. No slogans,
 no questions, no asks (docs/brain/reviews/2026-11-26/worlds.md).
+Footage is never shown twice on the account (studio/used.py, nightly's CQ_USED; campaigns/rocket_league/shown.json
+holds what posted before the record): asis plays only an unseen stretch round a moment (at least 5 s, 2 s past the
+moment), montage only unseen moments; with no unseen as-is stretch the video becomes a montage, and with fewer than four
+unseen moments it is not made (exit 3). Each video records `segments` ([asset, from, to]) for the next one. On
+2026-11-28 every post that re-showed footage got 7-17 views; every post of unseen footage 136-381.
 Framing (knob `frame`): `blur` puts a landscape clip full-width over a blurred, darkened copy of itself; `crop` fills
 the frame with a 9:16 window that follows the ball (the index's `track`; the middle when a clip has none). Vertical
 clips fill the frame either way. The moments come from studio/rocket_lib.py (loud bursts and sudden flashes).
@@ -45,8 +50,10 @@ import knobs as K
 import polish as _polish
 import rocket_lib as lib
 import hook as _hook
+import used as _used
 
 W, H, FPS = 1080, 1920, 30
+SKIP = 3                          # nightly's exit code for "no video": nothing unseen is left to cut
 TRACK_HZ = 2                      # track samples a second
 LINE_Y = 0.15                     # the situation line's top, as a fraction of the height (y 288: inside the safe area)
 
@@ -55,6 +62,44 @@ def font(size):
     for p in ('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', os.path.join(REPO, 'fonts', 'Montserrat-ExtraBold.ttf')):
         if os.path.exists(p): return ImageFont.truetype(p, size)
     return ImageFont.load_default()
+
+
+def moments_of(c):
+    """Every moment a clip has: the labelled one first, then rocket_lib's that are more than a second away from it."""
+    m0 = moment(c)
+    return [m0] + [t for t, _ in c['moments'] if abs(t - m0) > 1]
+
+
+def asis_shots(clips, U, lead, want, least=5.0):
+    """[(clip, moment, seconds to play, labelled)] for every moment with an unseen stretch from `lead` seconds before it:
+    as long as `want`, or the longest unseen run of at least `least` seconds (and 2 s past the moment). A labelled clip
+    offers only its labelled goal or save: played straight, anything else is a run-up with no payoff."""
+    out = []
+    for c in clips:
+        for j, m in enumerate(moments_of(c)[:1] if c.get('at') is not None else moments_of(c)):
+            start = max(0.0, m - lead); top = min(c['dur'] - start - 0.05, want)
+            L = top
+            while L >= max(least, m - start + 2.0) and _used.overlap(U, c['asset'], start, start + L) > 0: L -= 0.25
+            if L >= max(least, m - start + 2.0): out.append((c, m, round(L, 2), j == 0 and c.get('at') is not None))
+    return out
+
+
+def montage_shots(clips, U, pre, span, n, r):
+    """Up to n (clip, moment) shots whose `span` seconds from `pre` before the moment nobody has seen, and that do not
+    overlap each other; clips alternate where they can."""
+    cand = [(c, m) for c in clips for m in moments_of(c)
+            if m - pre >= 0 and m - pre + span <= c['dur'] and _used.overlap(U, c['asset'], m - pre, m - pre + span) == 0]
+    r.shuffle(cand); out = []
+    for c, m in sorted(cand, key=lambda x: sum(1 for d, _m in cand if d is x[0])):   # clips with fewest moments left go in first
+        if len(out) >= n: break
+        if any(d is c and abs(mm - m) < span for d, mm in out): continue
+        out.append((c, m))
+    r.shuffle(out)
+    for k in range(1, len(out)):                                              # no two neighbours from one clip, where possible
+        if out[k][0] is out[k - 1][0]:
+            j = next((j for j in range(k + 1, len(out)) if out[j][0] is not out[k - 1][0]), None)
+            if j is not None: out[k], out[j] = out[j], out[k]
+    return out
 
 
 def situation(c):
@@ -101,27 +146,36 @@ class Video:
         self.bar = bar
         downbeat = lambda t: audio.time_of_beat(song, math.ceil(audio.beat_of_time(song, t) / 4) * 4)   # the first bar line at or after t
         self.line = ''
+        U = _used.load()                                                      # what this account has shown (nightly's CQ_USED)
+        want = min(14.0, max(6.0, t1 - t0))                                   # the cut nightly asked for, 6-14 s
+        lead = min(2.5, max(1.5, bar))                                        # one bar of run-in: the goal by 2.5 s
+        shots = asis_shots(clips, U, lead, want) if self.format == 'asis' else []
+        if self.format == 'asis' and not shots:                               # no unseen goal is long enough: a montage of unseen moments
+            print('no unseen stretch long enough for an as-is clip: montage instead', flush=True)
+            self.format = K.CHOSEN['format'] = 'montage'; self.ramp = K.CHOSEN['ramp'] = K.pick('ramp', ['slowmo', 'none'], r)
         if self.format == 'asis':
-            c = r.choice(clips); m = moment(c)
-            want = min(14.0, max(6.0, t1 - t0))                              # the cut nightly asked for, 6-14 s
-            start = max(0.0, m - min(2.5, max(1.5, bar)))                      # one bar of run-in: the goal by 2.5 s
-            lead = m - start; play = min(c['dur'] - start - 0.05, want)
+            labelled = [s for s in shots if s[3]]                             # a labelled goal/save first, then the longest stretch
+            c, m, play, _lab = r.choice(sorted(labelled or shots, key=lambda s: -s[2])[:4])
+            start = max(0.0, m - lead); lead = m - start
             hit = downbeat(t0 + lead)                                         # the song time that lands on the moment
             self.t0 = hit - lead
             self.plan = [(0.0, play, c, start, lead, 1.0)]                    # (video from, to, clip, clip start, moment offset, speed)
-            if play < want - 1.0:                                             # a short tail: the moment again at half speed
-                rs = max(0.0, m - 1.2); self.plan.append((play, play + 2 * min(2.4, c['dur'] - rs - 0.05), c, rs, 1.2, 0.5))
+            if play < want - 1.0:                                             # a short tail: the moment again at half speed (seconds this video already showed)
+                rs = max(start, m - 1.2); self.plan.append((play, play + 2 * min(2.4, start + play - rs), c, rs, m - rs, 0.5))
             self.t1 = self.t0 + self.plan[-1][1]
-            if situation(c): self.line = situation(c) if K.pick('line', ['situ', 'none'], r, weights=[3, 1]) == 'situ' else ''
+            if situation(c) and moment(c) == m:                               # the line is about the labelled moment only
+                self.line = situation(c) if K.pick('line', ['situ', 'none'], r, weights=[3, 1]) == 'situ' else ''
         else:
             self.t0 = downbeat(t0); n_bars = max(4, min(10, int(round((t1 - t0) / bar))))
-            self.t1 = self.t0 + n_bars * bar
-            pool = [c for c in clips if c['moments'] or c.get('at') is not None] or clips; r.shuffle(pool); self.plan = []
-            for k in range(n_bars):                                       # one clip a bar; its moment lands half a bar in, on the snare
-                c = pool[k % len(pool)]; ms = [moment(c)] + [t for t, _ in c['moments'] if abs(t - moment(c)) > 1]
-                m = ms[(k // len(pool)) % len(ms)]
-                lead = bar / 2; pre = lead - 0.25 if self.ramp == 'slowmo' else lead   # clip seconds shown before the moment
-                self.plan.append((k * bar, (k + 1) * bar, c, m - pre, lead, 1.0))
+            pre = bar / 2 - 0.25 if self.ramp == 'slowmo' else bar / 2         # clip seconds shown before the moment
+            span = (bar / 2 - 0.25) + bar / 2 if self.ramp == 'slowmo' else bar   # clip seconds one bar shows
+            picks = montage_shots(clips, U, pre, span, n_bars, r)
+            if len(picks) < 4:
+                print('skip: %d unseen moments left in the Rocket League library (a montage needs 4): add clips' % len(picks), flush=True)
+                sys.exit(SKIP)
+            n_bars = len(picks); self.t1 = self.t0 + n_bars * bar; self.plan = []
+            for k, (c, m) in enumerate(picks):                                # one clip a bar; its moment lands half a bar in, on the snare
+                self.plan.append((k * bar, (k + 1) * bar, c, m - pre, bar / 2, 1.0))
         a = audio.load(self.slug, self.t0, self.t1); self.n = a['n']
         self.kick = audio.hits(a['kicks'], self.n, 8.0); self.snare = audio.hits(a['snares'], self.n, 10.0)
         self.readers = {}
@@ -142,6 +196,14 @@ class Video:
             if u < lead: return cs + (lead - 0.5) + (u - (lead - 0.5)) * 0.5
             return cs + (lead - 0.25) + (u - lead)
         return cs + u * speed
+
+    def segments(self):
+        """[[asset, from s, to s], ...]: the seconds of each clip this video shows (studio/used.py), a little wide."""
+        out = []
+        for seg in self.plan:
+            a, b = self.source_time(seg, seg[0]), self.source_time(seg, seg[1] - 1e-3)
+            out.append([seg[2]['asset'], round(max(0.0, a - 0.1), 2), round(min(seg[2]['dur'], b + 0.1), 2)])
+        return out
 
     @staticmethod
     def ball_x(c, t):
@@ -184,7 +246,7 @@ class Video:
             ims = [Image.fromarray(self.frame(min(f, self.n - 1))).resize((360, 640)) for f in fs]
             sheet = Image.new('RGB', (360 * len(ims), 640))
             for k, im in enumerate(ims): sheet.paste(im, (360 * k, 0))
-            sheet.save(out); print('sheet', out, K.record()['knobs'], self.plan[0][2]['asset'], [round(p[4], 2) for p in self.plan], repr(self.line)); return
+            sheet.save(out); print('sheet', out, K.record()['knobs'], self.segments(), repr(self.line)); return
         tmp = out[:-4] + '.part.mp4'
         p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
                               '-c:v', 'libx264', '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-crf', os.environ.get('CQ_CRF', '20'),
@@ -197,7 +259,7 @@ class Video:
         r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', out])
         os.remove(tmp); os.remove(aud)
         if r.returncode: sys.exit('mux failed')
-        json.dump(dict(K.record(), clips=sorted({s[2]['asset'] for s in self.plan}),
+        json.dump(dict(K.record(), clips=sorted({s[2]['asset'] for s in self.plan}), segments=self.segments(),
                        plan=dict(hook=self.line, hook_angle='situ' if self.line else 'none', hook_mode='hold',
                                  replay=len(self.plan) > 1 and self.format == 'asis')), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
 

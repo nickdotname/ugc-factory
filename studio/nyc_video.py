@@ -38,6 +38,7 @@ sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import beat as audio
 import knobs as K
 import footage
+import used as _used
 
 W, H, FPS = 1080, 1920, 30
 SAFE_X0, SAFE_X1, SAFE_Y0, SAFE_Y1 = 96, 930, 250, 1500
@@ -55,6 +56,15 @@ def memes(path=os.path.join(HERE, 'nyc', 'memes.txt')):
 
 
 MEMES = memes()
+SKIP = 3                                       # nightly's exit code for "no video": no unseen footage left
+MAX_CLIPS = {'meme': 3, 'walk': 4}             # distinct clips a video may use (a clip shown once is spent for the account)
+
+
+def recent_memes(n=20, path=os.path.join(REPO, 'campaigns', 'nyc_daily', 'recipes.json')):
+    """The meme lines (their `meme` knob) of this account's last n nyc videos (recipes.json, read only)."""
+    try: rows = [e for e in json.load(open(path)).get('nightly') or [] if e.get('style') == 'nyc']
+    except (OSError, ValueError): return set()
+    return {(e.get('knobs') or {}).get('meme') for e in rows[-n:]} - {None}
 # (number, how it is written, what it counts)
 FACTS = [
     (843, '{:,.0f}', 'acres of central park'),
@@ -179,6 +189,13 @@ class Video:
         r = random.Random(seed); self.r = r
         today, films = library()
         if len(today) < 3: sys.exit('no New York footage: run the footage workflow (theme nyc_now) first')
+        # a clip this account has shown before is a repeat, whichever seconds of it (studio/used.py; Instagram recommends
+        # only the first of near-identical videos: rocket.league.lit's re-shown clips got 7-17 views, unseen ones 136-381)
+        U = _used.load(); fresh = [e for e in today if not _used.seen(U, e['key'])]
+        if len(fresh) < 3:
+            print('skip: %d unseen New York clips left (a video needs 3): fetch more (footage theme nyc_now) or add own clips' % len(fresh), flush=True)
+            sys.exit(SKIP)
+        today = fresh
         pairs = sorted({info(e)['pair'] for e in films} & {info(e).get('pair') for e in today} - {None})
         # meme + walk 2:2 (docs/brain/reviews/2026-11-26/worlds.md §3): fact stays retired (nightly.yaml too), thennow is
         # off until its old film is levelled, sharpened and cropped and there are 5+ pairs (the 1899 bridge reads as mud)
@@ -187,6 +204,7 @@ class Video:
         if self.kind == 'meme':                                                     # the line first: it decides the picture
             tagged = {t for e in today for t in info(e).get('tags', ())}
             ok = [j for j, (_l, nd) in enumerate(MEMES) if nd in tagged] or list(range(len(MEMES)))
+            ok = [j for j in ok if str(j) not in recent_memes()] or ok                  # a line is not posted again while others wait
             want = K.FORCED.get('meme'); j = int(want) if want is not None and want.isdigit() and int(want) in ok else r.choice(ok)
             K.MENU['meme'] = [str(q) for q in ok]; K.CHOSEN['meme'] = str(j)
             self.text, self.need = MEMES[j]
@@ -246,12 +264,14 @@ class Video:
         lo, hi = lens[-1], total[first['asset']] - lens[0]
         out = [(first, r.randint(lo, hi) if hi >= lo else max(0, hi))]
         used = {first['asset']: 1}
+        cap = MAX_CLIPS.get(self.kind)                                                # few clips a video, each at other moments: the library lasts
         for k in range(1, len(self.cuts)):
             last = k == len(self.cuts) - 1
             if last and k > 1 and out[0][1] >= lens[-1] and out[-1][0]['key'] != first['key']:
                 out.append((first, out[0][1])); continue                              # the loop: back into frame 0
             prev = out[-1][0]
             cand = [e for e in pool if e['key'] != prev['key'] and (not last or e['key'] != first['key'])] or pool
+            if cap and len(used) >= cap: cand = [e for e in cand if e['asset'] in used] or [e for e in pool if e['asset'] in used]
             wts = [(10 if old or info(e).get('mood') == mood else 1) * (8 if self.need in info(e).get('tags', ()) else 1) *
                    (1 + info(e).get('hero', 0)) / (1 + 2 * used.get(e['asset'], 0)) for e in cand]
             e = r.choices(cand, weights=wts)[0]; used[e['asset']] = used.get(e['asset'], 0) + 1

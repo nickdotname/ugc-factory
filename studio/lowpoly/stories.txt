@@ -28,8 +28,8 @@
 @ town grow | "i'll start | monday"
 
 === town in town
-@ house | in this town | everyone has | a town | in their house
-@ room bedroom many | and in that town | everyone has | a smaller town
+@ house | what if | everyone in town | had a town | in their house
+@ room bedroom many | and in that town | everyone had | a smaller town
 @ town spin | nobody knows | where it ends
 
 === double

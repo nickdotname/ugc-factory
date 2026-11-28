@@ -15,8 +15,10 @@ What makes it an edit rather than an old print (each a knob, studio/knobs.py):
   stutter  on a snare the frame holds for two frames and jumps back (the rubber-hose double take)
   wash     the ink: plain black and white, cream paper, a pop colour that changes on every cut, or crushed ink
   frame    the full screen, or a rounded 1930s cabinet TV glowing round the picture
-  caption  the song's words one at a time as they are sung (sung-time sync from sync_check.load_lines), a line
-           of our own at the top, or none
+  caption  the song's words one at a time as they are sung (sung-time sync from sync_check.load_lines; the line
+           of our own holds the top until the first word), or a line of our own at the top. (none: off 2026-11-28)
+Never twice: a second of a film this account has shown (studio/used.py, CQ_USED) is not used again, and the opener
+must have drawing in it (no white flash or fade on frame 0); each video records `segments` ([key, from, to]).
 The film's title and year sit small at the bottom as a credit; the song credit under it.
 """
 import json, os, random, re, subprocess, sys
@@ -29,8 +31,10 @@ import beat as audio
 import knobs as K
 import footage
 import vintage_video as V
+import used as _used
 
 W, H, FPS = 1080, 1920, 30
+SKIP = 3                                          # nightly's exit code for "no video"
 SAFE_TOP, SAFE_BOTTOM = 250, H - 420
 POP = [(255, 92, 170), (70, 170, 255), (255, 214, 40), (120, 230, 150), (255, 130, 60), (180, 120, 255)]
 WASHES = ['bw', 'cream', 'pop', 'ink']
@@ -55,6 +59,43 @@ def sung_words(song_dir, t0, t1):
     return out
 
 
+def fps_of(e):
+    cap = cv2.VideoCapture(os.path.join(footage.CACHE, e['asset'])); f = cap.get(cv2.CAP_PROP_FPS) or 24.0; cap.release(); return f
+
+
+def blank(fr):
+    """Whether a grey frame has almost no drawing in it (a white flash, a fade, a flat sky): the Canny edges of
+    Koko's Earth Control's opener cover 0.6-2 % of it, a drawn scene 7-14 %."""
+    g = cv2.resize(fr, (240, max(1, int(240 * fr.shape[0] / max(1, fr.shape[1])))))
+    return float((cv2.Canny(g, 60, 150) > 0).mean()) < 0.04
+
+
+def plan(lib, n, cuts, r, U):
+    """vintage_video's Plan, with every second this account has shown (studio/used.py, CQ_USED) counted as unusable,
+    so no stretch of a film is shown twice, and an opener with no drawing in it (a white flash, a fade) refused: every
+    toon video used to open on one of the same three shots, and two of the five posted by 2026-11-28 opened blank."""
+    stats = {}
+    for e in lib:
+        sv = V.survey(e)
+        if not sv or sv['bad'].mean() >= 0.85 or sv['mot'].mean() <= 0.003: continue
+        sv = dict(sv, bad=sv['bad'].copy()); fps = fps_of(e); sv['fps'] = fps
+        s0 = float(e.get('start') or 0)                                             # the clip is the film from `start` s: records are in film time
+        for a, b in (U.get('segments') or {}).get(e['key'], []):
+            if b - s0 > 0: sv['bad'][max(0, int((a - s0) * fps)):max(0, int(np.ceil((b - s0) * fps)))] = True
+        if _used.seen(U, e['key']) and not (U.get('segments') or {}).get(e['key']): sv['bad'][:] = True   # shown, stretches unknown: all of it
+        if sv['bad'].all(): continue
+        stats[e['asset']] = sv
+    if len(stats) < 2:
+        print('skip: fewer than two films have unseen footage left (theme toons): fetch more', flush=True); sys.exit(SKIP)
+    for _try in range(8):
+        p = V.Plan(lib, n, cuts, r, stats=stats)
+        fr = p.frames(0)
+        if not any(blank(f) for f in fr[:18:4]): return p
+        e, off = p.plan[0][1], p.plan[0][2]                                     # a blank opener: never again, plan anew
+        stats[e['asset']]['bad'][off:off + max(18, len(fr))] = True
+    return p
+
+
 class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
@@ -63,7 +104,7 @@ class Video:
         self.punch = K.pick('punch', ['kick', 'cut'], r, weights=[3, 2])
         self.stutter = K.pick('stutter', ['on', 'off'], r)
         self.wash = K.pick('wash', WASHES, r, weights=[2, 3, 3, 2])
-        self.frame_k = K.pick('frame', ['fit', 'tv', 'full'], r, weights=[4, 2, 1])
+        self.frame_k = K.pick('frame', ['fit', 'tv', 'full'], r, weights=[0, 1, 2])   # fit (a third of the screen blur) off 2026-11-28: full fills the phone
         lib = [e for e in footage.pull(('toons',)) if not footage.BLOCK.search('%s %s' % (e.get('title', ''), e.get('key', '')))
                and footage.fits(e) and not SKIP.search(e.get('key', ''))]
         if len(lib) < 3: sys.exit('the toons library has fewer than 3 clips: run the footage workflow first')
@@ -77,12 +118,14 @@ class Video:
         for b, fr in beats:
             if b % per == 0 and FPS * 0.5 <= fr <= n - FPS * 0.4 and fr - cuts[-1] >= FPS * 0.3: cuts.append(fr)
         if len(cuts) < 2: cuts = list(range(0, n, int(FPS * 0.9)))
-        self.plan = V.Plan(lib, n, cuts, r)
+        self.plan = plan(lib, n, cuts, r, _used.load())
         self.cuts = [c for c, *_x in self.plan.plan]
         song = json.load(open(os.path.join(song_dir, 'song.json')))
         self.credit = '♪ %s — %s' % (song.get('title', self.slug).lower(), song.get('artist', 'Close Quarters').lower())
         words = sung_words(song_dir, t0, t1)
-        self.caption = K.pick('caption', ['words', 'hook', 'none'], r, weights=[4 if len(words) >= 6 else 0, 3, 1])
+        # frame 0 always carries text (2026-11-28: the one post with none opened on a blank cream frame): `none` is off,
+        # and `words` holds the hook line until the first word is sung
+        self.caption = K.pick('caption', ['words', 'hook', 'none'], r, weights=[4 if len(words) >= 6 else 0, 3, 0])
         self.words = words; self.hook = r.choice(HOOKS)
         self.f_word = font('Anton-Regular.ttf', 150); self.f_hook = font('Montserrat-ExtraBold.ttf', 62)
         self.f_small = font('BarlowCondensed-Medium.ttf', 40)
@@ -159,7 +202,12 @@ class Video:
                 d.text((W / 2, y), row, font=self.f_hook, fill=(255, 255, 255), anchor='mm', stroke_width=7, stroke_fill=(0, 0, 0)); y += 76
         elif self.caption == 'words':
             cur = [(f, w) for f, w in self.words if f <= i]
-            if not cur or i - cur[-1][0] > int(0.9 * FPS): return
+            if not cur:                                                          # before the singing: the hook, so the cover has words
+                y = SAFE_TOP + 70
+                for row in V.Video.wrap(self, self.hook, self.f_hook, W - 240):
+                    d.text((W / 2, y), row, font=self.f_hook, fill=(255, 255, 255), anchor='mm', stroke_width=7, stroke_fill=(0, 0, 0)); y += 76
+                return
+            if i - cur[-1][0] > int(0.9 * FPS): return
             f, w = cur[-1]; w = w.strip(' ,.!?"').upper()
             age = i - f; s = 1.0 + 0.25 * max(0.0, 1 - age / 3)                     # each word pops in
             fnt = self.f_word if s == 1.0 else font('Anton-Regular.ttf', int(150 * s))
@@ -191,7 +239,16 @@ class Video:
         os.remove(tmp); os.remove(aud)
         if r.returncode: sys.exit('mux failed')
         used = sorted({e['key'] for _c, e, _o in self.plan.plan})
-        json.dump(dict(K.record(), footage=used), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
+        json.dump(dict(K.record(), footage=used, segments=self.segments()), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
+
+    def segments(self):
+        """[[key, from s, to s], ...]: the seconds of each film this video shows (studio/used.py), a little wide."""
+        out, P = [], self.plan.plan
+        for k, (c, e, off) in enumerate(P):
+            L = (P[k + 1][0] if k + 1 < len(P) else self.n) - c; fps = self.plan.stats[e['asset']].get('fps') or 24.0
+            s0 = float(e.get('start') or 0)                                         # in film time: the film's clips share its key
+            out.append([e['key'], round(max(0.0, s0 + off / fps - 0.2), 2), round(s0 + (off + L) / fps + 0.2, 2)])
+        return out
 
 
 if __name__ == '__main__':
