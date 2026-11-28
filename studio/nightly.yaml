@@ -90,7 +90,10 @@ targets:
     join: 30
   - campaign: ascii_art     # the ASCII account: 3D scenes drawn in letters, with their code (scene and look are knobs)
     style: ascii
-    retire: {scene: [aurora, daisies, planet]}       # the three weakest scenes (docs/brain/reviews/2026-11-26, science.md)
+    # the three weakest scenes (docs/brain/reviews/2026-11-26, science.md); the 6-9 s loop is off here (2026-11-28): the
+    # 10-20 s builds hold every big post (court 14 s, galaxy 18 s, bridge 15 s, subway 11 s) and the short cuts were the
+    # floor (bridge 6.9 s 171 views and 0 saves against the same world at 15 s, 560 and 8; aurora 6 s, daisies 9 s ~150, 0 saves)
+    retire: {scene: [aurora, daisies, planet], cut: [short]}
     per_night: 5
     join: 30
   - campaign: earth_data    # the real planet on the beat: satellites, airliners, earthquakes (studio/earthdata.py fetches them daily)
