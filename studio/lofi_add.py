@@ -45,7 +45,12 @@ def match(video):
     def feat(x):
         c = librosa.feature.chroma_cqt(y=x, sr=SR, hop_length=hop); c = c / (np.linalg.norm(c, axis=0, keepdims=True) + 1e-9)
         o = librosa.onset.onset_strength(y=x, sr=SR, hop_length=hop); return c, (o - o.mean()) / (o.std() + 1e-9)
-    cq, oq = feat(y); n = cq.shape[1]; best = []
+    # The video can be longer than the song (a whole-song take, with a lead-in), so it is placed by excerpts: the song
+    # is found from the middle one, then each is lined up on its own. They must agree, or the video is cut together
+    # from more than one stretch and is not one clip.
+    L = min(len(y), 30 * SR); starts = sorted({0, (len(y) - L) // 2, len(y) - L}) if len(y) > L + 10 * SR else [0]
+    mid = starts[len(starts) // 2]
+    cq, oq = feat(y[mid:mid + L]); n = cq.shape[1]; best = []
     for sd in sorted(glob.glob(os.path.join(HERE, 'songs', '*', ''))):
         m = glob.glob(os.path.join(sd, 'master.*'))
         if not m: continue
@@ -54,13 +59,25 @@ def match(video):
             w = os_[k:k + n]
             sc = float((cs[:, k:k + n] * cq).sum() / n) + 0.3 * float(np.dot(w - w.mean(), oq) / n / (w.std() + 1e-9))
             if sc > top[0]: top = (sc, k)
-        best.append((top[0], os.path.basename(os.path.normpath(sd)), top[1] * hop / SR, m[0]))
+        best.append((top[0], os.path.basename(os.path.normpath(sd)), top[1] * hop / SR - mid / SR, m[0]))
     best.sort(reverse=True); score, slug, coarse, master = best[0]
-    a = max(0.0, coarse - 10); s, _ = librosa.load(master, sr=SR, offset=a, duration=len(y) / SR + 20)
-    c = fftconvolve(s, y[::-1], mode='valid'); k = int(np.argmax(np.abs(c)))
-    r = float(np.corrcoef(s[k:k + len(y)], y)[0, 1]); off = round(a + k / SR, 3)
+    S, _ = librosa.load(master, sr=SR); pad = 15 * SR + max(0, len(y) - len(S)); S = np.concatenate([np.zeros(pad), S, np.zeros(pad)])
+    if len(starts) > 1:     # long: the whole video placed at once (a 30 s excerpt alone can land on a repeated chorus)
+        c = fftconvolve(S, y[::-1], mode='valid'); k0 = int(np.argmax(np.abs(c)))
+    else:                   # short: near where the music features put it
+        a = int(np.clip((coarse - 10) * SR + pad, 0, max(0, len(S) - len(y)))); s = S[a:a + len(y) + 20 * SR]
+        c = fftconvolve(s, y[::-1], mode='valid'); k0 = a + int(np.argmax(np.abs(c)))
+    off = round((k0 - pad) / SR, 3); found = []
+    for e in starts:        # each excerpt must line up where the whole does, or the video is cut from several stretches
+        q = y[e:e + L]; seg = S[k0 + e:k0 + e + len(q)]
+        found.append((float(np.corrcoef(seg, q)[0, 1]) if len(seg) == len(q) else 0.0, e / SR))
+    r = min(f[0] for f in found)
     print('song %s from %.3f s (correlation %.2f; next best %s)' % (slug, off, r, best[1][1] if len(best) > 1 else '-'))
-    if r < 0.4: sys.exit('the music does not line up with any song closely enough (%.2f): not filed' % r)
+    for rr, e in found: print('  excerpt at %.1f s of the video (song %.3f s): correlation %.2f' % (e, off + e, rr))
+    print('  covers %s %.3f-%.3f s' % (slug, off, off + len(y) / SR))
+    if r < 0.4:
+        sys.exit('part of the video does not line up with the song (cut from more than one stretch?): not filed' if max(f[0] for f in found) >= 0.4
+                 else 'the music does not line up with any song closely enough (%.2f): not filed' % r)
     return slug, off
 
 

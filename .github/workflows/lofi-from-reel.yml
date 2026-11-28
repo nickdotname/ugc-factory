@@ -57,11 +57,11 @@ jobs:
           ID: ${{ github.event.inputs.id }}
           WHO: ${{ github.event.inputs.who }}
         run: |
-          set -e
+          set -eo pipefail
           case "$ID" in (*[!a-z]*|'') echo "id must be lower-case letters"; exit 1;; esac
           python studio/lofi_add.py fetch "$LINK" reel.mp4 --account "$ACCOUNT"
           python studio/lofi_add.py match reel.mp4 | tee match.txt
-          SONG=$(sed -n 's/^song \([^ ]*\) from \([0-9.]*\) s.*/\1/p' match.txt); OFF=$(sed -n 's/^song \([^ ]*\) from \([0-9.]*\) s.*/\2/p' match.txt)
+          SONG=$(sed -n 's/^song \([^ ]*\) from \(-\{0,1\}[0-9.]*\) s.*/\1/p' match.txt); OFF=$(sed -n 's/^song \([^ ]*\) from \(-\{0,1\}[0-9.]*\) s.*/\2/p' match.txt)
           python studio/lofi_add.py cut reel.mp4 out --id "$ID" --who "$WHO"
           N=$(python -c "import tarfile,glob; print(max(len(tarfile.open(f).getmembers()) for f in glob.glob('out/*.tar')))")
           FLAGS=""; [ "${{ github.event.inputs.trial }}" = "true" ] && FLAGS="$FLAGS --trial"; [ "${{ github.event.inputs.outdoors }}" = "true" ] && FLAGS="$FLAGS --outdoors"
