@@ -503,6 +503,78 @@
       "overlay": null,
       "lineup_id": null,
       "variants": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-11-27T14:00:43.224720Z",
+      "item_id": "c9337766-b9c7-4fdb-a0f8-f212f5aede83",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the answer is hiding in the song\n🎧 Won't Be the Same Again – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "the answer is hiding in the song\n🎧 Won't Be the Same Again – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nWon't Be the Same Again is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.595,
+        "anchor_y": 0.675,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-f3621ed1-0c91-4d69-8d7f-c85bbb646f52",
+      "post_ids": {
+        "tests8_ig": "igo-f3621ed1-0c91-4d69-8d7f-c85bbb646f52"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-11-28T08:33:03.001840Z",
+      "item_id": "5e2a7e2b-80f4-418e-8120-41a00d727cf2",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "keep your eyes on it until the end\n🎧 Won't Be the Same Again – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "keep your eyes on it until the end\n🎧 Won't Be the Same Again – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Won't Be the Same Again"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.75,
+        "anchor_y": 0.65,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-be7c0bd2-a55b-4d99-b6cd-df77244c5da7",
+      "post_ids": {
+        "tests8_ig": "igo-be7c0bd2-a55b-4d99-b6cd-df77244c5da7"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
     }
   ]
 }

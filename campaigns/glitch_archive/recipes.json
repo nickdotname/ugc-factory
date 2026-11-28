@@ -653,6 +653,72 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-11-27",
+   "creative": "suspended",
+   "file": "suspended_s05_glitch_982976.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "glitch",
+   "seed": 982976,
+   "window": [
+    93.56,
+    108.81
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "archive",
+    "main": "mosh",
+    "opener": "clean",
+    "accent": "rgb",
+    "tone": "mono",
+    "pace": "1",
+    "label": "none",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.51,
+    "bass": 0.23,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-11-28",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_glitch_968032.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "glitch",
+   "seed": 968032,
+   "window": [
+    181.63,
+    188.65
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "mixed",
+    "main": "points",
+    "opener": "clean",
+    "accent": "blocks",
+    "tone": "duotone",
+    "pace": "2",
+    "label": "rec",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.35,
+    "drums": 0.35,
+    "bass": 0.38,
+    "other": 0.7
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ]
 }

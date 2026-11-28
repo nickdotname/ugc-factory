@@ -575,6 +575,366 @@
       "overlay": null,
       "lineup_id": null,
       "variants": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-11-27T14:00:34.632591Z",
+      "item_id": "50a35ea4-d140-446a-9e97-8d8600bf6740",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "no thoughts just this\n🎧 Won't Be the Same Again – @close__quarters #relatable #girlhumor #createmode",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "no thoughts just this\n🎧 Won't Be the Same Again – @close__quarters #relatable #girlhumor #createmode\n\nstream Won't Be the Same Again: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.287,
+        "anchor_y": 0.362,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-760cf1bb-2283-4c1b-9083-ce525c8fe0ae",
+      "post_ids": {
+        "her_ig": "igo-760cf1bb-2283-4c1b-9083-ce525c8fe0ae"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-11-27T14:00:34.632591Z",
+      "item_id": "b2ec765a-5a19-4518-8128-6b61bcf26705",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "it's giving\n🎧 Epilogue: Dismissal – @close__quarters #relatable #girlhumor #createmode",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {
+        "instagram": "it's giving\n🎧 Epilogue: Dismissal – @close__quarters #relatable #girlhumor #createmode\n\nEpilogue: Dismissal is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.444,
+        "anchor_y": 0.677,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-30c5207f-a268-4412-998f-c790f60924d4",
+      "post_ids": {
+        "her_ig": "igo-30c5207f-a268-4412-998f-c790f60924d4"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-11-27T14:00:34.632591Z",
+      "item_id": "79890d4d-3ff7-4e08-9af7-4766334684ba",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "literally me\n🎧 Passage (Waiting) – @close__quarters #relatable #girlhumor #createmode",
+      "title": null,
+      "creative": "passage_waiting",
+      "captions": {
+        "instagram": "literally me\n🎧 Passage (Waiting) – @close__quarters #relatable #girlhumor #createmode\n\nlink in bio to stream Passage (Waiting)"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.293,
+        "anchor_y": 0.572,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-5088f920-470e-4605-a550-bf62746fd697",
+      "post_ids": {
+        "her_ig": "igo-5088f920-470e-4605-a550-bf62746fd697"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-11-27T14:00:34.632591Z",
+      "item_id": "cabc1544-cda9-44ff-96c0-7bdf8f168bc8",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "i'm fine. this is fine\n🎧 Myth of Sisyphus – @close__quarters #relatable #girlhumor #createmode",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {
+        "instagram": "i'm fine. this is fine\n🎧 Myth of Sisyphus – @close__quarters #relatable #girlhumor #createmode\n\nstream Myth of Sisyphus: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.687,
+        "anchor_y": 0.577,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-5580ec0d-1ed9-44c8-8c56-b4e219f2c741",
+      "post_ids": {
+        "her_ig": "igo-5580ec0d-1ed9-44c8-8c56-b4e219f2c741"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-11-27T14:00:34.632591Z",
+      "item_id": "3b19d33b-b0e3-4c4d-8803-9313aef24644",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "bestie\n🎧 Recess (Rewind) – @close__quarters #relatable #girlhumor #createmode",
+      "title": null,
+      "creative": "recess_rewind",
+      "captions": {
+        "instagram": "bestie\n🎧 Recess (Rewind) – @close__quarters #relatable #girlhumor #createmode\n\nRecess (Rewind) is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.656,
+        "anchor_y": 0.499,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-dd22373e-17b9-4d13-b745-0610f378f946",
+      "post_ids": {
+        "her_ig": "igo-dd22373e-17b9-4d13-b745-0610f378f946"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-11-28T08:32:44.642474Z",
+      "item_id": "d8592295-a57a-4f31-b390-f46e3a928c9b",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "not me\n🎧 Talk – @close__quarters #relatable #girlhumor #createmode",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "not me\n🎧 Talk – @close__quarters #relatable #girlhumor #createmode\n\nlink in bio to stream Talk"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.599,
+        "anchor_y": 0.262,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-d69ff252-5bbc-439c-84ea-b2f744472e82",
+      "post_ids": {
+        "her_ig": "igo-d69ff252-5bbc-439c-84ea-b2f744472e82"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-11-28T08:32:44.642474Z",
+      "item_id": "18215de5-9a17-4468-82a7-6c1a4a94f1c8",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the delusion is strong today\n🎧 Epilogue: Dismissal – @close__quarters #relatable #girlhumor #createmode",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {
+        "instagram": "the delusion is strong today\n🎧 Epilogue: Dismissal – @close__quarters #relatable #girlhumor #createmode\n\nstream Epilogue: Dismissal: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.664,
+        "anchor_y": 0.277,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-7d4ab014-79f7-4420-98e1-7bc1273c3dae",
+      "post_ids": {
+        "her_ig": "igo-7d4ab014-79f7-4420-98e1-7bc1273c3dae"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-11-28T08:32:44.642474Z",
+      "item_id": "9c2c8abd-3eaf-45f4-a8af-4c0d476ab5ce",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "literally me\n🎧 Prologue: Before – @close__quarters #relatable #girlhumor #createmode",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "literally me\n🎧 Prologue: Before – @close__quarters #relatable #girlhumor #createmode\n\nPrologue: Before is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.421,
+        "anchor_y": 0.723,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-83ad3e13-c223-41fe-aabe-2fdc7de4ac8d",
+      "post_ids": {
+        "her_ig": "igo-83ad3e13-c223-41fe-aabe-2fdc7de4ac8d"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-11-28T08:32:44.642474Z",
+      "item_id": "1b990e2d-438d-4c2a-a5f9-c90c4669a393",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "be so for real\n🎧 Suspended – @close__quarters #relatable #girlhumor #createmode",
+      "title": null,
+      "creative": "suspended",
+      "captions": {
+        "instagram": "be so for real\n🎧 Suspended – @close__quarters #relatable #girlhumor #createmode\n\nlink in bio to stream Suspended"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.464,
+        "anchor_y": 0.691,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-93ac8f6a-7ca4-4afd-bda9-8292095bb181",
+      "post_ids": {
+        "her_ig": "igo-93ac8f6a-7ca4-4afd-bda9-8292095bb181"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-11-28T08:32:44.642474Z",
+      "item_id": "b4bf63b0-7e63-4fba-9b8a-f7805d9225d4",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "we've all been there\n🎧 Full Ride – @close__quarters #relatable #girlhumor #createmode",
+      "title": null,
+      "creative": "full_ride",
+      "captions": {
+        "instagram": "we've all been there\n🎧 Full Ride – @close__quarters #relatable #girlhumor #createmode\n\nstream Full Ride: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.46,
+        "anchor_y": 0.272,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-4a974d06-0fa0-45c9-b374-0d868bb6aa42",
+      "post_ids": {
+        "her_ig": "igo-4a974d06-0fa0-45c9-b374-0d868bb6aa42"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
     }
   ]
 }

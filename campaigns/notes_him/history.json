@@ -575,6 +575,366 @@
       "overlay": null,
       "lineup_id": null,
       "variants": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-11-27T08:32:09.518508Z",
+      "item_id": "8fb473e7-889a-42a0-b13a-3aca1e42475b",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "no notes\n🎧 Fixation – @close__quarters #skateboarding #relatable #humor",
+      "title": null,
+      "creative": "fixation",
+      "captions": {
+        "instagram": "no notes\n🎧 Fixation – @close__quarters #skateboarding #relatable #humor\n\nstream Fixation: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.599,
+        "anchor_y": 0.483,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-3f73a53d-dec9-4241-80b4-bd3ee27b6040",
+      "post_ids": {
+        "him_ig": "igo-3f73a53d-dec9-4241-80b4-bd3ee27b6040"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-11-27T08:32:09.518508Z",
+      "item_id": "1e286bd1-3461-4775-a189-3f2c2d9f7c81",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "skate or die (mostly die)\n🎧 Subway Maintenance – @close__quarters #skateboarding #relatable #humor",
+      "title": null,
+      "creative": "subway_maintenance",
+      "captions": {
+        "instagram": "skate or die (mostly die)\n🎧 Subway Maintenance – @close__quarters #skateboarding #relatable #humor\n\nSubway Maintenance is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.642,
+        "anchor_y": 0.356,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-efad6933-f732-4829-b090-4a8490f6f917",
+      "post_ids": {
+        "him_ig": "igo-efad6933-f732-4829-b090-4a8490f6f917"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-11-27T08:32:09.518508Z",
+      "item_id": "a51d633a-c265-40d0-8b25-932029b2e2b1",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "bro\n🎧 Evil Close Quarters – @close__quarters #skateboarding #relatable #humor",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "bro\n🎧 Evil Close Quarters – @close__quarters #skateboarding #relatable #humor\n\nlink in bio to stream Evil Close Quarters"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.66,
+        "anchor_y": 0.632,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-57cbe1b2-65fd-4fe2-b002-91136c0541b6",
+      "post_ids": {
+        "him_ig": "igo-57cbe1b2-65fd-4fe2-b002-91136c0541b6"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-11-27T08:32:09.518508Z",
+      "item_id": "b5a90042-cf2e-4cde-aec8-96621ad12b5b",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "bro moment\n🎧 Won't Be the Same Again – @close__quarters #skateboarding #relatable #humor",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "bro moment\n🎧 Won't Be the Same Again – @close__quarters #skateboarding #relatable #humor\n\nstream Won't Be the Same Again: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.44,
+        "anchor_y": 0.37,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-50d86672-099b-447d-9a4d-6ebe0e336491",
+      "post_ids": {
+        "him_ig": "igo-50d86672-099b-447d-9a4d-6ebe0e336491"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-11-27T08:32:09.518508Z",
+      "item_id": "048703e2-0f6d-4ede-9ef9-8df84f4db9f8",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "it is what it is\n🎧 Myth of Sisyphus – @close__quarters #skateboarding #relatable #humor",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {
+        "instagram": "it is what it is\n🎧 Myth of Sisyphus – @close__quarters #skateboarding #relatable #humor\n\nMyth of Sisyphus is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.303,
+        "anchor_y": 0.301,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-f23273ce-16a3-4ca6-b357-58e70a9875a3",
+      "post_ids": {
+        "him_ig": "igo-f23273ce-16a3-4ca6-b357-58e70a9875a3"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-11-28T08:31:56.548209Z",
+      "item_id": "12871df1-1486-4ef9-981f-7bdaf5ba1827",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "just push\n🎧 Prologue: Before – @close__quarters #skateboarding #relatable #humor",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "just push\n🎧 Prologue: Before – @close__quarters #skateboarding #relatable #humor\n\nlink in bio to stream Prologue: Before"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.511,
+        "anchor_y": 0.452,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-73e59462-3e6c-45f0-8e2c-7fc801ad1617",
+      "post_ids": {
+        "him_ig": "igo-73e59462-3e6c-45f0-8e2c-7fc801ad1617"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-11-28T08:31:56.548209Z",
+      "item_id": "5d64dda7-d542-4ae1-8e39-b4da0ced58ee",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "certified moment\n🎧 Recess (Rewind) – @close__quarters #skateboarding #relatable #humor",
+      "title": null,
+      "creative": "recess_rewind",
+      "captions": {
+        "instagram": "certified moment\n🎧 Recess (Rewind) – @close__quarters #skateboarding #relatable #humor\n\nstream Recess (Rewind): link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.499,
+        "anchor_y": 0.638,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-39afadea-b9bd-456d-ac1c-373464960653",
+      "post_ids": {
+        "him_ig": "igo-39afadea-b9bd-456d-ac1c-373464960653"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-11-28T08:31:56.548209Z",
+      "item_id": "cc0d0cd7-6f4c-4d97-9a32-29d0834836c5",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "bro\n🎧 Myth of Sisyphus – @close__quarters #skateboarding #relatable #humor",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {
+        "instagram": "bro\n🎧 Myth of Sisyphus – @close__quarters #skateboarding #relatable #humor\n\nMyth of Sisyphus is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.658,
+        "anchor_y": 0.558,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-60f4763d-05ab-45ea-9c3d-f9c8d11f8c0c",
+      "post_ids": {
+        "him_ig": "igo-60f4763d-05ab-45ea-9c3d-f9c8d11f8c0c"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-11-28T08:31:56.548209Z",
+      "item_id": "63c5b6e8-a840-44ec-9bcc-1168dd89766d",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "grip tape wisdom\n🎧 Talk – @close__quarters #skateboarding #relatable #humor",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "grip tape wisdom\n🎧 Talk – @close__quarters #skateboarding #relatable #humor\n\nlink in bio to stream Talk"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.64,
+        "anchor_y": 0.572,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-831eb482-a6cb-41a0-862a-11505f9e868a",
+      "post_ids": {
+        "him_ig": "igo-831eb482-a6cb-41a0-862a-11505f9e868a"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-11-28T08:31:56.548209Z",
+      "item_id": "3cc21808-c725-47ab-8a20-5a0e941cda37",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the boys get it\n🎧 Won't Be the Same Again – @close__quarters #skateboarding #relatable #humor",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "the boys get it\n🎧 Won't Be the Same Again – @close__quarters #skateboarding #relatable #humor\n\nstream Won't Be the Same Again: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.268,
+        "anchor_y": 0.528,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-0688406f-e949-4c96-a64a-5c7d88ef10b4",
+      "post_ids": {
+        "him_ig": "igo-0688406f-e949-4c96-a64a-5c7d88ef10b4"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
     }
   ]
 }

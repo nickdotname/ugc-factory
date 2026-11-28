@@ -215,6 +215,150 @@
       "overlay": null,
       "lineup_id": null,
       "variants": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-11-27T08:33:40.370210Z",
+      "item_id": "b97949c7-2557-4a16-a079-a91ec3e9baed",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the talking stage is undefeated\n🎧 Suspended – @close__quarters #situationship #relatable #datinghumor #talkingstage",
+      "title": null,
+      "creative": "suspended",
+      "captions": {
+        "instagram": "the talking stage is undefeated\n🎧 Suspended – @close__quarters #situationship #relatable #datinghumor #talkingstage\n\nlink in bio to stream Suspended"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.399,
+        "anchor_y": 0.619,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-c30d61f7-d15f-46b9-865e-bc304b91a174",
+      "post_ids": {
+        "date_ig": "igo-c30d61f7-d15f-46b9-865e-bc304b91a174"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-11-27T08:33:40.370210Z",
+      "item_id": "135131aa-80ac-4354-9329-738422b46eaa",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "i have no defense\n🎧 Epilogue: Dismissal – @close__quarters #situationship #relatable #datinghumor #talkingstage",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {
+        "instagram": "i have no defense\n🎧 Epilogue: Dismissal – @close__quarters #situationship #relatable #datinghumor #talkingstage\n\nstream Epilogue: Dismissal: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.599,
+        "anchor_y": 0.548,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-e637e8c0-4be2-4881-b344-e782e1886fa4",
+      "post_ids": {
+        "date_ig": "igo-e637e8c0-4be2-4881-b344-e782e1886fa4"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-11-28T08:33:38.702606Z",
+      "item_id": "b6ce49e6-e618-4030-832e-00d3cd6dd2e9",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "i feel attacked\n🎧 Fixation – @close__quarters #situationship #relatable #datinghumor #talkingstage",
+      "title": null,
+      "creative": "fixation",
+      "captions": {
+        "instagram": "i feel attacked\n🎧 Fixation – @close__quarters #situationship #relatable #datinghumor #talkingstage\n\nFixation is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.421,
+        "anchor_y": 0.74,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-4014e78b-60d7-4262-a776-58e21262b1a9",
+      "post_ids": {
+        "date_ig": "igo-4014e78b-60d7-4262-a776-58e21262b1a9"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-11-28T08:33:38.702606Z",
+      "item_id": "e0ede69f-2ce4-4b53-9a8d-21b54f1d2b93",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "not me in the comments of my own life\n🎧 Silver and Gold – @close__quarters #situationship #relatable #datinghumor #talkingstage",
+      "title": null,
+      "creative": "silver_and_gold",
+      "captions": {
+        "instagram": "not me in the comments of my own life\n🎧 Silver and Gold – @close__quarters #situationship #relatable #datinghumor #talkingstage\n\nlink in bio to stream Silver and Gold"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.572,
+        "anchor_y": 0.289,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-a3a830dc-1ab1-458f-a0fc-98aa9b3fadcd",
+      "post_ids": {
+        "date_ig": "igo-a3a830dc-1ab1-458f-a0fc-98aa9b3fadcd"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
     }
   ]
 }

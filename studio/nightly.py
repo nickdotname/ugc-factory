@@ -71,7 +71,7 @@ LYRIC['cursor'] = 'cursor_video.py'  # the band rebuilt out of mouse cursors in 
 LYRIC['cutout'] = 'cutout_video.py'  # the same dance footage, full screen and thrown around on the beat (dev_lemons-style), now and then trippy
 NEEDS_PROJECT = {'physics'}             # styles whose hits come from the song's Ableton project (project_hits.json)
 VISUAL['collage'] = 'collage_video.py'
-WHOLE = {'math', 'race', 'tests8', 'stare', 'ebru', 'measure', 'hue'}      # styles choreographed to a fixed number of beats: never cut shorter
+WHOLE = {'math', 'race', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing'}      # styles choreographed to a fixed number of beats: never cut shorter
 EXPLORE = 0.1         # share of videos whose look is left entirely to chance (0.2 until 2026-11-26: with retirement now automatic, less re-testing of known losers)
 # Cosmetic knobs held at one value so the posts go to what can be learned at 2-5 posts a night: subject x cut x hook.
 # Set 2026-11-26 for two weeks (the review found 1,565 option weights all within 0.87-1.13: a dozen knobs varying at once
@@ -119,6 +119,9 @@ VISUAL['toon'] = 'toon_video.py'       # rubber-hose page: cartoons from before 
 VISUAL['stare'] = 'stare_video.py'    # stare.lab (planned): afterimages, a spiral's aftereffect, the lilac chaser
 VISUAL['measure'] = 'measure_video.py'  # ruler.says.no (planned): classic size/straightness/grey illusions, asked, then measured on the beat
 VISUAL['ebru'] = 'ebru_video.py'      # marbled.by.math (planned): paper marbling by exact equations, drops on the beat, then a comb
+VISUAL['depth'] = 'depth_video.py'    # hidden.in.dots (planned): magic-eye pictures of our own shapes, solved by shifting a copy one repeat
+VISUAL['turing'] = 'turing_video.py'  # two.chemicals (planned): Turing patterns (Gray-Scott) grown live from drops on the kicks, then scratched and regrown
+VISUAL['angle'] = 'angle_video.py'    # one.angle.only (planned): impossible objects built in 3D, turned on the beat to show the gap
 VISUAL['hue'] = 'hue_video.py'        # colour.lies (planned): one colour that looks like two; an eyedropper reads both hex codes off the frame
 VISUAL['reveal'] = 'reveal_video.py'  # circle.atlas (planned): a country's outline drawn by Fourier circles, the name at the end
 VISUAL['zoom'] = 'zoom_video.py'       # museum-zoom page: a public-domain painting, then a dive into one detail on the drop (studio/art.py)
@@ -166,7 +169,7 @@ def thompson(options, stats, r, retired=()):
 # one the account showed in its last REPEAT_NIGHTS nights (see freshen).
 SUBJECT = {'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
            'glitch': 'source', 'retro': 'theme', 'cursor': 'world', 'fluid': 'obstacle', 'growth': 'look', 'rocket': 'format',
-           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'nyc': 'kind', 'tinycode': 'program', 'cinema': 'look', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'toon': 'wash', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind'}
+           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'nyc': 'kind', 'tinycode': 'program', 'cinema': 'look', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'toon': 'wash', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern'}
 REPEAT_NIGHTS = 3                                     # a subject is not shown again on an account for this many nights
 # earth is not in SUBJECT (2026-11-27): with four scenes and a 3-night rule it made one video a night. Its subject is the
 # place now (the city a flights or ISS video dives on), and earth_video.py itself drops cities used in the last 3 nights.

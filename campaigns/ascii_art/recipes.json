@@ -868,6 +868,67 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-27",
+   "creative": "suspended",
+   "file": "suspended_s05_ascii_420959.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "ascii",
+   "seed": 420959,
+   "window": [
+    93.56,
+    108.81
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "bridge",
+    "pixel_cuts": "none",
+    "pixel_sky": "dawn",
+    "pixel_weather": "snow",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.51,
+    "bass": 0.23,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-28",
+   "creative": "suspended",
+   "file": "suspended_s01_ascii_768553.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "ascii",
+   "seed": 768553,
+   "window": [
+    20.95,
+    28.64
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "jelly",
+    "ramp": "dense",
+    "palette": "sunset",
+    "layout": "clean",
+    "sparks": "1.6",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.84,
+    "bass": 0.48,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ]
 }

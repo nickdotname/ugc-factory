@@ -163,3 +163,31 @@ to failed, not deleted.
   "mickey"; toons entries are now also judged by year (≤ 1930) and the two films are named in the pattern.
 - **Retire stops rendering, not posting.** A retired knob value stays in the library until its clips are used up (liminal's
   office/pool rooms posted two days after being retired); purge the library or wait it out.
+## glitch, vintage and petri went quiet (2026-11-26/27)
+Three accounts posted nothing for a day and a half. Two separate bugs, plus small libraries:
+- **glitch.archive.exe:** since the `clean` opener (2026-11-25, weighted 3:1) the mosh accumulator was never set
+  before the first cut, so `cv2.remap` got an empty image and every clean-opener render crashed (studio's red X on
+  27 Nov: `FAIL suspended_s05_glitch`). A cut now starts its melt from the clean frame that was on screen.
+- **vintage.media.archive:** the ink libraries (`assets-vintage_ink-<song>`) started numbering at `hook_01`, the
+  same names the old print-look library had already posted. History is keyed by creative + file name, so render
+  read every new ink clip as a repeat (`repeat_dropped ... kept 0`). Ingest now counts the creative's posted names as
+  taken, so a new library continues the numbering. The two ink clips already uploaded as hook_01/02 stay blocked;
+  fresh ones get hook_03 and up.
+- **petri / glitch / vintage** make one video a night when the 3-night subject rule finds nothing fresh, so one
+  crash or one repeat empties the queue. Watch these three first in a health check.
+
+## An account that "does not exist" (2026-11-27, @math.explainers)
+Publisher error `Object with ID '<ig id>' does not exist, cannot be loaded due to missing permissions` while other
+accounts on the same `IG_TOKEN` post fine, and instagram.com/<handle> says "Profile isn't available": the account was
+removed, disabled or renamed on Instagram (or unlinked from its Page). Not a token problem. Pause its campaign and the
+nightly target, then ask the operator to open the account in the app (appeal, reactivate, or relink the Page).
+
+## Render made the videos but the queue never reached main (2026-11-28)
+- Symptom: an account has nothing booked today; topup logs `queue_empty` for its campaign although `render.yml`
+  was green and the render release (`render-<c>-<date>`) has the new mp4s. No `render: <c> <date>` commit on main.
+- Cause: the matrix jobs' inline push loop (`for i in 1 2 3 4; do git push && break; git pull --rebase; done`)
+  rebased after the 4th rejection and stopped without pushing, and the step still exited 0. With ~40 campaigns
+  committing at once, ascii_art, cq_producer, rocket_league and tiny_code lost their renders.
+- Fix: every committing matrix job (render, metrics, analytics, queue) now calls `scripts/push_retry.sh`:
+  up to 12 attempts with a spread-out sleep, and the step **fails** (red) if the commit never lands.
+- Recovery: re-dispatch `render.yml` with `campaign=<c>`, then `topup.yml`.

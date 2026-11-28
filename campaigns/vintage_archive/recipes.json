@@ -624,6 +624,117 @@
    },
    "lyrics_proven": false,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-11-27",
+   "creative": "suspended",
+   "file": "suspended_s03_vintage_634041.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "vintage",
+   "seed": 634041,
+   "window": [
+    61.41,
+    72.18
+   ],
+   "plan": null,
+   "knobs": {
+    "layout": "fill",
+    "tint": "sepia",
+    "crank": "1",
+    "gate": "rounded",
+    "cards": "lower",
+    "trip": "none",
+    "pace": "bar",
+    "slate": "on",
+    "look": "ink",
+    "pen": "brush",
+    "source": "silent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.63,
+    "bass": 0.26,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-27",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_vintage_334765.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "vintage",
+   "seed": 334765,
+   "window": [
+    85.87,
+    92.75
+   ],
+   "plan": null,
+   "knobs": {
+    "layout": "fill",
+    "tint": "amber",
+    "crank": "1",
+    "gate": "rounded",
+    "cards": "full",
+    "trip": "none",
+    "pace": "bar",
+    "slate": "on",
+    "look": "ink",
+    "pen": "brush",
+    "source": "silent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.29,
+    "bass": 0.32,
+    "other": 0.97
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-28",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_vintage_956326.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "vintage",
+   "seed": 956326,
+   "window": [
+    125.03,
+    136.49
+   ],
+   "plan": null,
+   "knobs": {
+    "layout": "fill",
+    "tint": "rose",
+    "crank": "1",
+    "gate": "rounded",
+    "cards": "none",
+    "trip": "none",
+    "pace": "bar",
+    "slate": "on",
+    "look": "ink",
+    "pen": "brush",
+    "source": "silent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.85,
+    "bass": 0.23,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ]
 }

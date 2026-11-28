@@ -579,6 +579,306 @@
    },
    "lyrics_proven": true,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-11-27",
+   "creative": "talk",
+   "file": "talk_s01_notes_478232.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "notes",
+   "seed": 478232,
+   "window": [
+    25.85,
+    43.55
+   ],
+   "plan": null,
+   "knobs": {
+    "line": "n066",
+    "look": "orchid",
+    "ink": "white",
+    "face": "tall",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.92,
+    "bass": 0.73,
+    "other": 0.61
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-27",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_notes_628692.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "notes",
+   "seed": 628692,
+   "window": [
+    38.31,
+    45.19
+   ],
+   "plan": null,
+   "knobs": {
+    "line": "n049",
+    "look": "sunset",
+    "ink": "white",
+    "face": "tall",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.29,
+    "bass": 0.16,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-11-27",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_notes_357944.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "notes",
+   "seed": 357944,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": null,
+   "knobs": {
+    "line": "n001",
+    "look": "lagoon",
+    "ink": "black",
+    "face": "round",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-11-27",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_notes_119147.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "notes",
+   "seed": 119147,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": null,
+   "knobs": {
+    "line": "n079",
+    "look": "lagoon",
+    "ink": "black",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-27",
+   "creative": "fixation",
+   "file": "fixation_s01_notes_553955.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "notes",
+   "seed": 553955,
+   "window": [
+    12.37,
+    18.36
+   ],
+   "plan": null,
+   "knobs": {
+    "line": "n075",
+    "look": "orchid",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.02,
+    "drums": 0.05,
+    "bass": 0.03,
+    "other": 0.42
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-28",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_notes_827883.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "notes",
+   "seed": 827883,
+   "window": [
+    110.27,
+    121.73
+   ],
+   "plan": null,
+   "knobs": {
+    "line": "n068",
+    "look": "dusk",
+    "ink": "white",
+    "face": "round",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.66,
+    "bass": 0.77,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-28",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_notes_797284.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "notes",
+   "seed": 797284,
+   "window": [
+    165.37,
+    172.23
+   ],
+   "plan": null,
+   "knobs": {
+    "line": "n056",
+    "look": "sunset",
+    "ink": "black",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.69,
+    "bass": 0.61,
+    "other": 0.4
+   },
+   "lyrics_proven": true,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-11-28",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_notes_542328.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "notes",
+   "seed": 542328,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": null,
+   "knobs": {
+    "line": "n053",
+    "look": "orchid",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-28",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_notes_821693.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "notes",
+   "seed": 821693,
+   "window": [
+    102.67,
+    116.75
+   ],
+   "plan": null,
+   "knobs": {
+    "line": "n008",
+    "look": "orchid",
+    "ink": "white",
+    "face": "tall",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.46,
+    "bass": 0.4,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-28",
+   "creative": "suspended",
+   "file": "suspended_s02_notes_790449.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "notes",
+   "seed": 790449,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": null,
+   "knobs": {
+    "line": "n074",
+    "look": "orchid",
+    "ink": "white",
+    "face": "round",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ]
 }

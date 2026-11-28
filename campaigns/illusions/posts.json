@@ -8,7 +8,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1766.0,
+          "value": 1768.0,
           "unit": "count"
         },
         {
@@ -44,13 +44,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 11.507,
+          "value": 11.497,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 240.30598333333336,
+          "value": 240.49361666666667,
           "unit": "count"
         },
         {
@@ -67,7 +67,7 @@
         }
       ],
       "account": "illusions_ig",
-      "fetched_at": "2026-11-27T03:49:31.762578Z"
+      "fetched_at": "2026-11-28T15:50:08.990012Z"
     },
     "igo-0edf0836-149b-43f2-9c66-ef9e482c93ca": {
       "post_id": "igo-0edf0836-149b-43f2-9c66-ef9e482c93ca",
@@ -77,7 +77,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 2088.0,
+          "value": 2089.0,
           "unit": "count"
         },
         {
@@ -113,13 +113,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 11.991,
+          "value": 11.984,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 316.7808166666667,
+          "value": 316.79673333333335,
           "unit": "count"
         },
         {
@@ -136,7 +136,7 @@
         }
       ],
       "account": "illusions_ig",
-      "fetched_at": "2026-11-27T03:49:31.762578Z"
+      "fetched_at": "2026-11-28T15:50:08.990012Z"
     },
     "igo-c4fa91c6-e614-4d20-aa7e-0c8bc218d526": {
       "post_id": "igo-c4fa91c6-e614-4d20-aa7e-0c8bc218d526",
@@ -146,19 +146,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 2461.0,
+          "value": 2464.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1842.0,
+          "value": 1843.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 33.0,
+          "value": 34.0,
           "unit": "count"
         },
         {
@@ -182,19 +182,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 9.469,
+          "value": 9.455,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 290.85673333333335,
+          "value": 290.92955,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 49.5,
+          "value": 49.6,
           "unit": "count"
         },
         {
@@ -205,7 +205,7 @@
         }
       ],
       "account": "illusions_ig",
-      "fetched_at": "2026-11-27T03:49:31.762578Z"
+      "fetched_at": "2026-11-28T15:50:08.990012Z"
     },
     "igo-2d53c1cc-195e-438a-a4ee-d6804e1cffbe": {
       "post_id": "igo-2d53c1cc-195e-438a-a4ee-d6804e1cffbe",
@@ -215,7 +215,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 2002.0,
+          "value": 2005.0,
           "unit": "count"
         },
         {
@@ -251,13 +251,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 9.224,
+          "value": 9.218,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 198.3287,
+          "value": 198.5129,
           "unit": "count"
         },
         {
@@ -274,7 +274,7 @@
         }
       ],
       "account": "illusions_ig",
-      "fetched_at": "2026-11-27T03:49:31.762578Z"
+      "fetched_at": "2026-11-28T15:50:08.990012Z"
     },
     "igo-6a4ff61a-bc1d-47b2-83e7-e6c17a3804b1": {
       "post_id": "igo-6a4ff61a-bc1d-47b2-83e7-e6c17a3804b1",
@@ -284,13 +284,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 621.0,
+          "value": 622.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 411.0,
+          "value": 412.0,
           "unit": "count"
         },
         {
@@ -320,19 +320,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 7.188,
+          "value": 7.173,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 48.76408333333334,
+          "value": 48.78086666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 43.0,
+          "value": 43.1,
           "unit": "count"
         },
         {
@@ -343,7 +343,7 @@
         }
       ],
       "account": "illusions_ig",
-      "fetched_at": "2026-11-27T03:49:31.762578Z"
+      "fetched_at": "2026-11-28T15:50:08.990012Z"
     },
     "igo-ea2e03e7-542b-46ea-a29e-0aefa9236dbf": {
       "post_id": "igo-ea2e03e7-542b-46ea-a29e-0aefa9236dbf",
@@ -353,7 +353,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 200.0,
+          "value": 201.0,
           "unit": "count"
         },
         {
@@ -389,19 +389,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 5.971,
+          "value": 5.944,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 16.619533333333333,
+          "value": 16.645733333333332,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 55.7,
+          "value": 56.0,
           "unit": "count"
         },
         {
@@ -412,7 +412,7 @@
         }
       ],
       "account": "illusions_ig",
-      "fetched_at": "2026-11-27T03:49:31.762578Z"
+      "fetched_at": "2026-11-28T15:50:08.990012Z"
     },
     "igo-36b29d1c-1509-4182-aaaf-8ff48ba61976": {
       "post_id": "igo-36b29d1c-1509-4182-aaaf-8ff48ba61976",
@@ -422,7 +422,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 207.0,
+          "value": 209.0,
           "unit": "count"
         },
         {
@@ -458,19 +458,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 6.7330000000000005,
+          "value": 6.735,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 19.302400000000002,
+          "value": 19.5318,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 44.2,
+          "value": 44.3,
           "unit": "count"
         },
         {
@@ -481,7 +481,7 @@
         }
       ],
       "account": "illusions_ig",
-      "fetched_at": "2026-11-27T03:49:31.762578Z"
+      "fetched_at": "2026-11-28T15:50:08.990012Z"
     },
     "igo-2cbf8172-d91c-48bc-9ff6-8f678cd08506": {
       "post_id": "igo-2cbf8172-d91c-48bc-9ff6-8f678cd08506",
@@ -497,7 +497,7 @@
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1062.0,
+          "value": 1064.0,
           "unit": "count"
         },
         {
@@ -550,7 +550,7 @@
         }
       ],
       "account": "illusions_ig",
-      "fetched_at": "2026-11-27T03:49:31.762578Z"
+      "fetched_at": "2026-11-28T15:50:08.990012Z"
     },
     "igo-6d3aa411-39ee-460b-bd71-0cbb9dab3531": {
       "post_id": "igo-6d3aa411-39ee-460b-bd71-0cbb9dab3531",
@@ -560,13 +560,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 470.0,
+          "value": 472.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 323.0,
+          "value": 324.0,
           "unit": "count"
         },
         {
@@ -596,19 +596,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 7.289000000000001,
+          "value": 7.271,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 39.11936666666667,
+          "value": 39.14351666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 45.3,
+          "value": 45.5,
           "unit": "count"
         },
         {
@@ -619,7 +619,7 @@
         }
       ],
       "account": "illusions_ig",
-      "fetched_at": "2026-11-27T03:49:31.762578Z"
+      "fetched_at": "2026-11-28T15:50:08.990012Z"
     },
     "igo-24e5efe5-7e07-464d-b353-7f1c26e78b40": {
       "post_id": "igo-24e5efe5-7e07-464d-b353-7f1c26e78b40",
@@ -629,13 +629,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 2374.0,
+          "value": 2378.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1599.0,
+          "value": 1602.0,
           "unit": "count"
         },
         {
@@ -665,13 +665,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 19.675,
+          "value": 19.66,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 520.7353833333334,
+          "value": 521.6514666666667,
           "unit": "count"
         },
         {
@@ -688,7 +688,7 @@
         }
       ],
       "account": "illusions_ig",
-      "fetched_at": "2026-11-27T03:49:31.762578Z"
+      "fetched_at": "2026-11-28T15:50:08.990012Z"
     },
     "igo-5abfc788-1c7e-4f90-a445-f606e41488fa": {
       "post_id": "igo-5abfc788-1c7e-4f90-a445-f606e41488fa",
@@ -698,13 +698,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1753.0,
+          "value": 1755.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1205.0,
+          "value": 1207.0,
           "unit": "count"
         },
         {
@@ -734,19 +734,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 8.69,
+          "value": 8.681000000000001,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 172.06906666666669,
+          "value": 172.18798333333334,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 40.7,
+          "value": 40.8,
           "unit": "count"
         },
         {
@@ -757,7 +757,7 @@
         }
       ],
       "account": "illusions_ig",
-      "fetched_at": "2026-11-27T03:49:31.762578Z"
+      "fetched_at": "2026-11-28T15:50:08.990012Z"
     },
     "igo-1c9bf41e-2723-4e63-b9da-bd4291a0bc4e": {
       "post_id": "igo-1c9bf41e-2723-4e63-b9da-bd4291a0bc4e",
@@ -767,7 +767,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 192.0,
+          "value": 193.0,
           "unit": "count"
         },
         {
@@ -803,19 +803,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 7.472,
+          "value": 7.432,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 18.681916666666666,
+          "value": 18.704633333333334,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 53.3,
+          "value": 53.6,
           "unit": "count"
         },
         {
@@ -826,7 +826,7 @@
         }
       ],
       "account": "illusions_ig",
-      "fetched_at": "2026-11-27T03:49:31.762578Z"
+      "fetched_at": "2026-11-28T15:50:08.990012Z"
     },
     "igo-1ddf61ef-5b52-4032-a1ef-86c3851e2205": {
       "post_id": "igo-1ddf61ef-5b52-4032-a1ef-86c3851e2205",
@@ -836,13 +836,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 2328.0,
+          "value": 2333.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1617.0,
+          "value": 1619.0,
           "unit": "count"
         },
         {
@@ -872,19 +872,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 10.617,
+          "value": 10.597,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 284.0169333333333,
+          "value": 284.36338333333333,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 42.6,
+          "value": 42.7,
           "unit": "count"
         },
         {
@@ -895,7 +895,7 @@
         }
       ],
       "account": "illusions_ig",
-      "fetched_at": "2026-11-27T03:49:31.762578Z"
+      "fetched_at": "2026-11-28T15:50:08.990012Z"
     },
     "igo-52dfdf32-d752-4a2a-ae8c-4fe29f2e1b5a": {
       "post_id": "igo-52dfdf32-d752-4a2a-ae8c-4fe29f2e1b5a",
@@ -905,13 +905,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 304.0,
+          "value": 310.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 153.0,
+          "value": 156.0,
           "unit": "count"
         },
         {
@@ -941,19 +941,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 8.665000000000001,
+          "value": 8.456,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 22.241983333333334,
+          "value": 22.410883333333334,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 36.4,
+          "value": 37.7,
           "unit": "count"
         },
         {
@@ -964,7 +964,7 @@
         }
       ],
       "account": "illusions_ig",
-      "fetched_at": "2026-11-27T03:49:31.762578Z"
+      "fetched_at": "2026-11-28T15:50:08.990012Z"
     },
     "igo-85a4bfb0-cb05-4ccf-8198-be389d32baf7": {
       "post_id": "igo-85a4bfb0-cb05-4ccf-8198-be389d32baf7",
@@ -974,7 +974,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 241.0,
+          "value": 243.0,
           "unit": "count"
         },
         {
@@ -1010,19 +1010,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 12.384,
+          "value": 12.344,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 32.8196,
+          "value": 33.1257,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 40.9,
+          "value": 41.0,
           "unit": "count"
         },
         {
@@ -1033,7 +1033,7 @@
         }
       ],
       "account": "illusions_ig",
-      "fetched_at": "2026-11-27T03:49:31.762578Z"
+      "fetched_at": "2026-11-28T15:50:08.990012Z"
     },
     "igo-fe09ead3-af87-467e-8903-56bf04e29c3e": {
       "post_id": "igo-fe09ead3-af87-467e-8903-56bf04e29c3e",
@@ -1043,7 +1043,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 171.0,
+          "value": 173.0,
           "unit": "count"
         },
         {
@@ -1079,19 +1079,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 6.9430000000000005,
+          "value": 6.867,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 16.2006,
+          "value": 16.254066666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 42.1,
+          "value": 43.0,
           "unit": "count"
         },
         {
@@ -1102,7 +1102,145 @@
         }
       ],
       "account": "illusions_ig",
-      "fetched_at": "2026-11-27T03:49:31.762578Z"
+      "fetched_at": "2026-11-28T15:50:08.990012Z"
+    },
+    "igo-de834ce2-e977-4fb4-96fa-9a2896f53287": {
+      "post_id": "igo-de834ce2-e977-4fb4-96fa-9a2896f53287",
+      "service": "instagram",
+      "sent_at": "2026-11-27T13:21:45.693716Z",
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 223.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 140.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 9.552,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 22.92631666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 47.2,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
+      "account": "illusions_ig",
+      "fetched_at": "2026-11-28T15:50:08.990012Z"
+    },
+    "igo-983b9239-a063-4a1f-8888-9bfe0ffed835": {
+      "post_id": "igo-983b9239-a063-4a1f-8888-9bfe0ffed835",
+      "service": "instagram",
+      "sent_at": "2026-11-28T13:21:25.454284Z",
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 252.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 158.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 10.98,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 28.732483333333334,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 43.3,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
+      "account": "illusions_ig",
+      "fetched_at": "2026-11-28T15:50:08.990012Z"
     }
   }
 }

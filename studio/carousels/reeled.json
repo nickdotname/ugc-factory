@@ -363,5 +363,145 @@
   ],
   "seed": 405539,
   "collab": []
+ },
+ {
+  "slug": "club-penguin",
+  "part": 1,
+  "date": "2026-11-27",
+  "post": "igo-6593bc7d-1146-4f2c-8fd3-2de5fce9f862",
+  "account": "nostalgia_ig",
+  "song": "evil-close-quarters",
+  "window": [
+   36.49,
+   53.09
+  ],
+  "seed": 693622,
+  "collab": []
+ },
+ {
+  "slug": "ghost-army",
+  "part": 1,
+  "date": "2026-11-27",
+  "post": "igo-92a558a1-10f9-42eb-a920-912c9b104641",
+  "account": "psychedelic_station_ig",
+  "song": "hair-of-the-dog",
+  "window": [
+   27.3,
+   46.24
+  ],
+  "seed": 899727,
+  "collab": []
+ },
+ {
+  "slug": "pokemon-ban",
+  "part": 1,
+  "date": "2026-11-27",
+  "post": "igo-c406c984-1991-4338-a734-196f5800700a",
+  "account": "nostalgia_ig",
+  "song": "suspended",
+  "window": [
+   29.79,
+   49.25
+  ],
+  "seed": 849642,
+  "collab": []
+ },
+ {
+  "slug": "dancing-plague",
+  "part": 1,
+  "date": "2026-11-27",
+  "post": "igo-313a72e0-b89b-4b3d-8ad7-efeb2bbd9256",
+  "account": "psychedelic_station_ig",
+  "song": "subway-maintenance",
+  "window": [
+   95.71,
+   115.97
+  ],
+  "seed": 411969,
+  "collab": []
+ },
+ {
+  "slug": "dial-up",
+  "part": 1,
+  "date": "2026-11-27",
+  "post": "igo-f81942ab-d494-444f-8023-43cc6b18db68",
+  "account": "nostalgia_ig",
+  "song": "evil-close-quarters",
+  "window": [
+   13.3,
+   32.76
+  ],
+  "seed": 742668,
+  "collab": []
+ },
+ {
+  "slug": "leary-escape",
+  "part": 1,
+  "date": "2026-11-27",
+  "post": "igo-994af3af-e9e9-4b14-9730-fe83321dfb9a",
+  "account": "psychedelic_station_ig",
+  "song": "prologue",
+  "window": [
+   32.1,
+   52.74
+  ],
+  "seed": 559612,
+  "collab": []
+ },
+ {
+  "slug": "oregon-trail",
+  "part": 2,
+  "date": "2026-11-28",
+  "post": "igo-44cd17b2-ddff-4561-8a60-2acd1b025e18",
+  "account": "nostalgia_ig",
+  "song": "suspended",
+  "window": [
+   125.78,
+   145.12
+  ],
+  "seed": 437656,
+  "collab": []
+ },
+ {
+  "slug": "voynich",
+  "part": 1,
+  "date": "2026-11-28",
+  "post": "igo-863eb26c-3aef-4002-b4c2-19e8d94e11ce",
+  "account": "psychedelic_station_ig",
+  "song": "myth-of-sisyphus",
+  "window": [
+   56.96,
+   74.34
+  ],
+  "seed": 978703,
+  "collab": []
+ },
+ {
+  "slug": "tamagotchi",
+  "part": 2,
+  "date": "2026-11-28",
+  "post": "igo-967fb73d-3102-4ca2-be3a-55644d94a12e",
+  "account": "nostalgia_ig",
+  "song": "wont-be-the-same-again",
+  "window": [
+   44.36,
+   65.0
+  ],
+  "seed": 585497,
+  "collab": []
+ },
+ {
+  "slug": "bloop",
+  "part": 1,
+  "date": "2026-11-28",
+  "post": "igo-3459d036-82d7-4404-bb40-4574c40a50ef",
+  "account": "psychedelic_station_ig",
+  "song": "evil-close-quarters",
+  "window": [
+   142.21,
+   161.67
+  ],
+  "seed": 158930,
+  "collab": []
  }
 ]
