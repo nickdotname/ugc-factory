@@ -71,7 +71,11 @@ targets:
     join: 20                   # 30 until 2026-11-27: <=10 s completed 0.35, 20-35 s 0.13
   - campaign: rocket_league  # rocket.league.lit: our Rocket League clips to the songs, straight or as montages (studio/rocket_lib.py for the clips)
     style: rocket
-    per_night: 3               # 5 until 2026-11-26
+    # 2026-11-28: footage is never shown twice (studio/used.py; campaigns/rocket_league/shown.json is what the 27 library
+    # files showed, matched frame by frame). Every re-shown post got 7-17 views, every unseen one 136-381. Left unseen:
+    # one labelled goal (the 30 s clip's) and ~15 lesser moments, i.e. one as-is video and three or four montages. One a
+    # night until new clips arrive (rocket-inbox); the renderer exits 3 (no video) when nothing unseen is left.
+    per_night: 1               # 3 until 2026-11-28, 5 until 2026-11-26
     join: 30
   # physics_sims, 2026-11-26: 5 a day split fluid 3 / stopit 1 / balls 1 (fluid is the account's winner; the review asked
   # fluid 4 / stopit 2 / balls 1, which is 7 videos for 5 slots).
@@ -99,6 +103,11 @@ targets:
     join: 30
   - campaign: retro_arcade  # retro.vibes.arcade: PS2-era game levels made on Kaggle (studio/retro_gen.py), cut on the bar
     style: retro               # PAUSED 2026-11-26 (docs/brain/reviews/2026-11-26): 48 near-still AI clips, median 16 views; the campaign is paused too
+    # 2026-11-28: still paused, for a different reason: its 22 videos have used every clip several times (the moon base and
+    # the skater are in 5 of the last 6 posts), and footage is never shown twice now (studio/used.py), so it could make
+    # nothing. Its numbers since 11-26 (median 86) came from the line on frame 0: 4 of 4 posts with one got a test batch,
+    # 0 of 9 without. Resume only with new footage, hook always on.
+    retire: {hook: [none]}
     paused: true
     per_night: 2               # 4 until 2026-11-25: median 16 views, the weakest style; fewer, better-spaced posts
     join: 30
@@ -110,7 +119,9 @@ targets:
   - campaign: nyc_daily     # nyc.daily.aesthetic: New York clips as memes and animated facts (studio/nyc_video.py)
     style: nyc
     retire: {kind: [fact, thennow]}                  # fact 16 views vs meme 116 (2026-11-25); thennow off until its old film looks right (2026-11-27). meme : walk 1 : 1
-    per_night: 4               # 5 until 2026-11-26
+    # 2026-11-28: a Pexels clip the account has shown is spent (studio/used.py); a video uses 2-4 clips, so the 37 usable
+    # clips are ~10-12 videos. Two a night until the library grows (footage theme nyc_now, Nick's own clips).
+    per_night: 2               # 4 until 2026-11-28, 5 until 2026-11-26
     join: 30
   - campaign: tiny_code     # tiny.code.loops: a few lines of numpy shown in an editor, and what they draw (studio/tinycode_video.py)
     style: tinycode
@@ -155,6 +166,7 @@ targets:
     join: 12
   - campaign: toon_edits     # @rubberhose.radio
     style: toon
+    retire: {frame: [fit], caption: [none]}          # 2026-11-28: fit is a third of the screen blur; caption none left frame 0 blank (a cream flash)
     per_night: 2
     join: 12
   - campaign: museum_zoom     # @zoom.into.art
