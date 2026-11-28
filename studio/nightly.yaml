@@ -16,24 +16,30 @@ targets:
     join: 45                # glue neighbouring sections into videos up to this many seconds
   # close__quarters, 2026-11-24: the band's own dance footage is what has worked (two hand-posted dance videos: 169 and
   # 346 views, 5-6 s watched, 21 shares on one) and the desktop lyric videos have not (median 76 views, 2.9 s, n=27).
-  # 2026-11-26 (docs/brain/reviews/2026-11-26): 3 a day, cutout 2 + band 1, matching posts_per_day; the 7 cutouts a
-  # night never shipped because render boosts a style instead of giving it a quota (plan item 9). cursor and lofi
-  # retired (lofi median 48 views, 1.7 s): per_night 0 keeps their libraries and recipes without adding to them.
+  # 2026-11-26 (docs/brain/reviews/2026-11-26): 3 a day, cutout 2 + band 1; cursor and lofi retired (lofi then: n=2).
+  # 2026-11-28 (video review, every settled post since 11-24, all trial reels): lofi n=8 median 117 views and 8 of the
+  # account's automated shares+saves, and it is the format of the two hand-made dance posts (350/21 shares, 171): back,
+  # one a night. cursor n=7 median 135 but 2 shares+saves; its stairs world (figure tiny at the top of a stack of
+  # title bars) did 50 and 52 against 107-185 for cube/corridor/mix: one a night, stairs retired. cutout n=2 settled
+  # (109, 62, 0 shares; two of three opened with no face): one a night with the renderer's new opener. band 0: its
+  # three best opened on the old question hooks, and four unposted band clips in the libraries still carry them
+  # ("...agree?", "pick one"), which the quota's never-posted-first rule would post next. One look per slot, 3 a day.
   - campaign: cq_band       # close__quarters: retro desktop lyric videos
     style: band
-    per_night: 1               # 6 until 2026-11-26
+    per_night: 0               # 1 until 2026-11-28, 6 until 2026-11-26
     join: 20
   - campaign: cq_band       # close__quarters: the band's own dance footage, cut out, in a Y2K media player (studio/lofi_video.py)
     style: lofi
-    per_night: 0               # retired 2026-11-26
+    per_night: 1               # 0 from 2026-11-26 to 11-28
     join: 20
   - campaign: cq_band       # close__quarters: the band made of mouse cursors in a 3D Windows 98 world (studio/cursor_video.py)
     style: cursor
-    per_night: 0               # retired 2026-11-26
+    retire: {world: [stairs]}  # 50 and 52 views against 107-185 for the other worlds (2026-11-28)
+    per_night: 1               # 0 from 2026-11-26 to 11-28
     join: 20
   - campaign: cq_band       # close__quarters: the band's dance footage cut out full screen and thrown around on the beat (studio/cutout_video.py)
     style: cutout
-    per_night: 2               # 7 until 2026-11-26
+    per_night: 1               # 2 until 2026-11-28, 7 until 2026-11-26
     join: 20
   - campaign: psy_station   # psychedelic.station: audio-reactive visuals
     style: psy

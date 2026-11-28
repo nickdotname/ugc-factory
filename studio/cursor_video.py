@@ -311,6 +311,9 @@ def main():
               drift=float(K.pick('drift', [0.6, 1.0, 1.6], r)))
     cuts = [T0] + bars(T0, T1) + [T1]; plan = []
     order = [lead] * (len(cuts) - 1) if lead != 'mix' else [r.choice(list(WORLDS)) for _ in cuts[1:]]
+    # a mix never opens on the stairs: there the figure is small at the top of the frame behind a stack of title bars
+    # (stairs-led posts 50 and 52 views against 107-185 for cube, corridor and mix, 2026-11-28)
+    if lead == 'mix' and order[0] == 'stairs': order[0] = r.choice(['corridor', 'cube'])
     for k, (a, b) in enumerate(zip(cuts, cuts[1:])):
         if lead == 'mix' and k and order[k] == order[k - 1]: order[k] = r.choice([x for x in WORLDS if x != order[k - 1]])
         plan.append((a, b, order[k], r.uniform(0, 20)))
