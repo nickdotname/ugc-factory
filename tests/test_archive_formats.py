@@ -151,3 +151,50 @@ def test_nostalgia_and_psy_caption_banks():
         assert not drugs.search(text) and not re.search(r'trip|\bhigh\b|stoned|microdos|shroom', text, re.I), camp
         # no stale per-song copy of an old bank overrides the campaign's (src/cli.py _creative_bank_path)
         assert not os.path.exists(os.path.join(REPO, 'campaigns', camp, 'creatives', 'talk', 'captions.txt')), camp
+
+
+
+# ---------------------------------------------------------------- 2026-11-28 pass (video-level review)
+def test_fact_reels_keep_coming_without_the_carousel_job():
+    """The carousel job is off: specs that never became carousels still get reels, part 1s first, and part 2s go out in
+    the order their part 1 did best. The drug list no longer catches the CIA stories that have no drug in them."""
+    import glob
+    F = script_defs('post_factreel.py')
+    files = [f for f in glob.glob(os.path.join(STUDIO, 'carousels', '**', '*.json'), recursive=True) if os.path.basename(f) not in ('posted.json', 'reeled.json')]
+    F['specs'] = {sp['slug']: next(f for f in files if json.load(open(f)).get('slug') == sp['slug']) for sp in _specs()}
+    F['_VIEWS'] = {'p-chuck': 244, 'p-aim': 7}
+    F['posted'] = [dict(slug='aim', account='nostalgia_ig', post='c1'), dict(slug='chuck-e-cheese', account='nostalgia_ig', post='c2')]
+    F['reeled'] = [dict(slug='aim', part=1, account='nostalgia_ig', post='p-aim'),
+                   dict(slug='chuck-e-cheese', part=1, account='nostalgia_ig', post='p-chuck')]
+    F['count'] = {'aim': 1, 'chuck-e-cheese': 1}
+    q = [k[2] for k in F['queue']('nostalgia_ig')]
+    assert q.index('chuck-e-cheese') < q.index('aim')                           # the part 1 people watched comes back first
+    assert q[0] not in ('aim', 'chuck-e-cheese')                                # unreeled specs before any part 2
+    psy = [k[2] for k in F['queue']('psychedelic_station_ig')]
+    assert 'tunguska' in psy and 'kryptos' in psy                               # never a carousel; a CIA code, not a drug
+    assert 'bicycle-day' not in psy and 'huxley' not in psy                     # still off: LSD stories
+    assert not F['DRUGS'].search('A code outside CIA headquarters')
+
+
+def test_ascii_menu_follows_the_posts():
+    ns = {}
+    for line in open(os.path.join(STUDIO, 'ascii_video.py')).read().splitlines():
+        if line.startswith(('SCENES =', 'WEIGHTS =')): exec(line, ns)
+    w = dict(zip(ns['SCENES'], ns['WEIGHTS']))
+    t = target('ascii_art', 'ascii')
+    for s in t['retire']['scene']: assert w[s] == 0, s                          # retired scenes: not even an explore video
+    assert w['court'] == max(w.values()) and min(w['bridge'], w['subway'], w['galaxy']) > w['wild']
+    assert t['retire']['cut'] == ['short']                                      # the 10-20 s builds, not the 6-9 s loop
+
+
+def test_cinema_opens_on_neither_abstract_nor_stage_films():
+    src = open(os.path.join(STUDIO, 'cinema_video.py')).read()
+    stage = re.compile(re.search(r'STAGE = re\.compile\(r"(.*?)"', src).group(1), re.I)
+    for t in ('A Trip To The Moon George Méliès', 'The Haunted Castle', 'Le Monstre', 'The Impossible Voyage'): assert stage.search(t), t
+    for t in ('Nosferatu_DVD_quality', 'The Lost World 1925', 'The Crowd (1928)'): assert not stage.search(t), t
+    assert "weights=[3, 2, 4]" in src                                           # launch first, then comedy, then dream
+
+
+def test_a_fact_reel_in_the_lab_keeps_the_lights_on():
+    src = open(os.path.join(STUDIO, 'liminal_video.py')).read()
+    assert "if place == 'lab' and not _cards.CARDS: lit = .45 * lit" in src
