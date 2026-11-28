@@ -1,0 +1,929 @@
+[
+ {
+  "creative": "fixation",
+  "clip": "hook_01.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "23ac46c930919aa4.mp4",
+   "45a728b2aa5bd71e.mp4",
+   "7730fd3a5aa2ec65.mp4",
+   "782b545dc68ca15f.mp4",
+   "7edd5e1ad2a5412f.mp4",
+   "cf8c6c3244a07134.mp4"
+  ],
+  "segments": [
+   [
+    "7edd5e1ad2a5412f.mp4",
+    2.9,
+    5.71
+   ],
+   [
+    "7730fd3a5aa2ec65.mp4",
+    1.72,
+    4.34
+   ],
+   [
+    "cf8c6c3244a07134.mp4",
+    4.45,
+    6.93
+   ],
+   [
+    "45a728b2aa5bd71e.mp4",
+    4.0,
+    6.81
+   ],
+   [
+    "23ac46c930919aa4.mp4",
+    5.03,
+    7.27
+   ],
+   [
+    "782b545dc68ca15f.mp4",
+    5.41,
+    8.21
+   ]
+  ]
+ },
+ {
+  "creative": "full_ride",
+  "clip": "hook_01.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "1046bb54a567e376.mp4",
+   "23ac46c930919aa4.mp4",
+   "45a50cd12b51f98a.mp4",
+   "45a728b2aa5bd71e.mp4",
+   "6c93815e9eadf65e.mp4",
+   "6e70c37b932f9109.mp4",
+   "7730fd3a5aa2ec65.mp4",
+   "7ac8c800c87c1803.mp4",
+   "7edd5e1ad2a5412f.mp4",
+   "90ed85245ceae643.mp4"
+  ],
+  "segments": [
+   [
+    "7ac8c800c87c1803.mp4",
+    4.42,
+    6.83
+   ],
+   [
+    "1046bb54a567e376.mp4",
+    0.0,
+    2.3
+   ],
+   [
+    "6c93815e9eadf65e.mp4",
+    4.13,
+    5.73
+   ],
+   [
+    "7730fd3a5aa2ec65.mp4",
+    1.92,
+    4.33
+   ],
+   [
+    "90ed85245ceae643.mp4",
+    7.71,
+    10.11
+   ],
+   [
+    "45a50cd12b51f98a.mp4",
+    4.45,
+    6.66
+   ],
+   [
+    "6e70c37b932f9109.mp4",
+    7.51,
+    10.01
+   ],
+   [
+    "23ac46c930919aa4.mp4",
+    5.33,
+    7.27
+   ],
+   [
+    "45a728b2aa5bd71e.mp4",
+    4.4,
+    6.61
+   ],
+   [
+    "7edd5e1ad2a5412f.mp4",
+    3.4,
+    5.4
+   ]
+  ]
+ },
+ {
+  "creative": "hair_of_the_dog",
+  "clip": "hook_01.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "03a6e97530909cd8.mp4",
+   "1046bb54a567e376.mp4",
+   "23ac46c930919aa4.mp4",
+   "45a50cd12b51f98a.mp4",
+   "6e70c37b932f9109.mp4",
+   "7730fd3a5aa2ec65.mp4"
+  ],
+  "segments": [
+   [
+    "6e70c37b932f9109.mp4",
+    7.41,
+    10.01
+   ],
+   [
+    "1046bb54a567e376.mp4",
+    0.5,
+    2.1
+   ],
+   [
+    "23ac46c930919aa4.mp4",
+    5.33,
+    7.27
+   ],
+   [
+    "7730fd3a5aa2ec65.mp4",
+    2.22,
+    4.34
+   ],
+   [
+    "03a6e97530909cd8.mp4",
+    0.0,
+    15.08
+   ],
+   [
+    "45a50cd12b51f98a.mp4",
+    0.0,
+    7.55
+   ]
+  ]
+ },
+ {
+  "creative": "hair_of_the_dog",
+  "clip": "hook_02.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "7edd5e1ad2a5412f.mp4"
+  ],
+  "segments": [
+   [
+    "7edd5e1ad2a5412f.mp4",
+    0.0,
+    7.53
+   ]
+  ]
+ },
+ {
+  "creative": "hair_of_the_dog",
+  "clip": "hook_03.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "45a50cd12b51f98a.mp4"
+  ],
+  "segments": [
+   [
+    "45a50cd12b51f98a.mp4",
+    0.0,
+    7.55
+   ]
+  ]
+ },
+ {
+  "creative": "myth_of_sisyphus",
+  "clip": "hook_01.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "fffcabff2147cbd1.mp4"
+  ],
+  "segments": [
+   [
+    "fffcabff2147cbd1.mp4",
+    0.0,
+    8.71
+   ]
+  ]
+ },
+ {
+  "creative": "myth_of_sisyphus",
+  "clip": "hook_02.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "0532799af1e4d41b.mp4",
+   "23ac46c930919aa4.mp4",
+   "30f0dd2844c5e76e.mp4",
+   "45a728b2aa5bd71e.mp4",
+   "516aeca63f963118.mp4",
+   "6e70c37b932f9109.mp4",
+   "7730fd3a5aa2ec65.mp4",
+   "7edd5e1ad2a5412f.mp4",
+   "90ed85245ceae643.mp4",
+   "fffcabff2147cbd1.mp4"
+  ],
+  "segments": [
+   [
+    "fffcabff2147cbd1.mp4",
+    4.1,
+    6.1
+   ],
+   [
+    "516aeca63f963118.mp4",
+    6.93,
+    9.34
+   ],
+   [
+    "6e70c37b932f9109.mp4",
+    7.71,
+    10.11
+   ],
+   [
+    "30f0dd2844c5e76e.mp4",
+    8.21,
+    10.51
+   ],
+   [
+    "0532799af1e4d41b.mp4",
+    0.7,
+    2.8
+   ],
+   [
+    "7edd5e1ad2a5412f.mp4",
+    3.3,
+    5.61
+   ],
+   [
+    "7730fd3a5aa2ec65.mp4",
+    2.12,
+    4.34
+   ],
+   [
+    "90ed85245ceae643.mp4",
+    7.91,
+    10.21
+   ],
+   [
+    "23ac46c930919aa4.mp4",
+    5.53,
+    7.27
+   ],
+   [
+    "45a728b2aa5bd71e.mp4",
+    4.4,
+    6.71
+   ]
+  ]
+ },
+ {
+  "creative": "passage_waiting",
+  "clip": "hook_01.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "0532799af1e4d41b.mp4",
+   "1046bb54a567e376.mp4",
+   "45a728b2aa5bd71e.mp4",
+   "6c93815e9eadf65e.mp4",
+   "6e70c37b932f9109.mp4",
+   "7730fd3a5aa2ec65.mp4",
+   "782b545dc68ca15f.mp4",
+   "7edd5e1ad2a5412f.mp4",
+   "90ed85245ceae643.mp4",
+   "fffcabff2147cbd1.mp4"
+  ],
+  "segments": [
+   [
+    "6e70c37b932f9109.mp4",
+    7.71,
+    10.11
+   ],
+   [
+    "7edd5e1ad2a5412f.mp4",
+    3.5,
+    5.61
+   ],
+   [
+    "0532799af1e4d41b.mp4",
+    0.6,
+    2.7
+   ],
+   [
+    "7730fd3a5aa2ec65.mp4",
+    2.12,
+    4.34
+   ],
+   [
+    "fffcabff2147cbd1.mp4",
+    4.0,
+    6.1
+   ],
+   [
+    "90ed85245ceae643.mp4",
+    7.91,
+    10.11
+   ],
+   [
+    "6c93815e9eadf65e.mp4",
+    4.23,
+    6.64
+   ],
+   [
+    "782b545dc68ca15f.mp4",
+    6.01,
+    8.11
+   ],
+   [
+    "1046bb54a567e376.mp4",
+    0.1,
+    2.3
+   ],
+   [
+    "45a728b2aa5bd71e.mp4",
+    4.81,
+    6.61
+   ]
+  ]
+ },
+ {
+  "creative": "prologue",
+  "clip": "hook_01.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "1046bb54a567e376.mp4"
+  ],
+  "segments": [
+   [
+    "1046bb54a567e376.mp4",
+    0.0,
+    6.65
+   ]
+  ]
+ },
+ {
+  "creative": "prologue",
+  "clip": "hook_02.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "7730fd3a5aa2ec65.mp4"
+  ],
+  "segments": [
+   [
+    "7730fd3a5aa2ec65.mp4",
+    0.0,
+    4.34
+   ]
+  ]
+ },
+ {
+  "creative": "prologue",
+  "clip": "hook_03.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "03a6e97530909cd8.mp4",
+   "23ac46c930919aa4.mp4",
+   "30f0dd2844c5e76e.mp4",
+   "45a728b2aa5bd71e.mp4",
+   "6c93815e9eadf65e.mp4",
+   "7ac8c800c87c1803.mp4",
+   "7edd5e1ad2a5412f.mp4",
+   "fffcabff2147cbd1.mp4"
+  ],
+  "segments": [
+   [
+    "fffcabff2147cbd1.mp4",
+    3.3,
+    6.3
+   ],
+   [
+    "03a6e97530909cd8.mp4",
+    8.71,
+    11.61
+   ],
+   [
+    "6c93815e9eadf65e.mp4",
+    3.73,
+    6.74
+   ],
+   [
+    "7ac8c800c87c1803.mp4",
+    4.12,
+    7.13
+   ],
+   [
+    "23ac46c930919aa4.mp4",
+    5.03,
+    7.27
+   ],
+   [
+    "7edd5e1ad2a5412f.mp4",
+    2.9,
+    5.91
+   ],
+   [
+    "30f0dd2844c5e76e.mp4",
+    7.71,
+    10.71
+   ],
+   [
+    "45a728b2aa5bd71e.mp4",
+    4.0,
+    7.01
+   ]
+  ]
+ },
+ {
+  "creative": "prologue",
+  "clip": "hook_04.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "0532799af1e4d41b.mp4",
+   "45a728b2aa5bd71e.mp4",
+   "782b545dc68ca15f.mp4",
+   "7ac8c800c87c1803.mp4"
+  ],
+  "segments": [
+   [
+    "7ac8c800c87c1803.mp4",
+    4.12,
+    7.13
+   ],
+   [
+    "0532799af1e4d41b.mp4",
+    0.0,
+    3.0
+   ],
+   [
+    "782b545dc68ca15f.mp4",
+    5.31,
+    8.31
+   ],
+   [
+    "45a728b2aa5bd71e.mp4",
+    4.0,
+    7.01
+   ]
+  ]
+ },
+ {
+  "creative": "prologue",
+  "clip": "hook_05.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "03a6e97530909cd8.mp4",
+   "45a50cd12b51f98a.mp4",
+   "45a728b2aa5bd71e.mp4",
+   "90ed85245ceae643.mp4"
+  ],
+  "segments": [
+   [
+    "90ed85245ceae643.mp4",
+    7.51,
+    10.31
+   ],
+   [
+    "45a728b2aa5bd71e.mp4",
+    4.2,
+    6.91
+   ],
+   [
+    "03a6e97530909cd8.mp4",
+    8.91,
+    11.61
+   ],
+   [
+    "45a50cd12b51f98a.mp4",
+    4.35,
+    7.06
+   ]
+  ]
+ },
+ {
+  "creative": "recess_rewind",
+  "clip": "hook_01.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "fffcabff2147cbd1.mp4"
+  ],
+  "segments": [
+   [
+    "fffcabff2147cbd1.mp4",
+    0.0,
+    8.71
+   ]
+  ]
+ },
+ {
+  "creative": "recess_rewind",
+  "clip": "hook_02.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "03a6e97530909cd8.mp4",
+   "0532799af1e4d41b.mp4",
+   "1046bb54a567e376.mp4",
+   "23ac46c930919aa4.mp4",
+   "45a728b2aa5bd71e.mp4",
+   "7730fd3a5aa2ec65.mp4",
+   "782b545dc68ca15f.mp4",
+   "cf8c6c3244a07134.mp4"
+  ],
+  "segments": [
+   [
+    "0532799af1e4d41b.mp4",
+    0.0,
+    3.4
+   ],
+   [
+    "cf8c6c3244a07134.mp4",
+    4.45,
+    6.93
+   ],
+   [
+    "782b545dc68ca15f.mp4",
+    5.11,
+    8.71
+   ],
+   [
+    "7730fd3a5aa2ec65.mp4",
+    1.52,
+    4.34
+   ],
+   [
+    "1046bb54a567e376.mp4",
+    0.0,
+    2.8
+   ],
+   [
+    "45a728b2aa5bd71e.mp4",
+    3.7,
+    7.31
+   ],
+   [
+    "23ac46c930919aa4.mp4",
+    4.83,
+    7.27
+   ],
+   [
+    "03a6e97530909cd8.mp4",
+    0.0,
+    15.08
+   ]
+  ]
+ },
+ {
+  "creative": "silver_and_gold",
+  "clip": "hook_01.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "23ac46c930919aa4.mp4",
+   "6e70c37b932f9109.mp4",
+   "7ac8c800c87c1803.mp4",
+   "90ed85245ceae643.mp4",
+   "fffcabff2147cbd1.mp4"
+  ],
+  "segments": [
+   [
+    "fffcabff2147cbd1.mp4",
+    3.3,
+    6.3
+   ],
+   [
+    "90ed85245ceae643.mp4",
+    7.51,
+    10.31
+   ],
+   [
+    "23ac46c930919aa4.mp4",
+    4.93,
+    7.27
+   ],
+   [
+    "6e70c37b932f9109.mp4",
+    7.31,
+    10.31
+   ],
+   [
+    "7ac8c800c87c1803.mp4",
+    4.22,
+    7.03
+   ]
+  ]
+ },
+ {
+  "creative": "subway_maintenance",
+  "clip": "hook_01.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "7730fd3a5aa2ec65.mp4"
+  ],
+  "segments": [
+   [
+    "7730fd3a5aa2ec65.mp4",
+    0.0,
+    4.34
+   ]
+  ]
+ },
+ {
+  "creative": "suspended",
+  "clip": "hook_01.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "45a50cd12b51f98a.mp4"
+  ],
+  "segments": [
+   [
+    "45a50cd12b51f98a.mp4",
+    0.0,
+    7.55
+   ]
+  ]
+ },
+ {
+  "creative": "suspended",
+  "clip": "hook_02.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "782b545dc68ca15f.mp4"
+  ],
+  "segments": [
+   [
+    "782b545dc68ca15f.mp4",
+    0.0,
+    14.11
+   ]
+  ]
+ },
+ {
+  "creative": "suspended",
+  "clip": "hook_03.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "6e70c37b932f9109.mp4"
+  ],
+  "segments": [
+   [
+    "6e70c37b932f9109.mp4",
+    0.0,
+    11.69
+   ]
+  ]
+ },
+ {
+  "creative": "suspended",
+  "clip": "hook_04.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "7edd5e1ad2a5412f.mp4"
+  ],
+  "segments": [
+   [
+    "7edd5e1ad2a5412f.mp4",
+    0.0,
+    7.53
+   ]
+  ]
+ },
+ {
+  "creative": "suspended",
+  "clip": "hook_05.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "03a6e97530909cd8.mp4",
+   "1046bb54a567e376.mp4",
+   "30f0dd2844c5e76e.mp4",
+   "45a50cd12b51f98a.mp4",
+   "45a728b2aa5bd71e.mp4",
+   "516aeca63f963118.mp4",
+   "6c93815e9eadf65e.mp4",
+   "6e70c37b932f9109.mp4",
+   "7730fd3a5aa2ec65.mp4",
+   "7edd5e1ad2a5412f.mp4",
+   "90ed85245ceae643.mp4",
+   "cf8c6c3244a07134.mp4"
+  ],
+  "segments": [
+   [
+    "6e70c37b932f9109.mp4",
+    7.51,
+    9.91
+   ],
+   [
+    "cf8c6c3244a07134.mp4",
+    4.76,
+    6.93
+   ],
+   [
+    "7730fd3a5aa2ec65.mp4",
+    2.12,
+    4.34
+   ],
+   [
+    "45a728b2aa5bd71e.mp4",
+    4.4,
+    6.61
+   ],
+   [
+    "7edd5e1ad2a5412f.mp4",
+    3.4,
+    5.61
+   ],
+   [
+    "30f0dd2844c5e76e.mp4",
+    8.01,
+    10.41
+   ],
+   [
+    "516aeca63f963118.mp4",
+    6.93,
+    9.14
+   ],
+   [
+    "1046bb54a567e376.mp4",
+    0.5,
+    2.1
+   ],
+   [
+    "90ed85245ceae643.mp4",
+    7.71,
+    10.11
+   ],
+   [
+    "6c93815e9eadf65e.mp4",
+    4.23,
+    5.63
+   ],
+   [
+    "03a6e97530909cd8.mp4",
+    0.0,
+    15.08
+   ],
+   [
+    "45a50cd12b51f98a.mp4",
+    0.0,
+    7.55
+   ]
+  ]
+ },
+ {
+  "creative": "talk",
+  "clip": "hook_01.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "1046bb54a567e376.mp4",
+   "23ac46c930919aa4.mp4",
+   "45a50cd12b51f98a.mp4",
+   "45a728b2aa5bd71e.mp4",
+   "6c93815e9eadf65e.mp4",
+   "6e70c37b932f9109.mp4",
+   "90ed85245ceae643.mp4",
+   "cf8c6c3244a07134.mp4",
+   "fffcabff2147cbd1.mp4"
+  ],
+  "segments": [
+   [
+    "23ac46c930919aa4.mp4",
+    5.03,
+    7.27
+   ],
+   [
+    "1046bb54a567e376.mp4",
+    0.0,
+    2.4
+   ],
+   [
+    "45a50cd12b51f98a.mp4",
+    4.15,
+    6.96
+   ],
+   [
+    "6e70c37b932f9109.mp4",
+    7.41,
+    10.21
+   ],
+   [
+    "fffcabff2147cbd1.mp4",
+    3.6,
+    6.4
+   ],
+   [
+    "45a728b2aa5bd71e.mp4",
+    4.2,
+    7.01
+   ],
+   [
+    "90ed85245ceae643.mp4",
+    7.61,
+    10.21
+   ],
+   [
+    "6c93815e9eadf65e.mp4",
+    3.83,
+    6.64
+   ],
+   [
+    "cf8c6c3244a07134.mp4",
+    4.55,
+    6.93
+   ]
+  ]
+ },
+ {
+  "creative": "talk",
+  "clip": "hook_02.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "fffcabff2147cbd1.mp4"
+  ],
+  "segments": [
+   [
+    "fffcabff2147cbd1.mp4",
+    0.0,
+    8.71
+   ]
+  ]
+ },
+ {
+  "creative": "wont_be_the_same_again",
+  "clip": "hook_01.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "782b545dc68ca15f.mp4"
+  ],
+  "segments": [
+   [
+    "782b545dc68ca15f.mp4",
+    0.0,
+    14.31
+   ]
+  ]
+ },
+ {
+  "creative": "wont_be_the_same_again",
+  "clip": "hook_02.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "45a50cd12b51f98a.mp4"
+  ],
+  "segments": [
+   [
+    "45a50cd12b51f98a.mp4",
+    0.0,
+    7.55
+   ]
+  ]
+ },
+ {
+  "creative": "wont_be_the_same_again",
+  "clip": "hook_03.mp4",
+  "source": "matched from the posted file 2026-11-28",
+  "footage": [
+   "23ac46c930919aa4.mp4",
+   "30f0dd2844c5e76e.mp4",
+   "45a50cd12b51f98a.mp4",
+   "6e70c37b932f9109.mp4",
+   "7edd5e1ad2a5412f.mp4",
+   "90ed85245ceae643.mp4",
+   "cf8c6c3244a07134.mp4",
+   "fffcabff2147cbd1.mp4"
+  ],
+  "segments": [
+   [
+    "cf8c6c3244a07134.mp4",
+    4.65,
+    6.93
+   ],
+   [
+    "30f0dd2844c5e76e.mp4",
+    8.01,
+    10.51
+   ],
+   [
+    "23ac46c930919aa4.mp4",
+    5.53,
+    7.27
+   ],
+   [
+    "fffcabff2147cbd1.mp4",
+    3.6,
+    6.2
+   ],
+   [
+    "45a50cd12b51f98a.mp4",
+    4.35,
+    6.76
+   ],
+   [
+    "6e70c37b932f9109.mp4",
+    7.51,
+    9.91
+   ],
+   [
+    "90ed85245ceae643.mp4",
+    7.51,
+    10.11
+   ],
+   [
+    "7edd5e1ad2a5412f.mp4",
+    0.0,
+    7.53
+   ]
+  ]
+ }
+]
