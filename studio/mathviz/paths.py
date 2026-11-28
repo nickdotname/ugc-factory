@@ -121,9 +121,12 @@ def frame(i):
     if k < TITLE + 0.6:
         a = 1 - float(ease_out((k - TITLE) / 0.5))
         for j, (s, sz, col, y) in enumerate((('3 ways to escape', 80, ST.fg, 325), ('the same maze.', 60, ST.muted, 405))):
-            e = 1.0 if j == 0 else float(ease_back((k - Q(1.2, 0.8) * j) / 0.45));   # the title is on frame 0: the cover paste(c, text(s, F(FONT, sz), col), W / 2, y, e, a * min(1, e))
+            e = 1.0 if j == 0 else float(ease_back((k - Q(1.2, 0.8) * j) / 0.45))   # the title is on frame 0: the cover
+            paste(c, text(s, F(FONT, sz), col), W / 2, y, e, a * min(1, e))
+        # 2026-11-28: the paste above sat inside the comment, so no paths video had a title; and the question was at
+        # y 1660, under Instagram's caption. It now sits over the middle lane, where the countdown follows it.
         e = float(ease_back((k - Q(2.4, 1.5)) / 0.45))
-        paste(c, text('which gets out first?', F(FONT, 84), ST.a, stroke=3), W / 2, 1660, e * (1 + 0.04 * kick), a * min(1, e))
+        paste(c, text('which gets out first?', F(FONT, 84), ST.a, stroke=6), W / 2, 1000, e * (1 + 0.04 * kick), a * min(1, e))
     else:
         paste(c, text('which gets out first?', F(FONT, 58), ST.a), W / 2, 330, 1, window(k, TITLE + 0.4, OVER + 0.5))
     for j, nm in enumerate(NAMES): lane(c, j, nm, k, kick)
