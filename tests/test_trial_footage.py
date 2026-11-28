@@ -50,3 +50,22 @@ def test_the_newest_clip_of_a_person_wins_where_two_overlap(monkeypatch) -> None
     monkeypatch.setattr(LV.LIB, "frame", lambda cid, k: cid)
     LV._cache.clear(); LV.USED.clear()
     assert LV.person("b", 115.0) == "plaza_b1" and LV.person("b", 90.0) == "wbtsa_b1"
+
+
+def test_recent_renders_are_picked_first(tmp_path, monkeypatch) -> None:
+    """Libraries hold days of videos made by older code: what nightly rendered in the last two days is six times likelier."""
+    camp = tmp_path / "band"; camp.mkdir()
+    (camp / "recipes.json").write_text(json.dumps({"nightly": [
+        {"creative": "talk", "clip": "hook_01.mp4", "style": "band", "date": "2026-11-20"},
+        {"creative": "talk", "clip": "hook_02.mp4", "style": "cutout", "date": "2026-11-27"},
+        {"creative": "talk", "clip": "hook_03.mp4", "style": "band", "date": "2026-11-28"},
+    ]}), encoding="utf-8")
+    monkeypatch.setattr(cli, "_campaign_dir", lambda slug: tmp_path / slug)
+
+    class Sel:
+        favour_styles = {"cutout": 3}
+
+    class Cfg:
+        slug = "band"; selection = Sel()
+
+    assert cli._style_boost(Cfg()) == {"talk": {"hook_02.mp4": 3.0 * cli.RECENT_FACTOR, "hook_03.mp4": cli.RECENT_FACTOR}}

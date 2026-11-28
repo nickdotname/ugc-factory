@@ -2620,16 +2620,30 @@ def card_caption(card: str, body: str, service: Service) -> str:
     return body if check_description(joined, service) else joined
 
 
+#: A library video rendered in the last RECENT_DAYS days (by its recipe's date, against the newest render) is this many
+#: times likelier to be picked: the libraries hold days of videos made by older code (2026-11-28: 17 old visualisers on
+#: psychedelic.station would have posted for two weeks before a new one), so what was fixed shows up first. Older ones
+#: still post, behind.
+RECENT_FACTOR = 6.0
+RECENT_DAYS = 2
+
+
 def _style_boost(config: CampaignConfig) -> dict[str, dict[str, float]] | None:
-    """creative -> clip -> factor, for clips whose studio style the campaign favours (selection.favour_styles)."""
-    favour = config.selection.favour_styles
-    if not favour:
-        return None
+    """creative -> clip -> factor: clips whose studio style the campaign favours (selection.favour_styles), times
+    RECENT_FACTOR for clips rendered in the last RECENT_DAYS days."""
+    favour = config.selection.favour_styles or {}
     out: dict[str, dict[str, float]] = {}
     for name, clips in _clip_styles(config).items():
         for clip, style in clips.items():
             if favour.get(style):
                 out.setdefault(name, {})[clip] = float(favour[style])
+    dates = [(str(e["creative"]), str(e["clip"]), str(e.get("date") or "")) for e in _recipes(config) if e.get("creative") and e.get("clip")]
+    newest = max((d for _, _, d in dates if d), default="")
+    if newest:
+        since = (date.fromisoformat(newest) - timedelta(days=RECENT_DAYS - 1)).isoformat()
+        for name, clip, d in dates:
+            if d and d >= since:
+                out.setdefault(name, {})[clip] = out.get(name, {}).get(clip, 1.0) * RECENT_FACTOR
     return out or None
 
 
