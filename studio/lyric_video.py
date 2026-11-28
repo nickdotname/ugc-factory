@@ -891,9 +891,13 @@ def story_frame(f, feat, plan, ctx, rng):
         d.rectangle([mx0, yy + 2, mx1, yy + sh_ - 2], fill=c if fr_ <= lv else tuple(int(v * .2) for v in c))
     py_ = sy1 - pk * mh; d.rectangle([mx0, py_ - 3, mx1, py_], fill=(255, 255, 255))
     a = np.asarray(im)
-    if plan.get('faces') and plan.get('drop') and T >= plan['drop']:          # a reaction when everything comes in
-        a = _faces.paste_sprite(np.ascontiguousarray(a), ctx.setdefault('face', _faces.pick(FACE_WHO[0] if FACE_WHO else 'dylan', 2, (seed, 'drop'))),
-                                W - 96, 556, 240, T - plan['drop'], T, beat % 1, block=plan.get('face_block', 6))
+    if plan.get('faces'):          # the producer, listening from frame 0, over the right of the lanes; a big reaction when everything comes in
+        # (2026-11-28: every posted producer video with no face in it got 1-16 views; the ones with Dylan over the lanes from
+        # the first frame, 124-161. The corner sprite that only came in at the drop left the first seconds faceless.)
+        dropped = bool(plan.get('drop')) and T >= plan['drop']; who_ = FACE_WHO[0] if FACE_WHO else 'dylan'
+        name_ = ctx.setdefault('face2' if dropped else 'face0', _faces.pick(who_, 2 if dropped else 0, (seed, 'drop' if dropped else 'open')))
+        a = _faces.paste_sprite(np.ascontiguousarray(a), name_, W * 0.76, bot + 4, 560 if dropped else 500,
+                                (T - plan['drop']) if dropped else T - T0, T, beat % 1, block=plan.get('face_block', 6))
     # the frame punches in on each new part (hardest on the full mix) and, once the drums are in, a little on the beat
     z = 1.0
     if since < 0.4: z += (0.05 if full else 0.025) * np.exp(-since * 10)
@@ -920,8 +924,8 @@ elif plan['hook_mode'] == 'hold': plan['hook_mode'] = 'flash'   # producer: a he
 import faces as _faces                                      # Dylan and Nick reacting, line by line, on some videos
 _fv = os.environ.get('CQ_FACES', '').lower()
 # band: the band's own faces on the band's own account, on most videos (with faces: 3.2 s watched, 82 median views, n=10;
-# without: 2.8 s, 76, n=17 by 2026-11-24). producer keeps two in five.
-_face_p = 0.75 if mode == 'band' else 0.4
+# without: 2.8 s, 76, n=17 by 2026-11-24). producer: always (2026-11-28: its three posts with no face did 1, 7 and 16 views).
+_face_p = 0.75 if mode == 'band' else 1.0
 plan['faces'] = _faces.available() and (_fv in ('1', 'true', 'yes') or (_fv not in ('0', 'false', 'no') and random.Random(seed * 37 + 5).random() < _face_p))
 if plan['faces']:
     plan['face_block'] = random.Random(seed * 41).choice([5, 6, 7])          # how chunky the pixels are: chunky, but the face still reads
