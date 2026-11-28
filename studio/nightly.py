@@ -97,6 +97,7 @@ VISUAL['rocket'] = 'rocket_video.py'
 # an option with real results uses those instead. The ASCII account is about the code, so most videos show it.
 PRIOR = {'ascii': {'layout': {'code': [0, 3, 0.7], 'clean': [0, 3, 0.35]}}}
 sys.path.insert(0, HERE); import hook as _hook
+import used as _used                    # footage an account has already shown: never twice (studio/used.py)
 import sync_check as _sync          # the lyric sync gate: a stretch carries lyrics only where its words measure as on time
 VISUAL['retro'] = 'retro_video.py'
 VISUAL['fluid'] = 'fluid_video.py'    # wind-tunnel sims for the physics account (lattice Boltzmann; every gust a kick)
@@ -396,10 +397,14 @@ for t in cfg['targets']:
             if len(picked) >= want: break
             if c not in picked and per_song.get(c[0], 0) < lap: picked.append(c); per_song[c[0]] = per_song.get(c[0], 0) + 1
     jobs, meta, tonight = [], [], []
+    shown = os.path.join(cdir, 'shown.json')                 # footage shown before recipes kept the record (filled once by hand, from the posted videos)
+    past_shown = json.load(open(shown)) if os.path.exists(shown) else []
+    used_path = _used.write(past_shown + rec.get('nightly', []), os.path.join(tempfile.gettempdir(), 'cq_used_%s.json' % camp))   # footage this account has shown (studio/used.py)
     for slug, cr, sid, win, lyr in picked:
         seed = rng.randrange(1000, 10 ** 6)
         while seed in seeds: seed = rng.randrange(1000, 10 ** 6)
         kn, extra, how = choose(style, menu, L, seed, frozen_for(style, t, today))
+        extra = dict(extra, CQ_USED=used_path)
         sub = SUBJECT.get(style)
         past = [(e.get('knobs') or {}).get(sub) for e in rec.get('nightly', []) if e.get('style') == style]
         recent = past[-max(1, t['per_night']) * REPEAT_NIGHTS:] + tonight
@@ -432,7 +437,7 @@ for t in cfg['targets']:
         for name, opts in (r.get('menu') or {}).items():                  # the menu grows as renderers offer new options
             have = rec.setdefault('menu', {}).setdefault(style, {}).setdefault(name, [])
             have += [o for o in opts if o not in have]
-        rec.setdefault('nightly', []).append(dict(date=today, creative=cr, file=os.path.basename(out), song=slug, section=sid, style=style, seed=job[2], window=list(job[4]), plan=r.get('plan'), knobs=kn, chosen=how, playing=playing(LV.get(slug, {}), job[4]), lyrics_proven=bool(job[6]))); done.add(cr)
+        rec.setdefault('nightly', []).append(dict(date=today, creative=cr, file=os.path.basename(out), song=slug, section=sid, style=style, seed=job[2], window=list(job[4]), plan=r.get('plan'), knobs=kn, chosen=how, playing=playing(LV.get(slug, {}), job[4]), lyrics_proven=bool(job[6]), **_used.of_recipe(r))); done.add(cr)
     if not a.no_ingest:
         for cr in sorted(done):
             rep = os.path.join(REPO, 'work', 'ingest-%s-%s.json' % (camp, cr)); os.makedirs(os.path.dirname(rep), exist_ok=True)
