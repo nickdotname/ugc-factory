@@ -531,5 +531,33 @@
   ],
   "seed": 932563,
   "collab": []
+ },
+ {
+  "slug": "aim",
+  "part": 2,
+  "date": "2026-11-28",
+  "post": "igo-ffb592b7-e207-493f-acf6-89a9bff8a974",
+  "account": "nostalgia_ig",
+  "song": "myth-of-sisyphus",
+  "window": [
+   150.55,
+   170.53
+  ],
+  "seed": 804786,
+  "collab": []
+ },
+ {
+  "slug": "mkultra",
+  "part": 2,
+  "date": "2026-11-28",
+  "post": "igo-53478285-14dd-4864-90e0-3c0943423b64",
+  "account": "psychedelic_station_ig",
+  "song": "fixation",
+  "window": [
+   18.87,
+   38.61
+  ],
+  "seed": 796898,
+  "collab": []
  }
 ]
