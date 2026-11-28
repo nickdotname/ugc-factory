@@ -34,9 +34,11 @@ sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import beat as audio
 import knobs as K
 import retro_gen as lib
+import used as _used
 
 W, H, FPS = 1080, 1920, 30
-THEMES = list(json.load(open(lib.PROMPTS))['themes']) + ['mixed']
+SKIP = 3                                       # nightly's exit code for "no video"
+THEMES = list(json.load(open(lib.PROMPTS))['themes']) + ['mixed']     # (`mixed` draws from these themes only: not the retired `menu`)
 SCREENS = ['ps2', 'crt', 'vhs', 'clean']
 FRAMES = ['osd', 'none']
 # A "pick one" line has to fit what is on screen: nobody "lives" on a race track. So a spot video stays inside one
@@ -153,13 +155,20 @@ class Video:
         r = random.Random(seed); self.r = r
         self.theme = K.pick('theme', THEMES, r); self.screen = K.pick('screen', SCREENS, r)
         self.frame_kind = K.pick('frame', FRAMES, r); self.cut = K.pick('trans', TRANS, r); self.pace = int(K.pick('pace', [1, 2], r))
-        self.hook = K.pick('hook', ['spot', 'memory', 'none'], r, weights=[4, 2, 2])
+        # 2026-11-28: every post with a line on frame 0 got a test batch (4 of 4: 111-152 views), every post without one
+        # did not (0 of 9: 13-56). `none` is off.
+        self.hook = K.pick('hook', ['spot', 'memory', 'none'], r, weights=[1, 1, 0])
         if self.hook == 'spot' and self.pace != 1:                 # a "pick one" needs at least three places to pick from
             self.pace = 1; K.CHOSEN['pace'] = '1'
         bad = set(json.load(open(REJECTS)).get('clips', {})) if os.path.exists(REJECTS) else set()
-        lib_ = [e for e in lib.pull(() if self.theme == 'mixed' else (self.theme,)) if e['asset'] not in bad]
+        # a clip this account has shown is never shown again (studio/used.py, CQ_USED): every clip is 3 s and a cut plays
+        # all of it, so a shown clip is spent. Instagram recommends only the first of near-identical videos.
+        U = _used.load(); bad |= {k for k in (U.get('keys') or {})}
+        if len([e for e in lib.pull(()) if e['asset'] not in bad]) < 4:
+            print('skip: fewer than 4 unseen retro clips left: generate more (retro workflow)', flush=True); sys.exit(SKIP)
+        lib_ = [e for e in lib.pull(() if self.theme == 'mixed' else (self.theme,)) if e['asset'] not in bad and e['theme'] in THEMES]
         if len({(e['theme'], e['scene']) for e in lib_}) < 3:
-            every = [e for e in lib.pull(()) if e['asset'] not in bad]
+            every = [e for e in lib.pull(()) if e['asset'] not in bad and e['theme'] in THEMES]
             full = sorted({t for t in {e['theme'] for e in every} if len({e['scene'] for e in every if e['theme'] == t}) >= 3})
             if self.hook == 'spot' and full:                       # a "pick one" stays in one theme that has 3+ places
                 self.theme = r.choice(full); K.CHOSEN['theme'] = self.theme

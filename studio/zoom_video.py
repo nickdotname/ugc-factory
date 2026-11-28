@@ -27,8 +27,10 @@ import beat as audio
 import knobs as K
 import polish as _polish
 import art
+import used as _used
 
 W, H, FPS = 1080, 1920, 30
+SKIP = 3                                      # nightly's exit code for "no video"
 # Works seen on review and left out: sketch sheets with little to find, a closed book, a bathing scene.
 SKIP = {'cleveland:675346', 'cleveland:675347', 'cleveland:675348', 'cleveland:95343', 'cleveland:140492'}
 SAFE_TOP, SAFE_BOTTOM = 250, H - 420
@@ -83,6 +85,13 @@ def details(img, rng, n=2):
     return out
 
 
+def shown_works(path=os.path.join(REPO, 'campaigns', 'museum_zoom', 'recipes.json')):
+    """The works of every zoom video already made for the account (recipes.json, read only)."""
+    try: rows = json.load(open(path)).get('nightly') or []
+    except (OSError, ValueError): return set()
+    return {(e.get('knobs') or {}).get('work') for e in rows if e.get('style') == 'zoom'} - {None}
+
+
 class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
@@ -90,7 +99,15 @@ class Video:
         works = art.pull()
         if not works: sys.exit('the art library is empty: run the art workflow first')
         by = {w['key']: w for w in works if w['key'] not in SKIP}                                         # the work is a knob: nightly.py's FRESH rule keeps it from repeating
-        self.work = e = by.get(K.pick('work', sorted(by), r)) or r.choice(works)
+        # a work this account has shown is never shown again (studio/used.py: nightly's record, plus the works of every
+        # video rendered before the record existed): Instagram recommends only the first of near-identical videos
+        U = _used.load(); shown = shown_works()
+        fresh = {k: w for k, w in by.items() if not _used.seen(U, k) and k not in shown}
+        if not fresh:
+            print('skip: every work in the art library has been shown: run the art workflow for more', flush=True); sys.exit(SKIP)
+        pick = K.pick('work', sorted(by), r)
+        if pick not in fresh: pick = r.choice(sorted(fresh)); K.CHOSEN['work'] = pick
+        self.work = e = fresh[pick]
         img = cv2.imread(os.path.join(art.CACHE, e['asset']), cv2.IMREAD_COLOR)
         self.ih, self.iw = img.shape[:2]
         self.pyr = [img]
