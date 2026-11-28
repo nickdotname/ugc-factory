@@ -161,10 +161,14 @@ class Video:
         self.f_code = ImageFont.truetype(MONO, 38); self.f_ui = ImageFont.truetype(MONO, 24); self.f_credit = ImageFont.truetype(MONO, 28)
         self.f_head = ImageFont.truetype(os.path.join(REPO, 'fonts', 'Montserrat-ExtraBold.ttf'), 36) if os.path.exists(os.path.join(REPO, 'fonts', 'Montserrat-ExtraBold.ttf')) else self.f_credit
         # typing: two lines a beat from frame 0 (one a beat would take 2-3 bars on the longer programs), each line typed
-        # across its half beat; the picture lands on the first kick at or after the last line, or right then if the song has none
-        half = a['spb'] * FPS / 2; self.typed_at = [(j + 1) * half for j in range(len(self.lines))]
-        done = self.typed_at[-1]; kicks = [int(f) for f in a['kicks'] if f >= done - 2]
-        self.land = min(kicks[0] if kicks else int(done), max(0, n - 1))
+        # across its half beat, faster when that would take more than 1.5 s; the picture lands on the first kick within a
+        # beat of the last line, else on the next beat, else right then. 2026-11-28: it waited for the first kick however
+        # far off (a stretch with one kick held a typed program over an empty square from 1.5 s to 4.2 s), and an 8-line
+        # program at 100 BPM typed for 2.7 s: the account's median watch is 3.5 s, so the picture has to be up by ~2 s.
+        half = min(a['spb'] * FPS / 2, 45.0 / len(self.lines)); self.typed_at = [(j + 1) * half for j in range(len(self.lines))]
+        done = self.typed_at[-1]; soon = lambda fs: [int(f) for f in fs if done - 2 <= f <= done + min(a['spb'] * FPS, 15)]
+        kicks, beats = soon(a['kicks']), soon(f for _b, f in a.get('beats') or [])
+        self.land = min(kicks[0] if kicks else beats[0] if beats else int(done), max(0, n - 1))
         self.kick_frames = set(int(f) for f in a['kicks'])
         self._editor = {}
 
