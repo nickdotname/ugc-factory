@@ -69,3 +69,11 @@ def test_recent_renders_are_picked_first(tmp_path, monkeypatch) -> None:
         slug = "band"; selection = Sel()
 
     assert cli._style_boost(Cfg()) == {"talk": {"hook_02.mp4": 3.0 * cli.RECENT_FACTOR, "hook_03.mp4": cli.RECENT_FACTOR}}
+
+
+def test_a_clip_can_be_muted_for_one_song_only() -> None:
+    """Library names repeat across songs: 'suspended/hook_06.mp4' holds out that song's clip and no other's."""
+    from src.clips import ClipRoster
+    r = ClipRoster(disabled=("suspended/hook_06.mp4", "hook_99.mp4"))
+    assert not r.is_enabled("hook_06.mp4", "suspended") and r.is_enabled("hook_06.mp4", "talk")
+    assert not r.is_enabled("hook_99.mp4", "talk") and r.is_enabled("hook_06.mp4")

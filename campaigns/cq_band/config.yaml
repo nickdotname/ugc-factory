@@ -53,7 +53,7 @@ accounts:
   names: [close_quarters_ig]
 
 posting:
-  posts_per_day: 4            # cutout 2 + mv 1 + band 1 a day since 2026-11-28 (mv posts as trial reels); 3 from 2026-11-26, 8 before
+  posts_per_day: 4            # lofi 1 + cutout 1 + cursor 1 + mv 1 a day (2026-11-28 review; mv posts as trial reels); 3 from 11-26, 8 before
   start_hour: 9
   end_hour: 23
   max_buffer_queue: 10
@@ -157,7 +157,10 @@ selection:
   favour_styles: {lofi: 3, cutout: 3}
   # Slots reserved per studio style each day (docs/brain/reviews/2026-11-26: 27 cutouts rendered, 3 posted; the boost
   # above lost to the older band clips' performance medians). Filled in this order, never-posted clips first.
-  style_quota: {cutout: 2, mv: 1, band: 1}   # mv (the band's own music video, studio/mv_video.py) since 2026-11-28
+  # 2026-11-28 review: lofi 1, cutout 1, cursor 1 (the reasons are in studio/nightly.yaml) and mv 1 (the band's own music
+  # video, studio/mv_video.py, as trial reels). band 0 for now: its four unposted clips that open on the old question hooks
+  # are muted per song in clips.json; give band a slot back once new band renders are in the library.
+  style_quota: {lofi: 1, cutout: 1, cursor: 1, mv: 1}
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0

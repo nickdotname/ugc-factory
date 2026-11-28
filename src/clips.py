@@ -48,8 +48,10 @@ class ClipRoster(Model):
 
     disabled: tuple[str, ...] = Field(default_factory=tuple)
 
-    def is_enabled(self, name: str) -> bool:
-        return name not in self.disabled
+    def is_enabled(self, name: str, creative: str | None = None) -> bool:
+        """Off when the name is muted campaign-wide, or for this creative alone (``creative/hook_06.mp4``: library
+        names repeat across songs, so one song's clip can be held out without the others)."""
+        return name not in self.disabled and (creative is None or f"{creative}/{name}" not in self.disabled)
 
     def with_(self, names: Iterable[str], enabled: bool) -> "ClipRoster":
         """A copy with ``names`` switched on or off.
@@ -108,7 +110,7 @@ def kind_of(name: str) -> PartKind | None:
 
 
 def filter_library(
-    library: LocalLibrary, roster: ClipRoster, log: StructuredLogger | None = None
+    library: LocalLibrary, roster: ClipRoster, log: StructuredLogger | None = None, creative: str | None = None
 ) -> LocalLibrary:
     """Drop every muted clip from a library before the selector ever sees it.
 
@@ -121,7 +123,7 @@ def filter_library(
         return library
 
     def keep(paths: tuple[Path, ...]) -> tuple[Path, ...]:
-        return tuple(p for p in paths if roster.is_enabled(p.name))
+        return tuple(p for p in paths if roster.is_enabled(p.name, creative))
 
     filtered = LocalLibrary(
         hooks=keep(library.hooks),

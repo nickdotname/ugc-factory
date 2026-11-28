@@ -425,6 +425,7 @@ def _load_creative_resources(
         ),
         load_roster(roster_path(campaign_dir)),
         log,
+        creative.name,
     )
 
     # Music declared as the campaign's own needs no per-track paperwork: the
@@ -2399,6 +2400,7 @@ def cmd_preflight(args: argparse.Namespace, env: dict[str, str]) -> int:
                     ),
                     load_roster(roster_path(campaign_dir)),
                     log,
+                    creative.name,
                 )
 
                 missing = [] if config.composition.music_cleared else check_music_licenses(
