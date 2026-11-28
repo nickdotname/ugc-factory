@@ -1,0 +1,43 @@
+name: band-video
+
+# The band's own posted videos, whole, for the music-video style (studio/mv_video.py): every clip in studio/mv/index.json
+# that is not yet in the band-video release is fetched through the Graph API (lofi_add.py fetch: the posted file, no
+# saved-reel stamp) and uploaded there. Add a clip by adding its entry (song and offset from `lofi_add.py match`).
+# Band footage is used only on @close__quarters and @dylancantor23.
+on:
+  push:
+    paths: ["studio/mv/index.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: band-video
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q pyyaml
+      - name: Fetch what the release lacks
+        run: |
+          set -eo pipefail
+          REL=$(python -c "import json; print(json.load(open('studio/mv/index.json'))['release'])")
+          gh release view "$REL" >/dev/null 2>&1 || gh release create "$REL" --title "$REL" --notes "The band's own posted videos, whole (studio/mv/index.json)."
+          have=$(gh release view "$REL" --json assets -q '.assets[].name')
+          python -c "import json; [print(c['asset'], c['source'], c.get('account', 'close_quarters_ig')) for c in json.load(open('studio/mv/index.json'))['clips']]" |
+          while read -r asset link account; do
+            if grep -qx "$asset" <<< "$have"; then echo "have $asset"; continue; fi
+            python studio/lofi_add.py fetch "$link" "$asset" --account "$account"
+            gh release upload "$REL" "$asset" --clobber
+          done
