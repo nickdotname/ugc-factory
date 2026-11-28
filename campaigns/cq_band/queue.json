@@ -91,9 +91,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b0472724-300d-4c2f-9c0d-86b713996ce2",
           "last_error": null,
           "scheduled_for": "2026-11-29T15:05:00-05:00"
         }
@@ -102,7 +102,7 @@
         "instagram": "for walking home with your headphones on\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
