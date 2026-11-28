@@ -65,10 +65,11 @@ class TestAbstractionBoundaries:
         # analytics_api.py is the transport for a product's admin API,
         # and exists so src/analytics.py can stay pure arithmetic.
         # instagram.py is the second publisher: the transport for Instagram's
-        # own API, a boundary module for the same reason buffer.py is one.
+        # own API, a boundary module for the same reason buffer.py is one;
+        # youtube.py the third (YouTube's Data API), for the same reason.
         "requests": {
             "assets.py", "notify.py", "buffer.py", "instagram.py",
-            "analytics_api.py",
+            "youtube.py", "analytics_api.py",
         },
         "subprocess": {"render.py", "vcs.py", "keys.py"},
         "random": {"ports.py", "vcs.py"},
