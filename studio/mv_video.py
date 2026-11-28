@@ -31,6 +31,7 @@ import knobs as K
 import hook as _hook
 import lofi_video as LV                     # the song, its lyrics (checked as in sync), its beats and fonts (it reads the same argv)
 import mv_lib as MV
+import used                                 # seconds this account has already shown (studio/used.py): never twice
 
 W, H, FPS = LV.W, LV.H, LV.FPS
 SKIP = 3                                    # nightly's "no video in this stretch" exit code
@@ -57,12 +58,27 @@ def fit_window(slug, T0, T1):
     return best
 
 
+def unseen(clip, T0, T1):
+    """(t0, t1): the stretch itself if this account has not shown its seconds of the clip yet, else the nearest stretch of
+    the same length inside the usable picture that it has not (Instagram recommends only the first of two near-identical
+    videos), else exit 3."""
+    U = used.load(); key = 'mv:' + clip['id']; L = T1 - T0
+    if used.overlap(U, key, T0, T1) <= 0.5: return T0, T1
+    found = [f for a, b in MV.usable(clip) for f in (used.free(U, key, max(a, T0), b, L), used.free(U, key, a, b, L)) if f]
+    if not found:
+        print('every %.0f s stretch of %s is already shown on this account' % (L, clip['id'])); sys.exit(SKIP)
+    t0 = min(found, key=lambda f: abs(f[0] - T0))[0]
+    print('window moved to %.2f-%.2f s (%.2f-%.2f already shown)' % (t0, t0 + L, T0, T1))
+    return t0, t0 + L
+
+
 class Video:
     def __init__(self, seed):
         if not MV.clips_for(LV.SLUG): sys.exit('no video for %s in studio/mv/index.json' % LV.SLUG)
         w = os.environ.get('CQ_WINDOW'); first = MV.usable(MV.clips_for(LV.SLUG)[0])[0][0]
         T0, T1 = (float(x) for x in w.split(',')) if w else (first + 20, first + 35)
         self.clip, self.T0, self.T1 = fit_window(LV.SLUG, T0, T1)
+        self.T0, self.T1 = unseen(self.clip, self.T0, self.T1)
         self.path = MV.fetch(self.clip)
         r = random.Random(seed)
         self.frame_kind = K.pick('frame', ['fit', 'square'], r, weights=[3, 2])
@@ -182,8 +198,10 @@ class Video:
         p.stdin.close(); p.wait()
         if p.returncode: sys.exit('encode failed')
         os.replace(tmp, out)
-        json.dump(dict(K.record(), plan=dict(hook=self.hook, window=[round(self.T0, 2), round(self.T1, 2)],
-                                              footage=[self.clip['id']], trial=bool(self.clip.get('trial')))), open(out[:-4] + '.json', 'w'))
+        key = 'mv:' + self.clip['id']                     # what nightly keeps per account (studio/used.py): these seconds are shown now
+        json.dump(dict(K.record(), footage=[key], segments=[[key, round(self.T0, 2), round(self.T1, 2)]],
+                       plan=dict(hook=self.hook, window=[round(self.T0, 2), round(self.T1, 2)], footage=[self.clip['id']],
+                                 trial=bool(self.clip.get('trial')))), open(out[:-4] + '.json', 'w'))
         print('done', out, K.record()['knobs'])
 
 
