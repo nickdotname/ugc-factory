@@ -162,7 +162,10 @@ targets:
     join: 30
   - campaign: illusions     # rotation.illusions: turning shapes your eyes cannot pin down (studio/illusion_video.py)
     style: illusion
-    retire: {kind: [cone]}                           # docs/brain/reviews/2026-11-26: cloud 5 / shadow 4 / group 4 / stripes 2 / necker 2 / walker 2 / ames 2 / wheel 1 is the renderer's weighting
+    retire: {kind: [cone]}                           # cone: 0 of 3 posts got a batch. The renderer's free-draw weights (2026-11-28, watched): cloud 6 / shadow 5 /
+                                                     # group 2 / wheel 1 / stripes, necker, walker, ames 1 each. Every cloud and shadow post (a new object each time) got
+                                                     # a batch; group and wheel won only their first post (the same picture every time), so they now vary per video.
+                                                     # 20 shapes since 2026-11-28: with 12, the 15-video fresh-shape window left one video a night (11-26..28).
     per_night: 5
     join: 30
   - campaign: algo_races    # algorithm.races: sorting and pathfinding algorithms racing each other (studio/race_video.py)
@@ -212,11 +215,12 @@ targets:
     style: reveal              # 2026-11-27 to 2026-12-18: easy countries 6 : 1 over hard (reveal_video.py re-draws a hard pick), then 3 : 1
     per_night: 2               # stage one is 3 circles for one bar, so the shape shows inside ~2 s
     join: 24
-  # @eye.trick.lab (from 2026-11-26) is the one eye-tricks page (docs/brain/reviews/2026-11-26): three styles, one each a
-  # night, so the learner ranks `style` on one account before any of them gets its own handle. posts_per_day 3 = 1+1+1.
+  # @eye.trick.lab (from 2026-11-26) is the one eye-tricks page (docs/brain/reviews/2026-11-26). 2026-11-28: both posts so far
+  # (stare, colour kind) did ~1,580 views and 9.5 s of watch, so stare takes two of the three a night; hue (the review's
+  # pick of the two unproven ones) the third; measure waits until stare and hue have five posts each. posts_per_day 3.
   - campaign: stare_lab        # stare-at-the-dot illusions (studio/stare_video.py)
     style: stare
-    per_night: 1               # 3 until 2026-11-27
+    per_night: 2               # 1 from 2026-11-27, 2 from 2026-11-28 (the two posts with numbers are both stare)
     join: 24
   - campaign: stare_lab        # colour illusions proven with hex codes read off the frame (studio/hue_video.py); captions/hue.txt
     style: hue
@@ -224,7 +228,7 @@ targets:
     join: 24
   - campaign: stare_lab        # size/straightness illusions, then measured (studio/measure_video.py); captions/measure.txt
     style: measure
-    per_night: 1
+    per_night: 0               # 1 until 2026-11-28: unproven, and the review ranked it below hue; back on once stare and hue have 5 posts each
     join: 24
   - campaign: ink_marbling     # marbled.by.math (planned): paper marbling by exact equations (studio/ebru_video.py). Ready page:
     style: ebru                # paused until the Instagram account exists (docs/brain/ready-pages.md); campaign=ink_marbling still renders it

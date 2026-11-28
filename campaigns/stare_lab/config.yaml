@@ -1,4 +1,4 @@
-# @eye.trick.lab: the one eye-tricks page (docs/brain/reviews/2026-11-26), three studio styles, one of each a night:
+# @eye.trick.lab: the one eye-tricks page (docs/brain/reviews/2026-11-26), three studio styles (2026-11-28: stare 2 + hue 1 a night, measure off for now):
 #   stare    illusions that happen in your own eyes after you hold them still (studio/stare_video.py): a landscape in
 #            opposite colours that turns grey (afterimage), a turning spiral then a still picture (motion aftereffect),
 #            and the lilac chaser. Captions: captions.txt (the shared bank).
@@ -41,7 +41,7 @@ accounts:
   names: [eyetrick_ig]          # @eye.trick.lab (Adrianne's), from 2026-11-26
 
 posting:
-  posts_per_day: 3            # stare 1 + hue 1 + measure 1 a night (studio/nightly.yaml)
+  posts_per_day: 3            # stare 2 + hue 1 a night (studio/nightly.yaml); measure off until stare and hue have 5 posts each
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 10
