@@ -4,8 +4,8 @@ Back to [[README]]. Source of truth: `accounts.yaml` (channels) and `campaigns/*
 
 | account | `accounts.yaml` name | campaign | style(s) / renderer | posts/day | window (NY) |
 |---|---|---|---|---|---|
-| @close__quarters | close_quarters_ig | cq_band | band, lofi, cursor (lyric styles: the band's own footage) | 3 (cutout 2, band 1; style quota) | 9–23 |
-| @dylancantor23 | dylancantor23_ig | cq_producer | producer (stems build / strip in a DAW) | 3 | 9–23 |
+| @close__quarters | close_quarters_ig | cq_band | band, cutout, mv (lofi, cursor retired) (lyric styles: the band's own footage) | 4 (cutout 2, mv 1, band 1; style quota) | 9–23 |
+| @dylancantor23 | dylancantor23_ig | cq_producer | producer (stems build / strip in a DAW), mv (the band's music video) | 3 (mv 1; style quota) | 9–23 |
 | @the.loose.change (was nickdotname) | nickdotname_ig (Buffer) | nick_studio, closequarters (**paused** 2026-11-24: every meme clip in its pool was ripped film/TV/game footage) | type (kinetic lyrics) + memes | 1 + 0 | 12–23 / all day |
 | @psychedelic.station | psychedelic_station_ig | psy_station | psy, collage (+ carousels, fact reels) | 1 + 2 fact reels | 12–23 |
 | @nostalgia.hub.vhs | nostalgia_ig | nostalgia | liminal (+ carousels, fact reels) | 1 + 2 fact reels | 12–23 |
@@ -63,7 +63,8 @@ crying.in.trader.joes and carried the recommendation-guideline risk; the clean l
 carousel job is off; fact reels run twice a day on nostalgia and on psychedelic.station with non-drug specs only; niche
 windows open at noon New York (10–11 was the weakest hour, 17 and 20–23 the best); no two posts within 60 minutes on one
 account across jobs. The band accounts post **normal reels, not trials** (`trial_reels: false`). Each campaign has its own
-three first-comment wordings. cq_band picks by `selection.style_quota` (cutout 2, band 1).
+three first-comment wordings. cq_band picks by `selection.style_quota` (cutout 2, mv 1, band 1); cq_producer reserves one slot for mv. mv videos are built
+on footage marked `trial` (studio/mv/index.json), so they post as trial reels on both accounts.
 
 ### Adrianne's pages (2026-11-25)
 - **@eye.trick.lab** (`eyetrick_ig`, campaign `eye_tricks`): the illusion style, its own renders. Page "Eye Tricks".
