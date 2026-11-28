@@ -88,10 +88,20 @@ def abstract(e):
     return ABSTRACT.search('%s %s %s' % (e.get('title', ''), e.get('query', ''), e.get('key', ''))) is not None
 
 
+# Méliès' stage films: one fixed wide shot of painted flats, and in type a soft blob nobody can read. The three posts
+# that opened on one were the account's floor (109, 40 and 11 views, 2026-11-24); a figure (Nosferatu), a launch or a
+# train opens instead, and the stage films may follow it.
+STAGE = re.compile(r"m[eé]li[eè]s|haunted castle|impossible voyage|le monstre|trip to the moon", re.I)
+
+
+def stage(e):
+    return STAGE.search('%s %s %s' % (e.get('title', ''), e.get('query', ''), e.get('key', ''))) is not None
+
+
 def film_title(e):
     """('Nosferatu', '1922') from the file name the terminal shows: the top title for the first two seconds."""
     m = re.match(r'(.*?)_?(1[89]\d\d)?$', film_name(e)); words = (m.group(1) if m else film_name(e)).replace('_', ' ').strip()
-    return ' '.join(w if w in ('a', 'of', 'the', 'in', 'to') else w.capitalize() for w in words.split()), (m.group(2) or '') if m else ''
+    return ' '.join(w if k and w in ('a', 'of', 'the', 'in', 'to') else w.capitalize() for k, w in enumerate(words.split())), (m.group(2) or '') if m else ''   # "The Lost World", not "the Lost World"
 
 
 def usable(e, reel):
@@ -205,6 +215,7 @@ class Plan:
             if abstract(e): continue
             s = stats[e['asset']]; off = best_window(s, segs[0][1], random.Random(1))
             if off is not None: hooks.append((reads(s, off, off + 15), e, off))
+        if any(not stage(h[1]) for h in hooks): hooks = [h for h in hooks if not stage(h[1])]
         hooks.sort(key=lambda h: -h[0]); best = []
         for h in hooks:
             if film_name(h[1]) not in [film_name(b[1]) for b in best]: best.append(h)
@@ -259,7 +270,9 @@ class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
         r = random.Random(seed)
-        self.reel = K.pick('reel', ['comedy', 'dream', 'launch'], r, weights=[4, 3, 2])
+        # launch first (2026-11-28): the rocket launch is the account's best post (211 views, 4.5 s watched, 3 saves), the
+        # space and train clips hold ~116-128, comedy (Speedy) 112, and the dream reel's Méliès openers were the floor
+        self.reel = K.pick('reel', ['comedy', 'dream', 'launch'], r, weights=[3, 2, 4])
         self.cell = int(K.pick('cell', [12, 14], r, weights=[3, 2]))   # 10 px letters vanish into texture on a phone
         self.look = K.pick('look', ['paper', 'phosphor', 'amber'], r, weights=[4, 2, 1])
         self.crt = K.pick('crt', ['on', 'off'], r, weights=[1, 2]) == 'on'
