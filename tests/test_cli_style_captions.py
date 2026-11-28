@@ -69,7 +69,11 @@ def test_physics_sims_banks_are_honest_and_apart() -> None:
             assert not BAIT.search(d.body), (name, d.body)
             assert len(re.findall(r"(?<![\w#])#\w+", d.body)) <= 5, (name, d.body)
     openers = {name: {d.body.split("\n")[0] for d in bank} for name, bank in banks.items()}
-    assert "air flowing past a paper plane, gusting on every kick" in openers["fluid"]
+    assert "the wake is computed, not animated" in openers["fluid"]
+    # Captions cannot see a clip's knobs, so no line names one obstacle, view or thing (2026-11-28: a guitar video went
+    # out as "air flowing past a paper plane"; a crate as "the cone goes up on the kick").
+    things = ("plane", "guitar", "headphone", "cassette", "title", "smoke", "bass", " car", "cone", "crate", "bollard", "ring")
+    assert not any(t in line for t in things for line in openers["fluid"] | openers["stopit"] | openers["ball"])
     # The wind-tunnel lines left the ball bank, and so did the claim the ball sim cannot make.
     assert not any("air" in line or "wind" in line or "physics are real" in line for line in openers["ball"])
     assert not (openers["ball"] & openers["fluid"]) and not (openers["ball"] & openers["stopit"])
