@@ -9,7 +9,7 @@ CC0, full size). The detail is found in the picture itself: a small face (a tiny
 best find), else the busiest patch of brushwork away from the edges. Its place is said in words ("the bottom left
 corner"), so the hook is always true of the picture. Title, artist, date and museum come from the museum's record.
 
-The camera: the whole work on a wall, a slow push, then on the first strong bar after a third of the clip it dives
+The camera: the whole work on a wall for a second, then on a bar line (or beat) 1-2.2 s in it dives
 in (6-20x) and drifts across the detail with the kick; it pulls back out at the end so the video loops. Knobs:
   dive    snap (0.4 s) or glide (1.3 s)
   mark    a ring is drawn round the spot a beat before the dive, or nothing gives it away
@@ -102,7 +102,12 @@ class Video:
         a = audio.load(self.slug, t0, t1); self.n = n = a['n']
         self.kick = audio.hits(a['kicks'], n, 6.0)
         bars = [int(round(fr)) for b, fr in a['beats'] if b % 4 == 0 and 0 <= fr < n]
-        self.drop = next((f for f in bars if f >= 1.5 * FPS), int(1.5 * FPS))    # the dive inside ~1.5 s: the cut to the detail IS the hook (it was the first bar after 30% of the clip, ~6 s of push-in)
+        # The dive inside 1-2.2 s: the cut to the detail IS the hook (it was the first bar after 30% of the clip, ~6 s of
+        # push-in; then "the first bar after 1.5 s", which on a slow song is 3.5-4 s). A bar line in that span, else a
+        # beat, else 1.5 s flat.
+        early = lambda fs: [f for f in fs if 1.0 * FPS <= f <= 2.2 * FPS]
+        beats = [int(round(fr)) for b, fr in a['beats'] if 0 <= fr < n]
+        self.drop = (early(bars) or early(beats) or [int(1.5 * FPS)])[0]
         later = [f for f in bars if f >= self.drop + 3 * FPS and f < n - 2.5 * FPS]
         self.second = later[0] if (self.tour == 'two' and later) else None
         self.spots = details(img, r, 2 if self.second else 1)
