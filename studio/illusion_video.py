@@ -11,9 +11,10 @@ Every video is a real perception effect drawn from scratch, and every line on sc
           away again. Same dots throughout.
   shadow  the same, as a flat filled shadow of the shape (the dancer effect), opening into dots for the two cues
   cone    eccentric circles on a flat disc, turning: they read as a cone coming out of the screen (stereokinetic)
-  wheel   a spoked wheel that only ever speeds up; filmed at 30 frames a second it seems to slow, stop and run
-          backwards (the wagon-wheel effect), with its true speed counted beside it
-  group   twelve dots that are three turning squares and four turning triangles at once; the lines show each
+  wheel   a spoked wheel (8-16 spokes, coloured from the palette) that only ever speeds up; filmed at 30 frames a
+          second it seems to slow, stop and run backwards (the wagon-wheel effect), with its true speed counted beside it
+  group   dots that are two sets of turning polygons at once (figure: twelve dots = three squares or four triangles;
+          fifteen = three pentagons or five triangles; twenty = four pentagons or five squares); the lines show each
           reading in turn, then go away
   stripes diagonal stripes that are identical in every frame, with discs sliding over them that swap black and
           white inside; the stripes seem to slide, and never do
@@ -28,11 +29,14 @@ Every video is a real perception effect drawn from scratch, and every line on sc
           to swing back and forth, because the long side reads as near. The cue: the far side drawn dimmer and
           smaller, so it turns; then the cue goes and it swings again
 Shapes are our own, built here from formulas (a mug, a knot, a double helix, a tilted cube, a guitar, a ringed planet,
-a spiral stair, a chair, a key, an hourglass, a rocket, a tilted donut): none is taken from anywhere, and the staging (a full-screen
+a spiral stair, a chair, a key, an hourglass, a rocket, a tilted donut, a teapot, an umbrella, a heart, a house, a fish,
+a star, an eighth note, a bike): none is taken from anywhere, and the staging (a full-screen
 object, the flip done for you, the speed readout) is ours; no platform ring, no "difficulty" rating.
 One turn takes a whole number of bars, the clip is cut to a whole number of turns and its last 9 frames fade into frame 0,
-so it loops without a seam; the dots swell on the kick.
-Knobs (studio/knobs.py): kind, shape (cloud and shadow only), palette, ask (the opening question; cloud and shadow only), phase (when the two cues
+so it loops without a seam; the dots swell on the kick. No two videos of a kind are the same picture: the kinds without a
+shape start at a random angle, turn either way and take the palette's colours (the 2026-11-28 review: a repeated
+group or wheel picture won its first post and none after).
+Knobs (studio/knobs.py): kind, shape (cloud and shadow only), figure (group only), palette, ask (the opening question; cloud and shadow only), phase (when the two cues
 come: pct = at 42 / 62 / 82 % of the clip, secs = undecided 5 s, cued right 3 s, cued left 3 s, 'you choose' to the end).
 """
 import json, math, os, random, subprocess, sys
@@ -48,7 +52,13 @@ W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
 CX, CY, S = W / 2, H * 0.47, 480.0
 PALETTES = {'bone': [(245, 240, 225)], 'acid': [(190, 255, 90), (90, 255, 200)], 'ember': [(255, 150, 70), (255, 80, 120)],
             'ice': [(130, 215, 255), (200, 170, 255)], 'candy': [(255, 110, 200), (120, 220, 255), (255, 225, 90)]}
-SHAPES = ['mug', 'knot', 'helix', 'cube', 'guitar', 'planet', 'stair', 'chair', 'key', 'hourglass', 'rocket', 'donut']
+SHAPES = ['mug', 'knot', 'helix', 'cube', 'guitar', 'planet', 'stair', 'chair', 'key', 'hourglass', 'rocket', 'donut',
+          'teapot', 'umbrella', 'heart', 'house', 'fish', 'star', 'note', 'bike']
+# group: dots at A*u_a + B*v_b, a = 1..p, b = 1..q. For each a the q dots are a q-gon, for each b the p dots a p-gon:
+# p q-gons or q p-gons, both true at once. figure: (p, q, what the q-gons are, what the p-gons are)
+FIGURES = {'squares': (3, 4, 'three squares', 'four triangles'), 'pentagons': (3, 5, 'three pentagons', 'five triangles'),
+           'fours': (4, 5, 'four pentagons', 'five squares')}
+NUMBER = {12: 'twelve', 15: 'fifteen', 20: 'twenty'}
 ASKS = {'which': 'which way\nis it turning?', 'flip': 'left or right?\nnow make it switch', 'sure': 'it turns one way.\nare you sure which?'}
 
 
@@ -76,6 +86,21 @@ def tube(rng, n, curve, rad):
     t = rng.random(n); c = curve(t); d = curve(t + 1e-3) - c; d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-9
     u = np.cross(d, [0.3, 1.0, 0.2]); u /= np.linalg.norm(u, axis=1, keepdims=True) + 1e-9; v = np.cross(d, u); a = rng.uniform(0, 2 * np.pi, n)[:, None]
     return c + rad * (np.cos(a) * u + np.sin(a) * v)
+
+
+def segs(rng, n, lines, rad):
+    """n points on tubes of radius rad along straight segments [((x, y, z), (x, y, z)), ...], shared by length."""
+    a = np.array([p for p, _ in lines], float); b = np.array([q for _, q in lines], float); ln = np.linalg.norm(b - a, axis=1)
+    k = rng.choice(len(lines), n, p=ln / ln.sum()); t = rng.random(n)[:, None]
+    return a[k] + (b[k] - a[k]) * t + rng.normal(0, rad / 2, (n, 3))
+
+
+def slab(rng, n, draw, depth):
+    """n points filling a flat shape `depth` thick: draw(mask, P) fills it on a 512 px mask of the square [-1, 1]^2,
+    P(x, y) giving the pixel of a point (y up)."""
+    m = np.zeros((512, 512), np.uint8); draw(m, lambda x, y: (int(round((x + 1) * 255.5)), int(round((1 - y) * 255.5))))
+    ys, xs = np.nonzero(m); k = rng.integers(0, len(xs), n)
+    return np.c_[(xs[k] + rng.random(n)) / 256 - 1, 1 - (ys[k] + rng.random(n)) / 256, rng.uniform(-depth, depth, n)]
 
 
 def cube_edges(e, u):
@@ -161,6 +186,51 @@ def shape(name, n, seed):
         return np.r_[ring, box(r, n // 3, (-.05, -.9, -.05), (.05, .25, .05)), box(r, n - n // 2 - n // 3, (.05, -.85, -.04), (.3, -.55, .04))]
     if name == 'hourglass':
         return np.r_[lathe(r, n * 3 // 4, [(.5, -.85), (.5, -.75), (.06, 0), (.5, .75), (.5, .85)]), box(r, n - n * 3 // 4, (.42, -.85, -.05), (.52, .85, .05))]
+    # 2026-11-28: eight more, so a cloud or shadow can show a thing the account has not shown lately (every one of
+    # those posts was a new object and every one got a batch; nightly keeps the last 15 videos' shapes off the menu)
+    if name == 'teapot':                                           # a round pot, a lid knob, a spout one side, a handle the other
+        m = n // 8
+        return np.r_[lathe(r, n - 3 * m, [(0, -.5), (.45, -.46), (.6, -.15), (.55, .18), (.34, .36), (.14, .42), (0, .44)]),
+                     lathe(r, m // 2, [(0, .6), (.09, .55), (.06, .44)]),
+                     tube(r, m, lambda t: np.c_[.5 + .42 * t, -.18 + .55 * t ** 1.6, 0 * t], .06),
+                     tube(r, 3 * m - m - m // 2, lambda t: np.c_[-.55 - .3 * np.sin(np.pi * t), .26 * np.cos(np.pi * t), 0 * t], .055)]
+    if name == 'umbrella':                                         # open, leaning, a hooked handle
+        p = np.r_[lathe(r, n * 3 // 5, [(0, .72), (.35, .64), (.62, .45), (.8, .22)]),
+                  segs(r, n // 5, [((0, .72, 0), (0, -.62, 0))], .03),
+                  tube(r, n - n * 3 // 5 - n // 5, lambda t: np.c_[.14 - .14 * np.cos(np.pi * t), -.62 - .16 * np.sin(np.pi * t), 0 * t], .035)]
+        c, s = math.cos(.35), math.sin(.35); return p @ np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]]).T
+    if name == 'heart':                                            # the classic heart surface, a little flattened
+        d = r.normal(size=(n, 3)); d /= np.linalg.norm(d, axis=1, keepdims=True); lo, hi = np.zeros(n), np.full(n, 2.0)
+        f = lambda p: (p[:, 0] ** 2 + 2.25 * p[:, 2] ** 2 + p[:, 1] ** 2 - 1) ** 3 - p[:, 0] ** 2 * p[:, 1] ** 3 - 0.1125 * p[:, 2] ** 2 * p[:, 1] ** 3
+        for _ in range(30):
+            mid = (lo + hi) / 2; out = f(d * mid[:, None]) > 0; hi = np.where(out, mid, hi); lo = np.where(out, lo, mid)
+        return d * lo[:, None] * .72 + [0, -.05, 0]
+    if name == 'house':                                            # walls, a pitched roof, a chimney to one side
+        m = n // 5; u, v = r.random(2 * m), r.uniform(-.55, .55, 2 * m); side = np.where(np.arange(2 * m) < m, 1, -1)
+        roof = np.c_[v, .2 + .5 * u, side * .47 * (1 - u)]
+        return np.r_[box(r, n - 2 * m - m // 2, (-.5, -.65, -.4), (.5, .2, .4)), roof, box(r, m // 2, (.2, .35, -.3), (.36, .78, -.14))]
+    if name == 'fish':                                             # side on: a body, a tail, a fin, an eye you can see through
+        def draw(mk, P):
+            cv2.ellipse(mk, P(-.12, 0), (int(.56 * 256), int(.3 * 256)), 0, 0, 360, 255, -1)
+            cv2.fillPoly(mk, [np.array([P(.36, 0), P(.82, .34), P(.72, 0), P(.82, -.34)], np.int32)], 255)
+            cv2.fillPoly(mk, [np.array([P(-.25, .26), P(.05, .44), P(.12, .22)], np.int32)], 255)
+            cv2.circle(mk, P(-.45, .07), 12, 0, -1)
+        return slab(r, n, draw, .09)
+    if name == 'star':                                             # a five-pointed star, a hand thick
+        pts = [(.85 * math.sin(k * math.pi / 5) * (1 if k % 2 == 0 else .42), .85 * math.cos(k * math.pi / 5) * (1 if k % 2 == 0 else .42)) for k in range(10)]
+        return slab(r, n, lambda mk, P: cv2.fillPoly(mk, [np.array([P(x, y) for x, y in pts], np.int32)], 255), .13)
+    if name == 'note':                                             # an eighth note: a tilted head, a stem, a flag
+        def draw(mk, P):
+            cv2.ellipse(mk, P(-.22, -.62), (int(.27 * 256), int(.19 * 256)), -22, 0, 360, 255, -1)
+            cv2.fillPoly(mk, [np.array([P(-.01, -.6), P(.08, -.6), P(.08, .86), P(-.01, .86)], np.int32)], 255)
+            cv2.fillPoly(mk, [np.array([P(.08, .86), P(.46, .5), P(.44, .12), P(.36, .36), P(.08, .52)], np.int32)], 255)
+        return slab(r, n, draw, .1)
+    if name == 'bike':                                             # two wheels, the frame, a saddle and handlebars
+        w = n // 4; ring = lambda cx: tube(r, w, lambda t: np.c_[cx + .36 * np.cos(T * t), -.42 + .36 * np.sin(T * t), 0 * t], .025)
+        J = dict(rear=(-.55, -.42, 0), crank=(-.02, -.42, 0), seat=(-.18, .18, 0), head=(.38, .2, 0), front=(.55, -.42, 0))
+        frame = [(J['rear'], J['crank']), (J['crank'], J['seat']), (J['seat'], J['rear']), (J['seat'], J['head']), (J['crank'], J['head']),
+                 (J['head'], J['front']), (J['head'], (.33, .42, 0)), ((.33, .42, -.24), (.33, .42, .24)), ((-.3, .26, 0), (-.06, .26, 0))]
+        return np.r_[ring(-.55), ring(.55), segs(r, n - 2 * w, frame, .035)]
     return np.r_[lathe(r, n * 2 // 3, [(0, .95), (.18, .6), (.24, .1), (.24, -.6), (.14, -.7)]),               # a rocket with three fins, one longer
                  np.vstack([box(r, (n - n * 2 // 3) // 3 + 1, (.22, -.9, -.03), (.36 + .2 * (k == 0), -.3, .03)) @ np.array([[math.cos(k * T / 3), 0, -math.sin(k * T / 3)], [0, 1, 0], [math.sin(k * T / 3), 0, math.cos(k * T / 3)]]) for k in range(3)])]
 
@@ -169,10 +239,18 @@ class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
         r = random.Random(seed)
-        # review 2026-11-26: cloud, shadow and group won (8 of 15 posts got a batch), cone never did, the wheel is slow: cone is off the menu.
-        # necker, walker and ames (2026-11-27) follow the winners' formula: a question, the eye picks, a cue flips it, 'you choose'
-        self.kind = K.pick('kind', ['cloud', 'shadow', 'cone', 'wheel', 'group', 'stripes', 'necker', 'walker', 'ames'], r, weights=[5, 4, 0, 1, 4, 2, 2, 2, 2])
-        self.shape = K.pick('shape', SHAPES, r) if self.kind in ('cloud', 'shadow') else None   # only the kinds that draw a shape record one (the learner saw phantom shapes)
+        # review 2026-11-28 (watched): every cloud and shadow post got a batch (6 of 6, 1,376-2,464 views), each a different
+        # object. group and wheel drew the SAME picture every time (twelve white dots; a white 12-spoke wheel): each won
+        # its first post (2,378; 2,005) and lost every repeat (472, 193; 310, 243, 223), with no change of time or account
+        # to explain it. cone never won. So the volume goes to the kinds that show a new thing each post, group and wheel
+        # now vary per video (below) but stay small until that is shown to work, and the 2026-11-27 kinds (necker, walker,
+        # ames) and stripes are one-slot trials. These weights rule the free draws; nightly's learner picks the rest.
+        self.kind = K.pick('kind', ['cloud', 'shadow', 'cone', 'wheel', 'group', 'stripes', 'necker', 'walker', 'ames'], r, weights=[6, 5, 0, 1, 2, 1, 1, 1, 1])
+        self.shape = K.pick('shape', SHAPES, r)
+        if self.kind not in ('cloud', 'shadow'): self.shape = None; K.CHOSEN.pop('shape', None)   # not drawn: not recorded (the learner saw phantom shapes), but the menu still grows
+        self.figure = K.pick('figure', sorted(FIGURES), r) if self.kind == 'group' else None
+        v = random.Random(seed * 7 + 3)                                         # how this video's picture differs from the last one of its kind (not a knob)
+        self.spokes = v.choice([8, 10, 12, 16]); self.spin0 = v.uniform(0, 2 * math.pi); self.flip = v.choice([1, -1])
         self.pal = [np.array(c, np.float32) for c in PALETTES[K.pick('palette', sorted(PALETTES), r)]]
         self.ask = K.pick('ask', sorted(ASKS), r); self.phase = K.pick('phase', ['pct', 'secs'], r)
         if self.kind not in ('cloud', 'shadow'): K.drop('ask')                 # the other kinds ask their own question
@@ -208,7 +286,9 @@ class Video:
         a, b, c = self.marks
         if self.kind == 'cone': return 'this is flat.\ncircles on a disc, turning' if i < a else 'your eyes build a cone\nout of it' if i < c else 'still flat.'
         if self.kind == 'wheel': return 'this wheel only\never speeds up' if i < a else '30 pictures a second\nare fooling you' if i < c else 'it never slowed down.'
-        if self.kind == 'group': return 'three squares\nor four triangles?' if i < a else 'three squares' if i < b else 'four triangles' if i < c else 'same twelve dots.\nyou choose'
+        if self.kind == 'group':
+            pn, qn, one, two = FIGURES[self.figure]
+            return '%s\nor %s?' % (one, two) if i < a else one if i < b else two if i < c else 'same %s dots.\nyou choose' % NUMBER[pn * qn]
         if self.kind == 'stripes': return 'the stripes never move' if i < a else 'only the circles do' if i < c else 'pause it and check.'
         if self.kind == 'necker': return 'which way is\nthe cube turning?' if i < a else 'now it turns right →' if i < b else '← now it turns left' if i < c else 'every edge back.\nyou choose'
         if self.kind == 'walker': return 'walking towards you\nor away?' if i < a else 'now it walks\ntowards you' if i < b else 'now it walks\naway from you' if i < c else 'same 15 dots.\nyou choose'
@@ -227,35 +307,37 @@ class Video:
                 u = j / 13; off = 170 * (1 - u); c = self.pal[j % len(self.pal)] * (0.55 + 0.45 * (j % 2))
                 cv2.circle(img, P(CX + off * math.cos(th), CY + off * math.sin(th)), int(S * 1.0 * u * 16), tuple(float(v) for v in c), 9 + int(6 * k), cv2.LINE_AA, 4)
         elif self.kind == 'wheel':
-            N = 12; top = 2.25 * 2 * math.pi / N                               # radians a frame at the end: past two spokes' spacing
-            th = 0.5 * top * i * i / max(1, self.n)                            # the angle so far, speed rising steadily from rest
-            rpm = top * i / max(1, self.n) * FPS * 60 / (2 * math.pi)
+            N = self.spokes; vmax = 2.25 * 2 * math.pi / N                              # radians a frame at the end: past two spokes' spacing ('top' is the text flag)
+            th = self.spin0 + self.flip * 0.5 * vmax * i * i / max(1, self.n)   # the angle so far, speed rising steadily from rest
+            rpm = vmax * i / max(1, self.n) * FPS * 60 / (2 * math.pi)
             cv2.circle(img, P(CX, CY), int(S * 1.0 * 16), tuple(float(v) for v in self.pal[0]), 12, cv2.LINE_AA, 4)
             for j in range(N):
                 q = th + j * 2 * math.pi / N
-                cv2.line(img, P(CX + 60 * math.cos(q), CY + 60 * math.sin(q)), P(CX + S * 0.96 * math.cos(q), CY + S * 0.96 * math.sin(q)), tuple(float(v) for v in self.pal[0]), 14, cv2.LINE_AA, 4)
+                cv2.line(img, P(CX + 60 * math.cos(q), CY + 60 * math.sin(q)), P(CX + S * 0.96 * math.cos(q), CY + S * 0.96 * math.sin(q)), tuple(float(v) for v in self.pal[0]), 14 if N <= 12 else 11, cv2.LINE_AA, 4)   # every spoke alike, or the strobe has nothing to fool
             cv2.circle(img, P(CX, CY), int((60 + 10 * k) * 16), tuple(float(v) for v in self.pal[-1]), -1, cv2.LINE_AA, 4)
             self._rpm = rpm
         elif self.kind == 'group':
             # Twelve dots at A*u_a + B*v_b: for each a the four are a square, for each b the three are a triangle.
             # Both readings are true at once, so the eye picks one; the lines show each in turn.
-            A, B = 0.50 * S, 0.40 * S; al = 2 * math.pi * i / self.turn; be = -2 * math.pi * i / (1.5 * self.turn)
-            u = [(A * math.cos(al + 2 * math.pi * j / 3), A * math.sin(al + 2 * math.pi * j / 3)) for j in range(3)]
-            v = [(B * math.cos(be + 2 * math.pi * j / 4), B * math.sin(be + 2 * math.pi * j / 4)) for j in range(4)]
+            pn, qn = FIGURES[self.figure][:2]; A, B = (0.50 * S, 0.40 * S) if pn == 3 else (0.52 * S, 0.36 * S)
+            al = self.spin0 + self.flip * 2 * math.pi * i / self.turn; be = -self.spin0 - self.flip * 2 * math.pi * i / (1.5 * self.turn)
+            u = [(A * math.cos(al + 2 * math.pi * j / pn), A * math.sin(al + 2 * math.pi * j / pn)) for j in range(pn)]
+            v = [(B * math.cos(be + 2 * math.pi * j / qn), B * math.sin(be + 2 * math.pi * j / qn)) for j in range(qn)]
             pt = lambda j, m: (CX + u[j][0] + v[m][0], CY + u[j][1] + v[m][1])
             m0, m1, m2 = self.marks; col = lambda j: tuple(float(c) for c in self.pal[j % len(self.pal)])
             if m0 <= i < m1:
-                for j in range(3):
-                    for m in range(4): cv2.line(img, P(*pt(j, m)), P(*pt(j, (m + 1) % 4)), col(j), 7, cv2.LINE_AA, 4)
+                for j in range(pn):
+                    for m in range(qn): cv2.line(img, P(*pt(j, m)), P(*pt(j, (m + 1) % qn)), col(j), 7, cv2.LINE_AA, 4)
             elif m1 <= i < m2:
-                for m in range(4):
-                    for j in range(3): cv2.line(img, P(*pt(j, m)), P(*pt((j + 1) % 3, m)), col(m), 7, cv2.LINE_AA, 4)
-            for j in range(3):
-                for m in range(4): cv2.circle(img, P(*pt(j, m)), int((17 + 9 * k) * 16), (245.0, 245.0, 245.0), -1, cv2.LINE_AA, 4)
+                for m in range(qn):
+                    for j in range(pn): cv2.line(img, P(*pt(j, m)), P(*pt((j + 1) % pn, m)), col(m), 7, cv2.LINE_AA, 4)
+            dot = tuple(float(c) for c in 0.35 * self.pal[-1] + 0.65 * 245)     # tinted, so no two group videos are the same picture
+            for j in range(pn):
+                for m in range(qn): cv2.circle(img, P(*pt(j, m)), int(((17 if pn == 3 else 14) + 9 * k) * 16), dot, -1, cv2.LINE_AA, 4)
         elif self.kind == 'necker':
             # Orthographic, so the outline is the same for this cube seen from above and its mirror seen from below turning
             # the other way. The cue hides the edges on no face towards the viewer: the true ones (cue > 0), then the mirror's.
-            th = 0.4 + 0.5 * math.pi * i / self.turn; ct, st = math.cos(th), math.sin(th); el = 0.38; cu = self.cue(i); sg = 1.0 if cu >= 0 else -1.0
+            th = self.spin0 + 0.5 * math.pi * i / self.turn; ct, st = math.cos(th), math.sin(th); el = 0.38; cu = self.cue(i); sg = 1.0 if cu >= 0 else -1.0
             def view(v):                                                       # screen x, screen y (up), depth (towards us)
                 x = v[:, 0] * ct + v[:, 2] * st; z = -v[:, 0] * st + v[:, 2] * ct
                 return x, v[:, 1] * math.cos(el) - z * math.sin(el), z * math.cos(el) + v[:, 1] * math.sin(el)
@@ -268,7 +350,7 @@ class Video:
         elif self.kind == 'walker':
             # Seen 0.5 rad off head-on, no perspective: the dots of a walker coming towards you, mirrored in depth, are a
             # walker going away. The cue: the far side smaller, dimmer, and hidden where the body is in front of it.
-            q = walker(2 * math.pi * i / self.turn); yaw = 0.5; cu = self.cue(i); sc = 520.0; gy = 1415
+            q = walker(2 * math.pi * i / self.turn); yaw = 0.5 * self.flip; cu = self.cue(i); sc = 520.0; gy = 1415
             x = q[:, 0] * math.cos(yaw) + q[:, 2] * math.sin(yaw); d = -q[:, 0] * math.sin(yaw) + q[:, 2] * math.cos(yaw)
             sx, sy = CX + sc * x, gy - sc * q[:, 1]; near = cu * d / 0.2
             body = np.array([(sx[j], sy[j]) for j in (6, 12, 9, 3)], np.float32)   # shoulders and hips
@@ -281,7 +363,7 @@ class Video:
         elif self.kind == 'ames':
             # A flat window turning about its upright centre line, drawn with no perspective. Cue: the true far side dimmer
             # and smaller. Nothing else changes; the window turns the same way at the same speed throughout.
-            th = 0.6 + 2 * math.pi * i / self.turn; cu = self.cue(i); px, py = self.win[:, 0], self.win[:, 1]
+            th = self.spin0 + self.flip * 2 * math.pi * i / self.turn; cu = self.cue(i); px, py = self.win[:, 0], self.win[:, 1]
             sx, sy = CX + S * px * math.cos(th), CY - S * py; near = cu * (-px * math.sin(th)) / 0.85
             lum = np.clip(1 + 0.85 * near, 0.15, 1.5); rad = (5.5 + 2.5 * k) * (1 + 0.4 * near)
             for j in np.argsort(near, kind='stable'):
