@@ -71,9 +71,12 @@ Willie and Barnacle Bill by title); a toons entry dated after 1930 is out whatev
   Where two clips of one person cover the same seconds, the newer one is used.
   **From one of our own reels:** Actions → `lofi-from-reel` with the reel's link, a short id and who is in it: it fetches the
   posted video through the Graph API (no saved-reel stamp), then runs match, cut and index, and puts the tars straight in
-  the release. Instagram withholds the file of a reel whose sound it has licensed; then the phone file is the way in.
+  the release. `match` places a video longer than the song too (a whole-song take, offset negative for a lead-in) and
+  refuses one cut from several stretches; `cut` assumes an upright take of the people named, so look at its frames. Instagram withholds the file of a reel whose sound it has licensed; then the phone file is the way in.
   - **plaza** (2026-11-28): Dylan and Nick in the plaza, Won't Be the Same Again 111.3-123.7 s, saved from Instagram
-    (stamp painted out), `trial` and `outdoors`.
+    (stamp painted out), `trial` and `outdoors`. Not from reel DYAbj5mMzBb: that one (posted 2026-05-06) is a whole-song
+    montage (Won't Be the Same Again -3.4 to 260.6 s, sideways shots, busking, other people, captions), with no
+    continuous two-person dance in it; its cut was checked and not filed (2026-11-28). The full plaza take needs its own file.
 
 ## Made on Kaggle
 
