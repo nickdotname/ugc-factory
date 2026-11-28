@@ -68,6 +68,7 @@ VISUAL = {'psy': 'psy_video.py', 'liminal': 'liminal_video.py', 'math': 'math_vi
 LYRIC = {'type': 'type_video.py'}
 LYRIC['lofi'] = 'lofi_video.py'      # the band's own dance footage, cut out, in a Y2K media player (studio/lofi/index.json says where there is footage)
 LYRIC['cursor'] = 'cursor_video.py'  # the band rebuilt out of mouse cursors in a 3D Windows 98 world (any song: the dance clips loop where it has none)
+LYRIC['mv'] = 'mv_video.py'          # the band's own posted music video, a stretch of it upright with the words (studio/mv/index.json says where its picture is usable)
 LYRIC['cutout'] = 'cutout_video.py'  # the same dance footage, full screen and thrown around on the beat (dev_lemons-style), now and then trippy
 NEEDS_PROJECT = {'physics'}             # styles whose hits come from the song's Ableton project (project_hits.json)
 VISUAL['collage'] = 'collage_video.py'
@@ -97,6 +98,7 @@ VISUAL['rocket'] = 'rocket_video.py'
 # an option with real results uses those instead. The ASCII account is about the code, so most videos show it.
 PRIOR = {'ascii': {'layout': {'code': [0, 3, 0.7], 'clean': [0, 3, 0.35]}}}
 sys.path.insert(0, HERE); import hook as _hook
+import mv_lib as _mv               # the band's own posted videos, whole (the mv style only plays where one covers the stretch)
 import used as _used                    # footage an account has already shown: never twice (studio/used.py)
 import sync_check as _sync          # the lyric sync gate: a stretch carries lyrics only where its words measure as on time
 VISUAL['retro'] = 'retro_video.py'
@@ -367,6 +369,7 @@ for t in cfg['targets']:
         proven = {sid for sid, win in own.items() if _sync.window_ok(sd, win[0], win[1], own_lines if os.path.exists(own_lines) else None)}
         for sid, win in every.items():
             if style in FOOTAGE and lofi_cover(slug, win) < 0.7: continue          # only where the band filmed themselves
+            if style == 'mv' and _mv.cover(slug, win) < 1.0: continue              # only inside a posted video's usable picture
             past = sid in own and all(len(v) < (win[0] + win[1]) / 2 for v in lv.values())   # footage beyond where the stems reach (Notta Problem): they are performing, so it suits
             if past or suits(style, playing(lv, win)): cands.append((slug, cr, sid, win, sid in sure or sid in proven))
             else: print('   skip %s %s for %s: %s' % (slug, sid, style, playing(lv, win)))

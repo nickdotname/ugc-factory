@@ -74,9 +74,23 @@ Willie and Barnacle Bill by title); a toons entry dated after 1930 is out whatev
   the release. `match` places a video longer than the song too (a whole-song take, offset negative for a lead-in) and
   refuses one cut from several stretches; `cut` assumes an upright take of the people named, so look at its frames. Instagram withholds the file of a reel whose sound it has licensed; then the phone file is the way in.
   - **plaza** (2026-11-28): Dylan and Nick in the plaza, Won't Be the Same Again 111.3-123.7 s, saved from Instagram
-    (stamp painted out), `trial` and `outdoors`. Not from reel DYAbj5mMzBb: that one (posted 2026-05-06) is a whole-song
-    montage (Won't Be the Same Again -3.4 to 260.6 s, sideways shots, busking, other people, captions), with no
-    continuous two-person dance in it; its cut was checked and not filed (2026-11-28). The full plaza take needs its own file.
+    (stamp painted out), `trial` and `outdoors`. Reel DYAbj5mMzBb (posted 2026-05-06) is the whole-song Paris montage
+    (see the band-video section below): the plaza dance is in it, but on its side and intercut with other shots every few
+    seconds, so `cut` (one upright take) flipped identities and it was not filed (2026-11-28). It plays as is in the `mv` style.
+
+## The band's posted music videos: `studio/mv/index.json` → release `band-video`
+
+Whole videos the band posted, played as they are (not cut out) by the `mv` style (studio/mv_video.py). Each entry:
+song and offset (`lofi_add.py match`, which handles a whole-song video), duration, `rotate` (a landscape video laid on
+its side in a portrait reel: turned upright before use), `skip` (song stretches with no usable picture), `trial`,
+and `hooks` true of that video. Adding an entry and pushing makes `band-video.yml` fetch the file through the Graph API
+into the release; `python studio/mv_lib.py pull` downloads it (plain HTTPS, the repo is public).
+  - **montage** (2026-11-28): reel DYAbj5mMzBb, posted 2026-05-06: "Day 14 of playing music in Paris", the whole of Won't
+    Be the Same Again (song -3.4 to 260.6 s). Upright intro card and a title card to video 6.9 s, then a landscape music
+    video on its side (busking by a statue, the plaza dance at La Défense, the Arc de Triomphe, the Grande Arche, the
+    Bastille column at night), black from video 214.4 s. Usable: song 3.6-210.8 s. `trial`.
+    The plaza dance is in it too (sideways, intercut every few seconds); a cut-out of it would need the video turned
+    upright and cut per shot (lofi_add `cut` assumes one upright take).
 
 ## Made on Kaggle
 

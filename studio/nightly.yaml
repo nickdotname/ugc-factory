@@ -35,6 +35,14 @@ targets:
     style: cutout
     per_night: 2               # 7 until 2026-11-26
     join: 20
+  - campaign: cq_band       # close__quarters: the band's own posted music video, a stretch of it upright with the words (studio/mv_video.py), as trial reels
+    style: mv
+    per_night: 1               # since 2026-11-28; one daily slot (selection.style_quota)
+    join: 20
+  - campaign: cq_producer   # dylancantor23: the same music-video clips (band footage is allowed here), as trial reels
+    style: mv
+    per_night: 1               # since 2026-11-28; one of its three daily slots (selection.style_quota)
+    join: 20
   - campaign: psy_station   # psychedelic.station: audio-reactive visuals
     style: psy
     retire: {field: [marble, spiral, warp, oil], strobe: ['true']}     # fields: 15-29 views vs tunnel 109, moire 79 (2026-11-25); strobe off 2026-11-26 (review: lock the winning look; the string 'true' is what the menu holds)
