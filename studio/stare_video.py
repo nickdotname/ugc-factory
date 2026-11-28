@@ -72,6 +72,10 @@ class Video:
         self.scene = K.pick('scene', sorted(S.SCENES), r)
         self.spin = K.pick('spin', ['in', 'out'], r)
         self.hold = K.pick('hold', ['short', 'long'], r)
+        # only the knobs this kind shows are recorded (2026-11-28: the chaser recorded a scene and a stare length it never
+        # used, the colour kind a spin; the learner scored them anyway). The dice are rolled either way, so nothing else moves.
+        if self.kind != 'spiral': K.drop('spin')
+        if self.kind == 'chaser': K.drop('scene'); K.drop('hold')
         a = audio.load(self.slug, t0, t1); self.n = n = a['n']; self.spb = a['spb']
         self.kick = audio.hits(a['kicks'], n, 7.0)
         import json
