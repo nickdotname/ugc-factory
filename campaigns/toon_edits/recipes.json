@@ -255,6 +255,279 @@
    },
    "lyrics_proven": true,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_toon_411647.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "toon",
+   "seed": 411647,
+   "window": [
+    119.57,
+    128.46
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "cut",
+    "stutter": "on",
+    "wash": "ink",
+    "frame": "tv",
+    "caption": "words",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.72,
+    "bass": 0.83,
+    "other": 0.72
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:FindingH1929"
+   ],
+   "segments": [
+    [
+     "silent:FindingH1929",
+     268.33,
+     269.77
+    ],
+    [
+     "silent:FindingH1929",
+     426.4,
+     427.53
+    ],
+    [
+     "silent:FindingH1929",
+     270.23,
+     271.37
+    ],
+    [
+     "silent:FindingH1929",
+     424.67,
+     425.83
+    ],
+    [
+     "silent:FindingH1929",
+     270.33,
+     271.47
+    ],
+    [
+     "silent:FindingH1929",
+     424.7,
+     425.83
+    ],
+    [
+     "silent:FindingH1929",
+     268.67,
+     269.8
+    ],
+    [
+     "silent:FindingH1929",
+     270.37,
+     271.53
+    ],
+    [
+     "silent:FindingH1929",
+     426.4,
+     427.53
+    ],
+    [
+     "silent:FindingH1929",
+     268.67,
+     269.8
+    ],
+    [
+     "silent:FindingH1929",
+     268.67,
+     269.8
+    ],
+    [
+     "silent:FindingH1929",
+     268.83,
+     269.7
+    ]
+   ],
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_toon_735722.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "toon",
+   "seed": 735722,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "cut",
+    "stutter": "off",
+    "wash": "pop",
+    "frame": "tv",
+    "caption": "hook",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+    "silent:kokos-earth-control"
+   ],
+   "segments": [
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     170.73,
+     171.93
+    ],
+    [
+     "silent:kokos-earth-control",
+     231.93,
+     233.13
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     265.17,
+     266.3
+    ],
+    [
+     "silent:kokos-earth-control",
+     69.03,
+     70.33
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     79.63,
+     80.9
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     79.63,
+     80.83
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     170.73,
+     171.93
+    ],
+    [
+     "silent:kokos-earth-control",
+     231.9,
+     233.1
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     79.63,
+     80.9
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     79.67,
+     80.9
+    ],
+    [
+     "silent:kokos-earth-control",
+     231.97,
+     233.2
+    ],
+    [
+     "silent:kokos-earth-control",
+     231.9,
+     233.1
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     265.27,
+     266.47
+    ],
+    [
+     "silent:kokos-earth-control",
+     231.9,
+     233.1
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     79.63,
+     80.83
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     79.63,
+     80.8
+    ],
+    [
+     "silent:kokos-earth-control",
+     231.93,
+     233.17
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     79.67,
+     80.87
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     170.7,
+     171.97
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     265.1,
+     266.3
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     79.67,
+     80.83
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     169.9,
+     171.13
+    ]
+   ],
+   "clip": "hook_01.mp4"
   }
- ]
+ ],
+ "odds": {
+  "toon": {
+   "pace": {
+    "beat": 2.0,
+    "beat2": 3.0
+   },
+   "punch": {
+    "kick": 3.0,
+    "cut": 2.0
+   },
+   "wash": {
+    "bw": 2.0,
+    "cream": 3.0,
+    "pop": 3.0,
+    "ink": 2.0
+   },
+   "frame": {
+    "fit": 0.0,
+    "tv": 1.0,
+    "full": 2.0
+   },
+   "caption": {
+    "words": 0.0,
+    "hook": 3.0,
+    "none": 0.0
+   }
+  }
+ }
 }

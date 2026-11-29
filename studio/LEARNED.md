@@ -3249,34 +3249,48 @@ No posts with numbers yet.
 
 ## circle_atlas
 
-2 posts counted (2 more are too new). Typical post: 801 views, 8.4 seconds watched.
+3 posts counted (1 more are too new). Typical post: 163 views, 9.7 seconds watched.
 
 **song**
-- wont_be_the_same_again: weight 1.08 — 1 post, 1444 views, 7.2s watched, 1 shares+saves per 1,000 views
+- recess_rewind: weight 1.05 — 1 post, 163 views, 10.9s watched, 0 shares+saves per 1,000 views
+- wont_be_the_same_again: weight 1.03 — 1 post, 1444 views, 7.2s watched, 1 shares+saves per 1,000 views
 - evil_close_quarters: weight 0.93 — 1 post, 159 views, 9.7s watched, 0 shares+saves per 1,000 views
 
 **section**
-- wont_be_the_same_again/s05: weight 1.08 — 1 post, 1444 views, 7.2s watched, 1 shares+saves per 1,000 views
+- recess_rewind/s09: weight 1.05 — 1 post, 163 views, 10.9s watched, 0 shares+saves per 1,000 views
+- wont_be_the_same_again/s05: weight 1.03 — 1 post, 1444 views, 7.2s watched, 1 shares+saves per 1,000 views
 - evil_close_quarters/s04: weight 0.93 — 1 post, 159 views, 9.7s watched, 0 shares+saves per 1,000 views
 
 **length**
-- under 20s: weight 1.08 — 1 post, 1444 views, 7.2s watched, 1 shares+saves per 1,000 views
+- under 20s: weight 1.06 — 2 posts, 803 views, 9.0s watched, 1 shares+saves per 1,000 views
 - 20-35s: weight 0.93 — 1 post, 159 views, 9.7s watched, 0 shares+saves per 1,000 views
 
+**hour posted** (shown, not learned: the publisher sets this)
+- 08:00: weight 1.05 — 1 post, 163 views, 10.9s watched, 0 shares+saves per 1,000 views
+- 16:00: weight 0.96 — 2 posts, 801 views, 8.4s watched, 1 shares+saves per 1,000 views
+
 **caption**
-- every outline is just circles turning inside circles. enough of them a: weight 1.08 — 1 post, 1444 views, 7.2s watched, 1 shares+saves per 1,000 views
+- the real border, traced by nothing but spinning circles: weight 1.05 — 1 post, 163 views, 10.9s watched, 0 shares+saves per 1,000 views
+- every outline is just circles turning inside circles. enough of them a: weight 1.03 — 1 post, 1444 views, 7.2s watched, 1 shares+saves per 1,000 views
 - the same math that compresses your music, drawing a map: weight 0.93 — 1 post, 159 views, 9.7s watched, 0 shares+saves per 1,000 views
 
+**knob:ask**
+- when: weight 1.05 — 1 post, 163 views, 10.9s watched, 0 shares+saves per 1,000 views
+- early: weight 0.96 — 2 posts, 801 views, 8.4s watched, 1 shares+saves per 1,000 views
+
 **knob:country**
-- Finland: weight 1.08 — 1 post, 1444 views, 7.2s watched, 1 shares+saves per 1,000 views
+- Mexico: weight 1.05 — 1 post, 163 views, 10.9s watched, 0 shares+saves per 1,000 views
+- Finland: weight 1.03 — 1 post, 1444 views, 7.2s watched, 1 shares+saves per 1,000 views
 - Great Britain: weight 0.93 — 1 post, 159 views, 9.7s watched, 0 shares+saves per 1,000 views
 
 **knob:cut**
-- tight: weight 1.08 — 1 post, 1444 views, 7.2s watched, 1 shares+saves per 1,000 views
+- short: weight 1.05 — 1 post, 163 views, 10.9s watched, 0 shares+saves per 1,000 views
+- tight: weight 1.03 — 1 post, 1444 views, 7.2s watched, 1 shares+saves per 1,000 views
 - full: weight 0.93 — 1 post, 159 views, 9.7s watched, 0 shares+saves per 1,000 views
 
 **knob:palette**
-- chalk: weight 1.08 — 1 post, 1444 views, 7.2s watched, 1 shares+saves per 1,000 views
+- night: weight 1.05 — 1 post, 163 views, 10.9s watched, 0 shares+saves per 1,000 views
+- chalk: weight 1.03 — 1 post, 1444 views, 7.2s watched, 1 shares+saves per 1,000 views
 - blueprint: weight 0.93 — 1 post, 159 views, 9.7s watched, 0 shares+saves per 1,000 views
 
 ## stare_lab

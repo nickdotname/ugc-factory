@@ -200,19 +200,19 @@
     "style": {
      "producer": [
       34,
-      29.74,
+      29.73,
       0.501
      ]
     },
     "opening line": {
      "without": [
       21,
-      16.92,
+      16.91,
       0.483
      ],
      "with": [
       27,
-      23.69,
+      23.68,
       0.509
      ]
     },
@@ -313,7 +313,7 @@
      ],
      "hold": [
       14,
-      12.4,
+      12.39,
       0.508
      ]
     },
@@ -628,7 +628,7 @@
      ],
      "#ffbe6e": [
       20,
-      17.05,
+      17.04,
       0.48
      ],
      "#78ffaa": [
@@ -844,7 +844,7 @@
      ],
      "montserrat": [
       9,
-      7.83,
+      7.82,
       0.502
      ]
     },
@@ -856,7 +856,7 @@
      ],
      "2": [
       17,
-      14.72,
+      14.71,
       0.485
      ]
     },
@@ -880,7 +880,7 @@
     "knob:cut": {
      "tight": [
       17,
-      14.92,
+      14.91,
       0.591
      ],
      "full": [
@@ -904,7 +904,7 @@
     "knob:pictures": {
      "0.6": [
       16,
-      14.14,
+      14.13,
       0.492
      ],
      "0.0": [
@@ -1280,7 +1280,7 @@
     "style": {
      "band": [
       33,
-      28.69,
+      28.68,
       0.511
      ],
      "lofi": [
@@ -1349,7 +1349,7 @@
      ],
      "your sign to start a band with your friends": [
       2,
-      1.8,
+      1.79,
       0.626
      ],
      "rock and rap should never mix. right?": [
@@ -1421,7 +1421,7 @@
      ],
      "debate": [
       15,
-      13.33,
+      13.32,
       0.586
      ],
      "comment": [
@@ -1455,7 +1455,7 @@
      ],
      "with": [
       18,
-      15.79,
+      15.78,
       0.553
      ]
     },
@@ -1472,7 +1472,7 @@
      ],
      "hair_of_the_dog": [
       5,
-      4.29,
+      4.28,
       0.433
      ],
      "fixation": [
@@ -1756,7 +1756,7 @@
     "look": {
      "stars": [
       8,
-      6.46,
+      6.45,
       0.33
      ],
      "grad": [
@@ -1803,7 +1803,7 @@
      ],
      "under 20s": [
       37,
-      32.37,
+      32.36,
       0.559
      ],
      "20-35s": [
@@ -2091,7 +2091,7 @@
     "knob:chroma": {
      "0": [
       11,
-      9.48,
+      9.47,
       0.576
      ],
      "2": [
@@ -2142,7 +2142,7 @@
     "knob:cut": {
      "tight": [
       26,
-      22.73,
+      22.72,
       0.562
      ],
      "full": [
@@ -2200,7 +2200,7 @@
     "knob:pace": {
      "2": [
       4,
-      3.52,
+      3.51,
       0.498
      ],
      "1": [
@@ -2229,7 +2229,7 @@
      ],
      "0.35": [
       13,
-      11.35,
+      11.34,
       0.531
      ]
     },
@@ -2270,7 +2270,7 @@
     "knob:scan": {
      "true": [
       18,
-      15.38,
+      15.37,
       0.467
      ],
      "false": [
@@ -2334,7 +2334,7 @@
      ],
      "wine": [
       4,
-      3.52,
+      3.51,
       0.621
      ],
      "mono": [
@@ -2346,7 +2346,7 @@
     "knob:tint": {
      "0.0": [
       4,
-      3.52,
+      3.51,
       0.498
      ],
      "0.4": [
@@ -2754,12 +2754,12 @@
     "style": {
      "psy": [
       49,
-      40.84,
+      40.83,
       0.509
      ],
      "collage": [
       11,
-      9.51,
+      9.5,
       0.451
      ]
     },
@@ -2793,7 +2793,7 @@
      ],
      "watch the centre": [
       2,
-      1.81,
+      1.8,
       0.514
      ],
      "headphones on": [
@@ -3295,7 +3295,7 @@
      ],
      "under 20s": [
       27,
-      23.16,
+      23.15,
       0.484
      ],
      "under 10s": [
@@ -3519,7 +3519,7 @@
      ],
      "false": [
       20,
-      17.3,
+      17.29,
       0.508
      ]
     },
@@ -3536,7 +3536,7 @@
      ],
      "tight": [
       18,
-      15.4,
+      15.39,
       0.512
      ]
     },
@@ -3639,7 +3639,7 @@
      ],
      "DejaVuSerif-Bold.ttf": [
       12,
-      10.37,
+      10.36,
       0.498
      ]
     },
@@ -3651,7 +3651,7 @@
      ],
      "false": [
       13,
-      11.31,
+      11.3,
       0.523
      ]
     },
@@ -3810,7 +3810,7 @@
      ],
      "true": [
       17,
-      14.6,
+      14.59,
       0.494
      ]
     },
@@ -3922,7 +3922,7 @@
     "knob:word_y": {
      "0.72": [
       12,
-      10.05,
+      10.04,
       0.551
      ],
      "0.5": [
@@ -4075,7 +4075,7 @@
     "style": {
      "liminal": [
       32,
-      27.62,
+      27.61,
       0.497
      ]
     },
@@ -4087,7 +4087,7 @@
      ],
      "without": [
       14,
-      12.33,
+      12.32,
       0.456
      ]
     },
@@ -4119,7 +4119,7 @@
      ],
      "don't turn around": [
       2,
-      1.72,
+      1.71,
       0.683
      ]
     },
@@ -4136,7 +4136,7 @@
      ],
      "wont_be_the_same_again": [
       4,
-      3.42,
+      3.41,
       0.455
      ],
      "full_ride": [
@@ -4601,7 +4601,7 @@
      ],
      "cold": [
       4,
-      3.51,
+      3.5,
       0.521
      ],
      "neutral": [
@@ -5411,7 +5411,7 @@
      ],
      "rgb": [
       7,
-      6.12,
+      6.11,
       0.432
      ]
     },
@@ -5681,7 +5681,7 @@
     "opening line": {
      "without": [
       17,
-      14.94,
+      14.93,
       0.501
      ],
      "with": [
@@ -5698,7 +5698,7 @@
      ],
      "send this to your duo": [
       1,
-      0.92,
+      0.91,
       0.604
      ],
      "what rank is this?": [
@@ -5804,7 +5804,7 @@
      ],
      "fixation": [
       1,
-      0.92,
+      0.91,
       0.604
      ],
      "passage_waiting": [
@@ -5871,7 +5871,7 @@
      ],
      "fixation/s03": [
       1,
-      0.92,
+      0.91,
       0.604
      ],
      "passage_waiting/s03": [
@@ -6086,14 +6086,14 @@
      ],
      "blur": [
       12,
-      10.62,
+      10.61,
       0.498
      ]
     },
     "knob:ramp": {
      "slowmo": [
       9,
-      7.85,
+      7.84,
       0.554
      ],
      "none": [
@@ -6720,7 +6720,7 @@
      ],
      "mono": [
       4,
-      3.37,
+      3.36,
       0.372
      ],
      "neon": [
@@ -7021,7 +7021,7 @@
      ],
      "prologue": [
       5,
-      4.18,
+      4.17,
       0.527
      ],
      "fixation": [
@@ -7324,12 +7324,12 @@
     "knob:cut": {
      "full": [
       11,
-      9.43,
+      9.42,
       0.475
      ],
      "short": [
       5,
-      4.34,
+      4.33,
       0.422
      ],
      "tight": [
@@ -7443,7 +7443,7 @@
      ],
      "dense": [
       3,
-      2.57,
+      2.56,
       0.355
      ],
      "blocks": [
@@ -7772,7 +7772,7 @@
      ],
      "wont_be_the_same_again/s03": [
       1,
-      0.9,
+      0.89,
       0.402
      ],
      "epilogue_dismissal/s03": [
@@ -7950,7 +7950,7 @@
      ],
      "fact": [
       9,
-      7.84,
+      7.83,
       0.47
      ]
     },
@@ -8384,7 +8384,7 @@
      ],
      "tight": [
       8,
-      7.09,
+      7.08,
       0.467
      ]
     },
@@ -9323,7 +9323,7 @@
      ],
      "epilogue_dismissal/s05": [
       1,
-      0.87,
+      0.86,
       0.556
      ],
      "suspended/s03": [
@@ -9452,7 +9452,7 @@
      ],
      "Epilogue: Dismissal \u2013 Close Quarters": [
       1,
-      0.87,
+      0.86,
       0.556
      ],
      "Suspended \u2013 Close Quarters": [
@@ -9620,7 +9620,7 @@
      ],
      "29": [
       1,
-      0.87,
+      0.86,
       0.556
      ],
      "12": [
@@ -9937,7 +9937,7 @@
      ],
      "evil_close_quarters/s02": [
       1,
-      0.86,
+      0.85,
       0.613
      ],
      "subway_maintenance/s01": [
@@ -10036,7 +10036,7 @@
      ],
      "no shaders, no 3D software. just these lines.": [
       1,
-      0.86,
+      0.85,
       0.613
      ],
      "a few lines of numpy, running to the beat": [
@@ -10169,7 +10169,7 @@
      ],
      "attractor": [
       1,
-      0.86,
+      0.85,
       0.613
      ],
      "spirograph": [
@@ -10241,7 +10241,7 @@
      ],
      "0.0": [
       5,
-      4.47,
+      4.46,
       0.404
      ]
     }
@@ -10359,14 +10359,14 @@
     "style": {
      "cinema": [
       16,
-      14.07,
+      14.06,
       0.497
      ]
     },
     "opening line": {
      "without": [
       16,
-      14.07,
+      14.06,
       0.497
      ]
     },
@@ -10625,7 +10625,7 @@
      ],
      "short": [
       5,
-      4.39,
+      4.38,
       0.599
      ],
      "full": [
@@ -10686,7 +10686,7 @@
      ],
      "dots": [
       3,
-      2.62,
+      2.61,
       0.592
      ],
      "blocks": [
@@ -11716,9 +11716,9 @@
    "weights": {}
   },
   "circle_atlas": {
-   "posts": 2,
-   "waiting": 2,
-   "typical_views": 801.5,
+   "posts": 3,
+   "waiting": 1,
+   "typical_views": 163.0,
    "weights": {
     "style": {
      "reveal": 1.0
@@ -11728,140 +11728,182 @@
     },
     "song": {
      "evil_close_quarters": 0.93,
-     "wont_be_the_same_again": 1.08
+     "wont_be_the_same_again": 1.03,
+     "recess_rewind": 1.05
     },
     "section": {
      "evil_close_quarters/s04": 0.93,
-     "wont_be_the_same_again/s05": 1.08
+     "wont_be_the_same_again/s05": 1.03,
+     "recess_rewind/s09": 1.05
     },
     "length": {
      "20-35s": 0.93,
-     "under 20s": 1.08
+     "under 20s": 1.06
     },
     "caption": {
      "the same math that compresses your music, drawing a map": 0.93,
-     "every outline is just circles turning inside circles. enough of them and you get a coastline": 1.08
+     "every outline is just circles turning inside circles. enough of them and you get a coastline": 1.03,
+     "the real border, traced by nothing but spinning circles": 1.05
     },
     "knob:ask": {
-     "early": 1.0
+     "early": 0.96,
+     "when": 1.05
     },
     "knob:country": {
      "Great Britain": 0.93,
-     "Finland": 1.08
+     "Finland": 1.03,
+     "Mexico": 1.05
     },
     "knob:cut": {
      "full": 0.93,
-     "tight": 1.08
+     "tight": 1.03,
+     "short": 1.05
     },
     "knob:palette": {
      "blueprint": 0.93,
-     "chalk": 1.08
+     "chalk": 1.03,
+     "night": 1.05
     }
    },
    "stats": {
     "style": {
      "reveal": [
-      2,
-      1.87,
-      0.506
+      3,
+      2.84,
+      0.505
      ]
     },
     "opening line": {
      "without": [
-      2,
-      1.87,
-      0.506
+      3,
+      2.84,
+      0.505
      ]
     },
     "song": {
      "evil_close_quarters": [
       1,
       0.92,
-      0.15
+      0.175
      ],
      "wont_be_the_same_again": [
       1,
       0.95,
-      0.85
+      0.625
+     ],
+     "recess_rewind": [
+      1,
+      0.97,
+      0.7
      ]
     },
     "section": {
      "evil_close_quarters/s04": [
       1,
       0.92,
-      0.15
+      0.175
      ],
      "wont_be_the_same_again/s05": [
       1,
       0.95,
-      0.85
+      0.625
+     ],
+     "recess_rewind/s09": [
+      1,
+      0.97,
+      0.7
      ]
     },
     "length": {
      "20-35s": [
       1,
       0.92,
-      0.15
+      0.175
      ],
      "under 20s": [
-      1,
-      0.95,
-      0.85
+      2,
+      1.92,
+      0.663
      ]
     },
     "caption": {
      "the same math that compresses your music, drawing a map": [
       1,
       0.92,
-      0.15
+      0.175
      ],
      "every outline is just circles turning inside circles. enough of them and you get a coastline": [
       1,
       0.95,
-      0.85
+      0.625
+     ],
+     "the real border, traced by nothing but spinning circles": [
+      1,
+      0.97,
+      0.7
      ]
     },
     "knob:ask": {
      "early": [
       2,
       1.87,
-      0.506
+      0.404
+     ],
+     "when": [
+      1,
+      0.97,
+      0.7
      ]
     },
     "knob:country": {
      "Great Britain": [
       1,
       0.92,
-      0.15
+      0.175
      ],
      "Finland": [
       1,
       0.95,
-      0.85
+      0.625
+     ],
+     "Mexico": [
+      1,
+      0.97,
+      0.7
      ]
     },
     "knob:cut": {
      "full": [
       1,
       0.92,
-      0.15
+      0.175
      ],
      "tight": [
       1,
       0.95,
-      0.85
+      0.625
+     ],
+     "short": [
+      1,
+      0.97,
+      0.7
      ]
     },
     "knob:palette": {
      "blueprint": [
       1,
       0.92,
-      0.15
+      0.175
      ],
      "chalk": [
       1,
       0.95,
-      0.85
+      0.625
+     ],
+     "night": [
+      1,
+      0.97,
+      0.7
      ]
     }
    },
