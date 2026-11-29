@@ -38,9 +38,9 @@
         {
           "account": "rocket_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-673b2878-1021-42d1-bf52-5749ec2de057",
           "last_error": null,
           "scheduled_for": "2026-11-29T17:45:00-05:00"
         }
@@ -49,7 +49,7 @@
         "instagram": "the save before the goal\n🎧 Suspended – @close__quarters #rocketleague #rlclips #rocketleagueclips #rlcs #gaming\n\nstream Suspended: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
