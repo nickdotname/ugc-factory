@@ -197,9 +197,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-053c18a2-a9ba-4ee6-b4d0-410137eac8e7",
           "last_error": null,
           "scheduled_for": "2026-11-30T14:37:00-05:00"
         }
@@ -208,7 +208,7 @@
         "instagram": "an object in a wind tunnel. the gusts come from the drums.\n🎧 Myth of Sisyphus – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
