@@ -1794,7 +1794,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 **knob:texture**
 - grain: weight 1.04 — 5 posts, 41 views, 2.8s watched, 3 shares+saves per 1,000 views
 - halftone: weight 0.99 — 3 posts, 24 views, 2.8s watched, 0 shares+saves per 1,000 views
-- none: weight 0.96 — 5 posts, 40 views, 2.2s watched, 0 shares+saves per 1,000 views
+- none: weight 0.97 — 5 posts, 40 views, 2.2s watched, 0 shares+saves per 1,000 views
 
 ## fourier_reveal
 
@@ -3200,7 +3200,7 @@ No posts with numbers yet.
 - shadow: weight 1.03 — 3 posts, 1755 views, 11.4s watched, 1 shares+saves per 1,000 views
 - group: weight 1.02 — 5 posts, 256 views, 11.0s watched, 0 shares+saves per 1,000 views
 - wheel: weight 0.97 — 3 posts, 472 views, 7.4s watched, 0 shares+saves per 1,000 views
-- cone: weight 0.91 — 3 posts, 209 views, 6.7s watched, 0 shares+saves per 1,000 views
+- cone: weight 0.92 — 3 posts, 209 views, 6.7s watched, 0 shares+saves per 1,000 views
 
 **knob:palette**
 - acid: weight 1.04 — 3 posts, 622 views, 11.0s watched, 0 shares+saves per 1,000 views
