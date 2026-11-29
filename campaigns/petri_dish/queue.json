@@ -91,9 +91,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-30e430d0-8275-47d9-9981-3fd61f421827",
           "last_error": null,
           "scheduled_for": "2026-11-29T17:54:00-05:00"
         }
@@ -102,7 +102,7 @@
         "instagram": "it looks alive. it is arithmetic\n🎧 Fixation – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nFixation is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
