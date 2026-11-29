@@ -98,8 +98,8 @@ jobs:
       - name: Does tonight use Remotion?
         id: remotion
         run: |
-          if [ -n "$CAMPAIGN" ]; then case "$CAMPAIGN" in notes_*) use=1 ;; *) use= ;; esac
-          elif grep -Eq "style: notes(_[a-z]+)?\b" studio/nightly.yaml; then use=1; fi
+          # 2026-11-29: the notes pages stay on PIL; Remotion is installed only for a style that uses it (none yet).
+          use=
           echo "use=${use:-}" >> "$GITHUB_OUTPUT"; echo "remotion: ${use:-no}"
 
       - uses: actions/setup-node@v4

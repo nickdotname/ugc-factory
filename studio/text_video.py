@@ -374,6 +374,9 @@ class Video:
 def pick_engine(seed):
     """'pil' or 'remotion' (knob `engine`), on dice of its own; only 'pil' (and no knob recorded) where Remotion
     cannot run, so a cloud session or a runner without node never records a choice it did not have."""
+    # 2026-11-29: the text pages stay as they are (Dylan: "they're doing fine as is"). Remotion draws a card only when
+    # asked for by name (CQ_KNOBS engine=remotion); nightly never offers it, so no page's look changes.
+    if K.FORCED.get('engine') != 'remotion': return 'pil'
     if not R.available():
         if K.FORCED.get('engine') == 'remotion': print('knobs: engine=remotion asked for, but remotion is not installed; drawing with pil', file=sys.stderr)
         return 'pil'
