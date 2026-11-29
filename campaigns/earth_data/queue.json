@@ -34,12 +34,22 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-11-29T12:35:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "loop it. the numbers are real.\n🎧 Talk – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -77,7 +87,17 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "song: Epilogue: Dismissal by @close__quarters. the full album EDUCATION is linked in our bio",
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "what is up there, what is flying, what is shaking\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Epilogue: Dismissal"
       },
@@ -120,7 +140,17 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "planes in the air at this exact moment\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Prologue: Before: link in bio"
       },
@@ -163,7 +193,17 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "♪ Fixation — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a day on earth, on the beat\n🎧 Fixation – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nFixation is out now. link in bio to stream it"
       },
@@ -206,7 +246,17 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "song: Suspended by @close__quarters. the full album EDUCATION is linked in our bio",
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "nothing in this video is made up\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Suspended"
       },
