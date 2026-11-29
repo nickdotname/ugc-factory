@@ -58,6 +58,14 @@ PALETTES = {'neon': [(255, 60, 200), (60, 200, 255), (255, 220, 60), (120, 255, 
 ESC_COUNTS = (1000, 1250, 1500)
 ESC_IN, ESC_END = 80.0, 470.0
 GOLD = [(255, 206, 128), (240, 168, 72), (205, 118, 36), (128, 64, 16), (46, 20, 6)]
+# the record's colour (gold the most), each middle-out like GOLD, with its lit wall and the ball's glow
+RING_PAL = {'gold': (GOLD, (255, 222, 150), (255, 150, 50)),
+            'silver': ([(236, 238, 246), (184, 188, 200), (124, 127, 138), (62, 63, 70), (16, 16, 20)], (240, 244, 255), (170, 190, 255)),
+            'rose': ([(255, 196, 196), (238, 136, 150), (192, 82, 108), (106, 36, 58), (36, 10, 20)], (255, 214, 220), (255, 110, 140)),
+            'teal': ([(176, 242, 232), (84, 204, 198), (32, 142, 148), (12, 72, 80), (4, 24, 30)], (200, 255, 246), (60, 220, 210))}
+RING_PAL_W = {'gold': 4, 'silver': 2, 'rose': 1, 'teal': 1}
+# groove weight: how wide a ring's line is when the rings are over a pixel apart, and how much grooves differ in sheen
+RING_WEIGHT = {'hair': (0.32, 2.2), 'fine': (0.45, 1.6), 'bold': (0.7, 1.1)}
 
 
 _FONTS = {}
@@ -324,8 +332,16 @@ class Video:
         0 before the video ends. Every ring's break frame is in self.cross; the counter and the audio filter read it."""
         K.drop('palette'); K.drop('hook')                      # one gold field, and the question always opens it
         self.hook = 'ask'
-        self.pal = [np.array(c, np.float32) for c in ((255, 196, 110), (255, 170, 80), (255, 222, 160))]
         r = random.Random(self.r.random())
+        # the EQ (a knob: own dice, so the other picks come out the same) and the look (plan.looks, not scored)
+        lk = random.Random(r.random())
+        self.eq = K.pick('eq', ['progress', 'burst'], random.Random(lk.random()), weights=[1, 1])
+        self.ring_pal = lk.choices(sorted(RING_PAL), weights=[RING_PAL_W[k] for k in sorted(RING_PAL)])[0]
+        self.ring_weight = lk.choice(sorted(RING_WEIGHT))
+        force = json.loads(os.environ.get('CQ_LOOKS') or '{}')                  # for review sheets: CQ_LOOKS='{"ring_palette": "teal"}'
+        self.ring_pal = force.get('ring_palette', self.ring_pal); self.ring_weight = force.get('ring_weight', self.ring_weight)
+        stops_, self.rim_col, self.glow_col = RING_PAL[self.ring_pal]
+        self.pal = [np.array(c, np.float32) for c in (stops_[0], stops_[1], self.rim_col)]
         N = self.N = r.choice(ESC_COUNTS); R0 = self.R0 = 9.0
         R_out = math.hypot(max(CX, W - CX), max(CY, H - CY)) + 3
         s = self.s = (R_out - ESC_IN) / (N - 1)
@@ -407,7 +423,32 @@ class Video:
         # the filter opens with the rings: fully open from the last escape (the drop hits clean)
         broken = np.searchsorted(cross, np.arange(n + 1), side='right')
         self.opened = np.clip(broken / max(1, int(np.searchsorted(cross, T, side='right'))), 0, 1)
+        if self.eq == 'burst': self.opened = self.burst_curve()
         self.build_field(r, cap)
+
+    def escape_runs(self):
+        """When the ball is breaking through, in frames: from each escape hit until it lands on the next wall,
+        consecutive ones merged (and any closed spell under 0.35 s between two), each held open at least 0.5 s;
+        the last runs from the last escape to the end."""
+        hits, n = self.hits, self.n
+        iv = [(hits[e], hits[e + 1] if e < self.kf else n) for e in self.esc]
+        runs = []
+        for a, b in iv:
+            if runs and a - runs[-1][1] < 0.35 * FPS: runs[-1][1] = max(runs[-1][1], b)
+            else: runs.append([a, b])
+        return [(a, n if b >= n else max(b, a + 0.5 * FPS)) for a, b in runs]
+
+    def burst_curve(self):
+        """The burst EQ: shut (filter at its floor) while the ball is bouncing inside a ring, opening in ~0.12 s
+        when a run of escapes starts and closing over ~0.25 s when the next ring stops it; open to the end from the
+        last escape. Per frame, 0..1, fed to sweep_lowpass like the progress curve."""
+        n = self.n; tgt = np.zeros(n + 1)
+        for a, b in self.escape_runs(): tgt[int(a):int(math.ceil(b)) + 1] = 1.0
+        up, down = 1.0 / (0.12 * FPS), 1.0 / (0.25 * FPS)
+        o = np.zeros(n + 1)
+        for i in range(1, n + 1):
+            o[i] = min(tgt[i], o[i - 1] + up) if tgt[i] > o[i - 1] else max(tgt[i], o[i - 1] - down)
+        return o
 
     def build_field(self, r, cap):
         """Everything about a pixel that does not change: which ring it is on, its colour, and when it dies; and the
@@ -420,17 +461,18 @@ class Video:
         valid = (u > -0.5) & (u < N - 0.5)
         # colour: gold at the middle to amber and dark umber at the corners; every groove its own sheen (a vinyl
         # record's texture); a soft highlight across it; drawn 3x3 per pixel so sub-pixel grooves average, not alias
-        sheen = 0.22 + 0.78 * np.array([r.random() for _ in range(N)]) ** 1.6
+        wid, con = RING_WEIGHT[self.ring_weight]
+        sheen = 0.22 + 0.78 * np.array([r.random() for _ in range(N)]) ** con
         sheen *= 1 + 0.2 * np.sin(np.arange(N) * 0.045 + r.uniform(0, 6))
         acc = np.zeros((H, W), np.float32)
         for oy in (-1 / 3, 0, 1 / 3):
             for ox in (-1 / 3, 0, 1 / 3):
                 uu = (np.hypot(dx + ox, dy + oy) - ESC_IN) / s; jj = np.clip(np.rint(uu), 0, N - 1).astype(np.int32)
-                line = np.exp(-((uu - jj) * s / 0.45) ** 2) if s > 1.0 else 1.0       # hair lines when there is room between
+                line = np.exp(-((uu - jj) * s / wid) ** 2) if s > 1.0 else 1.0       # hair lines when there is room between
                 acc += (sheen[jj] * line * ((uu > -0.5) & (uu < N - 0.5))).astype(np.float32)
         acc /= 9
         q = np.clip(rad / (math.hypot(max(CX, W - CX), max(CY, H - CY))), 0, 1)
-        stops = np.array([0, 0.2, 0.45, 0.75, 1.0], np.float32); cols = np.array(GOLD, np.float32)
+        stops = np.array([0, 0.2, 0.45, 0.75, 1.0], np.float32); cols = np.array(RING_PAL[self.ring_pal][0], np.float32)
         col = np.stack([np.interp(q, stops, cols[:, c]) for c in range(3)], -1).astype(np.float32)
         light = 0.8 + 0.35 * np.cos(th - 2.3) ** 4
         tex = (col * (0.8 * acc * light)[..., None]).astype(np.float32)
@@ -485,7 +527,7 @@ class Video:
         # ---- the wall: the innermost ring standing, lit
         if left > 0:
             wj = broken; Rw = float(self.rr[wj]); g = self.phase_r[wj] + self.spin_r[wj] * t; hw = self.hw[wj]
-            c = tuple(float(v) for v in np.array((255, 222, 150), np.float32) * min(1.0, 0.7 + 0.6 * fl))
+            c = tuple(float(v) for v in np.array(self.rim_col, np.float32) * min(1.0, 0.7 + 0.6 * fl))
             cv2.ellipse(lit, P(CX, CY), (int(Rw * 16), int(Rw * 16)), 0, math.degrees(g + hw), math.degrees(g + 2 * math.pi - hw), c, 3, cv2.LINE_AA, 4)
         # ---- what broke this frame flies off as sparks and streaks, taken from the pixels that just died
         if cols is not None and i > 0:
@@ -520,9 +562,9 @@ class Video:
         self.trail_img *= {'long': 0.93, 'short': 0.80, 'ribbon': 0.965}[self.trail] ** (30.0 / FPS)
         px0, py0 = self.prev.get(0, (x, y))
         if math.hypot(x - px0, y - py0) < 400:
-            cv2.line(self.trail_img, P(px0, py0), P(x, y), (230, 160, 80), max(2, int(1.2 * self.R0)), cv2.LINE_AA, 4)
+            cv2.line(self.trail_img, P(px0, py0), P(x, y), tuple(0.9 * float(c) for c in self.glow_col), max(2, int(1.2 * self.R0)), cv2.LINE_AA, 4)
         self.prev[0] = (x, y)
-        cv2.circle(lit, P(x, y), int((self.R0 + 9) * 16), (255, 150, 50), -1, cv2.LINE_AA, 4)
+        cv2.circle(lit, P(x, y), int((self.R0 + 9) * 16), tuple(float(c) for c in self.glow_col), -1, cv2.LINE_AA, 4)
         np.clip(lit, 0, 255, out=lit)
         im = Image.fromarray(lit.astype(np.uint8)); self.text_escape(ImageDraw.Draw(im), t, left, i)
         out = np.array(im); self.counter(out, left, i)
@@ -727,7 +769,7 @@ class Video:
                     if full: Image.fromarray(fr).save('%s_%d.png' % (full, i))
             sheet = Image.new('RGB', (360 * len(ims), 640))
             for j, im in enumerate(ims): sheet.paste(im, (360 * j, 0))
-            sheet.save(out); print('sheet', out, K.record()['knobs'], len(self.hits), 'hits'); return
+            sheet.save(out); print('sheet', out, K.record()['knobs'], getattr(self, 'ring_pal', ''), getattr(self, 'ring_weight', ''), len(self.hits), 'hits'); return
         tmp = out[:-4] + '.part.mp4'
         p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
                               '-c:v', 'libx264', '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-crf', os.environ.get('CQ_CRF', '19'),
@@ -742,7 +784,9 @@ class Video:
         r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', out])
         os.remove(tmp); os.remove(aud)
         if r.returncode: sys.exit('mux failed')
-        json.dump(K.record(), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
+        rec = K.record()
+        if self.scene == 'escape': rec['plan'] = {'looks': {'rings': self.N, 'ring_palette': self.ring_pal, 'ring_weight': self.ring_weight}}
+        json.dump(rec, open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
 
 
     def escape_audio(self, out):
@@ -755,7 +799,7 @@ class Video:
                         '-af', 'afade=t=in:d=0.15,afade=t=out:st=%.3f:d=0.6' % (dur - 0.6), '-c:a', 'pcm_f32le', wav], check=True)
         y, sr = sf.read(wav, dtype='float32', always_2d=True)
         q = np.interp(np.arange(len(y)) / sr * FPS, np.arange(len(self.opened)), self.opened)
-        sf.write(wet, sweep_lowpass(y, sr, q), sr, subtype='FLOAT')
+        sf.write(wet, sweep_lowpass(y, sr, q, f0=350.0 if self.eq == 'burst' else 300.0), sr, subtype='FLOAT')
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wet, '-c:a', 'aac', '-b:a', '192k', out], check=True)
         os.remove(wav); os.remove(wet)
 

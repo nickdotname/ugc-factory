@@ -48,3 +48,23 @@ def test_the_filter_opens_with_the_rings_and_ends_dry() -> None:
     assert early < 900 < 9000 < late, (early, late)
     assert np.allclose(out[-sr // 8:], y[-sr // 8:], atol=1e-5)               # fully open is the song untouched
     assert np.sqrt((out[: sr // 4] ** 2).mean()) < np.sqrt((y[: sr // 4] ** 2).mean())
+
+
+def test_burst_opens_on_escape_runs_and_shuts_between() -> None:
+    np = pytest.importorskip("numpy")
+    pytest.importorskip("cv2")
+    pytest.importorskip("soundfile")
+    sys.path.insert(0, str(REPO / "studio"))
+    pv = pytest.importorskip("physics_video")
+    from types import SimpleNamespace
+    fps = pv.FPS
+    hits = [int(x * fps) for x in (0.5, 1.0, 1.5, 2.0, 3.0, 3.1, 3.3, 5.0, 5.5, 6.0, 7.0)]
+    v = SimpleNamespace(hits=hits, n=int(8 * fps), esc=[1, 5, 6, 9], kf=9)
+    runs = pv.Video.escape_runs(v)
+    # 1.0 s alone (held 0.5 s), 3.1 and 3.3 merged until it lands at 5.0, the last escape to the end
+    assert runs == [(fps * 1.0, fps * 1.5), (int(3.1 * fps), int(5.0 * fps)), (int(6.0 * fps), v.n)]
+    v.escape_runs = lambda: runs
+    o = pv.Video.burst_curve(v)
+    assert o[int(0.9 * fps)] == 0 and o[int(1.3 * fps)] == 1 and o[int(2.5 * fps)] == 0
+    assert o[int(4.5 * fps)] == 1 and o[-1] == 1 and o[int(5.8 * fps)] == 0
+    assert np.abs(np.diff(o)).max() <= 1 / (0.12 * fps) + 1e-9                   # ramps, never a jump
