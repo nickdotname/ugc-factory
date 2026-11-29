@@ -825,6 +825,176 @@
       "overlay": null,
       "lineup_id": null,
       "variants": {}
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-11-29T09:00:57.498581Z",
+      "item_id": "68aa74f7-f20e-4f7f-aab2-95fc11056446",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "loop it. the numbers are real.\n🎧 Talk – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "loop it. the numbers are real.\n🎧 Talk – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nTalk is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.66,
+        "anchor_y": 0.701,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-11-29T09:00:57.498581Z",
+      "item_id": "96497e70-c4f8-4d59-9794-ff994b34bd77",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "what is up there, what is flying, what is shaking\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {
+        "instagram": "what is up there, what is flying, what is shaking\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Epilogue: Dismissal"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.703,
+        "anchor_y": 0.448,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-11-29T09:00:57.498581Z",
+      "item_id": "3bef8e0e-ed98-4ef3-accf-acd3e5add461",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "planes in the air at this exact moment\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "planes in the air at this exact moment\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Prologue: Before: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.397,
+        "anchor_y": 0.277,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-11-29T09:00:57.498581Z",
+      "item_id": "ba1f4344-02db-4729-afaa-1a00ac2f3c22",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a day on earth, on the beat\n🎧 Fixation – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "fixation",
+      "captions": {
+        "instagram": "a day on earth, on the beat\n🎧 Fixation – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nFixation is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.458,
+        "anchor_y": 0.436,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-11-29T09:00:57.498581Z",
+      "item_id": "4324a96f-a671-494c-bd08-a2ba49df0018",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "nothing in this video is made up\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "suspended",
+      "captions": {
+        "instagram": "nothing in this video is made up\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Suspended"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.262,
+        "anchor_y": 0.548,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
     }
   ]
 }

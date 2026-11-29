@@ -1,4 +1,220 @@
 {
-  "generated_at": "2026-11-29T08:32:09.094263Z",
-  "items": []
+  "generated_at": "2026-11-29T09:00:57.498581Z",
+  "items": [
+    {
+      "id": "68aa74f7-f20e-4f7f-aab2-95fc11056446",
+      "scheduled_for": "2026-11-29T12:35:00-05:00",
+      "rendered_at": "2026-11-29T09:00:57.498581Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-11-29/68aa74f7-f20e-4f7f-aab2-95fc11056446.mp4",
+      "caption": "loop it. the numbers are real.\n🎧 Talk – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.66,
+        "anchor_y": 0.701,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "posts": [],
+      "captions": {
+        "instagram": "loop it. the numbers are real.\n🎧 Talk – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nTalk is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "96497e70-c4f8-4d59-9794-ff994b34bd77",
+      "scheduled_for": "2026-11-29T14:47:00-05:00",
+      "rendered_at": "2026-11-29T09:00:57.498581Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-11-29/96497e70-c4f8-4d59-9794-ff994b34bd77.mp4",
+      "caption": "what is up there, what is flying, what is shaking\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.703,
+        "anchor_y": 0.448,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Epilogue: Dismissal by @close__quarters. the full album EDUCATION is linked in our bio",
+      "posts": [],
+      "captions": {
+        "instagram": "what is up there, what is flying, what is shaking\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Epilogue: Dismissal"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "3bef8e0e-ed98-4ef3-accf-acd3e5add461",
+      "scheduled_for": "2026-11-29T16:59:00-05:00",
+      "rendered_at": "2026-11-29T09:00:57.498581Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-11-29/3bef8e0e-ed98-4ef3-accf-acd3e5add461.mp4",
+      "caption": "planes in the air at this exact moment\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.397,
+        "anchor_y": 0.277,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
+      "posts": [],
+      "captions": {
+        "instagram": "planes in the air at this exact moment\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Prologue: Before: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "ba1f4344-02db-4729-afaa-1a00ac2f3c22",
+      "scheduled_for": "2026-11-29T19:11:00-05:00",
+      "rendered_at": "2026-11-29T09:00:57.498581Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-11-29/ba1f4344-02db-4729-afaa-1a00ac2f3c22.mp4",
+      "caption": "a day on earth, on the beat\n🎧 Fixation – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_01.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.458,
+        "anchor_y": 0.436,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "fixation",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Fixation — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "posts": [],
+      "captions": {
+        "instagram": "a day on earth, on the beat\n🎧 Fixation – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nFixation is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "4324a96f-a671-494c-bd08-a2ba49df0018",
+      "scheduled_for": "2026-11-29T21:23:00-05:00",
+      "rendered_at": "2026-11-29T09:00:57.498581Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-11-29/4324a96f-a671-494c-bd08-a2ba49df0018.mp4",
+      "caption": "nothing in this video is made up\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.262,
+        "anchor_y": 0.548,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Suspended by @close__quarters. the full album EDUCATION is linked in our bio",
+      "posts": [],
+      "captions": {
+        "instagram": "nothing in this video is made up\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Suspended"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }
