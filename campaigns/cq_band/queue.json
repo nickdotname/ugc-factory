@@ -91,9 +91,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d7efc71c-4b1b-4fc2-9460-fabec04491f1",
           "last_error": null,
           "scheduled_for": "2026-12-01T09:50:00-05:00"
         }
@@ -102,7 +102,7 @@
         "instagram": "a song for the walk home\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
