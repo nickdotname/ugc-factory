@@ -1,118 +1,12 @@
 {
-  "generated_at": "2026-11-29T12:43:29.338399Z",
+  "generated_at": "2026-11-29T13:35:15.327155Z",
   "items": [
     {
-      "id": "738c2c76-07a7-49dc-bc27-425683911519",
+      "id": "9da9111e-8396-4f2c-928f-1c0a15294559",
       "scheduled_for": "2026-11-29T12:33:00-05:00",
-      "rendered_at": "2026-11-29T09:54:11.915011Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-11-29/738c2c76-07a7-49dc-bc27-425683911519.mp4",
-      "caption": "one try. the reveal is exact\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.381,
-        "anchor_y": 0.491,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-af14a3fc-98fd-4631-ad77-12b31b2881c6",
-          "last_error": null,
-          "scheduled_for": "2026-11-29T12:33:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "one try. the reveal is exact\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Evil Close Quarters: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "5190e32c-80b5-4072-85ad-5f496ab472a6",
-      "scheduled_for": "2026-11-29T16:13:00-05:00",
-      "rendered_at": "2026-11-29T09:54:11.915011Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-11-29/5190e32c-80b5-4072-85ad-5f496ab472a6.mp4",
-      "caption": "everything here moves on a kick or a snare\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.426,
-        "anchor_y": 0.732,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Epilogue: Dismissal by @close__quarters, off EDUCATION",
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-9935dcd3-53b7-4ff7-848e-619f5d595a41",
-          "last_error": null,
-          "scheduled_for": "2026-11-29T16:13:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "everything here moves on a kick or a snare\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nEpilogue: Dismissal is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "ef291a9c-7f86-4939-be9e-d500caeb5c1d",
-      "scheduled_for": "2026-11-29T19:53:00-05:00",
-      "rendered_at": "2026-11-29T12:43:29.338399Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-11-29/ef291a9c-7f86-4939-be9e-d500caeb5c1d.mp4",
-      "caption": "your ears are allowed to help\n🎧 Subway Maintenance – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "rendered_at": "2026-11-29T13:35:15.327155Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-11-29/9da9111e-8396-4f2c-928f-1c0a15294559.mp4",
+      "caption": "a test that keeps time\n🎧 Silver and Gold – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
       "title": null,
       "parts": {
         "hook": "hook_01.mp4",
@@ -122,9 +16,9 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.717,
-        "anchor_y": 0.711,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.632,
+        "anchor_y": 0.503,
+        "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -134,28 +28,18 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "subway_maintenance",
+      "creative": "silver_and_gold",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Subway Maintenance by @close__quarters. the full album EDUCATION is linked in our bio",
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-98af2575-7c67-49c7-afc3-5209a83e2872",
-          "last_error": null,
-          "scheduled_for": "2026-11-29T19:53:00-05:00"
-        }
-      ],
+      "first_comment": "🎧 Silver and Gold – @close__quarters (EDUCATION, out now)",
+      "posts": [],
       "captions": {
-        "instagram": "your ears are allowed to help\n🎧 Subway Maintenance – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Subway Maintenance"
+        "instagram": "a test that keeps time\n🎧 Silver and Gold – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Silver and Gold: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
