@@ -144,9 +144,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-15006d7d-39dc-4809-8376-ce96fa0f0b53",
           "last_error": null,
           "scheduled_for": "2026-12-01T13:20:00-05:00"
         }
@@ -155,7 +155,7 @@
         "instagram": "this one's for the overthinkers\nEvil Close Quarters – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
