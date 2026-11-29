@@ -11,9 +11,10 @@
   "id": "igo-f2ad8f26-ee16-4750-9157-87a670019eb5",
   "scheduled_for": "2026-11-29T17:14:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-11-29/f8bfd5b6-f256-40de-bf7b-fe080393711b.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "second court video in a day on ascii.terminal.dreams (two courts rendered the same night 2026-11-29); not sent"
 }
