@@ -144,18 +144,18 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-11-29T19:25:00-05:00"
         }
       ],
       "captions": {
         "instagram": "film played back in a terminal, cut to the beat\n🎧 Prologue: Before – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
