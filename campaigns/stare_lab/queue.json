@@ -144,9 +144,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7122abfb-36ac-433b-b357-b642b05e7793",
           "last_error": null,
           "scheduled_for": "2026-12-01T12:37:00-05:00"
         }
@@ -155,7 +155,7 @@
         "instagram": "everything here is drawn in code. the strange part happens in you\n🎧 Silver and Gold – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Silver and Gold"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
