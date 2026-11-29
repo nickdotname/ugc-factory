@@ -692,9 +692,11 @@ class YouTubePublisher(Publisher):
         max_late: timedelta = DEFAULT_MAX_LATE,
         max_attempts: int = 3,
         send_next: bool = False,
+        hold: Any = None,
     ) -> list[dict[str, Any]]:
         """Send every held post whose slot has arrived. Returns what changed.
 
+        ``hold`` is accepted for the same call as Instagram's and not used yet.
         A credentials failure stops that channel for the run; a quota failure
         stops every channel, because the budget is the project's.
         """

@@ -483,3 +483,15 @@ def test_a_video_is_held_once_per_account(tmp_path):
     b = publisher.create_post(request(video_url="https://example.test/v/same.mp4", scheduled_for=NOW + timedelta(hours=5)))
     assert a.post_id == b.post_id
     assert publisher.queue_state(CHANNEL).depth == 1
+
+
+def test_a_paused_campaigns_held_post_is_cancelled_not_sent(tmp_path):
+    """Pausing a campaign stops what it already booked, not only new renders."""
+    import src.cli as cli
+    from unittest import mock
+    hold = None
+    with mock.patch.object(cli, "load_campaign", side_effect=lambda d, slug: mock.Mock(posting=mock.Mock(paused=slug == "notes_date"))):
+        hold = cli._paused_campaign_hold(mock.Mock())
+        assert hold({"video_url": "https://x/v/render-notes_date-2026-11-29/a.mp4"})
+        assert hold({"video_url": "https://x/v/render-notes_her-2026-11-29/a.mp4"}) is None
+        assert hold({"video_url": "https://elsewhere/a.mp4"}) is None

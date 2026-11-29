@@ -640,6 +640,7 @@ class InstagramPublisher(Publisher):
         max_attempts: int = 3,
         send_next: bool = False,
         min_gap: timedelta = MIN_GAP,
+        hold: Callable[[dict[str, Any]], str | None] | None = None,
     ) -> list[dict[str, Any]]:
         """Send every held post whose slot has arrived. Returns what changed.
 
@@ -674,6 +675,13 @@ class InstagramPublisher(Publisher):
         for item in waiting:
             channel = str(item.get("channel_id"))
             due = _parse_dt(item.get("scheduled_for"))
+            why = hold(item) if hold is not None and item.get("status") == QUEUED else None
+            if why:                                           # its campaign was paused after it was booked: it never goes out
+                item["status"] = CANCELLED
+                item["error"] = why
+                self.touched.append(self.outbox.save(item)); changed.append(item)
+                self._log.info("instagram_held_post_cancelled", post_id=item["id"], reason=why)
+                continue
             if item.get("status") == QUEUED and (channel, item.get("video_url")) in posted:
                 item["status"] = FAILED                       # this account already posted this exact video
                 item["error"] = "this video was already posted on this account; not sent again"
