@@ -38,9 +38,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-eff018d9-d847-4d07-973b-bf8c77fbf8f4",
           "last_error": null,
           "scheduled_for": "2026-11-29T12:50:00-05:00"
         }
@@ -49,7 +49,7 @@
         "instagram": "watch the letters move with the kick\n🎧 Full Ride – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
