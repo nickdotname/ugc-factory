@@ -251,6 +251,108 @@
       "overlay": null,
       "lineup_id": null,
       "variants": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-11-29T12:02:59.386428Z",
+      "item_id": "23ff5d47-436e-4fbf-bc1c-410954ca0b29",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the colour around a thing changes the colour you see. not the colour it is\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "creative": "passage_waiting",
+      "captions": {
+        "instagram": "the colour around a thing changes the colour you see. not the colour it is\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Passage (Waiting): link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.348,
+        "anchor_y": 0.495,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-11-29T12:02:59.386428Z",
+      "item_id": "91e14d9f-31f7-4249-9ecf-003f37e64da2",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "one dot, a few seconds, and your eyes do the rest\n🎧 Myth of Sisyphus – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {
+        "instagram": "one dot, a few seconds, and your eyes do the rest\n🎧 Myth of Sisyphus – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nMyth of Sisyphus is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.648,
+        "anchor_y": 0.307,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-11-29T12:02:59.386428Z",
+      "item_id": "fa20fac5-4115-4f1c-82a9-9692a494bfed",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "everything here is drawn in code. the strange part happens in you\n🎧 Silver and Gold – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "creative": "silver_and_gold",
+      "captions": {
+        "instagram": "everything here is drawn in code. the strange part happens in you\n🎧 Silver and Gold – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Silver and Gold"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.277,
+        "anchor_y": 0.587,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
     }
   ]
 }
