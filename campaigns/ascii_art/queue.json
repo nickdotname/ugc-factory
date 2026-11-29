@@ -197,9 +197,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ed022a2f-6e34-4661-b941-914b1a53c05f",
           "last_error": null,
           "scheduled_for": "2026-11-29T19:26:00-05:00"
         }
@@ -208,7 +208,7 @@
         "instagram": "the brighter the spot, the denser the letter\n🎧 Myth of Sisyphus – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nlink in bio to stream Myth of Sisyphus"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
