@@ -38,9 +38,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-99dbadf8-3fee-42d3-8166-7480a662623d",
           "last_error": null,
           "scheduled_for": "2026-11-29T12:37:00-05:00"
         }
@@ -49,7 +49,7 @@
         "instagram": "your eyes get tired of what they're looking at and, for a few seconds, show you the opposite\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
