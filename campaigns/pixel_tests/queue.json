@@ -144,9 +144,9 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-98af2575-7c67-49c7-afc3-5209a83e2872",
           "last_error": null,
           "scheduled_for": "2026-11-29T19:53:00-05:00"
         }
@@ -155,7 +155,7 @@
         "instagram": "your ears are allowed to help\n🎧 Subway Maintenance – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Subway Maintenance"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
