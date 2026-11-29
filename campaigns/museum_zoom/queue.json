@@ -38,9 +38,9 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-75e9e577-8789-4e4c-981d-f43870247c7d",
           "last_error": null,
           "scheduled_for": "2026-11-29T12:12:00-05:00"
         }
@@ -49,7 +49,7 @@
         "instagram": "someone made this by hand, every line of it\n🎧 Prologue: Before – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
