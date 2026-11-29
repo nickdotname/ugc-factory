@@ -2975,7 +2975,7 @@ No posts with numbers yet.
 - archive footage, played in a terminal: weight 0.99 — 1 post, 127 views, 2.7s watched, 0 shares+saves per 1,000 views
 
 **knob:cell**
-- 14: weight 1.06 — 4 posts, 120 views, 3.5s watched, 13 shares+saves per 1,000 views
+- 14: weight 1.05 — 4 posts, 120 views, 3.5s watched, 13 shares+saves per 1,000 views
 - 12: weight 0.98 — 7 posts, 112 views, 2.2s watched, 6 shares+saves per 1,000 views
 - 18: weight 0.97 — 4 posts, 109 views, 2.6s watched, 5 shares+saves per 1,000 views
 

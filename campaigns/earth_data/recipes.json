@@ -5,7 +5,8 @@
    "scene": [
     "satellites",
     "flights",
-    "quakes"
+    "quakes",
+    "iss"
    ],
    "palette": [
     "blueprint",
@@ -21,6 +22,21 @@
    "hook": [
     "fact",
     "question"
+   ],
+   "place": [
+    "Istanbul",
+    "New York",
+    "Chicago",
+    "Atlanta",
+    "Dallas",
+    "Denver",
+    "Los Angeles",
+    "San Francisco",
+    "Miami",
+    "Toronto",
+    "Tokyo",
+    "Hong Kong",
+    "Bangkok"
    ]
   }
  },
@@ -654,6 +670,189 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "suspended",
+   "file": "suspended_s03_earth_695699.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "earth",
+   "seed": 695699,
+   "window": [
+    58.11,
+    67.34
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "question",
+    "place": "Atlanta",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.61,
+    "bass": 0.43,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "talk",
+   "file": "talk_s06_earth_948249.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "earth",
+   "seed": 948249,
+   "window": [
+    118.11,
+    125.98
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "question",
+    "place": "Istanbul",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.97,
+    "drums": 0.84,
+    "bass": 0.83,
+    "other": 0.4
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "prologue",
+   "file": "prologue_s04_earth_660310.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "earth",
+   "seed": 660310,
+   "window": [
+    95.93,
+    102.48
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "fact",
+    "place": "Tokyo",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.52,
+    "bass": 0.68,
+    "other": 0.25
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_earth_862525.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "earth",
+   "seed": 862525,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "quakes",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "fact",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "fixation",
+   "file": "fixation_s02_earth_57683.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "earth",
+   "seed": 57683,
+   "window": [
+    91.71,
+    101.69
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "question",
+    "place": "Toronto",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.95,
+    "drums": 0.9,
+    "bass": 0.65,
+    "other": 0.5
+   },
+   "lyrics_proven": true,
+   "clip": "hook_01.mp4"
   }
- ]
+ ],
+ "odds": {
+  "earth": {
+   "scene": {
+    "satellites": 1.0,
+    "flights": 4.0,
+    "quakes": 2.0,
+    "iss": 2.0
+   },
+   "hook": {
+    "fact": 1.0,
+    "question": 2.0
+   },
+   "place": {
+    "Istanbul": 34.0,
+    "New York": 73.0,
+    "Chicago": 75.0,
+    "Atlanta": 44.0,
+    "Dallas": 55.0,
+    "Denver": 59.0,
+    "Los Angeles": 81.0,
+    "San Francisco": 38.0,
+    "Miami": 37.0,
+    "Toronto": 38.0,
+    "Tokyo": 54.0,
+    "Hong Kong": 48.0,
+    "Bangkok": 58.0
+   }
+  }
+ }
 }
