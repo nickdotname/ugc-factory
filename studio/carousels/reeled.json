@@ -559,5 +559,33 @@
   ],
   "seed": 796898,
   "collab": []
+ },
+ {
+  "slug": "myspace-music",
+  "part": 2,
+  "date": "2026-11-29",
+  "post": "igo-a54e6811-14a2-4154-bedc-51296073225f",
+  "account": "nostalgia_ig",
+  "song": "evil-close-quarters",
+  "window": [
+   36.23,
+   53.73
+  ],
+  "seed": 782479,
+  "collab": []
+ },
+ {
+  "slug": "northwoods",
+  "part": 2,
+  "date": "2026-11-29",
+  "post": "igo-e95b2ab7-046b-4318-baba-4b1d7505b7ee",
+  "account": "psychedelic_station_ig",
+  "song": "notta-problem",
+  "window": [
+   26.31,
+   45.51
+  ],
+  "seed": 9044,
+  "collab": []
  }
 ]
