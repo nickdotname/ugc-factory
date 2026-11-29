@@ -197,9 +197,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-bf7ede49-d426-4e41-82dc-b85600ca67b9",
           "last_error": null,
           "scheduled_for": "2026-11-29T19:11:00-05:00"
         }
@@ -208,7 +208,7 @@
         "instagram": "a day on earth, on the beat\n🎧 Fixation – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nFixation is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
