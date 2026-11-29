@@ -217,19 +217,19 @@ def frame(i):
     n, u = folded(k)
     # the count and the height, top left, once folding starts
     if ASK - 0.5 <= k < MEANS:
-        ptext(c, 'FOLD %03d' % n, 12, 104, 2, (120, 200, 255))
-        ptext(c, fmt(height(k)), 12, 124, 2, (255, 214, 90))
-    # the question, then the answer
+        ptext(c, 'FOLD %03d' % n, 28, 118, 2, (120, 200, 255))
+        ptext(c, fmt(height(k)), 28, 138, 2, (255, 214, 90))
+    # the question, then the answer (boxes start at y 66+ on the 270x480 canvas: 264 px, below Instagram's top bar)
     if k < ASK:
-        ptext(c, 'HOW MANY FOLDS', LW // 2, 56, 2, (255, 255, 255), align='c', box=(14, 12, 30))
-        ptext(c, 'TO REACH THE %s?' % TARGET.upper(), LW // 2, 76, 2, (255, 255, 255), align='c', box=(14, 12, 30))
+        ptext(c, 'HOW MANY FOLDS', LW // 2, 70, 2, (255, 255, 255), align='c', box=(14, 12, 30))
+        ptext(c, 'TO REACH THE %s?' % TARGET.upper(), LW // 2, 90, 2, (255, 255, 255), align='c', box=(14, 12, 30))
     elif k >= END + 0.5:
-        ptext(c, 'FOLD %d:' % N, LW // 2, 56, 3, (255, 214, 90), align='c', box=(14, 12, 30))
-        ptext(c, 'PAST THE %s' % TARGET.upper(), LW // 2, 84, 2, (255, 255, 255), align='c', box=(14, 12, 30))
+        ptext(c, 'FOLD %d:' % N, LW // 2, 70, 3, (255, 214, 90), align='c', box=(14, 12, 30))
+        ptext(c, 'PAST THE %s' % TARGET.upper(), LW // 2, 98, 2, (255, 255, 255), align='c', box=(14, 12, 30))
         if k >= MEANS:                                           # where the count was: what it means
-            ptext(c, '0.1 MM, DOUBLED', LW // 2, 108, 2, (255, 214, 90), align='c', box=(14, 12, 30))
-            ptext(c, '%d TIMES.' % N, LW // 2, 128, 2, (255, 214, 90), align='c', box=(14, 12, 30))
-        if k >= FAR: ptext(c, 'THE %s: %s AWAY' % (TARGET.upper(), DIST[TARGET]), LW // 2, 152, 1, (200, 210, 230), align='c', box=(14, 12, 30))
+            ptext(c, '0.1 MM, DOUBLED', LW // 2, 122, 2, (255, 214, 90), align='c', box=(14, 12, 30))
+            ptext(c, '%d TIMES.' % N, LW // 2, 142, 2, (255, 214, 90), align='c', box=(14, 12, 30))
+        if k >= FAR: ptext(c, 'THE %s: %s AWAY' % (TARGET.upper(), DIST[TARGET]), LW // 2, 166, 1, (200, 210, 230), align='c', box=(14, 12, 30))
     big = cv2.resize(np.clip(c, 0, 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST).astype(np.float32)
     paste(big, text(CREDIT, F(DEJAVU, 28), (230, 230, 240), stroke=3), W / 2, 1490)
     return np.clip(big, 0, 255).astype(np.uint8)

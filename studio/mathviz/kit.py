@@ -130,12 +130,29 @@ def chip(st, n, s, color):
         _MC[k] = _prep(im)
     return _MC[k]
 
-def chips(c, st, k, seq, y=330):
-    """The numbered steps: each pops in on its beat and is gone by the next one's, so two never overlap."""
+# Instagram covers the top ~250 px, the bottom ~420 px and the right ~150 px of a reel with its own bar, buttons and
+# caption. Words a scene needs read go between SAFE_TOP and SAFE_BOTTOM and, centred, no wider than SAFE_W
+# (2 x (930 - 540)); say() shrinks a line until it fits.
+SAFE_TOP, SAFE_BOTTOM, SAFE_W = 250, 1500, 780
+
+def fit(s, path, size, maxw=SAFE_W):
+    """The font at this size, or smaller if the line would be wider than maxw."""
+    f = F(path, size)
+    while size > 18 and f.getlength(s) > maxw: size -= 2; f = F(path, size)
+    return f
+
+def say(s, path, size, color, maxw=SAFE_W):
+    """A text sprite no wider than maxw (shrunk to fit)."""
+    return text(s, fit(s, path, size, maxw), color)
+
+def chips(c, st, k, seq, y=352):
+    """The numbered steps: each pops in on its beat and is gone by the next one's, so two never overlap. They sit
+    under the credit row (CREDIT_AT, y 268) with room for the pop's overshoot, and never wider than SAFE_W."""
     for a, b, n, words, color in seq:
         if a <= k < b:
             e = float(ease_back((k - a) / 0.45)); out = 1 - float(ease_out((k - (b - 0.3)) / 0.3))
-            paste(c, chip(st, n, words, color), W / 2, y, e, min(1, e) * out)
+            sp = chip(st, n, words, color); s = min(1.0, SAFE_W * SS / sp.shape[1])
+            paste(c, sp, W / 2, y, e * s, min(1, e) * out)
 
 def _prep(im):
     a = np.asarray(im).astype(np.float32) / 255.0

@@ -75,19 +75,19 @@ def frame(i):
         n = 2 * harmonics(k) - 1
         pop = float(ease_back((k - math.floor(k)) / 0.35)) if k >= ADD else float(ease_back((k - ONE) / 0.4))
         term = r'$\sin x$' if n == 1 else r'$+\ \frac{\sin %dx}{%d}$' % (n, n)
-        paste(c, tex(term, 64, ST.hx(ST.a)), W / 2, 1230, pop * (1 + 0.05 * kick), min(1.0, pop + 0.3) if k >= ADD else min(1, pop))
+        paste(c, tex(term, 64, ST.hx(ST.a)), W / 2, 1170, pop * (1 + 0.05 * kick), min(1.0, pop + 0.3) if k >= ADD else min(1, pop))
         cnt = harmonics(k)
-        paste(c, text('%d sine wave%s' % (cnt, '' if cnt == 1 else 's'), F(MONO, 62), ST.fg), W / 2, 1390, 1 + 0.04 * kick, float(ease_out((k - ONE - 0.2) / 0.5)))
-    if DROP <= k < END: paste(c, text('a prism for sound.', F(FONT, 70), ST.c), W / 2, 1210, float(ease_back((k - DROP - 0.3) / 0.5)), window(k, DROP + 0.3, END - 0.5))
+        paste(c, text('%d sine wave%s' % (cnt, '' if cnt == 1 else 's'), F(MONO, 62), ST.fg), W / 2, 1300, 1 + 0.04 * kick, float(ease_out((k - ONE - 0.2) / 0.5)))
+    if DROP <= k < END: paste(c, text('a prism for sound.', F(FONT, 70), ST.c), W / 2, 1128, float(ease_back((k - DROP - 0.3) / 0.5)), window(k, DROP + 0.3, END - 0.5))
     FORM = DROP + Q(4, 1)                                  # the formula and its author
     if FORM <= k < END:
-        paste(c, tex(r'$f(x) = \frac{4}{\pi}\sum_{n=1}^{\infty}\frac{\sin\left((2n-1)x\right)}{2n-1}$', 58, ST.hx(ST.fg)), W / 2, 1440, float(ease_back((k - FORM) / 0.5)), window(k, FORM, END - 0.5))
-        paste(c, text('Joseph Fourier, 1807', F(INTER, 44), ST.muted), W / 2, 1610, 1, window(k, FORM + Q(2, 1), END - 0.5))
-        paste(c, text('the idea behind how music gets compressed', F(INTER, 38), ST.muted), W / 2, 1680, 1, window(k, FORM + Q(4, 2.5), END - 0.5))
+        paste(c, tex(r'$f(x) = \frac{4}{\pi}\sum_{n=1}^{\infty}\frac{\sin\left((2n-1)x\right)}{2n-1}$', 48, ST.hx(ST.fg)), W / 2, 1272, float(ease_back((k - FORM) / 0.5)), window(k, FORM, END - 0.5))
+        paste(c, text('Joseph Fourier, 1807', F(INTER, 42), ST.muted), W / 2, 1405, 1, window(k, FORM + Q(2, 1), END - 0.5))
+        paste(c, say('the idea behind how music gets compressed', INTER, 38, ST.muted), W / 2, 1462, 1, window(k, FORM + Q(4, 2.5), END - 0.5))
     if END <= k:
-        e = float(ease_back((k - END) / 0.45)); paste(c, text('every sound', F(FONT, 84), ST.fg), W / 2, 1290, e, min(1, e))
-        e = float(ease_back((k - END - 1) / 0.45)); paste(c, text('= sine waves.', F(FONT, 110), ST.d), W / 2, 1410, e * (1 + 0.05 * kick), min(1, e))
-        paste(c, text('%d circles. one square wave.' % NMAX, F(INTER, 40), ST.muted), W / 2, 1560, 1, float(ease_out((k - END - Q(4, 2.5)) / 0.6)))
+        e = float(ease_back((k - END) / 0.45)); paste(c, text('every sound', F(FONT, 84), ST.fg), W / 2, 1170, e, min(1, e))
+        e = float(ease_back((k - END - 1) / 0.45)); paste(c, text('= sine waves.', F(FONT, 110), ST.d), W / 2, 1290, e * (1 + 0.05 * kick), min(1, e))
+        paste(c, say('that square was %d sine waves added up.' % NMAX, INTER, 42, ST.muted), W / 2, 1420, 1, float(ease_out((k - END - Q(4, 2.5)) / 0.6)))
     amp, ph = shake_at(k, HITS, ST)
     zoom = 1 + 0.045 * float(ease_in_out((k - ADD) / (DROP - ADD))) * (1 - float(ease_in_out((k - DROP) / 2))) + 0.010 * kick
     o = finish(c, k, amp, ph, zoom, W / 2, CY0, ST)
