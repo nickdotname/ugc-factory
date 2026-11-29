@@ -1600,6 +1600,49 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_liminal_183919.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "liminal",
+   "seed": 183919,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "place": "lab",
+    "laps": 4,
+    "year": 2002,
+    "pace": "walk",
+    "tint": "cold",
+    "tape": "chewed",
+    "label": "none",
+    "stamp": "none",
+    "hook": "you're the last one in the computer lab. every screen goes black",
+    "lyrics": null
+   },
+   "knobs": {
+    "place": "lab",
+    "pace": "walk",
+    "tint": "cold",
+    "tape": "chewed",
+    "label": "none",
+    "stamp": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "menu": {

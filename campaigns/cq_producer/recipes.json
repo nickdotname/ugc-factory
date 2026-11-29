@@ -17812,6 +17812,393 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_producer_541436.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "producer",
+   "seed": 541436,
+   "window": [
+    33.78,
+    56.16
+   ],
+   "plan": {
+    "story": "build",
+    "first": "Drums",
+    "steps": [
+     [
+      33.78,
+      [
+       "Drums"
+      ],
+      "DRUMS ONLY"
+     ],
+     [
+      36.743,
+      [
+       "Bass",
+       "Drums"
+      ],
+      "+ BASS"
+     ],
+     [
+      38.224,
+      [
+       "Bass",
+       "Drums",
+       "Other"
+      ],
+      "+ INSTRUMENTS"
+     ],
+     [
+      39.706,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "FULL MIX"
+     ]
+    ],
+    "drop": 39.706,
+    "line": "the beat on its own, then everything",
+    "pal": [
+     [
+      255,
+      196,
+      92
+     ],
+     [
+      255,
+      92,
+      120
+     ],
+     [
+      110,
+      170,
+      255
+     ],
+     [
+      90,
+      225,
+      170
+     ]
+    ],
+    "bg": [
+     12,
+     13,
+     17
+    ],
+    "punch": 0.015,
+    "caption": "montserrat",
+    "segs": [
+     [
+      33.78,
+      [
+       null,
+       110
+      ],
+      0,
+      []
+     ]
+    ],
+    "hook": "the beat on its own, then everything",
+    "hook_angle": "story",
+    "hook_mode": "story",
+    "faces": false
+   },
+   "knobs": {
+    "story": "build",
+    "colours": "0",
+    "first": "Drums",
+    "punch": "0.015",
+    "caption": "montserrat",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02-s03_producer_768981.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02-s03",
+   "style": "producer",
+   "seed": 768981,
+   "window": [
+    32.75,
+    49.65
+   ],
+   "plan": {
+    "story": "strip",
+    "first": "Vocals",
+    "steps": [
+     [
+      32.75,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "FULL MIX"
+     ],
+     [
+      36.13,
+      [
+       "Vocals"
+      ],
+      "VOCAL ONLY"
+     ],
+     [
+      39.511,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "ALL BACK IN"
+     ]
+    ],
+    "drop": 39.511,
+    "line": "what the vocal sounds like with nothing under it",
+    "pal": [
+     [
+      150,
+      255,
+      180
+     ],
+     [
+      255,
+      150,
+      80
+     ],
+     [
+      120,
+      190,
+      255
+     ],
+     [
+      240,
+      230,
+      120
+     ]
+    ],
+    "bg": [
+     12,
+     13,
+     17
+    ],
+    "punch": 0.03,
+    "caption": "anton",
+    "segs": [
+     [
+      32.75,
+      [
+       null,
+       110
+      ],
+      0,
+      []
+     ]
+    ],
+    "hook": "what the vocal sounds like with nothing under it",
+    "hook_angle": "story",
+    "hook_mode": "story",
+    "faces": true,
+    "face_block": 6
+   },
+   "knobs": {
+    "story": "strip",
+    "colours": "2",
+    "first": "Vocals",
+    "punch": "0.03",
+    "caption": "anton",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.92,
+    "bass": 0.9,
+    "other": 0.15
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "suspended",
+   "file": "suspended_s03_producer_506048.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "producer",
+   "seed": 506048,
+   "window": [
+    58.11,
+    70.42
+   ],
+   "plan": {
+    "story": "strip",
+    "first": "Drums",
+    "steps": [
+     [
+      58.11,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "FULL MIX"
+     ],
+     [
+      61.187,
+      [
+       "Drums"
+      ],
+      "DRUMS ONLY"
+     ],
+     [
+      64.264,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "ALL BACK IN"
+     ]
+    ],
+    "drop": 64.264,
+    "line": "the song, then the drums alone",
+    "pal": [
+     [
+      250,
+      250,
+      250
+     ],
+     [
+      255,
+      210,
+      60
+     ],
+     [
+      90,
+      220,
+      160
+     ],
+     [
+      255,
+      120,
+      200
+     ]
+    ],
+    "bg": [
+     12,
+     13,
+     17
+    ],
+    "punch": 0.03,
+    "caption": "anton",
+    "segs": [
+     [
+      58.11,
+      [
+       null,
+       110
+      ],
+      0,
+      []
+     ]
+    ],
+    "hook": "the song, then the drums alone",
+    "hook_angle": "story",
+    "hook_mode": "story",
+    "faces": true,
+    "face_block": 5
+   },
+   "knobs": {
+    "story": "strip",
+    "colours": "1",
+    "first": "Drums",
+    "punch": "0.03",
+    "caption": "anton",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.62,
+    "bass": 0.38,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_mv_12802.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "mv",
+   "seed": 12802,
+   "window": [
+    65.01,
+    82.15
+   ],
+   "plan": {
+    "hook": "lyrics on screen. sound on",
+    "window": [
+     65.01,
+     82.15
+    ],
+    "footage": [
+     "montage"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "frame": "fit",
+    "words": "line",
+    "grade": "none",
+    "punch": "0",
+    "hook": "lyrics on screen. sound on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.53,
+    "other": 0.43
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "mv:montage"
+   ],
+   "segments": [
+    [
+     "mv:montage",
+     65.01,
+     82.15
+    ]
+   ],
+   "clip": "hook_07.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
@@ -17864,6 +18251,46 @@
     "Vocals",
     "Drums"
    ]
+  },
+  "mv": {
+   "frame": [
+    "fit",
+    "square"
+   ],
+   "words": [
+    "line",
+    "word"
+   ],
+   "grade": [
+    "none",
+    "warm",
+    "mono"
+   ],
+   "punch": [
+    "0",
+    "1"
+   ],
+   "hook": [
+    "lyrics on screen. sound on",
+    "read along",
+    "the music video, in pieces",
+    "day 14 of playing music in paris",
+    "we made a music video in paris",
+    "none"
+   ]
+  }
+ },
+ "odds": {
+  "mv": {
+   "frame": {
+    "fit": 3.0,
+    "square": 2.0
+   },
+   "grade": {
+    "none": 3.0,
+    "warm": 1.0,
+    "mono": 1.0
+   }
   }
  }
 }

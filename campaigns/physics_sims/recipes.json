@@ -46,7 +46,12 @@
     "plane",
     "cassette",
     "cylinder",
-    "airfoil"
+    "airfoil",
+    "mic",
+    "rocket",
+    "heart",
+    "bolt",
+    "gull"
    ],
    "view": [
     "speed",
@@ -1191,6 +1196,181 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_fluid_761641.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "fluid",
+   "seed": 761641,
+   "window": [
+    79.53,
+    88.3
+   ],
+   "plan": {
+    "hook": "where does the air go fastest around a music note?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "note",
+    "view": "speed",
+    "palette": "inferno",
+    "gust": "drums",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.8,
+    "bass": 0.63,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_fluid_406384.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "fluid",
+   "seed": 406384,
+   "window": [
+    46.05,
+    60.13
+   ],
+   "plan": {
+    "hook": "which way does the air spin behind the word \"subway maintenance\"?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "title",
+    "view": "vorticity",
+    "palette": "turbo",
+    "gust": "kick",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.91,
+    "drums": 0.36,
+    "bass": 0.21,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_fluid_81834.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "fluid",
+   "seed": 81834,
+   "window": [
+    26.21,
+    32.14
+   ],
+   "plan": {
+    "hook": "where does the air go fastest around a cassette?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "cassette",
+    "view": "speed",
+    "palette": "turbo",
+    "gust": "drums",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.68,
+    "bass": 0.77,
+    "other": 0.68
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "full_ride",
+   "file": "full-ride_s02_stopit_378970.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "stopit",
+   "seed": 378970,
+   "window": [
+    35.25,
+    50.54
+   ],
+   "plan": null,
+   "knobs": {
+    "thing": "car",
+    "sky": "overcast",
+    "ask": "timing",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.7,
+    "bass": 0.65,
+    "other": 0.5
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
- ]
+ ],
+ "odds": {
+  "fluid": {
+   "obstacle": {
+    "title": 1.0,
+    "guitar": 3.0,
+    "note": 1.0,
+    "headphones": 3.0,
+    "plane": 3.0,
+    "cassette": 1.0,
+    "cylinder": 0.0,
+    "airfoil": 1.0,
+    "mic": 2.0,
+    "rocket": 2.0,
+    "heart": 2.0,
+    "bolt": 2.0,
+    "gull": 2.0
+   },
+   "view": {
+    "speed": 1.0,
+    "vorticity": 3.0,
+    "smoke": 0.0
+   },
+   "palette": {
+    "inferno": 3.0,
+    "plasma": 2.0,
+    "magma": 1.0,
+    "turbo": 1.0
+   },
+   "gust": {
+    "kick": 3.0,
+    "drums": 1.0
+   }
+  },
+  "stopit": {
+   "thing": {
+    "car": 4.0,
+    "bollard": 3.0,
+    "crate": 3.0,
+    "cone": 2.0
+   },
+   "sky": {
+    "golden": 2.0,
+    "noon": 3.0,
+    "overcast": 1.0
+   }
+  }
+ }
 }

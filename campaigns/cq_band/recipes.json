@@ -17533,6 +17533,240 @@
    },
    "lyrics_proven": true,
    "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_plaza_a1-0_lofi_391843.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "plaza_a1-0",
+   "style": "lofi",
+   "seed": 391843,
+   "window": [
+    114.39,
+    122.96
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     114.39,
+     122.96
+    ],
+    "scenes": [
+     "split",
+     "rainbow",
+     "split",
+     "flat",
+     "pop",
+     "split"
+    ],
+    "people": [
+     "a",
+     "b"
+    ],
+    "footage": [
+     "plaza_a1",
+     "plaza_b1"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "chrome": "win95",
+    "wall": "tiles",
+    "theme": "wine",
+    "pop": "1",
+    "tint": "0.4",
+    "pace": "1",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.5,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "plaza_a1",
+    "plaza_b1"
+   ],
+   "segments": [
+    [
+     "plaza_a1",
+     114.39,
+     123.02
+    ],
+    [
+     "plaza_b1",
+     114.39,
+     123.02
+    ]
+   ],
+   "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_cursor_795831.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "cursor",
+   "seed": 795831,
+   "window": [
+    45.85,
+    56.16
+   ],
+   "plan": {
+    "hook": "",
+    "worlds": [
+     "cube",
+     "cube",
+     "cube",
+     "cube"
+    ]
+   },
+   "knobs": {
+    "world": "cube",
+    "glow": "green",
+    "cursor": "mixed",
+    "drift": "1.0",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.61,
+    "bass": 0.79,
+    "other": 0.67
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_plaza_b1-0_cutout_420069.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "plaza_b1-0",
+   "style": "cutout",
+   "seed": 420069,
+   "window": [
+    112.43,
+    122.72
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     130.49,
+     140.78
+    ],
+    "scenes": [
+     "big",
+     "big",
+     "echo",
+     "echo",
+     "big",
+     "echo",
+     "echo"
+    ],
+    "people": [
+     "a",
+     "b"
+    ],
+    "footage": [
+     "wbtsa_a2",
+     "wbtsa_b1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "stage": "mix",
+    "palette": "edu",
+    "trip": "none",
+    "outline": "0",
+    "words": "none",
+    "bg": "archive",
+    "tone": "duo",
+    "hook": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.51,
+    "drums": 0.81,
+    "bass": 0.53,
+    "other": 0.35
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "wbtsa_a2",
+    "wbtsa_b1"
+   ],
+   "segments": [
+    [
+     "wbtsa_a2",
+     137.36,
+     140.83
+    ],
+    [
+     "wbtsa_b1",
+     130.49,
+     137.43
+    ]
+   ],
+   "clip": "hook_28.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_mv_658766.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "mv",
+   "seed": 658766,
+   "window": [
+    136.79,
+    148.79
+   ],
+   "plan": {
+    "hook": "read along",
+    "window": [
+     136.79,
+     148.79
+    ],
+    "footage": [
+     "montage"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "frame": "fit",
+    "words": "word",
+    "grade": "none",
+    "punch": "1",
+    "hook": "read along",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.65,
+    "bass": 0.67,
+    "other": 0.4
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "mv:montage"
+   ],
+   "segments": [
+    [
+     "mv:montage",
+     136.79,
+     148.79
+    ]
+   ],
+   "clip": "hook_29.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -17690,6 +17924,96 @@
     "new album. old moves.",
     "none"
    ]
+  },
+  "mv": {
+   "frame": [
+    "fit",
+    "square"
+   ],
+   "words": [
+    "line",
+    "word"
+   ],
+   "grade": [
+    "none",
+    "warm",
+    "mono"
+   ],
+   "punch": [
+    "0",
+    "1"
+   ],
+   "hook": [
+    "lyrics on screen. sound on",
+    "read along",
+    "the music video, in pieces",
+    "day 14 of playing music in paris",
+    "we made a music video in paris",
+    "none"
+   ]
+  }
+ },
+ "odds": {
+  "lofi": {
+   "pop": {
+    "0": 1.0,
+    "1": 2.0,
+    "3": 2.0
+   },
+   "pace": {
+    "1": 3.0,
+    "2": 1.0
+   }
+  },
+  "cursor": {
+   "world": {
+    "stairs": 1.0,
+    "corridor": 1.0,
+    "cube": 1.0,
+    "mix": 2.0
+   }
+  },
+  "cutout": {
+   "stage": {
+    "mix": 3.0,
+    "big": 1.0,
+    "echo": 1.0,
+    "grid": 1.0,
+    "duo": 1.0
+   },
+   "trip": {
+    "none": 4.0,
+    "melt": 2.0,
+    "glitch": 2.0,
+    "split": 2.0
+   },
+   "outline": {
+    "0": 1.0,
+    "8": 2.0,
+    "14": 2.0
+   },
+   "words": {
+    "big": 4.0,
+    "none": 1.0
+   },
+   "bg": {
+    "color": 2.0,
+    "city": 3.0,
+    "space": 2.0,
+    "water": 2.0,
+    "archive": 1.0
+   }
+  },
+  "mv": {
+   "frame": {
+    "fit": 3.0,
+    "square": 2.0
+   },
+   "grade": {
+    "none": 3.0,
+    "warm": 1.0,
+    "mono": 1.0
+   }
   }
  }
 }

@@ -6806,6 +6806,73 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_psy_904413.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "psy",
+   "seed": 904413,
+   "window": [
+    184.5,
+    206.47
+   ],
+   "plan": {
+    "field": "kaleido",
+    "sym": 8,
+    "pal": "ice",
+    "feedback": false,
+    "spin": 0.07923979958793997,
+    "warp": 0.9247699803192627,
+    "mirror": true,
+    "grain": false,
+    "strobe": false,
+    "lyrics": "word",
+    "ring": false,
+    "motif": "eye",
+    "contour": true,
+    "poster": true,
+    "font": "Poppins-Black.ttf",
+    "word_y": 0.5,
+    "scale": 3.596633285231022,
+    "second": "kaleido",
+    "flip_at": 0.5031929697713828,
+    "speed": 1.6,
+    "hook": "",
+    "relief": false,
+    "gl": true
+   },
+   "knobs": {
+    "field": "kaleido",
+    "sym": "8",
+    "pal": "ice",
+    "feedback": "false",
+    "mirror": "true",
+    "grain": "false",
+    "strobe": "false",
+    "lyrics": "word",
+    "ring": "false",
+    "motif": "eye",
+    "contour": "true",
+    "poster": "true",
+    "font": "Poppins-Black.ttf",
+    "word_y": "0.5",
+    "second": "kaleido",
+    "speed": "1.6",
+    "relief": "false",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.66,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -6933,6 +7000,42 @@
     "0.6",
     "0.75"
    ]
+  }
+ },
+ "odds": {
+  "psy": {
+   "feedback": {
+    "true": 0.35,
+    "false": 0.65
+   },
+   "mirror": {
+    "true": 0.35,
+    "false": 0.65
+   },
+   "grain": {
+    "true": 0.5,
+    "false": 0.5
+   },
+   "strobe": {
+    "true": 0.12,
+    "false": 0.88
+   },
+   "ring": {
+    "true": 0.2,
+    "false": 0.8
+   },
+   "contour": {
+    "true": 0.55,
+    "false": 0.44999999999999996
+   },
+   "poster": {
+    "true": 0.3,
+    "false": 0.7
+   },
+   "relief": {
+    "true": 0.45,
+    "false": 0.55
+   }
   }
  }
 }

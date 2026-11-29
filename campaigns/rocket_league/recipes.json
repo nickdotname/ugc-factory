@@ -883,6 +883,86 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "suspended",
+   "file": "suspended_s01_rocket_452665.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "rocket",
+   "seed": 452665,
+   "window": [
+    20.95,
+    28.64
+   ],
+   "plan": {
+    "hook": "",
+    "hook_angle": "none",
+    "hook_mode": "hold",
+    "replay": false
+   },
+   "knobs": {
+    "format": "montage",
+    "frame": "blur",
+    "ramp": "slowmo",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.84,
+    "bass": 0.48,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "23ac46c930919aa4.mp4",
+    "45a728b2aa5bd71e.mp4",
+    "7ac8c800c87c1803.mp4",
+    "90ed85245ceae643.mp4",
+    "cf8c6c3244a07134.mp4"
+   ],
+   "segments": [
+    [
+     "90ed85245ceae643.mp4",
+     4.68,
+     6.17
+    ],
+    [
+     "cf8c6c3244a07134.mp4",
+     0.88,
+     2.37
+    ],
+    [
+     "7ac8c800c87c1803.mp4",
+     2.08,
+     3.57
+    ],
+    [
+     "23ac46c930919aa4.mp4",
+     2.98,
+     4.47
+    ],
+    [
+     "45a728b2aa5bd71e.mp4",
+     2.28,
+     3.77
+    ]
+   ],
+   "clip": "hook_06.mp4"
   }
- ]
+ ],
+ "odds": {
+  "rocket": {
+   "format": {
+    "asis": 4.0,
+    "montage": 1.0
+   },
+   "frame": {
+    "blur": 2.0,
+    "crop": 1.0
+   }
+  }
+ }
 }

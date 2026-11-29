@@ -8,7 +8,8 @@
     "city",
     "space",
     "archive",
-    "mixed"
+    "mixed",
+    "rocket"
    ],
    "main": [
     "mosh",
@@ -41,6 +42,10 @@
    "opener": [
     "clean",
     "melt"
+   ],
+   "mode": [
+    "transition",
+    "bed"
    ]
   }
  },
@@ -719,6 +724,173 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_glitch_910671.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "glitch",
+   "seed": 910671,
+   "window": [
+    149.34,
+    172.11
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "transition",
+    "accent": "blocks",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.66,
+    "bass": 0.32,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "commons:File:Earth rotation during Galileo flyby (PIA00114) (color-adjusted).webm",
+    "commons:File:Gemini XII Mission (1966).webm",
+    "commons:File:NASA Earth from Orbit 2012.webm",
+    "nasa:NASA Remembers Apollo Astronaut Michael Collins",
+    "nasa:NHQ_2021_0708_NASA's Final Space Shuttle Launch 10th Anniversary Replay",
+    "nasa:Olympics on the International Space Station"
+   ],
+   "segments": [
+    [
+     "nasa:NASA Remembers Apollo Astronaut Michael Collins",
+     50.23,
+     53.6
+    ],
+    [
+     "nasa:Olympics on the International Space Station",
+     30.3,
+     33.9
+    ],
+    [
+     "commons:File:Gemini XII Mission (1966).webm",
+     1298.57,
+     1302.0
+    ],
+    [
+     "commons:File:NASA Earth from Orbit 2012.webm",
+     57.83,
+     61.23
+    ],
+    [
+     "nasa:Olympics on the International Space Station",
+     93.97,
+     97.4
+    ],
+    [
+     "nasa:NHQ_2021_0708_NASA's Final Space Shuttle Launch 10th Anniversary Replay",
+     536.6,
+     539.93
+    ],
+    [
+     "commons:File:Earth rotation during Galileo flyby (PIA00114) (color-adjusted).webm",
+     4.17,
+     6.73
+    ]
+   ],
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_glitch_93399.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "glitch",
+   "seed": 93399,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "transition",
+    "accent": "blocks",
+    "tone": "natural",
+    "pace": "2",
+    "label": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "commons:File:Earth Views from the International Space Station.webm",
+    "nasa:GSFC_20110617_LRO_m10794_Temp",
+    "nasa:KSC-19850101-MH-NAS01-0001-Apollo_11_Buzz_Aldrin_Experts-B_2141",
+    "nasa:NHQ_2021_0708_NASA's Final Space Shuttle Launch 10th Anniversary Replay",
+    "nasa:Ultimate Saturn V Launch w Enhanced Sound"
+   ],
+   "segments": [
+    [
+     "commons:File:Earth Views from the International Space Station.webm",
+     137.07,
+     142.5
+    ],
+    [
+     "nasa:GSFC_20110617_LRO_m10794_Temp",
+     47.13,
+     50.47
+    ],
+    [
+     "nasa:Ultimate Saturn V Launch w Enhanced Sound",
+     77.5,
+     80.87
+    ],
+    [
+     "nasa:NHQ_2021_0708_NASA's Final Space Shuttle Launch 10th Anniversary Replay",
+     536.87,
+     540.07
+    ],
+    [
+     "nasa:KSC-19850101-MH-NAS01-0001-Apollo_11_Buzz_Aldrin_Experts-B_2141",
+     524.4,
+     527.77
+    ]
+   ],
+   "clip": "hook_01.mp4"
   }
- ]
+ ],
+ "odds": {
+  "glitch": {
+   "source": {
+    "space": 3.0,
+    "rocket": 2.0
+   },
+   "mode": {
+    "transition": 3.0,
+    "bed": 1.0
+   },
+   "tone": {
+    "natural": 6.0,
+    "thermal": 1.0,
+    "mono": 1.0,
+    "duotone": 0.0,
+    "xray": 1.0,
+    "night": 2.0
+   },
+   "pace": {
+    "1": 1.0,
+    "2": 3.0
+   }
+  }
+ }
 }
