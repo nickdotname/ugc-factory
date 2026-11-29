@@ -44,11 +44,22 @@ ACCOUNTS = ('nostalgia_ig', 'psychedelic_station_ig')     # the only accounts fa
 # with no drug in them off the account (kryptos, acoustic-kitty, project-azorian, stargate). For the record, the drug
 # stories did not do worse once posted: huxley 186 views and 16 shares, leary-escape 129 (2026-11-26/27), against a
 # median of 139 for the others; this line is a policy precaution, not something the numbers showed.
-DRUGS = re.compile(r"\b(LSD|acid|psilocybin|magic mushrooms?|mushrooms|DMT|MDMA|ketamine|dos(?:e|ed|es|ing)|MK-?Ultra|Leary)\b", re.I)
+# 2026-11-29: the subject, wherever the spec says it. The headline and slides were all that was read, so a spec whose
+# drug was named only in its slug, its reel hook or its caption (or as "psychedelics", "hallucinogens", "mescaline")
+# could get through; "the acid professor's prison break" (11-27) and "part 2 of the cia secretly dosed americans with
+# lsd" (11-28) posted only because this filter reached main with PR #199 that night. A word that merely sits beside
+# a drug story ("CIA", "Harvard", "prison") is not on it: kryptos, acoustic-kitty, project-azorian and stargate post.
+DRUGS = re.compile(r"\b(LSD|acid|psilocybin|psilocybe|psychedelic drugs?|psychedelics|hallucinogens?|hallucinogenic|mescaline|peyote|ayahuasca|"
+                   r"magic mushrooms?|mushrooms|shrooms|DMT|MDMA|ecstasy|ketamine|heroin|cocaine|opium|dos(?:e|ed|es|ing)|MK-?Ultra|Leary|Hofmann)\b", re.I)
+
+def drug_text(sp, slug=''):
+    """Everything a spec says about its subject: slug (hyphens read as spaces), headline, slides, reel hook, caption.
+    The caption's tag line is left out: every psychedelic.station caption ends in #psychedelic."""
+    cap = '\n'.join(l for l in str(sp.get('caption') or '').split('\n') if '#' not in l)
+    return ' '.join([slug.replace('-', ' '), sp.get('headline') or '', str(sp.get('reel_hook') or ''), cap] + [str(s[1]) for s in sp.get('slides') or []])
 
 def drug_spec(slug):
-    sp = _json(specs[slug])
-    return bool(DRUGS.search(' '.join([sp['headline']] + [s[1] for s in sp['slides']])))
+    return bool(DRUGS.search(drug_text(_json(specs[slug]), slug)))
 
 def carousel_up(slug, name):
     """Whether this spec's carousel is on the account's profile: posted by post_carousel.py and its post published.

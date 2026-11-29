@@ -70,7 +70,10 @@ LYRIC['lofi'] = 'lofi_video.py'      # the band's own dance footage, cut out, in
 LYRIC['cursor'] = 'cursor_video.py'  # the band rebuilt out of mouse cursors in a 3D Windows 98 world (any song: the dance clips loop where it has none)
 LYRIC['mv'] = 'mv_video.py'          # the band's own posted music video, a stretch of it upright with the words (studio/mv/index.json says where its picture is usable)
 LYRIC['cutout'] = 'cutout_video.py'  # the same dance footage, full screen and thrown around on the beat (dev_lemons-style), now and then trippy
-NEEDS_PROJECT = {'physics'}             # styles whose hits come from the song's Ableton project (project_hits.json)
+NEEDS_PROJECT = {'physics'}
+# Styles whose renderer cuts from a footage library and skips what the account has shown (studio/used.py, CQ_USED):
+# rendered one at a time, so each sees what the night's earlier videos took.
+SHOWS_FOOTAGE = {'glitch', 'cinema', 'nyc', 'toon', 'zoom', 'rocket', 'retro', 'lofi', 'mv'}             # styles whose hits come from the song's Ableton project (project_hits.json)
 VISUAL['collage'] = 'collage_video.py'
 WHOLE = {'math', 'race', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing'}      # styles choreographed to a fixed number of beats: never cut shorter
 EXPLORE = 0.1         # share of videos whose look is left entirely to chance (0.2 until 2026-11-26: with retirement now automatic, less re-testing of known losers)
@@ -221,6 +224,20 @@ def freshen(style, menu, kn, recent, learned, r, first=True):
     st, ret = learned.get('stats') or {}, learned.get('retired') or {}
     return dict(kn, **{name: thompson(fresh, st.get('knob:' + name) or {}, r, ret.get('knob:' + name) or ())})
 
+def mix_for(mix, k, learned, r):
+    """The knobs the k-th video of tonight (from 0) must take under a target's `mix:` ({knob: {option: videos}}).
+    The night's first videos take the listed options in order, so `mix: {scene: {flights: 3, quakes: 1}}` makes
+    videos 0-2 flights and video 3 quakes, and any further video is the learner's. An option may name a group,
+    'cloud|shadow': 3, and the learner picks within it. Videos the renderer skips are not made up."""
+    out = {}
+    for knob, counts in (mix or {}).items():
+        slots = [str(o) for o, n in (counts or {}).items() for _ in range(int(n))]
+        if k < len(slots):
+            opts = slots[k].split('|')
+            out[str(knob)] = opts[0] if len(opts) == 1 else thompson(opts, (learned.get('stats') or {}).get('knob:' + str(knob)) or {}, r)
+    return out
+
+
 def odds_prior(odds):
     """A renderer's weights for one knob as Thompson's starting belief: three posts' worth, the favourite at 0.8, the
     rest down to 0.2 in proportion; weight 0 is never drawn. Without this the renderer's weights only reached the
@@ -313,7 +330,8 @@ def choose_cut(style, how, learned, rng, seed):
     """How much of its stretch one video gets: 'full', 'tight' (10-20 s from its strongest line) or 'short' (a 6-9 s
     loop). Left to chance (`how` 'free') a style that offers short follows CUT_PRIOR's odds and the rest TIGHT; otherwise
     Thompson sampling on the account's own knob:cut results, over CUT_PRIOR where short is offered."""
-    cuts = cuts_for(style)
+    gone = (learned.get('retired') or {}).get('knob:cut') or ()
+    cuts = [c for c in cuts_for(style) if c not in gone] or cuts_for(style)   # a cut retired in nightly.yaml is out even on a free video
     if len(cuts) == 1: return cuts[0]
     if how == 'free': return rng.choices(cuts, weights=[CUT_PRIOR[c][1] for c in cuts])[0] if 'short' in cuts else ('full' if rng.random() >= TIGHT else 'tight')
     stats = dict(CUT_PRIOR if 'short' in cuts else {}, **((learned.get('stats') or {}).get('knob:cut') or {}))
@@ -357,12 +375,14 @@ warm = ("import numpy as np, librosa; y = np.random.default_rng(0).standard_norm
 r = subprocess.run([sys.executable, '-c', warm], capture_output=True, text=True)
 if r.returncode: print('warm-up failed (%s): %s' % (r.returncode, r.stderr.strip()[-300:]), flush=True)
 
-for t in cfg['targets']:
+def run_target(t):
+    """Render one nightly.yaml target's videos and ingest them into their libraries."""
+    global failed
     camp, style = t['campaign'], t['style']
-    if a.only and a.only != camp: continue
-    if t.get('paused') and a.only != camp: print('skip', camp, '(paused: a ready page waiting for its account)'); continue
+    if a.only and a.only != camp: return
+    if t.get('paused') and a.only != camp: print('skip', camp, '(paused: a ready page waiting for its account)'); return
     cdir = os.path.join(REPO, 'campaigns', camp)
-    if not os.path.exists(os.path.join(cdir, 'config.yaml')): print('skip', camp, '(no such campaign)'); continue
+    if not os.path.exists(os.path.join(cdir, 'config.yaml')): print('skip', camp, '(no such campaign)'); return
     ccfg = yaml.safe_load(open(os.path.join(cdir, 'config.yaml'))).get('creatives') or []
     creatives = {c['name'] for c in ccfg}
     # The drop folder `ugc ingest` reads for a creative is its library's name without "assets-"
@@ -441,6 +461,7 @@ for t in cfg['targets']:
         kn = freshen(style, menu, kn, recent, L, random.Random(seed + 2), first=not tonight)
         if kn is None: continue                                 # nothing fresh left tonight: one video fewer, not a repeat
         if style in BANKED: kn = dict(kn, **{sub: fresh_line(style, recent, random.Random(seed + 3))})
+        kn = dict(kn, **mix_for(t.get('mix'), len(jobs), L, random.Random(seed + 4)))   # the night's fixed share of a knob (nightly.yaml `mix:`)
         if sub in kn: tonight.append(kn[sub])
         if SET: kn, how = dict(kn, **SET), 'set'                  # a run asked for a particular look (a new format to see now)
         cut = choose_cut(style, how, L, rng, seed)              # how much of the stretch: the whole of it, 10-20s from its strongest line, or a 6-9s loop
@@ -449,13 +470,28 @@ for t in cfg['targets']:
         seeds.add(seed); inbox = os.path.join(REPO, 'inbox', folder.get(cr, '%s-%s' % (camp, cr)), 'hooks'); os.makedirs(inbox, exist_ok=True)
         out = os.path.join(inbox, '%s_%s_%s_%d.mp4' % (slug, sid, style, seed)); jobs.append((os.path.join(HERE, 'songs', slug), style, seed, out, win, (kn, extra), lyr)); meta.append((cr, slug, sid, cut, how))
     print('== %s: %d videos (%s)' % (camp, len(jobs), style), flush=True)
-    with ThreadPoolExecutor(max(1, min(4, os.cpu_count() or 2))) as ex: oks = list(ex.map(render, jobs))
-    # A render that crashed beside the others (numpy, OpenCV and ffmpeg each starting a thread per core, four
-    # times over) gets one more go on its own, with one thread each, before it counts as a failure.
-    for k, job in enumerate(jobs):
-        if oks[k] is False:
-            print('   retrying %s on its own' % os.path.basename(job[3]), flush=True)
-            oks[k] = render(job, solo=True)
+    if style in SHOWS_FOOTAGE:
+        # One at a time, each render's footage added to CQ_USED before the next starts: rendered side by side, two
+        # videos of one night could not see each other (2026-11-29: both glitch videos showed the same 3.1 s of the
+        # Shuttle launch, both nyc videos pexels:32641156).
+        oks, tonight_used = [], []
+        for job in jobs:
+            ok = render(job)
+            if ok is False:
+                print('   retrying %s on its own' % os.path.basename(job[3]), flush=True)
+                ok = render(job, solo=True)
+            oks.append(ok)
+            if ok and os.path.exists(job[3][:-4] + '.json'):
+                with open(job[3][:-4] + '.json') as fh: tonight_used.append(_used.of_recipe(json.load(fh)))
+                _used.write(past_shown + rec.get('nightly', []) + tonight_used, used_path)
+    else:
+        with ThreadPoolExecutor(max(1, min(4, os.cpu_count() or 2))) as ex: oks = list(ex.map(render, jobs))
+        # A render that crashed beside the others (numpy, OpenCV and ffmpeg each starting a thread per core, four
+        # times over) gets one more go on its own, with one thread each, before it counts as a failure.
+        for k, job in enumerate(jobs):
+            if oks[k] is False:
+                print('   retrying %s on its own' % os.path.basename(job[3]), flush=True)
+                oks[k] = render(job, solo=True)
     done = set()
     for (cr, slug, sid, cut, how), job, ok in zip(meta, jobs, oks):
         out = job[3]
@@ -480,4 +516,14 @@ for t in cfg['targets']:
                 for e in rec['nightly']:
                     if e.get('creative') == cr and e.get('date') == today and e.get('file') in named: e['clip'] = named[e['file']]
     json.dump(rec, open(recp, 'w'), indent=1)
+
+
+# One target failing (a crash in its renderer's knob set-up, a bad song file) must not cost every target after it:
+# on 2026-11-29 a duplicate-key error in ascii's knob prior stopped the job there, and the ~20 targets listed after it
+# (illusions, petri, the text pages, stare_lab and its never-yet-rendered hue) made nothing that night.
+for t in cfg['targets']:
+    try: run_target(t)
+    except Exception:
+        import traceback
+        failed = True; print('::error::nightly target %s / %s crashed:\n%s' % (t.get('campaign'), t.get('style'), traceback.format_exc()[-2000:]), flush=True)
 sys.exit(1 if failed else 0)

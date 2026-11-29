@@ -836,7 +836,14 @@ def _render(
             for name, res in resources.items()
             if (medians := _performance_medians(config, res.history, log)) is not None
         }
-        pools = {name: (res.library, res.history) for name, res in resources.items()}
+        # Today's dedupe rules on every post since the libraries were rebuilt (_rehashed), and no clip whose recipe
+        # nightly.yaml now retires (_retired_clips): library stock made before a retire kept being booked.
+        retired = _retired_clips(config)
+        if retired:
+            log.info("retired_clips_skipped", clips=sum(len(v) for v in retired.values()))
+        pools = _without_retired(
+            {name: (res.library, _rehashed(config, res.history)) for name, res in resources.items()}, retired,
+        )
         weights = {c.name: c.weight for c in config.creatives}
         boost = _style_boost(config)
         # A song with favoured clips it has not posted yet comes up that much more often too: otherwise the
@@ -853,7 +860,13 @@ def _render(
                 config, selector, pools, weights, count, _clip_styles(config), today, log,
                 performance=performance, visual_pools=_visual_pools(config, resources),
             )
-        if len(picks) < count:
+        # The quota is a cap as well as a reservation: a style it names gets its slots and no more, so the rest of
+        # the day goes to the other styles (cq_producer: mv 1, producer the rest). On close__quarters, whose quota is
+        # the whole day, a short style used to hand its slot to whatever the ordinary selector drew (11-30: cutout 2 +
+        # band 2 against lofi 1 / cutout 1 / cursor 1 / mv 1); now that slot stays empty.
+        if config.selection.style_quota:
+            pools = _beyond_quota(config, pools)
+        if len(picks) < count and pools:
             picks += selector.select_batch_multi(
                 pools, weights, count - len(picks), config.composition.bodies_per_video,
                 config.composition.bodies_per_video_max,
@@ -898,7 +911,7 @@ def _render(
     # so {name} is the song's; the style of a clip comes from recipes.json.
     # Campaign-wide recency: the same line should not open two posts of the
     # style on one account whichever songs they are.
-    clip_styles = _clip_styles(config)
+    clip_styles = _clip_banks(config, campaign_dir)
     voiced = _voiced_clips(config)
     clip_cards = _clip_cards(config)
     style_banks: dict[tuple[str, str], list[Description]] = {}
@@ -1595,6 +1608,9 @@ def _topup_fanout(
                  accounts=[a.name for a in targets])
         save_queue(queue_path, queue)
 
+    if _cancel_retired(queue, config, log):
+        save_queue(queue_path, queue)
+
     pushed_total = 0
     # Posts of this campaign's own already waiting at the backend, by account:
     # history records every post id a push returned.
@@ -1690,6 +1706,30 @@ def _topup_fanout(
     )
     log.info("topup_complete", pushed=pushed_total, accounts=len(targets))
     return 0
+
+
+def _cancel_retired(queue: Queue, config: CampaignConfig, log: StructuredLogger) -> int:
+    """Cancel every not-yet-booked account record of a queued video whose clip nightly.yaml now retires.
+
+    Render no longer picks such clips (_retired_clips), but a video it queued before the retire would still be
+    booked at the next top-up. Returns how many records were cancelled."""
+    retired = _retired_clips(config)
+    if not retired:
+        return 0
+    cancelled = 0
+    for item in queue.items:
+        why = (retired.get(item.creative) or {}).get(item.parts.get("hook", ""))
+        if not why:
+            continue
+        for post in item.posts:
+            if post.status is QueueStatus.PENDING:
+                transition_post(post, QueueStatus.CANCELLED, item.id, log=log)
+                post.last_error = f"not booked: {why}"
+                cancelled += 1
+        sync_status(item)
+    if cancelled:
+        log.info("retired_clips_cancelled", records=cancelled)
+    return cancelled
 
 
 def _record_backend_queue(
@@ -2570,6 +2610,30 @@ def _trial_clips(config: CampaignConfig) -> dict[str, set[str]]:
     return out
 
 
+#: Knobs a style bank can be split by: `captions/<style>-<value>.txt` beats `captions/<style>.txt` for a clip whose
+#: recipe has that value. earth.data.live posted "this many things are orbiting us" on an earthquake video and "the
+#: dots are real flights" on quakes (2026-11-29 review): one style, four pictures.
+BANK_KNOBS = ("scene",)
+
+
+def _clip_banks(config: CampaignConfig, campaign_dir: Path) -> dict[str, dict[str, str]]:
+    """creative -> clip -> the name of the style bank its caption comes from: `<style>-<value>` when the campaign has
+    captions/<style>-<value>.txt for one of the clip's BANK_KNOBS, else the clip's style."""
+    out: dict[str, dict[str, str]] = {}
+    for entry in _recipes(config):
+        if not (entry.get("style") and entry.get("creative") and entry.get("clip")):
+            continue
+        key = str(entry["style"])
+        raw = entry.get("knobs")
+        knobs: dict[str, Any] = raw if isinstance(raw, dict) else {}
+        for knob in BANK_KNOBS:
+            if knobs.get(knob) and (campaign_dir / BANK_DIR / f"{key}-{knobs[knob]}.txt").is_file():
+                key = f"{key}-{knobs[knob]}"
+                break
+        out.setdefault(str(entry["creative"]), {})[str(entry["clip"])] = key
+    return out
+
+
 def _clip_styles(config: CampaignConfig) -> dict[str, dict[str, str]]:
     """creative -> clip -> studio style, from the campaign's recipes.json."""
     out: dict[str, dict[str, str]] = {}
@@ -2577,6 +2641,107 @@ def _clip_styles(config: CampaignConfig) -> dict[str, dict[str, str]]:
         if entry.get("style") and entry.get("creative") and entry.get("clip"):
             out.setdefault(str(entry["creative"]), {})[str(entry["clip"])] = str(entry["style"])
     return out
+
+
+#: What the nightly studio job makes, and what it has retired (read by render and topup: _retired_clips).
+NIGHTLY_FILE = REPO_ROOT / "studio" / "nightly.yaml"
+
+
+def _nightly_targets(slug: str) -> list[dict[str, Any]]:
+    """studio/nightly.yaml's targets for one campaign (empty when the file is missing or unreadable)."""
+    import yaml
+
+    try:
+        cfg = yaml.safe_load(NIGHTLY_FILE.read_text(encoding="utf-8")) or {}
+    except (OSError, ValueError, yaml.YAMLError):
+        return []
+    return [t for t in cfg.get("targets") or [] if isinstance(t, dict) and t.get("campaign") == slug]
+
+
+def _knob_value(value: Any) -> str:
+    """A recipe's knob as nightly.yaml's retire lists spell it ('true', not True)."""
+    return str(value).lower() if isinstance(value, bool) else str(value)
+
+
+def _retired_clips(config: CampaignConfig) -> dict[str, dict[str, str]]:
+    """creative -> clip -> why, for library clips that must not be booked any more.
+
+    Retiring a knob in studio/nightly.yaml (`retire:` on a target) or dropping a style only stopped new renders:
+    the libraries kept days of clips made before, and render and topup kept booking them (2026-11-29 review:
+    psychedelic.station's retired spiral and dropped collage clips queued through 12-04, nostalgia's school and
+    hotel tapes, physics' square, tiny.code's ridges). A clip is retired when its recipe's style has no target for
+    this campaign (psy_station's collage), when every target of its style is `per_night: 0` (dropped; a paused
+    target, or `keep_stock: true`, keeps its stock), or when a target's `retire:` lists the recipe's value of a knob.
+    Clips with no recipe (hand-made, lineup) are never touched, and nor is a campaign with no nightly target."""
+    targets = _nightly_targets(config.slug)
+    if not targets:
+        return {}
+    by_style: dict[str, list[dict[str, Any]]] = {}
+    for t in targets:
+        by_style.setdefault(str(t.get("style")), []).append(t)
+    out: dict[str, dict[str, str]] = {}
+    for entry in _recipes(config):
+        style, creative, clip = entry.get("style"), entry.get("creative"), entry.get("clip")
+        if not (style and creative and clip):
+            continue
+        mine = by_style.get(str(style))
+        why = None
+        if not mine:
+            why = f"style {style} is no longer made for {config.slug}"
+        elif all(int(t.get("per_night") or 0) <= 0 and not t.get("paused") and not t.get("keep_stock") for t in mine):
+            why = f"style {style} is dropped (per_night 0 in studio/nightly.yaml)"
+        else:
+            raw = entry.get("knobs")
+            knobs: dict[str, Any] = raw if isinstance(raw, dict) else {}
+            for t in mine:
+                for knob, options in (t.get("retire") or {}).items():
+                    if knob in knobs and _knob_value(knobs[knob]) in {_knob_value(o) for o in options or ()}:
+                        why = f"{style} {knob}={_knob_value(knobs[knob])} is retired in studio/nightly.yaml"
+                        break
+                if why:
+                    break
+        if why:
+            out.setdefault(str(creative), {})[str(clip)] = why
+    return out
+
+
+def _without_retired(
+    pools: Mapping[str, tuple[AssetLibrary, History]], retired: Mapping[str, Mapping[str, str]]
+) -> dict[str, tuple[AssetLibrary, History]]:
+    """Each pool with the clips named in ``retired`` taken out of its library; a pool left with none sits out."""
+    out: dict[str, tuple[AssetLibrary, History]] = {}
+    for name, (library, history) in pools.items():
+        gone = retired.get(name) or {}
+        hooks = tuple(h for h in library.hooks if h not in gone)
+        if hooks:
+            out[name] = (replace(library, hooks=hooks) if gone else library, history)
+    return out
+
+
+def _rehashed(config: CampaignConfig, history: History) -> History:
+    """The history with every entry's tuple_hash recomputed under today's dedupe_on.
+
+    A hash is written when a post is booked, under that day's dedupe rules. cq_band's and cq_producer's entries from
+    the 2026-11-22 library rebuild carry hashes made with the caption in, so under today's `dedupe_on: [hook]` they
+    matched nothing and `repeats: false` was guarded only by the 4-day hook cooldown: after it the same clip came back
+    (close__quarters Myth of Sisyphus hook_01: 11-22, then 11-28 at 0 views). Entries from before the libraries were
+    started afresh (recipes.json `since`) keep their own hash: an old library's clip that shares a file name is not
+    the same video."""
+    try:
+        rec = json.loads((_campaign_dir(config.slug) / "recipes.json").read_text(encoding="utf-8"))
+        since = datetime.fromisoformat(str(rec["since"])) if isinstance(rec, dict) and rec.get("since") else None
+    except (OSError, ValueError):
+        since = None
+    dims = config.selection.dedupe_on
+    entries = []
+    for e in history.entries:
+        if since is None or e.timestamp >= since:
+            e = e.model_copy(update={"tuple_hash": tuple_hash(Selection(
+                hook=e.hook, bodies=e.bodies, music=e.music, caption=e.caption,
+                music_offset_sec=e.music_offset_sec,
+            ), dims)})
+        entries.append(e)
+    return History(entries=entries)
 
 
 #: studio/voice.py disclosure(): Meta asks realistic AI-made voice to be labelled, so a narrated clip's caption says so.
@@ -2603,12 +2768,21 @@ def _disclosed(text: str | None) -> str | None:
     return f"{text.rstrip()}\n\n{AI_VOICE_LABEL}"
 
 
+#: Styles whose recipe's `plan.caption` is the text on the card (studio/text_*_video.py; nightly.py BANKED).
+TEXT_CARD_STYLES = frozenset({"notes", "notes_her", "notes_him", "notes_date", "notes_college"})
+
+
 def _clip_cards(config: CampaignConfig) -> dict[str, dict[str, str]]:
     """creative -> clip -> the text on the card, for clips whose recipe carries one (`plan.caption`, written by
     studio/text_video.py): a text page's post opens on its own line, the thing people search for and the share
-    preview shows, not on a tag from the bank."""
+    preview shows, not on a tag from the bank.
+
+    Only the text pages' styles (TEXT_CARD_STYLES): the band and producer renderers use `plan.caption` for their
+    caption FONT, and two dylancantor23 posts booked for 12-01 opened on the word "inter" and "anton"."""
     out: dict[str, dict[str, str]] = {}
     for entry in _recipes(config):
+        if entry.get("style") not in TEXT_CARD_STYLES:
+            continue
         card = (entry.get("plan") or {}).get("caption") if isinstance(entry.get("plan"), dict) else None
         if card and entry.get("creative") and entry.get("clip"):
             out.setdefault(str(entry["creative"]), {})[str(entry["clip"])] = str(card).strip()
@@ -2719,6 +2893,19 @@ def _quota_picks(
         else:
             log.info("style_quota_filled", style=style, picked=len(got))
     return picks, pools
+
+
+def _beyond_quota(
+    config: CampaignConfig, pools: Mapping[str, tuple[AssetLibrary, History]]
+) -> dict[str, tuple[AssetLibrary, History]]:
+    """The pools the ordinary selector fills the rest of a night from once the quota has had its slots: every clip
+    of a quota style taken out, so a style gets its quota and no more."""
+    styles = _clip_styles(config)
+    quota = set(config.selection.style_quota or {})
+    return _without_retired(pools, {
+        name: {clip: "quota style" for clip, st in styles.get(name, {}).items() if st in quota}
+        for name in pools
+    })
 
 
 def _performance_medians(

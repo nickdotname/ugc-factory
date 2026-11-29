@@ -1,0 +1,92 @@
+[
+ {
+  "creative": "epilogue_dismissal",
+  "clip": "hook_02.mp4",
+  "source": "matched from the posted file 2026-11-29 (every posted frame, 4 a second, against the nyc_now library)",
+  "footage": [
+   "pexels:19332993",
+   "pexels:3438446",
+   "pexels:35262334",
+   "pexels:36741987",
+   "pexels:38103827",
+   "pexels:5828496",
+   "pexels:6381011",
+   "pexels:7065902",
+   "pexels:7066747"
+  ]
+ },
+ {
+  "creative": "evil_close_quarters",
+  "clip": "hook_02.mp4",
+  "source": "matched from the posted file 2026-11-29 (every posted frame, 4 a second, against the nyc_now library)",
+  "footage": [
+   "pexels:28962717",
+   "pexels:28994406",
+   "pexels:29882774",
+   "pexels:3438446",
+   "pexels:35419124",
+   "pexels:40429900",
+   "pexels:5828496",
+   "pexels:7065902"
+  ]
+ },
+ {
+  "creative": "evil_close_quarters",
+  "clip": "hook_04.mp4",
+  "source": "matched from the posted file 2026-11-29 (every posted frame, 4 a second, against the nyc_now library)",
+  "footage": [
+   "pexels:29882774",
+   "pexels:30513186",
+   "pexels:36741987",
+   "pexels:5828496",
+   "pexels:7065834"
+  ]
+ },
+ {
+  "creative": "full_ride",
+  "clip": "hook_01.mp4",
+  "source": "matched from the posted file 2026-11-29 (every posted frame, 4 a second, against the nyc_now library)",
+  "footage": [
+   "pexels:19332993",
+   "pexels:3438446",
+   "pexels:36205993",
+   "pexels:36741987",
+   "pexels:7066747"
+  ]
+ },
+ {
+  "creative": "prologue",
+  "clip": "hook_03.mp4",
+  "source": "matched from the posted file 2026-11-29 (every posted frame, 4 a second, against the nyc_now library)",
+  "footage": [
+   "pexels:36205993",
+   "pexels:36741987"
+  ]
+ },
+ {
+  "creative": "prologue",
+  "clip": "hook_04.mp4",
+  "source": "matched from the posted file 2026-11-29 (every posted frame, 4 a second, against the nyc_now library)",
+  "footage": [
+   "pexels:19332993",
+   "pexels:30513186",
+   "pexels:36205993",
+   "pexels:36741987",
+   "pexels:40429900",
+   "pexels:7068557"
+  ]
+ },
+ {
+  "creative": "recess_rewind",
+  "clip": "hook_03.mp4",
+  "source": "matched from the posted file 2026-11-29 (every posted frame, 4 a second, against the nyc_now library)",
+  "footage": [
+   "pexels:19332993",
+   "pexels:28962717",
+   "pexels:36741985",
+   "pexels:36741987",
+   "pexels:38103827",
+   "pexels:7068557"
+  ]
+ }
+]

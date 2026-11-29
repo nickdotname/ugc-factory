@@ -12,8 +12,11 @@ first_fill_cap: 16
 targets:
   - campaign: cq_producer   # dylancantor23: stems + playhead + lyrics
     style: producer
+    # 2026-11-29 review: windows under 12 s n=9 median 119 views (completion 0.34) against 36-58 for 12-35 s; the
+    # build/strip stories should land in 10-14 s, so no whole-stretch cut and nothing joined past 14 s.
+    retire: {cut: [full]}
     per_night: 3               # 8 until 2026-11-25: 8 a day from 3 visuals, median ~40; extra posts split the same audience
-    join: 45                # glue neighbouring sections into videos up to this many seconds
+    join: 14                # glue neighbouring sections into videos up to this many seconds (45 until 2026-11-29)
   # close__quarters, 2026-11-24: the band's own dance footage is what has worked (two hand-posted dance videos: 169 and
   # 346 views, 5-6 s watched, 21 shares on one) and the desktop lyric videos have not (median 76 views, 2.9 s, n=27).
   # 2026-11-26 (docs/brain/reviews/2026-11-26): 3 a day, cutout 2 + band 1; cursor and lofi retired (lofi then: n=2).
@@ -58,7 +61,10 @@ targets:
   - campaign: nostalgia     # nostalgia.hub.vhs: liminal VHS tapes
     style: liminal
     retire: {place: [school, pool, office, parking, hotel]}   # 2-3 views vs backrooms 138, mall 121 (2026-11-25); liminal_video.py's RETIRED says the same, so not even an explore video draws them (2026-11-27)
-    per_night: 1               # 3 until 2026-11-27 (4 before, 7 before that): fact reels (median 224) carry the account; tapes median ~40
+    # 0 from 2026-11-29 (review): the 17 tapes since 11-25 got no test batch (median 5 views) against fact reels'
+    # median 61 and 9 of 20 batches. Fact reels (factreel.yml, 2 a day) are the account now; per_night 0 also keeps
+    # the libraries' tape stock from being booked (src/cli.py _retired_clips).
+    per_night: 0               # 1 until 2026-11-29, 3 until 2026-11-27 (4 before, 7 before that)
     join: 40
   - campaign: nick_studio   # Loose Change (formerly nickdotname, through Buffer): kinetic type, its own look, unlike close__quarters and dylancantor23
     style: type
@@ -92,7 +98,9 @@ targets:
     per_night: 1               # 3 until 2026-11-28, 5 until 2026-11-26
     join: 30
   # physics_sims, 2026-11-26: 5 a day split fluid 3 / stopit 1 / balls 1 (fluid is the account's winner; the review asked
-  # fluid 4 / stopit 2 / balls 1, which is 7 videos for 5 slots).
+  # fluid 4 / stopit 2 / balls 1, which is 7 videos for 5 slots). 2026-11-29 (review): fluid 4 / stopit 1 / balls 1, so
+  # the balls rebuilt in PR #209 (gravity, "will it escape?" rings) get a week's test; 4 of 10 fluid posts did 623-1,554
+  # and 0 of 18 old ball posts passed 223.
   - campaign: physics_sims  # satisfying physics sims: every collision lands on a hit from the song
     style: physics
     retire: {scene: [square, pendulum]}              # docs/brain/reviews/2026-11-26: circle and rings stay
@@ -105,7 +113,7 @@ targets:
     # fluid_video.py added five shapes the same night: 12 live obstacles is what nightly's 3-night fresh-subject rule needs
     # for 3 a night (with 8 it made 2, and was about to make 1).
     retire: {obstacle: [cylinder], view: [smoke]}
-    per_night: 3               # 2 until 2026-11-26
+    per_night: 4               # 3 until 2026-11-29, 2 until 2026-11-26
     join: 30
   - campaign: physics_sims  # "can you stop this?" (studio/stopit_video.py): our own low-poly street, a thing thrown through a red line on a beat
     style: stopit
@@ -121,6 +129,10 @@ targets:
     join: 30
   - campaign: earth_data    # the real planet on the beat: satellites, airliners, earthquakes (studio/earthdata.py fetches them daily)
     style: earth
+    # 2026-11-29 review: flights is the only scene with a tail (median 167, max 1,113, n=5), quakes the most posts and
+    # the least (144, n=10); short 170 / tight 155 / full 132. Flights 3, quakes 1, satellites 1 a night, no full cut.
+    mix: {scene: {flights: 3, quakes: 1, satellites: 1}}
+    retire: {cut: [full]}
     per_night: 5
     join: 30
   - campaign: retro_arcade  # retro.vibes.arcade: PS2-era game levels made on Kaggle (studio/retro_gen.py), cut on the bar
@@ -172,6 +184,9 @@ targets:
                                                      # group 2 / wheel 1 / stripes, necker, walker, ames 1 each. Every cloud and shadow post (a new object each time) got
                                                      # a batch; group and wheel won only their first post (the same picture every time), so they now vary per video.
                                                      # 20 shapes since 2026-11-28: with 12, the 15-video fresh-shape window left one video a night (11-26..28).
+    # 2026-11-29 review: cloud (median 2,334, n=3) and shadow (1,755, n=3) won every post; group and wheel only their
+    # first. At least three of the five a night are cloud or shadow (studio/nightly.py mix_for), the rest the learner's.
+    mix: {kind: {'cloud|shadow': 3}}
     per_night: 5
     join: 30
   - campaign: algo_races    # algorithm.races: sorting and pathfinding algorithms racing each other (studio/race_video.py)

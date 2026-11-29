@@ -115,3 +115,17 @@ year categories, and the IA/Prelinger fixes above. Pexels for modern New York is
 - Rejected: IA `classic_tv` and `feature_films` after 1930 (rights by lapse are unproven), IA `stock_footage`
   (uploader-chosen licences), ESA (CC BY-SA, needs credit), Open Images / Polygoon (mostly CC BY-SA), any
   YouTube-sourced dataset (OpenVid etc.).
+
+## What an account has already shown (shown.json)
+`studio/used.py` builds each account's record from recipes.json (renders from 2026-11-29 on carry `footage` /
+`segments`) plus `campaigns/<c>/shown.json` for what posted before that. The shown.json files were made by matching
+every posted frame against the footage library (small central thumbnails, layouts with and without a meme's white
+box; checked by eye on a contact sheet):
+- rocket_league, toon_edits (2026-11-28).
+- nyc_daily (2026-11-29): 19 of the 50 `nyc_now` Pexels keys, from the 7 posted videos that used them. The other
+  posts were old film (theme `nyc`, for the retired fact and thennow kinds) and are not recorded: the thumbnails of
+  grainy old film matched too many clips to trust.
+- glitch_archive (2026-11-29, partial): two space stretches (Titan II / NOAA-M, Artemis II). Most posts before 11-27
+  were full-frame moshes in thermal/x-ray tones of sources that are retired now; those could not be matched.
+- ascii_cinema: none. Every pixel is redrawn as a letter, so frames do not match the source; its record starts with
+  the 11-29 renders.
