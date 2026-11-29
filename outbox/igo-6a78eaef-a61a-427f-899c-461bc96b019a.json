@@ -11,9 +11,10 @@
   "id": "igo-6a78eaef-a61a-427f-899c-461bc96b019a",
   "scheduled_for": "2026-11-29T16:20:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-11-26/3ecd6228-b791-4091-b5da-ef922f028ec5.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "same subject (psy field=julia) as igo-239e81c2-6d0c-4007-84a7-9bcd4016a59f (passage_waiting/hook_03.mp4, published 2026-11-27T14:21) within 3 days on psychedelic_station_ig; not sent"
 }
