@@ -81,13 +81,30 @@
     "n076",
     "n077",
     "n078",
-    "n079"
+    "n079",
+    "n080",
+    "n081",
+    "n082",
+    "n083",
+    "n084",
+    "n085",
+    "n086",
+    "n087",
+    "n088",
+    "n089",
+    "n090",
+    "n091",
+    "n092",
+    "n093",
+    "n094",
+    "n095"
    ],
    "look": [
     "dusk",
     "lagoon",
     "orchid",
-    "sunset"
+    "sunset",
+    "notes"
    ],
    "ink": [
     "white",
@@ -96,6 +113,17 @@
    "face": [
     "round",
     "tall"
+   ],
+   "kind": [
+    "song",
+    "friend",
+    "self",
+    "list",
+    "two-beat"
+   ],
+   "reveal": [
+    "beat",
+    "none"
    ]
   }
  },
@@ -879,6 +907,97 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_notes_422203.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "notes",
+   "seed": 422203,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": {
+    "caption": "i'm not ignoring your text i'm bouncing a mix and it's emotional",
+    "kind": "self",
+    "reveal_sec": 2.57
+   },
+   "knobs": {
+    "line": "n045",
+    "kind": "self",
+    "look": "notes",
+    "reveal": "beat",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_notes_635003.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "notes",
+   "seed": 635003,
+   "window": [
+    53.11,
+    62.28
+   ],
+   "plan": {
+    "caption": "\"just be yourself\"",
+    "kind": "two-beat",
+    "reveal_sec": 2.53
+   },
+   "knobs": {
+    "line": "n043",
+    "kind": "two-beat",
+    "look": "dusk",
+    "ink": "white",
+    "face": "tall",
+    "reveal": "beat",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.92,
+    "bass": 0.17,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
- ]
+ ],
+ "odds": {
+  "notes": {
+   "look": {
+    "dusk": 3.0,
+    "notes": 2.0,
+    "orchid": 3.0
+   },
+   "reveal": {
+    "beat": 3.0,
+    "none": 1.0
+   },
+   "ink": {
+    "black": 1.0,
+    "white": 3.0
+   },
+   "face": {
+    "round": 3.0,
+    "tall": 1.0
+   }
+  }
+ }
 }
