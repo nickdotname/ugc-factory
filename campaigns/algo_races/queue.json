@@ -91,9 +91,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2868fd3b-1112-40c0-ac96-2cea7cba61ba",
           "last_error": null,
           "scheduled_for": "2026-11-29T16:06:00-05:00"
         }
@@ -102,7 +102,7 @@
         "instagram": "how computers actually decide things\n🎧 Prologue: Before – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
