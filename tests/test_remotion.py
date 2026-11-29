@@ -10,8 +10,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-import numpy as np
 import pytest
+
+np = pytest.importorskip("numpy")   # the CI tests job installs only the posting core
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "studio")); sys.path.insert(0, str(REPO / "studio" / "mathviz"))
