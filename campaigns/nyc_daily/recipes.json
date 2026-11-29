@@ -104,6 +104,37 @@
     "a few seconds of new york",
     "manhattan on a clear day",
     "the buildings never get old"
+   ],
+   "meme": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28"
    ]
   }
  },
@@ -851,6 +882,100 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "prologue",
+   "file": "prologue_s08_nyc_457537.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "nyc",
+   "seed": 457537,
+   "window": [
+    176.13,
+    182.68
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "meme",
+    "meme": "5",
+    "mood": "day",
+    "look": "cine",
+    "pace": "beat2",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.79,
+    "bass": 0.55,
+    "other": 0.32
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "pexels:19332993",
+    "pexels:32641156",
+    "pexels:3438446"
+   ],
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_nyc_555664.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "nyc",
+   "seed": 555664,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "walk",
+    "mood": "sunset",
+    "look": "cine",
+    "pace": "beat2",
+    "hook": "when the whole city turns gold",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "pexels:29419924",
+    "pexels:32641156",
+    "pexels:38103827"
+   ],
+   "clip": "hook_03.mp4"
   }
- ]
+ ],
+ "odds": {
+  "nyc": {
+   "kind": {
+    "walk": 1.0,
+    "meme": 1.0,
+    "thennow": 0.0,
+    "fact": 0.0
+   },
+   "mood": {
+    "night": 1.0,
+    "sunset": 1.0,
+    "snow": 1.0,
+    "day": 1.0
+   },
+   "look": {
+    "cine": 3.0,
+    "night": 0.0,
+    "film": 2.0,
+    "clean": 1.0
+   }
+  }
+ }
 }

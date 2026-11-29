@@ -1663,7 +1663,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 **knob:cut**
 - short: weight 1.03 — 7 posts, 10 views, 2.2s watched, 0 shares+saves per 1,000 views
 - tight: weight 0.98 — 10 posts, 8 views, 2.5s watched, 5 shares+saves per 1,000 views
-- full: weight 0.90 — 5 posts, 6 views, 1.6s watched, 10 shares+saves per 1,000 views
+- full: weight 0.91 — 5 posts, 6 views, 1.6s watched, 10 shares+saves per 1,000 views
 
 **knob:label**
 - none: weight 1.00 — 6 posts, 9 views, 2.4s watched, 0 shares+saves per 1,000 views
