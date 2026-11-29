@@ -223,3 +223,11 @@ so the 29 Nov studio run stopped at ascii and every campaign after it got no new
 - **The drug filter reached main late.** psychedelic.station's "acid professor" (11-27) and "part 2 of ... LSD" (11-28)
   reels went out because `DRUGS` sat on the PR #199 branch until 11-29 03:58 UTC. It now also reads a spec's slug, reel
   hook and caption, and names the subject words (psychedelics, hallucinogens, mescaline...), not bystanders like CIA.
+
+## A page left out of the studio re-run (2026-11-29, @dining.hall.philosopher)
+- After the ascii crash the studio was re-run one campaign at a time, and notes_college (also notes_him, circle_atlas)
+  was never run. Its library held only posted text cards, render dropped both as repeats (`repeat_dropped kept: 0`),
+  and topup found nothing (`available: 0`, `queue_empty`): the page missed its 29 Nov morning slot.
+- When re-running studio by hand, run **every** target (blank campaign) or tick off each one in `nightly.yaml`.
+- `topup.yml` and `render.yml` dispatched by hand default to `dry_run: true`. Render still commits the queue, but a dry
+  top-up books nothing (`dry_run_enabled` in its log). Dispatch topup with `dry_run=false`.
