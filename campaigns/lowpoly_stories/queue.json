@@ -91,18 +91,18 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-11-30T12:29:00-05:00"
         }
       ],
       "captions": {
         "instagram": "a whole town, one bad idea\n🎧 Subway Maintenance – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nlink in bio to stream Subway Maintenance\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
