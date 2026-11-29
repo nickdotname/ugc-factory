@@ -57,6 +57,10 @@ def _ca(a, px):
         out[..., ch] = cv2.warpAffine(a[..., ch], M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     return out
 
+def _mean3(f):
+    """f.mean(-1, keepdims=True) for RGB, ~10x faster (numpy's reduce over a last axis of 3 is slow)."""
+    return ((f[..., 0] + f[..., 1] + f[..., 2]) * np.float32(1 / 3))[..., None]
+
 def look(a, style, i=0, seed=0, strength=1.0):
     L = LOOKS.get(style)
     if not L or os.environ.get('CQ_POLISH', '1') == '0' or strength <= 0: return a
@@ -67,13 +71,14 @@ def look(a, style, i=0, seed=0, strength=1.0):
         lum = f @ np.array([.2126, .7152, .0722], np.float32)
         bright = f * np.clip((lum - L['thr']) / (1 - L['thr'] + 1e-6), 0, 1)[..., None]
         if L.get('white', 1) < 1:                            # white type stays crisp: only coloured light glows fully
-            sat = (f.max(-1) - f.min(-1)) / (f.max(-1) + 1e-4); bright = bright * (L['white'] + (1 - L['white']) * np.clip(sat * 2, 0, 1))[..., None]
+            hi_, lo_ = np.maximum(np.maximum(f[..., 0], f[..., 1]), f[..., 2]), np.minimum(np.minimum(f[..., 0], f[..., 1]), f[..., 2])
+            sat = (hi_ - lo_) / (hi_ + 1e-4); bright = bright * (L['white'] + (1 - L['white']) * np.clip(sat * 2, 0, 1))[..., None]
         q = cv2.resize(bright, (w // 4, h // 4), interpolation=cv2.INTER_AREA)
         b = cv2.GaussianBlur(q, (0, 0), 6) * .6 + cv2.GaussianBlur(cv2.resize(q, (w // 8, h // 8), interpolation=cv2.INTER_AREA), (0, 0), 10).repeat(2, 0).repeat(2, 1)[:q.shape[0], :q.shape[1]] * .7
         b = cv2.resize(b, (w, h), interpolation=cv2.INTER_LINEAR) * (L['bloom'] * strength)
         f = 1 - (1 - f) * (1 - np.clip(b, 0, 1))               # screen, so it never clips harshly
     if L.get('sat', 1) != 1 or 'lift' in L or 'gain' in L:
-        g = f.mean(-1, keepdims=True); f = g + (f - g) * (1 + (L.get('sat', 1) - 1) * strength)
+        g = _mean3(f); f = g + (f - g) * (1 + (L.get('sat', 1) - 1) * strength)
         if 'gain' in L: f = f * np.array(L['gain'], np.float32)
         if 'lift' in L: f = f + np.array(L['lift'], np.float32) * (1 - f)
     if L.get('vig'): f = f * _vig(h, w, L['vig'] * strength)
@@ -81,7 +86,7 @@ def look(a, style, i=0, seed=0, strength=1.0):
         r = np.random.default_rng((seed * 1000003 + i) & 0x7fffffff)
         n = r.standard_normal((h // 2, w // 2), dtype=np.float32)
         n = cv2.resize(n, (w, h), interpolation=cv2.INTER_LINEAR)[..., None]
-        lum = f.mean(-1, keepdims=True); f = f + n * (L['grain'] * strength) * (.35 + 2.6 * lum * (1 - lum))
+        lum = _mean3(f); f = f + n * (L['grain'] * strength) * (.35 + 2.6 * lum * (1 - lum))
     return (np.clip(f, 0, 1) * 255 + .5).astype(np.uint8)
 
 def wrap(fn, style):

@@ -11,7 +11,7 @@ the next exactly in the frame the hit is heard in. Of all the places on the wall
 the one whose launch looks most like a true reflection of the arrival (`solve`), so what you see is a ball falling and
 bouncing, and what you hear is the song.
 
-Two scenes (the `scene` knob), each opening on a question the video answers:
+Three scenes (the `scene` knob), each opening on a question the video answers:
   rings   a ball inside 3-7 rotating rings, each with a gap. On chosen strong hits it reaches the gap exactly as the
           gap comes round, the ring shatters, and it is out into the next. Frame 0: "will it escape?" and the rings
           left (counted from the sim). The last ring goes near the end, the ball falls free: "escaped after N bounces".
@@ -19,6 +19,12 @@ Two scenes (the `scene` knob), each opening on a question the video answers:
             grow      the ball gets bigger every bounce until on the last hit it fills the arena
             lines     every bounce leaves a line from where it hit to the ball: a web that thickens to the end
             multiply  the ball splits in two at fixed points (1, 2, 4 ... 32), every ball landing on every hit
+  escape  1,000-1,500 hair-thin gold rings fill the frame like a record's grooves, each with a turning gap; the ball
+          starts in the innermost. "1,500 rings. can it escape them all?" Escapes land on hits, every ring the ball
+          then crosses breaks where it goes through (sparks, the black eating outward in ragged bites), slowly at
+          first and then dozens a beat; the last escape, ~0.9 s before the end, sends it out through all the rest.
+          The big count in the middle is the rings not yet broken. The song starts low-passed (~300 Hz, 3 dB down)
+          and opens with the rings broken, fully open from the last escape (sweep_lowpass, escape_audio).
 Retired 2026-11-24: square (the two posts were the account's worst: 132 views, one skipped by 85%) and pendulum (its
 bobs never touched a hit: the motion was not the song). Palette, trail, hit source and the opening line are knobs.
 Every number on screen is counted from the simulation. Text stays inside x 96-930, y 260-1500 (Instagram's UI).
@@ -47,9 +53,20 @@ PALETTES = {'neon': [(255, 60, 200), (60, 200, 255), (255, 220, 60), (120, 255, 
             'ice': [(120, 220, 255), (180, 240, 255), (90, 140, 255), (200, 200, 255), (60, 255, 230)],
             'mono': [(255, 255, 255), (200, 200, 210), (160, 160, 175), (230, 230, 240), (120, 120, 140)],
             'rainbow': [(255, 70, 70), (255, 170, 50), (250, 240, 70), (70, 230, 110), (70, 160, 255), (170, 90, 255)]}
+# escape: how many rings, the innermost ring's radius, the widest wall the ball bounces on (the rest go in the last
+# burst), and the record's colours from the middle out (gold, amber, umber, dark at the corners)
+ESC_COUNTS = (1000, 1250, 1500)
+ESC_IN, ESC_END = 80.0, 470.0
+GOLD = [(255, 206, 128), (240, 168, 72), (205, 118, 36), (128, 64, 16), (46, 20, 6)]
 
 
+_FONTS = {}
 def font(size, path=None):
+    if (size, path) not in _FONTS: _FONTS[size, path] = _font(size, path)
+    return _FONTS[size, path]
+
+
+def _font(size, path=None):
     for p in ([path] if path else []) + [os.path.join(REPO, 'fonts', 'Montserrat-ExtraBold.ttf'), os.path.join(REPO, 'fonts', 'Poppins-Bold.ttf')]:
         if p and os.path.exists(p): return ImageFont.truetype(p, size)
     return ImageFont.load_default()
@@ -151,7 +168,7 @@ class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
         r = random.Random(seed); self.r = r
-        self.scene = K.pick('scene', ['rings', 'circle'], r, weights=[5, 4])
+        self.scene = K.pick('scene', ['rings', 'circle', 'escape'], r, weights=[5, 4, 5])
         # what the ball follows: the kick and snare most of the time (the groove you feel), sometimes the kick alone or
         # the lead line. Not the bass: a held bass note has no attack you can see a ball hit.
         self.source = K.pick('hits', ['drums', 'kick', 'melody'], r, weights=[0.6, 0.2, 0.2])
@@ -293,10 +310,258 @@ class Video:
 
     def gap_angle(self, j, i): return self.phase[j] + self.spin[j] * i / FPS
 
+    # ---------------------------------------------------------------- escape: a thousand-plus hair-thin rings
+    def setup_escape(self):
+        """The rings, the ball's walls, and when every ring breaks, all from one solved path.
+
+        N rings (1,000-1,500) fill the frame from radius ESC_IN to past the corners, one ESC_S apart (under a pixel at
+        1,500: a vinyl groove texture). The ball's wall is always the innermost unbroken ring. Escapes are hits: the
+        ball reaches the wall's gap on the hit, passes it, and every ring it then crosses on its way out to the next
+        wall breaks as it crosses (each ring's gap is where the ball crosses it, at that moment). The next wall is set
+        by a curve that accelerates (R_in + (R_end - R_in)(t/T)^p, p 2.4-2.8), and escapes come every 4 hits early, then 3, 2 and
+        every hit at the end, so the count runs a few rings an escape at first and dozens a beat near the end. The last
+        escape, on a strong hit ~0.9 s before the end, sends the ball out through all the rings left: the counter is
+        0 before the video ends. Every ring's break frame is in self.cross; the counter and the audio filter read it."""
+        K.drop('palette'); K.drop('hook')                      # one gold field, and the question always opens it
+        self.hook = 'ask'
+        self.pal = [np.array(c, np.float32) for c in ((255, 196, 110), (255, 170, 80), (255, 222, 160))]
+        r = random.Random(self.r.random())
+        N = self.N = r.choice(ESC_COUNTS); R0 = self.R0 = 9.0
+        R_out = math.hypot(max(CX, W - CX), max(CY, H - CY)) + 3
+        s = self.s = (R_out - ESC_IN) / (N - 1)
+        rr = self.rr = ESC_IN + s * np.arange(N)
+        hits, nh, n = self.hits, len(self.hits), self.n
+        # the last escape: the strongest hit 0.6-1.6 s before the end (nearest ~0.9 s before it if none is there)
+        cand = [k for k in range(4, nh) if 0.6 * FPS <= n - hits[k] <= 1.6 * FPS]
+        kf = max(cand, key=lambda k: self.strength.get(hits[k], 0) - abs(n - 0.9 * FPS - hits[k]) / FPS) if cand else \
+            min(range(min(4, nh - 1), nh), key=lambda k: abs(hits[k] - (n - 0.9 * FPS)))
+        T = hits[kf]
+        esc, last = [], -1
+        for k in range(2, kf):
+            u = hits[k] / T
+            need = 4 if u < 0.22 else 3 if u < 0.45 else 2 if u < 0.7 else 1
+            if k - last >= need: esc.append(k); last = k
+        esc.append(kf); self.esc = esc; self.kf = kf
+        # the walls: ring 0 first, then after each escape the ring the curve says by the next hit
+        p_exp = r.uniform(2.4, 2.8); R_end = ESC_END
+        walls = [0]
+        for e in esc[:-1]:
+            Rw = ESC_IN + (R_end - ESC_IN) * (hits[e + 1] / T) ** p_exp
+            walls.append(int(min(N - 2, max(walls[-1] + 1, math.ceil((Rw - ESC_IN) / s)))))
+        self.walls = walls
+        lvl = lambda k: sum(1 for e in esc if e < k)
+        reach = lambda k: rr[walls[min(lvl(k), len(walls) - 1)]] - R0 - 1.6
+        self.hw = np.minimum(0.5, 1.5 * R0 / rr)                                  # each gap: three ball radii of arc
+        # each ring turns at its own speed, close to its neighbours': gaps that lined up for the ball shear into
+        # spiral arms afterwards instead of scattering as noise
+        knots = np.array([r.uniform(-1.3, 1.3) for _ in range(N // 40 + 2)])
+        spin = np.interp(np.arange(N) / 40.0, np.arange(len(knots)), knots) + np.array([r.uniform(-0.03, 0.03) for _ in range(N)])
+        p, f, vin, segs, k = self.lead_in(reach(0)), 0, None, [], 0
+        rng = random.Random(r.random())
+        for j, e in enumerate(esc):
+            # this wall's bounces, then its gap put where the escape lands, turning at a speed that keeps it clear of
+            # every bounce before (tried with other paths until one fits), as in the rings scene
+            w = walls[j]; best = None
+            for attempt in range(40):
+                sub = random.Random(rng.random())
+                part, p2, f2, v2 = solve(hits, reach, sub, p, f, vin, k0=k, k1=e + 1, passes=set(esc))
+                ga = math.atan2(p2[1] - CY, p2[0] - CX); te = hits[e] / FPS
+                inside = [(hits[q] / FPS, math.atan2(part[q - k + 1].y - CY, part[q - k + 1].x - CX)) for q in range(k, e)]
+                sgn = 1 if spin[w] > 0 else -1
+                for om in sorted(np.linspace(0.3, 1.5, 25), key=lambda _: sub.random()):
+                    bad = sum(1 for tq, aq in inside if abs((aq - (ga + sgn * om * (tq - te)) + math.pi) % (2 * math.pi) - math.pi) < self.hw[w] + 0.18)
+                    if bad == 0: best = (part, p2, f2, v2, sgn * om); break
+                if best: break
+                if attempt == 39: best = (part, p2, f2, v2, spin[w])
+            part, p, f, vin, spin[w] = best
+            segs += part; k = e + 1
+        # out through everything left: straight on through the gap, fast enough to clear the far corner in time
+        last_seg = bounce_after(p, f, vin, through=True)
+        for _ in range(16):
+            ts = np.arange(f, n - 0.12 * FPS, 0.25)
+            x, y = last_seg.at(ts) if len(ts) else (np.array([p[0]]), np.array([p[1]]))
+            if len(ts) and np.hypot(x - CX, y - CY).max() + R0 + 1 >= R_out: break
+            last_seg = Seg(f, p[0], p[1], last_seg.vx * 1.25, last_seg.vy * 1.25, G)
+        self.free = f
+        self.paths = [Path(segs + [last_seg])]
+        bounce_k = [q for q in range(kf + 1) if q not in set(esc)]
+        self.bounces_f = [hits[q] for q in bounce_k]
+        self.contacts = [(hits[q], self.paths[0].segs[q + 1].x, self.paths[0].segs[q + 1].y) for q in range(kf + 1)]
+        # when each ring breaks, and where on it: the wall on its escape hit, the rings beyond it as the ball's leading
+        # edge reaches them (never later than the next hit: by then the ball is at the next wall)
+        cross = np.zeros(N); ang = np.zeros(N); cap = np.zeros(N)
+        ends = walls[1:] + [N]
+        for j, e in enumerate(esc):
+            a, b = walls[j], ends[j]
+            nxt = hits[e + 1] if e < kf else n - 2
+            ts = np.arange(hits[e], nxt + 1e-6, 0.1)
+            P = self.paths[0]
+            xy = np.array([P.at(t) for t in ts]); rad = np.maximum.accumulate(np.hypot(xy[:, 0] - CX, xy[:, 1] - CY))
+            at = np.searchsorted(rad + R0 + 1, rr[a:b])
+            at = np.minimum(at, len(ts) - 1); at[0] = 0                       # the wall itself goes on the hit
+            cross[a:b] = np.minimum(ts[at], nxt); ang[a:b] = np.arctan2(xy[at, 1] - CY, xy[at, 0] - CX)
+            cap[a:b] = np.maximum(0.0, nxt - ts[at]) if e < kf else np.maximum(0.0, n - 2 - ts[at])
+        cross = np.maximum.accumulate(cross)                                    # in ring order (float steps aside)
+        self.cross, self.cross_ang = cross, ang
+        self.spin_r = spin; self.phase_r = ang - spin * cross / FPS
+        # the filter opens with the rings: fully open from the last escape (the drop hits clean)
+        broken = np.searchsorted(cross, np.arange(n + 1), side='right')
+        self.opened = np.clip(broken / max(1, int(np.searchsorted(cross, T, side='right'))), 0, 1)
+        self.build_field(r, cap)
+
+    def build_field(self, r, cap):
+        """Everything about a pixel that does not change: which ring it is on, its colour, and when it dies; and the
+        pixels of every ring sorted by angle, so a ring's gap is one searchsorted range. A frame then costs one
+        image copy and a few small index writes, not 1,500 polylines."""
+        N, s = self.N, self.s
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        dx, dy = xx - CX, yy - CY; rad = np.hypot(dx, dy); th = np.arctan2(dy, dx)
+        u = (rad - ESC_IN) / s; idx = np.clip(np.rint(u), 0, N - 1).astype(np.int32)
+        valid = (u > -0.5) & (u < N - 0.5)
+        # colour: gold at the middle to amber and dark umber at the corners; every groove its own sheen (a vinyl
+        # record's texture); a soft highlight across it; drawn 3x3 per pixel so sub-pixel grooves average, not alias
+        sheen = 0.22 + 0.78 * np.array([r.random() for _ in range(N)]) ** 1.6
+        sheen *= 1 + 0.2 * np.sin(np.arange(N) * 0.045 + r.uniform(0, 6))
+        acc = np.zeros((H, W), np.float32)
+        for oy in (-1 / 3, 0, 1 / 3):
+            for ox in (-1 / 3, 0, 1 / 3):
+                uu = (np.hypot(dx + ox, dy + oy) - ESC_IN) / s; jj = np.clip(np.rint(uu), 0, N - 1).astype(np.int32)
+                line = np.exp(-((uu - jj) * s / 0.45) ** 2) if s > 1.0 else 1.0       # hair lines when there is room between
+                acc += (sheen[jj] * line * ((uu > -0.5) & (uu < N - 0.5))).astype(np.float32)
+        acc /= 9
+        q = np.clip(rad / (math.hypot(max(CX, W - CX), max(CY, H - CY))), 0, 1)
+        stops = np.array([0, 0.2, 0.45, 0.75, 1.0], np.float32); cols = np.array(GOLD, np.float32)
+        col = np.stack([np.interp(q, stops, cols[:, c]) for c in range(3)], -1).astype(np.float32)
+        light = 0.8 + 0.35 * np.cos(th - 2.3) ** 4
+        tex = (col * (0.8 * acc * light)[..., None]).astype(np.float32)
+        tex[~valid] = 0
+        self.tex = tex; self.base = tex.copy()
+        # when each pixel dies: its ring's break, then round from where the ball went through, in ragged radial bites
+        # (one coarse noise shared by neighbouring rings), all of it gone by the next hit (by the end, in the last burst)
+        grid = np.array([[r.random() for _ in range(40)] for _ in range(N // 30 + 2)], np.float32)
+        noise = cv2.resize(grid, (720, N), interpolation=cv2.INTER_LINEAR) ** 1.6
+        tq = ((th + math.pi) / (2 * math.pi) * 720).astype(np.int32) % 720
+        far = np.abs((th - self.cross_ang[idx] + math.pi) % (2 * math.pi) - math.pi) / math.pi
+        span = np.minimum(np.where(self.cross > self.hits[self.kf] - 0.5, 0.45, 0.32) * FPS, cap).astype(np.float32)
+        D = (self.cross[idx] + span[idx] * (0.45 * far + 0.55 * noise[idx, tq])).astype(np.float32)
+        D[~valid] = -1.0
+        order = np.argsort(D, axis=None, kind='stable'); self.die_order = order; self.die_sorted = D.ravel()[order]
+        # every ring's pixels in angle order: key = ring * 8 + (angle + pi)
+        vi = np.flatnonzero(valid.ravel())
+        key = idx.ravel()[vi].astype(np.float64) * 8 + (th.ravel()[vi].astype(np.float64) + math.pi)
+        o = np.argsort(key, kind='stable'); self.gkey = key[o]; self.gpix = vi[o]
+        self.parts = np.zeros((0, 6), np.float32)                                  # x, y, vx, vy, age, life
+        self.part_col = np.zeros((0, 3), np.float32)
+
+    def gap_pixels(self, i, first):
+        """The pixels inside the gaps of rings first.. at frame i."""
+        js = np.arange(first, self.N)
+        if not len(js): return np.zeros(0, np.int64)
+        c = (self.phase_r[js] + self.spin_r[js] * i / FPS + math.pi) % (2 * math.pi); h = self.hw[js]
+        a, b = c - h, c + h
+        lo = np.concatenate([np.maximum(a, 0), np.where(a < 0, a + 2 * math.pi, 0)])
+        hi = np.concatenate([np.minimum(b, 2 * math.pi), np.where(a < 0, 2 * math.pi, np.where(b > 2 * math.pi, b - 2 * math.pi, 0))])
+        jj = np.concatenate([js, js]) * 8.0
+        st = np.searchsorted(self.gkey, jj + lo); en = np.searchsorted(self.gkey, jj + hi)
+        ln = np.maximum(0, en - st); tot = int(ln.sum())
+        if not tot: return np.zeros(0, np.int64)
+        off = np.repeat(st - np.concatenate([[0], np.cumsum(ln)[:-1]]), ln)
+        return self.gpix[off + np.arange(tot)]
+
+    def frame_escape(self, i):
+        t = i / FPS; fl = float(self.flash[i]) if i < self.n else 0.0
+        def P(x, y): return (int(round(x * 16)), int(round(y * 16)))
+        broken = int(np.searchsorted(self.cross, i, side='right')); left = self.N - broken
+        # ---- the rings still standing (dead pixels are cleared from the base as they die), minus their gaps
+        lo, hi = np.searchsorted(self.die_sorted, [i - 1, i], side='right')
+        if i == 0: lo = 0
+        dying = self.die_order[lo:hi]
+        flat_b = self.base.reshape(-1, 3)
+        cols = flat_b[dying].copy() if hi > lo else None
+        if hi > lo: flat_b[dying] = 0
+        lit = self.base.copy(); flat = lit.reshape(-1, 3)
+        flat[self.gap_pixels(i, max(0, broken - 40))] = 0
+        lit += self.trail_img
+        # ---- the wall: the innermost ring standing, lit
+        if left > 0:
+            wj = broken; Rw = float(self.rr[wj]); g = self.phase_r[wj] + self.spin_r[wj] * t; hw = self.hw[wj]
+            c = tuple(float(v) for v in np.array((255, 222, 150), np.float32) * min(1.0, 0.7 + 0.6 * fl))
+            cv2.ellipse(lit, P(CX, CY), (int(Rw * 16), int(Rw * 16)), 0, math.degrees(g + hw), math.degrees(g + 2 * math.pi - hw), c, 3, cv2.LINE_AA, 4)
+        # ---- what broke this frame flies off as sparks and streaks, taken from the pixels that just died
+        if cols is not None and i > 0:
+            rng = np.random.default_rng(i * 7919 + 13)
+            sel = np.flatnonzero(cols.sum(1) > 30)
+            if len(sel) > 1500: sel = rng.choice(sel, 1500, replace=False)
+            pick = dying[sel]
+            py, px = np.divmod(pick, W); px = px.astype(np.float32); py = py.astype(np.float32)
+            rx, ry = px - CX, py - CY; rn = np.hypot(rx, ry) + 1e-3; rx, ry = rx / rn, ry / rn
+            sp = rng.uniform(60, 520, len(pick)); tg = rng.uniform(-280, 280, len(pick))
+            new = np.stack([px, py, rx * sp - ry * tg, ry * sp + rx * tg, np.zeros(len(pick)), rng.uniform(0.3, 1.0, len(pick))], 1).astype(np.float32)
+            self.parts = np.concatenate([self.parts, new])[-24000:]
+            self.part_col = np.concatenate([self.part_col, np.minimum(255, cols[sel] * 3.0 + 40)])[-24000:]
+        if len(self.parts):
+            ps = self.parts; dt = 1.0 / FPS
+            ps[:, 0] += ps[:, 2] * dt; ps[:, 1] += ps[:, 3] * dt; ps[:, 2] *= 0.985; ps[:, 3] = ps[:, 3] * 0.985 + 380 * dt; ps[:, 4] += dt
+            keep = ps[:, 4] < ps[:, 5]; self.parts = ps = ps[keep]; self.part_col = self.part_col[keep]
+            fade = (1 - ps[:, 4] / ps[:, 5])[:, None] ** 1.5
+            for kk in range(5):                                                    # a streak: the last 40 ms of its flight
+                x = ps[:, 0] - ps[:, 2] * 0.01 * kk; y = ps[:, 1] - ps[:, 3] * 0.01 * kk
+                ok = (x >= 0) & (x < W - 1) & (y >= 0) & (y < H - 1)
+                np.add.at(flat, y[ok].astype(np.int64) * W + x[ok].astype(np.int64), self.part_col[ok] * fade[ok] * (0.6 - 0.09 * kk))
+        # ---- a bounce: the wall flashes where it was hit
+        kc = bisect.bisect_right(self.bounces_f, i) - 1
+        if kc >= 0 and (i - self.bounces_f[kc]) < 0.3 * FPS:
+            h = self.bounces_f[kc]; u = (i - h) / (0.3 * FPS); x, y = self.paths[0].at(h)
+            q = math.atan2(y - CY, x - CX); Rw = math.hypot(x - CX, y - CY) + self.R0
+            wx, wy = CX + Rw * math.cos(q), CY + Rw * math.sin(q)
+            cv2.circle(lit, P(wx, wy), int((10 + 60 * u ** 0.6) * 16), (255 * (1 - u), 225 * (1 - u), 160 * (1 - u)), 3, cv2.LINE_AA, 4)
+        # ---- the ball's trail and glow
+        x, y = self.paths[0].at(i)
+        self.trail_img *= {'long': 0.93, 'short': 0.80, 'ribbon': 0.965}[self.trail] ** (30.0 / FPS)
+        px0, py0 = self.prev.get(0, (x, y))
+        if math.hypot(x - px0, y - py0) < 400:
+            cv2.line(self.trail_img, P(px0, py0), P(x, y), (230, 160, 80), max(2, int(1.2 * self.R0)), cv2.LINE_AA, 4)
+        self.prev[0] = (x, y)
+        cv2.circle(lit, P(x, y), int((self.R0 + 9) * 16), (255, 150, 50), -1, cv2.LINE_AA, 4)
+        np.clip(lit, 0, 255, out=lit)
+        im = Image.fromarray(lit.astype(np.uint8)); self.text_escape(ImageDraw.Draw(im), t, left, i)
+        out = np.array(im); self.counter(out, left, i)
+        cv2.circle(out, P(x, y), int((self.R0 + 2) * 16), (30, 12, 0), -1, cv2.LINE_AA, 4)           # the ball over the count
+        cv2.circle(out, P(x, y), int(self.R0 * 16), (255, 250, 236), -1, cv2.LINE_AA, 4)
+        return out
+
+    def counter(self, out, left, i):
+        """The rings left, big in the middle and see-through (the ball's first rings are under it): a soft dark
+        edge and 75% white, blended in a band across the centre only."""
+        y0, y1 = int(CY) - 120, int(CY) + 160
+        fill = Image.new('L', (W, y1 - y0)); edge = Image.new('L', (W, y1 - y0))
+        df, de = ImageDraw.Draw(fill), ImageDraw.Draw(edge)
+        num = '{:,}'.format(left)
+        if left: sub = 'rings left'
+        else:
+            nb = sum(1 for h in self.bounces_f if h <= i); sub = 'escaped · %d bounce%s' % (nb, '' if nb == 1 else 's')
+        for dr, kw in ((de, dict(fill=255, stroke_width=6, stroke_fill=255)), (df, dict(fill=255))):
+            dr.text((W / 2, CY - 10 - y0), num, font=font(170), anchor='mm', **kw)
+            dr.text((W / 2, CY + 92 - y0), sub, font=self.fit(df, sub, 44), anchor='ma', **(dict(kw, stroke_width=4) if 'stroke_width' in kw else kw))
+        e = np.asarray(cv2.GaussianBlur(np.asarray(edge, np.float32), (0, 0), 2.0))[..., None] / 255
+        f = np.asarray(fill, np.float32)[..., None] / 255
+        band = out[y0:y1].astype(np.float32)
+        band = band * (1 - 0.55 * e)
+        band = band * (1 - 0.78 * f) + np.array((255, 248, 236), np.float32) * 0.78 * f
+        out[y0:y1] = np.clip(band, 0, 255).astype(np.uint8)
+
+    def text_escape(self, d, t, left, i):
+        ink, edge = (255, 255, 255), (12, 8, 4)
+        if t < 3.2:
+            q = '{:,} rings.\ncan it escape them all?'.format(self.N)
+            d.multiline_text((W / 2, TOP + 8), q, font=self.fit(d, q, 62), fill=ink, anchor='ma', align='center', spacing=12, stroke_width=5, stroke_fill=edge)
+        d.text((W / 2, 1440), self.credit, font=self.f_small, fill=(205, 195, 180), anchor='ma', stroke_width=2, stroke_fill=edge)
+
     # ---------------------------------------------------------------- drawing
     def contact_index(self, i): return bisect.bisect_right(self.cf, i) - 1
 
     def frame(self, i):
+        if self.scene == 'escape': return self.frame_escape(i)
         t = i / FPS; fl = float(self.flash[i]) if i < self.n else 0.0
         hitk = sum(1 for h in self.hits if h <= i)
         col = self.pal[hitk % len(self.pal)]
@@ -471,11 +736,53 @@ class Video:
             p.stdin.write(self.frame(i).tobytes())
             if i % 60 == 0: print(i, '/', self.n, flush=True)
         p.stdin.close(); p.wait()
-        aud = out[:-4] + '.m4a'; audio.audio_clip(self.slug, self.t0, self.t1, aud)
+        aud = out[:-4] + '.m4a'
+        if self.scene == 'escape': self.escape_audio(aud)
+        else: audio.audio_clip(self.slug, self.t0, self.t1, aud)
         r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', out])
         os.remove(tmp); os.remove(aud)
         if r.returncode: sys.exit('mux failed')
         json.dump(K.record(), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
+
+
+    def escape_audio(self, out):
+        """The song as audio_clip cuts it, low-passed from ~300 Hz open to full range as the rings break (and 3 dB
+        quieter at the start), fully open from the last escape on. The filter is the only change: the clip is the
+        same stretch with the same fades, so the Reel's sound is still the song (audio_name, first comment)."""
+        src = os.path.join(audio.SONGS, self.slug, 'master.ogg'); dur = self.t1 - self.t0
+        wav = out[:-4] + '.src.wav'; wet = out[:-4] + '.open.wav'
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', '%.3f' % self.t0, '-t', '%.3f' % dur, '-i', src,
+                        '-af', 'afade=t=in:d=0.15,afade=t=out:st=%.3f:d=0.6' % (dur - 0.6), '-c:a', 'pcm_f32le', wav], check=True)
+        y, sr = sf.read(wav, dtype='float32', always_2d=True)
+        q = np.interp(np.arange(len(y)) / sr * FPS, np.arange(len(self.opened)), self.opened)
+        sf.write(wet, sweep_lowpass(y, sr, q), sr, subtype='FLOAT')
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wet, '-c:a', 'aac', '-b:a', '192k', out], check=True)
+        os.remove(wav); os.remove(wet)
+
+
+def sweep_lowpass(y, sr, opened, f0=300.0, block=128, quiet_db=3.0):
+    """y (samples x channels) through a 4th-order low-pass whose cutoff follows `opened` (0..1 per sample): f0 at 0,
+    rising on a log scale to near Nyquist at 1, smoothed over ~40 ms so a ring breaking does not click. Run block by
+    block (two biquads, their state carried across); from 0.92 open it crossfades to the dry signal, so at 1 it is the
+    song untouched. Starts quiet_db quieter, the level coming back with the filter."""
+    from scipy.signal import lfilter
+    a = 1 - math.exp(-1.0 / (0.04 * sr))
+    q = lfilter([a], [1, a - 1], np.asarray(opened, np.float64), zi=[opened[0] * (1 - a)])[0] if len(opened) else opened
+    top = 0.45 * sr; out = np.empty_like(y); nch = y.shape[1]
+    zs = [np.zeros((2, nch)), np.zeros((2, nch))]
+    for b0 in range(0, len(y), block):
+        qb = float(q[min(len(q) - 1, b0 + block // 2)])
+        fc = f0 * (top / f0) ** (qb ** 0.8)
+        seg = y[b0:b0 + block].astype(np.float64)
+        for st, Q in enumerate((0.5412, 1.3066)):                       # a Butterworth pair: 24 dB an octave
+            w0 = 2 * math.pi * fc / sr; al = math.sin(w0) / (2 * Q); cw = math.cos(w0)
+            bb = np.array([(1 - cw) / 2, 1 - cw, (1 - cw) / 2]) / (1 + al); aa = np.array([1, -2 * cw / (1 + al), (1 - al) / (1 + al)])
+            seg, zs[st] = lfilter(bb, aa, seg, axis=0, zi=zs[st])
+        dry = y[b0:b0 + block].astype(np.float64)
+        wd = np.clip((q[b0:b0 + block] - 0.92) / 0.08, 0, 1)[:, None]; wd = wd * wd * (3 - 2 * wd)
+        gain = 10 ** (-quiet_db * (1 - q[b0:b0 + block]) / 20)[:, None]
+        out[b0:b0 + block] = (dry * wd + seg * (1 - wd)) * gain
+    return out
 
 
 Video.frame = _polish.wrap(Video.frame, 'physics')      # bloom, grain, grade, vignette: studio/polish.py
