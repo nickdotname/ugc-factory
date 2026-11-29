@@ -250,9 +250,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-70092883-4d99-4c27-ac65-ecb99d5de9ff",
           "last_error": null,
           "scheduled_for": "2026-11-29T21:23:00-05:00"
         }
@@ -261,7 +261,7 @@
         "instagram": "nothing in this video is made up\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Suspended"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
