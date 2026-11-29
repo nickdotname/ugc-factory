@@ -454,6 +454,92 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "prologue",
+   "file": "prologue_s04_zoom_32968.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "zoom",
+   "seed": 32968,
+   "window": [
+    87.15,
+    93.7
+   ],
+   "plan": null,
+   "knobs": {
+    "work": "cleveland:157334",
+    "dive": "glide",
+    "mark": "ring",
+    "wall": "blur",
+    "tour": "two",
+    "hook": "age",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.68,
+    "bass": 0.82,
+    "other": 0.25
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "cleveland:157334"
+   ],
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_zoom_277260.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "zoom",
+   "seed": 277260,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": null,
+   "knobs": {
+    "work": "cleveland:149850",
+    "dive": "snap",
+    "mark": "none",
+    "wall": "gallery",
+    "tour": "one",
+    "hook": "where",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "cleveland:149850"
+   ],
+   "clip": "hook_02.mp4"
   }
- ]
+ ],
+ "odds": {
+  "zoom": {
+   "mark": {
+    "ring": 2.0,
+    "none": 3.0
+   },
+   "wall": {
+    "gallery": 3.0,
+    "blur": 2.0
+   },
+   "tour": {
+    "one": 3.0,
+    "two": 2.0
+   }
+  }
+ }
 }
