@@ -14,6 +14,15 @@ RIM_Z = 9
 HOOPS = [(7.0, 20.0), (52.0, 20.0)]    # rim centres; team 0 shoots at the right one
 FOCUS = [(30, 20, 3), (50, 20, 7), (9, 20, 7)]
 GAP = 10                               # frames between two bounces, at least
+LOOK = {}                              # this seed's court, set by the engine through vary() before build
+PAINT = {'teal': ((52, 104, 104), (172, 84, 62)), 'blue': ((52, 82, 150), (214, 150, 60)), 'green': ((58, 118, 72), (200, 200, 190)),
+         'purple': ((92, 68, 138), (226, 180, 70)), 'red': ((150, 62, 56), (52, 82, 150))}    # playing surface, the keys
+WALLS = {'brick': (150, 78, 62), 'grey': (124, 126, 134), 'cream': (196, 178, 138)}
+
+
+def vary(pick):
+    """This seed's court (2026-11-29: every hoops video was the same teal court under the same red brick)."""
+    return dict(paint=pick('hoops_paint', sorted(PAINT)), wall=pick('hoops_wall', sorted(WALLS)))
 
 def build(rng):
     w = World(NX, NY, NZ, seed=int(rng.integers(1 << 30)))
@@ -21,10 +30,11 @@ def build(rng):
     w.put(Z == 0, DIRT, (60, 56, 58), 6)
     w.put(Z == G, ROCK, (70, 72, 80), 7)                                        # asphalt
     court = (X >= 4) & (X <= 55) & (Y >= 6) & (Y <= 33) & (Z == G)
-    w.put(court, CLAY, (52, 104, 104), 6)                                       # painted playing surface
+    paint, key = PAINT[LOOK.get('paint', 'teal')]
+    w.put(court, CLAY, paint, 6)                                                # painted playing surface
     for hx, s in ((HOOPS[0][0], 1), (HOOPS[1][0], -1)):                         # the keys, painted rust red
         x0, x1 = (4, 14) if s == 1 else (45, 55)
-        w.put((X >= x0) & (X <= x1) & (Y >= 15) & (Y <= 24) & (Z == G), CLAY, (172, 84, 62), 7)
+        w.put((X >= x0) & (X <= x1) & (Y >= 15) & (Y <= 24) & (Z == G), CLAY, key, 7)
     L = (236, 234, 226)
     def line(m): w.put(m & court, LINE, L, 3)
     line((X == 4) | (X == 55) | (Y == 6) | (Y == 33))
@@ -49,7 +59,7 @@ def build(rng):
             for z in (RIM_Z - 1, RIM_Z - 2):
                 if (dx + dy + z) % 2 == 0: w.box(hx + dx, hx + dx + 1, hy + dy, hy + dy + 1, z, z + 1, NET, (236, 236, 232), 3)
     # the brick building behind the court, some windows lit
-    w.put((Y == 0) & (Z >= G + 1) & (Z <= 18), STONE, (150, 78, 62), 9)
+    w.put((Y == 0) & (Z >= G + 1) & (Z <= 18), STONE, WALLS[LOOK.get('wall', 'brick')], 9)
     w.bricks(STONE, every=3, dark=0.84)
     for wx in range(3, 57, 6):
         for wz in (5, 10, 15):

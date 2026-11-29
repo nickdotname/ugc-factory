@@ -13,6 +13,15 @@ Y0, Y1 = 14, 46                       # where the bridge starts and ends
 WATER_Z = 2
 OY = 168
 FOCUS = [(31, 30, 16), (40, 33, 3), (25, 12, 18), (36, 44, 8)]      # close-ups: the top of the arch, the rocks, the tower, the far end
+LOOK = {}                             # this seed's season and roofs, set by the engine through vary() before build
+SEASONS = {'summer': None, 'autumn': ((214, 120, 44), (150, 128, 70)), 'spring': ((236, 170, 196), (104, 150, 72)),
+           'late': ((176, 150, 60), (120, 116, 70))}          # leaves, grass (None: as built)
+ROOFS = {'red': (184, 92, 62), 'slate': (92, 100, 118), 'green': (70, 116, 92)}
+
+
+def vary(pick):
+    """This seed's season and roofs (2026-11-29: the same green banks and red roofs every time)."""
+    return dict(season=pick('bridge_season', sorted(SEASONS)), roof=pick('bridge_roof', sorted(ROOFS)))
 
 def deck(y):
     """Height of the bridge's walking surface at y: a steep hump, highest over the middle of the river."""
@@ -55,11 +64,15 @@ def build(rng):
     for (hx0, hy0, hw, hd) in [(10, 8, 6, 5), (40, 47, 6, 6), (14, 48, 5, 5)]:
         w.box(hx0, hx0 + hw, hy0, hy0 + hd, 6, 11, STONE, (222, 214, 196), 8)
         for k in range(4):
-            w.box(hx0 - 1 + k, hx0 + hw + 1 - k, hy0 - 1, hy0 + hd + 1, 11 + k, 12 + k, ROOF, (184, 92, 62), 10)
+            w.box(hx0 - 1 + k, hx0 + hw + 1 - k, hy0 - 1, hy0 + hd + 1, 11 + k, 12 + k, ROOF, ROOFS[LOOK.get('roof', 'red')], 10)
         w.box(hx0 + 2, hx0 + 3, hy0 + hd - 1, hy0 + hd, 7, 9, DARK, (40, 32, 28), 2)
     w.bricks(STONE)
     for (tx, ty) in [(6, 16), (15, 14), (50, 18), (52, 42), (8, 42), (24, 52), (50, 54), (55, 30), (46, 8)]:
         w.tree(tx, ty, 6, r=2.6 + rng.uniform(0, 1.2), trunk=2 + int(rng.integers(0, 2)))
+    tint = SEASONS[LOOK.get('season', 'summer')]
+    if tint:                                       # the season: leaves and grass pulled toward its colours, texture kept
+        for mat, c in ((LEAF, tint[0]), (GRASS, tint[1])):
+            m = w.mat == mat; w.col[m] = w.col[m] * 0.35 + np.array(c, np.float32) * 0.65
     w.shadows()
     return w
 

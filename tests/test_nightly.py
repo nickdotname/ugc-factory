@@ -231,3 +231,59 @@ def test_the_fact_reel_drug_filter_reads_the_subject():
         assert by_slug[slug], slug
     for slug in ('kryptos', 'acoustic-kitty', 'project-azorian', 'stargate', 'project-a119'):
         assert not by_slug[slug], slug
+
+
+# 2026-11-29: ascii.terminal.dreams got two court videos from one night. freshen asked the third video for
+# 'fireworks' (still on recipes.json's ever-growing menu, dropped by the renderer on 11-24), knobs.pick ignored the
+# unknown value and drew its own scene, court, which the second video had already been given.
+NIGHT_1129 = {
+    'menu': {'ascii': {'scene': ['planet', 'boulder', 'jelly', 'aurora', 'daisies', 'galaxy', 'fireworks', 'goldfish',
+                                 'bridge', 'court', 'hoops', 'subway', 'wild'], 'layout': ['code', 'clean']}},
+    'odds': {'ascii': {'scene': {'planet': 0.0, 'boulder': 1.0, 'jelly': 1.0, 'aurora': 0.0, 'daisies': 0.0, 'galaxy': 4.0,
+                                 'goldfish': 1.0, 'wild': 2.0, 'bridge': 4.0, 'court': 5.0, 'hoops': 2.0, 'subway': 4.0}}},
+}
+
+
+def test_the_menu_is_what_the_renderer_offers_now():
+    menu = N['offered'](NIGHT_1129, 'ascii')
+    assert 'fireworks' not in menu['scene'] and 'court' in menu['scene']
+    assert menu['layout'] == ['code', 'clean']                                 # a knob without odds keeps its menu
+    rec = dict(NIGHT_1129, offers={'ascii': {'scene': ['galaxy', 'court'], 'layout': ['code']}})
+    assert N['offered'](rec, 'ascii') == {'scene': ['galaxy', 'court'], 'layout': ['code']}   # the latest render's menu wins
+    assert N['offered']({}, 'ascii') == {}
+
+
+def test_the_1129_night_replayed_makes_five_different_scenes():
+    """The night's five ascii seeds and their recent window, as they were: every subject asked is one the renderer has."""
+    learned = {'retired': {'knob:scene': ['aurora', 'daisies', 'planet']}}
+    menu = N['offered'](NIGHT_1129, 'ascii')
+    past = ['subway', 'galaxy', 'wild', 'bridge', 'jelly']
+    t = {'per_night': 5}
+    assert N['window_of'](t, menu, learned, 'scene') == 4                     # 9 live scenes, 5 a night
+    tonight = []
+    for seed in (765062, 991334, 222839, 902903, 432496):
+        kn = N['freshen']('ascii', menu, {'scene': 'galaxy'}, past[-4:] + tonight, learned, random.Random(seed + 2), first=not tonight)
+        if kn is None: continue
+        assert kn['scene'] in menu['scene'] and kn['scene'] not in tonight
+        tonight.append(kn['scene'])
+    assert len(tonight) == len(set(tonight)) >= 4 and 'fireworks' not in tonight
+
+
+def test_a_video_whose_renderer_drew_a_recent_subject_is_dropped():
+    why = N['drew_other']({'scene': 'fireworks'}, {'scene': 'court'}, 'scene', ['jelly', 'hoops', 'court'])
+    assert 'court' in why and 'fireworks' in why
+    assert N['drew_other']({'scene': 'court'}, {'scene': 'court'}, 'scene', ['court']) == ''        # what was asked (mix, a set run)
+    assert N['drew_other']({'scene': 'fireworks'}, {'scene': 'galaxy'}, 'scene', ['court']) == ''   # different, but fresh
+    assert N['drew_other']({}, {'scene': 'court'}, 'scene', ['court']) == ''
+    src = _read(os.path.join(STUDIO, 'nightly.py'))
+    assert "why = drew_other(job[5][0], r.get('knobs') or {}, sub, drawn)" in src
+    assert "rec.setdefault('offers', {})" in src and 'menu = offered(rec, style)' in src
+
+
+def test_knobs_says_when_a_forced_option_is_not_on_the_menu(capsys, monkeypatch):
+    import knobs
+    monkeypatch.setattr(knobs, 'FORCED', {'scene': 'fireworks'})
+    v = knobs.pick('scene', ['galaxy', 'court'], random.Random(1))
+    assert v in ('galaxy', 'court') and 'fireworks is not on the menu' in capsys.readouterr().err
+    monkeypatch.setattr(knobs, 'FORCED', {'scene': 'court'})
+    assert knobs.pick('scene', ['galaxy', 'court'], random.Random(1)) == 'court'
