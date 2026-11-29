@@ -34,12 +34,22 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
-      "posts": [],
+      "posts": [
+        {
+          "account": "nyc_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-11-29T12:45:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "this city has no off switch\n🎧 Prologue: Before – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -77,7 +87,17 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "🎧 Epilogue: Dismissal – @close__quarters (EDUCATION, out now)",
-      "posts": [],
+      "posts": [
+        {
+          "account": "nyc_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the streets were built for this tempo\n🎧 Epilogue: Dismissal – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nstream Epilogue: Dismissal: link in bio"
       },
