@@ -38,9 +38,9 @@
         {
           "account": "toon_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-4b013f3f-4163-4854-b298-27e10b87bd5e",
           "last_error": null,
           "scheduled_for": "2026-11-29T12:08:00-05:00"
         }
@@ -49,7 +49,7 @@
         "instagram": "this is what 1930 sounded like in my head\n🎧 Evil Close Quarters – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
