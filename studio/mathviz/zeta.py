@@ -30,7 +30,7 @@ ST = Style(SEED)
 SHORT = short(); Q = lambda long, brief: brief if SHORT else long      # a cue in beats: the 44-beat value, the 24-beat value
 CL = Clock(SLUG, B0, Q(44, 24), loop=SHORT)
 CREDIT = credit(SLUG)
-OX, OY, S = 540.0, 860.0, 180.0                        # where 0 is, and pixels per unit
+OX, OY, S = 540.0, 790.0, 150.0                        # where 0 is, and pixels per unit
 RE0 = 1.1                                              # the view is centred on Re = 1.1 so the whole curve fits
 X = lambda re: OX + (re - RE0) * S
 Y = lambda im: OY - im * S
@@ -76,6 +76,9 @@ def frame(i):
         ring = 14 + 10 * math.exp(-since * 3) if n else 14
         circle(c, (ZX, ZY), ring, ST.c if n else mix(ST.bg, ST.c, 0.6), 3)
         if 0 <= since < 1.2: circle(c, (ZX, ZY), 18 + 130 * since, mix(ST.bg, ST.c, max(0, 1 - since / 1.2)), 3)
+    ghost = 1 - float(ease_out((k - TRACE) / 0.8))
+    if ghost > 0:                                          # the whole spiral, dim, behind the question from frame 0 (and what the loop fades back to)
+        poly(c, PTS[:int(ZEROS[-1] / 0.01) + 1], mix(ST.bg, ST.d, 0.32 * ghost), 4)
     t = t_at(k)
     if show > 0 and t > 0:
         m = max(2, int(t / 0.01) + 1)
@@ -92,21 +95,26 @@ def frame(i):
         paste(c, text('$1,000,000', F(FONT, 150), ST.a), W / 2, 760, e2 * (1 + 0.05 * kick), a * min(1, e2))
         paste(c, text('question.', F(FONT, 110), ST.fg), W / 2, 930, e3, a * min(1, e3))
     chips(c, ST, k, [(TRACE, ZB[0], 1, 'zeta(½ + it), as t grows', ST.d), (ZB[0], ASK, 2, 'every time it hits 0…', ST.c), (ASK, END, 3, 'a zero on the critical line', ST.a)])
+    # everything below the curve stays above y 1500 (Instagram's caption covers the rest)
     if ZB[0] <= k < END and n:
         pop = float(ease_back(min(1.0, since / 0.35)))
-        paste(c, text('zero #%d' % n, F(FONT, 92), ST.c), W / 2, 1390, pop * (1 + 0.04 * kick), 1)
-        paste(c, text('t = %.4f…' % ZEROS[n - 1], F(MONO, 54), ST.fg), W / 2, 1480, 1, float(ease_out(since / 0.4)))
+        paste(c, say('zero #%d' % n, FONT, 92, ST.c), W / 2, 1225, pop * (1 + 0.04 * kick), 1)
+        paste(c, say('t = %.4f…' % ZEROS[n - 1], MONO, 54, ST.fg), W / 2, 1305, 1, float(ease_out(since / 0.4)))
     elif TITLE + 0.8 <= k < ZB[0]:
-        paste(c, text('t = %.2f' % t, F(MONO, 54), ST.muted), W / 2, 1480, 1, float(ease_out((k - TITLE - 0.8) / 0.5)))
+        paste(c, say('t = %.2f' % t, MONO, 54, ST.muted), W / 2, 1305, 1, float(ease_out((k - TITLE - 0.8) / 0.5)))
     if ASK <= k < END:
-        paste(c, tex(r'$\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^{s}}$', 50, ST.hx(ST.fg)), W / 2, 1625, float(ease_back((k - ASK) / 0.5)), window(k, ASK, END - 0.5))
-        paste(c, text('Riemann, 1859: are ALL of them on this line?', F(INTER, 40), ST.muted), W / 2, 1755, 1, window(k, ASK + Q(2, 1), END - 0.5))
-        paste(c, text('trillions checked by computer. none off it.', F(INTER, 38), ST.muted), W / 2, 1805, 1, window(k, ASK + Q(6, 3), END - 0.5))
+        # Sum 1/n^s diverges on Re s = 1/2, so the series that holds where the curve is drawn (Re s > 0) is the one shown
+        FQ = ASK + Q(6, 3)
+        paste(c, tex(r'$\zeta(s) = \frac{1}{1 - 2^{1-s}}\ \sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n^{s}}$', 44, ST.hx(ST.fg)), W / 2, 1420, float(ease_back((k - ASK) / 0.5)), window(k, ASK, FQ - 0.3, 0.3))
+        paste(c, say('Riemann, 1859: are ALL the zeros on this line?', INTER, 40, ST.fg), W / 2, 1395, 1, window(k, FQ, END - 0.5))
+        paste(c, say('trillions checked by computer. none off it.', INTER, 38, ST.muted), W / 2, 1455, 1, window(k, FQ + Q(2, 1), END - 0.5))
     if END <= k:
-        e = float(ease_back((k - END) / 0.45)); paste(c, text('prove it for every zero:', F(FONT, 72), ST.fg), W / 2, 1400, e, min(1, e))
-        e = float(ease_back((k - END - 1) / 0.45)); paste(c, text('$1,000,000.', F(FONT, 140), ST.a), W / 2, 1540, e * (1 + 0.05 * kick), min(1, e))
-        paste(c, text('2026: an AI proved at least 67% of them are on it', F(INTER, 36), ST.muted), W / 2, 1680, 1, float(ease_out((k - END - Q(3, 2)) / 0.6)))
-        paste(c, text('%d zeros so far. every one on the line.' % n, F(INTER, 40), ST.muted), W / 2, 1750, 1, float(ease_out((k - END - Q(5, 3)) / 0.6)))
+        e = float(ease_back((k - END) / 0.45)); paste(c, say('prove it for every zero:', FONT, 70, ST.fg), W / 2, 1225, e, min(1, e))
+        e = float(ease_back((k - END - 1) / 0.45)); paste(c, say('$1,000,000.', FONT, 132, ST.a), W / 2, 1330, e * (1 + 0.05 * kick), min(1, e))
+        # Alpöge & Furman, arXiv 2608.13637 (Aug 2026): at least 2/3 of the zeros are simple and on the line; the argument
+        # was found and written by Claude. 2/3 is a lower bound, so never "67%" (that rounds it up).
+        paste(c, say('2026: an AI-found proof puts at least 2/3 on it', INTER, 38, ST.muted), W / 2, 1428, 1, float(ease_out((k - END - Q(3, 2)) / 0.6)))
+        paste(c, say('the first %d zeros: all on the line.' % n, INTER, 38, ST.muted), W / 2, 1476, 1, float(ease_out((k - END - Q(5, 3)) / 0.6)))
     amp, ph = shake_at(k, HITS, ST)
     zoom = 1 + 0.03 * float(ease_in_out((k - ZB[0]) / (END - 2 - ZB[0]))) + 0.010 * kick
     o = finish(c, k, amp, ph, zoom, ZX, ZY, ST)
