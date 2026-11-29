@@ -91,9 +91,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-704249de-b5cf-440b-9d91-3105377dc3a9",
           "last_error": null,
           "scheduled_for": "2026-11-29T15:02:00-05:00"
         }
@@ -102,7 +102,7 @@
         "instagram": "the numbers at the top are real: counted from this frame\n🎧 Recess (Rewind) – @close__quarters #asciiart #creativecoding #generativeart #codeart #pixelart #python\n\nstream Recess (Rewind): link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
