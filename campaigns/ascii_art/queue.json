@@ -1,4 +1,220 @@
 {
-  "generated_at": "2026-11-29T08:32:01.233096Z",
-  "items": []
+  "generated_at": "2026-11-29T08:51:47.722900Z",
+  "items": [
+    {
+      "id": "356d502c-3fc6-4659-bdec-7e5b18ceef42",
+      "scheduled_for": "2026-11-29T12:50:00-05:00",
+      "rendered_at": "2026-11-29T08:51:47.722900Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-11-29/356d502c-3fc6-4659-bdec-7e5b18ceef42.mp4",
+      "caption": "watch the letters move with the kick\n🎧 Full Ride – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.374,
+        "anchor_y": 0.581,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "full_ride",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Full Ride – @close__quarters (EDUCATION, out now)",
+      "posts": [],
+      "captions": {
+        "instagram": "watch the letters move with the kick\n🎧 Full Ride – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nlink in bio to stream Full Ride"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "b7e73a16-96ee-4e58-92f3-3a16ef6ac3f5",
+      "scheduled_for": "2026-11-29T15:02:00-05:00",
+      "rendered_at": "2026-11-29T08:51:47.722900Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-11-29/b7e73a16-96ee-4e58-92f3-3a16ef6ac3f5.mp4",
+      "caption": "the numbers at the top are real: counted from this frame\n🎧 Recess (Rewind) – @close__quarters #asciiart #creativecoding #generativeart #codeart #pixelart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_01.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.66,
+        "anchor_y": 0.552,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Recess (Rewind) · @close__quarters · EDUCATION (2026)",
+      "posts": [],
+      "captions": {
+        "instagram": "the numbers at the top are real: counted from this frame\n🎧 Recess (Rewind) – @close__quarters #asciiart #creativecoding #generativeart #codeart #pixelart #python\n\nstream Recess (Rewind): link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "f8bfd5b6-f256-40de-bf7b-fe080393711b",
+      "scheduled_for": "2026-11-29T17:14:00-05:00",
+      "rendered_at": "2026-11-29T08:51:47.722900Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-11-29/f8bfd5b6-f256-40de-bf7b-fe080393711b.mp4",
+      "caption": "sound on. it moves with the music.\n🎧 Prologue: Before – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.446,
+        "anchor_y": 0.674,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "posts": [],
+      "captions": {
+        "instagram": "sound on. it moves with the music.\n🎧 Prologue: Before – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nPrologue: Before is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "dc1587b7-2e2e-4cb7-b8df-972f6250aa69",
+      "scheduled_for": "2026-11-29T19:26:00-05:00",
+      "rendered_at": "2026-11-29T08:51:47.722900Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-11-29/dc1587b7-2e2e-4cb7-b8df-972f6250aa69.mp4",
+      "caption": "the brighter the spot, the denser the letter\n🎧 Myth of Sisyphus – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.375,
+        "anchor_y": 0.593,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Myth of Sisyphus – @close__quarters (EDUCATION, out now)",
+      "posts": [],
+      "captions": {
+        "instagram": "the brighter the spot, the denser the letter\n🎧 Myth of Sisyphus – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nlink in bio to stream Myth of Sisyphus"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "131f01c4-e4a2-42aa-9638-898d66098635",
+      "scheduled_for": "2026-11-29T21:38:00-05:00",
+      "rendered_at": "2026-11-29T08:51:47.722900Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-11-29/131f01c4-e4a2-42aa-9638-898d66098635.mp4",
+      "caption": "the kick drum moves the light source\n🎧 Suspended – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.499,
+        "anchor_y": 0.693,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Suspended · @close__quarters · EDUCATION (2026)",
+      "posts": [],
+      "captions": {
+        "instagram": "the kick drum moves the light source\n🎧 Suspended – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nstream Suspended: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }
