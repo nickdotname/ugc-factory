@@ -38,9 +38,9 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-eac25d68-3604-4db9-8522-22df0341e71d",
           "last_error": null,
           "scheduled_for": "2026-11-29T12:45:00-05:00"
         }
@@ -49,7 +49,7 @@
         "instagram": "this city has no off switch\n🎧 Prologue: Before – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
