@@ -194,6 +194,6 @@ nightly target, then ask the operator to open the account in the app (appeal, re
 
 ## 2026-11-29: studio died on ascii ("dict() got multiple values for keyword argument 'clean'")
 `nightly.choose` merged the renderer's odds, the hand `PRIOR` and the learned stats with `dict(a, **b, **c)`, which
-raises when b and c share a key. ascii's `clean` layout is in `PRIOR` and (since 2026-11-28) in its renderer odds,
+raises when b and c share a key. ascii's `clean` layout is in `PRIOR` and, once it had posted, in the learned stats,
 so the 29 Nov studio run stopped at ascii and every campaign after it got no new videos. Fixed with a dict literal
 (`{**a, **b, **c}`: later beliefs win). Test: `test_choose_merges_renderer_odds_hand_prior_and_stats_on_the_same_option`.
