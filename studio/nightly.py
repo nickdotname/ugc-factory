@@ -192,6 +192,14 @@ REPEAT_NIGHTS = 3                                     # a subject is not shown a
 BANKED = {'notes': ('lines.txt', 'n'), 'notes_her': ('her.txt', 'h'), 'notes_him': ('him.txt', 'm'), 'notes_date': ('date.txt', 'd'), 'notes_college': ('college.txt', 'c')}   # bank file, id letter
 
 
+def window_of(t, menu, learned, sub):
+    """How many of the account's latest videos count as recent for its subject: REPEAT_NIGHTS nights of per_night, but
+    never so many that no subject is left fresh for a whole night (2026-11-28 review: a short menu cut tiny_code,
+    algo_races, nyc, rocket and toons to one video a night). Keeps at least per_night live options out of it."""
+    live = [o for o in (menu.get(sub) or []) if o not in set((learned.get('retired') or {}).get('knob:%s' % sub, ()))]
+    return min(max(1, t['per_night']) * REPEAT_NIGHTS, max(0, len(live) - max(1, t['per_night'])))
+
+
 def fresh_line(style, recent, r):
     name, pre = BANKED[style]
     blocks = open(os.path.join(HERE, 'notes', name), encoding='utf-8').read().split('\n---\n')[1:]
@@ -223,6 +231,33 @@ def freshen(style, menu, kn, recent, learned, r, first=True):
     if kn.get(name) in fresh: return kn
     st, ret = learned.get('stats') or {}, learned.get('retired') or {}
     return dict(kn, **{name: thompson(fresh, st.get('knob:' + name) or {}, r, ret.get('knob:' + name) or ())})
+
+def offered(rec, style):
+    """The style's knob menu cut to what its renderer offers now. recipes.json's `menu` only ever grows, so it kept
+    options a renderer had dropped, and freshen could ask for one: knobs.pick ignores a forced value that is not on its
+    menu and rolls its own dice. On 2026-11-29 ascii was asked for fireworks (gone since 11-24) and drew court, the
+    scene asked for one video earlier, so the account got two courts in one night. What the renderer offers is its
+    latest render's menu (`offers`, written as each video is recorded), or for older records the knobs it weights
+    (`odds`); an option on neither is out."""
+    menu = (rec.get('menu') or {}).get(style) or {}
+    now = dict((rec.get('odds') or {}).get(style) or {}, **((rec.get('offers') or {}).get(style) or {}))
+    out = {}
+    for name, opts in menu.items():
+        have = now.get(name)
+        out[name] = [o for o in opts if o in have] if have else list(opts)
+        if not out[name]: out[name] = list(opts)
+    return out
+
+
+def drew_other(asked, got, sub, recent):
+    """Why a rendered video must be dropped, or ''. The renderer records what it drew, which can differ from what was
+    asked (an option it no longer has); when what it drew is a subject the account showed in the window or earlier
+    tonight (`recent`, the subjects actually drawn), keeping it would post a repeat."""
+    if not sub or not asked.get(sub) or not got.get(sub) or str(got[sub]) == str(asked[sub]): return ''
+    if str(got[sub]) in [str(v) for v in recent]:
+        return 'asked for %s=%s, the renderer drew %s, which the account showed recently' % (sub, asked[sub], got[sub])
+    return ''
+
 
 def mix_for(mix, k, learned, r):
     """The knobs the k-th video of tonight (from 0) must take under a target's `mix:` ({knob: {option: videos}}).
@@ -422,7 +457,7 @@ def run_target(t):
         for knob, opts in t['retire'].items(): ret.setdefault('knob:' + knob, []).extend(opts)
         L = dict(L, retired=ret)
     W = L.get('weights', {}); wsong = W.get('song', {}); wsec = W.get('section', {})
-    menu = (rec.get('menu') or {}).get(style) or {}            # every knob this style's renderer has offered so far
+    menu = offered(rec, style)                                # every knob this style's renderer offers now (not ones it dropped)
     # fewest videos first, but a song or section that gets watched counts as having fewer (so it gets more), and vice versa
     # ... and in the footage styles, where only a few songs have footage and every stretch is new, the song with the
     # fewest videos of this style goes first (Notta Problem lost the same coin toss in every style, every run of a day)
@@ -452,11 +487,7 @@ def run_target(t):
         extra = dict(extra, CQ_USED=used_path)
         sub = SUBJECT.get(style)
         past = [(e.get('knobs') or {}).get(sub) for e in rec.get('nightly', []) if e.get('style') == style]
-        # The window never covers so many videos that no subject is left fresh for a whole night: with a short menu it
-        # used to leave nothing and cut the account to one video a night (tiny_code, algo_races, nyc, rocket, toons;
-        # 2026-11-28 review). Keep at least per_night options out of it.
-        live = [o for o in (menu.get(sub) or []) if o not in set((L.get('retired') or {}).get('knob:%s' % sub, ()))]
-        window = min(max(1, t['per_night']) * REPEAT_NIGHTS, max(0, len(live) - max(1, t['per_night'])))
+        window = window_of(t, menu, L, sub)                      # never so wide that nothing is left fresh for a whole night
         recent = (past[-window:] if window else []) + tonight
         kn = freshen(style, menu, kn, recent, L, random.Random(seed + 2), first=not tonight)
         if kn is None: continue                                 # nothing fresh left tonight: one video fewer, not a repeat
@@ -493,16 +524,27 @@ def run_target(t):
                 print('   retrying %s on its own' % os.path.basename(job[3]), flush=True)
                 oks[k] = render(job, solo=True)
     done = set()
+    sub = SUBJECT.get(style)
+    w = window_of(t, menu, L, sub) if sub else 0                         # the subjects actually drawn: the window, then tonight's as they are kept
+    drawn = [(e.get('knobs') or {}).get(sub) for e in rec.get('nightly', []) if e.get('style') == style][-w:] if w else []
     for (cr, slug, sid, cut, how), job, ok in zip(meta, jobs, oks):
         out = job[3]
         if ok is None: continue                                            # skipped by its renderer
         if not ok: failed = True; continue
         r = json.load(open(out[:-4] + '.json')) if os.path.exists(out[:-4] + '.json') else {}
         if os.path.exists(out[:-4] + '.json'): os.remove(out[:-4] + '.json')
+        why = drew_other(job[5][0], r.get('knobs') or {}, sub, drawn) if how != 'set' else ''
+        if why:                                                            # a repeat the renderer made on its own: not ingested
+            print('drop ' + os.path.basename(out) + '  ' + why, flush=True)
+            if os.path.exists(out): os.remove(out)
+            continue
+        if sub and (r.get('knobs') or {}).get(sub): drawn.append((r.get('knobs') or {}).get(sub))
         kn = dict(r.get('knobs') or {}, cut=cut)
         for name, opts in (r.get('menu') or {}).items():                  # the menu grows as renderers offer new options
             have = rec.setdefault('menu', {}).setdefault(style, {}).setdefault(name, [])
             have += [o for o in opts if o not in have]
+        for name, opts in (r.get('menu') or {}).items():                  # what the renderer offers now, latest wins (offered())
+            rec.setdefault('offers', {}).setdefault(style, {})[name] = list(opts)
         for name, w in (r.get('weights') or {}).items():                  # the renderer's own odds, latest wins (choose() starts from them)
             rec.setdefault('odds', {}).setdefault(style, {})[name] = w
         rec.setdefault('nightly', []).append(dict(date=today, creative=cr, file=os.path.basename(out), song=slug, section=sid, style=style, seed=job[2], window=list(job[4]), plan=r.get('plan'), knobs=kn, chosen=how, playing=playing(LV.get(slug, {}), job[4]), lyrics_proven=bool(job[6]), **_used.of_recipe(r))); done.add(cr)

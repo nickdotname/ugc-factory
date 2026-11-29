@@ -1659,7 +1659,8 @@ def _topup_fanout(
         if share is not None:
             need = min(need, max(0, share - own))
         ready = claimable_for(queue, account.name)
-        to_push = ready[:need]
+        # never the same subject twice on one account within REPEAT_NIGHTS days (_without_repeats)
+        to_push = _without_repeats(ready, need, account.name, config, load_history(history_path), clock.now(), alog)
         gap = state.gap_hours(clock.now())
         held[account.name] = [(pid, at) for pid, at in state.scheduled if pid in own_post_ids]
 
@@ -1706,6 +1707,121 @@ def _topup_fanout(
     )
     log.info("topup_complete", pushed=pushed_total, accounts=len(targets))
     return 0
+
+
+#: studio/nightly.py, read for its SUBJECT and REPEAT_NIGHTS (it is a script, so it is parsed, never imported).
+NIGHTLY_PY = REPO_ROOT / "studio" / "nightly.py"
+
+
+def _studio_subjects() -> tuple[dict[str, str], int]:
+    """studio/nightly.py's SUBJECT (style -> the knob that says what a video is about) and REPEAT_NIGHTS, so booking
+    and rendering share one rule. ({}, 0) when the file cannot be read: the guard is then off, nothing else is."""
+    import ast
+
+    try:
+        tree = ast.parse(NIGHTLY_PY.read_text(encoding="utf-8"))
+    except (OSError, SyntaxError, ValueError):
+        return {}, 0
+    found: dict[str, Any] = {}
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            if node.targets[0].id in ("SUBJECT", "REPEAT_NIGHTS"):
+                try:
+                    found[node.targets[0].id] = ast.literal_eval(node.value)
+                except ValueError:
+                    pass
+    subject = found.get("SUBJECT")
+    nights = found.get("REPEAT_NIGHTS")
+    return (
+        {str(k): str(v) for k, v in subject.items()} if isinstance(subject, dict) else {},
+        int(nights) if isinstance(nights, int) else 0,
+    )
+
+
+def _clip_subjects(config: CampaignConfig, subject: Mapping[str, str]) -> dict[str, dict[str, str]]:
+    """creative -> clip -> what the clip is about, 'style knob=value' (ascii's 'ascii scene=court'), from recipes.json.
+    A clip with no recipe, or whose style has no SUBJECT, is not here (and is never held back for one)."""
+    out: dict[str, dict[str, str]] = {}
+    for entry in _recipes(config):
+        style, creative, clip = entry.get("style"), entry.get("creative"), entry.get("clip")
+        raw = entry.get("knobs")
+        knobs: dict[str, Any] = raw if isinstance(raw, dict) else {}
+        knob = subject.get(str(style)) if style else None
+        if not (knob and creative and clip and knobs.get(knob) not in (None, "")):
+            continue
+        out.setdefault(str(creative), {})[str(clip)] = f"{style} {knob}={_knob_value(knobs[knob])}"
+    return out
+
+
+#: Outbox statuses of a post that is out or still going out (an Instagram account's posts are held in outbox/).
+_HELD_STATUSES = ("queued", "publishing", "published")
+
+
+def _held_subjects(
+    history: History, account: str, subjects: Mapping[str, Mapping[str, str]], since: datetime, outbox_dir: Path,
+) -> dict[str, str]:
+    """subject -> the post id holding it, for every post of this campaign on one account that is published or
+    queued at or after `since`. A post held in outbox/ goes by its file (cancelled and failed ones hold nothing,
+    and its time is when it went out or is due); a Buffer post by when it was booked."""
+    held: dict[str, str] = {}
+    for entry in history.entries:
+        pid = entry.post_ids.get(account)
+        if not pid:
+            continue
+        hook = (entry.variants.get(account) or {}).get("hook") or entry.hook
+        subj = (subjects.get(entry.creative) or {}).get(hook)
+        if not subj:
+            continue
+        when: datetime | None = entry.timestamp
+        path = outbox_dir / f"{pid}.json"
+        if path.is_file():
+            try:
+                post = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                post = {}
+            if post.get("status") not in _HELD_STATUSES:
+                continue
+            raw = post.get("published_at") or post.get("scheduled_for")
+            try:
+                when = datetime.fromisoformat(str(raw)) if raw else when
+            except ValueError:
+                pass
+        if when is not None and when.tzinfo is None:
+            when = when.replace(tzinfo=since.tzinfo)
+        if when is not None and when >= since:
+            held.setdefault(subj, pid)
+    return held
+
+
+def _without_repeats(
+    ready: Sequence[QueueItem], need: int, account: str, config: CampaignConfig, history: History,
+    now: datetime, log: StructuredLogger, outbox_dir: Path | None = None,
+) -> list[QueueItem]:
+    """Up to `need` of `ready`, in order, leaving out any clip whose subject (studio/nightly.py SUBJECT: ascii's
+    scene, math's topic, a text page's line) this account has published or queued within REPEAT_NIGHTS days, or that
+    an earlier item of this same batch already takes. nightly.py keeps one night's renders apart; this keeps the
+    account's posts apart whatever made them (2026-11-29: two court videos from one night, booked a few hours apart
+    on ascii.terminal.dreams). A held-back item stays pending and is booked once the subject is out of the window.
+    Clips with no recipe pass."""
+    subject, nights = _studio_subjects()
+    subjects = _clip_subjects(config, subject) if subject and nights > 0 else {}
+    if not subjects:
+        return list(ready[:need])
+    held = _held_subjects(history, account, subjects, now - timedelta(days=nights), outbox_dir or REPO_ROOT / OUTBOX_DIR)
+    out: list[QueueItem] = []
+    for item in ready:
+        if len(out) >= need:
+            break
+        variant = item.variants.get(account)
+        hook = (variant.parts.get("hook") if variant else None) or item.parts.get("hook", "")
+        subj = (subjects.get(item.creative) or {}).get(hook)
+        if subj and subj in held:
+            log.info("same_subject_held_back", item_id=item.id, subject=subj, held_by=held[subj], days=nights)
+            continue
+        if subj:
+            held[subj] = item.id
+        out.append(item)
+    return out
 
 
 def _cancel_retired(queue: Queue, config: CampaignConfig, log: StructuredLogger) -> int:

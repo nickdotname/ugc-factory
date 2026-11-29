@@ -38,7 +38,7 @@ movie night in the command line
 🎧 {name} – @close__quarters #asciiart #textmode #terminal #publicdomain #film
 
 ---
-black and white and monospace
+old film, new monospace
 🎧 {name} – @close__quarters #asciiart #textmode #terminal #publicdomain #film
 
 ---
@@ -62,7 +62,7 @@ the brightest letters flash on the snare
 🎧 {name} – @close__quarters #asciiart #textmode #terminal #publicdomain #film
 
 ---
-old reels and rocket footage, set in monospace
+public-domain reels, set in monospace
 🎧 {name} – @close__quarters #asciiart #textmode #terminal #publicdomain #film
 
 ---

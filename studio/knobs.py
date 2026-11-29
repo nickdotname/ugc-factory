@@ -48,7 +48,11 @@ def pick(name, options, rng, weights=None):
     v = rng.choices(opts, weights=weights)[0] if weights else rng.choice(opts)
     want = FORCED.get(name)
     if want is not None:
-        v = next((o for o in opts if name_of(o) == want), v)
+        on = next((o for o in opts if name_of(o) == want), None)
+        if on is None:          # nightly asked for an option this renderer no longer has: say so (nightly.py drew_other)
+            import sys
+            print('knobs: %s=%s is not on the menu %s; drew %s' % (name, want, [name_of(o) for o in opts], name_of(v)), file=sys.stderr)
+        else: v = on
     MENU[name] = list(dict.fromkeys(name_of(o) for o in opts))
     CHOSEN[name] = name_of(v)
     if weights: WEIGHTS[name] = {name_of(o): float(w) for o, w in zip(opts, weights)}

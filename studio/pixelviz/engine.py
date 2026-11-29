@@ -38,6 +38,16 @@ class Video:
         self.cuts = K.pick('pixel_cuts', ['bars', 'none'], r)
         sky = K.pick('pixel_sky', sorted(SKIES), r); weather = K.pick('pixel_weather', ['clear', 'rain', 'snow'], r, weights=[2, 1, 1])
         self.SC = importlib.import_module(scene)
+        # Per-seed variety (2026-11-29): every world was built the same way each time (same layout, camera, surface:
+        # 7,656 voxels in every court), so a court every few days read as a rerun. These draws come from their own
+        # dice, after the knobs, so the knobs come out as before; they are not knobs (the learner already has more
+        # than it can score at a few posts a night) but are written into the video's plan. CQ_KNOBS can still force one.
+        rv = random.Random(seed * 7919 + 17); self.looks = {}
+        self.SC.LOOK = self.SC.vary(lambda name, opts: self.vary(name, opts, rv)) if hasattr(self.SC, 'vary') else {}
+        self.flip = self.vary('pixel_camera', ['left', 'right'] if getattr(self.SC, 'MIRROR', True) else ['left'], rv) == 'right'   # 'right': seen from the other corner (not where there is lettering: MIRROR = False)
+        zoom = self.vary('pixel_zoom', ['wide', 'near'], rv)                          # 'near': the wide shot a step closer
+        if self.SC.LOOK.get('indoor'):                                               # a hall: no weather, no sky to choose
+            weather, sky = 'clear', 'night'; K.drop('pixel_weather'); K.drop('pixel_sky')
         if weather not in getattr(self.SC, 'WEATHER', ('clear', 'rain', 'snow')): weather = 'clear'; K.CHOSEN['pixel_weather'] = 'clear'
         a = audio.load(self.slug, t0, t1); self.n = n = a['n']
         E = dict(n=n, spb=a['spb'], beats=a['beats'], kicks=a['kicks'], snares=a['snares'], hats=a['hats'],
@@ -54,11 +64,16 @@ class Video:
         rows = np.where((cv.key >= 0).any(1))[0]; cols = np.where((cv.key >= 0).any(0))[0]
         # the wide shot: as big as the world allows, in whole pixels (a small world is drawn five times over, not four)
         span = (cols[-1] - cols[0] + 16) if len(cols) else LW
-        self.wide = 5 if span <= W // 5 else BASE
+        self.wide = (5 if span <= W // 5 else BASE) + (1 if zoom == 'near' else 0)
         cx = (cols[0] + cols[-1]) / 2 if len(cols) else LW / 2; cy = (rows[0] + rows[-1]) / 2 if len(rows) else LH / 2
+        if self.flip: cx = LW - 1 - cx
         ww, wh = W // self.wide, PANEL // self.wide
         self.wx0 = int(np.clip(cx - ww / 2, 0, LW - ww)); self.wy0 = int(np.clip(cy - wh * 0.56, 0, LH - wh))
         self.air = Air(sky, weather, LW, LH, int(rows[0]) if len(rows) else 150, np.random.default_rng(seed + 11), view=self.wy0 if self.wide != BASE else 0)
+        if self.SC.LOOK.get('indoor'):                                               # inside a hall: its dark rafters, not a sky
+            g = np.linspace(0, 1, LH, dtype=np.float32)[:, None, None]
+            self.air.sky = np.array([14, 14, 20], np.float32) * (1 - g) + np.array([40, 38, 48], np.float32) * g + np.zeros((LH, LW, 3), np.float32)
+            self.air.stars, self.air.birds = [], []; self.air.cloud = np.zeros_like(self.air.cloud)
         yy, xx = np.mgrid[0:LH, 0:LW]
         self.dots = ((xx % 6 == 3) & (yy % 6 == 3))
         self.flies = [(self.rng.uniform(20, LW - 20), self.rng.uniform(120, 330), self.rng.uniform(0, 6.28), self.rng.uniform(0.3, 0.9)) for _ in range(36)]
@@ -68,7 +83,7 @@ class Video:
         self.fs = ImageFont.truetype(MONO, 20); self.fh = ImageFont.truetype(MONO, 21); self.fc = ImageFont.truetype(MONO, 22)
         lines = __import__('sync_check').load_lines(song_dir) if lyrics and os.path.exists(os.path.join(song_dir, 'lines.json')) else []
         self.lines = [l for l in lines if l[1][0][1] < t1 and l[0] > t0]
-        code = self.SC.CODE.split('\n'); self.code_n = len(code); self.lh = 33
+        code = (self.SC.code() if hasattr(self.SC, 'code') else self.SC.CODE).split('\n'); self.code_n = len(code); self.lh = 33
         img = Image.new('RGB', (W, self.lh * (len(code) + 20)), (13, 17, 23)); d = ImageDraw.Draw(img)
         for k, line in enumerate(code):
             x = 28; after = False
@@ -80,6 +95,13 @@ class Video:
                 elif m.group(4): c = SYN['kw'] if st in KW else SYN['fn'] if after else SYN['np'] if st == 'np' else SYN['txt']; after = st == 'def'
                 d.text((x, 8 + k * self.lh), st, font=self.fc, fill=c); x += self.fc.getlength(st)
         self.code = np.asarray(img).astype(np.float32)
+
+    def vary(self, name, opts, r):
+        """One of opts for this seed (or the one CQ_KNOBS names), noted in the video's plan, not on the knob menu."""
+        v = r.choice(list(opts)); want = K.FORCED.get(name)
+        if want is not None: v = next((o for o in opts if str(o) == want), v)
+        self.looks[name] = v
+        return v
 
     def plan(self, downs):
         """The cut list: open close on the scene's first focus, cut wide on the first bar line after two seconds, then
@@ -142,6 +164,7 @@ class Video:
         sparks = self.react(cv, rgb, i)
         rgb = self.air.front(rgb, i, E)
         rgb = np.clip(rgb, 0, 255)
+        if self.flip: rgb = rgb[:, ::-1]
         hop = int(round(2 * float(E['kick'][i])))          # the whole world hops a pixel or two on the kick
         if hop: rgb = np.concatenate([rgb[hop:], np.repeat(rgb[-1:], hop, 0)], 0)
         focus = self.shot(i)
@@ -150,8 +173,10 @@ class Video:
         elif focus is None:
             big = upscale(rgb, BASE)
         else:
-            sc = 6; cw, ch = W // sc, H // sc
-            fx, fy = cv.screen(*focus); x0 = int(np.clip(fx - cw / 2, 0, LW - cw)); y0 = int(np.clip(fy - ch / 2, 0, LH - ch))
+            sc = 6 if self.wide < 6 else 8; cw, ch = W // sc, H // sc        # a scale that divides 1080 x 1920: the close-up fills the frame
+            fx, fy = cv.screen(*focus)
+            if self.flip: fx = LW - 1 - fx
+            x0 = int(np.clip(fx - cw / 2, 0, LW - cw)); y0 = int(np.clip(fy - ch / 2, 0, LH - ch))
             big = upscale(rgb[y0:y0 + ch, x0:x0 + cw], sc)
         img = np.ascontiguousarray(big[:H, :W]).astype(np.float32)
         # the editor underneath, scrolling through the code that draws this
@@ -182,7 +207,7 @@ class Video:
             ims = [Image.fromarray(self.frame(min(f, self.n - 1))).resize((360, 640)) for f in fs]
             sheet = Image.new('RGB', (360 * len(ims), 640))
             for k, im in enumerate(ims): sheet.paste(im, (360 * k, 0))
-            sheet.save(out); print('sheet', out, K.record()['knobs'], self.voxels, 'voxels'); return
+            sheet.save(out); print('sheet', out, K.record()['knobs'], self.looks, self.voxels, 'voxels'); return
         tmp = out[:-4] + '.part.mp4'
         p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
                               '-c:v', 'libx264', '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-crf', os.environ.get('CQ_CRF', '18'),
@@ -195,7 +220,7 @@ class Video:
         r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', out])
         os.remove(tmp); os.remove(aud)
         if r.returncode: sys.exit('mux failed')
-        json.dump(K.record(), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
+        json.dump(dict(K.record(), plan=dict(looks=self.looks)), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'], self.looks)
 
 import polish as _polish
 Video.frame = _polish.wrap(Video.frame, 'pixel')      # glow, grain, vignette: studio/polish.py

@@ -1,0 +1,118 @@
+"""Top-up never books a clip whose subject (studio/nightly.py SUBJECT) the account showed or holds within REPEAT_NIGHTS.
+
+2026-11-29: ascii.terminal.dreams was booked two court videos from one night, hours apart, after a court on 11-26.
+nightly.py now keeps one night's renders apart; this is the guard at booking, whatever made the clips."""
+
+from __future__ import annotations
+
+import io
+import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from src import cli
+from src.config import CampaignConfig
+from src.logging import StructuredLogger
+from src.models import AccountPost, History, HistoryEntry, QueueItem, QueueStatus
+from src.platforms import Service
+
+NOW = datetime(2026, 11, 29, 21, 0, tzinfo=timezone.utc)
+RECIPES = [
+    {"creative": "talk", "clip": "hook_01.mp4", "style": "ascii", "knobs": {"scene": "court", "layout": "code"}},
+    {"creative": "talk", "clip": "hook_02.mp4", "style": "ascii", "knobs": {"scene": "court"}},
+    {"creative": "talk", "clip": "hook_03.mp4", "style": "ascii", "knobs": {"scene": "galaxy"}},
+    {"creative": "prologue", "clip": "hook_06.mp4", "style": "ascii", "knobs": {"scene": "court"}},
+    {"creative": "prologue", "clip": "hook_07.mp4", "style": "earth", "knobs": {"scene": "flights"}},   # earth has no SUBJECT
+]
+
+
+def _log() -> tuple[StructuredLogger, io.StringIO]:
+    out = io.StringIO()
+    return StructuredLogger({}, out), out
+
+
+def _config(tmp_path: Path, monkeypatch) -> CampaignConfig:
+    campaigns = tmp_path / "campaigns"
+    (campaigns / "fix").mkdir(parents=True)
+    monkeypatch.setattr(cli, "CAMPAIGNS_DIR", campaigns)
+    (campaigns / "fix" / "recipes.json").write_text(json.dumps({"nightly": RECIPES}), encoding="utf-8")
+    return CampaignConfig.model_validate({
+        "slug": "fix", "timezone": "America/New_York",
+        "creatives": [{"name": s, "title": s.title(), "assets_release": f"assets-fix-{s}"} for s in ("talk", "prologue")],
+        "composition": {"bodies_per_video": 0},
+        "buffer": {"api_key_secret": "BUFFER_API_KEY", "channel_id": "x"},
+        "notify": {"webhook_secret": "DISCORD_WEBHOOK"},
+    })
+
+
+def _item(creative: str, hook: str, account: str = "ascii_ig") -> QueueItem:
+    return QueueItem(
+        id=f"id-{creative}-{hook}", scheduled_for=NOW, rendered_at=NOW, video_url="https://x/v.mp4", caption="c",
+        parts={"hook": hook}, creative=creative,
+        posts=[AccountPost(account=account, network=Service.INSTAGRAM, status=QueueStatus.PENDING)],
+    )
+
+
+def _booked(outbox: Path, creative: str, hook: str, pid: str, status: str, when: datetime, account: str = "ascii_ig") -> HistoryEntry:
+    outbox.mkdir(exist_ok=True)
+    key = "published_at" if status == "published" else "scheduled_for"
+    (outbox / f"{pid}.json").write_text(json.dumps({"id": pid, "status": status, key: when.isoformat()}, indent=2), encoding="utf-8")
+    return HistoryEntry(tuple_hash=pid, timestamp=when - timedelta(days=1), item_id=pid, hook=hook, bodies=(), music=None,
+                        caption="c", creative=creative, post_ids={account: pid})
+
+
+def test_the_real_rule_is_nightlys() -> None:
+    subject, nights = cli._studio_subjects()
+    assert subject["ascii"] == "scene" and subject["math"] == "topic" and nights == 3
+
+
+def test_a_subject_shown_or_queued_in_the_window_is_held_back(tmp_path, monkeypatch) -> None:
+    config = _config(tmp_path, monkeypatch)
+    outbox = tmp_path / "outbox"
+    history = History(entries=[_booked(outbox, "talk", "hook_01.mp4", "igo-1", "published", NOW - timedelta(days=2))])
+    ready = [_item("prologue", "hook_06.mp4"), _item("talk", "hook_03.mp4"), _item("talk", "nope.mp4"), _item("prologue", "hook_07.mp4")]
+    log, out = _log()
+    got = cli._without_repeats(ready, 10, "ascii_ig", config, history, NOW, log, outbox)
+    assert [i.parts["hook"] for i in got] == ["hook_03.mp4", "nope.mp4", "hook_07.mp4"]   # court out; no recipe / no SUBJECT pass
+    assert "same_subject_held_back" in out.getvalue() and "igo-1" in out.getvalue()
+    # a queued post, however far ahead, holds its subject too
+    history = History(entries=[_booked(outbox, "talk", "hook_03.mp4", "igo-2", "queued", NOW + timedelta(days=2))])
+    got = cli._without_repeats([_item("talk", "hook_03.mp4")], 5, "ascii_ig", config, history, NOW, log, outbox)
+    assert got == []
+
+
+def test_two_of_one_subject_in_one_batch_book_only_the_first(tmp_path, monkeypatch) -> None:
+    config = _config(tmp_path, monkeypatch)
+    ready = [_item("talk", "hook_02.mp4"), _item("prologue", "hook_06.mp4"), _item("talk", "hook_03.mp4")]
+    got = cli._without_repeats(ready, 5, "ascii_ig", config, History(), NOW, _log()[0], tmp_path / "outbox")
+    assert [i.id for i in got] == ["id-talk-hook_02.mp4", "id-talk-hook_03.mp4"]
+    # `need` counts what is booked, not what is looked at
+    got = cli._without_repeats(ready, 1, "ascii_ig", config, History(), NOW, _log()[0], tmp_path / "outbox")
+    assert [i.id for i in got] == ["id-talk-hook_02.mp4"]
+
+
+def test_old_cancelled_and_other_accounts_posts_hold_nothing(tmp_path, monkeypatch) -> None:
+    config = _config(tmp_path, monkeypatch)
+    outbox = tmp_path / "outbox"
+    history = History(entries=[
+        _booked(outbox, "talk", "hook_01.mp4", "igo-old", "published", NOW - timedelta(days=4)),
+        _booked(outbox, "talk", "hook_02.mp4", "igo-cx", "cancelled", NOW + timedelta(hours=3)),
+        _booked(outbox, "talk", "hook_02.mp4", "igo-fail", "failed", NOW - timedelta(hours=3)),
+        _booked(outbox, "talk", "hook_01.mp4", "igo-else", "published", NOW - timedelta(hours=3), account="other_ig"),
+    ])
+    got = cli._without_repeats([_item("prologue", "hook_06.mp4")], 5, "ascii_ig", config, history, NOW, _log()[0], outbox)
+    assert len(got) == 1
+
+
+def test_a_buffer_post_goes_by_when_it_was_booked(tmp_path, monkeypatch) -> None:
+    config = _config(tmp_path, monkeypatch)
+    entry = HistoryEntry(tuple_hash="b", timestamp=NOW - timedelta(days=1), item_id="b", hook="hook_01.mp4", bodies=(),
+                         music=None, caption="c", creative="talk", post_ids={"ascii_ig": "buffer-123"})
+    got = cli._without_repeats([_item("prologue", "hook_06.mp4")], 5, "ascii_ig", config, History(entries=[entry]), NOW,
+                               _log()[0], tmp_path / "outbox")
+    assert got == []
+
+
+def test_topup_books_through_the_guard() -> None:
+    src = (Path(cli.__file__)).read_text(encoding="utf-8")
+    assert "to_push = _without_repeats(ready, need, account.name, config, load_history(history_path), clock.now(), alog)" in src

@@ -19,6 +19,15 @@ FOCUS = [(40, 13, 6), (20, 18, 6), (58, 14, 6)]
 FONT = {'8': '111101111101111', 'S': '111100111001111', 'T': '111010010010010', 'N': '101111111111101',
         'Y': '101101010010010', 'U': '101101101101111', '-': '000000111000000', ' ': '000000000000000'}
 SIGN = '8 ST - NYU'
+MIRROR = False                          # the station's name would read backwards from the other corner
+LOOK = {}                               # this seed's station, set by the engine through vary() before build
+BANDS = {'blue': (36, 58, 124), 'green': (30, 98, 70), 'red': (128, 40, 42), 'brown': (98, 64, 42)}     # the mosaic band
+STRIPES = {'teal': (36, 138, 150), 'orange': (226, 122, 42), 'purple': (128, 72, 168), 'red': (196, 52, 52)}   # the train's stripe
+
+
+def vary(pick):
+    """This seed's station and train (2026-11-29: the same blue band and teal train every time)."""
+    return dict(band=pick('subway_band', sorted(BANDS)), stripe=pick('subway_stripe', sorted(STRIPES)))
 
 def build(rng):
     w = World(NX, NY, NZ, seed=int(rng.integers(1 << 30)))
@@ -32,7 +41,7 @@ def build(rng):
     w.put((Y <= 1) & (Z >= 1), STONE, (212, 212, 204), 5)
     w.bricks(STONE, every=3, dark=0.90)
     band = (Y == 1) & (Z >= 8) & (Z <= 14)
-    w.put(band, DARK, (36, 58, 124), 4)
+    w.put(band, DARK, BANDS[LOOK.get('band', 'blue')], 4)
     w.put(band & ((Z == 8) | (Z == 14)), DARK, (206, 164, 74), 5)
     x0 = (NX - 4 * len(SIGN)) // 2
     for k, ch in enumerate(SIGN):
@@ -101,7 +110,7 @@ def train(E, i):
             half = any(u in (d, d + 3) for d in DOORS)
             for z in range(2, 10):                                              # the near side
                 if z == 2: c = (34, 34, 40) if (u % 15) in (2, 3, 11, 12) else (64, 66, 74)
-                elif z == 3: c = (36, 138, 150)
+                elif z == 3: c = STRIPES[LOOK.get('stripe', 'teal')]
                 elif door and (op > 0.5 and not half or op > 0.95): c = (255, 236, 184) if z > 3 else (120, 110, 90)
                 elif door: c = (150, 154, 166) if z < 6 or z > 8 else tuple(int(v * glow) for v in (236, 214, 150))
                 elif 6 <= z <= 8 and (u % 6) in (1, 2, 3): c = tuple(int(v * glow) for v in (255, 228, 156))

@@ -231,3 +231,23 @@ so the 29 Nov studio run stopped at ascii and every campaign after it got no new
 - When re-running studio by hand, run **every** target (blank campaign) or tick off each one in `nightly.yaml`.
 - `topup.yml` and `render.yml` dispatched by hand default to `dry_run: true`. Render still commits the queue, but a dry
   top-up books nothing (`dry_run_enabled` in its log). Dispatch topup with `dry_run=false`.
+
+## Two courts in one night (2026-11-29, ascii.terminal.dreams)
+- **A forced knob the renderer no longer has is ignored, silently.** recipes.json's `menu` only ever grows, so it still
+  listed `fireworks` (dropped from ascii_video.py on 11-24). freshen asked the night's third video for fireworks;
+  `knobs.pick` did not find it and drew its own scene, court (weight 5), which the second video had already been
+  given. Two court videos went out the same day (one cancelled by PR #212). nightly now picks from `offered()` (the
+  latest render's menu, `offers`, or the renderer's `odds`), drops any render whose recorded subject differs from the
+  one asked and is recent (`drew_other`), and knobs.pick prints when a forced option is missing. The same stale
+  options sat in cinema, glitch, type and tests8 menus.
+- **nightly keeps one night apart; topup keeps the account apart.** `_without_repeats` (src/cli.py) reads SUBJECT and
+  REPEAT_NIGHTS from studio/nightly.py and will not book a clip whose subject the account published or queued in the
+  window (outbox status queued/publishing/published; a Buffer post by when it was booked) or that the same batch
+  already books. A held clip stays pending until the window passes.
+- **The same subject can still look like a rerun.** Every court was the same clay court from the same corner (7,656
+  voxels every time). Pixel worlds now vary per seed (`vary()` in each scene, the engine's camera corner and zoom).
+  These are not knobs, so the learner cannot score them; they are recorded in `plan.looks` if they need judging later.
+  Never mirror a world with lettering on it (`MIRROR = False`: the subway sign read backwards).
+- **A caption bank must be true of every video it can land on.** ascii's one bank said "letters" and "light source"
+  under voxel worlds. Split banks by what the video is (`captions/<style>-<value>.txt` for a BANK_KNOBS value) and
+  test the words. (glitch's datamosh lines are true everywhere: every cut melts, whatever `main` adds on top.)
