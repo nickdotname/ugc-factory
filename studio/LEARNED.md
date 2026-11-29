@@ -3104,10 +3104,10 @@ No posts with numbers yet.
 
 ## illusions
 
-16 posts counted (1 more are too new). Typical post: 999 views, 9.3 seconds watched.
+17 posts counted. Typical post: 622 views, 9.5 seconds watched.
 
 **song**
-- suspended: weight 1.05 — 2 posts, 1199 views, 10.2s watched, 1 shares+saves per 1,000 views
+- suspended: weight 1.05 — 3 posts, 310 views, 11.0s watched, 1 shares+saves per 1,000 views
 - notta_problem: weight 1.04 — 2 posts, 2169 views, 9.9s watched, 0 shares+saves per 1,000 views
 - talk: weight 1.02 — 2 posts, 1301 views, 14.6s watched, 0 shares+saves per 1,000 views
 - prologue: weight 1.01 — 2 posts, 1188 views, 7.9s watched, 0 shares+saves per 1,000 views
@@ -3120,62 +3120,62 @@ No posts with numbers yet.
 **section**
 - recess_rewind/s08: weight 1.05 — 1 post, 1768 views, 11.5s watched, 5 shares+saves per 1,000 views
 - talk/s07: weight 1.04 — 1 post, 2378 views, 19.7s watched, 0 shares+saves per 1,000 views
+- notta_problem/s02: weight 1.04 — 1 post, 2005 views, 9.2s watched, 0 shares+saves per 1,000 views
 - suspended/s05: weight 1.03 — 1 post, 310 views, 8.5s watched, 0 shares+saves per 1,000 views
 - suspended/s02: weight 1.03 — 1 post, 2089 views, 12.0s watched, 1 shares+saves per 1,000 views
-- notta_problem/s02: weight 1.03 — 1 post, 2005 views, 9.2s watched, 0 shares+saves per 1,000 views
 - epilogue_dismissal/s07: weight 1.03 — 1 post, 2464 views, 9.5s watched, 8 shares+saves per 1,000 views
 - prologue/s09: weight 1.01 — 1 post, 1755 views, 8.7s watched, 0 shares+saves per 1,000 views
-- prologue/s02: weight 1.01 — 1 post, 622 views, 7.2s watched, 0 shares+saves per 1,000 views
 - notta_problem/s06: weight 1.01 — 1 post, 2334 views, 10.6s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s03: weight 1.00 — 1 post, 1377 views, 11.4s watched, 1 shares+saves per 1,000 views
+- suspended/s06: weight 1.00 — 1 post, 256 views, 11.0s watched, 0 shares+saves per 1,000 views
 
 **length**
 - 20-35s: weight 1.06 — 3 posts, 2089 views, 12.0s watched, 1 shares+saves per 1,000 views
 - under 10s: weight 1.05 — 3 posts, 622 views, 8.5s watched, 0 shares+saves per 1,000 views
-- under 20s: weight 0.94 — 10 posts, 357 views, 9.1s watched, 3 shares+saves per 1,000 views
+- under 20s: weight 0.94 — 11 posts, 256 views, 9.5s watched, 3 shares+saves per 1,000 views
 
 **hour posted** (shown, not learned: the publisher sets this)
 - 23:00: weight 1.07 — 2 posts, 1928 views, 11.7s watched, 3 shares+saves per 1,000 views
 - 22:00: weight 1.03 — 1 post, 2464 views, 9.5s watched, 8 shares+saves per 1,000 views
-- 08:00: weight 1.02 — 4 posts, 391 views, 8.8s watched, 0 shares+saves per 1,000 views
+- 08:00: weight 1.02 — 5 posts, 310 views, 9.2s watched, 0 shares+saves per 1,000 views
 - 20:00: weight 1.01 — 1 post, 2334 views, 10.6s watched, 0 shares+saves per 1,000 views
-- 13:00: weight 1.01 — 1 post, 622 views, 7.2s watched, 0 shares+saves per 1,000 views
 - 18:00: weight 1.00 — 1 post, 1377 views, 11.4s watched, 1 shares+saves per 1,000 views
+- 13:00: weight 1.00 — 1 post, 622 views, 7.2s watched, 0 shares+saves per 1,000 views
 - 11:00: weight 0.97 — 3 posts, 243 views, 12.3s watched, 0 shares+saves per 1,000 views
 - 14:00: weight 0.96 — 2 posts, 982 views, 7.7s watched, 0 shares+saves per 1,000 views
 - 17:00: weight 0.94 — 1 post, 193 views, 7.4s watched, 0 shares+saves per 1,000 views
 
 **caption**
 - a mug made of dots with no depth at all. your brain decides which way : weight 1.05 — 1 post, 1768 views, 11.5s watched, 5 shares+saves per 1,000 views
+- your eyes are guessing and they are very confident: weight 1.04 — 1 post, 2005 views, 9.2s watched, 0 shares+saves per 1,000 views
 - you are not seeing what is on the screen: weight 1.04 — 1 post, 2378 views, 19.7s watched, 0 shares+saves per 1,000 views
-- your eyes are guessing and they are very confident: weight 1.03 — 1 post, 2005 views, 9.2s watched, 0 shares+saves per 1,000 views
 - which way is it turning? it is the same dots the whole time. sound on.: weight 1.03 — 1 post, 2464 views, 9.5s watched, 8 shares+saves per 1,000 views
 - sound on. your eyes will argue with you: weight 1.03 — 1 post, 310 views, 8.5s watched, 0 shares+saves per 1,000 views
 - it turns one way. are you sure which?: weight 1.03 — 1 post, 2089 views, 12.0s watched, 1 shares+saves per 1,000 views
 - your brain made a decision here without asking you: weight 1.01 — 1 post, 1755 views, 8.7s watched, 0 shares+saves per 1,000 views
-- no tricks in the edit. the trick is in your head: weight 1.01 — 1 post, 622 views, 7.2s watched, 0 shares+saves per 1,000 views
 - every dot is where it should be. the rest is you: weight 1.01 — 1 post, 2334 views, 10.6s watched, 0 shares+saves per 1,000 views
+- which did you see first?: weight 1.00 — 1 post, 256 views, 11.0s watched, 0 shares+saves per 1,000 views
 - watch it twice. it will not look the same: weight 1.00 — 1 post, 1377 views, 11.4s watched, 1 shares+saves per 1,000 views
 
 **knob:ask**
 - which: weight 1.06 — 9 posts, 1755 views, 10.6s watched, 1 shares+saves per 1,000 views
-- flip: weight 1.02 — 3 posts, 622 views, 9.5s watched, 6 shares+saves per 1,000 views
-- sure: weight 0.90 — 4 posts, 205 views, 7.1s watched, 1 shares+saves per 1,000 views
+- flip: weight 1.01 — 3 posts, 622 views, 9.5s watched, 6 shares+saves per 1,000 views
+- sure: weight 0.91 — 5 posts, 209 views, 7.4s watched, 1 shares+saves per 1,000 views
 
 **knob:cut**
 - short: weight 1.05 — 3 posts, 622 views, 8.5s watched, 0 shares+saves per 1,000 views
 - full: weight 0.99 — 8 posts, 1733 views, 11.0s watched, 2 shares+saves per 1,000 views
-- tight: weight 0.97 — 5 posts, 472 views, 8.7s watched, 2 shares+saves per 1,000 views
+- tight: weight 0.97 — 6 posts, 364 views, 9.1s watched, 2 shares+saves per 1,000 views
 
 **knob:kind**
-- cloud: weight 1.07 — 3 posts, 2334 views, 10.6s watched, 4 shares+saves per 1,000 views
+- cloud: weight 1.06 — 3 posts, 2334 views, 10.6s watched, 4 shares+saves per 1,000 views
 - shadow: weight 1.03 — 3 posts, 1755 views, 11.4s watched, 1 shares+saves per 1,000 views
-- group: weight 1.02 — 4 posts, 276 views, 10.9s watched, 0 shares+saves per 1,000 views
+- group: weight 1.02 — 5 posts, 256 views, 11.0s watched, 0 shares+saves per 1,000 views
 - wheel: weight 0.97 — 3 posts, 472 views, 7.4s watched, 0 shares+saves per 1,000 views
-- cone: weight 0.92 — 3 posts, 209 views, 6.7s watched, 0 shares+saves per 1,000 views
+- cone: weight 0.91 — 3 posts, 209 views, 6.7s watched, 0 shares+saves per 1,000 views
 
 **knob:palette**
-- acid: weight 1.04 — 2 posts, 1500 views, 13.4s watched, 0 shares+saves per 1,000 views
+- acid: weight 1.04 — 3 posts, 622 views, 11.0s watched, 0 shares+saves per 1,000 views
 - candy: weight 1.03 — 6 posts, 1880 views, 10.0s watched, 0 shares+saves per 1,000 views
 - ice: weight 0.98 — 3 posts, 1377 views, 11.4s watched, 3 shares+saves per 1,000 views
 - bone: weight 0.95 — 5 posts, 310 views, 7.4s watched, 5 shares+saves per 1,000 views
@@ -3183,16 +3183,16 @@ No posts with numbers yet.
 **knob:shape**
 - mug: weight 1.08 — 2 posts, 2073 views, 15.6s watched, 2 shares+saves per 1,000 views
 - donut: weight 1.03 — 1 post, 310 views, 8.5s watched, 0 shares+saves per 1,000 views
-- chair: weight 1.03 — 1 post, 2005 views, 9.2s watched, 0 shares+saves per 1,000 views
+- chair: weight 1.03 — 2 posts, 1130 views, 10.1s watched, 0 shares+saves per 1,000 views
 - planet: weight 1.01 — 2 posts, 1280 views, 9.6s watched, 1 shares+saves per 1,000 views
-- key: weight 1.01 — 1 post, 622 views, 7.2s watched, 0 shares+saves per 1,000 views
 - hourglass: weight 1.01 — 1 post, 1755 views, 8.7s watched, 0 shares+saves per 1,000 views
 - cube: weight 1.01 — 1 post, 2334 views, 10.6s watched, 0 shares+saves per 1,000 views
+- key: weight 1.00 — 1 post, 622 views, 7.2s watched, 0 shares+saves per 1,000 views
 - guitar: weight 1.00 — 1 post, 1377 views, 11.4s watched, 1 shares+saves per 1,000 views
 - rocket: weight 0.98 — 1 post, 243 views, 12.3s watched, 0 shares+saves per 1,000 views
 - knot: weight 0.98 — 2 posts, 1336 views, 8.1s watched, 7 shares+saves per 1,000 views
 
-**retired** (no longer chosen: 8 posts clearly below typical, or 4 posts under the campaign's 25th percentile, 0.42)
+**retired** (no longer chosen: 8 posts clearly below typical, or 4 posts under the campaign's 25th percentile, 0.41)
 - knob:ask: sure
 
 ## algo_races
