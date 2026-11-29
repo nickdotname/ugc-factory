@@ -5,54 +5,54 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 
 ## cq_producer
 
-52 posts counted (3 more are too new). Typical post: 51 views, 3.5 seconds watched.
+53 posts counted (2 more are too new). Typical post: 47 views, 3.5 seconds watched.
 
 **opening line**
-- with: weight 1.01 — 27 posts, 74 views, 3.4s watched, 2 shares+saves per 1,000 views
-- without: weight 0.98 — 21 posts, 44 views, 3.9s watched, 1 shares+saves per 1,000 views
+- with: weight 1.00 — 28 posts, 65 views, 3.4s watched, 2 shares+saves per 1,000 views
+- without: weight 0.99 — 21 posts, 44 views, 3.9s watched, 1 shares+saves per 1,000 views
 
 **hook**
 - producers: what would you change?: weight 1.06 — 2 posts, 119 views, 3.4s watched, 0 shares+saves per 1,000 views
 - which stem is carrying?: weight 1.05 — 2 posts, 112 views, 4.2s watched, 0 shares+saves per 1,000 views
 - the song, pulled apart: weight 1.05 — 1 post, 153 views, 4.7s watched, 0 shares+saves per 1,000 views
-- show this to someone who makes beats: weight 1.04 — 3 posts, 74 views, 4.3s watched, 4 shares+saves per 1,000 views
 - sound on: weight 1.00 — 1 post, 16 views, 5.1s watched, 0 shares+saves per 1,000 views
+- every layer. one screen.: weight 1.00 — 3 posts, 75 views, 2.3s watched, 5 shares+saves per 1,000 views
 - when the mix finally sits right: weight 0.99 — 2 posts, 80 views, 3.6s watched, 6 shares+saves per 1,000 views
-- every layer. one screen.: weight 0.99 — 3 posts, 75 views, 2.3s watched, 5 shares+saves per 1,000 views
+- show this to someone who makes beats: weight 0.99 — 4 posts, 65 views, 4.0s watched, 4 shares+saves per 1,000 views
 - which part would you solo?: weight 0.98 — 3 posts, 112 views, 3.5s watched, 0 shares+saves per 1,000 views
 - watch the vocals: weight 0.98 — 2 posts, 28 views, 2.7s watched, 0 shares+saves per 1,000 views
-- pov: 3am in the studio: weight 0.97 — 3 posts, 12 views, 3.0s watched, 0 shares+saves per 1,000 views
+- lesson of the day: weight 0.98 — 5 posts, 36 views, 2.8s watched, 0 shares+saves per 1,000 views
 
 **hook angle**
 - comment: weight 1.05 — 7 posts, 119 views, 3.5s watched, 0 shares+saves per 1,000 views
-- share: weight 1.04 — 3 posts, 74 views, 4.3s watched, 4 shares+saves per 1,000 views
 - curious: weight 1.01 — 4 posts, 31 views, 4.3s watched, 0 shares+saves per 1,000 views
+- share: weight 0.99 — 4 posts, 65 views, 4.0s watched, 4 shares+saves per 1,000 views
+- relatable: weight 0.98 — 8 posts, 33 views, 2.9s watched, 5 shares+saves per 1,000 views
+- plain: weight 0.98 — 5 posts, 36 views, 2.8s watched, 0 shares+saves per 1,000 views
 - none: weight 0.98 — 7 posts, 24 views, 3.6s watched, 0 shares+saves per 1,000 views
-- relatable: weight 0.97 — 8 posts, 33 views, 2.9s watched, 5 shares+saves per 1,000 views
-- plain: weight 0.97 — 5 posts, 36 views, 2.8s watched, 0 shares+saves per 1,000 views
 
 **hook style**
 - hold: weight 1.01 — 14 posts, 94 views, 3.4s watched, 1 shares+saves per 1,000 views
-- flash: weight 1.01 — 13 posts, 57 views, 3.4s watched, 3 shares+saves per 1,000 views
+- flash: weight 0.99 — 14 posts, 46 views, 3.2s watched, 3 shares+saves per 1,000 views
 
 **faces**
-- with: weight 1.02 — 18 posts, 100 views, 3.5s watched, 1 shares+saves per 1,000 views
-- without: weight 0.98 — 16 posts, 43 views, 3.4s watched, 2 shares+saves per 1,000 views
+- with: weight 1.01 — 19 posts, 88 views, 3.4s watched, 1 shares+saves per 1,000 views
+- without: weight 0.99 — 16 posts, 43 views, 3.4s watched, 2 shares+saves per 1,000 views
 
 **song**
-- notta_problem: weight 1.11 — 10 posts, 119 views, 4.4s watched, 2 shares+saves per 1,000 views
-- fixation: weight 1.07 — 4 posts, 90 views, 3.9s watched, 0 shares+saves per 1,000 views
+- notta_problem: weight 1.12 — 10 posts, 119 views, 4.4s watched, 2 shares+saves per 1,000 views
+- myth_of_sisyphus: weight 1.03 — 2 posts, 78 views, 3.6s watched, 0 shares+saves per 1,000 views
 - hair_of_the_dog: weight 1.03 — 5 posts, 46 views, 3.7s watched, 3 shares+saves per 1,000 views
-- myth_of_sisyphus: weight 1.02 — 2 posts, 78 views, 3.6s watched, 0 shares+saves per 1,000 views
+- fixation: weight 1.02 — 5 posts, 62 views, 3.4s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters: weight 1.02 — 1 post, 126 views, 4.5s watched, 0 shares+saves per 1,000 views
 - suspended: weight 0.99 — 4 posts, 36 views, 4.6s watched, 0 shares+saves per 1,000 views
 - subway_maintenance: weight 0.98 — 3 posts, 18 views, 2.7s watched, 0 shares+saves per 1,000 views
-- prologue: weight 0.97 — 6 posts, 59 views, 3.5s watched, 3 shares+saves per 1,000 views
-- wont_be_the_same_again: weight 0.95 — 6 posts, 20 views, 2.9s watched, 4 shares+saves per 1,000 views
-- silver_and_gold: weight 0.95 — 3 posts, 55 views, 3.1s watched, 0 shares+saves per 1,000 views
+- prologue: weight 0.98 — 6 posts, 59 views, 3.5s watched, 3 shares+saves per 1,000 views
+- wont_be_the_same_again: weight 0.96 — 6 posts, 20 views, 2.9s watched, 4 shares+saves per 1,000 views
+- silver_and_gold: weight 0.96 — 3 posts, 55 views, 3.1s watched, 0 shares+saves per 1,000 views
 
 **section**
-- notta_problem/verse 1, first half: weight 1.09 — 3 posts, 121 views, 4.7s watched, 3 shares+saves per 1,000 views
+- notta_problem/verse 1, first half: weight 1.10 — 3 posts, 121 views, 4.7s watched, 3 shares+saves per 1,000 views
 - suspended/s03: weight 1.05 — 1 post, 124 views, 4.8s watched, 0 shares+saves per 1,000 views
 - notta_problem/s01-s02: weight 1.05 — 1 post, 132 views, 5.1s watched, 0 shares+saves per 1,000 views
 - notta_problem/s01: weight 1.05 — 1 post, 161 views, 4.6s watched, 0 shares+saves per 1,000 views
@@ -60,39 +60,39 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - fixation/s03: weight 1.05 — 2 posts, 90 views, 4.2s watched, 0 shares+saves per 1,000 views
 - prologue/s04: weight 1.04 — 1 post, 75 views, 3.6s watched, 13 shares+saves per 1,000 views
 - fixation/s02: weight 1.04 — 2 posts, 60 views, 3.9s watched, 0 shares+saves per 1,000 views
+- myth_of_sisyphus/s06: weight 1.03 — 2 posts, 78 views, 3.6s watched, 0 shares+saves per 1,000 views
 - notta_problem/s02: weight 1.02 — 1 post, 112 views, 3.5s watched, 0 shares+saves per 1,000 views
-- myth_of_sisyphus/s06: weight 1.02 — 2 posts, 78 views, 3.6s watched, 0 shares+saves per 1,000 views
 
 **look**
-- grad: weight 1.05 — 7 posts, 16 views, 3.4s watched, 3 shares+saves per 1,000 views
-- stars: weight 1.02 — 9 posts, 101 views, 4.2s watched, 0 shares+saves per 1,000 views
-- rings: weight 1.02 — 6 posts, 59 views, 3.5s watched, 3 shares+saves per 1,000 views
+- grad: weight 1.06 — 7 posts, 16 views, 3.4s watched, 3 shares+saves per 1,000 views
+- rings: weight 1.03 — 6 posts, 59 views, 3.5s watched, 3 shares+saves per 1,000 views
 - tiles: weight 1.01 — 7 posts, 74 views, 3.3s watched, 2 shares+saves per 1,000 views
-- plasma: weight 0.96 — 12 posts, 44 views, 3.7s watched, 0 shares+saves per 1,000 views
+- stars: weight 0.99 — 10 posts, 78 views, 3.9s watched, 0 shares+saves per 1,000 views
+- plasma: weight 0.97 — 12 posts, 44 views, 3.7s watched, 0 shares+saves per 1,000 views
 - bars: weight 0.95 — 7 posts, 36 views, 2.8s watched, 2 shares+saves per 1,000 views
 
 **palette**
 - #ffffff: weight 1.02 — 14 posts, 46 views, 3.5s watched, 3 shares+saves per 1,000 views
-- #78ffaa: weight 1.00 — 14 posts, 45 views, 3.2s watched, 1 shares+saves per 1,000 views
-- #ffbe6e: weight 0.98 — 20 posts, 65 views, 3.5s watched, 1 shares+saves per 1,000 views
+- #78ffaa: weight 1.01 — 14 posts, 45 views, 3.2s watched, 1 shares+saves per 1,000 views
+- #ffbe6e: weight 0.97 — 21 posts, 57 views, 3.5s watched, 1 shares+saves per 1,000 views
 
 **length**
-- under 20s: weight 1.07 — 25 posts, 47 views, 3.6s watched, 2 shares+saves per 1,000 views
-- under 10s: weight 1.03 — 2 posts, 63 views, 3.2s watched, 0 shares+saves per 1,000 views
-- 20-35s: weight 0.93 — 17 posts, 55 views, 3.3s watched, 1 shares+saves per 1,000 views
-- over 35s: weight 0.92 — 4 posts, 48 views, 3.7s watched, 4 shares+saves per 1,000 views
+- under 20s: weight 1.08 — 25 posts, 47 views, 3.6s watched, 2 shares+saves per 1,000 views
+- under 10s: weight 1.04 — 2 posts, 63 views, 3.2s watched, 0 shares+saves per 1,000 views
+- over 35s: weight 0.93 — 4 posts, 48 views, 3.7s watched, 4 shares+saves per 1,000 views
+- 20-35s: weight 0.92 — 18 posts, 50 views, 3.3s watched, 1 shares+saves per 1,000 views
 
 **hour posted** (shown, not learned: the publisher sets this)
 - 21:00: weight 1.06 — 6 posts, 103 views, 4.2s watched, 0 shares+saves per 1,000 views
 - 13:00: weight 1.04 — 4 posts, 41 views, 4.1s watched, 0 shares+saves per 1,000 views
 - 20:00: weight 1.02 — 2 posts, 78 views, 3.9s watched, 0 shares+saves per 1,000 views
 - 17:00: weight 1.02 — 1 post, 118 views, 4.2s watched, 0 shares+saves per 1,000 views
+- 14:00: weight 1.02 — 8 posts, 12 views, 3.5s watched, 3 shares+saves per 1,000 views
 - 18:00: weight 1.01 — 7 posts, 39 views, 3.8s watched, 3 shares+saves per 1,000 views
-- 14:00: weight 1.01 — 8 posts, 12 views, 3.5s watched, 3 shares+saves per 1,000 views
-- 16:00: weight 1.00 — 7 posts, 109 views, 3.3s watched, 0 shares+saves per 1,000 views
+- 16:00: weight 1.01 — 7 posts, 109 views, 3.3s watched, 0 shares+saves per 1,000 views
+- 10:00: weight 0.99 — 2 posts, 79 views, 4.1s watched, 0 shares+saves per 1,000 views
 - 22:00: weight 0.98 — 1 post, 118 views, 2.8s watched, 8 shares+saves per 1,000 views
 - 11:00: weight 0.98 — 6 posts, 58 views, 3.6s watched, 3 shares+saves per 1,000 views
-- 10:00: weight 0.98 — 2 posts, 79 views, 4.1s watched, 0 shares+saves per 1,000 views
 
 **caption**
 - musicians will understand this one: weight 1.05 — 1 post, 161 views, 4.6s watched, 0 shares+saves per 1,000 views
@@ -107,69 +107,70 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - Notta Problem with parts muted, then all of it: weight 1.02 — 1 post, 112 views, 3.5s watched, 0 shares+saves per 1,000 views
 
 **knob:caption**
-- anton: weight 1.02 — 13 posts, 39 views, 3.3s watched, 0 shares+saves per 1,000 views
-- montserrat: weight 1.00 — 9 posts, 74 views, 3.7s watched, 3 shares+saves per 1,000 views
-- inter: weight 0.98 — 12 posts, 39 views, 3.5s watched, 1 shares+saves per 1,000 views
+- anton: weight 1.03 — 13 posts, 39 views, 3.3s watched, 0 shares+saves per 1,000 views
+- inter: weight 0.99 — 12 posts, 39 views, 3.5s watched, 1 shares+saves per 1,000 views
+- montserrat: weight 0.98 — 10 posts, 65 views, 3.6s watched, 3 shares+saves per 1,000 views
 
 **knob:chroma**
 - 0: weight 1.02 — 17 posts, 57 views, 3.6s watched, 1 shares+saves per 1,000 views
-- 2: weight 0.98 — 17 posts, 55 views, 3.3s watched, 2 shares+saves per 1,000 views
+- 2: weight 0.97 — 18 posts, 51 views, 3.3s watched, 2 shares+saves per 1,000 views
 
 **knob:colours**
 - 1: weight 1.02 — 6 posts, 61 views, 3.5s watched, 3 shares+saves per 1,000 views
-- 0: weight 1.00 — 16 posts, 65 views, 3.5s watched, 1 shares+saves per 1,000 views
 - 2: weight 0.99 — 12 posts, 45 views, 2.8s watched, 1 shares+saves per 1,000 views
+- 0: weight 0.99 — 17 posts, 57 views, 3.5s watched, 1 shares+saves per 1,000 views
 
 **knob:cut**
 - tight: weight 1.10 — 17 posts, 47 views, 3.6s watched, 1 shares+saves per 1,000 views
-- full: weight 0.91 — 17 posts, 57 views, 3.3s watched, 2 shares+saves per 1,000 views
+- full: weight 0.91 — 18 posts, 56 views, 3.2s watched, 2 shares+saves per 1,000 views
 
 **knob:layout**
-- mixer: weight 1.03 — 15 posts, 55 views, 3.6s watched, 1 shares+saves per 1,000 views
-- lanes: weight 0.98 — 19 posts, 74 views, 3.3s watched, 2 shares+saves per 1,000 views
+- mixer: weight 1.01 — 16 posts, 51 views, 3.6s watched, 1 shares+saves per 1,000 views
+- lanes: weight 0.99 — 19 posts, 74 views, 3.3s watched, 2 shares+saves per 1,000 views
 
 **knob:pictures**
-- 0.0: weight 1.01 — 12 posts, 98 views, 3.4s watched, 1 shares+saves per 1,000 views
-- 0.35: weight 1.00 — 6 posts, 45 views, 3.7s watched, 0 shares+saves per 1,000 views
-- 0.6: weight 0.99 — 16 posts, 55 views, 3.5s watched, 2 shares+saves per 1,000 views
+- 0.0: weight 1.02 — 12 posts, 98 views, 3.4s watched, 1 shares+saves per 1,000 views
+- 0.35: weight 1.01 — 6 posts, 45 views, 3.7s watched, 0 shares+saves per 1,000 views
+- 0.6: weight 0.98 — 17 posts, 36 views, 3.5s watched, 2 shares+saves per 1,000 views
 
 **knob:punch**
-- 0.015: weight 1.04 — 14 posts, 92 views, 3.5s watched, 2 shares+saves per 1,000 views
-- 0.03: weight 0.97 — 20 posts, 43 views, 3.4s watched, 1 shares+saves per 1,000 views
+- 0.015: weight 1.02 — 15 posts, 75 views, 3.4s watched, 2 shares+saves per 1,000 views
+- 0.03: weight 0.98 — 20 posts, 43 views, 3.4s watched, 1 shares+saves per 1,000 views
 
 **knob:scan**
 - false: weight 1.03 — 15 posts, 55 views, 3.5s watched, 0 shares+saves per 1,000 views
-- true: weight 0.98 — 19 posts, 57 views, 3.4s watched, 3 shares+saves per 1,000 views
+- true: weight 0.97 — 20 posts, 52 views, 3.4s watched, 3 shares+saves per 1,000 views
 
 **knob:wall**
 - grad: weight 1.07 — 4 posts, 63 views, 3.9s watched, 0 shares+saves per 1,000 views
-- stars: weight 1.03 — 6 posts, 113 views, 4.1s watched, 0 shares+saves per 1,000 views
 - rings: weight 1.02 — 2 posts, 49 views, 3.3s watched, 10 shares+saves per 1,000 views
 - tiles: weight 1.01 — 7 posts, 74 views, 3.3s watched, 2 shares+saves per 1,000 views
-- plasma: weight 0.96 — 8 posts, 33 views, 3.4s watched, 0 shares+saves per 1,000 views
+- stars: weight 1.00 — 7 posts, 101 views, 3.6s watched, 0 shares+saves per 1,000 views
+- plasma: weight 0.97 — 8 posts, 33 views, 3.4s watched, 0 shares+saves per 1,000 views
 - bars: weight 0.95 — 7 posts, 36 views, 2.8s watched, 2 shares+saves per 1,000 views
 
 **retired** (no longer chosen: 8 posts clearly below typical, or 4 posts under the campaign's 25th percentile, 0.41)
+- knob:cut: full
 - length: over 35s
 
 ## cq_band
 
-64 posts counted (8 more are too new). Typical post: 107 views, 3.2 seconds watched.
+65 posts counted (7 more are too new). Typical post: 108 views, 3.2 seconds watched.
 
 **style**
 - lofi: weight 1.05 — 7 posts, 118 views, 3.2s watched, 11 shares+saves per 1,000 views
+- cutout: weight 1.01 — 3 posts, 110 views, 3.0s watched, 7 shares+saves per 1,000 views
 - cursor: weight 1.01 — 8 posts, 122 views, 3.2s watched, 2 shares+saves per 1,000 views
 - band: weight 1.01 — 33 posts, 101 views, 3.4s watched, 6 shares+saves per 1,000 views
-- cutout: weight 0.98 — 2 posts, 88 views, 2.9s watched, 0 shares+saves per 1,000 views
 
 **opening line**
 - with: weight 1.05 — 26 posts, 105 views, 3.4s watched, 6 shares+saves per 1,000 views
-- without: weight 0.96 — 34 posts, 108 views, 2.9s watched, 7 shares+saves per 1,000 views
+- without: weight 0.96 — 35 posts, 108 views, 3.0s watched, 7 shares+saves per 1,000 views
 
 **hook**
-- this song is overrated. change my mind: weight 1.08 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
-- this band is either genius or mid: weight 1.08 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
 - too weird for the radio. agree?: weight 1.07 — 3 posts, 119 views, 3.8s watched, 11 shares+saves per 1,000 views
+- this song is overrated. change my mind: weight 1.07 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
+- this band is either genius or mid: weight 1.07 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
 - send this to the friend who'd get it: weight 1.06 — 2 posts, 126 views, 4.3s watched, 0 shares+saves per 1,000 views
 - genius or unlistenable? pick one: weight 1.06 — 1 post, 124 views, 3.4s watched, 40 shares+saves per 1,000 views
 - your sign to start a band with your friends: weight 1.05 — 2 posts, 101 views, 3.2s watched, 5 shares+saves per 1,000 views
@@ -181,64 +182,64 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 **hook angle**
 - share: weight 1.09 — 4 posts, 120 views, 3.9s watched, 2 shares+saves per 1,000 views
 - debate: weight 1.09 — 15 posts, 115 views, 3.6s watched, 7 shares+saves per 1,000 views
-- relatable: weight 0.99 — 2 posts, 73 views, 3.0s watched, 0 shares+saves per 1,000 views
+- relatable: weight 0.98 — 2 posts, 73 views, 3.0s watched, 0 shares+saves per 1,000 views
 - curious: weight 0.97 — 1 post, 54 views, 1.8s watched, 0 shares+saves per 1,000 views
 - comment: weight 0.97 — 1 post, 52 views, 2.8s watched, 0 shares+saves per 1,000 views
-- plain: weight 0.95 — 3 posts, 52 views, 2.6s watched, 6 shares+saves per 1,000 views
-- none: weight 0.92 — 7 posts, 83 views, 2.9s watched, 7 shares+saves per 1,000 views
+- plain: weight 0.94 — 3 posts, 52 views, 2.6s watched, 6 shares+saves per 1,000 views
+- none: weight 0.91 — 7 posts, 83 views, 2.9s watched, 7 shares+saves per 1,000 views
 
 **hook style**
 - hold: weight 1.05 — 8 posts, 112 views, 3.7s watched, 1 shares+saves per 1,000 views
 - flash: weight 1.04 — 18 posts, 104 views, 3.2s watched, 8 shares+saves per 1,000 views
 
 **faces**
-- with: weight 1.06 — 18 posts, 112 views, 3.5s watched, 6 shares+saves per 1,000 views
+- with: weight 1.05 — 18 posts, 112 views, 3.5s watched, 6 shares+saves per 1,000 views
 - without: weight 0.96 — 15 posts, 81 views, 2.9s watched, 5 shares+saves per 1,000 views
 
 **song**
 - notta_problem: weight 1.11 — 4 posts, 127 views, 4.2s watched, 4 shares+saves per 1,000 views
-- full_ride: weight 1.06 — 4 posts, 111 views, 3.1s watched, 21 shares+saves per 1,000 views
-- evil_close_quarters: weight 1.05 — 2 posts, 112 views, 3.7s watched, 4 shares+saves per 1,000 views
-- silver_and_gold: weight 1.03 — 5 posts, 110 views, 3.6s watched, 2 shares+saves per 1,000 views
-- fixation: weight 1.02 — 10 posts, 115 views, 3.3s watched, 7 shares+saves per 1,000 views
+- full_ride: weight 1.08 — 5 posts, 113 views, 3.0s watched, 20 shares+saves per 1,000 views
+- evil_close_quarters: weight 1.04 — 2 posts, 112 views, 3.7s watched, 4 shares+saves per 1,000 views
+- silver_and_gold: weight 1.02 — 5 posts, 110 views, 3.6s watched, 2 shares+saves per 1,000 views
 - wont_be_the_same_again: weight 1.01 — 12 posts, 109 views, 3.3s watched, 18 shares+saves per 1,000 views
-- talk: weight 1.00 — 5 posts, 75 views, 3.0s watched, 12 shares+saves per 1,000 views
+- fixation: weight 1.01 — 10 posts, 115 views, 3.3s watched, 7 shares+saves per 1,000 views
+- talk: weight 0.99 — 5 posts, 75 views, 3.0s watched, 12 shares+saves per 1,000 views
 - suspended: weight 0.97 — 5 posts, 73 views, 3.4s watched, 2 shares+saves per 1,000 views
-- prologue: weight 0.96 — 8 posts, 105 views, 2.7s watched, 10 shares+saves per 1,000 views
 - hair_of_the_dog: weight 0.96 — 5 posts, 64 views, 3.6s watched, 8 shares+saves per 1,000 views
+- prologue: weight 0.95 — 8 posts, 105 views, 2.7s watched, 10 shares+saves per 1,000 views
 
 **section**
-- notta_problem/s01-s02: weight 1.08 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
-- hair_of_the_dog/s03: weight 1.08 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
-- full_ride/s01: weight 1.07 — 2 posts, 106 views, 3.3s watched, 38 shares+saves per 1,000 views
+- full_ride/s01: weight 1.09 — 3 posts, 113 views, 3.0s watched, 31 shares+saves per 1,000 views
+- notta_problem/s01-s02: weight 1.07 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
+- hair_of_the_dog/s03: weight 1.07 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
 - wont_be_the_same_again/s01-s02: weight 1.06 — 2 posts, 126 views, 4.3s watched, 0 shares+saves per 1,000 views
 - silver_and_gold/s01-s02: weight 1.06 — 2 posts, 126 views, 3.6s watched, 0 shares+saves per 1,000 views
-- evil_close_quarters/s04: weight 1.05 — 2 posts, 112 views, 3.7s watched, 4 shares+saves per 1,000 views
 - talk/s05: weight 1.04 — 2 posts, 99 views, 3.2s watched, 25 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.04 — 1 post, 138 views, 3.7s watched, 0 shares+saves per 1,000 views
+- evil_close_quarters/s04: weight 1.04 — 2 posts, 112 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/s02: weight 1.03 — 1 post, 124 views, 4.0s watched, 0 shares+saves per 1,000 views
-- full_ride/fullride_b1-2: weight 1.03 — 1 post, 121 views, 3.2s watched, 0 shares+saves per 1,000 views
+- wont_be_the_same_again/wbtsa_b1-2: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
 
 **look**
 - rings: weight 1.07 — 4 posts, 137 views, 3.9s watched, 7 shares+saves per 1,000 views
-- plasma: weight 1.07 — 8 posts, 114 views, 4.1s watched, 2 shares+saves per 1,000 views
-- tiles: weight 1.03 — 6 posts, 78 views, 3.2s watched, 19 shares+saves per 1,000 views
-- grad: weight 1.00 — 8 posts, 100 views, 3.0s watched, 4 shares+saves per 1,000 views
+- plasma: weight 1.06 — 8 posts, 114 views, 4.1s watched, 2 shares+saves per 1,000 views
+- tiles: weight 1.02 — 6 posts, 78 views, 3.2s watched, 19 shares+saves per 1,000 views
 - clouds: weight 1.00 — 3 posts, 105 views, 3.5s watched, 11 shares+saves per 1,000 views
+- grad: weight 0.99 — 8 posts, 100 views, 3.0s watched, 4 shares+saves per 1,000 views
 - bars: weight 0.98 — 4 posts, 91 views, 3.3s watched, 3 shares+saves per 1,000 views
 - hills: weight 0.94 — 2 posts, 55 views, 2.6s watched, 0 shares+saves per 1,000 views
-- stars: weight 0.88 — 8 posts, 78 views, 2.6s watched, 7 shares+saves per 1,000 views
+- stars: weight 0.87 — 8 posts, 78 views, 2.6s watched, 7 shares+saves per 1,000 views
 
 **length**
-- under 20s: weight 1.07 — 37 posts, 115 views, 3.2s watched, 4 shares+saves per 1,000 views
+- under 20s: weight 1.08 — 38 posts, 115 views, 3.2s watched, 4 shares+saves per 1,000 views
 - 20-35s: weight 0.94 — 16 posts, 95 views, 3.4s watched, 12 shares+saves per 1,000 views
-- over 35s: weight 0.87 — 7 posts, 75 views, 2.7s watched, 8 shares+saves per 1,000 views
+- over 35s: weight 0.86 — 7 posts, 75 views, 2.7s watched, 8 shares+saves per 1,000 views
 
 **hour posted** (shown, not learned: the publisher sets this)
 - 22:00: weight 1.08 — 6 posts, 133 views, 3.6s watched, 36 shares+saves per 1,000 views
 - 18:00: weight 1.05 — 4 posts, 116 views, 3.7s watched, 14 shares+saves per 1,000 views
 - 15:00: weight 1.05 — 4 posts, 127 views, 3.6s watched, 2 shares+saves per 1,000 views
-- 09:00: weight 1.03 — 5 posts, 110 views, 4.0s watched, 4 shares+saves per 1,000 views
+- 09:00: weight 1.05 — 6 posts, 111 views, 3.7s watched, 7 shares+saves per 1,000 views
 - 20:00: weight 1.02 — 4 posts, 114 views, 3.3s watched, 2 shares+saves per 1,000 views
 - 11:00: weight 1.02 — 4 posts, 94 views, 3.1s watched, 8 shares+saves per 1,000 views
 - 12:00: weight 1.01 — 4 posts, 90 views, 3.1s watched, 3 shares+saves per 1,000 views
@@ -247,16 +248,16 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - 13:00: weight 0.98 — 5 posts, 110 views, 2.8s watched, 2 shares+saves per 1,000 views
 
 **caption**
-- read it like a note passed in class: weight 1.08 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
-- first listen? wait for the chorus: weight 1.08 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
+- read it like a note passed in class: weight 1.07 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
+- first listen? wait for the chorus: weight 1.07 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
 - the album is called EDUCATION for a reason: weight 1.06 — 1 post, 124 views, 3.4s watched, 40 shares+saves per 1,000 views
 - send this to someone who still misses windows 95: weight 1.06 — 3 posts, 124 views, 3.5s watched, 3 shares+saves per 1,000 views
 - rock and rap in the same room: weight 1.05 — 1 post, 132 views, 3.7s watched, 53 shares+saves per 1,000 views
 - we cut ourselves out of the living room and into the media player. who: weight 1.04 — 1 post, 171 views, 6.1s watched, 18 shares+saves per 1,000 views
 - nobody's talking about this album yet. be early.: weight 1.04 — 1 post, 138 views, 3.7s watched, 0 shares+saves per 1,000 views
+- lesson 8 of 15. class is in session.: weight 1.04 — 1 post, 113 views, 3.0s watched, 18 shares+saves per 1,000 views
 - chin up. who's got the better moves? 👇: weight 1.04 — 1 post, 350 views, 5.5s watched, 71 shares+saves per 1,000 views
 - Evil Close Quarters – Close Quarters: weight 1.04 — 1 post, 119 views, 3.8s watched, 0 shares+saves per 1,000 views
-- windows 98 had feelings too: weight 1.03 — 1 post, 121 views, 3.2s watched, 0 shares+saves per 1,000 views
 
 **knob:caption**
 - montserrat: weight 1.08 — 13 posts, 115 views, 3.5s watched, 10 shares+saves per 1,000 views
@@ -271,7 +272,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 **knob:chrome**
 - xp: weight 1.10 — 14 posts, 117 views, 3.7s watched, 5 shares+saves per 1,000 views
 - mac: weight 0.99 — 11 posts, 104 views, 3.5s watched, 5 shares+saves per 1,000 views
-- win95: weight 0.97 — 15 posts, 86 views, 3.0s watched, 10 shares+saves per 1,000 views
+- win95: weight 0.96 — 15 posts, 86 views, 3.0s watched, 10 shares+saves per 1,000 views
 
 **knob:cursor**
 - busy: weight 1.02 — 2 posts, 122 views, 3.3s watched, 0 shares+saves per 1,000 views
@@ -279,7 +280,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - arrows: weight 0.99 — 4 posts, 122 views, 3.3s watched, 2 shares+saves per 1,000 views
 
 **knob:cut**
-- tight: weight 1.07 — 26 posts, 117 views, 3.2s watched, 2 shares+saves per 1,000 views
+- tight: weight 1.08 — 27 posts, 116 views, 3.2s watched, 3 shares+saves per 1,000 views
 - full: weight 0.96 — 24 posts, 95 views, 3.3s watched, 11 shares+saves per 1,000 views
 
 **knob:drift**
@@ -288,12 +289,12 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - 0.6: weight 0.98 — 1 post, 52 views, 2.7s watched, 0 shares+saves per 1,000 views
 
 **knob:glow**
-- red: weight 1.01 — 2 posts, 94 views, 2.9s watched, 0 shares+saves per 1,000 views
 - purple: weight 1.01 — 2 posts, 117 views, 3.3s watched, 4 shares+saves per 1,000 views
-- green: weight 1.01 — 4 posts, 122 views, 3.2s watched, 2 shares+saves per 1,000 views
+- red: weight 1.00 — 2 posts, 94 views, 2.9s watched, 0 shares+saves per 1,000 views
+- green: weight 1.00 — 4 posts, 122 views, 3.2s watched, 2 shares+saves per 1,000 views
 
 **knob:outline**
-- 0: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
+- 0: weight 1.05 — 2 posts, 111 views, 3.2s watched, 9 shares+saves per 1,000 views
 - 8: weight 0.96 — 1 post, 66 views, 2.5s watched, 0 shares+saves per 1,000 views
 
 **knob:pace**
@@ -308,18 +309,19 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 **knob:pop**
 - 3: weight 1.06 — 2 posts, 125 views, 4.0s watched, 28 shares+saves per 1,000 views
 - 1: weight 1.02 — 1 post, 108 views, 3.2s watched, 9 shares+saves per 1,000 views
-- 0: weight 1.01 — 4 posts, 118 views, 2.8s watched, 0 shares+saves per 1,000 views
+- 0: weight 1.00 — 4 posts, 118 views, 2.8s watched, 0 shares+saves per 1,000 views
 
 **knob:punch**
 - 0.035: weight 1.03 — 13 posts, 101 views, 3.5s watched, 8 shares+saves per 1,000 views
-- 0.05: weight 1.00 — 12 posts, 104 views, 3.2s watched, 3 shares+saves per 1,000 views
-- 0.02: weight 1.00 — 8 posts, 73 views, 3.4s watched, 8 shares+saves per 1,000 views
+- 0.05: weight 0.99 — 12 posts, 104 views, 3.2s watched, 3 shares+saves per 1,000 views
+- 0.02: weight 0.99 — 8 posts, 73 views, 3.4s watched, 8 shares+saves per 1,000 views
 
 **knob:scan**
 - false: weight 1.06 — 15 posts, 90 views, 3.5s watched, 8 shares+saves per 1,000 views
-- true: weight 0.97 — 18 posts, 102 views, 3.2s watched, 4 shares+saves per 1,000 views
+- true: weight 0.96 — 18 posts, 102 views, 3.2s watched, 4 shares+saves per 1,000 views
 
 **knob:stage**
+- mix: weight 1.04 — 1 post, 113 views, 3.0s watched, 18 shares+saves per 1,000 views
 - echo: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
 - big: weight 0.96 — 1 post, 66 views, 2.5s watched, 0 shares+saves per 1,000 views
 
@@ -331,7 +333,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - silver: weight 0.99 — 4 posts, 104 views, 3.1s watched, 10 shares+saves per 1,000 views
 - teal: weight 0.98 — 7 posts, 86 views, 3.2s watched, 4 shares+saves per 1,000 views
 - pink: weight 0.97 — 2 posts, 89 views, 2.7s watched, 0 shares+saves per 1,000 views
-- orange: weight 0.96 — 3 posts, 73 views, 3.0s watched, 0 shares+saves per 1,000 views
+- orange: weight 0.95 — 3 posts, 73 views, 3.0s watched, 0 shares+saves per 1,000 views
 - mono: weight 0.95 — 1 post, 17 views, 2.2s watched, 0 shares+saves per 1,000 views
 - blue: weight 0.92 — 4 posts, 82 views, 2.8s watched, 3 shares+saves per 1,000 views
 
@@ -340,11 +342,12 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - 0.0: weight 1.00 — 4 posts, 111 views, 2.8s watched, 3 shares+saves per 1,000 views
 
 **knob:trip**
+- glitch: weight 1.04 — 1 post, 113 views, 3.0s watched, 18 shares+saves per 1,000 views
 - melt: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
 - none: weight 0.96 — 1 post, 66 views, 2.5s watched, 0 shares+saves per 1,000 views
 
 **knob:wall**
-- plasma: weight 1.12 — 7 posts, 119 views, 4.2s watched, 2 shares+saves per 1,000 views
+- plasma: weight 1.11 — 7 posts, 119 views, 4.2s watched, 2 shares+saves per 1,000 views
 - rings: weight 1.05 — 4 posts, 117 views, 3.5s watched, 2 shares+saves per 1,000 views
 - grad: weight 1.04 — 7 posts, 115 views, 3.2s watched, 3 shares+saves per 1,000 views
 - tiles: weight 1.02 — 8 posts, 78 views, 3.2s watched, 26 shares+saves per 1,000 views
@@ -354,7 +357,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - stars: weight 0.91 — 5 posts, 81 views, 1.9s watched, 3 shares+saves per 1,000 views
 
 **knob:words**
-- big: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
+- big: weight 1.05 — 2 posts, 111 views, 3.2s watched, 9 shares+saves per 1,000 views
 - none: weight 0.96 — 1 post, 66 views, 2.5s watched, 0 shares+saves per 1,000 views
 
 **knob:world**
@@ -369,22 +372,22 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 
 ## cq_band
 
-64 posts counted (8 more are too new). Typical post: 107 views, 3.2 seconds watched.
+65 posts counted (7 more are too new). Typical post: 108 views, 3.2 seconds watched.
 
 **style**
 - lofi: weight 1.05 — 7 posts, 118 views, 3.2s watched, 11 shares+saves per 1,000 views
+- cutout: weight 1.01 — 3 posts, 110 views, 3.0s watched, 7 shares+saves per 1,000 views
 - cursor: weight 1.01 — 8 posts, 122 views, 3.2s watched, 2 shares+saves per 1,000 views
 - band: weight 1.01 — 33 posts, 101 views, 3.4s watched, 6 shares+saves per 1,000 views
-- cutout: weight 0.98 — 2 posts, 88 views, 2.9s watched, 0 shares+saves per 1,000 views
 
 **opening line**
 - with: weight 1.05 — 26 posts, 105 views, 3.4s watched, 6 shares+saves per 1,000 views
-- without: weight 0.96 — 34 posts, 108 views, 2.9s watched, 7 shares+saves per 1,000 views
+- without: weight 0.96 — 35 posts, 108 views, 3.0s watched, 7 shares+saves per 1,000 views
 
 **hook**
-- this song is overrated. change my mind: weight 1.08 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
-- this band is either genius or mid: weight 1.08 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
 - too weird for the radio. agree?: weight 1.07 — 3 posts, 119 views, 3.8s watched, 11 shares+saves per 1,000 views
+- this song is overrated. change my mind: weight 1.07 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
+- this band is either genius or mid: weight 1.07 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
 - send this to the friend who'd get it: weight 1.06 — 2 posts, 126 views, 4.3s watched, 0 shares+saves per 1,000 views
 - genius or unlistenable? pick one: weight 1.06 — 1 post, 124 views, 3.4s watched, 40 shares+saves per 1,000 views
 - your sign to start a band with your friends: weight 1.05 — 2 posts, 101 views, 3.2s watched, 5 shares+saves per 1,000 views
@@ -396,64 +399,64 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 **hook angle**
 - share: weight 1.09 — 4 posts, 120 views, 3.9s watched, 2 shares+saves per 1,000 views
 - debate: weight 1.09 — 15 posts, 115 views, 3.6s watched, 7 shares+saves per 1,000 views
-- relatable: weight 0.99 — 2 posts, 73 views, 3.0s watched, 0 shares+saves per 1,000 views
+- relatable: weight 0.98 — 2 posts, 73 views, 3.0s watched, 0 shares+saves per 1,000 views
 - curious: weight 0.97 — 1 post, 54 views, 1.8s watched, 0 shares+saves per 1,000 views
 - comment: weight 0.97 — 1 post, 52 views, 2.8s watched, 0 shares+saves per 1,000 views
-- plain: weight 0.95 — 3 posts, 52 views, 2.6s watched, 6 shares+saves per 1,000 views
-- none: weight 0.92 — 7 posts, 83 views, 2.9s watched, 7 shares+saves per 1,000 views
+- plain: weight 0.94 — 3 posts, 52 views, 2.6s watched, 6 shares+saves per 1,000 views
+- none: weight 0.91 — 7 posts, 83 views, 2.9s watched, 7 shares+saves per 1,000 views
 
 **hook style**
 - hold: weight 1.05 — 8 posts, 112 views, 3.7s watched, 1 shares+saves per 1,000 views
 - flash: weight 1.04 — 18 posts, 104 views, 3.2s watched, 8 shares+saves per 1,000 views
 
 **faces**
-- with: weight 1.06 — 18 posts, 112 views, 3.5s watched, 6 shares+saves per 1,000 views
+- with: weight 1.05 — 18 posts, 112 views, 3.5s watched, 6 shares+saves per 1,000 views
 - without: weight 0.96 — 15 posts, 81 views, 2.9s watched, 5 shares+saves per 1,000 views
 
 **song**
 - notta_problem: weight 1.11 — 4 posts, 127 views, 4.2s watched, 4 shares+saves per 1,000 views
-- full_ride: weight 1.06 — 4 posts, 111 views, 3.1s watched, 21 shares+saves per 1,000 views
-- evil_close_quarters: weight 1.05 — 2 posts, 112 views, 3.7s watched, 4 shares+saves per 1,000 views
-- silver_and_gold: weight 1.03 — 5 posts, 110 views, 3.6s watched, 2 shares+saves per 1,000 views
-- fixation: weight 1.02 — 10 posts, 115 views, 3.3s watched, 7 shares+saves per 1,000 views
+- full_ride: weight 1.08 — 5 posts, 113 views, 3.0s watched, 20 shares+saves per 1,000 views
+- evil_close_quarters: weight 1.04 — 2 posts, 112 views, 3.7s watched, 4 shares+saves per 1,000 views
+- silver_and_gold: weight 1.02 — 5 posts, 110 views, 3.6s watched, 2 shares+saves per 1,000 views
 - wont_be_the_same_again: weight 1.01 — 12 posts, 109 views, 3.3s watched, 18 shares+saves per 1,000 views
-- talk: weight 1.00 — 5 posts, 75 views, 3.0s watched, 12 shares+saves per 1,000 views
+- fixation: weight 1.01 — 10 posts, 115 views, 3.3s watched, 7 shares+saves per 1,000 views
+- talk: weight 0.99 — 5 posts, 75 views, 3.0s watched, 12 shares+saves per 1,000 views
 - suspended: weight 0.97 — 5 posts, 73 views, 3.4s watched, 2 shares+saves per 1,000 views
-- prologue: weight 0.96 — 8 posts, 105 views, 2.7s watched, 10 shares+saves per 1,000 views
 - hair_of_the_dog: weight 0.96 — 5 posts, 64 views, 3.6s watched, 8 shares+saves per 1,000 views
+- prologue: weight 0.95 — 8 posts, 105 views, 2.7s watched, 10 shares+saves per 1,000 views
 
 **section**
-- notta_problem/s01-s02: weight 1.08 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
-- hair_of_the_dog/s03: weight 1.08 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
-- full_ride/s01: weight 1.07 — 2 posts, 106 views, 3.3s watched, 38 shares+saves per 1,000 views
+- full_ride/s01: weight 1.09 — 3 posts, 113 views, 3.0s watched, 31 shares+saves per 1,000 views
+- notta_problem/s01-s02: weight 1.07 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
+- hair_of_the_dog/s03: weight 1.07 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
 - wont_be_the_same_again/s01-s02: weight 1.06 — 2 posts, 126 views, 4.3s watched, 0 shares+saves per 1,000 views
 - silver_and_gold/s01-s02: weight 1.06 — 2 posts, 126 views, 3.6s watched, 0 shares+saves per 1,000 views
-- evil_close_quarters/s04: weight 1.05 — 2 posts, 112 views, 3.7s watched, 4 shares+saves per 1,000 views
 - talk/s05: weight 1.04 — 2 posts, 99 views, 3.2s watched, 25 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.04 — 1 post, 138 views, 3.7s watched, 0 shares+saves per 1,000 views
+- evil_close_quarters/s04: weight 1.04 — 2 posts, 112 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/s02: weight 1.03 — 1 post, 124 views, 4.0s watched, 0 shares+saves per 1,000 views
-- full_ride/fullride_b1-2: weight 1.03 — 1 post, 121 views, 3.2s watched, 0 shares+saves per 1,000 views
+- wont_be_the_same_again/wbtsa_b1-2: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
 
 **look**
 - rings: weight 1.07 — 4 posts, 137 views, 3.9s watched, 7 shares+saves per 1,000 views
-- plasma: weight 1.07 — 8 posts, 114 views, 4.1s watched, 2 shares+saves per 1,000 views
-- tiles: weight 1.03 — 6 posts, 78 views, 3.2s watched, 19 shares+saves per 1,000 views
-- grad: weight 1.00 — 8 posts, 100 views, 3.0s watched, 4 shares+saves per 1,000 views
+- plasma: weight 1.06 — 8 posts, 114 views, 4.1s watched, 2 shares+saves per 1,000 views
+- tiles: weight 1.02 — 6 posts, 78 views, 3.2s watched, 19 shares+saves per 1,000 views
 - clouds: weight 1.00 — 3 posts, 105 views, 3.5s watched, 11 shares+saves per 1,000 views
+- grad: weight 0.99 — 8 posts, 100 views, 3.0s watched, 4 shares+saves per 1,000 views
 - bars: weight 0.98 — 4 posts, 91 views, 3.3s watched, 3 shares+saves per 1,000 views
 - hills: weight 0.94 — 2 posts, 55 views, 2.6s watched, 0 shares+saves per 1,000 views
-- stars: weight 0.88 — 8 posts, 78 views, 2.6s watched, 7 shares+saves per 1,000 views
+- stars: weight 0.87 — 8 posts, 78 views, 2.6s watched, 7 shares+saves per 1,000 views
 
 **length**
-- under 20s: weight 1.07 — 37 posts, 115 views, 3.2s watched, 4 shares+saves per 1,000 views
+- under 20s: weight 1.08 — 38 posts, 115 views, 3.2s watched, 4 shares+saves per 1,000 views
 - 20-35s: weight 0.94 — 16 posts, 95 views, 3.4s watched, 12 shares+saves per 1,000 views
-- over 35s: weight 0.87 — 7 posts, 75 views, 2.7s watched, 8 shares+saves per 1,000 views
+- over 35s: weight 0.86 — 7 posts, 75 views, 2.7s watched, 8 shares+saves per 1,000 views
 
 **hour posted** (shown, not learned: the publisher sets this)
 - 22:00: weight 1.08 — 6 posts, 133 views, 3.6s watched, 36 shares+saves per 1,000 views
 - 18:00: weight 1.05 — 4 posts, 116 views, 3.7s watched, 14 shares+saves per 1,000 views
 - 15:00: weight 1.05 — 4 posts, 127 views, 3.6s watched, 2 shares+saves per 1,000 views
-- 09:00: weight 1.03 — 5 posts, 110 views, 4.0s watched, 4 shares+saves per 1,000 views
+- 09:00: weight 1.05 — 6 posts, 111 views, 3.7s watched, 7 shares+saves per 1,000 views
 - 20:00: weight 1.02 — 4 posts, 114 views, 3.3s watched, 2 shares+saves per 1,000 views
 - 11:00: weight 1.02 — 4 posts, 94 views, 3.1s watched, 8 shares+saves per 1,000 views
 - 12:00: weight 1.01 — 4 posts, 90 views, 3.1s watched, 3 shares+saves per 1,000 views
@@ -462,16 +465,16 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - 13:00: weight 0.98 — 5 posts, 110 views, 2.8s watched, 2 shares+saves per 1,000 views
 
 **caption**
-- read it like a note passed in class: weight 1.08 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
-- first listen? wait for the chorus: weight 1.08 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
+- read it like a note passed in class: weight 1.07 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
+- first listen? wait for the chorus: weight 1.07 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
 - the album is called EDUCATION for a reason: weight 1.06 — 1 post, 124 views, 3.4s watched, 40 shares+saves per 1,000 views
 - send this to someone who still misses windows 95: weight 1.06 — 3 posts, 124 views, 3.5s watched, 3 shares+saves per 1,000 views
 - rock and rap in the same room: weight 1.05 — 1 post, 132 views, 3.7s watched, 53 shares+saves per 1,000 views
 - we cut ourselves out of the living room and into the media player. who: weight 1.04 — 1 post, 171 views, 6.1s watched, 18 shares+saves per 1,000 views
 - nobody's talking about this album yet. be early.: weight 1.04 — 1 post, 138 views, 3.7s watched, 0 shares+saves per 1,000 views
+- lesson 8 of 15. class is in session.: weight 1.04 — 1 post, 113 views, 3.0s watched, 18 shares+saves per 1,000 views
 - chin up. who's got the better moves? 👇: weight 1.04 — 1 post, 350 views, 5.5s watched, 71 shares+saves per 1,000 views
 - Evil Close Quarters – Close Quarters: weight 1.04 — 1 post, 119 views, 3.8s watched, 0 shares+saves per 1,000 views
-- windows 98 had feelings too: weight 1.03 — 1 post, 121 views, 3.2s watched, 0 shares+saves per 1,000 views
 
 **knob:caption**
 - montserrat: weight 1.08 — 13 posts, 115 views, 3.5s watched, 10 shares+saves per 1,000 views
@@ -486,7 +489,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 **knob:chrome**
 - xp: weight 1.10 — 14 posts, 117 views, 3.7s watched, 5 shares+saves per 1,000 views
 - mac: weight 0.99 — 11 posts, 104 views, 3.5s watched, 5 shares+saves per 1,000 views
-- win95: weight 0.97 — 15 posts, 86 views, 3.0s watched, 10 shares+saves per 1,000 views
+- win95: weight 0.96 — 15 posts, 86 views, 3.0s watched, 10 shares+saves per 1,000 views
 
 **knob:cursor**
 - busy: weight 1.02 — 2 posts, 122 views, 3.3s watched, 0 shares+saves per 1,000 views
@@ -494,7 +497,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - arrows: weight 0.99 — 4 posts, 122 views, 3.3s watched, 2 shares+saves per 1,000 views
 
 **knob:cut**
-- tight: weight 1.07 — 26 posts, 117 views, 3.2s watched, 2 shares+saves per 1,000 views
+- tight: weight 1.08 — 27 posts, 116 views, 3.2s watched, 3 shares+saves per 1,000 views
 - full: weight 0.96 — 24 posts, 95 views, 3.3s watched, 11 shares+saves per 1,000 views
 
 **knob:drift**
@@ -503,12 +506,12 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - 0.6: weight 0.98 — 1 post, 52 views, 2.7s watched, 0 shares+saves per 1,000 views
 
 **knob:glow**
-- red: weight 1.01 — 2 posts, 94 views, 2.9s watched, 0 shares+saves per 1,000 views
 - purple: weight 1.01 — 2 posts, 117 views, 3.3s watched, 4 shares+saves per 1,000 views
-- green: weight 1.01 — 4 posts, 122 views, 3.2s watched, 2 shares+saves per 1,000 views
+- red: weight 1.00 — 2 posts, 94 views, 2.9s watched, 0 shares+saves per 1,000 views
+- green: weight 1.00 — 4 posts, 122 views, 3.2s watched, 2 shares+saves per 1,000 views
 
 **knob:outline**
-- 0: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
+- 0: weight 1.05 — 2 posts, 111 views, 3.2s watched, 9 shares+saves per 1,000 views
 - 8: weight 0.96 — 1 post, 66 views, 2.5s watched, 0 shares+saves per 1,000 views
 
 **knob:pace**
@@ -523,18 +526,19 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 **knob:pop**
 - 3: weight 1.06 — 2 posts, 125 views, 4.0s watched, 28 shares+saves per 1,000 views
 - 1: weight 1.02 — 1 post, 108 views, 3.2s watched, 9 shares+saves per 1,000 views
-- 0: weight 1.01 — 4 posts, 118 views, 2.8s watched, 0 shares+saves per 1,000 views
+- 0: weight 1.00 — 4 posts, 118 views, 2.8s watched, 0 shares+saves per 1,000 views
 
 **knob:punch**
 - 0.035: weight 1.03 — 13 posts, 101 views, 3.5s watched, 8 shares+saves per 1,000 views
-- 0.05: weight 1.00 — 12 posts, 104 views, 3.2s watched, 3 shares+saves per 1,000 views
-- 0.02: weight 1.00 — 8 posts, 73 views, 3.4s watched, 8 shares+saves per 1,000 views
+- 0.05: weight 0.99 — 12 posts, 104 views, 3.2s watched, 3 shares+saves per 1,000 views
+- 0.02: weight 0.99 — 8 posts, 73 views, 3.4s watched, 8 shares+saves per 1,000 views
 
 **knob:scan**
 - false: weight 1.06 — 15 posts, 90 views, 3.5s watched, 8 shares+saves per 1,000 views
-- true: weight 0.97 — 18 posts, 102 views, 3.2s watched, 4 shares+saves per 1,000 views
+- true: weight 0.96 — 18 posts, 102 views, 3.2s watched, 4 shares+saves per 1,000 views
 
 **knob:stage**
+- mix: weight 1.04 — 1 post, 113 views, 3.0s watched, 18 shares+saves per 1,000 views
 - echo: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
 - big: weight 0.96 — 1 post, 66 views, 2.5s watched, 0 shares+saves per 1,000 views
 
@@ -546,7 +550,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - silver: weight 0.99 — 4 posts, 104 views, 3.1s watched, 10 shares+saves per 1,000 views
 - teal: weight 0.98 — 7 posts, 86 views, 3.2s watched, 4 shares+saves per 1,000 views
 - pink: weight 0.97 — 2 posts, 89 views, 2.7s watched, 0 shares+saves per 1,000 views
-- orange: weight 0.96 — 3 posts, 73 views, 3.0s watched, 0 shares+saves per 1,000 views
+- orange: weight 0.95 — 3 posts, 73 views, 3.0s watched, 0 shares+saves per 1,000 views
 - mono: weight 0.95 — 1 post, 17 views, 2.2s watched, 0 shares+saves per 1,000 views
 - blue: weight 0.92 — 4 posts, 82 views, 2.8s watched, 3 shares+saves per 1,000 views
 
@@ -555,11 +559,12 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - 0.0: weight 1.00 — 4 posts, 111 views, 2.8s watched, 3 shares+saves per 1,000 views
 
 **knob:trip**
+- glitch: weight 1.04 — 1 post, 113 views, 3.0s watched, 18 shares+saves per 1,000 views
 - melt: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
 - none: weight 0.96 — 1 post, 66 views, 2.5s watched, 0 shares+saves per 1,000 views
 
 **knob:wall**
-- plasma: weight 1.12 — 7 posts, 119 views, 4.2s watched, 2 shares+saves per 1,000 views
+- plasma: weight 1.11 — 7 posts, 119 views, 4.2s watched, 2 shares+saves per 1,000 views
 - rings: weight 1.05 — 4 posts, 117 views, 3.5s watched, 2 shares+saves per 1,000 views
 - grad: weight 1.04 — 7 posts, 115 views, 3.2s watched, 3 shares+saves per 1,000 views
 - tiles: weight 1.02 — 8 posts, 78 views, 3.2s watched, 26 shares+saves per 1,000 views
@@ -569,7 +574,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - stars: weight 0.91 — 5 posts, 81 views, 1.9s watched, 3 shares+saves per 1,000 views
 
 **knob:words**
-- big: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
+- big: weight 1.05 — 2 posts, 111 views, 3.2s watched, 9 shares+saves per 1,000 views
 - none: weight 0.96 — 1 post, 66 views, 2.5s watched, 0 shares+saves per 1,000 views
 
 **knob:world**
@@ -584,22 +589,22 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 
 ## cq_band
 
-64 posts counted (8 more are too new). Typical post: 107 views, 3.2 seconds watched.
+65 posts counted (7 more are too new). Typical post: 108 views, 3.2 seconds watched.
 
 **style**
 - lofi: weight 1.05 — 7 posts, 118 views, 3.2s watched, 11 shares+saves per 1,000 views
+- cutout: weight 1.01 — 3 posts, 110 views, 3.0s watched, 7 shares+saves per 1,000 views
 - cursor: weight 1.01 — 8 posts, 122 views, 3.2s watched, 2 shares+saves per 1,000 views
 - band: weight 1.01 — 33 posts, 101 views, 3.4s watched, 6 shares+saves per 1,000 views
-- cutout: weight 0.98 — 2 posts, 88 views, 2.9s watched, 0 shares+saves per 1,000 views
 
 **opening line**
 - with: weight 1.05 — 26 posts, 105 views, 3.4s watched, 6 shares+saves per 1,000 views
-- without: weight 0.96 — 34 posts, 108 views, 2.9s watched, 7 shares+saves per 1,000 views
+- without: weight 0.96 — 35 posts, 108 views, 3.0s watched, 7 shares+saves per 1,000 views
 
 **hook**
-- this song is overrated. change my mind: weight 1.08 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
-- this band is either genius or mid: weight 1.08 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
 - too weird for the radio. agree?: weight 1.07 — 3 posts, 119 views, 3.8s watched, 11 shares+saves per 1,000 views
+- this song is overrated. change my mind: weight 1.07 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
+- this band is either genius or mid: weight 1.07 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
 - send this to the friend who'd get it: weight 1.06 — 2 posts, 126 views, 4.3s watched, 0 shares+saves per 1,000 views
 - genius or unlistenable? pick one: weight 1.06 — 1 post, 124 views, 3.4s watched, 40 shares+saves per 1,000 views
 - your sign to start a band with your friends: weight 1.05 — 2 posts, 101 views, 3.2s watched, 5 shares+saves per 1,000 views
@@ -611,64 +616,64 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 **hook angle**
 - share: weight 1.09 — 4 posts, 120 views, 3.9s watched, 2 shares+saves per 1,000 views
 - debate: weight 1.09 — 15 posts, 115 views, 3.6s watched, 7 shares+saves per 1,000 views
-- relatable: weight 0.99 — 2 posts, 73 views, 3.0s watched, 0 shares+saves per 1,000 views
+- relatable: weight 0.98 — 2 posts, 73 views, 3.0s watched, 0 shares+saves per 1,000 views
 - curious: weight 0.97 — 1 post, 54 views, 1.8s watched, 0 shares+saves per 1,000 views
 - comment: weight 0.97 — 1 post, 52 views, 2.8s watched, 0 shares+saves per 1,000 views
-- plain: weight 0.95 — 3 posts, 52 views, 2.6s watched, 6 shares+saves per 1,000 views
-- none: weight 0.92 — 7 posts, 83 views, 2.9s watched, 7 shares+saves per 1,000 views
+- plain: weight 0.94 — 3 posts, 52 views, 2.6s watched, 6 shares+saves per 1,000 views
+- none: weight 0.91 — 7 posts, 83 views, 2.9s watched, 7 shares+saves per 1,000 views
 
 **hook style**
 - hold: weight 1.05 — 8 posts, 112 views, 3.7s watched, 1 shares+saves per 1,000 views
 - flash: weight 1.04 — 18 posts, 104 views, 3.2s watched, 8 shares+saves per 1,000 views
 
 **faces**
-- with: weight 1.06 — 18 posts, 112 views, 3.5s watched, 6 shares+saves per 1,000 views
+- with: weight 1.05 — 18 posts, 112 views, 3.5s watched, 6 shares+saves per 1,000 views
 - without: weight 0.96 — 15 posts, 81 views, 2.9s watched, 5 shares+saves per 1,000 views
 
 **song**
 - notta_problem: weight 1.11 — 4 posts, 127 views, 4.2s watched, 4 shares+saves per 1,000 views
-- full_ride: weight 1.06 — 4 posts, 111 views, 3.1s watched, 21 shares+saves per 1,000 views
-- evil_close_quarters: weight 1.05 — 2 posts, 112 views, 3.7s watched, 4 shares+saves per 1,000 views
-- silver_and_gold: weight 1.03 — 5 posts, 110 views, 3.6s watched, 2 shares+saves per 1,000 views
-- fixation: weight 1.02 — 10 posts, 115 views, 3.3s watched, 7 shares+saves per 1,000 views
+- full_ride: weight 1.08 — 5 posts, 113 views, 3.0s watched, 20 shares+saves per 1,000 views
+- evil_close_quarters: weight 1.04 — 2 posts, 112 views, 3.7s watched, 4 shares+saves per 1,000 views
+- silver_and_gold: weight 1.02 — 5 posts, 110 views, 3.6s watched, 2 shares+saves per 1,000 views
 - wont_be_the_same_again: weight 1.01 — 12 posts, 109 views, 3.3s watched, 18 shares+saves per 1,000 views
-- talk: weight 1.00 — 5 posts, 75 views, 3.0s watched, 12 shares+saves per 1,000 views
+- fixation: weight 1.01 — 10 posts, 115 views, 3.3s watched, 7 shares+saves per 1,000 views
+- talk: weight 0.99 — 5 posts, 75 views, 3.0s watched, 12 shares+saves per 1,000 views
 - suspended: weight 0.97 — 5 posts, 73 views, 3.4s watched, 2 shares+saves per 1,000 views
-- prologue: weight 0.96 — 8 posts, 105 views, 2.7s watched, 10 shares+saves per 1,000 views
 - hair_of_the_dog: weight 0.96 — 5 posts, 64 views, 3.6s watched, 8 shares+saves per 1,000 views
+- prologue: weight 0.95 — 8 posts, 105 views, 2.7s watched, 10 shares+saves per 1,000 views
 
 **section**
-- notta_problem/s01-s02: weight 1.08 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
-- hair_of_the_dog/s03: weight 1.08 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
-- full_ride/s01: weight 1.07 — 2 posts, 106 views, 3.3s watched, 38 shares+saves per 1,000 views
+- full_ride/s01: weight 1.09 — 3 posts, 113 views, 3.0s watched, 31 shares+saves per 1,000 views
+- notta_problem/s01-s02: weight 1.07 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
+- hair_of_the_dog/s03: weight 1.07 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
 - wont_be_the_same_again/s01-s02: weight 1.06 — 2 posts, 126 views, 4.3s watched, 0 shares+saves per 1,000 views
 - silver_and_gold/s01-s02: weight 1.06 — 2 posts, 126 views, 3.6s watched, 0 shares+saves per 1,000 views
-- evil_close_quarters/s04: weight 1.05 — 2 posts, 112 views, 3.7s watched, 4 shares+saves per 1,000 views
 - talk/s05: weight 1.04 — 2 posts, 99 views, 3.2s watched, 25 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.04 — 1 post, 138 views, 3.7s watched, 0 shares+saves per 1,000 views
+- evil_close_quarters/s04: weight 1.04 — 2 posts, 112 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/s02: weight 1.03 — 1 post, 124 views, 4.0s watched, 0 shares+saves per 1,000 views
-- full_ride/fullride_b1-2: weight 1.03 — 1 post, 121 views, 3.2s watched, 0 shares+saves per 1,000 views
+- wont_be_the_same_again/wbtsa_b1-2: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
 
 **look**
 - rings: weight 1.07 — 4 posts, 137 views, 3.9s watched, 7 shares+saves per 1,000 views
-- plasma: weight 1.07 — 8 posts, 114 views, 4.1s watched, 2 shares+saves per 1,000 views
-- tiles: weight 1.03 — 6 posts, 78 views, 3.2s watched, 19 shares+saves per 1,000 views
-- grad: weight 1.00 — 8 posts, 100 views, 3.0s watched, 4 shares+saves per 1,000 views
+- plasma: weight 1.06 — 8 posts, 114 views, 4.1s watched, 2 shares+saves per 1,000 views
+- tiles: weight 1.02 — 6 posts, 78 views, 3.2s watched, 19 shares+saves per 1,000 views
 - clouds: weight 1.00 — 3 posts, 105 views, 3.5s watched, 11 shares+saves per 1,000 views
+- grad: weight 0.99 — 8 posts, 100 views, 3.0s watched, 4 shares+saves per 1,000 views
 - bars: weight 0.98 — 4 posts, 91 views, 3.3s watched, 3 shares+saves per 1,000 views
 - hills: weight 0.94 — 2 posts, 55 views, 2.6s watched, 0 shares+saves per 1,000 views
-- stars: weight 0.88 — 8 posts, 78 views, 2.6s watched, 7 shares+saves per 1,000 views
+- stars: weight 0.87 — 8 posts, 78 views, 2.6s watched, 7 shares+saves per 1,000 views
 
 **length**
-- under 20s: weight 1.07 — 37 posts, 115 views, 3.2s watched, 4 shares+saves per 1,000 views
+- under 20s: weight 1.08 — 38 posts, 115 views, 3.2s watched, 4 shares+saves per 1,000 views
 - 20-35s: weight 0.94 — 16 posts, 95 views, 3.4s watched, 12 shares+saves per 1,000 views
-- over 35s: weight 0.87 — 7 posts, 75 views, 2.7s watched, 8 shares+saves per 1,000 views
+- over 35s: weight 0.86 — 7 posts, 75 views, 2.7s watched, 8 shares+saves per 1,000 views
 
 **hour posted** (shown, not learned: the publisher sets this)
 - 22:00: weight 1.08 — 6 posts, 133 views, 3.6s watched, 36 shares+saves per 1,000 views
 - 18:00: weight 1.05 — 4 posts, 116 views, 3.7s watched, 14 shares+saves per 1,000 views
 - 15:00: weight 1.05 — 4 posts, 127 views, 3.6s watched, 2 shares+saves per 1,000 views
-- 09:00: weight 1.03 — 5 posts, 110 views, 4.0s watched, 4 shares+saves per 1,000 views
+- 09:00: weight 1.05 — 6 posts, 111 views, 3.7s watched, 7 shares+saves per 1,000 views
 - 20:00: weight 1.02 — 4 posts, 114 views, 3.3s watched, 2 shares+saves per 1,000 views
 - 11:00: weight 1.02 — 4 posts, 94 views, 3.1s watched, 8 shares+saves per 1,000 views
 - 12:00: weight 1.01 — 4 posts, 90 views, 3.1s watched, 3 shares+saves per 1,000 views
@@ -677,16 +682,16 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - 13:00: weight 0.98 — 5 posts, 110 views, 2.8s watched, 2 shares+saves per 1,000 views
 
 **caption**
-- read it like a note passed in class: weight 1.08 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
-- first listen? wait for the chorus: weight 1.08 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
+- read it like a note passed in class: weight 1.07 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
+- first listen? wait for the chorus: weight 1.07 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
 - the album is called EDUCATION for a reason: weight 1.06 — 1 post, 124 views, 3.4s watched, 40 shares+saves per 1,000 views
 - send this to someone who still misses windows 95: weight 1.06 — 3 posts, 124 views, 3.5s watched, 3 shares+saves per 1,000 views
 - rock and rap in the same room: weight 1.05 — 1 post, 132 views, 3.7s watched, 53 shares+saves per 1,000 views
 - we cut ourselves out of the living room and into the media player. who: weight 1.04 — 1 post, 171 views, 6.1s watched, 18 shares+saves per 1,000 views
 - nobody's talking about this album yet. be early.: weight 1.04 — 1 post, 138 views, 3.7s watched, 0 shares+saves per 1,000 views
+- lesson 8 of 15. class is in session.: weight 1.04 — 1 post, 113 views, 3.0s watched, 18 shares+saves per 1,000 views
 - chin up. who's got the better moves? 👇: weight 1.04 — 1 post, 350 views, 5.5s watched, 71 shares+saves per 1,000 views
 - Evil Close Quarters – Close Quarters: weight 1.04 — 1 post, 119 views, 3.8s watched, 0 shares+saves per 1,000 views
-- windows 98 had feelings too: weight 1.03 — 1 post, 121 views, 3.2s watched, 0 shares+saves per 1,000 views
 
 **knob:caption**
 - montserrat: weight 1.08 — 13 posts, 115 views, 3.5s watched, 10 shares+saves per 1,000 views
@@ -701,7 +706,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 **knob:chrome**
 - xp: weight 1.10 — 14 posts, 117 views, 3.7s watched, 5 shares+saves per 1,000 views
 - mac: weight 0.99 — 11 posts, 104 views, 3.5s watched, 5 shares+saves per 1,000 views
-- win95: weight 0.97 — 15 posts, 86 views, 3.0s watched, 10 shares+saves per 1,000 views
+- win95: weight 0.96 — 15 posts, 86 views, 3.0s watched, 10 shares+saves per 1,000 views
 
 **knob:cursor**
 - busy: weight 1.02 — 2 posts, 122 views, 3.3s watched, 0 shares+saves per 1,000 views
@@ -709,7 +714,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - arrows: weight 0.99 — 4 posts, 122 views, 3.3s watched, 2 shares+saves per 1,000 views
 
 **knob:cut**
-- tight: weight 1.07 — 26 posts, 117 views, 3.2s watched, 2 shares+saves per 1,000 views
+- tight: weight 1.08 — 27 posts, 116 views, 3.2s watched, 3 shares+saves per 1,000 views
 - full: weight 0.96 — 24 posts, 95 views, 3.3s watched, 11 shares+saves per 1,000 views
 
 **knob:drift**
@@ -718,12 +723,12 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - 0.6: weight 0.98 — 1 post, 52 views, 2.7s watched, 0 shares+saves per 1,000 views
 
 **knob:glow**
-- red: weight 1.01 — 2 posts, 94 views, 2.9s watched, 0 shares+saves per 1,000 views
 - purple: weight 1.01 — 2 posts, 117 views, 3.3s watched, 4 shares+saves per 1,000 views
-- green: weight 1.01 — 4 posts, 122 views, 3.2s watched, 2 shares+saves per 1,000 views
+- red: weight 1.00 — 2 posts, 94 views, 2.9s watched, 0 shares+saves per 1,000 views
+- green: weight 1.00 — 4 posts, 122 views, 3.2s watched, 2 shares+saves per 1,000 views
 
 **knob:outline**
-- 0: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
+- 0: weight 1.05 — 2 posts, 111 views, 3.2s watched, 9 shares+saves per 1,000 views
 - 8: weight 0.96 — 1 post, 66 views, 2.5s watched, 0 shares+saves per 1,000 views
 
 **knob:pace**
@@ -738,18 +743,19 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 **knob:pop**
 - 3: weight 1.06 — 2 posts, 125 views, 4.0s watched, 28 shares+saves per 1,000 views
 - 1: weight 1.02 — 1 post, 108 views, 3.2s watched, 9 shares+saves per 1,000 views
-- 0: weight 1.01 — 4 posts, 118 views, 2.8s watched, 0 shares+saves per 1,000 views
+- 0: weight 1.00 — 4 posts, 118 views, 2.8s watched, 0 shares+saves per 1,000 views
 
 **knob:punch**
 - 0.035: weight 1.03 — 13 posts, 101 views, 3.5s watched, 8 shares+saves per 1,000 views
-- 0.05: weight 1.00 — 12 posts, 104 views, 3.2s watched, 3 shares+saves per 1,000 views
-- 0.02: weight 1.00 — 8 posts, 73 views, 3.4s watched, 8 shares+saves per 1,000 views
+- 0.05: weight 0.99 — 12 posts, 104 views, 3.2s watched, 3 shares+saves per 1,000 views
+- 0.02: weight 0.99 — 8 posts, 73 views, 3.4s watched, 8 shares+saves per 1,000 views
 
 **knob:scan**
 - false: weight 1.06 — 15 posts, 90 views, 3.5s watched, 8 shares+saves per 1,000 views
-- true: weight 0.97 — 18 posts, 102 views, 3.2s watched, 4 shares+saves per 1,000 views
+- true: weight 0.96 — 18 posts, 102 views, 3.2s watched, 4 shares+saves per 1,000 views
 
 **knob:stage**
+- mix: weight 1.04 — 1 post, 113 views, 3.0s watched, 18 shares+saves per 1,000 views
 - echo: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
 - big: weight 0.96 — 1 post, 66 views, 2.5s watched, 0 shares+saves per 1,000 views
 
@@ -761,7 +767,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - silver: weight 0.99 — 4 posts, 104 views, 3.1s watched, 10 shares+saves per 1,000 views
 - teal: weight 0.98 — 7 posts, 86 views, 3.2s watched, 4 shares+saves per 1,000 views
 - pink: weight 0.97 — 2 posts, 89 views, 2.7s watched, 0 shares+saves per 1,000 views
-- orange: weight 0.96 — 3 posts, 73 views, 3.0s watched, 0 shares+saves per 1,000 views
+- orange: weight 0.95 — 3 posts, 73 views, 3.0s watched, 0 shares+saves per 1,000 views
 - mono: weight 0.95 — 1 post, 17 views, 2.2s watched, 0 shares+saves per 1,000 views
 - blue: weight 0.92 — 4 posts, 82 views, 2.8s watched, 3 shares+saves per 1,000 views
 
@@ -770,11 +776,12 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - 0.0: weight 1.00 — 4 posts, 111 views, 2.8s watched, 3 shares+saves per 1,000 views
 
 **knob:trip**
+- glitch: weight 1.04 — 1 post, 113 views, 3.0s watched, 18 shares+saves per 1,000 views
 - melt: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
 - none: weight 0.96 — 1 post, 66 views, 2.5s watched, 0 shares+saves per 1,000 views
 
 **knob:wall**
-- plasma: weight 1.12 — 7 posts, 119 views, 4.2s watched, 2 shares+saves per 1,000 views
+- plasma: weight 1.11 — 7 posts, 119 views, 4.2s watched, 2 shares+saves per 1,000 views
 - rings: weight 1.05 — 4 posts, 117 views, 3.5s watched, 2 shares+saves per 1,000 views
 - grad: weight 1.04 — 7 posts, 115 views, 3.2s watched, 3 shares+saves per 1,000 views
 - tiles: weight 1.02 — 8 posts, 78 views, 3.2s watched, 26 shares+saves per 1,000 views
@@ -784,7 +791,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - stars: weight 0.91 — 5 posts, 81 views, 1.9s watched, 3 shares+saves per 1,000 views
 
 **knob:words**
-- big: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
+- big: weight 1.05 — 2 posts, 111 views, 3.2s watched, 9 shares+saves per 1,000 views
 - none: weight 0.96 — 1 post, 66 views, 2.5s watched, 0 shares+saves per 1,000 views
 
 **knob:world**
@@ -799,22 +806,22 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 
 ## cq_band
 
-64 posts counted (8 more are too new). Typical post: 107 views, 3.2 seconds watched.
+65 posts counted (7 more are too new). Typical post: 108 views, 3.2 seconds watched.
 
 **style**
 - lofi: weight 1.05 — 7 posts, 118 views, 3.2s watched, 11 shares+saves per 1,000 views
+- cutout: weight 1.01 — 3 posts, 110 views, 3.0s watched, 7 shares+saves per 1,000 views
 - cursor: weight 1.01 — 8 posts, 122 views, 3.2s watched, 2 shares+saves per 1,000 views
 - band: weight 1.01 — 33 posts, 101 views, 3.4s watched, 6 shares+saves per 1,000 views
-- cutout: weight 0.98 — 2 posts, 88 views, 2.9s watched, 0 shares+saves per 1,000 views
 
 **opening line**
 - with: weight 1.05 — 26 posts, 105 views, 3.4s watched, 6 shares+saves per 1,000 views
-- without: weight 0.96 — 34 posts, 108 views, 2.9s watched, 7 shares+saves per 1,000 views
+- without: weight 0.96 — 35 posts, 108 views, 3.0s watched, 7 shares+saves per 1,000 views
 
 **hook**
-- this song is overrated. change my mind: weight 1.08 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
-- this band is either genius or mid: weight 1.08 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
 - too weird for the radio. agree?: weight 1.07 — 3 posts, 119 views, 3.8s watched, 11 shares+saves per 1,000 views
+- this song is overrated. change my mind: weight 1.07 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
+- this band is either genius or mid: weight 1.07 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
 - send this to the friend who'd get it: weight 1.06 — 2 posts, 126 views, 4.3s watched, 0 shares+saves per 1,000 views
 - genius or unlistenable? pick one: weight 1.06 — 1 post, 124 views, 3.4s watched, 40 shares+saves per 1,000 views
 - your sign to start a band with your friends: weight 1.05 — 2 posts, 101 views, 3.2s watched, 5 shares+saves per 1,000 views
@@ -826,64 +833,64 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 **hook angle**
 - share: weight 1.09 — 4 posts, 120 views, 3.9s watched, 2 shares+saves per 1,000 views
 - debate: weight 1.09 — 15 posts, 115 views, 3.6s watched, 7 shares+saves per 1,000 views
-- relatable: weight 0.99 — 2 posts, 73 views, 3.0s watched, 0 shares+saves per 1,000 views
+- relatable: weight 0.98 — 2 posts, 73 views, 3.0s watched, 0 shares+saves per 1,000 views
 - curious: weight 0.97 — 1 post, 54 views, 1.8s watched, 0 shares+saves per 1,000 views
 - comment: weight 0.97 — 1 post, 52 views, 2.8s watched, 0 shares+saves per 1,000 views
-- plain: weight 0.95 — 3 posts, 52 views, 2.6s watched, 6 shares+saves per 1,000 views
-- none: weight 0.92 — 7 posts, 83 views, 2.9s watched, 7 shares+saves per 1,000 views
+- plain: weight 0.94 — 3 posts, 52 views, 2.6s watched, 6 shares+saves per 1,000 views
+- none: weight 0.91 — 7 posts, 83 views, 2.9s watched, 7 shares+saves per 1,000 views
 
 **hook style**
 - hold: weight 1.05 — 8 posts, 112 views, 3.7s watched, 1 shares+saves per 1,000 views
 - flash: weight 1.04 — 18 posts, 104 views, 3.2s watched, 8 shares+saves per 1,000 views
 
 **faces**
-- with: weight 1.06 — 18 posts, 112 views, 3.5s watched, 6 shares+saves per 1,000 views
+- with: weight 1.05 — 18 posts, 112 views, 3.5s watched, 6 shares+saves per 1,000 views
 - without: weight 0.96 — 15 posts, 81 views, 2.9s watched, 5 shares+saves per 1,000 views
 
 **song**
 - notta_problem: weight 1.11 — 4 posts, 127 views, 4.2s watched, 4 shares+saves per 1,000 views
-- full_ride: weight 1.06 — 4 posts, 111 views, 3.1s watched, 21 shares+saves per 1,000 views
-- evil_close_quarters: weight 1.05 — 2 posts, 112 views, 3.7s watched, 4 shares+saves per 1,000 views
-- silver_and_gold: weight 1.03 — 5 posts, 110 views, 3.6s watched, 2 shares+saves per 1,000 views
-- fixation: weight 1.02 — 10 posts, 115 views, 3.3s watched, 7 shares+saves per 1,000 views
+- full_ride: weight 1.08 — 5 posts, 113 views, 3.0s watched, 20 shares+saves per 1,000 views
+- evil_close_quarters: weight 1.04 — 2 posts, 112 views, 3.7s watched, 4 shares+saves per 1,000 views
+- silver_and_gold: weight 1.02 — 5 posts, 110 views, 3.6s watched, 2 shares+saves per 1,000 views
 - wont_be_the_same_again: weight 1.01 — 12 posts, 109 views, 3.3s watched, 18 shares+saves per 1,000 views
-- talk: weight 1.00 — 5 posts, 75 views, 3.0s watched, 12 shares+saves per 1,000 views
+- fixation: weight 1.01 — 10 posts, 115 views, 3.3s watched, 7 shares+saves per 1,000 views
+- talk: weight 0.99 — 5 posts, 75 views, 3.0s watched, 12 shares+saves per 1,000 views
 - suspended: weight 0.97 — 5 posts, 73 views, 3.4s watched, 2 shares+saves per 1,000 views
-- prologue: weight 0.96 — 8 posts, 105 views, 2.7s watched, 10 shares+saves per 1,000 views
 - hair_of_the_dog: weight 0.96 — 5 posts, 64 views, 3.6s watched, 8 shares+saves per 1,000 views
+- prologue: weight 0.95 — 8 posts, 105 views, 2.7s watched, 10 shares+saves per 1,000 views
 
 **section**
-- notta_problem/s01-s02: weight 1.08 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
-- hair_of_the_dog/s03: weight 1.08 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
-- full_ride/s01: weight 1.07 — 2 posts, 106 views, 3.3s watched, 38 shares+saves per 1,000 views
+- full_ride/s01: weight 1.09 — 3 posts, 113 views, 3.0s watched, 31 shares+saves per 1,000 views
+- notta_problem/s01-s02: weight 1.07 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
+- hair_of_the_dog/s03: weight 1.07 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
 - wont_be_the_same_again/s01-s02: weight 1.06 — 2 posts, 126 views, 4.3s watched, 0 shares+saves per 1,000 views
 - silver_and_gold/s01-s02: weight 1.06 — 2 posts, 126 views, 3.6s watched, 0 shares+saves per 1,000 views
-- evil_close_quarters/s04: weight 1.05 — 2 posts, 112 views, 3.7s watched, 4 shares+saves per 1,000 views
 - talk/s05: weight 1.04 — 2 posts, 99 views, 3.2s watched, 25 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.04 — 1 post, 138 views, 3.7s watched, 0 shares+saves per 1,000 views
+- evil_close_quarters/s04: weight 1.04 — 2 posts, 112 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/s02: weight 1.03 — 1 post, 124 views, 4.0s watched, 0 shares+saves per 1,000 views
-- full_ride/fullride_b1-2: weight 1.03 — 1 post, 121 views, 3.2s watched, 0 shares+saves per 1,000 views
+- wont_be_the_same_again/wbtsa_b1-2: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
 
 **look**
 - rings: weight 1.07 — 4 posts, 137 views, 3.9s watched, 7 shares+saves per 1,000 views
-- plasma: weight 1.07 — 8 posts, 114 views, 4.1s watched, 2 shares+saves per 1,000 views
-- tiles: weight 1.03 — 6 posts, 78 views, 3.2s watched, 19 shares+saves per 1,000 views
-- grad: weight 1.00 — 8 posts, 100 views, 3.0s watched, 4 shares+saves per 1,000 views
+- plasma: weight 1.06 — 8 posts, 114 views, 4.1s watched, 2 shares+saves per 1,000 views
+- tiles: weight 1.02 — 6 posts, 78 views, 3.2s watched, 19 shares+saves per 1,000 views
 - clouds: weight 1.00 — 3 posts, 105 views, 3.5s watched, 11 shares+saves per 1,000 views
+- grad: weight 0.99 — 8 posts, 100 views, 3.0s watched, 4 shares+saves per 1,000 views
 - bars: weight 0.98 — 4 posts, 91 views, 3.3s watched, 3 shares+saves per 1,000 views
 - hills: weight 0.94 — 2 posts, 55 views, 2.6s watched, 0 shares+saves per 1,000 views
-- stars: weight 0.88 — 8 posts, 78 views, 2.6s watched, 7 shares+saves per 1,000 views
+- stars: weight 0.87 — 8 posts, 78 views, 2.6s watched, 7 shares+saves per 1,000 views
 
 **length**
-- under 20s: weight 1.07 — 37 posts, 115 views, 3.2s watched, 4 shares+saves per 1,000 views
+- under 20s: weight 1.08 — 38 posts, 115 views, 3.2s watched, 4 shares+saves per 1,000 views
 - 20-35s: weight 0.94 — 16 posts, 95 views, 3.4s watched, 12 shares+saves per 1,000 views
-- over 35s: weight 0.87 — 7 posts, 75 views, 2.7s watched, 8 shares+saves per 1,000 views
+- over 35s: weight 0.86 — 7 posts, 75 views, 2.7s watched, 8 shares+saves per 1,000 views
 
 **hour posted** (shown, not learned: the publisher sets this)
 - 22:00: weight 1.08 — 6 posts, 133 views, 3.6s watched, 36 shares+saves per 1,000 views
 - 18:00: weight 1.05 — 4 posts, 116 views, 3.7s watched, 14 shares+saves per 1,000 views
 - 15:00: weight 1.05 — 4 posts, 127 views, 3.6s watched, 2 shares+saves per 1,000 views
-- 09:00: weight 1.03 — 5 posts, 110 views, 4.0s watched, 4 shares+saves per 1,000 views
+- 09:00: weight 1.05 — 6 posts, 111 views, 3.7s watched, 7 shares+saves per 1,000 views
 - 20:00: weight 1.02 — 4 posts, 114 views, 3.3s watched, 2 shares+saves per 1,000 views
 - 11:00: weight 1.02 — 4 posts, 94 views, 3.1s watched, 8 shares+saves per 1,000 views
 - 12:00: weight 1.01 — 4 posts, 90 views, 3.1s watched, 3 shares+saves per 1,000 views
@@ -892,16 +899,16 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - 13:00: weight 0.98 — 5 posts, 110 views, 2.8s watched, 2 shares+saves per 1,000 views
 
 **caption**
-- read it like a note passed in class: weight 1.08 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
-- first listen? wait for the chorus: weight 1.08 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
+- read it like a note passed in class: weight 1.07 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
+- first listen? wait for the chorus: weight 1.07 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
 - the album is called EDUCATION for a reason: weight 1.06 — 1 post, 124 views, 3.4s watched, 40 shares+saves per 1,000 views
 - send this to someone who still misses windows 95: weight 1.06 — 3 posts, 124 views, 3.5s watched, 3 shares+saves per 1,000 views
 - rock and rap in the same room: weight 1.05 — 1 post, 132 views, 3.7s watched, 53 shares+saves per 1,000 views
 - we cut ourselves out of the living room and into the media player. who: weight 1.04 — 1 post, 171 views, 6.1s watched, 18 shares+saves per 1,000 views
 - nobody's talking about this album yet. be early.: weight 1.04 — 1 post, 138 views, 3.7s watched, 0 shares+saves per 1,000 views
+- lesson 8 of 15. class is in session.: weight 1.04 — 1 post, 113 views, 3.0s watched, 18 shares+saves per 1,000 views
 - chin up. who's got the better moves? 👇: weight 1.04 — 1 post, 350 views, 5.5s watched, 71 shares+saves per 1,000 views
 - Evil Close Quarters – Close Quarters: weight 1.04 — 1 post, 119 views, 3.8s watched, 0 shares+saves per 1,000 views
-- windows 98 had feelings too: weight 1.03 — 1 post, 121 views, 3.2s watched, 0 shares+saves per 1,000 views
 
 **knob:caption**
 - montserrat: weight 1.08 — 13 posts, 115 views, 3.5s watched, 10 shares+saves per 1,000 views
@@ -916,7 +923,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 **knob:chrome**
 - xp: weight 1.10 — 14 posts, 117 views, 3.7s watched, 5 shares+saves per 1,000 views
 - mac: weight 0.99 — 11 posts, 104 views, 3.5s watched, 5 shares+saves per 1,000 views
-- win95: weight 0.97 — 15 posts, 86 views, 3.0s watched, 10 shares+saves per 1,000 views
+- win95: weight 0.96 — 15 posts, 86 views, 3.0s watched, 10 shares+saves per 1,000 views
 
 **knob:cursor**
 - busy: weight 1.02 — 2 posts, 122 views, 3.3s watched, 0 shares+saves per 1,000 views
@@ -924,7 +931,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - arrows: weight 0.99 — 4 posts, 122 views, 3.3s watched, 2 shares+saves per 1,000 views
 
 **knob:cut**
-- tight: weight 1.07 — 26 posts, 117 views, 3.2s watched, 2 shares+saves per 1,000 views
+- tight: weight 1.08 — 27 posts, 116 views, 3.2s watched, 3 shares+saves per 1,000 views
 - full: weight 0.96 — 24 posts, 95 views, 3.3s watched, 11 shares+saves per 1,000 views
 
 **knob:drift**
@@ -933,12 +940,12 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - 0.6: weight 0.98 — 1 post, 52 views, 2.7s watched, 0 shares+saves per 1,000 views
 
 **knob:glow**
-- red: weight 1.01 — 2 posts, 94 views, 2.9s watched, 0 shares+saves per 1,000 views
 - purple: weight 1.01 — 2 posts, 117 views, 3.3s watched, 4 shares+saves per 1,000 views
-- green: weight 1.01 — 4 posts, 122 views, 3.2s watched, 2 shares+saves per 1,000 views
+- red: weight 1.00 — 2 posts, 94 views, 2.9s watched, 0 shares+saves per 1,000 views
+- green: weight 1.00 — 4 posts, 122 views, 3.2s watched, 2 shares+saves per 1,000 views
 
 **knob:outline**
-- 0: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
+- 0: weight 1.05 — 2 posts, 111 views, 3.2s watched, 9 shares+saves per 1,000 views
 - 8: weight 0.96 — 1 post, 66 views, 2.5s watched, 0 shares+saves per 1,000 views
 
 **knob:pace**
@@ -953,18 +960,19 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 **knob:pop**
 - 3: weight 1.06 — 2 posts, 125 views, 4.0s watched, 28 shares+saves per 1,000 views
 - 1: weight 1.02 — 1 post, 108 views, 3.2s watched, 9 shares+saves per 1,000 views
-- 0: weight 1.01 — 4 posts, 118 views, 2.8s watched, 0 shares+saves per 1,000 views
+- 0: weight 1.00 — 4 posts, 118 views, 2.8s watched, 0 shares+saves per 1,000 views
 
 **knob:punch**
 - 0.035: weight 1.03 — 13 posts, 101 views, 3.5s watched, 8 shares+saves per 1,000 views
-- 0.05: weight 1.00 — 12 posts, 104 views, 3.2s watched, 3 shares+saves per 1,000 views
-- 0.02: weight 1.00 — 8 posts, 73 views, 3.4s watched, 8 shares+saves per 1,000 views
+- 0.05: weight 0.99 — 12 posts, 104 views, 3.2s watched, 3 shares+saves per 1,000 views
+- 0.02: weight 0.99 — 8 posts, 73 views, 3.4s watched, 8 shares+saves per 1,000 views
 
 **knob:scan**
 - false: weight 1.06 — 15 posts, 90 views, 3.5s watched, 8 shares+saves per 1,000 views
-- true: weight 0.97 — 18 posts, 102 views, 3.2s watched, 4 shares+saves per 1,000 views
+- true: weight 0.96 — 18 posts, 102 views, 3.2s watched, 4 shares+saves per 1,000 views
 
 **knob:stage**
+- mix: weight 1.04 — 1 post, 113 views, 3.0s watched, 18 shares+saves per 1,000 views
 - echo: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
 - big: weight 0.96 — 1 post, 66 views, 2.5s watched, 0 shares+saves per 1,000 views
 
@@ -976,7 +984,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - silver: weight 0.99 — 4 posts, 104 views, 3.1s watched, 10 shares+saves per 1,000 views
 - teal: weight 0.98 — 7 posts, 86 views, 3.2s watched, 4 shares+saves per 1,000 views
 - pink: weight 0.97 — 2 posts, 89 views, 2.7s watched, 0 shares+saves per 1,000 views
-- orange: weight 0.96 — 3 posts, 73 views, 3.0s watched, 0 shares+saves per 1,000 views
+- orange: weight 0.95 — 3 posts, 73 views, 3.0s watched, 0 shares+saves per 1,000 views
 - mono: weight 0.95 — 1 post, 17 views, 2.2s watched, 0 shares+saves per 1,000 views
 - blue: weight 0.92 — 4 posts, 82 views, 2.8s watched, 3 shares+saves per 1,000 views
 
@@ -985,11 +993,12 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - 0.0: weight 1.00 — 4 posts, 111 views, 2.8s watched, 3 shares+saves per 1,000 views
 
 **knob:trip**
+- glitch: weight 1.04 — 1 post, 113 views, 3.0s watched, 18 shares+saves per 1,000 views
 - melt: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
 - none: weight 0.96 — 1 post, 66 views, 2.5s watched, 0 shares+saves per 1,000 views
 
 **knob:wall**
-- plasma: weight 1.12 — 7 posts, 119 views, 4.2s watched, 2 shares+saves per 1,000 views
+- plasma: weight 1.11 — 7 posts, 119 views, 4.2s watched, 2 shares+saves per 1,000 views
 - rings: weight 1.05 — 4 posts, 117 views, 3.5s watched, 2 shares+saves per 1,000 views
 - grad: weight 1.04 — 7 posts, 115 views, 3.2s watched, 3 shares+saves per 1,000 views
 - tiles: weight 1.02 — 8 posts, 78 views, 3.2s watched, 26 shares+saves per 1,000 views
@@ -999,7 +1008,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - stars: weight 0.91 — 5 posts, 81 views, 1.9s watched, 3 shares+saves per 1,000 views
 
 **knob:words**
-- big: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
+- big: weight 1.05 — 2 posts, 111 views, 3.2s watched, 9 shares+saves per 1,000 views
 - none: weight 0.96 — 1 post, 66 views, 2.5s watched, 0 shares+saves per 1,000 views
 
 **knob:world**
@@ -1014,22 +1023,22 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 
 ## cq_band
 
-64 posts counted (8 more are too new). Typical post: 107 views, 3.2 seconds watched.
+65 posts counted (7 more are too new). Typical post: 108 views, 3.2 seconds watched.
 
 **style**
 - lofi: weight 1.05 — 7 posts, 118 views, 3.2s watched, 11 shares+saves per 1,000 views
+- cutout: weight 1.01 — 3 posts, 110 views, 3.0s watched, 7 shares+saves per 1,000 views
 - cursor: weight 1.01 — 8 posts, 122 views, 3.2s watched, 2 shares+saves per 1,000 views
 - band: weight 1.01 — 33 posts, 101 views, 3.4s watched, 6 shares+saves per 1,000 views
-- cutout: weight 0.98 — 2 posts, 88 views, 2.9s watched, 0 shares+saves per 1,000 views
 
 **opening line**
 - with: weight 1.05 — 26 posts, 105 views, 3.4s watched, 6 shares+saves per 1,000 views
-- without: weight 0.96 — 34 posts, 108 views, 2.9s watched, 7 shares+saves per 1,000 views
+- without: weight 0.96 — 35 posts, 108 views, 3.0s watched, 7 shares+saves per 1,000 views
 
 **hook**
-- this song is overrated. change my mind: weight 1.08 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
-- this band is either genius or mid: weight 1.08 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
 - too weird for the radio. agree?: weight 1.07 — 3 posts, 119 views, 3.8s watched, 11 shares+saves per 1,000 views
+- this song is overrated. change my mind: weight 1.07 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
+- this band is either genius or mid: weight 1.07 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
 - send this to the friend who'd get it: weight 1.06 — 2 posts, 126 views, 4.3s watched, 0 shares+saves per 1,000 views
 - genius or unlistenable? pick one: weight 1.06 — 1 post, 124 views, 3.4s watched, 40 shares+saves per 1,000 views
 - your sign to start a band with your friends: weight 1.05 — 2 posts, 101 views, 3.2s watched, 5 shares+saves per 1,000 views
@@ -1041,64 +1050,64 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 **hook angle**
 - share: weight 1.09 — 4 posts, 120 views, 3.9s watched, 2 shares+saves per 1,000 views
 - debate: weight 1.09 — 15 posts, 115 views, 3.6s watched, 7 shares+saves per 1,000 views
-- relatable: weight 0.99 — 2 posts, 73 views, 3.0s watched, 0 shares+saves per 1,000 views
+- relatable: weight 0.98 — 2 posts, 73 views, 3.0s watched, 0 shares+saves per 1,000 views
 - curious: weight 0.97 — 1 post, 54 views, 1.8s watched, 0 shares+saves per 1,000 views
 - comment: weight 0.97 — 1 post, 52 views, 2.8s watched, 0 shares+saves per 1,000 views
-- plain: weight 0.95 — 3 posts, 52 views, 2.6s watched, 6 shares+saves per 1,000 views
-- none: weight 0.92 — 7 posts, 83 views, 2.9s watched, 7 shares+saves per 1,000 views
+- plain: weight 0.94 — 3 posts, 52 views, 2.6s watched, 6 shares+saves per 1,000 views
+- none: weight 0.91 — 7 posts, 83 views, 2.9s watched, 7 shares+saves per 1,000 views
 
 **hook style**
 - hold: weight 1.05 — 8 posts, 112 views, 3.7s watched, 1 shares+saves per 1,000 views
 - flash: weight 1.04 — 18 posts, 104 views, 3.2s watched, 8 shares+saves per 1,000 views
 
 **faces**
-- with: weight 1.06 — 18 posts, 112 views, 3.5s watched, 6 shares+saves per 1,000 views
+- with: weight 1.05 — 18 posts, 112 views, 3.5s watched, 6 shares+saves per 1,000 views
 - without: weight 0.96 — 15 posts, 81 views, 2.9s watched, 5 shares+saves per 1,000 views
 
 **song**
 - notta_problem: weight 1.11 — 4 posts, 127 views, 4.2s watched, 4 shares+saves per 1,000 views
-- full_ride: weight 1.06 — 4 posts, 111 views, 3.1s watched, 21 shares+saves per 1,000 views
-- evil_close_quarters: weight 1.05 — 2 posts, 112 views, 3.7s watched, 4 shares+saves per 1,000 views
-- silver_and_gold: weight 1.03 — 5 posts, 110 views, 3.6s watched, 2 shares+saves per 1,000 views
-- fixation: weight 1.02 — 10 posts, 115 views, 3.3s watched, 7 shares+saves per 1,000 views
+- full_ride: weight 1.08 — 5 posts, 113 views, 3.0s watched, 20 shares+saves per 1,000 views
+- evil_close_quarters: weight 1.04 — 2 posts, 112 views, 3.7s watched, 4 shares+saves per 1,000 views
+- silver_and_gold: weight 1.02 — 5 posts, 110 views, 3.6s watched, 2 shares+saves per 1,000 views
 - wont_be_the_same_again: weight 1.01 — 12 posts, 109 views, 3.3s watched, 18 shares+saves per 1,000 views
-- talk: weight 1.00 — 5 posts, 75 views, 3.0s watched, 12 shares+saves per 1,000 views
+- fixation: weight 1.01 — 10 posts, 115 views, 3.3s watched, 7 shares+saves per 1,000 views
+- talk: weight 0.99 — 5 posts, 75 views, 3.0s watched, 12 shares+saves per 1,000 views
 - suspended: weight 0.97 — 5 posts, 73 views, 3.4s watched, 2 shares+saves per 1,000 views
-- prologue: weight 0.96 — 8 posts, 105 views, 2.7s watched, 10 shares+saves per 1,000 views
 - hair_of_the_dog: weight 0.96 — 5 posts, 64 views, 3.6s watched, 8 shares+saves per 1,000 views
+- prologue: weight 0.95 — 8 posts, 105 views, 2.7s watched, 10 shares+saves per 1,000 views
 
 **section**
-- notta_problem/s01-s02: weight 1.08 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
-- hair_of_the_dog/s03: weight 1.08 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
-- full_ride/s01: weight 1.07 — 2 posts, 106 views, 3.3s watched, 38 shares+saves per 1,000 views
+- full_ride/s01: weight 1.09 — 3 posts, 113 views, 3.0s watched, 31 shares+saves per 1,000 views
+- notta_problem/s01-s02: weight 1.07 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
+- hair_of_the_dog/s03: weight 1.07 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
 - wont_be_the_same_again/s01-s02: weight 1.06 — 2 posts, 126 views, 4.3s watched, 0 shares+saves per 1,000 views
 - silver_and_gold/s01-s02: weight 1.06 — 2 posts, 126 views, 3.6s watched, 0 shares+saves per 1,000 views
-- evil_close_quarters/s04: weight 1.05 — 2 posts, 112 views, 3.7s watched, 4 shares+saves per 1,000 views
 - talk/s05: weight 1.04 — 2 posts, 99 views, 3.2s watched, 25 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.04 — 1 post, 138 views, 3.7s watched, 0 shares+saves per 1,000 views
+- evil_close_quarters/s04: weight 1.04 — 2 posts, 112 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/s02: weight 1.03 — 1 post, 124 views, 4.0s watched, 0 shares+saves per 1,000 views
-- full_ride/fullride_b1-2: weight 1.03 — 1 post, 121 views, 3.2s watched, 0 shares+saves per 1,000 views
+- wont_be_the_same_again/wbtsa_b1-2: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
 
 **look**
 - rings: weight 1.07 — 4 posts, 137 views, 3.9s watched, 7 shares+saves per 1,000 views
-- plasma: weight 1.07 — 8 posts, 114 views, 4.1s watched, 2 shares+saves per 1,000 views
-- tiles: weight 1.03 — 6 posts, 78 views, 3.2s watched, 19 shares+saves per 1,000 views
-- grad: weight 1.00 — 8 posts, 100 views, 3.0s watched, 4 shares+saves per 1,000 views
+- plasma: weight 1.06 — 8 posts, 114 views, 4.1s watched, 2 shares+saves per 1,000 views
+- tiles: weight 1.02 — 6 posts, 78 views, 3.2s watched, 19 shares+saves per 1,000 views
 - clouds: weight 1.00 — 3 posts, 105 views, 3.5s watched, 11 shares+saves per 1,000 views
+- grad: weight 0.99 — 8 posts, 100 views, 3.0s watched, 4 shares+saves per 1,000 views
 - bars: weight 0.98 — 4 posts, 91 views, 3.3s watched, 3 shares+saves per 1,000 views
 - hills: weight 0.94 — 2 posts, 55 views, 2.6s watched, 0 shares+saves per 1,000 views
-- stars: weight 0.88 — 8 posts, 78 views, 2.6s watched, 7 shares+saves per 1,000 views
+- stars: weight 0.87 — 8 posts, 78 views, 2.6s watched, 7 shares+saves per 1,000 views
 
 **length**
-- under 20s: weight 1.07 — 37 posts, 115 views, 3.2s watched, 4 shares+saves per 1,000 views
+- under 20s: weight 1.08 — 38 posts, 115 views, 3.2s watched, 4 shares+saves per 1,000 views
 - 20-35s: weight 0.94 — 16 posts, 95 views, 3.4s watched, 12 shares+saves per 1,000 views
-- over 35s: weight 0.87 — 7 posts, 75 views, 2.7s watched, 8 shares+saves per 1,000 views
+- over 35s: weight 0.86 — 7 posts, 75 views, 2.7s watched, 8 shares+saves per 1,000 views
 
 **hour posted** (shown, not learned: the publisher sets this)
 - 22:00: weight 1.08 — 6 posts, 133 views, 3.6s watched, 36 shares+saves per 1,000 views
 - 18:00: weight 1.05 — 4 posts, 116 views, 3.7s watched, 14 shares+saves per 1,000 views
 - 15:00: weight 1.05 — 4 posts, 127 views, 3.6s watched, 2 shares+saves per 1,000 views
-- 09:00: weight 1.03 — 5 posts, 110 views, 4.0s watched, 4 shares+saves per 1,000 views
+- 09:00: weight 1.05 — 6 posts, 111 views, 3.7s watched, 7 shares+saves per 1,000 views
 - 20:00: weight 1.02 — 4 posts, 114 views, 3.3s watched, 2 shares+saves per 1,000 views
 - 11:00: weight 1.02 — 4 posts, 94 views, 3.1s watched, 8 shares+saves per 1,000 views
 - 12:00: weight 1.01 — 4 posts, 90 views, 3.1s watched, 3 shares+saves per 1,000 views
@@ -1107,16 +1116,16 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - 13:00: weight 0.98 — 5 posts, 110 views, 2.8s watched, 2 shares+saves per 1,000 views
 
 **caption**
-- read it like a note passed in class: weight 1.08 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
-- first listen? wait for the chorus: weight 1.08 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
+- read it like a note passed in class: weight 1.07 — 1 post, 166 views, 4.0s watched, 6 shares+saves per 1,000 views
+- first listen? wait for the chorus: weight 1.07 — 1 post, 131 views, 4.3s watched, 8 shares+saves per 1,000 views
 - the album is called EDUCATION for a reason: weight 1.06 — 1 post, 124 views, 3.4s watched, 40 shares+saves per 1,000 views
 - send this to someone who still misses windows 95: weight 1.06 — 3 posts, 124 views, 3.5s watched, 3 shares+saves per 1,000 views
 - rock and rap in the same room: weight 1.05 — 1 post, 132 views, 3.7s watched, 53 shares+saves per 1,000 views
 - we cut ourselves out of the living room and into the media player. who: weight 1.04 — 1 post, 171 views, 6.1s watched, 18 shares+saves per 1,000 views
 - nobody's talking about this album yet. be early.: weight 1.04 — 1 post, 138 views, 3.7s watched, 0 shares+saves per 1,000 views
+- lesson 8 of 15. class is in session.: weight 1.04 — 1 post, 113 views, 3.0s watched, 18 shares+saves per 1,000 views
 - chin up. who's got the better moves? 👇: weight 1.04 — 1 post, 350 views, 5.5s watched, 71 shares+saves per 1,000 views
 - Evil Close Quarters – Close Quarters: weight 1.04 — 1 post, 119 views, 3.8s watched, 0 shares+saves per 1,000 views
-- windows 98 had feelings too: weight 1.03 — 1 post, 121 views, 3.2s watched, 0 shares+saves per 1,000 views
 
 **knob:caption**
 - montserrat: weight 1.08 — 13 posts, 115 views, 3.5s watched, 10 shares+saves per 1,000 views
@@ -1131,7 +1140,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 **knob:chrome**
 - xp: weight 1.10 — 14 posts, 117 views, 3.7s watched, 5 shares+saves per 1,000 views
 - mac: weight 0.99 — 11 posts, 104 views, 3.5s watched, 5 shares+saves per 1,000 views
-- win95: weight 0.97 — 15 posts, 86 views, 3.0s watched, 10 shares+saves per 1,000 views
+- win95: weight 0.96 — 15 posts, 86 views, 3.0s watched, 10 shares+saves per 1,000 views
 
 **knob:cursor**
 - busy: weight 1.02 — 2 posts, 122 views, 3.3s watched, 0 shares+saves per 1,000 views
@@ -1139,7 +1148,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - arrows: weight 0.99 — 4 posts, 122 views, 3.3s watched, 2 shares+saves per 1,000 views
 
 **knob:cut**
-- tight: weight 1.07 — 26 posts, 117 views, 3.2s watched, 2 shares+saves per 1,000 views
+- tight: weight 1.08 — 27 posts, 116 views, 3.2s watched, 3 shares+saves per 1,000 views
 - full: weight 0.96 — 24 posts, 95 views, 3.3s watched, 11 shares+saves per 1,000 views
 
 **knob:drift**
@@ -1148,12 +1157,12 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - 0.6: weight 0.98 — 1 post, 52 views, 2.7s watched, 0 shares+saves per 1,000 views
 
 **knob:glow**
-- red: weight 1.01 — 2 posts, 94 views, 2.9s watched, 0 shares+saves per 1,000 views
 - purple: weight 1.01 — 2 posts, 117 views, 3.3s watched, 4 shares+saves per 1,000 views
-- green: weight 1.01 — 4 posts, 122 views, 3.2s watched, 2 shares+saves per 1,000 views
+- red: weight 1.00 — 2 posts, 94 views, 2.9s watched, 0 shares+saves per 1,000 views
+- green: weight 1.00 — 4 posts, 122 views, 3.2s watched, 2 shares+saves per 1,000 views
 
 **knob:outline**
-- 0: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
+- 0: weight 1.05 — 2 posts, 111 views, 3.2s watched, 9 shares+saves per 1,000 views
 - 8: weight 0.96 — 1 post, 66 views, 2.5s watched, 0 shares+saves per 1,000 views
 
 **knob:pace**
@@ -1168,18 +1177,19 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 **knob:pop**
 - 3: weight 1.06 — 2 posts, 125 views, 4.0s watched, 28 shares+saves per 1,000 views
 - 1: weight 1.02 — 1 post, 108 views, 3.2s watched, 9 shares+saves per 1,000 views
-- 0: weight 1.01 — 4 posts, 118 views, 2.8s watched, 0 shares+saves per 1,000 views
+- 0: weight 1.00 — 4 posts, 118 views, 2.8s watched, 0 shares+saves per 1,000 views
 
 **knob:punch**
 - 0.035: weight 1.03 — 13 posts, 101 views, 3.5s watched, 8 shares+saves per 1,000 views
-- 0.05: weight 1.00 — 12 posts, 104 views, 3.2s watched, 3 shares+saves per 1,000 views
-- 0.02: weight 1.00 — 8 posts, 73 views, 3.4s watched, 8 shares+saves per 1,000 views
+- 0.05: weight 0.99 — 12 posts, 104 views, 3.2s watched, 3 shares+saves per 1,000 views
+- 0.02: weight 0.99 — 8 posts, 73 views, 3.4s watched, 8 shares+saves per 1,000 views
 
 **knob:scan**
 - false: weight 1.06 — 15 posts, 90 views, 3.5s watched, 8 shares+saves per 1,000 views
-- true: weight 0.97 — 18 posts, 102 views, 3.2s watched, 4 shares+saves per 1,000 views
+- true: weight 0.96 — 18 posts, 102 views, 3.2s watched, 4 shares+saves per 1,000 views
 
 **knob:stage**
+- mix: weight 1.04 — 1 post, 113 views, 3.0s watched, 18 shares+saves per 1,000 views
 - echo: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
 - big: weight 0.96 — 1 post, 66 views, 2.5s watched, 0 shares+saves per 1,000 views
 
@@ -1191,7 +1201,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - silver: weight 0.99 — 4 posts, 104 views, 3.1s watched, 10 shares+saves per 1,000 views
 - teal: weight 0.98 — 7 posts, 86 views, 3.2s watched, 4 shares+saves per 1,000 views
 - pink: weight 0.97 — 2 posts, 89 views, 2.7s watched, 0 shares+saves per 1,000 views
-- orange: weight 0.96 — 3 posts, 73 views, 3.0s watched, 0 shares+saves per 1,000 views
+- orange: weight 0.95 — 3 posts, 73 views, 3.0s watched, 0 shares+saves per 1,000 views
 - mono: weight 0.95 — 1 post, 17 views, 2.2s watched, 0 shares+saves per 1,000 views
 - blue: weight 0.92 — 4 posts, 82 views, 2.8s watched, 3 shares+saves per 1,000 views
 
@@ -1200,11 +1210,12 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - 0.0: weight 1.00 — 4 posts, 111 views, 2.8s watched, 3 shares+saves per 1,000 views
 
 **knob:trip**
+- glitch: weight 1.04 — 1 post, 113 views, 3.0s watched, 18 shares+saves per 1,000 views
 - melt: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
 - none: weight 0.96 — 1 post, 66 views, 2.5s watched, 0 shares+saves per 1,000 views
 
 **knob:wall**
-- plasma: weight 1.12 — 7 posts, 119 views, 4.2s watched, 2 shares+saves per 1,000 views
+- plasma: weight 1.11 — 7 posts, 119 views, 4.2s watched, 2 shares+saves per 1,000 views
 - rings: weight 1.05 — 4 posts, 117 views, 3.5s watched, 2 shares+saves per 1,000 views
 - grad: weight 1.04 — 7 posts, 115 views, 3.2s watched, 3 shares+saves per 1,000 views
 - tiles: weight 1.02 — 8 posts, 78 views, 3.2s watched, 26 shares+saves per 1,000 views
@@ -1214,7 +1225,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - stars: weight 0.91 — 5 posts, 81 views, 1.9s watched, 3 shares+saves per 1,000 views
 
 **knob:words**
-- big: weight 1.02 — 1 post, 110 views, 3.4s watched, 0 shares+saves per 1,000 views
+- big: weight 1.05 — 2 posts, 111 views, 3.2s watched, 9 shares+saves per 1,000 views
 - none: weight 0.96 — 1 post, 66 views, 2.5s watched, 0 shares+saves per 1,000 views
 
 **knob:world**
@@ -1229,54 +1240,54 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 
 ## cq_producer
 
-52 posts counted (3 more are too new). Typical post: 51 views, 3.5 seconds watched.
+53 posts counted (2 more are too new). Typical post: 47 views, 3.5 seconds watched.
 
 **opening line**
-- with: weight 1.01 — 27 posts, 74 views, 3.4s watched, 2 shares+saves per 1,000 views
-- without: weight 0.98 — 21 posts, 44 views, 3.9s watched, 1 shares+saves per 1,000 views
+- with: weight 1.00 — 28 posts, 65 views, 3.4s watched, 2 shares+saves per 1,000 views
+- without: weight 0.99 — 21 posts, 44 views, 3.9s watched, 1 shares+saves per 1,000 views
 
 **hook**
 - producers: what would you change?: weight 1.06 — 2 posts, 119 views, 3.4s watched, 0 shares+saves per 1,000 views
 - which stem is carrying?: weight 1.05 — 2 posts, 112 views, 4.2s watched, 0 shares+saves per 1,000 views
 - the song, pulled apart: weight 1.05 — 1 post, 153 views, 4.7s watched, 0 shares+saves per 1,000 views
-- show this to someone who makes beats: weight 1.04 — 3 posts, 74 views, 4.3s watched, 4 shares+saves per 1,000 views
 - sound on: weight 1.00 — 1 post, 16 views, 5.1s watched, 0 shares+saves per 1,000 views
+- every layer. one screen.: weight 1.00 — 3 posts, 75 views, 2.3s watched, 5 shares+saves per 1,000 views
 - when the mix finally sits right: weight 0.99 — 2 posts, 80 views, 3.6s watched, 6 shares+saves per 1,000 views
-- every layer. one screen.: weight 0.99 — 3 posts, 75 views, 2.3s watched, 5 shares+saves per 1,000 views
+- show this to someone who makes beats: weight 0.99 — 4 posts, 65 views, 4.0s watched, 4 shares+saves per 1,000 views
 - which part would you solo?: weight 0.98 — 3 posts, 112 views, 3.5s watched, 0 shares+saves per 1,000 views
 - watch the vocals: weight 0.98 — 2 posts, 28 views, 2.7s watched, 0 shares+saves per 1,000 views
-- pov: 3am in the studio: weight 0.97 — 3 posts, 12 views, 3.0s watched, 0 shares+saves per 1,000 views
+- lesson of the day: weight 0.98 — 5 posts, 36 views, 2.8s watched, 0 shares+saves per 1,000 views
 
 **hook angle**
 - comment: weight 1.05 — 7 posts, 119 views, 3.5s watched, 0 shares+saves per 1,000 views
-- share: weight 1.04 — 3 posts, 74 views, 4.3s watched, 4 shares+saves per 1,000 views
 - curious: weight 1.01 — 4 posts, 31 views, 4.3s watched, 0 shares+saves per 1,000 views
+- share: weight 0.99 — 4 posts, 65 views, 4.0s watched, 4 shares+saves per 1,000 views
+- relatable: weight 0.98 — 8 posts, 33 views, 2.9s watched, 5 shares+saves per 1,000 views
+- plain: weight 0.98 — 5 posts, 36 views, 2.8s watched, 0 shares+saves per 1,000 views
 - none: weight 0.98 — 7 posts, 24 views, 3.6s watched, 0 shares+saves per 1,000 views
-- relatable: weight 0.97 — 8 posts, 33 views, 2.9s watched, 5 shares+saves per 1,000 views
-- plain: weight 0.97 — 5 posts, 36 views, 2.8s watched, 0 shares+saves per 1,000 views
 
 **hook style**
 - hold: weight 1.01 — 14 posts, 94 views, 3.4s watched, 1 shares+saves per 1,000 views
-- flash: weight 1.01 — 13 posts, 57 views, 3.4s watched, 3 shares+saves per 1,000 views
+- flash: weight 0.99 — 14 posts, 46 views, 3.2s watched, 3 shares+saves per 1,000 views
 
 **faces**
-- with: weight 1.02 — 18 posts, 100 views, 3.5s watched, 1 shares+saves per 1,000 views
-- without: weight 0.98 — 16 posts, 43 views, 3.4s watched, 2 shares+saves per 1,000 views
+- with: weight 1.01 — 19 posts, 88 views, 3.4s watched, 1 shares+saves per 1,000 views
+- without: weight 0.99 — 16 posts, 43 views, 3.4s watched, 2 shares+saves per 1,000 views
 
 **song**
-- notta_problem: weight 1.11 — 10 posts, 119 views, 4.4s watched, 2 shares+saves per 1,000 views
-- fixation: weight 1.07 — 4 posts, 90 views, 3.9s watched, 0 shares+saves per 1,000 views
+- notta_problem: weight 1.12 — 10 posts, 119 views, 4.4s watched, 2 shares+saves per 1,000 views
+- myth_of_sisyphus: weight 1.03 — 2 posts, 78 views, 3.6s watched, 0 shares+saves per 1,000 views
 - hair_of_the_dog: weight 1.03 — 5 posts, 46 views, 3.7s watched, 3 shares+saves per 1,000 views
-- myth_of_sisyphus: weight 1.02 — 2 posts, 78 views, 3.6s watched, 0 shares+saves per 1,000 views
+- fixation: weight 1.02 — 5 posts, 62 views, 3.4s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters: weight 1.02 — 1 post, 126 views, 4.5s watched, 0 shares+saves per 1,000 views
 - suspended: weight 0.99 — 4 posts, 36 views, 4.6s watched, 0 shares+saves per 1,000 views
 - subway_maintenance: weight 0.98 — 3 posts, 18 views, 2.7s watched, 0 shares+saves per 1,000 views
-- prologue: weight 0.97 — 6 posts, 59 views, 3.5s watched, 3 shares+saves per 1,000 views
-- wont_be_the_same_again: weight 0.95 — 6 posts, 20 views, 2.9s watched, 4 shares+saves per 1,000 views
-- silver_and_gold: weight 0.95 — 3 posts, 55 views, 3.1s watched, 0 shares+saves per 1,000 views
+- prologue: weight 0.98 — 6 posts, 59 views, 3.5s watched, 3 shares+saves per 1,000 views
+- wont_be_the_same_again: weight 0.96 — 6 posts, 20 views, 2.9s watched, 4 shares+saves per 1,000 views
+- silver_and_gold: weight 0.96 — 3 posts, 55 views, 3.1s watched, 0 shares+saves per 1,000 views
 
 **section**
-- notta_problem/verse 1, first half: weight 1.09 — 3 posts, 121 views, 4.7s watched, 3 shares+saves per 1,000 views
+- notta_problem/verse 1, first half: weight 1.10 — 3 posts, 121 views, 4.7s watched, 3 shares+saves per 1,000 views
 - suspended/s03: weight 1.05 — 1 post, 124 views, 4.8s watched, 0 shares+saves per 1,000 views
 - notta_problem/s01-s02: weight 1.05 — 1 post, 132 views, 5.1s watched, 0 shares+saves per 1,000 views
 - notta_problem/s01: weight 1.05 — 1 post, 161 views, 4.6s watched, 0 shares+saves per 1,000 views
@@ -1284,39 +1295,39 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - fixation/s03: weight 1.05 — 2 posts, 90 views, 4.2s watched, 0 shares+saves per 1,000 views
 - prologue/s04: weight 1.04 — 1 post, 75 views, 3.6s watched, 13 shares+saves per 1,000 views
 - fixation/s02: weight 1.04 — 2 posts, 60 views, 3.9s watched, 0 shares+saves per 1,000 views
+- myth_of_sisyphus/s06: weight 1.03 — 2 posts, 78 views, 3.6s watched, 0 shares+saves per 1,000 views
 - notta_problem/s02: weight 1.02 — 1 post, 112 views, 3.5s watched, 0 shares+saves per 1,000 views
-- myth_of_sisyphus/s06: weight 1.02 — 2 posts, 78 views, 3.6s watched, 0 shares+saves per 1,000 views
 
 **look**
-- grad: weight 1.05 — 7 posts, 16 views, 3.4s watched, 3 shares+saves per 1,000 views
-- stars: weight 1.02 — 9 posts, 101 views, 4.2s watched, 0 shares+saves per 1,000 views
-- rings: weight 1.02 — 6 posts, 59 views, 3.5s watched, 3 shares+saves per 1,000 views
+- grad: weight 1.06 — 7 posts, 16 views, 3.4s watched, 3 shares+saves per 1,000 views
+- rings: weight 1.03 — 6 posts, 59 views, 3.5s watched, 3 shares+saves per 1,000 views
 - tiles: weight 1.01 — 7 posts, 74 views, 3.3s watched, 2 shares+saves per 1,000 views
-- plasma: weight 0.96 — 12 posts, 44 views, 3.7s watched, 0 shares+saves per 1,000 views
+- stars: weight 0.99 — 10 posts, 78 views, 3.9s watched, 0 shares+saves per 1,000 views
+- plasma: weight 0.97 — 12 posts, 44 views, 3.7s watched, 0 shares+saves per 1,000 views
 - bars: weight 0.95 — 7 posts, 36 views, 2.8s watched, 2 shares+saves per 1,000 views
 
 **palette**
 - #ffffff: weight 1.02 — 14 posts, 46 views, 3.5s watched, 3 shares+saves per 1,000 views
-- #78ffaa: weight 1.00 — 14 posts, 45 views, 3.2s watched, 1 shares+saves per 1,000 views
-- #ffbe6e: weight 0.98 — 20 posts, 65 views, 3.5s watched, 1 shares+saves per 1,000 views
+- #78ffaa: weight 1.01 — 14 posts, 45 views, 3.2s watched, 1 shares+saves per 1,000 views
+- #ffbe6e: weight 0.97 — 21 posts, 57 views, 3.5s watched, 1 shares+saves per 1,000 views
 
 **length**
-- under 20s: weight 1.07 — 25 posts, 47 views, 3.6s watched, 2 shares+saves per 1,000 views
-- under 10s: weight 1.03 — 2 posts, 63 views, 3.2s watched, 0 shares+saves per 1,000 views
-- 20-35s: weight 0.93 — 17 posts, 55 views, 3.3s watched, 1 shares+saves per 1,000 views
-- over 35s: weight 0.92 — 4 posts, 48 views, 3.7s watched, 4 shares+saves per 1,000 views
+- under 20s: weight 1.08 — 25 posts, 47 views, 3.6s watched, 2 shares+saves per 1,000 views
+- under 10s: weight 1.04 — 2 posts, 63 views, 3.2s watched, 0 shares+saves per 1,000 views
+- over 35s: weight 0.93 — 4 posts, 48 views, 3.7s watched, 4 shares+saves per 1,000 views
+- 20-35s: weight 0.92 — 18 posts, 50 views, 3.3s watched, 1 shares+saves per 1,000 views
 
 **hour posted** (shown, not learned: the publisher sets this)
 - 21:00: weight 1.06 — 6 posts, 103 views, 4.2s watched, 0 shares+saves per 1,000 views
 - 13:00: weight 1.04 — 4 posts, 41 views, 4.1s watched, 0 shares+saves per 1,000 views
 - 20:00: weight 1.02 — 2 posts, 78 views, 3.9s watched, 0 shares+saves per 1,000 views
 - 17:00: weight 1.02 — 1 post, 118 views, 4.2s watched, 0 shares+saves per 1,000 views
+- 14:00: weight 1.02 — 8 posts, 12 views, 3.5s watched, 3 shares+saves per 1,000 views
 - 18:00: weight 1.01 — 7 posts, 39 views, 3.8s watched, 3 shares+saves per 1,000 views
-- 14:00: weight 1.01 — 8 posts, 12 views, 3.5s watched, 3 shares+saves per 1,000 views
-- 16:00: weight 1.00 — 7 posts, 109 views, 3.3s watched, 0 shares+saves per 1,000 views
+- 16:00: weight 1.01 — 7 posts, 109 views, 3.3s watched, 0 shares+saves per 1,000 views
+- 10:00: weight 0.99 — 2 posts, 79 views, 4.1s watched, 0 shares+saves per 1,000 views
 - 22:00: weight 0.98 — 1 post, 118 views, 2.8s watched, 8 shares+saves per 1,000 views
 - 11:00: weight 0.98 — 6 posts, 58 views, 3.6s watched, 3 shares+saves per 1,000 views
-- 10:00: weight 0.98 — 2 posts, 79 views, 4.1s watched, 0 shares+saves per 1,000 views
 
 **caption**
 - musicians will understand this one: weight 1.05 — 1 post, 161 views, 4.6s watched, 0 shares+saves per 1,000 views
@@ -1331,61 +1342,62 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - Notta Problem with parts muted, then all of it: weight 1.02 — 1 post, 112 views, 3.5s watched, 0 shares+saves per 1,000 views
 
 **knob:caption**
-- anton: weight 1.02 — 13 posts, 39 views, 3.3s watched, 0 shares+saves per 1,000 views
-- montserrat: weight 1.00 — 9 posts, 74 views, 3.7s watched, 3 shares+saves per 1,000 views
-- inter: weight 0.98 — 12 posts, 39 views, 3.5s watched, 1 shares+saves per 1,000 views
+- anton: weight 1.03 — 13 posts, 39 views, 3.3s watched, 0 shares+saves per 1,000 views
+- inter: weight 0.99 — 12 posts, 39 views, 3.5s watched, 1 shares+saves per 1,000 views
+- montserrat: weight 0.98 — 10 posts, 65 views, 3.6s watched, 3 shares+saves per 1,000 views
 
 **knob:chroma**
 - 0: weight 1.02 — 17 posts, 57 views, 3.6s watched, 1 shares+saves per 1,000 views
-- 2: weight 0.98 — 17 posts, 55 views, 3.3s watched, 2 shares+saves per 1,000 views
+- 2: weight 0.97 — 18 posts, 51 views, 3.3s watched, 2 shares+saves per 1,000 views
 
 **knob:colours**
 - 1: weight 1.02 — 6 posts, 61 views, 3.5s watched, 3 shares+saves per 1,000 views
-- 0: weight 1.00 — 16 posts, 65 views, 3.5s watched, 1 shares+saves per 1,000 views
 - 2: weight 0.99 — 12 posts, 45 views, 2.8s watched, 1 shares+saves per 1,000 views
+- 0: weight 0.99 — 17 posts, 57 views, 3.5s watched, 1 shares+saves per 1,000 views
 
 **knob:cut**
 - tight: weight 1.10 — 17 posts, 47 views, 3.6s watched, 1 shares+saves per 1,000 views
-- full: weight 0.91 — 17 posts, 57 views, 3.3s watched, 2 shares+saves per 1,000 views
+- full: weight 0.91 — 18 posts, 56 views, 3.2s watched, 2 shares+saves per 1,000 views
 
 **knob:layout**
-- mixer: weight 1.03 — 15 posts, 55 views, 3.6s watched, 1 shares+saves per 1,000 views
-- lanes: weight 0.98 — 19 posts, 74 views, 3.3s watched, 2 shares+saves per 1,000 views
+- mixer: weight 1.01 — 16 posts, 51 views, 3.6s watched, 1 shares+saves per 1,000 views
+- lanes: weight 0.99 — 19 posts, 74 views, 3.3s watched, 2 shares+saves per 1,000 views
 
 **knob:pictures**
-- 0.0: weight 1.01 — 12 posts, 98 views, 3.4s watched, 1 shares+saves per 1,000 views
-- 0.35: weight 1.00 — 6 posts, 45 views, 3.7s watched, 0 shares+saves per 1,000 views
-- 0.6: weight 0.99 — 16 posts, 55 views, 3.5s watched, 2 shares+saves per 1,000 views
+- 0.0: weight 1.02 — 12 posts, 98 views, 3.4s watched, 1 shares+saves per 1,000 views
+- 0.35: weight 1.01 — 6 posts, 45 views, 3.7s watched, 0 shares+saves per 1,000 views
+- 0.6: weight 0.98 — 17 posts, 36 views, 3.5s watched, 2 shares+saves per 1,000 views
 
 **knob:punch**
-- 0.015: weight 1.04 — 14 posts, 92 views, 3.5s watched, 2 shares+saves per 1,000 views
-- 0.03: weight 0.97 — 20 posts, 43 views, 3.4s watched, 1 shares+saves per 1,000 views
+- 0.015: weight 1.02 — 15 posts, 75 views, 3.4s watched, 2 shares+saves per 1,000 views
+- 0.03: weight 0.98 — 20 posts, 43 views, 3.4s watched, 1 shares+saves per 1,000 views
 
 **knob:scan**
 - false: weight 1.03 — 15 posts, 55 views, 3.5s watched, 0 shares+saves per 1,000 views
-- true: weight 0.98 — 19 posts, 57 views, 3.4s watched, 3 shares+saves per 1,000 views
+- true: weight 0.97 — 20 posts, 52 views, 3.4s watched, 3 shares+saves per 1,000 views
 
 **knob:wall**
 - grad: weight 1.07 — 4 posts, 63 views, 3.9s watched, 0 shares+saves per 1,000 views
-- stars: weight 1.03 — 6 posts, 113 views, 4.1s watched, 0 shares+saves per 1,000 views
 - rings: weight 1.02 — 2 posts, 49 views, 3.3s watched, 10 shares+saves per 1,000 views
 - tiles: weight 1.01 — 7 posts, 74 views, 3.3s watched, 2 shares+saves per 1,000 views
-- plasma: weight 0.96 — 8 posts, 33 views, 3.4s watched, 0 shares+saves per 1,000 views
+- stars: weight 1.00 — 7 posts, 101 views, 3.6s watched, 0 shares+saves per 1,000 views
+- plasma: weight 0.97 — 8 posts, 33 views, 3.4s watched, 0 shares+saves per 1,000 views
 - bars: weight 0.95 — 7 posts, 36 views, 2.8s watched, 2 shares+saves per 1,000 views
 
 **retired** (no longer chosen: 8 posts clearly below typical, or 4 posts under the campaign's 25th percentile, 0.41)
+- knob:cut: full
 - length: over 35s
 
 ## psy_station
 
-60 posts counted (2 more are too new). Typical post: 46 views, 3.0 seconds watched.
+61 posts counted (1 more are too new). Typical post: 47 views, 3.0 seconds watched.
 
 **style**
-- psy: weight 1.01 — 49 posts, 44 views, 3.3s watched, 18 shares+saves per 1,000 views
+- psy: weight 1.01 — 50 posts, 44 views, 3.2s watched, 18 shares+saves per 1,000 views
 - collage: weight 0.96 — 11 posts, 74 views, 2.0s watched, 4 shares+saves per 1,000 views
 
 **opening line**
-- without: weight 1.00 — 43 posts, 53 views, 3.0s watched, 20 shares+saves per 1,000 views
+- without: weight 1.00 — 44 posts, 53 views, 2.9s watched, 19 shares+saves per 1,000 views
 - with: weight 0.99 — 17 posts, 36 views, 3.2s watched, 1 shares+saves per 1,000 views
 
 **hook**
@@ -1397,11 +1409,11 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 
 **song**
 - hair_of_the_dog: weight 1.06 — 4 posts, 57 views, 4.7s watched, 7 shares+saves per 1,000 views
-- fixation: weight 1.04 — 5 posts, 41 views, 4.2s watched, 53 shares+saves per 1,000 views
 - evil_close_quarters: weight 1.04 — 4 posts, 41 views, 2.9s watched, 5 shares+saves per 1,000 views
+- fixation: weight 1.03 — 5 posts, 41 views, 4.2s watched, 53 shares+saves per 1,000 views
 - silver_and_gold: weight 1.02 — 3 posts, 44 views, 3.3s watched, 0 shares+saves per 1,000 views
 - subway_maintenance: weight 1.01 — 2 posts, 61 views, 3.6s watched, 0 shares+saves per 1,000 views
-- full_ride: weight 1.01 — 2 posts, 28 views, 4.3s watched, 140 shares+saves per 1,000 views
+- full_ride: weight 1.01 — 3 posts, 41 views, 2.0s watched, 72 shares+saves per 1,000 views
 - suspended: weight 1.00 — 4 posts, 42 views, 2.9s watched, 0 shares+saves per 1,000 views
 - prologue: weight 1.00 — 7 posts, 45 views, 3.0s watched, 25 shares+saves per 1,000 views
 - myth_of_sisyphus: weight 1.00 — 4 posts, 39 views, 2.9s watched, 49 shares+saves per 1,000 views
@@ -1410,8 +1422,8 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 **section**
 - prologue/s09: weight 1.06 — 1 post, 109 views, 5.4s watched, 18 shares+saves per 1,000 views
 - hair_of_the_dog/s02: weight 1.06 — 3 posts, 49 views, 5.2s watched, 10 shares+saves per 1,000 views
-- full_ride/s02: weight 1.06 — 1 post, 41 views, 6.7s watched, 195 shares+saves per 1,000 views
 - fixation/s01: weight 1.06 — 1 post, 144 views, 4.2s watched, 97 shares+saves per 1,000 views
+- full_ride/s02: weight 1.05 — 2 posts, 47 views, 4.3s watched, 84 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.04 — 1 post, 89 views, 4.7s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s03: weight 1.04 — 1 post, 69 views, 3.2s watched, 101 shares+saves per 1,000 views
 - evil_close_quarters/s02: weight 1.04 — 1 post, 119 views, 4.1s watched, 8 shares+saves per 1,000 views
@@ -1423,8 +1435,8 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - julia: weight 1.04 — 3 posts, 69 views, 3.2s watched, 35 shares+saves per 1,000 views
 - bryce: weight 1.04 — 5 posts, 71 views, 4.2s watched, 10 shares+saves per 1,000 views
 - voronoi: weight 1.03 — 1 post, 43 views, 4.2s watched, 0 shares+saves per 1,000 views
-- spiral: weight 1.03 — 4 posts, 35 views, 3.6s watched, 0 shares+saves per 1,000 views
 - kaleido: weight 1.03 — 13 posts, 56 views, 3.2s watched, 39 shares+saves per 1,000 views
+- spiral: weight 1.02 — 4 posts, 35 views, 3.6s watched, 0 shares+saves per 1,000 views
 - moire: weight 1.00 — 4 posts, 98 views, 2.4s watched, 0 shares+saves per 1,000 views
 - tunnel: weight 0.99 — 3 posts, 47 views, 2.6s watched, 7 shares+saves per 1,000 views
 - rings: weight 0.99 — 4 posts, 59 views, 3.0s watched, 11 shares+saves per 1,000 views
@@ -1436,8 +1448,8 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - word: weight 0.98 — 14 posts, 38 views, 3.5s watched, 15 shares+saves per 1,000 views
 
 **palette**
-- neon: weight 1.05 — 3 posts, 71 views, 3.0s watched, 0 shares+saves per 1,000 views
 - lava: weight 1.05 — 9 posts, 109 views, 3.2s watched, 26 shares+saves per 1,000 views
+- neon: weight 1.04 — 4 posts, 63 views, 2.7s watched, 0 shares+saves per 1,000 views
 - candy: weight 1.03 — 10 posts, 41 views, 4.3s watched, 32 shares+saves per 1,000 views
 - acid: weight 1.03 — 3 posts, 66 views, 4.7s watched, 0 shares+saves per 1,000 views
 - ice: weight 1.01 — 4 posts, 49 views, 3.3s watched, 33 shares+saves per 1,000 views
@@ -1448,7 +1460,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - sunset: weight 0.96 — 2 posts, 34 views, 1.9s watched, 0 shares+saves per 1,000 views
 
 **length**
-- under 10s: weight 1.07 — 10 posts, 51 views, 2.8s watched, 0 shares+saves per 1,000 views
+- under 10s: weight 1.06 — 11 posts, 53 views, 2.6s watched, 0 shares+saves per 1,000 views
 - 20-35s: weight 1.01 — 19 posts, 41 views, 3.9s watched, 33 shares+saves per 1,000 views
 - under 20s: weight 0.98 — 27 posts, 57 views, 2.5s watched, 12 shares+saves per 1,000 views
 - over 35s: weight 0.93 — 4 posts, 34 views, 3.6s watched, 0 shares+saves per 1,000 views
@@ -1461,7 +1473,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - 21:00: weight 1.03 — 6 posts, 73 views, 3.6s watched, 7 shares+saves per 1,000 views
 - 15:00: weight 1.01 — 1 post, 41 views, 2.9s watched, 0 shares+saves per 1,000 views
 - 13:00: weight 1.01 — 5 posts, 21 views, 2.6s watched, 3 shares+saves per 1,000 views
-- 23:00: weight 1.00 — 2 posts, 54 views, 3.7s watched, 65 shares+saves per 1,000 views
+- 23:00: weight 0.99 — 2 posts, 54 views, 3.7s watched, 65 shares+saves per 1,000 views
 - 20:00: weight 0.98 — 3 posts, 39 views, 2.7s watched, 8 shares+saves per 1,000 views
 - 17:00: weight 0.98 — 2 posts, 23 views, 4.7s watched, 0 shares+saves per 1,000 views
 
@@ -1479,26 +1491,26 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 
 **knob:contour**
 - false: weight 1.01 — 20 posts, 45 views, 2.9s watched, 2 shares+saves per 1,000 views
-- true: weight 0.99 — 11 posts, 30 views, 3.2s watched, 31 shares+saves per 1,000 views
+- true: weight 0.99 — 12 posts, 42 views, 3.0s watched, 29 shares+saves per 1,000 views
 
 **knob:cut**
-- short: weight 1.02 — 13 posts, 53 views, 2.6s watched, 0 shares+saves per 1,000 views
+- short: weight 1.02 — 14 posts, 53 views, 2.5s watched, 0 shares+saves per 1,000 views
 - tight: weight 1.01 — 18 posts, 64 views, 2.8s watched, 15 shares+saves per 1,000 views
 - full: weight 0.92 — 11 posts, 34 views, 2.5s watched, 19 shares+saves per 1,000 views
 
 **knob:density**
 - 0.45: weight 1.05 — 3 posts, 64 views, 2.4s watched, 13 shares+saves per 1,000 views
 - 0.6: weight 0.95 — 3 posts, 21 views, 1.7s watched, 0 shares+saves per 1,000 views
-- 0.75: weight 0.93 — 5 posts, 103 views, 1.7s watched, 0 shares+saves per 1,000 views
+- 0.75: weight 0.94 — 5 posts, 103 views, 1.7s watched, 0 shares+saves per 1,000 views
 
 **knob:feedback**
 - false: weight 1.01 — 11 posts, 57 views, 2.9s watched, 19 shares+saves per 1,000 views
-- true: weight 1.00 — 20 posts, 38 views, 3.2s watched, 9 shares+saves per 1,000 views
+- true: weight 1.00 — 21 posts, 41 views, 3.2s watched, 8 shares+saves per 1,000 views
 
 **knob:field**
 - julia: weight 1.04 — 3 posts, 69 views, 3.2s watched, 35 shares+saves per 1,000 views
 - voronoi: weight 1.03 — 1 post, 43 views, 4.2s watched, 0 shares+saves per 1,000 views
-- spiral: weight 1.03 — 4 posts, 35 views, 3.6s watched, 0 shares+saves per 1,000 views
+- spiral: weight 1.02 — 4 posts, 35 views, 3.6s watched, 0 shares+saves per 1,000 views
 - rings: weight 1.01 — 1 post, 53 views, 1.7s watched, 0 shares+saves per 1,000 views
 - kaleido: weight 1.01 — 7 posts, 56 views, 3.0s watched, 34 shares+saves per 1,000 views
 - moire: weight 1.00 — 4 posts, 98 views, 2.4s watched, 0 shares+saves per 1,000 views
@@ -1510,11 +1522,11 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 **knob:font**
 - Poppins-Black.ttf: weight 1.01 — 9 posts, 71 views, 3.2s watched, 2 shares+saves per 1,000 views
 - DejaVuSerif-Bold.ttf: weight 1.00 — 12 posts, 46 views, 2.8s watched, 22 shares+saves per 1,000 views
-- Poppins-Bold.ttf: weight 0.99 — 10 posts, 36 views, 3.0s watched, 19 shares+saves per 1,000 views
+- Poppins-Bold.ttf: weight 0.99 — 11 posts, 43 views, 2.9s watched, 17 shares+saves per 1,000 views
 
 **knob:grain**
 - false: weight 1.02 — 13 posts, 49 views, 3.2s watched, 13 shares+saves per 1,000 views
-- true: weight 0.98 — 18 posts, 42 views, 2.8s watched, 15 shares+saves per 1,000 views
+- true: weight 0.99 — 19 posts, 43 views, 2.6s watched, 14 shares+saves per 1,000 views
 
 **knob:ground**
 - field: weight 1.00 — 6 posts, 88 views, 2.3s watched, 4 shares+saves per 1,000 views
@@ -1523,22 +1535,22 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 **knob:lyrics**
 - word: weight 1.02 — 9 posts, 44 views, 3.2s watched, 16 shares+saves per 1,000 views
 - line: weight 1.00 — 9 posts, 41 views, 3.0s watched, 29 shares+saves per 1,000 views
-- none: weight 0.99 — 13 posts, 49 views, 2.5s watched, 1 shares+saves per 1,000 views
+- none: weight 0.99 — 14 posts, 51 views, 2.3s watched, 1 shares+saves per 1,000 views
 
 **knob:mirror**
 - false: weight 1.01 — 12 posts, 42 views, 3.1s watched, 33 shares+saves per 1,000 views
-- true: weight 0.99 — 19 posts, 47 views, 3.0s watched, 2 shares+saves per 1,000 views
+- true: weight 0.99 — 20 posts, 48 views, 2.9s watched, 2 shares+saves per 1,000 views
 
 **knob:motif**
-- eye: weight 1.06 — 8 posts, 50 views, 2.9s watched, 0 shares+saves per 1,000 views
+- eye: weight 1.07 — 8 posts, 50 views, 2.9s watched, 0 shares+saves per 1,000 views
 - none: weight 1.02 — 12 posts, 39 views, 3.3s watched, 34 shares+saves per 1,000 views
 - star: weight 1.00 — 3 posts, 57 views, 3.0s watched, 9 shares+saves per 1,000 views
 - cube: weight 0.95 — 5 posts, 30 views, 2.4s watched, 4 shares+saves per 1,000 views
-- poly: weight 0.94 — 3 posts, 36 views, 2.5s watched, 0 shares+saves per 1,000 views
+- poly: weight 0.94 — 4 posts, 45 views, 2.3s watched, 0 shares+saves per 1,000 views
 
 **knob:pal**
 - lava: weight 1.06 — 5 posts, 49 views, 3.2s watched, 37 shares+saves per 1,000 views
-- neon: weight 1.05 — 3 posts, 71 views, 3.0s watched, 0 shares+saves per 1,000 views
+- neon: weight 1.04 — 4 posts, 63 views, 2.7s watched, 0 shares+saves per 1,000 views
 - acid: weight 1.04 — 1 post, 89 views, 4.7s watched, 0 shares+saves per 1,000 views
 - ocean: weight 1.01 — 4 posts, 45 views, 2.8s watched, 0 shares+saves per 1,000 views
 - ice: weight 1.01 — 4 posts, 49 views, 3.3s watched, 33 shares+saves per 1,000 views
@@ -1556,68 +1568,68 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 
 **knob:poster**
 - false: weight 1.01 — 14 posts, 45 views, 2.6s watched, 17 shares+saves per 1,000 views
-- true: weight 0.99 — 17 posts, 44 views, 3.2s watched, 11 shares+saves per 1,000 views
+- true: weight 0.99 — 18 posts, 49 views, 3.1s watched, 10 shares+saves per 1,000 views
 
 **knob:ring**
 - true: weight 1.00 — 14 posts, 44 views, 3.0s watched, 13 shares+saves per 1,000 views
-- false: weight 1.00 — 17 posts, 44 views, 2.9s watched, 14 shares+saves per 1,000 views
+- false: weight 1.00 — 18 posts, 48 views, 2.8s watched, 13 shares+saves per 1,000 views
 
 **knob:second**
 - none: weight 1.04 — 8 posts, 43 views, 3.5s watched, 5 shares+saves per 1,000 views
-- warp: weight 1.02 — 6 posts, 41 views, 2.5s watched, 24 shares+saves per 1,000 views
+- warp: weight 1.02 — 7 posts, 53 views, 2.4s watched, 20 shares+saves per 1,000 views
 - marble: weight 1.02 — 4 posts, 53 views, 3.5s watched, 54 shares+saves per 1,000 views
+- rings: weight 1.00 — 7 posts, 41 views, 2.9s watched, 0 shares+saves per 1,000 views
 - spiral: weight 0.99 — 3 posts, 107 views, 2.4s watched, 0 shares+saves per 1,000 views
-- rings: weight 0.99 — 7 posts, 41 views, 2.9s watched, 0 shares+saves per 1,000 views
 - kaleido: weight 0.93 — 3 posts, 30 views, 2.2s watched, 6 shares+saves per 1,000 views
 
 **knob:speed**
-- 0.6: weight 1.05 — 11 posts, 43 views, 3.7s watched, 22 shares+saves per 1,000 views
+- 0.6: weight 1.05 — 12 posts, 46 views, 3.7s watched, 21 shares+saves per 1,000 views
 - 1.0: weight 0.99 — 13 posts, 44 views, 2.7s watched, 3 shares+saves per 1,000 views
 - 1.6: weight 0.96 — 7 posts, 56 views, 2.6s watched, 18 shares+saves per 1,000 views
 
 **knob:strobe**
 - false: weight 1.02 — 17 posts, 57 views, 2.9s watched, 20 shares+saves per 1,000 views
-- true: weight 0.98 — 14 posts, 32 views, 3.1s watched, 0 shares+saves per 1,000 views
+- true: weight 0.98 — 15 posts, 36 views, 3.0s watched, 0 shares+saves per 1,000 views
 
 **knob:sym**
 - 12: weight 1.06 — 3 posts, 43 views, 4.2s watched, 0 shares+saves per 1,000 views
 - 8: weight 1.05 — 5 posts, 71 views, 3.2s watched, 33 shares+saves per 1,000 views
 - 3: weight 1.01 — 2 posts, 27 views, 5.0s watched, 0 shares+saves per 1,000 views
-- 6: weight 0.99 — 8 posts, 72 views, 2.5s watched, 0 shares+saves per 1,000 views
+- 6: weight 0.99 — 9 posts, 56 views, 2.5s watched, 0 shares+saves per 1,000 views
 - 5: weight 0.97 — 7 posts, 47 views, 2.7s watched, 28 shares+saves per 1,000 views
 - 4: weight 0.96 — 6 posts, 28 views, 2.9s watched, 0 shares+saves per 1,000 views
 
 **knob:word_y**
-- 0.72: weight 1.05 — 12 posts, 64 views, 2.8s watched, 18 shares+saves per 1,000 views
+- 0.72: weight 1.05 — 13 posts, 57 views, 2.7s watched, 17 shares+saves per 1,000 views
 - 0.5: weight 0.97 — 19 posts, 36 views, 3.2s watched, 9 shares+saves per 1,000 views
 
 ## nostalgia
 
-32 posts counted (2 more are too new). Typical post: 19 views, 2.4 seconds watched.
+33 posts counted (1 more are too new). Typical post: 10 views, 2.3 seconds watched.
 
 **opening line**
 - with: weight 1.03 — 18 posts, 22 views, 2.7s watched, 3 shares+saves per 1,000 views
-- without: weight 0.96 — 14 posts, 18 views, 2.2s watched, 4 shares+saves per 1,000 views
+- without: weight 0.96 — 15 posts, 8 views, 2.1s watched, 4 shares+saves per 1,000 views
 
 **hook**
 - don't turn around: weight 1.07 — 2 posts, 122 views, 2.9s watched, 4 shares+saves per 1,000 views
 - 3am. the music is still on: weight 1.07 — 5 posts, 48 views, 3.3s watched, 5 shares+saves per 1,000 views
 - have you seen this place?: weight 1.01 — 6 posts, 7 views, 2.6s watched, 0 shares+saves per 1,000 views
 - no one else is here: weight 1.00 — 2 posts, 191 views, 2.2s watched, 3 shares+saves per 1,000 views
+- sound on: weight 0.97 — 2 posts, 5 views, 2.2s watched, 0 shares+saves per 1,000 views
 - you've been here before: weight 0.96 — 1 post, 5 views, 1.6s watched, 0 shares+saves per 1,000 views
-- sound on: weight 0.96 — 2 posts, 5 views, 2.2s watched, 0 shares+saves per 1,000 views
 
 **song**
 - suspended: weight 1.09 — 5 posts, 57 views, 3.3s watched, 4 shares+saves per 1,000 views
 - epilogue_dismissal: weight 1.04 — 1 post, 234 views, 2.8s watched, 4 shares+saves per 1,000 views
 - prologue: weight 1.03 — 5 posts, 50 views, 2.6s watched, 2 shares+saves per 1,000 views
 - talk: weight 1.01 — 3 posts, 10 views, 2.4s watched, 4 shares+saves per 1,000 views
+- evil_close_quarters: weight 1.01 — 1 post, 4 views, 2.1s watched, 0 shares+saves per 1,000 views
 - passage_waiting: weight 1.00 — 1 post, 9 views, 3.3s watched, 0 shares+saves per 1,000 views
-- evil_close_quarters: weight 1.00 — 1 post, 4 views, 2.1s watched, 0 shares+saves per 1,000 views
 - silver_and_gold: weight 0.99 — 2 posts, 108 views, 1.7s watched, 0 shares+saves per 1,000 views
 - notta_problem: weight 0.99 — 1 post, 5 views, 2.3s watched, 0 shares+saves per 1,000 views
-- full_ride: weight 0.98 — 2 posts, 31 views, 1.9s watched, 0 shares+saves per 1,000 views
-- wont_be_the_same_again: weight 0.97 — 4 posts, 37 views, 2.1s watched, 8 shares+saves per 1,000 views
+- wont_be_the_same_again: weight 0.98 — 4 posts, 37 views, 2.1s watched, 8 shares+saves per 1,000 views
+- fixation: weight 0.97 — 1 post, 4 views, 2.4s watched, 0 shares+saves per 1,000 views
 
 **section**
 - suspended/s01: weight 1.07 — 2 posts, 157 views, 3.2s watched, 0 shares+saves per 1,000 views
@@ -1632,7 +1644,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - full_ride/s03: weight 1.02 — 1 post, 57 views, 2.2s watched, 0 shares+saves per 1,000 views
 
 **length**
-- under 10s: weight 1.09 — 9 posts, 54 views, 2.7s watched, 0 shares+saves per 1,000 views
+- under 10s: weight 1.08 — 10 posts, 32 views, 2.5s watched, 0 shares+saves per 1,000 views
 - under 20s: weight 1.01 — 16 posts, 18 views, 2.6s watched, 4 shares+saves per 1,000 views
 - 20-35s: weight 0.89 — 7 posts, 6 views, 1.6s watched, 7 shares+saves per 1,000 views
 
@@ -1640,8 +1652,8 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - 17:00: weight 1.04 — 1 post, 72 views, 3.7s watched, 0 shares+saves per 1,000 views
 - 22:00: weight 1.03 — 1 post, 276 views, 3.2s watched, 0 shares+saves per 1,000 views
 - 18:00: weight 1.02 — 1 post, 8 views, 5.8s watched, 0 shares+saves per 1,000 views
-- 09:00: weight 1.02 — 5 posts, 50 views, 2.6s watched, 8 shares+saves per 1,000 views
 - 21:00: weight 1.01 — 2 posts, 9 views, 3.5s watched, 0 shares+saves per 1,000 views
+- 09:00: weight 1.01 — 6 posts, 48 views, 2.5s watched, 8 shares+saves per 1,000 views
 - 13:00: weight 1.00 — 6 posts, 123 views, 2.1s watched, 3 shares+saves per 1,000 views
 - 14:00: weight 0.99 — 3 posts, 5 views, 2.3s watched, 4 shares+saves per 1,000 views
 - 16:00: weight 0.98 — 5 posts, 6 views, 2.4s watched, 8 shares+saves per 1,000 views
@@ -1649,7 +1661,7 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - 11:00: weight 0.96 — 3 posts, 10 views, 1.7s watched, 0 shares+saves per 1,000 views
 
 **caption**
-- no one else is here. turn it up.: weight 1.06 — 2 posts, 259 views, 2.9s watched, 0 shares+saves per 1,000 views
+- no one else is here. turn it up.: weight 1.07 — 2 posts, 259 views, 2.9s watched, 0 shares+saves per 1,000 views
 - if you remember this hallway you had a good childhood: weight 1.06 — 4 posts, 63 views, 3.1s watched, 3 shares+saves per 1,000 views
 - recorded over a birthday tape: weight 1.04 — 1 post, 234 views, 2.8s watched, 4 shares+saves per 1,000 views
 - pause it and look behind you: weight 1.04 — 1 post, 48 views, 4.1s watched, 21 shares+saves per 1,000 views
@@ -1658,20 +1670,20 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - the mall after the lights go off: weight 1.02 — 1 post, 8 views, 5.8s watched, 0 shares+saves per 1,000 views
 - the mall at closing time hit different: weight 1.01 — 2 posts, 145 views, 2.4s watched, 3 shares+saves per 1,000 views
 - a hallway you walked once in 2004: weight 1.01 — 1 post, 10 views, 3.7s watched, 0 shares+saves per 1,000 views
-- the pool after everyone went home: weight 1.00 — 1 post, 35 views, 2.2s watched, 29 shares+saves per 1,000 views
+- Evil Close Quarters – Close Quarters: weight 1.01 — 1 post, 4 views, 2.1s watched, 0 shares+saves per 1,000 views
 
 **knob:cut**
-- short: weight 1.03 — 7 posts, 10 views, 2.2s watched, 0 shares+saves per 1,000 views
+- short: weight 1.02 — 8 posts, 7 views, 2.2s watched, 0 shares+saves per 1,000 views
 - tight: weight 0.98 — 10 posts, 8 views, 2.5s watched, 5 shares+saves per 1,000 views
 - full: weight 0.91 — 5 posts, 6 views, 1.6s watched, 10 shares+saves per 1,000 views
 
 **knob:label**
-- none: weight 1.00 — 6 posts, 9 views, 2.4s watched, 0 shares+saves per 1,000 views
+- none: weight 0.99 — 7 posts, 9 views, 2.3s watched, 0 shares+saves per 1,000 views
 - REC ●: weight 0.97 — 6 posts, 7 views, 2.4s watched, 4 shares+saves per 1,000 views
 - PLAY ▶: weight 0.96 — 10 posts, 20 views, 2.1s watched, 9 shares+saves per 1,000 views
 
 **knob:pace**
-- slow: weight 1.01 — 7 posts, 5 views, 2.3s watched, 0 shares+saves per 1,000 views
+- slow: weight 1.00 — 8 posts, 5 views, 2.2s watched, 0 shares+saves per 1,000 views
 - walk: weight 0.95 — 15 posts, 9 views, 2.2s watched, 7 shares+saves per 1,000 views
 
 **knob:place**
@@ -1680,25 +1692,25 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - hotel: weight 1.02 — 1 post, 57 views, 2.2s watched, 0 shares+saves per 1,000 views
 - pool: weight 0.96 — 5 posts, 4 views, 2.3s watched, 0 shares+saves per 1,000 views
 - office: weight 0.95 — 2 posts, 7 views, 2.3s watched, 0 shares+saves per 1,000 views
-- backrooms: weight 0.95 — 4 posts, 37 views, 1.9s watched, 10 shares+saves per 1,000 views
+- backrooms: weight 0.95 — 5 posts, 28 views, 1.7s watched, 9 shares+saves per 1,000 views
 - school: weight 0.94 — 4 posts, 19 views, 2.0s watched, 11 shares+saves per 1,000 views
 
 **knob:stamp**
 - none: weight 0.99 — 11 posts, 8 views, 2.4s watched, 5 shares+saves per 1,000 views
-- date: weight 0.95 — 11 posts, 9 views, 2.2s watched, 5 shares+saves per 1,000 views
+- date: weight 0.95 — 12 posts, 7 views, 2.1s watched, 5 shares+saves per 1,000 views
 
 **knob:tape**
 - worn: weight 1.03 — 6 posts, 50 views, 2.7s watched, 5 shares+saves per 1,000 views
-- clean: weight 0.96 — 10 posts, 7 views, 2.3s watched, 2 shares+saves per 1,000 views
+- clean: weight 0.96 — 11 posts, 5 views, 2.2s watched, 2 shares+saves per 1,000 views
 - chewed: weight 0.93 — 6 posts, 4 views, 2.2s watched, 18 shares+saves per 1,000 views
 
 **knob:tint**
 - cold: weight 1.01 — 4 posts, 22 views, 2.6s watched, 7 shares+saves per 1,000 views
 - neutral: weight 0.99 — 10 posts, 9 views, 2.3s watched, 0 shares+saves per 1,000 views
-- green: weight 0.98 — 3 posts, 47 views, 2.0s watched, 11 shares+saves per 1,000 views
+- green: weight 0.97 — 4 posts, 26 views, 1.7s watched, 10 shares+saves per 1,000 views
 - warm: weight 0.93 — 5 posts, 4 views, 2.1s watched, 0 shares+saves per 1,000 views
 
-**retired** (no longer chosen: 8 posts clearly below typical, or 4 posts under the campaign's 25th percentile, 0.39)
+**retired** (no longer chosen: 8 posts clearly below typical, or 4 posts under the campaign's 25th percentile, 0.40)
 - knob:cut: full
 - length: 20-35s
 
@@ -1721,8 +1733,8 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - myth_of_sisyphus/s06: weight 1.05 — 1 post, 116 views, 2.4s watched, 9 shares+saves per 1,000 views
 - prologue/s10: weight 1.03 — 1 post, 107 views, 3.0s watched, 0 shares+saves per 1,000 views
 - fixation/s02-s03: weight 1.03 — 1 post, 39 views, 2.8s watched, 0 shares+saves per 1,000 views
-- prologue/s08: weight 1.02 — 1 post, 11 views, 6.5s watched, 0 shares+saves per 1,000 views
 - talk/s06: weight 1.01 — 1 post, 40 views, 2.9s watched, 0 shares+saves per 1,000 views
+- prologue/s08: weight 1.01 — 1 post, 11 views, 6.5s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s05: weight 1.00 — 1 post, 41 views, 3.4s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s03: weight 1.00 — 1 post, 28 views, 1.9s watched, 0 shares+saves per 1,000 views
 - fixation/s03: weight 1.00 — 1 post, 67 views, 1.8s watched, 0 shares+saves per 1,000 views
@@ -1744,8 +1756,8 @@ Each post is ranked on completion (30%), sends per reach (30%), views (15%), sav
 - keep up with the verse.: weight 1.05 — 1 post, 116 views, 2.4s watched, 9 shares+saves per 1,000 views
 - watch the outlines fill in.: weight 1.03 — 1 post, 107 views, 3.0s watched, 0 shares+saves per 1,000 views
 - lesson 5 of 15. class is in session.: weight 1.03 — 1 post, 39 views, 2.8s watched, 0 shares+saves per 1,000 views
-- lesson 1 of 15. class is in session.: weight 1.02 — 1 post, 11 views, 6.5s watched, 0 shares+saves per 1,000 views
 - the verse, set in two inks.: weight 1.01 — 1 post, 40 views, 2.9s watched, 0 shares+saves per 1,000 views
+- lesson 1 of 15. class is in session.: weight 1.01 — 1 post, 11 views, 6.5s watched, 0 shares+saves per 1,000 views
 - your family computer in 2001 if it had taste: weight 1.00 — 1 post, 28 views, 1.9s watched, 0 shares+saves per 1,000 views
 - the lyrics are the video. turn the sound on.: weight 1.00 — 2 posts, 54 views, 2.6s watched, 0 shares+saves per 1,000 views
 - Silver and Gold – Close Quarters: weight 0.99 — 1 post, 97 views, 2.7s watched, 0 shares+saves per 1,000 views
@@ -1794,89 +1806,89 @@ No posts with numbers yet.
 
 ## glitch_archive
 
-18 posts counted (1 more are too new). Typical post: 67 views, 2.7 seconds watched.
+19 posts counted. Typical post: 71 views, 2.7 seconds watched.
 
 **song**
 - suspended: weight 1.08 — 4 posts, 76 views, 3.6s watched, 18 shares+saves per 1,000 views
-- myth_of_sisyphus: weight 1.04 — 1 post, 118 views, 2.9s watched, 17 shares+saves per 1,000 views
-- fixation: weight 1.00 — 1 post, 50 views, 2.3s watched, 0 shares+saves per 1,000 views
-- epilogue_dismissal: weight 1.00 — 2 posts, 24 views, 4.0s watched, 21 shares+saves per 1,000 views
+- myth_of_sisyphus: weight 1.07 — 2 posts, 99 views, 3.0s watched, 10 shares+saves per 1,000 views
 - talk: weight 0.99 — 1 post, 95 views, 2.2s watched, 0 shares+saves per 1,000 views
 - hair_of_the_dog: weight 0.99 — 1 post, 42 views, 3.4s watched, 0 shares+saves per 1,000 views
 - full_ride: weight 0.99 — 2 posts, 94 views, 3.0s watched, 5 shares+saves per 1,000 views
+- fixation: weight 0.99 — 1 post, 50 views, 2.3s watched, 0 shares+saves per 1,000 views
+- epilogue_dismissal: weight 0.99 — 2 posts, 24 views, 4.0s watched, 21 shares+saves per 1,000 views
 - wont_be_the_same_again: weight 0.98 — 2 posts, 90 views, 2.0s watched, 0 shares+saves per 1,000 views
-- prologue: weight 0.97 — 2 posts, 63 views, 2.3s watched, 0 shares+saves per 1,000 views
-- recess_rewind: weight 0.94 — 2 posts, 107 views, 1.9s watched, 0 shares+saves per 1,000 views
+- prologue: weight 0.96 — 2 posts, 63 views, 2.3s watched, 0 shares+saves per 1,000 views
+- recess_rewind: weight 0.93 — 2 posts, 107 views, 1.9s watched, 0 shares+saves per 1,000 views
 
 **section**
 - suspended/s04: weight 1.10 — 1 post, 184 views, 154.8s watched, 27 shares+saves per 1,000 views
+- myth_of_sisyphus/s08: weight 1.04 — 1 post, 81 views, 3.0s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s05: weight 1.04 — 1 post, 118 views, 2.9s watched, 17 shares+saves per 1,000 views
 - full_ride/s04: weight 1.04 — 1 post, 148 views, 3.2s watched, 7 shares+saves per 1,000 views
-- wont_be_the_same_again/s03: weight 1.03 — 1 post, 129 views, 2.4s watched, 0 shares+saves per 1,000 views
 - suspended/s03: weight 1.03 — 1 post, 63 views, 4.1s watched, 16 shares+saves per 1,000 views
+- wont_be_the_same_again/s03: weight 1.02 — 1 post, 129 views, 2.4s watched, 0 shares+saves per 1,000 views
 - suspended/s05: weight 1.02 — 1 post, 90 views, 3.1s watched, 11 shares+saves per 1,000 views
-- prologue/s05: weight 1.02 — 1 post, 76 views, 2.4s watched, 0 shares+saves per 1,000 views
+- prologue/s05: weight 1.01 — 1 post, 76 views, 2.4s watched, 0 shares+saves per 1,000 views
 - epilogue_dismissal/s07: weight 1.01 — 1 post, 18 views, 5.2s watched, 0 shares+saves per 1,000 views
-- fixation/s03: weight 1.00 — 1 post, 50 views, 2.3s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 0.99 — 1 post, 95 views, 2.2s watched, 0 shares+saves per 1,000 views
 
 **length**
-- under 10s: weight 1.03 — 3 posts, 76 views, 2.4s watched, 0 shares+saves per 1,000 views
+- under 10s: weight 1.05 — 4 posts, 78 views, 2.4s watched, 0 shares+saves per 1,000 views
 - 20-35s: weight 1.01 — 4 posts, 57 views, 3.4s watched, 18 shares+saves per 1,000 views
-- under 20s: weight 0.97 — 11 posts, 71 views, 2.8s watched, 6 shares+saves per 1,000 views
+- under 20s: weight 0.96 — 11 posts, 71 views, 2.8s watched, 6 shares+saves per 1,000 views
 
 **hour posted** (shown, not learned: the publisher sets this)
 - 13:00: weight 1.10 — 1 post, 184 views, 154.8s watched, 27 shares+saves per 1,000 views
 - 14:00: weight 1.04 — 1 post, 118 views, 2.9s watched, 17 shares+saves per 1,000 views
 - 18:00: weight 1.03 — 1 post, 63 views, 4.1s watched, 16 shares+saves per 1,000 views
 - 20:00: weight 1.02 — 2 posts, 89 views, 2.3s watched, 0 shares+saves per 1,000 views
-- 12:00: weight 0.99 — 6 posts, 72 views, 2.9s watched, 4 shares+saves per 1,000 views
 - 16:00: weight 0.98 — 2 posts, 73 views, 2.2s watched, 0 shares+saves per 1,000 views
+- 12:00: weight 0.98 — 6 posts, 72 views, 2.9s watched, 4 shares+saves per 1,000 views
+- 09:00: weight 0.98 — 3 posts, 51 views, 2.8s watched, 6 shares+saves per 1,000 views
 - 15:00: weight 0.96 — 1 post, 143 views, 1.7s watched, 0 shares+saves per 1,000 views
 - 19:00: weight 0.95 — 2 posts, 41 views, 3.1s watched, 0 shares+saves per 1,000 views
-- 09:00: weight 0.95 — 2 posts, 40 views, 2.2s watched, 12 shares+saves per 1,000 views
 
 **caption**
-- tape found in a creek: weight 1.12 — 5 posts, 118 views, 2.9s watched, 14 shares+saves per 1,000 views
+- tape found in a creek: weight 1.11 — 5 posts, 118 views, 2.9s watched, 14 shares+saves per 1,000 views
+- keyframes removed on purpose: weight 1.04 — 1 post, 81 views, 3.0s watched, 0 shares+saves per 1,000 views
 - pixels dragged across the cut: weight 1.03 — 1 post, 63 views, 4.1s watched, 16 shares+saves per 1,000 views
-- old footage, new artefacts: weight 1.03 — 1 post, 129 views, 2.4s watched, 0 shares+saves per 1,000 views
+- old footage, new artefacts: weight 1.02 — 1 post, 129 views, 2.4s watched, 0 shares+saves per 1,000 views
 - datamoshed on every kick: weight 1.02 — 1 post, 90 views, 3.1s watched, 11 shares+saves per 1,000 views
 - Epilogue: Dismissal – Close Quarters: weight 1.01 — 1 post, 18 views, 5.2s watched, 0 shares+saves per 1,000 views
 - this file should not play: weight 0.99 — 1 post, 95 views, 2.2s watched, 0 shares+saves per 1,000 views
-- everything is data if you look long enough: weight 0.99 — 1 post, 30 views, 2.8s watched, 33 shares+saves per 1,000 views
-- the file broke. the song didn't.: weight 0.98 — 1 post, 55 views, 2.6s watched, 0 shares+saves per 1,000 views
+- everything is data if you look long enough: weight 0.98 — 1 post, 30 views, 2.8s watched, 33 shares+saves per 1,000 views
+- the file broke. the song didn't.: weight 0.97 — 1 post, 55 views, 2.6s watched, 0 shares+saves per 1,000 views
 - a hundred-year-old film, taken apart on the snare: weight 0.96 — 1 post, 143 views, 1.7s watched, 0 shares+saves per 1,000 views
-- Recess (Rewind) – Close Quarters: weight 0.96 — 1 post, 71 views, 2.1s watched, 0 shares+saves per 1,000 views
 
 **knob:accent**
-- blocks: weight 1.10 — 5 posts, 63 views, 3.4s watched, 18 shares+saves per 1,000 views
+- blocks: weight 1.11 — 6 posts, 72 views, 3.2s watched, 15 shares+saves per 1,000 views
 - none: weight 0.96 — 6 posts, 73 views, 2.5s watched, 4 shares+saves per 1,000 views
-- rgb: weight 0.95 — 7 posts, 71 views, 2.4s watched, 2 shares+saves per 1,000 views
+- rgb: weight 0.94 — 7 posts, 71 views, 2.4s watched, 2 shares+saves per 1,000 views
 
 **knob:cut**
-- short: weight 1.02 — 4 posts, 63 views, 2.4s watched, 4 shares+saves per 1,000 views
+- short: weight 1.03 — 5 posts, 76 views, 2.4s watched, 3 shares+saves per 1,000 views
 - tight: weight 0.99 — 6 posts, 75 views, 2.8s watched, 6 shares+saves per 1,000 views
-- full: weight 0.99 — 8 posts, 67 views, 2.9s watched, 11 shares+saves per 1,000 views
+- full: weight 0.98 — 8 posts, 67 views, 2.9s watched, 11 shares+saves per 1,000 views
 
 **knob:label**
-- none: weight 1.01 — 14 posts, 73 views, 2.6s watched, 8 shares+saves per 1,000 views
-- rec: weight 0.97 — 4 posts, 52 views, 2.7s watched, 8 shares+saves per 1,000 views
+- rec: weight 1.00 — 5 posts, 55 views, 2.7s watched, 6 shares+saves per 1,000 views
+- none: weight 1.00 — 14 posts, 73 views, 2.6s watched, 8 shares+saves per 1,000 views
 
 **knob:main**
+- points: weight 1.05 — 3 posts, 63 views, 3.0s watched, 5 shares+saves per 1,000 views
 - track: weight 1.04 — 5 posts, 76 views, 2.8s watched, 13 shares+saves per 1,000 views
-- points: weight 1.02 — 2 posts, 56 views, 3.2s watched, 9 shares+saves per 1,000 views
-- mosh: weight 1.02 — 5 posts, 90 views, 2.6s watched, 4 shares+saves per 1,000 views
-- slit: weight 0.99 — 3 posts, 51 views, 2.9s watched, 9 shares+saves per 1,000 views
+- mosh: weight 1.01 — 5 posts, 90 views, 2.6s watched, 4 shares+saves per 1,000 views
+- slit: weight 0.98 — 3 posts, 51 views, 2.9s watched, 9 shares+saves per 1,000 views
 - sort: weight 0.92 — 3 posts, 51 views, 2.2s watched, 0 shares+saves per 1,000 views
 
 **knob:pace**
-- 2: weight 1.06 — 9 posts, 118 views, 2.8s watched, 10 shares+saves per 1,000 views
-- 1: weight 0.94 — 9 posts, 51 views, 2.3s watched, 4 shares+saves per 1,000 views
+- 2: weight 1.06 — 10 posts, 99 views, 2.9s watched, 9 shares+saves per 1,000 views
+- 1: weight 0.93 — 9 posts, 51 views, 2.3s watched, 4 shares+saves per 1,000 views
 
 **knob:source**
-- mixed: weight 1.05 — 4 posts, 84 views, 3.2s watched, 18 shares+saves per 1,000 views
-- archive: weight 1.05 — 3 posts, 90 views, 3.1s watched, 4 shares+saves per 1,000 views
+- mixed: weight 1.07 — 5 posts, 81 views, 3.0s watched, 15 shares+saves per 1,000 views
 - city: weight 1.04 — 2 posts, 69 views, 3.3s watched, 7 shares+saves per 1,000 views
+- archive: weight 1.04 — 3 posts, 90 views, 3.1s watched, 4 shares+saves per 1,000 views
 - space: weight 0.99 — 4 posts, 83 views, 2.3s watched, 3 shares+saves per 1,000 views
 - water: weight 0.93 — 2 posts, 92 views, 2.2s watched, 0 shares+saves per 1,000 views
 - nature: weight 0.93 — 3 posts, 51 views, 2.6s watched, 7 shares+saves per 1,000 views
@@ -1885,8 +1897,8 @@ No posts with numbers yet.
 - night: weight 1.10 — 1 post, 184 views, 154.8s watched, 27 shares+saves per 1,000 views
 - natural: weight 1.05 — 3 posts, 63 views, 4.1s watched, 5 shares+saves per 1,000 views
 - mono: weight 1.05 — 2 posts, 104 views, 3.0s watched, 14 shares+saves per 1,000 views
-- xray: weight 0.97 — 5 posts, 51 views, 2.6s watched, 3 shares+saves per 1,000 views
-- duotone: weight 0.95 — 2 posts, 40 views, 2.2s watched, 12 shares+saves per 1,000 views
+- duotone: weight 0.98 — 3 posts, 51 views, 2.8s watched, 6 shares+saves per 1,000 views
+- xray: weight 0.96 — 5 posts, 51 views, 2.6s watched, 3 shares+saves per 1,000 views
 - thermal: weight 0.93 — 5 posts, 76 views, 2.2s watched, 0 shares+saves per 1,000 views
 
 ## rocket_league
@@ -1994,7 +2006,7 @@ No posts with numbers yet.
 - prologue: weight 1.06 — 8 posts, 165 views, 6.0s watched, 2 shares+saves per 1,000 views
 - fixation: weight 1.06 — 3 posts, 187 views, 5.9s watched, 5 shares+saves per 1,000 views
 - suspended: weight 1.01 — 4 posts, 171 views, 5.1s watched, 0 shares+saves per 1,000 views
-- wont_be_the_same_again: weight 1.00 — 2 posts, 843 views, 4.7s watched, 0 shares+saves per 1,000 views
+- wont_be_the_same_again: weight 1.00 — 2 posts, 843 views, 4.6s watched, 0 shares+saves per 1,000 views
 - silver_and_gold: weight 1.00 — 1 post, 623 views, 6.9s watched, 2 shares+saves per 1,000 views
 - full_ride: weight 1.00 — 2 posts, 171 views, 4.1s watched, 0 shares+saves per 1,000 views
 - notta_problem: weight 0.99 — 1 post, 176 views, 6.5s watched, 0 shares+saves per 1,000 views
@@ -2003,7 +2015,7 @@ No posts with numbers yet.
 
 **section**
 - prologue/s04: weight 1.06 — 1 post, 211 views, 4.8s watched, 9 shares+saves per 1,000 views
-- wont_be_the_same_again/s04: weight 1.05 — 1 post, 1554 views, 6.1s watched, 0 shares+saves per 1,000 views
+- wont_be_the_same_again/s04: weight 1.05 — 1 post, 1555 views, 6.1s watched, 0 shares+saves per 1,000 views
 - suspended/s03: weight 1.04 — 1 post, 223 views, 5.8s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.04 — 1 post, 196 views, 8.0s watched, 0 shares+saves per 1,000 views
 - prologue/s03: weight 1.04 — 1 post, 166 views, 6.5s watched, 6 shares+saves per 1,000 views
@@ -2030,7 +2042,7 @@ No posts with numbers yet.
 
 **caption**
 - count the bounces: weight 1.06 — 2 posts, 184 views, 5.4s watched, 8 shares+saves per 1,000 views
-- which ring breaks first?: weight 1.05 — 1 post, 1554 views, 6.1s watched, 0 shares+saves per 1,000 views
+- which ring breaks first?: weight 1.05 — 1 post, 1555 views, 6.1s watched, 0 shares+saves per 1,000 views
 - the last bounce is the best one: weight 1.04 — 1 post, 166 views, 6.5s watched, 6 shares+saves per 1,000 views
 - sound on, trust me: weight 1.04 — 1 post, 223 views, 5.8s watched, 0 shares+saves per 1,000 views
 - every bounce lands on a drum hit: weight 1.04 — 1 post, 210 views, 5.9s watched, 0 shares+saves per 1,000 views
@@ -2062,7 +2074,7 @@ No posts with numbers yet.
 - song: weight 0.98 — 3 posts, 129 views, 8.0s watched, 0 shares+saves per 1,000 views
 
 **knob:obstacle**
-- guitar: weight 1.05 — 1 post, 1554 views, 6.1s watched, 0 shares+saves per 1,000 views
+- guitar: weight 1.05 — 1 post, 1555 views, 6.1s watched, 0 shares+saves per 1,000 views
 - title: weight 1.04 — 1 post, 166 views, 6.5s watched, 6 shares+saves per 1,000 views
 - plane: weight 1.02 — 1 post, 1280 views, 5.6s watched, 1 shares+saves per 1,000 views
 - headphones: weight 1.02 — 1 post, 632 views, 3.9s watched, 2 shares+saves per 1,000 views
@@ -2079,7 +2091,7 @@ No posts with numbers yet.
 - turbo: weight 1.00 — 1 post, 623 views, 6.9s watched, 2 shares+saves per 1,000 views
 - sunset: weight 1.00 — 3 posts, 165 views, 5.6s watched, 0 shares+saves per 1,000 views
 - rainbow: weight 1.00 — 3 posts, 130 views, 5.2s watched, 4 shares+saves per 1,000 views
-- magma: weight 1.00 — 2 posts, 843 views, 4.7s watched, 0 shares+saves per 1,000 views
+- magma: weight 1.00 — 2 posts, 843 views, 4.6s watched, 0 shares+saves per 1,000 views
 - mono: weight 0.93 — 4 posts, 132 views, 5.3s watched, 2 shares+saves per 1,000 views
 
 **knob:rule**
@@ -2118,7 +2130,7 @@ No posts with numbers yet.
 - prologue: weight 1.06 — 8 posts, 165 views, 6.0s watched, 2 shares+saves per 1,000 views
 - fixation: weight 1.06 — 3 posts, 187 views, 5.9s watched, 5 shares+saves per 1,000 views
 - suspended: weight 1.01 — 4 posts, 171 views, 5.1s watched, 0 shares+saves per 1,000 views
-- wont_be_the_same_again: weight 1.00 — 2 posts, 843 views, 4.7s watched, 0 shares+saves per 1,000 views
+- wont_be_the_same_again: weight 1.00 — 2 posts, 843 views, 4.6s watched, 0 shares+saves per 1,000 views
 - silver_and_gold: weight 1.00 — 1 post, 623 views, 6.9s watched, 2 shares+saves per 1,000 views
 - full_ride: weight 1.00 — 2 posts, 171 views, 4.1s watched, 0 shares+saves per 1,000 views
 - notta_problem: weight 0.99 — 1 post, 176 views, 6.5s watched, 0 shares+saves per 1,000 views
@@ -2127,7 +2139,7 @@ No posts with numbers yet.
 
 **section**
 - prologue/s04: weight 1.06 — 1 post, 211 views, 4.8s watched, 9 shares+saves per 1,000 views
-- wont_be_the_same_again/s04: weight 1.05 — 1 post, 1554 views, 6.1s watched, 0 shares+saves per 1,000 views
+- wont_be_the_same_again/s04: weight 1.05 — 1 post, 1555 views, 6.1s watched, 0 shares+saves per 1,000 views
 - suspended/s03: weight 1.04 — 1 post, 223 views, 5.8s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.04 — 1 post, 196 views, 8.0s watched, 0 shares+saves per 1,000 views
 - prologue/s03: weight 1.04 — 1 post, 166 views, 6.5s watched, 6 shares+saves per 1,000 views
@@ -2154,7 +2166,7 @@ No posts with numbers yet.
 
 **caption**
 - count the bounces: weight 1.06 — 2 posts, 184 views, 5.4s watched, 8 shares+saves per 1,000 views
-- which ring breaks first?: weight 1.05 — 1 post, 1554 views, 6.1s watched, 0 shares+saves per 1,000 views
+- which ring breaks first?: weight 1.05 — 1 post, 1555 views, 6.1s watched, 0 shares+saves per 1,000 views
 - the last bounce is the best one: weight 1.04 — 1 post, 166 views, 6.5s watched, 6 shares+saves per 1,000 views
 - sound on, trust me: weight 1.04 — 1 post, 223 views, 5.8s watched, 0 shares+saves per 1,000 views
 - every bounce lands on a drum hit: weight 1.04 — 1 post, 210 views, 5.9s watched, 0 shares+saves per 1,000 views
@@ -2186,7 +2198,7 @@ No posts with numbers yet.
 - song: weight 0.98 — 3 posts, 129 views, 8.0s watched, 0 shares+saves per 1,000 views
 
 **knob:obstacle**
-- guitar: weight 1.05 — 1 post, 1554 views, 6.1s watched, 0 shares+saves per 1,000 views
+- guitar: weight 1.05 — 1 post, 1555 views, 6.1s watched, 0 shares+saves per 1,000 views
 - title: weight 1.04 — 1 post, 166 views, 6.5s watched, 6 shares+saves per 1,000 views
 - plane: weight 1.02 — 1 post, 1280 views, 5.6s watched, 1 shares+saves per 1,000 views
 - headphones: weight 1.02 — 1 post, 632 views, 3.9s watched, 2 shares+saves per 1,000 views
@@ -2203,7 +2215,7 @@ No posts with numbers yet.
 - turbo: weight 1.00 — 1 post, 623 views, 6.9s watched, 2 shares+saves per 1,000 views
 - sunset: weight 1.00 — 3 posts, 165 views, 5.6s watched, 0 shares+saves per 1,000 views
 - rainbow: weight 1.00 — 3 posts, 130 views, 5.2s watched, 4 shares+saves per 1,000 views
-- magma: weight 1.00 — 2 posts, 843 views, 4.7s watched, 0 shares+saves per 1,000 views
+- magma: weight 1.00 — 2 posts, 843 views, 4.6s watched, 0 shares+saves per 1,000 views
 - mono: weight 0.93 — 4 posts, 132 views, 5.3s watched, 2 shares+saves per 1,000 views
 
 **knob:rule**
@@ -2242,7 +2254,7 @@ No posts with numbers yet.
 - prologue: weight 1.06 — 8 posts, 165 views, 6.0s watched, 2 shares+saves per 1,000 views
 - fixation: weight 1.06 — 3 posts, 187 views, 5.9s watched, 5 shares+saves per 1,000 views
 - suspended: weight 1.01 — 4 posts, 171 views, 5.1s watched, 0 shares+saves per 1,000 views
-- wont_be_the_same_again: weight 1.00 — 2 posts, 843 views, 4.7s watched, 0 shares+saves per 1,000 views
+- wont_be_the_same_again: weight 1.00 — 2 posts, 843 views, 4.6s watched, 0 shares+saves per 1,000 views
 - silver_and_gold: weight 1.00 — 1 post, 623 views, 6.9s watched, 2 shares+saves per 1,000 views
 - full_ride: weight 1.00 — 2 posts, 171 views, 4.1s watched, 0 shares+saves per 1,000 views
 - notta_problem: weight 0.99 — 1 post, 176 views, 6.5s watched, 0 shares+saves per 1,000 views
@@ -2251,7 +2263,7 @@ No posts with numbers yet.
 
 **section**
 - prologue/s04: weight 1.06 — 1 post, 211 views, 4.8s watched, 9 shares+saves per 1,000 views
-- wont_be_the_same_again/s04: weight 1.05 — 1 post, 1554 views, 6.1s watched, 0 shares+saves per 1,000 views
+- wont_be_the_same_again/s04: weight 1.05 — 1 post, 1555 views, 6.1s watched, 0 shares+saves per 1,000 views
 - suspended/s03: weight 1.04 — 1 post, 223 views, 5.8s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.04 — 1 post, 196 views, 8.0s watched, 0 shares+saves per 1,000 views
 - prologue/s03: weight 1.04 — 1 post, 166 views, 6.5s watched, 6 shares+saves per 1,000 views
@@ -2278,7 +2290,7 @@ No posts with numbers yet.
 
 **caption**
 - count the bounces: weight 1.06 — 2 posts, 184 views, 5.4s watched, 8 shares+saves per 1,000 views
-- which ring breaks first?: weight 1.05 — 1 post, 1554 views, 6.1s watched, 0 shares+saves per 1,000 views
+- which ring breaks first?: weight 1.05 — 1 post, 1555 views, 6.1s watched, 0 shares+saves per 1,000 views
 - the last bounce is the best one: weight 1.04 — 1 post, 166 views, 6.5s watched, 6 shares+saves per 1,000 views
 - sound on, trust me: weight 1.04 — 1 post, 223 views, 5.8s watched, 0 shares+saves per 1,000 views
 - every bounce lands on a drum hit: weight 1.04 — 1 post, 210 views, 5.9s watched, 0 shares+saves per 1,000 views
@@ -2310,7 +2322,7 @@ No posts with numbers yet.
 - song: weight 0.98 — 3 posts, 129 views, 8.0s watched, 0 shares+saves per 1,000 views
 
 **knob:obstacle**
-- guitar: weight 1.05 — 1 post, 1554 views, 6.1s watched, 0 shares+saves per 1,000 views
+- guitar: weight 1.05 — 1 post, 1555 views, 6.1s watched, 0 shares+saves per 1,000 views
 - title: weight 1.04 — 1 post, 166 views, 6.5s watched, 6 shares+saves per 1,000 views
 - plane: weight 1.02 — 1 post, 1280 views, 5.6s watched, 1 shares+saves per 1,000 views
 - headphones: weight 1.02 — 1 post, 632 views, 3.9s watched, 2 shares+saves per 1,000 views
@@ -2327,7 +2339,7 @@ No posts with numbers yet.
 - turbo: weight 1.00 — 1 post, 623 views, 6.9s watched, 2 shares+saves per 1,000 views
 - sunset: weight 1.00 — 3 posts, 165 views, 5.6s watched, 0 shares+saves per 1,000 views
 - rainbow: weight 1.00 — 3 posts, 130 views, 5.2s watched, 4 shares+saves per 1,000 views
-- magma: weight 1.00 — 2 posts, 843 views, 4.7s watched, 0 shares+saves per 1,000 views
+- magma: weight 1.00 — 2 posts, 843 views, 4.6s watched, 0 shares+saves per 1,000 views
 - mono: weight 0.93 — 4 posts, 132 views, 5.3s watched, 2 shares+saves per 1,000 views
 
 **knob:rule**
@@ -2551,98 +2563,98 @@ No posts with numbers yet.
 
 ## retro_arcade
 
-16 posts counted (2 more are too new). Typical post: 52 views, 3.4 seconds watched.
+17 posts counted (1 more are too new). Typical post: 56 views, 3.4 seconds watched.
 
 **song**
+- subway_maintenance: weight 1.07 — 3 posts, 75 views, 3.8s watched, 0 shares+saves per 1,000 views
 - prologue: weight 1.06 — 2 posts, 94 views, 3.8s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again: weight 1.05 — 1 post, 115 views, 7.4s watched, 0 shares+saves per 1,000 views
-- subway_maintenance: weight 1.05 — 2 posts, 68 views, 3.6s watched, 0 shares+saves per 1,000 views
-- silver_and_gold: weight 1.01 — 2 posts, 66 views, 2.7s watched, 0 shares+saves per 1,000 views
-- evil_close_quarters: weight 1.00 — 2 posts, 63 views, 3.4s watched, 0 shares+saves per 1,000 views
+- silver_and_gold: weight 1.00 — 2 posts, 66 views, 2.7s watched, 0 shares+saves per 1,000 views
+- evil_close_quarters: weight 0.99 — 2 posts, 63 views, 3.4s watched, 0 shares+saves per 1,000 views
 - fixation: weight 0.98 — 1 post, 116 views, 3.4s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus: weight 0.97 — 1 post, 49 views, 4.3s watched, 0 shares+saves per 1,000 views
-- hair_of_the_dog: weight 0.97 — 2 posts, 46 views, 2.1s watched, 0 shares+saves per 1,000 views
-- suspended: weight 0.96 — 2 posts, 27 views, 2.6s watched, 0 shares+saves per 1,000 views
 - passage_waiting: weight 0.96 — 1 post, 13 views, 2.9s watched, 0 shares+saves per 1,000 views
+- hair_of_the_dog: weight 0.96 — 2 posts, 46 views, 2.1s watched, 0 shares+saves per 1,000 views
+- suspended: weight 0.95 — 2 posts, 27 views, 2.6s watched, 0 shares+saves per 1,000 views
 
 **section**
 - prologue/s07: weight 1.07 — 1 post, 152 views, 4.3s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s05: weight 1.05 — 1 post, 115 views, 7.4s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.04 — 1 post, 118 views, 3.8s watched, 0 shares+saves per 1,000 views
+- subway_maintenance/s03: weight 1.03 — 1 post, 75 views, 3.9s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s02: weight 1.02 — 1 post, 18 views, 3.4s watched, 0 shares+saves per 1,000 views
 - silver_and_gold/s03: weight 1.02 — 1 post, 76 views, 3.5s watched, 0 shares+saves per 1,000 views
-- evil_close_quarters/s01: weight 1.01 — 1 post, 111 views, 2.2s watched, 0 shares+saves per 1,000 views
 - prologue/s09: weight 1.00 — 1 post, 36 views, 3.3s watched, 0 shares+saves per 1,000 views
 - hair_of_the_dog/s01: weight 1.00 — 1 post, 64 views, 2.0s watched, 0 shares+saves per 1,000 views
+- evil_close_quarters/s01: weight 1.00 — 1 post, 111 views, 2.2s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s04: weight 0.99 — 1 post, 15 views, 4.5s watched, 0 shares+saves per 1,000 views
-- suspended/s04: weight 0.98 — 1 post, 23 views, 3.1s watched, 0 shares+saves per 1,000 views
 
 **length**
 - under 10s: weight 1.07 — 3 posts, 76 views, 3.5s watched, 0 shares+saves per 1,000 views
-- under 20s: weight 1.00 — 9 posts, 36 views, 2.9s watched, 0 shares+saves per 1,000 views
+- under 20s: weight 1.00 — 10 posts, 46 views, 3.1s watched, 0 shares+saves per 1,000 views
 - over 35s: weight 0.97 — 1 post, 49 views, 4.3s watched, 0 shares+saves per 1,000 views
 - 20-35s: weight 0.96 — 3 posts, 23 views, 3.4s watched, 0 shares+saves per 1,000 views
 
 **hour posted** (shown, not learned: the publisher sets this)
 - 13:00: weight 1.06 — 2 posts, 131 views, 3.3s watched, 0 shares+saves per 1,000 views
-- 16:00: weight 1.04 — 4 posts, 56 views, 3.6s watched, 0 shares+saves per 1,000 views
-- 09:00: weight 1.02 — 2 posts, 73 views, 4.7s watched, 0 shares+saves per 1,000 views
+- 09:00: weight 1.04 — 3 posts, 75 views, 3.9s watched, 0 shares+saves per 1,000 views
+- 16:00: weight 1.03 — 4 posts, 56 views, 3.6s watched, 0 shares+saves per 1,000 views
 - 19:00: weight 0.98 — 1 post, 116 views, 3.4s watched, 0 shares+saves per 1,000 views
 - 12:00: weight 0.98 — 3 posts, 18 views, 2.9s watched, 0 shares+saves per 1,000 views
-- 20:00: weight 0.93 — 4 posts, 38 views, 2.6s watched, 0 shares+saves per 1,000 views
+- 20:00: weight 0.92 — 4 posts, 38 views, 2.6s watched, 0 shares+saves per 1,000 views
 
 **caption**
 - the attract mode nobody watched: weight 1.07 — 1 post, 152 views, 4.3s watched, 0 shares+saves per 1,000 views
 - the soundtrack the game should have shipped with: weight 1.05 — 1 post, 115 views, 7.4s watched, 0 shares+saves per 1,000 views
 - you can almost hear the disc spinning: weight 1.04 — 1 post, 118 views, 3.8s watched, 0 shares+saves per 1,000 views
+- a level from a console that never came out: weight 1.03 — 1 post, 75 views, 3.9s watched, 0 shares+saves per 1,000 views
 - Subway Maintenance – Close Quarters: weight 1.02 — 1 post, 18 views, 3.4s watched, 0 shares+saves per 1,000 views
 - Silver and Gold – Close Quarters: weight 1.02 — 1 post, 76 views, 3.5s watched, 0 shares+saves per 1,000 views
-- the demo disc had one more level: weight 1.01 — 1 post, 111 views, 2.2s watched, 0 shares+saves per 1,000 views
 - you weren't supposed to find this map: weight 1.00 — 1 post, 36 views, 3.3s watched, 0 shares+saves per 1,000 views
-- every level you never got to finish: weight 0.99 — 2 posts, 90 views, 2.7s watched, 0 shares+saves per 1,000 views
+- the demo disc had one more level: weight 1.00 — 1 post, 111 views, 2.2s watched, 0 shares+saves per 1,000 views
 - Evil Close Quarters – Close Quarters: weight 0.99 — 1 post, 15 views, 4.5s watched, 0 shares+saves per 1,000 views
 - the hub world after everyone logged off: weight 0.98 — 1 post, 56 views, 2.0s watched, 0 shares+saves per 1,000 views
 
 **knob:cut**
 - short: weight 1.07 — 3 posts, 76 views, 3.5s watched, 0 shares+saves per 1,000 views
+- tight: weight 0.98 — 9 posts, 36 views, 2.9s watched, 0 shares+saves per 1,000 views
 - full: weight 0.98 — 5 posts, 49 views, 4.3s watched, 0 shares+saves per 1,000 views
-- tight: weight 0.97 — 8 posts, 33 views, 2.6s watched, 0 shares+saves per 1,000 views
 
 **knob:frame**
-- player: weight 1.01 — 3 posts, 36 views, 3.3s watched, 0 shares+saves per 1,000 views
-- none: weight 1.00 — 7 posts, 76 views, 3.1s watched, 0 shares+saves per 1,000 views
+- none: weight 1.01 — 8 posts, 75 views, 3.2s watched, 0 shares+saves per 1,000 views
+- player: weight 1.00 — 3 posts, 36 views, 3.3s watched, 0 shares+saves per 1,000 views
 - osd: weight 0.99 — 6 posts, 38 views, 3.9s watched, 0 shares+saves per 1,000 views
 
 **knob:hook**
-- spot: weight 1.10 — 2 posts, 133 views, 5.9s watched, 0 shares+saves per 1,000 views
+- spot: weight 1.12 — 3 posts, 115 views, 4.3s watched, 0 shares+saves per 1,000 views
 - memory: weight 1.04 — 2 posts, 114 views, 3.0s watched, 0 shares+saves per 1,000 views
-- none: weight 0.97 — 2 posts, 43 views, 2.0s watched, 0 shares+saves per 1,000 views
+- none: weight 0.96 — 2 posts, 43 views, 2.0s watched, 0 shares+saves per 1,000 views
 
 **knob:pace**
-- 2: weight 1.03 — 10 posts, 87 views, 3.4s watched, 0 shares+saves per 1,000 views
-- 1: weight 0.96 — 6 posts, 33 views, 2.7s watched, 0 shares+saves per 1,000 views
+- 2: weight 1.02 — 10 posts, 87 views, 3.4s watched, 0 shares+saves per 1,000 views
+- 1: weight 0.98 — 7 posts, 36 views, 3.3s watched, 0 shares+saves per 1,000 views
 
 **knob:screen**
-- clean: weight 1.03 — 3 posts, 31 views, 3.4s watched, 0 shares+saves per 1,000 views
-- vhs: weight 1.00 — 6 posts, 52 views, 3.7s watched, 0 shares+saves per 1,000 views
-- crt: weight 1.00 — 6 posts, 50 views, 3.1s watched, 0 shares+saves per 1,000 views
+- clean: weight 1.04 — 4 posts, 53 views, 3.6s watched, 0 shares+saves per 1,000 views
+- vhs: weight 0.99 — 6 posts, 52 views, 3.7s watched, 0 shares+saves per 1,000 views
+- crt: weight 0.99 — 6 posts, 50 views, 3.1s watched, 0 shares+saves per 1,000 views
 - ps2: weight 0.98 — 1 post, 116 views, 3.4s watched, 0 shares+saves per 1,000 views
 
 **knob:theme**
 - arcade: weight 1.05 — 1 post, 115 views, 7.4s watched, 0 shares+saves per 1,000 views
-- water: weight 1.04 — 2 posts, 91 views, 2.9s watched, 0 shares+saves per 1,000 views
-- space: weight 1.03 — 3 posts, 116 views, 3.4s watched, 0 shares+saves per 1,000 views
+- water: weight 1.03 — 2 posts, 91 views, 2.9s watched, 0 shares+saves per 1,000 views
+- space: weight 1.02 — 3 posts, 116 views, 3.4s watched, 0 shares+saves per 1,000 views
 - skate: weight 1.02 — 1 post, 76 views, 3.5s watched, 0 shares+saves per 1,000 views
 - pool: weight 1.02 — 1 post, 18 views, 3.4s watched, 0 shares+saves per 1,000 views
-- racing: weight 1.01 — 1 post, 111 views, 2.2s watched, 0 shares+saves per 1,000 views
+- city: weight 1.01 — 2 posts, 49 views, 3.5s watched, 0 shares+saves per 1,000 views
+- racing: weight 1.00 — 1 post, 111 views, 2.2s watched, 0 shares+saves per 1,000 views
 - beach: weight 1.00 — 1 post, 36 views, 3.3s watched, 0 shares+saves per 1,000 views
 - snow: weight 0.99 — 1 post, 15 views, 4.5s watched, 0 shares+saves per 1,000 views
-- hub: weight 0.98 — 1 post, 31 views, 2.0s watched, 0 shares+saves per 1,000 views
-- city: weight 0.98 — 1 post, 23 views, 3.1s watched, 0 shares+saves per 1,000 views
+- mall: weight 0.97 — 1 post, 49 views, 4.3s watched, 0 shares+saves per 1,000 views
 
 **knob:trans**
 - slide: weight 1.04 — 1 post, 118 views, 3.8s watched, 0 shares+saves per 1,000 views
-- hard: weight 0.98 — 1 post, 56 views, 2.0s watched, 0 shares+saves per 1,000 views
+- hard: weight 1.01 — 2 posts, 65 views, 3.0s watched, 0 shares+saves per 1,000 views
 
 ## vintage_archive
 
@@ -2650,9 +2662,9 @@ No posts with numbers yet.
 
 **song**
 - suspended: weight 1.07 — 2 posts, 73 views, 3.7s watched, 7 shares+saves per 1,000 views
-- notta_problem: weight 1.04 — 4 posts, 16 views, 2.4s watched, 10 shares+saves per 1,000 views
 - wont_be_the_same_again: weight 1.03 — 1 post, 121 views, 2.9s watched, 0 shares+saves per 1,000 views
 - talk: weight 1.03 — 1 post, 132 views, 2.1s watched, 8 shares+saves per 1,000 views
+- notta_problem: weight 1.03 — 4 posts, 17 views, 2.3s watched, 10 shares+saves per 1,000 views
 - full_ride: weight 1.00 — 1 post, 72 views, 3.6s watched, 0 shares+saves per 1,000 views
 - epilogue_dismissal: weight 1.00 — 1 post, 115 views, 2.2s watched, 0 shares+saves per 1,000 views
 - prologue: weight 0.98 — 1 post, 96 views, 2.7s watched, 0 shares+saves per 1,000 views
@@ -2667,14 +2679,14 @@ No posts with numbers yet.
 - talk/s07: weight 1.03 — 1 post, 132 views, 2.1s watched, 8 shares+saves per 1,000 views
 - suspended/s03: weight 1.01 — 1 post, 119 views, 2.6s watched, 0 shares+saves per 1,000 views
 - notta_problem/s03-s04: weight 1.01 — 1 post, 12 views, 2.3s watched, 0 shares+saves per 1,000 views
-- notta_problem/s06: weight 1.00 — 1 post, 20 views, 2.6s watched, 0 shares+saves per 1,000 views
 - myth_of_sisyphus/s02: weight 1.00 — 1 post, 19 views, 2.1s watched, 0 shares+saves per 1,000 views
 - full_ride/s01: weight 1.00 — 1 post, 72 views, 3.6s watched, 0 shares+saves per 1,000 views
 - epilogue_dismissal/s08: weight 1.00 — 1 post, 115 views, 2.2s watched, 0 shares+saves per 1,000 views
+- notta_problem/s06: weight 0.99 — 1 post, 23 views, 2.4s watched, 0 shares+saves per 1,000 views
 
 **length**
 - under 20s: weight 1.02 — 9 posts, 28 views, 2.6s watched, 4 shares+saves per 1,000 views
-- under 10s: weight 1.01 — 4 posts, 36 views, 2.1s watched, 5 shares+saves per 1,000 views
+- under 10s: weight 1.02 — 4 posts, 36 views, 2.1s watched, 5 shares+saves per 1,000 views
 - 20-35s: weight 0.95 — 4 posts, 84 views, 2.4s watched, 0 shares+saves per 1,000 views
 
 **hour posted** (shown, not learned: the publisher sets this)
@@ -2684,7 +2696,7 @@ No posts with numbers yet.
 - 15:00: weight 1.00 — 3 posts, 72 views, 2.8s watched, 5 shares+saves per 1,000 views
 - 20:00: weight 0.98 — 1 post, 112 views, 2.1s watched, 0 shares+saves per 1,000 views
 - 16:00: weight 0.98 — 1 post, 54 views, 1.6s watched, 0 shares+saves per 1,000 views
-- 08:00: weight 0.98 — 3 posts, 20 views, 2.6s watched, 0 shares+saves per 1,000 views
+- 08:00: weight 0.98 — 3 posts, 23 views, 2.4s watched, 0 shares+saves per 1,000 views
 - 14:00: weight 0.97 — 2 posts, 114 views, 2.1s watched, 0 shares+saves per 1,000 views
 
 **caption**
@@ -2693,20 +2705,20 @@ No posts with numbers yet.
 - found reel: weight 1.03 — 1 post, 121 views, 2.9s watched, 0 shares+saves per 1,000 views
 - Talk – Close Quarters: weight 1.03 — 1 post, 132 views, 2.1s watched, 8 shares+saves per 1,000 views
 - film from the 1920s, cut on every bar: weight 1.01 — 1 post, 119 views, 2.6s watched, 0 shares+saves per 1,000 views
-- the print is scratched. we kept the scratches: weight 1.00 — 1 post, 20 views, 2.6s watched, 0 shares+saves per 1,000 views
 - a film from before sound, with sound: weight 1.00 — 1 post, 115 views, 2.2s watched, 0 shares+saves per 1,000 views
 - Full Ride – Close Quarters: weight 1.00 — 1 post, 72 views, 3.6s watched, 0 shares+saves per 1,000 views
+- the print is scratched. we kept the scratches: weight 0.99 — 1 post, 23 views, 2.4s watched, 0 shares+saves per 1,000 views
 - cut on the beat, one frame at a time: weight 0.98 — 1 post, 54 views, 1.6s watched, 0 shares+saves per 1,000 views
 - an intertitle and a drop: weight 0.98 — 1 post, 112 views, 2.1s watched, 0 shares+saves per 1,000 views
 
 **knob:cards**
 - full: weight 1.06 — 4 posts, 41 views, 3.5s watched, 10 shares+saves per 1,000 views
 - lower: weight 1.01 — 5 posts, 115 views, 2.2s watched, 2 shares+saves per 1,000 views
-- none: weight 0.95 — 8 posts, 19 views, 2.6s watched, 0 shares+saves per 1,000 views
+- none: weight 0.95 — 8 posts, 21 views, 2.6s watched, 0 shares+saves per 1,000 views
 
 **knob:crank**
-- 1: weight 1.02 — 11 posts, 28 views, 2.6s watched, 3 shares+saves per 1,000 views
-- 2: weight 0.97 — 6 posts, 105 views, 2.2s watched, 2 shares+saves per 1,000 views
+- 1: weight 1.01 — 11 posts, 28 views, 2.6s watched, 3 shares+saves per 1,000 views
+- 2: weight 0.98 — 6 posts, 105 views, 2.2s watched, 2 shares+saves per 1,000 views
 
 **knob:cut**
 - tight: weight 1.01 — 7 posts, 28 views, 2.6s watched, 2 shares+saves per 1,000 views
@@ -2714,36 +2726,36 @@ No posts with numbers yet.
 - full: weight 0.99 — 5 posts, 72 views, 2.7s watched, 3 shares+saves per 1,000 views
 
 **knob:gate**
-- rounded: weight 1.04 — 8 posts, 24 views, 2.6s watched, 5 shares+saves per 1,000 views
+- rounded: weight 1.04 — 8 posts, 25 views, 2.5s watched, 5 shares+saves per 1,000 views
 - iris: weight 0.99 — 5 posts, 96 views, 2.1s watched, 2 shares+saves per 1,000 views
 - full: weight 0.96 — 4 posts, 67 views, 2.0s watched, 0 shares+saves per 1,000 views
 
 **knob:pace**
 - beat2: weight 1.07 — 1 post, 28 views, 4.9s watched, 36 shares+saves per 1,000 views
 - 1: weight 1.01 — 8 posts, 19 views, 2.2s watched, 5 shares+saves per 1,000 views
-- bar: weight 0.99 — 3 posts, 54 views, 2.6s watched, 0 shares+saves per 1,000 views
+- bar: weight 0.99 — 3 posts, 54 views, 2.4s watched, 0 shares+saves per 1,000 views
 - 2: weight 0.95 — 5 posts, 112 views, 2.1s watched, 0 shares+saves per 1,000 views
 
 **knob:tint**
 - green: weight 1.06 — 1 post, 12 views, 7.2s watched, 83 shares+saves per 1,000 views
 - bw: weight 1.05 — 4 posts, 62 views, 2.4s watched, 7 shares+saves per 1,000 views
 - sepia: weight 1.01 — 3 posts, 119 views, 2.6s watched, 0 shares+saves per 1,000 views
-- rose: weight 1.00 — 2 posts, 46 views, 3.1s watched, 0 shares+saves per 1,000 views
-- night: weight 0.95 — 3 posts, 114 views, 2.2s watched, 0 shares+saves per 1,000 views
+- rose: weight 0.99 — 2 posts, 47 views, 3.0s watched, 0 shares+saves per 1,000 views
+- night: weight 0.96 — 3 posts, 114 views, 2.2s watched, 0 shares+saves per 1,000 views
 - amber: weight 0.94 — 4 posts, 18 views, 1.7s watched, 0 shares+saves per 1,000 views
 
 **knob:trip**
 - melt: weight 1.05 — 2 posts, 63 views, 4.7s watched, 8 shares+saves per 1,000 views
 - burn: weight 1.01 — 2 posts, 42 views, 2.9s watched, 0 shares+saves per 1,000 views
-- none: weight 1.00 — 8 posts, 41 views, 2.6s watched, 2 shares+saves per 1,000 views
+- none: weight 1.00 — 8 posts, 41 views, 2.5s watched, 2 shares+saves per 1,000 views
 - double: weight 0.96 — 5 posts, 96 views, 2.1s watched, 3 shares+saves per 1,000 views
 
 ## nyc_daily
 
-22 posts counted (1 more are too new). Typical post: 89 views, 3.7 seconds watched.
+23 posts counted. Typical post: 85 views, 3.7 seconds watched.
 
 **song**
-- prologue: weight 1.06 — 3 posts, 139 views, 4.2s watched, 0 shares+saves per 1,000 views
+- prologue: weight 1.05 — 4 posts, 76 views, 5.2s watched, 0 shares+saves per 1,000 views
 - epilogue_dismissal: weight 1.04 — 2 posts, 132 views, 4.5s watched, 0 shares+saves per 1,000 views
 - full_ride: weight 1.03 — 1 post, 112 views, 4.4s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters: weight 1.03 — 4 posts, 15 views, 3.5s watched, 12 shares+saves per 1,000 views
@@ -2752,52 +2764,52 @@ No posts with numbers yet.
 - subway_maintenance: weight 0.98 — 1 post, 93 views, 3.3s watched, 0 shares+saves per 1,000 views
 - notta_problem: weight 0.98 — 1 post, 45 views, 2.4s watched, 0 shares+saves per 1,000 views
 - talk: weight 0.97 — 2 posts, 91 views, 3.5s watched, 0 shares+saves per 1,000 views
-- suspended: weight 0.95 — 1 post, 32 views, 1.2s watched, 0 shares+saves per 1,000 views
+- myth_of_sisyphus: weight 0.96 — 1 post, 85 views, 2.3s watched, 0 shares+saves per 1,000 views
 
 **section**
 - prologue/s09: weight 1.05 — 1 post, 162 views, 6.3s watched, 0 shares+saves per 1,000 views
-- wont_be_the_same_again/s05: weight 1.04 — 1 post, 112 views, 4.2s watched, 0 shares+saves per 1,000 views
 - prologue/s06: weight 1.04 — 1 post, 139 views, 4.2s watched, 0 shares+saves per 1,000 views
+- wont_be_the_same_again/s05: weight 1.03 — 1 post, 112 views, 4.2s watched, 0 shares+saves per 1,000 views
 - full_ride/s03: weight 1.03 — 1 post, 112 views, 4.4s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s06: weight 1.03 — 1 post, 129 views, 3.7s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s04: weight 1.03 — 1 post, 16 views, 5.5s watched, 125 shares+saves per 1,000 views
 - epilogue_dismissal/s08: weight 1.03 — 1 post, 142 views, 5.0s watched, 0 shares+saves per 1,000 views
-- evil_close_quarters/s05: weight 1.02 — 1 post, 15 views, 3.2s watched, 0 shares+saves per 1,000 views
 - talk/s05: weight 1.01 — 1 post, 178 views, 3.3s watched, 0 shares+saves per 1,000 views
 - recess_rewind/s07: weight 1.01 — 1 post, 7 views, 7.1s watched, 0 shares+saves per 1,000 views
+- recess_rewind/s05: weight 1.01 — 1 post, 117 views, 3.7s watched, 9 shares+saves per 1,000 views
 
 **length**
-- under 10s: weight 1.06 — 4 posts, 77 views, 3.7s watched, 0 shares+saves per 1,000 views
+- under 10s: weight 1.05 — 5 posts, 15 views, 4.2s watched, 0 shares+saves per 1,000 views
 - under 20s: weight 1.01 — 14 posts, 112 views, 3.7s watched, 1 shares+saves per 1,000 views
-- over 35s: weight 0.95 — 1 post, 85 views, 2.3s watched, 0 shares+saves per 1,000 views
-- 20-35s: weight 0.95 — 3 posts, 16 views, 3.6s watched, 33 shares+saves per 1,000 views
+- over 35s: weight 0.96 — 1 post, 85 views, 2.3s watched, 0 shares+saves per 1,000 views
+- 20-35s: weight 0.96 — 3 posts, 16 views, 3.6s watched, 33 shares+saves per 1,000 views
 
 **hour posted** (shown, not learned: the publisher sets this)
 - 21:00: weight 1.03 — 1 post, 129 views, 3.7s watched, 0 shares+saves per 1,000 views
 - 15:00: weight 1.03 — 4 posts, 125 views, 3.9s watched, 0 shares+saves per 1,000 views
 - 18:00: weight 1.01 — 2 posts, 77 views, 3.4s watched, 0 shares+saves per 1,000 views
 - 12:00: weight 1.01 — 4 posts, 30 views, 3.5s watched, 5 shares+saves per 1,000 views
-- 19:00: weight 0.99 — 3 posts, 85 views, 4.0s watched, 9 shares+saves per 1,000 views
-- 10:00: weight 0.99 — 3 posts, 32 views, 4.9s watched, 0 shares+saves per 1,000 views
-- 09:00: weight 0.97 — 4 posts, 102 views, 3.1s watched, 0 shares+saves per 1,000 views
+- 19:00: weight 1.00 — 3 posts, 85 views, 4.0s watched, 9 shares+saves per 1,000 views
+- 10:00: weight 1.00 — 3 posts, 32 views, 4.9s watched, 0 shares+saves per 1,000 views
+- 09:00: weight 0.97 — 5 posts, 93 views, 3.3s watched, 0 shares+saves per 1,000 views
 - 20:00: weight 0.96 — 1 post, 40 views, 2.6s watched, 0 shares+saves per 1,000 views
 
 **caption**
 - Prologue: Before – Close Quarters: weight 1.05 — 1 post, 162 views, 6.3s watched, 0 shares+saves per 1,000 views
 - look up next time you're in midtown: weight 1.04 — 1 post, 139 views, 4.2s watched, 0 shares+saves per 1,000 views
-- Won't Be the Same Again – Close Quarters: weight 1.04 — 1 post, 112 views, 4.2s watched, 0 shares+saves per 1,000 views
 - the skyline never gets old: weight 1.03 — 1 post, 129 views, 3.7s watched, 0 shares+saves per 1,000 views
 - the city never fully switches off: weight 1.03 — 1 post, 142 views, 5.0s watched, 0 shares+saves per 1,000 views
 - every block here has its own soundtrack: weight 1.03 — 1 post, 112 views, 4.4s watched, 0 shares+saves per 1,000 views
+- Won't Be the Same Again – Close Quarters: weight 1.03 — 1 post, 112 views, 4.2s watched, 0 shares+saves per 1,000 views
 - Evil Close Quarters – Close Quarters: weight 1.03 — 1 post, 16 views, 5.5s watched, 125 shares+saves per 1,000 views
-- new york keeps its own tempo: weight 1.02 — 1 post, 15 views, 3.2s watched, 0 shares+saves per 1,000 views
 - the city, on the beat: weight 1.01 — 1 post, 7 views, 7.1s watched, 0 shares+saves per 1,000 views
+- new york keeps its own tempo: weight 1.01 — 1 post, 15 views, 3.2s watched, 0 shares+saves per 1,000 views
 - bridges, trains, fire escapes, light: weight 1.01 — 1 post, 117 views, 3.7s watched, 9 shares+saves per 1,000 views
 
 **knob:cut**
-- short: weight 1.06 — 5 posts, 15 views, 4.2s watched, 0 shares+saves per 1,000 views
+- short: weight 1.05 — 6 posts, 14 views, 5.2s watched, 0 shares+saves per 1,000 views
 - tight: weight 1.02 — 9 posts, 112 views, 3.7s watched, 1 shares+saves per 1,000 views
-- full: weight 0.93 — 8 posts, 62 views, 3.5s watched, 4 shares+saves per 1,000 views
+- full: weight 0.94 — 8 posts, 62 views, 3.5s watched, 4 shares+saves per 1,000 views
 
 **knob:fact**
 - 2: weight 1.03 — 1 post, 16 views, 5.5s watched, 125 shares+saves per 1,000 views
@@ -2810,40 +2822,44 @@ No posts with numbers yet.
 
 **knob:kind**
 - meme: weight 1.07 — 14 posts, 116 views, 3.9s watched, 1 shares+saves per 1,000 views
-- thennow: weight 0.97 — 1 post, 2 views, 2.3s watched, 0 shares+saves per 1,000 views
+- thennow: weight 0.97 — 2 posts, 3 views, 4.2s watched, 0 shares+saves per 1,000 views
 - fact: weight 0.92 — 7 posts, 16 views, 2.6s watched, 12 shares+saves per 1,000 views
 
 **knob:line**
 - 23: weight 1.05 — 1 post, 162 views, 6.3s watched, 0 shares+saves per 1,000 views
 - 27: weight 1.04 — 1 post, 139 views, 4.2s watched, 0 shares+saves per 1,000 views
-- 12: weight 1.04 — 1 post, 112 views, 4.2s watched, 0 shares+saves per 1,000 views
 - 10: weight 1.04 — 2 posts, 153 views, 3.5s watched, 0 shares+saves per 1,000 views
 - 4: weight 1.03 — 1 post, 112 views, 4.4s watched, 0 shares+saves per 1,000 views
 - 26: weight 1.03 — 1 post, 142 views, 5.0s watched, 0 shares+saves per 1,000 views
-- 20: weight 1.02 — 1 post, 15 views, 3.2s watched, 0 shares+saves per 1,000 views
+- 12: weight 1.03 — 1 post, 112 views, 4.2s watched, 0 shares+saves per 1,000 views
 - 29: weight 1.01 — 1 post, 123 views, 4.0s watched, 0 shares+saves per 1,000 views
 - 25: weight 1.01 — 1 post, 7 views, 7.1s watched, 0 shares+saves per 1,000 views
+- 20: weight 1.01 — 1 post, 15 views, 3.2s watched, 0 shares+saves per 1,000 views
 - 14: weight 1.01 — 1 post, 117 views, 3.7s watched, 9 shares+saves per 1,000 views
 
 **knob:look**
-- film: weight 1.08 — 7 posts, 129 views, 4.2s watched, 3 shares+saves per 1,000 views
-- night: weight 1.01 — 5 posts, 112 views, 3.7s watched, 2 shares+saves per 1,000 views
+- film: weight 1.07 — 8 posts, 126 views, 4.5s watched, 3 shares+saves per 1,000 views
+- night: weight 1.02 — 5 posts, 112 views, 3.7s watched, 2 shares+saves per 1,000 views
 - clean: weight 0.99 — 2 posts, 8 views, 2.8s watched, 0 shares+saves per 1,000 views
 - natural: weight 0.98 — 4 posts, 72 views, 3.6s watched, 0 shares+saves per 1,000 views
-- warm: weight 0.91 — 4 posts, 62 views, 2.5s watched, 0 shares+saves per 1,000 views
+- warm: weight 0.92 — 4 posts, 62 views, 2.5s watched, 0 shares+saves per 1,000 views
 
 **knob:mood**
 - night: weight 1.06 — 3 posts, 117 views, 4.2s watched, 3 shares+saves per 1,000 views
 - day: weight 1.04 — 2 posts, 72 views, 3.5s watched, 0 shares+saves per 1,000 views
-- snow: weight 1.00 — 2 posts, 72 views, 3.6s watched, 0 shares+saves per 1,000 views
+- snow: weight 1.00 — 3 posts, 4 views, 5.0s watched, 0 shares+saves per 1,000 views
 
 **knob:pace**
 - bar: weight 1.06 — 3 posts, 117 views, 4.2s watched, 3 shares+saves per 1,000 views
-- beat2: weight 1.03 — 4 posts, 72 views, 3.5s watched, 0 shares+saves per 1,000 views
+- beat2: weight 1.02 — 5 posts, 15 views, 3.7s watched, 0 shares+saves per 1,000 views
 - 2: weight 1.02 — 5 posts, 112 views, 4.0s watched, 4 shares+saves per 1,000 views
-- 1: weight 0.93 — 10 posts, 42 views, 3.1s watched, 0 shares+saves per 1,000 views
+- 1: weight 0.94 — 10 posts, 42 views, 3.1s watched, 0 shares+saves per 1,000 views
 
-**retired** (no longer chosen: 8 posts clearly below typical, or 4 posts under the campaign's 25th percentile, 0.39)
+**knob:pair**
+- river: weight 1.00 — 1 post, 4 views, 6.2s watched, 0 shares+saves per 1,000 views
+- bridge: weight 0.97 — 1 post, 2 views, 2.3s watched, 0 shares+saves per 1,000 views
+
+**retired** (no longer chosen: 8 posts clearly below typical, or 4 posts under the campaign's 25th percentile, 0.40)
 - knob:look: warm
 
 ## tiny_code
@@ -3014,7 +3030,7 @@ No posts with numbers yet.
 
 **knob:ramp**
 - classic: weight 1.06 — 6 posts, 104 views, 3.0s watched, 12 shares+saves per 1,000 views
-- dots: weight 1.05 — 3 posts, 112 views, 2.6s watched, 6 shares+saves per 1,000 views
+- dots: weight 1.04 — 3 posts, 112 views, 2.6s watched, 6 shares+saves per 1,000 views
 - blocks: weight 0.96 — 3 posts, 107 views, 2.6s watched, 7 shares+saves per 1,000 views
 
 **knob:reel**
@@ -3033,82 +3049,82 @@ No posts with numbers yet.
 
 ## petri_dish
 
-14 posts counted (1 more are too new). Typical post: 170 views, 3.2 seconds watched.
+15 posts counted. Typical post: 174 views, 3.2 seconds watched.
 
 **song**
-- fixation: weight 1.04 — 1 post, 251 views, 2.6s watched, 8 shares+saves per 1,000 views
 - full_ride: weight 1.03 — 1 post, 191 views, 5.0s watched, 0 shares+saves per 1,000 views
+- fixation: weight 1.03 — 1 post, 251 views, 2.6s watched, 8 shares+saves per 1,000 views
+- talk: weight 1.02 — 5 posts, 189 views, 3.2s watched, 4 shares+saves per 1,000 views
 - passage_waiting: weight 1.02 — 1 post, 182 views, 3.5s watched, 11 shares+saves per 1,000 views
 - prologue: weight 1.01 — 1 post, 149 views, 3.8s watched, 0 shares+saves per 1,000 views
-- talk: weight 0.99 — 4 posts, 187 views, 3.2s watched, 4 shares+saves per 1,000 views
 - epilogue_dismissal: weight 0.99 — 2 posts, 156 views, 3.6s watched, 6 shares+saves per 1,000 views
-- suspended: weight 0.97 — 2 posts, 108 views, 2.3s watched, 5 shares+saves per 1,000 views
+- suspended: weight 0.96 — 2 posts, 108 views, 2.3s watched, 5 shares+saves per 1,000 views
 - wont_be_the_same_again: weight 0.95 — 2 posts, 102 views, 2.8s watched, 0 shares+saves per 1,000 views
 
 **section**
-- suspended/s04: weight 1.04 — 1 post, 167 views, 3.0s watched, 6 shares+saves per 1,000 views
-- fixation/s01: weight 1.04 — 1 post, 251 views, 2.6s watched, 8 shares+saves per 1,000 views
-- talk/s04: weight 1.03 — 1 post, 231 views, 4.2s watched, 9 shares+saves per 1,000 views
+- talk/s05: weight 1.07 — 1 post, 242 views, 3.4s watched, 4 shares+saves per 1,000 views
+- suspended/s04: weight 1.03 — 1 post, 167 views, 3.0s watched, 6 shares+saves per 1,000 views
 - full_ride/s01: weight 1.03 — 1 post, 191 views, 5.0s watched, 0 shares+saves per 1,000 views
+- fixation/s01: weight 1.03 — 1 post, 251 views, 2.6s watched, 8 shares+saves per 1,000 views
+- talk/s04: weight 1.02 — 1 post, 231 views, 4.2s watched, 9 shares+saves per 1,000 views
 - passage_waiting/s04: weight 1.02 — 1 post, 182 views, 3.5s watched, 11 shares+saves per 1,000 views
 - talk/s01: weight 1.01 — 1 post, 189 views, 3.0s watched, 5 shares+saves per 1,000 views
 - prologue/s08: weight 1.01 — 1 post, 149 views, 3.8s watched, 0 shares+saves per 1,000 views
 - epilogue_dismissal/s07: weight 1.00 — 1 post, 164 views, 2.5s watched, 12 shares+saves per 1,000 views
 - talk/s03-s04: weight 0.99 — 1 post, 174 views, 3.2s watched, 0 shares+saves per 1,000 views
-- epilogue_dismissal/s01: weight 0.99 — 1 post, 149 views, 4.7s watched, 0 shares+saves per 1,000 views
 
 **length**
-- under 10s: weight 1.04 — 4 posts, 158 views, 2.8s watched, 5 shares+saves per 1,000 views
-- under 20s: weight 1.00 — 9 posts, 174 views, 3.5s watched, 5 shares+saves per 1,000 views
+- under 10s: weight 1.06 — 5 posts, 167 views, 3.0s watched, 5 shares+saves per 1,000 views
+- under 20s: weight 0.98 — 9 posts, 174 views, 3.5s watched, 5 shares+saves per 1,000 views
 - 20-35s: weight 0.95 — 1 post, 186 views, 3.2s watched, 0 shares+saves per 1,000 views
 
 **hour posted** (shown, not learned: the publisher sets this)
-- 22:00: weight 1.06 — 2 posts, 199 views, 3.6s watched, 8 shares+saves per 1,000 views
-- 21:00: weight 1.04 — 1 post, 251 views, 2.6s watched, 8 shares+saves per 1,000 views
+- 22:00: weight 1.04 — 2 posts, 199 views, 3.6s watched, 8 shares+saves per 1,000 views
+- 21:00: weight 1.03 — 1 post, 251 views, 2.6s watched, 8 shares+saves per 1,000 views
 - 18:00: weight 1.03 — 1 post, 191 views, 5.0s watched, 0 shares+saves per 1,000 views
-- 15:00: weight 1.03 — 2 posts, 185 views, 3.3s watched, 8 shares+saves per 1,000 views
+- 15:00: weight 1.03 — 2 posts, 185 views, 3.2s watched, 8 shares+saves per 1,000 views
 - 17:00: weight 1.00 — 1 post, 164 views, 2.5s watched, 12 shares+saves per 1,000 views
+- 09:00: weight 1.00 — 4 posts, 167 views, 3.6s watched, 1 shares+saves per 1,000 views
 - 14:00: weight 0.98 — 1 post, 149 views, 3.7s watched, 0 shares+saves per 1,000 views
-- 12:00: weight 0.96 — 2 posts, 115 views, 2.5s watched, 0 shares+saves per 1,000 views
-- 09:00: weight 0.96 — 3 posts, 149 views, 3.8s watched, 0 shares+saves per 1,000 views
+- 12:00: weight 0.95 — 2 posts, 115 views, 2.5s watched, 0 shares+saves per 1,000 views
 - 20:00: weight 0.93 — 1 post, 50 views, 1.6s watched, 0 shares+saves per 1,000 views
 
 **caption**
-- a ring of digital slime mould, finding its own shortcuts.: weight 1.04 — 1 post, 167 views, 3.0s watched, 6 shares+saves per 1,000 views
-- 140,000 simulated slime-mould cells. three rules. no plan. nobody drew: weight 1.04 — 1 post, 251 views, 2.6s watched, 8 shares+saves per 1,000 views
-- it starts as noise. each cell smells left, ahead and right, turns, ste: weight 1.03 — 1 post, 231 views, 4.2s watched, 9 shares+saves per 1,000 views
+- a petri dish made of maths: weight 1.07 — 1 post, 242 views, 3.4s watched, 4 shares+saves per 1,000 views
 - a slime mould, simulated: weight 1.03 — 1 post, 191 views, 5.0s watched, 0 shares+saves per 1,000 views
+- a ring of digital slime mould, finding its own shortcuts.: weight 1.03 — 1 post, 167 views, 3.0s watched, 6 shares+saves per 1,000 views
+- 140,000 simulated slime-mould cells. three rules. no plan. nobody drew: weight 1.03 — 1 post, 251 views, 2.6s watched, 8 shares+saves per 1,000 views
 - no leader. still a network: weight 1.02 — 1 post, 182 views, 3.5s watched, 11 shares+saves per 1,000 views
+- it starts as noise. each cell smells left, ahead and right, turns, ste: weight 1.02 — 1 post, 231 views, 4.2s watched, 9 shares+saves per 1,000 views
 - simple rules, strange shapes: weight 1.01 — 1 post, 149 views, 3.8s watched, 0 shares+saves per 1,000 views
 - grown, not drawn: weight 1.01 — 1 post, 189 views, 3.0s watched, 5 shares+saves per 1,000 views
 - every vein here built itself: weight 1.00 — 1 post, 164 views, 2.5s watched, 12 shares+saves per 1,000 views
 - nobody drew this. it grew: weight 0.99 — 1 post, 174 views, 3.2s watched, 0 shares+saves per 1,000 views
-- 140,000 agents. three rules. no plan: weight 0.99 — 1 post, 149 views, 4.7s watched, 0 shares+saves per 1,000 views
 
 **knob:cut**
-- short: weight 1.04 — 4 posts, 158 views, 2.8s watched, 5 shares+saves per 1,000 views
-- tight: weight 1.01 — 7 posts, 182 views, 3.2s watched, 6 shares+saves per 1,000 views
-- full: weight 0.94 — 3 posts, 149 views, 3.7s watched, 0 shares+saves per 1,000 views
+- short: weight 1.06 — 5 posts, 167 views, 3.0s watched, 5 shares+saves per 1,000 views
+- tight: weight 1.00 — 7 posts, 182 views, 3.2s watched, 6 shares+saves per 1,000 views
+- full: weight 0.93 — 3 posts, 149 views, 3.7s watched, 0 shares+saves per 1,000 views
 
 **knob:palette**
-- violet: weight 1.05 — 3 posts, 182 views, 2.6s watched, 10 shares+saves per 1,000 views
-- gold: weight 1.00 — 7 posts, 186 views, 3.8s watched, 2 shares+saves per 1,000 views
-- bio: weight 1.00 — 2 posts, 111 views, 2.5s watched, 4 shares+saves per 1,000 views
-- ember: weight 0.94 — 2 posts, 112 views, 2.4s watched, 0 shares+saves per 1,000 views
+- violet: weight 1.04 — 3 posts, 182 views, 2.6s watched, 10 shares+saves per 1,000 views
+- bio: weight 1.04 — 3 posts, 167 views, 3.0s watched, 4 shares+saves per 1,000 views
+- gold: weight 0.98 — 7 posts, 186 views, 3.8s watched, 2 shares+saves per 1,000 views
+- ember: weight 0.93 — 2 posts, 112 views, 2.4s watched, 0 shares+saves per 1,000 views
 
 **knob:sense**
-- 6: weight 1.01 — 5 posts, 174 views, 3.7s watched, 2 shares+saves per 1,000 views
-- 14: weight 1.01 — 5 posts, 167 views, 3.2s watched, 6 shares+saves per 1,000 views
-- 9: weight 0.97 — 4 posts, 122 views, 2.2s watched, 5 shares+saves per 1,000 views
+- 14: weight 1.04 — 6 posts, 176 views, 3.3s watched, 5 shares+saves per 1,000 views
+- 6: weight 1.00 — 5 posts, 174 views, 3.7s watched, 2 shares+saves per 1,000 views
+- 9: weight 0.95 — 4 posts, 122 views, 2.2s watched, 5 shares+saves per 1,000 views
 
 **knob:start**
-- ring: weight 1.06 — 3 posts, 167 views, 3.8s watched, 2 shares+saves per 1,000 views
-- rain: weight 1.00 — 5 posts, 186 views, 3.2s watched, 5 shares+saves per 1,000 views
-- seeds: weight 0.95 — 6 posts, 149 views, 2.6s watched, 5 shares+saves per 1,000 views
+- ring: weight 1.05 — 3 posts, 167 views, 3.8s watched, 2 shares+saves per 1,000 views
+- rain: weight 0.99 — 5 posts, 186 views, 3.2s watched, 5 shares+saves per 1,000 views
+- seeds: weight 0.98 — 7 posts, 149 views, 2.6s watched, 5 shares+saves per 1,000 views
 
 **knob:steps**
-- 1: weight 1.04 — 9 posts, 182 views, 3.2s watched, 6 shares+saves per 1,000 views
-- 2: weight 0.94 — 5 posts, 149 views, 3.2s watched, 1 shares+saves per 1,000 views
+- 1: weight 1.02 — 9 posts, 182 views, 3.2s watched, 6 shares+saves per 1,000 views
+- 2: weight 0.98 — 6 posts, 158 views, 3.3s watched, 2 shares+saves per 1,000 views
 
 ## eye_tricks
 

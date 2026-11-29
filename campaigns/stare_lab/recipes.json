@@ -29,6 +29,27 @@
     "lilac",
     "teal"
    ]
+  },
+  "hue": {
+   "kind": [
+    "bezold",
+    "confetti",
+    "contrast",
+    "munker"
+   ],
+   "set": [
+    "pinkteal",
+    "redgreen",
+    "yellowblue"
+   ],
+   "page": [
+    "dark",
+    "light"
+   ],
+   "flip": [
+    "true",
+    "false"
+   ]
   }
  },
  "nightly": [
@@ -273,6 +294,108 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_stare_946415.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "stare",
+   "seed": 946415,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "autumn",
+    "hold": "long",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_stare_264413.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "stare",
+   "seed": 264413,
+   "window": [
+    149.34,
+    172.11
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "beach",
+    "hold": "long",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.66,
+    "bass": 0.32,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_hue_544238.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "hue",
+   "seed": 544238,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "confetti",
+    "set": "redgreen",
+    "page": "dark",
+    "flip": "false",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
- ]
+ ],
+ "odds": {
+  "hue": {
+   "kind": {
+    "bezold": 3.0,
+    "confetti": 3.0,
+    "contrast": 1.0,
+    "munker": 3.0
+   },
+   "flip": {
+    "true": 0.5,
+    "false": 0.5
+   }
+  }
+ }
 }
