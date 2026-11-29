@@ -72,7 +72,17 @@
     "h067",
     "h068",
     "h069",
-    "h070"
+    "h070",
+    "h071",
+    "h072",
+    "h073",
+    "h074",
+    "h075",
+    "h076",
+    "h077",
+    "h078",
+    "h079",
+    "h080"
    ],
    "look": [
     "citrus",
@@ -88,6 +98,17 @@
    "face": [
     "round",
     "strong"
+   ],
+   "kind": [
+    "song",
+    "friend",
+    "self",
+    "list",
+    "two-beat"
+   ],
+   "reveal": [
+    "beat",
+    "none"
    ]
   }
  },
@@ -871,6 +892,98 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_notes_her_746290.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "notes_her",
+   "seed": 746290,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": {
+    "caption": "my skincare routine is 11 steps and my sleep schedule is a crime scene",
+    "kind": "self",
+    "reveal_sec": 2.67
+   },
+   "knobs": {
+    "line": "h014",
+    "kind": "self",
+    "look": "rainbow",
+    "ink": "white",
+    "face": "strong",
+    "reveal": "beat",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "fixation",
+   "file": "fixation_s03_notes_her_792086.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "notes_her",
+   "seed": 792086,
+   "window": [
+    103.81,
+    113.79
+   ],
+   "plan": {
+    "caption": "crying in the car is cheaper than therapy and the acoustics are better",
+    "kind": "self",
+    "reveal_sec": 3.3
+   },
+   "knobs": {
+    "line": "h036",
+    "kind": "self",
+    "look": "rainbow",
+    "ink": "white",
+    "face": "strong",
+    "reveal": "beat",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.89,
+    "bass": 0.77,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
- ]
+ ],
+ "odds": {
+  "notes_her": {
+   "look": {
+    "citrus": 2.0,
+    "rainbow": 3.0
+   },
+   "ink": {
+    "black": 2.0,
+    "white": 3.0
+   },
+   "face": {
+    "round": 2.0,
+    "strong": 3.0
+   },
+   "reveal": {
+    "beat": 3.0,
+    "none": 1.0
+   }
+  }
+ }
 }

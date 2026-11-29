@@ -2472,7 +2472,7 @@ No posts with numbers yet.
 22 posts counted. Typical post: 149 views, 5.6 seconds watched.
 
 **song**
-- full_ride: weight 1.10 — 4 posts, 166 views, 6.2s watched, 5 shares+saves per 1,000 views
+- full_ride: weight 1.10 — 4 posts, 167 views, 6.2s watched, 5 shares+saves per 1,000 views
 - suspended: weight 1.04 — 1 post, 1113 views, 5.6s watched, 1 shares+saves per 1,000 views
 - talk: weight 1.03 — 3 posts, 152 views, 6.3s watched, 2 shares+saves per 1,000 views
 - prologue: weight 1.00 — 5 posts, 145 views, 6.2s watched, 5 shares+saves per 1,000 views
@@ -2486,7 +2486,7 @@ No posts with numbers yet.
 **section**
 - talk/s02: weight 1.06 — 1 post, 167 views, 4.6s watched, 6 shares+saves per 1,000 views
 - full_ride/s04: weight 1.06 — 1 post, 171 views, 8.8s watched, 6 shares+saves per 1,000 views
-- full_ride/s01: weight 1.06 — 1 post, 163 views, 6.2s watched, 12 shares+saves per 1,000 views
+- full_ride/s01: weight 1.06 — 1 post, 164 views, 6.2s watched, 12 shares+saves per 1,000 views
 - suspended/s02: weight 1.04 — 1 post, 1113 views, 5.6s watched, 1 shares+saves per 1,000 views
 - prologue/s07: weight 1.04 — 1 post, 145 views, 6.8s watched, 14 shares+saves per 1,000 views
 - prologue/s02: weight 1.04 — 1 post, 192 views, 8.0s watched, 5 shares+saves per 1,000 views
@@ -2501,7 +2501,7 @@ No posts with numbers yet.
 - 20-35s: weight 0.88 — 6 posts, 131 views, 5.9s watched, 4 shares+saves per 1,000 views
 
 **hour posted** (shown, not learned: the publisher sets this)
-- 20:00: weight 1.04 — 5 posts, 163 views, 6.2s watched, 5 shares+saves per 1,000 views
+- 20:00: weight 1.04 — 5 posts, 164 views, 6.2s watched, 5 shares+saves per 1,000 views
 - 14:00: weight 1.02 — 2 posts, 167 views, 6.8s watched, 6 shares+saves per 1,000 views
 - 11:00: weight 1.02 — 3 posts, 158 views, 4.7s watched, 0 shares+saves per 1,000 views
 - 16:00: weight 1.00 — 3 posts, 137 views, 6.2s watched, 5 shares+saves per 1,000 views
@@ -2521,17 +2521,17 @@ No posts with numbers yet.
 - nothing here is made up except the soundtrack: weight 0.99 — 1 post, 158 views, 4.6s watched, 0 shares+saves per 1,000 views
 
 **knob:cut**
-- tight: weight 1.09 — 8 posts, 155 views, 6.3s watched, 5 shares+saves per 1,000 views
+- tight: weight 1.08 — 8 posts, 155 views, 6.3s watched, 5 shares+saves per 1,000 views
 - short: weight 1.04 — 7 posts, 170 views, 5.5s watched, 2 shares+saves per 1,000 views
 - full: weight 0.88 — 7 posts, 132 views, 6.2s watched, 3 shares+saves per 1,000 views
 
 **knob:hook**
 - question: weight 1.02 — 13 posts, 152 views, 6.2s watched, 3 shares+saves per 1,000 views
-- fact: weight 0.97 — 9 posts, 146 views, 5.3s watched, 4 shares+saves per 1,000 views
+- fact: weight 0.98 — 9 posts, 146 views, 5.3s watched, 4 shares+saves per 1,000 views
 
 **knob:palette**
 - marble: weight 1.06 — 2 posts, 162 views, 6.8s watched, 3 shares+saves per 1,000 views
-- paper: weight 1.05 — 8 posts, 154 views, 5.9s watched, 2 shares+saves per 1,000 views
+- paper: weight 1.05 — 8 posts, 155 views, 5.9s watched, 2 shares+saves per 1,000 views
 - ember: weight 1.00 — 6 posts, 151 views, 5.1s watched, 5 shares+saves per 1,000 views
 - blueprint: weight 0.95 — 2 posts, 134 views, 5.9s watched, 7 shares+saves per 1,000 views
 - night: weight 0.94 — 4 posts, 145 views, 5.9s watched, 1 shares+saves per 1,000 views
