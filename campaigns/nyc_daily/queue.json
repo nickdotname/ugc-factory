@@ -1,4 +1,91 @@
 {
-  "generated_at": "2026-11-29T08:32:07.171985Z",
-  "items": []
+  "generated_at": "2026-11-29T09:10:23.240373Z",
+  "items": [
+    {
+      "id": "67211289-7cc1-4a9b-b680-d23193865cbb",
+      "scheduled_for": "2026-11-29T12:45:00-05:00",
+      "rendered_at": "2026-11-29T09:10:23.240373Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-11-29/67211289-7cc1-4a9b-b680-d23193865cbb.mp4",
+      "caption": "this city has no off switch\n🎧 Prologue: Before – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.442,
+        "anchor_y": 0.399,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
+      "posts": [],
+      "captions": {
+        "instagram": "this city has no off switch\n🎧 Prologue: Before – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nlink in bio to stream Prologue: Before"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "388d4f33-3077-4b42-b5a0-724e1ad0f8fe",
+      "scheduled_for": "2026-11-29T18:15:00-05:00",
+      "rendered_at": "2026-11-29T09:10:23.240373Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-11-29/388d4f33-3077-4b42-b5a0-724e1ad0f8fe.mp4",
+      "caption": "the streets were built for this tempo\n🎧 Epilogue: Dismissal – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.438,
+        "anchor_y": 0.513,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Epilogue: Dismissal – @close__quarters (EDUCATION, out now)",
+      "posts": [],
+      "captions": {
+        "instagram": "the streets were built for this tempo\n🎧 Epilogue: Dismissal – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nstream Epilogue: Dismissal: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }
