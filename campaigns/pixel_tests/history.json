@@ -643,6 +643,40 @@
       "overlay": null,
       "lineup_id": null,
       "variants": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-11-29T12:43:29.338399Z",
+      "item_id": "ef291a9c-7f86-4939-be9e-d500caeb5c1d",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "your ears are allowed to help\n🎧 Subway Maintenance – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "title": null,
+      "creative": "subway_maintenance",
+      "captions": {
+        "instagram": "your ears are allowed to help\n🎧 Subway Maintenance – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Subway Maintenance"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.717,
+        "anchor_y": 0.711,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
     }
   ]
 }
