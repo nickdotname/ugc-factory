@@ -929,6 +929,191 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "suspended",
+   "file": "suspended_s02_ascii_765062.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "ascii",
+   "seed": 765062,
+   "window": [
+    30.71,
+    44.56
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "hoops",
+    "pixel_cuts": "none",
+    "pixel_sky": "dawn",
+    "pixel_weather": "rain",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.69,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "prologue",
+   "file": "prologue_s10_ascii_991334.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "ascii",
+   "seed": 991334,
+   "window": [
+    230.11,
+    243.2
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "court",
+    "pixel_cuts": "bars",
+    "pixel_sky": "night",
+    "pixel_weather": "clear",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.65,
+    "bass": 0.52,
+    "other": 0.91
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "full_ride",
+   "file": "full-ride_s03_ascii_222839.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "ascii",
+   "seed": 222839,
+   "window": [
+    51.55,
+    68.37
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "court",
+    "pixel_cuts": "bars",
+    "pixel_sky": "night",
+    "pixel_weather": "rain",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.72,
+    "bass": 0.71,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_ascii_902903.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "ascii",
+   "seed": 902903,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "goldfish",
+    "ramp": "blocks",
+    "palette": "sunset",
+    "layout": "code",
+    "sparks": "1.0",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_ascii_432496.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "ascii",
+   "seed": 432496,
+   "window": [
+    58.23,
+    70.51
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "boulder",
+    "ramp": "texture",
+    "palette": "sunset",
+    "layout": "clean",
+    "sparks": "1.6",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.7,
+    "bass": 0.75,
+    "other": 0.5
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
- ]
+ ],
+ "odds": {
+  "ascii": {
+   "scene": {
+    "planet": 0.0,
+    "boulder": 1.0,
+    "jelly": 1.0,
+    "aurora": 0.0,
+    "daisies": 0.0,
+    "galaxy": 4.0,
+    "goldfish": 1.0,
+    "wild": 2.0,
+    "bridge": 4.0,
+    "court": 5.0,
+    "hoops": 2.0,
+    "subway": 4.0
+   },
+   "pixel_weather": {
+    "clear": 2.0,
+    "rain": 1.0,
+    "snow": 1.0
+   },
+   "ramp": {
+    "blocks": 1.0,
+    "classic": 1.0,
+    "dense": 1.0,
+    "texture": 1.0
+   },
+   "layout": {
+    "code": 3.0,
+    "clean": 1.0
+   }
+  }
+ }
 }
