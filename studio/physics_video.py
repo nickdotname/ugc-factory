@@ -1,23 +1,30 @@
 #!/usr/bin/env python3
-"""The physics-sims account: satisfying simulations where every collision lands on a hit from the song.
+"""The physics-sims account (@physics.bounce.lab): a ball under gravity where every collision lands on a hit from the song.
 
     python studio/physics_video.py SONG_DIR SEED OUT.mp4        (CQ_WINDOW="t0,t1" picks the stretch of the song)
+    python studio/physics_video.py SONG_DIR SEED OUT.png --frames 0,60,300      (a contact sheet instead of a video)
 
-The nightly job's renderer for the "physics" style (studio/nightly.py). The hits are found in one stem (all the
-drums, the kick, the bass, or the melody in "other"), and the simulation is solved backwards from them: the ball
-leaves one wall and arrives at the next exactly on the next hit, so what you see bounce is what you hear.
-Scenes (a knob): circle and square (a ball in an arena that fills the screen), rings (a ball inside rotating rings
-with gaps; on the big hits it escapes and the ring shatters), pendulum (a pendulum wave tuned to the tempo,
-realigning every four bars, each bob flashing as it passes the bottom on a hit).
-In circle and square something builds with every bounce, and the first frame says what (the `rule` knob), because a
-ball that only bounces gives nobody a reason to stay:
-  grow      the ball gets bigger every bounce, until on the last note it fills the arena
-  lines     every bounce leaves a line from where it hit to the ball: a web that thickens to the end
-  multiply  the balls keep doubling (1, 2, 4 ... 32), every one of them landing on every note
-Palette, trail, hit source and the opening line are knobs too. The ball is already flying in frame 0.
+The nightly job's renderer for the "physics" style (studio/nightly.py). The hits come from the song's Ableton project
+(MIDI notes and arranged audio attacks, studio/als_hits.py + project_sync.py, each confirmed in the stems), and the
+flight between two hits is solved backwards from them: a parabola under one gravity that leaves one wall and arrives at
+the next exactly in the frame the hit is heard in. Of all the places on the wall it could arrive at, the solver takes
+the one whose launch looks most like a true reflection of the arrival (`solve`), so what you see is a ball falling and
+bouncing, and what you hear is the song.
+
+Two scenes (the `scene` knob), each opening on a question the video answers:
+  rings   a ball inside 3-7 rotating rings, each with a gap. On chosen strong hits it reaches the gap exactly as the
+          gap comes round, the ring shatters, and it is out into the next. Frame 0: "will it escape?" and the rings
+          left (counted from the sim). The last ring goes near the end, the ball falls free: "escaped after N bounces".
+  circle  one big arena, and something builds every bounce (the `rule` knob):
+            grow      the ball gets bigger every bounce until on the last hit it fills the arena
+            lines     every bounce leaves a line from where it hit to the ball: a web that thickens to the end
+            multiply  the ball splits in two at fixed points (1, 2, 4 ... 32), every ball landing on every hit
+Retired 2026-11-24: square (the two posts were the account's worst: 132 views, one skipped by 85%) and pendulum (its
+bobs never touched a hit: the motion was not the song). Palette, trail, hit source and the opening line are knobs.
+Every number on screen is counted from the simulation. Text stays inside x 96-930, y 260-1500 (Instagram's UI).
 """
-import json, math, os, random, subprocess, sys
-import numpy as np, cv2, librosa, soundfile as sf
+import bisect, json, math, os, random, subprocess, sys
+import numpy as np, cv2, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
@@ -30,7 +37,11 @@ import polish as _polish
 W, H = 1080, 1920
 # 60 fps: half the timing error of 30 (a collision lands within 8 ms of its hit) and smoother flight; Reels keep 60
 FPS = int(os.environ.get('CQ_FPS', 60)); audio.FPS = FPS
-CX, CY = W / 2, H * 0.47
+CX, CY = W / 2, 885.0          # the arena's centre: its top clears the question, its bottom the counter
+A = 450.0                      # the arena's radius (the circle scene and the outermost ring)
+WALL = 9                       # wall thickness: a ball touches the wall's inner edge, A - WALL/2
+G = 2600.0                     # gravity, px/s^2 (a fall across the arena takes ~0.6 s, about a beat)
+TOP, BOTTOM, LEFT, RIGHT = 260, 1500, 96, 930    # where text may go: clear of Instagram's own buttons and captions
 PALETTES = {'neon': [(255, 60, 200), (60, 200, 255), (255, 220, 60), (120, 255, 140), (180, 110, 255)],
             'sunset': [(255, 120, 80), (255, 190, 90), (255, 90, 140), (200, 80, 200), (255, 230, 160)],
             'ice': [(120, 220, 255), (180, 240, 255), (90, 140, 255), (200, 200, 255), (60, 255, 230)],
@@ -38,18 +49,10 @@ PALETTES = {'neon': [(255, 60, 200), (60, 200, 255), (255, 220, 60), (120, 255, 
             'rainbow': [(255, 70, 70), (255, 170, 50), (250, 240, 70), (70, 230, 110), (70, 160, 255), (170, 90, 255)]}
 
 
-def font(size):
-    for p in (os.path.join(REPO, 'fonts', 'Montserrat-ExtraBold.ttf'), os.path.join(REPO, 'fonts', 'Poppins-Bold.ttf')):
-        if os.path.exists(p): return ImageFont.truetype(p, size)
+def font(size, path=None):
+    for p in ([path] if path else []) + [os.path.join(REPO, 'fonts', 'Montserrat-ExtraBold.ttf'), os.path.join(REPO, 'fonts', 'Poppins-Bold.ttf')]:
+        if p and os.path.exists(p): return ImageFont.truetype(p, size)
     return ImageFont.load_default()
-
-
-def stem_hits(song_dir, stem, t0, t1):
-    """Hits in one stem, as (seconds from t0, strength), to the millisecond (studio/mathviz/beat.py)."""
-    s = json.load(open(os.path.join(song_dir, 'song.json'))); off = float(s.get('stems_start_sec') or 0)
-    y, sr = audio.read(os.path.join(song_dir, 'stems', stem + '.ogg'), t0 - off, t1 - off)
-    t, st = audio.onsets(y, sr, min_gap=0.09)
-    return [(float(x), float(v)) for x, v in zip(t, st) if x < t1 - t0]
 
 
 def thin(hits, n, gap):
@@ -61,44 +64,127 @@ def thin(hits, n, gap):
     return sorted(f for f, _ in out)
 
 
+# ---------------------------------------------------------------- the simulation
+class Seg:
+    """One free flight: from frame f at (x, y) with velocity (vx, vy) under gravity g, until the next contact."""
+    __slots__ = ('f', 'x', 'y', 'vx', 'vy', 'g')
+
+    def __init__(self, f, x, y, vx, vy, g): self.f, self.x, self.y, self.vx, self.vy, self.g = f, x, y, vx, vy, g
+
+    def at(self, i):
+        dt = (i - self.f) / FPS
+        return self.x + self.vx * dt, self.y + self.vy * dt + 0.5 * self.g * dt * dt
+
+    def vel(self, i):
+        dt = (i - self.f) / FPS
+        return self.vx, self.vy + self.g * dt
+
+
+def solve(hits, reach, rng, p, f, vin=None, k0=0, k1=None, passes=(), gap_ok=None):
+    """Flights through contacts k0..k1-1, each touching its wall exactly at its hit's frame.
+
+    hits: the frames; reach(k): how far from the centre the ball's centre is when it touches wall k; p, f: where the
+    ball is and at which frame; vin: its velocity there if it has just hit a wall (else None); passes: contacts where
+    it goes through (a ring's gap) instead of bouncing; gap_ok(angles, k): where contact k may land.
+    For each flight, 144 places on the wall are tried: the parabola that gets there in time must stay inside, and of
+    those, the launch closest to a mirror reflection of the arrival (and to its speed) wins, with a little chance so
+    no two videos trace the same path. Gravity is halved for a flight only when no parabola under it fits (a long wait
+    between two hits), down to a straight line, which always fits a circle.
+    -> segments (one per flight), the velocity at the last contact"""
+    k1 = len(hits) if k1 is None else k1
+    segs = []; ang = np.linspace(0, 2 * math.pi, 144, endpoint=False)
+    s = np.linspace(0.06, 0.94, 12)[:, None]
+    for k in range(k0, k1):
+        T = max(1, hits[k] - f) / FPS; R = reach(k)
+        R0 = math.hypot(p[0] - CX, p[1] - CY) if vin is not None else R
+        lim = R + max(0.0, R0 - R) * (1 - s) + 0.5                     # a growing ball: the wall comes in during the flight
+        a = ang + rng.uniform(0, 2 * math.pi / 144); cx, cy = CX + R * np.cos(a), CY + R * np.sin(a)
+        allowed = gap_ok(a, k) if gap_ok else np.ones(len(a), bool)
+        for g in (G, G / 2, G / 4, G / 8, 0.0):
+            vx = (cx - p[0]) / T; vy = (cy - p[1]) / T - 0.5 * g * T
+            X = p[0] + vx * s * T; Y = p[1] + vy * s * T + 0.5 * g * (s * T) ** 2
+            ok = allowed & (np.hypot(X - CX, Y - CY) <= lim).all(axis=0)
+            if ok.any(): break
+        if not ok.any(): ok = allowed if allowed.any() else np.ones(len(a), bool)
+        spd = np.hypot(vx, vy) + 1e-6
+        if vin is not None:
+            nx, ny = p[0] - CX, p[1] - CY; nn = math.hypot(nx, ny) or 1.0; nx, ny = nx / nn, ny / nn
+            ix, iy = vin
+            if (k - 1) not in passes:                                   # a bounce: the mirror of the arrival
+                d = ix * nx + iy * ny; ix, iy = ix - 2 * d * nx, iy - 2 * d * ny
+            isp = math.hypot(ix, iy) + 1e-6
+            dang = np.arccos(np.clip((vx * ix + vy * iy) / (spd * isp), -1, 1))
+            dspd = np.abs(np.log(spd / isp))
+        else:
+            dang = np.zeros(len(a)); dspd = np.abs(np.log(spd / (1.6 * R + 200)))
+        chord = np.hypot(cx - p[0], cy - p[1]) / (2 * R)
+        score = dang + 0.45 * dspd + 4 * np.clip(0.5 - chord, 0, None) + np.array([rng.random() for _ in a]) * 0.18
+        score[~ok] = np.inf
+        j = int(np.argmin(score))
+        segs.append(Seg(f, p[0], p[1], float(vx[j]), float(vy[j]), g))
+        vin = (float(vx[j]), float(vy[j] + g * T)); p = (float(cx[j]), float(cy[j])); f = hits[k]
+    return segs, p, f, vin
+
+
+def bounce_after(p, f, vin, through=False):
+    """The flight after the last contact: a true reflection (or straight on, through a gap) under full gravity."""
+    ix, iy = vin
+    if not through:
+        nx, ny = p[0] - CX, p[1] - CY; nn = math.hypot(nx, ny) or 1.0; nx, ny = nx / nn, ny / nn
+        d = ix * nx + iy * ny; ix, iy = ix - 2 * d * nx, iy - 2 * d * ny
+    return Seg(f, p[0], p[1], ix, iy, G)
+
+
+class Path:
+    """A ball's whole flight: segments sorted by start frame."""
+
+    def __init__(self, segs, born=0):
+        self.segs = segs; self.fs = [s.f for s in segs]; self.born = born
+
+    def seg(self, i): return self.segs[max(0, bisect.bisect_right(self.fs, i) - 1)]
+
+    def at(self, i): return self.seg(i).at(i)
+
+
+# ---------------------------------------------------------------- the video
 class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
         r = random.Random(seed); self.r = r
-        self.scene = K.pick('scene', ['circle', 'square', 'rings', 'pendulum'], r, weights=[4, 3, 3, 1])
+        self.scene = K.pick('scene', ['rings', 'circle'], r, weights=[5, 4])
         # what the ball follows: the kick and snare most of the time (the groove you feel), sometimes the kick alone or
         # the lead line. Not the bass: a held bass note has no attack you can see a ball hit.
         self.source = K.pick('hits', ['drums', 'kick', 'melody'], r, weights=[0.6, 0.2, 0.2])
-        self.pal = [np.array(c, np.float32) for c in PALETTES[K.pick('palette', sorted(PALETTES), r)]]
+        self.pal_name = K.pick('palette', sorted(PALETTES), r)
+        self.pal = [np.array(c, np.float32) for c in PALETTES[self.pal_name]]
         self.trail = K.pick('trail', ['long', 'short', 'ribbon'], r)
-        self.hook = K.pick('hook', ['song', 'hits', 'none'], r)
-        self.rule = K.pick('rule', ['grow', 'lines', 'multiply'], r) if self.scene in ('circle', 'square') else None
+        # ask = the scene's question in frame 0; song = that every bounce is from the song; none = the picture alone
+        self.hook = K.pick('hook', ['ask', 'song', 'none'], r, weights=[3, 1, 1])
+        self.rule = K.pick('rule', ['grow', 'lines', 'multiply'], r) if self.scene == 'circle' else None
         a = audio.load(self.slug, t0, t1); self.n = n = a['n']; self.spb = a['spb']
-        # every collision comes from the song's Ableton project: its MIDI notes and the attacks in its arranged audio
-        # clips, lined up with the master to a few milliseconds (studio/als_hits.py, studio/project_sync.py)
         P = audio.project(self.slug, t0, t1)
         if P is None: sys.exit('no project hits for %s: run studio/als_hits.py on its Ableton project, then studio/project_sync.py' % self.slug)
         self.split_loop(P, t0, t1)
         to_f = lambda x: int(round(x * FPS))                      # the frame the hit is heard in
-        gap = int(round((0.2 if self.scene != 'pendulum' else 0.1) * FPS))
+        gap = int(round(0.2 * FPS))                               # a ball needs a fifth of a second to cross: no flams
         drums = P['kick'] + P['snare']
         if len(thin([(to_f(x), st) for x, st in drums], n, gap)) < 8: drums = sorted(drums + P['hats'] + P['drums'])   # a sparse kit: its hats too
         pick = {'drums': drums, 'kick': P['kick'] or drums, 'melody': P['lead']}[self.source]
         hits = [(to_f(x), st) for x, st in pick]
         if len(thin(hits, n, gap)) < 8:                           # that part is quiet here: the drums instead
             hits = [(to_f(x), st) for x, st in drums]; self.source = 'drums'
-        self.kick = audio.hits(np.array([to_f(x) for x, _ in (P['kick'] or drums)], int), n, 6.0)
+        kicks = set(to_f(x) for x, _ in P['kick'])
         self.strength = {}
-        for f, st in hits: self.strength[f] = max(st, self.strength.get(f, 0.0))
-        self.bass = np.convolve(a['bass'], np.ones(5) / 5, 'same')
+        for f, st in hits: self.strength[f] = max(st + (0.5 if any(abs(f - q) <= 1 for q in kicks) else 0.0), self.strength.get(f, 0.0))
         self.hits = [int(h) for h in thin(hits, n, gap)]
         self.flash = audio.hits(np.array(self.hits), n, 9.0)
         song = json.load(open(os.path.join(song_dir, 'song.json'))); self.title = song.get('title', self.slug)
         self.credit = '♪ %s — %s' % (self.title.lower(), song.get('artist', 'Close Quarters').lower())
-        self.f_hook, self.f_small, self.f_count = font(64), font(30), font(40)
         sans = next((p for p in ('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', '/Library/Fonts/Arial Unicode.ttf') if os.path.exists(p)), None)
-        if sans: self.f_small = ImageFont.truetype(sans, 28)
+        self.f_small = ImageFont.truetype(sans, 28) if sans else font(28)
         self.trail_img = np.zeros((H, W, 3), np.float32)
+        self.bg = self.background()
+        self.prev = {}
         getattr(self, 'setup_' + self.scene)()
 
     def split_loop(self, P, t0, t1):
@@ -115,189 +201,265 @@ class Video:
         for k in ('kick', 'snare', 'hats'): P[k].sort()
         P['drums'] = []
 
-    # ---------------------------------------------------------------- scenes: a path through the hits
-    def wall_path(self, R_of, rng):
-        """Points on a wall, one per hit. Each flight crosses most of the way over (that is what reads as a bounce):
-        a long gap between hits is a long chord, a short one a shorter chord, never a skim along the wall."""
-        gaps = np.diff(self.hits) if len(self.hits) > 1 else np.array([FPS / 2]); med = max(FPS / 7.5, float(np.median(gaps)))
-        ang = rng.uniform(0, 2 * math.pi); pts = [(self.hits[0] if self.hits else 0, ang)]; side = 1
-        drift = rng.uniform(0.25, 0.6)                                          # the path turns a little each time: star shapes, not one line
-        for k in range(1, len(self.hits)):
-            dt = self.hits[k] - self.hits[k - 1]
-            chord = float(np.clip(0.6 + 0.4 * dt / med, 0.6, 0.995))            # as a share of the diameter
-            turn = math.pi - 2 * math.acos(chord)                                # the angle a chord that long spans
-            if rng.random() < 0.3: side = -side
-            ang += side * turn + drift + rng.uniform(-0.1, 0.1)
-            pts.append((self.hits[k], ang))
-        return pts
+    def background(self):
+        """Near black, lit a little from the arena's middle in the palette's first colour, darker to the corners."""
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        d = np.hypot(xx - CX, (yy - CY) * 0.9) / 900.0
+        glow = np.clip(1 - d, 0, 1) ** 2
+        base = np.array([6, 5, 10], np.float32)
+        return base + glow[..., None] * (self.pal[0] * 0.035 + 3)
 
-    def setup_circle(self): self.A = 480.0; self.setup_bounce()
+    # ---------------------------------------------------------------- scenes
+    def lead_in(self, R):
+        """Where the ball is in frame 0: already falling, somewhere in the upper half of its arena."""
+        q = self.r.uniform(-2.4, -0.7); d = self.r.uniform(0.25, 0.55) * R
+        return (CX + d * math.cos(q), CY + d * math.sin(q))
 
-    def setup_square(self): self.A = 470.0; self.setup_bounce()
-
-    def setup_bounce(self):
-        """One ball's path through the hits, and for `multiply` the balls that split off it: each new ball leaves from
-        where its parent just hit and takes its own way round, and all of them reach a wall on every note."""
-        N = len(self.hits); self.pts = self.wall_path(None, self.r); self.paths = [(0, self.pts)]
-        if self.rule == 'multiply' and N > 4:
-            stages = 5 if N >= 30 else 4 if N >= 16 else 3
+    def setup_circle(self):
+        N = len(self.hits); self.R0 = 26.0 if self.rule != 'multiply' else 22.0
+        if self.rule == 'grow':                                  # on the last hit it fills the arena
+            self.radii = [self.R0 + (A - WALL / 2 - 10 - self.R0) * (j / max(1, N - 1)) ** 1.6 for j in range(N)]
+        else: self.radii = [self.R0] * N
+        reach = lambda k: A - WALL / 2 - self.radii[min(k, N - 1)]
+        # one more wall just after the video ends, so the flight after the last hit stays in the arena (it is never
+        # seen landing); a full-grown ball just sits there
+        ext = self.hits + [max(self.n + 1, self.hits[-1] + int(np.median(np.diff(self.hits))) if N > 1 else self.n + 1)]
+        tail = lambda segs, p, f, vin: segs + [Seg(f, p[0], p[1], 0.0, 0.0, 0.0)] if self.rule == 'grow' else segs
+        segs, p, f, vin = solve(ext if self.rule != 'grow' else self.hits, reach, random.Random(self.r.random()), self.lead_in(reach(0)), 0)
+        self.paths = [Path(tail(segs, p, f, vin))]
+        self.contacts = [(h, self.paths[0].segs[k + 1].x, self.paths[0].segs[k + 1].y) for k, h in enumerate(self.hits)]
+        self.cf = list(self.hits); self.splits = []
+        if self.rule == 'multiply' and N > 5:
+            stages = 5 if N >= 30 else 4 if N >= 18 else 3
             for m in range(1, stages + 1):
-                at = max(1, min(N - 1, int(round(N * m / (stages + 1)))))
-                for _, parent in list(self.paths):
-                    own = self.wall_path(None, random.Random(self.r.random())); d = parent[at][1] - own[at][1]
-                    self.paths.append((at, [(h, a + d) for h, a in own]))
-
-    def ball_r(self, j):
-        """The ball's radius as it reaches its j-th wall."""
-        if self.rule != 'grow': return 26.0
-        return 26.0 + (self.A * 0.9 - 26.0) * (j / max(1, len(self.hits) - 1)) ** 1.5
+                at = max(1, min(N - 2, int(round(N * m / (stages + 1.5)))))
+                self.splits.append(self.hits[at])
+                for parent in list(self.paths):
+                    s0 = parent.seg(self.hits[at]); px, py = s0.x, s0.y               # where the parent bounces on that hit
+                    prev = parent.seg(self.hits[at] - 1); vx, vy = prev.vel(self.hits[at])
+                    rot = self.r.choice([-1, 1]) * self.r.uniform(0.5, 1.1)          # the copy leaves at its own angle
+                    vx, vy = vx * math.cos(rot) - vy * math.sin(rot), vx * math.sin(rot) + vy * math.cos(rot)
+                    own, p2, f2, v2 = solve(ext, reach, random.Random(self.r.random()), (px, py), self.hits[at], (vx, vy), k0=at + 1)
+                    self.paths.append(Path(own, born=self.hits[at]))
 
     def setup_rings(self):
-        self.rings = [210 + 66 * j for j in range(5)]; self.gap = 0.55; self.spin = [0.9 * (-1) ** j * (1 + 0.15 * j) for j in range(5)]
-        bigs = [h for h in self.hits if self.kick[h] > 0.85]
-        step = max(1, len(bigs) // 5); self.escapes = [int(b) for b in bigs[step::step][:4]] if bigs else []
-        self.level = lambda i: sum(1 for e in self.escapes if e <= i)
-        self.pts = []; ang = self.r.uniform(0, 6.28)
-        for h in self.hits:
-            lvl = self.level(h - 1)
-            if h in self.escapes: ang = self.gap_angle(lvl, h)                 # this hit is the escape: aim for the gap
-            else:
-                g = self.gap_angle(lvl, h); ang = ang + math.pi + self.r.uniform(-0.9, 0.9)
-                if abs((ang - g + math.pi) % (2 * math.pi) - math.pi) < self.gap: ang += 2 * self.gap   # never through the gap by accident
-            self.pts.append((h, ang))
-        self.shards = []; self.paths = [(0, self.pts)]
+        N = len(self.hits); dur = self.n / FPS; self.R0 = 19.0
+        nr = int(np.clip(round(dur / 2.3), 3, 7))
+        while nr > 2 and N < 2 * nr + 1: nr -= 1
+        self.rings = [float(x) for x in np.linspace(150, A, nr)]
+        # the escapes: strong hits spread through the video, a little closer together towards the end, the last one
+        # near the end so the payoff lands before the loop. At least one bounce inside every ring first.
+        esc, last = [], -1
+        for j in range(nr):
+            tgt = 0.13 * self.n + (self.n - 0.9 * FPS - 0.13 * self.n) * (j / max(1, nr - 1)) ** 0.9   # the last ~0.9 s before the end
+            lo, hi = last + 2, N - 1 - 2 * (nr - 1 - j)
+            if lo > hi: break
+            win = 0.45 * self.n / nr
+            cand = [k for k in range(lo, hi + 1) if abs(self.hits[k] - tgt) < win] or [min(range(lo, hi + 1), key=lambda k: abs(self.hits[k] - tgt))]
+            k = max(cand, key=lambda k: self.strength.get(self.hits[k], 0) - abs(self.hits[k] - tgt) / (2.0 * win))
+            esc.append(k); last = k
+        self.esc = esc; nr = len(esc)
+        self.rings = [float(x) for x in np.linspace(150, A, nr)]
+        self.esc_f = [self.hits[k] for k in self.esc]
+        self.half = [min(0.5, 2.6 * self.R0 / Rr) for Rr in self.rings]          # the gap: about two and a half balls wide
+        self.spin, self.phase = [0.0] * nr, [0.0] * nr
+        lvl = lambda k: sum(1 for e in self.esc if e < k)
+        reach = lambda k: self.rings[min(lvl(k), nr - 1)] - WALL / 2 - self.R0
+        p, f, vin, segs = self.lead_in(reach(0)), 0, None, []
+        k = 0; rng = random.Random(self.r.random())
+        for j, e in enumerate(self.esc):
+            # solve this ring's bounces; its gap is then put where the escape lands, turning at a speed that keeps it
+            # away from every bounce before (tried again with other paths until one fits)
+            best = None
+            for attempt in range(40):
+                sub = random.Random(rng.random())
+                part, p2, f2, v2 = solve(self.hits, reach, sub, p, f, vin, k0=k, k1=e + 1, passes=set(self.esc))
+                ex, ey = p2; ga = math.atan2(ey - CY, ex - CX); te = self.hits[e] / FPS
+                inside = [(self.hits[q] / FPS, math.atan2(part[q - k + 1].y - CY, part[q - k + 1].x - CX)) for q in range(k, e)]
+                sgn = 1 if j % 2 == 0 else -1
+                for w in sorted(np.linspace(0.35, 1.5, 24), key=lambda _: sub.random()):
+                    om = sgn * w
+                    bad = sum(1 for tq, aq in inside
+                              if abs((aq - (ga + om * (tq - te)) + math.pi) % (2 * math.pi) - math.pi) < self.half[j] + 0.18)
+                    if bad == 0: best = (part, p2, f2, v2, om, ga - om * te); break
+                if best: break
+                if attempt == 39: best = (part, p2, f2, v2, sgn * 0.8, ga - sgn * 0.8 * te)
+            part, p, f, vin, self.spin[j], self.phase[j] = best
+            segs += part; k = e + 1
+        self.free = f                                                             # out of the last ring: it falls free
+        self.paths = [Path(segs + [bounce_after(p, f, vin, through=True)])]
+        self.contacts = [(self.hits[q], s.x, s.y) for q, s in zip(range(len(segs)), self.paths[0].segs[1:])]
+        self.cf = [c[0] for c in self.contacts]
 
-    def gap_angle(self, j, i): return (self.spin[min(j, 4)] * i / FPS + j * 1.3) % (2 * math.pi)
-
-    def setup_pendulum(self):
-        self.N = 15; cycle = 16 * self.spb                                     # they all line up again every four bars
-        self.periods = [cycle / (20 + k) for k in range(self.N)]
-
-    def pos(self, i, pts=None):
-        """Where a ball is at frame i: between the walls of the last hit and the next one, in a straight line.
-        -> x, y, the wall it last reached, how far it is to the next (0..1)"""
-        pts = pts or self.pts
-        if not pts: return CX, CY, 0, 0.0
-        h0, a0 = pts[0]
-        if i < h0:                                                             # before the first note: already in flight towards it
-            p0 = self.wall_point(a0 + 2.5, self.reach(0)); p1 = self.wall_point(a0, self.reach(0)); u = i / max(1, h0)
-            return p0[0] + (p1[0] - p0[0]) * u, p0[1] + (p1[1] - p0[1]) * u, 0, 0.0
-        k = max((j for j, (h, _) in enumerate(pts) if h <= i), default=0); k1 = min(k + 1, len(pts) - 1)
-        h0, a0 = pts[k]; h1, a1 = pts[k1]
-        u = 0 if h1 == h0 else min(1, max(0, (i - h0) / (h1 - h0)))
-        p0 = self.wall_point(a0, self.reach(k)); p1 = self.wall_point(a1, self.reach(k1))
-        return p0[0] + (p1[0] - p0[0]) * u, p0[1] + (p1[1] - p0[1]) * u, k, u
-
-    def reach(self, j):
-        """How far from the middle the ball's centre is when it touches its j-th wall."""
-        if self.scene == 'rings': return self.rings[min(self.level(self.pts[j][0] - 1), 4)] - 22
-        return self.A - self.ball_r(j) - 4
-
-    def wall_point(self, a, R):
-        if self.scene == 'square':                                             # the point on the square's edge in that direction
-            c, s = math.cos(a), math.sin(a); m = max(abs(c), abs(s)); return CX + R * c / m, CY + R * s / m
-        return CX + R * math.cos(a), CY + R * math.sin(a)
+    def gap_angle(self, j, i): return self.phase[j] + self.spin[j] * i / FPS
 
     # ---------------------------------------------------------------- drawing
+    def contact_index(self, i): return bisect.bisect_right(self.cf, i) - 1
+
     def frame(self, i):
-        t = i / FPS; fl = float(self.flash[i]); hitk = sum(1 for h in self.hits if h <= i)
+        t = i / FPS; fl = float(self.flash[i]) if i < self.n else 0.0
+        hitk = sum(1 for h in self.hits if h <= i)
         col = self.pal[hitk % len(self.pal)]
-        self.trail_img *= {'long': 0.94, 'short': 0.82, 'ribbon': 0.97}[self.trail] ** (30.0 / FPS)
+        keep = {'long': 0.93, 'short': 0.80, 'ribbon': 0.965}[self.trail] ** (30.0 / FPS)
+        self.trail_img *= keep
         layer = np.zeros((H, W, 3), np.float32)
         def P(x, y): return (int(round(x * 16)), int(round(y * 16)))
-        if self.scene == 'pendulum':                                        # a pendulum wave seen from above: a snake of bobs
-            top, gapy, A = H * 0.17, (H * 0.6) / (self.N - 1), 430
-            pts = []
-            for k in range(self.N):
-                x = CX + A * math.sin(2 * math.pi * t / self.periods[k]); y = top + k * gapy; pts.append((x, y))
-            for (x0, y0), (x1, y1) in zip(pts, pts[1:]): cv2.line(layer, P(x0, y0), P(x1, y1), (70, 70, 90), 2, cv2.LINE_AA, 4)
-            cv2.line(layer, P(CX, top - 40), P(CX, top + (self.N - 1) * gapy + 40), (50, 50, 64), 2, cv2.LINE_AA, 4)
-            for k, (x, y) in enumerate(pts):
-                near = abs(x - CX) < 40; c = self.pal[k % len(self.pal)]
-                rad = 30 + (18 * fl if near else 0)
-                cv2.circle(layer, P(x, y), int(rad * 16), tuple(float(v) for v in c * (1.5 if near and fl > 0.3 else 1.0)), -1, cv2.LINE_AA, 4)
-                cv2.circle(self.trail_img, P(x, y), int(10 * 16), tuple(float(v) * 0.18 for v in c), -1, cv2.LINE_AA, 4)
+        def C(c, k=1.0): return tuple(float(v) * k for v in c)
+        kc = self.contact_index(i); last = self.contacts[kc] if kc >= 0 else None
+        age = (i - last[0]) / FPS if last else 9.0
+        shake = (0.0, 0.0)
+
+        # ---- the walls
+        if self.scene == 'circle':
+            cv2.circle(layer, P(CX, CY), int(A * 16), C(col, 0.55 + 0.7 * fl), WALL, cv2.LINE_AA, 4)
         else:
-            if self.scene == 'circle':
-                cv2.circle(layer, P(CX, CY), int(self.A * 16), tuple(float(v) for v in col * (0.6 + 0.8 * fl)), 7, cv2.LINE_AA, 4)
-            elif self.scene == 'square':
-                cv2.rectangle(layer, P(CX - self.A, CY - self.A), P(CX + self.A, CY + self.A), tuple(float(v) for v in col * (0.6 + 0.8 * fl)), 7, cv2.LINE_AA, 4)
+            gone = sum(1 for e in self.esc_f if e <= i)
+            for j, Rr in enumerate(self.rings):
+                if j < gone: continue
+                g = self.gap_angle(j, i); hw = self.half[j]
+                c = self.pal[j % len(self.pal)] * ((0.55 + 0.7 * fl) if j == gone else 0.42)
+                cv2.ellipse(layer, P(CX, CY), (int(Rr * 16), int(Rr * 16)), 0, math.degrees(g + hw), math.degrees(g + 2 * math.pi - hw), C(c), WALL, cv2.LINE_AA, 4)
+            for j, e in enumerate(self.esc_f):                                     # the ring the ball got out of, in pieces
+                u = (i - e) / FPS
+                if 0 <= u < 1.4:
+                    if u < 0.25: shake = (math.sin(i * 2.3) * 14 * (1 - u / 0.25), math.cos(i * 1.7) * 10 * (1 - u / 0.25))
+                    rr = random.Random(e * 31 + j); Rr = self.rings[j]; g = self.gap_angle(j, e); hw = self.half[j]
+                    for q in range(28):
+                        a0 = g + hw + (2 * math.pi - 2 * hw) * q / 28; a1 = a0 + (2 * math.pi - 2 * hw) / 28 * 0.8
+                        am = (a0 + a1) / 2; sp = rr.uniform(260, 620); spin = rr.uniform(-6, 6)
+                        ox = CX + Rr * math.cos(am) + math.cos(am) * sp * u; oy = CY + Rr * math.sin(am) + math.sin(am) * sp * u + 0.5 * G * 0.6 * u * u
+                        half = Rr * (a1 - a0) / 2; th = am + math.pi / 2 + spin * u
+                        cc = C(self.pal[j % len(self.pal)], max(0.0, 1 - u / 1.4) * 1.3)
+                        cv2.line(layer, P(ox - half * math.cos(th), oy - half * math.sin(th)), P(ox + half * math.cos(th), oy + half * math.sin(th)), cc, WALL - 2, cv2.LINE_AA, 4)
+                    if u < 0.5:                                                    # and a shock ring
+                        cv2.circle(layer, P(CX, CY), int((Rr + 700 * u) * 16), C(self.pal[j % len(self.pal)], 1.2 * (1 - u / 0.5)), 4, cv2.LINE_AA, 4)
+
+        # ---- the balls
+        live = [pp for pp in self.paths if i >= pp.born]
+        balls = [pp.at(i) for pp in live]
+        if self.rule == 'lines':                                                   # every wall it has hit keeps a line to the ball
+            x, y = balls[0]
+            for j in range(kc + 1):
+                h, wx, wy = self.contacts[j]; nx, ny = wx - CX, wy - CY; nn = math.hypot(nx, ny) or 1
+                ex, ey = CX + nx / nn * (A - WALL / 2), CY + ny / nn * (A - WALL / 2)
+                fresh = max(0.0, 1 - (i - h) / (0.25 * FPS))
+                c = self.pal[j % len(self.pal)]
+                cv2.line(layer, P(ex, ey), P(x, y), C(c, 0.38 + 0.9 * fresh), 2 + int(2 * fresh), cv2.LINE_AA, 4)
+                cv2.circle(layer, P(ex, ey), int(8 * 16), C(c, 0.9), -1, cv2.LINE_AA, 4)
+
+        if age < 0.35 and last:                                                    # the impact: the wall lights up where it was hit
+            u = age / 0.35; st = min(1.0, 0.55 + 0.35 * self.strength.get(last[0], 0.6))
+            for b, pp in enumerate(live):
+                if pp.born > last[0]: continue
+                sx, sy = pp.seg(last[0]).x, pp.seg(last[0]).y
+                if self.scene == 'rings' and last[0] > self.free: continue
+                q = math.atan2(sy - CY, sx - CX); Rw = math.hypot(sx - CX, sy - CY) + self.radius(last[0])
+                if len(live) <= 8 and not (self.scene == 'rings' and last[0] in self.esc_f):
+                    cv2.ellipse(layer, P(CX, CY), (int(Rw * 16), int(Rw * 16)), 0, math.degrees(q) - 16 * (1 - u), math.degrees(q) + 16 * (1 - u), C((255, 255, 255), 1.1 * (1 - u)), WALL + 3, cv2.LINE_AA, 4)
+                wx, wy = CX + Rw * math.cos(q), CY + Rw * math.sin(q)
+                cv2.circle(layer, P(wx, wy), int((14 + (130 if len(live) <= 8 else 50) * st * u ** 0.6) * 16), C(col, 1.1 * (1 - u)), max(1, int(5 * (1 - u))), cv2.LINE_AA, 4)
+                rr = random.Random(last[0] * 7919 + b); nrm = q + math.pi
+                for _ in range(14 if len(live) <= 2 else 4):
+                    a = nrm + rr.uniform(-1.2, 1.2); d = rr.uniform(380, 900) * st * age
+                    cv2.circle(layer, P(wx + d * math.cos(a), wy + d * math.sin(a) + 0.5 * G * 0.4 * age * age), int(max(1.0, 6 * (1 - u)) * 16), C(col, 1 - u), -1, cv2.LINE_AA, 4)
+
+        cover = None
+        small = self.R0 if len(balls) <= 4 else 17 if len(balls) <= 16 else 14
+        for b, (pp, (x, y)) in enumerate(zip(live, balls)):
+            rad = self.radius(i) if self.rule == 'grow' else small
+            bc = self.pal[(b * 2 + (hitk if len(live) == 1 else 0)) % len(self.pal)]
+            tw = {'long': 1.5, 'short': 1.7, 'ribbon': 0.55}[self.trail] * min(rad, 60)
+            px, py = self.prev.get(b, (x, y))
+            if math.hypot(x - px, y - py) < 400:                                   # the trail: one stroke from where it was
+                cv2.line(self.trail_img, P(px, py), P(x, y), C(bc, 0.75 if self.trail != 'ribbon' else 1.1), max(2, int(tw)), cv2.LINE_AA, 4)
+            self.prev[b] = (x, y)
+            if self.rule == 'grow' and rad >= 40:                                  # a big ball is its colour with a bright rim
+                cover = (x, y, rad)                                                # and hides the trail under it
+                cv2.circle(layer, P(x, y), int(rad * 16), C(col, 0.4 + 0.25 * fl), -1, cv2.LINE_AA, 4)
+                cv2.circle(layer, P(x, y), int(rad * 16), (255, 255, 255), 6, cv2.LINE_AA, 4)
             else:
-                lvl = self.level(i)
-                for j, Rr in enumerate(self.rings):
-                    if j < lvl: continue
-                    g = self.gap_angle(j, i); c = self.pal[j % len(self.pal)] * (0.5 + (0.8 * fl if j == lvl else 0.2))
-                    cv2.ellipse(layer, P(CX, CY), (int(Rr * 16), int(Rr * 16)), 0, math.degrees(g + self.gap), math.degrees(g + 2 * math.pi - self.gap), tuple(float(v) for v in c), 7, cv2.LINE_AA, 4)
-                for e in self.escapes:                                         # a ring breaks into pieces when the ball gets out
-                    if e <= i < e + 4 * FPS // 3 and not any(s[0] == e for s in self.shards):
-                        j = self.escapes.index(e); Rr = self.rings[j]; rr = random.Random(int(e))
-                        self.shards += [(e, CX + Rr * math.cos(q), CY + Rr * math.sin(q), rr.uniform(-9, 9), rr.uniform(-14, 4), j) for q in np.linspace(0, 2 * math.pi, 48)]
-                for (e, x, y, vx, vy, j) in self.shards:
-                    a = (i - e) / FPS
-                    if 0 <= a < 1.3: cv2.circle(layer, P(x + vx * a * 30, y + vy * a * 30 + 260 * a * a), 5 * 16, tuple(float(v) for v in self.pal[j % len(self.pal)] * (1 - a / 1.3)), -1, cv2.LINE_AA, 4)
-            live = [pp for at, pp in self.paths if at == 0 or hitk > at]       # a ball exists from the note it split off on
-            balls = [self.pos(i, pp) for pp in live]; wall = getattr(self, 'A', None)
-            if self.rule == 'lines':                                           # every wall it has hit keeps a line to the ball
-                x, y = balls[0][:2]
-                for j in range(hitk):
-                    cx, cy = self.wall_point(self.pts[j][1], wall); fresh = 1.0 if j == hitk - 1 else 0.0
-                    cv2.line(layer, P(cx, cy), P(x, y), tuple(float(v) for v in self.pal[j % len(self.pal)] * (0.42 + 0.5 * fresh * fl)), 2, cv2.LINE_AA, 4)
-                    cv2.circle(layer, P(cx, cy), 7 * 16, tuple(float(v) for v in self.pal[j % len(self.pal)] * 0.8), -1, cv2.LINE_AA, 4)
-            last = max((h for h in self.hits if h <= i), default=None)
-            age = (i - last) / FPS if last is not None else 9.0
-            if age < 0.3:                                                      # the impact: a ripple and sparks from where each hit
-                st = 0.6 + 0.4 * self.strength.get(last, 1.0); u = age / 0.3; c = tuple(float(v) for v in col * (1 - u))
-                for b, pp in enumerate(live):
-                    a = pp[hitk - 1][1]; cx, cy = self.wall_point(a, wall if wall else self.reach(hitk - 1)); nrm = math.atan2(CY - cy, CX - cx)
-                    cv2.circle(layer, P(cx, cy), int((24 + (150 if len(live) <= 8 else 60) * st * u ** 0.6) * 16), c, max(1, int(5 * (1 - u))), cv2.LINE_AA, 4)
-                    rr = random.Random(int(last) * 7919 + b)
-                    for _ in range(12 if len(live) <= 2 else 5):
-                        q = nrm + rr.uniform(-1.25, 1.25); d = rr.uniform(500, 1100) * st * age   # straight out; they fade, not fall
-                        cv2.circle(layer, P(cx + d * math.cos(q), cy + d * math.sin(q)), int(max(1.0, 7 * (1 - u)) * 16), c, -1, cv2.LINE_AA, 4)
-            small = 26 if len(balls) <= 4 else 21 if len(balls) <= 16 else 17
-            for b, (x, y, k, u) in enumerate(balls):
-                grown = self.ball_r(k) + (self.ball_r(min(k + 1, len(self.pts) - 1)) - self.ball_r(k)) * u if self.rule == 'grow' else small
-                rad = grown * (1 + 0.25 * fl) if grown < 60 else grown; bc = self.pal[(hitk + b) % len(self.pal)]
-                if grown < 60:
-                    if self.trail == 'ribbon' and len(balls) == 1 and getattr(self, '_last', None):
-                        cv2.line(self.trail_img, P(*self._last), P(x, y), tuple(float(v) for v in col * 0.9), int(2 * rad), cv2.LINE_AA, 4)
-                    else: cv2.circle(self.trail_img, P(x, y), int(rad * 16), tuple(float(v) * 0.7 for v in bc), -1, cv2.LINE_AA, 4)
-                sq = max(0.0, 1 - age / 0.07) if age < 0.07 and grown < 60 else 0.0   # squashed flat against the wall for an instant
-                if self.rule == 'grow' and grown >= 40:                        # a big ball is its colour, not a white-out, with a bright rim
-                    cv2.circle(layer, P(x, y), int(rad * 16), tuple(float(v) for v in col * (0.42 + 0.2 * fl)), -1, cv2.LINE_AA, 4)
-                    cv2.circle(layer, P(x, y), int(rad * 16), (255, 255, 255), 6, cv2.LINE_AA, 4)
-                elif sq > 0:
-                    nrm_deg = math.degrees(math.atan2(CY - y, CX - x))
-                    cv2.ellipse(layer, P(x, y), (int(rad * (1 - 0.38 * sq) * 16), int(rad * (1 + 0.3 * sq) * 16)), nrm_deg, 0, 360, (255, 255, 255), -1, cv2.LINE_AA, 4)
-                else: cv2.circle(layer, P(x, y), int(rad * 16), (255, 255, 255), -1, cv2.LINE_AA, 4)
-                if fl > 0.6 and grown < 60 and len(balls) <= 8:                # the ring a hit throws out
-                    cv2.circle(layer, P(x, y), int(rad * (1 + 3 * (1 - fl)) * 16), tuple(float(v) for v in col), 3, cv2.LINE_AA, 4)
-            self._last = balls[0][:2]
-        img = self.trail_img + layer
-        img = img + cv2.GaussianBlur(img, (0, 0), 14) * (0.7 + 0.6 * fl)       # glow
-        img = np.clip(img + np.array([14, 10, 18], np.float32), 0, 255).astype(np.uint8)
-        im = Image.fromarray(img); d = ImageDraw.Draw(im)
-        # the premise, from the first frame: what builds, and that the bounces are the song (never under Instagram's
-        # own buttons: nothing below 80% of the height or in the top 10%)
-        says = {'grow': 'the ball grows\nevery bounce', 'lines': 'every bounce\nadds a line', 'multiply': 'the balls\nkeep doubling'}.get(self.rule)
-        if says is None and self.hook != 'none': says = 'every bounce is a note\nfrom "%s"' % self.title if self.hook == 'song' else 'every hit is a beat.\nsound on.'
-        if says and t < 3.5:
-            d.multiline_text((W / 2, 250), says, font=self.f_hook, fill=(255, 255, 255), anchor='mm', align='center', spacing=14, stroke_width=4, stroke_fill=(10, 8, 14))
-        elif self.rule and self.hook == 'song' and t < 7:
-            d.text((W / 2, 250), 'every bounce is a note from "%s"' % self.title, font=self.f_count, fill=(235, 235, 245), anchor='mm', stroke_width=3, stroke_fill=(10, 8, 14))
-        count = '%d' % hitk
-        if self.rule == 'lines': count = '%d lines' % hitk
-        if self.rule == 'multiply': count = '%d ball%s' % (len(live), '' if len(live) == 1 else 's')
-        d.text((W / 2, H * 0.765), count, font=self.f_hook if self.rule else self.f_count, fill=(235, 235, 245), anchor='mm')
-        d.text((W / 2, H * 0.80), self.credit, font=self.f_small, fill=(190, 190, 205), anchor='mm')
+                cv2.circle(layer, P(x, y), int((rad + 5) * 16), C(bc, 1.0), -1, cv2.LINE_AA, 4)
+                cv2.circle(layer, P(x, y), int(rad * 16), (255, 255, 255), -1, cv2.LINE_AA, 4)
+
+        tr = self.trail_img
+        if cover:
+            m = np.ones((H, W), np.float32); cv2.circle(m, (int(round(cover[0] * 16)), int(round(cover[1] * 16))), int(cover[2] * 16), 0.0, -1, cv2.LINE_AA, 4)
+            tr = tr * m[..., None]
+        lit = tr + layer
+        sm = cv2.resize(lit, (W // 4, H // 4), interpolation=cv2.INTER_AREA)       # bloom, worked out at a quarter size
+        bloom = cv2.GaussianBlur(sm, (0, 0), 2.0) * 0.6 + cv2.GaussianBlur(sm, (0, 0), 7) * (0.5 + 0.4 * fl)
+        img = self.bg + lit + cv2.resize(bloom, (W, H), interpolation=cv2.INTER_LINEAR)
+        if shake != (0.0, 0.0): img = np.roll(img, (int(shake[1]), int(shake[0])), axis=(0, 1))
+        img = np.clip(img, 0, 255).astype(np.uint8)
+        im = Image.fromarray(img); self.text(ImageDraw.Draw(im), i, t, hitk, live, kc)
         return np.asarray(im)
 
+    def radius(self, i):
+        """The ball's radius at frame i (grow: from the size it had at its last wall towards the size at the next)."""
+        if self.rule != 'grow': return self.R0
+        kc = self.contact_index(i)
+        if kc >= len(self.radii) - 1: return self.radii[-1]
+        r0, h0 = (self.radii[kc], self.cf[kc]) if kc >= 0 else (self.R0, 0)
+        r1, h1 = self.radii[kc + 1], self.cf[kc + 1]
+        return r0 + (r1 - r0) * min(1.0, max(0.0, (i - h0) / max(1, h1 - h0)))
+
+    # ---------------------------------------------------------------- words (all counted from the sim)
+    def fit(self, d, s, size, maxw=RIGHT - LEFT):
+        f = font(size)
+        while size > 30 and max(d.textlength(line, font=f) for line in s.split('\n')) > maxw: size -= 2; f = font(size)
+        return f
+
+    def text(self, d, i, t, hitk, live, kc):
+        ask = {'rings': 'will it escape?', 'grow': 'will it fill\nthe circle?', 'lines': 'every bounce\nleaves a line',
+               'multiply': 'how many balls\nby the last hit?'}[self.rule or self.scene]
+        song = 'every bounce is a hit\nfrom "%s"' % self.title
+        top = {'ask': ask, 'song': song, 'none': None}[self.hook]
+        ink, edge = (255, 255, 255), (8, 6, 12)
+        if top and t < 3.2:
+            f = self.fit(d, top, 62)
+            d.multiline_text((W / 2, TOP + 8), top, font=f, fill=ink, anchor='ma', align='center', spacing=12, stroke_width=4, stroke_fill=edge)
+        elif self.hook == 'ask' and self.scene == 'rings' and t < 6.5:
+            f = self.fit(d, song.replace('\n', ' '), 34)
+            d.text((W / 2, TOP + 20), song.replace('\n', ' '), font=f, fill=(225, 225, 235), anchor='ma', stroke_width=3, stroke_fill=edge)
+        # the counter under the arena
+        sub = None
+        if self.scene == 'rings':
+            left = sum(1 for e in self.esc_f if e > i)
+            if left == 0: main = 'escaped'; sub = 'after %d bounces' % (sum(1 for h in self.hits if h <= self.free) - len(self.esc_f))
+            elif left == 1: main = 'last ring'
+            else: main = '%d rings left' % left
+        elif self.rule == 'lines': main = '%d line%s' % (kc + 1, '' if kc == 0 else 's')
+        elif self.rule == 'multiply': main = '%d ball%s' % (len(live), '' if len(live) == 1 else 's')
+        else:
+            main = '%d bounce%s' % (hitk, '' if hitk == 1 else 's')
+            if kc >= 0: sub = 'ball %.1f× its first size' % (self.radius(i) / self.R0)
+        f = self.fit(d, main, 64)
+        d.text((W / 2, 1360), main, font=f, fill=(240, 240, 248), anchor='ma', stroke_width=3, stroke_fill=edge)
+        if sub: d.text((W / 2, 1430), sub, font=self.fit(d, sub, 38), fill=(215, 215, 228), anchor='ma', stroke_width=3, stroke_fill=edge)
+        d.text((W / 2, 1476 if sub else 1440), self.credit, font=self.f_small, fill=(185, 185, 200), anchor='ma')
+
+    # ---------------------------------------------------------------- output
+    def preroll(self):
+        """The trail the ball left in the frames before frame 0, so the first frame already shows it in flight."""
+        for i in range(-12, 0):
+            for b, pp in enumerate(self.paths[:1]):
+                x, y = pp.segs[0].at(i)
+                if math.hypot(x - CX, y - CY) > A - 40: self.prev.pop(b, None); continue
+                px, py = self.prev.get(b, (x, y)); self.trail_img *= {'long': 0.93, 'short': 0.80, 'ribbon': 0.965}[self.trail] ** (30.0 / FPS)
+                tw = {'long': 1.5, 'short': 1.7, 'ribbon': 0.55}[self.trail] * self.R0
+                cv2.line(self.trail_img, (int(px * 16), int(py * 16)), (int(x * 16), int(y * 16)), tuple(float(v) * 0.75 for v in self.pal[0]), max(2, int(tw)), cv2.LINE_AA, 4)
+                self.prev[b] = (x, y)
+
     def render(self, out):
+        self.preroll()
         if '--frames' in sys.argv:
             fs = [int(x) for x in sys.argv[sys.argv.index('--frames') + 1].split(',')]; want = set(fs); ims = []
+            full = os.environ.get('CQ_FULL')                                       # also save these frames full size
             for i in range(max(fs) + 1):
                 fr = self.frame(i)
-                if i in want: ims.append(Image.fromarray(fr).resize((360, 640)))
+                if i in want:
+                    ims.append(Image.fromarray(fr).resize((360, 640), Image.LANCZOS))
+                    if full: Image.fromarray(fr).save('%s_%d.png' % (full, i))
             sheet = Image.new('RGB', (360 * len(ims), 640))
             for j, im in enumerate(ims): sheet.paste(im, (360 * j, 0))
             sheet.save(out); print('sheet', out, K.record()['knobs'], len(self.hits), 'hits'); return
@@ -317,6 +479,7 @@ class Video:
 
 
 Video.frame = _polish.wrap(Video.frame, 'physics')      # bloom, grain, grade, vignette: studio/polish.py
+
 
 def song_end(song_dir):
     """Where the song ends, in master seconds (its stems' length past where they start), or None."""
