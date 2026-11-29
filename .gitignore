@@ -34,3 +34,9 @@ studio/lowpoly/new/
 studio/lowpoly/cache/
 studio/art/nga_*.csv
 studio/mv/cache/
+
+# Remotion (remotion/): installed by npm ci, bundled by studio/remotion.py
+remotion/node_modules/
+remotion/build/
+remotion/build.tmp/
+remotion/.bundle.lock
