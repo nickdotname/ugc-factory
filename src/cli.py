@@ -24,11 +24,12 @@ import json
 from collections import Counter
 from dataclasses import dataclass, replace
 import os
+import re
 import sys
 import uuid
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 from src.keys import read_env
 from src.accounts import (
@@ -4019,6 +4020,37 @@ def cmd_queue(args: argparse.Namespace, env: dict[str, str]) -> int:
     return 0
 
 
+_RENDER_RELEASE = re.compile(r"/render-([a-z0-9_]+?)-\d{4}-\d{2}-\d{2}/")
+
+
+def _paused_campaign_hold(log: Any) -> Callable[[dict[str, Any]], str | None]:
+    """A held post whose campaign is now paused is cancelled, not sent.
+
+    Pausing a campaign used to stop only new renders and bookings: what it had
+    already booked still went out (situationship.notes, vintage and retro all
+    posted after their pause). The campaign is read from the post's video URL,
+    whose release is named render-<campaign>-<date>.
+    """
+    cache: dict[str, bool] = {}
+
+    def paused(slug: str) -> bool:
+        if slug not in cache:
+            try:
+                cache[slug] = bool(load_campaign(CAMPAIGNS_DIR, slug).posting.paused)
+            except Exception as exc:                       # an unknown or broken campaign never blocks posting
+                log.warning("pause_check_failed", campaign=slug, error=str(exc))
+                cache[slug] = False
+        return cache[slug]
+
+    def hold(item: dict[str, Any]) -> str | None:
+        m = _RENDER_RELEASE.search(str(item.get("video_url") or ""))
+        if m and paused(m.group(1)):
+            return f"campaign {m.group(1)} is paused (posting.paused); not sent"
+        return None
+
+    return hold
+
+
 def cmd_publish_due(args: argparse.Namespace, env: dict[str, str]) -> int:
     """Send every held Instagram post whose slot has arrived.
 
@@ -4081,7 +4113,8 @@ def cmd_publish_due(args: argparse.Namespace, env: dict[str, str]) -> int:
         publisher.checkpoint = checkpoint
         try:
             changed = publisher.publish_due(
-                channel_ids=set(names), send_next=bool(getattr(args, "now", False))
+                channel_ids=set(names), send_next=bool(getattr(args, "now", False)),
+                hold=_paused_campaign_hold(log),
             )
         except VcsError as exc:
             # A claim was refused: another run holds that post. Everything sent
