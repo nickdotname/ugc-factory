@@ -251,6 +251,74 @@
       "overlay": null,
       "lineup_id": null,
       "variants": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-11-29T10:10:02.963569Z",
+      "item_id": "7edc93c0-ef2a-4284-9e84-0063be3497c0",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "this is what 1930 sounded like in my head\n🎧 Evil Close Quarters – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "this is what 1930 sounded like in my head\n🎧 Evil Close Quarters – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nstream Evil Close Quarters: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.725,
+        "anchor_y": 0.421,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-11-29T10:10:02.963569Z",
+      "item_id": "f1d05e95-8e33-4bff-8f82-d37d9ee240f0",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "cartoons used to just do this\n🎧 Passage (Waiting) – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon",
+      "title": null,
+      "creative": "passage_waiting",
+      "captions": {
+        "instagram": "cartoons used to just do this\n🎧 Passage (Waiting) – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nPassage (Waiting) is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.599,
+        "anchor_y": 0.546,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
     }
   ]
 }
