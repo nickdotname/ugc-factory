@@ -1,7 +1,13 @@
-# stare.lab (planned handle; account not created yet): illusions that happen in your own eyes after you hold them
-# still (studio/stare_video.py): a landscape in opposite colours that turns grey (afterimage), a turning spiral then a
-# still picture (motion aftereffect), and the lilac chaser. Every picture is drawn in code (studio/stare/scenes.py).
-# No footage, no band. Six of the album's steadier songs (not the illusion pages' full rotation).
+# @eye.trick.lab: the one eye-tricks page (docs/brain/reviews/2026-11-26), three studio styles (2026-11-28: stare 2 + hue 1 a night, measure off for now):
+#   stare    illusions that happen in your own eyes after you hold them still (studio/stare_video.py): a landscape in
+#            opposite colours that turns grey (afterimage), a turning spiral then a still picture (motion aftereffect),
+#            and the lilac chaser. Captions: captions.txt (the shared bank).
+#   hue      one colour that looks like two, proven with hex codes read off the frame (studio/hue_video.py).
+#            Captions: captions/hue.txt.
+#   measure  classic size/straightness/grey illusions, asked, then measured (studio/measure_video.py).
+#            Captions: captions/measure.txt.
+# A style's own bank (captions/<style>.txt, src/cli.py) wins over the shared one, so no stare line lands on a ruler.
+# Every picture is drawn in code. No footage, no band. Six of the album's steadier songs (not the illusion pages' full rotation).
 #
 # Finished videos with their own sound. One creative per SONG. New videos are
 # added every night by the studio job (studio/nightly.yaml) once the target there is unpaused.
@@ -29,14 +35,14 @@ creatives:
     title: "Myth of Sisyphus"
     assets_release: assets-stare_lab-myth_of_sisyphus
 
-# @stare.lab (planned) only, posted to Instagram directly as regular reels.
+# @eye.trick.lab only, posted to Instagram directly as regular reels.
 accounts:
   mode: allow
   names: [eyetrick_ig]          # @eye.trick.lab (Adrianne's), from 2026-11-26
 
 posting:
-  posts_per_day: 1             # first week; then 5
-  start_hour: 8                # early: mornings were empty across the network
+  posts_per_day: 3            # stare 2 + hue 1 a night (studio/nightly.yaml); measure off until stare and hue have 5 posts each
+  start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 10
   max_backlog_days: 1
@@ -125,9 +131,9 @@ funnel:
   # Posted by the account itself under each reel right after it goes out (Instagram only;
   # Buffer's free plan refuses posts that carry one). Rotates; no asks for likes or tags.
   first_comment:
+    - "this one is set to {name} by @close__quarters, off EDUCATION"
     - "🎧 the song is {name} by @close__quarters, from their album EDUCATION"
-    - "song: {name} by @close__quarters. the full album EDUCATION is linked in our bio"
-    - "🎧 {name} – @close__quarters (EDUCATION, out now)"
+    - "music: {name} · @close__quarters · EDUCATION (2026)"
   # What each reel's sound is called on Instagram instead of "Original audio".
   audio_name: "{name} – Close Quarters"
   end_card: ""               # the render loops cleanly; a card would break the loop

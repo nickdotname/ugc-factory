@@ -61,17 +61,17 @@ accounts:
 
 posting:
   posts_per_day: 2
-  start_hour: 8                # early: mornings were empty across the network
+  start_hour: 12             # NY. The five text pages are staggered so none posts in the same minutes as another
   end_hour: 23
   max_buffer_queue: 10
   max_backlog_days: 1
   # Keeps these posts off the minute another campaign uses on the same
   # accounts.
-  slot_offset_min: 18
+  slot_offset_min: 4        # situationship 12:04 and 17:34 NY
   fan_out: true
   # Both switches are ON so nothing can post until you have looked at a
   # sample. To go live: paused -> false, then dry_run -> false.
-  paused: false                # live 2026-11-25; new account: 2 a day for its first week
+  paused: true                 # PAUSED docs/brain/reviews/2026-11-26: merge into crying.in.trader.joes or make it the clean mixed-signals page first
   dry_run: false
 
 video:
@@ -138,10 +138,9 @@ overlay:
 funnel:
   name: Education by Close Quarters
   link: ""                    # your smart link — fill this in before going live
-  cta:
-    - "link in bio to stream {name}"
-    - "stream {name}: link in bio"
-    - "{name} is out now. link in bio to stream it"
+  # No ask on a text page (docs/brain/reviews/2026-11-26/notes.md §9.4): the caption is the card's own line,
+  # then one credit line from captions.txt; the first comment carries the album.
+  cta: []
   cta_by_network:
     youtube:                  # YouTube descriptions carry a real link
       - "Full song — {name}: {link}"
@@ -150,8 +149,8 @@ funnel:
   # Posted by the account itself under each reel right after it goes out (Instagram only;
   # Buffer's free plan refuses posts that carry one). Rotates; no asks for likes or tags.
   first_comment:
-    - "🎧 the song is {name} by @close__quarters, from their album EDUCATION"
-    - "song: {name} by @close__quarters. the full album EDUCATION is linked in our bio"
+    - "the sound is {name}, by @close__quarters. album: EDUCATION"
+    - "♪ {name} — @close__quarters. fifteen songs on EDUCATION; this is one of them"
     - "🎧 {name} – @close__quarters (EDUCATION, out now)"
   # What each reel's sound is called on Instagram instead of "Original audio".
   audio_name: "{name} – Close Quarters"

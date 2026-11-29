@@ -15,6 +15,16 @@ numbers, and nightly.py chooses the next videos' knobs from those scores (Thomps
 have done well are chosen more, options with few posts still get tried, consistent losers are retired).
 A new knob, or a new option on an old one, needs no other change: it shows up on the menu the first
 time it is rendered and is tried from then on.
+
+A pick is recorded the moment it is made, so a knob a renderer asks for and then does not use (illusion_video
+picks a `shape` for every kind, but only some kinds draw one; tests8 picked `flashes`/`read` tests it never
+showed) would be scored against posts it had no part in. When a renderer finds a pick it will not use, it
+says so and the knob is left out of the record:
+
+    shape = knobs.pick('shape', SHAPES, r)
+    if kind not in ('cloud', 'wheel'): knobs.drop('shape')        # this video has no shape to learn from
+
+A knob whose value is None or '' is also ignored by learn.py.
 """
 import json, os
 
@@ -22,7 +32,7 @@ try:
     FORCED = {str(k): str(v) for k, v in json.loads(os.environ.get('CQ_KNOBS') or '{}').items()}
 except ValueError:
     FORCED = {}
-MENU, CHOSEN = {}, {}
+MENU, CHOSEN, WEIGHTS = {}, {}, {}      # WEIGHTS: the renderer's own odds for a knob, which nightly starts its learning from
 
 
 def name_of(v):
@@ -41,6 +51,7 @@ def pick(name, options, rng, weights=None):
         v = next((o for o in opts if name_of(o) == want), v)
     MENU[name] = list(dict.fromkeys(name_of(o) for o in opts))
     CHOSEN[name] = name_of(v)
+    if weights: WEIGHTS[name] = {name_of(o): float(w) for o, w in zip(opts, weights)}
     return v
 
 
@@ -49,6 +60,11 @@ def flag(name, p, rng):
     return pick(name, [True, False], rng, weights=[p, 1 - p])
 
 
+def drop(name):
+    """Forget a pick the renderer did not use, so it is not written into the video's record and never scored."""
+    MENU.pop(name, None); CHOSEN.pop(name, None); WEIGHTS.pop(name, None)
+
+
 def record():
     """What goes in the video's .json: the knobs chosen and every knob's menu."""
-    return dict(knobs=dict(CHOSEN), menu={k: list(v) for k, v in MENU.items()})
+    return dict(knobs=dict(CHOSEN), menu={k: list(v) for k, v in MENU.items()}, weights={k: dict(v) for k, v in WEIGHTS.items()})

@@ -11,6 +11,10 @@ when it turns turbulent), which reproduces the incompressible Navier-Stokes equa
 that peels off is real. The inflow speeds up on every kick of the song, so the gusts are the drums. Three ways to
 look at it (a knob): speed (a colour map with flowing streaks drawn along the flow, line integral convolution),
 vorticity (which way the air spins) or smoke (a rake of smoke lines upstream, and a band of smoke on every kick).
+Frame 0 asks the question the picture answers, about this obstacle in this view ("which way does the air spin behind
+a paper plane?": the vorticity colours and their clockwise / counter-clockwise key are the answer), held for the
+whole video; under it, small, what it is ("Paper Plane Wake · Navier-Stokes simulation"); the gust line ("sound on:
+every gust is a kick", or "a drum hit" when the gusts follow every drum onset) is always on, just above the colour key (docs/brain/reviews/2026-11-26/science.md).
 """
 import json, math, os, random, subprocess, sys
 import numpy as np, cv2
@@ -194,6 +198,32 @@ class Shape:
             P(rot([(cx - 180, cy - 100), (cx + 180, cy - 100), (cx + 180, cy + 20), (cx - 180, cy + 20)], a, cx, cy), (250, 230, 120), None)
             for sx in (-1, 1):
                 self.parts.append(('deco', rot(ellipse_pts(cx + sx * 90, cy - 40, 34, 34), a, cx, cy), (36, 36, 44), None))
+        elif kind == 'mic':                           # a stage microphone lying across the wind (along it, it sheds nothing)
+            a = math.radians(r.choice([-1, 1]) * r.uniform(55, 75))
+            P(rot([(cx - 38, cy - 20), (cx + 38, cy - 20), (cx + 24, cy + 300), (cx - 24, cy + 300)], a, cx, cy), (36, 36, 44), (240, 240, 250))
+            P(rot(ellipse_pts(cx, cy - 120, 100, 118), a, cx, cy), (196, 200, 212), (30, 30, 38))
+            for k in range(-3, 4):                    # the grille
+                self.parts.append(('deco', rot([(cx - 80 + 6 * abs(k), cy - 120 + 26 * k - 3), (cx + 80 - 6 * abs(k), cy - 120 + 26 * k - 3),
+                                                (cx + 80 - 6 * abs(k), cy - 120 + 26 * k + 3), (cx - 80 + 6 * abs(k), cy - 120 + 26 * k + 3)], a, cx, cy), (120, 124, 136), None))
+        elif kind == 'rocket':                        # flying across the wind (nose into it, it would shed almost nothing)
+            a = math.radians(r.choice([-1, 1]) * r.uniform(65, 90))
+            for sx in (-1, 1):
+                P(rot([(cx + sx * 60, cy + 60), (cx + sx * 150, cy + 200), (cx + sx * 60, cy + 170)], a, cx, cy), (220, 60, 50))
+            P(rot([(cx - 60, cy - 140), (cx + 60, cy - 140), (cx + 60, cy + 190), (cx - 60, cy + 190)], a, cx, cy), (236, 236, 242))
+            P(rot([(cx - 60, cy - 140), (cx, cy - 300), (cx + 60, cy - 140)], a, cx, cy), (220, 60, 50))
+            self.parts.append(('deco', rot(ellipse_pts(cx, cy - 40, 32, 32), a, cx, cy), (70, 140, 210), None))
+        elif kind == 'heart':
+            a = math.radians(r.uniform(-20, 20)); t = np.linspace(0, 2 * np.pi, 96, endpoint=False)
+            hx, hy = 16 * np.sin(t) ** 3, 13 * np.cos(t) - 5 * np.cos(2 * t) - 2 * np.cos(3 * t) - np.cos(4 * t)
+            P(rot([(cx + 15 * x, cy - 15 * y) for x, y in zip(hx, hy)], a, cx, cy), (230, 50, 80))
+        elif kind == 'bolt':                          # a lightning bolt
+            a = math.radians(r.uniform(-15, 15))
+            P(rot([(cx + 50, cy - 290), (cx - 130, cy + 30), (cx - 10, cy + 30), (cx - 70, cy + 290), (cx + 140, cy - 60),
+                   (cx + 20, cy - 60), (cx + 110, cy - 290)], a, cx, cy), (255, 206, 40))
+        elif kind == 'gull':                          # a seagull, wings out, seen from below
+            a = math.radians(r.uniform(-15, 15))
+            P(rot([(cx - 320, cy - 20), (cx - 170, cy - 100), (cx - 40, cy - 30), (cx, cy - 60), (cx + 40, cy - 30), (cx + 170, cy - 100),
+                   (cx + 320, cy - 20), (cx + 170, cy - 50), (cx + 40, cy + 30), (cx, cy + 110), (cx - 40, cy + 30), (cx - 170, cy - 50)], a, cx, cy), (245, 245, 250))
         pts = [q for p in self.parts if p[0] in ('poly', 'deco') for q in p[1]]
         if pts:                                       # no wider than half the tunnel (see the title's limit)
             xs = [q[0] for q in pts]; k = min(1.0, W * 0.5 / (max(xs) - min(xs)))
@@ -232,23 +262,47 @@ class Video:
         r = random.Random(seed); self.r = r
         song = json.load(open(os.path.join(song_dir, 'song.json'))); self.title = song.get('title', self.slug)
         self.credit = '%s — %s' % (self.title.lower(), song.get('artist', 'Close Quarters').lower())
-        self.kind = K.pick('obstacle', ['title', 'guitar', 'note', 'headphones', 'plane', 'cassette', 'cylinder', 'airfoil'], r,
-                           weights=[4, 2, 1, 1, 1, 1, 1, 1])
-        self.view = K.pick('view', ['speed', 'vorticity', 'smoke'], r, weights=[3, 1, 2])
+        # 2026-11-28 (posts since 11-24): a thing you know at a glance, in the vorticity view, made every fluid post over 600
+        # (guitar 1,369, plane 1,280, headphones 632; the speed-view wing 623); the textbook cylinder (138), the song title
+        # (166), the note (163), the cassette in smoke (131) did not. So the known shapes lead, five more of them were added
+        # (nightly's 3-night fresh-subject rule needs 4 subjects per video a night or it renders fewer), the cylinder is
+        # out of the free draws (nightly.yaml retires it and the smoke view for the learner's draws).
+        self.kind = K.pick('obstacle', ['title', 'guitar', 'note', 'headphones', 'plane', 'cassette', 'cylinder', 'airfoil', 'mic', 'rocket', 'heart', 'bolt', 'gull'], r,
+                           weights=[1, 3, 1, 3, 3, 1, 0, 1, 2, 2, 2, 2, 2])
+        self.view = K.pick('view', ['speed', 'vorticity', 'smoke'], r, weights=[1, 3, 0])
         self.cmap = K.pick('palette', ['inferno', 'plasma', 'magma', 'turbo'], r, weights=[3, 2, 1, 1])
         self.gust = K.pick('gust', ['kick', 'drums'], r, weights=[3, 1])
-        self.hookline = 'none' if os.environ.get('CQ_HOOK') == 'none' else K.pick('hook', ['gust', 'none'], r)
         a = audio.load(self.slug, t0, t1); self.n = a['n']
-        frames = a['kicks'] if self.gust == 'kick' and len(a['kicks']) >= 4 else a['onsets']
+        self.on_kicks = self.gust == 'kick' and len(a['kicks']) >= 4
+        frames = a['kicks'] if self.on_kicks else a['onsets']
         self.env = audio.hits(frames, self.n, decay=4.5)
         self.hit_frames = set(int(f) for f in frames)
-        self.shape = Shape(self.kind, r, self.title, cy=H * 0.33)
+        r_shape = r.getstate(); self.shape = Shape(self.kind, r, self.title, cy=H * 0.33)
         nice = {'title': '"%s" Wake Formation' % self.title, 'guitar': 'Guitar Wake Formation', 'note': 'Music Note Wake Formation',
                 'headphones': 'Headphone Wake Formation', 'plane': 'Paper Plane Wake Formation', 'cassette': 'Cassette Wake Formation',
-                'cylinder': 'Kármán Vortex Street', 'airfoil': 'Wing Stall at %d°' % getattr(self.shape, 'aoa', 16)}
-        self.head = nice[self.kind]; self.sub = 'Navier–Stokes Simulation'
-        self.f_head = fraunces(76 if len(self.head) < 24 else 62, 560); self.f_sub = fraunces(50, 420); self.f_lab = fraunces(40, 420)
+                'cylinder': 'Kármán Vortex Street', 'airfoil': 'Wing Stall at %d°' % getattr(self.shape, 'aoa', 16),
+                'mic': 'Microphone Wake Formation', 'rocket': 'Rocket Wake Formation', 'heart': 'Heart Wake Formation',
+                'bolt': 'Lightning Bolt Wake Formation', 'gull': 'Seagull Wake Formation'}
+        self.head = nice[self.kind] + ' · Navier–Stokes simulation'
+        thing = {'title': 'the word "%s"' % self.title.lower(), 'guitar': 'a guitar', 'note': 'a music note', 'headphones': 'headphones',
+                 'plane': 'a paper plane', 'cassette': 'a cassette', 'cylinder': 'a cylinder',
+                 'airfoil': 'a wing tilted %d°' % getattr(self.shape, 'aoa', 16), 'mic': 'a microphone', 'rocket': 'a rocket',
+                 'heart': 'a heart', 'bolt': 'a lightning bolt', 'gull': 'a seagull'}[self.kind]
+        self.question = {'vorticity': 'which way does the air spin behind %s?',     # answered by the spin colours and their key
+                         'speed': 'where does the air go fastest around %s?',        # answered by the hot jets at its edges
+                         'smoke': 'what does %s do to the wind?'}[self.view] % thing  # answered by the smoke lines tearing behind it
+        self.f_head = fraunces(36, 460); self.f_lab = fraunces(40, 420)
         self.f_small = font('Montserrat-ExtraBold.ttf', 30)
+        for size in range(66, 47, -2):                       # two lines at most, inside x 96-984 (2026-11-28: "headphones",
+            self.f_q, self.q_rows = font('Poppins-Bold.ttf', size), []   # "a paper plane", "a wing tilted 22°" made three,
+            for w in self.question.split():                  # and the third line and the name ran into the obstacle)
+                if self.q_rows and self.f_q.getlength(self.q_rows[-1] + ' ' + w) <= 860: self.q_rows[-1] += ' ' + w
+                else: self.q_rows.append(w)
+            if len(self.q_rows) <= 2: break
+        self.q_step = int(round(size * 1.24)); self.head_y = 300 + self.q_step * len(self.q_rows) + 6
+        top = int(self.shape.bbox[0].min()) if len(self.shape.bbox[0]) else H
+        if top < self.head_y + 40:                           # the obstacle starts under the name line, never behind the words
+            r.setstate(r_shape); self.shape = Shape(self.kind, r, self.title, cy=H * 0.33 + self.head_y + 40 - top)
         self.lut = cmap_lut('spin' if self.view == 'vorticity' else self.cmap)
         self.eqs = equation_png()
         # the lattice
@@ -332,10 +386,12 @@ class Video:
     def overlay(self, arr, e):
         im = Image.fromarray(arr); d = ImageDraw.Draw(im)
         sh = dict(stroke_width=3, stroke_fill=(20, 12, 24))
-        d.text((W / 2, 300), self.head, font=self.f_head, fill=(255, 255, 255), anchor='mm', **sh)
-        d.text((W / 2, 385), self.sub, font=self.f_sub, fill=(255, 255, 255), anchor='mm', **sh)
-        if self.hookline == 'gust':
-            d.text((W / 2, 452), 'sound on: every gust is a kick', font=self.f_small, fill=(255, 255, 255), anchor='mm', **sh)
+        y = 300
+        for row in self.q_rows:                                  # the question, from frame 0 (the cover)
+            d.text((W / 2, y), row, font=self.f_q, fill=(255, 255, 255), anchor='mm', stroke_width=5, stroke_fill=(16, 10, 20)); y += self.q_step
+        d.text((W / 2, self.head_y), self.head, font=self.f_head, fill=(235, 235, 240), anchor='mm', **sh)
+        # true of this video: the gusts follow the kick drum, or (gust 'drums', or a stretch with under 4 kicks) every drum hit
+        d.text((W / 2, 1238), 'sound on: every gust is a %s' % ('kick' if self.on_kicks else 'drum hit'), font=self.f_small, fill=(255, 255, 255), anchor='mm', **sh)
         y = 1300
         if self.view == 'smoke':
             d.text((W / 2, y + 30), 'smoke pulse = kick drum', font=self.f_lab, fill=(255, 255, 255), anchor='mm', **sh)
@@ -346,16 +402,16 @@ class Video:
             lo, hi = ('clockwise', 'counter-clockwise') if self.view == 'vorticity' else ('low speed', 'high speed')
             d.text((160, y + 96), lo, font=self.f_lab, fill=(255, 255, 255), anchor='lm', **sh)
             d.text((920, y + 96), hi, font=self.f_lab, fill=(255, 255, 255), anchor='rm', **sh)
-        y = 1480
+        y = 1500                                                 # the equations sit under the credit, below Instagram's safe area
         for eq in self.eqs:
             a = eq[..., 3].astype(np.float32)                    # a soft dark halo so the formula reads over any colour
             halo = cv2.GaussianBlur(cv2.dilate(a, np.ones((5, 5), np.uint8)), (0, 0), 6)
             eq = np.dstack([eq[..., :3], np.clip(np.maximum(a, halo * 0.55), 0, 255).astype(np.uint8)])
             eq[..., :3][a < 40] = 10
             e_im = Image.fromarray(eq)
-            if e_im.width > 860: e_im = e_im.resize((860, int(e_im.height * 860 / e_im.width)), Image.LANCZOS)
+            if e_im.width > 560: e_im = e_im.resize((560, int(e_im.height * 560 / e_im.width)), Image.LANCZOS)
             im.paste(e_im, (int(W / 2 - e_im.width / 2), int(y)), e_im); y += e_im.height + 22
-        d.text((W / 2, H - 70), self.credit, font=self.f_small, fill=(235, 235, 240), anchor='mm', **sh)
+        d.text((W / 2, 1466), self.credit, font=self.f_small, fill=(235, 235, 240), anchor='mm', **sh)   # inside Instagram's safe area (y 250-1500)
         return np.asarray(im)
 
     def render(self, out):
@@ -379,7 +435,7 @@ class Video:
         r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', out])
         os.remove(tmp); os.remove(aud)
         if r.returncode: sys.exit('mux failed')
-        json.dump(K.record(), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
+        json.dump(dict(K.record(), plan=dict(hook=self.question, hook_mode='hold')), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
 
 
 Video.frame = _polish.wrap(Video.frame, 'fluid')      # bloom, grain, grade, vignette: studio/polish.py

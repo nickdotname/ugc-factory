@@ -22,9 +22,12 @@ import knobs as K
 from engine import Video
 
 SCENES = ['planet', 'boulder', 'jelly', 'aurora', 'daisies', 'galaxy', 'goldfish', 'wild', 'bridge', 'court', 'hoops', 'subway']
-# wild (a real picture set in type) and the pixel worlds (their best posts) lead; fireworks was retired on 2026-11-24
-# (a sparse frame, 180 views); the raymarched trio (planet, boulder, jelly: ~190 views each) are kept for variety
-WEIGHTS = [1, 1, 1, 2, 2, 4, 4, 7, 3, 3, 3, 3]
+# What the account's posts say (2026-11-28, 27 posts): the pixel worlds and the galaxy carry it, court 1,010 / galaxy
+# 793 / bridge 560 / subway 529 views with 3-14 saves each, all of them a thing that builds or arrives; wild (a dim,
+# letterboxed sunrise in type: 133), hoops (168), goldfish, boulder and jelly (169-204, 0-2 saves) are the floor.
+# aurora, daisies and planet are retired (nightly.yaml) and weigh 0 here, so not even a free (explore) video draws one.
+# fireworks went on 2026-11-24 (a sparse frame, 180 views). Until then wild led at 7 of 32.
+WEIGHTS = [0, 1, 1, 0, 0, 4, 1, 2, 4, 5, 2, 4]
 PIXEL = {'bridge': 1, 'court': 2, 'hoops': 3, 'subway': 4}     # scene -> its world number
 
 if __name__ == '__main__':

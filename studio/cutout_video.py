@@ -19,6 +19,8 @@ print; soft, blurred and darkened like a shallow focus) so the cut-out stays the
 Movement: each beat sends the cut-out to a new spot, angle and size on a spring (it overshoots and settles), the
 kick squashes it, each bar slides it in from a side, and the camera drifts like it's handheld.
 Knobs (studio/knobs.py): stage (which of the four it leans on), palette, trip, outline, words, bg, tone.
+A `short` cut from nightly (6-9 s, CQ_LOOP=1, CQ_LYRICS=none: no words, the footage carries) loops: its last 9
+frames fade into frame 0 (lofi_video.looped).
 Band footage: this style is only ever for @close__quarters (CLAUDE.md).
 """
 import json, math, os, random, subprocess, sys
@@ -48,6 +50,9 @@ ANTON = os.path.join(REPO, 'fonts', 'Anton-Regular.ttf')
 HOOKS = ["the band, dancing to the band", "we danced to our own album", "our album. our living room.",
          "new album. old moves."]
 GX, GY = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+# Where the opening line and the sung words sit (fraction of the height): over the chest. At 0.155 / 0.2 they covered
+# the face, which a big cut-out puts at 0.1-0.25 (the first frame of every hooked cut-out was a yellow box over the eyes).
+HOOK_Y, WORD_Y = 0.56, 0.6
 BGS = {'color': (), 'city': ('nyc', 'city'), 'space': ('space',), 'water': ('water',), 'archive': ('archive', 'silent')}
 
 
@@ -59,6 +64,42 @@ def spring(t):
 def back_out(t):
     """Ease out with a little run past the end (a slide that lands)."""
     t = min(1.0, max(0.0, t)) - 1.0; return 1.0 + 2.7 * t ** 3 + 1.7 * t ** 2
+
+
+FACING = 0.45      # skin share of the head that reads as a face turned to the camera (back of the head ~0.3, a cap from above ~0.03)
+
+
+def facing(who, T):
+    """How much of `who`'s head at song time T is skin (0..1): a face to the camera scores 0.55-0.8, the back of the
+    head or a cap seen from above well under FACING. Cheap and dependency-free (no face model on the render runner)."""
+    im = LV.person(who, T)
+    if im is None: return 0.0
+    a = np.asarray(im); ys = np.nonzero(a[..., 3] > 128)[0]
+    if len(ys) < 50: return 0.0
+    y0 = ys.min(); head = a[y0:y0 + max(1, int((ys.max() - y0) * 0.2))]; m = head[..., 3] > 128
+    ycc = cv2.cvtColor(np.ascontiguousarray(head[..., :3]), cv2.COLOR_RGB2YCrCb)
+    skin = (ycc[..., 0] > 60) & (ycc[..., 1] > 135) & (ycc[..., 1] < 180) & (ycc[..., 2] > 85) & (ycc[..., 2] < 135)
+    return float((skin & m).sum() / max(1, m.sum()))
+
+
+def facing_start(T0, T1):
+    """The stretch, moved by up to a bar (whole beats, nearest first) so that it opens on a face: the posted cut-outs
+    that opened on someone's back (full_ride hook_05) or on a figure sliding in from the edge (wont_be_the_same_again
+    hook_13) had no face in the first second, where every dance video that worked (the hand-made lofi ones, 350 and
+    171 views) opens on one. Only to a stretch the footage still covers; left alone if none of them opens better."""
+    keep = LV.looks()
+    def opens(t): return max((min(facing(w, t + d) for d in (0.0, 0.25, 0.5)) for w in LV.present(t + 0.05)), default=0.0)
+    def covered(a, b): ts = np.arange(a, b, 0.25); return len(ts) and np.mean([bool(LV.present(t)) for t in ts]) >= 0.9
+    try:
+        if opens(T0) >= FACING: return T0, T1
+        L = T1 - T0; k0 = int(np.searchsorted(LV.BEATS, T0 - 0.05))
+        for k in sorted(range(k0 - 4, k0 + 5), key=lambda k: (abs(k - k0), k < k0)):
+            if k == k0 or not 0 <= k < len(LV.BEATS): continue
+            s = float(LV.BEATS[k])
+            if s >= 0 and covered(s, s + L) and opens(s) >= FACING: return s, s + L
+        return T0, T1
+    finally:
+        LV.forget_looks(keep)                          # looking is not using: the recipe names only the footage drawn
 
 
 def sticker(im, width):
@@ -80,7 +121,8 @@ class Video:
         if not LV.CLIPS: sys.exit('no footage for %s in studio/lofi/index.json' % LV.SLUG)
         w = os.environ.get('CQ_WINDOW'); first = LV.CLIPS[sorted(LV.CLIPS)[0]][0][1]
         T0, T1 = (float(x) for x in w.split(',')) if w else (first + 1, first + 16)
-        self.T0, self.T1 = LV.fit_window(T0, T1, seed)
+        self.T0, self.T1 = LV.fresh_window(*LV.fit_window(T0, T1, seed))     # fewer seconds this account has shown already
+        self.T0, self.T1 = facing_start(self.T0, self.T1)
         r = random.Random(seed); self.r = r
         self.stage = K.pick('stage', ['mix', 'big', 'echo', 'grid', 'duo'], r, weights=[3, 1, 1, 1, 1])
         self.pal = PALETTES[K.pick('palette', sorted(PALETTES), r)]
@@ -89,7 +131,9 @@ class Video:
         self.words = K.pick('words', ['big', 'none'], r, weights=[4, 1]) if LV.SHOW_LYRICS else 'none'
         self.bg = K.pick('bg', list(BGS), r, weights=[2, 3, 2, 2, 1])
         self.tone = K.pick('tone', ['duo', 'soft'], r)
-        self.hook = os.environ.get('CQ_HOOK') or K.pick('hook', HOOKS + ['none'], r)
+        outside = any(c.get('outdoors') and c['offset'] < self.T1 and self.T0 < c['offset'] + c['frames'] / c['fps'] for c in LIB.clips_for(LV.SLUG))
+        hooks = [h for h in HOOKS if not (outside and 'living room' in h)]          # every opening line is true of the footage under it
+        self.hook = os.environ.get('CQ_HOOK') or K.pick('hook', hooks + ['none'], r)
         if self.hook == 'none': self.hook = ''
         self.moves = random.Random(seed * 7919)          # where each beat sends the cut-out (drawn per beat, below)
         beats = [b for b in LV.BEATS if self.T0 - 2 <= b <= self.T1 + 2]
@@ -102,7 +146,10 @@ class Video:
             who = LV.present(t + 0.1) or sorted(LV.CLIPS)
             k = r.choice(kinds) if self.stage == 'mix' else (self.stage if r.random() < 0.7 else r.choice(kinds))
             if k == 'duo' and len(who) < 2: k = 'echo'
-            self.plan.append(dict(t0=t, kind=k, who=r.choice(who), others=who, tint=r.randrange(len(TINTS)), col=bar % len(self.pal)))
+            if not self.plan and k == 'grid': k = 'big'          # frame 0 is the cover: one of them, big, face readable (a grid is six small figures)
+            pick = r.choice(who)
+            if not self.plan: pick = max(who, key=lambda w: facing(w, t))   # and the one whose face is to the camera
+            self.plan.append(dict(t0=t, kind=k, who=pick, others=who, tint=r.randrange(len(TINTS)), col=bar % len(self.pal)))
             t += 4 * spb; bar += 1
         # word timings inside the window
         self.wordlist = [(t, wd) for _, ws in LV.LINES for wd, t in ws if self.T0 <= t < self.T1] if self.words == 'big' else []
@@ -131,7 +178,7 @@ class Video:
         self.spots = [(self.moves.uniform(-90, 90), self.moves.uniform(-40, 30), self.moves.uniform(-7, 7), self.moves.uniform(0.94, 1.06)) for _ in range(nb)]
         self.f_word = ImageFont.truetype(ANTON, 190) if os.path.exists(ANTON) else ImageFont.load_default()
         sans = next((p for p in ('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',) if os.path.exists(p)), None)
-        self.f_credit = ImageFont.truetype(sans, 28) if sans else self.f_word
+        self.f_credit = ImageFont.truetype(sans, 40) if sans else self.f_word        # 28 px was too small to read on a phone
         self.credit = '♪ %s — close quarters' % LV.SONG.get('title', LV.SLUG).lower()
 
     def beat_phase(self, T):
@@ -193,10 +240,11 @@ class Video:
         sp = spring(ph * self.spb / 0.45)
         dx, dy, rot, sz = (a_[j] + (b_[j] - a_[j]) * sp for j in range(4))
         into = (T - sc['t0']) / max(1e-3, 0.4 * self.spb)
-        # every bar slides in from a side, except the first: frame 0 is the cover, and a slide put the cut-out off-screen
+        # every bar slides in from a side, except the first: frame 0 is the cover. A third of the width, not the whole of
+        # it: a full slide emptied the frame for a beat every bar (fixation hook_08 at 2 s, full_ride hook_05 at 2 s)
         if into < 1 and sc['kind'] in ('big', 'duo', 'echo') and sc is not self.plan[0]:
             side = 1 if self.plan.index(sc) % 2 else -1
-            dx += side * W * 0.9 * (1 - back_out(into))
+            dx += side * W * 0.32 * (1 - back_out(into))
         squash = float(self.kick[n])
         sx, sy = 1 + 0.07 * squash, 1 - 0.06 * squash
         canvas = self.background(i, sc, kb, bounce, col, dx)
@@ -211,7 +259,7 @@ class Video:
             im = self.cut(sc['who'], T)
             if im: self.place(canvas, im, W / 2 + 60 + dx, H * 0.95 + dy * 0.4, H * (0.82 + 0.05 * bounce) * sz, rot=rot * 0.6, sx=sx, sy=sy)
         elif kind == 'grid':
-            nb = int((T - sc['t0']) / self.spb) + 1; cells = [(c, r_) for r_ in range(3) for c in range(2)][:min(6, 2 * nb)]
+            nb = int((T - sc['t0']) / self.spb) + 1; cells = [(c, r_) for r_ in range(3) for c in range(2)][:min(6, 2 + 2 * nb)]   # four at once, not two small figures on an empty ground
             for n_, (c, r_) in enumerate(cells):
                 im = self.cut(sc['who'], T - 0.05 * n_, tint=(sc['tint'] + n_) % len(TINTS), width=6)
                 if im: self.place(canvas, im, W * (0.27 + 0.46 * c), H * (0.47 + 0.26 * r_), H * 0.25 * (1 + 0.08 * bounce))
@@ -242,21 +290,23 @@ class Video:
         if word:
             t0 = next(t for t, wd in reversed(self.wordlist) if t <= T and wd == word); age = T - t0
             s = 1.0 + 0.35 * math.exp(-age * 10); f = self.f_word.font_variant(size=int(190 * s))
-            d.text((W / 2, H * (0.13 if sc['kind'] == 'grid' else 0.2)), word.strip(',.?!"').upper(), font=f, fill=(255, 255, 255), anchor='mm', stroke_width=12, stroke_fill=(0, 0, 0))
+            d.text((W / 2, H * (0.13 if sc['kind'] == 'grid' else WORD_Y)), word.strip(',.?!"').upper(), font=f, fill=(255, 255, 255), anchor='mm', stroke_width=12, stroke_fill=(0, 0, 0))
         # the credit just above Instagram's caption area (bottom 420 px); it used to sit at H - 110, under the UI
         d.text((W / 2, H - 450), self.credit, font=self.f_credit, fill=(255, 255, 255), anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0))
         a = np.asarray(out)
-        if held: a = _hook.draw(a, self.hook, T - self.T0, y=0.155)
+        if held: a = _hook.draw(a, self.hook, T - self.T0, y=HOOK_Y)
         return a
 
     def render(self, out):
+        LV.forget_looks((set(), {}))                      # only the footage the frames below draw goes in the recipe
+        n = int((self.T1 - self.T0) * FPS); draw = LV.looped(self.frame, n, LV.loop_wanted(self.T0, self.T1))
         if '--frames' in sys.argv:
-            fs = [int(x) for x in sys.argv[sys.argv.index('--frames') + 1].split(',')]
-            ims = [Image.fromarray(self.frame(f)).resize((360, 640)) for f in fs]
+            fs = [min(int(x), n - 1) for x in sys.argv[sys.argv.index('--frames') + 1].split(',')]
+            ims = [Image.fromarray(draw(f)).resize((360, 640)) for f in fs]
             sheet = Image.new('RGB', (360 * len(ims), 640))
             for k, im in enumerate(ims): sheet.paste(im, (360 * k, 0))
             sheet.save(out); print('sheet', out, round(self.T0, 2), round(self.T1, 2), K.record()['knobs'], [s['kind'] for s in self.plan]); return
-        tmp = out[:-4] + '.part.mp4'; n = int((self.T1 - self.T0) * FPS)
+        tmp = out[:-4] + '.part.mp4'
         p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
                               '-ss', '%.3f' % self.T0, '-t', '%.3f' % (self.T1 - self.T0), '-i', LV.MASTER,
                               '-af', 'afade=t=in:d=0.04,afade=t=out:st=%.2f:d=0.5' % max(0, self.T1 - self.T0 - 0.5),
@@ -264,13 +314,13 @@ class Video:
                               '-maxrate', os.environ.get('CQ_MAXRATE', '8M'), '-bufsize', os.environ.get('CQ_BUFSIZE', '16M'),
                               '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', tmp], stdin=subprocess.PIPE)
         for i in range(n):
-            p.stdin.write(self.frame(i).tobytes())
+            p.stdin.write(draw(i).tobytes())
             if i % 90 == 0: print(i, '/', n, flush=True)
         p.stdin.close(); p.wait()
         if p.returncode: sys.exit('encode failed')
         os.replace(tmp, out)
         json.dump(dict(K.record(), plan=dict(hook=self.hook, window=[round(self.T0, 2), round(self.T1, 2)], scenes=[s['kind'] for s in self.plan],
-                                              people=sorted({s['who'] for s in self.plan}))), open(out[:-4] + '.json', 'w'))
+                                              people=sorted({s['who'] for s in self.plan}), **LV.footage_record()), **LV.used_record()), open(out[:-4] + '.json', 'w'))
         print('done', out, K.record()['knobs'])
 
 

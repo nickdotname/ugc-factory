@@ -14,7 +14,7 @@ Choosing what each video looks like is where it improves itself. Every choice a 
 new video, each knob is set by Thompson sampling: every option draws a plausible score from what its posts
 have shown so far (a wide guess when it has few, a narrow one when it has many) and the highest draw wins.
 So what has worked is used most, what has hardly been tried still gets tried, and what keeps losing
-(learn.py "retires" it) stops being chosen. One video in five (EXPLORE) is left entirely to the renderer's
+(learn.py "retires" it) stops being chosen. One video in ten (EXPLORE) is left entirely to the renderer's
 own dice, which keeps the comparison honest and lets new looks in.
 """
 import argparse, datetime, json, os, random, subprocess, sys, tempfile
@@ -68,16 +68,42 @@ VISUAL = {'psy': 'psy_video.py', 'liminal': 'liminal_video.py', 'math': 'math_vi
 LYRIC = {'type': 'type_video.py'}
 LYRIC['lofi'] = 'lofi_video.py'      # the band's own dance footage, cut out, in a Y2K media player (studio/lofi/index.json says where there is footage)
 LYRIC['cursor'] = 'cursor_video.py'  # the band rebuilt out of mouse cursors in a 3D Windows 98 world (any song: the dance clips loop where it has none)
+LYRIC['mv'] = 'mv_video.py'          # the band's own posted music video, a stretch of it upright with the words (studio/mv/index.json says where its picture is usable)
 LYRIC['cutout'] = 'cutout_video.py'  # the same dance footage, full screen and thrown around on the beat (dev_lemons-style), now and then trippy
 NEEDS_PROJECT = {'physics'}             # styles whose hits come from the song's Ableton project (project_hits.json)
 VISUAL['collage'] = 'collage_video.py'
 WHOLE = {'math', 'race', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing'}      # styles choreographed to a fixed number of beats: never cut shorter
-EXPLORE = 0.2         # share of videos whose look is left entirely to chance
+EXPLORE = 0.1         # share of videos whose look is left entirely to chance (0.2 until 2026-11-26: with retirement now automatic, less re-testing of known losers)
+# Cosmetic knobs held at one value so the posts go to what can be learned at 2-5 posts a night: subject x cut x hook.
+# Set 2026-11-26 for two weeks (the review found 1,565 option weights all within 0.87-1.13: a dozen knobs varying at once
+# is not learnable at this volume); after FREEZE_UNTIL the learner gets them back. Values are the option that led, or the
+# renderer's default, that day. A target's own `freeze: {knob: value}` in nightly.yaml adds to or overrides these.
+FREEZE_UNTIL = '2026-12-10'
+FROZEN = {'math': {'theme': 'chalk', 'font': 'montserrat', 'grid': 'none', 'shake': '0.6', 'glow': '1.0'},
+          'tinycode': {'palette': 'neon', 'glow': '1.0'},
+          'psy': {'pal': 'ice', 'sym': '8', 'feedback': 'false', 'mirror': 'true'},
+          'physics': {'palette': 'neon', 'trail': 'ribbon'},
+          'earth': {'palette': 'paper'},
+          'glitch': {'tone': 'natural', 'label': 'none'},
+          'vintage': {'tint': 'bw', 'crank': '1'},
+          'cinema': {'look': 'phosphor', 'crt': 'on'}}
+
+def frozen_for(style, target, today=None):
+    """The knobs nightly holds fixed for one target tonight: FROZEN[style] plus the target's own `freeze:`, none after FREEZE_UNTIL."""
+    today = today or datetime.date.today().isoformat()
+    if today > FREEZE_UNTIL: return {}
+    return {str(k): str(v) for k, v in dict(FROZEN.get(style) or {}, **(target.get('freeze') or {})).items()}
 VISUAL['rocket'] = 'rocket_video.py'
 # What we want an option to start from before any post has scored it ([_, posts, mean score], as learn.py writes):
 # an option with real results uses those instead. The ASCII account is about the code, so most videos show it.
-PRIOR = {'ascii': {'layout': {'code': [0, 3, 0.7], 'clean': [0, 3, 0.35]}}}
+PRIOR = {'ascii': {'layout': {'code': [0, 3, 0.7], 'clean': [0, 3, 0.35]}},
+         # 2026-11-28: cloud and shadow draw a new object every post and won 6 of 6; group and wheel repeated one picture
+         # and won only their first post. Starting odds until the renderer's own weights are on file (odds_prior).
+         'illusion': {'kind': {'cloud': [0, 3, 0.8], 'shadow': [0, 3, 0.7], 'group': [0, 3, 0.4], 'wheel': [0, 3, 0.3],
+                               'stripes': [0, 3, 0.3], 'necker': [0, 3, 0.3], 'walker': [0, 3, 0.3], 'ames': [0, 3, 0.3]}}}
 sys.path.insert(0, HERE); import hook as _hook
+import mv_lib as _mv               # the band's own posted videos, whole (the mv style only plays where one covers the stretch)
+import used as _used                    # footage an account has already shown: never twice (studio/used.py)
 import sync_check as _sync          # the lyric sync gate: a stretch carries lyrics only where its words measure as on time
 VISUAL['retro'] = 'retro_video.py'
 VISUAL['fluid'] = 'fluid_video.py'    # wind-tunnel sims for the physics account (lattice Boltzmann; every gust a kick)
@@ -116,6 +142,9 @@ def lofi_cover(slug, win):
     return sum(any(a <= t <= b for a, b in runs) for t in ts) / max(1, len(ts))
 
 FOOTAGE = {'lofi', 'cutout', 'scene'}   # styles built on the band's own dance footage (studio/lofi/index.json)
+try: TRIAL_CLIPS = {c['id'] for c in json.load(open(os.path.join(HERE, 'lofi', 'index.json')))['clips'] if c.get('trial')}
+except (OSError, ValueError, KeyError): TRIAL_CLIPS = set()
+TRIAL_FIRST = 3                         # videos made from each trial clip's stretch before it waits its turn (two clips of one take: six in all)
 
 def footage_windows(slug, length=16.0, step=8.0):
     """Stretches inside the band's footage of a song, whether or not the song's lyric timing covers them: the footage
@@ -145,10 +174,14 @@ def thompson(options, stats, r, retired=()):
 # The knob that says what a video is about, for each style. The learner would happily show a winning subject night
 # after night (math posted Fourier four times running), so whatever the knobs come out as, a video's subject is never
 # one the account showed in its last REPEAT_NIGHTS nights (see freshen).
-SUBJECT = {'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place', 'earth': 'scene',
-           'glitch': 'source', 'retro': 'theme', 'cursor': 'world', 'fluid': 'obstacle', 'growth': 'look', 'rocket': 'format',
-           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'nyc': 'kind', 'tinycode': 'program', 'cinema': 'look', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'toon': 'wash', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern'}
+SUBJECT = {'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
+           'glitch': 'source', 'retro': 'theme', 'cursor': 'world', 'fluid': 'obstacle', 'growth': 'look',
+           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'cinema': 'look', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern'}
 REPEAT_NIGHTS = 3                                     # a subject is not shown again on an account for this many nights
+# rocket, nyc and toon are not in SUBJECT either (2026-11-28): their renderers never re-show footage (studio/used.py), which
+# is the repeat that costs reach; a two-option `format` or `kind` as a no-repeat subject only cut them to a video a night.
+# earth is not in SUBJECT (2026-11-27): with four scenes and a 3-night rule it made one video a night. Its subject is the
+# place now (the city a flights or ISS video dives on), and earth_video.py itself drops cities used in the last 3 nights.
 
 # Text pages: a line is never posted twice until the whole bank has been. The renderer alone cannot promise that
 # (videos of one night render side by side, before any of them is in recipes.json; 2026-11-24 moth.ate.my.notes
@@ -188,13 +221,27 @@ def freshen(style, menu, kn, recent, learned, r, first=True):
     st, ret = learned.get('stats') or {}, learned.get('retired') or {}
     return dict(kn, **{name: thompson(fresh, st.get('knob:' + name) or {}, r, ret.get('knob:' + name) or ())})
 
-def choose(style, menu, learned, seed):
-    """The knobs and settings nightly fixes for one video, and whether it was left to chance."""
+def odds_prior(odds):
+    """A renderer's weights for one knob as Thompson's starting belief: three posts' worth, the favourite at 0.8, the
+    rest down to 0.2 in proportion; weight 0 is never drawn. Without this the renderer's weights only reached the
+    EXPLORE videos and the learner drew from flat odds (2026-11-28: illusions posted 'group' four times in five on
+    one early win while its renderer weighted cloud and shadow highest)."""
+    top = max([w for w in (odds or {}).values() if w > 0] or [0])
+    if not top: return {}, ()
+    return {o: [0, 3, 0.2 + 0.6 * w / top] for o, w in odds.items() if w > 0}, tuple(o for o, w in odds.items() if w <= 0)
+
+
+def choose(style, menu, learned, seed, frozen=None, odds=None):
+    """The knobs and settings nightly fixes for one video, and whether it was left to chance. Frozen knobs are fixed either way."""
     r = random.Random(seed * 2654435761 % 2 ** 32)
-    if r.random() < EXPLORE: return {}, {}, 'free'
+    if r.random() < EXPLORE: return dict(frozen or {}), {}, 'free'
     st, ret = learned.get('stats') or {}, learned.get('retired') or {}
-    kn = {name: thompson(opts, dict(PRIOR.get(style, {}).get(name, {}), **(st.get('knob:' + name) or {})), r, ret.get('knob:' + name) or ())
-          for name, opts in sorted(menu.items()) if len(opts) > 1}
+    kn = {}
+    for name, opts in sorted(menu.items()):
+        if len(opts) < 2: continue
+        start, never = odds_prior((odds or {}).get(name))
+        kn[name] = thompson(opts, dict(start, **PRIOR.get(style, {}).get(name, {}), **(st.get('knob:' + name) or {})), r, tuple(ret.get('knob:' + name) or ()) + never)
+    kn.update(frozen or {})
     env = {}
     if style in _hook.ANGLES:                                   # the opening line: which angle (or none), and flashed or held
         ang = _hook.lead(style, seed) or thompson(sorted(_hook.ANGLES[style]) + ['none'], st.get('hook angle') or {}, r, ret.get('hook angle') or ())
@@ -215,8 +262,11 @@ def suits(style, lv):
     if style == 'producer': return len(on) >= 3
     return 'vocals' in on
 
-TIGHT = 0.75          # share of videos cut short, hook first; the rest keep the whole stretch so the two can be compared
-SHORT = 0.35          # of those, for the picture styles: a 6-9 second loop, which people watch through and replay (completion is Instagram's first signal)
+TIGHT = 0.75          # share of lyric videos cut short, hook first; the rest keep the whole stretch so the two can be compared
+# Where a picture style's cut starts from before its own posts say otherwise, as pseudo-posts in learn.py's [_, posts, mean]
+# shape (like PRIOR): short 3 : tight 2 : full 1. Network-wide, completion was 0.46 under 10 s against 0.17 at 20-35 s
+# (2026-11-26 review), so a 6-9 s loop is the default; real results on `knob:cut` replace these, so data can still say otherwise.
+CUT_PRIOR = {'short': [0, 3, 0.7], 'tight': [0, 2, 0.5], 'full': [0, 1, 0.3]}
 
 def tighten(song_dir, win, rng, short=False):
     """A 10-20 second (short: 6-9 second) piece of `win` that starts on its strongest line and lasts a whole number of bars, so it
@@ -247,6 +297,24 @@ def tighten(song_dir, win, rng, short=False):
     while short and dur < 5.5: dur += bar
     while st + dur > t1 + 0.05 and dur - bar >= (5.5 if short else 9.5): dur -= bar
     return (round(max(0.0, st), 2), round(min(t1, st + dur), 2))
+
+def cuts_for(style):
+    """The lengths a style's video can have. The picture styles and the band's own footage styles (cutout, lofi) can be a
+    6-9 s loop too (2026-11-26 review: on the band account completion was 0.29 under 12 s against 0.16 at 12-20 s, and
+    the footage carries without words); the other lyric styles keep the whole stretch or its strongest 10-20 s; the
+    WHOLE styles are choreographed in beats and never cut (math and race have their own `beats` knob for this)."""
+    if style in WHOLE: return ['full']
+    return ['full', 'tight', 'short'] if style in VISUAL or style in FOOTAGE else ['full', 'tight']
+
+def choose_cut(style, how, learned, rng, seed):
+    """How much of its stretch one video gets: 'full', 'tight' (10-20 s from its strongest line) or 'short' (a 6-9 s
+    loop). Left to chance (`how` 'free') a style that offers short follows CUT_PRIOR's odds and the rest TIGHT; otherwise
+    Thompson sampling on the account's own knob:cut results, over CUT_PRIOR where short is offered."""
+    cuts = cuts_for(style)
+    if len(cuts) == 1: return cuts[0]
+    if how == 'free': return rng.choices(cuts, weights=[CUT_PRIOR[c][1] for c in cuts])[0] if 'short' in cuts else ('full' if rng.random() >= TIGHT else 'tight')
+    stats = dict(CUT_PRIOR if 'short' in cuts else {}, **((learned.get('stats') or {}).get('knob:cut') or {}))
+    return thompson(cuts, stats, random.Random(seed + 1), (learned.get('retired') or {}).get('knob:cut') or ())
 
 SET = dict(x.split('=', 1) for x in a.set.replace(' ', '').split(',') if '=' in x)
 SKIP = 3              # a renderer's exit code for "no video in this stretch" (studio/physics_video.py)
@@ -320,6 +388,7 @@ for t in cfg['targets']:
         proven = {sid for sid, win in own.items() if _sync.window_ok(sd, win[0], win[1], own_lines if os.path.exists(own_lines) else None)}
         for sid, win in every.items():
             if style in FOOTAGE and lofi_cover(slug, win) < 0.7: continue          # only where the band filmed themselves
+            if style == 'mv' and _mv.cover(slug, win) < 1.0: continue              # only inside a posted video's usable picture
             past = sid in own and all(len(v) < (win[0] + win[1]) / 2 for v in lv.values())   # footage beyond where the stems reach (Notta Problem): they are performing, so it suits
             if past or suits(style, playing(lv, win)): cands.append((slug, cr, sid, win, sid in sure or sid in proven))
             else: print('   skip %s %s for %s: %s' % (slug, sid, style, playing(lv, win)))
@@ -338,7 +407,10 @@ for t in cfg['targets']:
     for m in made:
         if m.get('style') == style: of_song[m.get('song')] = of_song.get(m.get('song'), 0) + 1
     rng = random.Random(today + camp + style); rng.shuffle(cands)
-    cands.sort(key=lambda c: (of_song.get(c[0], 0) if style in FOOTAGE else 0, (uses.get((c[0], c[2]), 0) + 1) / (wsong.get(c[1], 1.0) * wsec.get('%s/%s' % (c[1], c[2]), 1.0))))
+    # New band footage marked `trial` (studio/lofi/index.json) goes first until TRIAL_FIRST videos are made from it: it was
+    # added to be tried, and the song-spread rule below would otherwise leave a well-covered song's new clip waiting.
+    fresh_trial = lambda c: style in FOOTAGE and c[2].split('-')[0] in TRIAL_CLIPS and uses.get((c[0], c[2]), 0) < TRIAL_FIRST
+    cands.sort(key=lambda c: (not fresh_trial(c), of_song.get(c[0], 0) if style in FOOTAGE else 0, (uses.get((c[0], c[2]), 0) + 1) / (wsong.get(c[1], 1.0) * wsec.get('%s/%s' % (c[1], c[2]), 1.0))))
     have = len(rec.get('nightly', []))                       # what the current libraries hold
     want = a.count or max(t['per_night'], min(cfg.get('first_fill_cap', 16), t.get('first_fill', cfg.get('first_fill', 0)) - have) if t['style'] not in VISUAL else t['per_night'])
     picked, per_song = [], {}
@@ -347,23 +419,30 @@ for t in cfg['targets']:
             if len(picked) >= want: break
             if c not in picked and per_song.get(c[0], 0) < lap: picked.append(c); per_song[c[0]] = per_song.get(c[0], 0) + 1
     jobs, meta, tonight = [], [], []
+    shown = os.path.join(cdir, 'shown.json')                 # footage shown before recipes kept the record (filled once by hand, from the posted videos)
+    past_shown = json.load(open(shown)) if os.path.exists(shown) else []
+    used_path = _used.write(past_shown + rec.get('nightly', []), os.path.join(tempfile.gettempdir(), 'cq_used_%s.json' % camp))   # footage this account has shown (studio/used.py)
     for slug, cr, sid, win, lyr in picked:
         seed = rng.randrange(1000, 10 ** 6)
         while seed in seeds: seed = rng.randrange(1000, 10 ** 6)
-        kn, extra, how = choose(style, menu, L, seed)
+        kn, extra, how = choose(style, menu, L, seed, frozen_for(style, t, today), odds=(rec.get('odds') or {}).get(style))
+        extra = dict(extra, CQ_USED=used_path)
         sub = SUBJECT.get(style)
         past = [(e.get('knobs') or {}).get(sub) for e in rec.get('nightly', []) if e.get('style') == style]
-        recent = past[-max(1, t['per_night']) * REPEAT_NIGHTS:] + tonight
+        # The window never covers so many videos that no subject is left fresh for a whole night: with a short menu it
+        # used to leave nothing and cut the account to one video a night (tiny_code, algo_races, nyc, rocket, toons;
+        # 2026-11-28 review). Keep at least per_night options out of it.
+        live = [o for o in (menu.get(sub) or []) if o not in set((L.get('retired') or {}).get('knob:%s' % sub, ()))]
+        window = min(max(1, t['per_night']) * REPEAT_NIGHTS, max(0, len(live) - max(1, t['per_night'])))
+        recent = (past[-window:] if window else []) + tonight
         kn = freshen(style, menu, kn, recent, L, random.Random(seed + 2), first=not tonight)
         if kn is None: continue                                 # nothing fresh left tonight: one video fewer, not a repeat
         if style in BANKED: kn = dict(kn, **{sub: fresh_line(style, recent, random.Random(seed + 3))})
         if sub in kn: tonight.append(kn[sub])
         if SET: kn, how = dict(kn, **SET), 'set'                  # a run asked for a particular look (a new format to see now)
-        cuts = ['full', 'tight', 'short'] if style in VISUAL else ['full', 'tight']    # how much of the stretch: the whole of it, 10-20s from its strongest line, or a 6-9s loop
-        if how == 'free': cut = 'full' if rng.random() >= TIGHT else ('short' if style in VISUAL and rng.random() < SHORT else 'tight')
-        else: cut = thompson(cuts, (L.get('stats') or {}).get('knob:cut') or {}, random.Random(seed + 1), (L.get('retired') or {}).get('knob:cut') or ())
-        if style in WHOLE: cut = 'full'
+        cut = choose_cut(style, how, L, rng, seed)              # how much of the stretch: the whole of it, 10-20s from its strongest line, or a 6-9s loop
         if cut != 'full': win = tighten(os.path.join(HERE, 'songs', slug), win, random.Random(seed), short=cut == 'short')
+        if cut == 'short' and style in FOOTAGE: lyr, extra = False, dict(extra, CQ_LOOP='1')   # a 6-9 s loop of the band: no words on it (CQ_LYRICS=none), its last 9 frames fade into frame 0
         seeds.add(seed); inbox = os.path.join(REPO, 'inbox', folder.get(cr, '%s-%s' % (camp, cr)), 'hooks'); os.makedirs(inbox, exist_ok=True)
         out = os.path.join(inbox, '%s_%s_%s_%d.mp4' % (slug, sid, style, seed)); jobs.append((os.path.join(HERE, 'songs', slug), style, seed, out, win, (kn, extra), lyr)); meta.append((cr, slug, sid, cut, how))
     print('== %s: %d videos (%s)' % (camp, len(jobs), style), flush=True)
@@ -385,7 +464,9 @@ for t in cfg['targets']:
         for name, opts in (r.get('menu') or {}).items():                  # the menu grows as renderers offer new options
             have = rec.setdefault('menu', {}).setdefault(style, {}).setdefault(name, [])
             have += [o for o in opts if o not in have]
-        rec.setdefault('nightly', []).append(dict(date=today, creative=cr, file=os.path.basename(out), song=slug, section=sid, style=style, seed=job[2], window=list(job[4]), plan=r.get('plan'), knobs=kn, chosen=how, playing=playing(LV.get(slug, {}), job[4]), lyrics_proven=bool(job[6]))); done.add(cr)
+        for name, w in (r.get('weights') or {}).items():                  # the renderer's own odds, latest wins (choose() starts from them)
+            rec.setdefault('odds', {}).setdefault(style, {})[name] = w
+        rec.setdefault('nightly', []).append(dict(date=today, creative=cr, file=os.path.basename(out), song=slug, section=sid, style=style, seed=job[2], window=list(job[4]), plan=r.get('plan'), knobs=kn, chosen=how, playing=playing(LV.get(slug, {}), job[4]), lyrics_proven=bool(job[6]), **_used.of_recipe(r))); done.add(cr)
     if not a.no_ingest:
         for cr in sorted(done):
             rep = os.path.join(REPO, 'work', 'ingest-%s-%s.json' % (camp, cr)); os.makedirs(os.path.dirname(rep), exist_ok=True)

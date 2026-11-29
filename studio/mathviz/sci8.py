@@ -3,7 +3,11 @@
 Each topic is a chain of short parts that escalate: the hook number, "but that's not the crazy part", the twist,
 something you can picture it against, the payoff. A part lasts one or two bars and gets its own scene; numbers count up,
 the characters (cells, hearts, eyes, all with faces) react to the kick, and a pixel dissolve changes scene on the
-downbeat. Every number is a well-established figure, noted beside it. Knobs: topic, sky (the palette)."""
+downbeat. Every number is a well-established figure, noted beside it. Knobs: topic, sky (the palette).
+
+At 24 beats (kit.short(), math_video's `beats` knob) a topic shows the six bars in SHORT: the hook number on frame 0 and
+the one payoff that follows from it directly (no part is shortened below what its count-up needs), looping into frame 0;
+the full chain (8-12 bars) is the 44-beat choice."""
 import sys, os, math, random
 import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -12,7 +16,7 @@ from pixel import ptext, dgrad, disc, LW, LH, BY
 
 SLUG, B0, SEED = conf('fixation', 96)
 _r = random.Random(SEED)
-TOPIC = K.pick('subject', ['brain', 'heart', 'eyes', 'fission'], _r, weights=[1, 1, 1, 3])
+TOPIC = K.pick('subject', ['brain', 'heart', 'eyes', 'fission'], _r, weights=[2, 0, 1, 1])   # review 2026-11-26: brain best, heart off
 SKY = K.pick('sky', ['violet', 'navy', 'plum'], _r)
 BG = {'violet': ((40, 30, 92), (24, 18, 58)), 'navy': ((18, 30, 76), (8, 14, 40)), 'plum': ((70, 28, 84), (34, 14, 48))}[SKY]
 GOLD, WHITE, SOFT, INK = (255, 214, 90), (248, 248, 255), (200, 205, 235), (16, 12, 32)
@@ -393,17 +397,23 @@ def scale_box(c, n, kp):
     c[10:26, x0:x0 + w] = (14, 12, 34); c[10, x0:x0 + w] = SOFT; c[25, x0:x0 + w] = SOFT; c[10:26, x0] = SOFT; c[10:26, x0 + w - 1] = SOFT
     ptext(c, s_, LW // 2, 14, 1, WHITE, align='c')
 
-PARTS = TOPICS[TOPIC]
+# the six-bar cut of each chain: (part index, bars). Each keeps a claim and the payoff that is true of it alone: the brain's
+# 7,000 links each and the 100 trillion they make; the heart's 7,500 L a day as a bathtub every half hour; one split, the
+# chain reaction and the coal it stands in for; the eyes' blur and the brain deleting it.
+SHORT = short()
+SHORT_PARTS = {'brain': [(0, 2), (2, 2), (3, 2)], 'heart': [(0, 2), (2, 2), (3, 1), (4, 1)],
+               'fission': [(0, 2), (4, 1), (5, 1), (7, 2)], 'eyes': [(0, 2), (1, 2), (2, 2)]}
+PARTS = [(bars, *TOPICS[TOPIC][j][1:]) for j, bars in SHORT_PARTS[TOPIC]] if SHORT else TOPICS[TOPIC]
 BEATS_N = sum(b for b, *_ in PARTS) * 4
-CL = Clock(SLUG, B0, BEATS_N)
+CL = Clock(SLUG, B0, BEATS_N, loop=SHORT)
 CREDIT = credit(SLUG)
 STARTS = np.cumsum([0] + [b * 4 for b, *_ in PARTS])
 
-def headline(c, lines, age):
-    y = 46
+def headline(c, lines, age, first=False):
+    y = 64                                                    # 256 px at 4x: below Instagram's top bar (it was 46, under it)
     for j, (txt, col, sc) in enumerate(lines):
-        if age < 0.12 * j: break                              # each line lands a moment after the one above
-        drop = int(max(0.0, 1 - (age - 0.12 * j) / 0.12) * -10)
+        if age < 0.12 * j and not first: break                # each line lands a moment after the one above; the cover has them all
+        drop = 0 if first else int(max(0.0, 1 - (age - 0.12 * j) / 0.12) * -10)
         ptext(c, txt, LW // 2, y + drop, sc, col, align='c'); y += 7 * sc + 6
 
 def render_part(i, c, k, kick):
@@ -415,7 +425,7 @@ def render_part(i, c, k, kick):
         a, b, fmt = count; v = a + (b - a) * (1 - (1 - min(1, p * 1.4)) ** 3)
         lines = [(fmt.format(v) if t == '{}' else t, col, sc) for t, col, sc in lines]
         lines = [(t, col, sc if len(t) * 6 * sc < LW - 10 else max(2, (LW - 10) // (len(t) * 6))) for t, col, sc in lines]
-    headline(c, lines, kp); scale_box(c, n, kp)
+    headline(c, lines, kp, first=n == 0); scale_box(c, n, kp)
     return n
 
 def frame(i):
@@ -432,7 +442,7 @@ def frame(i):
             prev = cv2.warpAffine(prev, M, (LW, LH), flags=cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
         m = (BY[:LH, :LW] > t)[..., None]; c = np.where(m, prev, c)
     big = cv2.resize(np.clip(c, 0, 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST).astype(np.float32)
-    paste(big, text(CREDIT, F(DEJAVU, 30), (230, 230, 240), stroke=3), W / 2, 1660)
+    paste(big, text(CREDIT, F(DEJAVU, 30), (230, 230, 240), stroke=3), W / 2, 1470)   # inside Instagram's safe area
     return np.clip(big, 0, 255).astype(np.uint8)
 
 if __name__ == '__main__':

@@ -46,6 +46,9 @@ cartoons: watch the first vintage posts and add a frame check if anything slips 
 
 The silent theme is small (Nov 2026: 7 films, 21 usable clips; 6 of them are 320x240 copies of Nosferatu), so vintage posts repeat films often. The Veil Dance (Schleiertanz, 1906) is blocked: its dancers wear body stockings that read as nude at phone size. More silent films (Keaton, Chaplin, Lloyd, Lumière and city films are in `queries.json` but nothing from them is in the library yet) would help vintage more than any look change.
 
+`footage.TRADEMARK` keeps live characters out of the toons pull (Mickey, Betty Boop, Felix, ... and, since 2026-11-27, Steamboat
+Willie and Barnacle Bill by title); a toons entry dated after 1930 is out whatever its title (Aristocrats of Fashion is 1940).
+
 ## Our own clips
 
 - **NYC** (PR #94): add Google Drive links (shared "anyone with the link"), one per line, to
@@ -54,8 +57,40 @@ The silent theme is small (Nov 2026: 7 films, 21 usable clips; 6 of them are 320
 - **Rocket League**: `studio/rocket_lib.py` → release `rocket-library`, index `studio/rocket/index.json`, with
   each clip's "moments" (goal explosions, big hits) found from sound and picture. Clips were added from a shared
   Drive folder by a one-off `rocket-inbox` workflow.
-- **Band footage** (lofi style): `studio/lofi/index.json`, from the band's own dance videos. Band only on
-  @close__quarters and @dylancantor23.
+- **Band footage** (lofi and cutout styles): `studio/lofi/index.json`, from the band's own dance videos. Band only on
+  @close__quarters and @dylancantor23. **Adding a video** (`studio/lofi_add.py`, 2026-11-28): `match VIDEO` finds the
+  song and the second it starts at from the music (refuses under 0.4 correlation); `cut VIDEO OUT --id NAME --who a,b`
+  (Python 3.11 with `pip install mediapipe==0.10.14`, no download) cuts each person out, tells two people apart by how
+  they look (a = cap / long coat, b = curly hair; learned from the first frame where they stand apart), follows each
+  with a 9:16 crop so they fill the frame like the older clips, holds the nearest clean frame where they overlap, and
+  with `--clean-watermark` paints out Instagram's "@account" stamp from a saved reel (the original phone file is
+  better); `index ... [--trial] [--outdoors]` files the clips. Put the tars in `studio/lofi/inbox/`: `lofi-inbox.yml`
+  moves them into the lofi-library release on merge (a cloud session cannot upload release assets), and the renderers
+  read them from the inbox until then. A `trial` clip makes every video built from it a trial reel (src/cli.py
+  `_trial_clips`) and goes first in nightly until 3 videos per clip; `outdoors` keeps the "our living room" line off it.
+  Where two clips of one person cover the same seconds, the newer one is used.
+  **From one of our own reels:** Actions → `lofi-from-reel` with the reel's link, a short id and who is in it: it fetches the
+  posted video through the Graph API (no saved-reel stamp), then runs match, cut and index, and puts the tars straight in
+  the release. `match` places a video longer than the song too (a whole-song take, offset negative for a lead-in) and
+  refuses one cut from several stretches; `cut` assumes an upright take of the people named, so look at its frames. Instagram withholds the file of a reel whose sound it has licensed; then the phone file is the way in.
+  - **plaza** (2026-11-28): Dylan and Nick in the plaza, Won't Be the Same Again 111.3-123.7 s, saved from Instagram
+    (stamp painted out), `trial` and `outdoors`. Reel DYAbj5mMzBb (posted 2026-05-06) is the whole-song Paris montage
+    (see the band-video section below): the plaza dance is in it, but on its side and intercut with other shots every few
+    seconds, so `cut` (one upright take) flipped identities and it was not filed (2026-11-28). It plays as is in the `mv` style.
+
+## The band's posted music videos: `studio/mv/index.json` → release `band-video`
+
+Whole videos the band posted, played as they are (not cut out) by the `mv` style (studio/mv_video.py). Each entry:
+song and offset (`lofi_add.py match`, which handles a whole-song video), duration, `rotate` (a landscape video laid on
+its side in a portrait reel: turned upright before use), `skip` (song stretches with no usable picture), `trial`,
+and `hooks` true of that video. Adding an entry and pushing makes `band-video.yml` fetch the file through the Graph API
+into the release; `python studio/mv_lib.py pull` downloads it (plain HTTPS, the repo is public).
+  - **montage** (2026-11-28): reel DYAbj5mMzBb, posted 2026-05-06: "Day 14 of playing music in Paris", the whole of Won't
+    Be the Same Again (song -3.4 to 260.6 s). Upright intro card and a title card to video 6.9 s, then a landscape music
+    video on its side (busking by a statue, the plaza dance at La Défense, the Arc de Triomphe, the Grande Arche, the
+    Bastille column at night), black from video 214.4 s. Usable: song 3.6-210.8 s. `trial`.
+    The plaza dance is in it too (sideways, intercut every few seconds); a cut-out of it would need the video turned
+    upright and cut per shot (lofi_add `cut` assumes one upright take).
 
 ## Made on Kaggle
 

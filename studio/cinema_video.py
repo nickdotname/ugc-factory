@@ -37,6 +37,33 @@ sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import beat as audio
 import knobs as K
 import footage
+import used as _used
+
+# What this account has already shown (studio/used.py, from nightly's CQ_USED): no stretch of a film goes out twice,
+# in another look or under another song (Instagram's 2026 rule recommends only the first of near-identical videos;
+# rocket.league.lit's repeats got 7-17 views against 136-381). Empty for a contact sheet made by hand.
+USED = _used.load()
+SKIP_EXIT = 3                                    # nightly's code for "no video from this stretch": nothing unseen fits
+_FPS = {}
+
+
+def src_fps(e):
+    """The clip's own frame rate (offsets are its frames; the record is in seconds of the source film)."""
+    k = e['asset']
+    if k not in _FPS:
+        cap = cv2.VideoCapture(os.path.join(footage.CACHE, k)); f = cap.get(cv2.CAP_PROP_FPS) or 0; cap.release()
+        _FPS[k] = f if 1 <= f <= 120 else float(FPS)
+    return _FPS[k]
+
+
+def avoid(e):
+    """The stretches of this clip the account has shown, in this clip's frames: [] for none, None for all of it."""
+    k = e.get('key') or e['asset']
+    if not _used.seen(USED, k): return []
+    segs = (USED.get('segments') or {}).get(k)
+    if not segs: return None
+    f, st = src_fps(e), float(e.get('start') or 0)       # the record is in seconds of the source film; this clip starts `start` into it
+    return [((a - st) * f, (b - st) * f) for a, b in segs]
 
 W, H, FPS = 1080, 1920, 30
 PIC_Y0, PIC_Y1 = 130, 1424                       # the picture (it may run under the top bar: it is not text); the text sits under it, above Instagram's bottom 420 px
@@ -79,6 +106,29 @@ REELS = {
 # office drama the 'Girl Shy' query found instead of Lloyd's film.
 SKIP = re.compile(r'florida enchantment|four horsemen|rainbow trail|rien que les heures|iron mask|highway 101|'
                   r'we asked|expert|space weather|cable ship|space station live|replays|sounding rocket|girl who found herself', re.I)
+# Shapes, not people: the opener score (motion x contrast x outline) loved these, and a viewer cannot name what they are.
+# Never the opener, never inside the first bar (review 2026-11-26).
+ABSTRACT = re.compile(r'ballet m[eé]canique|emak|rhythmus|lichtspiel', re.I)
+
+
+def abstract(e):
+    return ABSTRACT.search('%s %s %s' % (e.get('title', ''), e.get('query', ''), e.get('key', ''))) is not None
+
+
+# Méliès' stage films: one fixed wide shot of painted flats, and in type a soft blob nobody can read. The three posts
+# that opened on one were the account's floor (109, 40 and 11 views, 2026-11-24; the 11 was also the 40's footage shown
+# again, which used.py now prevents); a figure (Nosferatu), a launch or a train opens instead, and the stage films may follow it.
+STAGE = re.compile(r"m[eé]li[eè]s|haunted castle|impossible voyage|le monstre|trip to the moon", re.I)
+
+
+def stage(e):
+    return STAGE.search('%s %s %s' % (e.get('title', ''), e.get('query', ''), e.get('key', ''))) is not None
+
+
+def film_title(e):
+    """('Nosferatu', '1922') from the file name the terminal shows: the top title for the first two seconds."""
+    m = re.match(r'(.*?)_?(1[89]\d\d)?$', film_name(e)); words = (m.group(1) if m else film_name(e)).replace('_', ' ').strip()
+    return ' '.join(w if k and w in ('a', 'of', 'the', 'in', 'to') else w.capitalize() for k, w in enumerate(words.split())), (m.group(2) or '') if m else ''   # "The Lost World", not "the Lost World"
 
 
 def usable(e, reel):
@@ -157,12 +207,15 @@ def survey(e):
     return out
 
 
-def best_window(s, L, rng):
-    """The start of one of the liveliest L-frame stretches with no unusable frame in it (None if there is none)."""
+def best_window(s, L, rng, skip=()):
+    """The start of one of the liveliest L-frame stretches with no unusable frame in it (None if there is none),
+    touching none of the `skip` stretches (frames this account has shown; None: the whole clip is shown)."""
+    if skip is None: return None
     n = s['n']; L = min(L, n)
     cs = np.concatenate([[0], np.cumsum(s['mot'])]); bs = np.concatenate([[0], np.cumsum(s['bad'])])
     starts = np.arange(0, n - L + 1)
     ok = (bs[starts + L] - bs[starts]) == 0
+    for a, b in skip: ok &= (starts + L <= a) | (starts >= b)
     if not ok.any(): return None
     score = np.where(ok, (cs[starts + L] - cs[starts]) / L, -1)
     top = [int(t) for t in np.argsort(score)[::-1][:3] if score[t] >= 0]
@@ -177,7 +230,7 @@ def reads(s, a=0, b=None):
 
 class Plan:
     """Which clip plays when, from which frame, and where the crop sits, cut on the beat grid."""
-    def __init__(self, lib, n, cuts, rng):
+    def __init__(self, lib, n, cuts, rng, bar=2 * FPS):
         self.n = n; self.cache = {}; stats = {}
         for e in lib:
             s = survey(e)
@@ -189,23 +242,35 @@ class Plan:
         quality = {e['asset']: reads(stats[e['asset']]) for e in lib}
         hooks = []
         for e in lib:
-            s = stats[e['asset']]; off = best_window(s, segs[0][1], random.Random(1))
+            if abstract(e): continue
+            s = stats[e['asset']]; off = best_window(s, segs[0][1], random.Random(1), avoid(e))
             if off is not None: hooks.append((reads(s, off, off + 15), e, off))
+        if any(not stage(h[1]) for h in hooks): hooks = [h for h in hooks if not stage(h[1])]
         hooks.sort(key=lambda h: -h[0]); best = []
         for h in hooks:
             if film_name(h[1]) not in [film_name(b[1]) for b in best]: best.append(h)
-        if not best: sys.exit('no clip has a clean opening stretch')
+        if not best:
+            if USED: print('nothing unseen on this account can open the video'); sys.exit(SKIP_EXIT)
+            sys.exit('no clip has a clean opening stretch')
         _, first, off0 = rng.choice(best[:4])
+        # one or two films a video (six films in ten seconds was the old plan: nothing stayed long enough to be seen)
+        films = {film_name(first)}; others = sorted({film_name(e) for e in lib} - films)
+        if others and rng.random() < 0.6:
+            films.add(rng.choices(others, weights=[max(quality[e['asset']] for e in lib if film_name(e) == f) + 1e-6 for f in others])[0])
+        cast = [e for e in lib if film_name(e) in films]
         self.plan = [(0, first, off0)]; used = {first['asset']}; last = film_name(first)
         for k, (c, L) in enumerate(segs[1:], 1):
-            if k == len(segs) - 1 and len(segs) > 2 and off0 >= L and not stats[first['asset']]['bad'][off0 - L:off0].any():
+            if k == len(segs) - 1 and len(segs) > 2 and off0 >= L and not stats[first['asset']]['bad'][off0 - L:off0].any() \
+                    and all(off0 <= a or off0 - L >= b for a, b in avoid(first) or ()):
                 self.plan.append((c, first, off0 - L)); break                     # the last shot runs into the first frame: a loop
-            pool = [e for e in lib if film_name(e) != last and e['asset'] not in used] or [e for e in lib if film_name(e) != last] or lib
+            ok = [e for e in cast if c >= bar or not abstract(e)]
+            pool = [e for e in ok if film_name(e) != last and e['asset'] not in used] or [e for e in ok if e['asset'] not in used] or ok or [first]
             e, off = first, None
-            for _ in range(6):
-                e = rng.choices(pool, weights=[quality[x['asset']] + 1e-6 for x in pool])[0]; off = best_window(stats[e['asset']], L, rng)
-                if off is not None: break
-            if off is None: e, off = first, off0
+            left = pool[:]
+            while left and off is None:                                  # weighted, without replacement, until one has an unseen stretch
+                e = rng.choices(left, weights=[quality[x['asset']] + 1e-6 for x in left])[0]; left.remove(e)
+                off = best_window(stats[e['asset']], L, rng, avoid(e))
+            if off is None: e, off = first, off0                         # the opener again: this video's own footage, not an old one
             self.plan.append((c, e, off)); used.add(e['asset']); last = film_name(e)
 
     def segment(self, i):
@@ -239,7 +304,9 @@ class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
         r = random.Random(seed)
-        self.reel = K.pick('reel', ['comedy', 'dream', 'launch'], r, weights=[4, 3, 2])
+        # launch first (2026-11-28): the rocket launch is the account's best post (211 views, 4.5 s watched, 3 saves), the
+        # space and train clips hold ~116-128, comedy (Speedy) 112, and the dream reel's Méliès openers were the floor
+        self.reel = K.pick('reel', ['comedy', 'dream', 'launch'], r, weights=[3, 2, 4])
         self.cell = int(K.pick('cell', [12, 14], r, weights=[3, 2]))   # 10 px letters vanish into texture on a phone
         self.look = K.pick('look', ['paper', 'phosphor', 'amber'], r, weights=[4, 2, 1])
         self.crt = K.pick('crt', ['on', 'off'], r, weights=[1, 2]) == 'on'
@@ -248,16 +315,15 @@ class Video:
         a = audio.load(self.slug, t0, t1); self.n = n = a['n']; spb = a['spb']
         self.kick = audio.hits(a['kicks'], n, 5.0); self.snare = audio.hits(a['snares'], n, 9.0)
         self.bass = np.convolve(a['bass'], np.ones(5) / 5, 'same')
-        per = 4
-        while per > 1 and per * spb > 2.6: per //= 2
-        if per * spb < 1.2: per *= 2
+        per = 4                                                  # a bar a shot, two bars on a fast song: every shot >= 2 s (review 2026-11-26)
+        while per * spb < 2.0: per *= 2
         beats = [(int(b), int(round(fr))) for b, fr in a['beats'] if 0 <= fr < n]
         cuts = [0]
         for b, fr in beats:
-            if b % per == 0 and FPS * 0.8 <= fr <= n - FPS * 0.6 and fr - cuts[-1] >= FPS * 0.9: cuts.append(fr)
-        if len(cuts) == 1: cuts += list(range(int(FPS * 2), n - int(FPS * 0.8), int(FPS * 2)))
+            if b % per == 0 and FPS * 2.0 <= fr <= n - FPS * 1.2 and fr - cuts[-1] >= FPS * 2.0: cuts.append(fr)
+        if len(cuts) == 1 and n > FPS * 4: cuts += list(range(int(FPS * 2), n - int(FPS * 1.2), int(FPS * 2)))
         self.cuts = cuts
-        self.plan = Plan(lib, n, cuts, r)
+        self.plan = Plan(lib, n, cuts, r, bar=int(4 * spb * FPS))
         # the letter atlas, sorted by measured ink
         self.cw = self.cell; self.ch = int(round(self.cell * 1.8))
         f = ImageFont.truetype(BOLD, int(round(self.cell * 1.62)))
@@ -275,7 +341,8 @@ class Video:
         self.lohi = None; self.prev_k = -1
         song = json.load(open(os.path.join(song_dir, 'song.json')))
         self.credit = '♪ %s — close quarters' % song.get('title', self.slug).lower()
-        self.f_ui = ImageFont.truetype(MONO, 27); self.f_small = ImageFont.truetype(MONO, 23)
+        self.f_ui = ImageFont.truetype(MONO, 27); self.f_small = ImageFont.truetype(MONO, 23); self.f_title = ImageFont.truetype(BOLD, 52)
+        self.title = ', '.join(x for x in film_title(self.plan.plan[0][1]) if x)
         K.MENU['film'] = sorted({film_name(e) for e in lib}); K.CHOSEN['film'] = film_name(self.plan.plan[0][1])
 
     # ------------------------------------------------------------ the picture
@@ -357,6 +424,11 @@ class Video:
         d.rectangle([self.ox, PIC_Y1 + 6, self.ox + int((W - 2 * self.ox) * p), PIC_Y1 + 9], fill=(120, 120, 128))
         d.text((40, PIC_Y1 + 38), '$ play %s.mp4' % film_name(e), font=self.f_ui, fill=(126, 231, 135), anchor='lm')
         d.text((40, PIC_Y1 + 76), '%s   %02d:%02d' % (self.credit, int(t) // 60, int(t) % 60), font=self.f_small, fill=(205, 205, 212), anchor='lm')
+        if i < 2 * FPS + 10:                                                  # the film's name and year, two seconds from frame 0, then it fades
+            a = int(255 * min(1.0, (2 * FPS + 10 - i) / 10)); hi = LOOKS[self.look][2]
+            lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(lay).text((W / 2, 330), self.title, font=self.f_title, fill=hi + (a,), anchor='mm', stroke_width=5, stroke_fill=(0, 0, 0, a))
+            im.paste(lay, (0, 0), lay)
         return np.asarray(im)
 
     def render(self, out):
@@ -383,8 +455,16 @@ class Video:
         r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-i', aud, '-map', '0:v', '-map', '1:a', '-c', 'copy', '-shortest', '-movflags', '+faststart', out])
         os.remove(tmp); os.remove(aud)
         if r.returncode: sys.exit('mux failed')
-        keys = list(dict.fromkeys(e['key'] for _, e, _ in self.plan.plan))
-        json.dump(dict(K.record(), footage=keys), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
+        json.dump(dict(K.record(), **self.shown()), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
+
+    def shown(self):
+        """What this video shows, for the account's record (studio/used.py): each shot as [key, start, end] in seconds of
+        its source film."""
+        segs = []
+        for k, (c, e, off) in enumerate(self.plan.plan):
+            f, st = src_fps(e), float(e.get('start') or 0)
+            segs.append([e.get('key') or e['asset'], round(st + off / f, 2), round(st + (off + self.plan.length(k)) / f, 2)])
+        return dict(footage=list(dict.fromkeys(x[0] for x in segs)), segments=segs)
 
 
 import polish as _polish

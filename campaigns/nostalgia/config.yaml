@@ -66,14 +66,18 @@ accounts:
   names: [nostalgia_ig]
 
 posting:
-  posts_per_day: 2              # tapes; fact reels carry the account (4 until 2026-11-25, 6 before)
-  start_hour: 9
+  posts_per_day: 1            # tapes; fact reels (2 a day, factreel.yml) carry the account: 3 a day in all (3 tapes until 2026-11-27, 4 before, 6 before that)
+  # 2026-11-28: the old tapes are dead (0 test batches in 9 since 11-26, median 5 views); the fact reels about a thing
+  # (a toy, a shop, a game) are not (6 of 6 batches, 223-255 views). The one tape a day is a last test of the new tape
+  # (second-person line, the lights die in second 1), none of which has posted yet: if its first 5 get no batch
+  # (>= 100 views), set this to 0 and the nostalgia liminal target's per_night to 0 in studio/nightly.yaml.
+  start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 10
   max_backlog_days: 1
   # Keeps these posts off the minute another campaign uses on the same
   # accounts.
-  slot_offset_min: 35
+  slot_offset_min: 32          # moved 2026-11-26 off earth_data's minute (all niche windows start at noon now)
   fan_out: true
   # Both switches are ON so nothing can post until you have looked at a
   # sample. To go live: paused -> false, then dry_run -> false.
@@ -156,9 +160,9 @@ funnel:
   # Posted by the account itself under each reel right after it goes out (Instagram only;
   # Buffer's free plan refuses posts that carry one). Rotates; no asks for likes or tags.
   first_comment:
-    - "🎧 the song is {name} by @close__quarters, from their album EDUCATION"
-    - "song: {name} by @close__quarters. the full album EDUCATION is linked in our bio"
-    - "🎧 {name} – @close__quarters (EDUCATION, out now)"
+    - "♪ {name} — @close__quarters. fifteen songs on EDUCATION; this is one of them"
+    - "music: {name} · @close__quarters · EDUCATION (2026)"
+    - "track: {name}. band: @close__quarters. album: EDUCATION, out now"
   # What each reel's sound is called on Instagram instead of "Original audio".
   audio_name: "{name} – Close Quarters"
   end_card: ""               # the render loops cleanly; a card would break the loop

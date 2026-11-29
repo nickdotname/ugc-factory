@@ -66,7 +66,7 @@ accounts:
 posting:
   posts_per_day: 5
   cover_at_sec: 5          # the grid cover: a frame with the picture on it, not the empty first one
-  start_hour: 8
+  start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 10
   max_backlog_days: 1
@@ -76,7 +76,10 @@ posting:
   fan_out: true
   # Both switches are ON so nothing can post until you have looked at a
   # sample. To go live: paused -> false, then dry_run -> false.
-  paused: true                 # 2026-11-27: @math.explainers 'profile isn't available'; the token cannot reach it. Unpause when Dylan restores it
+  # PAUSED 2026-11-27: the @math.explainers Instagram account was deleted (it was linked to the wrong profile).
+  # A new account will replace it: put its Instagram user id in accounts.yaml (math_ig channel_id), then paused -> false
+  # here and in studio/nightly.yaml. Everything else (creatives, captions, first comments, menu) is ready.
+  paused: true
   dry_run: false
 
 video:
@@ -155,9 +158,9 @@ funnel:
   # Posted by the account itself under each reel right after it goes out (Instagram only;
   # Buffer's free plan refuses posts that carry one). Rotates; no asks for likes or tags.
   first_comment:
+    - "the sound is {name}, by @close__quarters. album: EDUCATION"
+    - "this one is set to {name} by @close__quarters, off EDUCATION"
     - "🎧 the song is {name} by @close__quarters, from their album EDUCATION"
-    - "song: {name} by @close__quarters. the full album EDUCATION is linked in our bio"
-    - "🎧 {name} – @close__quarters (EDUCATION, out now)"
   # What each reel's sound is called on Instagram instead of "Original audio".
   audio_name: "{name} – Close Quarters"
   end_card: ""               # the render loops cleanly; a card would break the loop

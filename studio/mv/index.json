@@ -1,0 +1,31 @@
+{
+  "release": "band-video",
+  "clips": [
+    {
+      "id": "montage",
+      "song": "wont-be-the-same-again",
+      "offset": -3.433,
+      "duration": 264.147,
+      "asset": "montage.mp4",
+      "source": "https://www.instagram.com/reel/DYAbj5mMzBb/",
+      "account": "close_quarters_ig",
+      "trial": true,
+      "skip": [
+        [
+          -3.433,
+          3.6
+        ],
+        [
+          210.8,
+          260.8
+        ]
+      ],
+      "rotate": true,
+      "hooks": [
+        "day 14 of playing music in paris",
+        "we made a music video in paris"
+      ],
+      "note": "Paris montage: upright intro card and a title card to video 6.9 s, then a landscape music video on its side; black from video 214.4 s to the end"
+    }
+  ]
+}

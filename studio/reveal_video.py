@@ -6,14 +6,15 @@ renderer (the "Reveal" idea in docs/brain/backlog.md; paused until its Instagram
     python studio/reveal_video.py SONG_DIR SEED SHEET.png --frames 0,150,300
 
 The outline is a real country's coastline and borders (Natural Earth 1:110m, public domain: studio/reveal/shapes.json,
-built by studio/reveal/build_shapes.py). Its Fourier series is computed here; stage one draws it with 2 or 3 circles
-(a blob), and every stage adds more (the biggest terms first) until ~150 circles trace it almost exactly. Each stage is
-one full turn of the circles, a whole number of beats long, starting on a beat. The number of circles and how far the
+built by studio/reveal/build_shapes.py). Its Fourier series is computed here; stage one draws it with 3 circles in
+one bar (two beats on a slow song), so a hint of the shape is there inside ~2 s, and every stage adds more (the biggest
+terms first) until ~150 circles trace it almost exactly. Each later stage is one full turn of the circles, two beats
+long, starting on a beat, and the video ends 3-4 beats after the answer (~8-12 s, whatever stretch nightly hands it). The number of circles and how far the
 drawing is from the real outline (mean distance as a share of the country's longer side) are computed, never made up.
 Then the answer: the real outline fills in and the name appears. The last frames fade back into frame 0 (loop).
 Knobs (studio/knobs.py): country (its level, easy or hard, follows from it), palette, ask (the opening line).
 """
-import json, math, os, random, subprocess, sys
+import datetime, json, math, os, random, subprocess, sys
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
@@ -59,8 +60,13 @@ class Video:
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
         r = random.Random(seed)
         names = [n for n in json.load(open(os.path.join(HERE, 'reveal', 'shapes.json')))['shapes'] if n not in DROP]
-        pool = sorted(names)                    # one knob over every country (nightly keeps it fresh); easy ones 3x as likely
-        self.country = K.pick('country', pool, r, weights=[3 if n in EASY else 1 for n in pool])
+        pool = sorted(names)                    # one knob over every country (nightly keeps it fresh)
+        # easy ones 6x as likely for the account's first three weeks (2026-11-27 to 2026-12-18: a new page needs "I got it"
+        # moments; docs/brain/reviews/2026-11-26/science.md), then 3x again once there are followers who play
+        easy = 6 if datetime.date.today() < datetime.date(2026, 12, 18) else 3
+        if easy > 3 and K.FORCED.get('country') not in EASY:              # nightly picks the country evenly (freshness): in these
+            K.FORCED.pop('country', None)                                  # weeks a hard pick is drawn again at easy 6 : 1
+        self.country = K.pick('country', pool, r, weights=[easy if n in EASY else 1 for n in pool])
         self.level = 'easy' if self.country in EASY else 'hard'
         pal = PALETTES[K.pick('palette', sorted(PALETTES), r)]
         self.bg, self.ring, self.arm, self.pen, self.ink = [np.array(c, np.float32) for c in pal]
@@ -81,11 +87,21 @@ class Video:
         B = len(bf)
         if B < 12: print('not rendered: %d beats is too short for the circles to get anywhere (%s %.1f-%.1f s)' % (B, self.slug, t0, t1)); sys.exit(3)
         rev = 4 if B >= 18 else 3
-        per = max(2, min(8, (B - rev) // 7))                                  # up to seven turns fill the stretch; the answer takes what is left
-        st = max(2, min(7, (B - rev) // per))
-        ladder = sorted(set(int(round(x)) for x in np.geomspace(2 if st >= 5 else 3, 150, st)))
+        one = 4 if bf[4] <= 2.5 * FPS else 2                                  # stage one: one bar of 3 circles (two beats on a slow song)
+        # every later stage is two beats, and the video ends a few beats after the name (2026-11-28): the 1,435-view Finland
+        # was a 12 s cut whose circles reached 17 by ~3 s and 150 by ~5 s; the 157-view Great Britain was a 23 s cut that sat
+        # on 2 circles for 3 s and stepped every 3 s (up to 8 beats a stage), naming the country at 20 s. A longer stretch
+        # is not filled any more: it is cut after the answer, so every video has Finland's pace (~8-12 s).
+        per = 2
+        st = 1 + max(1, min(6, (B - rev - one) // per))
+        ladder = sorted(set(int(round(x)) for x in np.geomspace(3, 150, st)))
         self.ladder = ladder
-        cuts = [0] + [bf[min(B - 1, (j + 1) * per)] for j in range(len(ladder))]
+        ends = np.cumsum([one] + [per] * (len(ladder) - 1))
+        last = int(ends[-1]) + rev                                            # the beat the answer's hold ends on: 3-4 beats,
+        while last < B - 1 and ends[-1] < B and bf[last] - bf[int(ends[-1])] < 2.4 * FPS: last += 1   # and at least 2.4 s
+        if last < B:                                                          # stop there: the stretch is cut to the reveal
+            self.n = n = bf[last]; self.t1 = t0 + n / FPS; self.kick = self.kick[:n]
+        cuts = [0] + [bf[min(B - 1, int(e))] for e in ends]
         self.stages = [(cuts[j], cuts[j + 1], ladder[j]) for j in range(len(ladder))]
         self.reveal = cuts[-1]
         th = np.linspace(0, 2 * np.pi, M, endpoint=False)
@@ -147,8 +163,8 @@ class Video:
             d.text((W / 2, 480), 'level: %s' % self.level, font=self.f_small, fill=sub, anchor='mm')
             pop = 1.0 + 0.25 * max(0.0, 1 - (i - a) / 6.0) if j > 0 else 1.0
             fn = font('DejaVuSansMono-Bold.ttf', int(66 * pop)) if pop > 1.001 else self.f_num
-            d.text((W / 2, 1390), '%d circle%s' % (N, '' if N == 1 else 's'), font=fn, fill=tuple(int(x) for x in self.pen), anchor='mm')
-            d.text((W / 2, 1462), 'off by %s%% of its size' % ('%.0f' % self.err[N] if self.err[N] >= 1.5 else '%.1f' % max(0.1, self.err[N])),
+            d.text((W / 2, 1350), '%d circle%s' % (N, '' if N == 1 else 's'), font=fn, fill=tuple(int(x) for x in self.pen), anchor='mm')
+            d.text((W / 2, 1415), 'off by %s%% of its size' % ('%.0f' % self.err[N] if self.err[N] >= 1.5 else '%.1f' % max(0.1, self.err[N])),
                    font=self.f_mid, fill=sub, anchor='mm')
         else:
             u = min(1.0, (i - self.reveal) / (0.35 * FPS)); sc = 0.8 + 0.2 * u
@@ -156,9 +172,9 @@ class Video:
             while d.textlength(name, font=f) > 820 and f.size > 60: f = font('Anton-Regular.ttf', f.size - 8)
             d.text((W / 2, 360), name, font=f, fill=ink, anchor='mm')
             extra = {'New Zealand (South Island)': ' (south island)', 'Japan': ' (honshu, its biggest island)'}.get(self.country, '')
-            d.text((W / 2, 1390), 'drawn with %d circles%s' % (self.ladder[-1], extra), font=self.f_mid, fill=sub, anchor='mm')
-            d.text((W / 2, 1460), 'outline: natural earth', font=self.f_small, fill=sub, anchor='mm')
-        d.text((W / 2, 1540), self.credit, font=self.f_credit, fill=sub, anchor='mm')
+            d.text((W / 2, 1350), 'drawn with %d circles%s' % (self.ladder[-1], extra), font=self.f_mid, fill=sub, anchor='mm')
+            d.text((W / 2, 1412), 'outline: natural earth', font=self.f_small, fill=sub, anchor='mm')
+        d.text((W / 2, 1470), self.credit, font=self.f_credit, fill=sub, anchor='mm')   # inside Instagram's safe area
         return np.asarray(im)
 
     def frame(self, i):
