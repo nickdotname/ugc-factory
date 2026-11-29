@@ -8,7 +8,10 @@
     "cone",
     "wheel",
     "group",
-    "stripes"
+    "stripes",
+    "necker",
+    "walker",
+    "ames"
    ],
    "shape": [
     "mug",
@@ -22,7 +25,15 @@
     "key",
     "hourglass",
     "rocket",
-    "donut"
+    "donut",
+    "teapot",
+    "umbrella",
+    "heart",
+    "house",
+    "fish",
+    "star",
+    "note",
+    "bike"
    ],
    "palette": [
     "acid",
@@ -35,6 +46,15 @@
     "flip",
     "sure",
     "which"
+   ],
+   "phase": [
+    "pct",
+    "secs"
+   ],
+   "figure": [
+    "fours",
+    "pentagons",
+    "squares"
    ]
   }
  },
@@ -578,6 +598,171 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "suspended",
+   "file": "suspended_s04_illusion_246355.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 246355,
+   "window": [
+    79.47,
+    87.16
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "hourglass",
+    "palette": "ice",
+    "ask": "which",
+    "phase": "pct",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.78,
+    "bass": 0.71,
+    "other": 0.7
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_illusion_383381.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "illusion",
+   "seed": 383381,
+   "window": [
+    111.87,
+    123.33
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "group",
+    "figure": "fours",
+    "palette": "ice",
+    "phase": "pct",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.65,
+    "bass": 0.85,
+    "other": 0.35
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "talk",
+   "file": "talk_s03-s04_illusion_387954.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "illusion",
+   "seed": 387954,
+   "window": [
+    70.15,
+    76.05
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "wheel",
+    "palette": "bone",
+    "phase": "secs",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.84,
+    "bass": 0.84,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "prologue",
+   "file": "prologue_s10_illusion_964260.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "illusion",
+   "seed": 964260,
+   "window": [
+    226.24,
+    243.87
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "ember",
+    "phase": "secs",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.64,
+    "bass": 0.56,
+    "other": 0.89
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_illusion_679670.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 679670,
+   "window": [
+    65.01,
+    73.58
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "helix",
+    "palette": "ice",
+    "ask": "which",
+    "phase": "secs",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.64,
+    "bass": 0.64,
+    "other": 0.51
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
- ]
+ ],
+ "odds": {
+  "illusion": {
+   "kind": {
+    "cloud": 6.0,
+    "shadow": 5.0,
+    "cone": 0.0,
+    "wheel": 1.0,
+    "group": 2.0,
+    "stripes": 1.0,
+    "necker": 1.0,
+    "walker": 1.0,
+    "ames": 1.0
+   }
+  }
+ }
 }
