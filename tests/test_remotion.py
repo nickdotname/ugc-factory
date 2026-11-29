@@ -98,11 +98,11 @@ class TestEngineKnob:
         K.FORCED["engine"] = "remotion"
         assert T.pick_engine(5) == "pil" and "engine" not in K.CHOSEN
 
-    def test_with_remotion_the_engine_is_a_knob_nightly_can_force(self, monkeypatch):
+    def test_the_text_pages_stay_on_pil_unless_remotion_is_asked_for(self, monkeypatch):
+        """2026-11-29: the notes pages keep their look; nightly never offers Remotion for them."""
         monkeypatch.setattr(R, "available", lambda: True)
-        seen = {T.pick_engine(s) for s in range(40)}
-        assert seen == {"pil", "remotion"} and K.MENU["engine"] == ["pil", "remotion"]
-        K.FORCED["engine"] = "pil"; assert T.pick_engine(3) == "pil"
+        K.FORCED.pop("engine", None)
+        assert {T.pick_engine(s) for s in range(40)} == {"pil"}
         K.FORCED["engine"] = "remotion"; assert T.pick_engine(3) == "remotion"
 
 
