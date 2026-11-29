@@ -91,9 +91,9 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9935dcd3-53b7-4ff7-848e-619f5d595a41",
           "last_error": null,
           "scheduled_for": "2026-11-29T16:13:00-05:00"
         }
@@ -102,7 +102,7 @@
         "instagram": "everything here moves on a kick or a snare\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
