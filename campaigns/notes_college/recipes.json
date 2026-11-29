@@ -53,13 +53,24 @@
     "c049",
     "c050",
     "c051",
-    "c052"
+    "c052",
+    "c053",
+    "c054",
+    "c055",
+    "c056",
+    "c057",
+    "c058",
+    "c059",
+    "c060",
+    "c061",
+    "c062"
    ],
    "look": [
     "citrus",
     "lagoon",
     "meadow",
-    "rainbow"
+    "rainbow",
+    "paper"
    ],
    "ink": [
     "black",
@@ -69,6 +80,17 @@
     "round",
     "strong",
     "tall"
+   ],
+   "kind": [
+    "song",
+    "friend",
+    "self",
+    "list",
+    "two-beat"
+   ],
+   "reveal": [
+    "beat",
+    "none"
    ]
   }
  },
@@ -312,6 +334,167 @@
    },
    "lyrics_proven": true,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_notes_college_760263.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "notes_college",
+   "seed": 760263,
+   "window": [
+    83.11,
+    94.57
+   ],
+   "plan": {
+    "caption": "i'm failing stats but my roster is up 300%",
+    "kind": "self",
+    "reveal_sec": null
+   },
+   "knobs": {
+    "line": "c007",
+    "kind": "self",
+    "look": "paper",
+    "ink": "black",
+    "face": "strong",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.27,
+    "bass": 0.29,
+    "other": 0.95
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "prologue",
+   "file": "prologue_s10_notes_college_902879.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "notes_college",
+   "seed": 902879,
+   "window": [
+    230.63,
+    239.36
+   ],
+   "plan": {
+    "caption": "i'm in my \"tells everyone i'm focusing on school\" while texting 4 guys era",
+    "kind": "self",
+    "reveal_sec": null
+   },
+   "knobs": {
+    "line": "c049",
+    "kind": "self",
+    "look": "paper",
+    "ink": "black",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.62,
+    "bass": 0.53,
+    "other": 0.97
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_notes_college_516977.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "notes_college",
+   "seed": 516977,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": {
+    "caption": "rushed a sorority for the sisterhood and stayed for the frat formals",
+    "kind": "self",
+    "reveal_sec": null
+   },
+   "knobs": {
+    "line": "c038",
+    "kind": "self",
+    "look": "paper",
+    "ink": "black",
+    "face": "tall",
+    "reveal": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_notes_college_587951.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "notes_college",
+   "seed": 587951,
+   "window": [
+    141.4,
+    163.05
+   ],
+   "plan": {
+    "caption": "my rent is late but my outfit for the darty is paid in full",
+    "kind": "self",
+    "reveal_sec": 2.17
+   },
+   "knobs": {
+    "line": "c045",
+    "kind": "self",
+    "look": "paper",
+    "ink": "black",
+    "face": "strong",
+    "reveal": "beat",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.8,
+    "bass": 0.58,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_01.mp4"
   }
- ]
+ ],
+ "odds": {
+  "notes_college": {
+   "look": {
+    "paper": 1.0
+   },
+   "ink": {
+    "black": 1.0
+   },
+   "face": {
+    "round": 3.0,
+    "strong": 2.0,
+    "tall": 1.0
+   },
+   "reveal": {
+    "beat": 3.0,
+    "none": 1.0
+   }
+  }
+ }
 }
