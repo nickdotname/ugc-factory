@@ -144,9 +144,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ccaef060-74d9-4cf0-b581-26bbc2e77c9e",
           "last_error": null,
           "scheduled_for": "2026-11-29T16:59:00-05:00"
         }
@@ -155,7 +155,7 @@
         "instagram": "planes in the air at this exact moment\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
