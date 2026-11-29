@@ -144,9 +144,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-936aa472-5d1d-4a86-9ace-69e1ed3964f3",
           "last_error": null,
           "scheduled_for": "2026-12-01T14:10:00-05:00"
         }
@@ -155,7 +155,7 @@
         "instagram": "anton\nwhat one stem of Suspended sounds like by itself\nSuspended – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nlink in bio to stream Suspended"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
