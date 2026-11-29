@@ -11,9 +11,10 @@
   "id": "igo-859f2c14-5346-4873-92f7-9dd99282705e",
   "scheduled_for": "2026-11-29T15:45:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-11-29/b9154ca1-ea48-4ad8-b726-def4ace869a6.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "same subject (cinema look=amber) as igo-87f89e4b-662f-4bd8-85e9-b06372f6796f (fixation/hook_02.mp4, published 2026-11-29T17:06) within 3 days on cinema_ig; not sent"
 }

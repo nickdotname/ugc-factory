@@ -11,9 +11,10 @@
   "id": "igo-f519d7be-d454-408a-a607-325e31448fdc",
   "scheduled_for": "2026-11-30T20:20:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-11-29/bcaf749a-bde4-4ecf-8506-17be32914fa1.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "same subject (lofi theme=teal) as igo-b0472724-300d-4c2f-9c0d-86b713996ce2 (notta_problem/hook_14.mp4, queued 2026-11-29T15:05) within 3 days on close_quarters_ig; not sent"
 }

@@ -11,9 +11,10 @@
   "id": "igo-d70ddba6-3bc3-4a36-babe-dc29f180272e",
   "scheduled_for": "2026-11-29T18:08:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-11-29/3fae3337-f453-49e0-8dc1-d1bef1abadf6.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "same subject (glitch source=space) as igo-8f42abd5-1294-424f-b99b-64e2ae105b35 (myth_of_sisyphus/hook_03.mp4, published 2026-11-29T17:42) within 3 days on glitch_ig; not sent"
 }

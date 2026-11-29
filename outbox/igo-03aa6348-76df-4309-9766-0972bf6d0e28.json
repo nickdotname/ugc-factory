@@ -11,9 +11,10 @@
   "id": "igo-03aa6348-76df-4309-9766-0972bf6d0e28",
   "scheduled_for": "2026-11-29T16:50:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": true,
   "trial_graduation": "SS_PERFORMANCE",
   "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-11-28/0aaba8d1-ba48-4424-b076-c2204b35460f.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "same subject (band wall=tiles) as igo-73eeb08e-15ef-47d4-9e7e-9c43b1ccf99f (talk/hook_05.mp4, published 2026-11-26T23:36) within 3 days on close_quarters_ig; not sent"
 }

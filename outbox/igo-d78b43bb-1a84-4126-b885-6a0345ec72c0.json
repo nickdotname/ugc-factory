@@ -11,9 +11,10 @@
   "id": "igo-d78b43bb-1a84-4126-b885-6a0345ec72c0",
   "scheduled_for": "2026-11-29T16:49:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-11-29/13a21d1c-6e60-4d0b-aadf-1c9db97b08ad.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "same subject (fluid obstacle=cassette) as igo-af0b062c-7c53-43a8-8a40-d4e6a5a212d6 (wont_be_the_same_again/hook_01.mp4, published 2026-11-27T16:27) within 3 days on physics_ig; not sent"
 }
