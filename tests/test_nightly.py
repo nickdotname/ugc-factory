@@ -156,3 +156,78 @@ def test_choose_merges_renderer_odds_hand_prior_and_stats_on_the_same_option():
     for s in range(30):
         kn, _, _ = N['choose']('ascii', menu, learned, s, odds=odds)
         assert kn.get('layout', 'code') in menu['layout']
+
+
+def test_a_mix_fixes_the_first_videos_of_the_night():
+    """nightly.yaml `mix:` (2026-11-29): earth flights 3 / quakes 1 / satellites 1; illusions cloud or shadow 3 of 5."""
+    mix = {'scene': {'flights': 3, 'quakes': 1, 'satellites': 1}}
+    got = [N['mix_for'](mix, k, {}, random.Random(k)).get('scene') for k in range(6)]
+    assert got == ['flights', 'flights', 'flights', 'quakes', 'satellites', None]
+    group = {'kind': {'cloud|shadow': 3}}
+    kinds = [N['mix_for'](group, k, {}, random.Random(k)).get('kind') for k in range(5)]
+    assert all(x in ('cloud', 'shadow') for x in kinds[:3]) and kinds[3:] == [None, None]
+    assert N['mix_for'](None, 0, {}, random.Random(0)) == {}
+
+
+def test_the_real_mixes_name_options_on_the_menu():
+    import json, yaml
+    cfg = yaml.safe_load(_read(os.path.join(STUDIO, 'nightly.yaml')))
+    mixed = [t for t in cfg['targets'] if t.get('mix')]
+    assert {(t['campaign'], t['style']) for t in mixed} >= {('earth_data', 'earth'), ('illusions', 'illusion')}
+    for t in mixed:
+        menu = json.loads(_read(os.path.join(os.path.dirname(STUDIO), 'campaigns', t['campaign'], 'recipes.json')))['menu'][t['style']]
+        for knob, counts in t['mix'].items():
+            assert sum(counts.values()) <= t['per_night']
+            for opt in counts:
+                assert set(str(opt).split('|')) <= set(menu[knob]), (t['campaign'], knob, opt)
+
+
+def test_a_retired_cut_is_out_even_on_a_free_video():
+    learned = {'retired': {'knob:cut': ['full']}}
+    for seed in range(200):
+        assert N['choose_cut']('producer', 'free', learned, random.Random(seed), seed) == 'tight'
+        assert N['choose_cut']('earth', 'free', learned, random.Random(seed), seed) in ('tight', 'short')
+        assert N['choose_cut']('earth', 'learned', learned, random.Random(seed), seed) in ('tight', 'short')
+
+
+def test_every_renderer_that_skips_shown_footage_renders_one_at_a_time():
+    """Same-night renders saw nothing of each other (2026-11-29: two glitch videos on the same 3.1 s of a Shuttle
+    launch). A style whose renderer reads CQ_USED is rendered serially and the record grows after each video."""
+    import glob, re
+    readers = set()
+    for f in glob.glob(os.path.join(STUDIO, '*_video.py')):
+        if re.search(r'^\s*import used\b|_used\.load\(', _read(f), re.M):
+            readers.add(os.path.basename(f)[:-len('_video.py')])
+    assert readers and readers <= N['SHOWS_FOOTAGE'] | {'vintage'}, readers - N['SHOWS_FOOTAGE']
+    src = _read(os.path.join(STUDIO, 'nightly.py'))
+    assert "_used.write(past_shown + rec.get('nightly', []) + tonight_used, used_path)" in src
+
+
+def test_one_target_crashing_does_not_stop_the_rest():
+    """2026-11-29: ascii's knob set-up raised and every target after it (stare_lab's hue among them) made nothing."""
+    tree = ast.parse(_read(os.path.join(STUDIO, 'nightly.py')))
+    loops = [n for n in tree.body if isinstance(n, ast.For) and ast.unparse(n.iter) == "cfg['targets']"]
+    assert len(loops) == 1 and isinstance(loops[0].body[0], ast.Try)
+    assert 'run_target' in {n.name for n in tree.body if isinstance(n, ast.FunctionDef)}
+
+
+def test_the_fact_reel_drug_filter_reads_the_subject():
+    import json, glob, re
+    src = _read(os.path.join(STUDIO, 'post_factreel.py'))
+    ns = {'re': re}
+    exec(src[src.index('DRUGS = re.compile'):src.index('def drug_spec')], ns)
+    hit = lambda sp, slug='': bool(ns['DRUGS'].search(ns['drug_text'](sp, slug)))
+    assert hit({'headline': 'The CIA secretly dosed Americans with LSD', 'slides': []})
+    assert hit({'headline': 'A professor broke out of prison', 'slides': [], 'reel_hook': 'the acid professor'})
+    assert hit({'headline': 'Harvard ran an experiment in a church', 'slides': [['', 'students took psilocybin']]})
+    assert hit({'headline': 'x', 'slides': []}, 'magic-mushrooms-church')
+    assert not hit({'headline': 'A code outside CIA headquarters went unsolved', 'slides': [], 'caption': 'x\n#psychedelic'})
+    assert not hit({'headline': 'In 1958 the US studied a mushroom cloud on the moon', 'slides': []})
+    by_slug = {}
+    for f in glob.glob(os.path.join(STUDIO, 'carousels', '**', '*.json'), recursive=True):
+        if os.path.basename(f) in ('posted.json', 'reeled.json'): continue
+        sp = json.loads(_read(f)); by_slug[sp['slug']] = hit(sp, sp['slug'])
+    for slug in ('mkultra', 'leary-escape', 'bicycle-day', 'good-friday', 'concord-prison', 'huxley', 'midnight-climax'):
+        assert by_slug[slug], slug
+    for slug in ('kryptos', 'acoustic-kitty', 'project-azorian', 'stargate', 'project-a119'):
+        assert not by_slug[slug], slug

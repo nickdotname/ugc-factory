@@ -4,16 +4,16 @@ Back to [[README]]. Source of truth: `accounts.yaml` (channels) and `campaigns/*
 
 | account | `accounts.yaml` name | campaign | style(s) / renderer | posts/day | window (NY) |
 |---|---|---|---|---|---|
-| @close__quarters | close_quarters_ig | cq_band | band, cutout, mv (lofi, cursor retired) (lyric styles: the band's own footage) | 4 (cutout 2, mv 1, band 1; style quota) | 9–23 |
-| @dylancantor23 | dylancantor23_ig | cq_producer | producer (stems build / strip in a DAW), mv (the band's music video) | 3 (mv 1; style quota) | 9–23 |
+| @close__quarters | close_quarters_ig | cq_band | lofi, cutout, cursor, mv (band dropped: its library stock is no longer booked) (lyric styles: the band's own footage) | 4 (lofi 1, cutout 1, cursor 1, mv 1; the style quota is also a cap, 2026-11-29) | 9–23 |
+| @dylancantor23 | dylancantor23_ig | cq_producer | producer (stems build / strip in a DAW; 10-14 s, no full cut since 2026-11-29), mv (the band's music video) | 3 (mv 1; style quota) | 9–23 |
 | @the.loose.change (was nickdotname) | nickdotname_ig (Buffer) | nick_studio, closequarters (**paused** 2026-11-24: every meme clip in its pool was ripped film/TV/game footage) | type (kinetic lyrics) + memes | 1 + 0 | 12–23 / all day |
-| @psychedelic.station | psychedelic_station_ig | psy_station | psy, collage (+ carousels, fact reels) | 1 + 2 fact reels | 12–23 |
-| @nostalgia.hub.vhs | nostalgia_ig | nostalgia | liminal (+ carousels, fact reels) | 1 + 2 fact reels | 12–23 |
+| @psychedelic.station | psychedelic_station_ig | psy_station | psy (+ fact reels; collage dropped, its stock no longer booked) | 1 + 2 fact reels (non-drug specs) | 12–23 |
+| @nostalgia.hub.vhs | nostalgia_ig | nostalgia | fact reels (liminal tapes 0 since 2026-11-29: render auto_fill off) | 0 + 2 fact reels | 12–23 |
 | @math.explainers (**deleted 2026-11-27**: linked to the wrong profile; a new account will replace it) | math_ig | math_time | math (integrals, Fourier, zeta, fold, sci8) | **paused** | — |
 | @glitch.archive.exe | glitch_ig | glitch_archive | glitch | 2 | 12–23 |
 | @ascii.terminal.dreams | ascii_ig | ascii_art | ascii | 5 | 12–23 |
-| @physics.bounce.lab | physics_ig | physics_sims | physics (needs the song's Ableton hits) | 5 (fluid 3, stopit 1, physics 1) | 12–23 |
-| @earth.data.live | earth_ig | earth_data | earth | 5 | 12–23 |
+| @physics.bounce.lab | physics_ig | physics_sims | physics (needs the song's Ableton hits) | 5 (nightly: fluid 4, stopit 1, physics 1 since 2026-11-29) | 12–23 |
+| @earth.data.live | earth_ig | earth_data | earth (captions by scene: captions/earth-<scene>.txt) | 5 (flights 3, quakes 1, satellites 1; short or tight cuts) | 12–23 |
 | @retro.vibes.arcade | retro_ig | retro_arcade | retro (Kaggle-made PS2 clips) | **paused** 2026-11-27 (review) | — |
 | @rocket.league.lit | rocket_ig | rocket_league | rocket (our own clips) | 3 | 12–23 |
 | @vintage.media.archive | vintage_ig | vintage_archive | vintage (pre-1931 films as old prints) | **paused** 2026-11-27 (review; originality notice) | — |
@@ -21,7 +21,7 @@ Back to [[README]]. Source of truth: `accounts.yaml` (channels) and `campaigns/*
 | @tiny.code.loops ("Tiny Code & Generative Art") | tinycode_ig | tiny_code | tinycode (a short numpy program and what it draws) | 3 | 12–23 |
 | @ascii.cinema.tty ("ASCII Cinema & Film") | cinema_ig | ascii_cinema | cinema (public-domain films set in type in a terminal, cut on the bar: comedy, dream or launch reels) | 3 | 12–23 |
 | @digital.petri.dish ("Digital Petri Dish & Artificial Life") | petri_ig | petri_dish | alife (a slime-mould simulation of thousands of simple agents, moving to the song) | 2 | 12–23 |
-| @rotation.illusions ("Rotation Illusions") | illusions_ig | illusions | illusion (dot shapes whose turning direction is up to your eyes; a disc that reads as a cone; a wheel that runs backwards) | 5 | 12–23 |
+| @rotation.illusions ("Rotation Illusions") | illusions_ig | illusions | illusion (dot shapes whose turning direction is up to your eyes; a disc that reads as a cone; a wheel that runs backwards) | 5 (at least 3 cloud or shadow a night) | 12–23 |
 | @algorithm.races ("Algorithm Races", no Page: Unified login, token `IG_TOKEN_2`) | races_ig | algo_races | race (sorting algorithms on the same shuffled numbers; search algorithms through one maze) | 3 | 12–23 |
 | @8bit.tests ("8-Bit Tests", no Page, token `IG_TOKEN_3`) | tests8_ig | pixel_tests | tests8 (play-along pixel tests: pause when it fits, follow the gem, watch the order, count the fireworks, early or late) | 3 | 12–23 |
 | @moth.ate.my.notes (no Page, token `IG_TOKEN_4`) | notes_ig | notes_app | notes (one thought on a gradient, like an Instagram text post; no song label on the card) | 2 | 12–23 |
@@ -63,7 +63,7 @@ crying.in.trader.joes and carried the recommendation-guideline risk; the clean l
 carousel job is off; fact reels run twice a day on nostalgia and on psychedelic.station with non-drug specs only; niche
 windows open at noon New York (10–11 was the weakest hour, 17 and 20–23 the best); no two posts within 60 minutes on one
 account across jobs. The band accounts post **normal reels, not trials** (`trial_reels: false`). Each campaign has its own
-three first-comment wordings. cq_band picks by `selection.style_quota` (cutout 2, mv 1, band 1); cq_producer reserves one slot for mv. mv videos are built
+three first-comment wordings. cq_band picks by `selection.style_quota` (lofi 1, cutout 1, cursor 1, mv 1; a quota style never takes more than its slots, so a short style leaves its slot empty); cq_producer reserves one slot for mv and producer fills the rest. mv videos are built
 on footage marked `trial` (studio/mv/index.json), so they post as trial reels on both accounts.
 
 ### Adrianne's pages (2026-11-25)

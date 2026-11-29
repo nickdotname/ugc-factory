@@ -162,7 +162,8 @@ to failed, not deleted.
 - **A title filter is not a trademark filter.** Steamboat Willie passed `footage.TRADEMARK` because the title lacks
   "mickey"; toons entries are now also judged by year (≤ 1930) and the two films are named in the pattern.
 - **Retire stops rendering, not posting.** A retired knob value stays in the library until its clips are used up (liminal's
-  office/pool rooms posted two days after being retired); purge the library or wait it out.
+  office/pool rooms posted two days after being retired); purge the library or wait it out. *Fixed 2026-11-29:* render
+  and topup now skip such clips (`src/cli.py _retired_clips`); what is already in `outbox/` still has to be cancelled.
 ## glitch, vintage and petri went quiet (2026-11-26/27)
 Three accounts posted nothing for a day and a half. Two separate bugs, plus small libraries:
 - **glitch.archive.exe:** since the `clean` opener (2026-11-25, weighted 3:1) the mosh accumulator was never set
@@ -197,3 +198,28 @@ nightly target, then ask the operator to open the account in the app (appeal, re
 raises when b and c share a key. ascii's `clean` layout is in `PRIOR` and, once it had posted, in the learned stats,
 so the 29 Nov studio run stopped at ascii and every campaign after it got no new videos. Fixed with a dict literal
 (`{**a, **b, **c}`: later beliefs win). Test: `test_choose_merges_renderer_odds_hand_prior_and_stats_on_the_same_option`.
+
+## Found by the 2026-11-29 account review (fixed the same day)
+- **Library stock outlived its retire.** `retire:` in nightly.yaml and a dropped style (`per_night: 0`, or no target at
+  all, like psy's collage) only stopped new renders; render kept picking old clips (psy spiral/collage booked through
+  12-04, nostalgia school/hotel tapes, physics square, tinycode ridges). `_retired_clips` reads nightly.yaml and the
+  recipes: render leaves those clips out, topup cancels any still queued. A paused target, or `keep_stock: true`, keeps
+  its stock.
+- **A quota that the selector could overrun.** cq_band's quota (lofi 1 / cutout 1 / cursor 1 / mv 1) reserved slots,
+  but when a style was short the ordinary selector filled its slot with anything (11-30: cutout 2 + band 2). A quota
+  style now gets its slots and no more (`_beyond_quota`); on close__quarters a short style leaves the slot empty.
+- **`repeats: false` only as strong as the stored hash.** History entries from the 11-22 band library rebuild were
+  hashed with the caption in; under `dedupe_on: [hook]` they matched nothing, so only the 4-day hook cooldown kept a
+  clip off, and after it the clip came back (close__quarters Myth of Sisyphus hook_01: 54 views, then 0). Render
+  re-hashes every entry since recipes.json `since` under today's dedupe rules (`_rehashed`).
+- **`plan.caption` is a font on band/producer.** `_clip_cards` opened two dylancantor23 captions with "inter" and
+  "anton". Only the text pages' styles (`TEXT_CARD_STYLES`) carry a card now.
+- **Same-night renders could not see each other's footage.** All of a night's videos got the same CQ_USED file, so two
+  glitch videos showed the same 3.1 s of a Shuttle launch. Styles in nightly's `SHOWS_FOOTAGE` render one at a time and
+  the record grows after each.
+- **One crashing target emptied the rest of the night.** `run_target` now wraps each nightly.yaml target; this is why
+  eye.trick.lab's `hue` never rendered: it reached main with PR #199 (11-29 03:58 UTC), and that night's studio died at
+  ascii, before stare_lab. Rendered locally it works (`--only stare_lab`).
+- **The drug filter reached main late.** psychedelic.station's "acid professor" (11-27) and "part 2 of ... LSD" (11-28)
+  reels went out because `DRUGS` sat on the PR #199 branch until 11-29 03:58 UTC. It now also reads a spec's slug, reel
+  hook and caption, and names the subject words (psychedelics, hallucinogens, mescaline...), not bystanders like CIA.

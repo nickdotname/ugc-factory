@@ -1,0 +1,32 @@
+[
+ {
+  "creative": "suspended",
+  "clip": "hook_04.mp4",
+  "source": "matched from the posted file 2026-11-29 (space theme; the stretch around the matched frames, at least 3 s)",
+  "footage": [
+   "commons:File:Launch of NOAA-M aboard Titan II rocket.webm"
+  ],
+  "segments": [
+   [
+    "commons:File:Launch of NOAA-M aboard Titan II rocket.webm",
+    22.57,
+    26.57
+   ]
+  ]
+ },
+ {
+  "creative": "talk",
+  "clip": "hook_01.mp4",
+  "source": "matched from the posted file 2026-11-29 (space theme; the stretch around the matched frames, at least 3 s)",
+  "footage": [
+   "commons:File:Artemis II’s SLS rocket lifted off from Launch Pad 39B at NASA’s Kennedy Space Center (Official NASA Recap).webm"
+  ],
+  "segments": [
+   [
+    "commons:File:Artemis II’s SLS rocket lifted off from Launch Pad 39B at NASA’s Kennedy Space Center (Official NASA Recap).webm",
+    52.8,
+    55.8
+   ]
+  ]
+ }
+]

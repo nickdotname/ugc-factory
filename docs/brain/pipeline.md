@@ -51,4 +51,11 @@ moving render to 08:30 UTC, after studio).
 
 - A creative whose library is exhausted is skipped, not fatal (`select_batch_multi`).
 - A render that fails validation (clip too short) frees its slot for another (`cli.py`, `freed_slots`).
-- `repeats: false` + `dedupe_on: [hook]`: a library video is posted once, ever. Libraries refill nightly.
+- `repeats: false` + `dedupe_on: [hook]`: a library video is posted once, ever. Libraries refill nightly. Render
+  re-hashes history under today's `dedupe_on` (`_rehashed`), so an entry hashed under older rules still counts.
+- A library clip whose recipe hits a `retire:` in `studio/nightly.yaml`, or whose style is dropped there (`per_night: 0`
+  everywhere, or no target), is never picked by render and is cancelled by topup if already queued (`_retired_clips`).
+  Already-booked `outbox/` posts are not touched: cancel those one by one.
+- nightly: one target crashing no longer stops the targets after it (`run_target`); footage styles (`SHOWS_FOOTAGE`)
+  render one video at a time so each sees what the night's earlier videos showed; `mix:` on a target fixes the first
+  videos' value of a knob (earth `scene`, illusions `kind`).
