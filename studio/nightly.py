@@ -240,7 +240,10 @@ def choose(style, menu, learned, seed, frozen=None, odds=None):
     for name, opts in sorted(menu.items()):
         if len(opts) < 2: continue
         start, never = odds_prior((odds or {}).get(name))
-        kn[name] = thompson(opts, dict(start, **PRIOR.get(style, {}).get(name, {}), **(st.get('knob:' + name) or {})), r, tuple(ret.get('knob:' + name) or ()) + never)
+        # Later beliefs win: renderer odds < hand prior < learned stats. (dict(a, **b, **c) raised on a key in both b and c:
+        # ascii's 'clean' layout is in PRIOR and in its renderer odds, and studio died there on 2026-11-29.)
+        belief = {**start, **PRIOR.get(style, {}).get(name, {}), **(st.get('knob:' + name) or {})}
+        kn[name] = thompson(opts, belief, r, tuple(ret.get('knob:' + name) or ()) + never)
     kn.update(frozen or {})
     env = {}
     if style in _hook.ANGLES:                                   # the opening line: which angle (or none), and flashed or held
