@@ -6,6 +6,7 @@ An Obsidian vault (open `docs/brain/` as a vault, or just read it on GitHub). Ev
 - [[pipeline]]: the daily clock: what runs when, what each job reads and writes, where the state lives
 - [[accounts]]: every account, its campaign, renderer, schedule and how it is connected
 - [[styles]]: every video style (renderer) and the knobs it offers
+- [[remotion]]: the Remotion project (licence, the Python bridge, which formats use it)
 - [[songs]]: the 15 EDUCATION songs and how a song is prepared
 - [[footage]]: the footage libraries: public domain, Rocket League, our own clips
 - [[learning]]: how the posts' numbers steer the next night's videos

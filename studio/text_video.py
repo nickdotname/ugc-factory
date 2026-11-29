@@ -32,6 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import beat as audio
 import knobs as K
+import remotion as R
 
 W, H, FPS = 1080, 1920, 30
 MAX_SEC = {'none': 7.0, 'beat': 9.0}    # a text post is read in a few seconds: short, so a re-read is a second loop
@@ -47,6 +48,15 @@ LOOK_W = {'dusk': 3, 'orchid': 3, 'notes': 2}
 INK_W = {'white': 3, 'black': 1}
 FACE_W = {'round': 3, 'tall': 1}
 REVEAL_W = {'beat': 3, 'none': 1}
+# Which engine draws the card (knob `engine`, its own dice so forcing it changes nothing else: the same seed gives the
+# same line and looks in both, so nightly A/Bs the drawing alone). 'pil' is this file's numpy/PIL drawing; 'remotion'
+# is remotion/src/NotesCard.tsx through studio/remotion.py (a notes-app page with a typing caret, the payoff rows
+# landing one a beat on a spring), offered only where node and remotion/node_modules are installed, and any failure
+# there falls back to 'pil' and is recorded as 'pil'.
+ENGINE_W = {'pil': 1, 'remotion': 1}
+COMP = 'NotesCard'
+TYPE_CPS = 42                           # the Remotion page types at this many characters a second (NotesCard.tsx)
+ACCENT = (214, 158, 30)                 # the notes page's toolbar and caret (an amber of our own)
 FACES = {'round': ('Figtree.ttf', 800, 82, 1.20), 'tall': ('BarlowCondensed-Medium.ttf', None, 104, 1.12),
          'strong': ('Montserrat-ExtraBold.ttf', None, 90, 1.18)}   # file, weight, size, line pitch
 # Gradients as a few soft blobs of colour: (x, y, colour), x and y in 0..1 of the frame.
@@ -185,6 +195,8 @@ class Video:
         if self.reveal == 'beat' and self.at is None: self.reveal = 'none'; K.drop('reveal')   # too short for a payoff
         if self.reveal == 'none': self.head, self.tail, self.gap = self.text, None, False
         self.caption = caption_of(self.text)
+        self.beat_frames = sorted(int(round(f)) for _, f in a['beats'])
+        self.engine = pick_engine(seed)
         self._g0 = None; self.layers = self.typeset()
 
     def landing(self, a, r):
@@ -196,9 +208,9 @@ class Video:
             if ok: return ok[0]
         return int(want) if want <= last else None
 
-    def typeset(self):
-        """The text as layers the size of the frame: [(letters, shadow)] for the setup and, with two beats, the payoff.
-        Rows are laid out once for the whole card, so the setup never moves when the payoff lands."""
+    def layout(self):
+        """Where every row goes: (font file, weight, size, font, rows, split, baselines). Shared by both engines, so
+        a card breaks its rows in the same places whichever engine draws it."""
         notes = self.look == 'notes'
         file, weight, size, pitch = ('Figtree.ttf', 500, NOTES['body'], NOTES['pitch']) if notes else FACES[self.face]
         width = SAFE[1] - NOTES['x'] if notes else SAFE[1] - SAFE[0]        # inside Instagram's safe column (x 96-924)
@@ -220,17 +232,26 @@ class Video:
             size -= 6; f, rows, split = lay(size)
         step = size * pitch; heights = [step if row else step * 0.62 for row in rows]
         y = NOTES['top'] + size * 0.82 if notes else H * 0.47 - sum(heights) / 2 + size * 0.82   # optically centred, clear of Instagram's own text
-        ink = NOTES['ink'] + (255,) if notes else (255, 255, 255, 255) if self.ink == 'white' else (14, 12, 16, 255)
+        ys = [y + sum(heights[:k]) for k in range(len(rows))]
+        return file, weight, size, f, rows, split, ys
+
+    def ink_rgb(self):
+        return NOTES['ink'] if self.look == 'notes' else (255, 255, 255) if self.ink == 'white' else (14, 12, 16)
+
+    def typeset(self):
+        """The text as layers the size of the frame: [(letters, shadow)] for the setup and, with two beats, the payoff.
+        Rows are laid out once for the whole card, so the setup never moves when the payoff lands."""
+        notes = self.look == 'notes'
+        _, _, _, f, rows, split, ys = self.layout()
+        ink = self.ink_rgb() + (255,)
         parts, start = [], 0
         for end in ([split] if split is not None else []) + [len(rows)]:
             layer = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
             shadow = Image.new('L', (W, H), 0); ds = ImageDraw.Draw(shadow)
-            yy = y + sum(heights[:start])
-            for row, h in zip(rows[start:end], heights[start:end]):
+            for row, yy in zip(rows[start:end], ys[start:end]):
                 if row:
                     at, anchor = ((NOTES['x'], yy), 'ls') if notes else ((sum(SAFE) / 2, yy), 'ms')
                     d.text(at, row, font=f, fill=ink, anchor=anchor); ds.text((at[0], yy + 4), row, font=f, fill=255, anchor=anchor)
-                yy += h
             start = end
             shadow = shadow.filter(ImageFilter.GaussianBlur(7)) if self.ink == 'white' else None
             parts.append((np.asarray(layer).astype(np.float32), None if shadow is None else np.asarray(shadow).astype(np.float32) / 255.0))
@@ -281,26 +302,86 @@ class Video:
 
     def plan(self):
         """What the recipe keeps besides the knobs: the caption the post opens with, the kind, when the payoff lands."""
-        return dict(caption=self.caption, kind=self.kind, reveal_sec=None if self.at is None else round(self.at / FPS, 2))
+        return dict(caption=self.caption, kind=self.kind, reveal_sec=None if self.at is None else round(self.at / FPS, 2), engine=self.engine)
+
+    def lands(self, rows, split):
+        """The frame each row appears on in the Remotion version: the setup at 0; the payoff's first row at self.at
+        and each later row on the next beat, if that beat is within 1.5 s of self.at (else 6 frames after the last);
+        on the notes page a row also waits for the row before it to finish typing. Never later than 1 s before the end."""
+        if split is None or self.at is None: return [0] * len(rows)
+        later = [f for f in self.beat_frames if f > self.at]; out, j, free = [], 0, 0
+        for k, row in enumerate(rows):
+            if k < split: out.append(0); continue
+            if j == 0: t = self.at
+            else: t = later[j - 1] if j - 1 < len(later) and later[j - 1] <= self.at + int(1.5 * FPS) else out[-1] + 6
+            if self.look == 'notes': t = max(t, free)
+            t = min(t, max(self.at, self.n - FPS)); out.append(t)
+            if row: j += 1; free = t + int(math.ceil(len(row) / TYPE_CPS * FPS)) + 2
+        return out
+
+    def props(self):
+        """Everything NotesCard.tsx draws, decided here: rows, baselines, landing frames, colours, the kick envelope."""
+        file, weight, size, _, rows, split, ys = self.layout()
+        notes = self.look == 'notes'; lands = self.lands(rows, split)
+        return dict(
+            n=self.n, look=self.look, phase=self.phase, tail=TAIL,
+            blobs=[] if notes else [[bx, by, list(c)] for bx, by, c in LOOKS[self.look]],
+            kick=[round(float(x), 3) for x in self.kick], bass=[round(float(x), 3) for x in self.bass],
+            ink=list(self.ink_rgb()), shadow=(not notes and self.ink == 'white'),
+            font=dict(file=file, weight=weight, size=size, family=os.path.splitext(file)[0].split('-')[0]),
+            align='left' if notes else 'center', x=NOTES['x'] if notes else sum(SAFE) / 2,
+            rows=[dict(text=r, y=round(y, 1), part=0 if split is None or k < split else 1, at=lands[k]) for k, (r, y) in enumerate(zip(rows, ys))],
+            notes=dict(handle=HANDLE, stamp=self.stamp, title=64, time=NOTES['time'], paper=[250, 247, 240], grey=list(NOTES['grey']), accent=list(ACCENT)) if notes else None)
+
+    def fallback(self, e):
+        print('remotion failed, drawing with pil instead: %s' % str(e)[-600:], file=sys.stderr)
+        self.engine = 'pil'; K.CHOSEN['engine'] = 'pil'
 
     def render(self, out):
         if '--frames' in sys.argv:
             fs = [int(x) for x in sys.argv[sys.argv.index('--frames') + 1].split(',')]
+            if self.engine == 'remotion':
+                try:
+                    R.sheet(COMP, self.props(), fs, out, n=self.n); print('sheet', out, K.record()['knobs'], self.plan(), 'frames', self.n); return
+                except R.RemotionError as e: self.fallback(e)
             ims = [Image.fromarray(self.frame(min(f, self.n - 1))).resize((360, 640)) for f in fs]
             sheet = Image.new('RGB', (360 * len(ims), 640))
             for k, im in enumerate(ims): sheet.paste(im, (360 * k, 0))
             sheet.save(out); print('sheet', out, K.record()['knobs'], self.plan(), 'frames', self.n); return
         tmp = out[:-4] + '.part.mp4'
+        if self.engine == 'remotion':
+            try: R.render(COMP, self.props(), tmp)
+            except R.RemotionError as e: self.fallback(e)
+        if self.engine == 'pil': self.draw(tmp)
+        self.mux(tmp, out)
+
+    def draw(self, tmp):
+        """This file's own drawing: every frame through numpy into ffmpeg."""
         p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
                               '-c:v', 'libx264', '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-crf', os.environ.get('CQ_CRF', '18'),
                               '-maxrate', os.environ.get('CQ_MAXRATE', '8M'), '-bufsize', os.environ.get('CQ_BUFSIZE', '16M'), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', tmp], stdin=subprocess.PIPE)
         for i in range(self.n): p.stdin.write(self.frame(i).tobytes())
         p.stdin.close(); p.wait()
+
+    def mux(self, tmp, out):
         aud = out[:-4] + '.m4a'; audio.audio_clip(self.slug, self.t0, self.t1, aud)
         r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', out])
         os.remove(tmp); os.remove(aud)
         if r.returncode: sys.exit('mux failed')
         json.dump(dict(K.record(), plan=self.plan()), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
+
+
+def pick_engine(seed):
+    """'pil' or 'remotion' (knob `engine`), on dice of its own; only 'pil' (and no knob recorded) where Remotion
+    cannot run, so a cloud session or a runner without node never records a choice it did not have."""
+    # 2026-11-29: the text pages stay as they are (Dylan: "they're doing fine as is"). Remotion draws a card only when
+    # asked for by name (CQ_KNOBS engine=remotion); nightly never offers it, so no page's look changes.
+    if K.FORCED.get('engine') != 'remotion': return 'pil'
+    if not R.available():
+        if K.FORCED.get('engine') == 'remotion': print('knobs: engine=remotion asked for, but remotion is not installed; drawing with pil', file=sys.stderr)
+        return 'pil'
+    names = sorted(ENGINE_W)
+    return K.pick('engine', names, random.Random(seed * 7919 + 11), weights=[ENGINE_W[k] for k in names])
 
 
 def run():

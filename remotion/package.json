@@ -1,0 +1,19 @@
+{
+  "name": "cq-remotion",
+  "private": true,
+  "description": "Remotion compositions for ugc-factory's typography formats (studio/remotion.py drives them)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts --public-dir ../fonts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "5.9.3"
+  }
+}
