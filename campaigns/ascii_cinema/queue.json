@@ -38,9 +38,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-87f89e4b-662f-4bd8-85e9-b06372f6796f",
           "last_error": null,
           "scheduled_for": "2026-11-29T12:05:00-05:00"
         }
@@ -49,7 +49,7 @@
         "instagram": "this is a text file. press play\n🎧 Fixation – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nstream Fixation: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
