@@ -144,9 +144,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-5c96e2fd-871d-44a7-8503-8bd7aa1004ee",
           "last_error": null,
           "scheduled_for": "2026-11-30T16:50:00-05:00"
         }
@@ -155,7 +155,7 @@
         "instagram": "the lyrics are the video. turn the sound on.\nEvil Close Quarters – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
