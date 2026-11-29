@@ -145,3 +145,14 @@ def test_choose_follows_the_renderers_odds_and_never_draws_a_zero():
     picks = draws(lambda s: N["choose"]("x", menu, {}, s, odds=odds)[0].get("kind"), 600)
     assert picks.get("cone", 0) == 0 or picks.get("cone", 0) <= picks.get(None, 0)
     assert picks.get("cloud", 0) > picks.get("group", 0)
+
+
+def test_choose_merges_renderer_odds_hand_prior_and_stats_on_the_same_option():
+    # 2026-11-29: ascii's 'clean' layout was in PRIOR and in the renderer's odds, and dict(a, **b, **c) raised
+    # "got multiple values for keyword argument 'clean'", killing the whole nightly studio run.
+    menu = {'layout': ['code', 'clean', 'split']}
+    odds = {'layout': {'code': 1, 'clean': 1, 'split': 1}}
+    learned = {'stats': {'knob:layout': {'clean': [1, 2, 0.5]}}}
+    for s in range(30):
+        kn, _, _ = N['choose']('ascii', menu, learned, s, odds=odds)
+        assert kn.get('layout', 'code') in menu['layout']
