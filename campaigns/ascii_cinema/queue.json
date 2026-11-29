@@ -91,9 +91,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-859f2c14-5346-4873-92f7-9dd99282705e",
           "last_error": null,
           "scheduled_for": "2026-11-29T15:45:00-05:00"
         }
@@ -102,7 +102,7 @@
         "instagram": "they shot it on film. we printed it in letters\n🎧 Recess (Rewind) – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nRecess (Rewind) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
