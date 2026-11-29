@@ -91,9 +91,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-cb549cd7-7392-4762-8a7c-88b9eec5e5c6",
           "last_error": null,
           "scheduled_for": "2026-11-30T19:57:00-05:00"
         }
@@ -102,7 +102,7 @@
         "instagram": "one dot, a few seconds, and your eyes do the rest\n🎧 Myth of Sisyphus – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
