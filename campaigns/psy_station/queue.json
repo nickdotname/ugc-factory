@@ -1,59 +1,6 @@
 {
-  "generated_at": "2026-11-28T13:17:31.565379Z",
+  "generated_at": "2026-11-29T08:33:01.188889Z",
   "items": [
-    {
-      "id": "f23826f8-ec6f-4983-a58e-f67f2258a938",
-      "scheduled_for": "2026-11-28T09:20:00-05:00",
-      "rendered_at": "2026-11-28T13:17:31.565379Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-11-28/f23826f8-ec6f-4983-a58e-f67f2258a938.mp4",
-      "caption": "the colours are on the kick\n🎧 Prologue: Before – @close__quarters #psychedelic #trippy #visuals #psychedelicart #trippyart",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.744,
-        "anchor_y": 0.389,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Prologue: Before by @close__quarters. the full album EDUCATION is linked in our bio",
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-633c525b-c1f7-407a-8e6a-2ad0ea838671",
-          "last_error": null,
-          "scheduled_for": "2026-12-03T09:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the colours are on the kick\n🎧 Prologue: Before – @close__quarters #psychedelic #trippy #visuals #psychedelicart #trippyart\n\nstream Prologue: Before: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "e9c69899-edb1-40e4-ac2b-792c5b0891da",
       "scheduled_for": "2026-11-28T16:20:00-05:00",
