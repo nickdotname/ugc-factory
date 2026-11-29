@@ -504,6 +504,84 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_tests8_122113.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "tests8",
+   "seed": 122113,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "memory",
+    "world": "city",
+    "crt": "false",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-29",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_tests8_590317.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "tests8",
+   "seed": 590317,
+   "window": [
+    141.4,
+    163.05
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "count",
+    "world": "forest",
+    "crt": "false",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.8,
+    "bass": 0.58,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
- ]
+ ],
+ "odds": {
+  "tests8": {
+   "topic": {
+    "tests8": 1.0
+   },
+   "test": {
+    "pause": 3.0,
+    "cups": 3.0,
+    "memory": 3.0,
+    "count": 2.0,
+    "beat": 2.0
+   },
+   "crt": {
+    "true": 0.6,
+    "false": 0.4
+   }
+  }
+ }
 }
