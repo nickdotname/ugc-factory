@@ -144,9 +144,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-882bb0f2-b6a6-4207-9db3-2cb1ec312bf5",
           "last_error": null,
           "scheduled_for": "2026-11-30T16:59:00-05:00"
         }
@@ -155,7 +155,7 @@
         "instagram": "low earth orbit is busier than you think\n🎧 Subway Maintenance – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Subway Maintenance"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
