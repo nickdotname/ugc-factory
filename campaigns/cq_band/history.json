@@ -34,7 +34,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "0d4b8bc1e17eaf49526ac6b481e85328d269c08fabf6a1c8a34a51f2c6e1b5c0",
@@ -70,7 +71,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "d455cea9f09d70316a4451a01bd702fd8fe3695ed25db1df6f4238103f0ac16f",
@@ -106,7 +108,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "68ad1d7541dacc9fcd8daa8ef4bc7722143248f016f79c23fd03412d630e2a99",
@@ -142,7 +145,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "4f4e5d56674150d51516010173c133c502889d33dba334d7d246c0280154ca84",
@@ -178,7 +182,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "03f2be8fc4f535a8d5af0421eaf840142cf2cf06f0d7159421d989115c9d6e4f",
@@ -214,7 +219,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "ef4549ddbc784dad45d9390bd87446e6fc1fd497004b33b02c3ac3b629e81f0d",
@@ -250,7 +256,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "eadc9144f0fba22d5e5cd7d90196ae6311ad7e2ae8b8674516b1d6580d1f4e69",
@@ -286,7 +293,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "ffcdb64d7eb2010b765a198ff9d6ad2416cf3487b806248a0071c09a878ddc31",
@@ -322,7 +330,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "a99b1eacb5c3d1d1609c9cddddbfd7913da4d64e1c65bfe27c0e5db72ecabe30",
@@ -358,7 +367,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "c6007c41b574cb8b43256ed1c2086c6b99a095a28f63ca9ff202f387d34f342f",
@@ -394,7 +404,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "dfe187dd170d9d40a4f6c075623c44582fa5557b2769f8d5b925e9b475f5e851",
@@ -430,7 +441,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "a0ed22b2c84f220978ea5964b39de240f54f27b2e93cc85692168c700fa16ac5",
@@ -466,7 +478,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "198a200e0a71686b9dd4e7e61aa3978d68109bc50ff16eec4932b33b84b0a5b2",
@@ -502,7 +515,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "33acdd25e8d7a1dee063ceaa81e48bf7be0426aa09170de443e0f4ec590919f7",
@@ -538,7 +552,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "48c25001df2679776d4e8f3e7ea835b909f6876da0220032073706b083568040",
@@ -574,7 +589,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "42619b1ea4d7a1ae79ae07beda505f2d4c1e617315dbac0457ba41b2ddeb2382",
@@ -610,7 +626,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "fa0bb07001be2c03d94f8ae8c19f63aeab8e7d2c7bece8dbfb2bd329f3abf2b7",
@@ -646,7 +663,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "287eb0089f277ef017c1663d9eedb5d4765f914cf047b484b30b98a1c31ab28a",
@@ -682,7 +700,8 @@
       },
       "overlay": null,
       "lineup_id": "hot-take-first",
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "f9415de43e11e47a76a290d1b664f996ce15704dc2940b307cb0e29b65e4a311",
@@ -718,7 +737,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "6815f6e89f2b5a4e3181c3021c082c2b653f6d58fcd705b95683ca5002e4ca68",
@@ -754,7 +774,8 @@
       },
       "overlay": null,
       "lineup_id": "lofi-fixation-verse",
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "bb529ac76307b6610b5873d1343abe355ff0cafd8363ca86fd064f600453adcc",
@@ -790,7 +811,8 @@
       },
       "overlay": null,
       "lineup_id": "lofi-wbtsa-verse",
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "cebfb27b738cfaf2adc05180e03edcd45389fa21902506135e499e39a49add77",
@@ -824,7 +846,8 @@
       "post_ids": {},
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
@@ -860,7 +883,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
@@ -896,7 +920,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -932,7 +957,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -968,7 +994,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -1004,7 +1031,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
@@ -1040,7 +1068,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -1076,7 +1105,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
@@ -1112,7 +1142,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
@@ -1148,7 +1179,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
@@ -1184,7 +1216,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
@@ -1220,7 +1253,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
@@ -1256,7 +1290,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
@@ -1292,7 +1327,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
@@ -1328,7 +1364,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
@@ -1364,7 +1401,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
@@ -1400,7 +1438,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
@@ -1436,7 +1475,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
@@ -1472,7 +1512,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
@@ -1508,7 +1549,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "4321edd8881a9b22f4ade7604be99899022ac143e29ae9cb27fe955df54575bc",
@@ -1544,7 +1586,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
@@ -1580,7 +1623,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
@@ -1616,7 +1660,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "d565a8161d572a1641684aaeaaf5e24dea574a6b4ee1cfd96368afc81244b276",
@@ -1652,7 +1697,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -1688,7 +1734,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -1724,7 +1771,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
@@ -1760,7 +1808,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
@@ -1796,7 +1845,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
@@ -1832,7 +1882,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
@@ -1868,7 +1919,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
@@ -1904,7 +1956,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "da6a2687e2156b043b1ad24d0709af55cb1e08e28bb859f6c036db7d39512996",
@@ -1940,7 +1993,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -1976,7 +2030,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
@@ -2012,7 +2067,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
@@ -2048,7 +2104,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
@@ -2084,7 +2141,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
@@ -2120,7 +2178,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "e26456cada776f4d71f6c697672d7f0a232d65af5938b57dd4e915527376f5f5",
@@ -2156,7 +2215,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
@@ -2192,7 +2252,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
@@ -2228,7 +2289,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
@@ -2264,7 +2326,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
@@ -2300,7 +2363,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
@@ -2336,7 +2400,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
@@ -2372,7 +2437,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
@@ -2408,7 +2474,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -2444,7 +2511,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
@@ -2480,7 +2548,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
@@ -2516,7 +2585,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
@@ -2552,7 +2622,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "fe91b0e15ead7d6c4e7263b7d77c4863e967ff23077f7207a76d051a3dd39ba9",
@@ -2588,7 +2659,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
@@ -2624,7 +2696,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
@@ -2660,7 +2733,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
@@ -2696,7 +2770,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "0e128126db27bfc8f27ce8b486490d22afdc5106304276c9a738d4178e7064c3",
@@ -2732,7 +2807,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "401b4099b41b145801b2022bfc1009334bf1d8968d374864839a65e82e3f83a1",
@@ -2768,7 +2844,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
@@ -2804,7 +2881,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -2840,7 +2918,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "b0eb2fcbbbb8827c05c2071bcf49574dbdaa6eb75090ac4db0163410365973f1",
@@ -2876,7 +2955,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "da6a2687e2156b043b1ad24d0709af55cb1e08e28bb859f6c036db7d39512996",
@@ -2912,7 +2992,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "fe91b0e15ead7d6c4e7263b7d77c4863e967ff23077f7207a76d051a3dd39ba9",
@@ -2948,7 +3029,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -2984,7 +3066,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "5b729c43aa10886906271dee4c9c6a7e420746d2eecfd2202c5514d032345754",
@@ -3020,7 +3103,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "d565a8161d572a1641684aaeaaf5e24dea574a6b4ee1cfd96368afc81244b276",
@@ -3056,7 +3140,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
@@ -3092,7 +3177,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "92536103cd0b99d7ba96fd06677a9c47905e1e918f9ca16ed6efd69ba4a89bca",
@@ -3128,7 +3214,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "4321edd8881a9b22f4ade7604be99899022ac143e29ae9cb27fe955df54575bc",
@@ -3162,7 +3249,8 @@
       "post_ids": {},
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "554085c74feb2ac28268ec2a8f4f289348d802c8070011f55bc15d3f610b710e",
@@ -3198,7 +3286,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "c544e8ea1087abf53ce2403c69e0828cd6aee90b4b63cf389ef1016b1ce3ddce",
@@ -3232,7 +3321,8 @@
       "post_ids": {},
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "f5c570db0b86b43dc05090bfb9d15fbec3b95cd0e23d965dbd71da266b79e57e",
@@ -3268,7 +3358,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "d565a8161d572a1641684aaeaaf5e24dea574a6b4ee1cfd96368afc81244b276",
@@ -3298,11 +3389,14 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-a6d8f63d-7dbc-48b7-a073-f73b3fbe8f28",
+      "post_ids": {
+        "close_quarters_ig": "igo-a6d8f63d-7dbc-48b7-a073-f73b3fbe8f28"
+      },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "0e128126db27bfc8f27ce8b486490d22afdc5106304276c9a738d4178e7064c3",
@@ -3336,7 +3430,8 @@
       "post_ids": {},
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

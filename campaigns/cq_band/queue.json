@@ -93,9 +93,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a6d8f63d-7dbc-48b7-a073-f73b3fbe8f28",
           "last_error": null,
           "scheduled_for": "2026-12-01T20:20:00-05:00"
         }
@@ -104,7 +104,7 @@
         "instagram": "your new favourite band. you're welcome\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Fixation: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
