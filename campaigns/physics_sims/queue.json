@@ -34,12 +34,23 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "song: Full Ride by @close__quarters. the full album EDUCATION is linked in our bio",
-      "posts": [],
+      "caption_knobs": {},
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-01T14:37:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "every collision is a note from the session, to the millisecond\n🎧 Full Ride – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
