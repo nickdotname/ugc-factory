@@ -23,6 +23,8 @@ RECIPES = [
     {"creative": "talk", "clip": "hook_03.mp4", "style": "ascii", "knobs": {"scene": "galaxy"}},
     {"creative": "prologue", "clip": "hook_06.mp4", "style": "ascii", "knobs": {"scene": "court"}},
     {"creative": "prologue", "clip": "hook_07.mp4", "style": "earth", "knobs": {"scene": "flights"}},   # earth has no SUBJECT
+] + [  # eight more scenes in the library: ten to rotate through at 1 a day, so the window is the full REPEAT_NIGHTS
+    {"creative": "prologue", "clip": f"hook_{20 + k}.mp4", "style": "ascii", "knobs": {"scene": f"scene{k}"}} for k in range(8)
 ]
 
 
@@ -69,7 +71,7 @@ def test_the_real_rule_is_nightlys() -> None:
 def test_a_subject_shown_or_queued_in_the_window_is_held_back(tmp_path, monkeypatch) -> None:
     config = _config(tmp_path, monkeypatch)
     outbox = tmp_path / "outbox"
-    history = History(entries=[_booked(outbox, "talk", "hook_01.mp4", "igo-1", "published", NOW - timedelta(days=2))])
+    history = History(entries=[_booked(outbox, "talk", "hook_01.mp4", "igo-1", "published", NOW - timedelta(days=1))])
     ready = [_item("prologue", "hook_06.mp4"), _item("talk", "hook_03.mp4"), _item("talk", "nope.mp4"), _item("prologue", "hook_07.mp4")]
     log, out = _log()
     got = cli._without_repeats(ready, 10, "ascii_ig", config, history, NOW, log, outbox)
@@ -116,3 +118,16 @@ def test_a_buffer_post_goes_by_when_it_was_booked(tmp_path, monkeypatch) -> None
 def test_topup_books_through_the_guard() -> None:
     src = (Path(cli.__file__)).read_text(encoding="utf-8")
     assert "to_push = _without_repeats(ready, need, account.name, config, load_history(history_path), clock.now(), alog)" in src
+
+
+def test_with_few_subjects_the_window_shrinks_so_posts_still_go_out(tmp_path, monkeypatch) -> None:
+    """2026-11-30: 2 race topics at 3 a day under a 3-day hold booked nothing. With two subjects at 3 a day a subject
+    waits a third of a day: never back to back, but the day still fills."""
+    config = _config(tmp_path, monkeypatch)
+    monkeypatch.setattr(cli, "_clip_subjects", lambda cfg, subject: {"talk": {"hook_01.mp4": "a", "hook_02.mp4": "b", "hook_03.mp4": "a", "hook_04.mp4": "b"}})
+    config = config.model_copy(update={"posting": config.posting.model_copy(update={"posts_per_day": 3})})
+    outbox = tmp_path / "outbox"
+    hist = History(entries=[_booked(outbox, "talk", "hook_01.mp4", "igo-1", "published", NOW - timedelta(hours=12))])
+    got = cli._without_repeats([_item("talk", h) for h in ("hook_03.mp4", "hook_02.mp4", "hook_04.mp4")], 3, "ascii_ig",
+                               config, hist, NOW, _log()[0], outbox)
+    assert [i.parts["hook"] for i in got] == ["hook_03.mp4", "hook_02.mp4"]   # a, b; the second b waits its turn
