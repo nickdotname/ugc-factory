@@ -10,7 +10,11 @@ Blender (studio/lowpoly/scene.py, run as a separate process: bpy is heavy) and t
 Knobs (studio/knobs.py): story (which one; nightly.py's FRESH rule keeps it from repeating), caption (yellow or
 white-pink word style), pace (a chunk every beat or every half beat), voice (on: the story is read aloud by
 studio/voice.py, the caption chunks land on the spoken words, a shot lasts at least as long as its narration, the
-song ducks under the voice and its singer is muted; off, or no narrator on this host: silent words on the beat).
+song ducks under the voice and its singer is muted; off, or no narrator on this host: silent words on the beat),
+engine (who draws it: 'blender', the Blender Workbench town below, or 'remotion', an animated toon town in React Three
+Fiber, remotion/src/TownStory.tsx, through studio/remotion.py; on its own dice, offered only where Remotion can run,
+and a failed Remotion render falls back to Blender and is recorded as 'blender'), palette (Remotion only: the town's
+colours, on dice of its own too).
 The "what if" chunk is on screen from frame 0 either way, so the cover carries the question.
 """
 import json, os, random, re, shutil, subprocess, sys, tempfile
@@ -22,11 +26,17 @@ sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import beat as audio
 import knobs as K
 import polish as _polish
+import remotion as R
 
 W, H, FPS = 1080, 1920, 30
 RW, RH = 720, 1280                         # Blender renders at this size; frames are scaled up under the words
 SAFE_TOP, SAFE_BOTTOM = 250, H - 420
 STYLES = {'yellow': ((255, 236, 60), (255, 236, 60)), 'pop': ((255, 255, 255), (255, 92, 170))}
+# Who draws the story (knob `engine`, dice of its own: forcing it changes nothing else, so the same seed tells the same
+# story with the same shots, captions and timing in both and nightly A/Bs the drawing alone). 1:1 where Remotion runs.
+ENGINE_W = {'blender': 1, 'remotion': 1}
+COMP = 'TownStory'
+PALETTES = ['candy', 'dusk', 'peach']        # remotion/src/town/look.ts PALETTES (knob `palette`, Remotion only)
 
 
 def stories():
@@ -65,6 +75,8 @@ class Video:
         while beats and beats[0] < 4: beats.pop(0)
         beats = [0] + beats
         self.kick = audio.hits(a['kicks'], n, 6.0)
+        self.all_beats = [int(round(fr)) for _b, fr in a['beats'] if 0 <= fr < n]           # every beat, for the animation
+        self.downbeats = [int(round(fr)) for b, fr in a['beats'] if 0 <= fr < n and b % 4 == 0]
         self.song_dir = song_dir
         self.voice = K.pick('voice', ['on', 'off'], r, weights=[3, 1])   # read aloud or silent: the learner compares
         self.voices, self.vdir = [], None                                  # [(wav, offset_s, dur_s)] of the narration
@@ -87,6 +99,8 @@ class Video:
         # 2026-11-28: the posted covers said only "WHAT IF" (the chunks come one or two words a beat), so frame 0 asked
         # nothing. The first shot's words, whole, sit at the top while it plays.
         self.premise = ' '.join(self.shots[0]['chunks']).lower() if self.shots else ''
+        self.engine = pick_engine(seed)
+        self.palette = K.pick('palette', PALETTES, random.Random(seed * 104729 + 5)) if self.engine == 'remotion' else None
         self.f_premise = font(60); self.premise_rows = []
         for w in self.premise.split():
             t = (self.premise_rows[-1] + ' ' + w) if self.premise_rows else w
@@ -195,9 +209,48 @@ class Video:
         d.text((W / 2, SAFE_BOTTOM - 24), self.credit, font=self.f_credit, fill=(255, 255, 255), anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0))
         return np.asarray(im)
 
+    def props(self):
+        """What remotion/src/TownStory.tsx draws: the shots (kind, effects, place, where each starts and ends and its
+        place in the story), every caption chunk and the frame it lands on, the song's beats, downbeats and kick
+        envelope, the palette and the seed. Everything is decided here; the composition only draws it."""
+        last = len(self.shots) - 1
+        return dict(
+            n=self.n, seed=int(self.seed), palette=self.palette or PALETTES[0], caption=self.cap, credit=self.credit,
+            shadows=os.environ.get('CQ_TOWN_SHADOWS', '1') not in ('0', 'off', 'no'), res=float(os.environ.get('CQ_TOWN_RES', '0.75')),
+            shots=[dict(start=int(s['start']), end=int(s['end']), kind=s['kind'], effect=s['effect'].split(), place=s['place'], setting=s['setting'],
+                        index=j, role='setup' if j == 0 else 'payoff' if j == last and last > 0 else 'escalate') for j, s in enumerate(self.shots)],
+            captions=[dict(at=int(f), text=c) for f, c in self.captions],
+            beats=self.all_beats, downbeats=self.downbeats, kick=[round(float(x), 3) for x in self.kick])
+
+    def fallback(self, e):
+        """Remotion could not draw it: Blender does, and the video is recorded as Blender's."""
+        print('remotion failed, drawing with blender instead: %s' % str(e)[-600:], file=sys.stderr, flush=True)
+        self.engine = K.CHOSEN['engine'] = 'blender'; K.drop('palette'); self.palette = None
+
+    def draw(self, part):
+        """The silent video: Remotion's town when the engine is remotion and it renders, else Blender's."""
+        if self.engine == 'remotion':
+            try: R.render(COMP, self.props(), part); return
+            except R.RemotionError as e: self.fallback(e)
+        self.draw_blender(part)
+
+    def draw_blender(self, part):
+        tmp = self.render_frames()
+        p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
+                              '-c:v', 'libx264', '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-crf', os.environ.get('CQ_CRF', '19'),
+                              '-maxrate', os.environ.get('CQ_MAXRATE', '10M'), '-bufsize', os.environ.get('CQ_BUFSIZE', '20M'), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', part], stdin=subprocess.PIPE)
+        for i in range(self.n):
+            p.stdin.write(self.frame(i, tmp).tobytes())
+        p.stdin.close(); p.wait(); shutil.rmtree(tmp, ignore_errors=True)
+
     def render(self, out):
         if '--frames' in sys.argv:
             fs = [int(x) for x in sys.argv[sys.argv.index('--frames') + 1].split(',')]
+            if self.engine == 'remotion':
+                try:
+                    R.sheet(COMP, self.props(), fs, out, n=self.n); self.cleanup()
+                    print('sheet', out, K.record()['knobs'], [(s['kind'], s['effect'], s['start'], s['end']) for s in self.shots]); return
+                except R.RemotionError as e: self.fallback(e)
             tmp = self.render_frames(set(fs)); ims = []
             for i in fs:
                 fr = self.frame(min(i, self.n - 1), tmp); ims.append(Image.fromarray(fr).resize((360, 640)))
@@ -206,14 +259,8 @@ class Video:
             for j, im in enumerate(ims): sheet.paste(im, (360 * j, 0))
             sheet.save(out); shutil.rmtree(tmp, ignore_errors=True); self.cleanup()
             print('sheet', out, K.record()['knobs'], [(s['kind'], s['effect'], s['start'], s['end']) for s in self.shots], [(round(o, 2), d) for _w, o, d in self.voices]); return
-        tmp = self.render_frames()
         part = out[:-4] + '.part.mp4'
-        p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
-                              '-c:v', 'libx264', '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-crf', os.environ.get('CQ_CRF', '19'),
-                              '-maxrate', os.environ.get('CQ_MAXRATE', '10M'), '-bufsize', os.environ.get('CQ_BUFSIZE', '20M'), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', part], stdin=subprocess.PIPE)
-        for i in range(self.n):
-            p.stdin.write(self.frame(i, tmp).tobytes())
-        p.stdin.close(); p.wait(); shutil.rmtree(tmp, ignore_errors=True)
+        self.draw(part)
         aud = out[:-4] + '.m4a'; audio.audio_clip(self.slug, self.t0, self.t1, aud)
         if self.voices:                                                     # the narration over the song, the singer muted under it
             import voice as narr
@@ -228,6 +275,17 @@ class Video:
         os.remove(part); os.remove(aud)
         if r.returncode: sys.exit('mux failed')
         json.dump(dict(K.record()), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
+
+
+def pick_engine(seed):
+    """'blender' or 'remotion' (knob `engine`) on dice of its own, 1:1; only 'blender', and no knob recorded, where
+    Remotion cannot run (no node or remotion/node_modules: a cloud session, a night that did not install it), so no
+    video records a choice it did not have."""
+    if not R.available():
+        if K.FORCED.get('engine') == 'remotion': print('knobs: engine=remotion asked for, but remotion is not installed; drawing with blender', file=sys.stderr)
+        return 'blender'
+    names = sorted(ENGINE_W)
+    return K.pick('engine', names, random.Random(seed * 7919 + 13), weights=[ENGINE_W[k] for k in names])
 
 
 Video.frame = _polish.wrap(Video.frame, 'lowpoly')      # bloom, grain, grade, vignette: studio/polish.py
