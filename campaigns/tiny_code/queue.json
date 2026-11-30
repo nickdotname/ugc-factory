@@ -1,80 +1,27 @@
 {
-  "generated_at": "2026-11-29T13:35:05.901942Z",
+  "generated_at": "2026-11-30T08:33:35.904834Z",
   "items": [
     {
-      "id": "007f2752-7024-4764-8f70-9ba9e8dba10e",
-      "scheduled_for": "2026-11-29T12:55:00-05:00",
-      "rendered_at": "2026-11-29T09:15:52.197785Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-11-29/007f2752-7024-4764-8f70-9ba9e8dba10e.mp4",
-      "caption": "generative art, one tiny program at a time\n🎧 Prologue: Before – @close__quarters #creativecoding #mathart #algorithmicart #python",
+      "id": "f53639fb-ee1f-4bab-903e-a61170e38ada",
+      "scheduled_for": "2026-11-30T12:55:00-05:00",
+      "rendered_at": "2026-11-30T08:33:35.904834Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-11-30/f53639fb-ee1f-4bab-903e-a61170e38ada.mp4",
+      "caption": "math you can watch\n🎧 Evil Close Quarters – @close__quarters #generativeart #creativecoding #codeart #tinycode",
       "title": null,
       "parts": {
-        "hook": "hook_03.mp4",
+        "hook": "hook_06.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.503,
-        "anchor_y": 0.285,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-786c3368-4a7c-401b-ab8a-a513d64c908d",
-          "last_error": null,
-          "scheduled_for": "2026-11-29T12:55:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "generative art, one tiny program at a time\n🎧 Prologue: Before – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nlink in bio to stream Prologue: Before"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "2adf0e58-df7f-4b4c-9b8b-53db5c7c8220",
-      "scheduled_for": "2026-11-29T16:35:00-05:00",
-      "rendered_at": "2026-11-29T09:15:52.197785Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-11-29/2adf0e58-df7f-4b4c-9b8b-53db5c7c8220.mp4",
-      "caption": "nothing hand-drawn. nothing keyframed.\n🎧 Evil Close Quarters – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.487,
-        "anchor_y": 0.256,
+        "anchor_x": 0.379,
+        "anchor_y": 0.726,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -86,23 +33,13 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Evil Close Quarters by @close__quarters, from their album EDUCATION",
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-eb90c203-0e9d-465f-88b6-325c3cd032e9",
-          "last_error": null,
-          "scheduled_for": "2026-11-29T16:35:00-05:00"
-        }
-      ],
+      "first_comment": "this one is set to Evil Close Quarters by @close__quarters, off EDUCATION",
+      "posts": [],
       "captions": {
-        "instagram": "nothing hand-drawn. nothing keyframed.\n🎧 Evil Close Quarters – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Evil Close Quarters: link in bio"
+        "instagram": "math you can watch\n🎧 Evil Close Quarters – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
