@@ -34,7 +34,17 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
-      "posts": [],
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a slow one. it's worth holding still for\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Prologue: Before: link in bio"
       },
@@ -77,12 +87,22 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "music: Passage (Waiting) · @close__quarters · EDUCATION (2026)",
-      "posts": [],
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-01T12:37:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "take the surroundings away and only one colour is left\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nPassage (Waiting) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -120,7 +140,17 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "this one is set to Passage (Waiting) by @close__quarters, off EDUCATION",
-      "posts": [],
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "cells in your eyes get used to what they see, and for a moment everything leans the other way\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Passage (Waiting)"
       },
