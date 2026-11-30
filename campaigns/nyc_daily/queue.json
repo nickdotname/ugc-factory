@@ -34,12 +34,23 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
-      "posts": [],
+      "caption_knobs": {},
+      "posts": [
+        {
+          "account": "nyc_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-11-30T18:15:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "new york, as the light changes\n🎧 Prologue: Before – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
