@@ -244,13 +244,13 @@ class TestShippedRegistry:
             "IG_TOKEN_11": {Service.INSTAGRAM},
         }
 
-    def test_the_band_accounts_post_normal_reels(self) -> None:
-        """Review 2026-11-26: trial reels kept the band's own grid empty for everyone a niche
-        account sent there. The funnel ends on these two profiles, so their posts show."""
+    def test_the_band_accounts_post_trial_reels_only(self) -> None:
+        """Dylan, 2026-11-29: dylancantor23 and close__quarters post trial reels only, unless he
+        says otherwise. A review had switched them to normal reels on its own (2026-11-26)."""
         cfg = load_accounts(REPO_ROOT / "accounts.yaml")
         for name in ("close_quarters_ig", "dylancantor23_ig"):
             account = cfg.by_name(name)
-            assert account is not None and account.trial_reels is False, name
+            assert account is not None and account.trial_reels is True, name
 
     def test_every_shipped_campaign_channel_has_an_account(self) -> None:
         """The three clubs campaigns are the three nickdotname channels. If a
