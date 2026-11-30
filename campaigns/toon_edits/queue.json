@@ -38,9 +38,9 @@
         {
           "account": "toon_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-559c8106-f6e6-4c66-835a-61955c3ecb80",
           "last_error": null,
           "scheduled_for": "2026-11-30T12:08:00-05:00"
         }
@@ -49,7 +49,7 @@
         "instagram": "almost 100 years old and still bouncing\n🎧 Talk – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
