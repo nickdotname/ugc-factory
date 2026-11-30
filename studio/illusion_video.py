@@ -259,7 +259,11 @@ class Video:
         self.turn = 8 * self.spb * FPS                                         # frames in a turn: two bars (necker: a quarter turn, after which the cube looks the same)
         if self.kind == 'walker':                                              # a stride (two steps) every two beats: a step on the beat, kept to 75-145 steps a minute
             self.turn = (4 if self.spb < 0.42 else 1 if self.spb > 0.8 else 2) * self.spb * FPS
-        self.n = n = int(round(max(1, n // self.turn) * self.turn)); self.t1 = t0 + n / FPS   # whole turns: the last frame runs into the first
+        # whole turns: the last frame runs into the first. Never under 5.5 s: a 'short' cut (6-9 s) of two-bar turns at
+        # ~120 bpm rounded down to one 4 s turn, under Instagram's 5 s floor, and render threw 3 of 5 away (2026-11-30).
+        turns = max(1, int(n // self.turn), int(math.ceil(5.5 * FPS / self.turn)))
+        self.n = n = int(round(turns * self.turn)); self.t1 = t0 + n / FPS
+        if self.n > a['n']: a = audio.load(self.slug, t0, self.t1); self.kick = audio.hits(a['kicks'], self.n, 6.0)
         if self.shape: self.pts = shape(self.shape, 5200, seed); self.col = np.array([self.pal[k % len(self.pal)] for k in range(len(self.pts))], np.float32)
         if self.kind == 'necker':                                              # evenly spaced dots, so a quarter turn later every dot is where another was
             e = np.repeat(np.arange(12), 17); self.cube = cube_edges(e, np.tile(np.linspace(-.6, .6, 17), 12)); self.upright = (e // 4) == 1
