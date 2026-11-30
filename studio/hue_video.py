@@ -6,17 +6,20 @@ colour.lies, paused until its Instagram account exists; see docs/brain/ready-pag
     python studio/hue_video.py SONG_DIR SEED SHEET.png --frames 0,150,300
 
 Every picture is drawn in code. A video is one illusion:
-  munker    bars of one colour laid in two sets of stripes (Munker-White)        "same colour, or not?"
-  confetti  grey dots behind two sets of coloured stripes (confetti illusion)    "what colour are the dots?"
-  contrast  one small square on two coloured grounds (simultaneous contrast)     "same colour, or not?"
-  bezold    one colour under thin black lines and under thin white lines (Bezold) "which side is brighter?"
+  munker    identical spheres/discs in a field of two alternating colours (Munker)  "same colour, or not?"
+  confetti  identical pale grey dots in the same kind of field (confetti illusion)   "what colour are the dots?"
+  bezold    one colour under thin black lines and under thin white lines (Bezold)   "which side is brighter?"
+  (contrast one small square on two coloured grounds: too weak at phone size, out of rotation 2026-11-30)
   (cast     a table of balls behind a coloured filter, the middle ball grey: drawn, not yet in rotation)
+Since 2026-11-30 the Munker field is full-width stripes of equal width, no gaps, 12 px (survives Instagram's
+re-encode; docs/brain/research/munker.md), 7-8 stripes of each colour across a target.
 The question holds for a few seconds (a bar fills under it), then on the beat an eyedropper takes one pixel from
 each piece: two swatches drop out, slide together until they touch, and each shows the hex code READ OFF THE FRAME
-at the marked pixel. Then the surroundings fade to plain grey and the pieces are seen as they are; then it all comes
+at the marked pixel. Then the surroundings fade to plain grey (and, for munker/confetti, the stripes over the targets fade off them) and the pieces are seen as they are; then it all comes
 back ("same colour. still looks different."). Choreographed in beats; a stretch too short exits 3.
 No finishing pass (studio/polish.py would grade and vignette the colours the video is about); the hex codes are true.
-Knobs (studio/knobs.py): kind, set (the colours of that kind), page (dark, light), flip (which side is which).
+Knobs (studio/knobs.py): kind, set (the colours of that kind), page (dark, light), flip (which side is which), shape
+(munker: sphere or disc).
 """
 import json, math, os, random, subprocess, sys
 import numpy as np, cv2
@@ -50,75 +53,128 @@ def mix(a, b, t): return np.asarray(a, np.float32) * t + np.asarray(b, np.float3
 
 # ---- the illusions. Each draws the picture (PH x W, float RGB) for a given ctx (1 = surroundings shown, 0 = faded
 # to grey), and gives two sample points (picture coordinates) that land on the pieces being compared.
+def stripes(h, w, a, b, phase=0):
+    """PH x W field of horizontal stripes, colour a on even stripes and b on odd, each w px tall, no gaps between.
+    w is even and the picture starts on an even row (PY0), so every stripe covers whole 2x2 chroma blocks and
+    Instagram's 4:2:0 re-encode keeps each stripe's own colour instead of averaging two into mud."""
+    row = ((np.arange(h) // w) + phase) % 2 == 1
+    img = np.empty((h, W, 3), np.float32); img[:] = a; img[row] = b
+    return img, row
+
+
+def disc_mask(h, cs, r):
+    """Antialiased coverage (h x W, 0..1) of discs of radius r at the integer centres cs."""
+    m = np.zeros((h, W), np.float32)
+    yy, xx = np.mgrid[-r - 2:r + 3, -r - 2:r + 3].astype(np.float32)
+    cov = np.clip(r + 0.5 - np.sqrt(xx * xx + yy * yy), 0, 1)
+    for cx, cy in cs:
+        y0, x0 = cy - r - 2, cx - r - 2
+        sub = m[y0:y0 + cov.shape[0], x0:x0 + cov.shape[1]]
+        np.maximum(sub, cov[:sub.shape[0], :sub.shape[1]], out=sub)
+    return m
+
+
+def sphere_shade(h, cs, r):
+    """Per-pixel (shade, highlight) of identical lit spheres: every sphere is lit the same, pixel for pixel."""
+    sh = np.ones((h, W), np.float32); hl = np.zeros((h, W), np.float32)
+    yy, xx = np.mgrid[-r - 2:r + 3, -r - 2:r + 3].astype(np.float32)
+    dx, dy = xx / r, yy / r; d2 = np.clip(dx * dx + dy * dy, 0, 1)
+    nz = np.sqrt(1 - d2); L = np.float32([-0.45, -0.55, 0.70]); L /= np.linalg.norm(L)
+    lam = np.clip(dx * L[0] + dy * L[1] + nz * L[2], 0, 1)
+    s1 = 0.50 + 0.55 * lam; h1 = np.exp(-(((dx + 0.36) ** 2 + (dy + 0.42) ** 2) / 0.02)) * 0.75
+    for cx, cy in cs:
+        y0, x0 = cy - r - 2, cx - r - 2
+        sh[y0:y0 + s1.shape[0], x0:x0 + s1.shape[1]] = s1; hl[y0:y0 + s1.shape[0], x0:x0 + s1.shape[1]] = h1
+    return sh, hl
+
+
 class Munker:
-    SETS = {'sunset': dict(a=(250, 214, 0), b=(36, 64, 230), t=(236, 70, 96)),
-            'lime':   dict(a=(0, 190, 90), b=(214, 0, 170), t=(168, 160, 150)),
-            'ember':  dict(a=(255, 120, 0), b=(0, 150, 210), t=(214, 190, 150))}
+    """Munker's illusion (the chromatic White effect; Munker 1970). Two saturated colours alternate in stripes of equal
+    width over the WHOLE picture, no gaps. Identical targets sit in it: on the left the target fills the b stripes, so
+    the a stripes run over it; on the right it fills the a stripes and the b stripes run over it. A target takes on the
+    colour of the stripes in FRONT of it (assimilation), so one colour reads as two. Fine stripes for the target
+    (7-9 across a dot), 12 px at 1080 so they survive Instagram (docs/brain/research/munker.md). The proof: the
+    stripes over the targets fade away and the ground goes grey, leaving the targets as they are: identical."""
+    # Names are new on 2026-11-30: the old sets (gaps of black, 2-3 stripes per dot) are retired by name in nightly.yaml.
+    SETS = {'yb_red':    dict(a=(255, 226, 0), b=(0, 64, 255), t=(255, 46, 92)),       # orange vs violet (Kitaoka's pair)
+            'rc_pink':   dict(a=(255, 28, 36), b=(0, 196, 255), t=(236, 186, 214)),    # pink-red vs lilac-blue
+            'gm_white':  dict(a=(0, 210, 70), b=(230, 0, 210), t=(222, 222, 222)),     # mint vs pink: a white that isn't
+            'ob_yellow': dict(a=(255, 120, 0), b=(30, 90, 255), t=(255, 236, 90))}     # gold vs green-ish
     ask = 'same colour,\nor not?'
+    W_STRIPE = 12
     def __init__(s, r, flip, set_):
-        s.c = s.SETS[set_]; s.h = r.choice([14, 16, 18]); s.flip = flip
-        s.box = [(80, 150, 500, 690), (580, 150, 1000, 690)]      # x0, y0, x1, y1 of the two blocks of bars
+        s.c = s.SETS[set_]; s.flip = flip; w = s.w = s.W_STRIPE
+        s.shape = K.pick('shape', ['sphere', 'disc'], r, [2, 1])
+        s.r = 96                                                     # 192 px across: 8 stripes of each colour
+        # 2 x 3 targets a side. A right-hand target sits one stripe lower than its left twin, so the same pixel of
+        # each (same shading on a sphere) falls in a row the target fills: the eyedropper compares like with like.
+        xs = [(150, 390), (690, 930)]; ys = [168, 395, 622]
+        s.cs = [[(x, y) for y in ys for x in xs[0]], [(x, y + w) for y in ys for x in xs[1]]]
+    def layers(s):
+        A, B = (s.c['a'], s.c['b']) if not s.flip else (s.c['b'], s.c['a'])
+        S, odd = stripes(PH, s.w, A, B)                                # odd rows are colour B
+        M = disc_mask(PH, s.cs[0] + s.cs[1], s.r)
+        front = np.zeros((PH, W), np.float32)                         # 1 where a stripe runs over the target
+        front[:, :540] = (~odd)[:, None]                              # left: the A stripes in front (target fills B)
+        front[:, 540:] = odd[:, None]                                 # right: the B stripes in front (target fills A)
+        T = np.empty((PH, W, 3), np.float32); T[:] = s.c['t']
+        if s.shape == 'sphere':
+            sh, hl = sphere_shade(PH, s.cs[0] + s.cs[1], s.r)
+            T = T * sh[..., None]; T = T * (1 - hl[..., None]) + 255 * hl[..., None]; T = np.clip(T, 0, 255)
+        return S, M, front, T
     def picture(s, ctx):
-        T = np.float32(s.c['t'])
-        A = mix(s.c['a'], GROUND, ctx); B = mix(s.c['b'], GROUND, ctx)
-        img = np.empty((PH, W, 3), np.float32)
-        rows = np.arange(PH) // s.h
-        img[rows % 2 == 0] = A; img[rows % 2 == 1] = B
-        for k, (x0, y0, x1, y1) in enumerate(s.box):
-            par = (k + s.flip) % 2                                # bars replace the even rows in one block, odd in the other
-            for y in range(y0, y1):
-                if rows[y] % 2 == par: img[y, x0:x1] = T
-        return img
+        if not hasattr(s, '_L'): s._L = s.layers()
+        S, M, front, T = s._L
+        bg = S * ctx + GROUND * (1 - ctx)
+        f = (front * ctx)[..., None]                                  # the stripes in front fade off the targets
+        tgt = T * (1 - f) + S * f
+        m = M[..., None]
+        return bg * (1 - m) + tgt * m
+    def pair(s): return s.cs[0][3], s.cs[1][2]                     # the two inner targets of the middle row
     def points(s):
-        pts = []
-        for k, (x0, y0, x1, y1) in enumerate(s.box):
-            par = (k + s.flip) % 2; ym = (y0 + y1) // 2
-            row = ym // s.h
-            if row % 2 != par: row += 1
-            pts.append(((x0 + x1) // 2, row * s.h + s.h // 2))
-        return pts
+        # The same offset inside one target on each side (lit, off the highlight, on a sphere), moved to the middle of
+        # a stripe the left target fills. The right target sits an odd number of stripes lower, so the same offset
+        # lands in a stripe the right target fills too.
+        (lx, ly), (rx, ry) = s.pair(); w = s.w
+        dx = int(round(0.10 * s.r)); y = ly - int(round(0.30 * s.r))
+        y = (y // w) * w + w // 2
+        if (y // w) % 2 == 0: y += w
+        return [(lx + dx, y), (rx + dx, y + ry - ly)]
     def answer(s): return 'the same colour.'
 
 
-class Confetti:
-    SETS = {'yellowblue': dict(a=(255, 222, 0), b=(40, 120, 255), t=(178, 178, 178)),
-            'redgreen':   dict(a=(255, 40, 60), b=(0, 214, 110), t=(178, 178, 178)),
-            'pinkteal':   dict(a=(255, 60, 200), b=(0, 210, 200), t=(170, 170, 170))}
+class Confetti(Munker):
+    """The confetti illusion (Novick/Kitaoka; a Munker illusion): identical pale grey dots scattered over two colours
+    of stripe with no gaps; each dot is crossed by the left colour on the left and the right colour on the right.
+    Earlier version (to 2026-11-30): black gaps between 10 px stripes and 2-3 stripes per dot. The dots looked grey,
+    which they are; nobody saw colour ("Bro you forgot the illusion")."""
+    SETS = {'rc_grey':   dict(a=(255, 30, 40), b=(0, 200, 255), t=(200, 200, 200)),
+            'yb_grey':   dict(a=(255, 222, 0), b=(40, 70, 255), t=(196, 196, 196)),
+            'gm_grey':   dict(a=(0, 214, 80), b=(236, 0, 214), t=(200, 200, 200))}
     ask = 'what colour\nare the dots?'
     def __init__(s, r, flip, set_):
-        s.c = s.SETS[set_]; s.p = 26; s.w = 10; s.flip = flip      # 10 px from an even row: whole 2x2 chroma blocks, so Instagram's 4:2:0 re-encode keeps the stripes' colour
-        s.dots = []
-        y = 80
-        while y < PH - 70:
-            yc = (y // s.p) * s.p + 17                     # centre row sits in a gap between stripes
-            off = r.uniform(0, 70)
-            x = 60 + off
-            while x < W - 55:
-                if abs(x - 540) > 70: s.dots.append((x + r.uniform(-14, 14), yc, r.choice([34, 38, 42])))
-                x += r.uniform(118, 150)
-            y += r.choice([104, 130])
-        s.pts = [min((d for d in s.dots if d[0] < 540), key=lambda d: abs(d[0] - 300) + abs(d[1] - 415)),
-                 min((d for d in s.dots if d[0] > 540), key=lambda d: abs(d[0] - 780) + abs(d[1] - 415))]
-    def picture(s, ctx):
-        img = np.empty((PH, W, 3), np.float32); img[:] = mix((18, 18, 18), GROUND, ctx)
-        u8 = np.zeros((PH, W, 3), np.uint8)
-        for x, y, rr in s.dots: cv2.circle(u8, (int(x), int(y)), rr, (255, 255, 255), -1, cv2.LINE_AA)
-        m = u8[..., :1].astype(np.float32) / 255
-        img = img * (1 - m) + np.float32(s.c['t']) * m
-        stripe = (np.arange(PH) % s.p) < s.w
-        L, R = (s.c['a'], s.c['b']) if not s.flip else (s.c['b'], s.c['a'])
-        for x0, x1, col in ((0, 540, L), (540, W, R)):
-            seg = img[stripe, x0:x1]
-            img[stripe, x0:x1] = seg * (1 - ctx) + np.float32(col) * ctx
-        return img
-    def points(s): return [(int(d[0]), int(d[1])) for d in s.pts]
+        s.c = s.SETS[set_]; s.flip = flip; w = s.w = s.W_STRIPE
+        K.drop('shape'); s.shape = 'disc'; s.r = 84                    # 168 px across: 7 stripes of each colour
+        cs = [[], []]
+        for side, (x0, x1) in enumerate(((0, 540), (540, W))):
+            tries = 0
+            while len(cs[side]) < 6 and tries < 4000:
+                tries += 1
+                x = r.randint(x0 + s.r + 14, x1 - s.r - 14); y = r.randint(s.r + 14 + 2 * w, PH - s.r - 14)
+                y = (y // (2 * w)) * 2 * w + side * w                 # right-hand dots one stripe lower (see Munker)
+                if all((x - a) ** 2 + (y - b) ** 2 > (2 * s.r + 22) ** 2 for a, b in cs[side]): cs[side].append((x, y))
+        s.cs = cs
+        s.sel = [min(range(len(cs[k])), key=lambda j: abs(cs[k][j][1] - PH // 2) + abs(cs[k][j][0] - (270 + 540 * k)) * 0.5) for k in (0, 1)]
+    def pair(s): return s.cs[0][s.sel[0]], s.cs[1][s.sel[1]]
     def answer(s): return 'all the same grey.'
 
 
 class Contrast:
-    SETS = {'bluegold': dict(a=(30, 70, 210), b=(246, 196, 20), t=(140, 138, 134)),
-            'redgreen': dict(a=(214, 28, 44), b=(20, 168, 92), t=(150, 140, 140)),
-            'tealorange': dict(a=(0, 150, 170), b=(250, 120, 20), t=(156, 132, 120))}
+    # 2026-11-30: hue-only grounds (red vs green at equal lightness) barely moved a grey square at phone size. Now each
+    # pair is a dark ground against a light one of the opposite hue, so lightness contrast adds to colour contrast.
+    SETS = {'navygold':  dict(a=(18, 36, 140), b=(255, 214, 60), t=(150, 142, 128)),
+            'winemint':  dict(a=(110, 8, 36), b=(150, 240, 200), t=(156, 146, 146)),
+            'plumlime':  dict(a=(70, 16, 110), b=(214, 246, 90), t=(150, 148, 136))}
     ask = 'same colour,\nor not?'
     def __init__(s, r, flip, set_):
         s.c = s.SETS[set_]; s.flip = flip; s.q = r.choice([130, 150, 170])
@@ -136,8 +192,8 @@ class Contrast:
 
 
 class Bezold:
-    SETS = {'red': dict(t=(196, 36, 52), name='red'), 'blue': dict(t=(40, 86, 214), name='blue'),
-            'green': dict(t=(30, 160, 84), name='green')}
+    SETS = {'crimson': dict(t=(196, 36, 52), name='red'), 'cobalt': dict(t=(40, 86, 214), name='blue'),
+            'emerald': dict(t=(30, 160, 84), name='green')}        # renamed 2026-11-30 so the old renders retire by set
     def __init__(s, r, flip, set_):
         s.c = s.SETS[set_]; s.flip = flip; s.p = r.choice([24, 28]); s.w = 8
         s.blk = [(60, 70, 520, 760), (560, 70, 1020, 760)]
@@ -222,8 +278,10 @@ class Cast:
 
 # cast is not in rotation: on the first renders the middle ball simply looked grey (the filter did not fool the eye).
 # It stays here to be tuned (docs/brain/backlog.md); CQ_KNOBS='{"kind":"cast"}' still draws it.
-KINDS = {'munker': Munker, 'confetti': Confetti, 'contrast': Contrast, 'bezold': Bezold}
-EXTRA = {'cast': Cast}
+# contrast is out of rotation too (2026-11-30): a grey square on two 540 px grounds hardly changes at phone size, even
+# with a dark ground against a light one. Bezold stays, at a low weight: real but milder than Munker.
+KINDS = {'munker': Munker, 'confetti': Confetti, 'bezold': Bezold}
+EXTRA = {'cast': Cast, 'contrast': Contrast}
 
 
 def hexof(px): return '#%02X%02X%02X' % tuple(int(v) for v in px)
@@ -234,7 +292,7 @@ class Video:
         self.slug = os.path.basename(os.path.normpath(song_dir))
         t1 = min(t1, t0 + MAX_LEN)
         r = random.Random(seed)
-        self.kind = K.pick('kind', sorted(KINDS), r, [3, 3, 1, 3])     # bezold, confetti, contrast (weakest on screen), munker
+        self.kind = K.pick('kind', sorted(KINDS), r, [1, 3, 4])        # bezold (milder), confetti, munker (the strongest)
         kinds = dict(KINDS, **EXTRA)
         self.set = K.pick('set', sorted(kinds[self.kind].SETS), r)
         self.page_name = K.pick('page', ['dark', 'dark', 'light'], r)
