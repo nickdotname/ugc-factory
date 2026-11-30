@@ -38,9 +38,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b7dbbaef-d7be-44e9-aced-31fdd005a1fd",
           "last_error": null,
           "scheduled_for": "2026-11-30T12:35:00-05:00"
         }
@@ -49,7 +49,7 @@
         "instagram": "earthquakes of magnitude 2.5 and up, placed where they happened\n🎧 Silver and Gold – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Silver and Gold: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
