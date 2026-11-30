@@ -38,9 +38,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d49728a5-622e-4ce9-857e-18a967970204",
           "last_error": null,
           "scheduled_for": "2026-11-30T12:20:00-05:00"
         }
@@ -49,7 +49,7 @@
         "instagram": "two people watching the same screen can see two different things here\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
