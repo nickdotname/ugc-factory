@@ -38,9 +38,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-14fcc732-85f9-4334-b224-6b6cc388fd94",
           "last_error": null,
           "scheduled_for": "2026-11-30T09:30:00-05:00"
         }
@@ -49,7 +49,7 @@
         "instagram": "four stems. one song\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
