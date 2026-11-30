@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-11-29T13:35:12.390113Z",
+  "generated_at": "2026-11-30T08:32:26.869540Z",
   "items": [
     {
-      "id": "23ff5d47-436e-4fbf-bc1c-410954ca0b29",
-      "scheduled_for": "2026-11-29T12:37:00-05:00",
-      "rendered_at": "2026-11-29T12:02:59.386428Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-11-29/23ff5d47-436e-4fbf-bc1c-410954ca0b29.mp4",
-      "caption": "the colour around a thing changes the colour you see. not the colour it is\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "id": "6ee61336-c846-4a9f-970b-dd05965448ae",
+      "scheduled_for": "2026-11-30T12:37:00-05:00",
+      "rendered_at": "2026-11-30T08:32:26.869540Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-11-30/6ee61336-c846-4a9f-970b-dd05965448ae.mp4",
+      "caption": "a slow one. it's worth holding still for\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
       "title": null,
       "parts": {
         "hook": "hook_03.mp4",
@@ -16,10 +16,53 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.348,
-        "anchor_y": 0.495,
+        "anchor_x": 0.379,
+        "anchor_y": 0.707,
         "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
+      "posts": [],
+      "captions": {
+        "instagram": "a slow one. it's worth holding still for\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Prologue: Before: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "ab05dbb9-d720-4971-a8c9-d38b9792398c",
+      "scheduled_for": "2026-11-30T16:17:00-05:00",
+      "rendered_at": "2026-11-30T08:32:26.869540Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-11-30/ab05dbb9-d720-4971-a8c9-d38b9792398c.mp4",
+      "caption": "take the surroundings away and only one colour is left\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.344,
+        "anchor_y": 0.75,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -33,99 +76,36 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Passage (Waiting) by @close__quarters, from their album EDUCATION",
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-82615148-7a53-46a6-91e8-534888d38e0c",
-          "last_error": null,
-          "scheduled_for": "2026-11-30T16:17:00-05:00"
-        }
-      ],
+      "first_comment": "music: Passage (Waiting) · @close__quarters · EDUCATION (2026)",
+      "posts": [],
       "captions": {
-        "instagram": "the colour around a thing changes the colour you see. not the colour it is\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Passage (Waiting): link in bio"
+        "instagram": "take the surroundings away and only one colour is left\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nPassage (Waiting) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "91e14d9f-31f7-4249-9ecf-003f37e64da2",
-      "scheduled_for": "2026-11-29T16:17:00-05:00",
-      "rendered_at": "2026-11-29T12:02:59.386428Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-11-29/91e14d9f-31f7-4249-9ecf-003f37e64da2.mp4",
-      "caption": "one dot, a few seconds, and your eyes do the rest\n🎧 Myth of Sisyphus – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "id": "2c04e949-9c25-4e78-a00d-fba702e9bfb0",
+      "scheduled_for": "2026-11-30T19:57:00-05:00",
+      "rendered_at": "2026-11-30T08:32:26.869540Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-11-30/2c04e949-9c25-4e78-a00d-fba702e9bfb0.mp4",
+      "caption": "cells in your eyes get used to what they see, and for a moment everything leans the other way\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.648,
-        "anchor_y": 0.307,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.299,
+        "anchor_y": 0.626,
+        "rotate_deg": 0.0,
         "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Myth of Sisyphus · @close__quarters · EDUCATION (2026)",
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-cb549cd7-7392-4762-8a7c-88b9eec5e5c6",
-          "last_error": null,
-          "scheduled_for": "2026-11-30T19:57:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "one dot, a few seconds, and your eyes do the rest\n🎧 Myth of Sisyphus – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nMyth of Sisyphus is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "fa20fac5-4115-4f1c-82a9-9692a494bfed",
-      "scheduled_for": "2026-11-29T19:57:00-05:00",
-      "rendered_at": "2026-11-29T12:02:59.386428Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-11-29/fa20fac5-4115-4f1c-82a9-9692a494bfed.mp4",
-      "caption": "everything here is drawn in code. the strange part happens in you\n🎧 Silver and Gold – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
-      "title": null,
-      "parts": {
-        "hook": "hook_01.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.277,
-        "anchor_y": 0.587,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -134,28 +114,18 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "silver_and_gold",
+      "creative": "passage_waiting",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Silver and Gold by @close__quarters, off EDUCATION",
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-7122abfb-36ac-433b-b357-b642b05e7793",
-          "last_error": null,
-          "scheduled_for": "2026-12-01T12:37:00-05:00"
-        }
-      ],
+      "first_comment": "this one is set to Passage (Waiting) by @close__quarters, off EDUCATION",
+      "posts": [],
       "captions": {
-        "instagram": "everything here is drawn in code. the strange part happens in you\n🎧 Silver and Gold – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Silver and Gold"
+        "instagram": "cells in your eyes get used to what they see, and for a moment everything leans the other way\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Passage (Waiting)"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
