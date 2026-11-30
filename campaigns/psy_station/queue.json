@@ -39,9 +39,9 @@
         {
           "account": "psychedelic_station_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9891ebe3-fd1f-4a85-92fc-9b0476b8242a",
           "last_error": null,
           "scheduled_for": "2026-12-02T17:53:00-05:00"
         }
@@ -50,7 +50,7 @@
         "instagram": "nothing here was filmed. a few lines of maths drew it from one song\n🎧 Prologue: Before – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
