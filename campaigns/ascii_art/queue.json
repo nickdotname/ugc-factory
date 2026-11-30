@@ -38,9 +38,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b62d84b4-acb6-4d72-b517-31c698b11145",
           "last_error": null,
           "scheduled_for": "2026-11-30T12:50:00-05:00"
         }
@@ -49,7 +49,7 @@
         "instagram": "the diver jumps on the big hit and lands two beats later\n🎧 Recess (Rewind) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nRecess (Rewind) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
