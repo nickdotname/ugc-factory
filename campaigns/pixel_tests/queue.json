@@ -1,12 +1,55 @@
 {
-  "generated_at": "2026-11-29T13:35:15.327155Z",
+  "generated_at": "2026-11-30T08:31:44.414128Z",
   "items": [
     {
-      "id": "9da9111e-8396-4f2c-928f-1c0a15294559",
-      "scheduled_for": "2026-11-29T12:33:00-05:00",
-      "rendered_at": "2026-11-29T13:35:15.327155Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-11-29/9da9111e-8396-4f2c-928f-1c0a15294559.mp4",
-      "caption": "a test that keeps time\n🎧 Silver and Gold – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "id": "e169b247-621b-45b4-b9ea-65fa5440a108",
+      "scheduled_for": "2026-11-30T12:33:00-05:00",
+      "rendered_at": "2026-11-30T08:31:44.414128Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-11-30/e169b247-621b-45b4-b9ea-65fa5440a108.mp4",
+      "caption": "it gets faster when the drums do\n🎧 Recess (Rewind) – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.483,
+        "anchor_y": 0.474,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Recess (Rewind) by @close__quarters, off EDUCATION",
+      "posts": [],
+      "captions": {
+        "instagram": "it gets faster when the drums do\n🎧 Recess (Rewind) – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nRecess (Rewind) is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "93ad5f4d-1bf6-4dc2-bfec-bc0e9c250824",
+      "scheduled_for": "2026-11-30T16:13:00-05:00",
+      "rendered_at": "2026-11-30T08:31:44.414128Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-11-30/93ad5f4d-1bf6-4dc2-bfec-bc0e9c250824.mp4",
+      "caption": "every move in this lands on the drums\n🎧 Fixation – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
       "title": null,
       "parts": {
         "hook": "hook_01.mp4",
@@ -16,40 +59,73 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.632,
-        "anchor_y": 0.503,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.709,
+        "anchor_y": 0.334,
+        "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "silver_and_gold",
+      "creative": "fixation",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Silver and Gold – @close__quarters (EDUCATION, out now)",
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-442d6d4b-d0c4-4da7-8547-c21a5d5dadae",
-          "last_error": null,
-          "scheduled_for": "2026-11-30T12:33:00-05:00"
-        }
-      ],
+      "first_comment": "song: Fixation by @close__quarters. the full album EDUCATION is linked in our bio",
+      "posts": [],
       "captions": {
-        "instagram": "a test that keeps time\n🎧 Silver and Gold – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Silver and Gold: link in bio"
+        "instagram": "every move in this lands on the drums\n🎧 Fixation – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Fixation"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "045cc418-34f9-47b0-b280-80fff3cb4348",
+      "scheduled_for": "2026-11-30T19:53:00-05:00",
+      "rendered_at": "2026-11-30T08:31:44.414128Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-11-30/045cc418-34f9-47b0-b280-80fff3cb4348.mp4",
+      "caption": "one try, then the answer\n🎧 Myth of Sisyphus – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.546,
+        "anchor_y": 0.652,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Myth of Sisyphus – @close__quarters (EDUCATION, out now)",
+      "posts": [],
+      "captions": {
+        "instagram": "one try, then the answer\n🎧 Myth of Sisyphus – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Myth of Sisyphus: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
