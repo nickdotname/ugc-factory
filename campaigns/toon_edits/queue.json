@@ -91,9 +91,9 @@
         {
           "account": "toon_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-8edd2b0b-b4c7-4ecc-b5ca-02539416c55d",
           "last_error": null,
           "scheduled_for": "2026-11-30T17:38:00-05:00"
         }
@@ -102,7 +102,7 @@
         "instagram": "rubber hose era\n🎧 Evil Close Quarters – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
