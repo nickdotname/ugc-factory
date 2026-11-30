@@ -1005,6 +1005,142 @@
       "overlay": null,
       "lineup_id": null,
       "variants": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-11-30T08:33:05.791117Z",
+      "item_id": "9c7988e9-4bc1-4c65-a5f6-70c2727326d8",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "earthquakes of magnitude 2.5 and up, placed where they happened\n🎧 Silver and Gold – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "silver_and_gold",
+      "captions": {
+        "instagram": "earthquakes of magnitude 2.5 and up, placed where they happened\n🎧 Silver and Gold – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Silver and Gold: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.293,
+        "anchor_y": 0.303,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-11-30T08:33:05.791117Z",
+      "item_id": "243061e7-506c-449b-b979-272c65db1e2e",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "real flights from open ADS-B data, taken the morning this was made\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {
+        "instagram": "real flights from open ADS-B data, taken the morning this was made\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nEpilogue: Dismissal is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.477,
+        "anchor_y": 0.385,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-11-30T08:33:05.791117Z",
+      "item_id": "bf8d68a6-fbbf-4ac0-8244-ba7927328620",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "low earth orbit is busier than you think\n🎧 Subway Maintenance – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "subway_maintenance",
+      "captions": {
+        "instagram": "low earth orbit is busier than you think\n🎧 Subway Maintenance – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Subway Maintenance"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.348,
+        "anchor_y": 0.517,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-11-30T08:33:05.791117Z",
+      "item_id": "5ff1b7cf-a32c-46f6-a449-ac7d7b5b9502",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "planes in the air at one moment, flown on along their headings\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "suspended",
+      "captions": {
+        "instagram": "planes in the air at one moment, flown on along their headings\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Suspended: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.401,
+        "anchor_y": 0.717,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {}
     }
   ]
 }
