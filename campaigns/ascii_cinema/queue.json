@@ -1,59 +1,6 @@
 {
-  "generated_at": "2026-11-30T08:32:39.254271Z",
+  "generated_at": "2026-11-30T15:49:49.753185Z",
   "items": [
-    {
-      "id": "d35f71e7-bc31-4fe1-b326-3cfd5d21ef1f",
-      "scheduled_for": "2026-11-30T12:05:00-05:00",
-      "rendered_at": "2026-11-30T08:32:39.254271Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-11-30/d35f71e7-bc31-4fe1-b326-3cfd5d21ef1f.mp4",
-      "caption": "zoom in until the movie turns into punctuation\n🎧 Recess (Rewind) – @close__quarters #asciiart #textmode #terminal #publicdomain #film",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.734,
-        "anchor_y": 0.399,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Recess (Rewind) – @close__quarters (EDUCATION, out now)",
-      "posts": [
-        {
-          "account": "cinema_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b252d1bf-ea47-4d83-aebf-a75ecd97d4e8",
-          "last_error": null,
-          "scheduled_for": "2026-11-30T12:05:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "zoom in until the movie turns into punctuation\n🎧 Recess (Rewind) – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nstream Recess (Rewind): link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "90180112-8a16-41b9-ab80-a0a7d5b95acd",
       "scheduled_for": "2026-11-30T15:45:00-05:00",
