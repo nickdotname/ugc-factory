@@ -6,7 +6,7 @@
       "sent_at": "2026-11-26T14:36:34.839741Z",
       "metrics": [],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-11-30T13:17:35.542703Z"
+      "fetched_at": "2026-11-30T16:23:07.596545Z"
     },
     "igo-93173a5d-58b1-4d4b-94c6-17e639e0b469": {
       "post_id": "igo-93173a5d-58b1-4d4b-94c6-17e639e0b469",
@@ -14,7 +14,7 @@
       "sent_at": "2026-11-26T13:31:52.879604Z",
       "metrics": [],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-11-30T13:17:35.542703Z"
+      "fetched_at": "2026-11-30T16:23:07.596545Z"
     },
     "igo-42350e01-980c-4b7f-84d2-945834630145": {
       "post_id": "igo-42350e01-980c-4b7f-84d2-945834630145",
@@ -83,7 +83,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-11-30T13:17:35.542703Z"
+      "fetched_at": "2026-11-30T16:23:07.596545Z"
     },
     "igo-4d0477a0-fbb0-4403-b8a9-bbf43a2d52a6": {
       "post_id": "igo-4d0477a0-fbb0-4403-b8a9-bbf43a2d52a6",
@@ -152,7 +152,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-11-30T13:17:35.542703Z"
+      "fetched_at": "2026-11-30T16:23:07.596545Z"
     },
     "igo-0e5a3834-3eb6-4db2-8a0d-291500e10d08": {
       "post_id": "igo-0e5a3834-3eb6-4db2-8a0d-291500e10d08",
@@ -221,7 +221,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-11-30T13:17:35.542703Z"
+      "fetched_at": "2026-11-30T16:23:07.596545Z"
     },
     "igo-99dbadf8-3fee-42d3-8166-7480a662623d": {
       "post_id": "igo-99dbadf8-3fee-42d3-8166-7480a662623d",
@@ -290,7 +290,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-11-30T13:17:35.542703Z"
+      "fetched_at": "2026-11-30T16:23:07.596545Z"
     },
     "igo-f209d9e0-c807-47b1-825a-15e1e11d25eb": {
       "post_id": "igo-f209d9e0-c807-47b1-825a-15e1e11d25eb",
@@ -300,7 +300,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1441.0,
+          "value": 1442.0,
           "unit": "count"
         },
         {
@@ -359,7 +359,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-11-30T13:17:35.542703Z"
+      "fetched_at": "2026-11-30T16:23:07.596545Z"
     },
     "igo-b818da41-83fa-448b-a1c1-8ab78fe1eb52": {
       "post_id": "igo-b818da41-83fa-448b-a1c1-8ab78fe1eb52",
@@ -428,7 +428,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-11-30T13:17:35.542703Z"
+      "fetched_at": "2026-11-30T16:23:07.596545Z"
     }
   }
 }
