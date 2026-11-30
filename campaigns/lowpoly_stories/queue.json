@@ -1,65 +1,12 @@
 {
-  "generated_at": "2026-11-29T13:35:16.621080Z",
+  "generated_at": "2026-11-30T08:32:03.451639Z",
   "items": [
     {
-      "id": "83a3fb24-12d5-4306-b493-70c65af5dd38",
-      "scheduled_for": "2026-11-29T12:29:00-05:00",
-      "rendered_at": "2026-11-29T13:35:16.621080Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-11-29/83a3fb24-12d5-4306-b493-70c65af5dd38.mp4",
-      "caption": "it did not end well\n🎧 Prologue: Before – @close__quarters #whatif #story #lowpoly #3danimation #blender",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.57,
-        "anchor_y": 0.625,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Prologue: Before by @close__quarters. the full album EDUCATION is linked in our bio",
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d3373e0c-585c-455f-9ce6-6694ec18159b",
-          "last_error": null,
-          "scheduled_for": "2026-11-29T12:29:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "it did not end well\n🎧 Prologue: Before – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nPrologue: Before is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "2de8c06c-8b74-401f-b65b-4a6f820fbe96",
-      "scheduled_for": "2026-11-29T17:59:00-05:00",
-      "rendered_at": "2026-11-29T13:35:16.621080Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-11-29/2de8c06c-8b74-401f-b65b-4a6f820fbe96.mp4",
-      "caption": "a whole town, one bad idea\n🎧 Subway Maintenance – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nvoice: ai narration",
+      "id": "c971b35f-1f55-41f1-ae64-53240ba7d067",
+      "scheduled_for": "2026-11-30T12:29:00-05:00",
+      "rendered_at": "2026-11-30T08:32:03.451639Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-11-30/c971b35f-1f55-41f1-ae64-53240ba7d067.mp4",
+      "caption": "what if\n🎧 Epilogue: Dismissal – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nvoice: ai narration",
       "title": null,
       "parts": {
         "hook": "hook_01.mp4",
@@ -69,8 +16,51 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.438,
-        "anchor_y": 0.466,
+        "anchor_x": 0.497,
+        "anchor_y": 0.448,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Epilogue: Dismissal by @close__quarters, from their album EDUCATION",
+      "posts": [],
+      "captions": {
+        "instagram": "what if\n🎧 Epilogue: Dismissal – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nstream Epilogue: Dismissal: link in bio\n\nvoice: ai narration"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "fb411494-05eb-4e98-a87a-5457bf055609",
+      "scheduled_for": "2026-11-30T17:59:00-05:00",
+      "rendered_at": "2026-11-30T08:32:03.451639Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-11-30/fb411494-05eb-4e98-a87a-5457bf055609.mp4",
+      "caption": "it starts small\n🎧 Prologue: Before – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nvoice: ai narration",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.63,
+        "anchor_y": 0.73,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -81,28 +71,18 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "subway_maintenance",
+      "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Subway Maintenance — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-61842f56-13e9-4e55-be5f-3ebaf406bf23",
-          "last_error": null,
-          "scheduled_for": "2026-11-30T12:29:00-05:00"
-        }
-      ],
+      "first_comment": "song: Prologue: Before by @close__quarters. the full album EDUCATION is linked in our bio",
+      "posts": [],
       "captions": {
-        "instagram": "a whole town, one bad idea\n🎧 Subway Maintenance – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nlink in bio to stream Subway Maintenance\n\nvoice: ai narration"
+        "instagram": "it starts small\n🎧 Prologue: Before – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nPrologue: Before is out now. link in bio to stream it\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
