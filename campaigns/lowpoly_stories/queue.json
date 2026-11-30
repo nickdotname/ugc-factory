@@ -91,9 +91,9 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-4ccb7eb3-93bb-455c-bffe-87e21d90f742",
           "last_error": null,
           "scheduled_for": "2026-12-01T12:29:00-05:00"
         }
@@ -102,7 +102,7 @@
         "instagram": "it starts small\n🎧 Prologue: Before – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nPrologue: Before is out now. link in bio to stream it\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
