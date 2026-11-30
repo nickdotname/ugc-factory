@@ -34,12 +34,22 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "the sound is Epilogue: Dismissal, by @close__quarters. album: EDUCATION",
-      "posts": [],
+      "posts": [
+        {
+          "account": "nyc_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-11-30T12:45:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the walk home is the best part of the day\n🎧 Epilogue: Dismissal – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
