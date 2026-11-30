@@ -1,80 +1,27 @@
 {
-  "generated_at": "2026-11-30T08:31:54.944052Z",
+  "generated_at": "2026-11-30T10:08:22.111709Z",
   "items": [
     {
-      "id": "9e89a7ea-0740-46d3-9170-a4eb080f2ed1",
+      "id": "7aa4025b-3ede-407d-a427-0959f2d602b5",
       "scheduled_for": "2026-11-30T12:20:00-05:00",
-      "rendered_at": "2026-11-30T08:31:54.944052Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-11-30/9e89a7ea-0740-46d3-9170-a4eb080f2ed1.mp4",
-      "caption": "two people watching the same screen can see two different things here\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "rendered_at": "2026-11-30T10:08:22.111709Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-11-30/7aa4025b-3ede-407d-a427-0959f2d602b5.mp4",
+      "caption": "your eyes are guessing and they are very confident\n🎧 Suspended – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
       "title": null,
       "parts": {
-        "hook": "hook_01.mp4",
+        "hook": "hook_06.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.477,
-        "anchor_y": 0.738,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.536,
+        "anchor_y": 0.285,
+        "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d49728a5-622e-4ce9-857e-18a967970204",
-          "last_error": null,
-          "scheduled_for": "2026-11-30T12:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "two people watching the same screen can see two different things here\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Evil Close Quarters: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "c85c12f1-3d6e-4772-8ef4-f964fd4ea9a8",
-      "scheduled_for": "2026-11-30T14:32:00-05:00",
-      "rendered_at": "2026-11-30T08:31:54.944052Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-11-30/c85c12f1-3d6e-4772-8ef4-f964fd4ea9a8.mp4",
-      "caption": "every dot is where it should be. the rest is you\n🎧 Suspended – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.334,
-        "anchor_y": 0.546,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -87,22 +34,98 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "the sound is Suspended, by @close__quarters. album: EDUCATION",
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-cf6019b1-be9b-48e7-a10e-38129132eb8b",
-          "last_error": null,
-          "scheduled_for": "2026-11-30T14:32:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "every dot is where it should be. the rest is you\n🎧 Suspended – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Suspended: link in bio"
+        "instagram": "your eyes are guessing and they are very confident\n🎧 Suspended – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Suspended: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "4a5b7831-b28a-472c-b534-6df0e3af37d7",
+      "scheduled_for": "2026-11-30T14:32:00-05:00",
+      "rendered_at": "2026-11-30T10:08:22.111709Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-11-30/4a5b7831-b28a-472c-b534-6df0e3af37d7.mp4",
+      "caption": "no tricks in the edit. the trick is in your head\n🎧 Notta Problem – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.66,
+        "anchor_y": 0.27,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "posts": [],
+      "captions": {
+        "instagram": "no tricks in the edit. the trick is in your head\n🎧 Notta Problem – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Notta Problem"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "b3d059c8-dbb4-487d-838f-944d88d3b70b",
+      "scheduled_for": "2026-11-30T16:44:00-05:00",
+      "rendered_at": "2026-11-30T10:08:22.111709Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-11-30/b3d059c8-dbb4-487d-838f-944d88d3b70b.mp4",
+      "caption": "the person next to you might be seeing it differently right now\n🎧 Talk – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.56,
+        "anchor_y": 0.644,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Talk, by @close__quarters. album: EDUCATION",
+      "posts": [],
+      "captions": {
+        "instagram": "the person next to you might be seeing it differently right now\n🎧 Talk – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Talk: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
