@@ -39,9 +39,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c7bff68f-1c2b-4535-8416-97bbf44444cd",
           "last_error": null,
           "scheduled_for": "2026-12-01T12:20:00-05:00"
         }
@@ -50,7 +50,7 @@
         "instagram": "nothing here changes. you do\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
