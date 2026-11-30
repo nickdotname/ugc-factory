@@ -34,7 +34,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "363d2aed6ec3259694364ae36a2bce4f9ee8abb59497c6c64b713d50f25e060e",
@@ -70,7 +71,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "577653180c65c47a48f1a5389d15cb6799572753f8f6ba97b86b62b456e12df3",
@@ -106,7 +108,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "6e4b79c9cdb681765456accd01fb8af86d560598b4e1e6be43b03f87512a53f5",
@@ -140,7 +143,8 @@
       "post_ids": {},
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "6da9b4319d6cc21d517807ba30cea4e06154104257ec916b3983141be20c8120",
@@ -176,7 +180,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "e1b608b9edc84a54ead66d18e33074f3895cf7de7af345df7540a46cdf9f85a9",
@@ -212,7 +217,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
@@ -248,7 +254,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -284,7 +291,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -320,7 +328,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -356,7 +365,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
@@ -392,7 +402,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -428,7 +439,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
@@ -464,7 +476,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
@@ -500,7 +513,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -536,7 +550,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -572,7 +587,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
@@ -608,7 +624,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
@@ -644,7 +661,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
@@ -680,7 +698,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
@@ -716,7 +735,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
@@ -752,7 +772,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
@@ -788,7 +809,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
@@ -824,7 +846,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
@@ -860,7 +883,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
@@ -896,7 +920,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
@@ -932,7 +957,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -968,7 +994,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
@@ -1004,7 +1031,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -1040,7 +1068,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
@@ -1076,7 +1105,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -1112,7 +1142,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
@@ -1148,7 +1179,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
@@ -1178,11 +1210,14 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-b8a021c1-831c-4fa5-a806-dc5e50547943",
+      "post_ids": {
+        "earth_ig": "igo-b8a021c1-831c-4fa5-a806-dc5e50547943"
+      },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
