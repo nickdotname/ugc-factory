@@ -1,25 +1,68 @@
 {
-  "generated_at": "2026-11-29T13:34:05.227301Z",
+  "generated_at": "2026-11-30T08:33:24.302431Z",
   "items": [
     {
-      "id": "7edc93c0-ef2a-4284-9e84-0063be3497c0",
-      "scheduled_for": "2026-11-29T12:08:00-05:00",
-      "rendered_at": "2026-11-29T10:10:02.963569Z",
-      "video_url": "https://factory.nickbenak.com/v/render-toon_edits-2026-11-29/7edc93c0-ef2a-4284-9e84-0063be3497c0.mp4",
-      "caption": "this is what 1930 sounded like in my head\n🎧 Evil Close Quarters – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon",
+      "id": "16b2bb55-7cf7-4f03-839b-39617393eea1",
+      "scheduled_for": "2026-11-30T12:08:00-05:00",
+      "rendered_at": "2026-11-30T08:33:24.302431Z",
+      "video_url": "https://factory.nickbenak.com/v/render-toon_edits-2026-11-30/16b2bb55-7cf7-4f03-839b-39617393eea1.mp4",
+      "caption": "almost 100 years old and still bouncing\n🎧 Talk – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_01.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.725,
-        "anchor_y": 0.421,
+        "anchor_x": 0.542,
+        "anchor_y": 0.744,
         "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Talk. band: @close__quarters. album: EDUCATION, out now",
+      "posts": [],
+      "captions": {
+        "instagram": "almost 100 years old and still bouncing\n🎧 Talk – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nlink in bio to stream Talk"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "a97530f1-963e-4f41-a2db-f0e647951fd5",
+      "scheduled_for": "2026-11-30T17:38:00-05:00",
+      "rendered_at": "2026-11-30T08:33:24.302431Z",
+      "video_url": "https://factory.nickbenak.com/v/render-toon_edits-2026-11-30/a97530f1-963e-4f41-a2db-f0e647951fd5.mp4",
+      "caption": "rubber hose era\n🎧 Evil Close Quarters – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.517,
+        "anchor_y": 0.297,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -34,75 +77,12 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "posts": [
-        {
-          "account": "toon_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-4b013f3f-4163-4854-b298-27e10b87bd5e",
-          "last_error": null,
-          "scheduled_for": "2026-11-29T12:08:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "this is what 1930 sounded like in my head\n🎧 Evil Close Quarters – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nstream Evil Close Quarters: link in bio"
+        "instagram": "rubber hose era\n🎧 Evil Close Quarters – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "f1d05e95-8e33-4bff-8f82-d37d9ee240f0",
-      "scheduled_for": "2026-11-29T17:38:00-05:00",
-      "rendered_at": "2026-11-29T10:10:02.963569Z",
-      "video_url": "https://factory.nickbenak.com/v/render-toon_edits-2026-11-29/f1d05e95-8e33-4bff-8f82-d37d9ee240f0.mp4",
-      "caption": "cartoons used to just do this\n🎧 Passage (Waiting) – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon",
-      "title": null,
-      "parts": {
-        "hook": "hook_01.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.599,
-        "anchor_y": 0.546,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "passage_waiting",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Passage (Waiting) by @close__quarters, from their album EDUCATION",
-      "posts": [
-        {
-          "account": "toon_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-ee25d17f-809e-4f05-a9fc-12ddf271fb38",
-          "last_error": null,
-          "scheduled_for": "2026-11-29T17:38:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "cartoons used to just do this\n🎧 Passage (Waiting) – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nPassage (Waiting) is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
