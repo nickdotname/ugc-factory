@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-11-29T13:35:48.933441Z",
+  "generated_at": "2026-11-30T08:32:35.695751Z",
   "items": [
     {
-      "id": "04e1ed0a-84ee-4836-a4fa-4a8bf5eecdf9",
-      "scheduled_for": "2026-11-29T12:41:00-05:00",
-      "rendered_at": "2026-11-29T09:59:02.881287Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_app-2026-11-29/04e1ed0a-84ee-4836-a4fa-4a8bf5eecdf9.mp4",
-      "caption": "\"just be yourself\"\n🎧 Notta Problem – @close__quarters #notesapp #relatable #thoughts #latenight",
+      "id": "6bfc6aa7-11eb-4a77-803d-b21ac1fc1bfd",
+      "scheduled_for": "2026-11-30T12:41:00-05:00",
+      "rendered_at": "2026-11-30T08:32:35.695751Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_app-2026-11-30/6bfc6aa7-11eb-4a77-803d-b21ac1fc1bfd.mp4",
+      "caption": "my degree is in getting an extension\n🎧 Prologue: Before – @close__quarters #notesapp #relatable #thoughts #latenight",
       "title": null,
       "parts": {
         "hook": "hook_03.mp4",
@@ -16,8 +16,8 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.325,
-        "anchor_y": 0.415,
+        "anchor_x": 0.448,
+        "anchor_y": 0.256,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -26,7 +26,48 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "026750f3-189a-4b7d-9e17-652ae2eb17c5",
+      "scheduled_for": "2026-11-30T18:11:00-05:00",
+      "rendered_at": "2026-11-30T08:32:35.695751Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_app-2026-11-30/026750f3-189a-4b7d-9e17-652ae2eb17c5.mp4",
+      "caption": "i'm a lot. but i'm a lot of fun\n🎧 Notta Problem – @close__quarters #notesapp #relatable #thoughts #latenight",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.511,
+        "anchor_y": 0.589,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
       },
       "creative": "notta_problem",
       "overlay": null,
@@ -34,71 +75,10 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "the sound is Notta Problem, by @close__quarters. album: EDUCATION",
-      "posts": [
-        {
-          "account": "notes_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-345ec16e-ac33-4f9e-be6e-b25f262fabef",
-          "last_error": null,
-          "scheduled_for": "2026-11-30T12:41:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "f4314c2a-4854-4d75-9d5f-c4763e7e28b2",
-      "scheduled_for": "2026-11-29T18:11:00-05:00",
-      "rendered_at": "2026-11-29T09:59:02.881287Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_app-2026-11-29/f4314c2a-4854-4d75-9d5f-c4763e7e28b2.mp4",
-      "caption": "i'm not ignoring your text i'm bouncing a mix and it's emotional\n🎧 Recess (Rewind) – @close__quarters #relatable #thoughts #mood #notesapp",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.609,
-        "anchor_y": 0.679,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Recess (Rewind) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "posts": [
-        {
-          "account": "notes_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d3902ecb-731c-4dc8-bba3-41836bac376c",
-          "last_error": null,
-          "scheduled_for": "2026-11-30T18:11:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
