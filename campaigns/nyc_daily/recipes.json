@@ -954,6 +954,78 @@
     "pexels:38103827"
    ],
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "prologue",
+   "file": "prologue_s05_nyc_91061.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "nyc",
+   "seed": 91061,
+   "window": [
+    109.85,
+    116.4
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "walk",
+    "mood": "day",
+    "look": "clean",
+    "pace": "bar",
+    "hook": "a few seconds of new york",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.93,
+    "drums": 0.69,
+    "bass": 0.74,
+    "other": 0.14
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "pexels:28219955",
+    "pexels:36859192",
+    "pexels:5825807"
+   ],
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_nyc_854706.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "nyc",
+   "seed": 854706,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "walk",
+    "mood": "snow",
+    "look": "cine",
+    "pace": "bar",
+    "hook": "the city goes quiet when it snows",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "pexels:31176588",
+    "pexels:36206025",
+    "pexels:36747699"
+   ],
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -965,10 +1037,10 @@
     "fact": 0.0
    },
    "mood": {
-    "night": 1.0,
-    "sunset": 1.0,
+    "night": 0.0,
+    "sunset": 0.0,
     "snow": 1.0,
-    "day": 1.0
+    "day": 0.0
    },
    "look": {
     "cine": 3.0,
@@ -976,6 +1048,52 @@
     "film": 2.0,
     "clean": 1.0
    }
+  }
+ },
+ "offers": {
+  "nyc": {
+   "kind": [
+    "walk",
+    "meme",
+    "thennow",
+    "fact"
+   ],
+   "mood": [
+    "night",
+    "sunset",
+    "snow",
+    "day"
+   ],
+   "look": [
+    "cine",
+    "night",
+    "film",
+    "clean"
+   ],
+   "pace": [
+    "beat2",
+    "bar"
+   ],
+   "hook": [
+    "new york after dark",
+    "manhattan, still awake",
+    "the walk home through midtown",
+    "nights like this are why people stay",
+    "this city doesn't do quiet",
+    "when the whole city turns gold",
+    "the skyline right before the lights come on",
+    "golden hour over manhattan",
+    "every evening the city does this",
+    "the city goes quiet when it snows",
+    "new york, first snow",
+    "snow on the fire escapes",
+    "the one week new york slows down",
+    "new york doesn't look real sometimes",
+    "the city you see when you finally look up",
+    "a few seconds of new york",
+    "manhattan on a clear day",
+    "the buildings never get old"
+   ]
   }
  }
 }

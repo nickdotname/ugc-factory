@@ -40,7 +40,9 @@
    "set": [
     "pinkteal",
     "redgreen",
-    "yellowblue"
+    "yellowblue",
+    "bluegold",
+    "tealorange"
    ],
    "page": [
     "dark",
@@ -382,6 +384,94 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s02_stare_255804.mp4",
+   "song": "passage-waiting",
+   "section": "s02",
+   "style": "stare",
+   "seed": 255804,
+   "window": [
+    21.18,
+    39.81
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "chaser",
+    "disc": "lilac",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.81,
+    "bass": 0.73,
+    "other": 0.75
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "prologue",
+   "file": "prologue_s06_stare_377922.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "stare",
+   "seed": 377922,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "spiral",
+    "scene": "balloons",
+    "spin": "in",
+    "hold": "short",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_hue_511973.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "hue",
+   "seed": 511973,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "contrast",
+    "set": "redgreen",
+    "page": "dark",
+    "flip": "false",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -396,6 +486,58 @@
     "true": 0.5,
     "false": 0.5
    }
+  }
+ },
+ "offers": {
+  "stare": {
+   "kind": [
+    "colour",
+    "spiral",
+    "chaser"
+   ],
+   "disc": [
+    "gold",
+    "lilac",
+    "teal"
+   ],
+   "scene": [
+    "aurora",
+    "autumn",
+    "balloons",
+    "beach",
+    "desert",
+    "sunset",
+    "tulips"
+   ],
+   "spin": [
+    "in",
+    "out"
+   ],
+   "hold": [
+    "short",
+    "long"
+   ]
+  },
+  "hue": {
+   "kind": [
+    "bezold",
+    "confetti",
+    "contrast",
+    "munker"
+   ],
+   "set": [
+    "bluegold",
+    "redgreen",
+    "tealorange"
+   ],
+   "page": [
+    "dark",
+    "light"
+   ],
+   "flip": [
+    "true",
+    "false"
+   ]
   }
  }
 }

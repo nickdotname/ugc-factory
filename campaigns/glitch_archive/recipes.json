@@ -867,6 +867,120 @@
     ]
    ],
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_glitch_329534.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "glitch",
+   "seed": 329534,
+   "window": [
+    87.05,
+    99.33
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "rocket",
+    "mode": "transition",
+    "accent": "blocks",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.95,
+    "drums": 0.67,
+    "bass": 0.66,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "rocket:03a6e97530909cd8.mp4",
+    "rocket:0532799af1e4d41b.mp4",
+    "rocket:782b545dc68ca15f.mp4"
+   ],
+   "segments": [
+    [
+     "rocket:03a6e97530909cd8.mp4",
+     7.17,
+     11.98
+    ],
+    [
+     "rocket:782b545dc68ca15f.mp4",
+     4.77,
+     8.31
+    ],
+    [
+     "rocket:0532799af1e4d41b.mp4",
+     11.61,
+     15.92
+    ]
+   ],
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_glitch_118851.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "glitch",
+   "seed": 118851,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "transition",
+    "accent": "none",
+    "tone": "natural",
+    "pace": "2",
+    "label": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "commons:File:Earth Day 2017 - 4K Earth Views From Space.webm",
+    "commons:File:Gemini XII Mission (1966).webm",
+    "nasa:Ultimate Saturn V Launch w Enhanced Sound",
+    "nasa:jsc2022m000172_Earth_in_4K_Expedition_65_Edition"
+   ],
+   "segments": [
+    [
+     "nasa:jsc2022m000172_Earth_in_4K_Expedition_65_Edition",
+     1262.63,
+     1270.1
+    ],
+    [
+     "commons:File:Gemini XII Mission (1966).webm",
+     1016.43,
+     1020.7
+    ],
+    [
+     "nasa:Ultimate Saturn V Launch w Enhanced Sound",
+     73.73,
+     77.47
+    ],
+    [
+     "commons:File:Earth Day 2017 - 4K Earth Views From Space.webm",
+     519.47,
+     524.57
+    ]
+   ],
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {
@@ -891,6 +1005,39 @@
     "1": 1.0,
     "2": 3.0
    }
+  }
+ },
+ "offers": {
+  "glitch": {
+   "source": [
+    "space",
+    "rocket"
+   ],
+   "mode": [
+    "transition",
+    "bed"
+   ],
+   "accent": [
+    "rgb",
+    "blocks",
+    "none"
+   ],
+   "tone": [
+    "natural",
+    "thermal",
+    "mono",
+    "duotone",
+    "xray",
+    "night"
+   ],
+   "pace": [
+    "1",
+    "2"
+   ],
+   "label": [
+    "rec",
+    "none"
+   ]
   }
  }
 }

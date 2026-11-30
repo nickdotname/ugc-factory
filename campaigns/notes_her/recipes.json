@@ -964,6 +964,80 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_notes_her_662259.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "notes_her",
+   "seed": 662259,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": {
+    "caption": "i want a love like the one i made up in my head before i fell asleep",
+    "kind": "self",
+    "reveal_sec": 2.57,
+    "engine": "pil"
+   },
+   "knobs": {
+    "line": "h010",
+    "kind": "self",
+    "look": "citrus",
+    "ink": "white",
+    "face": "round",
+    "reveal": "beat",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_notes_her_68372.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "notes_her",
+   "seed": 68372,
+   "window": [
+    86.65,
+    103.79
+   ],
+   "plan": {
+    "caption": "got ready for two hours, sat in your car, said \"i'm tired\". that's not a complaint, that's a review of my week",
+    "kind": "self",
+    "reveal_sec": 2.7,
+    "engine": "pil"
+   },
+   "knobs": {
+    "line": "h079",
+    "kind": "self",
+    "look": "citrus",
+    "ink": "white",
+    "face": "strong",
+    "reveal": "beat",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.48,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -984,6 +1058,65 @@
     "beat": 3.0,
     "none": 1.0
    }
+  }
+ },
+ "offers": {
+  "notes_her": {
+   "line": [
+    "h001",
+    "h003",
+    "h007",
+    "h009",
+    "h010",
+    "h017",
+    "h018",
+    "h020",
+    "h024",
+    "h026",
+    "h028",
+    "h032",
+    "h034",
+    "h035",
+    "h037",
+    "h038",
+    "h039",
+    "h040",
+    "h042",
+    "h045",
+    "h071",
+    "h072",
+    "h073",
+    "h074",
+    "h075",
+    "h076",
+    "h077",
+    "h078",
+    "h079",
+    "h080"
+   ],
+   "kind": [
+    "song",
+    "friend",
+    "self",
+    "list",
+    "two-beat"
+   ],
+   "look": [
+    "citrus",
+    "rainbow"
+   ],
+   "ink": [
+    "black",
+    "white"
+   ],
+   "face": [
+    "round",
+    "strong"
+   ],
+   "reveal": [
+    "beat",
+    "none"
+   ]
   }
  }
 }

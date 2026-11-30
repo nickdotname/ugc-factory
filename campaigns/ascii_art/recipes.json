@@ -1081,6 +1081,179 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "suspended",
+   "file": "suspended_s06_ascii_267465.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "ascii",
+   "seed": 267465,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "looks": {
+     "hoops_paint": "red",
+     "hoops_wall": "grey",
+     "pixel_camera": "left",
+     "pixel_zoom": "near"
+    }
+   },
+   "knobs": {
+    "scene": "hoops",
+    "pixel_cuts": "bars",
+    "pixel_sky": "night",
+    "pixel_weather": "snow",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "prologue",
+   "file": "prologue_s04_ascii_116598.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "ascii",
+   "seed": 116598,
+   "window": [
+    87.15,
+    100.24
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "jelly",
+    "ramp": "texture",
+    "palette": "mono",
+    "layout": "clean",
+    "sparks": "0.5",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.62,
+    "bass": 0.78,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "full_ride",
+   "file": "full-ride_s02_ascii_963219.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "ascii",
+   "seed": 963219,
+   "window": [
+    28.72,
+    51.91
+   ],
+   "plan": {
+    "looks": {
+     "subway_band": "blue",
+     "subway_stripe": "teal",
+     "pixel_camera": "left",
+     "pixel_zoom": "near"
+    }
+   },
+   "knobs": {
+    "scene": "subway",
+    "pixel_cuts": "none",
+    "pixel_sky": "night",
+    "pixel_weather": "rain",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.67,
+    "bass": 0.66,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_ascii_333805.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "ascii",
+   "seed": 333805,
+   "window": [
+    139.61,
+    149.81
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "galaxy",
+    "ramp": "dense",
+    "palette": "terminal",
+    "layout": "code",
+    "sparks": "1.6",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.83,
+    "bass": 0.15,
+    "other": 0.5
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_ascii_270378.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "ascii",
+   "seed": 270378,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": {
+    "looks": {
+     "bridge_season": "late",
+     "bridge_roof": "slate",
+     "pixel_camera": "right",
+     "pixel_zoom": "near"
+    }
+   },
+   "knobs": {
+    "scene": "bridge",
+    "pixel_cuts": "bars",
+    "pixel_sky": "dusk",
+    "pixel_weather": "rain",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -1108,12 +1281,68 @@
     "blocks": 1.0,
     "classic": 1.0,
     "dense": 1.0,
-    "texture": 1.0
+    "texture": 4.0
    },
    "layout": {
     "code": 3.0,
     "clean": 1.0
    }
+  }
+ },
+ "offers": {
+  "ascii": {
+   "scene": [
+    "planet",
+    "boulder",
+    "jelly",
+    "aurora",
+    "daisies",
+    "galaxy",
+    "goldfish",
+    "wild",
+    "bridge",
+    "court",
+    "hoops",
+    "subway"
+   ],
+   "pixel_cuts": [
+    "bars",
+    "none"
+   ],
+   "pixel_sky": [
+    "dawn",
+    "dusk",
+    "night"
+   ],
+   "pixel_weather": [
+    "clear",
+    "rain",
+    "snow"
+   ],
+   "ramp": [
+    "blocks",
+    "classic",
+    "dense",
+    "texture"
+   ],
+   "palette": [
+    "scene",
+    "ember",
+    "ice",
+    "mono",
+    "reef",
+    "sunset",
+    "terminal"
+   ],
+   "layout": [
+    "code",
+    "clean"
+   ],
+   "sparks": [
+    "0.5",
+    "1.0",
+    "1.6"
+   ]
   }
  }
 }

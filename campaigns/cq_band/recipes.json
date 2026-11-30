@@ -17767,6 +17767,230 @@
     ]
    ],
    "clip": "hook_29.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_plaza_a1-0_lofi_295187.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "plaza_a1-0",
+   "style": "lofi",
+   "seed": 295187,
+   "window": [
+    112.43,
+    121.0
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     112.43,
+     121.0
+    ],
+    "scenes": [
+     "split",
+     "pop",
+     "split",
+     "rainbow"
+    ],
+    "people": [
+     "a",
+     "b"
+    ],
+    "footage": [
+     "plaza_a1",
+     "plaza_b1"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "chrome": "win95",
+    "wall": "rings",
+    "theme": "teal",
+    "pop": "1",
+    "tint": "0.4",
+    "pace": "2",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.51,
+    "drums": 0.81,
+    "bass": 0.54,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "plaza_a1",
+    "plaza_b1"
+   ],
+   "segments": [
+    [
+     "plaza_a1",
+     112.43,
+     121.06
+    ],
+    [
+     "plaza_b1",
+     112.43,
+     120.3
+    ]
+   ],
+   "clip": "hook_30.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_cursor_526045.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "cursor",
+   "seed": 526045,
+   "window": [
+    162.4,
+    184.87
+   ],
+   "plan": {
+    "hook": "",
+    "worlds": [
+     "cube"
+    ]
+   },
+   "knobs": {
+    "world": "mix",
+    "glow": "purple",
+    "cursor": "busy",
+    "drift": "0.6",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.66,
+    "bass": 0.72,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_plaza_b1-0_cutout_158547.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "plaza_b1-0",
+   "style": "cutout",
+   "seed": 158547,
+   "window": [
+    114.39,
+    122.96
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     115.07,
+     123.64
+    ],
+    "scenes": [
+     "big",
+     "echo",
+     "echo",
+     "big",
+     "grid"
+    ],
+    "people": [
+     "a",
+     "b"
+    ],
+    "footage": [
+     "plaza_a1",
+     "plaza_b1"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "stage": "mix",
+    "palette": "edu",
+    "trip": "glitch",
+    "outline": "8",
+    "bg": "city",
+    "tone": "soft",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.5,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "plaza_a1",
+    "plaza_b1"
+   ],
+   "segments": [
+    [
+     "plaza_a1",
+     116.35,
+     118.57
+    ],
+    [
+     "plaza_b1",
+     115.07,
+     123.7
+    ]
+   ],
+   "clip": "hook_31.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_mv_668288.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "mv",
+   "seed": 668288,
+   "window": [
+    165.37,
+    177.37
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     165.37,
+     177.37
+    ],
+    "footage": [
+     "montage"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "frame": "square",
+    "words": "line",
+    "grade": "mono",
+    "punch": "0",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.74,
+    "bass": 0.61,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "mv:montage"
+   ],
+   "segments": [
+    [
+     "mv:montage",
+     165.37,
+     177.37
+    ]
+   ],
+   "clip": "hook_32.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -18014,6 +18238,119 @@
     "warm": 1.0,
     "mono": 1.0
    }
+  }
+ },
+ "offers": {
+  "lofi": {
+   "chrome": [
+    "win95",
+    "mac"
+   ],
+   "wall": [
+    "plasma",
+    "rings",
+    "grad",
+    "stars",
+    "tiles"
+   ],
+   "theme": [
+    "mono",
+    "purple",
+    "teal",
+    "wine"
+   ],
+   "pop": [
+    "0",
+    "1",
+    "3"
+   ],
+   "tint": [
+    "0.0",
+    "0.4"
+   ],
+   "pace": [
+    "1",
+    "2"
+   ]
+  },
+  "cursor": {
+   "world": [
+    "stairs",
+    "corridor",
+    "cube",
+    "mix"
+   ],
+   "glow": [
+    "green",
+    "purple",
+    "red"
+   ],
+   "cursor": [
+    "arrows",
+    "mixed",
+    "busy"
+   ],
+   "drift": [
+    "0.6",
+    "1.0",
+    "1.6"
+   ]
+  },
+  "cutout": {
+   "stage": [
+    "mix",
+    "big",
+    "echo",
+    "grid",
+    "duo"
+   ],
+   "palette": [
+    "acid",
+    "candy",
+    "edu",
+    "mono"
+   ],
+   "trip": [
+    "none",
+    "melt",
+    "glitch",
+    "split"
+   ],
+   "outline": [
+    "0",
+    "8",
+    "14"
+   ],
+   "bg": [
+    "color",
+    "city",
+    "space",
+    "water",
+    "archive"
+   ],
+   "tone": [
+    "duo",
+    "soft"
+   ]
+  },
+  "mv": {
+   "frame": [
+    "fit",
+    "square"
+   ],
+   "words": [
+    "line",
+    "word"
+   ],
+   "grade": [
+    "none",
+    "warm",
+    "mono"
+   ],
+   "punch": [
+    "0",
+    "1"
+   ]
   }
  }
 }

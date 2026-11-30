@@ -6,7 +6,8 @@
     "circle",
     "square",
     "rings",
-    "pendulum"
+    "pendulum",
+    "escape"
    ],
    "hits": [
     "drums",
@@ -29,7 +30,8 @@
    "hook": [
     "song",
     "hits",
-    "none"
+    "none",
+    "ask"
    ],
    "rule": [
     "grow",
@@ -1324,6 +1326,199 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "full_ride",
+   "file": "full-ride_s01_physics_544928.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "physics",
+   "seed": 544928,
+   "window": [
+    7.87,
+    13.99
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "circle",
+    "hits": "kick",
+    "palette": "neon",
+    "trail": "ribbon",
+    "hook": "none",
+    "rule": "multiply",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.72,
+    "bass": 0.88,
+    "other": 0.44
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_fluid_110897.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "fluid",
+   "seed": 110897,
+   "window": [
+    135.61,
+    144.18
+   ],
+   "plan": {
+    "hook": "where does the air go fastest around a lightning bolt?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "bolt",
+    "view": "speed",
+    "palette": "inferno",
+    "gust": "drums",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.6,
+    "bass": 0.77,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_fluid_394639.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "fluid",
+   "seed": 394639,
+   "window": [
+    132.51,
+    139.53
+   ],
+   "plan": {
+    "hook": "where does the air go fastest around a seagull?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "gull",
+    "view": "speed",
+    "palette": "inferno",
+    "gust": "drums",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.52,
+    "drums": 0.85,
+    "bass": 0.16,
+    "other": 0.42
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_fluid_986404.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "fluid",
+   "seed": 986404,
+   "window": [
+    144.37,
+    159.18
+   ],
+   "plan": {
+    "hook": "which way does the air spin behind a heart?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "heart",
+    "view": "vorticity",
+    "palette": "inferno",
+    "gust": "drums",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.91,
+    "drums": 0.82,
+    "bass": 0.51,
+    "other": 0.51
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_fluid_804779.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "fluid",
+   "seed": 804779,
+   "window": [
+    114.07,
+    120.95
+   ],
+   "plan": {
+    "hook": "where does the air go fastest around a microphone?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "mic",
+    "view": "speed",
+    "palette": "magma",
+    "gust": "drums",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.58,
+    "bass": 1.01,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_stopit_265143.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "stopit",
+   "seed": 265143,
+   "window": [
+    86.65,
+    95.22
+   ],
+   "plan": null,
+   "knobs": {
+    "thing": "crate",
+    "sky": "noon",
+    "ask": "stop",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -1371,6 +1566,109 @@
     "noon": 3.0,
     "overcast": 1.0
    }
+  },
+  "physics": {
+   "scene": {
+    "rings": 5.0,
+    "circle": 4.0,
+    "escape": 5.0
+   },
+   "hits": {
+    "drums": 0.6,
+    "kick": 0.2,
+    "melody": 0.2
+   },
+   "hook": {
+    "ask": 3.0,
+    "song": 1.0,
+    "none": 1.0
+   }
+  }
+ },
+ "offers": {
+  "physics": {
+   "scene": [
+    "rings",
+    "circle",
+    "escape"
+   ],
+   "hits": [
+    "drums",
+    "kick",
+    "melody"
+   ],
+   "palette": [
+    "ice",
+    "mono",
+    "neon",
+    "rainbow",
+    "sunset"
+   ],
+   "trail": [
+    "long",
+    "short",
+    "ribbon"
+   ],
+   "hook": [
+    "ask",
+    "song",
+    "none"
+   ],
+   "rule": [
+    "grow",
+    "lines",
+    "multiply"
+   ]
+  },
+  "fluid": {
+   "obstacle": [
+    "title",
+    "guitar",
+    "note",
+    "headphones",
+    "plane",
+    "cassette",
+    "cylinder",
+    "airfoil",
+    "mic",
+    "rocket",
+    "heart",
+    "bolt",
+    "gull"
+   ],
+   "view": [
+    "speed",
+    "vorticity",
+    "smoke"
+   ],
+   "palette": [
+    "inferno",
+    "plasma",
+    "magma",
+    "turbo"
+   ],
+   "gust": [
+    "kick",
+    "drums"
+   ]
+  },
+  "stopit": {
+   "thing": [
+    "car",
+    "bollard",
+    "crate",
+    "cone"
+   ],
+   "sky": [
+    "golden",
+    "noon",
+    "overcast"
+   ],
+   "ask": [
+    "pause",
+    "stop",
+    "timing"
+   ]
   }
  }
 }

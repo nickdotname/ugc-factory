@@ -977,6 +977,75 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_notes_52489.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "notes",
+   "seed": 52489,
+   "window": [
+    143.39,
+    159.43
+   ],
+   "plan": {
+    "caption": "i'm a lot. but i'm a lot of fun",
+    "kind": "self",
+    "reveal_sec": 3.4,
+    "engine": "pil"
+   },
+   "knobs": {
+    "line": "n082",
+    "kind": "self",
+    "look": "notes",
+    "reveal": "beat",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.77,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "prologue",
+   "file": "prologue_s05_notes_933589.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "notes",
+   "seed": 933589,
+   "window": [
+    104.93,
+    111.48
+   ],
+   "plan": {
+    "caption": "my degree is in getting an extension",
+    "kind": "self",
+    "reveal_sec": null,
+    "engine": "pil"
+   },
+   "knobs": {
+    "line": "n060",
+    "kind": "self",
+    "look": "notes",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.77,
+    "bass": 0.75,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -998,6 +1067,96 @@
     "round": 3.0,
     "tall": 1.0
    }
+  }
+ },
+ "offers": {
+  "notes": {
+   "line": [
+    "n002",
+    "n004",
+    "n005",
+    "n006",
+    "n007",
+    "n009",
+    "n013",
+    "n015",
+    "n016",
+    "n017",
+    "n018",
+    "n019",
+    "n020",
+    "n021",
+    "n022",
+    "n023",
+    "n024",
+    "n025",
+    "n026",
+    "n027",
+    "n028",
+    "n029",
+    "n030",
+    "n031",
+    "n032",
+    "n034",
+    "n035",
+    "n037",
+    "n038",
+    "n040",
+    "n041",
+    "n042",
+    "n046",
+    "n048",
+    "n051",
+    "n052",
+    "n055",
+    "n057",
+    "n058",
+    "n060",
+    "n061",
+    "n062",
+    "n063",
+    "n064",
+    "n067",
+    "n069",
+    "n071",
+    "n072",
+    "n073",
+    "n076",
+    "n077",
+    "n078",
+    "n080",
+    "n081",
+    "n082",
+    "n083",
+    "n084",
+    "n085",
+    "n086",
+    "n087",
+    "n088",
+    "n089",
+    "n090",
+    "n091",
+    "n092",
+    "n093",
+    "n094",
+    "n095"
+   ],
+   "kind": [
+    "song",
+    "friend",
+    "self",
+    "list",
+    "two-beat"
+   ],
+   "look": [
+    "dusk",
+    "notes",
+    "orchid"
+   ],
+   "reveal": [
+    "beat",
+    "none"
+   ]
   }
  }
 }

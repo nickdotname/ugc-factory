@@ -769,6 +769,206 @@
     ]
    ],
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "prologue",
+   "file": "prologue_s03_cinema_162043.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "cinema",
+   "seed": 162043,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "comedy",
+    "cell": "12",
+    "look": "phosphor",
+    "crt": "on",
+    "film": "seven_chances_1925",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:my-movie_202208",
+    "silent:TheImmigrant"
+   ],
+   "segments": [
+    [
+     "silent:my-movie_202208",
+     2218.77,
+     2220.83
+    ],
+    [
+     "silent:TheImmigrant",
+     264.1,
+     266.27
+    ],
+    [
+     "silent:my-movie_202208",
+     609.83,
+     612.03
+    ],
+    [
+     "silent:TheImmigrant",
+     956.83,
+     959.0
+    ],
+    [
+     "silent:my-movie_202208",
+     2825.77,
+     2827.97
+    ],
+    [
+     "silent:TheImmigrant",
+     611.4,
+     613.57
+    ],
+    [
+     "silent:TheImmigrant",
+     611.43,
+     613.63
+    ],
+    [
+     "silent:TheImmigrant",
+     264.87,
+     266.23
+    ]
+   ],
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_cinema_839353.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "cinema",
+   "seed": 839353,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "launch",
+    "cell": "14",
+    "look": "paper",
+    "crt": "on",
+    "film": "coney_island",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "prelinger:ConeyIsl1940",
+    "prelinger:BigTrain1955"
+   ],
+   "segments": [
+    [
+     "prelinger:ConeyIsl1940",
+     374.47,
+     377.13
+    ],
+    [
+     "prelinger:BigTrain1955",
+     951.5,
+     954.2
+    ],
+    [
+     "prelinger:ConeyIsl1940",
+     238.23,
+     240.87
+    ],
+    [
+     "prelinger:BigTrain1955",
+     603.43,
+     606.13
+    ],
+    [
+     "prelinger:ConeyIsl1940",
+     100.77,
+     103.53
+    ],
+    [
+     "prelinger:BigTrain1955",
+     264.1,
+     266.67
+    ],
+    [
+     "prelinger:ConeyIsl1940",
+     373.1,
+     374.47
+    ]
+   ],
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "fixation",
+   "file": "fixation_s03_cinema_841679.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "cinema",
+   "seed": 841679,
+   "window": [
+    101.9,
+    114.77
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "dream",
+    "cell": "12",
+    "look": "amber",
+    "crt": "on",
+    "film": "the_lost_world_1925",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.84,
+    "bass": 0.74,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:lost_world"
+   ],
+   "segments": [
+    [
+     "silent:lost_world",
+     1717.37,
+     1722.57
+    ],
+    [
+     "silent:lost_world",
+     3437.7,
+     3441.7
+    ],
+    [
+     "silent:lost_world",
+     3437.77,
+     3441.43
+    ]
+   ],
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -791,6 +991,42 @@
     "on": 1.0,
     "off": 2.0
    }
+  }
+ },
+ "offers": {
+  "cinema": {
+   "reel": [
+    "comedy",
+    "dream",
+    "launch"
+   ],
+   "cell": [
+    "12",
+    "14"
+   ],
+   "look": [
+    "paper",
+    "phosphor",
+    "amber"
+   ],
+   "crt": [
+    "on",
+    "off"
+   ],
+   "film": [
+    "a_trip_to_the_moon_1902",
+    "ballet_mecanique_1924",
+    "emak_bakia_1926",
+    "le_monstre_1903",
+    "lichtspiel_opus_i_1921",
+    "metropolis_1929",
+    "nosferatu_1922",
+    "rhythmus_21_1923",
+    "the_crowd_1928",
+    "the_haunted_castle_1896",
+    "the_impossible_voyage_1904",
+    "the_lost_world_1925"
+   ]
   }
  }
 }

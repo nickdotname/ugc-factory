@@ -500,6 +500,331 @@
     ]
    ],
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_toon_267713.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "toon",
+   "seed": 267713,
+   "window": [
+    55.87,
+    64.76
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat",
+    "punch": "cut",
+    "stutter": "off",
+    "wash": "bw",
+    "frame": "full",
+    "caption": "hook",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.69,
+    "bass": 0.77,
+    "other": 0.65
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:HotDog1930Talkartoon"
+   ],
+   "segments": [
+    [
+     "silent:HotDog1930Talkartoon",
+     275.27,
+     276.33
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     75.5,
+     76.27
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     181.83,
+     182.6
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     275.3,
+     276.07
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     83.1,
+     83.87
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     281.83,
+     282.6
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     275.33,
+     276.1
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     83.07,
+     83.87
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     181.83,
+     182.6
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     275.3,
+     276.07
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     75.5,
+     76.27
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     181.87,
+     182.63
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     181.9,
+     182.67
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     181.87,
+     182.63
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     275.3,
+     276.07
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     275.33,
+     276.1
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     181.87,
+     182.67
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     275.3,
+     276.07
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     281.83,
+     282.6
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     275.33,
+     276.1
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     281.83,
+     282.6
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     181.87,
+     182.63
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     274.8,
+     275.67
+    ]
+   ],
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "talk",
+   "file": "talk_s06_toon_688786.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "toon",
+   "seed": 688786,
+   "window": [
+    122.43,
+    136.2
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat",
+    "punch": "kick",
+    "stutter": "off",
+    "wash": "ink",
+    "frame": "full",
+    "caption": "hook",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.89,
+    "drums": 0.9,
+    "bass": 0.73,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:PuddlePranks1930UbIwerks",
+    "silent:TheMuseum1930TobyThePupSoundCartoon"
+   ],
+   "segments": [
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     219.83,
+     221.13
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     164.53,
+     165.4
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     63.8,
+     64.7
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     68.53,
+     69.43
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     138.27,
+     139.17
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     254.03,
+     254.9
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     219.93,
+     220.83
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     164.53,
+     165.43
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     219.83,
+     220.73
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     136.23,
+     137.1
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     164.53,
+     165.43
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     253.67,
+     254.57
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     164.8,
+     165.7
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     164.83,
+     165.7
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     219.97,
+     220.87
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     253.7,
+     254.6
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     219.97,
+     220.87
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     164.57,
+     165.43
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     219.97,
+     220.87
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     219.97,
+     220.87
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     63.83,
+     64.73
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     219.87,
+     220.73
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     68.57,
+     69.47
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     138.27,
+     139.17
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     219.83,
+     220.73
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     138.2,
+     139.1
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     219.27,
+     220.23
+    ]
+   ],
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {
@@ -524,10 +849,42 @@
     "full": 2.0
    },
    "caption": {
-    "words": 0.0,
+    "words": 4.0,
     "hook": 3.0,
     "none": 0.0
    }
+  }
+ },
+ "offers": {
+  "toon": {
+   "pace": [
+    "beat",
+    "beat2"
+   ],
+   "punch": [
+    "kick",
+    "cut"
+   ],
+   "stutter": [
+    "on",
+    "off"
+   ],
+   "wash": [
+    "bw",
+    "cream",
+    "pop",
+    "ink"
+   ],
+   "frame": [
+    "fit",
+    "tv",
+    "full"
+   ],
+   "caption": [
+    "words",
+    "hook",
+    "none"
+   ]
   }
  }
 }

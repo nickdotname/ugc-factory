@@ -108,14 +108,26 @@
     "m103",
     "m104",
     "m105",
-    "m106"
+    "m106",
+    "m107",
+    "m108",
+    "m109",
+    "m110",
+    "m111",
+    "m112",
+    "m113",
+    "m114",
+    "m115",
+    "m116"
    ],
    "look": [
     "citrus",
     "dusk",
     "meadow",
     "rainbow",
-    "sunset"
+    "sunset",
+    "asphalt",
+    "lagoon"
    ],
    "ink": [
     "black",
@@ -123,7 +135,19 @@
    ],
    "face": [
     "round",
-    "strong"
+    "strong",
+    "tall"
+   ],
+   "kind": [
+    "song",
+    "friend",
+    "self",
+    "list",
+    "two-beat"
+   ],
+   "reveal": [
+    "beat",
+    "none"
    ]
   }
  },
@@ -907,6 +931,212 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_notes_him_203006.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "notes_him",
+   "seed": 203006,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "caption": "i said i'd be there in 10 and i haven't found my keys yet",
+    "kind": "self",
+    "reveal_sec": null,
+    "engine": "pil"
+   },
+   "knobs": {
+    "line": "m046",
+    "kind": "self",
+    "look": "asphalt",
+    "ink": "white",
+    "face": "round",
+    "reveal": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_notes_him_912803.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "notes_him",
+   "seed": 912803,
+   "window": [
+    56.89,
+    63.77
+   ],
+   "plan": {
+    "caption": "no thoughts. just push",
+    "kind": "self",
+    "reveal_sec": null,
+    "engine": "pil"
+   },
+   "knobs": {
+    "line": "m105",
+    "kind": "self",
+    "look": "lagoon",
+    "ink": "black",
+    "face": "strong",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.91,
+    "bass": 0.15,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
   }
- ]
+ ],
+ "offers": {
+  "notes_him": {
+   "line": [
+    "m001",
+    "m002",
+    "m003",
+    "m004",
+    "m005",
+    "m008",
+    "m009",
+    "m010",
+    "m014",
+    "m015",
+    "m017",
+    "m018",
+    "m019",
+    "m021",
+    "m022",
+    "m023",
+    "m024",
+    "m025",
+    "m026",
+    "m029",
+    "m030",
+    "m031",
+    "m033",
+    "m034",
+    "m036",
+    "m037",
+    "m038",
+    "m039",
+    "m042",
+    "m043",
+    "m044",
+    "m046",
+    "m049",
+    "m050",
+    "m051",
+    "m052",
+    "m055",
+    "m057",
+    "m058",
+    "m059",
+    "m060",
+    "m061",
+    "m063",
+    "m065",
+    "m068",
+    "m069",
+    "m071",
+    "m072",
+    "m074",
+    "m075",
+    "m077",
+    "m078",
+    "m079",
+    "m081",
+    "m082",
+    "m083",
+    "m084",
+    "m086",
+    "m087",
+    "m089",
+    "m090",
+    "m092",
+    "m095",
+    "m097",
+    "m098",
+    "m100",
+    "m102",
+    "m103",
+    "m105",
+    "m106",
+    "m107",
+    "m108",
+    "m109",
+    "m110",
+    "m111",
+    "m112",
+    "m113",
+    "m114",
+    "m115",
+    "m116"
+   ],
+   "kind": [
+    "song",
+    "friend",
+    "self",
+    "list",
+    "two-beat"
+   ],
+   "look": [
+    "asphalt",
+    "lagoon",
+    "meadow"
+   ],
+   "ink": [
+    "black",
+    "white"
+   ],
+   "face": [
+    "round",
+    "strong",
+    "tall"
+   ],
+   "reveal": [
+    "beat",
+    "none"
+   ]
+  }
+ },
+ "odds": {
+  "notes_him": {
+   "look": {
+    "asphalt": 3.0,
+    "lagoon": 2.0,
+    "meadow": 2.0
+   },
+   "ink": {
+    "black": 1.0,
+    "white": 3.0
+   },
+   "face": {
+    "round": 1.0,
+    "strong": 3.0,
+    "tall": 2.0
+   },
+   "reveal": {
+    "beat": 3.0,
+    "none": 1.0
+   }
+  }
+ }
 }

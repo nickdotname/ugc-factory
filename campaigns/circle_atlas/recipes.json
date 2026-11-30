@@ -286,6 +286,161 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "prologue",
+   "file": "prologue_s07_reveal_881557.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "reveal",
+   "seed": 881557,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Thailand",
+    "palette": "chalk",
+    "ask": "name",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_reveal_863198.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "reveal",
+   "seed": 863198,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Argentina",
+    "palette": "blueprint",
+    "ask": "name",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
- ]
+ ],
+ "offers": {
+  "reveal": {
+   "country": [
+    "Argentina",
+    "Australia",
+    "Bolivia",
+    "Brazil",
+    "Canada",
+    "Chile",
+    "Colombia",
+    "Cuba",
+    "Finland",
+    "France",
+    "Germany",
+    "Great Britain",
+    "Greenland",
+    "Iran",
+    "Italy",
+    "Japan",
+    "Kenya",
+    "Libya",
+    "Madagascar",
+    "Mexico",
+    "Mongolia",
+    "New Zealand (South Island)",
+    "Nigeria",
+    "Norway",
+    "Peru",
+    "Poland",
+    "Portugal",
+    "Saudi Arabia",
+    "Somalia",
+    "South Africa",
+    "Spain",
+    "Sweden",
+    "Thailand",
+    "Turkey",
+    "Venezuela",
+    "Vietnam",
+    "the USA"
+   ],
+   "palette": [
+    "blueprint",
+    "chalk",
+    "night",
+    "paper"
+   ],
+   "ask": [
+    "early",
+    "name",
+    "when"
+   ]
+  }
+ },
+ "odds": {
+  "reveal": {
+   "country": {
+    "Argentina": 6.0,
+    "Australia": 6.0,
+    "Bolivia": 1.0,
+    "Brazil": 6.0,
+    "Canada": 6.0,
+    "Chile": 6.0,
+    "Colombia": 1.0,
+    "Cuba": 6.0,
+    "Finland": 6.0,
+    "France": 6.0,
+    "Germany": 1.0,
+    "Great Britain": 6.0,
+    "Greenland": 6.0,
+    "Iran": 1.0,
+    "Italy": 6.0,
+    "Japan": 6.0,
+    "Kenya": 1.0,
+    "Libya": 1.0,
+    "Madagascar": 6.0,
+    "Mexico": 6.0,
+    "Mongolia": 1.0,
+    "New Zealand (South Island)": 6.0,
+    "Nigeria": 1.0,
+    "Norway": 6.0,
+    "Peru": 1.0,
+    "Poland": 1.0,
+    "Portugal": 6.0,
+    "Saudi Arabia": 1.0,
+    "Somalia": 1.0,
+    "South Africa": 6.0,
+    "Spain": 6.0,
+    "Sweden": 6.0,
+    "Thailand": 6.0,
+    "Turkey": 6.0,
+    "Venezuela": 1.0,
+    "Vietnam": 6.0,
+    "the USA": 6.0
+   }
+  }
+ }
 }

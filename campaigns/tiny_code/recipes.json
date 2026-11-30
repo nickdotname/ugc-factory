@@ -635,6 +635,66 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_tinycode_504208.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "tinycode",
+   "seed": 504208,
+   "window": [
+    21.65,
+    33.5
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "rose",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.8",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.67,
+    "bass": 0.78,
+    "other": 0.72
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "prologue",
+   "file": "prologue_s08_tinycode_354538.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "tinycode",
+   "seed": 354538,
+   "window": [
+    177.75,
+    186.48
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "plasma",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.8",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.66,
+    "bass": 0.57,
+    "other": 0.31
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -659,6 +719,41 @@
     "0.55": 2.0,
     "0.8": 1.0
    }
+  }
+ },
+ "offers": {
+  "tinycode": {
+   "program": [
+    "attractor",
+    "galaxy",
+    "interference",
+    "knot",
+    "lissajous",
+    "metaballs",
+    "orbits",
+    "plasma",
+    "ridges",
+    "rose",
+    "spirograph",
+    "sunflower",
+    "tunnel"
+   ],
+   "palette": [
+    "acid",
+    "ice",
+    "neon",
+    "sunset"
+   ],
+   "glow": [
+    "0.6",
+    "1.0",
+    "1.5"
+   ],
+   "trail": [
+    "0.0",
+    "0.55",
+    "0.8"
+   ]
   }
  }
 }
