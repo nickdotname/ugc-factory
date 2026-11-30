@@ -587,5 +587,33 @@
   ],
   "seed": 9044,
   "collab": []
+ },
+ {
+  "slug": "chuck-e-cheese",
+  "part": 2,
+  "date": "2026-11-30",
+  "post": "igo-83281d96-24a7-4049-bf95-35972195dd8d",
+  "account": "nostalgia_ig",
+  "song": "prologue",
+  "window": [
+   110.47,
+   121.99
+  ],
+  "seed": 979862,
+  "collab": []
+ },
+ {
+  "slug": "gulf-of-tonkin",
+  "part": 1,
+  "date": "2026-11-30",
+  "post": "igo-11c00a50-a7e7-4082-993f-56d1629e18da",
+  "account": "psychedelic_station_ig",
+  "song": "subway-maintenance",
+  "window": [
+   76.16,
+   83.91
+  ],
+  "seed": 850238,
+  "collab": []
  }
 ]
