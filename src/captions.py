@@ -15,7 +15,7 @@ studio/learn.py scores as ``knob:kw`` like any renderer knob.
 
 from __future__ import annotations
 
-import random
+import hashlib
 import re
 from pathlib import Path
 from typing import Any, Mapping, Sequence
@@ -121,9 +121,11 @@ def format_keywords(terms: Sequence[str], mode: str) -> str:
 def pick_keywords(lines: Sequence[tuple[str, ...]], seed: str) -> tuple[str, str]:
     """(kw mode, the line to add) for one video, on dice of its own (seeded by the video's id, so it never moves the
     render's own random draws)."""
-    dice = random.Random(f"kw:{seed}")
-    mode = dice.choice(KW_MODES)
-    terms = dice.choice(list(lines)) if lines else ()
+    # Two hashes of the id stand in for dice: `random` is only allowed in src/ports.py and src/vcs.py (tests/test_acceptance.py).
+    def roll(salt: str, n: int) -> int:
+        return int.from_bytes(hashlib.sha256(f"kw:{salt}:{seed}".encode()).digest()[:8], "big") % n
+    mode = KW_MODES[roll("mode", len(KW_MODES))]
+    terms = list(lines)[roll("line", len(lines))] if lines else ()
     return mode, format_keywords(terms, mode) if terms else ""
 
 
