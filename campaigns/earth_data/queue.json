@@ -91,9 +91,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f17f20e8-14fe-42db-aaff-dcd54df0158f",
           "last_error": null,
           "scheduled_for": "2026-11-30T14:47:00-05:00"
         }
@@ -102,7 +102,7 @@
         "instagram": "real flights from open ADS-B data, taken the morning this was made\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
