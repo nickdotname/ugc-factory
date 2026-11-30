@@ -34,12 +34,22 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "this one is set to Evil Close Quarters by @close__quarters, off EDUCATION",
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-11-30T12:55:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "math you can watch\n🎧 Evil Close Quarters – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
