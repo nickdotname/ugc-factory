@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T12:14:30.943121Z",
+  "generated_at": "2026-11-30T15:45:14.554539Z",
   "items": [
     {
       "id": "8bd2d71f-70b1-4aaf-895a-1aaf94efb767",
@@ -55,22 +55,22 @@
       "last_error": null
     },
     {
-      "id": "393949bb-857b-498a-8164-90c9675bb676",
+      "id": "f63ecd67-6cea-4393-b6f6-f22f3d43a8f4",
       "scheduled_for": "2026-11-30T18:08:00-05:00",
-      "rendered_at": "2026-11-30T12:14:30.943121Z",
-      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-11-30/393949bb-857b-498a-8164-90c9675bb676.mp4",
-      "caption": "NASA's footage or our own, melted on the cut\n🎧 Subway Maintenance – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
+      "rendered_at": "2026-11-30T15:45:14.554539Z",
+      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-11-30/f63ecd67-6cea-4393-b6f6-f22f3d43a8f4.mp4",
+      "caption": "the footage is real. the damage is new.\n🎧 Myth of Sisyphus – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.383,
-        "anchor_y": 0.325,
+        "anchor_x": 0.411,
+        "anchor_y": 0.564,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -81,28 +81,18 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "subway_maintenance",
+      "creative": "myth_of_sisyphus",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Subway Maintenance by @close__quarters. the full album EDUCATION is linked in our bio",
-      "posts": [
-        {
-          "account": "glitch_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-a168b6e1-ab72-483e-b155-ffb4ad8f8756",
-          "last_error": null,
-          "scheduled_for": "2026-11-30T18:08:00-05:00"
-        }
-      ],
+      "first_comment": "track: Myth of Sisyphus. band: @close__quarters. album: EDUCATION, out now",
+      "posts": [],
       "captions": {
-        "instagram": "NASA's footage or our own, melted on the cut\n🎧 Subway Maintenance – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nlink in bio to stream Subway Maintenance"
+        "instagram": "the footage is real. the damage is new.\n🎧 Myth of Sisyphus – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
