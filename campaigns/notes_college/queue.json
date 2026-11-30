@@ -34,10 +34,21 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "music: Evil Close Quarters · @close__quarters · EDUCATION (2026)",
-      "posts": [],
+      "caption_knobs": {},
+      "posts": [
+        {
+          "account": "college_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-01T12:22:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -75,7 +86,18 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
-      "posts": [],
+      "caption_knobs": {},
+      "posts": [
+        {
+          "account": "college_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
