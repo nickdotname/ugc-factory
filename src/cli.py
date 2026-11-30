@@ -546,6 +546,16 @@ def cmd_render(args: argparse.Namespace, env: dict[str, str]) -> int:
         return 1
 
 
+def _mute_clip(campaign_dir: Path, name: str, log: StructuredLogger) -> None:
+    """Hold one clip out of the randomizer (``creative/hook_02.mp4``) in clips.json."""
+    path = roster_path(campaign_dir)
+    roster = load_roster(path)
+    if name in roster.disabled:
+        return
+    save_roster(path, roster.with_([name], enabled=False))
+    log.warning("clip_muted_too_short", clip=name)
+
+
 def _render(
     args: argparse.Namespace,
     env: dict[str, str],
@@ -1229,6 +1239,12 @@ def _render(
                 "item_rejected", creative=creative_name, hook=selection.hook,
                 reason=rejected[:200],
             )
+            if "under the" in rejected and "floor" in rejected:
+                # A clip shorter than the network's floor is short forever:
+                # without this it was picked (and thrown away, losing the slot)
+                # night after night (rocket prologue/hook_02, illusions talk/
+                # hook_03-04: 2026-11-28 to 11-30). Mute it for this song only.
+                _mute_clip(campaign_dir, f"{creative_name}/{selection.hook}", log)
             if pinned is not None:
                 raise ValidationError(rejected)     # a hand-picked post must not vanish quietly
             freed_slots.insert(0, slot)

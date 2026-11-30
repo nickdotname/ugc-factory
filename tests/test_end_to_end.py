@@ -223,6 +223,29 @@ class TestRenderEndToEnd:
         slots = sorted(i.scheduled_for for i in queue.items)
         assert len(set(slots)) == 2
 
+    def test_a_clip_under_the_floor_is_muted_for_its_song(
+        self, campaign: Path, monkeypatch
+    ) -> None:
+        """The same 4.34 s rocket clip was picked and thrown away every night (2026-11-28 to 11-30), each time
+        costing the account its only slot; the first rejection now mutes it (creative/hook) in clips.json."""
+        import json
+        from src.errors import ValidationError
+        from src.render import FfmpegRenderer
+
+        real = FfmpegRenderer.render
+        seen: list = []
+
+        def render(self, request):
+            if not seen:
+                seen.append(request.hook_path.name)
+                raise ValidationError("x.mp4 failed render validation: duration 4.34s is under the 5s floor")
+            return real(self, request)
+
+        monkeypatch.setattr(FfmpegRenderer, "render", render)
+        assert cli.cmd_render(render_args(), {}) == 0
+        muted = json.loads((campaign / "clips.json").read_text())["disabled"]
+        assert len(muted) == 1 and muted[0].endswith("/" + seen[0])
+
     def test_render_records_history_for_dedupe(self, campaign: Path) -> None:
         cli.cmd_render(render_args(), {})
         history = load_history(campaign / "history.json")
