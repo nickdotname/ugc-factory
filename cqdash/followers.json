@@ -54,6 +54,11 @@
 "followers": 15,
 "follows": 25,
 "media": 5
+},
+"2026-11-30": {
+"followers": 17,
+"follows": 25,
+"media": 8
 }
 },
 "fourier_ig": {
@@ -234,5 +239,5 @@
 }
 }
 },
-"updated": "2026-11-30T19:21:52.229139Z"
+"updated": "2026-11-30T21:41:01.567180Z"
 }
