@@ -382,8 +382,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-26a6d973-e020-4573-bcf5-83f3a2c21b7e",
+      "post_ids": {
+        "college_ig": "igo-26a6d973-e020-4573-bcf5-83f3a2c21b7e"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {}
