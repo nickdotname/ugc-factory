@@ -91,9 +91,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-eeae00a4-b21c-4fd0-a184-0b4d3b31ce92",
           "last_error": null,
           "scheduled_for": "2026-12-01T09:30:00-05:00"
         }
@@ -102,7 +102,7 @@
         "instagram": "Prologue: Before with parts muted, then all of it\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
