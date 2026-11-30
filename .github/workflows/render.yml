@@ -126,6 +126,8 @@ jobs:
           git config user.email "ugc-factory@users.noreply.github.com"
           git add campaigns/${{ matrix.campaign }}/queue.json \
                   campaigns/${{ matrix.campaign }}/history.json
+          # render mutes a clip that comes out under the 5 s floor (src/cli.py _mute_clip)
+          [ -f campaigns/${{ matrix.campaign }}/clips.json ] && git add campaigns/${{ matrix.campaign }}/clips.json
           if git diff --cached --quiet; then
             echo "nothing to commit"
           else
