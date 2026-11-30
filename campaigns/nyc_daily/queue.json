@@ -39,9 +39,9 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-71b6b105-3ea5-48b9-9a69-1e7e4b2ded6d",
           "last_error": null,
           "scheduled_for": "2026-11-30T18:15:00-05:00"
         }
@@ -50,7 +50,7 @@
         "instagram": "new york, as the light changes\n🎧 Prologue: Before – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
