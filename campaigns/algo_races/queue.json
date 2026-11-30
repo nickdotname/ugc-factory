@@ -38,9 +38,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-156a4343-433c-4fd7-8806-5d1926b99e0c",
           "last_error": null,
           "scheduled_for": "2026-11-30T12:26:00-05:00"
         }
@@ -49,7 +49,7 @@
         "instagram": "same input. very different afternoons\n🎧 Talk – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
