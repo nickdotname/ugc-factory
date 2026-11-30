@@ -1,10 +1,24 @@
 {
 "accounts": {
+"ascii_ig": {
+"2026-11-30": {
+"followers": 66,
+"follows": 94,
+"media": 32
+}
+},
 "cinema_ig": {
 "2026-11-30": {
 "followers": 31,
 "follows": 35,
 "media": 18
+}
+},
+"close_quarters_ig": {
+"2026-11-30": {
+"followers": 299,
+"follows": 3,
+"media": 51
 }
 },
 "college_ig": {
@@ -21,6 +35,20 @@
 "media": 6
 }
 },
+"dylancantor23_ig": {
+"2026-11-30": {
+"followers": 3008,
+"follows": 4315,
+"media": 115
+}
+},
+"earth_ig": {
+"2026-11-30": {
+"followers": 46,
+"follows": 106,
+"media": 27
+}
+},
 "eyetrick_ig": {
 "2026-11-29": {
 "followers": 15,
@@ -28,11 +56,32 @@
 "media": 5
 }
 },
+"glitch_ig": {
+"2026-11-30": {
+"followers": 74,
+"follows": 126,
+"media": 22
+}
+},
 "lowpoly_ig": {
 "2026-11-30": {
 "followers": 6,
 "follows": 13,
 "media": 9
+}
+},
+"nickdotname_ig": {
+"2026-11-30": {
+"followers": 267,
+"follows": 36,
+"media": 714
+}
+},
+"nostalgia_ig": {
+"2026-11-30": {
+"followers": 110,
+"follows": 42,
+"media": 47
 }
 },
 "notes_ig": {
@@ -56,11 +105,39 @@
 "media": 18
 }
 },
+"physics_ig": {
+"2026-11-30": {
+"followers": 50,
+"follows": 172,
+"media": 36
+}
+},
+"psychedelic_station_ig": {
+"2026-11-30": {
+"followers": 77,
+"follows": 69,
+"media": 52
+}
+},
 "races_ig": {
 "2026-11-29": {
 "followers": 25,
 "follows": 35,
 "media": 12
+}
+},
+"retro_ig": {
+"2026-11-30": {
+"followers": 29,
+"follows": 14,
+"media": 20
+}
+},
+"rocket_ig": {
+"2026-11-30": {
+"followers": 33,
+"follows": 32,
+"media": 27
 }
 },
 "tests8_ig": {
@@ -99,5 +176,5 @@
 }
 }
 },
-"updated": "2026-11-30T02:11:12.327876Z"
+"updated": "2026-11-30T02:40:50.099581Z"
 }
