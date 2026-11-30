@@ -12,8 +12,8 @@
   "scheduled_for": "2026-11-30T16:50:00-05:00",
   "share_to_feed": true,
   "status": "queued",
-  "trial": false,
-  "trial_graduation": null,
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
   "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-11-28/b3e62c42-db42-4400-80b7-ebb25405f999.mp4",
   "video_volume": null
 }
