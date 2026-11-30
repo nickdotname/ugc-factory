@@ -1,25 +1,68 @@
 {
-  "generated_at": "2026-11-29T13:34:16.670091Z",
+  "generated_at": "2026-11-30T08:32:56.715514Z",
   "items": [
     {
-      "id": "04ad55c7-6624-48a3-8d13-f69d17f24c6f",
-      "scheduled_for": "2026-11-29T12:12:00-05:00",
-      "rendered_at": "2026-11-29T10:10:32.411730Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-11-29/04ad55c7-6624-48a3-8d13-f69d17f24c6f.mp4",
-      "caption": "someone made this by hand, every line of it\n🎧 Prologue: Before – @close__quarters #arthistory #museum #artdetails #oldart #closerlook",
+      "id": "3c758a7b-faf2-43d7-864d-2ae907236304",
+      "scheduled_for": "2026-11-30T12:12:00-05:00",
+      "rendered_at": "2026-11-30T08:32:56.715514Z",
+      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-11-30/3c758a7b-faf2-43d7-864d-2ae907236304.mp4",
+      "caption": "look closer\n🎧 Notta Problem – @close__quarters #arthistory #museum #artdetails #oldart #closerlook",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.626,
-        "anchor_y": 0.309,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "anchor_x": 0.572,
+        "anchor_y": 0.415,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Notta Problem by @close__quarters, from their album EDUCATION",
+      "posts": [],
+      "captions": {
+        "instagram": "look closer\n🎧 Notta Problem – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nlink in bio to stream Notta Problem"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "72553fe3-7b2a-469e-a781-1d292d60cf32",
+      "scheduled_for": "2026-11-30T17:42:00-05:00",
+      "rendered_at": "2026-11-30T08:32:56.715514Z",
+      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-11-30/72553fe3-7b2a-469e-a781-1d292d60cf32.mp4",
+      "caption": "the details are the whole point\n🎧 Prologue: Before – @close__quarters #arthistory #museum #artdetails #oldart #closerlook",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.521,
+        "anchor_y": 0.303,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -34,75 +77,12 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "🎧 Prologue: Before – @close__quarters (EDUCATION, out now)",
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-75e9e577-8789-4e4c-981d-f43870247c7d",
-          "last_error": null,
-          "scheduled_for": "2026-11-29T12:12:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "someone made this by hand, every line of it\n🎧 Prologue: Before – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nstream Prologue: Before: link in bio"
+        "instagram": "the details are the whole point\n🎧 Prologue: Before – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "ae804f27-4d15-4acb-b21c-c7a75bd631ad",
-      "scheduled_for": "2026-11-29T17:42:00-05:00",
-      "rendered_at": "2026-11-29T10:10:32.411730Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-11-29/ae804f27-4d15-4acb-b21c-c7a75bd631ad.mp4",
-      "caption": "the small parts are the best parts\n🎧 Notta Problem – @close__quarters #arthistory #museum #artdetails #oldart #closerlook",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.279,
-        "anchor_y": 0.644,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Notta Problem, by @close__quarters. album: EDUCATION",
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-08dc75e6-8aa9-4ea0-a388-d2a660feb2cd",
-          "last_error": null,
-          "scheduled_for": "2026-12-01T12:12:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the small parts are the best parts\n🎧 Notta Problem – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nNotta Problem is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
