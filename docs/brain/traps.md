@@ -251,3 +251,8 @@ so the 29 Nov studio run stopped at ascii and every campaign after it got no new
 - **A caption bank must be true of every video it can land on.** ascii's one bank said "letters" and "light source"
   under voxel worlds. Split banks by what the video is (`captions/<style>-<value>.txt` for a BANK_KNOBS value) and
   test the words. (glitch's datamosh lines are true everywhere: every cut melts, whatever `main` adds on top.)
+- **An illusion must survive phone size and IG compression; check a compressed frame.** hue's confetti looked fine
+  as a full-size PNG to whoever built it, but on a phone, after Instagram's re-encode, the dots were plain grey and
+  a commenter said we forgot the illusion. Before an illusion style goes out, encode a frame at a low bitrate and
+  scaled to 720 (`ffmpeg ... -vf scale=720:1280 -crf 32 -pix_fmt yuv420p`), look at it at phone size, and build it
+  from the strongest known construction ([[research/munker]]), not a sketch of it.

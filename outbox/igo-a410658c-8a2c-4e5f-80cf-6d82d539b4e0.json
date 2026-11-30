@@ -11,9 +11,10 @@
   "id": "igo-a410658c-8a2c-4e5f-80cf-6d82d539b4e0",
   "scheduled_for": "2026-12-01T12:37:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-11-30/ab05dbb9-d720-4971-a8c9-d38b9792398c.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "old hue look (contrast, set=redgreen, passage_waiting/hook_05.mp4): the illusion was too weak to see on a phone; hue rebuilt on fix-hue (docs/brain/research/munker.md); not sent"
 }

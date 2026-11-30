@@ -247,6 +247,9 @@ targets:
     style: hue
     per_night: 1
     join: 24
+    # 2026-11-30: rebuilt (Munker field with no gaps, 12 px stripes; docs/brain/research/munker.md). Every set before it
+    # was renamed, so the old look (black gaps, nobody saw the colour) is never booked again; contrast left rotation.
+    retire: {set: [sunset, lime, ember, yellowblue, redgreen, pinkteal, bluegold, tealorange, red, blue, green], kind: [contrast]}
   - campaign: stare_lab        # size/straightness illusions, then measured (studio/measure_video.py); captions/measure.txt
     style: measure
     per_night: 0               # 1 until 2026-11-28: unproven, and the review ranked it below hue; back on once stare and hue have 5 posts each
@@ -266,6 +269,9 @@ targets:
     paused: true
     per_night: 2
     join: 24
+    # 2026-11-30: rebuilt (Munker field with no gaps, 12 px stripes; docs/brain/research/munker.md). Every set before it
+    # was renamed, so the old look (black gaps, nobody saw the colour) is never booked again; contrast left rotation.
+    retire: {set: [sunset, lime, ember, yellowblue, redgreen, pinkteal, bluegold, tealorange, red, blue, green], kind: [contrast]}
   - campaign: one_angle        # one.angle.only (planned): impossible objects built in 3D, turned on the beat (studio/angle_video.py). Ready page:
     style: angle               # paused until the Instagram account exists (docs/brain/ready-pages.md); campaign=one_angle still renders it
     paused: true
