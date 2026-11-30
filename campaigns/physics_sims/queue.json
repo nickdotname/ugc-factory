@@ -197,9 +197,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-778c6404-e2c1-4455-874d-24f0c902ab30",
           "last_error": null,
           "scheduled_for": "2026-12-01T12:25:00-05:00"
         }
@@ -208,7 +208,7 @@
         "instagram": "the wake sheds on the beat. nothing is keyframed.\n🎧 Won't Be the Same Again – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
