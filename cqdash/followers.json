@@ -21,6 +21,13 @@
 "media": 5
 }
 },
+"lowpoly_ig": {
+"2026-11-30": {
+"followers": 6,
+"follows": 13,
+"media": 9
+}
+},
 "notes_ig": {
 "2026-11-29": {
 "followers": 23,
@@ -69,7 +76,14 @@
 "follows": 15,
 "media": 17
 }
+},
+"zoom_ig": {
+"2026-11-30": {
+"followers": 5,
+"follows": 21,
+"media": 9
+}
 }
 },
-"updated": "2026-11-30T00:17:02.170738Z"
+"updated": "2026-11-30T00:20:57.113431Z"
 }
