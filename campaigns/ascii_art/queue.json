@@ -34,7 +34,17 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "♪ Recess (Rewind) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the diver jumps on the big hit and lands two beats later\n🎧 Recess (Rewind) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nRecess (Rewind) is out now. link in bio to stream it"
       },
@@ -77,12 +87,22 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "🎧 Full Ride – @close__quarters (EDUCATION, out now)",
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-11-30T15:02:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "a train that keeps better time than the real ones\n🎧 Full Ride – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
