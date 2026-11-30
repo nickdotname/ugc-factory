@@ -39,9 +39,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-aa7b9ff0-53c4-48aa-83a8-47b2c6999e1b",
           "last_error": null,
           "scheduled_for": "2026-12-01T14:37:00-05:00"
         }
@@ -50,7 +50,7 @@
         "instagram": "every collision is a note from the session, to the millisecond\n🎧 Full Ride – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
