@@ -25,6 +25,9 @@ Three scenes (the `scene` knob), each opening on a question the video answers:
           first and then dozens a beat; the last escape, ~0.9 s before the end, sends it out through all the rest.
           The big count in the middle is the rings not yet broken. The song starts low-passed (~300 Hz, 3 dB down)
           and opens with the rings broken, fully open from the last escape (sweep_lowpass, escape_audio).
+          mode zoom (the `mode` knob): 3,000-10,000 rings and a camera that pulls back as the ball breaks out; on
+          the big hits it smashes tens to hundreds of rings at once (a shockwave, a punch, a shake, "-347" by the
+          ball), and the last escape eats the rest while the whole record shrinks into view (setup_zoom).
 Retired 2026-11-24: square (the two posts were the account's worst: 132 views, one skipped by 85%) and pendulum (its
 bobs never touched a hit: the motion was not the song). Palette, trail, hit source and the opening line are knobs.
 Every number on screen is counted from the simulation. Text stays inside x 96-930, y 260-1500 (Instagram's UI).
@@ -66,6 +69,13 @@ RING_PAL = {'gold': (GOLD, (255, 222, 150), (255, 150, 50)),
 RING_PAL_W = {'gold': 4, 'silver': 2, 'rose': 1, 'teal': 1}
 # groove weight: how wide a ring's line is when the rings are over a pixel apart, and how much grooves differ in sheen
 RING_WEIGHT = {'hair': (0.32, 2.2), 'fine': (0.45, 1.6), 'bold': (0.7, 1.1)}
+# escape, mode zoom (docs/brain/research/ring-escape.md): many more rings, a camera that keeps the ball's wall about
+# the same size on screen and pulls back as it breaks out, and smashes of tens to hundreds of rings on the big hits.
+# How many rings, the first wall's radius on screen (the camera starts 1:1), the record's radius on screen once the
+# last escape has pulled the camera all the way back, and the polar grid the gaps and breaks are drawn on.
+ZOOM_COUNTS = (3000, 5000, 7500, 10000)
+ZOOM_IN, ZOOM_FIT = 90.0, 420.0
+ZOOM_NA = 1536
 
 
 _FONTS = {}
@@ -87,6 +97,104 @@ def thin(hits, n, gap):
     for f, st in sorted(hits, key=lambda h: -h[1]):
         if 0 < f < n and all(abs(f - g) >= gap for g, _ in out): out.append((f, st))
     return sorted(f for f, _ in out)
+
+
+# ---------------------------------------------------------------- escape: when the ball gets out
+def last_escape(hits, strength, n):
+    """The hit of the last escape: the strongest 0.6-1.6 s before the end (nearest ~0.9 s before it if none is)."""
+    nh = len(hits)
+    cand = [k for k in range(4, nh) if 0.6 * FPS <= n - hits[k] <= 1.6 * FPS]
+    return max(cand, key=lambda k: strength.get(hits[k], 0) - abs(n - 0.9 * FPS - hits[k]) / FPS) if cand else \
+        min(range(min(4, nh - 1), nh), key=lambda k: abs(hits[k] - (n - 0.9 * FPS)))
+
+
+def escape_cadence(hits, kf):
+    """The escapes: every 4th hit early, then every 3rd, 2nd and every hit near the end, and the last one, kf."""
+    T = hits[kf]; esc, last = [], -1
+    for k in range(2, kf):
+        u = hits[k] / T
+        need = 4 if u < 0.22 else 3 if u < 0.45 else 2 if u < 0.7 else 1
+        if k - last >= need: esc.append(k); last = k
+    return esc + [kf]
+
+
+def zoom_plan(hits, strength, n, N, s, rng, r_in=ZOOM_IN):
+    """The zoom mode's plan, from the hits alone (testable without a song).
+
+    Escapes come on the classic cadence; on 2-3 of the strongest hits between 25% and 88% of the way to the last
+    escape (1.5 s apart at least) the ball SMASHES out instead, and the hit or two after it within 0.8 s smash too
+    (a chain: in the burst EQ one long open run). How far each escape gets is set in log radius: an ordinary one a
+    little (1 + 0.8u), a smash 12 + 12u times as far, so the count runs a few rings an escape at first, tens later,
+    and hundreds in a smash, growing toward the end; the wall before the last escape sits 1/3.6-1/4.4 of the way out
+    (in radius): the record's edge stays past the corners until then (the field reads as endless), and the last
+    escape takes some three quarters of the rings in one go while the camera pulls back to show the whole record.
+    The camera (z, screen px per world px) keeps the ball's wall 250-300 px across on screen once it is that big
+    (until then it is 1:1 and the wall grows), lets a smash carry the wall 15-30% further out (up to 455), and never
+    pulls the wall in by more than 40 px an escape, never zooms in, and keeps the wall inside 470 px.
+    -> dict(esc, kf, chain (the smash escapes), walls (ring index of each wall), Rs (each wall's radius on screen
+       while the ball bounces in it), zs (the zoom then))"""
+    kf = last_escape(hits, strength, n); T = hits[kf]
+    esc = escape_cadence(hits, kf)
+    cand = [k for k in range(3, kf - 1) if 0.25 <= hits[k] / T <= 0.88 and hits[kf] - hits[k] >= 0.9 * FPS]
+    n_mega = 2 if T < 9 * FPS else 3
+    megas = []
+    for k in sorted(cand, key=lambda k: -strength.get(hits[k], 0) + 0.3 * rng.random()):
+        if len(megas) >= n_mega: break
+        if all(abs(hits[k] - hits[m]) >= 1.5 * FPS for m in megas): megas.append(k)
+    chain = set()
+    for k in megas:
+        for c in range(rng.choice([1, 2, 2, 3])):
+            q = k + c
+            if q >= kf - 1 or hits[q] - hits[k] > 0.8 * FPS: break
+            chain.add(q)
+    esc = sorted(set(esc) | chain)
+    rr_max = r_in + s * (N - 1)
+    R_last = rr_max / rng.uniform(3.6, 4.4)
+    wts = [(12 + 12 * hits[k] / T) if k in chain else (1 + 0.8 * hits[k] / T) for k in esc[:-1]]
+    cum = np.cumsum(wts) / max(1e-9, sum(wts)) if wts else np.zeros(0)
+    walls = [0]
+    for c in cum:
+        Rw = r_in * (R_last / r_in) ** c
+        walls.append(int(min(N - 2, max(walls[-1] + 1, round((Rw - r_in) / s)))))
+    zs, Rs = [1.0], [r_in]
+    for j in range(1, len(walls)):
+        R = r_in + s * walls[j]; k = esc[j - 1]; u = hits[k] / T
+        tgt = min(455.0, Rs[-1] * rng.uniform(1.15, 1.3)) if k in chain else 90 + (rng.uniform(250, 300) - 90) * min(1.0, u / 0.3)
+        hi = min(zs[-1], 470.0 / R)
+        z = min(hi, max(tgt / R, min(hi, (Rs[-1] - 40) / R)))
+        zs.append(z); Rs.append(R * z)
+    return dict(esc=esc, kf=kf, chain=chain, walls=walls, Rs=Rs, zs=zs)
+
+
+def ring_mips(sheen, levels=12):
+    """The rings' sheen averaged over 1, 2, 4 ... 2^(levels-1) neighbours: what a pixel covering that many rings shows."""
+    out = [np.asarray(sheen, np.float64)]
+    c = np.concatenate([[0], np.cumsum(out[0])]); N = len(out[0])
+    for L in range(1, levels):
+        w = 2 ** L; lo = np.clip(np.arange(N) - w // 2, 0, N); hi = np.clip(lo + w, 0, N)
+        out.append((c[hi] - c[lo]) / np.maximum(1, hi - lo))
+    return np.array(out, np.float32)
+
+
+def ring_profile(r, z, r_in, s, mips, wid, sub=8):
+    """How bright the ring field is at screen radii r (px from the centre) with the camera at zoom z: each value the
+    average over its pixel's radial footprint (sub samples), so a ring line a fraction of a pixel wide comes out as a
+    faint even line, not one that flickers on and off as it moves. Rings s world px apart are s*z apart on screen;
+    as that spacing closes to a pixel (2.4 -> 0.9 px) the lines fade into their average (sheen x the share of the
+    spacing a line covers), and below it a pixel shows the mean of all the rings it covers (the sheen mip-mapped
+    over that many rings), so a field ten rings to the pixel is a smooth texture with no moire."""
+    sp = s * z; N = mips.shape[1]
+    off = (np.arange(sub) + 0.5) / sub - 0.5
+    u = ((np.asarray(r, np.float64)[:, None] + off[None, :]) / z - r_in) / s
+    j = np.rint(u); inside = (u > -0.5) & (u < N - 0.5); jj = np.clip(j, 0, N - 1).astype(np.int64)
+    L0 = int(np.clip(round(math.log2(1.0 / (sub * sp))), 0, len(mips) - 1)) if sp * sub < 1 else 0
+    L1 = int(np.clip(round(math.log2(1.0 / sp)), 0, len(mips) - 1)) if sp < 1 else 0
+    raw = (mips[L0][jj] * np.exp(-((u - j) * sp / wid) ** 2) * inside).mean(1)
+    mean = (mips[L1][jj] * inside).mean(1) * min(1.0, wid * math.sqrt(math.pi) / sp)
+    c = float(np.clip((sp - 0.9) / 1.5, 0, 1)); c = c * c * (3 - 2 * c)
+    # sparse hair lines are lifted (a ring 3 px apart reads as bright as the record does when they pack together)
+    gain = min(1.0, wid * math.sqrt(math.pi) / sp) ** -0.55
+    return (gain * (c * raw + (1 - c) * mean)).astype(np.float32)
 
 
 # ---------------------------------------------------------------- the simulation
@@ -346,18 +454,15 @@ class Video:
         R_out = math.hypot(max(CX, W - CX), max(CY, H - CY)) + 3
         s = self.s = (R_out - ESC_IN) / (N - 1)
         rr = self.rr = ESC_IN + s * np.arange(N)
+        # the mode (a knob, own dice drawn without touching r, so a classic video comes out as it did before the knob):
+        # classic = 1,000-1,500 rings at one scale; zoom = 3,000-10,000 and the camera pulling back on the big breaks
+        md = random.Random('mode:%r' % (r.getstate()[1][:4],))
+        self.mode = K.pick('mode', ['classic', 'zoom'], md, weights=[1, 1])
+        if self.mode == 'zoom': return self.setup_zoom(r)
         hits, nh, n = self.hits, len(self.hits), self.n
-        # the last escape: the strongest hit 0.6-1.6 s before the end (nearest ~0.9 s before it if none is there)
-        cand = [k for k in range(4, nh) if 0.6 * FPS <= n - hits[k] <= 1.6 * FPS]
-        kf = max(cand, key=lambda k: self.strength.get(hits[k], 0) - abs(n - 0.9 * FPS - hits[k]) / FPS) if cand else \
-            min(range(min(4, nh - 1), nh), key=lambda k: abs(hits[k] - (n - 0.9 * FPS)))
+        kf = last_escape(hits, self.strength, n)
         T = hits[kf]
-        esc, last = [], -1
-        for k in range(2, kf):
-            u = hits[k] / T
-            need = 4 if u < 0.22 else 3 if u < 0.45 else 2 if u < 0.7 else 1
-            if k - last >= need: esc.append(k); last = k
-        esc.append(kf); self.esc = esc; self.kf = kf
+        esc = self.esc = escape_cadence(hits, kf); self.kf = kf
         # the walls: ring 0 first, then after each escape the ring the curve says by the next hit
         p_exp = r.uniform(2.4, 2.8); R_end = ESC_END
         walls = [0]
@@ -450,6 +555,271 @@ class Video:
             o[i] = min(tgt[i], o[i - 1] + up) if tgt[i] > o[i - 1] else max(tgt[i], o[i - 1] - down)
         return o
 
+    # ---------------------------------------------------------------- escape, mode zoom
+    def setup_zoom(self, r):
+        """3,000-10,000 rings and a camera that pulls back (zoom_plan). The ball lives on screen (its size, gravity
+        and walls are screen px; the camera only moves while it is breaking out, so a bounce is the same parabola as
+        in classic); the rings live in the world, ring m at ZOOM_IN + m*s, drawn at that times the zoom.
+        Ordinary escapes break the rings the ball crosses, as classic, while the camera eases back over the run. A
+        smash (and the last escape) is a shockwave from the gap on the hit: the break front runs out through every
+        ring to the next wall in 0.2-0.5 s, evenly in log radius, while the camera holds the front 1.12x past where
+        the next wall will sit and then settles (the punch), so the field visibly shrinks and more rings come in from
+        the edge; the last one pulls back until the whole record is ZOOM_FIT across and eats it to the edge."""
+        hits, n = self.hits, self.n; R0 = self.R0 = 9.0
+        N = self.N = r.choice(ZOOM_COUNTS); s = self.s = r.uniform(1.8, 2.8)
+        rr = self.rr = ZOOM_IN + s * np.arange(N)
+        pl = zoom_plan(hits, self.strength, n, N, s, random.Random(r.random()))
+        esc, kf, walls, Rs, zs, chain = pl['esc'], pl['kf'], pl['walls'], pl['Rs'], pl['zs'], pl['chain']
+        self.esc, self.kf, self.walls, self.chain, self.Rs, self.zs = esc, kf, walls, chain, Rs, zs
+        T = hits[kf]
+        lvl = lambda k: sum(1 for e in esc if e < k)
+        reach = lambda k: Rs[min(lvl(k), len(Rs) - 1)] - R0 - 1.6
+        knots = np.array([r.uniform(-1.3, 1.3) for _ in range(N // 40 + 2)])
+        spin = np.interp(np.arange(N) / 40.0, np.arange(len(knots)), knots) + np.array([r.uniform(-0.03, 0.03) for _ in range(N)])
+        p, f, vin, segs, k = self.lead_in(reach(0)), 0, None, [], 0
+        rng = random.Random(r.random())
+        for j, e in enumerate(esc):
+            w = walls[j]; best = None; hw = min(0.5, 1.5 * R0 / Rs[j])
+            for attempt in range(40):
+                sub = random.Random(rng.random())
+                part, p2, f2, v2 = solve(hits, reach, sub, p, f, vin, k0=k, k1=e + 1, passes=set(esc))
+                ga = math.atan2(p2[1] - CY, p2[0] - CX); te = hits[e] / FPS
+                inside = [(hits[q] / FPS, math.atan2(part[q - k + 1].y - CY, part[q - k + 1].x - CX)) for q in range(k, e)]
+                sgn = 1 if spin[w] > 0 else -1
+                for om in sorted(np.linspace(0.3, 1.5, 25), key=lambda _: sub.random()):
+                    bad = sum(1 for tq, aq in inside if abs((aq - (ga + sgn * om * (tq - te)) + math.pi) % (2 * math.pi) - math.pi) < hw + 0.18)
+                    if bad == 0: best = (part, p2, f2, v2, sgn * om); break
+                if best: break
+                if attempt == 39: best = (part, p2, f2, v2, spin[w])
+            part, p, f, vin, spin[w] = best
+            segs += part; k = e + 1
+        # out through everything left, fast enough to be clear of the whole record (ZOOM_FIT on screen) in time
+        last_seg = bounce_after(p, f, vin, through=True)
+        for _ in range(16):
+            ts = np.arange(f, n - 0.12 * FPS, 0.25)
+            x, y = last_seg.at(ts) if len(ts) else (np.array([p[0]]), np.array([p[1]]))
+            if len(ts) and np.hypot(x - CX, y - CY).max() >= ZOOM_FIT + 3 * R0: break
+            last_seg = Seg(f, p[0], p[1], last_seg.vx * 1.25, last_seg.vy * 1.25, G)
+        self.free = f
+        self.paths = [Path(segs + [last_seg])]; P = self.paths[0]
+        bounce_k = [q for q in range(kf + 1) if q not in set(esc)]
+        self.bounces_f = [hits[q] for q in bounce_k]
+        self.contacts = [(hits[q], P.segs[q + 1].x, P.segs[q + 1].y) for q in range(kf + 1)]
+        # the camera, frame by frame, and when (and where) every ring breaks
+        zf = np.ones(n + 2); cross = np.zeros(N); ang = np.zeros(N); cap = np.zeros(N)
+        ends = walls[1:] + [N]; self.smash = []                            # (hit, front done, settle done)
+        z_fin = min(zs[-1], ZOOM_FIT / rr[-1])
+        for j, e in enumerate(esc):
+            a, b, h = walls[j], ends[j], hits[e]; final = e == kf
+            nxt = hits[e + 1] if not final else n - 2
+            z0 = zs[j]; z1 = z_fin if final else zs[j + 1]; Rs1 = ZOOM_FIT if final else Rs[j + 1]
+            zf[h:] = z1
+            ex, ey = P.at(h); ga = math.atan2(ey - CY, ex - CX)
+            if final or e in chain:
+                dur = min(0.5 * FPS, 0.75 * (n - h)) if final else min(0.24 * FPS, 0.55 * (nxt - h))
+                settle = 0.0 if final else min(0.3 * FPS, nxt - h - dur)
+                punch = 1.0 if final else 1.12
+                lo = rr[a]; hi = max(rr[b - 1], lo + s)
+                fr = np.arange(h, int(h + dur) + 1)
+                u = np.clip((fr - h) / dur, 0, 1)
+                S = Rs[j] + (Rs1 * punch - Rs[j]) * (1 - (1 - u) ** 2)
+                zf[fr] = np.minimum(z0, S / (lo * (hi / lo) ** u))
+                ze = zf[fr[-1]]
+                if settle > 1:
+                    fs = np.arange(fr[-1] + 1, int(h + dur + settle) + 1); q = np.clip((fs - fr[-1]) / settle, 0, 1)
+                    zf[fs] = ze * (z1 / ze) ** (q * q * (3 - 2 * q))
+                cross[a:b] = h + dur * np.clip(np.log(rr[a:b] / lo) / math.log(hi / lo), 0, 1)
+                ang[a:b] = ga
+                self.smash.append((h, h + dur, h + dur + settle))
+            else:
+                fr = np.arange(h, nxt + 1); q = np.clip((fr - h) / max(1, nxt - h), 0, 1)
+                zf[fr] = z0 * (z1 / z0) ** (q * q * (3 - 2 * q))
+                ts = np.arange(h, nxt + 1e-6, 0.1)
+                xy = np.array([P.at(t) for t in ts]); zt = np.interp(ts, np.arange(len(zf)), zf)
+                wr = np.maximum.accumulate((np.hypot(xy[:, 0] - CX, xy[:, 1] - CY) + R0 + 1) / zt)
+                at = np.minimum(np.searchsorted(wr, rr[a:b]), len(ts) - 1); at[0] = 0
+                cross[a:b] = np.minimum(ts[at], nxt); ang[a:b] = np.arctan2(xy[at, 1] - CY, xy[at, 0] - CX)
+            cap[a:b] = np.maximum(0.0, nxt - cross[a:b])
+        cross = np.maximum.accumulate(cross)
+        self.zf = zf; self.cross, self.cross_ang = cross, ang
+        zx = np.interp(cross, np.arange(len(zf)), zf)
+        self.hw = np.minimum(0.5, 1.5 * R0 / np.maximum(1.0, rr * zx))        # each gap three ball radii on screen when it breaks
+        self.spin_r = spin; self.phase_r = ang - spin * cross / FPS
+        broken = np.searchsorted(cross, np.arange(n + 1), side='right')
+        self.opened = np.clip(broken / max(1, int(np.searchsorted(cross, T, side='right'))), 0, 1)
+        if self.eq == 'burst': self.opened = self.burst_curve()
+        # the streaks: each run of smashes back to back, and the count before it (the "-347" by the ball)
+        self.streaks = []
+        for h, d1, d2 in self.smash:
+            if self.streaks and h <= self.streaks[-1][1] + 0.1 * FPS: self.streaks[-1][1] = d2
+            else: self.streaks.append([h, max(d1, d2), int(np.searchsorted(cross, h - 0.5, side='right'))])
+        self.build_zoom_field(r, cap)
+
+    def build_zoom_field(self, r, cap):
+        """What does not change from frame to frame: every pixel's radius and angle (the maps from the polar grid the
+        breaks and gaps are drawn on), its colour (the record's light: gold in the middle to umber at the corners, by
+        screen radius), each ring's sheen and its mip-maps, and the noise the breaks eat round the rings with."""
+        N = self.N
+        wid, con = RING_WEIGHT[self.ring_weight]; self.wid = wid
+        sheen = 0.22 + 0.78 * np.array([r.random() for _ in range(N)]) ** con
+        sheen *= 1 + 0.2 * np.sin(np.arange(N) * 0.045 + r.uniform(0, 6))
+        sheen *= 1 + 0.07 * np.sin(np.arange(N) * 0.0061 + r.uniform(0, 6))    # wider bands that read once zoomed out
+        self.mips = ring_mips(sheen)
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        dx, dy = xx - CX, yy - CY; rad = np.hypot(dx, dy); th = np.arctan2(dy, dx)
+        Rc = math.hypot(max(CX, W - CX), max(CY, H - CY))
+        self.Nr = int(Rc) + 3; self.Np = 4 * self.Nr
+        q = np.clip(rad / Rc, 0, 1)
+        stops = np.array([0, 0.2, 0.45, 0.75, 1.0], np.float32); cols = np.array(RING_PAL[self.ring_pal][0], np.float32)
+        col = np.stack([np.interp(q, stops, cols[:, c]) for c in range(3)], -1).astype(np.float32)
+        light = 0.8 + 0.35 * np.cos(th - 2.3) ** 4
+        self.colL = (col * (0.8 * light)[..., None]).astype(np.float32)
+        self.map_ax = ((th + math.pi) / (2 * math.pi) * ZOOM_NA - 0.5).astype(np.float32); self.map_ry = rad.astype(np.float32)
+        self.map_px = (rad * 4 - 0.5).astype(np.float32); self.map_py = np.zeros_like(self.map_px)
+        self.th_a = ((np.arange(ZOOM_NA) + 0.5) / ZOOM_NA * 2 * math.pi - math.pi).astype(np.float32)
+        self.tq_a = (np.arange(ZOOM_NA) * 720 // ZOOM_NA).astype(np.int64)
+        grid = np.array([[r.random() for _ in range(40)] for _ in range(N // 30 + 2)], np.float32)
+        self.noise = cv2.resize(grid, (720, N), interpolation=cv2.INTER_LINEAR) ** 1.6
+        self.span = np.minimum(np.where(self.cross > self.hits[self.kf] - 0.5, 0.45, 0.32) * FPS, cap).astype(np.float32)
+        self.maxspan = float(self.span.max()) if N else 0.0
+        self.parts = np.zeros((0, 7), np.float32)                                  # world x, y, vx, vy, age, life, gravity
+        self.part_col = np.zeros((0, 3), np.float32)
+        self.zprev = float(self.zf[0])
+
+    def zoom_mask(self, i, z, broken):
+        """The polar grid (1 px rings of screen radius x ZOOM_NA angles): 1 where a ring stands, 0 where it has
+        broken (eaten round from where it broke, soft over one frame) or where its gap is, the gap's edges soft over a
+        pixel and, when the rings are closer than a pixel, only as dark as the share of the pixel that ring is."""
+        Na, Nr, N = ZOOM_NA, self.Nr, self.N; t = i / FPS; sp = self.s * z
+        rows = np.arange(Nr, dtype=np.float64)
+        u = (rows / z - ZOOM_IN) / self.s; j = np.clip(np.rint(u), 0, N - 1).astype(np.int64)
+        ok = (u > -0.5) & (u < N - 0.5)
+        cr, spn = self.cross[j], self.span[j]
+        M = np.zeros((Nr, Na + 1), np.float32)
+        alive = ok & (i < cr); dying = ok & (cr <= i) & (i < cr + spn)
+        M[alive] = 1.0
+        dy = np.flatnonzero(dying)
+        if len(dy):
+            jd = j[dy]
+            far = np.abs((self.th_a[None, :] - self.cross_ang[jd, None] + math.pi) % (2 * math.pi) - math.pi) / math.pi
+            D = cr[dy, None] + spn[dy, None] * (0.45 * far + 0.55 * self.noise[jd][:, self.tq_a])
+            M[dy, :Na] = np.clip(D - i, 0, 1)
+        wall = self.rr[broken] * z if broken < N else 0.0
+        gr = np.flatnonzero((alive | dying) & (rows < wall + 170))
+        if len(gr):
+            jg = j[gr]; c = self.phase_r[jg] + self.spin_r[jg] * t
+            dd = np.abs((self.th_a[None, :] - c[:, None] + math.pi) % (2 * math.pi) - math.pi)
+            gm = np.clip((dd - self.hw[jg, None]) * rows[gr, None] + 0.5, 0, 1)
+            M[gr, :Na] *= (1 - min(1.0, sp) * (1 - gm)).astype(np.float32)
+        M[:, Na] = M[:, 0]
+        return M
+
+    def frame_zoom(self, i):
+        t = i / FPS; fl = float(self.flash[i]) if i < self.n else 0.0; z = float(self.zf[min(i, len(self.zf) - 1)])
+        def P(x, y): return (int(round(x * 16)), int(round(y * 16)))
+        broken = int(np.searchsorted(self.cross, i, side='right')); left = self.N - broken
+        # ---- the field: the radial profile (antialiased, ring_profile) times the polar mask (breaks and gaps)
+        prof = ring_profile((np.arange(self.Np) + 0.5) / 4, z, ZOOM_IN, self.s, self.mips, self.wid)[None, :]
+        val = cv2.remap(prof, self.map_px, self.map_py, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+        val *= cv2.remap(self.zoom_mask(i, z, broken), self.map_ax, self.map_ry, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+        lit = self.colL * val[..., None]
+        # ---- the trail is on screen: when the camera pulls back it shrinks with the world
+        if abs(z / self.zprev - 1) > 1e-4:
+            k = z / self.zprev; A2 = np.float32([[k, 0, CX * (1 - k)], [0, k, CY * (1 - k)]])
+            self.trail_img = cv2.warpAffine(self.trail_img, A2, (W, H), flags=cv2.INTER_LINEAR)
+            self.prev = {b: (CX + (px - CX) * k, CY + (py - CY) * k) for b, (px, py) in self.prev.items()}
+        self.zprev = z
+        lit += self.trail_img
+        # ---- the wall (the innermost ring standing, lit): in a smash it is the shockwave's front, racing out
+        smash = any(h <= i <= d1 + 2 for h, d1, _ in self.smash)
+        if left > 0:
+            wj = broken; Rw = float(self.rr[wj]) * z; g = self.phase_r[wj] + self.spin_r[wj] * t; hw = self.hw[wj]
+            if Rw < 1.2 * math.hypot(W, H):
+                c = np.array(self.rim_col, np.float32) * min(1.0, 0.7 + 0.6 * fl)
+                if smash: cv2.ellipse(lit, P(CX, CY), (int(Rw * 16), int(Rw * 16)), 0, 0, 360, tuple(float(v) * 0.45 for v in c), 9, cv2.LINE_AA, 4)
+                cv2.ellipse(lit, P(CX, CY), (int(Rw * 16), int(Rw * 16)), 0, math.degrees(g + hw), math.degrees(g + 2 * math.pi - hw), tuple(float(v) for v in c), 3, cv2.LINE_AA, 4)
+        # ---- shattering arcs: sampled where the rings are breaking this frame, flying out in the world's scale
+        self.spawn_arcs(i, z)
+        flat = lit.reshape(-1, 3)
+        if len(self.parts):
+            ps = self.parts; dt = 1.0 / FPS
+            ps[:, 0] += ps[:, 2] * dt; ps[:, 1] += ps[:, 3] * dt; ps[:, 2] *= 0.985; ps[:, 3] = ps[:, 3] * 0.985 + ps[:, 6] * dt; ps[:, 4] += dt
+            keep = ps[:, 4] < ps[:, 5]; self.parts = ps = ps[keep]; self.part_col = self.part_col[keep]
+            fade = (1 - ps[:, 4] / ps[:, 5])[:, None] ** 1.5
+            for kk in range(6):                                                     # a streak: 50 ms of its flight
+                x = CX + z * (ps[:, 0] - ps[:, 2] * 0.01 * kk); y = CY + z * (ps[:, 1] - ps[:, 3] * 0.01 * kk)
+                ok = (x >= 0) & (x < W - 1) & (y >= 0) & (y < H - 1)
+                np.add.at(flat, y[ok].astype(np.int64) * W + x[ok].astype(np.int64), self.part_col[ok] * fade[ok] * (0.6 - 0.08 * kk))
+        # ---- a bounce: the wall flashes where it was hit
+        kc = bisect.bisect_right(self.bounces_f, i) - 1
+        if kc >= 0 and (i - self.bounces_f[kc]) < 0.3 * FPS:
+            h = self.bounces_f[kc]; u = (i - h) / (0.3 * FPS); x, y = self.paths[0].at(h)
+            q = math.atan2(y - CY, x - CX); Rw = math.hypot(x - CX, y - CY) + self.R0
+            cv2.circle(lit, P(CX + Rw * math.cos(q), CY + Rw * math.sin(q)), int((10 + 60 * u ** 0.6) * 16), (255 * (1 - u), 225 * (1 - u), 160 * (1 - u)), 3, cv2.LINE_AA, 4)
+        # ---- the ball's trail and glow
+        x, y = self.paths[0].at(i)
+        self.trail_img *= {'long': 0.93, 'short': 0.80, 'ribbon': 0.965}[self.trail] ** (30.0 / FPS)
+        px0, py0 = self.prev.get(0, (x, y))
+        if math.hypot(x - px0, y - py0) < 400:
+            cv2.line(self.trail_img, P(px0, py0), P(x, y), tuple(0.9 * float(c) for c in self.glow_col), max(2, int(1.2 * self.R0)), cv2.LINE_AA, 4)
+        self.prev[0] = (x, y)
+        cv2.circle(lit, P(x, y), int((self.R0 + 9) * 16), tuple(float(c) for c in self.glow_col), -1, cv2.LINE_AA, 4)
+        # ---- the shake: a kick on every smash, gone in ~0.35 s
+        sx = sy = 0.0
+        for h, _, _ in self.smash:
+            if 0 <= i - h < 0.4 * FPS:
+                a = (12.0 if h == self.hits[self.kf] else 7.0) * math.exp(-(i - h) / (0.1 * FPS))
+                rq = np.random.default_rng(i * 31 + 7); sx += a * rq.uniform(-1, 1); sy += a * rq.uniform(-1, 1)
+        if abs(sx) + abs(sy) > 0.3:
+            lit = cv2.warpAffine(lit, np.float32([[1, 0, sx], [0, 1, sy]]), (W, H), borderMode=cv2.BORDER_REFLECT_101)
+        np.clip(lit, 0, 255, out=lit)
+        im = Image.fromarray(lit.astype(np.uint8)); d = ImageDraw.Draw(im); self.text_escape(d, t, left, i)
+        self.streak_text(d, i, broken, x + sx, y + sy)
+        out = np.array(im); self.counter(out, left, i)
+        cv2.circle(out, P(x + sx, y + sy), int((self.R0 + 2) * 16), (30, 12, 0), -1, cv2.LINE_AA, 4)
+        cv2.circle(out, P(x + sx, y + sy), int(self.R0 * 16), (255, 250, 236), -1, cv2.LINE_AA, 4)
+        return out
+
+    def spawn_arcs(self, i, z):
+        """New flying pieces: random points on the rings that are breaking, kept where the break reaches them this
+        frame (as the mask draws it), each a short arc of its ring flung outward, in world coordinates."""
+        if i <= 0 or not self.N: return
+        a = int(np.searchsorted(self.cross, i - self.maxspan - 1, side='left')); b = int(np.searchsorted(self.cross, i, side='right'))
+        if b <= a: return
+        rng = np.random.default_rng(i * 7919 + 13)
+        m = 6000
+        j = rng.integers(a, b, m); th = rng.uniform(-math.pi, math.pi, m)
+        far = np.abs((th - self.cross_ang[j] + math.pi) % (2 * math.pi) - math.pi) / math.pi
+        tq = ((th + math.pi) / (2 * math.pi) * 720).astype(np.int64) % 720
+        D = self.cross[j] + self.span[j] * (0.45 * far + 0.55 * self.noise[j, tq])
+        sel = np.flatnonzero((D > i - 1) & (D <= i))
+        # roughly how many points broke this frame, not how many were drawn: more rings breaking, more pieces
+        want = int(min(700, 25 + 2.5 * (b - a) * len(sel) / m * 40))
+        if len(sel) > want: sel = rng.choice(sel, want, replace=False)
+        if not len(sel): return
+        j, th = j[sel], th[sel]; R = self.rr[j]
+        cx, sy_ = np.cos(th), np.sin(th)
+        sp = rng.uniform(60, 520, len(j)) / z; tg = rng.uniform(-280, 280, len(j)) / z
+        new = np.stack([R * cx, R * sy_, cx * sp - sy_ * tg, sy_ * sp + cx * tg, np.zeros(len(j)), rng.uniform(0.3, 1.0, len(j)), np.full(len(j), 380.0 / z)], 1).astype(np.float32)
+        px = np.clip((CX + z * R * cx).astype(np.int64), 0, W - 1); py = np.clip((CY + z * R * sy_).astype(np.int64), 0, H - 1)
+        colr = self.colL[py, px] * self.mips[0][j, None]
+        self.parts = np.concatenate([self.parts, new])[-9000:]
+        self.part_col = np.concatenate([self.part_col, np.minimum(255, colr * 3.0 + 40)])[-9000:]
+
+    def streak_text(self, d, i, broken, x, y):
+        """While the ball smashes out, the rings it has broken in this run by it ("-347"), counted from the sim."""
+        for h, end, before in self.streaks:
+            if h <= i <= end + 0.5 * FPS:
+                k = broken - before
+                if k < 2: return
+                s = '−{:,}'.format(k); fn = font(58); tw = d.textlength(s, font=fn)
+                # beside the ball on its outer side (away from the big count), inside the text box, off the count's band
+                ux, uy = x - CX, y - CY; un = math.hypot(ux, uy) or 1.0; ux, uy = ux / un, uy / un
+                tx = min(max(x + 75 * ux - tw / 2, LEFT), RIGHT - tw); ty = min(max(y + 75 * uy - 30, TOP + 200), BOTTOM - 130)
+                if CY - 200 < ty < CY + 175: ty = CY - 200 if ty < CY - 10 else CY + 175
+                d.text((tx, ty), s, font=fn, fill=(255, 236, 200), stroke_width=5, stroke_fill=(20, 10, 4))
+                return
+
     def build_field(self, r, cap):
         """Everything about a pixel that does not change: which ring it is on, its colour, and when it dies; and the
         pixels of every ring sorted by angle, so a ring's gap is one searchsorted range. A frame then costs one
@@ -511,6 +881,7 @@ class Video:
         return self.gpix[off + np.arange(tot)]
 
     def frame_escape(self, i):
+        if getattr(self, 'mode', 'classic') == 'zoom': return self.frame_zoom(i)
         t = i / FPS; fl = float(self.flash[i]) if i < self.n else 0.0
         def P(x, y): return (int(round(x * 16)), int(round(y * 16)))
         broken = int(np.searchsorted(self.cross, i, side='right')); left = self.N - broken
@@ -785,7 +1156,9 @@ class Video:
         os.remove(tmp); os.remove(aud)
         if r.returncode: sys.exit('mux failed')
         rec = K.record()
-        if self.scene == 'escape': rec['plan'] = {'looks': {'rings': self.N, 'ring_palette': self.ring_pal, 'ring_weight': self.ring_weight}}
+        if self.scene == 'escape':
+            rec['plan'] = {'looks': {'rings': self.N, 'ring_palette': self.ring_pal, 'ring_weight': self.ring_weight}}
+            if self.mode == 'zoom': rec['plan']['looks'].update(spacing=round(self.s, 2), smashes=len(self.smash) - 1, zoom_out=round(1 / float(self.zf[self.n - 1]), 1))
         json.dump(rec, open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
 
 
