@@ -1,12 +1,53 @@
 {
-  "generated_at": "2026-11-29T16:16:50.667707Z",
+  "generated_at": "2026-11-30T08:31:51.691752Z",
   "items": [
     {
-      "id": "508a7058-45de-4e1d-b5ef-36aefa432884",
-      "scheduled_for": "2026-11-29T12:22:00-05:00",
-      "rendered_at": "2026-11-29T16:16:50.667707Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-11-29/508a7058-45de-4e1d-b5ef-36aefa432884.mp4",
-      "caption": "i'm in my \"tells everyone i'm focusing on school\" while texting 4 guys era\n🎧 Prologue: Before – @close__quarters #college #collegelife #relatable",
+      "id": "3f60db49-6980-40ab-9b63-1da324c037dc",
+      "scheduled_for": "2026-11-30T12:22:00-05:00",
+      "rendered_at": "2026-11-30T08:31:51.691752Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-11-30/3f60db49-6980-40ab-9b63-1da324c037dc.mp4",
+      "caption": "we met at a party, hooked up, and now we sit next to each other in organic chemistry\n🎧 Epilogue: Dismissal – @close__quarters #college #collegelife #relatable",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.613,
+        "anchor_y": 0.27,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Epilogue: Dismissal. band: @close__quarters. album: EDUCATION, out now",
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "24ea37a5-5390-42ed-968f-36de5a657b32",
+      "scheduled_for": "2026-11-30T17:52:00-05:00",
+      "rendered_at": "2026-11-30T08:31:51.691752Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-11-30/24ea37a5-5390-42ed-968f-36de5a657b32.mp4",
+      "caption": "you say \"quick pregame\". i say \"i have an 8am\". we both know where this goes and it isn't the 8am\n🎧 Notta Problem – @close__quarters #college #collegelife #relatable",
       "title": null,
       "parts": {
         "hook": "hook_02.mp4",
@@ -16,8 +57,8 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.611,
-        "anchor_y": 0.489,
+        "anchor_x": 0.721,
+        "anchor_y": 0.634,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -28,77 +69,16 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "prologue",
+      "creative": "notta_problem",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
-      "posts": [
-        {
-          "account": "college_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-69cc724a-2a01-418c-8e57-a4646a0173b0",
-          "last_error": null,
-          "scheduled_for": "2026-11-29T12:22:00-05:00"
-        }
-      ],
+      "first_comment": "this one is set to Notta Problem by @close__quarters, off EDUCATION",
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "87b4666c-597a-421f-9757-f1979ffc58c9",
-      "scheduled_for": "2026-11-29T17:52:00-05:00",
-      "rendered_at": "2026-11-29T16:16:50.667707Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-11-29/87b4666c-597a-421f-9757-f1979ffc58c9.mp4",
-      "caption": "rushed a sorority for the sisterhood and stayed for the frat formals\n🎧 Recess (Rewind) – @close__quarters #college #relatable #studentlife",
-      "title": null,
-      "parts": {
-        "hook": "hook_01.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.507,
-        "anchor_y": 0.503,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Recess (Rewind) · @close__quarters · EDUCATION (2026)",
-      "posts": [
-        {
-          "account": "college_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-8ac2a9e5-2deb-4bd6-974f-ca2b0b3e7fcc",
-          "last_error": null,
-          "scheduled_for": "2026-11-29T17:52:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
