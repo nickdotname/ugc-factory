@@ -92,14 +92,15 @@ jobs:
         if: steps.kokoro.outputs.version != ''
         run: python -c "import sys; sys.path.insert(0, 'studio'); import voice; voice.warm(voice.VOICES['lowpoly_stories']); print('narrator ready')" || echo "::warning::the narrator's model could not be fetched; tonight's stories are silent"
 
-      # Remotion (remotion/, studio/remotion.py) draws the text pages' `engine: remotion` half of the A/B. Only on runs
-      # that render a text page (a notes style in nightly.yaml, or a --only of a notes_* campaign);
-      # without it text_video.py draws everything with PIL and records no engine knob. Never stops the run.
+      # Remotion (remotion/, studio/remotion.py) draws the low-poly story page's `engine: remotion` half of the A/B
+      # (remotion/src/TownStory.tsx, React Three Fiber). Only on runs that render it (the lowpoly style in nightly.yaml,
+      # or a --only of lowpoly_stories); without it lowpoly_video.py draws everything with Blender and records no engine
+      # knob. The text pages stay on PIL (2026-11-29). Never stops the run.
       - name: Does tonight use Remotion?
         id: remotion
         run: |
-          # 2026-11-29: the notes pages stay on PIL; Remotion is installed only for a style that uses it (none yet).
-          use=
+          if [ -n "$CAMPAIGN" ]; then case "$CAMPAIGN" in lowpoly_stories) use=1 ;; *) use= ;; esac
+          elif grep -q "style: lowpoly" studio/nightly.yaml; then use=1; fi
           echo "use=${use:-}" >> "$GITHUB_OUTPUT"; echo "remotion: ${use:-no}"
 
       - uses: actions/setup-node@v4
@@ -111,7 +112,7 @@ jobs:
 
       - name: Install Remotion
         if: steps.remotion.outputs.use == '1'
-        run: cd remotion && npm ci --no-audit --no-fund || echo "::warning::npm ci failed; tonight's text pages are drawn with PIL"
+        run: cd remotion && npm ci --no-audit --no-fund || echo "::warning::npm ci failed; tonight's low-poly stories are drawn with Blender"
 
       # Chrome Headless Shell (~90 MB), which `npm ci` does not fetch; restored after npm ci (which empties node_modules).
       - name: Cache Remotion's browser
@@ -123,7 +124,7 @@ jobs:
 
       - name: Fetch Remotion's browser
         if: steps.remotion.outputs.use == '1'
-        run: cd remotion && (npx --no-install remotion browser ensure >/dev/null && echo "browser ready") || { echo "::warning::no Chrome for Remotion; tonight's text pages are drawn with PIL"; rm -rf node_modules/@remotion/cli; }
+        run: cd remotion && (npx --no-install remotion browser ensure >/dev/null && echo "browser ready") || { echo "::warning::no Chrome for Remotion; tonight's low-poly stories are drawn with Blender"; rm -rf node_modules/@remotion/cli; }
 
       # Never allowed to stop the videos being made: it reports what it could not read and carries on.
       - name: Read the numbers

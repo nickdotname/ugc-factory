@@ -1,0 +1,55 @@
+# Does Remotion's 3D town (remotion/src/TownStory.tsx, @remotion/three) render on a GitHub runner, with no GPU (WebGL
+# through ANGLE + SwiftShader, remotion.config.ts `swangle`), and how long does a 20 s story take? Renders the fixture
+# story (remotion/fixtures/town_giant.json: "giant" on Talk, 600 frames) and a few stills, and keeps them as an artifact.
+# Nothing is posted, uploaded to a library or committed.
+name: remotion-check
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["remotion/**", ".github/workflows/remotion-check.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  town:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - name: Install Remotion
+        run: cd remotion && npm ci --no-audit --no-fund
+      - name: Cache Remotion's browser
+        uses: actions/cache@v4
+        with:
+          path: remotion/node_modules/.remotion
+          key: remotion-browser-${{ runner.os }}-${{ hashFiles('remotion/package-lock.json') }}
+      - name: Fetch Remotion's browser
+        run: cd remotion && npx --no-install remotion browser ensure
+      - name: Typecheck
+        run: cd remotion && npx --no-install tsc --noEmit
+      - name: Stills
+        run: |
+          cd remotion && mkdir -p ../out
+          npx --no-install remotion bundle src/index.ts --out-dir build --public-dir ../fonts --log=error
+          for f in 0 200 330 380 440 590; do
+            npx --no-install remotion still build TownStory ../out/still_$f.png --props=fixtures/town_giant.json --frame=$f --log=error
+          done
+      - name: Render 20 s (600 frames)
+        run: |
+          cd remotion
+          s=$(date +%s)
+          npx --no-install remotion render build TownStory ../out/town_giant.mp4 --props=fixtures/town_giant.json --codec=h264 --crf=20 \
+            --x264-preset=medium --pixel-format=yuv420p --muted --concurrency=4 --log=error --timeout=60000
+          echo "render: $(( $(date +%s) - s )) s for 600 frames on $(nproc) vCPUs" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: town-check
+          path: out/
+          retention-days: 7
