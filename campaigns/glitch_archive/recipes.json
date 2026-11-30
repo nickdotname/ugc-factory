@@ -981,6 +981,124 @@
     ]
    ],
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_glitch_944086.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "glitch",
+   "seed": 944086,
+   "window": [
+    58.23,
+    70.51
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "bed",
+    "main": "mosh",
+    "opener": "clean",
+    "accent": "blocks",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "cut": "tight"
+   },
+   "chosen": "set",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.7,
+    "bass": 0.75,
+    "other": 0.5
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "commons:File:Artemis II\u2019s SLS rocket lifted off from Launch Pad 39B at NASA\u2019s Kennedy Space Center (Official NASA Recap).webm",
+    "nasa:KSC-19850101-MH-NAS01-0001-Apollo_11_Buzz_Aldrin_Experts-B_2141",
+    "nasa:NASA Remembers Apollo Astronaut Michael Collins"
+   ],
+   "segments": [
+    [
+     "nasa:KSC-19850101-MH-NAS01-0001-Apollo_11_Buzz_Aldrin_Experts-B_2141",
+     1915.7,
+     1919.57
+    ],
+    [
+     "nasa:NASA Remembers Apollo Astronaut Michael Collins",
+     46.6,
+     50.13
+    ],
+    [
+     "commons:File:Artemis II\u2019s SLS rocket lifted off from Launch Pad 39B at NASA\u2019s Kennedy Space Center (Official NASA Recap).webm",
+     55.87,
+     61.4
+    ]
+   ],
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-11-30",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_glitch_453695.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "glitch",
+   "seed": 453695,
+   "window": [
+    23.21,
+    35.28
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "rocket",
+    "mode": "bed",
+    "main": "points",
+    "opener": "melt",
+    "accent": "blocks",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "cut": "tight"
+   },
+   "chosen": "set",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.73,
+    "bass": 0.34,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "rocket:03a6e97530909cd8.mp4",
+    "rocket:23ac46c930919aa4.mp4",
+    "rocket:45a50cd12b51f98a.mp4",
+    "rocket:6c93815e9eadf65e.mp4"
+   ],
+   "segments": [
+    [
+     "rocket:23ac46c930919aa4.mp4",
+     0.64,
+     4.83
+    ],
+    [
+     "rocket:45a50cd12b51f98a.mp4",
+     4.91,
+     7.0
+    ],
+    [
+     "rocket:03a6e97530909cd8.mp4",
+     0.07,
+     2.24
+    ],
+    [
+     "rocket:6c93815e9eadf65e.mp4",
+     0.0,
+     4.36
+    ]
+   ],
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -1004,6 +1122,10 @@
    "pace": {
     "1": 1.0,
     "2": 3.0
+   },
+   "opener": {
+    "clean": 3.0,
+    "melt": 1.0
    }
   }
  },
@@ -1037,6 +1159,17 @@
    "label": [
     "rec",
     "none"
+   ],
+   "main": [
+    "mosh",
+    "track",
+    "sort",
+    "slit",
+    "points"
+   ],
+   "opener": [
+    "clean",
+    "melt"
    ]
   }
  }
