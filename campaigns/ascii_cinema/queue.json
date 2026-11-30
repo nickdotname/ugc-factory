@@ -93,9 +93,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e3e562e5-39af-4a1a-907f-25cebeb9a55e",
           "last_error": null,
           "scheduled_for": "2026-11-30T19:25:00-05:00"
         }
@@ -104,7 +104,7 @@
         "instagram": "from arm's length it's a movie. up close it's text\n🎧 Fixation – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nlink in bio to stream Fixation"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
