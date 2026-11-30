@@ -1,77 +1,24 @@
 {
-  "generated_at": "2026-11-29T13:35:24.385139Z",
+  "generated_at": "2026-11-30T08:31:54.173358Z",
   "items": [
     {
-      "id": "13043787-7959-44fd-9c2f-29e6818b3106",
-      "scheduled_for": "2026-11-29T12:24:00-05:00",
-      "rendered_at": "2026-11-29T09:34:20.484624Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-11-29/13043787-7959-44fd-9c2f-29e6818b3106.mp4",
-      "caption": "1,200,000 agents. three rules. no plan\n🎧 Full Ride – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding",
+      "id": "b6b4a836-f982-43f6-9f50-26bc37123bfe",
+      "scheduled_for": "2026-11-30T12:24:00-05:00",
+      "rendered_at": "2026-11-30T08:31:54.173358Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-11-30/b6b4a836-f982-43f6-9f50-26bc37123bfe.mp4",
+      "caption": "nobody drew this. it grew\n🎧 Full Ride – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.558,
-        "anchor_y": 0.577,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "full_ride",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Full Ride by @close__quarters, off EDUCATION",
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-35cd56c5-db07-4095-884a-6338526a5754",
-          "last_error": null,
-          "scheduled_for": "2026-11-29T12:24:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "1,200,000 agents. three rules. no plan\n🎧 Full Ride – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nstream Full Ride: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "bebed95d-141e-4ec9-9177-77a9adc4bfc4",
-      "scheduled_for": "2026-11-29T17:54:00-05:00",
-      "rendered_at": "2026-11-29T09:34:20.484624Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-11-29/bebed95d-141e-4ec9-9177-77a9adc4bfc4.mp4",
-      "caption": "it looks alive. it is arithmetic\n🎧 Fixation – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.556,
-        "anchor_y": 0.356,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.593,
+        "anchor_y": 0.648,
+        "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -81,28 +28,18 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "fixation",
+      "creative": "full_ride",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "music: Fixation · @close__quarters · EDUCATION (2026)",
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-30e430d0-8275-47d9-9981-3fd61f421827",
-          "last_error": null,
-          "scheduled_for": "2026-11-29T17:54:00-05:00"
-        }
-      ],
+      "first_comment": "🎧 the song is Full Ride by @close__quarters, from their album EDUCATION",
+      "posts": [],
       "captions": {
-        "instagram": "it looks alive. it is arithmetic\n🎧 Fixation – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nFixation is out now. link in bio to stream it"
+        "instagram": "nobody drew this. it grew\n🎧 Full Ride – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
