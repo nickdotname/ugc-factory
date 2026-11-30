@@ -1807,19 +1807,28 @@ def _without_repeats(
     subjects = _clip_subjects(config, subject) if subject and nights > 0 else {}
     if not subjects:
         return list(ready[:need])
-    held = _held_subjects(history, account, subjects, now - timedelta(days=nights), outbox_dir or REPO_ROOT / OUTBOX_DIR)
+    # The window scales with how many subjects there are to rotate through: an account that posts 3 a day from 2 race
+    # topics can't go 3 days without a repeat, and a 3-day hold booked nothing at all (2026-11-30: races, cinema,
+    # glitch and 8bit.tests got 0 of their posts). With `distinct` subjects at `per_day` posts a day, a subject waits
+    # (distinct - 1) / per_day days, at most REPEAT_NIGHTS: the subjects come round evenly and never back to back.
+    distinct = len({v for hooks in subjects.values() for v in hooks.values()})
+    per_day = max(1, int(getattr(config.posting, "posts_per_day", 1) or 1))
+    days = min(float(nights), max(distinct - 1, 0) / per_day)
+    held = _held_subjects(history, account, subjects, now - timedelta(days=days), outbox_dir or REPO_ROOT / OUTBOX_DIR) if days > 0 else {}
+    gap = max(distinct - 1, 0)                     # inside one batch: the same subject waits this many items
     out: list[QueueItem] = []
+    order: list[str] = []
     for item in ready:
         if len(out) >= need:
             break
         variant = item.variants.get(account)
         hook = (variant.parts.get("hook") if variant else None) or item.parts.get("hook", "")
         subj = (subjects.get(item.creative) or {}).get(hook)
-        if subj and subj in held:
-            log.info("same_subject_held_back", item_id=item.id, subject=subj, held_by=held[subj], days=nights)
+        if subj and (subj in held or (gap and subj in order[-gap:])):
+            log.info("same_subject_held_back", item_id=item.id, subject=subj, held_by=held.get(subj, "this batch"), days=round(days, 2))
             continue
         if subj:
-            held[subj] = item.id
+            order.append(subj)
         out.append(item)
     return out
 
