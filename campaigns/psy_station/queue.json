@@ -34,12 +34,23 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
-      "posts": [],
+      "caption_knobs": {},
+      "posts": [
+        {
+          "account": "psychedelic_station_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-02T17:53:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "nothing here was filmed. a few lines of maths drew it from one song\n🎧 Prologue: Before – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
