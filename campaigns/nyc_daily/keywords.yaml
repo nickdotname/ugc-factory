@@ -1,0 +1,12 @@
+# Search keyword lines for the kw caption A/B (src/captions.py; docs/brain/styles.md "Captions").
+# Key: the clip's studio style, or <style>-<value> for a knob in KW_KNOBS (that wins over the plain style).
+# Every line under a key must be TRUE of every video that key can land on: 3-6 plain search terms, words people
+# search, no hype. A clip whose style has no key gets no line.
+nyc:
+  - [new york city, nyc, nyc aesthetic, new york]
+nyc-walk:
+  - [nyc aesthetic, new york city, nyc walk, city vibes]
+  - [new york, nyc, city walk, nyc aesthetic]
+nyc-meme:
+  - [nyc memes, new york memes, new york city, nyc]
+  - [new york life, nyc memes, living in nyc, new york city]

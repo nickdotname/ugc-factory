@@ -1,0 +1,22 @@
+# Search keyword lines for the kw caption A/B (src/captions.py; docs/brain/styles.md "Captions").
+# Key: the clip's studio style, or <style>-<value> for a knob in KW_KNOBS (that wins over the plain style).
+# Every line under a key must be TRUE of every video that key can land on: 3-6 plain search terms, words people
+# search, no hype. A clip whose style has no key gets no line.
+physics-square:
+  - [ball in a square, bouncing ball, physics simulation, satisfying physics]
+physics-rings:
+  - [ball escape, rotating rings, bouncing ball, physics simulation]
+  - [escape the rings, bouncing ball, physics simulation, satisfying]
+physics-circle:
+  - [ball in a circle, bouncing ball, physics simulation, satisfying physics]
+  - [bouncing ball, circle, gravity simulation, satisfying]
+physics-escape:
+  - [ring escape, ball escape, bouncing ball, physics simulation]
+  - [escape the rings, satisfying physics, ball escape, simulation]
+fluid:
+  - [fluid simulation, wind tunnel, airflow, computational fluid dynamics]
+  - [fluid dynamics, lattice boltzmann, wind tunnel, vortex shedding]
+  - [airflow simulation, aerodynamics, cfd, fluid simulation]
+stopit:
+  - [low poly, 3d animation, satisfying loop, perfect timing]
+  - [satisfying animation, low poly, loop, procedural animation]

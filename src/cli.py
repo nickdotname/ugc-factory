@@ -51,6 +51,7 @@ from src.assets import (
     github_token_from_env,
     fetch_library,
 )
+from src.captions import cap_post, keyword_key, load_keywords, pick_keywords, with_keywords
 from src.clips import filter_library, kind_of, load_roster, roster_path, save_roster
 from src.config import (
     CampaignConfig,
@@ -924,6 +925,7 @@ def _render(
     clip_styles = _clip_banks(config, campaign_dir)
     voiced = _voiced_clips(config)
     clip_cards = _clip_cards(config)
+    clip_keywords = _clip_keywords(config, campaign_dir)
     style_banks: dict[tuple[str, str], list[Description]] = {}
     for name, res in resources.items():
         for style in sorted(set(clip_styles.get(name, {}).values())):
@@ -1273,6 +1275,37 @@ def _render(
             if line
         ] if use_funnel else []
         first_comment = comments[turn % len(comments)] if comments else None
+        # Search keywords (the kw A/B, src/captions.py): one line after the main line, before the hashtags, on every
+        # Instagram caption of this video; then the five-hashtag cap over caption and first comment.
+        caption_knobs: dict[str, str] = {}
+        kw_lines = clip_keywords.get(creative_name, {}).get(selection.hook) if pinned is None else None
+        kw_line = ""
+        if kw_lines:
+            caption_knobs["kw"], kw_line = pick_keywords(kw_lines, item_id)
+
+        if kw_line and check_description(with_keywords(caption, kw_line), Service.INSTAGRAM):
+            # Too long with the line on: the caption someone wrote wins, and the record says what went out.
+            kw_line, caption_knobs["kw"] = "", "none"
+
+        def _for_instagram(text: str) -> str:
+            added = with_keywords(text, kw_line)
+            if added != text and not check_description(added, Service.INSTAGRAM):
+                text = added
+            return cap_post(text, first_comment)[0]
+
+        if config.buffer.service is Service.INSTAGRAM:
+            caption = _for_instagram(caption)
+        if Service.INSTAGRAM.value in net_captions:
+            net_captions[Service.INSTAGRAM.value] = _for_instagram(net_captions[Service.INSTAGRAM.value])
+        files = [
+            (a, p, v.model_copy(update={"caption": _for_instagram(v.caption)}))
+            if v.caption is not None
+            and (by_account[a].network if a is not None else config.buffer.service) is Service.INSTAGRAM
+            else (a, p, v)
+            for a, p, v in files
+        ]
+        if first_comment:
+            first_comment = cap_post(caption, first_comment)[1]
         rendered.append((
             QueueItem(
                 id=item_id,
@@ -1290,6 +1323,7 @@ def _render(
                 accounts=accounts,
                 lineup_id=pinned.id if pinned is not None else None,
                 first_comment=first_comment or None,
+                caption_knobs=caption_knobs,
             ),
             selection,
             creative_name,
@@ -1343,6 +1377,7 @@ def _render(
                 creative=creative_name,
                 overlay=item.overlay,
                 lineup_id=item.lineup_id,
+                caption_knobs=item.caption_knobs,
                 variants={
                     name: {
                         "hook": v.parts.get("hook", ""),
@@ -2772,6 +2807,23 @@ def _clip_banks(config: CampaignConfig, campaign_dir: Path) -> dict[str, dict[st
                 key = f"{key}-{knobs[knob]}"
                 break
         out.setdefault(str(entry["creative"]), {})[str(entry["clip"])] = key
+    return out
+
+
+def _clip_keywords(config: CampaignConfig, campaign_dir: Path) -> dict[str, dict[str, list[tuple[str, ...]]]]:
+    """creative -> clip -> the keyword lines (src/captions.py) its caption may carry, from the campaign's
+    keywords.yaml by the clip's style and knobs (recipes.json). Clips with no matching key are left out."""
+    bank = load_keywords(campaign_dir)
+    if not bank:
+        return {}
+    out: dict[str, dict[str, list[tuple[str, ...]]]] = {}
+    for entry in _recipes(config):
+        if not (entry.get("style") and entry.get("creative") and entry.get("clip")):
+            continue
+        raw = entry.get("knobs")
+        key = keyword_key(str(entry["style"]), raw if isinstance(raw, dict) else {}, bank)
+        if key:
+            out.setdefault(str(entry["creative"]), {})[str(entry["clip"])] = bank[key]
     return out
 
 

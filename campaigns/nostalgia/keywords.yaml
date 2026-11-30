@@ -1,0 +1,17 @@
+# Search keyword lines for the kw caption A/B (src/captions.py; docs/brain/styles.md "Captions").
+# Key: the clip's studio style, or <style>-<value> for a knob in KW_KNOBS (that wins over the plain style).
+# Every line under a key must be TRUE of every video that key can land on: 3-6 plain search terms, words people
+# search, no hype. A clip whose style has no key gets no line.
+liminal:
+  - [liminal spaces, vhs aesthetic, nostalgia, camcorder]
+  - [liminal space, vhs, nostalgiacore, 2000s nostalgia]
+liminal-backrooms:
+  - [backrooms, liminal spaces, vhs aesthetic, found footage aesthetic]
+liminal-playplace:
+  - [playplace, ball pit, liminal spaces, 2000s nostalgia]
+liminal-rink:
+  - [roller rink, liminal spaces, vhs aesthetic, childhood nostalgia]
+liminal-lab:
+  - [computer lab, school nostalgia, liminal spaces, vhs aesthetic]
+liminal-mall:
+  - [dead mall, liminal spaces, vhs aesthetic, mall nostalgia]

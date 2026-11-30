@@ -1,0 +1,13 @@
+# Search keyword lines for the kw caption A/B (src/captions.py; docs/brain/styles.md "Captions").
+# Key: the clip's studio style, or <style>-<value> for a knob in KW_KNOBS (that wins over the plain style).
+# Every line under a key must be TRUE of every video that key can land on: 3-6 plain search terms, words people
+# search, no hype. A clip whose style has no key gets no line.
+cinema:
+  - [ascii art, ascii video, public domain film, terminal art]
+  - [ascii animation, text art, terminal, public domain footage]
+cinema-comedy:
+  - [silent comedy, silent film, ascii art, public domain film]
+  - [old comedy films, silent era, ascii video, public domain]
+cinema-dream:
+  - [silent film, early cinema, ascii art, public domain film]
+  - [vintage film, ascii video, silent era, public domain film]

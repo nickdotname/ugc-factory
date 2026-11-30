@@ -1,0 +1,13 @@
+# Search keyword lines for the kw caption A/B (src/captions.py; docs/brain/styles.md "Captions").
+# Key: the clip's studio style, or <style>-<value> for a knob in KW_KNOBS (that wins over the plain style).
+# Every line under a key must be TRUE of every video that key can land on: 3-6 plain search terms, words people
+# search, no hype. A clip whose style has no key gets no line.
+glitch:
+  - [datamosh, glitch art, glitch effect, video art]
+  - [datamoshing, glitch effect, experimental video, glitch art]
+glitch-space:
+  - [datamosh, nasa footage, space, glitch art]
+glitch-rocket:
+  - [datamosh, rocket league, glitch effect, glitch art]
+glitch-nyc:
+  - [datamosh, new york city, nyc, glitch art]
