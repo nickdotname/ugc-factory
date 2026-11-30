@@ -38,9 +38,9 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-76dfdd45-7130-420a-92c1-183396549bcc",
           "last_error": null,
           "scheduled_for": "2026-11-30T17:59:00-05:00"
         }
@@ -49,7 +49,7 @@
         "instagram": "what if\n🎧 Epilogue: Dismissal – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nstream Epilogue: Dismissal: link in bio\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
