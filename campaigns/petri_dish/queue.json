@@ -38,9 +38,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-4323d357-e2b3-4265-80a6-cafd8ee38e6f",
           "last_error": null,
           "scheduled_for": "2026-11-30T12:24:00-05:00"
         }
@@ -49,7 +49,7 @@
         "instagram": "nobody drew this. it grew\n🎧 Full Ride – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
