@@ -42,6 +42,8 @@ from typing import Any, Callable, Mapping
 
 import requests
 
+# The hashtag cap lives in src/captions.py (render applies it too); re-exported here for older imports.
+from src.captions import MAX_HASHTAGS, cap_hashtags, cap_post  # noqa: F401
 from src.errors import (
     AuthError,
     InvalidPostError,
@@ -137,27 +139,6 @@ _DENIED = re.compile(r"permission|does not exist", re.I)
 #: The code-100 form alone: the one a Page token gets, and the one retrying
 #: as the login token can fix.
 _MISSING = re.compile(r"does not exist|missing permissions", re.I)
-
-#: Instagram allows five hashtags on a post or Reel (since December 2025).
-MAX_HASHTAGS = 5
-_HASHTAG = re.compile(r"(?<![\w#])#\w+")
-
-
-def cap_hashtags(caption: str, limit: int = MAX_HASHTAGS) -> str:
-    """The caption with only its first ``limit`` hashtags: the rest are dropped,
-    and the spaces they leave are tidied, so a post is never refused for them."""
-    seen = 0
-
-    def keep(match: re.Match[str]) -> str:
-        nonlocal seen
-        seen += 1
-        return match.group(0) if seen <= limit else ""
-
-    out = _HASHTAG.sub(keep, caption)
-    if seen <= limit:
-        return caption
-    return "\n".join(re.sub(r"[ \t]{2,}", " ", line).rstrip() for line in out.split("\n"))
-
 
 def _collaborators(item: Mapping[str, Any]) -> str:
     """The post's collaborators as Instagram takes them: a JSON list of up to
@@ -393,13 +374,15 @@ class InstagramPublisher(Publisher):
                 when = _parse_dt(held.get("scheduled_for")) or request.scheduled_for
                 return PublishedPost(post_id=str(held.get("id")), scheduled_for=when, will_publish_automatically=True)
         post_id = f"{ID_PREFIX}{uuid.uuid4()}"
+        # Five hashtags between the caption and the first comment (src/captions.py).
+        caption, first_comment = cap_post(request.text, request.first_comment)
         item: dict[str, Any] = {
             "id": post_id,
             "channel_id": request.channel_id,
             "status": QUEUED,
             "video_url": request.video_url,
-            "caption": request.text,
-            "first_comment": request.first_comment,
+            "caption": caption,
+            "first_comment": first_comment,
             "share_to_feed": request.share_to_feed,
             "trial": request.trial,
             "trial_graduation": request.trial_graduation,
@@ -620,7 +603,8 @@ class InstagramPublisher(Publisher):
                 # Instagram about the container instead of sending it again.
                 self._log.exception("instagram_sent_not_recorded", exc, post_id=item["id"])
 
-        comment = item.get("first_comment")
+        # The comment shares the caption's five hashtags (held posts made before the cap moved here included).
+        _, comment = cap_post(str(item.get("caption") or ""), item.get("first_comment"))
         if comment and item.get("media_id"):
             try:
                 self._call("POST", f"{item['media_id']}/comments", {"message": comment})

@@ -1,0 +1,21 @@
+# Search keyword lines for the kw caption A/B (src/captions.py; docs/brain/styles.md "Captions").
+# Key: the clip's studio style, or <style>-<value> for a knob in KW_KNOBS (that wins over the plain style).
+# Every line under a key must be TRUE of every video that key can land on: 3-6 plain search terms, words people
+# search, no hype. A clip whose style has no key gets no line.
+illusion:
+  - [optical illusion, visual illusion, perception, illusions]
+  - [optical illusions, visual perception, psychology, illusion]
+illusion-cloud:
+  - [spinning illusion, bistable illusion, ambiguous rotation, optical illusion]
+illusion-shadow:
+  - [spinning illusion, bistable illusion, ambiguous rotation, optical illusion]
+illusion-wheel:
+  - [wagon wheel effect, stroboscopic effect, optical illusion, wheel illusion]
+illusion-necker:
+  - [necker cube, bistable perception, optical illusion, ambiguous figure]
+illusion-walker:
+  - [point light walker, biological motion, optical illusion, perception]
+illusion-ames:
+  - [ames window, rotating trapezoid, optical illusion, perception]
+illusion-group:
+  - [gestalt, pattern perception, optical illusion, perception]

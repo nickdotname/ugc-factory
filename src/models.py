@@ -245,6 +245,9 @@ class QueueItem(Model):
     variants: dict[str, Variant] = Field(default_factory=dict)
     #: First comment to post with this video where the network takes one.
     first_comment: str | None = None
+    #: Choices made for the caption rather than the picture (``{"kw": "line"}``: the search keyword A/B,
+    #: src/captions.py). Copied to history, where studio/learn.py scores them as ``knob:<name>``.
+    caption_knobs: dict[str, str] = Field(default_factory=dict)
     #: One entry per account this video is going to (HANDOFF phase 2). Empty
     #: means "not expanded yet": top-up fills it in from the resolved accounts
     #: at push time, which is what lets a video rendered before fan-out
@@ -330,6 +333,8 @@ class HistoryEntry(Model):
     #: an account that was shown a different clip would be credited with the
     #: base one.
     variants: dict[str, dict[str, str]] = Field(default_factory=dict)
+    #: See ``QueueItem.caption_knobs``: what the caption was given (the kw A/B), for studio/learn.py.
+    caption_knobs: dict[str, str] = Field(default_factory=dict)
 
 
 class History(Model):

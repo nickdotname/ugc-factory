@@ -1,0 +1,21 @@
+# Search keyword lines for the kw caption A/B (src/captions.py; docs/brain/styles.md "Captions").
+# Key: the clip's studio style, or <style>-<value> for a knob in KW_KNOBS (that wins over the plain style).
+# Every line under a key must be TRUE of every video that key can land on: 3-6 plain search terms, words people
+# search, no hype. A clip whose style has no key gets no line.
+psy:
+  - [psychedelic art, trippy visuals, audio visualizer, visual art]
+  - [psychedelic visuals, music visualizer, trippy, abstract art]
+psy-bryce:
+  - [ray tracing, 3d render, retro cgi, psychedelic art]
+psy-julia:
+  - [julia set, fractal, psychedelic art, music visualizer]
+psy-kaleido:
+  - [kaleidoscope, psychedelic art, trippy visuals, music visualizer]
+psy-tunnel:
+  - [tunnel visuals, psychedelic art, trippy visuals, music visualizer]
+psy-voronoi:
+  - [voronoi, psychedelic art, generative art, music visualizer]
+psy-moire:
+  - [moire pattern, psychedelic art, trippy visuals, music visualizer]
+collage:
+  - [psychedelic art, collage art, trippy visuals, digital collage]

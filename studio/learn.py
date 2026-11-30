@@ -28,7 +28,8 @@ and is pulled towards 1.0 until the option has several posts behind it. Recent p
 (a post's say halves every HALF_LIFE days), so the weights follow Instagram as it changes.
 
 Every knob a renderer turned (studio/knobs.py: the pattern, the palette, the window style, the place...)
-is a dimension of its own, "knob:<name>", with no list to keep up to date here. For each option the stats
+is a dimension of its own, "knob:<name>", with no list to keep up to date here; so is every caption choice render records
+on the post's history entry (`caption_knobs`: "knob:kw", the search keyword line A/B, src/captions.py). For each option the stats
 (posts, recency-weighted posts, mean score) go to weights.json for nightly.py's Thompson sampling, and an
 option is "retired" (nightly stops choosing it, though a free draw can still bring it back) either when it has had
 its chances (MIN_RETIRE posts) and is still clearly below typical, or, sooner, when after MIN_RETIRE_LOW posts its
@@ -183,6 +184,11 @@ def learn(camp, zone, now):
             for name, val in (a.get('knobs') or {}).items():
                 if val in (None, ''): continue                   # a knob the renderer dropped or never set says nothing
                 opts['knob:' + name] = val
+            # Caption choices made at booking, not by the renderer (src/captions.py: kw, the search keyword line) live on
+            # the post's history entry: one clip can go out twice with different captions.
+            for name, val in (h.get('caption_knobs') or {}).items():
+                if val not in (None, ''):
+                    opts['knob:' + name] = val
             n['age'] = (now - when).total_seconds() / 86400
             rows.append((n, {k: str(v) for k, v in opts.items() if v not in (None, '')}))
     if not rows:

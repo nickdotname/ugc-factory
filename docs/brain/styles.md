@@ -62,6 +62,28 @@ from frame 0; each slide stays up for its reading time (1.2 s + 0.26 s a word, 3
 caption opens on the carousel's hook minus its "slide N" sentence (or a spec's own `reel_hook`). Carousel specs:
 every fact sourced in the spec's `sources`; no dose amounts or sourcing information on any slide; no follow-asks.
 
+## Captions
+
+A post's caption is chosen in `src/cli.py` render: the clip's style bank (`captions/<style>.txt`, or
+`captions/<style>-<scene>.txt` for BANK_KNOBS), else the song's, else the campaign's; a text page's card line opens
+it (`_clip_cards`); then the funnel's ask, the AI-voice label, and the first comment (credit only, no tags).
+
+- **Five hashtags, caption and first comment together** (Instagram, December 2025). Banks keep 3-5 specific tags
+  (nostalgia and retro_arcade were cut from 6-7 on 2026-11-30); `src/captions.py cap_post` trims anything over five
+  at render and again in the Instagram publisher (caption first, the comment gets what is left);
+  tests/test_caption_keywords.py checks every bank.
+- **Search keyword line (`kw`, 2026-11-30).** Instagram search reads the caption's plain words, so niche posts can
+  carry one line of 3-6 search terms right after the main line and before the credit/hashtag line:
+  `line` = `fluid simulation · wind tunnel · airflow · computational fluid dynamics`, `brackets` =
+  `[fluid simulation] [wind tunnel] [airflow]`, or `none`. The lines are in `campaigns/<slug>/keywords.yaml`, keyed by
+  the clip's style or `<style>-<value>` for a knob in `KW_KNOBS` (scene, kind, topic, test, reel, source, place, field,
+  format), which wins over the plain style. Every line under a key must be true of every video that key can land on;
+  a clip with no key gets no line (ascii has keys per scene only, so a new scene gets nothing until it has one; physics'
+  retired pendulum gets nothing). The test's `SUBJECTS` table lists the words that name one scene, so a quake line can
+  never say "satellite": add a new scene's words there with its key. Band accounts (cq_band, cq_producer,
+  the.loose.change) and the notes pages have no keywords.yaml. Scored by learn.py as `knob:kw` ([[learning]]). The
+  video does not change.
+
 ## Shared conventions
 
 - Output 1080×1920, 30 fps, H.264, the song's audio clip muxed in (`beat.audio_clip`).

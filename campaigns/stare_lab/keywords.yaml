@@ -1,0 +1,40 @@
+# Search keyword lines for the kw caption A/B (src/captions.py; docs/brain/styles.md "Captions").
+# Key: the clip's studio style, or <style>-<value> for a knob in KW_KNOBS (that wins over the plain style).
+# Every line under a key must be TRUE of every video that key can land on: 3-6 plain search terms, words people
+# search, no hype. A clip whose style has no key gets no line.
+stare:
+  - [stare illusion, optical illusion, perception, stare at the dot]
+stare-colour:
+  - [negative afterimage, color afterimage, afterimage illusion, optical illusion]
+  - [color illusion, afterimage, stare at the dot, optical illusion]
+stare-spiral:
+  - [motion aftereffect, spiral illusion, waterfall illusion, optical illusion]
+stare-chaser:
+  - [lilac chaser, afterimage, optical illusion, perception]
+hue:
+  - [color illusion, optical illusion, color perception, same color illusion]
+  - [colour illusion, perception, color theory, optical illusion]
+hue-munker:
+  - [munker illusion, color illusion, same color illusion, optical illusion]
+hue-confetti:
+  - [confetti illusion, color illusion, same color illusion, optical illusion]
+hue-bezold:
+  - [bezold effect, color illusion, color assimilation, optical illusion]
+hue-contrast:
+  - [simultaneous contrast, color illusion, color perception, optical illusion]
+measure:
+  - [geometric illusion, optical illusion, perception, visual illusion]
+measure-mullerlyer:
+  - [muller lyer illusion, geometric illusion, optical illusion, perception]
+measure-ebbinghaus:
+  - [ebbinghaus illusion, size illusion, optical illusion, perception]
+measure-ponzo:
+  - [ponzo illusion, size illusion, optical illusion, perception]
+measure-jastrow:
+  - [jastrow illusion, size illusion, optical illusion, perception]
+measure-cafewall:
+  - [cafe wall illusion, geometric illusion, optical illusion, perception]
+measure-hering:
+  - [hering illusion, geometric illusion, optical illusion, perception]
+measure-grey:
+  - [brightness illusion, simultaneous contrast, same gray illusion, optical illusion]

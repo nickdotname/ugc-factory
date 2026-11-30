@@ -1,0 +1,33 @@
+# Search keyword lines for the kw caption A/B (src/captions.py; docs/brain/styles.md "Captions").
+# Key: the clip's studio style, or <style>-<value> for a knob in KW_KNOBS (that wins over the plain style).
+# Every line under a key must be TRUE of every video that key can land on: 3-6 plain search terms, words people
+# search, no hype. A clip whose style has no key gets no line.
+ascii-wild:
+  - [ascii art, text art, typography art, creative coding]
+  - [ascii animation, text art, generative art, code art]
+ascii-goldfish:
+  - [ascii art, koi fish, text art, creative coding]
+ascii-galaxy:
+  - [ascii art, galaxy, generative art, creative coding]
+ascii-aurora:
+  - [ascii art, aurora, generative art, creative coding]
+ascii-daisies:
+  - [ascii art, flowers, generative art, creative coding]
+ascii-planet:
+  - [ascii art, raymarching, 3d ascii, creative coding]
+ascii-boulder:
+  - [ascii art, raymarching, 3d ascii, creative coding]
+ascii-jelly:
+  - [ascii art, raymarching, 3d ascii, creative coding]
+ascii-bridge:
+  - [pixel art, isometric pixel art, bridge, generative art]
+  - [isometric art, pixel art, creative coding, cozy pixel art]
+ascii-court:
+  - [pixel art, isometric pixel art, tennis court, generative art]
+  - [tennis, pixel art, isometric art, creative coding]
+ascii-hoops:
+  - [pixel art, isometric pixel art, basketball court, generative art]
+  - [basketball, pixel art, isometric art, creative coding]
+ascii-subway:
+  - [pixel art, isometric pixel art, subway station, generative art]
+  - [subway, pixel art, isometric art, creative coding]

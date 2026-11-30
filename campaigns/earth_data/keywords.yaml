@@ -1,0 +1,18 @@
+# Search keyword lines for the kw caption A/B (src/captions.py; docs/brain/styles.md "Captions").
+# Key: the clip's studio style, or <style>-<value> for a knob in KW_KNOBS (that wins over the plain style).
+# Every line under a key must be TRUE of every video that key can land on: 3-6 plain search terms, words people
+# search, no hype. A clip whose style has no key gets no line.
+earth:
+  - [data visualization, 3d globe, planet earth]
+earth-flights:
+  - [flight tracking, air traffic, ads-b, data visualization]
+  - [air traffic, flight tracker, airplanes, aviation]
+earth-quakes:
+  - [earthquakes, usgs, earthquake map, seismology]
+  - [earthquake data, seismic activity, data visualization, earth]
+earth-satellites:
+  - [satellites, satellite tracking, orbits, space]
+  - [satellites in orbit, celestrak, orbital mechanics, data visualization]
+earth-iss:
+  - [iss, international space station, iss tracker, satellite tracking]
+  - [space station, iss pass, orbit, data visualization]

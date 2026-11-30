@@ -15,6 +15,14 @@ Back to [[README]].
 5. **Cut length.** Videos are the whole stretch, a 10–20 s tight cut from the strongest line, or (picture styles)
    a 6–9 s loop; that choice is learned too (`knob:cut`).
 
+6. **Caption knobs (2026-11-30).** Choices made for the caption at booking, not by a renderer, are recorded on the
+   post's queue item and history entry as `caption_knobs` (a clip can go out twice with different captions, so they
+   can't live in its recipe). learn.py adds each one as `knob:<name>`, scored like any renderer knob. The first is
+   **`kw`**, the search keyword line ([[styles]] "Captions"): `none | line | brackets`, 1:1:1 on its own dice per video
+   (`src/captions.py pick_keywords`, seeded by the item id), only on clips whose style has a line in the campaign's
+   `keywords.yaml`. The dice don't read weights.json yet: once `knob:kw` has a clear winner (LEARNED.md), lean the draw
+   or keep the winner by hand.
+
 `studio/tried.json` / `clicks.json` hold side experiments (hooks, link clicks). The dashboard's account cards show
 which knob values are winning ([[dashboard]]).
 
