@@ -91,9 +91,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-16810ff4-80f7-4e05-b9b4-c5c99ff63e04",
           "last_error": null,
           "scheduled_for": "2026-11-30T20:20:00-05:00"
         }
@@ -102,7 +102,7 @@
         "instagram": "the lyrics are the video. turn the sound on.\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
