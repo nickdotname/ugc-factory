@@ -34,12 +34,23 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "this one is set to Fixation by @close__quarters, off EDUCATION",
-      "posts": [],
+      "caption_knobs": {},
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-11-30T17:54:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "life, sort of, in a grid\n🎧 Fixation – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nstream Fixation: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
