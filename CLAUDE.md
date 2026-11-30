@@ -24,6 +24,7 @@ Everything about the Close Quarters engine (accounts, renderers, the nightly stu
 - **No copyrighted film/TV edits, no ripped YouTube, no game footage we didn't record.** Footage is public
   domain (pre-1931 films, NASA, Prelinger, CC0 Commons) or our own (Rocket League clips, Nick's NYC clips).
 - **Collab invites are off; no band carousels on niche accounts.**
+- **@dylancantor23 and @close__quarters post trial reels only.** Never switch them to normal reels without Dylan saying so.
 - **Meta/Instagram account work:** never type passwords or payment details; leave verification codes and
   logins to the operator; never pick the wrong account in an OAuth popup. Don't navigate the Facebook tab while an
   Instagram/Facebook popup is mid-flow: it kills the callback (see `docs/brain/traps.md`).
