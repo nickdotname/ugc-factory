@@ -1,56 +1,46 @@
 {
-  "generated_at": "2026-12-01T08:32:02.068454Z",
+  "generated_at": "2026-12-01T22:53:45.009268Z",
   "items": [
     {
-      "id": "72784e49-8aca-45ea-82f4-c2cc69977cb0",
-      "scheduled_for": "2026-11-30T18:00:00-05:00",
-      "rendered_at": "2026-11-30T08:32:30.861730Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-11-30/72784e49-8aca-45ea-82f4-c2cc69977cb0.mp4",
-      "caption": "sound off, you can still read it. sound on is better.\nPrologue: Before by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
+      "id": "9ca1bf67-3c01-497c-aabf-a7209001b2e9",
+      "scheduled_for": "2026-12-02T18:00:00-05:00",
+      "rendered_at": "2026-12-01T22:53:45.009268Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-01/9ca1bf67-3c01-497c-aabf-a7209001b2e9.mp4",
+      "caption": "one line at a time, inked on the vocal.\nTalk by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.291,
-        "anchor_y": 0.393,
+        "anchor_x": 0.73,
+        "anchor_y": 0.436,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "prologue",
+      "creative": "talk",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
       "first_comment": null,
       "caption_knobs": {},
-      "posts": [
-        {
-          "account": "nickdotname_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "6b0ee320c4b03d54f501b186",
-          "last_error": null,
-          "scheduled_for": "2026-12-01T18:00:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "sound off, you can still read it. sound on is better.\nPrologue: Before by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nstream Prologue: Before: link in bio"
+        "instagram": "one line at a time, inked on the vocal.\nTalk by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
