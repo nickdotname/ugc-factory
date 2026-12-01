@@ -107,3 +107,16 @@ Why Blender and not Remotion: bpy is already installed on lowpoly nights in stud
 Blender imports in 0.1 s, and Workbench renders a 720x1280 frame with outlines, cavity and depth of field in
 ~0.5-0.8 s on two cores. Remotion would add Node + Chrome to the job and run three.js on a software GPU for the same
 picture. Remotion stays the tool for typography-led formats ([[remotion]]).
+
+## 4. Built, measured, still weak
+
+- Samples (session only, /tmp/review/town/): `town_new_1.mp4` ("lie": grow person, golden, Talk 23-38 s) and
+  `town_new_2.mp4` ("carsrain": rain car, day, Notta Problem 40-54 s), both voice off (no Kokoro in the cloud session).
+- Render time on this 2-core box: 6 min 25 s for 15 s (450 frames) and 7 min 30 s for 14 s with 60 falling cars,
+  about 0.8-1.0 s a frame (Blender ~0.6 s, the rest compositing and x264, pipelined). A 4-core GitHub runner should be
+  about 3-4 min a video; two a night.
+- Still weak: the hook's first 2 s show the square before anything happens (the rule starts at the first step); no
+  sound design (whooshes, thuds); the people are small in the wide shots; Workbench has no cast shadows (contact discs
+  only); flood/snow surfaces are flat colour; studio.yml installs bpy 4.x and this was built and tested on bpy 5.3
+  (the APIs used exist in 4.2+, and any failure falls back to the classic renderer, but watch the first night's log
+  for `town renderer unavailable`); the narration path is untested here (Kokoro runs only in Actions).
