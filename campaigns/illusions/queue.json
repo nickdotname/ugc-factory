@@ -97,9 +97,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-54123a0b-394b-4c64-8f13-3f1b5bf28b57",
           "last_error": null,
           "scheduled_for": "2026-12-01T16:44:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "your brain made a decision here without asking you\n[ames window] [rotating trapezoid] [optical illusion] [perception]\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
