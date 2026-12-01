@@ -78,6 +78,10 @@ treatment, liminal ray-casting, earth's globe: per-pixel work that a browser wou
 
 ## The pilot: text pages (`engine` knob)
 
+**Ended 2026-12-01**: the text pages are still gradient cards only (Dylan: "no animations, no extra bs"); `text_video.py`
+no longer has an `engine` knob or any Remotion path, and nightly.yaml retires `engine: remotion` on every text page.
+`studio/remotion.py` and `remotion/src/NotesCard.tsx` are left in place; what follows is the pilot as it was.
+
 `text_video.py` picks `engine` (`pil` 1 : `remotion` 1) on dice of its own, so forcing it changes nothing else: the
 same seed gives the same line, look, ink, face and payoff frame in both, and nightly's learner A/Bs the drawing
 alone, page by page. The knob is only offered where Remotion can run (else no knob is recorded); a failed Remotion

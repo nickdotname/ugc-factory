@@ -11,9 +11,10 @@
   "id": "igo-a2ced39e-47ad-406c-9dba-75fa406b41a0",
   "scheduled_for": "2026-12-01T17:52:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-11-30/2303fbfe-bc17-4e95-ad87-cc196d932467.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "retired on dining.hall.philosopher: cream paper card (look=paper) (Dylan, 2026-12-01: still gradient cards only); not sent"
 }

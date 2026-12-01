@@ -11,9 +11,10 @@
   "id": "igo-165c17ee-492e-4dae-b002-3c29f0c65f23",
   "scheduled_for": "2026-12-02T15:23:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "video_url": "https://factory.nickbenak.com/v/render-notes_him-2026-12-01/07f6feaa-6762-45e8-8b76-8b1aa92166c3.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "retired on grip.tape.thoughts: dark asphalt look (look=asphalt) (Dylan, 2026-12-01: still gradient cards only); not sent"
 }
