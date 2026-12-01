@@ -37,12 +37,22 @@
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "fourier_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-01T18:22:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "two circles make a blob. a hundred and fifty make a country\n🎧 Talk – @close__quarters #geography #maps #fourier #mathart #countries\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -83,7 +93,17 @@
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "fourier_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "two circles make a blob. a hundred and fifty make a country\n🎧 Prologue: Before – @close__quarters #geography #maps #fourier #mathart #countries\n\nPrologue: Before is out now. link in bio to stream it"
       },
