@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T15:46:57.284589Z",
+  "generated_at": "2026-12-01T08:31:46.063494Z",
   "items": [
     {
       "id": "6ee61336-c846-4a9f-970b-dd05965448ae",
@@ -56,23 +56,69 @@
       "last_error": null
     },
     {
-      "id": "20213da9-df08-4e9b-932e-4f3f0b693718",
-      "scheduled_for": "2026-11-30T16:17:00-05:00",
-      "rendered_at": "2026-11-30T15:46:57.284589Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-11-30/20213da9-df08-4e9b-932e-4f3f0b693718.mp4",
-      "caption": "your eyes get tired of what they're looking at and, for a few seconds, show you the opposite\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "id": "53e7893e-eb08-4196-8629-875b20b30dcf",
+      "scheduled_for": "2026-12-01T12:37:00-05:00",
+      "rendered_at": "2026-12-01T08:31:46.063494Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-01/53e7893e-eb08-4196-8629-875b20b30dcf.mp4",
+      "caption": "knowing it's the same colour doesn't switch it off\n🎧 Myth of Sisyphus – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.668,
-        "anchor_y": 0.681,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.744,
+        "anchor_y": 0.589,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Myth of Sisyphus · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "knowing it's the same colour doesn't switch it off\n🎧 Myth of Sisyphus – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nMyth of Sisyphus is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "828c0fb8-e16d-4bcf-a381-1bad5b9ee5b9",
+      "scheduled_for": "2026-12-01T16:17:00-05:00",
+      "rendered_at": "2026-12-01T08:31:46.063494Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-01/828c0fb8-e16d-4bcf-a381-1bad5b9ee5b9.mp4",
+      "caption": "a slow one. it's worth holding still for\n[color illusion] [afterimage] [stare at the dot] [optical illusion]\n🎧 Myth of Sisyphus – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.644,
+        "anchor_y": 0.644,
+        "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -80,31 +126,23 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "passage_waiting",
+      "creative": "myth_of_sisyphus",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Passage (Waiting) by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {},
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b5d16ce7-a078-43f0-958c-a276d630e432",
-          "last_error": null,
-          "scheduled_for": "2026-12-01T19:57:00-05:00"
-        }
-      ],
+      "first_comment": "this one is set to Myth of Sisyphus by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "posts": [],
       "captions": {
-        "instagram": "your eyes get tired of what they're looking at and, for a few seconds, show you the opposite\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Passage (Waiting): link in bio"
+        "instagram": "a slow one. it's worth holding still for\n[color illusion] [afterimage] [stare at the dot] [optical illusion]\n🎧 Myth of Sisyphus – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Myth of Sisyphus"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
