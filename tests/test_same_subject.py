@@ -131,3 +131,19 @@ def test_with_few_subjects_the_window_shrinks_so_posts_still_go_out(tmp_path, mo
     got = cli._without_repeats([_item("talk", h) for h in ("hook_03.mp4", "hook_02.mp4", "hook_04.mp4")], 3, "ascii_ig",
                                config, hist, NOW, _log()[0], outbox)
     assert [i.parts["hook"] for i in got] == ["hook_03.mp4", "hook_02.mp4"]   # a, b; the second b waits its turn
+
+
+def test_retired_subjects_do_not_stretch_the_window(tmp_path, monkeypatch) -> None:
+    """2026-12-01: glitch.archive.exe makes only space and rocket now, but recipes.json still had five retired sources;
+    seven subjects at 2 a day meant a 3-day hold on both live ones, and every clip was held: nothing booked."""
+    config = _config(tmp_path, monkeypatch)
+    live = {"hook_01.mp4": "space", "hook_02.mp4": "rocket", "hook_03.mp4": "space"}
+    old = {f"old_{k}.mp4": f"retired{k}" for k in range(5)}
+    monkeypatch.setattr(cli, "_clip_subjects", lambda cfg, subject: {"talk": {**live, **old}})
+    monkeypatch.setattr(cli, "_retired_clips", lambda cfg: {"talk": {k: "retired" for k in old}})
+    config = config.model_copy(update={"posting": config.posting.model_copy(update={"posts_per_day": 2})})
+    outbox = tmp_path / "outbox"
+    hist = History(entries=[_booked(outbox, "talk", "hook_01.mp4", "igo-1", "published", NOW - timedelta(days=1))])
+    got = cli._without_repeats([_item("talk", "hook_03.mp4"), _item("talk", "hook_02.mp4")], 2, "ascii_ig",
+                               config, hist, NOW, _log()[0], outbox)
+    assert [i.parts["hook"] for i in got] == ["hook_03.mp4", "hook_02.mp4"]   # space a day ago is out of a half-day window

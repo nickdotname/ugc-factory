@@ -8,9 +8,11 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 
 from src import cli
+from src.ports import SystemClock
 from src.config import CampaignConfig
 from src.descriptions import load_bank
 from src.models import DEFAULT_CREATIVE
@@ -80,8 +82,10 @@ def test_physics_sims_banks_are_honest_and_apart() -> None:
 
 
 @needs_ffmpeg
-def test_render_captions_a_clip_from_its_styles_bank(campaign: Path, tmp_path: Path) -> None:  # noqa: F811
+def test_render_captions_a_clip_from_its_styles_bank(campaign: Path, monkeypatch, tmp_path: Path) -> None:  # noqa: F811
     """The e2e campaign with two of its three clips marked as `fluid` in recipes.json."""
+    # render seeds its picks from the date; pin a day whose draw uses all three clips (2026-12-01's drew hook_00 twice)
+    monkeypatch.setattr(SystemClock, "now", lambda self: datetime(2026, 11, 30, 20, 0, tzinfo=timezone.utc))
     (campaign / "recipes.json").write_text(json.dumps({"nightly": [
         {"creative": DEFAULT_CREATIVE, "clip": "hook_00.mp4", "style": "fluid"},
         {"creative": DEFAULT_CREATIVE, "clip": "hook_01.mp4", "style": "fluid"},

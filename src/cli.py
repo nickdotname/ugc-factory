@@ -1862,7 +1862,12 @@ def _without_repeats(
     # topics can't go 3 days without a repeat, and a 3-day hold booked nothing at all (2026-11-30: races, cinema,
     # glitch and 8bit.tests got 0 of their posts). With `distinct` subjects at `per_day` posts a day, a subject waits
     # (distinct - 1) / per_day days, at most REPEAT_NIGHTS: the subjects come round evenly and never back to back.
-    distinct = len({v for hooks in subjects.values() for v in hooks.values()})
+    # Only subjects the account can still be booked count: retired clips (nightly.yaml `retire:`) stay in recipes.json
+    # for ever, and counting them stretched the hold to 3 days while only 2 subjects were still made (2026-12-01:
+    # glitch.archive.exe's space and rocket, 8bit.tests' 5 live tests counted as 7: both held every clip, 0 booked).
+    retired = _retired_clips(config)
+    distinct = len({v for creative, hooks in subjects.items() for clip, v in hooks.items()
+                    if clip not in (retired.get(creative) or {})})
     per_day = max(1, int(getattr(config.posting, "posts_per_day", 1) or 1))
     days = min(float(nights), max(distinct - 1, 0) / per_day)
     held = _held_subjects(history, account, subjects, now - timedelta(days=days), outbox_dir or REPO_ROOT / OUTBOX_DIR) if days > 0 else {}
