@@ -37,12 +37,22 @@
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "rocket_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-01T17:45:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the boost management on this\n[rocket league montage] [rocket league] [rl clips] [rl montage]\n🎧 Fixation – @close__quarters #rocketleague #rlclips #rocketleagueclips #rlcs #gaming\n\nlink in bio to stream Fixation"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
