@@ -265,9 +265,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a0f7ed82-b09b-4252-9547-5781c5d0de0f",
           "last_error": null,
           "scheduled_for": "2026-12-02T12:20:00-05:00"
         }
@@ -276,7 +276,7 @@
         "instagram": "every dot is where it should be. the rest is you\nspinning illusion · bistable illusion · ambiguous rotation · optical illusion\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
