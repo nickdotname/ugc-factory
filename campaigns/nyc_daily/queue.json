@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-01T08:34:00.292198Z",
+  "generated_at": "2026-12-01T22:53:20.983666Z",
   "items": [
     {
-      "id": "1c938585-788a-4a66-9687-f269d813db1f",
-      "scheduled_for": "2026-12-01T12:45:00-05:00",
-      "rendered_at": "2026-12-01T08:34:00.292198Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-01/1c938585-788a-4a66-9687-f269d813db1f.mp4",
-      "caption": "nobody here is in a hurry. everybody is.\n🎧 Full Ride – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "id": "be47e078-60ca-4556-ab58-818ae66e105d",
+      "scheduled_for": "2026-12-01T18:15:00-05:00",
+      "rendered_at": "2026-12-01T22:53:20.983666Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-01/be47e078-60ca-4556-ab58-818ae66e105d.mp4",
+      "caption": "bridges, trains, fire escapes, light\nnew york · nyc · city walk · nyc aesthetic\n🎧 Prologue: Before – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_08.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.426,
-        "anchor_y": 0.621,
+        "anchor_x": 0.446,
+        "anchor_y": 0.291,
         "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -28,31 +28,21 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "full_ride",
+      "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Full Ride – @close__quarters (EDUCATION, out now)",
+      "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "line"
       },
-      "posts": [
-        {
-          "account": "nyc_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c2c564ef-606c-4723-928f-e70cfc18e9d6",
-          "last_error": null,
-          "scheduled_for": "2026-12-01T12:45:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "nobody here is in a hurry. everybody is.\n🎧 Full Ride – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nstream Full Ride: link in bio"
+        "instagram": "bridges, trains, fire escapes, light\nnew york · nyc · city walk · nyc aesthetic\n🎧 Prologue: Before – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
