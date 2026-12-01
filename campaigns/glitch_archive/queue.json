@@ -39,9 +39,9 @@
         {
           "account": "glitch_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-1b2b2f11-33e0-402e-a657-c342646e564e",
           "last_error": null,
           "scheduled_for": "2026-12-01T12:38:00-05:00"
         }
@@ -50,7 +50,7 @@
         "instagram": "every cut loses its keyframe, and the picture comes back on the beat\n🎧 Subway Maintenance – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nSubway Maintenance is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
