@@ -41,9 +41,9 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c2c564ef-606c-4723-928f-e70cfc18e9d6",
           "last_error": null,
           "scheduled_for": "2026-12-01T12:45:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "nobody here is in a hurry. everybody is.\n🎧 Full Ride – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nstream Full Ride: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
