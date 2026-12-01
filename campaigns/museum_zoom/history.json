@@ -34,7 +34,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -70,7 +71,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -106,7 +108,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -142,7 +145,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -178,7 +182,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
@@ -214,7 +219,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -250,7 +256,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
@@ -286,7 +293,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
@@ -322,7 +330,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
@@ -358,7 +367,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
@@ -394,7 +404,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
@@ -430,7 +441,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
@@ -466,7 +478,8 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
     },
     {
       "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
@@ -502,7 +515,82 @@
       },
       "overlay": null,
       "lineup_id": null,
-      "variants": {}
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-12-01T08:31:50.851702Z",
+      "item_id": "bb3c33c5-4e1d-40ae-9013-7157d3db8118",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the details are the whole point\n🎧 Silver and Gold – @close__quarters #arthistory #museum #artdetails #oldart #closerlook",
+      "title": null,
+      "creative": "silver_and_gold",
+      "captions": {
+        "instagram": "the details are the whole point\n🎧 Silver and Gold – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nSilver and Gold is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.409,
+        "anchor_y": 0.393,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-01T08:31:50.851702Z",
+      "item_id": "68d90577-8735-403a-bffe-ccab6af06f8b",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "look closer\n🎧 Recess (Rewind) – @close__quarters #arthistory #museum #artdetails #oldart #closerlook",
+      "title": null,
+      "creative": "recess_rewind",
+      "captions": {
+        "instagram": "look closer\n🎧 Recess (Rewind) – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nlink in bio to stream Recess (Rewind)"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.654,
+        "anchor_y": 0.709,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
     }
   ]
 }
