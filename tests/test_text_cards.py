@@ -1,4 +1,4 @@
-"""studio/text_video.py's two-beat cards, kinds and captions, and the caption hook in src/cli.py that puts a card's
+"""studio/text_video.py's setup/payoff split, kinds and captions, and the caption hook in src/cli.py that puts a card's
 own line first (docs/brain/reviews/2026-11-26/notes.md §9 items 2, 4, 11)."""
 
 from __future__ import annotations
@@ -92,14 +92,15 @@ class TestKindAndCaption:
         import importlib
         pages = {}
         for mod in ("text_her_video", "text_him_video", "text_date_video", "text_college_video"):
-            importlib.import_module(mod); pages[mod] = set(T.LOOK_W)
-        pages["text_video"] = {"dusk", "orchid", "notes"}          # the wrappers overwrite the module's own
+            importlib.reload(importlib.import_module(mod)); pages[mod] = set(T.LOOK_W)   # reload: another test may have imported it
+        pages["text_video"] = {"dusk", "orchid", "peach", "berry"}   # the wrappers overwrite the module's own
         looks = list(pages.values())
         for a in range(len(looks)):
             for b in range(a + 1, len(looks)):
                 assert not (looks[a] & looks[b]), (looks[a], looks[b])
         assert set().union(*looks) <= set(T.LOOKS)
-        assert "asphalt" in pages["text_him_video"] and pages["text_college_video"] == {"paper"}
+        assert all(len(v) >= 4 for v in looks)                        # every page has at least four gradients
+        assert not set().union(*looks) & {"notes", "paper", "asphalt"}  # retired 2026-12-01: still gradient cards only
         importlib.reload(T)
 
 

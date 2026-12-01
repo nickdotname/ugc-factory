@@ -202,11 +202,12 @@ targets:
     style: notes
     per_night: 2               # 5 until 2026-11-26: every notes page at 2 while its numbers are still blind
     join: 12
-    retire: {look: [notes]}    # 2026-12-01 Dylan: no more of the plain paper "notes" card on moth.ate.my.notes
+    retire: {look: [notes], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no paper "notes" card, no beat reveal, no Remotion page)
   - campaign: notes_her     # crying.in.trader.joes: girl's-voice text page (studio/text_her_video.py)
     style: notes_her
     per_night: 2               # 5 until 2026-11-26
     join: 12
+    retire: {reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no beat reveal, no Remotion page)
   - campaign: toon_edits     # @rubberhose.radio
     style: toon
     retire: {frame: [fit], caption: [none]}          # 2026-11-28: fit is a third of the screen blur; caption none left frame 0 blank (a cream flash)
@@ -221,6 +222,7 @@ targets:
     paused: true
     per_night: 2
     join: 12
+    retire: {reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no beat reveal, no Remotion page)
   - campaign: lowpoly_stories     # @what.if.town
     style: lowpoly
     per_night: 2
@@ -229,10 +231,12 @@ targets:
     style: notes_college
     per_night: 2
     join: 12
+    retire: {look: [paper], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no cream paper card, no beat reveal, no Remotion page)
   - campaign: notes_him     # grip.tape.thoughts: skater guy's-voice text page (studio/text_him_video.py)
     style: notes_him
     per_night: 2               # 5 until 2026-11-26
     join: 12
+    retire: {look: [asphalt], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no dark asphalt look, no beat reveal, no Remotion page)
   - campaign: circle_atlas     # @fourier.reveal (from 2026-11-26): countries drawn by Fourier circles (studio/reveal_video.py)
     style: reveal              # 2026-11-27 to 2026-12-18: easy countries 6 : 1 over hard (reveal_video.py re-draws a hard pick), then 3 : 1
     per_night: 2               # stage one is 3 circles for one bar, so the shape shows inside ~2 s

@@ -11,9 +11,10 @@
   "id": "igo-d7a3574d-3ee7-47cd-bbfd-cbdcc477872a",
   "scheduled_for": "2026-12-01T20:23:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "video_url": "https://factory.nickbenak.com/v/render-notes_him-2026-12-01/31078397-6678-41a4-ae93-75cb284aa7fc.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "retired on grip.tape.thoughts: animated beat-reveal card (reveal=beat) (Dylan, 2026-12-01: still gradient cards only); not sent"
 }
