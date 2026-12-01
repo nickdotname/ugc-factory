@@ -12,6 +12,11 @@
 "followers": 31,
 "follows": 35,
 "media": 18
+},
+"2026-12-01": {
+"followers": 31,
+"follows": 42,
+"media": 20
 }
 },
 "close_quarters_ig": {
@@ -161,6 +166,11 @@
 "followers": 25,
 "follows": 29,
 "media": 18
+},
+"2026-12-01": {
+"followers": 26,
+"follows": 29,
+"media": 20
 }
 },
 "physics_ig": {
@@ -264,5 +274,5 @@
 }
 }
 },
-"updated": "2026-12-01T00:21:08.193235Z"
+"updated": "2026-12-01T02:12:45.189399Z"
 }
