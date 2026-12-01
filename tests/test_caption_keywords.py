@@ -9,11 +9,13 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
 
 from src import cli
+from src.ports import SystemClock
 from src.captions import (
     KW_MODES,
     MAX_HASHTAGS,
@@ -336,7 +338,9 @@ def test_every_keyword_key_matches_a_style_the_campaign_makes() -> None:
 
 
 @needs_ffmpeg
-def test_render_adds_the_keyword_line_and_records_kw(campaign: Path) -> None:  # noqa: F811
+def test_render_adds_the_keyword_line_and_records_kw(campaign: Path, monkeypatch) -> None:  # noqa: F811
+    # render seeds its picks from the date; pin a day whose draw uses all three clips (2026-12-01's drew hook_00 twice)
+    monkeypatch.setattr(SystemClock, "now", lambda self: datetime(2026, 11, 30, 20, 0, tzinfo=timezone.utc))
     (campaign / "recipes.json").write_text(json.dumps({"nightly": [
         {"creative": DEFAULT_CREATIVE, "clip": "hook_00.mp4", "style": "fluid", "knobs": {}},
         {"creative": DEFAULT_CREATIVE, "clip": "hook_01.mp4", "style": "physics", "knobs": {"scene": "rings"}},
