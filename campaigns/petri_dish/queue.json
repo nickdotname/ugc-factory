@@ -41,9 +41,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c429da9a-1c2a-4a57-820e-f2d0e350bd53",
           "last_error": null,
           "scheduled_for": "2026-12-01T12:24:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "each dot only smells what is in front of it\nslime mold simulation · emergence · agent based model · generative art\n🎧 Full Ride – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nFull Ride is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
