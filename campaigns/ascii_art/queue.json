@@ -95,9 +95,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b7a86544-caf0-4489-9e4c-3c08c89833a1",
           "last_error": null,
           "scheduled_for": "2026-12-01T17:14:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "every shot is struck on a kick or a snare\n🎧 Full Ride – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
