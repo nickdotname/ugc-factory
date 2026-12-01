@@ -11,9 +11,10 @@
   "id": "igo-c578fb63-4694-438c-9470-0bc1b016aae9",
   "scheduled_for": "2026-12-01T18:11:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "video_url": "https://factory.nickbenak.com/v/render-notes_app-2026-11-30/026750f3-189a-4b7d-9e17-652ae2eb17c5.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "plain paper \"notes\" look retired on moth.ate.my.notes (Dylan, 2026-12-01); not sent"
 }
