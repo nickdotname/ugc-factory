@@ -41,9 +41,9 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-304e5237-c053-4121-b1fb-aad5936072f6",
           "last_error": null,
           "scheduled_for": "2026-12-02T17:42:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "the details are the whole point\n🎧 Silver and Gold – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nSilver and Gold is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
