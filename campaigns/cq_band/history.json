@@ -3434,6 +3434,76 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "d565a8161d572a1641684aaeaaf5e24dea574a6b4ee1cfd96368afc81244b276",
+      "timestamp": "2026-12-01T08:32:34.434215Z",
+      "item_id": "ea94a135-3174-493e-aa33-7bc25c3789ec",
+      "hook": "hook_12.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "lyrics on the screen. volume up.\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "title": null,
+      "creative": "full_ride",
+      "captions": {
+        "instagram": "lyrics on the screen. volume up.\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Full Ride"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.693,
+        "anchor_y": 0.33,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "13fdcd6e4aeabf795e74e5761a969bb3eee8b0ed8875bc46cb60b1632b71b421",
+      "timestamp": "2026-12-01T08:32:34.434215Z",
+      "item_id": "7bae9e17-84fc-436a-aa2e-4a7218e29bfd",
+      "hook": "hook_34.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "windows 98 had feelings too\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "windows 98 had feelings too\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Won't Be the Same Again: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.252,
+        "anchor_y": 0.479,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
