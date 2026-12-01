@@ -1,62 +1,6 @@
 {
-  "generated_at": "2026-12-01T08:36:13.969270Z",
+  "generated_at": "2026-12-01T23:03:16.630164Z",
   "items": [
-    {
-      "id": "6edfa9d1-db8f-459f-807f-c76f6c15e752",
-      "scheduled_for": "2026-12-01T12:25:00-05:00",
-      "rendered_at": "2026-12-01T08:36:13.969270Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-01/6edfa9d1-db8f-459f-807f-c76f6c15e752.mp4",
-      "caption": "air, an obstacle and a drum track\n🎧 Myth of Sisyphus – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.552,
-        "anchor_y": 0.315,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Myth of Sisyphus by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-423e9232-999a-47c8-9f57-d2c00e5bf2e6",
-          "last_error": null,
-          "scheduled_for": "2026-12-01T19:01:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "air, an obstacle and a drum track\n🎧 Myth of Sisyphus – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nstream Myth of Sisyphus: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "52bed9b9-9093-41ba-a850-9b9df1629c77",
       "scheduled_for": "2026-12-01T14:37:00-05:00",
@@ -114,135 +58,23 @@
       "last_error": null
     },
     {
-      "id": "1316f5a5-b60f-4d36-959f-68fc9fc9b988",
-      "scheduled_for": "2026-12-01T16:49:00-05:00",
-      "rendered_at": "2026-12-01T08:36:13.969270Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-01/1316f5a5-b60f-4d36-959f-68fc9fc9b988.mp4",
-      "caption": "a wind tunnel set to Notta Problem\n[airflow simulation] [aerodynamics] [cfd] [fluid simulation]\n🎧 Notta Problem – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.652,
-        "anchor_y": 0.528,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Notta Problem by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-876a4edf-d67e-4819-b41a-2a6c764cec39",
-          "last_error": null,
-          "scheduled_for": "2026-12-01T16:49:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "a wind tunnel set to Notta Problem\n[airflow simulation] [aerodynamics] [cfd] [fluid simulation]\n🎧 Notta Problem – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nlink in bio to stream Notta Problem"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "40e3293b-4108-476e-96e0-45f25bc20db6",
+      "id": "7192df99-faf2-4f64-b32c-ce9a7a1d0b6d",
       "scheduled_for": "2026-12-01T19:01:00-05:00",
-      "rendered_at": "2026-12-01T08:36:13.969270Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-01/40e3293b-4108-476e-96e0-45f25bc20db6.mp4",
-      "caption": "it goes up on a beat and passes through the outline on a later one\n🎧 Evil Close Quarters – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "rendered_at": "2026-12-01T23:03:16.630164Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-01/7192df99-faf2-4f64-b32c-ce9a7a1d0b6d.mp4",
+      "caption": "slow at first, then rings by the dozen on every beat\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
       "title": null,
       "parts": {
-        "hook": "hook_06.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.548,
-        "anchor_y": 0.719,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Evil Close Quarters by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-bd4cf7d5-68fd-4890-a10c-1fd61aecf284",
-          "last_error": null,
-          "scheduled_for": "2026-12-01T21:13:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "it goes up on a beat and passes through the outline on a later one\n🎧 Evil Close Quarters – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nstream Evil Close Quarters: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "c05b6a8c-cee6-49f3-81fa-5d47ed475ddb",
-      "scheduled_for": "2026-12-01T21:13:00-05:00",
-      "rendered_at": "2026-12-01T08:36:13.969270Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-01/c05b6a8c-cee6-49f3-81fa-5d47ed475ddb.mp4",
-      "caption": "a lattice boltzmann wind tunnel, gusting with the drums\n[fluid dynamics] [lattice boltzmann] [wind tunnel] [vortex shedding]\n🎧 Evil Close Quarters – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.548,
-        "anchor_y": 0.552,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.27,
+        "anchor_y": 0.615,
+        "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
@@ -252,31 +84,67 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "talk",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
+      "first_comment": "song: Talk by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "none"
       },
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-463aaaae-6ca2-40ca-a5a7-6cfa28575d2d",
-          "last_error": null,
-          "scheduled_for": "2026-12-02T12:25:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "a lattice boltzmann wind tunnel, gusting with the drums\n[fluid dynamics] [lattice boltzmann] [wind tunnel] [vortex shedding]\n🎧 Evil Close Quarters – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nEvil Close Quarters is out now. link in bio to stream it"
+        "instagram": "slow at first, then rings by the dozen on every beat\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "5a334f66-fdf6-47e4-a403-38f0dd4f6c8b",
+      "scheduled_for": "2026-12-01T21:13:00-05:00",
+      "rendered_at": "2026-12-01T23:03:16.630164Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-01/5a334f66-fdf6-47e4-a403-38f0dd4f6c8b.mp4",
+      "caption": "a reflex game cut to the song: the throw is a beat, the fit is a later one\nlow poly · 3d animation · satisfying loop · perfect timing\n🎧 Won't Be the Same Again – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.34,
+        "anchor_y": 0.585,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "a reflex game cut to the song: the throw is a beat, the fit is a later one\nlow poly · 3d animation · satisfying loop · perfect timing\n🎧 Won't Be the Same Again – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nstream Won't Be the Same Again: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
