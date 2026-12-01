@@ -41,9 +41,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-4687e504-3451-465c-bd1f-7b7c1b25d031",
           "last_error": null,
           "scheduled_for": "2026-12-01T14:32:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "it is doing exactly one thing. count how many you see\nspinning illusion · bistable illusion · ambiguous rotation · optical illusion\n🎧 Hair of the Dog – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Hair of the Dog: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
