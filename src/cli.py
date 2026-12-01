@@ -2966,8 +2966,9 @@ def _disclosed(text: str | None) -> str | None:
     return f"{text.rstrip()}\n\n{AI_VOICE_LABEL}"
 
 
-#: Styles whose recipe's `plan.caption` is the text on the card (studio/text_*_video.py; nightly.py BANKED).
-TEXT_CARD_STYLES = frozenset({"notes", "notes_her", "notes_him", "notes_date", "notes_college"})
+#: Styles whose recipe's `plan.caption` is the text on the card (studio/text_*_video.py; nightly.py BANKED) or the story's
+#: premise (lowpoly: studio/town_video.py, 2026-12-01), which then opens the post's caption.
+TEXT_CARD_STYLES = frozenset({"notes", "notes_her", "notes_him", "notes_date", "notes_college", "lowpoly"})
 
 
 def _clip_cards(config: CampaignConfig) -> dict[str, dict[str, str]]:

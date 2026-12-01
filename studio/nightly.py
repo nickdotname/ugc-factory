@@ -75,6 +75,7 @@ NEEDS_PROJECT = {'physics'}
 # rendered one at a time, so each sees what the night's earlier videos took.
 SHOWS_FOOTAGE = {'glitch', 'cinema', 'nyc', 'toon', 'zoom', 'rocket', 'retro', 'lofi', 'mv'}             # styles whose hits come from the song's Ableton project (project_hits.json)
 VISUAL['collage'] = 'collage_video.py'
+STORY = {'lowpoly'}   # a premise, 3-5 steps and a payoff need 10-20 s: never the 6-9 s loop (2026-12-01: 2 of 4 posted stories were cut before their payoff)
 WHOLE = {'math', 'race', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing'}      # styles choreographed to a fixed number of beats: never cut shorter
 EXPLORE = 0.1         # share of videos whose look is left entirely to chance (0.2 until 2026-11-26: with retirement now automatic, less re-testing of known losers)
 # Cosmetic knobs held at one value so the posts go to what can be learned at 2-5 posts a night: subject x cut x hook.
@@ -124,7 +125,7 @@ VISUAL['notes_her'] = 'text_her_video.py'   # crying.in.trader.joes: the same ca
 VISUAL['notes_him'] = 'text_him_video.py'   # grip.tape.thoughts: the same card in a skater guy's voice
 VISUAL['notes_date'] = 'text_date_video.py'       # situationship page: the same card, talking stages and mixed signals
 VISUAL['notes_college'] = 'text_college_video.py' # broke-college-kid page: the same card, dorms, deadlines and the dining hall
-VISUAL['lowpoly'] = 'lowpoly_video.py'  # low-poly story page: a "what if" story in big words over a blocky town (Blender, studio/lowpoly/)
+VISUAL['lowpoly'] = 'town_video.py'     # what.if.town: a "what if" rule changes a low-poly town step by step on the beat (Blender, studio/lowpoly/town.py; the classic lowpoly_video.py is its fallback)
 VISUAL['toon'] = 'toon_video.py'       # rubber-hose page: cartoons from before 1931 cut as a modern edit (footage theme toons)
 VISUAL['stare'] = 'stare_video.py'    # stare.lab (planned): afterimages, a spiral's aftereffect, the lilac chaser
 VISUAL['measure'] = 'measure_video.py'  # ruler.says.no (planned): classic size/straightness/grey illusions, asked, then measured on the beat
@@ -359,6 +360,7 @@ def cuts_for(style):
     the footage carries without words); the other lyric styles keep the whole stretch or its strongest 10-20 s; the
     WHOLE styles are choreographed in beats and never cut (math and race have their own `beats` knob for this)."""
     if style in WHOLE: return ['full']
+    if style in STORY: return ['tight']
     return ['full', 'tight', 'short'] if style in VISUAL or style in FOOTAGE else ['full', 'tight']
 
 def choose_cut(style, how, learned, rng, seed):

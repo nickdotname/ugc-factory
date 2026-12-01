@@ -128,7 +128,27 @@ drawn as a dot in the corner). One a night since 2026-11-26. Captions (captions/
 promise no fixed number of beats between the throw and the fit: the caption cannot see the knobs.
 
 ## lowpoly (what.if.town)
-`studio/lowpoly_video.py`: a "what if" story told in big words on the beat over a blocky low-poly town (Blender Workbench, CC0 Kenney kits; stories in studio/lowpoly/stories.txt). Knobs: story, caption, pace, **voice** (2026-11-27, on 3 : off 1): the story is read by one fixed Kokoro voice (studio/voice.py), caption chunks land on the spoken words, shots last at least their narration, the song is ducked ~12 dB under the speech and the singer is swapped for the Drums+Bass+Other stems while she talks; the caption ends in `voice: ai narration` (Meta's label rule). If the voice is unavailable the clip renders on the beat grid with `voice: off`, never failing the job. Playbook: [[narration]]. Since 2026-11-28 the first shot's words sit whole at the top (Montserrat 60, y ~290) while it plays, so the cover asks the question (the posted covers said only "WHAT IF"), and the picture moves from frame 0: an 8 % push through the first shot, a 3.5 % punch on every kick. Every story opens on "what if".
+Since 2026-12-01 `studio/town_video.py` (nightly `VISUAL['lowpoly']`), drawn by `studio/lowpoly/town.py` (Blender
+Workbench on the CPU). A story (`studio/lowpoly/whatif.txt`, 24 of them) is a premise, a **rule**, 3-5 step labels with
+the rule's value after each, and a payoff line. Rules: `grow` (car, person, tree, house; people run), `clone` (person,
+car; roofs at the end), `float` (gravity off for people, cars, trees, houses; everything falls back at the payoff),
+`flood`, `snow` (a level in metres; people swim), `rain` (car, house, tree, person onto a mound), `stack` (houses on
+houses up to the clouds), `vanish` (cars, trees, houses, people). The town: Kenney CC0 city/suburban/roads/cars kits
+in their own colours (TEXTURE mode), roofs recoloured five ways, the kit's blocky characters posed by hand (walk, run,
+shock, cheer, swim), an open square in the middle, the whole town on a slab with earth sides; sky gradient, outlines,
+cavity, depth of field, contact shadows, polish bloom. Timeline: premise at the top from frame 0 to the end (Montserrat
+66, y ~320); each step on a beat (>= 1.25 s apart, the first after 2 s or after the spoken premise) with its label in a
+pill at y ~1270 and a camera cut (hook push-in, low/street down the open diagonals, three-quarter, top); the payoff
+(>= 2.6 s from the end) pulls back and shows the yellow payoff pill. A clip too short for every step keeps the first and
+last. Camera shots are checked with ray casts (no shot opens on a wall); walkers and cars within 8 m of the lens are
+hidden. Knobs: story, light (day, golden, dusk), voice (on: the premise read over the hook, the payoff line at the
+payoff; `voice: ai narration` on the caption). Length: nightly gives the style only `tight` (10-20 s, never the 6-9 s
+loop: two posted stories were cut before their payoff), and the renderer caps a stretch at 18 s. The post's caption
+opens on the premise (`plan.caption`, src/cli.py `TEXT_CARD_STYLES`). ~0.8 s a frame on two cores (a 15 s video in
+6-7.5 min here; about half on a 4-core runner). `CQ_TOWN=classic` forces, and any failure falls back to, the old
+renderer below. Review and research: [[research/what-if-town]].
+
+Classic (`studio/lowpoly_video.py`, the fallback): a "what if" story told in big words on the beat over a blocky low-poly town (Blender Workbench, CC0 Kenney kits; stories in studio/lowpoly/stories.txt). Knobs: story, caption, pace, **voice** (2026-11-27, on 3 : off 1): the story is read by one fixed Kokoro voice (studio/voice.py), caption chunks land on the spoken words, shots last at least their narration, the song is ducked ~12 dB under the speech and the singer is swapped for the Drums+Bass+Other stems while she talks; the caption ends in `voice: ai narration` (Meta's label rule). If the voice is unavailable the clip renders on the beat grid with `voice: off`, never failing the job. Playbook: [[narration]]. Since 2026-11-28 the first shot's words sit whole at the top (Montserrat 60, y ~290) while it plays, so the cover asks the question (the posted covers said only "WHAT IF"), and the picture moves from frame 0: an 8 % push through the first shot, a 3.5 % punch on every kick. Every story opens on "what if".
 
 ## toon (rubberhose.radio)
 `studio/toon_video.py`: pre-1931 cartoons (footage theme `toons`, no Steamboat Willie, Barnacle Bill, Fiddlesticks, Accordion Joe) cut on the beat with a wash (bw, cream, pop, ink), punch, stutter, frame (tv or full; `fit` off 2026-11-28) and a caption (sung words, or our line; the line holds the top until the first sung word, so frame 0 always has words; `none` off 2026-11-28). Clip choice is vintage_video's Plan, but since 2026-11-28 every second the account has shown (CQ_USED, film time: a film's clips share its key) counts as unusable and an opener with no drawing in it (Canny edges < 4 %) is refused: the old Plan opened every video on one of the same three shots, two of five posted videos on a blank frame. `campaigns/toon_edits/shown.json` holds those three. Knobs: pace, punch, stutter, wash, frame, caption.

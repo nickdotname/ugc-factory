@@ -1,0 +1,109 @@
+# what.if.town: review, research, plan (2026-12-01)
+
+Back to [[styles]]. Dylan: "The what if town videos need a ton more improving. Deeply review and research."
+Account: [[accounts]] `@what.if.town` (campaign `lowpoly_stories`, style `lowpoly`). Built from this note:
+`studio/town_video.py` + `studio/lowpoly/town.py` (the old `studio/lowpoly_video.py` stays as the fallback).
+
+## 1. What we posted (blunt)
+
+Four of the latest renders, pulled from the `render-lowpoly_stories-*` releases, a frame a second (the frames were
+looked at in the session's /tmp/review/town/posted/v1..v4; not kept in the repo):
+
+| video | story | length | verdict |
+|---|---|---|---|
+| 11-30 `c971b35f` (Epilogue: Dismissal) | car: "your car got faster the louder the song" | 17.6 s | 5 s of a grey car on a street, then **12 s of one static high shot** of the town with "ALL THE WAY UP" and a few grey cubes. The car never gets faster. No payoff. |
+| 11-30 `fb411494` (Prologue: Before) | thermostat: "it snowed every time someone touched it" | 6.5 s | A box person in a kitchen, a close-up, then a night town. **It never snows.** Cut at 6.5 s. |
+| 11-29 `2de8c06c` (Subway Maintenance) | ex: "your ex appeared every time you said their name" | 12 s | The closest to working: a walk, a face, a crowd, green copies filling a street. Copies are tiny; the box people read as placeholders. |
+| 12-01 `094d7e06` (Fixation, queued) | snooze: "every snooze aged you one year" | 6.0 s | Premise, then four seconds of the same box face saying SNOOZE. **The payoff ("grandpa") is never reached**: the clip ends first. |
+
+Against the questions a scrolling viewer answers in a second:
+
+- **Premise in frame 0?** Half. The whole question is at the top (Montserrat 60, y ~290, inside the safe area), but the
+  picture under it says nothing (a grey car, a box person in a grey room).
+- **Does anything happen?** Rarely. Shots are generic stock kinds (walk, face, town, room) with an optional effect;
+  nothing in the picture *is* the premise. "blast" is a handful of grey cubes; "many" is copies too small to see.
+- **Payoff?** None in 3 of 4. Two were cut at 6-6.5 s by nightly's `short` cut (the 6-9 s loop is the default for
+  every picture style, CUT_PRIOR 3:2:1), so a 4-5 shot story could never finish.
+- **Readable at phone size?** No. The kit buildings and cars render **flat grey**: Workbench in MATERIAL mode shows a
+  material's viewport colour, and the glTF kits keep their colour in a texture, so every Kenney model was grey. The
+  people are our own boxes (the CC0 blocky characters the repo already downloads were never used). Faces fill the frame
+  for seconds; the town shots are high, static and grey-on-grey.
+- **Text?** Legible (white with a heavy black stroke, 118 px chunks at y ~1110, credit at y ~1476): inside 250-1500.
+- **On the beat?** The words are; the picture is not (a 3.5 % zoom punch on kicks is the only motion on most beats).
+- **True?** No: "it snowed" (no snow), "got faster" (no speed), "the city is full" (a few copies). The post captions
+  were the bank's "what if" / "it starts small", not the story.
+- **Numbers:** none to learn from. `cqdash/data.json` (2026-12-01): 6 followers, 11 media, no per-post metrics
+  (`m: {}`: the account has no insights yet).
+
+## 2. Research (what works in this niche)
+
+Text sources (TikTok/YouTube pages themselves cannot be read from here).
+
+**Format and beats**
+- What-if format guide ([kineclip](https://kineclip.com/blog/what-if-video-format-guide-2026/)): state the
+  hypothetical in one clean sentence in 0-3 s (no "have you ever wondered"); then 2-3 consequences ordered "from
+  plausible and immediate to distant and dramatic", each following from the last; the classic failure is "three
+  facts of equal weight instead of rising stakes"; the closing line "resolves the tension, flips the premise, or
+  connects it back to something true". Vague premises ("what if everything changed?") fail.
+- Loops and length ([virvid](https://virvid.ai/blog/looping-structure-shorts-retention-2026)): 20-25 s and under is
+  the highest-completion range; keep motion through the last frame (a freeze says "over"); match the last frame to the
+  first where possible; the CTA goes in the caption, never on screen.
+- Jake Fellman (3D animated mini-stories, 9 M subscribers in a year; [YouTube blog](https://blog.youtube/creator-and-artist-stories/11-tips-from-youtubes-fastest-growing-creator)):
+  mini-stories with odd plots, often under 20 s, that "end before viewers see the ending coming"; "short-form is 99 %
+  content": title/tags/posting time play a minor role; repeat a format, new format every 6-8 months.
+- Land of Boggs ([Tubefilter](https://www.tubefilter.com/2022/05/11/creators-on-the-rise-the-land-of-boggs/amp/)):
+  characters designed as simple shapes "quick to storyboard and animate"; the test is "what's the funniest version
+  of something?"
+- Kurzgesagt ([process page](https://kurzgesagt.org/youtube/)): the narration's timing drives the animation; a visual
+  metaphor is sketched for every line; music and sound effects are made per video; recurring characters carry the
+  emotional connection. Style: rounded shapes and bright, saturated colour ([U-M Arts](https://artsatmichigan.umich.edu/ink/2019/09/27/simple-bright-beautiful-the-work-of-kurzgesagt)).
+
+**Art direction**
+- Miniature/diorama look ([Wikipedia: miniature faking](https://en.wikipedia.org/wiki/Diorama_effect)): a high
+  camera looking down, shallow depth of field ("blurring increases with distance from the plane of focus"), more
+  contrast and more saturation ("brighter colours of a painted miniature"), and, in video, motion a little faster
+  than life.
+- Blender Studio's *Wing It!* ([shading and rendering](https://studio.blender.org/blog/shading-and-rendering-of-wing-it)):
+  outlines "did most of the work in clarity and 2D appeal" (more than planned); flat base colours; shadows kept only
+  for simple, important shapes; what the viewport shows is the render.
+- Townscaper ([Game Developer](https://www.gamedeveloper.com/game-platforms/how-townscaper-works-a-story-four-games-in-the-making)):
+  crisp outlines at any distance, a style that stays readable zoomed out, small ambient life (birds) that reacts to
+  the town; the interesting part is the *transition* (what happens when something changes).
+- Kenney's own preview renders of the kits we use (studio/lowpoly/cache/*/Preview.png): soft key light, AO, bright
+  palette, blocky characters with faces. That is the look the kit was designed for.
+
+**What it means for us** (craft list the build follows)
+1. Frame 0: the question in words *and* the thing it is about, in the middle of the frame.
+2. One rule, visibly applied a step at a time, every step bigger than the last; a counter/label per step that says
+   exactly what the picture shows (the count on screen is the count in the label).
+3. Each step lands on a beat with weight: overshoot, squash, a landing, a shake; the camera cuts on that beat.
+4. Payoff: the extreme state, seen whole (pull back), plus one line that lands it; motion continues to the last frame.
+5. 10-20 s, never the 6-9 s loop (a story cannot finish in it).
+6. Diorama look: town on a slab, high three-quarter camera, depth of field, outlines, saturated pastel roofs, sky.
+7. The caption opens with the premise (search, share preview, and true to the video).
+
+Recurring formats that suit the town (all built as rules, see below): "day 1 vs day N" counters (snow week 1-4,
+nights 1-7), "what happens if X for a minute" (cars rain 0:10-1:00), scale escalation (grow x2 per lie), "how a town
+reacts" (people stop, stare, run; swim; cheer).
+
+## 3. Plan (ranked: gain / cost)
+
+| # | item | gain | cost | status |
+|---|---|---|---|---|
+| 1 | Stories as **rules** that change the town a step at a time (grow, clone, float, flood, snow, rain, stack, vanish), 24 stories, labels true to the picture | the premise is the picture; real escalation and payoff | new renderer (studio/lowpoly/town.py), new bank | **built** |
+| 2 | Never cut a story to the 6-9 s loop: `lowpoly` gets only `tight` (10-20 s); the renderer caps at 18 s | the payoff is always reached | one line in nightly.py | **built** |
+| 3 | Kenney kits shown in colour (Workbench TEXTURE mode), the kit's blocky characters instead of our boxes, recoloured roofs (5 roof colours) | readable, attractive, varied | small | **built** |
+| 4 | Diorama art direction: slab with earth sides, ring of trees, sky gradient per `light` knob, outlines, cavity AO, depth of field, contact shadows, polish bloom/grain | cohesive look | small; Workbench shadows were dropped (2 s/frame) for contact discs | **built** |
+| 5 | Camera language: hook push-in on the square; a cut on every step beat (low worm's-eye, street, three-quarter, top-down); payoff pull-back; dolly follows the size smoothly; occlusion check (ray casts) so no shot opens on a wall; passers-by near the lens hidden | purposeful moves, nothing blocks the subject | moderate | **built** |
+| 6 | Weight: out-back easing on growth, staggered pop-ins with overshoot, falling objects with gravity + bounce + camera shake, squash on stacking, walk/run/cheer/shock/swim poses | things feel physical | moderate | **built** |
+| 7 | Caption = premise (`plan.caption` -> src/cli.py TEXT_CARD_STYLES) and a bank without generic "what if" lines | true captions, searchable | tiny | **built** |
+| 8 | Voice: premise read over the hook, payoff line read at the payoff (Kokoro, song ducked) | voice A/B kept | reuse voice.py | **built** (untested locally: no Kokoro here) |
+| 9 | Sound design: a whoosh on each cut, a thud on landings, a pop on labels, mixed under the song | stronger beats | needs CC0 SFX + mix code | backlog |
+| 10 | More rules (melt, spin, swap sizes, traffic jam, day/night speed-up) and a seasonal skin (autumn trees, snow roofs) | variety | ~40 lines each | backlog |
+| 11 | EEVEE with real soft shadows and bloom | nicer light | 5-20 s/frame on CPU: too slow on runners | rejected |
+| 12 | Remotion + @remotion/three | React tooling, springs | new node+Chrome install (~375 MB, disk-tight here), three.js on SwiftShader is slower than Workbench, our assets/animation already work in bpy | rejected for this page |
+
+Why Blender and not Remotion: bpy is already installed on lowpoly nights in studio.yml, the CC0 kits are glTF that
+Blender imports in 0.1 s, and Workbench renders a 720x1280 frame with outlines, cavity and depth of field in
+~0.5-0.8 s on two cores. Remotion would add Node + Chrome to the job and run three.js on a software GPU for the same
+picture. Remotion stays the tool for typography-led formats ([[remotion]]).

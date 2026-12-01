@@ -1,0 +1,184 @@
+# Stories for @what.if.town (studio/town_video.py, drawn by studio/lowpoly/town.py). Ours, written here.
+#
+# One story:
+#   === name
+#   rule: RULE [SUBJECT]          grow (car, person, tree, house), clone (person, car), float, flood, snow,
+#                                 rain (car, house, tree, person), stack, vanish  (what each does: town.py's docstring)
+#   premise: what if ...          on screen from frame 0, read aloud when the voice is on, and the post's first line
+#   steps: label | label | ...    one per step, shown big on the step's beat; 3 to 5 of them
+#   values: v0 | v1 | ...         one more than the steps: the state before the first step, then after each step
+#                                 (grow: size x; clone/rain/stack: how many; flood/snow: metres; float/vanish: what kind:
+#                                 people, cars, trees, houses)
+#   payoff: line                  the last beat: what the town looks like now
+#
+# The labels must say what the picture shows: the count on screen is the count in the label, the snow is as deep as
+# it says. When a clip is too short for every step, the middle ones are left out, so each label must be true alone.
+# Cheeky is fine; nothing explicit, no real people or brands, no jokes about religion, race or bodies, no asks.
+
+=== honk
+rule: grow car
+premise: what if your car got bigger every time you honked
+steps: honk 1 | honk 2 | honk 3 | honk 4
+values: 1 | 1.7 | 2.8 | 4.6 | 7.5
+payoff: parking is now everyone else's problem
+
+=== lie
+rule: grow person
+premise: what if you grew twice as tall every time you lied
+steps: "i'm on my way" | "i read the terms" | "i'm not mad" | "last episode"
+values: 1 | 2 | 4 | 8 | 16
+payoff: you can see your house from here. and your lies.
+
+=== tree
+rule: grow tree
+premise: what if your tree grew every time you watered it
+steps: day 1: x2 | day 2: x3 | day 3: x5 | day 4: x8
+values: 1 | 2 | 3 | 5 | 8
+payoff: the whole town lives in its shade now
+
+=== rent
+rule: grow house
+premise: what if your house got bigger every time rent went up
+steps: january | april | august | december
+values: 1 | 1.5 | 2.2 | 3.4 | 5
+payoff: the landlord calls it "character"
+
+=== bro
+rule: clone person
+premise: what if a copy of you appeared every time you said "bro"
+steps: 1 "bro" | 6 "bro"s | 40 "bro"s | 150 "bro"s
+values: 0 | 1 | 6 | 40 | 150
+payoff: the town is just you now
+
+=== nights
+rule: clone person
+premise: what if there were twice as many of you every night
+steps: night 1: 2 | night 3: 8 | night 5: 32 | night 7: 128
+values: 1 | 2 | 8 | 32 | 128
+payoff: group projects have never gone better
+
+=== parking
+rule: clone car
+premise: what if your car copied itself every time you parked
+steps: park 1: 2 cars | park 2: 4 cars | park 4: 16 cars | park 6: 64 cars
+values: 1 | 2 | 4 | 16 | 64
+payoff: you will never find yours again
+
+=== drop
+rule: float
+premise: what if gravity turned off every time the beat dropped
+steps: drop 1: people | drop 2: cars | drop 3: trees | drop 4: houses
+values: none | people | cars | trees | houses
+payoff: and then the beat came back
+
+=== monday
+rule: float
+premise: what if gravity stopped working on mondays
+steps: 8:00 people | 8:01 cars | 8:02 trees | 8:03 houses
+values: none | people | cars | trees | houses
+payoff: 12:00 lunch. gravity is back.
+
+=== break
+rule: float
+premise: what if gravity took a ten second break
+steps: 10 s left | 7 s left | 4 s left | 1 s left
+values: none | people | cars | trees | houses
+payoff: break's over
+
+=== rainweek
+rule: flood
+premise: what if it rained all week and never stopped
+steps: monday | wednesday | friday | sunday
+values: 0 | 0.4 | 1.4 | 2.8 | 5.5
+payoff: the office is a pier now
+
+=== bath
+rule: flood
+premise: what if your bath never turned off
+steps: 1 hour | 1 day | 1 week | 1 month
+values: 0 | 0.3 | 1.2 | 3 | 5.5
+payoff: the whole town is a bathtub
+
+=== cry
+rule: flood
+premise: what if the town flooded a little every time you cried
+steps: sad movie | onions | breakup | the ending of a show
+values: 0 | 0.3 | 1 | 2.6 | 5.5
+payoff: everybody learned to swim
+
+=== thermostat
+rule: snow
+premise: what if it snowed every time someone touched the thermostat
+steps: mom | dad | your brother | everyone at once
+values: 0 | 0.3 | 1 | 2.2 | 4.5
+payoff: school is cancelled until june
+
+=== december
+rule: snow
+premise: what if it snowed one metre every week of december
+steps: week 1: 1 m | week 2: 2 m | week 3: 3 m | week 4: 4 m
+values: 0 | 1 | 2 | 3 | 4
+payoff: santa can't find a single chimney
+
+=== carsrain
+rule: rain car
+premise: what if it rained cars for one minute
+steps: 0:10 | 0:25 | 0:40 | 1:00
+values: 0 | 3 | 12 | 30 | 60
+payoff: the forecast said light showers
+
+=== traffic
+rule: rain car
+premise: what if a car fell from the sky every time you said "traffic"
+steps: "traffic" x1 | x5 | x20 | x50
+values: 0 | 1 | 5 | 20 | 50
+payoff: you made it worse
+
+=== houserain
+rule: rain house
+premise: what if it rained houses instead of water
+steps: drizzle | shower | storm | monsoon
+values: 0 | 2 | 6 | 14 | 28
+payoff: rent finally went down
+
+=== followers
+rule: rain person
+premise: what if every new follower fell from the sky into your town
+steps: 1 follower | 10 followers | 40 followers | 100 followers
+values: 0 | 1 | 10 | 40 | 100
+payoff: going viral was a mistake
+
+=== treerain
+rule: rain tree
+premise: what if every time someone said "go green" a tree fell from the sky
+steps: 1 time | 5 times | 15 times | 40 times
+values: 0 | 1 | 5 | 15 | 40
+payoff: it worked. kind of.
+
+=== upward
+rule: stack
+premise: what if every new home had to be built on top of the last one
+steps: 3 homes | 8 homes | 16 homes | 30 homes
+values: 1 | 3 | 8 | 16 | 30
+payoff: the top floor has its own weather
+
+=== likes
+rule: stack
+premise: what if your house got a floor for every like
+steps: 1 like | 4 likes | 12 likes | 30 likes
+values: 1 | 2 | 5 | 13 | 31
+payoff: the elevator line is three weeks long
+
+=== blink
+rule: vanish
+premise: what if something disappeared every time you blinked
+steps: blink 1: cars | blink 2: trees | blink 3: houses | blink 4: people
+values: none | cars | trees | houses | people
+payoff: don't blink again
+
+=== complain
+rule: vanish
+premise: what if your town deleted whatever you complained about
+steps: "traffic" | "pollen" | "my neighbours" | "people"
+values: none | cars | trees | houses | people
+payoff: careful what you complain about
