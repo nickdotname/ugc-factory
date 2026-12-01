@@ -97,9 +97,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-999d5551-cc7e-467d-a1f8-2eee7f73e458",
           "last_error": null,
           "scheduled_for": "2026-12-01T16:06:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "the gap at the end is the whole lesson\nsorting algorithms · sorting algorithm visualization · computer science · algorithms\n🎧 Silver and Gold – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nlink in bio to stream Silver and Gold"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
