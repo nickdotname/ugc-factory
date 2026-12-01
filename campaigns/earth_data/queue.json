@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-11-30T15:45:16.503284Z",
+  "generated_at": "2026-12-01T08:32:13.815907Z",
   "items": [
     {
-      "id": "63abfb03-ca42-4276-8c4c-582074f2f476",
-      "scheduled_for": "2026-11-30T12:35:00-05:00",
-      "rendered_at": "2026-11-30T15:45:16.503284Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-11-30/63abfb03-ca42-4276-8c4c-582074f2f476.mp4",
-      "caption": "the sky's traffic, flown on for twenty minutes, set to a song\n🎧 Talk – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "id": "e5ed5a36-4628-48c0-9049-9d4cf4ea7156",
+      "scheduled_for": "2026-12-01T12:35:00-05:00",
+      "rendered_at": "2026-12-01T08:32:13.815907Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-01/e5ed5a36-4628-48c0-9049-9d4cf4ea7156.mp4",
+      "caption": "every dot is an airliner that was in the air when this was taken\n🎧 Fixation – @close__quarters #dataviz #datavisualization #earth #space #maps",
       "title": null,
       "parts": {
-        "hook": "hook_05.mp4",
+        "hook": "hook_02.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.625,
-        "anchor_y": 0.668,
+        "anchor_x": 0.403,
+        "anchor_y": 0.285,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -26,31 +26,161 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "talk",
+      "creative": "fixation",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b8a021c1-831c-4fa5-a806-dc5e50547943",
-          "last_error": null,
-          "scheduled_for": "2026-11-30T21:23:00-05:00"
-        }
-      ],
+      "first_comment": "song: Fixation by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "posts": [],
       "captions": {
-        "instagram": "the sky's traffic, flown on for twenty minutes, set to a song\n🎧 Talk – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nTalk is out now. link in bio to stream it"
+        "instagram": "every dot is an airliner that was in the air when this was taken\n🎧 Fixation – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Fixation"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "74c771a7-41b4-47f5-a4b7-8cbfa2314c3a",
+      "scheduled_for": "2026-12-01T14:47:00-05:00",
+      "rendered_at": "2026-12-01T08:32:13.815907Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-01/74c771a7-41b4-47f5-a4b7-8cbfa2314c3a.mp4",
+      "caption": "this many things are orbiting us\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_01.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.279,
+        "anchor_y": 0.309,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "this many things are orbiting us\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Evil Close Quarters: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "b780c781-feb9-4786-a8a4-a2413f57c526",
+      "scheduled_for": "2026-12-01T16:59:00-05:00",
+      "rendered_at": "2026-12-01T08:32:13.815907Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-01/b780c781-feb9-4786-a8a4-a2413f57c526.mp4",
+      "caption": "air traffic, drawn from open data\n[air traffic] [flight tracker] [airplanes] [aviation]\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.452,
+        "anchor_y": 0.532,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Epilogue: Dismissal — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "air traffic, drawn from open data\n[air traffic] [flight tracker] [airplanes] [aviation]\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nEpilogue: Dismissal is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "554400bc-8cf4-4c6e-954a-38b5ea372806",
+      "scheduled_for": "2026-12-01T19:11:00-05:00",
+      "rendered_at": "2026-12-01T08:32:13.815907Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-01/554400bc-8cf4-4c6e-954a-38b5ea372806.mp4",
+      "caption": "the ground moves more often than you think\nearthquakes · usgs · earthquake map · seismology\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #earthquake #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.491,
+        "anchor_y": 0.744,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Suspended by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "the ground moves more often than you think\nearthquakes · usgs · earthquake map · seismology\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #earthquake #maps\n\nlink in bio to stream Suspended"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

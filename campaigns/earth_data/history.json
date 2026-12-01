@@ -1218,6 +1218,154 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-01T08:32:13.815907Z",
+      "item_id": "e5ed5a36-4628-48c0-9049-9d4cf4ea7156",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "every dot is an airliner that was in the air when this was taken\n🎧 Fixation – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "fixation",
+      "captions": {
+        "instagram": "every dot is an airliner that was in the air when this was taken\n🎧 Fixation – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Fixation"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.403,
+        "anchor_y": 0.285,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-12-01T08:32:13.815907Z",
+      "item_id": "74c771a7-41b4-47f5-a4b7-8cbfa2314c3a",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "this many things are orbiting us\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "this many things are orbiting us\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Evil Close Quarters: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.279,
+        "anchor_y": 0.309,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-01T08:32:13.815907Z",
+      "item_id": "b780c781-feb9-4786-a8a4-a2413f57c526",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "air traffic, drawn from open data\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {
+        "instagram": "air traffic, drawn from open data\n[air traffic] [flight tracker] [airplanes] [aviation]\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nEpilogue: Dismissal is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.452,
+        "anchor_y": 0.532,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-01T08:32:13.815907Z",
+      "item_id": "554400bc-8cf4-4c6e-954a-38b5ea372806",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the ground moves more often than you think\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #earthquake #maps",
+      "title": null,
+      "creative": "suspended",
+      "captions": {
+        "instagram": "the ground moves more often than you think\nearthquakes · usgs · earthquake map · seismology\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #earthquake #maps\n\nlink in bio to stream Suspended"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.491,
+        "anchor_y": 0.744,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
     }
   ]
 }
