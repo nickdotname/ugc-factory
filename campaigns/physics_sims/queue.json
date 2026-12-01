@@ -41,18 +41,18 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-01T19:01:00-05:00"
         }
       ],
       "captions": {
         "instagram": "air, an obstacle and a drum track\n🎧 Myth of Sisyphus – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
