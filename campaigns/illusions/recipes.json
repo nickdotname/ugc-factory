@@ -996,6 +996,159 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_illusion_711467.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 711467,
+   "window": [
+    83.11,
+    89.99
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "star",
+    "palette": "ember",
+    "ask": "flip",
+    "phase": "secs",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.3,
+    "bass": 0.17,
+    "other": 1.02
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "talk",
+   "file": "talk_s02_illusion_774620.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 774620,
+   "window": [
+    53.85,
+    61.72
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "rocket",
+    "palette": "ice",
+    "ask": "flip",
+    "phase": "pct",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.85,
+    "bass": 0.78,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "prologue",
+   "file": "prologue_s05_illusion_588065.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "illusion",
+   "seed": 588065,
+   "window": [
+    109.85,
+    125.12
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "knot",
+    "palette": "ice",
+    "ask": "flip",
+    "phase": "pct",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.78,
+    "bass": 0.6,
+    "other": 0.19
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_illusion_990983.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "illusion",
+   "seed": 990983,
+   "window": [
+    162.4,
+    184.87
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "ice",
+    "phase": "pct",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.66,
+    "bass": 0.72,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_illusion_687327.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 687327,
+   "window": [
+    47.62,
+    67.11
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "cube",
+    "palette": "bone",
+    "ask": "flip",
+    "phase": "pct",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {

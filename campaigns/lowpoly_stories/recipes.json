@@ -389,6 +389,66 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_lowpoly_618760.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "lowpoly",
+   "seed": 618760,
+   "window": [
+    168.97,
+    183.78
+   ],
+   "plan": null,
+   "knobs": {
+    "story": "tiny",
+    "caption": "pop",
+    "pace": "beat",
+    "voice": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.96,
+    "drums": 0.66,
+    "bass": 0.68,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "fixation",
+   "file": "fixation_s01_lowpoly_117427.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "lowpoly",
+   "seed": 117427,
+   "window": [
+    12.37,
+    18.36
+   ],
+   "plan": null,
+   "knobs": {
+    "story": "snooze",
+    "caption": "pop",
+    "pace": "half",
+    "voice": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.02,
+    "drums": 0.05,
+    "bass": 0.03,
+    "other": 0.42
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {

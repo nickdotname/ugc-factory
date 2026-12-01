@@ -134,7 +134,16 @@
     "25",
     "26",
     "27",
-    "28"
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37"
    ]
   }
  },
@@ -1026,6 +1035,79 @@
     "pexels:36747699"
    ],
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "prologue",
+   "file": "prologue_s04_nyc_745482.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "nyc",
+   "seed": 745482,
+   "window": [
+    91.55,
+    102.46
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "walk",
+    "mood": "snow",
+    "look": "clean",
+    "pace": "beat2",
+    "hook": "manhattan on a clear day",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.58,
+    "bass": 0.73,
+    "other": 0.25
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "pexels:35419222",
+    "pexels:38103690",
+    "pexels:39330851",
+    "pexels:7076542"
+   ],
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "full_ride",
+   "file": "full-ride_s04_nyc_339203.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "nyc",
+   "seed": 339203,
+   "window": [
+    75.67,
+    89.43
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "meme",
+    "meme": "4",
+    "mood": "snow",
+    "look": "clean",
+    "pace": "bar",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.72,
+    "bass": 0.65,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "pexels:18969031",
+    "pexels:27468569",
+    "pexels:5825794"
+   ],
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -1093,6 +1175,45 @@
     "a few seconds of new york",
     "manhattan on a clear day",
     "the buildings never get old"
+   ],
+   "meme": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37"
    ]
   }
  }

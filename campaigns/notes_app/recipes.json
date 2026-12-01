@@ -1046,6 +1046,79 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "full_ride",
+   "file": "full-ride_s02_notes_649486.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "notes",
+   "seed": 649486,
+   "window": [
+    31.47,
+    39.11
+   ],
+   "plan": {
+    "caption": "every time i say \"i'm done\" a sequel gets announced",
+    "kind": "self",
+    "reveal_sec": null,
+    "engine": "pil"
+   },
+   "knobs": {
+    "line": "n071",
+    "kind": "self",
+    "look": "orchid",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.69,
+    "bass": 0.67,
+    "other": 0.42
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_notes_746267.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "notes",
+   "seed": 746267,
+   "window": [
+    16.31,
+    24.76
+   ],
+   "plan": {
+    "caption": "attendance is mandatory but so is my nap",
+    "kind": "self",
+    "reveal_sec": 3.9,
+    "engine": "pil"
+   },
+   "knobs": {
+    "line": "n064",
+    "kind": "self",
+    "look": "orchid",
+    "ink": "white",
+    "face": "round",
+    "reveal": "beat",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.91,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {
@@ -1111,7 +1184,6 @@
     "n055",
     "n057",
     "n058",
-    "n060",
     "n061",
     "n062",
     "n063",
@@ -1126,7 +1198,6 @@
     "n078",
     "n080",
     "n081",
-    "n082",
     "n083",
     "n084",
     "n085",
@@ -1156,6 +1227,14 @@
    "reveal": [
     "beat",
     "none"
+   ],
+   "ink": [
+    "black",
+    "white"
+   ],
+   "face": [
+    "round",
+    "tall"
    ]
   }
  }

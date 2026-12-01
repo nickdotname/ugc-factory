@@ -1038,6 +1038,80 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "suspended",
+   "file": "suspended_s02_notes_her_441206.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "notes_her",
+   "seed": 441206,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": {
+    "caption": "i'm not a picky eater i just know exactly what i want and it's never on the menu",
+    "kind": "self",
+    "reveal_sec": 3.47,
+    "engine": "pil"
+   },
+   "knobs": {
+    "line": "h017",
+    "kind": "self",
+    "look": "rainbow",
+    "ink": "black",
+    "face": "strong",
+    "reveal": "beat",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_notes_her_337126.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "notes_her",
+   "seed": 337126,
+   "window": [
+    34.89,
+    46.33
+   ],
+   "plan": {
+    "caption": "cried in the car, fixed my mascara in the parking lot, bought the flowers anyway. it's called a process",
+    "kind": "self",
+    "reveal_sec": 2.47,
+    "engine": "pil"
+   },
+   "knobs": {
+    "line": "h073",
+    "kind": "self",
+    "look": "rainbow",
+    "ink": "white",
+    "face": "round",
+    "reveal": "beat",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.3,
+    "bass": 0.15,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -1067,7 +1141,6 @@
     "h003",
     "h007",
     "h009",
-    "h010",
     "h017",
     "h018",
     "h020",
@@ -1091,7 +1164,6 @@
     "h076",
     "h077",
     "h078",
-    "h079",
     "h080"
    ],
    "kind": [

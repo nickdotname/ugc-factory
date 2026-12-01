@@ -594,6 +594,76 @@
     "cleveland:140408"
    ],
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_zoom_46400.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "zoom",
+   "seed": 46400,
+   "window": [
+    41.19,
+    49.87
+   ],
+   "plan": null,
+   "knobs": {
+    "work": "cleveland:127080",
+    "dive": "snap",
+    "mark": "none",
+    "wall": "gallery",
+    "tour": "one",
+    "hook": "age",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.59,
+    "bass": 0.48,
+    "other": 0.72
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "cleveland:127080"
+   ],
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_zoom_516239.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "zoom",
+   "seed": 516239,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": null,
+   "knobs": {
+    "work": "cleveland:129804",
+    "dive": "snap",
+    "mark": "none",
+    "wall": "blur",
+    "tour": "one",
+    "hook": "where",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "cleveland:129804"
+   ],
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -741,9 +811,7 @@
     "two"
    ],
    "hook": [
-    "where",
-    "who",
-    "age"
+    "where"
    ]
   }
  }

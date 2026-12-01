@@ -638,6 +638,64 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "full_ride",
+   "file": "full-ride_s03_alife_162015.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "alife",
+   "seed": 162015,
+   "window": [
+    56.17,
+    68.4
+   ],
+   "plan": null,
+   "knobs": {
+    "palette": "bio",
+    "goal": "race",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.73,
+    "bass": 0.75,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "prologue",
+   "file": "prologue_s05_alife_621758.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "alife",
+   "seed": 621758,
+   "window": [
+    104.93,
+    111.48
+   ],
+   "plan": null,
+   "knobs": {
+    "palette": "violet",
+    "steps": "1",
+    "goal": "food",
+    "meals": "5",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.77,
+    "bass": 0.75,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {

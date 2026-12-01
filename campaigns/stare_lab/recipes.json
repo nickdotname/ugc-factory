@@ -42,7 +42,10 @@
     "redgreen",
     "yellowblue",
     "bluegold",
-    "tealorange"
+    "tealorange",
+    "cobalt",
+    "crimson",
+    "emerald"
    ],
    "page": [
     "dark",
@@ -472,15 +475,101 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_stare_348035.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "stare",
+   "seed": 348035,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "chaser",
+    "disc": "teal",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_stare_350561.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "stare",
+   "seed": 350561,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "sunset",
+    "hold": "long",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_hue_773905.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "hue",
+   "seed": 773905,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "bezold",
+    "set": "emerald",
+    "page": "light",
+    "flip": "false",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
   "hue": {
    "kind": {
-    "bezold": 3.0,
+    "bezold": 1.0,
     "confetti": 3.0,
-    "contrast": 1.0,
-    "munker": 3.0
+    "munker": 4.0
    },
    "flip": {
     "true": 0.5,
@@ -522,13 +611,12 @@
    "kind": [
     "bezold",
     "confetti",
-    "contrast",
     "munker"
    ],
    "set": [
-    "bluegold",
-    "redgreen",
-    "tealorange"
+    "cobalt",
+    "crimson",
+    "emerald"
    ],
    "page": [
     "dark",

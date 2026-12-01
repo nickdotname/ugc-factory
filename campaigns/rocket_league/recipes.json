@@ -999,6 +999,67 @@
     ]
    ],
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "fixation",
+   "file": "fixation_s02_rocket_661546.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "rocket",
+   "seed": 661546,
+   "window": [
+    94.33,
+    102.32
+   ],
+   "plan": {
+    "hook": "",
+    "hook_angle": "none",
+    "hook_mode": "hold",
+    "replay": false
+   },
+   "knobs": {
+    "format": "montage",
+    "frame": "crop",
+    "ramp": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.93,
+    "drums": 0.89,
+    "bass": 0.69,
+    "other": 0.51
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "0532799af1e4d41b.mp4",
+    "30f0dd2844c5e76e.mp4",
+    "90ed85245ceae643.mp4"
+   ],
+   "segments": [
+    [
+     "0532799af1e4d41b.mp4",
+     4.6,
+     6.8
+    ],
+    [
+     "30f0dd2844c5e76e.mp4",
+     1.2,
+     3.4
+    ],
+    [
+     "90ed85245ceae643.mp4",
+     1.6,
+     3.8
+    ],
+    [
+     "30f0dd2844c5e76e.mp4",
+     4.1,
+     6.3
+    ]
+   ],
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -1029,6 +1090,10 @@
    ],
    "line": [
     "situ",
+    "none"
+   ],
+   "ramp": [
+    "slowmo",
     "none"
    ]
   }

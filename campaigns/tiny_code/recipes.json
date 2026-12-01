@@ -695,6 +695,66 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_tinycode_501839.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "tinycode",
+   "seed": 501839,
+   "window": [
+    184.5,
+    206.47
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "sunflower",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.55",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.66,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "talk",
+   "file": "talk_s03-s04_tinycode_577757.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "tinycode",
+   "seed": 577757,
+   "window": [
+    67.89,
+    73.79
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "metaballs",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.55",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.85,
+    "bass": 0.82,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {

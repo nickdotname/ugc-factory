@@ -17991,6 +17991,240 @@
     ]
    ],
    "clip": "hook_32.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_plaza_a1-0_lofi_206027.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "plaza_a1-0",
+   "style": "lofi",
+   "seed": 206027,
+   "window": [
+    114.39,
+    122.96
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     114.39,
+     122.96
+    ],
+    "scenes": [
+     "split",
+     "flat",
+     "rainbow",
+     "split",
+     "rainbow",
+     "flat"
+    ],
+    "people": [
+     "a",
+     "b"
+    ],
+    "footage": [
+     "plaza_a1",
+     "plaza_b1"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "chrome": "win95",
+    "wall": "rings",
+    "theme": "mono",
+    "pop": "0",
+    "tint": "0.0",
+    "pace": "1",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.5,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "plaza_a1",
+    "plaza_b1"
+   ],
+   "segments": [
+    [
+     "plaza_a1",
+     114.39,
+     123.02
+    ],
+    [
+     "plaza_b1",
+     114.39,
+     121.99
+    ]
+   ],
+   "clip": "hook_33.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_cursor_53280.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "cursor",
+   "seed": 53280,
+   "window": [
+    52.75,
+    66.27
+   ],
+   "plan": {
+    "hook": "",
+    "worlds": [
+     "corridor",
+     "corridor",
+     "corridor",
+     "corridor"
+    ]
+   },
+   "knobs": {
+    "world": "corridor",
+    "glow": "purple",
+    "cursor": "mixed",
+    "drift": "1.6",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.89,
+    "bass": 0.88,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_plaza_b1-0_cutout_722592.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "plaza_b1-0",
+   "style": "cutout",
+   "seed": 722592,
+   "window": [
+    112.43,
+    122.72
+   ],
+   "plan": {
+    "hook": "new album. old moves.",
+    "window": [
+     112.43,
+     122.72
+    ],
+    "scenes": [
+     "duo",
+     "duo",
+     "big",
+     "grid",
+     "duo",
+     "duo",
+     "big"
+    ],
+    "people": [
+     "a",
+     "b"
+    ],
+    "footage": [
+     "plaza_a1",
+     "plaza_b1"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "stage": "mix",
+    "palette": "acid",
+    "trip": "none",
+    "outline": "8",
+    "words": "big",
+    "bg": "space",
+    "tone": "duo",
+    "hook": "new album. old moves.",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.51,
+    "drums": 0.81,
+    "bass": 0.53,
+    "other": 0.35
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "plaza_a1",
+    "plaza_b1"
+   ],
+   "segments": [
+    [
+     "plaza_a1",
+     112.43,
+     122.76
+    ],
+    [
+     "plaza_b1",
+     112.43,
+     122.76
+    ]
+   ],
+   "clip": "hook_34.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_mv_726665.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "mv",
+   "seed": 726665,
+   "window": [
+    66.99,
+    80.7
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     66.99,
+     80.7
+    ],
+    "footage": [
+     "montage"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "frame": "fit",
+    "words": "word",
+    "grade": "none",
+    "punch": "0",
+    "hook": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.69,
+    "bass": 0.57,
+    "other": 0.44
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "mv:montage"
+   ],
+   "segments": [
+    [
+     "mv:montage",
+     66.99,
+     80.7
+    ]
+   ],
+   "clip": "hook_35.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -18331,6 +18565,16 @@
    "tone": [
     "duo",
     "soft"
+   ],
+   "words": [
+    "big",
+    "none"
+   ],
+   "hook": [
+    "the band, dancing to the band",
+    "we danced to our own album",
+    "new album. old moves.",
+    "none"
    ]
   },
   "mv": {
@@ -18350,6 +18594,14 @@
    "punch": [
     "0",
     "1"
+   ],
+   "hook": [
+    "lyrics on screen. sound on",
+    "read along",
+    "the music video, in pieces",
+    "day 14 of playing music in paris",
+    "we made a music video in paris",
+    "none"
    ]
   }
  }

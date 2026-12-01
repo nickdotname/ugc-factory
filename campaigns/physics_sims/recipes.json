@@ -37,6 +37,14 @@
     "grow",
     "lines",
     "multiply"
+   ],
+   "eq": [
+    "progress",
+    "burst"
+   ],
+   "mode": [
+    "classic",
+    "zoom"
    ]
   },
   "fluid": {
@@ -1519,6 +1527,204 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "talk",
+   "file": "talk_s03-s04_physics_700155.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "physics",
+   "seed": 700155,
+   "window": [
+    67.6,
+    94.91
+   ],
+   "plan": {
+    "looks": {
+     "rings": 1500,
+     "ring_palette": "gold",
+     "ring_weight": "fine"
+    }
+   },
+   "knobs": {
+    "scene": "escape",
+    "hits": "drums",
+    "trail": "ribbon",
+    "eq": "burst",
+    "mode": "classic",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.83,
+    "bass": 0.73,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_fluid_853897.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "fluid",
+   "seed": 853897,
+   "window": [
+    55.87,
+    70.68
+   ],
+   "plan": {
+    "hook": "where does the air go fastest around a wing tilted 14\u00b0?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "airfoil",
+    "view": "speed",
+    "palette": "turbo",
+    "gust": "drums",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.76,
+    "bass": 0.73,
+    "other": 0.7
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_fluid_833115.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "fluid",
+   "seed": 833115,
+   "window": [
+    58.23,
+    74.02
+   ],
+   "plan": {
+    "hook": "where does the air go fastest around a guitar?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "guitar",
+    "view": "speed",
+    "palette": "turbo",
+    "gust": "kick",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.68,
+    "bass": 0.8,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_fluid_667826.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "fluid",
+   "seed": 667826,
+   "window": [
+    22.92,
+    36.03
+   ],
+   "plan": {
+    "hook": "which way does the air spin behind a paper plane?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "plane",
+    "view": "vorticity",
+    "palette": "turbo",
+    "gust": "drums",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.34,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_fluid_134317.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "fluid",
+   "seed": 134317,
+   "window": [
+    30.33,
+    46.33
+   ],
+   "plan": {
+    "hook": "which way does the air spin behind a rocket?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "rocket",
+    "view": "vorticity",
+    "palette": "plasma",
+    "gust": "drums",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.29,
+    "bass": 0.15,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_stopit_843852.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "stopit",
+   "seed": 843852,
+   "window": [
+    45.85,
+    54.74
+   ],
+   "plan": null,
+   "knobs": {
+    "thing": "cone",
+    "sky": "golden",
+    "ask": "pause",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.61,
+    "bass": 0.77,
+    "other": 0.69
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -1582,6 +1788,14 @@
     "ask": 3.0,
     "song": 1.0,
     "none": 1.0
+   },
+   "eq": {
+    "progress": 1.0,
+    "burst": 1.0
+   },
+   "mode": {
+    "classic": 1.0,
+    "zoom": 1.0
    }
   }
  },
@@ -1618,6 +1832,14 @@
     "grow",
     "lines",
     "multiply"
+   ],
+   "eq": [
+    "progress",
+    "burst"
+   ],
+   "mode": [
+    "classic",
+    "zoom"
    ]
   },
   "fluid": {

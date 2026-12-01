@@ -825,6 +825,311 @@
     ]
    ],
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_toon_955933.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "toon",
+   "seed": 955933,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "cut",
+    "stutter": "on",
+    "wash": "ink",
+    "frame": "full",
+    "caption": "words",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:SwingYouSinners",
+    "silent:kokos-earth-control"
+   ],
+   "segments": [
+    [
+     "silent:SwingYouSinners",
+     96.57,
+     97.8
+    ],
+    [
+     "silent:kokos-earth-control",
+     233.5,
+     234.73
+    ],
+    [
+     "silent:SwingYouSinners",
+     336.27,
+     337.57
+    ],
+    [
+     "silent:kokos-earth-control",
+     65.3,
+     66.67
+    ],
+    [
+     "silent:SwingYouSinners",
+     212.57,
+     213.8
+    ],
+    [
+     "silent:kokos-earth-control",
+     233.43,
+     234.77
+    ],
+    [
+     "silent:kokos-earth-control",
+     233.47,
+     234.73
+    ],
+    [
+     "silent:SwingYouSinners",
+     336.3,
+     337.6
+    ],
+    [
+     "silent:SwingYouSinners",
+     96.63,
+     97.93
+    ],
+    [
+     "silent:SwingYouSinners",
+     96.63,
+     97.93
+    ],
+    [
+     "silent:SwingYouSinners",
+     336.37,
+     337.57
+    ],
+    [
+     "silent:SwingYouSinners",
+     212.47,
+     213.77
+    ],
+    [
+     "silent:SwingYouSinners",
+     212.53,
+     213.83
+    ],
+    [
+     "silent:kokos-earth-control",
+     233.43,
+     234.8
+    ],
+    [
+     "silent:SwingYouSinners",
+     96.63,
+     97.87
+    ],
+    [
+     "silent:kokos-earth-control",
+     233.6,
+     234.77
+    ],
+    [
+     "silent:SwingYouSinners",
+     212.6,
+     213.83
+    ],
+    [
+     "silent:kokos-earth-control",
+     233.27,
+     234.43
+    ],
+    [
+     "silent:kokos-earth-control",
+     233.43,
+     234.83
+    ],
+    [
+     "silent:SwingYouSinners",
+     95.67,
+     96.97
+    ]
+   ],
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_toon_967997.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "toon",
+   "seed": 967997,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "kick",
+    "stutter": "on",
+    "wash": "pop",
+    "frame": "full",
+    "caption": "words",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:SwingYouSinners"
+   ],
+   "segments": [
+    [
+     "silent:SwingYouSinners",
+     94.23,
+     95.3
+    ],
+    [
+     "silent:SwingYouSinners",
+     216.43,
+     217.53
+    ],
+    [
+     "silent:SwingYouSinners",
+     330.97,
+     332.07
+    ],
+    [
+     "silent:SwingYouSinners",
+     94.23,
+     95.3
+    ],
+    [
+     "silent:SwingYouSinners",
+     93.9,
+     95.0
+    ],
+    [
+     "silent:SwingYouSinners",
+     217.33,
+     218.4
+    ],
+    [
+     "silent:SwingYouSinners",
+     209.63,
+     210.67
+    ],
+    [
+     "silent:SwingYouSinners",
+     216.37,
+     217.5
+    ],
+    [
+     "silent:SwingYouSinners",
+     333.37,
+     334.5
+    ],
+    [
+     "silent:SwingYouSinners",
+     330.97,
+     332.07
+    ],
+    [
+     "silent:SwingYouSinners",
+     217.33,
+     218.43
+    ],
+    [
+     "silent:SwingYouSinners",
+     93.87,
+     94.9
+    ],
+    [
+     "silent:SwingYouSinners",
+     209.63,
+     210.67
+    ],
+    [
+     "silent:SwingYouSinners",
+     327.27,
+     328.37
+    ],
+    [
+     "silent:SwingYouSinners",
+     93.9,
+     94.9
+    ],
+    [
+     "silent:SwingYouSinners",
+     333.37,
+     334.33
+    ],
+    [
+     "silent:SwingYouSinners",
+     93.87,
+     94.93
+    ],
+    [
+     "silent:SwingYouSinners",
+     217.33,
+     218.4
+    ],
+    [
+     "silent:SwingYouSinners",
+     217.33,
+     218.33
+    ],
+    [
+     "silent:SwingYouSinners",
+     94.23,
+     95.33
+    ],
+    [
+     "silent:SwingYouSinners",
+     93.87,
+     94.93
+    ],
+    [
+     "silent:SwingYouSinners",
+     209.67,
+     210.67
+    ],
+    [
+     "silent:SwingYouSinners",
+     327.27,
+     328.37
+    ],
+    [
+     "silent:SwingYouSinners",
+     93.9,
+     94.93
+    ],
+    [
+     "silent:SwingYouSinners",
+     217.3,
+     218.4
+    ],
+    [
+     "silent:SwingYouSinners",
+     93.57,
+     94.63
+    ]
+   ],
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {
@@ -849,7 +1154,7 @@
     "full": 2.0
    },
    "caption": {
-    "words": 4.0,
+    "words": 0.0,
     "hook": 3.0,
     "none": 0.0
    }

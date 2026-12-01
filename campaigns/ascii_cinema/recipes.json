@@ -969,6 +969,182 @@
     ]
    ],
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "prologue",
+   "file": "prologue_s08_cinema_828151.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "cinema",
+   "seed": 828151,
+   "window": [
+    179.99,
+    190.47
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "launch",
+    "cell": "14",
+    "look": "phosphor",
+    "crt": "on",
+    "film": "coney_island",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.62,
+    "bass": 0.5,
+    "other": 0.32
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "prelinger:ConeyIsl1940",
+    "prelinger:BigTrain1955"
+   ],
+   "segments": [
+    [
+     "prelinger:ConeyIsl1940",
+     369.1,
+     371.83
+    ],
+    [
+     "prelinger:BigTrain1955",
+     608.77,
+     610.97
+    ],
+    [
+     "prelinger:ConeyIsl1940",
+     241.4,
+     243.57
+    ],
+    [
+     "prelinger:BigTrain1955",
+     258.33,
+     261.7
+    ]
+   ],
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_cinema_324437.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "cinema",
+   "seed": 324437,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "launch",
+    "cell": "12",
+    "look": "amber",
+    "crt": "on",
+    "film": "launch_of_noaa_m_aboard_titan_ii_r",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "commons:File:Launch of NOAA-M aboard Titan II rocket.webm",
+    "prelinger:BigTrain1955"
+   ],
+   "segments": [
+    [
+     "commons:File:Launch of NOAA-M aboard Titan II rocket.webm",
+     41.7,
+     45.83
+    ],
+    [
+     "prelinger:BigTrain1955",
+     606.13,
+     608.63
+    ],
+    [
+     "commons:File:Launch of NOAA-M aboard Titan II rocket.webm",
+     23.07,
+     25.53
+    ],
+    [
+     "prelinger:BigTrain1955",
+     947.1,
+     949.6
+    ],
+    [
+     "commons:File:Launch of NOAA-M aboard Titan II rocket.webm",
+     40.17,
+     42.73
+    ],
+    [
+     "commons:File:Launch of NOAA-M aboard Titan II rocket.webm",
+     41.7,
+     44.3
+    ]
+   ],
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "full_ride",
+   "file": "full-ride_s04_cinema_370151.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "cinema",
+   "seed": 370151,
+   "window": [
+    74.57,
+    82.21
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "comedy",
+    "cell": "12",
+    "look": "paper",
+    "crt": "on",
+    "film": "the_freshman_1925",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.78,
+    "bass": 0.65,
+    "other": 0.67
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:silent-the-freshman",
+    "silent:2A.M.InTheSubway1905"
+   ],
+   "segments": [
+    [
+     "silent:silent-the-freshman",
+     838.3,
+     840.6
+    ],
+    [
+     "silent:2A.M.InTheSubway1905",
+     25.8,
+     28.87
+    ],
+    [
+     "silent:silent-the-freshman",
+     3880.23,
+     3882.5
+    ]
+   ],
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -1014,18 +1190,19 @@
     "off"
    ],
    "film": [
-    "a_trip_to_the_moon_1902",
-    "ballet_mecanique_1924",
-    "emak_bakia_1926",
-    "le_monstre_1903",
-    "lichtspiel_opus_i_1921",
-    "metropolis_1929",
-    "nosferatu_1922",
-    "rhythmus_21_1923",
-    "the_crowd_1928",
-    "the_haunted_castle_1896",
-    "the_impossible_voyage_1904",
-    "the_lost_world_1925"
+    "2_a_m_in_the_subway_1905",
+    "easy_street_1917",
+    "seven_chances_1925",
+    "sherlock_jr_1924",
+    "speedy_1928",
+    "steamboat_bill_jr_1928",
+    "the_adventurer_1917",
+    "the_cameraman_1928",
+    "the_floorwalker_1916",
+    "the_freshman_1925",
+    "the_immigrant_1917",
+    "the_navigator_1924",
+    "west_of_hot_dog_1924"
    ]
   }
  }

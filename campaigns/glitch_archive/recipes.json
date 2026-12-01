@@ -1099,6 +1099,143 @@
     ]
    ],
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_glitch_803131.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "glitch",
+   "seed": 803131,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "rocket",
+    "mode": "transition",
+    "accent": "blocks",
+    "tone": "natural",
+    "pace": "2",
+    "label": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "rocket:03a6e97530909cd8.mp4",
+    "rocket:0532799af1e4d41b.mp4",
+    "rocket:782b545dc68ca15f.mp4"
+   ],
+   "segments": [
+    [
+     "rocket:782b545dc68ca15f.mp4",
+     0.83,
+     4.74
+    ],
+    [
+     "rocket:0532799af1e4d41b.mp4",
+     7.51,
+     11.08
+    ],
+    [
+     "rocket:782b545dc68ca15f.mp4",
+     1.43,
+     4.97
+    ],
+    [
+     "rocket:782b545dc68ca15f.mp4",
+     1.43,
+     4.94
+    ],
+    [
+     "rocket:03a6e97530909cd8.mp4",
+     4.17,
+     7.01
+    ]
+   ],
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-01",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_glitch_458865.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "glitch",
+   "seed": 458865,
+   "window": [
+    205.82,
+    227.94
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "bed",
+    "main": "points",
+    "opener": "clean",
+    "accent": "blocks",
+    "tone": "natural",
+    "pace": "2",
+    "label": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.63,
+    "bass": 0.74,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "commons:File:Alaskan Aurora Time Lapse (SVS15077).webm",
+    "nasa:KSC-19850101-MH-NAS01-0001-Apollo_11_Buzz_Aldrin_Experts-B_2141",
+    "nasa:Olympics on the International Space Station",
+    "svs:4313",
+    "svs:5677"
+   ],
+   "segments": [
+    [
+     "nasa:KSC-19850101-MH-NAS01-0001-Apollo_11_Buzz_Aldrin_Experts-B_2141",
+     2439.8,
+     2446.0
+    ],
+    [
+     "svs:4313",
+     2.9,
+     5.87
+    ],
+    [
+     "commons:File:Alaskan Aurora Time Lapse (SVS15077).webm",
+     4.4,
+     7.37
+    ],
+    [
+     "nasa:Olympics on the International Space Station",
+     62.2,
+     65.13
+    ],
+    [
+     "svs:5677",
+     35.67,
+     38.63
+    ],
+    [
+     "commons:File:Alaskan Aurora Time Lapse (SVS15077).webm",
+     17.43,
+     21.83
+    ]
+   ],
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {
