@@ -39,9 +39,9 @@
         {
           "account": "nickdotname_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "6b0ee320c4b03d54f501b186",
           "last_error": null,
           "scheduled_for": "2026-12-01T18:00:00-05:00"
         }
@@ -50,7 +50,7 @@
         "instagram": "sound off, you can still read it. sound on is better.\nPrologue: Before by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
