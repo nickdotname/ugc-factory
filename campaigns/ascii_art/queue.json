@@ -95,18 +95,18 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-01T17:14:00-05:00"
         }
       ],
       "captions": {
         "instagram": "every shot is struck on a kick or a snare\n🎧 Full Ride – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
