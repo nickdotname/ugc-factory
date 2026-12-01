@@ -1,60 +1,6 @@
 {
-  "generated_at": "2026-12-01T08:32:34.434215Z",
+  "generated_at": "2026-12-01T22:52:21.120306Z",
   "items": [
-    {
-      "id": "5d2b44ce-e0b1-4c57-afcc-bbbffbf0bb3b",
-      "scheduled_for": "2026-11-30T09:50:00-05:00",
-      "rendered_at": "2026-11-30T08:32:29.520053Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-11-30/5d2b44ce-e0b1-4c57-afcc-bbbffbf0bb3b.mp4",
-      "caption": "pov: you found this on limewire in 2003\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
-      "title": null,
-      "parts": {
-        "hook": "hook_10.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.352,
-        "anchor_y": 0.356,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "Won't Be the Same Again is on EDUCATION, our album about college at NYU. out now everywhere 🎧",
-      "caption_knobs": {},
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-ce99005b-12b2-400d-9e84-f025bcbeb943",
-          "last_error": null,
-          "scheduled_for": "2026-12-02T20:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "pov: you found this on limewire in 2003\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Won't Be the Same Again"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "a7598ad8-286a-45af-baf6-d81f559bd9ab",
       "scheduled_for": "2026-11-30T16:50:00-05:00",
@@ -110,26 +56,26 @@
       "last_error": null
     },
     {
-      "id": "ea94a135-3174-493e-aa33-7bc25c3789ec",
-      "scheduled_for": "2026-12-01T09:50:00-05:00",
-      "rendered_at": "2026-12-01T08:32:34.434215Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-01/ea94a135-3174-493e-aa33-7bc25c3789ec.mp4",
-      "caption": "lyrics on the screen. volume up.\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "id": "3a01b78b-292c-45c7-a768-81951258cb10",
+      "scheduled_for": "2026-12-01T20:20:00-05:00",
+      "rendered_at": "2026-12-01T22:52:21.120306Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-01/3a01b78b-292c-45c7-a768-81951258cb10.mp4",
+      "caption": "read it like a note passed in class\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
       "title": null,
       "parts": {
-        "hook": "hook_12.mp4",
+        "hook": "hook_10.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.693,
-        "anchor_y": 0.33,
+        "anchor_x": 0.299,
+        "anchor_y": 0.644,
         "rotate_deg": -0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -141,45 +87,35 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "Full Ride is on EDUCATION, our album about college at NYU. out now everywhere 🎧",
+      "first_comment": "EDUCATION is out now. Full Ride is just one of them, link in bio",
       "caption_knobs": {},
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e55cfb03-c19e-42ca-83fb-53ec925b3b12",
-          "last_error": null,
-          "scheduled_for": "2026-12-02T13:20:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "lyrics on the screen. volume up.\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Full Ride"
+        "instagram": "read it like a note passed in class\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nFull Ride is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "7bae9e17-84fc-436a-aa2e-4a7218e29bfd",
-      "scheduled_for": "2026-12-01T13:20:00-05:00",
-      "rendered_at": "2026-12-01T08:32:34.434215Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-01/7bae9e17-84fc-436a-aa2e-4a7218e29bfd.mp4",
-      "caption": "windows 98 had feelings too\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "id": "cb72f16e-0445-48e0-9424-9c1a8df77fa2",
+      "scheduled_for": "2026-12-02T09:50:00-05:00",
+      "rendered_at": "2026-12-01T22:52:21.120306Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-01/cb72f16e-0445-48e0-9424-9c1a8df77fa2.mp4",
+      "caption": "a band from new york making noise\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
       "title": null,
       "parts": {
-        "hook": "hook_34.mp4",
+        "hook": "hook_21.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.252,
-        "anchor_y": 0.479,
+        "anchor_x": 0.456,
+        "anchor_y": 0.677,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -188,31 +124,65 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "wont_be_the_same_again",
+      "creative": "fixation",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "Won't Be the Same Again, from EDUCATION. the whole album is linked in our bio",
+      "first_comment": "Fixation is on EDUCATION, our album about college at NYU. out now everywhere 🎧",
       "caption_knobs": {},
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-88f0ca78-644d-43f6-8f82-cbadf2ea8f4c",
-          "last_error": null,
-          "scheduled_for": "2026-12-02T16:50:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "windows 98 had feelings too\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Won't Be the Same Again: link in bio"
+        "instagram": "a band from new york making noise\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Fixation"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "03132605-5131-4455-8964-4e2bf19d37de",
+      "scheduled_for": "2026-12-02T13:20:00-05:00",
+      "rendered_at": "2026-12-01T22:52:21.120306Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-01/03132605-5131-4455-8964-4e2bf19d37de.mp4",
+      "caption": "your new favourite band. you're welcome\nHair of the Dog – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.287,
+        "anchor_y": 0.538,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "hair_of_the_dog",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "Hair of the Dog, from EDUCATION. the whole album is linked in our bio",
+      "caption_knobs": {},
+      "posts": [],
+      "captions": {
+        "instagram": "your new favourite band. you're welcome\nHair of the Dog – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Hair of the Dog: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
