@@ -97,9 +97,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9ee49fd8-80e9-434a-9c1a-1cf87a00efed",
           "last_error": null,
           "scheduled_for": "2026-12-01T14:47:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "this many things are orbiting us\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
