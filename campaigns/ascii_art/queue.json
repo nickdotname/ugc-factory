@@ -151,9 +151,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ce2d0886-f586-4087-9f33-98740f9c1ffc",
           "last_error": null,
           "scheduled_for": "2026-12-01T15:02:00-05:00"
         }
@@ -162,7 +162,7 @@
         "instagram": "lean in and it's letters. lean back and it's a picture.\nascii animation · text art · generative art · code art\n🎧 Hair of the Dog – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nstream Hair of the Dog: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
