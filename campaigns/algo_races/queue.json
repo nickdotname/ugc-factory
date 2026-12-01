@@ -41,9 +41,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e7d5c3d7-2d23-4cec-b436-11e2fd3211c5",
           "last_error": null,
           "scheduled_for": "2026-12-01T12:26:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "rewatch and follow a different one\n[pathfinding] [maze solving] [a star search] [breadth first search] [depth first search]\n🎧 Full Ride – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nFull Ride is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
