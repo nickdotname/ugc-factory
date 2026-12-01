@@ -209,9 +209,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-bd4cf7d5-68fd-4890-a10c-1fd61aecf284",
           "last_error": null,
           "scheduled_for": "2026-12-01T21:13:00-05:00"
         }
@@ -220,7 +220,7 @@
         "instagram": "it goes up on a beat and passes through the outline on a later one\n🎧 Evil Close Quarters – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
