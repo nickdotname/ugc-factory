@@ -37,12 +37,22 @@
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-01T12:55:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the whole program is on screen. this is all of it.\n[creative coding] [python] [tiny code] [generative art]\n🎧 Talk – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
