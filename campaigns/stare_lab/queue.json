@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T08:31:46.063494Z",
+  "generated_at": "2026-12-01T22:53:57.180722Z",
   "items": [
     {
       "id": "6ee61336-c846-4a9f-970b-dd05965448ae",
@@ -56,62 +56,6 @@
       "last_error": null
     },
     {
-      "id": "53e7893e-eb08-4196-8629-875b20b30dcf",
-      "scheduled_for": "2026-12-01T12:37:00-05:00",
-      "rendered_at": "2026-12-01T08:31:46.063494Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-01/53e7893e-eb08-4196-8629-875b20b30dcf.mp4",
-      "caption": "knowing it's the same colour doesn't switch it off\n🎧 Myth of Sisyphus – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.744,
-        "anchor_y": 0.589,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Myth of Sisyphus · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-f14ecfa7-8697-417b-9f0b-0c5bce622a3c",
-          "last_error": null,
-          "scheduled_for": "2026-12-01T12:37:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "knowing it's the same colour doesn't switch it off\n🎧 Myth of Sisyphus – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nMyth of Sisyphus is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "828c0fb8-e16d-4bcf-a381-1bad5b9ee5b9",
       "scheduled_for": "2026-12-01T16:17:00-05:00",
       "rendered_at": "2026-12-01T08:31:46.063494Z",
@@ -160,6 +104,52 @@
       ],
       "captions": {
         "instagram": "a slow one. it's worth holding still for\n[color illusion] [afterimage] [stare at the dot] [optical illusion]\n🎧 Myth of Sisyphus – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Myth of Sisyphus"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "933cf8ba-f454-4178-b6b8-d386d4d0ce54",
+      "scheduled_for": "2026-12-01T19:57:00-05:00",
+      "rendered_at": "2026-12-01T22:53:57.180722Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-01/933cf8ba-f454-4178-b6b8-d386d4d0ce54.mp4",
+      "caption": "stare long enough and your eyes start filling in what isn't there\nlilac chaser · afterimage · optical illusion · perception\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.515,
+        "anchor_y": 0.389,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Passage (Waiting) by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "stare long enough and your eyes start filling in what isn't there\nlilac chaser · afterimage · optical illusion · perception\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Passage (Waiting): link in bio"
       },
       "titles": {},
       "status": "pending",
