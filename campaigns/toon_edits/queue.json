@@ -97,9 +97,9 @@
         {
           "account": "toon_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-86b6b8cb-e5e4-46ca-8891-cb630eeddb4d",
           "last_error": null,
           "scheduled_for": "2026-12-01T17:38:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "public domain and still going hard\n🎧 Epilogue: Dismissal – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nlink in bio to stream Epilogue: Dismissal"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
