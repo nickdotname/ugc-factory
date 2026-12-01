@@ -41,9 +41,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2c9d042d-2934-4bb7-8d14-e4f050acbf37",
           "last_error": null,
           "scheduled_for": "2026-12-01T12:55:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "the whole program is on screen. this is all of it.\n[creative coding] [python] [tiny code] [generative art]\n🎧 Talk – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
