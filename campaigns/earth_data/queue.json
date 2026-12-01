@@ -153,9 +153,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a44879cf-301e-49eb-8a02-1925005d832b",
           "last_error": null,
           "scheduled_for": "2026-12-01T16:59:00-05:00"
         }
@@ -164,7 +164,7 @@
         "instagram": "air traffic, drawn from open data\n[air traffic] [flight tracker] [airplanes] [aviation]\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
