@@ -202,6 +202,7 @@ targets:
     style: notes
     per_night: 2               # 5 until 2026-11-26: every notes page at 2 while its numbers are still blind
     join: 12
+    retire: {look: [notes]}    # 2026-12-01 Dylan: no more of the plain paper "notes" card on moth.ate.my.notes
   - campaign: notes_her     # crying.in.trader.joes: girl's-voice text page (studio/text_her_video.py)
     style: notes_her
     per_night: 2               # 5 until 2026-11-26
