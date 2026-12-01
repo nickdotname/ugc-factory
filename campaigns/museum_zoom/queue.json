@@ -97,18 +97,18 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-03T12:12:00-05:00"
         }
       ],
       "captions": {
         "instagram": "look closer\n🎧 Recess (Rewind) – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
