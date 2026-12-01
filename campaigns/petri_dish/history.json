@@ -739,6 +739,80 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-01T08:33:37.325426Z",
+      "item_id": "b1c7d3b2-8d44-4110-9279-32d2fab5bd54",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "each dot only smells what is in front of it\n🎧 Full Ride – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding",
+      "title": null,
+      "creative": "full_ride",
+      "captions": {
+        "instagram": "each dot only smells what is in front of it\nslime mold simulation · emergence · agent based model · generative art\n🎧 Full Ride – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nFull Ride is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.442,
+        "anchor_y": 0.366,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-01T08:33:37.325426Z",
+      "item_id": "417ca880-e1e5-4d8d-bf04-cb66ef1a39d3",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "no leader. still a network\n🎧 Prologue: Before – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "no leader. still a network\nslime mold simulation · emergence · agent based model · generative art\n🎧 Prologue: Before – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nlink in bio to stream Prologue: Before"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.593,
+        "anchor_y": 0.528,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
     }
   ]
 }
