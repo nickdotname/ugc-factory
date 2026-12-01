@@ -149,9 +149,9 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-180ddb7d-dd34-462e-853c-ec8f3943eee3",
           "last_error": null,
           "scheduled_for": "2026-12-02T12:33:00-05:00"
         }
@@ -160,7 +160,7 @@
         "instagram": "the answer is hiding in the song\nshell game · cup game · pixel art · 8 bit\n🎧 Suspended – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nSuspended is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
