@@ -209,18 +209,18 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-01T19:11:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the ground moves more often than you think\nearthquakes · usgs · earthquake map · seismology\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #earthquake #maps\n\nlink in bio to stream Suspended"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
