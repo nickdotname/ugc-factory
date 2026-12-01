@@ -209,9 +209,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a3e39562-fa28-4e0f-99a6-0e9f1d7ae868",
           "last_error": null,
           "scheduled_for": "2026-12-01T21:08:00-05:00"
         }
@@ -220,7 +220,7 @@
         "instagram": "once you see it you cannot unsee it\nspinning illusion · bistable illusion · ambiguous rotation · optical illusion\n🎧 Talk – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
