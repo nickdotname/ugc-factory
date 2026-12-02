@@ -151,9 +151,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7ca0588c-aa11-45e9-84d2-5821e37aee9b",
           "last_error": null,
           "scheduled_for": "2026-12-02T19:57:00-05:00"
         }
@@ -162,7 +162,7 @@
         "instagram": "stare long enough and your eyes start filling in what isn't there\nlilac chaser · afterimage · optical illusion · perception\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Passage (Waiting): link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
