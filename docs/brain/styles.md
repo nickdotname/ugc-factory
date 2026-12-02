@@ -6,6 +6,16 @@ that can use any stretch of a song; `LYRIC` = styles that show the proven lyrics
 Every random choice inside a renderer goes through `studio/knobs.py` (`K.pick(name, options, rng)`), which records
 it so [[learning]] can score it; `CQ_KNOBS` forces knobs.
 
+**Openers (`opener` knob, 2026-12-02, `studio/opener.py`, [[research/openers]]).** Every active picture style has two or
+three first-second openers of its own against `none` (the control), drawn over the video (nothing is delayed), moving by
+frame 1 and gone by 1.2 s: tinycode `peek`/`fast` (native), physics/fluid/alife/reveal `typed`/`punch` (the scene's run
+command), stopit `count`/`punch`, earth `typed`/`ticker` (the real source; the real count), glitch `progress`/`typed`,
+nyc `rec`/`punch`, cinema `print`/`typed`, race `typed`/`punch`, tests8 `hit`/`punch`, toon/type/rocket `hit`/`punch`,
+psy `hit`/`sweep` (not under fact-reel cards), zoom `punch`/`sweep`. Not yet: ascii, illusion/stare/hue, lowpoly/town
+(ideas in the research note), the band styles (their frame 0 is a face, hook.py is their opener) and never the text
+pages (static cards). Force one with `CQ_KNOBS='{"opener":"typed"}'`; draw one over any finished video with
+`python studio/opener.py demo IN.mp4 STYLE KIND OUT.mp4 [k=v ...]`.
+
 | style | script | account | what it is | knobs (as of 2026-11-23) |
 |---|---|---|---|---|
 | band | lyric_video.py | close__quarters | Y2K desktop lyric video with band photos and, on most videos (75% when left to chance), Dylan and Nick reacting line by line. Opening line flashed for 2 s (`studio/hook.py`): relatable / curious / plain / **statement** (hot takes said, not asked; half of videos open on one). The 'debate' and 'comment' angles ("change my mind", "agree?", "which line hit hardest?") were removed 2026-11-24 as engagement bait (also the weakest angle: median 67 views, n=8). Held lines dropped (they sat under Instagram's caption). Title under the top 250 px | wall, chrome, theme, caption, pictures, punch, chroma, scan (+ hook angle, faces) |

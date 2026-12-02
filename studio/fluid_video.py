@@ -439,6 +439,8 @@ class Video:
 
 
 Video.frame = _polish.wrap(Video.frame, 'fluid')      # bloom, grain, grade, vignette: studio/polish.py
+import opener as _opener
+_opener.attach(Video, 'fluid', lambda v: dict(obstacle=v.kind))      # the `opener` knob: what moves in the first 1.2 s (studio/opener.py)
 
 if __name__ == '__main__':
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]
