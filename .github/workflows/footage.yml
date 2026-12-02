@@ -9,6 +9,9 @@ on:
       max:
         description: "how many new clips at most"
         default: "40"
+      themes:
+        description: "only these themes, comma-separated (empty: all)"
+        default: ""
   push:
     branches: [main]          # not feature branches: a fetch there uploads clips main never records
     paths: ["studio/footage.py", "studio/footage/queries.json", ".github/workflows/footage.yml"]
@@ -42,7 +45,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}     # free key from pexels.com/api; without it nyc_now finds nothing
-        run: python studio/footage.py fetch --max "${{ github.event.inputs.max || '40' }}"
+        run: python studio/footage.py fetch --max "${{ github.event.inputs.max || '40' }}" ${{ github.event.inputs.themes && format('--themes {0}', github.event.inputs.themes) || '' }}
       - name: Keep the index
         run: |
           git config user.name  "ugc-factory"
