@@ -395,7 +395,10 @@ def ready():
 if __name__ == '__main__':
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]
     w = os.environ.get('CQ_WINDOW'); t0, t1 = (float(x) for x in w.split(',')) if w else (30.0, 45.0)
-    if os.environ.get('CQ_TOWN') == 'classic' or not ready(): sys.exit(classic(sys.argv[1:]))
+    if os.environ.get('CQ_TOWN') == 'classic': sys.exit(classic(sys.argv[1:]))
+    if not ready():
+        if os.environ.get('CQ_TOWN') == 'strict': sys.exit('town renderer not ready: no bpy or no kits (CQ_TOWN=strict)')
+        sys.exit(classic(sys.argv[1:]))
     try:
         Video(song_dir, seed, t0, t1).render(out)
     except Exception as exc:

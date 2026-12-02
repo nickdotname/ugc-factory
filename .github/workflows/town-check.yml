@@ -128,6 +128,13 @@ jobs:
           key: kokoro-model-${{ steps.kokoro.outputs.version }}-af_heart
       - name: Warm the narrator
         run: python -c "import sys; sys.path.insert(0, 'studio'); import voice; voice.warm(voice.VOICES['lowpoly_stories']); print('narrator ready')"
+      - name: Pull the kits (retried; shows the API's answer when it fails)
+        run: |
+          for i in 1 2 3 4 5; do
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/lowpoly-kit" --jq '.id' && python -c "import sys; sys.path.insert(0, 'studio/lowpoly'); import fetch; n = fetch.pull(); print(n, 'kits'); sys.exit(0 if n >= 5 else 1)" && exit 0
+            gh api rate_limit --jq '.resources.core' || true
+            sleep $((i * 20))
+          done; exit 1
       - name: Render the voiced sample
         run: |
           mkdir -p out; start=$(date +%s)
