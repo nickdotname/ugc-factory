@@ -120,3 +120,60 @@ picture. Remotion stays the tool for typography-led formats ([[remotion]]).
   only); flood/snow surfaces are flat colour; studio.yml installs bpy 4.x and this was built and tested on bpy 5.3
   (the APIs used exist in 4.2+, and any failure falls back to the classic renderer, but watch the first night's log
   for `town renderer unavailable`); the narration path is untested here (Kokoro runs only in Actions).
+
+## 5. Second pass (2026-12-02): review of the rebuild, more research, fixes
+
+Dylan, on the rebuild: still needs to be "improved and more high quality like similar accounts. Deeply review and
+research to improve."
+
+**Frame-by-frame review of the two rebuild samples** (`town_new_1` "lie", golden; `town_new_2` "carsrain", day; 2 fps
+sheets):
+- **Hook:** 2.5-3 s of the empty square before the first step (the rule waited for HOOK_MIN 2 s or the spoken premise),
+  and in "lie" the bottom half of the opening is a dark office roof in front of a tiny hero. Nothing moved in the
+  first second but a slow push.
+- **Readability:** in the town shots people are a few pixels; the high three-quarter and top shots are most of the
+  video. The best moments were the low shots of the falling cars and the giant's body: close and from the ground.
+- **Colour:** the commercial kit is grey with near-black roofs; around the square it is most of the picture.
+- **Light:** no cast shadows (contact discs only), so the town reads flat; flood water was one flat blue.
+- **Sound:** the song only; the labels and landings were silent.
+- **Camera:** a cut on every step, but each shot was a slow orbit: no energy on the beat itself.
+
+**More research** (text sources; the platforms' own pages cannot be read from here):
+- Hooks ([OpusClip, 13.5 M clips](https://www.opus.pro/blog/video-editing-tips)): win the first 3 s; lead with the most
+  interesting moment, "not a logo or a slow build"; shock/surprise openers were the most common hook in high
+  performers; the first line of audio should confirm the opening frame within 1 s; "even a subtle reframe or zoom
+  resets attention"; vary shot length; end a beat early.
+- Kotte Animation, Blender what-if parodies ([80.lv](https://80.lv/articles/we-spoke-to-kotte-animation-about-blender-art-style-creating-the-squid-game-parody-video/)):
+  nearly every video is synced to the music's tempo, which drives the camera transitions and key poses; scenes in
+  3-10 s segments with the camera moving freely to show the characters; a simple "what if" premise pushed to absurd
+  extremes; full commitment to exaggerated movement.
+- Jake Fellman ([Tubefilter](https://www.tubefilter.com/2021/07/21/creators-on-the-rise-jake-fellman/)): series-based
+  animation reusing the same models and rigs; his breakout short was 24 s; environment dressing (trees, grass,
+  clouds, rock backdrops) around keyframed characters; renders overnight.
+- Workbench shadows ([Blender developer docs](https://developer.blender.org/docs/features/workbench/shadow/)): stencil
+  shadow volumes, cost driven by the casters' geometry (non-manifold meshes extrude every face), not by resolution.
+  Measured here: 1.0 s a frame without, 2.6-2.9 s with, at 720x1280 and at 540x960 alike; per-object
+  `visible_shadow` does not change it. So: our own projected shadows (below).
+
+**Built** (in order of viewer impact):
+1. Hook: the first step lands on the first beat after 0.33 s, inside an opening shot that swings in and settles over
+   the first second down a clear diagonal, close on the subject; rain drops are already falling at frame 0. The
+   premise narration (voice on) now plays over the first steps instead of holding them back.
+2. Sound design (`studio/lowpoly/sfx.py`): synthesised whoosh (peaks on each cut), pop (labels, pop-ins, vanishings),
+   thud (landings, thinned and quieter when dense), splash/stretch/poof/lift (the rule's step), boom (payoff); song
+   ducked 3 dB around them, soft limit. Seeded, so a re-render sounds the same.
+3. Readable characters: people at toy scale (~2.2 m, +25 %), a `close` shot near the ground and a `face` reaction
+   shot from in front of the hero (whose heading now points at the action); walkers or cars between lens and subject
+   hidden (line-of-sight test, not just distance).
+4. Light: projected sun shadows per light (day high from the left, golden lower from the right, dusk low), ~0.1 s a
+   frame; pastel commercial walls; faceted water (moving waves) and snow (drifts) with their own shadow colour.
+5. Camera energy: whip pan (6 frames, blurred) into every cut, a 14 % punch-in on every step and the payoff.
+6. Stories: "likes" and "followers" cut (too close to asking for them), 12 new (34 in all): small world, drive safe,
+   roommates, five more minutes, sneeze, quick shower, "it's cold", "i'm bored", packages, "it'll fit", "i'll go
+   tomorrow", planted.
+7. Speed: models preloaded into an empty scene, bpy.ops avoided for boxes and clouds, children lists cached: Blender's
+   setup went from ~50 s to ~15 s here.
+
+**Still open:** faces have one expression (the kit's texture); no foley for walking crowds; the voice path is still
+only
+exercised in Actions (no Kokoro here; its timing change is covered by tests only).

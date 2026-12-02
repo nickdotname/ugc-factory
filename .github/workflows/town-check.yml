@@ -51,6 +51,19 @@ jobs:
               python studio/town_video.py studio/songs/talk 3 out/$1.png --frames 0,12,60,150,250,330,420
             grep -E "Elapsed|Maximum resident" out/$1.time
           done
+      # Artifacts cannot be opened from every session: print what each sheet's tiles look like (mean colour, saturation,
+      # share of near-grey pixels), comparable with the same sheet rendered elsewhere.
+      - name: Sheet numbers
+        run: |
+          python - <<'PY'
+          import glob, numpy as np
+          from PIL import Image
+          for f in sorted(glob.glob('out/*.png')):
+              a = np.asarray(Image.open(f).convert('RGB'), np.float32) / 255
+              for k in range(a.shape[1] // 360):
+                  t = a[:, 360 * k:360 * (k + 1)]; mx, mn = t.max(-1), t.min(-1)
+                  print('%-14s tile %d  mean %s  sat %.3f  grey %.2f' % (f[4:], k, np.round(t.reshape(-1, 3).mean(0), 3), (mx - mn).mean(), ((mx - mn) < 0.06).mean()))
+          PY
       - name: One full video (12 s), timed
         run: |
           start=$(date +%s)

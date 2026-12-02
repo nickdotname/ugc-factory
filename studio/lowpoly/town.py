@@ -959,10 +959,10 @@ def framing(kind, f, start, end, focus, ext, fps, az0, adj=(0.0, 0.0)):
     if kind == 'open':                                                  # the hook: close and already moving at frame 0, settling in 1 s,
         lens = 28; s1 = out_cubic(t / 1.1)                              # down a diagonal (its corner lots are empty: nothing in front)
         diag = math.copysign(math.pi / 4, az0 + da or 1.0)            # one of the two front diagonals: the hero faces this way
-        az = diag - 0.5 + 0.5 * s1 + 0.05 * t; el = math.radians(34 - 8 * s1); d = min(15.0, 7 + ext * 0.7) * (0.8 + 0.2 * s1)
+        az = diag - 0.3 + 0.3 * s1 + 0.04 * t; el = math.radians(34 - 8 * s1); d = min(15.0, 7 + ext * 0.7) * (0.8 + 0.2 * s1)
     elif kind == 'close':                                               # near the ground, three-quarter, a slow push
         diag = math.copysign(math.pi / 4, az0 + da or 1.0)             # down a front diagonal, never through a block
-        lens = 28; az = diag - da + 0.12 * t; el = math.radians(16); d = min(13.0, 6.5 + ext * 0.6) - 1.2 * smooth(u)
+        lens = 28; az = diag - da + 0.06 * t; el = math.radians(16); d = min(13.0, 6.5 + ext * 0.6) - 1.2 * smooth(u)
     elif kind == 'face':                                                # the hero's reaction, from in front (az0 is their heading here)
         lens = 38; az = az0 + 0.5 + 0.10 * t; el = math.radians(10); d = 6.0 - 0.9 * smooth(u)
     elif kind == 'hero':                                                # three-quarter view from above, a slow orbit and push
@@ -975,6 +975,44 @@ def framing(kind, f, start, end, focus, ext, fps, az0, adj=(0.0, 0.0)):
     frm = Vector((fx + math.sin(az) * math.cos(el) * d, fy - math.cos(az) * math.cos(el) * d, fz + math.sin(el) * d))
     fstop = {'wide': 1.0, 'hero': 1.4, 'open': 2.4, 'top': 1.4, 'close': 2.8, 'face': 2.0}[kind] * max(1.0, d / 60) ** 0.5
     return frm, Vector((fx, fy, fz)), lens, fstop
+
+
+class Walls:
+    """Every building's box (world AABB): the camera's spring arm. A camera whose line to the subject passes through a
+    building, or that stands inside one, is pulled in along that line to just in front of it (as a game camera does),
+    so no frame is ever a wall, whatever a shot's orbit or whip does. Boxes are re-read each frame for the rules that
+    move houses (float, vanish)."""
+    def __init__(self, lots, moving):
+        self.roots = [l['root'] for l in lots]; self.moving = moving
+        self.local = []
+        for r in self.roots:
+            inv = r.matrix_world.inverted()
+            P = np.array([tuple(inv @ (o.matrix_world @ Vector(c))) for o in kids(r) if o.type == 'MESH' for c in o.bound_box] or [(0, 0, 0)], np.float32)
+            self.local.append(np.array([[P[:, 0].min(), P[:, 1].min(), P[:, 2].min()], [P[:, 0].max(), P[:, 1].max(), P[:, 2].max()]]))
+        self.lo = self.hi = None; self.read()
+
+    def read(self):
+        lo, hi = [], []
+        for r, (a, b) in zip(self.roots, self.local):
+            M = np.array(r.matrix_world, np.float32)
+            C = np.array([[x, y, z, 1] for x in (a[0], b[0]) for y in (a[1], b[1]) for z in (a[2], b[2])], np.float32) @ M.T
+            if abs(M[0, 0]) + abs(M[0, 1]) < 1e-3: C[:] = (0, 0, -999, 1)     # vanished
+            lo.append(C[:, :3].min(0)); hi.append(C[:, :3].max(0))
+        self.lo = np.array(lo) - 0.25; self.hi = np.array(hi) + 0.25
+
+    def arm(self, frm, at, keep=0.7):
+        """frm pulled towards at to just before the first building on the line at -> frm (boxes holding `at` ignored)."""
+        if self.moving: self.read()
+        P = np.array(tuple(at), np.float32); D = np.array(tuple(frm - at), np.float32); L = float(np.linalg.norm(D))
+        if L < 1e-3: return frm
+        D = np.where(np.abs(D) < 1e-6, 1e-6, D)
+        t1 = (self.lo - P) / D; t2 = (self.hi - P) / D
+        tmin = np.minimum(t1, t2).max(1); tmax = np.maximum(t1, t2).min(1)
+        inside = np.all((P >= self.lo) & (P <= self.hi), 1)
+        hit = (tmin <= tmax) & (tmax > 0) & (tmin < 1) & ~inside & (tmin > 0)
+        if not hit.any(): return frm
+        t = float(tmin[hit].min()); t = max(0.12, t - keep / L)
+        return at + (frm - at) * t
 
 
 def blocked(frm, at, ext):
@@ -1013,7 +1051,8 @@ def main():
     json.dump(dict(st.events(), cuts=cuts[1:], whips=whips, shots=shots), open(os.path.join(out, 'events.json'), 'w'))
     only = set(plan.get('only') or [])
     movers = [c['o'] for c in st.cars] + [q['p'].root for q in st.people]
-    ext_s, chosen = None, {}
+    walls = Walls(st.town.lots, plan['rule'] in ('float', 'vanish'))
+    ext_s, chosen, arm_s = None, {}, 1.0
     for f in range(plan['n']):
         focus, ext = getattr(st, 'frame_' + plan['rule'])(f)
         if not only or f in only or f + 1 in only: st.shadows.update(st.level, st.level_rgb)
@@ -1032,6 +1071,9 @@ def main():
         if k > 0 and f - start < WHIP:                                   # a whip pan into the new shot, on the beat
             adj = (adj[0], adj[1] + whips[k - 1][1] * 0.5 * (1 - (f - start) / WHIP) ** 2)
         frm, at, lens, fstop = framing(kind, f, start, end, fc, ex, st.fps, a, adj)
+        arm = (walls.arm(frm, at) - at).length / max((frm - at).length, 1e-3)
+        arm_s = arm if (arm < arm_s or f in cuts) else arm_s + (arm - arm_s) * 0.15     # in at once, out gently
+        frm = at + (frm - at) * arm_s
         sh = st.shake(f)
         if sh: frm = frm + Vector((math.sin(f * 7.3), math.cos(f * 6.1), math.sin(f * 5.2))) * sh
         last = max([s_ for s_ in plan['steps'] + [plan['payoff']] if s_ <= f] or [-99])
