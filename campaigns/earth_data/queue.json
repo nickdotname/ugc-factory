@@ -41,9 +41,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-917f05f4-8a82-4fff-8d85-71f11a4b7a67",
           "last_error": null,
           "scheduled_for": "2026-12-02T12:35:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "planes in the air at one moment, flown on along their headings\nflight tracking · air traffic · ads-b · data visualization\n🎧 Talk – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
