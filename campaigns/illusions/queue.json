@@ -255,9 +255,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e8906dd6-1fed-4f45-92a3-d10872c0ba34",
           "last_error": null,
           "scheduled_for": "2026-12-03T12:20:00-05:00"
         }
@@ -266,7 +266,7 @@
         "instagram": "your brain made a decision here without asking you\n🎧 Notta Problem – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
