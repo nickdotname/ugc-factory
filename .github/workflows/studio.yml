@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: write   # uploads to the clip libraries and records what was made
+  actions: write    # starts render.yml once tonight's videos are recorded
 
 concurrency:
   group: studio
@@ -144,6 +145,15 @@ jobs:
           # The stats files are rewritten whole each run, so on a clash this run's copy wins
           # (-X theirs, in a rebase, is the commit being replayed: ours).
           for i in 1 2 3 4 5; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done
+
+      # The clock starts render at 08:30 UTC, but a slow night's studio commits its videos later (2 Dec: 09:36),
+      # and render then booked nothing for every page whose library was empty (races, toons, three text pages).
+      # So a full nightly run starts render itself once its videos are recorded. Render is demand-driven, so
+      # when the 08:30 run already turned them into posts this one adds nothing.
+      - name: Turn tonight's videos into posts
+        if: always() && env.CAMPAIGN == ''
+        run: |
+          for i in 1 2 3; do gh workflow run render.yml --ref main -f dry_run=false && break; sleep $(( i * 15 )); done
 
       # A token lasts about 60 days and nothing else warns before posting stops.
       - name: Warn before an Instagram token runs out
