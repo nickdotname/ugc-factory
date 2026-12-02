@@ -37,12 +37,22 @@
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "toon_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-02T17:38:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "old cartoon, new song\n[rubber hose animation] [vintage cartoons] [old cartoons] [public domain cartoons]\n🎧 Myth of Sisyphus – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -83,7 +93,17 @@
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "toon_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "they drew every frame of this by hand\n[rubber hose animation] [vintage cartoons] [old cartoons] [public domain cartoons]\n🎧 Evil Close Quarters – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
