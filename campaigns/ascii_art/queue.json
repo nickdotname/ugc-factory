@@ -263,9 +263,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-446ea78f-b447-46d5-9c95-df7bcb564bba",
           "last_error": null,
           "scheduled_for": "2026-12-02T19:26:00-05:00"
         }
@@ -274,7 +274,7 @@
         "instagram": "the drums move everything you see\n🎧 Hair of the Dog – @close__quarters #creativecoding #generativeart #codeart #python\n\nlink in bio to stream Hair of the Dog"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
