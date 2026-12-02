@@ -37,12 +37,22 @@
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-02T12:55:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "this is what sin and cos look like when they dance\n🎧 Evil Close Quarters – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -81,7 +91,17 @@
       "variants": {},
       "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a few lines of numpy, running to the beat\n🎧 Prologue: Before – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Prologue: Before"
       },
