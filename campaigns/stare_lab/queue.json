@@ -97,9 +97,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a7433795-5501-4f9d-bd08-64bb1c476320",
           "last_error": null,
           "scheduled_for": "2026-12-03T16:17:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "nothing on the screen changes the way you think it does. your eyes do\nlilac chaser · afterimage · optical illusion · perception\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Epilogue: Dismissal"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
