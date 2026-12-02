@@ -147,9 +147,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-4d430b65-40b5-4414-b8fb-c6535d194ddb",
           "last_error": null,
           "scheduled_for": "2026-12-02T18:56:00-05:00"
         }
@@ -158,7 +158,7 @@
         "instagram": "your eyes are guessing and they are very confident\n🎧 Subway Maintenance – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nSubway Maintenance is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
