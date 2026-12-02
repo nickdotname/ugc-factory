@@ -727,5 +727,33 @@
   ],
   "seed": 143807,
   "collab": []
+ },
+ {
+  "slug": "club-penguin",
+  "part": 2,
+  "date": "2026-12-02",
+  "post": "igo-20999aab-f963-4c8c-8b77-09a745e5bad5",
+  "account": "nostalgia_ig",
+  "song": "wont-be-the-same-again",
+  "window": [
+   108.91,
+   119.28
+  ],
+  "seed": 50348,
+  "collab": []
+ },
+ {
+  "slug": "tunguska",
+  "part": 1,
+  "date": "2026-12-02",
+  "post": "igo-55b0a4ba-44a1-4a83-a4b1-7aabac5b6c76",
+  "account": "psychedelic_station_ig",
+  "song": "silver-and-gold",
+  "window": [
+   54.48,
+   66.39
+  ],
+  "seed": 223891,
+  "collab": []
  }
 ]
