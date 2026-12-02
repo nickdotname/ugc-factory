@@ -1,7 +1,8 @@
 """studio/opener.py: every active picture style tries openers of its own (knob `opener`), the text pages none."""
 import importlib, os, random, re, sys
 
-import numpy as np
+import pytest
+np = pytest.importorskip("numpy")
 import pytest
 import yaml
 
