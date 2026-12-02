@@ -1,6 +1,6 @@
 """Sound design for @what.if.town, synthesised here (numpy only, no samples to license): a whoosh on every cut, a pop
 when a label lands or a copy pops in, a thud when something lands, a splash when the water rises, a stretch when
-something grows. Mixed under the song, which ducks ~3 dB around each sound so the sounds read without hiding it.
+something grows. Mixed under the song, which ducks ~5 dB around each sound so the sounds read without hiding it.
 
     mix(song_audio, events, fps, out_audio)   # events: town.py's events.json plus the labels' frames
 
@@ -139,7 +139,7 @@ def track(events, fps, n, seed=0):
     return np.stack([out, out], 1), env
 
 
-def mix(song, events, fps, out, seed=0, duck_db=-3.0):
+def mix(song, events, fps, out, seed=0, duck_db=-5.0):
     """song (any audio ffmpeg reads) + the effects -> out (.m4a, AAC 192k)."""
     tmp = tempfile.mkdtemp(prefix='sfx-')
     try:
@@ -148,7 +148,7 @@ def mix(song, events, fps, out, seed=0, duck_db=-3.0):
         y, _sr = sf.read(wav, dtype='float32')
         fx, env = track(events, fps, len(y), seed)
         g = 10 ** (duck_db / 20)
-        mixd = y * (1 - (1 - g) * env)[:, None] + fx * 0.6
+        mixd = y * (1 - (1 - g) * env)[:, None] + fx * 1.6
         pk = np.abs(mixd).max()
         if pk > 0.97:                                   # soft-knee limit above 0.8 only
             a = np.abs(mixd); over = a > 0.8

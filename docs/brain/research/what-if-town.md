@@ -161,7 +161,7 @@ sheets):
    premise narration (voice on) now plays over the first steps instead of holding them back.
 2. Sound design (`studio/lowpoly/sfx.py`): synthesised whoosh (peaks on each cut), pop (labels, pop-ins, vanishings),
    thud (landings, thinned and quieter when dense), splash/stretch/poof/lift (the rule's step), boom (payoff); song
-   ducked 3 dB around them, soft limit. Seeded, so a re-render sounds the same.
+   ducked 5 dB around them, soft limit. Seeded, so a re-render sounds the same.
 3. Readable characters: people at toy scale (~2.2 m, +25 %), a `close` shot near the ground and a `face` reaction
    shot from in front of the hero (whose heading now points at the action); walkers or cars between lens and subject
    hidden (line-of-sight test, not just distance).
@@ -171,9 +171,19 @@ sheets):
 6. Stories: "likes" and "followers" cut (too close to asking for them), 12 new (34 in all): small world, drive safe,
    roommates, five more minutes, sneeze, quick shower, "it's cold", "i'm bored", packages, "it'll fit", "i'll go
    tomorrow", planted.
-7. Speed: models preloaded into an empty scene, bpy.ops avoided for boxes and clouds, children lists cached: Blender's
-   setup went from ~50 s to ~15 s here.
+7. Speed: models preloaded into an empty scene, bpy.ops avoided for boxes and clouds, children lists cached (imports and
+   bpy.ops slow down with every object already in the scene). On the runner (town-check, bpy 4.5.17, Python 3.11): a
+   7-frame contact sheet in 17-26 s including Blender's setup and the ground bake; a 12 s video in 320 s (~0.9 s a
+   frame), so an 18 s story is ~8 min, two a night ~16 min.
+8. Camera spring arm (`Walls` in town.py): every building's box; a camera whose line to the subject crosses one, or
+   that stands in one, is pulled in along the line to just in front of it (in at once, out gently). The first full
+   render of this pass opened on 11 frames of a wall and had a second of a mint office wall mid-shot: the ray-cast check
+   only looks at a shot's start and middle, and orbits and whips moved the camera into buildings in between.
+
+**bpy version:** studio.yml installs `bpy>=4.2,<5` on Python 3.11 (4.5.17 LTS today); this was written on 5.3.
+`.github/workflows/town-check.yml` renders four sheets and a video on 4.5 on every push that touches the renderer, and
+prints each tile's mean colour/saturation: identical to 5.3 to the third decimal (shower sheet, 7 tiles).
 
 **Still open:** faces have one expression (the kit's texture); no foley for walking crowds; the voice path is still
-only
-exercised in Actions (no Kokoro here; its timing change is covered by tests only).
+only exercised in Actions (no Kokoro here; the timing change is covered by tests only); grey towers still dominate
+the wide payoff shots of the flood stories.

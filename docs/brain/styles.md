@@ -149,7 +149,7 @@ hero's reaction, from in front), three-quarter, top; the payoff (>= 2.6 s from t
 payoff pill. **Sound design** (`studio/lowpoly/sfx.py`, synthesised, no samples): a whoosh peaking on each cut, a pop
 on each label, the rule's sound on each step (grow: stretch, flood: splash, snow: poof, float: lift), a thud per
 landing (rain, stack, the float payoff), small pops for pop-ins and vanishings, a low boom on the payoff; the song
-ducks 3 dB around them. town.py writes `events.json` (cuts, whips, landings, pop-ins) for it. `CQ_TOWN_SFX=0` turns
+ducks 5 dB around them. town.py writes `events.json` (cuts, whips, landings, pop-ins) for it. `CQ_TOWN_SFX=0` turns
 it off. A clip too short for every step keeps the first and last. Camera shots are checked with ray casts (no shot
 opens on a wall); a walker or car between the lens and the subject is hidden. Knobs: story, light (day, golden, dusk:
 sky, grade and sun), voice (on: the premise read from 0.1 s over the first steps, the payoff line at the payoff;
