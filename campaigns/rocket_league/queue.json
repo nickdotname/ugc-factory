@@ -39,9 +39,9 @@
         {
           "account": "rocket_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-646ba698-fbfc-41b4-a294-164a9663e9c1",
           "last_error": null,
           "scheduled_for": "2026-12-02T17:45:00-05:00"
         }
@@ -50,7 +50,7 @@
         "instagram": "the car was in the air for a while there\n🎧 Prologue: Before – @close__quarters #rocketleague #rlclips #rocketleagueclips #rlcs #gaming\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
