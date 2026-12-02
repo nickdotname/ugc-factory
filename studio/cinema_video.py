@@ -84,7 +84,10 @@ WASH_SHAPE = 0.13                                # ... in the shape mode: nearly
 # Clean sources (2026-12-02: NASA, Prelinger; everything but the silent prints): no grain to hide, so a true black page,
 # full-strength local contrast (a bright flame or a white rocket keeps its texture instead of a wall of @) and no wash.
 CLEAN = dict(clahe=1.0, black=0.2, cap=0.9, wash=0.12,
-             sat=1.5, v0=0.6, ink=0.68, flat=0.75)
+             sat=1.5, v0=0.6, ink=0.68, flat=0.95)
+SUBJECT_FILL = 0.6                               # bright sources: the subject's box fills this much of the picture
+MIN_CROP = 0.42                                  # ... but the crop is never under this share of the source's height (its grain)
+WIDE = 0.2                                       # a stretch whose detail is spread wider than this (std across, 0..1) is a wide shot: skipped
 SUB = 4                                          # picture pixels per letter cell, each way, when a cell is analysed
 
 
@@ -101,6 +104,7 @@ def _font(*names):
 BOLD = _font('DejaVuSansMono-Bold.ttf', 'DejaVuSansMono.ttf')
 MONO = _font('DejaVuSansMono.ttf', 'DejaVuSansMono-Bold.ttf')
 FILL = " .:-=+*oxO0#%@"                          # sorted by measured ink below
+FILL_CLEAN = " .:-=+*#%@"                        # bright sources: a short, clean ramp, so texture reads as tone, not as noise
 STROKES = "|\\-/"
 LOOKS = {'paper': [(70, 66, 58), (214, 206, 188), (255, 250, 236)],
          'phosphor': [(20, 70, 40), (90, 235, 140), (215, 255, 225)],
@@ -117,7 +121,7 @@ REELS = {
     'launch': (('bright', 'space'), LAUNCH),
     'orbit': (('bright', 'space'), r'spacewalk|\beva\b|space station|\biss\b|earth (from|views)|from orbit|rover|lunar|x-15|landing'),
     'machine': (('bright', 'archive'), r'locomotive|streamliner|train|railroad|jet|airliner|airplane|firework|neon|steel mill|foundry|'
-                                       r'race car|racing|assembly line|roller coaster|coney island|wheels of progress'),
+                                       r'race car|racing|assembly line|wheels of progress'),
     'comedy': (('silent',), r'keaton|chaplin|lloyd|speedy|freshman|seven chances|sherlock|navigator|cameraman|steamboat|floorwalker|'
                             r'easy street|adventurer|immigrant|west of hot dog|2 a\.?m\.? in the subway|girl shy|safety last'),
 }
@@ -143,7 +147,10 @@ SKIP = re.compile(r'florida enchantment|four horsemen|rainbow trail|rien que les
 # Single pieces of otherwise good films that are about people (a machinist's face, hands at a lathe, a control room,
 # passengers on a platform): by asset, since the film's other pieces are the machine itself.
 SKIP_ASSETS = {'7489cfccdde51470.mp4', '89ace6d3a37a741f.mp4', '1d3258e12e7d0aa0.mp4', '70d4d610c9a62113.mp4', '8d042f76bf1a82c7.mp4',
-               '004bde2e9afc830c.mp4'}
+               '004bde2e9afc830c.mp4',
+               # the 2018 RS-25 test seen from afar: a test stand in a cloud of steam, a field of letters at phone size
+               'c2936a59afca0a73.mp4', '06e7ad26b3ebee50.mp4', '66976e542827f07c.mp4',
+               '98be136689bb923e.mp4'}   # The Big Train's hands and control-room operator (Coney Island is out of the machine reel: a child with an ice cream)
 # Shapes, not people: the opener score (motion x contrast x outline) loved these, and a viewer cannot name what they are.
 # Never the opener, never inside the first bar (review 2026-11-26).
 ABSTRACT = re.compile(r'ballet m[eé]canique|emak|rhythmus|lichtspiel', re.I)
@@ -267,10 +274,13 @@ def survey(e):
     memo = os.path.join(footage.CACHE, e['asset'] + '.cinema.json')
     try:
         s = json.load(open(memo))
-        return dict(s, **{k: np.array(s[k], bool if k == 'bad' else float) for k in ('mot', 'con', 'edge', 'cx', 'bad', 'subj', 'lum')}, crop=tuple(s['crop']), sat=float(s['sat']))
+        return dict(s, **{k: np.array(s[k], bool if k == 'bad' else float) for k in ('mot', 'con', 'edge', 'cx', 'bad', 'subj', 'lum')}, crop=tuple(s['crop']), sat=float(s['sat']), wh=tuple(s['wh']),
+                    **{k: np.array(s[k], float) for k in ('ex', 'ey', 'sx', 'sy')})
     except (OSError, ValueError, KeyError): pass
     cap = cv2.VideoCapture(os.path.join(footage.CACHE, e['asset'])); prev = None
     mot, con, edge, cx, bad, sat, subj, lum = [], [], [], [], [], [], [], []; acc = None; size = None
+    box = []                                                     # where the subject is: centre and spread of detail + movement
+    YY, XX = np.mgrid[0:120, 0:160]; XX = XX / 159.0; YY = YY / 119.0
     xs = np.linspace(0, 1, 160)
     while True:
         ok, f = cap.read()
@@ -283,6 +293,10 @@ def survey(e):
         mot.append(float(d.mean())); prev = g
         col = d.sum(0); cx.append(float((col * xs).sum() / col.sum()) if col.sum() > 1e-3 else 0.5)
         con.append(float(g.std())); lum.append(float(g.mean()))
+        en = np.abs(g - cv2.GaussianBlur(g, (0, 0), 2.0)) + 3 * d
+        eb = cv2.GaussianBlur(en, (0, 0), 6); pk = np.unravel_index(int(eb.argmax()), eb.shape)
+        _, lab_ = cv2.connectedComponents((eb > 0.45 * eb[pk]).astype(np.uint8)); by, bx = np.where(lab_ == lab_[pk])
+        box.append(((bx.min() + bx.max()) / 318.0, (by.min() + by.max()) / 238.0, (bx.max() - bx.min() + 1) / 640.0, (by.max() - by.min() + 1) / 480.0))
         dog = cv2.GaussianBlur(g, (0, 0), 1.0) - cv2.GaussianBlur(g, (0, 0), 1.6)
         edge.append(float((np.abs(dog) > 0.025).mean()))
         sat.append(float(cv2.cvtColor(sm, cv2.COLOR_BGR2HSV)[..., 1].mean()))
@@ -304,9 +318,10 @@ def survey(e):
         pad = 0.012 * w
         crop = (int(cols[0] / 160 * w + pad), int(rows[0] / 120 * h + pad), int((cols[-1] + 1) / 160 * w - pad), int((rows[-1] + 1) / 120 * h - pad))
     else: crop = (0, 0, w, h)
-    out = dict(n=n, mot=mot, con=np.array(con), edge=np.array(edge), cx=cx, bad=bad, crop=crop, colour=bool(np.median(sat) > 40), sat=float(np.median(sat)),
-               subj=np.convolve(np.pad(np.array(subj), 7, mode='edge'), np.ones(15) / 15, 'valid'), lum=np.array(lum))
-    try: json.dump(dict(out, **{k: [round(float(x), 5) for x in out[k]] for k in ('mot', 'con', 'edge', 'cx', 'subj', 'lum')}, bad=[bool(x) for x in bad], crop=list(crop)), open(memo, 'w'))
+    out = dict(n=n, wh=[w, h], mot=mot, con=np.array(con), edge=np.array(edge), cx=cx, bad=bad, crop=crop, colour=bool(np.median(sat) > 40), sat=float(np.median(sat)),
+               subj=np.convolve(np.pad(np.array(subj), 7, mode='edge'), np.ones(15) / 15, 'valid'), lum=np.array(lum),
+               **{k: np.convolve(np.pad(np.array(box)[:, j], 15, mode='edge'), np.ones(31) / 31, 'valid') for j, k in enumerate(('ex', 'ey', 'sx', 'sy'))})
+    try: json.dump(dict(out, **{k: [round(float(x), 5) for x in out[k]] for k in ('mot', 'con', 'edge', 'cx', 'subj', 'lum', 'ex', 'ey', 'sx', 'sy')}, bad=[bool(x) for x in bad], crop=list(crop)), open(memo, 'w'))
     except OSError: pass
     return out
 
@@ -358,6 +373,10 @@ class Plan:
         self.n = n; self.cache = {}; stats = {}
         for e in lib:
             s = survey(e)
+            if s and e.get('theme') != 'silent' and 'sx' in s:
+                # a wide shot (detail everywhere) or a dim stretch (a far-off rocket against the sky) does not read as type on
+                # a phone, however tight the crop: those frames count as unusable
+                s = dict(s, bad=s['bad'] | ((s['sx'] > WIDE) & (s['sy'] > WIDE)) | (s['lum'] < 0.15))
             if s and s['bad'].mean() < 0.7 and s['mot'].mean() > 0.004 and readable(e, s): stats[e['asset']] = s
         self.stats = stats
         lib = [e for e in lib if e['asset'] in stats]
@@ -440,10 +459,11 @@ class Video:
         self.crt = K.pick('crt', ['on', 'off'], r, weights=[2, 1]) == 'on'
         # glyph (2026-12-02, docs/brain/research/ascii.md): 'shape' picks each letter by the shape of the light in its cell
         # (six parts per cell, asciiviz/glyphs.py) on a black page; 'ink' is the old brightness ramp over a dim wash
-        self.glyph = K.pick('glyph', ['ink', 'shape'], r, weights=[2, 1])     # 2026-12-02: on bright sources the ink ramp at big cells reads as the picture at phone size; shape as texture
+        self.glyph = K.pick('glyph', ['ink', 'shape'], r, weights=[5, 1])     # 2026-12-02: on bright sources the ink ramp at big cells reads as the picture at phone size; shape as texture
         # cell (shape letters only): small = 12 px (90 across: a halftone on a phone), big = 18 px (60 across: each letter
         # reads as a letter at phone size). The ink look stays at 12 px and records no cell.
-        self.cell_name = K.pick('cell', ['small', 'big'], r, weights=[1, 4])
+        # 2026-12-02 review: small letters read as the picture on a phone; big ones as texture. small is the default now
+        self.cell_name = K.pick('cell', ['small', 'big'], r, weights=[5, 1])
         self.cell = 18 if self.cell_name == 'big' else 12
         lib = library(self.reel)
         if len(lib) < 3: lib = library('launch') + library('machine')
@@ -470,6 +490,7 @@ class Video:
         self.atlas = np.stack(atlas); self.idx = {c: k for k, c in enumerate(chars)}
         ink = {c: self.atlas[self.idx[c]].mean() for c in chars}
         self.fill = np.array([self.idx[c] for c in sorted(FILL, key=lambda c: ink[c])])
+        self.fill_clean = np.array([self.idx[c] for c in sorted(FILL_CLEAN, key=lambda c: ink[c])])
         self.stroke = np.array([self.idx[c] for c in STROKES])
         if self.glyph == 'shape':
             import glyphs
@@ -498,8 +519,20 @@ class Video:
         h, w = f.shape[:2]; aspect = (self.cols * self.cw) / (self.rows * self.ch)
         zoom = (1.0 + 0.05 * self.kick[i]) * (1 + 0.03 * (i - c) / max(1, self.plan.length(k)))
         cw_, ch_ = (h * aspect, h) if w / h > aspect else (w, w / aspect)
-        cw_, ch_ = cw_ / zoom, ch_ / zoom
-        x0 = int(np.clip(self.plan.centre(k) * w - cw_ / 2, 0, w - cw_)); y0 = int((h - ch_) / 2)
+        st = self.plan.stats[e['asset']]; j = min(off + i - c, st['n'] - 1)
+        if e.get('theme') != 'silent' and 'ex' in st:
+            # 2026-12-02 (review): tight on the subject (the rocket, the flame, the locomotive's front) so it fills ~60% of
+            # the picture, with a slow push-in; the subject is where detail and movement are (survey: ex, ey, sx, sy)
+            (W0, H0), (cx0, cy0, cx1, cy1) = st['wh'], st['crop']
+            mx = (st['ex'][j] * W0 - cx0) / max(1, cx1 - cx0); my = (st['ey'][j] * H0 - cy0) / max(1, cy1 - cy0)
+            bw, bh = 4 * st['sx'][j] * W0 / max(1, cx1 - cx0) * w, 4 * st['sy'][j] * H0 / max(1, cy1 - cy0) * h
+            need = max(bh / SUBJECT_FILL, bw / SUBJECT_FILL / aspect)               # crop height that makes the subject ~60%
+            s_ = float(np.clip(need / ch_, MIN_CROP, 1.0))
+            cw_, ch_ = cw_ * s_ / zoom * (1 - 0.06 * (i - c) / max(1, self.plan.length(k))), ch_ * s_ / zoom * (1 - 0.06 * (i - c) / max(1, self.plan.length(k)))
+            x0 = int(np.clip(mx * w - cw_ / 2, 0, w - cw_)); y0 = int(np.clip(my * h - ch_ / 2, 0, h - ch_))
+        else:
+            cw_, ch_ = cw_ / zoom, ch_ / zoom
+            x0 = int(np.clip(self.plan.centre(k) * w - cw_ / 2, 0, w - cw_)); y0 = int((h - ch_) / 2)
         crop = f[y0:y0 + int(ch_), x0:x0 + int(cw_)]
         return cv2.resize(crop, (self.cols * SUB, self.rows * SUB), interpolation=cv2.INTER_AREA), k, e
 
@@ -526,7 +559,7 @@ class Video:
             sm = cv2.GaussianBlur(Lc, (0, 0), 2.5)
             detail = cv2.GaussianBlur(np.abs(Lc - sm), (0, 0), 1.0) + 0.5 * np.hypot(*np.gradient(cv2.GaussianBlur(Lc, (0, 0), 0.8)))
             d = np.clip(detail / max(np.percentile(detail, 80), 1e-3), 0, 1)
-            L = L * (1 - CLEAN['flat'] * (1 - d) * np.clip((L - 0.3) / 0.4, 0, 1))
+            L = L * (1 - CLEAN['flat'] * (1 - d) * np.clip((L - 0.15) / 0.3, 0, 1))
         if self.glyph == 'shape':                                             # each letter by the shape of the light in its cell
             # film grain is the enemy here (it turns into letters that flicker): an edge-keeping blur, then a short
             # running average over frames within the shot, so a still wall holds its letters
@@ -546,7 +579,8 @@ class Video:
             # voted outline (Acerola's) mostly made rows of dashes (looked at 2026-12-02)
             edge = np.zeros((R, C), bool)
         else:
-            ch = self.fill[np.clip(np.rint(L ** 0.9 * (len(self.fill) - 1)).astype(int), 0, len(self.fill) - 1)]
+            fl = self.fill_clean if clean else self.fill
+            ch = fl[np.clip(np.rint(L ** 0.9 * (len(fl) - 1)).astype(int), 0, len(fl) - 1)]
             # outlines: difference of Gaussians, direction from the structure tensor, only where one direction rules
             dog = cv2.GaussianBlur(g, (0, 0), 1.2) - cv2.GaussianBlur(g, (0, 0), 2.2)
             sm = cv2.GaussianBlur(g, (0, 0), 1.0)
