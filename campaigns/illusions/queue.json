@@ -39,9 +39,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-aefd0837-cbb1-497e-812d-3e6f3d03f1f6",
           "last_error": null,
           "scheduled_for": "2026-12-02T14:32:00-05:00"
         }
@@ -50,7 +50,7 @@
         "instagram": "sound on. your eyes will argue with you\n🎧 Talk – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
