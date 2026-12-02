@@ -30,7 +30,7 @@ concurrency:
 jobs:
   studio:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 240   # 170 until 2026-12-02: a slow runner (same image, ~1.9x slower) hit it at stare_lab, the last target
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
