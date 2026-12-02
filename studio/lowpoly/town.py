@@ -1092,13 +1092,15 @@ def main():
         want = shots[min(k, len(shots) - 1)]
         pile = plan['rule'] in ('rain', 'stack')
         fc, ex = (st.hero_head() - Vector((0, 0, 0.5)), 4.8 if pile else 7.6) if want == 'face' else (focus, ext_s)
+        shoulder = False
         if want == 'open':                                               # the hero and the premise's thing, both in a tight frame
             hp = st.hero_head(); gap = Vector((focus.x - hp.x, focus.y - hp.y, 0)).length
             if gap > 3.0:                                                # the thing is elsewhere: from behind the hero's shoulder
-                fc = hp.lerp(focus, 0.35); fc.z = max(fc.z, 3.8); a = toward((hp.x, hp.y), (focus.x, focus.y)) + math.pi + 0.22
+                fc = hp.lerp(focus, 0.3); fc.z = 3.4; a = toward((hp.x, hp.y), (focus.x, focus.y)) + math.pi + 0.5
             else:                                                        # the hero is where it happens: three-quarter front
                 fc = hp.lerp(focus, 0.5); fc.z = max(fc.z, hp.z * 0.7); a = st.hero.root.rotation_euler.z + 0.45
-            ex = clamp(5.5 + 0.9 * gap + 0.25 * ext_s, 5.5, 14.0)
+            shoulder = gap > 3.0
+            ex = 9.5 if gap > 3.0 else clamp(5.5 + 0.25 * ext_s, 5.5, 14.0)   # behind the shoulder: close, the sky and the thing above
         if want == 'face':                                               # in front of the hero; from the side where a pile stands
             a = st.hero.root.rotation_euler.z + ((0.3, -0.3)[k % 2] if pile else (0.5, 0.9, 0.1)[k % 3])
         if k not in chosen:                                              # a new shot: make sure it sees its subject
@@ -1106,6 +1108,7 @@ def main():
             chosen[k] = clear(want, f, start, end, fc, ex, st.fps, a)
         kind, adj = chosen[k]
         if kind != want: fc, ex = focus, ext_s
+        if shoulder and kind == want: adj = (adj[0] - math.radians(24), adj[1])   # from shoulder height, looking up: the plaza goes edge-on
         if k > 0 and f - start < WHIP:                                   # a whip pan into the new shot, on the beat
             adj = (adj[0], adj[1] + whips[k - 1][1] * 0.5 * (1 - (f - start) / WHIP) ** 2)
         frm, at, lens, fstop = framing(kind, f, start, end, fc, ex, st.fps, a, adj)
