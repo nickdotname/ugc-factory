@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T22:51:41.804906Z",
+  "generated_at": "2026-12-02T08:32:23.678663Z",
   "items": [
     {
       "id": "0d10e9c0-7e2c-4e43-83bc-d8ad90e95e81",
@@ -188,6 +188,50 @@
       "posts": [],
       "captions": {
         "instagram": "computer graphics before graphics cards, but louder\n[ascii art] [raymarching] [3d ascii] [creative coding]\n🎧 Prologue: Before – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nPrologue: Before is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "067a9f34-0241-4a81-bfe7-2579686ae3bb",
+      "scheduled_for": "2026-12-02T15:02:00-05:00",
+      "rendered_at": "2026-12-02T08:32:23.678663Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-02/067a9f34-0241-4a81-bfe7-2579686ae3bb.mp4",
+      "caption": "the drums move everything you see\n🎧 Hair of the Dog – @close__quarters #creativecoding #generativeart #codeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.366,
+        "anchor_y": 0.67,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "hair_of_the_dog",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Hair of the Dog – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "posts": [],
+      "captions": {
+        "instagram": "the drums move everything you see\n🎧 Hair of the Dog – @close__quarters #creativecoding #generativeart #codeart #python\n\nlink in bio to stream Hair of the Dog"
       },
       "titles": {},
       "status": "pending",
