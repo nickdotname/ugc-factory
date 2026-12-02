@@ -97,9 +97,9 @@
         {
           "account": "toon_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b44a6377-5ca9-4818-987d-cc405ea5b144",
           "last_error": null,
           "scheduled_for": "2026-12-03T12:08:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "they drew every frame of this by hand\n[rubber hose animation] [vintage cartoons] [old cartoons] [public domain cartoons]\n🎧 Evil Close Quarters – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
