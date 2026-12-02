@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T22:52:39.626450Z",
+  "generated_at": "2026-12-02T08:32:16.020966Z",
   "items": [
     {
       "id": "1ab3a396-a4b1-47ac-8a7f-f6609a5d727d",
@@ -40,6 +40,50 @@
       "posts": [],
       "captions": {
         "instagram": "a datamosh on every cut, landed on the beat\ndatamosh · nasa footage · space · glitch art\n🎧 Evil Close Quarters – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "4c4de7b0-39b6-4386-a91e-4eca2ccee596",
+      "scheduled_for": "2026-12-02T12:38:00-05:00",
+      "rendered_at": "2026-12-02T08:32:16.020966Z",
+      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-02/4c4de7b0-39b6-4386-a91e-4eca2ccee596.mp4",
+      "caption": "the frames are real. the transitions are corrupted on purpose.\n🎧 Subway Maintenance – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.448,
+        "anchor_y": 0.664,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Subway Maintenance by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {},
+      "posts": [],
+      "captions": {
+        "instagram": "the frames are real. the transitions are corrupted on purpose.\n🎧 Subway Maintenance – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nlink in bio to stream Subway Maintenance"
       },
       "titles": {},
       "status": "pending",
