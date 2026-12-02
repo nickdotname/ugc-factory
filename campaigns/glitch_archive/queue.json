@@ -95,9 +95,9 @@
         {
           "account": "glitch_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-22872d8e-224e-418c-8c15-c54da49b3532",
           "last_error": null,
           "scheduled_for": "2026-12-02T18:08:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "the frames are real. the transitions are corrupted on purpose.\n🎧 Subway Maintenance – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nlink in bio to stream Subway Maintenance"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
