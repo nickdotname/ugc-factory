@@ -268,18 +268,18 @@ def shape(name, n, seed):
         frame = [(J['rear'], J['crank']), (J['crank'], J['seat']), (J['seat'], J['rear']), (J['seat'], J['head']), (J['crank'], J['head']),
                  (J['head'], J['front']), (J['head'], (.33, .42, 0)), ((.33, .42, -.24), (.33, .42, .24)), ((-.3, .26, 0), (-.06, .26, 0))]
         return np.r_[ring(-.55), ring(.55), segs(r, n - 2 * w, frame, .035)]
-    if name == 'dancer':                                           # 2026-12-02: a dancer on one toe, one leg out, one arm up (the spinning-dancer silhouette, ours)
-        J = dict(neck=(0, .64, 0), pelvis=(0, .1, 0), hipL=(-.07, .08, 0), hipR=(.07, .08, 0), kneeL=(-.05, -.4, .02), footL=(-.03, -.93, .02),
-                 kneeR=(.36, -.02, -.12), footR=(.72, .02, -.3), shL=(-.17, .6, 0), elL=(-.27, .84, .06), haL=(-.13, .99, .08),
-                 shR=(.17, .6, 0), elR=(.43, .62, .14), haR=(.68, .72, .22))
-        bones = [('neck', 'pelvis', .09), ('hipL', 'kneeL', .055), ('kneeL', 'footL', .04), ('hipR', 'kneeR', .055), ('kneeR', 'footR', .04),
-                 ('shL', 'elL', .035), ('elL', 'haL', .03), ('shR', 'elR', .035), ('elR', 'haR', .03), ('shL', 'shR', .05), ('hipL', 'hipR', .06)]
-        ln = np.array([math.dist(J[a], J[b]) for a, b, _ in bones]); k = (n * .8 * ln / ln.sum()).astype(int)
+    if name == 'dancer':                                           # 2026-12-02: a dancer on one toe, the free leg raised and bent, arms out and up (our own pose)
+        J = dict(neck=(0, .62, 0), chest=(0, .46, 0), pelvis=(0, .08, 0), hipL=(-.07, .06, 0), hipR=(.07, .06, 0),
+                 kneeL=(-.05, -.42, .02), footL=(-.03, -.94, .03), kneeR=(.4, -.12, .12), footR=(.3, -.52, .3),
+                 shL=(-.15, .56, 0), elL=(-.38, .7, .04), haL=(-.6, .86, .06), shR=(.15, .56, 0), elR=(.4, .6, -.06), haR=(.66, .64, -.12))
+        bones = [('neck', 'chest', .055), ('hipL', 'kneeL', .05), ('kneeL', 'footL', .035), ('hipR', 'kneeR', .05),
+                 ('kneeR', 'footR', .035), ('shL', 'elL', .03), ('elL', 'haL', .025), ('shR', 'elR', .03), ('elR', 'haR', .025), ('shL', 'shR', .045), ('hipL', 'hipR', .06)]
+        ln = np.array([math.dist(J[a], J[b]) for a, b, _ in bones]); k = (n * .6 * ln / ln.sum()).astype(int)
         line = lambda A, B: (lambda t: np.asarray(A) + (np.asarray(B) - np.asarray(A)) * t[:, None])
         body = [tube(r, int(m), line(J[a], J[b]), w) for (a, b, w), m in zip(bones, k)]   # clean limb surfaces: no stray dots off the shadow's edge
-        hd = r.normal(size=(n // 14, 3)); hd = .1 * hd / np.linalg.norm(hd, axis=1, keepdims=True) + [0, .78, 0]
-        skirt = lathe(r, n - int(k.sum()) - len(hd), [(.08, .2), (.2, .04), (.34, -.08)])
-        return np.r_[np.vstack(body), hd, skirt]
+        nh = n // 12; hd = r.normal(size=(nh, 3)); hd = .1 * hd / np.linalg.norm(hd, axis=1, keepdims=True) + [0, .77, 0]   # a round head clear of the hands
+        torso = lathe(r, n - int(k.sum()) - nh, [(.06, .6), (.11, .46), (.075, .24), (.09, .12), (.25, -.12)])   # chest, waist, a short flared skirt
+        return np.r_[np.vstack(body), hd, torso]
     return np.r_[lathe(r, n * 2 // 3, [(0, .95), (.18, .6), (.24, .1), (.24, -.6), (.14, -.7)]),               # a rocket with three fins, one longer
                  np.vstack([box(r, (n - n * 2 // 3) // 3 + 1, (.22, -.9, -.03), (.36 + .2 * (k == 0), -.3, .03)) @ np.array([[math.cos(k * T / 3), 0, -math.sin(k * T / 3)], [0, 1, 0], [math.sin(k * T / 3), 0, math.cos(k * T / 3)]]) for k in range(3)])]
 
@@ -310,7 +310,7 @@ class Video:
         self.turn = 8 * self.spb * FPS                                         # frames in a turn: two bars (necker: a quarter turn, after which the cube looks the same)
         if self.kind == 'walker':                                              # a stride (two steps) every two beats: a step on the beat, kept to 75-145 steps a minute
             self.turn = (4 if self.spb < 0.42 else 1 if self.spb > 0.8 else 2) * self.spb * FPS
-        if self.kind == 'feet':                                                # one crossing of the screen in four bars: ~150 px/s at 120 bpm
+        if self.kind == 'feet':                                                # there and back in four bars: ~180 px/s at 120 bpm
             self.turn = 16 * self.spb * FPS
         if self.kind in ('pinna', 'binding'):                                  # one grow-and-shrink / one circle every two beats (~1 Hz)
             self.turn = 2 * self.spb * FPS * (2 if self.spb < 0.42 else 1)
@@ -512,8 +512,8 @@ class Video:
         cols = np.arange(W, dtype=np.float32); cue = self.cue(i)
         g = np.where((cols // sw) % 2 == 0, 255.0, 0.0); g = 128 + (g - 128) * (1 - cue)
         img[y0:y1] = g[None, :, None]
-        xl = ((self.spin0 / (2 * math.pi)) * (W + L) + (W + L) * i / self.turn) % (W + L) - L
-        if self.flip < 0: xl = W - L - xl                                      # either way across
+        lo, hi = 90.0, 990.0 - L                                              # there and back inside the safe width: both blocks whole on screen the whole clip
+        u = (self.spin0 / (2 * math.pi) + self.flip * i / self.turn) % 1.0; xl = lo + (hi - lo) * (1 - abs(2 * u - 1))
         cov = np.clip(np.minimum(cols + 1, xl + L) - np.maximum(cols, xl), 0, 1)[None, :, None]
         for yc, colr in ((CY - 95, (20, 30, 165)), (CY + 95, (250, 235, 40))):
             r0, r1 = int(yc - fh / 2), int(yc + fh / 2)

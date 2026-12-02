@@ -41,9 +41,10 @@ def test_feet_move_at_one_steady_speed(monkeypatch):
         img = np.zeros((iv.H, iv.W, 3), np.float32); v._feet(img, i)
         row = img[int(iv.CY - 95)]; blue = (row[:, 2] > 120) & (row[:, 0] < 60)
         return np.nonzero(blue)[0].min()
-    xs = [left(i) for i in range(10, 16)]
-    steps = np.diff(xs)
-    assert steps.max() - steps.min() <= 1                                # the stepping is in the eye only
+    xs = np.array([left(i) for i in range(0, v.n, 3)])
+    assert xs.min() >= 89 and xs.max() + 176 <= 991                        # both blocks whole, inside the safe width, the whole clip
+    steps = np.abs(np.diff(xs))
+    assert (np.abs(steps - np.median(steps)) <= 1).mean() > 0.85            # one steady speed (bar the turn-rounds): the stepping is in the eye only
 
 
 def test_pinna_squares_never_turn(monkeypatch):
