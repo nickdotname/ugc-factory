@@ -97,9 +97,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b8fa161c-436e-4312-8a18-7e3d3751acb5",
           "last_error": null,
           "scheduled_for": "2026-12-02T14:37:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "slow at first, then rings by the dozen on every beat\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
