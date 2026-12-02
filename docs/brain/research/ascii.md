@@ -63,10 +63,19 @@ posted videos at 1 fps (contact sheets in the PR) and reading the people who do 
   glow blurred at quarter size (jelly 1.8 s → 0.43 s a frame); palette odds by the learner (ember up, ice down);
   wild and boulder retired (nightly.yaml and WEIGHTS), hoops 2 → 3.
 
+## Second pass (2026-12-02)
+
+At phone size the first pass was barely different from the old look: 12 px letters are texture whatever letter they
+are. What made the visible jump: **big cells** (cinema 18 px / 60 across; ascii 14 x 26 / 77 across) with the shape
+letters, so every letter is legible; for the 3D scenes six rays a letter feed the shape match, and the jellyfish comes
+out in / \ | _ ' like a hand-made piece. Shot choice for one big clear subject (`subject()` in cinema_video.py).
+Lessons: Harri's strong contrast steps are for clean renders; on film texture they crush mid-tones to dots (use
+1.3/1.2). A hard black point loses faces; a faint wash (0.13) keeps the subject recognisable while the letters stay
+the picture. numpy at six rays a letter is 0.8 s a frame, under the old 1.8 s, so studio/gl.py was not needed (the
+scene code shown in the panel stays the Python that draws it).
+
 ## Ideas not built
 
-- Shape letters for the raymarched scenes need 6 rays a cell (~6x the march); worth it on studio/gl.py (GLSL).
 - Shape letters in the typesetter (letters.py, goldfish): needs per-family shape vectors.
 - Openers (another agent owns the `opener` knob): for cinema, open on the clearest silhouette frame with the title,
   not on a busy wide shot (The Cameraman sample opens on clutter).
-- Bigger cells (16-18 px) with shape letters, so the letters read as letters on a phone; the old 18 px test was ink-only.

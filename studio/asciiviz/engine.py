@@ -17,6 +17,7 @@ import knobs as K
 
 W, H, FPS = 1080, 1920, 30
 CW, CH = 9, 17; ROWS = 66; COLS = W // CW
+SCW, SCH = 14, 26                     # the big shape letters (raymarched scenes, cell=big): 77 x 43
 CCW, CCH, CROWS = 10, 18, 66          # the colour scenes: 108 x 66 bold letters, each one big enough to read on a phone
 
 def _font(*names):
@@ -61,11 +62,16 @@ class Video:
         names = sorted(RAMPS)
         self.ramp_name = K.pick('ramp', names, r, weights=[4 if (n == 'texture' and hasattr(self.SC, 'image')) else 1 for n in names])
         # odds from the account's numbers (weights.json 2026-12-02): ember 1.07, mono 1.01, sunset 1.00 ... ice 0.91
-        self.palette = K.pick('palette', ['scene'] + sorted(PALETTES), r, weights=[2, 3, 1, 2, 1, 2, 1])   # scene ember ice mono reef sunset terminal
+        self.palette = K.pick('palette', ['scene'] + sorted(PALETTES), r, weights=[2, 3, 1, 0, 1, 2, 1])   # scene ember ice mono reef sunset terminal; mono retired 2026-12-02 (a grey statue)
         self.layout = K.pick('layout', ['code', 'clean'], r, weights=[3, 1])   # the code under the art is the account's point: most videos show it
         self.sparks = float(K.pick('sparks', [0.5, 1.0, 1.6], r))
         # outline (2026-12-02): the raymarched scenes draw their silhouette as strokes along the rim (docs/brain/research/ascii.md)
-        self.outline = K.pick('outline', ['off', 'rim'], r, weights=[1, 3]) == 'rim' if not (hasattr(self.SC, 'image') or hasattr(self.SC, 'picture')) else False
+        raymarched = not (hasattr(self.SC, 'image') or hasattr(self.SC, 'picture'))
+        self.outline = K.pick('outline', ['off', 'rim'], r, weights=[1, 3]) == 'rim' if raymarched else False
+        # cell (2026-12-02, raymarched scenes): small = the old 9 x 17 letters by brightness (120 across: grey texture on a
+        # phone); big = 14 x 26 letters chosen by SHAPE from six rays a letter (77 across, asciiviz/glyphs.py), so every
+        # letter reads as a letter at phone size and an edge is drawn as ' _ / \ | rather than a fade
+        self.big = raymarched and K.pick('cell', ['small', 'big'], r, weights=[1, 3]) == 'big'
         # Colour scenes (SC.image) are pictures in full colour, set in small letters: a finer grid, and every letter
         # takes the colour of the picture under it. The older scenes raymarch a distance field into the coarse grid.
         self.colour = hasattr(self.SC, 'image') or hasattr(self.SC, 'picture')
@@ -95,6 +101,10 @@ class Video:
         self.idx = {c: k for k, c in enumerate(chars)}
         if self.ramp_name == 'texture' or self.colour: ramp = ' ' + ''.join(sorted(ramp.replace(' ', ''), key=lambda c: self.atlas[self.idx[c]].sum()))
         self.ramp = np.array([self.idx[c] for c in ramp])
+        if self.big:
+            import glyphs
+            self.shapes = glyphs.Shapes(BOLD, SCW, SCH, chars=glyphs.CHARS + '°', enhance=(1.8, 1.4))
+            self.srows, self.scols = ROWS * CH // SCH, W // SCW
         if self.typeset:
             self.type = letters.Typesetter(self.rows, self.cols, {c: float(self.atlas[self.idx[c]].mean()) for c in letters.CHARS})
             self.lut = np.zeros(0x3000, np.int32)
@@ -120,10 +130,12 @@ class Video:
         g = self.grad; x = np.clip(x, 0, 0.999) * (len(g) - 1); i = x.astype(int); f = (x - i)[..., None]
         return g[i] * (1 - f) + g[np.minimum(i + 1, len(g) - 1)] * f
 
-    def light(self, i):
+    def light(self, i, rows=ROWS, cols=COLS, cw=CW, ch=CH):
+        """One ray per cell of a rows x cols grid of cw x ch pixel cells (the old letters: one per letter; the big shape
+        letters: six per letter, two across and three down)."""
         SC = self.SC
-        jj, ii = np.meshgrid(np.arange(COLS), np.arange(ROWS))
-        u = ((jj + 0.5) * CW - W / 2) / SC.SCALE; v = -((ii + 0.5) * CH - ROWS * CH * SC.CENTER) / SC.SCALE
+        jj, ii = np.meshgrid(np.arange(cols), np.arange(rows))
+        u = ((jj + 0.5) * cw - W / 2) / SC.SCALE; v = -((ii + 0.5) * ch - ROWS * CH * SC.CENTER) / SC.SCALE
         f = SC.FOCAL; ro = np.array([0, 0, f]); rd = np.stack([u, v, -np.full_like(u, f)], -1); rd /= np.linalg.norm(rd, axis=-1, keepdims=True)
         sdf = lambda p: SC.sdf(p[..., 0], p[..., 1], p[..., 2], i)
         tt = np.full(u.shape, f - 2.6); hit = np.zeros(u.shape, bool); dmin = np.full(u.shape, 9.0)
@@ -144,7 +156,44 @@ class Video:
         if hasattr(SC, 'compose'): L = SC.compose(L, hit, tt, ro, rd, i)
         return L, hit, P
 
+    def art_shape(self, i):
+        """A raymarched scene in big letters chosen by shape: six rays a letter (two across, three down), the letter
+        whose six parts match the light best (glyphs.py), the silhouette as strokes along the rim, colour per letter."""
+        SC = self.SC; t = i / FPS; S = self.shapes; idx = S.idx; R, C = self.srows, self.scols
+        Ls, hs, Ps = self.light(i, R * 3, C * 2, SCW / 2, SCH / 3)
+        Ls = np.clip(Ls.astype(np.float32), 0, 1)
+        ch = S.pick(S.sample(Ls ** 0.85, R, C))
+        hit = hs.reshape(R, 3, C, 2).any((1, 3)); L = Ls.reshape(R, 3, C, 2).max((1, 3))
+        cnt = np.maximum(hs.reshape(R, 3, C, 2).sum((1, 3)), 1)[..., None]
+        P = (Ps * hs[..., None]).reshape(R, 3, C, 2, 3).sum((1, 3)) / cnt
+        if self.outline:
+            hm = cv2.GaussianBlur(hit.astype(np.float32), (0, 0), 0.9)
+            hx = cv2.Sobel(hm, cv2.CV_32F, 1, 0, ksize=3); hy = cv2.Sobel(hm, cv2.CV_32F, 0, 1, ksize=3)
+            rim = hit & (cv2.erode(hit.astype(np.uint8), np.ones((3, 3), np.uint8)) == 0) & (L > 0.05)
+            ra = (np.degrees(np.arctan2(hy * SCW / SCH, hx)) + 90) % 180
+            rch = np.where((ra < 22.5) | (ra >= 157.5), idx['-'], np.where(ra < 67.5, idx['\\'], np.where(ra < 112.5, idx['|'], idx['/'])))
+            ch = np.where(rim, rch, ch)
+        bright = np.where(ch != idx[' '], 0.6 + 0.7 * L, 0)
+        spark = np.zeros((R, C), bool); r2 = np.random.default_rng(i // 2)
+        if self.snare[i] > 0.4:
+            cand = np.argwhere(L > 0.3)
+            if len(cand):
+                for y, x in cand[r2.choice(len(cand), min(len(cand), int(8 * self.sparks * self.snare[i])), replace=False)]: spark[y, x] = True
+        ch = np.where(spark, idx['*'], ch)
+        for (y, x, c, b) in SC.particles(i, R, C):
+            if 0 <= y < R and 0 <= x < C and ch[y, x] == idx[' '] and c in idx: ch[y, x] = idx[c]; bright[y, x] = b
+        pos = SC.colour(np.arange(R)[:, None] / R, np.arange(C)[None, :] / C, t, L)
+        if hasattr(SC, 'tint'): pos = pos + SC.tint(P, hit, i)
+        col = np.where(spark[..., None], np.array([255, 255, 255], np.float32), self.gradient(pos)) * bright[..., None]
+        layer, mask = S.draw(ch, col)
+        q = cv2.resize(layer, (layer.shape[1] // 4, layer.shape[0] // 4), interpolation=cv2.INTER_AREA)
+        up = lambda b: cv2.resize(b, (layer.shape[1], layer.shape[0]), interpolation=cv2.INTER_LINEAR)
+        glow = up(cv2.GaussianBlur(q, (0, 0), 1.5)) * (0.8 + 0.8 * self.vox[i]) + up(cv2.GaussianBlur(q, (0, 0), 6)) * (0.5 + 0.5 * self.pulse[i])
+        out = np.zeros((ROWS * CH, W, 3), np.float32); out[:layer.shape[0], (W - layer.shape[1]) // 2:(W - layer.shape[1]) // 2 + layer.shape[1]] = np.clip(layer + glow, 0, 255)
+        return out, int((ch != idx[' ']).sum()), int(spark.sum())
+
     def art(self, i):
+        if self.big: return self.art_shape(i)
         SC = self.SC; t = i / FPS; idx = self.idx
         L, hit, P = self.light(i); Lf = L.astype(np.float32)
         gy = cv2.Sobel(Lf, cv2.CV_32F, 0, 1, ksize=3); gx = cv2.Sobel(Lf, cv2.CV_32F, 1, 0, ksize=3)
