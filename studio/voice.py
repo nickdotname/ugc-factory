@@ -26,6 +26,7 @@ REPO_ID = 'hexgrad/Kokoro-82M'
 VOICES = {'lowpoly_stories': 'af_heart'}         # one voice per account; the page should be recognisable
 DISCLOSURE = 'voice: ai narration'
 VOICE_LUFS = -16.0
+LOUDNORM_MAX = -14.5                             # a louder target is reached by measured gain into a limiter, not loudnorm
 RAMP_UP, RAMP_DOWN = 0.12, 0.4                   # the music gets out of the way fast, comes back slowly
 MUTE_PAD, MUTE_GAP = 0.15, 0.6                   # the singer is muted this far around each spoken range; ranges this close are one
 STEM_NAMES = ('Drums', 'Bass', 'Other')          # everything but the singer
@@ -129,7 +130,7 @@ def envelope(rs, up=RAMP_UP, down=RAMP_DOWN):
     return e
 
 
-def mix_cmd(song, voices, out, duck_db=-12.0, stems=None, t0=0.0, mute=None, duck=None, lufs=VOICE_LUFS):
+def mix_cmd(song, voices, out, duck_db=-12.0, stems=None, t0=0.0, mute=None, duck=None, lufs=VOICE_LUFS, gains=None):
     """The ffmpeg argv for mix(). voices: [(wav, offset_s, duration_s)]. mute/duck: (start, end) ranges in clip time."""
     fmt = 'aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo'
     spoken = [(off, off + dur) for _p, off, dur in voices]
@@ -141,7 +142,11 @@ def mix_cmd(song, voices, out, duck_db=-12.0, stems=None, t0=0.0, mute=None, duc
     graph = []
     for i, (wav, off, _d) in enumerate(voices):
         args += ['-i', wav]
-        graph.append('[%d:a]%s,loudnorm=I=%.0f:TP=-1.5:LRA=11:dual_mono=true,%s,adelay=%d:all=1[v%d]' % (i + 1, PHONE, lufs, fmt, round(off * 1000), i))
+        if gains is not None:                             # measured gain into a limiter (loudnorm cannot reach a loud target)
+            lvl = '%s,volume=%.2fdB,alimiter=limit=0.89:attack=3:release=50:level=disabled' % (PHONE, gains[i])
+        else:
+            lvl = '%s,loudnorm=I=%.0f:TP=-1.5:LRA=11:dual_mono=true' % (PHONE, lufs)
+        graph.append('[%d:a]%s,%s,adelay=%d:all=1[v%d]' % (i + 1, lvl, fmt, round(off * 1000), i))
     graph.append(''.join('[v%d]' % i for i in range(len(voices))) + ('amix=inputs=%d:normalize=0' % len(voices) if len(voices) > 1 else 'anull') + '[voice]')
     stems = dict(stems or {})
     if all(n in stems for n in STEM_NAMES) and mute:
@@ -163,9 +168,17 @@ def mix(song, voices, out, duck_db=-12.0, stems=None, t0=0.0, mute=None, lufs=VO
     singer under the speech; mute: those ranges, when the renderer wants them wider (default: the speech, padded)."""
     import soundfile as sf
     vs = [(v[0], float(v[1]), float(v[2]) if len(v) > 2 else sf.info(v[0]).duration) for v in voices]
-    r = subprocess.run(mix_cmd(song, vs, out, duck_db, stems, t0, mute, lufs=lufs), capture_output=True, text=True)
+    gains = [lufs - loudness(w) for w, _o, _d in vs] if lufs > LOUDNORM_MAX else None
+    r = subprocess.run(mix_cmd(song, vs, out, duck_db, stems, t0, mute, lufs=lufs, gains=gains), capture_output=True, text=True)
     if r.returncode or not os.path.exists(out): raise RuntimeError('voice mix failed: %s' % r.stderr.strip()[-400:])
     return out
+
+
+def loudness(wav):
+    """Integrated loudness (LUFS) of a voice clip after the phone-speaker chain (ffmpeg ebur128)."""
+    r = subprocess.run(['ffmpeg', '-nostats', '-i', wav, '-af', PHONE + ',ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    vals = [float(ln.split()[1]) for ln in r.split('\n') if ln.strip().startswith('I:') and 'LUFS' in ln]
+    return vals[-1] if vals and vals[-1] > -70 else VOICE_LUFS
 
 
 def stems_of(song_dir):
