@@ -1997,8 +1997,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-0822cf91-16d6-42c6-8556-0230a4903ade",
+      "post_ids": {
+        "physics_ig": "igo-0822cf91-16d6-42c6-8556-0230a4903ade"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},

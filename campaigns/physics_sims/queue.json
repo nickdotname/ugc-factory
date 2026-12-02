@@ -207,9 +207,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-0822cf91-16d6-42c6-8556-0230a4903ade",
           "last_error": null,
           "scheduled_for": "2026-12-02T19:01:00-05:00"
         }
@@ -218,7 +218,7 @@
         "instagram": "count the bounces\n🎧 Myth of Sisyphus – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
