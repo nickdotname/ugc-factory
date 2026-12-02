@@ -1096,7 +1096,7 @@ def main():
         if want == 'open':                                               # the hero and the premise's thing, both in a tight frame
             hp = st.hero_head(); gap = Vector((focus.x - hp.x, focus.y - hp.y, 0)).length
             if gap > 3.0:                                                # the thing is elsewhere: from behind the hero's shoulder
-                fc = hp.lerp(focus, 0.3); fc.z = 3.4; a = toward((hp.x, hp.y), (focus.x, focus.y)) + math.pi + 0.5
+                fc = hp.lerp(focus, 0.3); fc.z = 3.4; a = toward((hp.x, hp.y), (focus.x, focus.y)) + math.pi + 0.4
             else:                                                        # the hero is where it happens: three-quarter front
                 fc = hp.lerp(focus, 0.5); fc.z = max(fc.z, hp.z * 0.7); a = st.hero.root.rotation_euler.z + 0.45
             shoulder = gap > 3.0
@@ -1126,7 +1126,7 @@ def main():
             p_ = o.matrix_world.translation; u_ = clamp((p_ - frm).dot(seg) / L2, 0.0, 1.0)
             hp_ = st.hero.root.matrix_world.translation
             crowd = kind == 'open' and o is not st.hero.root and (p_ - hp_).length < 3.0 and hp_.z < 1   # the hook stays on the hero
-            near = crowd or (p_ - frm).length < 6.0 or (u_ < 0.85 and (p_ - (frm + seg * u_)).length < 2.6 + 0.08 * (p_ - frm).length)
+            near = crowd or (p_ - frm).length < (11.0 if kind == 'open' else 6.0) or (u_ < 0.85 and (p_ - (frm + seg * u_)).length < 2.6 + 0.08 * (p_ - frm).length)
             if o.hide_render != near:
                 for c in [o] + kids(o):
                     if near or not c.name.startswith('decal_'): c.hide_render = near
