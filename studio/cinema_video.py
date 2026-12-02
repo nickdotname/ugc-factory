@@ -7,9 +7,10 @@ How the clips are chosen (this matters more than the look):
   - only the footage library (studio/footage.py), and only clips footage.blocked() lets through (title, query and
     key checked here as well, so a clip the block list now rules out never gets in even if it is still cached), less
     SKIP below: films that do not read as type (dark, mostly titles, landscapes) or that this account does not want
-  - a reel is one kind of film: comedy (Keaton, Chaplin, Lloyd: stunts and chases, strong silhouettes), dream
-    (Méliès, Nosferatu, The Lost World, Metropolis, The Crowd, and the abstract films: Ballet Mécanique, Emak-Bakia,
-    Rhythmus 21, Lichtspiel Opus) or launch (rockets, roller coasters, trains)
+  - a reel is one kind of footage (2026-12-02: bright, one-big-subject sources, footage theme 'bright'): launch (NASA
+    launches and engine test fires, colour), orbit (spacewalks, the Earth from orbit, rovers, landings), machine
+    (Prelinger trains, cars, machines, fairgrounds) or comedy (Keaton, Chaplin, Lloyd; only shots that pass
+    BRIGHT_SILENT). A clip plays only if readable(): bright, contrasty, one big subject; the dark prints are out
   - every clip is surveyed once at low size (cached beside it as .cinema.json): movement, contrast, how much of
     the picture is clear outline at letter size, where across the frame the movement is (the crop follows it),
     which frames are unusable (an intertitle, black, a fade), and the black bars baked into a copy
@@ -25,7 +26,9 @@ outline at phone size. Behind the letters, a dim wash of the same picture, so th
 length; up close it is all type. On a cut the new shot "types in" (a few frames of scrambled letters settling).
 The kick pushes in, the snare flashes the brightest letters white. Text: the play command with the film's title and
 year (from the footage index: sourced) and the song credit, both under the picture, inside Instagram's safe area.
-Knobs: reel (comedy, dream, launch), cell (12, 14), look (paper, phosphor, amber; colour films keep their own
+Bright (non-silent) sources get a true black page, full-strength local contrast, colour per letter at the source's own
+hue whenever it has any, and big even areas (sky, steam) thinned out so the subject is not hidden behind a wall of @.
+Knobs: reel (launch, machine, orbit, comedy), cell (12, 14), look (paper, phosphor, amber; colour films keep their own
 colour under paper), crt (scanlines on/off), glyph (ink: the brightness ramp over a dim wash; shape: each letter by the
 shape of the light in its cell, asciiviz/glyphs.py, on a black page: docs/brain/research/ascii.md).
 """
@@ -78,6 +81,10 @@ SHAPE_ENHANCE = (1.3, 1.2)                       # glyphs.py contrast steps; fil
 SHAPE_TONE = 1.2                                 # the shape mode's contrast
 SHAPE_BLACK = 0.08                               # the shape mode's black point: dim ground is empty page, so the figure stands out
 WASH_SHAPE = 0.13                                # ... in the shape mode: nearly a black page, the letters carry the picture
+# Clean sources (2026-12-02: NASA, Prelinger; everything but the silent prints): no grain to hide, so a true black page,
+# full-strength local contrast (a bright flame or a white rocket keeps its texture instead of a wall of @) and no wash.
+CLEAN = dict(clahe=1.0, black=0.2, cap=0.9, wash=0.12,
+             sat=1.5, v0=0.6, ink=0.68, flat=0.75)
 SUB = 4                                          # picture pixels per letter cell, each way, when a cell is analysed
 
 
@@ -101,19 +108,42 @@ LOOKS = {'paper': [(70, 66, 58), (214, 206, 188), (255, 250, 236)],
          'duo': [(46, 40, 150), (255, 84, 104), (255, 240, 200)]}
 
 # What each reel may use: (themes, a regex its title, query or key must match)
+# 2026-12-02 (Dylan): the source moved from dark 1910s-20s prints (murky blobs in type, 26-132 views, 80%+ skip) to
+# bright, high-contrast footage with one big subject: NASA launches and engines (colour), spacecraft and the Earth from
+# orbit, and Prelinger's trains, jets, fireworks and steel mills (footage theme 'bright', docs/brain/footage.md). The
+# best post ever was a colour rocket launch (213). Silent comedy stays only for shots that pass BRIGHT; dream is retired.
+LAUNCH = r'launch|lift.?off|saturn v|rocket|engine test|rs-25|test.?fire|\bsls\b'
 REELS = {
+    'launch': (('bright', 'space'), LAUNCH),
+    'orbit': (('bright', 'space'), r'spacewalk|\beva\b|space station|\biss\b|earth (from|views)|from orbit|rover|lunar|x-15|landing'),
+    'machine': (('bright', 'archive'), r'locomotive|streamliner|train|railroad|jet|airliner|airplane|firework|neon|steel mill|foundry|'
+                                       r'race car|racing|assembly line|roller coaster|coney island|wheels of progress'),
     'comedy': (('silent',), r'keaton|chaplin|lloyd|speedy|freshman|seven chances|sherlock|navigator|cameraman|steamboat|floorwalker|'
                             r'easy street|adventurer|immigrant|west of hot dog|2 a\.?m\.? in the subway|girl shy|safety last'),
-    'dream': (('silent',), r'm[eé]li[eè]s|haunted castle|impossible voyage|le monstre|trip to the moon|nosferatu|lost world|metropolis|'
-                           r'ballet m[eé]canique|emak|rhythmus|lichtspiel|the crowd'),
-    'launch': (('space', 'archive'), r'rocket|roller coaster|coney island|big train|trains rolling'),
 }
+# A clip plays only if it reads as type at phone size (survey(): median brightness, contrast, one big subject):
+# the 1920s prints that failed this were the murky blobs. Silent films must clear a higher bar (their grain).
+BRIGHT = dict(lum=0.25, con=0.17, subj=0.3)
+BRIGHT_SILENT = dict(lum=0.3, con=0.2, subj=0.4)
+# Not this account's: military films the 'jet' and 'locomotive' queries can find, and ads for a product.
+NOT_OURS = re.compile(r'air force|military|missile|bomber|fighter|warplane|defen[cs]e|marine corps|soldier', re.I)
 # Clips that do not read as type, or that this account does not want, whatever their query: a 1914 film with
 # blackface scenes, a war epic, title-card travelogues, a dark night-street film, a mislabelled highway opening
 # (crowds standing about), talking heads and explainers, a cable ship, an onboard rocket camera (a blur), and an
 # office drama the 'Girl Shy' query found instead of Lloyd's film.
 SKIP = re.compile(r'florida enchantment|four horsemen|rainbow trail|rien que les heures|iron mask|highway 101|'
-                  r'we asked|expert|space weather|cable ship|space station live|replays|sounding rocket|girl who found herself', re.I)
+                  r'we asked|expert|space weather|cable ship|space station live|replays|sounding rocket|girl who found herself|'
+                  r'remembers|olympics on|aurora 7|final space shuttle|cartoon schematic|zinnias|ice minimum|icesat|moon phase|diviner|magnetosphere|'
+                  r'bananas|eating habits|using the bank|dating|thanksgiving|spring fever|beef rings|ask me|'
+                  # the 'bright' fetch of 2026-12-02, looked at frame by frame: people talking or dressing, not the machine
+                  # (a NASA astronaut tour, spacesuit prep, a webcam interview, a 1950s marriage drama), eye diagrams, and the
+                  # Medicus amateur reels of the 1939 World's Fair (a segregated-era sign in shot)
+                  r'return to the pad|suiting up|spacewalk 101|all-woman|landsat-9 live|relaxed wife|once upon a honeymoon|'
+                  r'how you see it|medicus|world trade center|our shrinking world', re.I)
+# Single pieces of otherwise good films that are about people (a machinist's face, hands at a lathe, a control room,
+# passengers on a platform): by asset, since the film's other pieces are the machine itself.
+SKIP_ASSETS = {'7489cfccdde51470.mp4', '89ace6d3a37a741f.mp4', '1d3258e12e7d0aa0.mp4', '70d4d610c9a62113.mp4', '8d042f76bf1a82c7.mp4',
+               '004bde2e9afc830c.mp4'}
 # Shapes, not people: the opener score (motion x contrast x outline) loved these, and a viewer cannot name what they are.
 # Never the opener, never inside the first bar (review 2026-11-26).
 ABSTRACT = re.compile(r'ballet m[eé]canique|emak|rhythmus|lichtspiel', re.I)
@@ -133,17 +163,54 @@ def stage(e):
     return STAGE.search('%s %s %s' % (e.get('title', ''), e.get('query', ''), e.get('key', ''))) is not None
 
 
+# Footage whose index title is a YouTube-style upload name ("Ultimate Saturn V Launch w Enhanced Sound"): the name the
+# terminal plays and the title on screen, said plainly. (regex on the title, file name, on-screen title)
+NAMED = [
+    (r'saturn v', 'saturn_v_launch', 'Saturn V launch'),
+    (r'artemis ii', 'artemis_ii_launch_2026', 'Artemis II launch, 2026'),
+    (r'artemis i\b', 'artemis_i_launch_2022', 'Artemis I launch, 2022'),
+    (r'gemini xii', 'gemini_xii_1966', 'Gemini XII, 1966'),
+    (r'noaa-m.*titan|titan ii', 'titan_ii_launch_2002', 'Titan II launch, 2002'),
+    (r'apollo 11', 'apollo_11_1969', 'Apollo 11, 1969'),
+    (r'rs-25 engine test.*2018', 'rs_25_engine_test_2018', 'RS-25 engine test, 2018'),
+    (r'rs-25 engine test.*2025', 'rs_25_engine_test_2025', 'RS-25 engine test, 2025'),
+    (r'rs-25|moon rocket engine|rocket engine', 'rs_25_engine_test', 'RS-25 engine test'),
+    (r'landsat-9 atlas v', 'atlas_v_rollout_2021', 'Atlas V rollout, 2021'),
+    (r'perseverance', 'perseverance_landing_2021', 'Perseverance landing on Mars, 2021'),
+    (r'shuttle orbiter imagery', 'space_shuttle_landing', 'Space Shuttle landing'),
+    (r'spacewalk', 'spacewalk', 'Spacewalk'),
+    (r'earth from orbit|earth views from|space to ground', 'earth_from_orbit', 'Earth from orbit'),
+    (r'besler', 'besler_steam_vehicles', 'Besler steam vehicles'),
+]
+CREDIT = {'nasa': 'NASA', 'svs': 'NASA', 'prelinger': 'Prelinger Archives'}
+
+
+def credit(e):
+    """Who the footage is from, for the on-screen title: NASA, Prelinger Archives, or nothing (a silent film's title is enough)."""
+    if re.search(r'nesdis|noaa', e.get('title', ''), re.I) and 'titan' not in e.get('title', '').lower(): return 'NOAA'
+    if e.get('source') == 'commons' and e.get('theme') in ('space', 'bright'): return 'NASA'
+    return CREDIT.get(e.get('source'), '')
+
+
 def film_title(e):
     """('Nosferatu', '1922') from the file name the terminal shows: the top title for the first two seconds."""
-    m = re.match(r'(.*?)_?(1[89]\d\d)?$', film_name(e)); words = (m.group(1) if m else film_name(e)).replace('_', ' ').strip()
-    return ' '.join(w if k and w in ('a', 'of', 'the', 'in', 'to') else w.capitalize() for k, w in enumerate(words.split())), (m.group(2) or '') if m else ''   # "The Lost World", not "the Lost World"
+    for rx, _n, shown in NAMED:
+        if re.search(rx, e.get('title', ''), re.I): return tuple(shown.rsplit(', ', 1)) if re.search(r', \d{4}$', shown) else (shown, '')
+    m = re.match(r'(.*?)_?((?:1[89]|20)\d\d)?$', film_name(e)); words = (m.group(1) if m else film_name(e)).replace('_', ' ').strip()
+    return ' '.join(w if k and w in ('a', 'of', 'the', 'in', 'to') else (w.upper() if w in ('nasa', 'iss', 'sls', 'eva', 'ii', 'iii', 'iv', 'xii') else w.capitalize())
+                    for k, w in enumerate(words.split())), (m.group(2) or '') if m else ''   # "The Lost World", not "the Lost World"
+
+
+def on_screen(e):
+    """The title over the first two seconds: 'Apollo 11, 1969, NASA', 'The Big Train, Prelinger Archives', 'Nosferatu, 1922'."""
+    return ', '.join(x for x in film_title(e) + (credit(e),) if x)
 
 
 def usable(e, reel):
     themes, rx = REELS[reel]
     words = '%s %s %s' % (e.get('title', ''), e.get('query', ''), e.get('key', ''))
     return (e.get('theme') in themes and not footage.blocked(words) and not footage.BLOCK.search(e.get('title', ''))
-            and not SKIP.search(words) and re.search(rx, words, re.I) is not None)
+            and not SKIP.search(words) and not NOT_OURS.search(words) and e.get('asset') not in SKIP_ASSETS and re.search(rx, words, re.I) is not None)
 
 
 def library(reel):
@@ -153,9 +220,12 @@ def library(reel):
 def film_name(e):
     """The film's title as a file name, from the footage index: 'steamboat_bill_jr_1928', 'ballet_mecanique_1924'."""
     t = e.get('title', '')
+    for rx, name, _s in NAMED:
+        if re.search(rx, t, re.I): return name
     q = re.search(r'"([^"]+)"', t)
     t = q.group(1) if q else t
     t = re.sub(r"^charlie chaplin's\s*|\s+george m[eé]li[eè]s$|\s+at camera speed\b.*$", '', t, flags=re.I)
+    t = re.sub(r"^nasa'?s?\s+|\b(ultimate|in 4k|4k|hd|b-?roll|w(ith)? enhanced sound|replay|\d+(st|nd|rd|th) anniversary)\b", ' ', t, flags=re.I).strip()
     t = re.split(r'\s+(?:-|/|aka|by|starring)\s+|\s*\(|\.webm|\.ogv|_dvd', t, maxsplit=1, flags=re.I)[0]
     m = re.match(r'^(.*),\s*(the|a|an)$', t.strip(), re.I)
     if m: t = m.group(2) + ' ' + m.group(1)
@@ -197,10 +267,10 @@ def survey(e):
     memo = os.path.join(footage.CACHE, e['asset'] + '.cinema.json')
     try:
         s = json.load(open(memo))
-        return dict(s, **{k: np.array(s[k], bool if k == 'bad' else float) for k in ('mot', 'con', 'edge', 'cx', 'bad', 'subj')}, crop=tuple(s['crop']))
+        return dict(s, **{k: np.array(s[k], bool if k == 'bad' else float) for k in ('mot', 'con', 'edge', 'cx', 'bad', 'subj', 'lum')}, crop=tuple(s['crop']), sat=float(s['sat']))
     except (OSError, ValueError, KeyError): pass
     cap = cv2.VideoCapture(os.path.join(footage.CACHE, e['asset'])); prev = None
-    mot, con, edge, cx, bad, sat, subj = [], [], [], [], [], [], []; acc = None; size = None
+    mot, con, edge, cx, bad, sat, subj, lum = [], [], [], [], [], [], [], []; acc = None; size = None
     xs = np.linspace(0, 1, 160)
     while True:
         ok, f = cap.read()
@@ -212,7 +282,7 @@ def survey(e):
         d = np.abs(g - prev) if prev is not None else np.zeros_like(g)
         mot.append(float(d.mean())); prev = g
         col = d.sum(0); cx.append(float((col * xs).sum() / col.sum()) if col.sum() > 1e-3 else 0.5)
-        con.append(float(g.std()))
+        con.append(float(g.std())); lum.append(float(g.mean()))
         dog = cv2.GaussianBlur(g, (0, 0), 1.0) - cv2.GaussianBlur(g, (0, 0), 1.6)
         edge.append(float((np.abs(dog) > 0.025).mean()))
         sat.append(float(cv2.cvtColor(sm, cv2.COLOR_BGR2HSV)[..., 1].mean()))
@@ -234,9 +304,9 @@ def survey(e):
         pad = 0.012 * w
         crop = (int(cols[0] / 160 * w + pad), int(rows[0] / 120 * h + pad), int((cols[-1] + 1) / 160 * w - pad), int((rows[-1] + 1) / 120 * h - pad))
     else: crop = (0, 0, w, h)
-    out = dict(n=n, mot=mot, con=np.array(con), edge=np.array(edge), cx=cx, bad=bad, crop=crop, colour=bool(np.median(sat) > 40),
-               subj=np.convolve(np.pad(np.array(subj), 7, mode='edge'), np.ones(15) / 15, 'valid'))
-    try: json.dump(dict(out, **{k: [round(float(x), 5) for x in out[k]] for k in ('mot', 'con', 'edge', 'cx', 'subj')}, bad=[bool(x) for x in bad], crop=list(crop)), open(memo, 'w'))
+    out = dict(n=n, mot=mot, con=np.array(con), edge=np.array(edge), cx=cx, bad=bad, crop=crop, colour=bool(np.median(sat) > 40), sat=float(np.median(sat)),
+               subj=np.convolve(np.pad(np.array(subj), 7, mode='edge'), np.ones(15) / 15, 'valid'), lum=np.array(lum))
+    try: json.dump(dict(out, **{k: [round(float(x), 5) for x in out[k]] for k in ('mot', 'con', 'edge', 'cx', 'subj', 'lum')}, bad=[bool(x) for x in bad], crop=list(crop)), open(memo, 'w'))
     except OSError: pass
     return out
 
@@ -247,13 +317,23 @@ def _subj(s):
     return v if v is not None and len(v) == s['n'] else np.full(s['n'], 0.3)
 
 
+def readable(e, s):
+    """Whether a clip reads as type at phone size (BRIGHT): bright enough, contrasty enough, one big subject in it. Over
+    its clean frames; a survey made before 'lum' was recorded is read again (survey() needs every key)."""
+    lim = BRIGHT_SILENT if e.get('theme') == 'silent' else BRIGHT
+    ok = ~s['bad'] if (~s['bad']).sum() >= 15 else np.ones(s['n'], bool)
+    lum = s.get('lum'); lum = lum if lum is not None and len(lum) == s['n'] else np.full(s['n'], 0.4)
+    return bool(np.median(lum[ok]) >= lim['lum'] and np.mean(s['con'][ok]) >= lim['con'] and np.percentile(_subj(s)[ok], 75) >= lim['subj'])
+
+
 def best_window(s, L, rng, skip=()):
     """The start of one of the liveliest L-frame stretches with no unusable frame in it (None if there is none),
     touching none of the `skip` stretches (frames this account has shown; None: the whole clip is shown)."""
     if skip is None: return None
     n = s['n']; L = min(L, n)
     # lively AND one clear subject (2026-12-02): a busy crowd or a wall of leaves is lively and reads as noise in type
-    cs = np.concatenate([[0], np.cumsum(s['mot'] * (0.08 + _subj(s)))]); bs = np.concatenate([[0], np.cumsum(s['bad'])])
+    lum = s.get('lum'); lum = np.clip(lum / 0.4, 0.3, 1.0) if lum is not None and len(lum) == s['n'] else 1.0   # a dark stretch reads as a blob
+    cs = np.concatenate([[0], np.cumsum(s['mot'] * (0.08 + _subj(s)) * lum)]); bs = np.concatenate([[0], np.cumsum(s['bad'])])
     starts = np.arange(0, n - L + 1)
     ok = (bs[starts + L] - bs[starts]) == 0
     for a, b in skip: ok &= (starts + L <= a) | (starts >= b)
@@ -278,7 +358,7 @@ class Plan:
         self.n = n; self.cache = {}; stats = {}
         for e in lib:
             s = survey(e)
-            if s and s['bad'].mean() < 0.7 and s['mot'].mean() > 0.004: stats[e['asset']] = s
+            if s and s['bad'].mean() < 0.7 and s['mot'].mean() > 0.004 and readable(e, s): stats[e['asset']] = s
         self.stats = stats
         lib = [e for e in lib if e['asset'] in stats]
         if not lib: sys.exit('no usable clips for this reel')
@@ -350,7 +430,9 @@ class Video:
         r = random.Random(seed)
         # launch first (2026-11-28): the rocket launch is the account's best post (211 views, 4.5 s watched, 3 saves), the
         # space and train clips hold ~116-128, comedy (Speedy) 112, and the dream reel's Méliès openers were the floor
-        self.reel = K.pick('reel', ['comedy', 'dream', 'launch'], r, weights=[3, 2, 4])
+        # 2026-12-02: bright sources (footage theme 'bright'). dream is off the menu (nightly.yaml retires it too); comedy
+        # stays small, and only its shots that pass BRIGHT_SILENT
+        self.reel = K.pick('reel', ['launch', 'machine', 'orbit', 'comedy'], r, weights=[5, 4, 2, 1])
         # 2026-12-02 (weights.json, 20 posts): paper 0.92 is the weakest look and was the most picked; phosphor 1.04, crt on 1.04.
         # duo: a black-and-white print in two strong colours (deep blue shadows, coral, cream light); a colour print keeps
         # its own colour under paper and duo (the rocket launch in colour is the account's best post)
@@ -358,13 +440,13 @@ class Video:
         self.crt = K.pick('crt', ['on', 'off'], r, weights=[2, 1]) == 'on'
         # glyph (2026-12-02, docs/brain/research/ascii.md): 'shape' picks each letter by the shape of the light in its cell
         # (six parts per cell, asciiviz/glyphs.py) on a black page; 'ink' is the old brightness ramp over a dim wash
-        self.glyph = K.pick('glyph', ['ink', 'shape'], r, weights=[1, 3])
+        self.glyph = K.pick('glyph', ['ink', 'shape'], r, weights=[2, 1])     # 2026-12-02: on bright sources the ink ramp at big cells reads as the picture at phone size; shape as texture
         # cell (shape letters only): small = 12 px (90 across: a halftone on a phone), big = 18 px (60 across: each letter
         # reads as a letter at phone size). The ink look stays at 12 px and records no cell.
-        self.cell_name = K.pick('cell', ['small', 'big'], r, weights=[1, 3]) if self.glyph == 'shape' else 'small'
+        self.cell_name = K.pick('cell', ['small', 'big'], r, weights=[1, 4])
         self.cell = 18 if self.cell_name == 'big' else 12
         lib = library(self.reel)
-        if len(lib) < 3: lib = library('comedy')
+        if len(lib) < 3: lib = library('launch') + library('machine')
         a = audio.load(self.slug, t0, t1); self.n = n = a['n']; spb = a['spb']
         self.kick = audio.hits(a['kicks'], n, 5.0); self.snare = audio.hits(a['snares'], n, 9.0)
         self.bass = np.convolve(a['bass'], np.ones(5) / 5, 'same')
@@ -402,7 +484,11 @@ class Video:
         song = json.load(open(os.path.join(song_dir, 'song.json')))
         self.credit = '♪ %s — close quarters' % song.get('title', self.slug).lower()
         self.f_ui = ImageFont.truetype(MONO, 27); self.f_small = ImageFont.truetype(MONO, 23); self.f_title = ImageFont.truetype(BOLD, 52)
-        self.title = ', '.join(x for x in film_title(self.plan.plan[0][1]) if x)
+        self.title = on_screen(self.plan.plan[0][1])
+        size = 52
+        while size > 30 and ImageFont.truetype(BOLD, size).getlength(self.title) > W - 90: size -= 2     # 'The Big Train, Prelinger Archives' fits
+        self.f_title = ImageFont.truetype(BOLD, size)
+        self.clean_page = all(e.get('theme') != 'silent' for _, e, _ in self.plan.plan)   # a true black page
         K.MENU['film'] = sorted({film_name(e) for e in lib}); K.CHOSEN['film'] = film_name(self.plan.plan[0][1])
 
     # ------------------------------------------------------------ the picture
@@ -433,16 +519,27 @@ class Video:
         L = np.clip((Lc - lo) / max(hi - lo, 0.12), 0, 1)
         L = np.clip((L - 0.5) * TONE[0] + 0.5 + TONE[1], 0, 1)                   # an S of contrast: a figure stands off its ground
         L = np.where(L < TONE[2], 0, L)                                       # shadow is empty page, not noise
+        clean = e.get('theme') != 'silent'
+        if clean and CLEAN['flat'] > 0:
+            # a big even bright area (sky, a test-stand's steam, a white wall) was a solid wall of o and @ that hid the
+            # subject: there, letters thin out to their texture, while edges and detailed parts keep full weight
+            sm = cv2.GaussianBlur(Lc, (0, 0), 2.5)
+            detail = cv2.GaussianBlur(np.abs(Lc - sm), (0, 0), 1.0) + 0.5 * np.hypot(*np.gradient(cv2.GaussianBlur(Lc, (0, 0), 0.8)))
+            d = np.clip(detail / max(np.percentile(detail, 80), 1e-3), 0, 1)
+            L = L * (1 - CLEAN['flat'] * (1 - d) * np.clip((L - 0.3) / 0.4, 0, 1))
         if self.glyph == 'shape':                                             # each letter by the shape of the light in its cell
             # film grain is the enemy here (it turns into letters that flicker): an edge-keeping blur, then a short
             # running average over frames within the shot, so a still wall holds its letters
             gb = cv2.bilateralFilter(g, 5, 0.08, 3)
             # local contrast (CLAHE): a grey figure on a grey set still separates, and a dark corner keeps its shapes
-            gb = 0.5 * gb + 0.5 * self.clahe.apply((gb * 255).astype(np.uint8)).astype(np.float32) / 255
+            mix = CLEAN['clahe'] if clean else 0.5
+            gb = (1 - mix) * gb + mix * self.clahe.apply((gb * 255).astype(np.uint8)).astype(np.float32) / 255
             self.gprev = gb if (cut_age == 0 or getattr(self, 'gprev', None) is None or self.gprev.shape != gb.shape) else 0.55 * gb + 0.45 * self.gprev
             gt = np.clip((self.gprev - lo) / max(hi - lo, 0.12), 0, 1)
             gt = np.clip((gt - 0.5) * SHAPE_TONE + 0.5, 0, 1)                    # a hard S: the subject bright, the ground black
-            gt = np.where(gt < SHAPE_BLACK, 0, (gt - SHAPE_BLACK) / (1 - SHAPE_BLACK)) ** 0.8
+            bp = CLEAN['black'] if clean else SHAPE_BLACK
+            gt = np.where(gt < bp, 0, (gt - bp) / (1 - bp)) ** 0.8
+            if clean: gt = gt * CLEAN['cap']                                     # the brightest parts are heavy letters, not a solid wall of @
             v = self.shapes.sample(gt, R, C); ch = self.shapes.pick(v, keep=cut_age > 0)
             L = np.maximum(L, 0.85 * v.max(-1))                                  # a thin letter on an edge is drawn at the light it shows, not the cell's mean
             # no | / - \ overlay here: the six-part match already draws an outline as / \ _ ' |, and on grainy film the
@@ -466,14 +563,14 @@ class Video:
             ch = np.where(edge, self.stroke[sid], ch)
         Ls = np.where(edge, np.maximum(L, 0.55), L)
         s = self.plan.stats[e['asset']]
-        if s['colour'] and self.look in ('paper', 'duo'):                              # a colour film keeps its colour
+        if s['colour'] or (clean and s.get('sat', 0) > 20):                                                                # a colour film keeps its colour, per letter (2026-12-02: whatever the look; the look tints black-and-white prints)
             c = self.cells(rgb.astype(np.float32))
-            hsv = cv2.cvtColor(c / 255, cv2.COLOR_RGB2HSV); hsv[..., 1] = np.clip(hsv[..., 1] * 1.35, 0, 1)
-            hsv[..., 2] = 0.38 + 0.62 * Ls ** 0.8; col = cv2.cvtColor(hsv, cv2.COLOR_HSV2RGB) * 255
+            hsv = cv2.cvtColor(c / 255, cv2.COLOR_RGB2HSV); hsv[..., 1] = np.clip(hsv[..., 1] * (CLEAN['sat'] if clean else 1.35), 0, 1)
+            hsv[..., 2] = (CLEAN['v0'] + (1 - CLEAN['v0']) * Ls ** 0.7) if clean else 0.38 + 0.62 * Ls ** 0.8; col = cv2.cvtColor(hsv, cv2.COLOR_HSV2RGB) * 255
         else:
             p = np.array(LOOKS[self.look], np.float32); u = Ls[..., None]
             col = np.where(u < 0.5, p[0] + (p[1] - p[0]) * u * 2, p[1] + (p[2] - p[1]) * (u - 0.5) * 2)
-        ink = INK if self.glyph == 'ink' else INK_SHAPE
+        ink = (CLEAN['ink'], 1.0) if clean else INK if self.glyph == 'ink' else INK_SHAPE
         col = col * (ink[0] + (1 - ink[0]) * Ls[..., None] ** ink[1])            # a dim part is a light letter AND a dim one
         if self.snare[i] > 0.5: col = np.where((L > 0.86)[..., None], 255.0, col)
         blank = (L <= 0) | (ch == self.idx[' '])
@@ -484,7 +581,7 @@ class Video:
         ch = np.where(blank, self.idx[' '], ch)
         mask = self.atlas[ch].transpose(0, 2, 1, 3).reshape(R * self.ch, C * self.cw)[..., None]
         big = np.repeat(np.repeat(col, self.ch, 0), self.cw, 1)
-        wash = cv2.resize((col * (L ** 1.2)[..., None]).astype(np.float32), (C * self.cw, R * self.ch), interpolation=cv2.INTER_LINEAR) * (WASH if self.glyph == 'ink' else WASH_SHAPE)
+        wash = cv2.resize((col * (L ** 1.2)[..., None]).astype(np.float32), (C * self.cw, R * self.ch), interpolation=cv2.INTER_LINEAR) * (CLEAN['wash'] if clean else WASH if self.glyph == 'ink' else WASH_SHAPE)
         layer = mask * big
         small = cv2.resize(layer, (layer.shape[1] // 4, layer.shape[0] // 4), interpolation=cv2.INTER_AREA)
         glow = cv2.resize(cv2.GaussianBlur(small, (0, 0), 2.5), layer.shape[1::-1]) * (0.30 + 0.25 * self.bass[i])
@@ -493,7 +590,7 @@ class Video:
         return out, e
 
     def frame(self, i):
-        img = np.full((H, W, 3), (9, 9, 11), np.float32)
+        img = np.full((H, W, 3), (0, 0, 0) if self.clean_page else (9, 9, 11), np.float32)
         a, e = self.letters(i)
         img[self.oy:self.oy + a.shape[0], self.ox:self.ox + a.shape[1]] = a
         im = Image.fromarray(img.astype(np.uint8)); d = ImageDraw.Draw(im)

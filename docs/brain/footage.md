@@ -16,6 +16,7 @@ Themes with the fewest clips are fetched first.
 | silent | Internet Archive and **Library of Congress** films dated 1890–1930 (US public domain by date); `commons>incategory:Videos_of_films_from_YYYY` queries; restorations, colourised copies, trailers and documentaries skipped | vintage, cinema |
 | nyc | Commons, Prelinger, silent-era New York films (IA and LoC), **and our own clips** | nyc, cinema, cutout bgs |
 | nyc_now | New York as it looks today: **Pexels** (Pexels licence: free to use and adapt, no credit; `PEXELS_API_KEY`). Pieces cut upright 720x1280 in our own grade (`NOW`, `GRADE`), titles about people or logos skipped (`PEOPLE`, `LOGO`) | nyc |
+| bright | **NASA** Image and Video Library (`nasa>` queries: launches, RS-25 engine test fires, spacewalks, rovers, landings; US government work, public domain; a title must name the thing itself, `BRIGHT_NASA`, and not be commentary, b-roll, a birthday or a tribute, `BRIGHT_NOT`) and **Prelinger Archives** (`prelinger>` queries: locomotive, streamliner, jet airliner, fireworks, neon, steel mill, foundry, race car, assembly line, roller coaster; public domain only, `licenseurl:*publicdomain*` in the search) | cinema (ascii.cinema.tty) |
 
 **nyc must be New York and not news** (`fits`, 2026-11-24): Commons' "Times Square" / "Grand Central" / "Empire State Building" queries had brought in a 2026 political protest, a Florida rail opening, steam engines and Russian films of 1909-1913. A non-own nyc clip now needs a New York place in its title (`NYC_WORDS`) and none of `NYC_NOT` (protest, parade, fair, football ...); `pull` never serves one that fails, and `purge` removes them.
 
@@ -129,3 +130,20 @@ box; checked by eye on a contact sheet):
   were full-frame moshes in thermal/x-ray tones of sources that are retired now; those could not be matched.
 - ascii_cinema: none. Every pixel is redrawn as a letter, so frames do not match the source; its record starts with
   the 11-29 renders.
+
+## Theme `bright` (2026-12-02, for ascii.cinema.tty)
+
+Bright, high-contrast, one-big-subject footage, because type only reads at phone size when the subject is big and lit
+(the dark 1910s-20s prints were murky blobs). First fetch: run 46954548159 on branch cinema-source (`footage.yml`
+dispatched with the new `themes` input: `-f inputs[themes]=bright -f inputs[max]=84`), 85 pieces from 27 films.
+Licences as recorded in the index: NASA pieces `Public Domain (NASA)` with their images.nasa.gov page, Prelinger pieces
+`Public Domain (Prelinger Archives)` with their archive.org page. Looked at frame by frame: the RS-25 test fires, the
+Saturn V and Artemis II launches, the Perseverance descent, the spacewalk animations, Besler's steam vehicles, the trains
+and Master Hands' foundry read well; many NASA hits are people (astronaut tours, spacesuit prep, a webcam interview) and
+some Prelinger hits are dramas found by a word in a shot list (Relaxed Wife, Once Upon a Honeymoon): cinema_video.py
+keeps those out by title (`SKIP`) or by piece (`SKIP_ASSETS`). The Medicus amateur reels of the 1939 World's Fair are out
+entirely (a segregated-era sign in shot).
+Also fixed then: `fetch` looked the release up with `gh release view`, which failed on the ubuntu26 runners, and the
+`gh release create` after it failed ('tag_name already exists'), losing a 45-minute fetch; it now asks the API.
+`python studio/footage.py fetch --max N --themes a,b` fetches only those themes.
+

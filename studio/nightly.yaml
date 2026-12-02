@@ -169,8 +169,9 @@ targets:
     # are all inside a window of 9, so 3 made ONE video a night (1 a night since 2026-11-26); a window of 6 leaves 3 fresh.
     per_night: 2               # 3 until 2026-11-28, 5 until 2026-11-26
     join: 30
-  - campaign: ascii_cinema  # ascii.cinema.tty: a public-domain film clip as coloured ASCII in a terminal (studio/cinema_video.py)
+  - campaign: ascii_cinema  # ascii.cinema.tty: bright public-domain footage (NASA launches, Prelinger trains and machines) as coloured ASCII in a terminal (studio/cinema_video.py)
     style: cinema
+    retire: {reel: [dream]}  # 2026-12-02 (Dylan): dark 1910s-20s prints read as murky blobs in type; dream (Méliès, Nosferatu, abstract films) is off, comedy stays only for shots that pass BRIGHT_SILENT
     per_night: 3               # 5 until 2026-11-26
     join: 30
   - campaign: petri_dish    # digital.petri.dish: a slime-mould simulation moving to the song (studio/alife_video.py)

@@ -230,6 +230,10 @@ SUBJECTS: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = {
     "ascii_cinema": {
         "silent": (("cinema-comedy", "cinema-dream"), ("silent", "early cinema", "old comedy")),
         "comedy": (("cinema-comedy",), ("comedy",)),
+        "launch": (("cinema-launch",), ("rocket", "launch", "saturn")),
+        "orbit": (("cinema-orbit",), ("earth from space", "space footage")),
+        "space": (("cinema-launch", "cinema-orbit"), ("nasa",)),
+        "machine": (("cinema-machine",), ("train", "industrial", "machine", "prelinger")),
     },
     "glitch_archive": {
         "space": (("glitch-space",), ("nasa", "space")),
