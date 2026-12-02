@@ -41,9 +41,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-759ff5b7-f8fb-40e2-8745-e71146e8c608",
           "last_error": null,
           "scheduled_for": "2026-12-02T16:06:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "this is why your code is slow\n🎧 Full Ride – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Full Ride: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
