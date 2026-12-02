@@ -261,9 +261,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-38da4094-502e-439b-8429-b162df36f1eb",
           "last_error": null,
           "scheduled_for": "2026-12-02T21:13:00-05:00"
         }
@@ -272,7 +272,7 @@
         "instagram": "the ball plays the song\n🎧 Subway Maintenance – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Subway Maintenance"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
