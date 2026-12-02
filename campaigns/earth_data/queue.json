@@ -95,9 +95,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f2a3b14f-635f-4ccf-a6a7-ea8f4bb96c2d",
           "last_error": null,
           "scheduled_for": "2026-12-02T14:47:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "the numbers on screen were counted, not guessed\n🎧 Fixation – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nFixation is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
