@@ -39,9 +39,9 @@
         {
           "account": "nickdotname_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "6b0fe1356a3cd0dbebc4520f",
           "last_error": null,
           "scheduled_for": "2026-12-02T18:00:00-05:00"
         }
@@ -50,7 +50,7 @@
         "instagram": "one line at a time, inked on the vocal.\nTalk by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
