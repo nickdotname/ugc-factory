@@ -104,7 +104,10 @@ targets:
   - campaign: physics_sims  # satisfying physics sims: every collision lands on a hit from the song
     style: physics
     retire: {scene: [square, pendulum]}              # docs/brain/reviews/2026-11-26: circle and rings stay
-    per_night: 1               # 3 until 2026-11-26 (4 before)
+    # 2026-12-02: the ring escape (PR #217/#218, Dylan's pick) came up once in a week at 1 a night across 3 scenes, so
+    # one slot a night is now always the escape (its eq and mode knobs still learn) and the other is circle or rings.
+    mix: {scene: {escape: 1, 'circle|rings': 1}}
+    per_night: 2               # 1 until 2026-12-02, 3 until 2026-11-26 (4 before)
     join: 30
   - campaign: physics_sims  # wind-tunnel fluid sims (studio/fluid_video.py): the song title, a guitar or a wing in real Navier-Stokes flow
     style: fluid
@@ -113,7 +116,7 @@ targets:
     # fluid_video.py added five shapes the same night: 12 live obstacles is what nightly's 3-night fresh-subject rule needs
     # for 3 a night (with 8 it made 2, and was about to make 1).
     retire: {obstacle: [cylinder], view: [smoke]}
-    per_night: 4               # 3 until 2026-11-29, 2 until 2026-11-26
+    per_night: 3               # 4 until 2026-12-02 (a slot to the ring escape), 3 until 2026-11-29, 2 until 2026-11-26
     join: 30
   - campaign: physics_sims  # "can you stop this?" (studio/stopit_video.py): our own low-poly street, a thing thrown through a red line on a beat
     style: stopit
