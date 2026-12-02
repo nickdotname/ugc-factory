@@ -251,6 +251,9 @@ class Video:
         return out
 
 
+import opener as _opener
+_opener.attach(Video, 'toon', None)      # the `opener` knob: what moves in the first 1.2 s (studio/opener.py)
+
 if __name__ == '__main__':
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]
     w = os.environ.get('CQ_WINDOW'); t0, t1 = (float(x) for x in w.split(',')) if w else (30.0, 45.0)

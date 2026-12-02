@@ -1203,6 +1203,8 @@ def sweep_lowpass(y, sr, opened, f0=300.0, block=128, quiet_db=3.0):
 
 
 Video.frame = _polish.wrap(Video.frame, 'physics')      # bloom, grain, grade, vignette: studio/polish.py
+import opener as _opener
+_opener.attach(Video, 'physics', lambda v: dict(scene=v.scene, rule=v.rule, rings=format(getattr(v, 'N', 0), ',') if getattr(v, 'N', 0) else None))      # the `opener` knob: what moves in the first 1.2 s (studio/opener.py)
 
 
 def song_end(song_dir):

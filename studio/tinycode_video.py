@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import beat as audio
 import knobs as K
 import polish as _polish
+import opener as _opener
 
 W, H, FPS = 1080, 1920, 30
 MONO = next(p for p in ('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf', os.path.join(REPO, 'fonts', 'DejaVuSansMono.ttf')) if os.path.exists(p))
@@ -165,12 +166,18 @@ class Video:
         # beat of the last line, else on the next beat, else right then. 2026-11-28: it waited for the first kick however
         # far off (a stretch with one kick held a typed program over an empty square from 1.5 s to 4.2 s), and an 8-line
         # program at 100 BPM typed for 2.7 s: the account's median watch is 3.5 s, so the picture has to be up by ~2 s.
-        half = min(a['spb'] * FPS / 2, 45.0 / len(self.lines)); self.typed_at = [(j + 1) * half for j in range(len(self.lines))]
+        self.opener = _opener.Opener('tinycode', seed, program=self.prog)       # the `opener` knob (studio/opener.py): picked here, before the typing pace it sets
+        # 'fast' types the whole program in 0.6 s (not ~1.5 s), so the picture lands about a second sooner
+        half = min(a['spb'] * FPS / 2, (18.0 if self.opener.kind == 'fast' else 45.0) / len(self.lines)); self.typed_at = [(j + 1) * half for j in range(len(self.lines))]
         done = self.typed_at[-1]; soon = lambda fs: [int(f) for f in fs if done - 2 <= f <= done + min(a['spb'] * FPS, 15)]
         kicks, beats = soon(a['kicks']), soon(f for _b, f in a.get('beats') or [])
         self.land = min(kicks[0] if kicks else beats[0] if beats else int(done), max(0, n - 1))
         self.kick_frames = set(int(f) for f in a['kicks'])
         self._editor = {}
+        # the `opener` knob (studio/opener.py), both drawn here: 'none' is the typing as it was; 'peek' shows the finished
+        # picture in the square for the first 6 frames, then the editor types it (the end result first, then the process);
+        # 'fast' types it in 0.6 s (above). Own dice, so the other knobs come out as before.
+        self._peek = None
 
     def colour(self, h):
         a, b, c, d = (np.array(x, np.float32) for x in PALETTES[self.pal])
@@ -243,6 +250,11 @@ class Video:
         out[ey:ey + e.shape[0], 40:40 + e.shape[1]] = e
         S = self.S; cy = self.cy; x0 = (W - S) // 2
         if i >= self.land: out[cy:cy + S, x0:x0 + S] = self.canvas(i)
+        elif self.opener.kind == 'peek' and i < 6:                                   # the result first: what these lines will draw
+            if self._peek is None:
+                keep = self.prev.copy(); self.prev = np.zeros_like(self.prev)
+                self._peek = self.canvas(min(self.n - 1, self.land + 2 * FPS)); self.prev = keep
+            out[cy:cy + S, x0:x0 + S] = self._peek * (1 - 0.5 * max(0, i - 3) / 3)
         else: out[cy:cy + S, x0:x0 + S] = (14, 15, 20)                               # the empty square the program is about to draw in
         im = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
         if i < self.land: d.rectangle((x0, cy, x0 + S - 1, cy + S - 1), outline=(40, 44, 56), width=2)
@@ -277,7 +289,7 @@ class Video:
         json.dump(K.record(), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
 
 
-Video.frame = _polish.wrap(Video.frame, 'tinycode')      # bloom, grain, grade, vignette: studio/polish.py
+Video.frame = _polish.wrap(_opener.wrap(Video.frame), 'tinycode')      # bloom, grain, grade, vignette: studio/polish.py
 
 if __name__ == '__main__':
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]

@@ -19,3 +19,11 @@ illusion-ames:
   - [ames window, rotating trapezoid, optical illusion, perception]
 illusion-group:
   - [gestalt, pattern perception, optical illusion, perception]
+illusion-axis:
+  - [dual axis illusion, lissajous curve, optical illusion, bistable rotation]
+illusion-feet:
+  - [stepping feet illusion, motion illusion, optical illusion, perception]
+illusion-pinna:
+  - [pinna illusion, rotating rings illusion, optical illusion, motion illusion]
+illusion-binding:
+  - [motion binding, moving square illusion, optical illusion, perception]

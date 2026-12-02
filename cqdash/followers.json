@@ -287,6 +287,11 @@
 "followers": 23,
 "follows": 29,
 "media": 29
+},
+"2026-12-02": {
+"followers": 23,
+"follows": 29,
+"media": 30
 }
 },
 "nyc_ig": {
@@ -377,6 +382,11 @@
 "followers": 25,
 "follows": 35,
 "media": 15
+},
+"2026-12-02": {
+"followers": 26,
+"follows": 35,
+"media": 16
 }
 },
 "retro_ig": {
@@ -428,6 +438,11 @@
 "followers": 23,
 "follows": 26,
 "media": 16
+},
+"2026-12-02": {
+"followers": 23,
+"follows": 26,
+"media": 19
 }
 },
 "tinycode_ig": {
@@ -445,6 +460,11 @@
 "followers": 37,
 "follows": 33,
 "media": 24
+},
+"2026-12-02": {
+"followers": 38,
+"follows": 35,
+"media": 25
 }
 },
 "toon_ig": {
@@ -504,5 +524,5 @@
 }
 }
 },
-"updated": "2026-12-02T15:51:44.733585Z"
+"updated": "2026-12-02T19:31:09.751909Z"
 }
