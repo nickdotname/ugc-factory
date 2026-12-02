@@ -147,7 +147,7 @@ SKIP = re.compile(r'florida enchantment|four horsemen|rainbow trail|rien que les
                   # (a NASA astronaut tour, spacesuit prep, a webcam interview, a 1950s marriage drama), eye diagrams, and the
                   # Medicus amateur reels of the 1939 World's Fair (a segregated-era sign in shot)
                   r'return to the pad|suiting up|spacewalk 101|all-woman|landsat-9 live|relaxed wife|once upon a honeymoon|'
-                  r'how you see it|medicus|world trade center|our shrinking world', re.I)
+                  r'how you see it|medicus|world trade center|our shrinking world|spacecraft mate', re.I)   # mate: hangar/cleanroom work, not a launch
 # Single pieces of otherwise good films that are about people (a machinist's face, hands at a lathe, a control room,
 # passengers on a platform): by asset, since the film's other pieces are the machine itself.
 SKIP_ASSETS = {'7489cfccdde51470.mp4', '89ace6d3a37a741f.mp4', '1d3258e12e7d0aa0.mp4', '70d4d610c9a62113.mp4', '8d042f76bf1a82c7.mp4',
