@@ -180,6 +180,13 @@ sheets):
    render of this pass opened on 11 frames of a wall and had a second of a mint office wall mid-shot: the ray-cast check
    only looks at a shot's start and middle, and orbits and whips moved the camera into buildings in between.
 
+**Samples** (session only, /tmp/review/town3/): `town3_1.mp4` "quick shower" (flood, day, Notta Problem 40-54 s),
+`town3_2.mp4` "drive safe" (rain cars, golden, Talk 23-38 s), `town3_3.mp4` "five more minutes" (clone, dusk,
+Fixation 30-45 s), each looked at a frame a second and the first 24 frames one by one. Iterations they forced: the
+spring arm (walls), the reaction shot pulled back to 7.6 m and dropped from clone stories (copies crowd the lens),
+the hero counted as one of the "N of you", and the effects raised from inaudible (+0-1 dB over the song) to +3-10 dB
+at each event, with a look-ahead limiter (peaks -1.6 to -0.9 dBFS).
+
 **bpy version:** studio.yml installs `bpy>=4.2,<5` on Python 3.11 (4.5.17 LTS today); this was written on 5.3.
 `.github/workflows/town-check.yml` renders four sheets and a video on 4.5 on every push that touches the renderer, and
 prints each tile's mean colour/saturation: identical to 5.3 to the third decimal (shower sheet, 7 tiles).
