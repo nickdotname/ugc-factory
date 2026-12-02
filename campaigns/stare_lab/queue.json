@@ -95,9 +95,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-dd82f1c9-1849-4f16-9489-b6586204ac67",
           "last_error": null,
           "scheduled_for": "2026-12-02T16:17:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "a slow one. it's worth holding still for\n[color illusion] [afterimage] [stare at the dot] [optical illusion]\n🎧 Myth of Sisyphus – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Myth of Sisyphus"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
