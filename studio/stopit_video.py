@@ -296,6 +296,8 @@ class Video:
 
 
 Video.frame = _polish.wrap(Video.frame, 'stopit')      # bloom, grain, grade, vignette: studio/polish.py
+import opener as _opener
+_opener.attach(Video, 'stopit', None)      # the `opener` knob: what moves in the first 1.2 s (studio/opener.py)
 
 if __name__ == '__main__':
     w = os.environ.get('CQ_WINDOW'); t0, t1 = (float(x) for x in w.split(',')) if w else (30.0, 44.0)

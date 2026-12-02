@@ -406,8 +406,11 @@ def finish(img, i):
     a = cards(np.ascontiguousarray(a), i / FPS) if CARDS else credit(a)       # a fact reel's cards have their own layout
     # No fade-in: Instagram uses the first frame as the cover, and a black one is a black square on the profile.
     # The end only dips (never to black) so the loop back to frame one is a breath, not a blink.
+    if OPENER: a = OPENER(a, i)                                # the `opener` knob's first 1.2 s (studio/opener.py)
     return a                       # no dip at the end either: the sound crossfades into its own start, so the video loops
 
+import opener as _opener
+OPENER = None if CARDS else _opener.Opener('psy', seed)        # not under a fact reel's cards: they have their own first second
 recipe = dict(song=SONG['slug'], style='psy', seed=seed, window=[T0, T1], plan=plan, **K.record())
 if '--frames' in sys.argv:
     want = [int(x) for x in sys.argv[sys.argv.index('--frames') + 1].split(',')]; prev = None; got = []

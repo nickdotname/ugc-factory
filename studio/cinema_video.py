@@ -495,6 +495,7 @@ class Video:
     def frame(self, i):
         img = np.full((H, W, 3), (9, 9, 11), np.float32)
         a, e = self.letters(i)
+        if i == 0 and getattr(self, 'opener', None): self.opener.ctx.setdefault('film', film_name(e))   # the typed opener names the film it opens on
         img[self.oy:self.oy + a.shape[0], self.ox:self.ox + a.shape[1]] = a
         im = Image.fromarray(img.astype(np.uint8)); d = ImageDraw.Draw(im)
         p = (i + 1) / self.n; t = i / FPS
@@ -546,6 +547,8 @@ class Video:
 
 import polish as _polish
 Video.frame = _polish.wrap(Video.frame, 'ascii')      # phosphor glow, grain, vignette: studio/polish.py
+import opener as _opener
+_opener.attach(Video, 'cinema', None)      # the `opener` knob: what moves in the first 1.2 s (studio/opener.py)
 
 if __name__ == '__main__':
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]

@@ -23,6 +23,12 @@ Back to [[README]].
    `keywords.yaml`. The dice don't read weights.json yet: once `knob:kw` has a clear winner (LEARNED.md), lean the draw
    or keep the winner by hand.
 
+7. **Openers (2026-12-02).** Every active picture style tries two or three openers of its own against `none`: what moves
+   in the first 1.2 s (a run command typed in, a 3-2-1, a count ticking up, a punch-in...). `studio/opener.py` picks the
+   `opener` knob on its own dice (1:1:1, so the renderer's other knobs come out as before) and records it like any knob,
+   so learn.py scores `knob:opener` with no change and nightly leans toward winners. Its own metric is the skip rate
+   (`held`, 15% of the score); read that column first. Text pages have none. Why and what: [[research/openers]].
+
 `studio/tried.json` / `clicks.json` hold side experiments (hooks, link clicks). The dashboard's account cards show
 which knob values are winning ([[dashboard]]).
 

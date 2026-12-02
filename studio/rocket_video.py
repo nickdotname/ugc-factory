@@ -265,6 +265,8 @@ class Video:
 
 
 Video.frame = _polish.wrap(Video.frame, 'rocket')      # bloom, grain, grade, vignette: studio/polish.py
+import opener as _opener
+_opener.attach(Video, 'rocket', None)      # the `opener` knob: what moves in the first 1.2 s (studio/opener.py)
 
 
 # ------------------------------------------------------------ labelling the library (studio/rocket/index.json)
