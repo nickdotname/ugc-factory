@@ -35,12 +35,22 @@
       "variants": {},
       "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
-      "posts": [],
+      "posts": [
+        {
+          "account": "rocket_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-02T17:45:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the car was in the air for a while there\n🎧 Prologue: Before – @close__quarters #rocketleague #rlclips #rocketleagueclips #rlcs #gaming\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
