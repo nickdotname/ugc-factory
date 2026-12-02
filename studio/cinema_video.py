@@ -26,7 +26,8 @@ length; up close it is all type. On a cut the new shot "types in" (a few frames 
 The kick pushes in, the snare flashes the brightest letters white. Text: the play command with the film's title and
 year (from the footage index: sourced) and the song credit, both under the picture, inside Instagram's safe area.
 Knobs: reel (comedy, dream, launch), cell (12, 14), look (paper, phosphor, amber; colour films keep their own
-colour under paper), crt (scanlines on/off).
+colour under paper), crt (scanlines on/off), glyph (ink: the brightness ramp over a dim wash; shape: each letter by the
+shape of the light in its cell, asciiviz/glyphs.py, on a black page: docs/brain/research/ascii.md).
 """
 import json, os, random, re, subprocess, sys
 import numpy as np, cv2
@@ -38,6 +39,7 @@ import beat as audio
 import knobs as K
 import footage
 import used as _used
+sys.path.append(os.path.join(HERE, 'asciiviz'))     # glyphs.py (the shape letters), after the studio's own modules
 
 # What this account has already shown (studio/used.py, from nightly's CQ_USED): no stretch of a film goes out twice,
 # in another look or under another song (Instagram's 2026 rule recommends only the first of near-identical videos;
@@ -70,7 +72,10 @@ PIC_Y0, PIC_Y1 = 130, 1424                       # the picture (it may run under
 TONE = (1.35, -0.04, 0.14)                       # contrast, offset, black point
 EDGE = (0.35, 0.7, 90)                           # outline share of a cell, one-way-ness, strength percentile
 INK = (0.3, 1.2)                                 # letter brightness floor and curve
+INK_SHAPE = (0.45, 0.8)                          # ... in the shape mode: the letters carry the light (no wash), so brighter
 WASH = 0.24                                      # the picture behind the letters
+SHAPE_BLACK = 0.2                                # the shape mode's black point: dim ground is empty page, so the figure stands out
+WASH_SHAPE = 0.06                                # ... in the shape mode: nearly a black page, the letters carry the picture
 SUB = 4                                          # picture pixels per letter cell, each way, when a cell is analysed
 
 
@@ -308,8 +313,13 @@ class Video:
         # space and train clips hold ~116-128, comedy (Speedy) 112, and the dream reel's Méliès openers were the floor
         self.reel = K.pick('reel', ['comedy', 'dream', 'launch'], r, weights=[3, 2, 4])
         self.cell = int(K.pick('cell', [12, 14], r, weights=[3, 2]))   # 10 px letters vanish into texture on a phone
-        self.look = K.pick('look', ['paper', 'phosphor', 'amber'], r, weights=[4, 2, 1])
-        self.crt = K.pick('crt', ['on', 'off'], r, weights=[1, 2]) == 'on'
+        # 2026-12-02 (weights.json, 20 posts): paper 0.92 is the weakest look and was the most picked; phosphor 1.04, crt on 1.04
+        self.look = K.pick('look', ['paper', 'phosphor', 'amber'], r, weights=[1, 4, 2])
+        self.crt = K.pick('crt', ['on', 'off'], r, weights=[2, 1]) == 'on'
+        # glyph (2026-12-02, docs/brain/research/ascii.md): 'shape' picks each letter by the shape of the light in its cell
+        # (six parts per cell, asciiviz/glyphs.py) with Acerola-style voted outlines on a clean black page; 'ink' is the old
+        # brightness ramp over a dim wash of the picture
+        self.glyph = K.pick('glyph', ['ink', 'shape'], r, weights=[1, 3])
         lib = library(self.reel)
         if len(lib) < 3: lib = library('comedy')
         a = audio.load(self.slug, t0, t1); self.n = n = a['n']; spb = a['spb']
@@ -336,6 +346,13 @@ class Video:
         ink = {c: self.atlas[self.idx[c]].mean() for c in chars}
         self.fill = np.array([self.idx[c] for c in sorted(FILL, key=lambda c: ink[c])])
         self.stroke = np.array([self.idx[c] for c in STROKES])
+        if self.glyph == 'shape':
+            import glyphs
+            self.shapes = glyphs.Shapes(BOLD, self.cw, self.ch)
+            self.clahe = cv2.createCLAHE(clipLimit=1.6, tileGridSize=(4, 6))
+            self.atlas, self.idx = self.shapes.atlas, self.shapes.idx
+            self.fill = np.array([self.idx[c] for c in sorted(FILL, key=lambda c: self.shapes.ink[self.idx[c]])])
+            self.stroke = np.array([self.idx[c] for c in STROKES])
         self.cols = W // self.cw; self.rows = (PIC_Y1 - PIC_Y0) // self.ch
         self.ox = (W - self.cols * self.cw) // 2; self.oy = PIC_Y0 + ((PIC_Y1 - PIC_Y0) - self.rows * self.ch) // 2
         self.lohi = None; self.prev_k = -1
@@ -373,21 +390,36 @@ class Video:
         L = np.clip((Lc - lo) / max(hi - lo, 0.12), 0, 1)
         L = np.clip((L - 0.5) * TONE[0] + 0.5 + TONE[1], 0, 1)                   # an S of contrast: a figure stands off its ground
         L = np.where(L < TONE[2], 0, L)                                       # shadow is empty page, not noise
-        ch = self.fill[np.clip(np.rint(L ** 0.9 * (len(self.fill) - 1)).astype(int), 0, len(self.fill) - 1)]
-        # outlines: difference of Gaussians, direction from the structure tensor, only where one direction rules
-        dog = cv2.GaussianBlur(g, (0, 0), 1.2) - cv2.GaussianBlur(g, (0, 0), 2.2)
-        sm = cv2.GaussianBlur(g, (0, 0), 1.0)
-        gx = cv2.Sobel(sm, cv2.CV_32F, 1, 0, ksize=3); gy = cv2.Sobel(sm, cv2.CV_32F, 0, 1, ksize=3)
-        jxx, jyy, jxy = self.cells(gx * gx), self.cells(gy * gy), self.cells(gx * gy)
-        one_way = np.sqrt((jxx - jyy) ** 2 + 4 * jxy ** 2) / (jxx + jyy + 1e-6)
-        ang = (np.degrees(0.5 * np.arctan2(2 * jxy, jxx - jyy)) + 180) % 180         # the gradient's direction
-        line = (ang + 90) % 180                                                          # the outline runs across it
-        dg = self.cells((np.abs(dog) > 0.03).astype(np.float32))
-        strength = np.sqrt(jxx + jyy)
-        edge = (dg > EDGE[0]) & (one_way > EDGE[1]) & (strength > max(0.08, np.percentile(strength, EDGE[2]))) & (L > 0.05)
-        # array y runs down, so a line at 45 degrees here falls to the right on screen: '\'
-        sid = np.where((line < 22.5) | (line >= 157.5), 2, np.where(line < 67.5, 1, np.where(line < 112.5, 0, 3)))
-        ch = np.where(edge, self.stroke[sid], ch)
+        if self.glyph == 'shape':                                             # each letter by the shape of the light in its cell
+            # film grain is the enemy here (it turns into letters that flicker): an edge-keeping blur, then a short
+            # running average over frames within the shot, so a still wall holds its letters
+            gb = cv2.bilateralFilter(g, 5, 0.08, 3)
+            # local contrast (CLAHE): a grey figure on a grey set still separates, and a dark corner keeps its shapes
+            gb = 0.5 * gb + 0.5 * self.clahe.apply((gb * 255).astype(np.uint8)).astype(np.float32) / 255
+            self.gprev = gb if (cut_age == 0 or getattr(self, 'gprev', None) is None or self.gprev.shape != gb.shape) else 0.55 * gb + 0.45 * self.gprev
+            gt = np.clip((self.gprev - lo) / max(hi - lo, 0.12), 0, 1)
+            gt = np.clip((gt - 0.5) * TONE[0] + 0.5 + TONE[1], 0, 1); gt = np.where(gt < SHAPE_BLACK, 0, gt)
+            v = self.shapes.sample(gt, R, C); ch = self.shapes.pick(v, keep=cut_age > 0)
+            L = np.maximum(L, 0.85 * v.max(-1))                                  # a thin letter on an edge is drawn at the light it shows, not the cell's mean
+            # no | / - \ overlay here: the six-part match already draws an outline as / \ _ ' |, and on grainy film the
+            # voted outline (Acerola's) mostly made rows of dashes (looked at 2026-12-02)
+            edge = np.zeros((R, C), bool)
+        else:
+            ch = self.fill[np.clip(np.rint(L ** 0.9 * (len(self.fill) - 1)).astype(int), 0, len(self.fill) - 1)]
+            # outlines: difference of Gaussians, direction from the structure tensor, only where one direction rules
+            dog = cv2.GaussianBlur(g, (0, 0), 1.2) - cv2.GaussianBlur(g, (0, 0), 2.2)
+            sm = cv2.GaussianBlur(g, (0, 0), 1.0)
+            gx = cv2.Sobel(sm, cv2.CV_32F, 1, 0, ksize=3); gy = cv2.Sobel(sm, cv2.CV_32F, 0, 1, ksize=3)
+            jxx, jyy, jxy = self.cells(gx * gx), self.cells(gy * gy), self.cells(gx * gy)
+            one_way = np.sqrt((jxx - jyy) ** 2 + 4 * jxy ** 2) / (jxx + jyy + 1e-6)
+            ang = (np.degrees(0.5 * np.arctan2(2 * jxy, jxx - jyy)) + 180) % 180         # the gradient's direction
+            line = (ang + 90) % 180                                                          # the outline runs across it
+            dg = self.cells((np.abs(dog) > 0.03).astype(np.float32))
+            strength = np.sqrt(jxx + jyy)
+            edge = (dg > EDGE[0]) & (one_way > EDGE[1]) & (strength > max(0.08, np.percentile(strength, EDGE[2]))) & (L > 0.05)
+            # array y runs down, so a line at 45 degrees here falls to the right on screen: '\'
+            sid = np.where((line < 22.5) | (line >= 157.5), 2, np.where(line < 67.5, 1, np.where(line < 112.5, 0, 3)))
+            ch = np.where(edge, self.stroke[sid], ch)
         Ls = np.where(edge, np.maximum(L, 0.55), L)
         s = self.plan.stats[e['asset']]
         if s['colour'] and self.look == 'paper':                              # a colour film keeps its colour
@@ -397,9 +429,10 @@ class Video:
         else:
             p = np.array(LOOKS[self.look], np.float32); u = Ls[..., None]
             col = np.where(u < 0.5, p[0] + (p[1] - p[0]) * u * 2, p[1] + (p[2] - p[1]) * (u - 0.5) * 2)
-        col = col * (INK[0] + (1 - INK[0]) * Ls[..., None] ** INK[1])            # a dim part is a light letter AND a dim one
+        ink = INK if self.glyph == 'ink' else INK_SHAPE
+        col = col * (ink[0] + (1 - ink[0]) * Ls[..., None] ** ink[1])            # a dim part is a light letter AND a dim one
         if self.snare[i] > 0.5: col = np.where((L > 0.86)[..., None], 255.0, col)
-        blank = L <= 0
+        blank = (L <= 0) | (ch == self.idx[' '])
         if 0 < i and cut_age < 4:                                                 # a new shot types itself in
             rng = np.random.default_rng(i); frac = (0.55, 0.3, 0.14, 0.05)[cut_age]
             scr = (rng.random((R, C)) < frac) & ~blank
@@ -407,7 +440,7 @@ class Video:
         ch = np.where(blank, self.idx[' '], ch)
         mask = self.atlas[ch].transpose(0, 2, 1, 3).reshape(R * self.ch, C * self.cw)[..., None]
         big = np.repeat(np.repeat(col, self.ch, 0), self.cw, 1)
-        wash = cv2.resize((col * (L ** 1.2)[..., None]).astype(np.float32), (C * self.cw, R * self.ch), interpolation=cv2.INTER_LINEAR) * WASH
+        wash = cv2.resize((col * (L ** 1.2)[..., None]).astype(np.float32), (C * self.cw, R * self.ch), interpolation=cv2.INTER_LINEAR) * (WASH if self.glyph == 'ink' else WASH_SHAPE)
         layer = mask * big
         small = cv2.resize(layer, (layer.shape[1] // 4, layer.shape[0] // 4), interpolation=cv2.INTER_AREA)
         glow = cv2.resize(cv2.GaussianBlur(small, (0, 0), 2.5), layer.shape[1::-1]) * (0.30 + 0.25 * self.bass[i])

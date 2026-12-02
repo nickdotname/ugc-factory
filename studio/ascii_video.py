@@ -27,7 +27,9 @@ SCENES = ['planet', 'boulder', 'jelly', 'aurora', 'daisies', 'galaxy', 'goldfish
 # letterboxed sunrise in type: 133), hoops (168), goldfish, boulder and jelly (169-204, 0-2 saves) are the floor.
 # aurora, daisies and planet are retired (nightly.yaml) and weigh 0 here, so not even a free (explore) video draws one.
 # fireworks went on 2026-11-24 (a sparse frame, 180 views). Until then wild led at 7 of 32.
-WEIGHTS = [0, 1, 1, 0, 0, 4, 1, 2, 4, 5, 2, 4]
+# 2026-12-02 (38 posts): wild (137, 139 views; 2.45 s watched, 83% skipped) and boulder (188, 178, 147; weights.json 0.93)
+# are retired too (nightly.yaml); hoops came back (963 on 11-30) and goes up to 3.
+WEIGHTS = [0, 0, 1, 0, 0, 4, 1, 0, 4, 5, 3, 4]
 PIXEL = {'bridge': 1, 'court': 2, 'hoops': 3, 'subway': 4}     # scene -> its world number
 
 if __name__ == '__main__':

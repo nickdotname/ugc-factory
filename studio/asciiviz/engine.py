@@ -60,9 +60,12 @@ class Video:
         self.SC = importlib.import_module(scene)
         names = sorted(RAMPS)
         self.ramp_name = K.pick('ramp', names, r, weights=[4 if (n == 'texture' and hasattr(self.SC, 'image')) else 1 for n in names])
-        self.palette = K.pick('palette', ['scene'] + sorted(PALETTES), r)
+        # odds from the account's numbers (weights.json 2026-12-02): ember 1.07, mono 1.01, sunset 1.00 ... ice 0.91
+        self.palette = K.pick('palette', ['scene'] + sorted(PALETTES), r, weights=[2, 3, 1, 2, 1, 2, 1])   # scene ember ice mono reef sunset terminal
         self.layout = K.pick('layout', ['code', 'clean'], r, weights=[3, 1])   # the code under the art is the account's point: most videos show it
         self.sparks = float(K.pick('sparks', [0.5, 1.0, 1.6], r))
+        # outline (2026-12-02): the raymarched scenes draw their silhouette as strokes along the rim (docs/brain/research/ascii.md)
+        self.outline = K.pick('outline', ['off', 'rim'], r, weights=[1, 3]) == 'rim' if not (hasattr(self.SC, 'image') or hasattr(self.SC, 'picture')) else False
         # Colour scenes (SC.image) are pictures in full colour, set in small letters: a finer grid, and every letter
         # takes the colour of the picture under it. The older scenes raymarch a distance field into the coarse grid.
         self.colour = hasattr(self.SC, 'image') or hasattr(self.SC, 'picture')
@@ -149,6 +152,15 @@ class Video:
         ch = self.ramp[np.clip((L ** 0.8 * (len(self.ramp) - 1)).astype(int), 0, len(self.ramp) - 1)]
         edge = (mag > 0.9) & (L > 0.12)
         ech = np.where((ang < 22.5) | (ang >= 157.5), idx['|'], np.where(ang < 67.5, idx['\\'], np.where(ang < 112.5, idx['-'], idx['/'])))
+        if self.outline:
+            # the silhouette (Acerola's depth edge): a lit cell on the rim of the shape, next to empty space, becomes a
+            # stroke along the rim (its direction from the shape's mask), so the outline is a drawn line, not a soft fade
+            hm = cv2.GaussianBlur(hit.astype(np.float32), (0, 0), 0.9)
+            hx = cv2.Sobel(hm, cv2.CV_32F, 1, 0, ksize=3); hy = cv2.Sobel(hm, cv2.CV_32F, 0, 1, ksize=3)
+            rim = hit & (cv2.erode(hit.astype(np.uint8), np.ones((3, 3), np.uint8)) == 0)
+            ra = (np.degrees(np.arctan2(hy * CW / CH, hx)) + 90) % 180                # along the rim, in screen proportions
+            rch = np.where((ra < 22.5) | (ra >= 157.5), idx['-'], np.where(ra < 67.5, idx['\\'], np.where(ra < 112.5, idx['|'], idx['/'])))
+            edge = edge | rim; ech = np.where(rim, rch, ech)
         ch = np.where(edge, ech, ch)
         bright = np.where(L > 0.02, 0.55 + 0.85 * L, 0)
         spark = np.zeros_like(L, bool); r2 = np.random.default_rng(i // 2)
@@ -165,7 +177,10 @@ class Video:
         col = np.where(spark[..., None], np.array([255, 255, 255], np.float32), col) * bright[..., None]
         mask = self.atlas[ch].transpose(0, 2, 1, 3).reshape(ROWS * CH, COLS * CW)
         layer = mask[..., None] * np.repeat(np.repeat(col, CH, 0), CW, 1)
-        glow = cv2.GaussianBlur(layer, (0, 0), 5) * (1.0 + 0.8 * self.vox[i]) + cv2.GaussianBlur(layer, (0, 0), 24) * (0.6 + 0.5 * self.pulse[i])
+        # the glow, blurred at a quarter size (the same light, ~10x faster: full-size blurs were 1 s of a 1.8 s frame)
+        q = cv2.resize(layer.astype(np.float32), (layer.shape[1] // 4, layer.shape[0] // 4), interpolation=cv2.INTER_AREA)
+        up = lambda b: cv2.resize(b, (layer.shape[1], layer.shape[0]), interpolation=cv2.INTER_LINEAR)
+        glow = up(cv2.GaussianBlur(q, (0, 0), 1.25)) * (1.0 + 0.8 * self.vox[i]) + up(cv2.GaussianBlur(q, (0, 0), 6)) * (0.6 + 0.5 * self.pulse[i])
         return np.clip(layer + glow, 0, 255), int((ch != idx[' ']).sum()), int(spark.sum())
 
     def art_colour(self, i):

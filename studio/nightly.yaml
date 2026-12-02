@@ -124,7 +124,9 @@ targets:
     # the three weakest scenes (docs/brain/reviews/2026-11-26, science.md); the 6-9 s loop is off here (2026-11-28): the
     # 10-20 s builds hold every big post (court 14 s, galaxy 18 s, bridge 15 s, subway 11 s) and the short cuts were the
     # floor (bridge 6.9 s 171 views and 0 saves against the same world at 15 s, 560 and 8; aurora 6 s, daisies 9 s ~150, 0 saves)
-    retire: {scene: [aurora, daisies, planet], cut: [short]}
+    # 2026-12-02 (38 posts): wild (a picture set in type: 137 and 139 views, 83% skipped) and boulder (188/178/147, the
+    # learner's 0.93) join them; the pixel worlds, galaxy and hoops carry the account
+    retire: {scene: [aurora, daisies, planet, wild, boulder], cut: [short]}
     per_night: 5
     join: 30
   - campaign: earth_data    # the real planet on the beat: satellites, airliners, earthquakes (studio/earthdata.py fetches them daily)
