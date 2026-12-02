@@ -84,10 +84,13 @@ WASH_SHAPE = 0.13                                # ... in the shape mode: nearly
 # Clean sources (2026-12-02: NASA, Prelinger; everything but the silent prints): no grain to hide, so a true black page,
 # full-strength local contrast (a bright flame or a white rocket keeps its texture instead of a wall of @) and no wash.
 CLEAN = dict(clahe=1.0, black=0.2, cap=0.9, wash=0.12,
-             sat=1.5, v0=0.6, ink=0.68, flat=0.95)
+             sat=1.5, v0=0.6, ink=0.68, flat=0.4)
 SUBJECT_FILL = 0.6                               # bright sources: the subject's box fills this much of the picture
 MIN_CROP = 0.42                                  # ... but the crop is never under this share of the source's height (its grain)
+MASK = (0.03, 0.7, 0.6)                          # a shot plays only if its salient object is 3-70% of the frame and >= 60% one piece
 WIDE = 0.2                                       # a stretch whose detail is spread wider than this (std across, 0..1) is a wide shot: skipped
+OUTSIDE = 0.0                                    # letter weight outside the subject (0: a black page)
+SEG_EVERY = 3                                    # the subject mask is computed every this many frames (U²-Netp ~0.2 s at 320 px on CPU)
 SUB = 4                                          # picture pixels per letter cell, each way, when a cell is analysed
 
 
@@ -275,11 +278,12 @@ def survey(e):
     try:
         s = json.load(open(memo))
         return dict(s, **{k: np.array(s[k], bool if k == 'bad' else float) for k in ('mot', 'con', 'edge', 'cx', 'bad', 'subj', 'lum')}, crop=tuple(s['crop']), sat=float(s['sat']), wh=tuple(s['wh']),
-                    **{k: np.array(s[k], float) for k in ('ex', 'ey', 'sx', 'sy')})
+                    **{k: np.array(s[k], float) for k in ('ex', 'ey', 'sx', 'sy', 'marea', 'mfrag')})
     except (OSError, ValueError, KeyError): pass
     cap = cv2.VideoCapture(os.path.join(footage.CACHE, e['asset'])); prev = None
     mot, con, edge, cx, bad, sat, subj, lum = [], [], [], [], [], [], [], []; acc = None; size = None
     box = []                                                     # where the subject is: centre and spread of detail + movement
+    seg = e.get('theme') != 'silent'; ma, mf = [], []           # the salient object's share of the frame and how whole it is (salient.py)
     YY, XX = np.mgrid[0:120, 0:160]; XX = XX / 159.0; YY = YY / 119.0
     xs = np.linspace(0, 1, 160)
     while True:
@@ -301,6 +305,12 @@ def survey(e):
         edge.append(float((np.abs(dog) > 0.025).mean()))
         sat.append(float(cv2.cvtColor(sm, cv2.COLOR_BGR2HSV)[..., 1].mean()))
         subj.append(subject(g))
+        if seg and len(mot) % 15 == 1:
+            import salient
+            m = salient.mask(cv2.resize(f, (320, 320 * f.shape[0] // f.shape[1]))[..., ::-1]) > 0.5
+            nl, lb, stt, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8))
+            tot = float(m.sum()); big = float(stt[1:, cv2.CC_STAT_AREA].max()) if nl > 1 else 0.0
+            ma.append((len(mot), tot / m.size)); mf.append((len(mot), big / tot if tot else 0.0))
         card = False
         if len(mot) % 4 == 1:
             bg = cv2.medianBlur((g * 255).astype(np.uint8), 15).astype(np.float32) / 255
@@ -320,8 +330,10 @@ def survey(e):
     else: crop = (0, 0, w, h)
     out = dict(n=n, wh=[w, h], mot=mot, con=np.array(con), edge=np.array(edge), cx=cx, bad=bad, crop=crop, colour=bool(np.median(sat) > 40), sat=float(np.median(sat)),
                subj=np.convolve(np.pad(np.array(subj), 7, mode='edge'), np.ones(15) / 15, 'valid'), lum=np.array(lum),
+               **({k: np.interp(np.arange(n), [p[0] - 1 for p in v], [p[1] for p in v]) for k, v in (('marea', ma), ('mfrag', mf))}
+                  if ma else {'marea': np.full(n, 0.3), 'mfrag': np.ones(n)}),
                **{k: np.convolve(np.pad(np.array(box)[:, j], 15, mode='edge'), np.ones(31) / 31, 'valid') for j, k in enumerate(('ex', 'ey', 'sx', 'sy'))})
-    try: json.dump(dict(out, **{k: [round(float(x), 5) for x in out[k]] for k in ('mot', 'con', 'edge', 'cx', 'subj', 'lum', 'ex', 'ey', 'sx', 'sy')}, bad=[bool(x) for x in bad], crop=list(crop)), open(memo, 'w'))
+    try: json.dump(dict(out, **{k: [round(float(x), 5) for x in out[k]] for k in ('mot', 'con', 'edge', 'cx', 'subj', 'lum', 'ex', 'ey', 'sx', 'sy', 'marea', 'mfrag')}, bad=[bool(x) for x in bad], crop=list(crop)), open(memo, 'w'))
     except OSError: pass
     return out
 
@@ -376,7 +388,8 @@ class Plan:
             if s and e.get('theme') != 'silent' and 'sx' in s:
                 # a wide shot (detail everywhere) or a dim stretch (a far-off rocket against the sky) does not read as type on
                 # a phone, however tight the crop: those frames count as unusable
-                s = dict(s, bad=s['bad'] | ((s['sx'] > WIDE) & (s['sy'] > WIDE)) | (s['lum'] < 0.15))
+                s = dict(s, bad=s['bad'] | ((s['sx'] > WIDE) & (s['sy'] > WIDE)) | (s['lum'] < 0.15)
+                         | (s['marea'] < MASK[0]) | (s['marea'] > MASK[1]) | (s['mfrag'] < MASK[2]))
             if s and s['bad'].mean() < 0.7 and s['mot'].mean() > 0.004 and readable(e, s): stats[e['asset']] = s
         self.stats = stats
         lib = [e for e in lib if e['asset'] in stats]
@@ -501,7 +514,7 @@ class Video:
             self.stroke = np.array([self.idx[c] for c in STROKES])
         self.cols = W // self.cw; self.rows = (PIC_Y1 - PIC_Y0) // self.ch
         self.ox = (W - self.cols * self.cw) // 2; self.oy = PIC_Y0 + ((PIC_Y1 - PIC_Y0) - self.rows * self.ch) // 2
-        self.lohi = None; self.prev_k = -1
+        self.lohi = None; self.prev_k = -1; self.seg = {}; self.box = None; self.box_k = -1; self.mask_now = None
         song = json.load(open(os.path.join(song_dir, 'song.json')))
         self.credit = '♪ %s — close quarters' % song.get('title', self.slug).lower()
         self.f_ui = ImageFont.truetype(MONO, 27); self.f_small = ImageFont.truetype(MONO, 23); self.f_title = ImageFont.truetype(BOLD, 52)
@@ -520,21 +533,45 @@ class Video:
         zoom = (1.0 + 0.05 * self.kick[i]) * (1 + 0.03 * (i - c) / max(1, self.plan.length(k)))
         cw_, ch_ = (h * aspect, h) if w / h > aspect else (w, w / aspect)
         st = self.plan.stats[e['asset']]; j = min(off + i - c, st['n'] - 1)
-        if e.get('theme') != 'silent' and 'ex' in st:
-            # 2026-12-02 (review): tight on the subject (the rocket, the flame, the locomotive's front) so it fills ~60% of
-            # the picture, with a slow push-in; the subject is where detail and movement are (survey: ex, ey, sx, sy)
-            (W0, H0), (cx0, cy0, cx1, cy1) = st['wh'], st['crop']
-            mx = (st['ex'][j] * W0 - cx0) / max(1, cx1 - cx0); my = (st['ey'][j] * H0 - cy0) / max(1, cy1 - cy0)
-            bw, bh = 4 * st['sx'][j] * W0 / max(1, cx1 - cx0) * w, 4 * st['sy'][j] * H0 / max(1, cy1 - cy0) * h
-            need = max(bh / SUBJECT_FILL, bw / SUBJECT_FILL / aspect)               # crop height that makes the subject ~60%
-            s_ = float(np.clip(need / ch_, MIN_CROP, 1.0))
-            cw_, ch_ = cw_ * s_ / zoom * (1 - 0.06 * (i - c) / max(1, self.plan.length(k))), ch_ * s_ / zoom * (1 - 0.06 * (i - c) / max(1, self.plan.length(k)))
-            x0 = int(np.clip(mx * w - cw_ / 2, 0, w - cw_)); y0 = int(np.clip(my * h - ch_ / 2, 0, h - ch_))
-        else:
-            cw_, ch_ = cw_ / zoom, ch_ / zoom
-            x0 = int(np.clip(self.plan.centre(k) * w - cw_ / 2, 0, w - cw_)); y0 = int((h - ch_) / 2)
+        if e.get('theme') != 'silent':
+            # 2026-12-02 (third pass): the salient object (U²-Netp, salient.py), every 3rd frame, smoothed within the shot;
+            # the crop puts its box at ~60% of the picture with a slow push-in, and letters are drawn only on it
+            m = self.salient(i, k, f)
+            ys, xs = np.where(m > 0.5)
+            if len(xs) > 20:
+                b = np.array([xs.min(), ys.min(), xs.max() + 1, ys.max() + 1], np.float32)
+                self.box = b if (self.box is None or self.box_k != k) else 0.85 * self.box + 0.15 * b
+            elif self.box is None or self.box_k != k: self.box = np.array([0, 0, w, h], np.float32)
+            self.box_k = k; bx0, by0, bx1, by1 = self.box
+            need = max((by1 - by0) / SUBJECT_FILL, (bx1 - bx0) / SUBJECT_FILL / aspect)
+            s_ = float(np.clip(need / ch_, MIN_CROP, 1.0)) * (1 - 0.06 * (i - c) / max(1, self.plan.length(k))) / zoom
+            cw_, ch_ = cw_ * s_, ch_ * s_
+            x0 = int(np.clip((bx0 + bx1) / 2 - cw_ / 2, 0, w - cw_)); y0 = int(np.clip((by0 + by1) / 2 - ch_ / 2, 0, h - ch_))
+            crop = f[y0:y0 + int(ch_), x0:x0 + int(cw_)]; mc = m[y0:y0 + int(ch_), x0:x0 + int(cw_)]
+            self.mask_now = cv2.resize(mc, (self.cols * SUB, self.rows * SUB), interpolation=cv2.INTER_AREA)
+            return cv2.resize(crop, (self.cols * SUB, self.rows * SUB), interpolation=cv2.INTER_AREA), k, e
+        self.mask_now = None
+        cw_, ch_ = cw_ / zoom, ch_ / zoom
+        x0 = int(np.clip(self.plan.centre(k) * w - cw_ / 2, 0, w - cw_)); y0 = int((h - ch_) / 2)
         crop = f[y0:y0 + int(ch_), x0:x0 + int(cw_)]
         return cv2.resize(crop, (self.cols * SUB, self.rows * SUB), interpolation=cv2.INTER_AREA), k, e
+
+    def salient(self, i, k, f):
+        """The subject mask for frame i of shot k (0..1, the frame's size): U²-Netp every SEG_EVERY frames, the frames between
+        interpolated, then a running average within the shot and a small dilation, so the letters' edge does not flicker."""
+        import salient
+        c = self.plan.plan[k][0]; j = i - c; a = j - j % SEG_EVERY
+        key = lambda t: (k, t)
+        for t in (a, a + SEG_EVERY):
+            if key(t) not in self.seg:
+                fr = self.plan.frames(k); g = fr[min(t, len(fr) - 1)]
+                sm = cv2.resize(g, (320, max(1, 320 * g.shape[0] // g.shape[1])), interpolation=cv2.INTER_AREA)
+                self.seg[key(t)] = salient.mask(sm)
+                for old in [q for q in self.seg if q[0] < k or (q[0] == k and q[1] < a - SEG_EVERY)]: del self.seg[old]
+        u = (j - a) / SEG_EVERY; m = (1 - u) * self.seg[key(a)] + u * self.seg[key(a + SEG_EVERY)]
+        m = cv2.dilate(m, np.ones((5, 5), np.uint8))
+        self.mprev = m if (j == 0 or getattr(self, 'mprev', None) is None or self.mprev.shape != m.shape) else 0.6 * m + 0.4 * self.mprev
+        return cv2.resize(self.mprev, (f.shape[1], f.shape[0]), interpolation=cv2.INTER_LINEAR)
 
     def cells(self, v):
         return v.reshape(self.rows, SUB, self.cols, SUB, *v.shape[2:]).mean((1, 3))
@@ -553,6 +590,11 @@ class Video:
         L = np.clip((L - 0.5) * TONE[0] + 0.5 + TONE[1], 0, 1)                   # an S of contrast: a figure stands off its ground
         L = np.where(L < TONE[2], 0, L)                                       # shadow is empty page, not noise
         clean = e.get('theme') != 'silent'
+        if clean and self.mask_now is not None:
+            mk = np.clip((self.cells(self.mask_now) - 0.25) / 0.35, 0, 1)          # letters on the subject only, black elsewhere
+            if (mk > 0.5).sum() > 12:                                                  # the subject's own range, not the frame's
+                L = np.clip(L / max(float(np.percentile(L[mk > 0.5], 92)), 0.35), 0, 1)
+            L = L * (OUTSIDE + (1 - OUTSIDE) * mk)
         if clean and CLEAN['flat'] > 0:
             # a big even bright area (sky, a test-stand's steam, a white wall) was a solid wall of o and @ that hid the
             # subject: there, letters thin out to their texture, while edges and detailed parts keep full weight
