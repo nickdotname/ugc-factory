@@ -83,7 +83,7 @@ def test_caption_opens_on_the_premise():
     """src/cli.py puts plan.caption first for TEXT_CARD_STYLES; the town page's premise is its card."""
     from src import cli
     assert 'lowpoly' in cli.TEXT_CARD_STYLES
-    v = T.Video.__new__(T.Video); v.story = T.stories()['drop']; v.name = 'drop'; v.st = v.story; v.steps = [70, 140]; v.payoff = 300
+    v = T.Video.__new__(T.Video); v.story = T.stories()['drop']; v.name = 'drop'; v.st = v.story; v.steps = [70, 140]; v.payoff = 300; v.voice = 'off'; v.voices = []
     rec = v.record()
     assert rec['plan']['caption'] == v.story['premise'] and rec['plan']['engine'] == 'town'
 
@@ -119,3 +119,40 @@ def test_labels_and_whips_reach_the_sound_and_the_picture():
     import numpy as np
     img = np.zeros((40, 60, 3), np.float32); img[:, 30] = 255
     assert not np.array_equal(v.whip(90, img), img) and np.array_equal(v.whip(97, img), img)
+
+
+def test_say_lines_match_their_steps_and_labels_read_aloud():
+    for name, s in T.stories().items():
+        if s.get('say'): assert len(s['say']) == len(s['steps']), name
+    v = T.Video.__new__(T.Video)
+    v.st = dict(steps=['0:10', 'x5', '"i\'m not mad"', 'mom: 1'])
+    assert v.step_lines() == ['', '5 times', "i'm not mad", 'mom, 1']           # clock times are not read; quotes dropped
+    v.st = T.keep_steps(T.stories()['carsrain'], 2)
+    assert v.step_lines() == ['ten seconds in', 'one minute']                      # say: is thinned with the steps
+
+
+def test_the_voice_is_always_on_and_step_lines_fit_between_steps(tmp_path, monkeypatch):
+    import voice
+    calls = []
+    def speak(text, voice=None, speed=1.0, out_wav=None, tail=0.25):
+        calls.append(text); return out_wav, len(text) * 0.06 / speed, []
+    monkeypatch.setattr(voice, 'speak', speak)
+    v = T.Video.__new__(T.Video); v.vdir = str(tmp_path)
+    v.st = T.stories()['shower']; v.steps = [20, 100, 190, 280]; v.payoff = 370
+    v.voices = [('p.wav', 0.1, 2.6), ('q.wav', 12.4, 1.5)]
+    v.speak_steps()
+    spoken = v.voices[2:]
+    assert spoken and all(o >= 0.1 + 2.6 for _w, o, _d in spoken)                  # never over the premise
+    nxt = v.steps[1:] + [v.payoff]
+    for _w, o, d in spoken:
+        k = max(j for j, f in enumerate(v.steps) if f / T.FPS <= o)
+        assert o + d <= nxt[k] / T.FPS                                             # finished before the next step lands
+    src = open(os.path.join(REPO, 'studio', 'town_video.py')).read()
+    assert "K.pick('voice', ['on'], r)" in src
+
+
+def test_effects_duck_under_the_voice():
+    sys.path.insert(0, os.path.join(REPO, 'studio', 'lowpoly'))
+    import sfx
+    m = sfx.voice_mask(sfx.SR * 3, [(1.0, 2.0)])
+    assert m[int(1.5 * sfx.SR)] == 1.0 and m[int(0.5 * sfx.SR)] == 0.0 and 0 < m[int(2.1 * sfx.SR)] < 1

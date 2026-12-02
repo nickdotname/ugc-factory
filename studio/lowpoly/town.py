@@ -223,6 +223,31 @@ class Person:
         self.top = parts.get('root')
         self.scale = scale; self.base = Vector(loc); self.face = face
         self.phase = (hash(cid) % 100) / 100 * 6.28
+        self.faces = self.expressions() if self.head else {}
+        self.face_now = None
+
+    def expressions(self):
+        """Expression decals on the head's front (the kit draws one calm face into its texture): wide eyes and an O
+        mouth for shock, a big grin for cheering. Head-local units: the head is a cube x, y -4..4, z 0..8, facing -y;
+        the kit's eyes sit at x +-2.1, z ~3.7, its mouth at z ~1.1. Hidden until a pose asks for them."""
+        h = self.head; y = -4.06
+        white, ink, mouth, teeth = (0.98, 0.98, 0.98), (0.07, 0.06, 0.09), (0.36, 0.08, 0.12), (1.0, 1.0, 1.0)
+        def part(name, size, loc, rgb):
+            o = cube('decal_' + name, size, loc, rgb, parent=h); o.hide_render = True; return o
+        eyes = [part('eyeL', (2.1, 0.06, 2.4), (-2.0, y, 3.8), white), part('eyeR', (2.1, 0.06, 2.4), (2.0, y, 3.8), white),
+                part('pupL', (0.95, 0.06, 1.05), (-1.8, y - 0.05, 3.7), ink), part('pupR', (0.95, 0.06, 1.05), (1.8, y - 0.05, 3.7), ink)]
+        o_mouth = [part('omouth', (1.5, 0.06, 1.7), (0.0, y, 1.15), mouth)]
+        grin = [part('grin', (3.8, 0.06, 1.3), (0.0, y, 1.25), mouth), part('teeth', (3.4, 0.06, 0.45), (0.0, y - 0.05, 1.62), teeth)]
+        made = eyes + o_mouth + grin
+        KIDS.setdefault(self.root.name, []).extend(made)
+        return {'shock': eyes + o_mouth, 'cheer': grin, 'swim': o_mouth, 'all': made}
+
+    def express(self, mode):
+        want = mode if mode in ('shock', 'cheer', 'swim') else None
+        if want == self.face_now or not self.faces: return
+        for o in self.faces['all']: o.hide_render = True
+        for o in self.faces.get(want, []): o.hide_render = False
+        self.face_now = want
 
     def at(self, loc, face, scale=None):
         s = self.scale if scale is None else scale
@@ -253,6 +278,7 @@ class Person:
             if a: a.rotation_euler = (A[k], side[k] * (1 if k == 0 else 1), 0)
         if self.top: self.top.location.z = bob * 2.4; self.top.rotation_euler = (lean, 0, 0)
         if self.head: self.head.rotation_euler = (0, 0, head)
+        self.express(mode)
 
 
 # ---------------------------------------------------------------- the town
@@ -285,9 +311,9 @@ class Town:
                 # Kenney models face -y at rotation 0: turn each one to its nearest road
                 face = 0.0 if bj == 1 else math.pi if bj == 3 else (-math.pi / 2 if bi == 1 else math.pi / 2)
                 d = max(abs(i), abs(j))
-                if d <= 3:                                                      # low offices round the square, a few towers further out
-                    m = kit('commercial', r.choice(com)); sc = OFFICE; kind = 'office'
-                elif d <= 6 and r.random() < 0.22:
+                if d <= 3 and r.random() < 0.45:                                # some low offices round the square, a few towers further
+                    m = kit('commercial', r.choice(com)); sc = OFFICE; kind = 'office'   # out: mostly coloured houses (the payoff's wide
+                elif 4 <= d <= 6 and r.random() < 0.10:                           # shots were grey towers)
                     m = kit('commercial', r.choice(tall)); sc = OFFICE; kind = 'office'
                 else:
                     m = kit('suburban', r.choice(sub)); sc = HOUSE; kind = 'house'
@@ -670,11 +696,12 @@ class Story:
 
     def frame_grow(self, f):
         v = stepped(f, self.steps, self.values, self.dur * 1.4, ease=out_back, logscale=True)
+        if f < self.steps[0]: v *= 1 + 0.06 * abs(math.sin(f / self.fps * 9))      # the hook: already straining to grow
         self.live(f)
         if self.grower is not None:
             self.hero.at((0, -1.5, G), 0.0, PERSON * v); self.hero.pose(self.t(f), 'shock' if v > 1.5 else 'idle', 0.6)
         else:
-            self.grow_obj.scale = (self.base_scale * v,) * 3; self.hero_pose(f)
+            self.grow_obj.scale = (self.base_scale * v,) * 3; self.hero_pose(f, 'shock' if f < self.steps[0] else None)
             self.hero.at((3.2, -3.0, G), toward((3.2, -3.0), (0, -1.5)) + 0.3)
         self.react(f, since=self.steps[1] if len(self.steps) > 1 else self.steps[0])
         h = self.base_h * v
@@ -816,6 +843,8 @@ class Story:
 
     def frame_flood(self, f):
         L = stepped(f, self.steps, self.values, self.dur * 2.2, ease=smooth)
+        if f < self.steps[0] and self.values[0] < 0.05:                   # the hook: it has already started at frame 0
+            L = 0.13 + 0.06 * f / max(1, self.steps[0])
         stop = next((self.t(s) for s, v in zip(self.steps, self.values[1:]) if v > 0.3), None)
         self.live(f, frozen_cars=stop)
         t = self.t(f)
@@ -832,10 +861,10 @@ class Story:
                 p.root.location.z = L; p.pose(t, 'shock' if f < self.payoff else 'cheer')
         if not snow and self.hero.root.location.z < G + 0.01: self.hero_pose(f)
         if snow:
-            if f < self.steps[0]: self.hero_pose(f)
+            if f < self.steps[0]: self.hero_pose(f, 'shock')
             for o, x, y, z0, v in self.flakes:
                 z = 30 - ((z0 + v * t) % 30)
-                o.location = (x + math.sin(t + z0), y, max(z, L)); o.scale = (0.22,) * 3 if f >= self.steps[0] else (1e-4,) * 3
+                o.location = (x + math.sin(t + z0), y, max(z, L)); o.scale = (0.22,) * 3
         return Vector((0, 0, max(L, 1.0))), 22 + L * 1.5
 
     frame_snow = frame_flood
@@ -862,7 +891,7 @@ class Story:
         self.top_of = lambda f: max([d['pos'][2] for d in self.drops if d['land'] <= f] or [0.0])
 
     def frame_rain(self, f):
-        self.live(f); self.hero.at((6.5, -6.5, G), toward((6.5, -6.5), (0, 0)) + 0.35); self.hero_pose(f, 'shock' if f >= self.steps[0] else None)
+        self.live(f); self.hero.at((7.8, -7.8, G), toward((7.8, -7.8), (0, 0))); self.hero_pose(f, 'shock')
         self.react(f, radius=14, since=self.steps[0])
         for d in self.drops:
             o, (x, y, z) = d['o'], d['pos']; dt = (d['land'] - f) / self.fps
@@ -957,21 +986,20 @@ def framing(kind, f, start, end, focus, ext, fps, az0, adj=(0.0, 0.0)):
         frm = Vector((fx + math.sin(az) * hd, fy - math.cos(az) * hd, z))
         at = Vector((fx, fy, fz * (1.0 if low else 0.8)))
         return frm, at, (19 if low else 26), (4.0 if low else 2.4)
-    if kind == 'open':                                                  # the hook: close and already moving at frame 0, settling in 1 s,
-        lens = 28; s1 = out_cubic(t / 1.1)                              # down a diagonal (its corner lots are empty: nothing in front)
-        diag = math.copysign(math.pi / 4, az0 + da or 1.0)            # one of the two front diagonals: the hero faces this way
-        az = diag - 0.3 + 0.3 * s1 + 0.04 * t; el = math.radians(34 - 8 * s1); d = min(15.0, 7 + ext * 0.7) * (0.8 + 0.2 * s1)
+    if kind == 'open':                                                  # the hook: tight on the hero and the thing, already moving at
+        lens = 30; s1 = out_cubic(t / 1.1)                              # frame 0 and settling in 1 s; low, so the town (not the plaza
+        az = az0 - 0.3 + 0.3 * s1 + 0.04 * t; el = math.radians(15 - 3 * s1); d = ext * (0.82 + 0.18 * s1)   # floor) is behind; ext = distance
     elif kind == 'close':                                               # near the ground, three-quarter, a slow push
         diag = math.copysign(math.pi / 4, az0 + da or 1.0)             # down a front diagonal, never through a block
         lens = 28; az = diag - da + 0.06 * t; el = math.radians(16); d = min(13.0, 6.5 + ext * 0.6) - 1.2 * smooth(u)
     elif kind == 'face':                                                # the hero's reaction, from in front (az0 is their heading here)
-        lens = 34; az = az0 + 0.5 + 0.10 * t; el = math.radians(11); d = 7.6 - 1.0 * smooth(u)
+        lens = 34; az = az0 + 0.10 * t; el = math.radians(11); d = ext - 1.0 * smooth(u)          # ext: the distance here
     elif kind == 'hero':                                                # three-quarter view from above, a slow orbit and push
         lens = 40; az = az0 + 0.12 * t; el = math.radians(46); d = 18 + ext * 2.0 - 3 * smooth(u)
     elif kind == 'top':                                                 # nearly straight down, turning
         lens = 35; az = az0 + 0.20 * t; el = math.radians(70); d = 22 + ext * 2.0
-    else:                                                               # payoff: pull back and rise
-        lens = 40; az = az0 + 0.09 * t; el = math.radians(36 + 14 * smooth(u)); d = (24 + ext * 2.2) * (1 + 0.55 * smooth(u))
+    else:                                                               # payoff: pull back and rise, but only so far that the
+        lens = 36; az = az0 + 0.09 * t; el = math.radians(30 + 12 * smooth(u)); d = (10 + ext * 1.05) * (1 + 0.3 * smooth(u))   # consequence fills the frame
     az += da; el = min(math.radians(84), el + de)
     frm = Vector((fx + math.sin(az) * math.cos(el) * d, fy - math.cos(az) * math.cos(el) * d, fz + math.sin(el) * d))
     fstop = {'wide': 1.0, 'hero': 1.4, 'open': 2.4, 'top': 1.4, 'close': 2.8, 'face': 2.0}[kind] * max(1.0, d / 60) ** 0.5
@@ -1062,8 +1090,17 @@ def main():
         start = cuts[k]; end = cuts[k + 1] if k + 1 < len(cuts) else plan['n']
         a = az0 + (0.0, 0.6, -0.6, 0.3, -0.3, 0.0)[k % 6]
         want = shots[min(k, len(shots) - 1)]
-        fc, ex = (st.hero_head() - Vector((0, 0, 0.5)), 1.5) if want == 'face' else (focus, ext_s)
-        if want == 'face': a = st.hero.root.rotation_euler.z + (0.0, 0.4, -0.4)[k % 3]
+        pile = plan['rule'] in ('rain', 'stack')
+        fc, ex = (st.hero_head() - Vector((0, 0, 0.5)), 4.8 if pile else 7.6) if want == 'face' else (focus, ext_s)
+        if want == 'open':                                               # the hero and the premise's thing, both in a tight frame
+            hp = st.hero_head(); gap = Vector((focus.x - hp.x, focus.y - hp.y, 0)).length
+            if gap > 3.0:                                                # the thing is elsewhere: from behind the hero's shoulder
+                fc = hp.lerp(focus, 0.35); fc.z = max(fc.z, 3.8); a = toward((hp.x, hp.y), (focus.x, focus.y)) + math.pi + 0.22
+            else:                                                        # the hero is where it happens: three-quarter front
+                fc = hp.lerp(focus, 0.5); fc.z = max(fc.z, hp.z * 0.7); a = st.hero.root.rotation_euler.z + 0.45
+            ex = clamp(5.5 + 0.9 * gap + 0.25 * ext_s, 5.5, 14.0)
+        if want == 'face':                                               # in front of the hero; from the side where a pile stands
+            a = st.hero.root.rotation_euler.z + ((0.3, -0.3)[k % 2] if pile else (0.5, 0.9, 0.1)[k % 3])
         if k not in chosen:                                              # a new shot: make sure it sees its subject
             bpy.context.view_layer.update()
             chosen[k] = clear(want, f, start, end, fc, ex, st.fps, a)
@@ -1084,11 +1121,12 @@ def main():
         seg = at - frm; L2 = max(seg.length_squared, 1e-6)
         for o in movers:                                                 # a car or a walker between the lens and the subject
             p_ = o.matrix_world.translation; u_ = clamp((p_ - frm).dot(seg) / L2, 0.0, 1.0)
-            near = (p_ - frm).length < 4.0 or (u_ < 0.85 and (p_ - (frm + seg * u_)).length < 2.6 + 0.08 * (p_ - frm).length)
+            near = (p_ - frm).length < 6.0 or (u_ < 0.85 and (p_ - (frm + seg * u_)).length < 2.6 + 0.08 * (p_ - frm).length)
             if o.hide_render != near:
-                for c in [o] + kids(o): c.hide_render = near
+                for c in [o] + kids(o):
+                    if near or not c.name.startswith('decal_'): c.hide_render = near
         if only and f not in only: continue
-        if only: print('cam', f, kind, tuple(round(x, 1) for x in cam.location), round(ext_s, 1), flush=True)
+        if only: print('cam', f, kind, tuple(round(x, 1) for x in cam.location), 'at', tuple(round(x, 1) for x in at), 'hero', tuple(round(x, 1) for x in st.hero.root.location), round(st.hero.root.rotation_euler.z, 2), 'a', round(a, 2), flush=True)
         sc.render.filepath = os.path.join(out, '%05d.png' % f)
         bpy.ops.render.render(write_still=True)
         print('frame', f, flush=True)

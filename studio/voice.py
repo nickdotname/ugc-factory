@@ -29,6 +29,8 @@ VOICE_LUFS = -16.0
 RAMP_UP, RAMP_DOWN = 0.12, 0.4                   # the music gets out of the way fast, comes back slowly
 MUTE_PAD, MUTE_GAP = 0.15, 0.6                   # the singer is muted this far around each spoken range; ranges this close are one
 STEM_NAMES = ('Drums', 'Bass', 'Other')          # everything but the singer
+# Phone speakers: no rumble under 90 Hz, +3 dB of presence at 3 kHz, a gentle 3:1 compressor so every word is as loud.
+PHONE = 'highpass=f=90,equalizer=f=3000:t=q:w=1:g=3,acompressor=threshold=0.1:ratio=3:attack=5:release=90'
 
 
 class VoiceUnavailable(RuntimeError):
@@ -139,7 +141,7 @@ def mix_cmd(song, voices, out, duck_db=-12.0, stems=None, t0=0.0, mute=None, duc
     graph = []
     for i, (wav, off, _d) in enumerate(voices):
         args += ['-i', wav]
-        graph.append('[%d:a]loudnorm=I=%.0f:TP=-1.5:LRA=11:dual_mono=true,%s,adelay=%d:all=1[v%d]' % (i + 1, VOICE_LUFS, fmt, round(off * 1000), i))
+        graph.append('[%d:a]%s,loudnorm=I=%.0f:TP=-1.5:LRA=11:dual_mono=true,%s,adelay=%d:all=1[v%d]' % (i + 1, PHONE, VOICE_LUFS, fmt, round(off * 1000), i))
     graph.append(''.join('[v%d]' % i for i in range(len(voices))) + ('amix=inputs=%d:normalize=0' % len(voices) if len(voices) > 1 else 'anull') + '[voice]')
     stems = dict(stems or {})
     if all(n in stems for n in STEM_NAMES) and mute:

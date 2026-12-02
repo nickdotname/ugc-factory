@@ -14,14 +14,16 @@ Blender (studio/lowpoly/town.py, Workbench on the CPU, run as its own process) d
 background; this script paints the sky under it, grades it, sets the words and muxes the song. Frames are read as
 Blender writes them and deleted at once, so a render never holds more than a few frames on disk.
 
-Knobs (studio/knobs.py): story; light (day, golden, dusk: the sky and the grade); voice (on: the premise and the
-payoff are read by studio/voice.py and the song ducks under them; off, or no narrator on this host: silent words).
+Knobs (studio/knobs.py): story; light (day, golden, dusk: the sky and the grade); voice (always on since 2026-12-02:
+studio/voice.py reads the premise from 0.1 s over the first steps, a short line on each step where one fits, and the
+payoff line; the song ducks VOICE_DUCK_DB under it and the singer is muted; the effects duck too. Only a host with no
+narrator renders voice: off).
 The .json beside the video carries plan.caption (the premise), which src/cli.py puts first in the post's caption.
 
 If the kits or Blender are missing, or the new renderer fails, the classic renderer (studio/lowpoly_video.py) makes
 the video instead, so a night never loses the page.
 """
-import json, math, os, random, shutil, subprocess, sys, tempfile, time
+import json, math, os, random, re, shutil, subprocess, sys, tempfile, time
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
@@ -37,6 +39,7 @@ SAFE_TOP, SAFE_BOTTOM = 250, H - 420      # Instagram's own chrome sits outside 
 STORIES = os.path.join(HERE, 'lowpoly', 'whatif.txt')
 HOOK_MIN, STEP_MIN, PAYOFF_MIN = 0.33, 1.25, 2.6    # seconds: the first step lands on the first beat after this (the rule is
                                                     # acted out from the opening second, under the premise), the least between steps, the payoff's hold
+VOICE_DUCK_DB = -10.0                     # the song under the narrator (voice.py ramps it: 120 ms down, 400 ms back)
 MAX_LEN = 18.0                            # a longer stretch is cut to this: a story's steps a beat or two apart, not five seconds
 SKIES = {   # top, horizon; the grade multiplies the town
     'day': ((118, 178, 238), (214, 236, 250), (1.0, 1.0, 1.0)),
@@ -57,7 +60,7 @@ def stories(path=STORIES):
         key, val = line.split(':', 1); key = key.strip(); val = val.strip()
         if key == 'rule':
             w = val.split(); out[cur]['rule'] = w[0]; out[cur]['subject'] = w[1] if len(w) > 1 else None
-        elif key in ('steps', 'values'):
+        elif key in ('steps', 'values', 'say'):
             out[cur][key] = [x.strip() for x in val.split('|')]
         else: out[cur][key] = val
     for name, s in out.items():
@@ -72,7 +75,9 @@ def keep_steps(story, k):
     n = len(story['steps'])
     if k >= n: return dict(story)
     idx = sorted(set([0, n - 1] + [round(j * (n - 1) / (k - 1)) for j in range(k)]))[:k] if k > 1 else [n - 1]
-    return dict(story, steps=[story['steps'][j] for j in idx], values=[story['values'][0]] + [story['values'][j + 1] for j in idx])
+    out = dict(story, steps=[story['steps'][j] for j in idx], values=[story['values'][0]] + [story['values'][j + 1] for j in idx])
+    if story.get('say'): out['say'] = [story['say'][j] for j in idx]
+    return out
 
 
 def font(name, size):
@@ -97,15 +102,17 @@ class Video:
         bank = stories()
         self.name = K.pick('story', sorted(bank), r)
         self.light = K.pick('light', ['day', 'golden', 'dusk'], r, weights=[3, 2, 1])
-        self.voice = K.pick('voice', ['on', 'off'], r, weights=[3, 1])
+        self.voice = K.pick('voice', ['on'], r)                 # 2026-12-02 Dylan: every what.if.town video has the voice-over
         a = audio.load(self.slug, t0, t1); self.n = n = a['n']
         self.kick = audio.hits(a['kicks'], n, 6.0)
         self.beats = [(b, int(round(fr))) for b, fr in a['beats'] if 0 <= fr < n]
         self.story = bank[self.name]
         self.voices, self.vdir = [], None
         self.events = None
-        if self.voice == 'on': self.speak_premise()
+        sheet = '--frames' in sys.argv                    # a contact sheet has no sound: no narrator needed
+        if self.voice == 'on' and not sheet: self.speak_premise()
         self.plan_steps(HOOK_MIN)                  # the steps play under the premise's narration: no waiting for it
+        if self.voices: self.speak_steps()
         song = json.load(open(os.path.join(song_dir, 'song.json')))
         self.credit = '♪ %s — %s' % (song.get('title', self.slug).lower(), song.get('artist', 'Close Quarters').lower())
         self.f_prem = font('Montserrat-ExtraBold.ttf', 66); self.f_label = font('Montserrat-ExtraBold.ttf', 92)
@@ -130,6 +137,39 @@ class Video:
             print('no voice tonight: %s' % exc, flush=True); self.voice = K.CHOSEN['voice'] = 'off'; self.cleanup(); return None
         self.voices = [(wav, 0.1, dur), (pw, None, pd)]
         return True
+
+    def step_lines(self):
+        """What the narrator says on each kept step: the story's `say:` line, else the label when it reads aloud well
+        (no clock times like 0:10; "x5" -> "5 times"; quotes and colons dropped). '' = say nothing on that step."""
+        lines = self.st.get('say') or [None] * len(self.st['steps'])
+        out = []
+        for label, say in zip(self.st['steps'], lines):
+            if say is not None: out.append('' if say.strip() in ('-', '') else say.strip()); continue
+            t = label.lower()
+            if re.search(r'\d:\d', t): out.append(''); continue
+            t = re.sub(r'\bx(\d+)', r'\1 times', t).replace('"', '').replace(':', ',')
+            out.append(t.strip())
+        return out
+
+    def speak_steps(self):
+        """Short step lines where they fit: after the previous line has ended, finished before the next step lands."""
+        import voice as narr
+        ends = [self.voices[0][1] + self.voices[0][2]]
+        nxt = self.steps[1:] + [self.payoff]
+        for k, (f, line) in enumerate(zip(self.steps, self.step_lines())):
+            if not line: continue
+            start = max(f / FPS + 0.08, ends[-1] + 0.15); room = nxt[k] / FPS - 0.12 - start
+            if room < 0.5: continue
+            try:
+                wav, dur, _w = narr.speak(line + '.', voice=narr.VOICES['lowpoly_stories'], out_wav=os.path.join(self.vdir, 'step%d.wav' % k), tail=0.1)
+                if dur > room and dur <= room * 1.25:
+                    wav, dur, _w = narr.speak(line + '.', voice=narr.VOICES['lowpoly_stories'], speed=dur / room, out_wav=os.path.join(self.vdir, 'step%d.wav' % k), tail=0.1)
+            except narr.VoiceUnavailable: continue
+            if dur > room: continue
+            self.voices.append((wav, start, dur)); ends.append(start + dur)
+
+    def voice_ranges(self):
+        return [(round(o, 2), round(o + d, 2)) for _w, o, d in self.voices if o is not None]
 
     def plan_steps(self, hook):
         """Steps on beats: the first after the hook, the payoff with PAYOFF_MIN (and its narration) left after it, as
@@ -273,7 +313,8 @@ class Video:
     # ---------------------------------------------------------------- output
     def record(self):
         return dict(K.record(), plan=dict(caption=self.story['premise'], story=self.name, rule=self.st['rule'], steps=len(self.steps),
-                                          step_sec=[round(f / FPS, 2) for f in self.steps], payoff_sec=round(self.payoff / FPS, 2), engine='town'))
+                                          step_sec=[round(f / FPS, 2) for f in self.steps], payoff_sec=round(self.payoff / FPS, 2), engine='town',
+                                          voice_sec=self.voice_ranges() if self.voice == 'on' else []))
 
     def render(self, out):
         if '--frames' in sys.argv:
@@ -310,7 +351,7 @@ class Video:
             import voice as narr
             song = json.load(open(os.path.join(self.song_dir, 'song.json'))); mixed = out[:-4] + '.voice.m4a'
             try:
-                narr.mix(aud, self.voices, mixed, stems=narr.stems_of(self.song_dir), t0=self.t0 - float(song.get('stems_start_sec') or 0))
+                narr.mix(aud, self.voices, mixed, duck_db=VOICE_DUCK_DB, stems=narr.stems_of(self.song_dir), t0=self.t0 - float(song.get('stems_start_sec') or 0))
                 os.replace(mixed, aud)
             except RuntimeError as exc:
                 print('::warning::voice mix failed, silent clip: %s' % exc, flush=True); self.voice = K.CHOSEN['voice'] = 'off'
@@ -319,7 +360,7 @@ class Video:
             sys.path.insert(0, os.path.join(HERE, 'lowpoly'))
             try:
                 import sfx; withfx = out[:-4] + '.fx.m4a'
-                sfx.mix(aud, self.sound_events(), FPS, withfx, seed=self.seed); os.replace(withfx, aud)
+                sfx.mix(aud, self.sound_events(), FPS, withfx, seed=self.seed, voice=self.voice_ranges() if self.voice == 'on' else []); os.replace(withfx, aud)
             except Exception as exc:
                 print('::warning::sound design failed, song only: %s' % exc, flush=True)
         r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', part, '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', out])

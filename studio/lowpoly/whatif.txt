@@ -9,6 +9,8 @@
 #   values: v0 | v1 | ...         one more than the steps: the state before the first step, then after each step
 #                                 (grow: size x; clone/rain/stack: how many; flood/snow: metres; float/vanish: what kind:
 #                                 people, cars, trees, houses)
+#   say: line | line | ...        optional: what the narrator says on each step (default: the label, when it reads
+#                                 aloud well; '-' = nothing). Said only where it fits before the next step.
 #   payoff: line                  the last beat: what the town looks like now
 #
 # The labels must say what the picture shows: the count on screen is the count in the label, the snow is as deep as
@@ -33,6 +35,7 @@ payoff: you can see your house from here. and your lies.
 rule: grow tree
 premise: what if your tree grew every time you watered it
 steps: day 1: x2 | day 2: x3 | day 3: x5 | day 4: x8
+say: day one|day two|day three|day four
 values: 1 | 2 | 3 | 5 | 8
 payoff: the whole town lives in its shade now
 
@@ -54,6 +57,7 @@ payoff: the town is just you now
 rule: clone person
 premise: what if there were twice as many of you every night
 steps: night 1: 2 | night 3: 8 | night 5: 32 | night 7: 128
+say: night one|night three|night five|night seven
 values: 1 | 2 | 8 | 32 | 128
 payoff: group projects have never gone better
 
@@ -61,6 +65,7 @@ payoff: group projects have never gone better
 rule: clone car
 premise: what if your car copied itself every time you parked
 steps: park 1: 2 cars | park 2: 4 cars | park 4: 16 cars | park 6: 64 cars
+say: two cars|four cars|sixteen|sixty-four
 values: 1 | 2 | 4 | 16 | 64
 payoff: you will never find yours again
 
@@ -68,6 +73,7 @@ payoff: you will never find yours again
 rule: float
 premise: what if gravity turned off every time the beat dropped
 steps: drop 1: people | drop 2: cars | drop 3: trees | drop 4: houses
+say: people|cars|trees|houses
 values: none | people | cars | trees | houses
 payoff: and then the beat came back
 
@@ -75,6 +81,7 @@ payoff: and then the beat came back
 rule: float
 premise: what if gravity stopped working on mondays
 steps: 8:00 people | 8:01 cars | 8:02 trees | 8:03 houses
+say: eight o'clock. people|cars|trees|houses
 values: none | people | cars | trees | houses
 payoff: 12:00 lunch. gravity is back.
 
@@ -82,6 +89,7 @@ payoff: 12:00 lunch. gravity is back.
 rule: float
 premise: what if gravity took a ten second break
 steps: 10 s left | 7 s left | 4 s left | 1 s left
+say: ten seconds left|seven|four|one
 values: none | people | cars | trees | houses
 payoff: break's over
 
@@ -117,6 +125,7 @@ payoff: school is cancelled until june
 rule: snow
 premise: what if it snowed one metre every week of december
 steps: week 1: 1 m | week 2: 2 m | week 3: 3 m | week 4: 4 m
+say: one metre|two metres|three metres|four metres
 values: 0 | 1 | 2 | 3 | 4
 payoff: santa can't find a single chimney
 
@@ -124,6 +133,7 @@ payoff: santa can't find a single chimney
 rule: rain car
 premise: what if it rained cars for one minute
 steps: 0:10 | 0:25 | 0:40 | 1:00
+say: ten seconds in|twenty-five seconds|forty seconds|one minute
 values: 0 | 3 | 12 | 30 | 60
 payoff: the forecast said light showers
 
@@ -131,6 +141,7 @@ payoff: the forecast said light showers
 rule: rain car
 premise: what if a car fell from the sky every time you said "traffic"
 steps: "traffic" x1 | x5 | x20 | x50
+say: traffic|five times|twenty|fifty
 values: 0 | 1 | 5 | 20 | 50
 payoff: you made it worse
 
@@ -159,6 +170,7 @@ payoff: the top floor has its own weather
 rule: vanish
 premise: what if something disappeared every time you blinked
 steps: blink 1: cars | blink 2: trees | blink 3: houses | blink 4: people
+say: cars|trees|houses|people
 values: none | cars | trees | houses | people
 payoff: don't blink again
 
@@ -173,6 +185,7 @@ payoff: careful what you complain about
 rule: rain person
 premise: what if a stranger fell from the sky every time you said "small world"
 steps: 1 stranger | 8 strangers | 30 strangers | 90 strangers
+say: one stranger|eight|thirty|ninety
 values: 0 | 1 | 8 | 30 | 90
 payoff: it is now, actually, a small world
 
@@ -180,6 +193,7 @@ payoff: it is now, actually, a small world
 rule: rain car
 premise: what if a car dropped from the sky every time someone texted "drive safe"
 steps: mom: 1 | the group chat: 6 | grandma: 20 | everyone: 55
+say: mom|the group chat|grandma|everyone
 values: 0 | 1 | 6 | 20 | 55
 payoff: nobody is driving anywhere
 
@@ -243,6 +257,7 @@ payoff: it fit. nothing else does.
 rule: grow person
 premise: what if you grew every time you said "i'll go tomorrow"
 steps: monday | tuesday | wednesday | every day after
+say: monday|tuesday|wednesday|every day after
 values: 1 | 1.8 | 3.2 | 6 | 12
 payoff: tomorrow you are the gym
 
@@ -250,5 +265,6 @@ payoff: tomorrow you are the gym
 rule: rain tree
 premise: what if every tree you ever planted came back at once
 steps: school trip: 1 | birthday: 6 | climate week: 18 | your whole life: 45
+say: one|six|eighteen|forty-five
 values: 0 | 1 | 6 | 18 | 45
 payoff: the town is a forest with a parking problem

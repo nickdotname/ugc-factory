@@ -154,16 +154,26 @@ def limit(x, ceiling=0.85, block=240):
     return np.clip(y, -ceiling, ceiling)
 
 
-def mix(song, events, fps, out, seed=0, duck_db=-5.0):
-    """song (any audio ffmpeg reads) + the effects -> out (.m4a, AAC 192k)."""
+def voice_mask(n, voice, up=0.08, down=0.3):
+    """0..1 over the samples: 1 while the narrator speaks ((start, end) seconds), ramping in and out."""
+    m = np.zeros(n, np.float32); t = np.arange(n) / SR
+    for a, b in voice or []:
+        m = np.maximum(m, np.clip(np.minimum((t - (a - up)) / up, ((b + down) - t) / down), 0, 1))
+    return m
+
+
+def mix(song, events, fps, out, seed=0, duck_db=-5.0, voice=(), voice_db=-8.0):
+    """song (any audio ffmpeg reads; with the narration already in it) + the effects -> out (.m4a, AAC 192k). While the
+    narrator speaks (voice: (start, end) seconds) the effects drop voice_db and stop ducking the bed, so the words win."""
     tmp = tempfile.mkdtemp(prefix='sfx-')
     try:
         wav = os.path.join(tmp, 'song.wav')
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', song, '-ar', str(SR), '-ac', '2', wav], check=True)
         y, _sr = sf.read(wav, dtype='float32')
         fx, env = track(events, fps, len(y), seed)
-        g = 10 ** (duck_db / 20)
-        mixd = y * (1 - (1 - g) * env)[:, None] + fx * 1.6
+        g = 10 ** (duck_db / 20); vm = voice_mask(len(y), voice)
+        env = env * (1 - vm); fxg = 1.6 * (1 - (1 - 10 ** (voice_db / 20)) * vm)
+        mixd = y * (1 - (1 - g) * env)[:, None] + fx * fxg[:, None]
         mixd = limit(mixd)
         sf.write(os.path.join(tmp, 'mix.wav'), mixd.astype(np.float32), SR)
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', os.path.join(tmp, 'mix.wav'), '-c:a', 'aac', '-b:a', '192k', out], check=True)
