@@ -37,12 +37,22 @@
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-02T16:06:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "this is why your code is slow\n🎧 Full Ride – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Full Ride: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -83,7 +93,17 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "one of these is about to be embarrassed\npathfinding · maze solving · a star search · breadth first search · depth first search\n🎧 Passage (Waiting) – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nPassage (Waiting) is out now. link in bio to stream it"
       },
