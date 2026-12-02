@@ -41,9 +41,9 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f567d37b-12c4-4c07-a06f-b8f7c9336fbf",
           "last_error": null,
           "scheduled_for": "2026-12-02T16:13:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "sound on. the beat gives it away\n[reaction time test] [pixel art] [8 bit] [timing test]\n🎧 Recess (Rewind) – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
