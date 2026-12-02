@@ -257,9 +257,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2aff3121-ad47-4862-9a58-f65c02a44d1f",
           "last_error": null,
           "scheduled_for": "2026-12-02T21:23:00-05:00"
         }
@@ -268,7 +268,7 @@
         "instagram": "real data, taken the morning this was made\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
