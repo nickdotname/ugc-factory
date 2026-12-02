@@ -97,9 +97,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-359b0299-dc5a-42aa-a99e-aab2828dfec5",
           "last_error": null,
           "scheduled_for": "2026-12-02T15:02:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "monospace only. no exceptions.\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
