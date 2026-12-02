@@ -201,7 +201,7 @@ Dylan on the town3 samples: "way closer but could still be improved"; "what if t
 - **Voice-over on every video** (knob fixed to on; nightly.yaml retires `voice: off` stock). The narrator reads the
   premise over the first steps (they do not wait for it), a short line per step where it fits (`say:` lines in
   whatif.txt for 14 stories whose labels do not read aloud, e.g. "0:10" or "week 1: 1 m"), and the payoff. Mix:
-  phone-speaker EQ + 3:1 compression on the voice, -16 LUFS, song -10 dB with the singer muted, effects -8 dB and no
+  phone-speaker EQ + 3:1 compression on the voice, -9.5 LUFS (-16 dipped the clip ~5 dB under the loud masters; measured on the CI samples, the voice now stands ~6-8 dB over the ducked bed), song -10 dB with the singer muted, effects -8 dB and no
   effect-ducking of the bed while the voice speaks.
 - **Frame 0** was ~70 % empty plaza in "drive safe". Now the opening shot frames the hero and the premise's thing:
   over the hero's shoulder and tilted up at the falling car, or three-quarter on the hero where it happens, at 12-15°

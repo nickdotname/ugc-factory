@@ -1121,7 +1121,9 @@ def main():
         seg = at - frm; L2 = max(seg.length_squared, 1e-6)
         for o in movers:                                                 # a car or a walker between the lens and the subject
             p_ = o.matrix_world.translation; u_ = clamp((p_ - frm).dot(seg) / L2, 0.0, 1.0)
-            near = (p_ - frm).length < 6.0 or (u_ < 0.85 and (p_ - (frm + seg * u_)).length < 2.6 + 0.08 * (p_ - frm).length)
+            hp_ = st.hero.root.matrix_world.translation
+            crowd = kind == 'open' and o is not st.hero.root and (p_ - hp_).length < 3.0 and hp_.z < 1   # the hook stays on the hero
+            near = crowd or (p_ - frm).length < 6.0 or (u_ < 0.85 and (p_ - (frm + seg * u_)).length < 2.6 + 0.08 * (p_ - frm).length)
             if o.hide_render != near:
                 for c in [o] + kids(o):
                     if near or not c.name.startswith('decal_'): c.hide_render = near

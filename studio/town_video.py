@@ -39,8 +39,8 @@ SAFE_TOP, SAFE_BOTTOM = 250, H - 420      # Instagram's own chrome sits outside 
 STORIES = os.path.join(HERE, 'lowpoly', 'whatif.txt')
 HOOK_MIN, STEP_MIN, PAYOFF_MIN = 0.33, 1.25, 2.6    # seconds: the first step lands on the first beat after this (the rule is
                                                     # acted out from the opening second, under the premise), the least between steps, the payoff's hold
-VOICE_LUFS = -11.0                        # the songs are mastered loud (~-9 LUFS): at voice.py's -16 the narration dipped
-                                          # the clip ~5 dB and sat under the bed (town-check samples, 2026-12-02)
+VOICE_LUFS = -9.5                         # the songs are mastered loud (~-9 LUFS): at voice.py's -16 the narration dipped
+                                          # the clip ~5 dB; at -11 the voice stood ~6-8 dB over the ducked bed (town-check samples, 2026-12-02)
 VOICE_DUCK_DB = -10.0                     # the song under the narrator (voice.py ramps it: 120 ms down, 400 ms back)
 MAX_LEN = 18.0                            # a longer stretch is cut to this: a story's steps a beat or two apart, not five seconds
 SKIES = {   # top, horizon; the grade multiplies the town
