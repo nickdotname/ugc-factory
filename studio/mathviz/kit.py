@@ -279,6 +279,10 @@ LOOP_TAIL = 9   # frames: a looping scene's last 9 frames fade into frame 0 (as 
 def render(frame, clock, out, style=None):
     import polish                                                    # bloom, grain, vignette (studio/polish.py); races get their own look
     _look = 'race' if 'race' in os.path.basename(sys.argv[0]) else 'math'; _raw = frame
+    import opener as _opener                                        # the `opener` knob (studio/opener.py): race typed / punch, tests8 hit / punch; math none
+    _op = _opener.Opener(os.path.basename(sys.argv[0]).replace('_video.py', ''), int(os.environ.get('CQ_MATH_SEED', '0') or 0),
+                         scene=K.CHOSEN.get('topic'), bars=K.CHOSEN.get('bars'))
+    if _op: _raw = (lambda fr: lambda i: _op(fr(i), i))(frame)
     _polished = lambda i: polish.look(_raw(i), _look, i)
     if getattr(clock, 'loop', False):
         first = []
