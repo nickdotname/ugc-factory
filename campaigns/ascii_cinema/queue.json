@@ -93,12 +93,22 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "cinema_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-02T12:05:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the picture is made of characters. watch the edges\nascii animation · text art · terminal · public domain footage\n🎧 Recess (Rewind) – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -137,7 +147,17 @@
       "variants": {},
       "first_comment": "🎧 Full Ride – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
-      "posts": [],
+      "posts": [
+        {
+          "account": "cinema_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "each cut lands on the bar. each frame is a page of text\n🎧 Full Ride – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nstream Full Ride: link in bio"
       },
