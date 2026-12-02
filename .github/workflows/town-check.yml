@@ -131,7 +131,7 @@ jobs:
       - name: Pull the kits (retried; shows the API's answer when it fails)
         run: |
           for i in 1 2 3 4 5; do
-            gh api "repos/$GITHUB_REPOSITORY/releases/tags/lowpoly-kit" --jq '.id' && python -c "import sys; sys.path.insert(0, 'studio/lowpoly'); import fetch; n = fetch.pull(); print(n, 'kits'); sys.exit(0 if n >= 5 else 1)" && exit 0
+            python -c "import sys; sys.path.insert(0, 'studio/lowpoly'); import fetch; n = fetch.pull(); print(n, 'kits'); sys.exit(0 if n >= 5 else 1)" && exit 0
             gh api rate_limit --jq '.resources.core' || true
             sleep $((i * 20))
           done; exit 1
@@ -145,8 +145,8 @@ jobs:
           python -c "import json, sys; sys.exit(0 if json.load(open('out/town-check-${{ matrix.k }}.json'))['knobs'].get('voice') == 'on' else 'the narrator did not speak')"
       - name: Put it on the lowpoly-kit release (replacing the last run's)
         run: |
-          # a lookup of the release now and then answers "release not found" (2026-12-02): try again
-          for i in 1 2 3 4 5; do
+          # "release not found" here was the repo's API budget running out (2026-12-02: 5000/h shared by every job): wait and retry
+          for i in 1 2 3 4 5 6 7; do
             gh release upload lowpoly-kit out/town-check-${{ matrix.k }}.mp4 out/town-check-${{ matrix.k }}.json --clobber -R "$GITHUB_REPOSITORY" && exit 0
-            sleep $((i * 10))
+            gh api rate_limit --jq '.resources.core' || true; sleep $((i * 30))
           done; exit 1
