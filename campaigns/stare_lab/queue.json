@@ -39,9 +39,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ce86e406-7a8c-4ed1-baa1-d072bee2729c",
           "last_error": null,
           "scheduled_for": "2026-12-02T12:37:00-05:00"
         }
@@ -50,7 +50,7 @@
         "instagram": "a slow one. it's worth holding still for\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
