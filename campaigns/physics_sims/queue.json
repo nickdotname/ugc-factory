@@ -41,9 +41,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d4700d46-15f1-4bb5-afec-0f253706a403",
           "last_error": null,
           "scheduled_for": "2026-12-03T12:25:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "a lattice boltzmann wind tunnel, gusting with the drums\n🎧 Subway Maintenance – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nSubway Maintenance is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
