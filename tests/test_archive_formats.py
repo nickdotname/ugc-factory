@@ -200,7 +200,33 @@ def test_cinema_opens_on_neither_abstract_nor_stage_films():
     stage = re.compile(re.search(r'STAGE = re\.compile\(r"(.*?)"', src).group(1), re.I)
     for t in ('A Trip To The Moon George Méliès', 'The Haunted Castle', 'Le Monstre', 'The Impossible Voyage'): assert stage.search(t), t
     for t in ('Nosferatu_DVD_quality', 'The Lost World 1925', 'The Crowd (1928)'): assert not stage.search(t), t
-    assert "weights=[3, 2, 4]" in src                                           # launch first, then comedy, then dream
+    assert "['launch', 'machine', 'orbit', 'comedy'], r, weights=[5, 4, 2, 1]" in src   # bright sources first (2026-12-02); dream is off
+
+
+def test_cinema_plays_bright_footage_with_a_plain_title():
+    """2026-12-02 (Dylan): ascii.cinema.tty moved to bright, one-big-subject footage. Its titles say what and whose."""
+    pytest.importorskip("numpy"); pytest.importorskip("cv2")
+    import numpy as np
+    M = pytest.importorskip('cinema_video')
+    sat = dict(title='Ultimate Saturn V Launch w Enhanced Sound', source='nasa', theme='space')
+    assert M.film_name(sat) == 'saturn_v_launch' and M.on_screen(sat) == 'Saturn V launch, NASA'
+    art = dict(title="Artemis II’s SLS rocket lifted off from Launch Pad 39B", source='commons', theme='space')
+    assert M.on_screen(art) == 'Artemis II launch, 2026, NASA'
+    assert M.on_screen(dict(title='Big Train, The (Part I)', source='prelinger', theme='archive')) == 'The Big Train, Prelinger Archives'
+    assert M.on_screen(dict(title='Nosferatu_DVD_quality', source='silent', theme='silent', year=1922)) == 'Nosferatu, 1922'
+    assert M.usable(dict(title='Big Trains Rolling', theme='archive', source='prelinger', query='railroad'), 'machine')
+    assert not M.usable(dict(title='Air Force jet fighter', theme='bright', source='prelinger', query='jet airliner'), 'machine')
+    assert 'dream' not in M.REELS
+    n = 60; s = dict(n=n, bad=np.zeros(n, bool), con=np.full(n, 0.25), subj=np.full(n, 0.5), lum=np.full(n, 0.45))
+    assert M.readable(dict(theme='bright'), s)
+    assert not M.readable(dict(theme='bright'), dict(s, lum=np.full(n, 0.18)))          # a dark print: a murky blob in type
+    assert not M.readable(dict(theme='silent'), dict(s, con=np.full(n, 0.18)))          # silent prints clear a higher bar
+    t = target('ascii_cinema', 'cinema')
+    assert t['retire']['reel'] == ['dream']
+    src = _read(os.path.join(STUDIO, 'cinema_video.py'))
+    assert "self.new = self.reel == 'machine'" in src               # the subject-mask look is the machine reel's only (Dylan's split)
+    assert "weights=[5, 1] if self.new else [1, 3]" in src           # launch, orbit, comedy keep main's glyph odds
+    assert 'onnxruntime' in _read(os.path.join(os.path.dirname(STUDIO), 'studio', 'requirements.txt'))
 
 
 def test_a_fact_reel_in_the_lab_keeps_the_lights_on():

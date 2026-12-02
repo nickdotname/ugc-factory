@@ -19,7 +19,7 @@ Back to [[README]]. Source of truth: `accounts.yaml` (channels) and `campaigns/*
 | @vintage.media.archive | vintage_ig | vintage_archive | vintage (pre-1931 films as old prints) | **paused** 2026-11-27 (review; originality notice) | — |
 | @nyc.daily.aesthetic ("Daily NYC Memes & Culture") | nyc_ig | nyc_daily | nyc (city walk, memes, then/now, facts) | 4 | 12–23 |
 | @tiny.code.loops ("Tiny Code & Generative Art") | tinycode_ig | tiny_code | tinycode (a short numpy program and what it draws) | 3 | 12–23 |
-| @ascii.cinema.tty ("ASCII Cinema & Film") | cinema_ig | ascii_cinema | cinema (public-domain films set in type in a terminal, cut on the bar: comedy, dream or launch reels) | 3 | 12–23 |
+| @ascii.cinema.tty ("ASCII Cinema & Film") | cinema_ig | ascii_cinema | cinema (bright public-domain footage set in type in a terminal, cut on the bar: NASA launches and engine fires, spacewalks, Prelinger trains and machines; silent comedy only where it reads. Separate from @ascii.terminal.dreams by Dylan's decision, 2026-12-02) | 3 | 12–23 |
 | @digital.petri.dish ("Digital Petri Dish & Artificial Life") | petri_ig | petri_dish | alife (a slime-mould simulation of thousands of simple agents, moving to the song) | 2 | 12–23 |
 | @rotation.illusions ("Rotation Illusions") | illusions_ig | illusions | illusion (dot shapes and silhouettes whose turning direction is up to your eyes; a wheel that runs backwards; since 2026-12-02 dual-axis lines, stepping feet, Pinna rings, motion binding) | 5 (at least 3 cloud or shadow a night) | 12–23 |
 | @algorithm.races ("Algorithm Races", no Page: Unified login, token `IG_TOKEN_2`) | races_ig | algo_races | race (sorting algorithms on the same shuffled numbers; search algorithms through one maze) | 3 | 12–23 |

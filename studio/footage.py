@@ -326,7 +326,13 @@ NOW = {'nyc_now'}        # themes of a place as it looks today: upright 720x1280
 SOURCES = {'commons': commons, 'prelinger': prelinger, 'nasa': nasa, 'silent': silent, 'loc': loc, 'svs': svs, 'pexels': pexels}
 BY_THEME = {'space': ['nasa', 'svs', 'commons'], 'archive': ['prelinger'], 'city': ['commons', 'prelinger'], 'water': ['commons', 'prelinger'], 'nature': ['commons', 'nasa'],
             'silent': ['silent', 'loc'], 'toons': ['silent'], 'nyc': ['commons', 'prelinger', 'silent', 'loc'],
-            'nyc_now': ['pexels']}       # Commons' no-credit files of today's New York are news clips (a 2026 protest, a street fair), not places
+            'nyc_now': ['pexels'],       # Commons' no-credit files of today's New York are news clips (a 2026 protest, a street fair), not places
+            'bright': ['nasa', 'prelinger']}   # ascii.cinema.tty (2026-12-02): bright, one-big-subject footage that reads as type (launches, trains, sparks)
+# A NASA video for theme bright must say in its title that it is the thing itself (a launch, an engine firing, a walk
+# outside, a rover, a landing): NASA's search also returns b-roll of people, commentary tracks and anniversaries.
+BRIGHT_NASA = re.compile(r'launch|lift.?off|rocket|saturn|engine|hot.?fire|test fir|spacewalk|\beva\b|rover|landing|lands\b|'
+                         r'x-15|booster|ascent|flyover|from (the )?(space station|orbit)', re.I)
+BRIGHT_NOT = re.compile(r'commentary|birthday|b-?roll|interview|prepped|introduction|tribute|remember|anniversary|briefing|preview', re.I)
 # A clip of theme nyc must name a New York place in its title, and must not be news: "New York" queries on Commons
 # also return a Florida rail opening, steam engines, Russian films of 1909-1913 and a 2026 political protest.
 NYC_WORDS = re.compile(r'new york|n\.y\.|\bnyc\b|manhattan|brooklyn|bronx|queens|staten island|harlem|bowery|broadway|fifth avenue|wall street|'
@@ -452,14 +458,14 @@ def _cut(url, dur, out_dir, key, now=False):
     return kept
 
 
-def fetch(maximum):
+def fetch(maximum, themes=()):
     """Find, cut and upload up to `maximum` new pieces. Every query is asked in turn and may give PER_QUERY films
     before the next is asked; only when all have had a turn do they give more. (Before, a popular query such as
     "Melies" could fill the whole run, and Keaton, Chaplin and Lloyd were never reached.)"""
     import random
     idx = index(); seen = set(idx.get('seen', [])); SEEN.clear(); SEEN.update(seen); qs = _read_json(QUERIES); new = []
     work = os.path.join(DIR, 'new'); os.makedirs(work, exist_ok=True)
-    order = [(theme, q) for theme, ql in qs.items() for q in ql]; random.Random(time.strftime('%Y%W')).shuffle(order)
+    order = [(theme, q) for theme, ql in qs.items() for q in ql if not themes or theme in themes]; random.Random(time.strftime('%Y%W')).shuffle(order)
     have = {}
     for e in idx.get('clips', []): have[e['theme']] = have.get(e['theme'], 0) + 1
     order.sort(key=lambda tq: min(have.get(tq[0], 0), 60))      # themes with the fewest clips (new ones) are fetched first
@@ -480,6 +486,7 @@ def fetch(maximum):
                 took += 1
                 if theme == 'nyc' and not fits(dict(theme=theme, title=title)): seen.add(key); SEEN.add(key); continue   # not New York, or news
                 if theme == 'toons' and not fits(dict(theme=theme, title=title, key=key)): continue                       # a live character, a compilation, a remix
+                if theme == 'bright' and src == 'nasa' and (not BRIGHT_NASA.search(title) or BRIGHT_NOT.search(title)): seen.add(key); SEEN.add(key); continue   # b-roll of people, commentary
                 try: pieces = cut(url, dur, work, key, **({'now': True} if theme in NOW else {}))
                 except Later as exc: print('  later %s: %s' % (key, exc)); continue
                 except Exception as exc: print('  cut failed %s: %s' % (key, exc)); pieces = []
@@ -493,7 +500,9 @@ def fetch(maximum):
                 time.sleep(1)
     idx['seen'] = sorted(seen)
     if new:
-        subprocess.run(['gh', 'release', 'view', RELEASE, '-R', REPO], capture_output=True).returncode and \
+        # looked up through the API: `gh release view` failed on the ubuntu26 runners (2026-12-02), and the create after it
+        # failed with 'tag_name already exists', losing a 45-minute fetch
+        subprocess.run(['gh', 'api', 'repos/%s/releases/tags/%s' % (REPO, RELEASE)], capture_output=True).returncode and \
             subprocess.run(['gh', 'release', 'create', RELEASE, '-R', REPO, '--title', 'Footage library (public domain)', '--notes',
                             'Public-domain clips for glitch.archive. Sources and licences: studio/footage/index.json'], check=True)
         files = [os.path.join(work, e['asset']) for e in new]
@@ -571,7 +580,9 @@ def own(theme, items, licence='Own footage'):
         if m and os.path.exists(src): os.remove(src)
     idx['seen'] = sorted(seen)
     if new:
-        subprocess.run(['gh', 'release', 'view', RELEASE, '-R', REPO], capture_output=True).returncode and \
+        # looked up through the API: `gh release view` failed on the ubuntu26 runners (2026-12-02), and the create after it
+        # failed with 'tag_name already exists', losing a 45-minute fetch
+        subprocess.run(['gh', 'api', 'repos/%s/releases/tags/%s' % (REPO, RELEASE)], capture_output=True).returncode and \
             subprocess.run(['gh', 'release', 'create', RELEASE, '-R', REPO, '--title', 'Footage library (public domain)', '--notes',
                             'Public-domain clips for glitch.archive. Sources and licences: studio/footage/index.json'], check=True)
         files = [os.path.join(work, e['asset']) for e in new]
@@ -582,7 +593,8 @@ def own(theme, items, licence='Own footage'):
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     if cmd == 'purge': purge(); sys.exit()
-    if cmd == 'fetch': fetch(int(sys.argv[sys.argv.index('--max') + 1]) if '--max' in sys.argv else 40)
+    if cmd == 'fetch': fetch(int(sys.argv[sys.argv.index('--max') + 1]) if '--max' in sys.argv else 40,
+                             tuple(t for t in (sys.argv[sys.argv.index('--themes') + 1] if '--themes' in sys.argv else '').split(',') if t))
     elif cmd == 'pull': print(len(pull(tuple(sys.argv[2:]))), 'clips cached')
     elif cmd == 'own':                     # footage.py own THEME FILE_OF_LINKS  (or links / paths after THEME)
         rest = sys.argv[3:]
