@@ -683,6 +683,7 @@ class Story:
     # ---- clone: the subject appears value times
     def init_clone(self):
         r = self.r; spots = []
+        if self.subject != 'car': self.values = [max(0.0, v - 1) for v in self.values]   # the hero is one of the "N of you"
         for i in range(-60, 61):                                               # the square, then the streets, by distance
             for j in range(-60, 61):
                 x, y = i * 1.25, j * 1.25
@@ -929,7 +930,7 @@ def shot_list(rule, r, n_cuts, giant=False):
     """The camera's plan: the opening (from frame 0, the first step lands in it), one shot per later step (a cut on the
     step's beat) and the payoff's pull-back. 'face' is the hero's reaction, close; 'close' is the subject from near the
     ground, so the people read at phone size."""
-    pool = {'grow': ['low', 'close', 'top', 'face', 'hero'], 'clone': ['street', 'face', 'close', 'top', 'hero'],
+    pool = {'grow': ['low', 'close', 'top', 'face', 'hero'], 'clone': ['street', 'close', 'top', 'hero'],   # no 'face': the copies crowd the lens
             'float': ['low', 'face', 'close', 'hero'], 'flood': ['street', 'face', 'close', 'hero'], 'snow': ['street', 'face', 'close', 'hero'],
             'rain': ['low', 'face', 'close', 'hero'], 'stack': ['low', 'face', 'close', 'hero'], 'vanish': ['close', 'face', 'top', 'hero']}[rule]
     if giant: pool = [k for k in pool if k != 'face']
