@@ -97,9 +97,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-5f146334-8160-4952-8a1e-abfad3573edb",
           "last_error": null,
           "scheduled_for": "2026-12-02T19:46:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "one of these is about to be embarrassed\npathfinding · maze solving · a star search · breadth first search · depth first search\n🎧 Passage (Waiting) – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nPassage (Waiting) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
