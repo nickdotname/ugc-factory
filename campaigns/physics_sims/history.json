@@ -1958,8 +1958,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-09351387-83d8-4fd9-bbad-7bd4c8e99679",
+      "post_ids": {
+        "physics_ig": "igo-09351387-83d8-4fd9-bbad-7bd4c8e99679"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},

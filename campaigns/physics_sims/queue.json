@@ -153,9 +153,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-09351387-83d8-4fd9-bbad-7bd4c8e99679",
           "last_error": null,
           "scheduled_for": "2026-12-02T16:49:00-05:00"
         }
@@ -164,7 +164,7 @@
         "instagram": "a reflex game cut to the song: the throw is a beat, the fit is a later one\nlow poly · 3d animation · satisfying loop · perfect timing\n🎧 Won't Be the Same Again – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
