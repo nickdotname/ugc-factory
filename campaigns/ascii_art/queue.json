@@ -209,9 +209,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2d0af416-2b5b-4b22-a36d-28ebfc15470c",
           "last_error": null,
           "scheduled_for": "2026-12-02T17:14:00-05:00"
         }
@@ -220,7 +220,7 @@
         "instagram": "computer graphics before graphics cards, but louder\n[ascii art] [raymarching] [3d ascii] [creative coding]\n🎧 Prologue: Before – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
