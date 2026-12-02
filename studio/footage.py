@@ -326,7 +326,8 @@ NOW = {'nyc_now'}        # themes of a place as it looks today: upright 720x1280
 SOURCES = {'commons': commons, 'prelinger': prelinger, 'nasa': nasa, 'silent': silent, 'loc': loc, 'svs': svs, 'pexels': pexels}
 BY_THEME = {'space': ['nasa', 'svs', 'commons'], 'archive': ['prelinger'], 'city': ['commons', 'prelinger'], 'water': ['commons', 'prelinger'], 'nature': ['commons', 'nasa'],
             'silent': ['silent', 'loc'], 'toons': ['silent'], 'nyc': ['commons', 'prelinger', 'silent', 'loc'],
-            'nyc_now': ['pexels']}       # Commons' no-credit files of today's New York are news clips (a 2026 protest, a street fair), not places
+            'nyc_now': ['pexels'],       # Commons' no-credit files of today's New York are news clips (a 2026 protest, a street fair), not places
+            'bright': ['nasa', 'prelinger']}   # ascii.cinema.tty (2026-12-02): bright, one-big-subject footage that reads as type (launches, trains, sparks)
 # A clip of theme nyc must name a New York place in its title, and must not be news: "New York" queries on Commons
 # also return a Florida rail opening, steam engines, Russian films of 1909-1913 and a 2026 political protest.
 NYC_WORDS = re.compile(r'new york|n\.y\.|\bnyc\b|manhattan|brooklyn|bronx|queens|staten island|harlem|bowery|broadway|fifth avenue|wall street|'
