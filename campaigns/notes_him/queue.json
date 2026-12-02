@@ -91,16 +91,16 @@
         {
           "account": "him_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-8fa14add-8ef7-4eb1-8352-143fec71d0d4",
           "last_error": null,
           "scheduled_for": "2026-12-02T20:23:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
