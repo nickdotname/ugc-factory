@@ -39,9 +39,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7076a71a-9bca-4437-92a4-7593daf3dd52",
           "last_error": null,
           "scheduled_for": "2026-12-02T12:24:00-05:00"
         }
@@ -50,7 +50,7 @@
         "instagram": "they follow each other's trails\n🎧 Recess (Rewind) – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nstream Recess (Rewind): link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
