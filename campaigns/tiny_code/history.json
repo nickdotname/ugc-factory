@@ -852,6 +852,78 @@
       "caption_knobs": {
         "kw": "brackets"
       }
+    },
+    {
+      "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
+      "timestamp": "2026-12-02T08:32:04.288006Z",
+      "item_id": "ac9ca324-2623-4d59-bcc3-0b0c9fdff648",
+      "hook": "hook_07.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "this is what sin and cos look like when they dance\n🎧 Evil Close Quarters – @close__quarters #generativeart #creativecoding #codeart #tinycode",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "this is what sin and cos look like when they dance\n🎧 Evil Close Quarters – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.732,
+        "anchor_y": 0.568,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-02T08:32:04.288006Z",
+      "item_id": "6a3d0105-5240-4a86-9001-85ad116342bd",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a few lines of numpy, running to the beat\n🎧 Prologue: Before – @close__quarters #creativecoding #generativeart #mathart #python",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "a few lines of numpy, running to the beat\n🎧 Prologue: Before – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Prologue: Before"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.652,
+        "anchor_y": 0.715,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
