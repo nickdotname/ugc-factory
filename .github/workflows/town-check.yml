@@ -18,6 +18,10 @@ on:
       - "studio/voice.py"
       - "studio/lowpoly/whatif.txt"
 
+concurrency:
+  group: town-check-${{ github.ref }}
+  cancel-in-progress: true   # a newer push replaces the samples anyway
+
 permissions:
   contents: write    # the voiced samples replace town-check-*.mp4 on the existing lowpoly-kit release
 
@@ -133,4 +137,9 @@ jobs:
           python -c "import json; r = json.load(open('out/town-check-${{ matrix.k }}.json')); print(r['knobs'], r['plan'])"
           python -c "import json, sys; sys.exit(0 if json.load(open('out/town-check-${{ matrix.k }}.json'))['knobs'].get('voice') == 'on' else 'the narrator did not speak')"
       - name: Put it on the lowpoly-kit release (replacing the last run's)
-        run: gh release upload lowpoly-kit out/town-check-${{ matrix.k }}.mp4 out/town-check-${{ matrix.k }}.json --clobber -R "$GITHUB_REPOSITORY"
+        run: |
+          # a lookup of the release now and then answers "release not found" (2026-12-02): try again
+          for i in 1 2 3 4 5; do
+            gh release upload lowpoly-kit out/town-check-${{ matrix.k }}.mp4 out/town-check-${{ matrix.k }}.json --clobber -R "$GITHUB_REPOSITORY" && exit 0
+            sleep $((i * 10))
+          done; exit 1
