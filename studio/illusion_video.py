@@ -28,9 +28,22 @@ Every video is a real perception effect drawn from scratch, and every line on sc
   ames    a trapezoid window of dots (an Ames window) turning a full circle, the same way, the whole time; it seems
           to swing back and forth, because the long side reads as near. The cue: the far side drawn dimmer and
           smaller, so it turns; then the cue goes and it swings again
+  axis    (2026-12-02) one flat line, a Lissajous figure whose phase slides (after Frank Force's dual-axis illusion,
+          Best Illusion of the Year finalist 2019): it is at once a ring of wire spinning left-right and the same wire
+          rolling top over bottom. The cue: the near half drawn bright and thick, passing in front of the far half,
+          for one reading, then the other; then flat again
+  feet    (2026-12-02) the stepping-feet illusion (Anstis 2001): a dark blue block and a yellow block slide side by side
+          at one steady speed over black and white stripes, and seem to take turns stepping. The stripes fade to grey
+          (they glide together), then come back
+  pinna   (2026-12-02) the Pinna-Brelstaff rings: two rings of squares with two black and two white sides, growing and
+          shrinking around a dot. They seem to turn against each other; one square in each ring is marked, and it only
+          ever moves straight in and out
+  binding (2026-12-02) motion binding (Lorenceau & Shiffrar 1992): four lines whose corners are hidden under covers the
+          colour of the page seem to slide in pairs; show the covers and they are one square going round in circles;
+          take the covers away and it is plainly a square; hide them again
 Shapes are our own, built here from formulas (a mug, a knot, a double helix, a tilted cube, a guitar, a ringed planet,
 a spiral stair, a chair, a key, an hourglass, a rocket, a tilted donut, a teapot, an umbrella, a heart, a house, a fish,
-a star, an eighth note, a bike): none is taken from anywhere, and the staging (a full-screen
+a star, an eighth note, a bike, a dancer on one foot): none is taken from anywhere, and the staging (a full-screen
 object, the flip done for you, the speed readout) is ours; no platform ring, no "difficulty" rating.
 One turn takes a whole number of bars, the clip is cut to a whole number of turns and its last 9 frames fade into frame 0,
 so it loops without a seam; the dots swell on the kick. No two videos of a kind are the same picture: the kinds without a
@@ -53,7 +66,12 @@ CX, CY, S = W / 2, H * 0.47, 480.0
 PALETTES = {'bone': [(245, 240, 225)], 'acid': [(190, 255, 90), (90, 255, 200)], 'ember': [(255, 150, 70), (255, 80, 120)],
             'ice': [(130, 215, 255), (200, 170, 255)], 'candy': [(255, 110, 200), (120, 220, 255), (255, 225, 90)]}
 SHAPES = ['mug', 'knot', 'helix', 'cube', 'guitar', 'planet', 'stair', 'chair', 'key', 'hourglass', 'rocket', 'donut',
-          'teapot', 'umbrella', 'heart', 'house', 'fish', 'star', 'note', 'bike']
+          'teapot', 'umbrella', 'heart', 'house', 'fish', 'star', 'note', 'bike', 'dancer']
+KINDS = ['cloud', 'shadow', 'cone', 'wheel', 'group', 'stripes', 'necker', 'walker', 'ames', 'axis', 'feet', 'pinna', 'binding']
+# free-draw odds. 2026-12-02 (posts to 12-02 05:00Z): cloud median ~2,390 (n=10), shadow ~1,780 (n=7), ames 1,684 and 2,068
+# (2 of 2), group 2,224 on its first varied figure; cone 0 of 3 (retired). The four 2026-12-02 kinds start as trials at 2.
+KIND_WEIGHTS = [6, 5, 0, 1, 2, 1, 1, 1, 2, 2, 2, 2, 2]
+NO_PALETTE = ('feet', 'pinna')            # their colours are the illusion (equiluminant feet, black/white edges on grey)
 # group: dots at A*u_a + B*v_b, a = 1..p, b = 1..q. For each a the q dots are a q-gon, for each b the p dots a p-gon:
 # p q-gons or q p-gons, both true at once. figure: (p, q, what the q-gons are, what the p-gons are)
 FIGURES = {'squares': (3, 4, 'three squares', 'four triangles'), 'pentagons': (3, 5, 'three pentagons', 'five triangles'),
@@ -101,6 +119,25 @@ def slab(rng, n, draw, depth):
     m = np.zeros((512, 512), np.uint8); draw(m, lambda x, y: (int(round((x + 1) * 255.5)), int(round((1 - y) * 255.5))))
     ys, xs = np.nonzero(m); k = rng.integers(0, len(xs), n)
     return np.c_[(xs[k] + rng.random(n)) / 256 - 1, 1 - (ys[k] + rng.random(n)) / 256, rng.uniform(-depth, depth, n)]
+
+
+def silhouette(sx, sy, rad=11, close=21, hole=2500):
+    """The filled shadow of dots at (sx, sy), anti-aliased: drawn at twice the size, closed, small holes filled (gaps
+    between surface dots showed as black squares on 2026-11-30's heart), shrunk by area. Holes bigger than `hole` px
+    (a mug's handle, a donut's middle) stay open. Returns an H x W alpha in 0..1."""
+    x0, x1 = int(max(0, sx.min() - 60)), int(min(W, sx.max() + 60)); y0, y1 = int(max(0, sy.min() - 60)), int(min(H, sy.max() + 60))
+    out = np.zeros((H, W), np.float32)
+    if x1 <= x0 or y1 <= y0: return out
+    m = np.zeros((2 * (y1 - y0), 2 * (x1 - x0)), np.uint8)
+    for px, py in zip(((sx - x0) * 32).astype(np.int64), ((sy - y0) * 32).astype(np.int64)): cv2.circle(m, (int(px), int(py)), 2 * rad * 16, 255, -1, cv2.LINE_8, 4)
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * close + 1, 2 * close + 1)))
+    m = np.where(cv2.GaussianBlur(m, (0, 0), 7) > 127, 255, 0).astype(np.uint8)   # smooths the dots' bumps off the edge
+    cs, hier = cv2.findContours(m, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+    if hier is not None:
+        for c, h in zip(cs, hier[0]):
+            if h[3] >= 0 and cv2.contourArea(c) < 4 * hole: cv2.drawContours(m, [c], -1, 255, -1)
+    out[y0:y1, x0:x1] = cv2.resize(m, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+    return out
 
 
 def cube_edges(e, u):
@@ -231,6 +268,18 @@ def shape(name, n, seed):
         frame = [(J['rear'], J['crank']), (J['crank'], J['seat']), (J['seat'], J['rear']), (J['seat'], J['head']), (J['crank'], J['head']),
                  (J['head'], J['front']), (J['head'], (.33, .42, 0)), ((.33, .42, -.24), (.33, .42, .24)), ((-.3, .26, 0), (-.06, .26, 0))]
         return np.r_[ring(-.55), ring(.55), segs(r, n - 2 * w, frame, .035)]
+    if name == 'dancer':                                           # 2026-12-02: a dancer on one toe, the free leg raised and bent, arms out and up (our own pose)
+        J = dict(neck=(0, .62, 0), chest=(0, .46, 0), pelvis=(0, .08, 0), hipL=(-.07, .06, 0), hipR=(.07, .06, 0),
+                 kneeL=(-.05, -.42, .02), footL=(-.03, -.94, .03), kneeR=(.4, -.12, .12), footR=(.3, -.52, .3),
+                 shL=(-.15, .56, 0), elL=(-.38, .7, .04), haL=(-.6, .86, .06), shR=(.15, .56, 0), elR=(.4, .6, -.06), haR=(.66, .64, -.12))
+        bones = [('neck', 'chest', .055), ('hipL', 'kneeL', .05), ('kneeL', 'footL', .035), ('hipR', 'kneeR', .05),
+                 ('kneeR', 'footR', .035), ('shL', 'elL', .03), ('elL', 'haL', .025), ('shR', 'elR', .03), ('elR', 'haR', .025), ('shL', 'shR', .045), ('hipL', 'hipR', .06)]
+        ln = np.array([math.dist(J[a], J[b]) for a, b, _ in bones]); k = (n * .6 * ln / ln.sum()).astype(int)
+        line = lambda A, B: (lambda t: np.asarray(A) + (np.asarray(B) - np.asarray(A)) * t[:, None])
+        body = [tube(r, int(m), line(J[a], J[b]), w) for (a, b, w), m in zip(bones, k)]   # clean limb surfaces: no stray dots off the shadow's edge
+        nh = n // 12; hd = r.normal(size=(nh, 3)); hd = .1 * hd / np.linalg.norm(hd, axis=1, keepdims=True) + [0, .77, 0]   # a round head clear of the hands
+        torso = lathe(r, n - int(k.sum()) - nh, [(.06, .6), (.11, .46), (.075, .24), (.09, .12), (.25, -.12)])   # chest, waist, a short flared skirt
+        return np.r_[np.vstack(body), hd, torso]
     return np.r_[lathe(r, n * 2 // 3, [(0, .95), (.18, .6), (.24, .1), (.24, -.6), (.14, -.7)]),               # a rocket with three fins, one longer
                  np.vstack([box(r, (n - n * 2 // 3) // 3 + 1, (.22, -.9, -.03), (.36 + .2 * (k == 0), -.3, .03)) @ np.array([[math.cos(k * T / 3), 0, -math.sin(k * T / 3)], [0, 1, 0], [math.sin(k * T / 3), 0, math.cos(k * T / 3)]]) for k in range(3)])]
 
@@ -245,13 +294,15 @@ class Video:
         # to explain it. cone never won. So the volume goes to the kinds that show a new thing each post, group and wheel
         # now vary per video (below) but stay small until that is shown to work, and the 2026-11-27 kinds (necker, walker,
         # ames) and stripes are one-slot trials. These weights rule the free draws; nightly's learner picks the rest.
-        self.kind = K.pick('kind', ['cloud', 'shadow', 'cone', 'wheel', 'group', 'stripes', 'necker', 'walker', 'ames'], r, weights=[6, 5, 0, 1, 2, 1, 1, 1, 1])
+        self.kind = K.pick('kind', KINDS, r, weights=KIND_WEIGHTS)
         self.shape = K.pick('shape', SHAPES, r)
         if self.kind not in ('cloud', 'shadow'): self.shape = None; K.CHOSEN.pop('shape', None)   # not drawn: not recorded (the learner saw phantom shapes), but the menu still grows
         self.figure = K.pick('figure', sorted(FIGURES), r) if self.kind == 'group' else None
         v = random.Random(seed * 7 + 3)                                         # how this video's picture differs from the last one of its kind (not a knob)
         self.spokes = v.choice([8, 10, 12, 16]); self.spin0 = v.uniform(0, 2 * math.pi); self.flip = v.choice([1, -1])
+        self.lissa = v.choice([(3, 2), (5, 4), (4, 3), (5, 3)]); self.mark = v.randrange(1000)   # axis: the figure; pinna: which squares are marked
         self.pal = [np.array(c, np.float32) for c in PALETTES[K.pick('palette', sorted(PALETTES), r)]]
+        if self.kind in NO_PALETTE: K.drop('palette')                         # drawn in the illusion's own colours
         self.ask = K.pick('ask', sorted(ASKS), r); self.phase = K.pick('phase', ['pct', 'secs'], r)
         if self.kind not in ('cloud', 'shadow'): K.drop('ask')                 # the other kinds ask their own question
         a = audio.load(self.slug, t0, t1); n = a['n']; self.spb = a['spb']
@@ -259,6 +310,10 @@ class Video:
         self.turn = 8 * self.spb * FPS                                         # frames in a turn: two bars (necker: a quarter turn, after which the cube looks the same)
         if self.kind == 'walker':                                              # a stride (two steps) every two beats: a step on the beat, kept to 75-145 steps a minute
             self.turn = (4 if self.spb < 0.42 else 1 if self.spb > 0.8 else 2) * self.spb * FPS
+        if self.kind == 'feet':                                                # there and back in four bars: ~180 px/s at 120 bpm
+            self.turn = 16 * self.spb * FPS
+        if self.kind in ('pinna', 'binding'):                                  # one grow-and-shrink / one circle every two beats (~1 Hz)
+            self.turn = 2 * self.spb * FPS * (2 if self.spb < 0.42 else 1)
         # whole turns: the last frame runs into the first. Never under 5.5 s: a 'short' cut (6-9 s) of two-bar turns at
         # ~120 bpm rounded down to one 4 s turn, under Instagram's 5 s floor, and render threw 3 of 5 away (2026-11-30).
         turns = max(1, int(n // self.turn), int(math.ceil(5.5 * FPS / self.turn)))
@@ -281,7 +336,7 @@ class Video:
         """How strongly depth is shown, and which way round: 0 none, +1 the true near side, -1 the far side as near."""
         a, b, c = self.marks; ramp = lambda x: float(np.clip(x / (0.4 * FPS), 0, 1))
         if i < a: return 0.0
-        if self.kind == 'ames': return ramp(i - a) * (1 - ramp(i - (c - 0.4 * FPS))) if i < c else 0.0    # one cue, the true one, then none
+        if self.kind in ('ames', 'feet', 'pinna'): return ramp(i - a) * (1 - ramp(i - (c - 0.4 * FPS))) if i < c else 0.0    # one cue, the true one, then none
         if i < b: return ramp(i - a) * (1 - ramp(i - (b - 0.4 * FPS)))
         if i < c: return -ramp(i - b) * (1 - ramp(i - (c - 0.4 * FPS)))
         return 0.0
@@ -297,9 +352,13 @@ class Video:
         if self.kind == 'necker': return 'which way is\nthe cube turning?' if i < a else 'now it turns right →' if i < b else '← now it turns left' if i < c else 'every edge back.\nyou choose'
         if self.kind == 'walker': return 'walking towards you\nor away?' if i < a else 'now it walks\ntowards you' if i < b else 'now it walks\naway from you' if i < c else 'same 15 dots.\nyou choose'
         if self.kind == 'ames': return 'is it turning\nor swinging?' if i < a else 'far side drawn dim:\nit turns full circle' if i < c else 'no cue now.\nit never swings back'
+        if self.kind == 'axis': return 'spinning left-right\nor rolling up-down?' if i < a else 'now it spins\nleft-right ↔' if i < b else 'now it rolls\nup-down ↕' if i < c else 'one flat line\nthe whole time. you choose'
+        if self.kind == 'feet': return 'do they move\ntogether?' if i < a else 'stripes off:\nsame speed, side by side' if i < c else 'stripes back.\nwatch them step again'
+        if self.kind == 'pinna': return 'look at the dot.\nwhich way do the rings turn?' if i < a else 'the red squares only\never go in and out' if i < c else 'nothing turns.\nthe rings only grow and shrink'
+        if self.kind == 'binding': return 'four lines.\nwhat are they doing?' if i < a else 'show the covers:\none square going round' if i < b else 'nothing covered:\nit was a square all along' if i < c else 'covers hidden again.\nfour lines again'
         if i < a: return ASKS[self.ask]
-        if i < b: return 'now it turns right →'
-        if i < c: return '← now it turns left'
+        if i < b: return 'now the front\nmoves right →'
+        if i < c: return '← now the front\nmoves left'
         return 'same dots the whole time.\nyou choose'
 
     def draw(self, i, top=True):
@@ -354,7 +413,7 @@ class Video:
         elif self.kind == 'walker':
             # Seen 0.5 rad off head-on, no perspective: the dots of a walker coming towards you, mirrored in depth, are a
             # walker going away. The cue: the far side smaller, dimmer, and hidden where the body is in front of it.
-            q = walker(2 * math.pi * i / self.turn); yaw = 0.5 * self.flip; cu = self.cue(i); sc = 520.0; gy = 1415
+            q = walker(2 * math.pi * i / self.turn); yaw = 0.5 * self.flip; cu = self.cue(i); sc = 580.0; gy = 1410   # 2026-12-02: 520 px tall read as a few dots on a phone
             x = q[:, 0] * math.cos(yaw) + q[:, 2] * math.sin(yaw); d = -q[:, 0] * math.sin(yaw) + q[:, 2] * math.cos(yaw)
             sx, sy = CX + sc * x, gy - sc * q[:, 1]; near = cu * d / 0.2
             body = np.array([(sx[j], sy[j]) for j in (6, 12, 9, 3)], np.float32)   # shoulders and hips
@@ -362,7 +421,7 @@ class Video:
             for j in np.argsort(near, kind='stable'):
                 hid = near[j] < -0.15 and cv2.pointPolygonTest(body, (float(sx[j]), float(sy[j])), False) >= 0
                 a = 1 - abs(cu) if hid else 1.0
-                lum = float(np.clip(1 + 0.5 * near[j], 0.35, 1.5)) * a; rad = (15 + 5 * k) * float(np.clip(1 + 0.3 * near[j], 0.6, 1.4))
+                lum = float(np.clip(1 + 0.7 * near[j], 0.22, 1.5)) * a; rad = (19 + 5 * k) * float(np.clip(1 + 0.4 * near[j], 0.5, 1.45))
                 if a > 0.02: cv2.circle(img, P(sx[j], sy[j]), int(rad * 16), tuple(float(v) for v in self.pal[0] * lum), -1, cv2.LINE_AA, 4)
         elif self.kind == 'ames':
             # A flat window turning about its upright centre line, drawn with no perspective. Cue: the true far side dimmer
@@ -373,6 +432,14 @@ class Video:
             for j in np.argsort(near, kind='stable'):
                 c = self.pal[j % len(self.pal)] * lum[j]
                 cv2.circle(img, P(sx[j], sy[j]), int(max(1.0, rad[j]) * 16), tuple(float(v) for v in c), -1, cv2.LINE_AA, 4)
+        elif self.kind == 'axis':
+            self._axis(img, i, k, P)
+        elif self.kind == 'feet':
+            self._feet(img, i)
+        elif self.kind == 'pinna':
+            self._pinna(img, i, P)
+        elif self.kind == 'binding':
+            self._binding(img, i, P)
         elif self.kind == 'stripes':
             # Diagonal stripes that are the same in every frame. Discs slide across; inside a disc black and white
             # swap. Nothing striped ever moves, but the stripes seem to slide and ripple.
@@ -392,21 +459,104 @@ class Video:
             x = self.pts[:, 0] * ct + self.pts[:, 2] * st; z = -self.pts[:, 0] * st + self.pts[:, 2] * ct
             y = self.pts[:, 1] * math.cos(e) - z * math.sin(e); near = cu * z                                # +1: towards us
             pers = 1 / (1 - 0.22 * near); sx = CX + S * x * pers; sy = CY - S * y * pers
-            if self.kind == 'shadow' and abs(cu) < 0.05:                       # a flat shadow: no dot tells you front from back
-                m = np.zeros((H, W), np.uint8)
-                for px, py in zip(sx, sy): cv2.circle(m, (int(px), int(py)), 11, 255, -1)
-                m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((21, 21), np.uint8))
-                img[m > 0] = self.pal[0] * (0.85 + 0.15 * k)
-            else:
+            sh = max(0.0, 1 - abs(cu) / 0.35) if self.kind == 'shadow' else 0.0  # a flat shadow: no dot tells you front from back
+            if sh < 1:
                 rad = (3.6 + 1.6 * k) * (1 + 0.75 * near); lum = np.clip(0.9 + 0.75 * near, 0.18, 1.6)
                 for j in np.argsort(near):                                     # far ones first, so near ones cover them when cued
                     cv2.circle(img, P(sx[j], sy[j]), int(max(1.0, rad[j]) * 16), tuple(float(v) for v in self.col[j] * lum[j]), -1, cv2.LINE_AA, 4)
-        if self.kind != 'stripes': img = img + cv2.GaussianBlur(img, (0, 0), 9) * 0.35
+            if sh > 0:                                                         # opens into the dots over the cue's first 0.35 (was a cut)
+                al = silhouette(sx, sy) * sh
+                img[:] = img * (1 - al[..., None]) + (self.pal[0] * (0.85 + 0.15 * k))[None, None, :] * al[..., None]
+        if self.kind not in ('stripes', 'feet', 'pinna', 'binding'): img = img + cv2.GaussianBlur(img, (0, 0), 9) * 0.35   # no glow where it would change the illusion (feet: luminance; binding: it lights the hidden corners)
         im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
-        if top: d.multiline_text((W / 2, 300), self.says(i), font=self.f_big, fill=(255, 255, 255), anchor='mm', align='center', spacing=16, stroke_width=4, stroke_fill=(0, 0, 0))
+        if top:
+            txt = self.says(i); f = self.f_big
+            for size in (64, 58, 52):                                          # never wider than the safe area (2026-12-02: pinna's line ran off both sides)
+                if d.multiline_textbbox((0, 0), txt, font=f, spacing=16, stroke_width=4)[2] <= 960: break
+                f = self._font(size)
+            d.multiline_text((W / 2, 300), txt, font=f, fill=(255, 255, 255), anchor='mm', align='center', spacing=16, stroke_width=4, stroke_fill=(0, 0, 0))
         if self.kind == 'wheel': d.text((W / 2, 1418), '%d turns a minute' % self._rpm, font=self.f_mid, fill=(235, 235, 245), anchor='mm')
         d.text((W / 2, 1472), self.credit, font=self.f_small, fill=(180, 180, 195), anchor='mm')   # inside Instagram's safe area (y 250-1500)
         return np.asarray(im)
+
+    def _font(self, size):
+        if not hasattr(self, '_fonts'): self._fonts = {}
+        return self._fonts.setdefault(size, font(size))
+
+    def _axis(self, img, i, k, P):
+        """A Lissajous figure (sin(a t + ph), sin(b t)) with its phase ph sliding. Moving x's phase is the same picture as
+        moving y's (t -> t + d/a), so it is at once a wire on an upright cylinder spinning left-right (depth cos(a t + ph))
+        and on a lying one rolling up-down (depth cos(b t)). Front and back at a crossing always have opposite depths, so
+        two layers draw the occlusion exactly: the far half dim and thin, then the near half bright, cut out in black."""
+        a, b = self.lissa; ph = self.spin0 + self.flip * 2 * math.pi * i / self.turn; R = 430.0
+        t = np.linspace(0, 2 * math.pi, 1601); sx = CX + R * np.sin(a * t + ph); sy = CY - R * np.sin(b * t)
+        cu = self.cue(i); w = abs(cu); base = 11 + 3 * k
+        if w < 0.02:
+            pts = np.stack([sx * 16, sy * 16], 1).round().astype(np.int32)
+            cv2.polylines(img, [pts], False, tuple(float(v) for v in self.pal[0]), int(base), cv2.LINE_AA, 4); return
+        z = np.cos(a * t + ph) if cu > 0 else np.cos(b * t); zm = (z[:-1] + z[1:]) / 2
+        for near in (False, True):
+            js = np.nonzero((zm >= 0) == near)[0]
+            if near:                                                           # the gap a nearer wire cuts in the one behind it
+                for j in js:
+                    ow = base * (1 + 0.5 * w * zm[j]) + 12 * w * min(1.0, zm[j] / 0.3)
+                    cv2.line(img, P(sx[j], sy[j]), P(sx[j + 1], sy[j + 1]), (0, 0, 0), max(1, int(ow)), cv2.LINE_AA, 4)
+            for j in js:
+                lum = 1 - w * 0.6 * (1 - zm[j]) / 2 if zm[j] >= 0 else 1 - w * (0.3 + 0.35 * -zm[j])
+                cv2.line(img, P(sx[j], sy[j]), P(sx[j + 1], sy[j + 1]), tuple(float(v) for v in self.pal[0] * lum), max(1, int(base * (1 + 0.5 * w * zm[j]))), cv2.LINE_AA, 4)
+
+    def _feet(self, img, i):
+        """Stepping feet (Anstis): a dark blue and a yellow block glide at one speed over black and white stripes. The blue
+        block's ends vanish on the black stripes and the yellow's on the white, so each seems to stop and go in turn."""
+        sw, L, fh, y0, y1 = 44, 176, 100, int(CY) - 430, int(CY) + 430       # a foot is 4 stripes long: both ends meet the same stripe colour
+        cols = np.arange(W, dtype=np.float32); cue = self.cue(i)
+        g = np.where((cols // sw) % 2 == 0, 255.0, 0.0); g = 128 + (g - 128) * (1 - cue)
+        img[y0:y1] = g[None, :, None]
+        lo, hi = 90.0, 990.0 - L                                              # there and back inside the safe width: both blocks whole on screen the whole clip
+        u = (self.spin0 / (2 * math.pi) + self.flip * i / self.turn) % 1.0; xl = lo + (hi - lo) * (1 - abs(2 * u - 1))
+        cov = np.clip(np.minimum(cols + 1, xl + L) - np.maximum(cols, xl), 0, 1)[None, :, None]
+        for yc, colr in ((CY - 95, (20, 30, 165)), (CY + 95, (250, 235, 40))):
+            r0, r1 = int(yc - fh / 2), int(yc + fh / 2)
+            img[r0:r1] = img[r0:r1] * (1 - cov) + np.array(colr, np.float32)[None, None, :] * cov
+
+    def _pinna(self, img, i, P):
+        """Pinna-Brelstaff: rings of squares, each with two black and two white sides, the two rings with the black corner
+        on opposite sides. Only the scale changes (every square moves straight out and back in), yet the rings seem to
+        counter-rotate. During the cue one square per ring is marked red, with its radius drawn faintly."""
+        img[:] = 128; sc = 1 + 0.16 * math.sin(2 * math.pi * i / self.turn); cue = self.cue(i)
+        for ring, (R, side, pol) in enumerate(((250.0, 40.0, 1), (415.0, 50.0, -1))):
+            N = int(2 * math.pi * R / (side * 1.6)); h = sc * side / 2; th_w = max(2, int(round(sc * 6)))
+            for j in range(N):
+                th = 2 * math.pi * j / N + ring * 0.13; u = np.array((math.cos(th), math.sin(th))); tv = np.array((-u[1], u[0]))
+                c = np.array((CX, CY)) + sc * R * u; q = lambda a, b_: c + h * (a * u + b_ * tv)
+                edges = [((1, -1), (1, 1), 0), ((-1, -1), (-1, 1), 255), ((-1, pol), (1, pol), 0), ((-1, -pol), (1, -pol), 255)]
+                for (a0, b0), (a1, b1), col in edges:
+                    cv2.line(img, P(*q(a0, b0)), P(*q(a1, b1)), (col, col, col), th_w, cv2.LINE_AA, 4)
+                if cue > 0.02 and j == self.mark % N:
+                    red = np.array((128, 128, 128), np.float32) * (1 - cue) + np.array((235, 40, 50), np.float32) * cue
+                    cv2.line(img, P(*(np.array((CX, CY)) + 120 * u)), P(*(np.array((CX, CY)) + 540 * u)), tuple(float(v) for v in 128 + (np.array((200, 60, 60)) - 128) * cue * 0.5), 2, cv2.LINE_AA, 4)
+                    cv2.circle(img, P(*c), int(h * 0.62 * 16), tuple(float(v) for v in red), -1, cv2.LINE_AA, 4)
+        cv2.circle(img, P(CX, CY), 13 * 16, (255, 255, 255), -1, cv2.LINE_AA, 4); cv2.circle(img, P(CX, CY), 8 * 16, (20, 20, 20), -1, cv2.LINE_AA, 4)
+
+    def _binding(self, img, i, P):
+        """Motion binding (Lorenceau & Shiffrar): a square on its corner goes round in a small circle. Its corners are under
+        four covers: drawn in the page's black, the four sides seem to slide in pairs; drawn grey, the square is seen
+        going round; taken away, it is plainly a square. The lines move the same way the whole time."""
+        D, r, hc = 360.0, 55.0, 100; a_, b_, c_ = self.marks; ramp = lambda x: float(np.clip(x / (0.4 * FPS), 0, 1))
+        om = self.spin0 + self.flip * 2 * math.pi * i / self.turn; ox, oy = r * math.cos(om), r * math.sin(om)
+        V = [(CX, CY - D), (CX + D, CY), (CX, CY + D), (CX - D, CY)]
+        for j in range(4):
+            (x0, y0), (x1, y1) = V[j], V[(j + 1) % 4]
+            cv2.line(img, P(x0 + ox, y0 + oy), P(x1 + ox, y1 + oy), tuple(float(v) for v in self.pal[0]), 16, cv2.LINE_AA, 4)
+        if i < a_: vis, al = 0.0, 1.0
+        elif i < b_: vis, al = ramp(i - a_), 1.0
+        elif i < c_: vis, al = 1.0, 1 - ramp(i - b_)
+        else: vis, al = 0.0, ramp(i - c_)
+        if al > 0:
+            col = np.array((72, 72, 82), np.float32) * vis
+            for vx, vy in V:
+                x0, y0 = int(vx) - hc, int(vy) - hc
+                img[y0:y0 + 2 * hc, x0:x0 + 2 * hc] = img[y0:y0 + 2 * hc, x0:x0 + 2 * hc] * (1 - al) + col * al
 
     def frame(self, i):
         """The last 9 frames fade into frame 0 (as stare_video.py does): a clean loop on an account whose viewers replay."""

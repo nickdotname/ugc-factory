@@ -41,18 +41,18 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-30fabb56-69cf-4876-8e8a-ec93ee316f62",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-02T19:25:00-05:00"
         }
       ],
       "captions": {
         "instagram": "old film, new monospace\n🎧 Prologue: Before – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
