@@ -129,7 +129,7 @@ def envelope(rs, up=RAMP_UP, down=RAMP_DOWN):
     return e
 
 
-def mix_cmd(song, voices, out, duck_db=-12.0, stems=None, t0=0.0, mute=None, duck=None):
+def mix_cmd(song, voices, out, duck_db=-12.0, stems=None, t0=0.0, mute=None, duck=None, lufs=VOICE_LUFS):
     """The ffmpeg argv for mix(). voices: [(wav, offset_s, duration_s)]. mute/duck: (start, end) ranges in clip time."""
     fmt = 'aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo'
     spoken = [(off, off + dur) for _p, off, dur in voices]
@@ -141,7 +141,7 @@ def mix_cmd(song, voices, out, duck_db=-12.0, stems=None, t0=0.0, mute=None, duc
     graph = []
     for i, (wav, off, _d) in enumerate(voices):
         args += ['-i', wav]
-        graph.append('[%d:a]%s,loudnorm=I=%.0f:TP=-1.5:LRA=11:dual_mono=true,%s,adelay=%d:all=1[v%d]' % (i + 1, PHONE, VOICE_LUFS, fmt, round(off * 1000), i))
+        graph.append('[%d:a]%s,loudnorm=I=%.0f:TP=-1.5:LRA=11:dual_mono=true,%s,adelay=%d:all=1[v%d]' % (i + 1, PHONE, lufs, fmt, round(off * 1000), i))
     graph.append(''.join('[v%d]' % i for i in range(len(voices))) + ('amix=inputs=%d:normalize=0' % len(voices) if len(voices) > 1 else 'anull') + '[voice]')
     stems = dict(stems or {})
     if all(n in stems for n in STEM_NAMES) and mute:
@@ -157,13 +157,13 @@ def mix_cmd(song, voices, out, duck_db=-12.0, stems=None, t0=0.0, mute=None, duc
     return args + ['-filter_complex', ';'.join(graph), '-map', '[out]', '-c:a', 'aac', '-b:a', '192k', out]
 
 
-def mix(song, voices, out, duck_db=-12.0, stems=None, t0=0.0, mute=None):
+def mix(song, voices, out, duck_db=-12.0, stems=None, t0=0.0, mute=None, lufs=VOICE_LUFS):
     """Song clip + voice clips -> out (.m4a). voices: [(wav, offset_s[, duration_s])], offsets in seconds into the clip.
     stems: {'Drums': path, 'Bass': path, 'Other': path} (stems_of) and t0 where the clip starts in them, to mute the
     singer under the speech; mute: those ranges, when the renderer wants them wider (default: the speech, padded)."""
     import soundfile as sf
     vs = [(v[0], float(v[1]), float(v[2]) if len(v) > 2 else sf.info(v[0]).duration) for v in voices]
-    r = subprocess.run(mix_cmd(song, vs, out, duck_db, stems, t0, mute), capture_output=True, text=True)
+    r = subprocess.run(mix_cmd(song, vs, out, duck_db, stems, t0, mute, lufs=lufs), capture_output=True, text=True)
     if r.returncode or not os.path.exists(out): raise RuntimeError('voice mix failed: %s' % r.stderr.strip()[-400:])
     return out
 

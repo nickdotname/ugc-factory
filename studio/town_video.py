@@ -39,6 +39,8 @@ SAFE_TOP, SAFE_BOTTOM = 250, H - 420      # Instagram's own chrome sits outside 
 STORIES = os.path.join(HERE, 'lowpoly', 'whatif.txt')
 HOOK_MIN, STEP_MIN, PAYOFF_MIN = 0.33, 1.25, 2.6    # seconds: the first step lands on the first beat after this (the rule is
                                                     # acted out from the opening second, under the premise), the least between steps, the payoff's hold
+VOICE_LUFS = -11.0                        # the songs are mastered loud (~-9 LUFS): at voice.py's -16 the narration dipped
+                                          # the clip ~5 dB and sat under the bed (town-check samples, 2026-12-02)
 VOICE_DUCK_DB = -10.0                     # the song under the narrator (voice.py ramps it: 120 ms down, 400 ms back)
 MAX_LEN = 18.0                            # a longer stretch is cut to this: a story's steps a beat or two apart, not five seconds
 SKIES = {   # top, horizon; the grade multiplies the town
@@ -351,7 +353,7 @@ class Video:
             import voice as narr
             song = json.load(open(os.path.join(self.song_dir, 'song.json'))); mixed = out[:-4] + '.voice.m4a'
             try:
-                narr.mix(aud, self.voices, mixed, duck_db=VOICE_DUCK_DB, stems=narr.stems_of(self.song_dir), t0=self.t0 - float(song.get('stems_start_sec') or 0))
+                narr.mix(aud, self.voices, mixed, duck_db=VOICE_DUCK_DB, lufs=VOICE_LUFS, stems=narr.stems_of(self.song_dir), t0=self.t0 - float(song.get('stems_start_sec') or 0))
                 os.replace(mixed, aud)
             except RuntimeError as exc:
                 print('::warning::voice mix failed, silent clip: %s' % exc, flush=True); self.voice = K.CHOSEN['voice'] = 'off'

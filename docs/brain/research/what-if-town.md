@@ -194,3 +194,23 @@ prints each tile's mean colour/saturation: identical to 5.3 to the third decimal
 **Still open:** faces have one expression (the kit's texture); no foley for walking crowds; the voice path is still
 only exercised in Actions (no Kokoro here; the timing change is covered by tests only); grey towers still dominate
 the wide payoff shots of the flood stories.
+
+## 6. Third pass (2026-12-02, evening): voice-over, expressions, hook framing
+
+Dylan on the town3 samples: "way closer but could still be improved"; "what if town should have the voice over".
+- **Voice-over on every video** (knob fixed to on; nightly.yaml retires `voice: off` stock). The narrator reads the
+  premise over the first steps (they do not wait for it), a short line per step where it fits (`say:` lines in
+  whatif.txt for 14 stories whose labels do not read aloud, e.g. "0:10" or "week 1: 1 m"), and the payoff. Mix:
+  phone-speaker EQ + 3:1 compression on the voice, -16 LUFS, song -10 dB with the singer muted, effects -8 dB and no
+  effect-ducking of the bed while the voice speaks.
+- **Frame 0** was ~70 % empty plaza in "drive safe". Now the opening shot frames the hero and the premise's thing:
+  over the hero's shoulder and tilted up at the falling car, or three-quarter on the hero where it happens, at 12-15°
+  elevation so the town is behind; flood/snow/grow are already under way at frame 0.
+- **Payoffs** pulled in (10 m + 1.05 x the subject's size, was 24 m + 2.2 x, then +55 %), and offices round the square
+  cut to 45 % (towers 10 % at ring 4-6): the crowd, the pile, the water fill the frame and the houses read.
+- **Expressions**: the kit draws one calm face; decals on the head's front (wide eyes + O mouth, grin) are shown by
+  the pose. The reaction shot in rain/stack stories is from in front at 4.8 m with the hero at a corner 11 m from the
+  pile (from the pile's side the camera ended up inside the cars).
+- Voiced samples render in Actions (town-check.yml `voiced` job, Kokoro exactly as studio.yml installs it) and are
+  put on the lowpoly-kit release as `town-check-N.mp4`, which a session can fetch with `gh api` (Actions artifact
+  zips redirect to a blob host the session proxy blocks).
