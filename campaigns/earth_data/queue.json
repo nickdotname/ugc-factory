@@ -95,18 +95,18 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-02T14:47:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the numbers on screen were counted, not guessed\n🎧 Fixation – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nFixation is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
