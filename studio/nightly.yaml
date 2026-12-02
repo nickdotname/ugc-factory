@@ -192,6 +192,9 @@ targets:
     # 2026-11-29 review: cloud (median 2,334, n=3) and shadow (1,755, n=3) won every post; group and wheel only their
     # first. At least three of the five a night are cloud or shadow (studio/nightly.py mix_for), the rest the learner's.
     mix: {kind: {'cloud|shadow': 3}}
+    # 2026-12-02 (docs/brain/research/rotation-illusions.md): four new kinds as trials (axis, feet, pinna, binding, weight 2
+    # each), ames up to 2 (2 of 2 posts over 1,600), shadow drawn crisp, a dancer shape. Nothing new retired: the two
+    # flops since 11-29 (cloud·helix 488, shadow·heart 216) are one post each.
     per_night: 5
     join: 30
   - campaign: algo_races    # algorithm.races: sorting and pathfinding algorithms racing each other (studio/race_video.py)
