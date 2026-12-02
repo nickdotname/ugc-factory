@@ -964,7 +964,7 @@ def framing(kind, f, start, end, focus, ext, fps, az0, adj=(0.0, 0.0)):
         diag = math.copysign(math.pi / 4, az0 + da or 1.0)             # down a front diagonal, never through a block
         lens = 28; az = diag - da + 0.06 * t; el = math.radians(16); d = min(13.0, 6.5 + ext * 0.6) - 1.2 * smooth(u)
     elif kind == 'face':                                                # the hero's reaction, from in front (az0 is their heading here)
-        lens = 38; az = az0 + 0.5 + 0.10 * t; el = math.radians(10); d = 6.0 - 0.9 * smooth(u)
+        lens = 34; az = az0 + 0.5 + 0.10 * t; el = math.radians(11); d = 7.6 - 1.0 * smooth(u)
     elif kind == 'hero':                                                # three-quarter view from above, a slow orbit and push
         lens = 40; az = az0 + 0.12 * t; el = math.radians(46); d = 18 + ext * 2.0 - 3 * smooth(u)
     elif kind == 'top':                                                 # nearly straight down, turning

@@ -139,6 +139,21 @@ def track(events, fps, n, seed=0):
     return np.stack([out, out], 1), env
 
 
+def limit(x, ceiling=0.85, block=240):
+    """A look-ahead peak limiter: per 5 ms block the gain that keeps the block's peak under the ceiling, held over the
+    neighbouring blocks (attack before the peak) and released over ~60 ms, applied smoothly. Leaves room for AAC."""
+    n = len(x); nb = -(-n // block)
+    pad = np.zeros((nb * block, x.shape[1]), x.dtype); pad[:n] = x
+    pk = np.abs(pad).reshape(nb, block, -1).max(axis=(1, 2))
+    g = np.minimum(1.0, ceiling / np.maximum(pk, 1e-9))
+    g = np.minimum.reduce([np.roll(g, k) for k in (-1, 0, 1)])           # hold: the block before and after too
+    for k in range(1, nb):                                               # release: back towards 1 over ~12 blocks
+        g[k] = min(g[k], g[k - 1] + (1 - g[k - 1]) * 0.08)
+    gs = np.interp(np.arange(nb * block), np.arange(nb) * block + block / 2, g)[:n]
+    y = x * gs[:, None]
+    return np.clip(y, -ceiling, ceiling)
+
+
 def mix(song, events, fps, out, seed=0, duck_db=-5.0):
     """song (any audio ffmpeg reads) + the effects -> out (.m4a, AAC 192k)."""
     tmp = tempfile.mkdtemp(prefix='sfx-')
@@ -149,10 +164,7 @@ def mix(song, events, fps, out, seed=0, duck_db=-5.0):
         fx, env = track(events, fps, len(y), seed)
         g = 10 ** (duck_db / 20)
         mixd = y * (1 - (1 - g) * env)[:, None] + fx * 1.6
-        pk = np.abs(mixd).max()
-        if pk > 0.97:                                   # soft-knee limit above 0.8 only
-            a = np.abs(mixd); over = a > 0.8
-            mixd[over] = np.sign(mixd[over]) * (0.8 + 0.17 * np.tanh((a[over] - 0.8) / 0.17))
+        mixd = limit(mixd)
         sf.write(os.path.join(tmp, 'mix.wav'), mixd.astype(np.float32), SR)
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', os.path.join(tmp, 'mix.wav'), '-c:a', 'aac', '-b:a', '192k', out], check=True)
     finally:
