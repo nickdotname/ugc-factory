@@ -20,7 +20,7 @@ BAIT = re.compile(r"\b(comment|tag a|tag your|like this|follow for|share this|li
 
 def test_every_story_is_well_formed():
     bank = T.stories()
-    assert len(bank) >= 20
+    assert len(bank) >= 30
     for name, s in bank.items():
         assert s['rule'] in RULES and s.get('subject') in RULES[s['rule']], name
         assert s['premise'].startswith('what if '), name                        # the cover asks the question
@@ -66,7 +66,7 @@ def test_steps_land_on_beats_with_room_for_hook_and_payoff(n, spb):
     v = _plan(n, spb)
     beats = {f for _b, f in v.beats}
     assert v.steps and all(f in beats for f in v.steps) and v.payoff in beats
-    assert v.steps[0] >= T.HOOK_MIN * T.FPS                                   # the premise has the screen to itself first
+    assert T.HOOK_MIN * T.FPS <= v.steps[0] <= 1.2 * T.FPS                    # the rule is acted out from the opening second
     assert n - v.payoff >= T.PAYOFF_MIN * T.FPS - 1                           # the payoff is held
     gaps = [b - a for a, b in zip(v.steps + [v.payoff], (v.steps + [v.payoff])[1:])]
     assert min(gaps) >= int(T.STEP_MIN * T.FPS * 0.8)
@@ -93,3 +93,29 @@ def test_nightly_never_gives_a_story_the_six_second_loop():
     assert N['cuts_for']('lowpoly') == ['tight']
     with open(os.path.join(REPO, 'studio', 'nightly.py')) as fh:
         assert re.search(r"^VISUAL\['lowpoly'\] = 'town_video.py'", fh.read(), re.M)
+
+
+def test_sound_design_lands_on_the_events():
+    """studio/lowpoly/sfx.py: a whoosh peaks on each cut, a thud on each landing, nothing where nothing happens, and the
+    song is ducked only around the sounds."""
+    sys.path.insert(0, os.path.join(REPO, 'studio', 'lowpoly'))
+    import numpy as np
+    import sfx
+    fps, n = 30, sfx.SR * 6
+    fx, env = sfx.track(dict(rule='flood', cuts=[60], labels=[30, 120], steps=[30, 120], hits=[90], pops=[], payoff=150), fps, n, seed=1)
+    a = np.abs(fx[:, 0]); win = lambda f: a[int((f / fps - 0.05) * sfx.SR):int((f / fps + 0.12) * sfx.SR)].max()
+    assert np.isfinite(fx).all() and fx.shape == (n, 2)
+    assert win(60) > 0.1 and win(90) > 0.1 and win(30) > 0.1                   # cut, landing, label + splash
+    assert a[int(0.0 * sfx.SR):int(0.8 * sfx.SR)].max() < 1e-3                  # silence before the first event
+    assert env.max() <= 1.0 and env[int(0.5 * sfx.SR)] < 0.05
+    fx2, _ = sfx.track(dict(rule='flood', cuts=[60], labels=[30, 120], steps=[30, 120], hits=[90], pops=[], payoff=150), fps, n, seed=1)
+    assert np.array_equal(fx, fx2)                                              # seeded: the same video, the same sound
+
+
+def test_labels_and_whips_reach_the_sound_and_the_picture():
+    v = T.Video.__new__(T.Video); v.steps = [12, 90]; v.payoff = 300; v.events = dict(cuts=[90, 300], whips=[[90, 1], [300, -1]], hits=[100])
+    ev = v.sound_events()
+    assert ev['labels'] == [12, 90, 300] and ev['hits'] == [100]
+    import numpy as np
+    img = np.zeros((40, 60, 3), np.float32); img[:, 30] = 255
+    assert not np.array_equal(v.whip(90, img), img) and np.array_equal(v.whip(97, img), img)

@@ -1,0 +1,65 @@
+# Renders what.if.town (studio/town_video.py) on the runner's own Python and Blender (bpy 4.x, as studio.yml installs
+# it), so a change to the town renderer is seen working before a night depends on it. Contact sheets and one short
+# video are kept as the run's artifact. Posts nothing, records nothing, commits nothing.
+name: town-check
+
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - ".github/workflows/town-check.yml"
+      - "studio/town_video.py"
+      - "studio/lowpoly/town.py"
+      - "studio/lowpoly/sfx.py"
+
+permissions:
+  contents: read
+
+jobs:
+  town:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      CQ_TOWN: strict          # fail loudly instead of falling back to the classic renderer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            studio/requirements.txt
+      - name: Install ffmpeg, fonts, EGL
+        run: |
+          bash scripts/apt_install.sh ffmpeg fonts-dejavu-core libsndfile1
+          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
+      - name: Install dependencies and Blender (same pin as studio.yml)
+        run: |
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          pip install -q "bpy>=4.2,<5"
+          python -c "import bpy; print('bpy', bpy.app.version_string)"
+      - name: Contact sheets (flood, rain, grow, float)
+        run: |
+          mkdir -p out
+          for s in "shower day" "drivesafe golden" "gymday dusk" "sneeze day"; do
+            set -- $s
+            /usr/bin/time -v -o out/$1.time env CQ_WINDOW=23,38 CQ_KNOBS="{\"story\":\"$1\",\"light\":\"$2\",\"voice\":\"off\"}" \
+              python studio/town_video.py studio/songs/talk 3 out/$1.png --frames 0,12,60,150,250,330,420
+            grep -E "Elapsed|Maximum resident" out/$1.time
+          done
+      - name: One full video (12 s), timed
+        run: |
+          start=$(date +%s)
+          CQ_WINDOW=40,52 CQ_KNOBS='{"story":"roommates","light":"golden","voice":"off"}' python studio/town_video.py studio/songs/notta-problem 4 out/town_check.mp4
+          echo "full render: $(( $(date +%s) - start )) s for 12 s of video"
+          ffprobe -v error -show_entries format=duration:stream=codec_name -of compact out/town_check.mp4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: town-check
+          path: out/
+          retention-days: 7

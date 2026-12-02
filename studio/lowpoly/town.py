@@ -22,6 +22,7 @@ The rules (`rule`), each one value per step (values[k] after steps[k]; values[0]
   vanish  the kinds of thing in values[k] are gone (cars, trees, houses, people)  the hero is left alone
 """
 import json, math, os, random, sys
+import numpy as np
 import bpy
 from mathutils import Vector, Euler
 
@@ -29,11 +30,12 @@ HERE = os.path.dirname(os.path.abspath(__file__)); CACHE = os.path.join(HERE, 'c
 S = 4.0                    # one road tile is S metres
 
 SPAN = 10                  # the town spans tiles -SPAN..SPAN; roads where (i - 2) % 4 == 0, a ring road at the edge
-PERSON = 0.72              # a blocky character (2.4 units) at this scale is ~1.75 m
+PERSON = 0.9               # a blocky character (2.4 units) at this scale is ~2.2 m: toy proportions, readable on a phone
 CAR = 1.45
 HOUSE = 3.6
 OFFICE = 4.4
 CHAR_IDS = 'abcdefghijklmnopqr'
+G = 0.09                   # the pavement's top (road tiles: road 0.0-0.04, kerb and pavement 0.08): people and shadows stand here
 
 
 def kit(name, model):
@@ -62,19 +64,42 @@ def load(path):
     return LIB[path]
 
 
-def _dup(o, parent):
-    c = o.copy(); bpy.context.scene.collection.objects.link(c)
+def preload():
+    """Import every kit model up front, while the scene is empty: an import (and bpy.ops) slows down with every object
+    already in the scene, so importing as the town is built took most of the setup."""
+    names = [('suburban', 'building-type-%s' % c) for c in 'abcdefghijklmnopqrstu'] + [('suburban', 'tree-large'), ('suburban', 'tree-small')]
+    names += [('commercial', 'building-%s' % c) for c in 'abcdefghijklmn'] + [('commercial', 'building-skyscraper-%s' % c) for c in 'abcde']
+    names += [('roads', 'road-straight'), ('roads', 'road-crossroad-path')] + [('blocky', 'character-' + c) for c in CHAR_IDS]
+    names += [('cars', c) for c in ('sedan', 'taxi', 'police', 'van', 'suv', 'hatchback-sports', 'delivery', 'ambulance', 'truck', 'garbage-truck')]
+    for k, m in names:
+        p = kit(k, m)
+        if p: load(p)
+
+
+KIDS = {}
+
+
+def kids(o):
+    """o's descendants (bpy's children_recursive walks every object in the file on each call: cached here)."""
+    if o.name not in KIDS: KIDS[o.name] = list(o.children_recursive)
+    return KIDS[o.name]
+
+
+def _dup(o, parent, out):
+    c = o.copy(); bpy.context.scene.collection.objects.link(c); out.append(c)
     if parent is not None: c.parent = parent; c.matrix_parent_inverse = o.matrix_parent_inverse.copy()
-    for ch in o.children: _dup(ch, c)
+    for ch in o.children: _dup(ch, c, out)
     return c
 
 
 def place(path, loc=(0, 0, 0), rot=0.0, scale=1.0, mat=None):
     root = bpy.data.objects.new('i', None); bpy.context.scene.collection.objects.link(root)
-    for r in load(path): _dup(r, root)
+    made = []
+    for r in load(path): _dup(r, root, made)
+    KIDS[root.name] = made
     root.location = Vector(loc); root.rotation_euler = (0, 0, rot); root.scale = (scale,) * 3
     if mat is not None:
-        for o in root.children_recursive:
+        for o in made:
             if o.type == 'MESH' and o.material_slots:
                 o.material_slots[0].link = 'OBJECT'; o.material_slots[0].material = mat
     return root
@@ -91,74 +116,117 @@ def flat(name, rgb):
     return m
 
 
+SHAPES = {}
+
+
+def _shape(kind, rgb):
+    """One mesh per shape and colour, shared by every object of it (bpy.ops gets slower with every object in the scene)."""
+    key = (kind, tuple(round(c, 3) for c in rgb))
+    if key not in SHAPES:
+        if kind == 'cube':
+            v = [(x, y, z) for x in (-.5, .5) for y in (-.5, .5) for z in (-.5, .5)]
+            f = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+            me = bpy.data.meshes.new('cube'); me.from_pydata(v, [], f)
+        else:
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=kind[1], radius=1.0)
+            tmp = bpy.context.object; me = tmp.data; bpy.data.objects.remove(tmp)
+        me.materials.append(flat('c_%.2f_%.2f_%.2f' % tuple(rgb), rgb)); SHAPES[key] = me
+    return SHAPES[key]
+
+
 def cube(name, size, loc, rgb, parent=None):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
-    o = bpy.context.object; o.name = name; o.scale = size; o.data.materials.append(flat('c_%.2f_%.2f_%.2f' % tuple(rgb), rgb))
+    o = bpy.data.objects.new(name, _shape('cube', rgb)); bpy.context.scene.collection.objects.link(o)
+    o.location = loc; o.scale = size
     if parent: o.parent = parent
     return o
 
 
 def ico(name, r, loc, rgb, sub=1):
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub, radius=r, location=loc)
-    o = bpy.context.object; o.name = name; o.data.materials.append(flat('c_%.2f_%.2f_%.2f' % tuple(rgb), rgb))
+    o = bpy.data.objects.new(name, _shape(('ico', sub), rgb)); bpy.context.scene.collection.objects.link(o)
+    o.location = loc; o.scale = (r, r, r)
     return o
 
 
-def disc(r, loc, rgb):
-    """A contact shadow: a dark flat disc on the ground under a person or a car (Workbench's own shadows cost 2 s a frame)."""
-    bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=r, depth=0.02, location=loc)
-    o = bpy.context.object; o.data.materials.append(flat('shadow_%.2f' % rgb[0], rgb)); return o
 
 
 ROOF_SHIFTS = [None, (0.98, 0.55, 0.32), (0.95, 0.42, 0.42), (0.40, 0.55, 0.95), (0.62, 0.45, 0.85), (0.96, 0.72, 0.30)]
 
 
+def kit_material(kitname, model):
+    """The (one) textured material a kit model's meshes use."""
+    path = kit(kitname, model)
+    if path is None: return None
+    for r in load(path):
+        for o in [r] + list(r.children_recursive):
+            for sl in getattr(o, 'material_slots', []):
+                m = sl.material
+                if m and m.node_tree and any(n.type == 'TEX_IMAGE' and n.image for n in m.node_tree.nodes): return m
+    return None
+
+
+def recolour(base, name, fn):
+    """A copy of a kit material whose colour map is fn(pixels (h, w, 4) float, rows from the bottom)."""
+    img = next(n.image for n in base.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image)
+    w, h = img.size; px = np.empty(w * h * 4, np.float32); img.pixels.foreach_get(px); px = fn(px.reshape(h, w, 4).copy())
+    im2 = bpy.data.images.new(name, w, h, alpha=True); im2.pixels.foreach_set(px.ravel()); im2.pack()
+    m2 = base.copy(); m2.name = name
+    for n in m2.node_tree.nodes:
+        if n.type == 'TEX_IMAGE': n.image = im2
+    return m2
+
+
 def roof_variants():
     """The suburban kit paints every roof from one green swatch of its colour map: copies of the material whose map has
     that swatch recoloured give each house its own roof colour (orange, red, blue, purple, yellow)."""
-    src = kit('suburban', 'building-type-a'); load(src)
-    base = next((m for m in bpy.data.materials if m.node_tree and any(n.type == 'TEX_IMAGE' and n.image and 'colormap' in n.image.name for n in m.node_tree.nodes)), None)
+    base = kit_material('suburban', 'building-type-a')
     if base is None: return [None]
-    img = next(n.image for n in base.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image)
-    w, h = img.size; px = list(img.pixels[:])
     out = [None]
     for k, rgb in enumerate(ROOF_SHIFTS[1:]):
-        p = px[:]
-        # the roof swatch: x 0..1/8, y (from the top) 1/4..1/2 of the map; Blender's pixel rows start at the bottom
-        for y in range(h // 2, h * 3 // 4):
-            for x in range(0, w // 8):
-                i = (y * w + x) * 4; lum = 0.5 * p[i] + 0.8 * p[i + 1] * 0.6 + 0.2 * p[i + 2]
-                f = 0.55 + 0.9 * lum
-                p[i], p[i + 1], p[i + 2] = rgb[0] * f, rgb[1] * f, rgb[2] * f
-        im2 = bpy.data.images.new('roof%d' % k, w, h, alpha=True); im2.pixels = p
-        m2 = base.copy(); m2.name = 'roof%d' % k
-        for n in m2.node_tree.nodes:
-            if n.type == 'TEX_IMAGE': n.image = im2
-        out.append(m2)
+        def fn(p, rgb=rgb):
+            h, w = p.shape[:2]
+            sw = p[h // 2:h * 3 // 4, :w // 8]          # the roof swatch: x 0..1/8, y (from the top) 1/4..1/2
+            lum = 0.5 * sw[..., 0] + 0.48 * sw[..., 1] + 0.2 * sw[..., 2]
+            sw[..., :3] = np.array(rgb, np.float32) * (0.55 + 0.9 * lum)[..., None]
+            return p
+        out.append(recolour(base, 'roof%d' % k, fn))
+    return out
+
+
+WALLS = [(1.0, 0.90, 0.74), (1.0, 0.78, 0.70), (0.76, 0.95, 0.86), (0.86, 0.82, 1.0)]
+
+
+def wall_variants():
+    """The commercial kit's walls are greys: copies with the light greys turned to pastels (cream, peach, mint,
+    lavender), lightness kept, so the middle of town is not a block of grey."""
+    base = kit_material('commercial', 'building-a')
+    if base is None: return [None]
+    out = [None]
+    for k, tint in enumerate(WALLS):
+        def fn(p, tint=tint):
+            c = p[..., :3]; mx, mn = c.max(-1), c.min(-1); lum = c.mean(-1)
+            grey = (mx - mn < 0.10) & (lum > 0.28) & (lum < 0.85)
+            c[grey] = np.clip(lum[grey][:, None] * np.array(tint, np.float32) * 1.22, 0, 1)
+            return p
+        out.append(recolour(base, 'walls%d' % k, fn))
     return out
 
 
 # ---------------------------------------------------------------- people
 class Person:
     """A Kenney blocky character with its parts posed by hand: legs from the hips, arms from the shoulders."""
-    def __init__(self, cid, loc=(0, 0, 0), face=0.0, scale=PERSON, shadow=True):
+    def __init__(self, cid, loc=(0, 0, 0), face=0.0, scale=PERSON):
         self.root = place(kit('blocky', 'character-' + cid), loc, face, scale)
-        parts = {o.name.split('.')[0]: o for o in self.root.children_recursive}
+        parts = {o.name.split('.')[0]: o for o in kids(self.root)}
         self.legs = [parts.get('leg-left'), parts.get('leg-right')]
         self.arms = [parts.get('arm-left'), parts.get('arm-right')]
         self.torso, self.head = parts.get('torso'), parts.get('head')
         self.top = parts.get('root')
         self.scale = scale; self.base = Vector(loc); self.face = face
-        self.shadow = disc(0.55 * scale / PERSON, (loc[0], loc[1], 0.03), (0.30, 0.42, 0.30)) if shadow else None
         self.phase = (hash(cid) % 100) / 100 * 6.28
 
     def at(self, loc, face, scale=None):
         s = self.scale if scale is None else scale
         self.root.location = Vector(loc); self.root.rotation_euler = (0, 0, face); self.root.scale = (max(s, 1e-4),) * 3
-        if self.shadow:
-            self.shadow.location = (loc[0], loc[1], 0.03)                      # stays on the ground, shrinks as they rise
-            k = max(0.0, 1 - loc[2] / 6.0) * s / PERSON
-            self.shadow.scale = (max(k, 1e-4),) * 3
 
     def pose(self, t, mode='idle', amount=1.0):
         """mode: idle, walk, run, cheer (arms up), shock (arms out, leaning back), swim, sit. t in seconds."""
@@ -191,8 +259,8 @@ class Person:
 class Town:
     """Roads every 4 tiles (x or y = +-2, 6, 10 tiles), houses facing them, offices in the middle ring, an open square
     in the middle block for the story, the whole thing standing on a slab of earth."""
-    def __init__(self, r, roofs):
-        self.r = r; self.roofs = roofs
+    def __init__(self, r, roofs, walls=(None,)):
+        self.r = r; self.roofs = roofs; self.walls = walls
         self.lots = []        # dict(x, y, face, kind, root, h)
         self.trees = []
         self.build()
@@ -224,12 +292,12 @@ class Town:
                 else:
                     m = kit('suburban', r.choice(sub)); sc = HOUSE; kind = 'house'
                 if m is None: continue
-                root = place(m, (x, y, 0), face, sc, mat=r.choice(self.roofs) if kind == 'house' else None)
+                root = place(m, (x, y, 0), face, sc, mat=r.choice(self.roofs) if kind == 'house' else r.choice(self.walls))
                 self.lots.append(dict(x=x, y=y, face=face, kind=kind, root=root, h=None))
         bpy.context.view_layer.update()
         for lot in self.lots: lot['h'] = self.height_of(lot['root'])
         # the square: paving, four small trees at its corners, open for the story
-        cube('square', (3 * S - 0.4, 3 * S - 0.4, 0.06), (0, 0, 0.03), (0.90, 0.87, 0.80))
+        cube('square', (3 * S - 0.4, 3 * S - 0.4, G), (0, 0, G / 2), (0.90, 0.87, 0.80))
         for (x, y) in ((-4.6, 0.6), (4.6, -0.6), (0.6, 4.6), (-0.6, -4.6)):
             self.trees.append(place(kit('suburban', 'tree-small'), (x, y, 0.05), r.uniform(0, 6), S * 1.3))
         # the slab the town stands on: grass on top, earth sides
@@ -245,8 +313,163 @@ class Town:
 
     @staticmethod
     def height_of(root):
-        zs = [(o.matrix_world @ Vector(c)).z for o in root.children_recursive if o.type == 'MESH' for c in o.bound_box]
+        zs = [(o.matrix_world @ Vector(c)).z for o in kids(root) if o.type == 'MESH' for c in o.bound_box]
         return max(zs) if zs else 4.0
+
+
+# ---------------------------------------------------------------- shadows (projected: ~0.1 s a frame instead of Workbench's ~1.5 s)
+# Workbench's own shadows are stencil volumes: on a CPU they cost ~1.5 s a frame at any resolution (the cost is the
+# kits' geometry). Ours: the ground is drawn once from straight above in flat light (its albedo); a copy, darkened and
+# tinted blue, is the texture of one flat mesh just above the pavement, rebuilt each frame from the outline of every
+# caster projected along the sun onto the ground (a convex hull per object). So a shadow is exactly the ground under it,
+# darker, on grass, road and square alike, with no blending (Workbench only clips alpha).
+SUNS = {'day': (-0.95, 0.95, (0.64, 0.67, 0.80)), 'golden': (1.05, 0.72, (0.64, 0.62, 0.76)), 'dusk': (-1.75, 0.62, (0.60, 0.58, 0.74))}
+BAKE = 3072
+
+
+def hull(pts):
+    """Convex hull of 2-D points (numpy (n, 2)), monotone chain."""
+    pts = np.unique(np.round(pts, 2), axis=0)
+    if len(pts) < 3: return pts
+    def half(P):
+        out = []
+        for p in P:
+            while len(out) >= 2 and (out[-1][0] - out[-2][0]) * (p[1] - out[-2][1]) - (out[-1][1] - out[-2][1]) * (p[0] - out[-2][0]) <= 0: out.pop()
+            out.append(p)
+        return out
+    lo = half(pts); hi = half(pts[::-1])
+    return np.array(lo[:-1] + hi[:-1])
+
+
+class Shadows:
+    def __init__(self, edge, light):
+        az, el, self.tint = SUNS.get(light, SUNS['day'])
+        d = Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))      # towards the sun
+        self.sun = d; self.k = np.array([d.x / d.z, d.y / d.z], np.float32)
+        self.e = edge; self.roots = []; self.cache = {}; self.local = {}; self.level_mat = {}
+        me = bpy.data.meshes.new('shadow'); self.obj = bpy.data.objects.new('shadow', me)
+        bpy.context.scene.collection.objects.link(self.obj)
+        self.mat = None
+
+    def bake(self, hide):
+        """The ground's albedo from straight above, every caster hidden -> the darkened texture of the shadow mesh."""
+        sc = bpy.context.scene; sh = sc.display.shading; r = sc.render
+        keep = dict(x=r.resolution_x, y=r.resolution_y, light=sh.light, cav=sh.show_cavity, out=sh.show_object_outline, dof=sh.use_dof,
+                    film=r.film_transparent, cam=sc.camera, aa=sc.display.render_aa)
+        hidden = [o for h in hide for o in [h] + list(kids(h))]
+        for o in hidden: o.hide_render = True
+        self.obj.hide_render = True
+        cam = bpy.data.objects.new('bakecam', bpy.data.cameras.new('bakecam')); sc.collection.objects.link(cam)
+        cam.data.type = 'ORTHO'; cam.data.ortho_scale = 2 * self.e; cam.location = (0, 0, 80); cam.rotation_euler = (0, 0, 0); cam.data.clip_end = 200
+        sc.camera = cam; r.resolution_x = r.resolution_y = BAKE; sh.light = 'FLAT'; sh.show_cavity = False; sh.show_object_outline = False
+        sh.use_dof = False; r.film_transparent = False; sc.display.render_aa = 'OFF'
+        tmp = os.path.join(os.environ.get('TMPDIR', '/tmp'), 'town-bake-%d.png' % os.getpid())
+        r.filepath = tmp; r.image_settings.color_mode = 'RGB'; bpy.ops.render.render(write_still=True)
+        r.image_settings.color_mode = 'RGBA'
+        img = bpy.data.images.load(tmp)
+        px = np.empty(BAKE * BAKE * 4, np.float32); img.pixels.foreach_get(px); px = px.reshape(-1, 4)
+        px[:, :3] *= np.array(self.tint, np.float32); img.pixels.foreach_set(px.ravel()); img.pack(); os.remove(tmp)
+        r.resolution_x, r.resolution_y = keep['x'], keep['y']; sh.light = keep['light']; sh.show_cavity = keep['cav']
+        sh.show_object_outline = keep['out']; sh.use_dof = keep['dof']; r.film_transparent = keep['film']; sc.camera = keep['cam']
+        sc.display.render_aa = keep['aa']
+        bpy.data.objects.remove(cam)
+        for o in hidden: o.hide_render = False
+        self.obj.hide_render = False
+        m = bpy.data.materials.new('shadow'); m.use_nodes = True; nt = m.node_tree
+        t = nt.nodes.new('ShaderNodeTexImage'); t.image = img; b = nt.nodes.get('Principled BSDF')
+        if b: nt.links.new(t.outputs['Color'], b.inputs['Base Color'])
+        nt.nodes.active = t
+        self.mat = m
+
+    def on_level(self, rgb):
+        """The shadow on water or snow: that surface's colour, darkened."""
+        key = tuple(round(c, 3) for c in rgb)
+        if key not in self.level_mat:
+            self.level_mat[key] = flat('shadow_lvl_%.2f_%.2f_%.2f' % key, tuple(c * t for c, t in zip(rgb, self.tint)))
+        return self.level_mat[key]
+
+    def add(self, roots, moves=False):
+        """Casters: each root (an empty or a mesh) and the meshes under it. moves: its parts move under a still root
+        (people), so its outline is redrawn every frame; other casters only when their root moves."""
+        for r in roots:
+            if r is None: continue
+            meshes = [o for o in [r] + list(kids(r)) if o.type == 'MESH']
+            for o in meshes:
+                if o.data.name not in self.local:
+                    v = np.empty(len(o.data.vertices) * 3, np.float32); o.data.vertices.foreach_get('co', v)
+                    v = np.unique(np.round(v.reshape(-1, 3), 3), axis=0)
+                    self.local[o.data.name] = np.hstack([v, np.ones((len(v), 1), np.float32)])
+            self.roots.append((r, meshes, moves))
+
+    def update(self, level=0.0, level_rgb=None):
+        import time; t0 = time.time()
+        bpy.context.view_layer.update()
+        wet = level > 0.05 and level_rgb is not None
+        z0 = level + 0.15 if wet else G - 0.005
+        verts, faces = [], []
+        for r, meshes, moves in self.roots:
+            M = r.matrix_world
+            if M.translation.z < -20 or M.to_scale().x < 1e-3: continue
+            key = (tuple(round(x, 4) for row in M for x in row), round(level, 2))
+            c = self.cache.get(r.name)
+            if c is None or c[0] != key or moves:
+                pts = []
+                for o in meshes:
+                    if o.scale.x < 1e-3: continue
+                    W = self.local[o.data.name] @ np.array(o.matrix_world, np.float32).T
+                    if level > 0.05: W = W[W[:, 2] > level]                       # only what stands above the water/snow
+                    if not len(W): continue
+                    pts.append(W[:, :2] - (W[:, 2] - max(level, 0.0))[:, None] * self.k)
+                poly = hull(np.vstack(pts)) if pts else np.zeros((0, 2))
+                c = self.cache[r.name] = (key, np.clip(poly, -self.e + 0.05, self.e - 0.05) if len(poly) else poly)
+            poly = c[1]
+            if len(poly) < 3: continue
+            i0 = len(verts); verts.extend((float(x), float(y), z0) for x, y in poly); faces.append(tuple(range(i0, i0 + len(poly))))
+        me = self.obj.data; me.clear_geometry()
+        if not verts: return
+        me.from_pydata(verts, [], faces)
+        uvl = me.uv_layers.new(name='uv') if not me.uv_layers else me.uv_layers[0]
+        V = np.array(verts, np.float32); idx = np.empty(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', idx)
+        uvl.data.foreach_set('uv', ((V[idx, :2] + self.e) / (2 * self.e)).ravel())
+        if os.environ.get('CQ_TOWN_LOG'): print('shadows %d polys %.3f s' % (len(faces), time.time() - t0), flush=True)
+        mat = self.on_level(level_rgb) if wet else self.mat
+        if mat is not None:
+            if me.materials: me.materials[0] = mat
+            else: me.materials.append(mat)
+        me.update()
+
+
+class Level:
+    """Water or snow: a faceted surface (a triangulated grid whose vertices move each frame: waves, or drifts) over a
+    box that fills the town to the level (its sides show at the slab's edge)."""
+    def __init__(self, edge, rgb, snow, r):
+        self.snow = snow; self.e = e = edge - 0.05; n = 44
+        xs = np.linspace(-e, e, n + 1)
+        X, Y = np.meshgrid(xs, xs); self.X, self.Y = X.ravel().astype(np.float32), Y.ravel().astype(np.float32)
+        faces = []
+        for j in range(n):
+            for i in range(n):
+                a = j * (n + 1) + i; b = a + 1; c = a + n + 1; d = c + 1
+                faces += [(a, b, d), (a, d, c)] if (i + j) % 2 else [(a, b, c), (b, d, c)]
+        me = bpy.data.meshes.new('level'); me.from_pydata([(float(x), float(y), 0.0) for x, y in zip(self.X, self.Y)], [], faces)
+        me.materials.append(flat('lvl_%.2f_%.2f_%.2f' % rgb, rgb))
+        self.top = bpy.data.objects.new('level', me); bpy.context.scene.collection.objects.link(self.top)
+        self.box = cube('levelbox', (2 * e, 2 * e, 1.0), (0, 0, 0), tuple(c * 0.85 for c in rgb))
+        rr = np.random.default_rng(r.randint(0, 10 ** 6))
+        self.ph = rr.uniform(0, 6.28, len(self.X)).astype(np.float32); self.bump = rr.normal(0, 1, len(self.X)).astype(np.float32)
+        self.rgb = rgb
+
+    def set(self, L, t):
+        show = L > 0.02
+        self.top.hide_render = self.box.hide_render = not show
+        if not show: return
+        if self.snow:      # drifts: soft lumps, deeper as the snow gets deeper
+            z = L - 0.05 + 0.12 * min(1.0, L / 0.6) * (np.sin(self.X * 0.31 + 1.3) * np.cos(self.Y * 0.27) + 0.3 * self.bump)
+        else:              # waves: two crossing swells and a chop
+            z = L + 0.06 * np.sin(self.X * 0.45 + t * 1.6) + 0.05 * np.sin(self.Y * 0.38 - t * 1.2) + 0.03 * np.sin(self.ph + t * 3.0)
+        co = np.stack([self.X, self.Y, z.astype(np.float32)], 1).ravel()
+        self.top.data.vertices.foreach_set('co', co); self.top.data.update()
+        self.box.scale.z = max(L - 0.25, 0.01); self.box.location.z = max(L - 0.25, 0.01) / 2 - 0.02
 
 
 def lanes():
@@ -271,6 +494,11 @@ def along(loop, d):
 
 
 # ---------------------------------------------------------------- timing helpers
+def toward(frm, to):
+    """The heading (rotation about z) that turns a Kenney model (facing -y at 0) from frm towards to."""
+    return math.atan2(to[0] - frm[0], -(to[1] - frm[1]))
+
+
 def clamp(x, a=0.0, b=1.0): return a if x < a else b if x > b else x
 def smooth(u): u = clamp(u); return u * u * (3 - 2 * u)
 def out_cubic(u): u = clamp(u); return 1 - (1 - u) ** 3
@@ -344,7 +572,7 @@ def mound(n, size, base=5.5, rng=None):
         pts.sort()
         for _d, x, y in pts:
             jx, jy = (rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3)) if rng else (0, 0)
-            out.append((x + jx, y + jy, 0.06 + layer * size * 0.55))
+            out.append((x + jx, y + jy, G + layer * size * 0.55))
         layer += 1
     return out[:n]
 
@@ -357,11 +585,15 @@ class Story:
         self.steps = plan['steps']; self.values = plan['values']; self.payoff = plan['payoff']
         self.dur = int(0.4 * self.fps)
         r = self.r
-        self.town = Town(r, roof_variants())
+        self.town = Town(r, roof_variants(), wall_variants())
+        self.shadows = Shadows(self.town.edge, plan.get('light'))
+        statics = [l['root'] for l in self.town.lots] + list(self.town.trees)
+        self.shadows.bake(statics); self.shadows.add(statics)
+        self.level, self.level_rgb = 0.0, None
         self.clouds = clouds(r, plan.get('az0', 0.0))
         cids = list(CHAR_IDS); r.shuffle(cids)
         self.hero_cid = cids[0]
-        self.hero = Person(cids[0], (0, 0.8, 0.06), 0.0)                     # "you": in the square, facing the camera side
+        self.hero = Person(cids[0], (0, 0.8, G), 0.0)                     # "you": in the square, facing the camera side
         self.people = []                                                      # (Person, path, offset, speed)
         for k in range(18):
             seg = self.walk_path(r); p = Person(cids[1 + k % (len(cids) - 1)], (seg[0][0], seg[0][1], 0), 0)
@@ -372,10 +604,13 @@ class Story:
         for k in range(12):
             loop = loops[k % len(loops)]
             c = place(kit('cars', r.choice(names)), (0, 0, 0), 0, CAR)
-            sh = disc(1.5, (0, 0, 0.03), (0.33, 0.33, 0.37))
-            self.cars.append(dict(o=c, sh=sh, loop=loop, d0=r.uniform(0, 200), v=r.uniform(6.5, 9.0)))
+            self.cars.append(dict(o=c, loop=loop, d0=r.uniform(0, 200), v=r.uniform(6.5, 9.0)))
         self.extra = []                                                        # the rule's own things
         getattr(self, 'init_' + self.rule)()
+        self.shadows.add([self.hero.root] + [q['p'].root for q in self.people], moves=True)
+        self.shadows.add([c['o'] for c in self.cars])
+        self.shadows.add([getattr(self, 'grow_obj', None)] + [o for o, _p, _k in getattr(self, 'copies', [])] +
+                         [d['o'] for d in getattr(self, 'drops', [])] + [b['o'] for b in getattr(self, 'blocks', [])])
 
     def walk_path(self, r):
         a = r.choice([-2, 2]) * S; off = r.choice([-2.1, 2.1])            # the pavements of the roads round the square
@@ -391,14 +626,13 @@ class Story:
         for c in self.cars:
             tt = t if frozen_cars is None else min(t, frozen_cars)
             (x, y), h = along(c['loop'], c['d0'] + c['v'] * tt)
-            c['o'].location = (x, y, 0.06); c['o'].rotation_euler = (0, 0, h + math.pi / 2)
-            c['sh'].location = (x, y, 0.035); c['sh'].scale = (0.9, 1.6, 1); c['sh'].rotation_euler = (0, 0, h)
+            c['o'].location = (x, y, 0.07); c['o'].rotation_euler = (0, 0, h + math.pi / 2)
         for q in self.people:
             (x0, y0), (x1, y1) = q['seg']; L = math.dist((x0, y0), (x1, y1))
             d = (q['off'] * 2 * L + q['speed'] * t) % (2 * L); fwd = d < L; u = d / L if fwd else 2 - d / L
             x, y = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
             ang = math.atan2(y1 - y0, x1 - x0) * 1 + (0 if fwd else math.pi)
-            q['pos'] = (x, y); q['p'].at((x, y, 0.06), ang + math.pi / 2); q['p'].pose(t, 'walk')
+            q['pos'] = (x, y); q['p'].at((x, y, G), ang + math.pi / 2); q['p'].pose(t, 'walk')
         for root, base, sp in self.clouds:
             root.location = base + Vector((t * sp, 0, 0))
 
@@ -412,11 +646,11 @@ class Story:
             dt = (f - since) / self.fps
             look = math.atan2(-dy, -dx) + math.pi / 2
             if dt < 0.5:
-                q['p'].at((x, y, 0.06), look); q['p'].pose(t, 'shock')
+                q['p'].at((x, y, G), look); q['p'].pose(t, 'shock')
             else:
                 run = (dt - 0.5) * 5.5; nx, ny = x + dx / d * run, y + dy / d * run
                 lim = self.town.edge - 2; nx, ny = clamp(nx, -lim, lim), clamp(ny, -lim, lim)
-                q['p'].at((nx, ny, 0.06), look + math.pi); q['p'].pose(t, 'run')
+                q['p'].at((nx, ny, G), look + math.pi); q['p'].pose(t, 'run')
 
     def hero_pose(self, f, mode=None):
         t = self.t(f)
@@ -427,21 +661,21 @@ class Story:
     # ---- grow: one thing gets bigger every step
     def init_grow(self):
         s = self.subject
-        if s == 'car': o = place(kit('cars', 'sedan'), (0, -1.5, 0.06), 0.4, CAR); self.base_h = 1.9
-        elif s == 'tree': o = place(kit('suburban', 'tree-large'), (0, -1.5, 0.06), 0, S * 1.5); self.base_h = 4.6
-        elif s == 'house': o = place(kit('suburban', 'building-type-c'), (0, -1.5, 0.06), 0, HOUSE); self.base_h = 4.2
+        if s == 'car': o = place(kit('cars', 'sedan'), (0, -1.5, G), 0.4, CAR); self.base_h = 1.9
+        elif s == 'tree': o = place(kit('suburban', 'tree-large'), (0, -1.5, G), 0, S * 1.5); self.base_h = 4.6
+        elif s == 'house': o = place(kit('suburban', 'building-type-c'), (0, -1.5, G), 0, HOUSE); self.base_h = 4.2
         else:
-            self.grower = self.hero; self.base_h = 1.75; self.hero.root.location = (0, -1.5, 0.06); return
+            self.grower = self.hero; self.base_h = 1.75; self.hero.root.location = (0, -1.5, G); return
         self.grower = None; self.grow_obj = o; self.base_scale = o.scale[0]
 
     def frame_grow(self, f):
         v = stepped(f, self.steps, self.values, self.dur * 1.4, ease=out_back, logscale=True)
         self.live(f)
         if self.grower is not None:
-            self.hero.at((0, -1.5, 0.06), 0.0, PERSON * v); self.hero.pose(self.t(f), 'shock' if v > 1.5 else 'idle', 0.6)
+            self.hero.at((0, -1.5, G), 0.0, PERSON * v); self.hero.pose(self.t(f), 'shock' if v > 1.5 else 'idle', 0.6)
         else:
             self.grow_obj.scale = (self.base_scale * v,) * 3; self.hero_pose(f)
-            self.hero.at((3.2, -3.0, 0.06), 0.6 + math.pi)
+            self.hero.at((3.2, -3.0, G), toward((3.2, -3.0), (0, -1.5)) + 0.3)
         self.react(f, since=self.steps[1] if len(self.steps) > 1 else self.steps[0])
         h = self.base_h * v
         return Vector((0, -1.5, h * 0.5)), max(h, 3.0)
@@ -455,7 +689,7 @@ class Story:
                 if max(abs(x), abs(y)) > SPAN * S: continue
                 on_road = min(abs(abs(x) % (4 * S) - 2 * S), abs(abs(y) % (4 * S) - 2 * S)) < 2.6
                 in_square = max(abs(x), abs(y)) < 1.5 * S - 0.6
-                if in_square or on_road: spots.append((math.hypot(x, y) + r.uniform(0, 1.5), x + r.uniform(-0.3, 0.3), y + r.uniform(-0.3, 0.3), 0.06))
+                if in_square or on_road: spots.append((math.hypot(x, y) + r.uniform(0, 1.5), x + r.uniform(-0.3, 0.3), y + r.uniform(-0.3, 0.3), G))
         spots.sort()
         roofs = [(0, l['x'] + r.uniform(-1, 1), l['y'] + r.uniform(-1, 1), l['h']) for l in self.town.lots if l['kind'] == 'house']
         r.shuffle(roofs)
@@ -473,8 +707,8 @@ class Story:
                     on_x = abs(abs(y) % (4 * S) - 2 * S) < 1.6                 # a road running along x: park across it
                     on_y = abs(abs(x) % (4 * S) - 2 * S) < 1.6
                     sq = max(abs(x), abs(y)) < 1.5 * S - 1.5
-                    if sq or on_y: rows.append((math.hypot(x, y), x, y, 0.06, 0.0))
-                    elif on_x: rows.append((math.hypot(x, y) + 0.5, y * 0 + x, y, 0.06, math.pi / 2))
+                    if sq or on_y: rows.append((math.hypot(x, y), x, y, G, 0.0))
+                    elif on_x: rows.append((math.hypot(x, y) + 0.5, x, y, G, math.pi / 2))
             rows.sort(); self.car_rot = [rt for *_x, rt in rows]
             self.spots = [(x, y, z) for _d, x, y, z, _r in rows]
         for k, (x, y, z) in enumerate(self.spots[:n]):
@@ -482,7 +716,7 @@ class Story:
                 o = place(kit('cars', 'sedan'), (x, y, z), self.car_rot[k] + r.choice([0, math.pi]) + r.uniform(-0.08, 0.08), CAR); o.scale = (1e-4,) * 3
                 self.copies.append((o, None, k))
             else:
-                p = Person(self.hero_cid, (x, y, z), r.uniform(0, 6.28), shadow=z < 1)
+                p = Person(self.hero_cid, (x, y, z), r.uniform(0, 6.28))
                 p.root.scale = (1e-4,) * 3; self.copies.append((p.root, p, k))
 
     def frame_clone(self, f):
@@ -499,7 +733,6 @@ class Story:
             sc = (PERSON if p else CAR) * max(show, 1e-4)
             o.scale = (sc,) * 3
             if p: p.pose(t + k * 0.13, 'cheer' if k % 3 == 0 and f > self.payoff else 'idle')
-            if p and p.shadow: p.shadow.scale = (max(show, 1e-4),) * 3
         self.hero_pose(f, 'cheer' if f >= self.payoff else None)
         n = stepped(f, self.steps, self.values, self.dur)
         rad = math.sqrt(max(1.0, n)) * (1.4 if self.subject != 'car' else 4.0)
@@ -541,6 +774,27 @@ class Story:
             top = max(top, up)
         return Vector((0, 0, 2 + top * 0.45)), 14 + top * 1.2
 
+    def hero_head(self):
+        h = self.hero.head or self.hero.root
+        return h.matrix_world.translation + Vector((0, 0, 0.35 * self.hero.root.scale.z / PERSON))
+
+    def events(self):
+        """What the sound design needs, in frames: landings (thuds), pop-ins and vanishings (pops); the rule's own
+        sound on each step (grow: a stretch, flood: a splash, snow: a soft whoosh, float: a lift) comes from rule+steps."""
+        ev = dict(rule=self.rule, steps=list(self.steps), payoff=self.payoff, hits=sorted(getattr(self, 'hits', [])), pops=[])
+        if self.rule == 'float':
+            ev['hits'] = sorted(self.payoff + int(math.sqrt(2 * q['h'] / 30) * self.fps) for q in self.floaters)
+        if self.rule == 'clone':
+            for o, p, k in self.copies:
+                st = next((j for j, v in enumerate(self.values) if v > k), None)
+                if st:
+                    s = self.steps[st - 1]; lo = self.values[st - 1]; hi = self.values[st]
+                    ev['pops'].append(s + int((k - lo) / max(1, hi - lo) * 0.6 * self.fps))
+        if self.rule == 'vanish':
+            ev['pops'] = [at for _o, at, _sc in self.gone.values()]
+        ev['pops'] = sorted(ev['pops'])
+        return ev
+
     def shake(self, f):
         """Camera shake: at the payoff of float (everything lands) and on every landing in rain/stack."""
         if self.rule == 'float' and f >= self.payoff: return 0.6 * math.exp(-(f - self.payoff - 10) / 8.0) if f > self.payoff + 6 else 0.0
@@ -549,9 +803,9 @@ class Story:
 
     # ---- flood / snow: a level that rises a step at a time
     def init_flood(self):
-        e = self.town.edge - 0.05
-        col = (0.42, 0.74, 0.92) if self.rule == 'flood' else (0.97, 0.97, 1.0)
-        self.water = cube('level', (2 * e, 2 * e, 1.0), (0, 0, 0), col)
+        e = self.town.edge
+        col = (0.20, 0.55, 0.88) if self.rule == 'flood' else (0.95, 0.97, 1.0)
+        self.water = Level(e, col, self.rule == 'snow', self.r); self.level_rgb = col
         self.flakes = []
         if self.rule == 'snow':
             for k in range(160):
@@ -564,7 +818,7 @@ class Story:
         stop = next((self.t(s) for s, v in zip(self.steps, self.values[1:]) if v > 0.3), None)
         self.live(f, frozen_cars=stop)
         t = self.t(f)
-        self.water.scale.z = max(L, 0.01); self.water.location.z = max(L, 0.01) / 2 - 0.02
+        self.water.set(L, t); self.level = L
         snow = self.rule == 'snow'
         for c in self.cars:
             if not snow and L > 0.5:
@@ -575,7 +829,7 @@ class Story:
                 p.root.location.z = L - 1.2 + 0.08 * math.sin(t * 3 + p.phase); p.pose(t, 'swim')
             elif snow and p is self.hero and L > 0.2:
                 p.root.location.z = L; p.pose(t, 'shock' if f < self.payoff else 'cheer')
-        if not snow and self.hero.root.location.z < 0.06: self.hero_pose(f)
+        if not snow and self.hero.root.location.z < G + 0.01: self.hero_pose(f)
         if snow:
             if f < self.steps[0]: self.hero_pose(f)
             for o, x, y, z0, v in self.flakes:
@@ -598,7 +852,7 @@ class Story:
             if model:
                 o = place(kit(model[0], r.choice(model[1])), (0, 0, -100), r.uniform(0, 6.3), {'car': CAR * 0.9, 'house': HOUSE * 0.7, 'tree': S * 1.3}[s])
             else:
-                o = Person(r.choice(CHAR_IDS), (0, 0, -100), r.uniform(0, 6.3), shadow=False).root
+                o = Person(r.choice(CHAR_IDS), (0, 0, -100), r.uniform(0, 6.3)).root
             st = next(j for j, v in enumerate(self.values) if v > k)
             s0 = self.steps[st - 1] if st > 0 else 0; lo = self.values[st - 1] if st > 0 else 0; hi = self.values[st]
             land = s0 + int((k - lo) / max(1, hi - lo) * 0.9 * self.fps) + 6
@@ -607,7 +861,7 @@ class Story:
         self.top_of = lambda f: max([d['pos'][2] for d in self.drops if d['land'] <= f] or [0.0])
 
     def frame_rain(self, f):
-        self.live(f); self.hero.at((6.5, -6.5, 0.06), 0.8); self.hero_pose(f, 'shock' if f >= self.steps[0] else None)
+        self.live(f); self.hero.at((6.5, -6.5, G), toward((6.5, -6.5), (0, 0)) + 0.35); self.hero_pose(f, 'shock' if f >= self.steps[0] else None)
         self.react(f, radius=14, since=self.steps[0])
         for d in self.drops:
             o, (x, y, z) = d['o'], d['pos']; dt = (d['land'] - f) / self.fps
@@ -621,7 +875,7 @@ class Story:
     # ---- stack: houses on top of each other in the square
     def init_stack(self):
         r = self.r; n = int(max(self.values)); self.blocks, self.hits = [], []
-        z = 0.06
+        z = G
         for k in range(n):
             m = kit('suburban', 'building-type-%s' % r.choice('abcdefghijklmnopqrstu'))
             o = place(m, (0, 0, -100), r.choice([0, math.pi / 2, math.pi, -math.pi / 2]), HOUSE * 0.85, mat=r.choice(self.town.roofs))
@@ -633,7 +887,7 @@ class Story:
         self.tower = lambda f: max([b['z'] + 3.6 for b in self.blocks if b['land'] <= f] or [0.0])
 
     def frame_stack(self, f):
-        self.live(f); self.hero.at((4.5, -5.0, 0.06), 0.7); self.hero_pose(f, 'cheer' if f >= self.payoff else None)
+        self.live(f); self.hero.at((4.5, -5.0, G), toward((4.5, -5.0), (0, 0)) + 0.35); self.hero_pose(f, 'cheer' if f >= self.payoff else None)
         t = self.t(f); h = self.tower(f)
         for b in self.blocks:
             o = b['o']; dt = (b['land'] - f) / self.fps
@@ -648,8 +902,8 @@ class Story:
 
     # ---- vanish: one kind of thing after another is gone
     def init_vanish(self):
-        self.groups = {'cars': [c['o'] for c in self.cars] + [c['sh'] for c in self.cars], 'trees': list(self.town.trees),
-                       'houses': [l['root'] for l in self.town.lots], 'people': [q['p'].root for q in self.people] + [q['p'].shadow for q in self.people if q['p'].shadow]}
+        self.groups = {'cars': [c['o'] for c in self.cars], 'trees': list(self.town.trees),
+                       'houses': [l['root'] for l in self.town.lots], 'people': [q['p'].root for q in self.people]}
         self.gone = {}
         for k, g in enumerate(self.values[1:]):
             for j, o in enumerate(self.groups.get(g, [])):
@@ -671,13 +925,19 @@ def aim(cam, frm, at, roll=0.0):
     cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler(); cam.rotation_euler.rotate_axis('Z', roll)
 
 
-def shot_list(rule, r, n_steps):
-    """The camera's plan: a shot for the hook, one per step (cut on the step's beat), one for the payoff."""
-    pool = {'grow': ['low', 'hero', 'top', 'low', 'hero'], 'clone': ['street', 'hero', 'top', 'hero', 'street'], 'float': ['low', 'hero', 'top', 'hero'],
-            'flood': ['street', 'hero', 'low', 'hero'], 'snow': ['street', 'hero', 'low', 'hero'], 'rain': ['low', 'hero', 'top', 'hero'],
-            'stack': ['low', 'hero', 'low', 'hero'], 'vanish': ['hero', 'top', 'hero', 'top']}[rule]
+def shot_list(rule, r, n_cuts, giant=False):
+    """The camera's plan: the opening (from frame 0, the first step lands in it), one shot per later step (a cut on the
+    step's beat) and the payoff's pull-back. 'face' is the hero's reaction, close; 'close' is the subject from near the
+    ground, so the people read at phone size."""
+    pool = {'grow': ['low', 'close', 'top', 'face', 'hero'], 'clone': ['street', 'face', 'close', 'top', 'hero'],
+            'float': ['low', 'face', 'close', 'hero'], 'flood': ['street', 'face', 'close', 'hero'], 'snow': ['street', 'face', 'close', 'hero'],
+            'rain': ['low', 'face', 'close', 'hero'], 'stack': ['low', 'face', 'close', 'hero'], 'vanish': ['close', 'face', 'top', 'hero']}[rule]
+    if giant: pool = [k for k in pool if k != 'face']
     k = r.randint(0, 1)
-    return ['hook'] + [pool[(k + j) % len(pool)] for j in range(n_steps)] + ['wide']
+    return ['open'] + [pool[(k + j) % len(pool)] for j in range(max(0, n_cuts - 2))] + ['wide']
+
+
+WHIP = 6          # frames a cut's whip pan takes to settle
 
 
 def framing(kind, f, start, end, focus, ext, fps, az0, adj=(0.0, 0.0)):
@@ -690,23 +950,30 @@ def framing(kind, f, start, end, focus, ext, fps, az0, adj=(0.0, 0.0)):
         # ~14 m out along a diagonal sees the square with nothing in the way
         diag = math.pi / 4 + round((az0 + da - math.pi / 4) / (math.pi / 2)) * math.pi / 2
         low = kind == 'low'
-        az = diag + (0.05 + 0.04 * t if low else -0.12 + 0.07 * t)
-        hd = min(13.5, (6 + ext * 0.8) if low else (7 + ext * 0.5)) - (0.8 * smooth(u) if not low else 0)
+        az = diag + (0.05 + 0.06 * t if low else -0.12 + 0.09 * t)
+        hd = min(13.5, (6 + ext * 0.8) if low else (7 + ext * 0.5)) - 1.2 * smooth(u)
         z = (1.0 + min(5.0, ext * 0.12)) if low else (2.6 + min(8.0, ext * 0.3))
         frm = Vector((fx + math.sin(az) * hd, fy - math.cos(az) * hd, z))
         at = Vector((fx, fy, fz * (1.0 if low else 0.8)))
         return frm, at, (19 if low else 26), (4.0 if low else 2.4)
-    if kind == 'hook':                                                  # the opening: close on the square, pushing in
-        lens = 45; az = az0 + 0.08 * t; el = math.radians(44); d = 14 + ext * 2.6 - 3 * smooth(u)
+    if kind == 'open':                                                  # the hook: close and already moving at frame 0, settling in 1 s,
+        lens = 28; s1 = out_cubic(t / 1.1)                              # down a diagonal (its corner lots are empty: nothing in front)
+        diag = math.copysign(math.pi / 4, az0 + da or 1.0)            # one of the two front diagonals: the hero faces this way
+        az = diag - 0.5 + 0.5 * s1 + 0.05 * t; el = math.radians(34 - 8 * s1); d = min(15.0, 7 + ext * 0.7) * (0.8 + 0.2 * s1)
+    elif kind == 'close':                                               # near the ground, three-quarter, a slow push
+        diag = math.copysign(math.pi / 4, az0 + da or 1.0)             # down a front diagonal, never through a block
+        lens = 28; az = diag - da + 0.12 * t; el = math.radians(16); d = min(13.0, 6.5 + ext * 0.6) - 1.2 * smooth(u)
+    elif kind == 'face':                                                # the hero's reaction, from in front (az0 is their heading here)
+        lens = 38; az = az0 + 0.5 + 0.10 * t; el = math.radians(10); d = 6.0 - 0.9 * smooth(u)
     elif kind == 'hero':                                                # three-quarter view from above, a slow orbit and push
-        lens = 45; az = az0 + 0.10 * t; el = math.radians(50); d = 24 + ext * 2.3 - 3 * smooth(u)
+        lens = 40; az = az0 + 0.12 * t; el = math.radians(46); d = 18 + ext * 2.0 - 3 * smooth(u)
     elif kind == 'top':                                                 # nearly straight down, turning
-        lens = 35; az = az0 + 0.16 * t; el = math.radians(70); d = 26 + ext * 2.2
-    else:                                                               # payoff: pull back and rise from the hero framing
-        lens = 40; az = az0 + 0.07 * t; el = math.radians(42 + 10 * smooth(u)); d = (30 + ext * 2.3) * (1 + 0.45 * smooth(u))
+        lens = 35; az = az0 + 0.20 * t; el = math.radians(70); d = 22 + ext * 2.0
+    else:                                                               # payoff: pull back and rise
+        lens = 40; az = az0 + 0.09 * t; el = math.radians(36 + 14 * smooth(u)); d = (24 + ext * 2.2) * (1 + 0.55 * smooth(u))
     az += da; el = min(math.radians(84), el + de)
     frm = Vector((fx + math.sin(az) * math.cos(el) * d, fy - math.cos(az) * math.cos(el) * d, fz + math.sin(el) * d))
-    fstop = {'wide': 1.0, 'hero': 1.4, 'hook': 1.6, 'top': 1.4}[kind] * max(1.0, d / 60) ** 0.5
+    fstop = {'wide': 1.0, 'hero': 1.4, 'open': 2.4, 'top': 1.4, 'close': 2.8, 'face': 2.0}[kind] * max(1.0, d / 60) ** 0.5
     return frm, Vector((fx, fy, fz)), lens, fstop
 
 
@@ -735,31 +1002,48 @@ def main():
     plan = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc, cam = setup(plan)
+    preload()
     r = random.Random(plan['seed'] + 7)
     plan['az0'] = az0 = r.uniform(-0.7, 0.7)
     st = Story(plan)
-    shots = shot_list(plan['rule'], r, len(plan['steps']))
-    cuts = [0] + list(plan['steps']) + [plan['payoff']]
+    cuts = [0] + list(plan['steps'][1:]) + [plan['payoff']]             # the first step lands inside the opening shot
+    giant = plan['rule'] == 'grow' and (plan.get('subject') or 'person') == 'person'
+    shots = shot_list(plan['rule'], r, len(cuts), giant)
+    whips = [(c, r.choice([-1, 1])) for c in cuts[1:]]
+    json.dump(dict(st.events(), cuts=cuts[1:], whips=whips, shots=shots), open(os.path.join(out, 'events.json'), 'w'))
     only = set(plan.get('only') or [])
-    movers = [c['o'] for c in st.cars] + [c['sh'] for c in st.cars] + [q['p'].root for q in st.people]
+    movers = [c['o'] for c in st.cars] + [q['p'].root for q in st.people]
     ext_s, chosen = None, {}
     for f in range(plan['n']):
         focus, ext = getattr(st, 'frame_' + plan['rule'])(f)
+        if not only or f in only or f + 1 in only: st.shadows.update(st.level, st.level_rgb)
         ext_s = ext if ext_s is None else ext_s + (ext - ext_s) * 0.18          # the camera follows the size smoothly: a dolly, not a jump
         k = max(j for j, c in enumerate(cuts) if c <= f)
         start = cuts[k]; end = cuts[k + 1] if k + 1 < len(cuts) else plan['n']
         a = az0 + (0.0, 0.6, -0.6, 0.3, -0.3, 0.0)[k % 6]
+        want = shots[min(k, len(shots) - 1)]
+        fc, ex = (st.hero_head() - Vector((0, 0, 0.5)), 1.5) if want == 'face' else (focus, ext_s)
+        if want == 'face': a = st.hero.root.rotation_euler.z + (0.0, 0.4, -0.4)[k % 3]
         if k not in chosen:                                              # a new shot: make sure it sees its subject
             bpy.context.view_layer.update()
-            chosen[k] = clear(shots[min(k, len(shots) - 1)], f, start, end, focus, ext_s, st.fps, a)
+            chosen[k] = clear(want, f, start, end, fc, ex, st.fps, a)
         kind, adj = chosen[k]
-        frm, at, lens, fstop = framing(kind, f, start, end, focus, ext_s, st.fps, a, adj)
+        if kind != want: fc, ex = focus, ext_s
+        if k > 0 and f - start < WHIP:                                   # a whip pan into the new shot, on the beat
+            adj = (adj[0], adj[1] + whips[k - 1][1] * 0.5 * (1 - (f - start) / WHIP) ** 2)
+        frm, at, lens, fstop = framing(kind, f, start, end, fc, ex, st.fps, a, adj)
         sh = st.shake(f)
         if sh: frm = frm + Vector((math.sin(f * 7.3), math.cos(f * 6.1), math.sin(f * 5.2))) * sh
+        last = max([s_ for s_ in plan['steps'] + [plan['payoff']] if s_ <= f] or [-99])
+        lens *= 1 + 0.14 * math.exp(-(f - last) / 5.0) if f - last < 25 else 1     # a punch-in on every step
         cam.data.lens = lens; aim(cam, frm, at)
         cam.data.dof.focus_distance = (at - frm).length; cam.data.dof.aperture_fstop = fstop
-        for o in movers:                                                 # a car or a walker passing right in front of the lens
-            for c in [o] + list(o.children_recursive): c.hide_render = (o.matrix_world.translation - frm).length < 8.0
+        seg = at - frm; L2 = max(seg.length_squared, 1e-6)
+        for o in movers:                                                 # a car or a walker between the lens and the subject
+            p_ = o.matrix_world.translation; u_ = clamp((p_ - frm).dot(seg) / L2, 0.0, 1.0)
+            near = (p_ - frm).length < 4.0 or (u_ < 0.85 and (p_ - (frm + seg * u_)).length < 2.6 + 0.08 * (p_ - frm).length)
+            if o.hide_render != near:
+                for c in [o] + kids(o): c.hide_render = near
         if only and f not in only: continue
         if only: print('cam', f, kind, tuple(round(x, 1) for x in cam.location), round(ext_s, 1), flush=True)
         sc.render.filepath = os.path.join(out, '%05d.png' % f)

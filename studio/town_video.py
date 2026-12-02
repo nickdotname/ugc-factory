@@ -35,7 +35,8 @@ W, H, FPS = 1080, 1920, 30
 RW, RH = 720, 1280                        # Blender renders at this size; scaled up under the words
 SAFE_TOP, SAFE_BOTTOM = 250, H - 420      # Instagram's own chrome sits outside this band
 STORIES = os.path.join(HERE, 'lowpoly', 'whatif.txt')
-HOOK_MIN, STEP_MIN, PAYOFF_MIN = 2.0, 1.25, 2.6     # seconds: the premise alone, the least between steps, the payoff's hold
+HOOK_MIN, STEP_MIN, PAYOFF_MIN = 0.33, 1.25, 2.6    # seconds: the first step lands on the first beat after this (the rule is
+                                                    # acted out from the opening second, under the premise), the least between steps, the payoff's hold
 MAX_LEN = 18.0                            # a longer stretch is cut to this: a story's steps a beat or two apart, not five seconds
 SKIES = {   # top, horizon; the grade multiplies the town
     'day': ((118, 178, 238), (214, 236, 250), (1.0, 1.0, 1.0)),
@@ -102,10 +103,9 @@ class Video:
         self.beats = [(b, int(round(fr))) for b, fr in a['beats'] if 0 <= fr < n]
         self.story = bank[self.name]
         self.voices, self.vdir = [], None
-        hook = HOOK_MIN
-        if self.voice == 'on':
-            hook = self.speak_premise() or HOOK_MIN
-        self.plan_steps(hook)
+        self.events = None
+        if self.voice == 'on': self.speak_premise()
+        self.plan_steps(HOOK_MIN)                  # the steps play under the premise's narration: no waiting for it
         song = json.load(open(os.path.join(song_dir, 'song.json')))
         self.credit = '♪ %s — %s' % (song.get('title', self.slug).lower(), song.get('artist', 'Close Quarters').lower())
         self.f_prem = font('Montserrat-ExtraBold.ttf', 66); self.f_label = font('Montserrat-ExtraBold.ttf', 92)
@@ -118,7 +118,7 @@ class Video:
 
     # ---------------------------------------------------------------- timing
     def speak_premise(self):
-        """The premise read aloud from 0.1 s: returns when the first step may land (after the words), or None."""
+        """The premise read aloud from 0.1 s (over the first steps), the payoff line at the payoff: True, or None."""
         import voice as narr
         self.vdir = tempfile.mkdtemp(prefix='town-voice-')
         try:
@@ -129,7 +129,7 @@ class Video:
         except narr.VoiceUnavailable as exc:
             print('no voice tonight: %s' % exc, flush=True); self.voice = K.CHOSEN['voice'] = 'off'; self.cleanup(); return None
         self.voices = [(wav, 0.1, dur), (pw, None, pd)]
-        return max(HOOK_MIN, 0.1 + dur + 0.15)
+        return True
 
     def plan_steps(self, hook):
         """Steps on beats: the first after the hook, the payoff with PAYOFF_MIN (and its narration) left after it, as
@@ -183,6 +183,18 @@ class Video:
         p = subprocess.Popen([sys.executable, os.path.join(HERE, 'lowpoly', 'town.py'), os.path.join(tmp, 'plan.json'), tmp], stdout=log, stderr=subprocess.STDOUT)
         return p, tmp
 
+    def read_events(self, p, tmp):
+        """town.py's events.json (cuts, whips, landings, pop-ins), written before its first frame."""
+        path = os.path.join(tmp, 'events.json')
+        while not os.path.exists(path) and p.poll() is None: time.sleep(0.1)
+        try: self.events = json.load(open(path))
+        except (OSError, ValueError): self.events = {}
+        return self.events
+
+    def sound_events(self):
+        ev = dict(self.events or {}); ev['labels'] = list(self.steps) + [self.payoff]
+        return ev
+
     def frames_of(self, p, tmp, wanted):
         """Yield (i, RGBA array) as Blender writes them; frame i is complete once frame i+1 exists or Blender has exited."""
         wanted = list(wanted)
@@ -199,11 +211,24 @@ class Video:
             im = np.asarray(Image.open(path).convert('RGBA'), dtype=np.float32); os.remove(path)
             yield i, im
 
+    def whip(self, i, rgb):
+        """Motion blur on a cut's whip pan: the frame smeared sideways, strongest on the cut, gone after WHIP frames."""
+        for c, sgn in (self.events or {}).get('whips', []):
+            k = i - c
+            if 0 <= k < 5:
+                amt = int(46 * (1 - k / 5) ** 2)
+                if amt < 3: return rgb
+                acc = np.zeros_like(rgb); taps = 7
+                for j in range(taps):
+                    acc += np.roll(rgb, int(sgn * (j - taps // 2) * amt / taps), axis=1)
+                return acc / taps
+        return rgb
+
     def compose(self, i, rgba):
         a = rgba[..., 3:4] / 255.0
         g = np.array(SKIES[self.light][2], np.float32)
         town = rgba[..., :3] * g * 1.10 + 10
-        rgb = town * a + self.sky * (1 - a)
+        rgb = self.whip(i, town * a + self.sky * (1 - a))
         im = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)
         z = 1.0 + 0.022 * float(self.kick[min(i, len(self.kick) - 1)])
         if z > 1.001:
@@ -255,6 +280,7 @@ class Video:
             fs = sorted(set(min(int(x), self.n - 1) for x in sys.argv[sys.argv.index('--frames') + 1].split(',')))
             p, tmp = self.blender(set(fs)); ims = []
             try:
+                self.read_events(p, tmp)
                 for i, rgba in self.frames_of(p, tmp, fs):
                     fr = self.compose(i, rgba); ims.append(Image.fromarray(fr).resize((360, 640)))
                     if '--full' in sys.argv: Image.fromarray(fr).save(out[:-4] + '_f%d.png' % i)
@@ -271,6 +297,7 @@ class Video:
                                 '-c:v', 'libx264', '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-crf', os.environ.get('CQ_CRF', '19'),
                                 '-maxrate', os.environ.get('CQ_MAXRATE', '10M'), '-bufsize', os.environ.get('CQ_BUFSIZE', '20M'), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', part], stdin=subprocess.PIPE)
         try:
+            self.read_events(p, tmp)
             for i, rgba in self.frames_of(p, tmp, range(self.n)):
                 enc.stdin.write(self.compose(i, rgba).tobytes())
         except Exception:
@@ -288,6 +315,13 @@ class Video:
             except RuntimeError as exc:
                 print('::warning::voice mix failed, silent clip: %s' % exc, flush=True); self.voice = K.CHOSEN['voice'] = 'off'
         self.cleanup()
+        if os.environ.get('CQ_TOWN_SFX', '1') != '0':           # whooshes, pops, thuds, splashes under the song
+            sys.path.insert(0, os.path.join(HERE, 'lowpoly'))
+            try:
+                import sfx; withfx = out[:-4] + '.fx.m4a'
+                sfx.mix(aud, self.sound_events(), FPS, withfx, seed=self.seed); os.replace(withfx, aud)
+            except Exception as exc:
+                print('::warning::sound design failed, song only: %s' % exc, flush=True)
         r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', part, '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', out])
         os.remove(part); os.remove(aud)
         if r.returncode: sys.exit('mux failed')
