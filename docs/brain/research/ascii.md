@@ -1,0 +1,81 @@
+# ASCII video: what makes the good ones look good (2026-12-02)
+
+For [[styles]] `ascii` (@ascii.terminal.dreams) and `cinema` (@ascii.cinema.tty). Written after watching nine
+posted videos at 1 fps (contact sheets in the PR) and reading the people who do this best.
+
+## What our posts looked like (blunt)
+
+- **cinema**: at phone size the letters are not letters. 12 px cells over a dim wash of the film read as a murky
+  halftone photo with a screen-door; dark busy sets (crowds, foliage) fill with o/0/x noise, so the figure does not
+  separate. The best post (rocket launch, 213 views) was full colour with a bright subject. Since 11-26 every post is
+  91-132 views, the last three 26-95; watch time ~2.5 s, 80%+ skip. The `paper` look was the most picked and is the
+  learner's worst (0.92); phosphor (1.04) and crt on (1.04) are its best.
+- **ascii**: the pixel worlds and the galaxy carry it (court 1,354 / 1,015, bridge 1,368 / 683, galaxy 1,831 / 802,
+  hoops 963). The letter scenes are the floor: wild (a dim, red, letterboxed octopus: 137, 139, 83% skip), boulder
+  (188/178/147), goldfish (205/153), jelly (144-233). Jelly in `mono` is a grey sculpture; with ember it glows.
+- Raymarched scenes cost 1.8 s a frame: 1.0 s of it was two full-size Gaussian blurs for the glow.
+
+## Sources and what each one gives us
+
+- **Acerola, "I Tried Turning Games Into Text"** and its shader, [AcerolaFX_ASCII.fx](https://github.com/GarrettGunnell/AcerolaFX/blob/main/Shaders/AcerolaFX_ASCII.fx).
+  Fill: luminance quantised to 10 levels (with exposure/attenuation = a gamma). Edges: difference of Gaussians
+  (sigma 2, k 1.6, tau 1, threshold 0.005), Sobel angle on the DoG, binned into | - / \, and each 8x8 tile VOTES:
+  an edge glyph only if at least 8 of its 64 pixels agree on the winning direction. Optional depth and normal edges
+  (threshold 0.1). White glyphs on black by default. Lesson: an outline is a drawn line, decided per cell by a vote,
+  not per pixel. On clean CG it is beautiful; on grainy 1920s film (tried here) it makes rows of dashes, so we use it
+  only where the edge is a real silhouette (the raymarched scenes' rim).
+- **Alex Harri, [ASCII characters are not pixels](https://alexharri.com/blog/ascii-rendering)**. Each glyph gets
+  a 6-number shape vector (light in 6 staggered circles of its cell, normalised per component); each cell is sampled
+  the same way and the nearest glyph wins, so an edge through a cell picks ' " ^ for its top, _ , . for its bottom,
+  / \ | for slopes. Two contrast steps: directional (a lighter neighbouring sample darkens a component: sharp
+  boundaries, no staircase) and global (normalise by the cell's max, raise to a power). Cache by quantising the
+  vector (5 bits a component) or use a k-d tree. Lesson: this is what makes ASCII look hand-set instead of a halftone.
+- **[Hermes "ASCII video" skill](https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/creative/creative-ascii-video)**:
+  adaptive tone map (1st/99.5th percentile, then gamma ~0.75), never `canvas * N` (clips), screen-blend glow, keep
+  the frame's mean above ~8/255, mix grid densities per layer. We already do the percentile tone map.
+- **[Emil Widlund](https://polar.sh/emilwidlund/posts/the-secrets-behind-rendering-anything-as-ascii)**: choose a
+  ramp of visually distinct glyphs ordered by measured contrast in THE font used (we measure ink from the atlas).
+- Braille / half-block subpixel players ([dotmatrix](https://pkg.go.dev/github.com/kevin-cantwell/dotmatrix),
+  [termflix](https://docs.rs/crate/termflix/0.7.1/source/src/render/braille.rs)): 2x4 dots a cell is 8x the
+  resolution, but it reads as dots, not letters; wrong for an account whose point is "every frame is text".
+- TouchDesigner / After Effects ASCII looks ([alltd.org](https://alltd.org/?p=25555),
+  [provideocoalition](https://www.provideocoalition.com/ascii-art-after-effects/)): the viral ones are high
+  contrast (subject on black), colour per glyph, a glow, and a layout that leaves the subject big in frame.
+
+## What concretely makes the best look better (ranked for us)
+
+1. **Figure on a black page.** No wash behind the letters, a real black point, so a silhouette reads at arm's length.
+2. **Letters chosen by shape** (Harri), with temporal hold so still parts do not shimmer.
+3. **Denoise before choosing letters** (edge-keeping blur + a short running average within a shot): film grain
+   otherwise becomes flickering letters.
+4. **Outlines as strokes only where the edge is real** (Acerola's vote; the raymarched rim). Not on grainy film.
+5. **Colour per glyph, bright, with glow** (the winners: galaxy, ember, colour launch).
+6. **Bigger subject in frame** (jelly fills a third of the frame; the pixel worlds fill it).
+7. Avoid misleading glyphs in fills ($ reads as money in a crowd).
+
+## What was built (2026-12-02)
+
+- `studio/asciiviz/glyphs.py`: shape letters (6-part vectors, directional + global contrast, hold), Acerola voted
+  outlines (available, off for film).
+- cinema: `glyph` knob ink | shape (1:3). Shape: bilateral denoise, half-strength CLAHE, running average in the shot,
+  black point 0.2, wash 0.06, brighter letters. Look odds paper 1 / phosphor 4 / amber 2 (was 4/2/1), crt on 2:1.
+- ascii: `outline` knob off | rim (1:3) for the raymarched scenes (silhouette drawn as | / - \ along the rim);
+  glow blurred at quarter size (jelly 1.8 s → 0.43 s a frame); palette odds by the learner (ember up, ice down);
+  wild and boulder retired (nightly.yaml and WEIGHTS), hoops 2 → 3.
+
+## Second pass (2026-12-02)
+
+At phone size the first pass was barely different from the old look: 12 px letters are texture whatever letter they
+are. What made the visible jump: **big cells** (cinema 18 px / 60 across; ascii 14 x 26 / 77 across) with the shape
+letters, so every letter is legible; for the 3D scenes six rays a letter feed the shape match, and the jellyfish comes
+out in / \ | _ ' like a hand-made piece. Shot choice for one big clear subject (`subject()` in cinema_video.py).
+Lessons: Harri's strong contrast steps are for clean renders; on film texture they crush mid-tones to dots (use
+1.3/1.2). A hard black point loses faces; a faint wash (0.13) keeps the subject recognisable while the letters stay
+the picture. numpy at six rays a letter is 0.8 s a frame, under the old 1.8 s, so studio/gl.py was not needed (the
+scene code shown in the panel stays the Python that draws it).
+
+## Ideas not built
+
+- Shape letters in the typesetter (letters.py, goldfish): needs per-family shape vectors.
+- Openers (another agent owns the `opener` knob): for cinema, open on the clearest silhouette frame with the title,
+  not on a busy wide shot (The Cameraman sample opens on clutter).
