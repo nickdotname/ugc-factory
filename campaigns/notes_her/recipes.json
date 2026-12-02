@@ -89,7 +89,9 @@
     "dusk",
     "meadow",
     "orchid",
-    "rainbow"
+    "rainbow",
+    "blush",
+    "sorbet"
    ],
    "ink": [
     "black",
@@ -1112,13 +1114,83 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_notes_her_477300.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "notes_her",
+   "seed": 477300,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "caption": "i don't need a man i need someone to hold the bag while i try things on",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h003",
+    "kind": "self",
+    "look": "citrus",
+    "ink": "white",
+    "face": "strong",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_notes_her_796170.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "notes_her",
+   "seed": 796170,
+   "window": [
+    45.85,
+    54.74
+   ],
+   "plan": {
+    "caption": "you text \"are you ok\" and i send you a song. that's the answer. read into it",
+    "kind": "song"
+   },
+   "knobs": {
+    "line": "h074",
+    "kind": "song",
+    "look": "citrus",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.61,
+    "bass": 0.77,
+    "other": 0.69
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
   "notes_her": {
    "look": {
+    "blush": 2.0,
     "citrus": 2.0,
-    "rainbow": 3.0
+    "rainbow": 3.0,
+    "sorbet": 2.0
    },
    "ink": {
     "black": 2.0,
@@ -1141,7 +1213,6 @@
     "h003",
     "h007",
     "h009",
-    "h017",
     "h018",
     "h020",
     "h024",
@@ -1158,7 +1229,6 @@
     "h045",
     "h071",
     "h072",
-    "h073",
     "h074",
     "h075",
     "h076",
@@ -1174,8 +1244,10 @@
     "two-beat"
    ],
    "look": [
+    "blush",
     "citrus",
-    "rainbow"
+    "rainbow",
+    "sorbet"
    ],
    "ink": [
     "black",

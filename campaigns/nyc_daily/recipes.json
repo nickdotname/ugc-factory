@@ -1108,6 +1108,77 @@
     "pexels:5825794"
    ],
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "prologue",
+   "file": "prologue_s07_nyc_328739.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "nyc",
+   "seed": 328739,
+   "window": [
+    148.79,
+    164.06
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "meme",
+    "meme": "19",
+    "mood": "snow",
+    "look": "cine",
+    "pace": "beat2",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.66,
+    "bass": 0.64,
+    "other": 0.26
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "pexels:5829165",
+    "pexels:5834567",
+    "pexels:5873383"
+   ],
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_nyc_812219.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "nyc",
+   "seed": 812219,
+   "window": [
+    200.11,
+    206.04
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "meme",
+    "meme": "28",
+    "mood": "snow",
+    "look": "film",
+    "pace": "bar",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.65,
+    "bass": 0.77,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "pexels:36741984",
+    "pexels:5828500"
+   ],
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -1181,7 +1252,6 @@
     "1",
     "2",
     "3",
-    "4",
     "6",
     "7",
     "8",

@@ -664,6 +664,76 @@
     "cleveland:129804"
    ],
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "suspended",
+   "file": "suspended_s05_zoom_883335.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "zoom",
+   "seed": 883335,
+   "window": [
+    98.79,
+    104.94
+   ],
+   "plan": null,
+   "knobs": {
+    "work": "cleveland:102522",
+    "dive": "glide",
+    "mark": "none",
+    "wall": "gallery",
+    "tour": "one",
+    "hook": "where",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.57,
+    "bass": 0.26,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "cleveland:102522"
+   ],
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_zoom_594756.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "zoom",
+   "seed": 594756,
+   "window": [
+    59.71,
+    65.64
+   ],
+   "plan": null,
+   "knobs": {
+    "work": "cleveland:152506",
+    "dive": "glide",
+    "mark": "none",
+    "wall": "blur",
+    "tour": "two",
+    "hook": "where",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.77,
+    "bass": 0.59,
+    "other": 0.77
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "cleveland:152506"
+   ],
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {
@@ -811,7 +881,9 @@
     "two"
    ],
    "hook": [
-    "where"
+    "where",
+    "who",
+    "age"
    ]
   }
  }

@@ -1145,6 +1145,189 @@
     ]
    ],
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "prologue",
+   "file": "prologue_s10_cinema_490846.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "cinema",
+   "seed": 490846,
+   "window": [
+    230.63,
+    243.72
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "dream",
+    "cell": "14",
+    "look": "phosphor",
+    "crt": "on",
+    "film": "metropolis_1929",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.65,
+    "bass": 0.52,
+    "other": 0.91
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:metropoliscamera1",
+    "silent:BalletMcanique"
+   ],
+   "segments": [
+    [
+     "silent:metropoliscamera1",
+     1054.77,
+     1057.07
+    ],
+    [
+     "silent:BalletMcanique",
+     129.13,
+     131.3
+    ],
+    [
+     "silent:BalletMcanique",
+     298.6,
+     300.77
+    ],
+    [
+     "silent:BalletMcanique",
+     464.73,
+     466.93
+    ],
+    [
+     "silent:BalletMcanique",
+     129.03,
+     131.2
+    ],
+    [
+     "silent:metropoliscamera1",
+     1052.67,
+     1054.77
+    ]
+   ],
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_cinema_454871.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "cinema",
+   "seed": 454871,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "dream",
+    "cell": "12",
+    "look": "paper",
+    "crt": "on",
+    "film": "the_lost_world_1925",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:lost_world",
+    "silent:CEP177",
+    "silent:NosferatuSilent",
+    "silent:Nosferatu_DVD_quality"
+   ],
+   "segments": [
+    [
+     "silent:lost_world",
+     3432.5,
+     3436.47
+    ],
+    [
+     "silent:CEP177",
+     45.27,
+     47.83
+    ],
+    [
+     "silent:lost_world",
+     1722.87,
+     1725.53
+    ],
+    [
+     "silent:NosferatuSilent",
+     684.3,
+     686.83
+    ],
+    [
+     "silent:Nosferatu_DVD_quality",
+     132.13,
+     134.8
+    ],
+    [
+     "silent:NosferatuSilent",
+     1592.6,
+     1595.3
+    ]
+   ],
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "full_ride",
+   "file": "full-ride_s01_cinema_631863.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "cinema",
+   "seed": 631863,
+   "window": [
+    7.87,
+    15.51
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "dream",
+    "cell": "12",
+    "look": "amber",
+    "crt": "on",
+    "film": "metropolis_1929",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.7,
+    "bass": 0.83,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:metropoliscamera1",
+    "silent:CEP177"
+   ],
+   "segments": [
+    [
+     "silent:metropoliscamera1",
+     1057.53,
+     1062.33
+    ],
+    [
+     "silent:CEP177",
+     66.3,
+     69.13
+    ]
+   ],
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -1190,19 +1373,18 @@
     "off"
    ],
    "film": [
-    "2_a_m_in_the_subway_1905",
-    "easy_street_1917",
-    "seven_chances_1925",
-    "sherlock_jr_1924",
-    "speedy_1928",
-    "steamboat_bill_jr_1928",
-    "the_adventurer_1917",
-    "the_cameraman_1928",
-    "the_floorwalker_1916",
-    "the_freshman_1925",
-    "the_immigrant_1917",
-    "the_navigator_1924",
-    "west_of_hot_dog_1924"
+    "a_trip_to_the_moon_1902",
+    "ballet_mecanique_1924",
+    "emak_bakia_1926",
+    "le_monstre_1903",
+    "lichtspiel_opus_i_1921",
+    "metropolis_1929",
+    "nosferatu_1922",
+    "rhythmus_21_1923",
+    "the_crowd_1928",
+    "the_haunted_castle_1896",
+    "the_impossible_voyage_1904",
+    "the_lost_world_1925"
    ]
   }
  }

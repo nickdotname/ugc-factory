@@ -104,7 +104,9 @@
     "lagoon",
     "orchid",
     "sunset",
-    "notes"
+    "notes",
+    "berry",
+    "peach"
    ],
    "ink": [
     "white",
@@ -1119,14 +1121,83 @@
    },
    "lyrics_proven": false,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "fixation",
+   "file": "fixation_s02_notes_708561.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "notes",
+   "seed": 708561,
+   "window": [
+    92.99,
+    100.98
+   ],
+   "plan": {
+    "caption": "my toxic trait is thinking a 20 minute nap will fix a 4 year problem",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n002",
+    "kind": "self",
+    "look": "dusk",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.98,
+    "drums": 0.91,
+    "bass": 0.65,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s02_notes_518225.mp4",
+   "song": "recess-rewind",
+   "section": "s02",
+   "style": "notes",
+   "seed": 518225,
+   "window": [
+    17.83,
+    35.57
+   ],
+   "plan": {
+    "caption": "i am one minor inconvenience away from dropping out and becoming a lighthouse keeper",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n026",
+    "kind": "self",
+    "look": "orchid",
+    "ink": "white",
+    "face": "round",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
   "notes": {
    "look": {
+    "berry": 2.0,
     "dusk": 3.0,
-    "notes": 2.0,
-    "orchid": 3.0
+    "orchid": 3.0,
+    "peach": 2.0
    },
    "reveal": {
     "beat": 3.0,
@@ -1187,10 +1258,8 @@
     "n061",
     "n062",
     "n063",
-    "n064",
     "n067",
     "n069",
-    "n071",
     "n072",
     "n073",
     "n076",
@@ -1220,9 +1289,10 @@
     "two-beat"
    ],
    "look": [
+    "berry",
     "dusk",
-    "notes",
-    "orchid"
+    "orchid",
+    "peach"
    ],
    "reveal": [
     "beat",

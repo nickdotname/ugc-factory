@@ -696,6 +696,62 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_alife_35751.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "alife",
+   "seed": 35751,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": null,
+   "knobs": {
+    "palette": "violet",
+    "goal": "race",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_alife_533471.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "alife",
+   "seed": 533471,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": null,
+   "knobs": {
+    "palette": "violet",
+    "goal": "race",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {
