@@ -149,9 +149,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-36a17044-a6c0-479b-8d8e-9f9e0101e717",
           "last_error": null,
           "scheduled_for": "2026-12-02T16:59:00-05:00"
         }
@@ -160,7 +160,7 @@
         "instagram": "a new snapshot every morning, from the same open sources\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
