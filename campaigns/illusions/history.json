@@ -1230,6 +1230,191 @@
       "caption_knobs": {
         "kw": "line"
       }
+    },
+    {
+      "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
+      "timestamp": "2026-12-02T08:34:02.948959Z",
+      "item_id": "a432197e-00b2-4947-9c04-cc59022ebdfc",
+      "hook": "hook_07.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "sound on. your eyes will argue with you\n🎧 Talk – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "sound on. your eyes will argue with you\n🎧 Talk – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Talk"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.491,
+        "anchor_y": 0.495,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-aefd0837-cbb1-497e-812d-3e6f3d03f1f6",
+      "post_ids": {
+        "illusions_ig": "igo-aefd0837-cbb1-497e-812d-3e6f3d03f1f6"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-12-02T08:34:02.948959Z",
+      "item_id": "5f45c9bb-c50b-4604-b481-2be9a17432c5",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "it is doing exactly one thing. count how many you see\n🎧 Fixation – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "creative": "fixation",
+      "captions": {
+        "instagram": "it is doing exactly one thing. count how many you see\n🎧 Fixation – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Fixation: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.485,
+        "anchor_y": 0.558,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-ebdde66a-d140-4b23-a628-279ca5807128",
+      "post_ids": {
+        "illusions_ig": "igo-ebdde66a-d140-4b23-a628-279ca5807128"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-12-02T08:34:02.948959Z",
+      "item_id": "2b1546fc-901d-40a6-8b02-4fd96a839516",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "your eyes are guessing and they are very confident\n🎧 Subway Maintenance – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "creative": "subway_maintenance",
+      "captions": {
+        "instagram": "your eyes are guessing and they are very confident\n🎧 Subway Maintenance – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nSubway Maintenance is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.326,
+        "anchor_y": 0.426,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-4d430b65-40b5-4414-b8fb-c6535d194ddb",
+      "post_ids": {
+        "illusions_ig": "igo-4d430b65-40b5-4414-b8fb-c6535d194ddb"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-12-02T08:34:02.948959Z",
+      "item_id": "291c9f7e-7cee-42e6-aaec-5036bbc503ae",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "no tricks in the edit. the trick is in your head\n🎧 Silver and Gold – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "creative": "silver_and_gold",
+      "captions": {
+        "instagram": "no tricks in the edit. the trick is in your head\n🎧 Silver and Gold – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Silver and Gold"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.746,
+        "anchor_y": 0.556,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-2ee14071-c97e-4027-a7cc-fd4c64ffd818",
+      "post_ids": {
+        "illusions_ig": "igo-2ee14071-c97e-4027-a7cc-fd4c64ffd818"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
+      "timestamp": "2026-12-02T08:34:02.948959Z",
+      "item_id": "ab1553a4-8e54-4432-8d13-43fb0b437523",
+      "hook": "hook_07.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "your brain made a decision here without asking you\n🎧 Notta Problem – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "your brain made a decision here without asking you\n🎧 Notta Problem – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Notta Problem: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.266,
+        "anchor_y": 0.325,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-e8906dd6-1fed-4f45-92a3-d10872c0ba34",
+      "post_ids": {
+        "illusions_ig": "igo-e8906dd6-1fed-4f45-92a3-d10872c0ba34"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

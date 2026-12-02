@@ -70,7 +70,11 @@
     "lagoon",
     "meadow",
     "rainbow",
-    "paper"
+    "paper",
+    "lilac",
+    "mint",
+    "sky",
+    "tangerine"
    ],
    "ink": [
     "black",
@@ -623,15 +627,87 @@
    },
    "lyrics_proven": false,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_notes_college_736989.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "notes_college",
+   "seed": 736989,
+   "window": [
+    64.39,
+    70.9
+   ],
+   "plan": {
+    "caption": "every dorm has that one couple you can hear through 3 floors",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c019",
+    "kind": "self",
+    "look": "mint",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.53,
+    "bass": 0.9,
+    "other": 0.41
+   },
+   "lyrics_proven": true,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_notes_college_413251.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "notes_college",
+   "seed": 413251,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "caption": "my roommate put a sock on the door and i've been in the library for 6 hours",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "c002",
+    "kind": "friend",
+    "look": "sky",
+    "ink": "white",
+    "face": "round",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
   "notes_college": {
    "look": {
-    "paper": 1.0
+    "lilac": 2.0,
+    "mint": 2.0,
+    "sky": 2.0,
+    "tangerine": 2.0
    },
    "ink": {
-    "black": 1.0
+    "black": 2.0,
+    "white": 3.0
    },
    "face": {
     "round": 3.0,
@@ -668,7 +744,6 @@
     "c028",
     "c030",
     "c031",
-    "c032",
     "c034",
     "c036",
     "c037",
@@ -678,7 +753,6 @@
     "c046",
     "c047",
     "c048",
-    "c050",
     "c051",
     "c052",
     "c053",
@@ -699,10 +773,14 @@
     "two-beat"
    ],
    "look": [
-    "paper"
+    "lilac",
+    "mint",
+    "sky",
+    "tangerine"
    ],
    "ink": [
-    "black"
+    "black",
+    "white"
    ],
    "face": [
     "round",

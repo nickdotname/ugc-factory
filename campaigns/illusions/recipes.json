@@ -1149,6 +1149,157 @@
    },
    "lyrics_proven": true,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_illusion_685213.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "illusion",
+   "seed": 685213,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "hourglass",
+    "palette": "ember",
+    "ask": "which",
+    "phase": "pct",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "talk",
+   "file": "talk_s01_illusion_63679.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 63679,
+   "window": [
+    32.99,
+    44.79
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "stair",
+    "palette": "candy",
+    "ask": "which",
+    "phase": "pct",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.89,
+    "bass": 0.74,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_illusion_706038.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 706038,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "planet",
+    "palette": "ice",
+    "ask": "which",
+    "phase": "pct",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "fixation",
+   "file": "fixation_s02_illusion_942172.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 942172,
+   "window": [
+    94.33,
+    100.32
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "walker",
+    "palette": "bone",
+    "phase": "pct",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 1.0,
+    "drums": 0.92,
+    "bass": 0.68,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_illusion_171605.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 171605,
+   "window": [
+    82.61,
+    89.12
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "bone",
+    "phase": "pct",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.93,
+    "drums": 0.79,
+    "bass": 0.79,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {

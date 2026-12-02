@@ -1,79 +1,25 @@
 {
-  "generated_at": "2026-12-01T08:31:46.063494Z",
+  "generated_at": "2026-12-02T12:15:17.278869Z",
   "items": [
     {
-      "id": "6ee61336-c846-4a9f-970b-dd05965448ae",
-      "scheduled_for": "2026-11-30T12:37:00-05:00",
-      "rendered_at": "2026-11-30T08:32:26.869540Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-11-30/6ee61336-c846-4a9f-970b-dd05965448ae.mp4",
-      "caption": "a slow one. it's worth holding still for\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "id": "6e7f245d-7b5d-48fc-a9b3-3f21f684b21d",
+      "scheduled_for": "2026-12-02T12:37:00-05:00",
+      "rendered_at": "2026-12-02T12:15:17.278869Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-02/6e7f245d-7b5d-48fc-a9b3-3f21f684b21d.mp4",
+      "caption": "what you see at the end comes from your own eyes, not the screen\nlilac chaser · afterimage · optical illusion · perception\n🎧 Suspended – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
       "title": null,
       "parts": {
-        "hook": "hook_03.mp4",
+        "hook": "hook_02.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.379,
-        "anchor_y": 0.707,
+        "anchor_x": 0.575,
+        "anchor_y": 0.346,
         "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {},
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pending",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": null,
-          "scheduled_for": null
-        }
-      ],
-      "captions": {
-        "instagram": "a slow one. it's worth holding still for\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Prologue: Before: link in bio"
-      },
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "53e7893e-eb08-4196-8629-875b20b30dcf",
-      "scheduled_for": "2026-12-01T12:37:00-05:00",
-      "rendered_at": "2026-12-01T08:31:46.063494Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-01/53e7893e-eb08-4196-8629-875b20b30dcf.mp4",
-      "caption": "knowing it's the same colour doesn't switch it off\n🎧 Myth of Sisyphus – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.744,
-        "anchor_y": 0.589,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -82,14 +28,14 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "myth_of_sisyphus",
+      "creative": "suspended",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "music: Myth of Sisyphus · @close__quarters · EDUCATION (2026)",
+      "first_comment": "music: Suspended · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "line"
       },
       "posts": [
         {
@@ -97,13 +43,13 @@
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-f14ecfa7-8697-417b-9f0b-0c5bce622a3c",
+          "buffer_post_id": "igo-d63f4f58-ca59-447f-b598-f9004e0c37b8",
           "last_error": null,
-          "scheduled_for": "2026-12-01T12:37:00-05:00"
+          "scheduled_for": "2026-12-03T12:37:00-05:00"
         }
       ],
       "captions": {
-        "instagram": "knowing it's the same colour doesn't switch it off\n🎧 Myth of Sisyphus – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nMyth of Sisyphus is out now. link in bio to stream it"
+        "instagram": "what you see at the end comes from your own eyes, not the screen\nlilac chaser · afterimage · optical illusion · perception\n🎧 Suspended – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nSuspended is out now. link in bio to stream it"
       },
       "titles": {},
       "status": "pushed",
@@ -112,11 +58,67 @@
       "last_error": null
     },
     {
-      "id": "828c0fb8-e16d-4bcf-a381-1bad5b9ee5b9",
-      "scheduled_for": "2026-12-01T16:17:00-05:00",
-      "rendered_at": "2026-12-01T08:31:46.063494Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-01/828c0fb8-e16d-4bcf-a381-1bad5b9ee5b9.mp4",
-      "caption": "a slow one. it's worth holding still for\n[color illusion] [afterimage] [stare at the dot] [optical illusion]\n🎧 Myth of Sisyphus – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "id": "d9053b15-e98e-4b24-ae5b-9dd2aa3f3753",
+      "scheduled_for": "2026-12-02T16:17:00-05:00",
+      "rendered_at": "2026-12-02T12:15:17.278869Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-02/d9053b15-e98e-4b24-ae5b-9dd2aa3f3753.mp4",
+      "caption": "nothing on the screen changes the way you think it does. your eyes do\nlilac chaser · afterimage · optical illusion · perception\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.303,
+        "anchor_y": 0.328,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Epilogue: Dismissal by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-a7433795-5501-4f9d-bd08-64bb1c476320",
+          "last_error": null,
+          "scheduled_for": "2026-12-03T16:17:00-05:00"
+        }
+      ],
+      "captions": {
+        "instagram": "nothing on the screen changes the way you think it does. your eyes do\nlilac chaser · afterimage · optical illusion · perception\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Epilogue: Dismissal"
+      },
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "b8d57420-d400-4573-8409-60188377e2cc",
+      "scheduled_for": "2026-12-02T19:57:00-05:00",
+      "rendered_at": "2026-12-02T12:15:17.278869Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-02/b8d57420-d400-4573-8409-60188377e2cc.mp4",
+      "caption": "the colour around a thing changes the colour you see. not the colour it is\nmunker illusion · color illusion · same color illusion · optical illusion\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
       "title": null,
       "parts": {
         "hook": "hook_03.mp4",
@@ -126,8 +128,8 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.644,
-        "anchor_y": 0.644,
+        "anchor_x": 0.415,
+        "anchor_y": 0.43,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -138,31 +140,31 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "myth_of_sisyphus",
+      "creative": "epilogue_dismissal",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Myth of Sisyphus by @close__quarters, off EDUCATION",
+      "first_comment": "🎧 the song is Epilogue: Dismissal by @close__quarters, from their album EDUCATION",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "line"
       },
       "posts": [
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-911480af-5bca-4149-bd17-a81f7fa46655",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-03T19:57:00-05:00"
         }
       ],
       "captions": {
-        "instagram": "a slow one. it's worth holding still for\n[color illusion] [afterimage] [stare at the dot] [optical illusion]\n🎧 Myth of Sisyphus – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Myth of Sisyphus"
+        "instagram": "the colour around a thing changes the colour you see. not the colour it is\nmunker illusion · color illusion · same color illusion · optical illusion\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Epilogue: Dismissal: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

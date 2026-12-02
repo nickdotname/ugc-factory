@@ -1,55 +1,53 @@
 {
-  "generated_at": "2026-12-01T08:34:09.862586Z",
+  "generated_at": "2026-12-02T08:34:44.551104Z",
   "items": [
     {
-      "id": "0b3c4685-5f3e-43f0-b8a5-954f00302e3b",
-      "scheduled_for": "2026-12-01T17:45:00-05:00",
-      "rendered_at": "2026-12-01T08:34:09.862586Z",
-      "video_url": "https://factory.nickbenak.com/v/render-rocket_league-2026-12-01/0b3c4685-5f3e-43f0-b8a5-954f00302e3b.mp4",
-      "caption": "the boost management on this\n[rocket league montage] [rocket league] [rl clips] [rl montage]\n🎧 Fixation – @close__quarters #rocketleague #rlclips #rocketleagueclips #rlcs #gaming",
+      "id": "d540cf36-6577-4396-b168-62cd3ad081d2",
+      "scheduled_for": "2026-12-02T17:45:00-05:00",
+      "rendered_at": "2026-12-02T08:34:44.551104Z",
+      "video_url": "https://factory.nickbenak.com/v/render-rocket_league-2026-12-02/d540cf36-6577-4396-b168-62cd3ad081d2.mp4",
+      "caption": "the car was in the air for a while there\n🎧 Prologue: Before – @close__quarters #rocketleague #rlclips #rocketleagueclips #rlcs #gaming",
       "title": null,
       "parts": {
-        "hook": "hook_03.mp4",
+        "hook": "hook_06.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.375,
-        "anchor_y": 0.593,
+        "anchor_x": 0.658,
+        "anchor_y": 0.25,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "fixation",
+      "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Fixation. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
+      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
       "posts": [
         {
           "account": "rocket_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-b673ec49-1005-4668-8052-57e0f357ecb9",
+          "buffer_post_id": "igo-646ba698-fbfc-41b4-a294-164a9663e9c1",
           "last_error": null,
-          "scheduled_for": "2026-12-01T17:45:00-05:00"
+          "scheduled_for": "2026-12-02T17:45:00-05:00"
         }
       ],
       "captions": {
-        "instagram": "the boost management on this\n[rocket league montage] [rocket league] [rl clips] [rl montage]\n🎧 Fixation – @close__quarters #rocketleague #rlclips #rocketleagueclips #rlcs #gaming\n\nlink in bio to stream Fixation"
+        "instagram": "the car was in the air for a while there\n🎧 Prologue: Before – @close__quarters #rocketleague #rlclips #rocketleagueclips #rlcs #gaming\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
       "status": "pushed",

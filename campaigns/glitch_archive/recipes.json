@@ -1236,6 +1236,66 @@
     ]
    ],
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_glitch_564179.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "glitch",
+   "seed": 564179,
+   "window": [
+    47.03,
+    63.13
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "transition",
+    "accent": "blocks",
+    "tone": "natural",
+    "pace": "2",
+    "label": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.47,
+    "bass": 0.21,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "commons:File:Earth Views from the International Space Station.webm",
+    "commons:File:Gemini XII Mission (1966).webm",
+    "commons:File:Launch of NOAA-M aboard Titan II rocket.webm",
+    "svs:5677"
+   ],
+   "segments": [
+    [
+     "svs:5677",
+     14.2,
+     19.7
+    ],
+    [
+     "commons:File:Gemini XII Mission (1966).webm",
+     277.07,
+     281.17
+    ],
+    [
+     "commons:File:Launch of NOAA-M aboard Titan II rocket.webm",
+     41.7,
+     45.67
+    ],
+    [
+     "commons:File:Earth Views from the International Space Station.webm",
+     133.87,
+     137.07
+    ]
+   ],
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {

@@ -127,7 +127,9 @@
     "rainbow",
     "sunset",
     "asphalt",
-    "lagoon"
+    "lagoon",
+    "cobalt",
+    "reef"
    ],
    "ink": [
     "black",
@@ -1078,6 +1080,74 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "prologue",
+   "file": "prologue_s05_notes_him_113623.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "notes_him",
+   "seed": 113623,
+   "window": [
+    109.85,
+    118.58
+   ],
+   "plan": {
+    "caption": "landed a kickflip once in 2019 and i've been chasing that feeling ever since",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m069",
+    "kind": "self",
+    "look": "cobalt",
+    "ink": "white",
+    "face": "strong",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.71,
+    "bass": 0.69,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "suspended",
+   "file": "suspended_s05_notes_him_505795.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "notes_him",
+   "seed": 505795,
+   "window": [
+    97.03,
+    106.26
+   ],
+   "plan": {
+    "caption": "nothing makes me feel more like a man than fixing something by hitting it",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m004",
+    "kind": "self",
+    "look": "lagoon",
+    "ink": "white",
+    "face": "tall",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.57,
+    "bass": 0.24,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "offers": {
@@ -1133,7 +1203,6 @@
     "m074",
     "m075",
     "m077",
-    "m078",
     "m079",
     "m081",
     "m082",
@@ -1156,7 +1225,6 @@
     "m109",
     "m110",
     "m111",
-    "m112",
     "m113",
     "m114",
     "m115",
@@ -1170,9 +1238,10 @@
     "two-beat"
    ],
    "look": [
-    "asphalt",
+    "cobalt",
     "lagoon",
-    "meadow"
+    "meadow",
+    "reef"
    ],
    "ink": [
     "black",
@@ -1192,9 +1261,10 @@
  "odds": {
   "notes_him": {
    "look": {
-    "asphalt": 3.0,
+    "cobalt": 2.0,
     "lagoon": 2.0,
-    "meadow": 2.0
+    "meadow": 2.0,
+    "reef": 2.0
    },
    "ink": {
     "black": 1.0,

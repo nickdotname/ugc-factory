@@ -1130,6 +1130,231 @@
     ]
    ],
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_toon_936128.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "toon",
+   "seed": 936128,
+   "window": [
+    82.55,
+    97.36
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "cut",
+    "stutter": "off",
+    "wash": "cream",
+    "frame": "full",
+    "caption": "hook",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.72,
+    "bass": 0.67,
+    "other": 0.58
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:HotDog1930Talkartoon",
+    "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929"
+   ],
+   "segments": [
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     72.1,
+     73.5
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     178.43,
+     179.6
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     168.93,
+     170.07
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     280.87,
+     282.0
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     268.1,
+     269.23
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     80.33,
+     81.5
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     178.47,
+     179.6
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     168.83,
+     169.97
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     268.1,
+     269.23
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     72.17,
+     73.3
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     280.8,
+     281.97
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     178.4,
+     179.53
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     280.87,
+     282.0
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     178.43,
+     179.57
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     178.43,
+     179.6
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     280.8,
+     281.93
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     268.2,
+     269.33
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     168.87,
+     170.0
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     268.07,
+     269.2
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     178.43,
+     179.3
+    ]
+   ],
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_toon_135044.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "toon",
+   "seed": 135044,
+   "window": [
+    40.83,
+    49.6
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "kick",
+    "stutter": "on",
+    "wash": "pop",
+    "frame": "full",
+    "caption": "hook",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.78,
+    "bass": 0.77,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon"
+   ],
+   "segments": [
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     235.77,
+     237.4
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     150.6,
+     151.87
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     64.1,
+     65.4
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     235.73,
+     237.0
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     150.57,
+     151.83
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     235.73,
+     237.07
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     235.77,
+     237.0
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     150.5,
+     151.8
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     235.73,
+     237.0
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     235.27,
+     236.17
+    ]
+   ],
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {

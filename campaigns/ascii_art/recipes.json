@@ -1426,6 +1426,173 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "prologue",
+   "file": "prologue_s05_ascii_752584.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "ascii",
+   "seed": 752584,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "galaxy",
+    "ramp": "classic",
+    "palette": "reef",
+    "layout": "code",
+    "sparks": "0.5",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_ascii_965516.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "ascii",
+   "seed": 965516,
+   "window": [
+    47.62,
+    67.11
+   ],
+   "plan": {
+    "looks": {
+     "bridge_season": "late",
+     "bridge_roof": "slate",
+     "pixel_camera": "left",
+     "pixel_zoom": "wide"
+    }
+   },
+   "knobs": {
+    "scene": "bridge",
+    "pixel_cuts": "bars",
+    "pixel_sky": "dusk",
+    "pixel_weather": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_ascii_57238.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "ascii",
+   "seed": 57238,
+   "window": [
+    67.41,
+    81.16
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "jelly",
+    "ramp": "classic",
+    "palette": "reef",
+    "layout": "code",
+    "sparks": "0.5",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.51,
+    "drums": 0.5,
+    "bass": 0.76,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "talk",
+   "file": "talk_s02_ascii_686598.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "ascii",
+   "seed": 686598,
+   "window": [
+    53.05,
+    66.82
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "boulder",
+    "ramp": "blocks",
+    "palette": "terminal",
+    "layout": "code",
+    "sparks": "0.5",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.85,
+    "bass": 0.8,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_ascii_439017.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "ascii",
+   "seed": 439017,
+   "window": [
+    161.07,
+    171.6
+   ],
+   "plan": {
+    "looks": {
+     "subway_band": "brown",
+     "subway_stripe": "purple",
+     "pixel_camera": "left",
+     "pixel_zoom": "wide"
+    }
+   },
+   "knobs": {
+    "scene": "subway",
+    "pixel_cuts": "none",
+    "pixel_sky": "dawn",
+    "pixel_weather": "snow",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.31,
+    "other": 0.52
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {

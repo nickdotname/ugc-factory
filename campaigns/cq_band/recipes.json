@@ -18225,6 +18225,217 @@
     ]
    ],
    "clip": "hook_35.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_lofi_257388.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "lofi",
+   "seed": 257388,
+   "window": [
+    117.17,
+    123.57
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     117.17,
+     123.57
+    ],
+    "scenes": [
+     "rainbow"
+    ],
+    "people": [
+     "a"
+    ],
+    "footage": [
+     "notta_a1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "chrome": "win95",
+    "wall": "rings",
+    "theme": "purple",
+    "pop": "3",
+    "tint": "0.4",
+    "pace": "1",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.6,
+    "bass": 0.98,
+    "other": 0.23
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "notta_a1"
+   ],
+   "segments": [
+    [
+     "notta_a1",
+     117.17,
+     123.6
+    ]
+   ],
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_cursor_972976.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "cursor",
+   "seed": 972976,
+   "window": [
+    119.57,
+    134.38
+   ],
+   "plan": {
+    "hook": "",
+    "worlds": [
+     "cube"
+    ]
+   },
+   "knobs": {
+    "world": "cube",
+    "glow": "purple",
+    "cursor": "mixed",
+    "drift": "1.6",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.5,
+    "drums": 0.75,
+    "bass": 0.84,
+    "other": 0.7
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "notta_problem",
+   "file": "notta-problem_notta_a1-4_cutout_698758.mp4",
+   "song": "notta-problem",
+   "section": "notta_a1-4",
+   "style": "cutout",
+   "seed": 698758,
+   "window": [
+    131.69,
+    147.69
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     131.69,
+     147.69
+    ],
+    "scenes": [
+     "big",
+     "grid",
+     "grid",
+     "echo",
+     "grid",
+     "grid",
+     "grid",
+     "grid"
+    ],
+    "people": [
+     "a"
+    ],
+    "footage": [
+     "notta_a1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "stage": "grid",
+    "palette": "acid",
+    "trip": "glitch",
+    "outline": "0",
+    "words": "big",
+    "bg": "space",
+    "tone": "duo",
+    "hook": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.72,
+    "bass": 0.63,
+    "other": 0.29
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "notta_a1"
+   ],
+   "segments": [
+    [
+     "notta_a1",
+     131.69,
+     147.76
+    ]
+   ],
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_mv_851078.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "mv",
+   "seed": 851078,
+   "window": [
+    46.35,
+    60.06
+   ],
+   "plan": {
+    "hook": "we made a music video in paris",
+    "window": [
+     46.35,
+     60.06
+    ],
+    "footage": [
+     "montage"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "frame": "square",
+    "words": "line",
+    "grade": "none",
+    "punch": "0",
+    "hook": "we made a music video in paris",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.41,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "mv:montage"
+   ],
+   "segments": [
+    [
+     "mv:montage",
+     46.35,
+     60.06
+    ]
+   ],
+   "clip": "hook_36.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -18573,6 +18784,7 @@
    "hook": [
     "the band, dancing to the band",
     "we danced to our own album",
+    "our album. our living room.",
     "new album. old moves.",
     "none"
    ]

@@ -45,7 +45,11 @@
     "tealorange",
     "cobalt",
     "crimson",
-    "emerald"
+    "emerald",
+    "gm_white",
+    "ob_yellow",
+    "rc_pink",
+    "yb_red"
    ],
    "page": [
     "dark",
@@ -54,6 +58,10 @@
    "flip": [
     "true",
     "false"
+   ],
+   "shape": [
+    "sphere",
+    "disc"
    ]
   }
  },
@@ -562,6 +570,93 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_stare_6182.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "stare",
+   "seed": 6182,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "chaser",
+    "disc": "teal",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "suspended",
+   "file": "suspended_s02_stare_918531.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "stare",
+   "seed": 918531,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "chaser",
+    "disc": "teal",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_hue_184807.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "hue",
+   "seed": 184807,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "munker",
+    "set": "ob_yellow",
+    "page": "dark",
+    "flip": "false",
+    "shape": "sphere",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -574,6 +669,10 @@
    "flip": {
     "true": 0.5,
     "false": 0.5
+   },
+   "shape": {
+    "sphere": 2.0,
+    "disc": 1.0
    }
   }
  },
@@ -614,9 +713,10 @@
     "munker"
    ],
    "set": [
-    "cobalt",
-    "crimson",
-    "emerald"
+    "gm_white",
+    "ob_yellow",
+    "rc_pink",
+    "yb_red"
    ],
    "page": [
     "dark",
@@ -625,6 +725,10 @@
    "flip": [
     "true",
     "false"
+   ],
+   "shape": [
+    "sphere",
+    "disc"
    ]
   }
  }

@@ -1135,6 +1135,159 @@
    },
    "lyrics_proven": true,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "fixation",
+   "file": "fixation_s03_earth_898580.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "earth",
+   "seed": 898580,
+   "window": [
+    102.19,
+    112.17
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "fact",
+    "place": "Denver",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.88,
+    "bass": 0.79,
+    "other": 0.5
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "talk",
+   "file": "talk_s07_earth_504680.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "earth",
+   "seed": 504680,
+   "window": [
+    141.65,
+    159.35
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "fact",
+    "place": "Denver",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.25,
+    "drums": 0.86,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_earth_375954.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "earth",
+   "seed": 375954,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "question",
+    "place": "Denver",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "prologue",
+   "file": "prologue_s03_earth_39195.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "earth",
+   "seed": 39195,
+   "window": [
+    69.69,
+    80.6
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "quakes",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "question",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.51,
+    "drums": 0.58,
+    "bass": 0.8,
+    "other": 0.4
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_earth_169499.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "earth",
+   "seed": 169499,
+   "window": [
+    86.93,
+    98.78
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "satellites",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "question",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.71,
+    "bass": 0.7,
+    "other": 0.58
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -1150,14 +1303,7 @@
     "question": 2.0
    },
    "place": {
-    "London": 90.0,
-    "Paris": 89.0,
-    "Frankfurt": 103.0,
-    "Madrid": 54.0,
-    "Chicago": 120.0,
-    "Los Angeles": 78.0,
-    "San Francisco": 52.0,
-    "Miami": 58.0
+    "Denver": 71.0
    }
   }
  },
@@ -1184,14 +1330,7 @@
     "question"
    ],
    "place": [
-    "London",
-    "Paris",
-    "Frankfurt",
-    "Madrid",
-    "Chicago",
-    "Los Angeles",
-    "San Francisco",
-    "Miami"
+    "Denver"
    ]
   }
  }

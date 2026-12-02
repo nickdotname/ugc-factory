@@ -1,25 +1,81 @@
 {
-  "generated_at": "2026-12-01T08:32:38.784050Z",
+  "generated_at": "2026-12-02T08:32:04.288006Z",
   "items": [
     {
-      "id": "1c3e50d1-5254-4c4e-9dc0-57dbc08c1a00",
-      "scheduled_for": "2026-12-01T12:55:00-05:00",
-      "rendered_at": "2026-12-01T08:32:38.784050Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-01/1c3e50d1-5254-4c4e-9dc0-57dbc08c1a00.mp4",
-      "caption": "the whole program is on screen. this is all of it.\n[creative coding] [python] [tiny code] [generative art]\n🎧 Talk – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "id": "ac9ca324-2623-4d59-bcc3-0b0c9fdff648",
+      "scheduled_for": "2026-12-02T12:55:00-05:00",
+      "rendered_at": "2026-12-02T08:32:04.288006Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-02/ac9ca324-2623-4d59-bcc3-0b0c9fdff648.mp4",
+      "caption": "this is what sin and cos look like when they dance\n🎧 Evil Close Quarters – @close__quarters #generativeart #creativecoding #codeart #tinycode",
       "title": null,
       "parts": {
-        "hook": "hook_01.mp4",
+        "hook": "hook_07.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.601,
-        "anchor_y": 0.421,
+        "anchor_x": 0.732,
+        "anchor_y": 0.568,
         "rotate_deg": -0.0,
         "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Evil Close Quarters by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-30e35135-3be6-4b49-ab07-dd60b7c814db",
+          "last_error": null,
+          "scheduled_for": "2026-12-02T12:55:00-05:00"
+        }
+      ],
+      "captions": {
+        "instagram": "this is what sin and cos look like when they dance\n🎧 Evil Close Quarters – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "6a3d0105-5240-4a86-9001-85ad116342bd",
+      "scheduled_for": "2026-12-02T16:35:00-05:00",
+      "rendered_at": "2026-12-02T08:32:04.288006Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-02/6a3d0105-5240-4a86-9001-85ad116342bd.mp4",
+      "caption": "a few lines of numpy, running to the beat\n🎧 Prologue: Before – @close__quarters #creativecoding #generativeart #mathart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.652,
+        "anchor_y": 0.715,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -28,28 +84,26 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "talk",
+      "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Talk by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
+      "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
       "posts": [
         {
           "account": "tinycode_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-2c9d042d-2934-4bb7-8d14-e4f050acbf37",
+          "buffer_post_id": "igo-f7b85b5e-ac89-437b-989f-124211a2fb7c",
           "last_error": null,
-          "scheduled_for": "2026-12-01T12:55:00-05:00"
+          "scheduled_for": "2026-12-02T16:35:00-05:00"
         }
       ],
       "captions": {
-        "instagram": "the whole program is on screen. this is all of it.\n[creative coding] [python] [tiny code] [generative art]\n🎧 Talk – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Talk: link in bio"
+        "instagram": "a few lines of numpy, running to the beat\n🎧 Prologue: Before – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
       "status": "pushed",

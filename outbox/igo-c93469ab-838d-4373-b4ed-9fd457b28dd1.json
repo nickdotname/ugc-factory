@@ -11,9 +11,10 @@
   "id": "igo-c93469ab-838d-4373-b4ed-9fd457b28dd1",
   "scheduled_for": "2026-12-02T12:22:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-01/946ea490-b0fc-4ddf-a5a0-44bf4e9a54ab.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "retired on dining.hall.philosopher: cream paper card with a beat reveal (look=paper, reveal=beat) (Dylan, 2026-12-01: still gradient cards only); not sent"
 }

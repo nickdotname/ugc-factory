@@ -11,9 +11,10 @@
   "id": "igo-d0060d5a-b23f-4c39-9ae9-46164c7de872",
   "scheduled_for": "2026-12-03T12:58:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "video_url": "https://factory.nickbenak.com/v/render-notes_her-2026-12-01/fa15e66e-9621-4a77-b869-675acd436fe4.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "retired on crying.in.trader.joes: animated beat-reveal card (reveal=beat) (Dylan, 2026-12-01: still gradient cards only); not sent"
 }

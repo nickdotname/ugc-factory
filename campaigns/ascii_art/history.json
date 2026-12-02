@@ -1467,8 +1467,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-b7a86544-caf0-4489-9e4c-3c08c89833a1",
+      "post_ids": {
+        "ascii_ig": "igo-b7a86544-caf0-4489-9e4c-3c08c89833a1"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -1543,14 +1545,168 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-c25b2ec6-bb8e-41ef-80d7-01a2b184555a",
+      "post_ids": {
+        "ascii_ig": "igo-c25b2ec6-bb8e-41ef-80d7-01a2b184555a"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {
         "kw": "none"
       }
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-01T22:51:41.804906Z",
+      "item_id": "f51b3f7d-f947-4977-bc8b-60ea24b7ae11",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "monospace only. no exceptions.\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "monospace only. no exceptions.\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nlink in bio to stream Talk"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.34,
+        "anchor_y": 0.585,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-359b0299-dc5a-42aa-a99e-aab2828dfec5",
+      "post_ids": {
+        "ascii_ig": "igo-359b0299-dc5a-42aa-a99e-aab2828dfec5"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-01T22:51:41.804906Z",
+      "item_id": "6dffef11-2c00-4537-b396-1b81a97418a5",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "pickup game, two on two, kept in time by the drums\n🎧 Suspended – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "creative": "suspended",
+      "captions": {
+        "instagram": "pickup game, two on two, kept in time by the drums\n[pixel art] [isometric pixel art] [basketball court] [generative art]\n🎧 Suspended – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Suspended: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.338,
+        "anchor_y": 0.57,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-01T22:51:41.804906Z",
+      "item_id": "018afff3-19b9-40e6-b19c-71ca201efff6",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "computer graphics before graphics cards, but louder\n🎧 Prologue: Before – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "computer graphics before graphics cards, but louder\n[ascii art] [raymarching] [3d ascii] [creative coding]\n🎧 Prologue: Before – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nPrologue: Before is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.438,
+        "anchor_y": 0.283,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-2d0af416-2b5b-4b22-a36d-28ebfc15470c",
+      "post_ids": {
+        "ascii_ig": "igo-2d0af416-2b5b-4b22-a36d-28ebfc15470c"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-02T08:32:23.678663Z",
+      "item_id": "067a9f34-0241-4a81-bfe7-2579686ae3bb",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the drums move everything you see\n🎧 Hair of the Dog – @close__quarters #creativecoding #generativeart #codeart #python",
+      "title": null,
+      "creative": "hair_of_the_dog",
+      "captions": {
+        "instagram": "the drums move everything you see\n🎧 Hair of the Dog – @close__quarters #creativecoding #generativeart #codeart #python\n\nlink in bio to stream Hair of the Dog"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.366,
+        "anchor_y": 0.67,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-446ea78f-b447-46d5-9c95-df7bcb564bba",
+      "post_ids": {
+        "ascii_ig": "igo-446ea78f-b447-46d5-9c95-df7bcb564bba"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

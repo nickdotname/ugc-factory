@@ -631,6 +631,77 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_race_990133.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "race",
+   "seed": 990133,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "paths",
+    "beats": "24",
+    "theme": "synth",
+    "font": "montserrat",
+    "grid": "dots",
+    "shake": "1.3",
+    "glow": "1.0",
+    "chip": "pill",
+    "maze": "dfs-greedy-astar",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "full_ride",
+   "file": "full-ride_s02_race_821805.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "race",
+   "seed": 821805,
+   "window": [
+    28.72,
+    51.91
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "sorts",
+    "beats": "24",
+    "theme": "paper",
+    "font": "montserrat",
+    "grid": "none",
+    "shake": "1.3",
+    "glow": "1.0",
+    "chip": "tag",
+    "lineup": "slow",
+    "bars_look": "rainbow",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.67,
+    "bass": 0.66,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {

@@ -398,8 +398,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-ce86e406-7a8c-4ed1-baa1-d072bee2729c",
+      "post_ids": {
+        "eyetrick_ig": "igo-ce86e406-7a8c-4ed1-baa1-d072bee2729c"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -583,13 +585,171 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-dd82f1c9-1849-4f16-9489-b6586204ac67",
+      "post_ids": {
+        "eyetrick_ig": "igo-dd82f1c9-1849-4f16-9489-b6586204ac67"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {
         "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-01T22:53:57.180722Z",
+      "item_id": "933cf8ba-f454-4178-b6b8-d386d4d0ce54",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "stare long enough and your eyes start filling in what isn't there\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "creative": "passage_waiting",
+      "captions": {
+        "instagram": "stare long enough and your eyes start filling in what isn't there\nlilac chaser · afterimage · optical illusion · perception\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Passage (Waiting): link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.515,
+        "anchor_y": 0.389,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-7ca0588c-aa11-45e9-84d2-5821e37aee9b",
+      "post_ids": {
+        "eyetrick_ig": "igo-7ca0588c-aa11-45e9-84d2-5821e37aee9b"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-02T12:15:17.278869Z",
+      "item_id": "6e7f245d-7b5d-48fc-a9b3-3f21f684b21d",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "what you see at the end comes from your own eyes, not the screen\n🎧 Suspended – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "creative": "suspended",
+      "captions": {
+        "instagram": "what you see at the end comes from your own eyes, not the screen\nlilac chaser · afterimage · optical illusion · perception\n🎧 Suspended – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nSuspended is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.575,
+        "anchor_y": 0.346,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-d63f4f58-ca59-447f-b598-f9004e0c37b8",
+      "post_ids": {
+        "eyetrick_ig": "igo-d63f4f58-ca59-447f-b598-f9004e0c37b8"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-02T12:15:17.278869Z",
+      "item_id": "d9053b15-e98e-4b24-ae5b-9dd2aa3f3753",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "nothing on the screen changes the way you think it does. your eyes do\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {
+        "instagram": "nothing on the screen changes the way you think it does. your eyes do\nlilac chaser · afterimage · optical illusion · perception\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Epilogue: Dismissal"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.303,
+        "anchor_y": 0.328,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-a7433795-5501-4f9d-bd08-64bb1c476320",
+      "post_ids": {
+        "eyetrick_ig": "igo-a7433795-5501-4f9d-bd08-64bb1c476320"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-02T12:15:17.278869Z",
+      "item_id": "b8d57420-d400-4573-8409-60188377e2cc",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the colour around a thing changes the colour you see. not the colour it is\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {
+        "instagram": "the colour around a thing changes the colour you see. not the colour it is\nmunker illusion · color illusion · same color illusion · optical illusion\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Epilogue: Dismissal: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.415,
+        "anchor_y": 0.43,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-911480af-5bca-4149-bd17-a81f7fa46655",
+      "post_ids": {
+        "eyetrick_ig": "igo-911480af-5bca-4149-bd17-a81f7fa46655"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
       }
     }
   ]

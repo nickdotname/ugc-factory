@@ -842,8 +842,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-07497d9b-f381-470a-b4d8-fae4a5529d7a",
+      "post_ids": {
+        "cinema_ig": "igo-07497d9b-f381-470a-b4d8-fae4a5529d7a"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -887,6 +889,82 @@
       "caption_knobs": {
         "kw": "none"
       }
+    },
+    {
+      "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
+      "timestamp": "2026-12-01T22:51:37.838321Z",
+      "item_id": "ac3d9a71-7613-4dac-a254-e6d9402880b2",
+      "hook": "hook_07.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the picture is made of characters. watch the edges\n🎧 Recess (Rewind) – @close__quarters #asciiart #textmode #terminal #publicdomain #film",
+      "title": null,
+      "creative": "recess_rewind",
+      "captions": {
+        "instagram": "the picture is made of characters. watch the edges\nascii animation · text art · terminal · public domain footage\n🎧 Recess (Rewind) – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nlink in bio to stream Recess (Rewind)"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.444,
+        "anchor_y": 0.723,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-9a61f54d-c140-4179-91b1-4d330e56e082",
+      "post_ids": {
+        "cinema_ig": "igo-9a61f54d-c140-4179-91b1-4d330e56e082"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-02T08:32:09.626328Z",
+      "item_id": "65f0b5e8-432e-4ef0-a35a-47bbe7e90932",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "each cut lands on the bar. each frame is a page of text\n🎧 Full Ride – @close__quarters #asciiart #textmode #terminal #publicdomain #film",
+      "title": null,
+      "creative": "full_ride",
+      "captions": {
+        "instagram": "each cut lands on the bar. each frame is a page of text\n🎧 Full Ride – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nstream Full Ride: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.35,
+        "anchor_y": 0.723,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-6ddbf813-07a3-442a-9bd2-6d8dd2788a30",
+      "post_ids": {
+        "cinema_ig": "igo-6ddbf813-07a3-442a-9bd2-6d8dd2788a30"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

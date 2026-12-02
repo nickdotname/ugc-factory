@@ -1060,6 +1060,77 @@
     ]
    ],
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-02",
+   "creative": "prologue",
+   "file": "prologue_s10_rocket_104204.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "rocket",
+   "seed": 104204,
+   "window": [
+    226.24,
+    243.87
+   ],
+   "plan": {
+    "hook": "",
+    "hook_angle": "none",
+    "hook_mode": "hold",
+    "replay": false
+   },
+   "knobs": {
+    "format": "montage",
+    "frame": "blur",
+    "ramp": "slowmo",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.64,
+    "bass": 0.56,
+    "other": 0.89
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "0532799af1e4d41b.mp4",
+    "516aeca63f963118.mp4",
+    "6c93815e9eadf65e.mp4"
+   ],
+   "segments": [
+    [
+     "0532799af1e4d41b.mp4",
+     10.46,
+     12.59
+    ],
+    [
+     "6c93815e9eadf65e.mp4",
+     9.56,
+     11.69
+    ],
+    [
+     "516aeca63f963118.mp4",
+     3.66,
+     5.79
+    ],
+    [
+     "6c93815e9eadf65e.mp4",
+     0.96,
+     3.09
+    ],
+    [
+     "516aeca63f963118.mp4",
+     0.16,
+     2.29
+    ],
+    [
+     "6c93815e9eadf65e.mp4",
+     6.96,
+     9.09
+    ]
+   ],
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
