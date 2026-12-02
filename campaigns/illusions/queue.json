@@ -201,9 +201,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2ee14071-c97e-4027-a7cc-fd4c64ffd818",
           "last_error": null,
           "scheduled_for": "2026-12-02T21:08:00-05:00"
         }
@@ -212,7 +212,7 @@
         "instagram": "no tricks in the edit. the trick is in your head\n🎧 Silver and Gold – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Silver and Gold"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
