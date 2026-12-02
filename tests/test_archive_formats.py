@@ -223,6 +223,10 @@ def test_cinema_plays_bright_footage_with_a_plain_title():
     assert not M.readable(dict(theme='silent'), dict(s, con=np.full(n, 0.18)))          # silent prints clear a higher bar
     t = target('ascii_cinema', 'cinema')
     assert t['retire']['reel'] == ['dream']
+    src = _read(os.path.join(STUDIO, 'cinema_video.py'))
+    assert "self.new = self.reel == 'machine'" in src               # the subject-mask look is the machine reel's only (Dylan's split)
+    assert "weights=[5, 1] if self.new else [1, 3]" in src           # launch, orbit, comedy keep main's glyph odds
+    assert 'onnxruntime' in _read(os.path.join(os.path.dirname(STUDIO), 'studio', 'requirements.txt'))
 
 
 def test_a_fact_reel_in_the_lab_keeps_the_lights_on():

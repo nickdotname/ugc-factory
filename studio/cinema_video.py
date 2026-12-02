@@ -9,8 +9,9 @@ How the clips are chosen (this matters more than the look):
     SKIP below: films that do not read as type (dark, mostly titles, landscapes) or that this account does not want
   - a reel is one kind of footage (2026-12-02: bright, one-big-subject sources, footage theme 'bright'): launch (NASA
     launches and engine test fires, colour), orbit (spacewalks, the Earth from orbit, rovers, landings), machine
-    (Prelinger trains, cars, machines, fairgrounds) or comedy (Keaton, Chaplin, Lloyd; only shots that pass
-    BRIGHT_SILENT). A clip plays only if readable(): bright, contrasty, one big subject; the dark prints are out
+    (Prelinger trains, cars, machines) or comedy (Keaton, Chaplin, Lloyd). Split (Dylan, 2026-12-02): only the machine
+    reel takes the new path (readable() gate, U²-Netp subject mask, small coloured letters on the subject only, black
+    elsewhere, crop on the subject); launch, orbit and comedy render exactly as main did (look, knobs, shot choice)
   - every clip is surveyed once at low size (cached beside it as .cinema.json): movement, contrast, how much of
     the picture is clear outline at letter size, where across the frame the movement is (the crop follows it),
     which frames are unusable (an intertitle, black, a fade), and the black bars baked into a copy
@@ -26,7 +27,7 @@ outline at phone size. Behind the letters, a dim wash of the same picture, so th
 length; up close it is all type. On a cut the new shot "types in" (a few frames of scrambled letters settling).
 The kick pushes in, the snare flashes the brightest letters white. Text: the play command with the film's title and
 year (from the footage index: sourced) and the song credit, both under the picture, inside Instagram's safe area.
-Bright (non-silent) sources get a true black page, full-strength local contrast, colour per letter at the source's own
+On the machine reel, bright sources get a true black page, full-strength local contrast, colour per letter at the source's own
 hue whenever it has any, and big even areas (sky, steam) thinned out so the subject is not hidden behind a wall of @.
 Knobs: reel (launch, machine, orbit, comedy), cell (12, 14), look (paper, phosphor, amber; colour films keep their own
 colour under paper), crt (scanlines on/off), glyph (ink: the brightness ramp over a dim wash; shape: each letter by the
@@ -270,20 +271,22 @@ def subject(g):
     return float(best * np.clip(1.4 - fine / 0.03, 0.2, 1.0))
 
 
-def survey(e):
+def survey(e, seg=False):
     """Per-frame facts about one clip, read once at low size: movement, contrast, outline (how much of the picture
     is clear edge at letter size), where the movement is (0..1 across), unusable frames (intertitle, black, fade),
     whether the copy is in colour, and the crop that removes black bars."""
     memo = os.path.join(footage.CACHE, e['asset'] + '.cinema.json')
     try:
         s = json.load(open(memo))
+        if seg and e.get('theme') != 'silent' and not s.get('seg'): raise KeyError('no subject masks yet')
         return dict(s, **{k: np.array(s[k], bool if k == 'bad' else float) for k in ('mot', 'con', 'edge', 'cx', 'bad', 'subj', 'lum')}, crop=tuple(s['crop']), sat=float(s['sat']), wh=tuple(s['wh']),
-                    **{k: np.array(s[k], float) for k in ('ex', 'ey', 'sx', 'sy', 'marea', 'mfrag')})
+                    **{k: np.array(s[k], float) for k in ('ex', 'ey', 'sx', 'sy')},
+                    **{k: np.array(s[k], float) for k in ('marea', 'mfrag') if k in s})
     except (OSError, ValueError, KeyError): pass
     cap = cv2.VideoCapture(os.path.join(footage.CACHE, e['asset'])); prev = None
     mot, con, edge, cx, bad, sat, subj, lum = [], [], [], [], [], [], [], []; acc = None; size = None
     box = []                                                     # where the subject is: centre and spread of detail + movement
-    seg = e.get('theme') != 'silent'; ma, mf = [], []           # the salient object's share of the frame and how whole it is (salient.py)
+    seg = seg and e.get('theme') != 'silent'; ma, mf = [], []           # the salient object's share of the frame and how whole it is (salient.py)
     YY, XX = np.mgrid[0:120, 0:160]; XX = XX / 159.0; YY = YY / 119.0
     xs = np.linspace(0, 1, 160)
     while True:
@@ -331,9 +334,9 @@ def survey(e):
     out = dict(n=n, wh=[w, h], mot=mot, con=np.array(con), edge=np.array(edge), cx=cx, bad=bad, crop=crop, colour=bool(np.median(sat) > 40), sat=float(np.median(sat)),
                subj=np.convolve(np.pad(np.array(subj), 7, mode='edge'), np.ones(15) / 15, 'valid'), lum=np.array(lum),
                **({k: np.interp(np.arange(n), [p[0] - 1 for p in v], [p[1] for p in v]) for k, v in (('marea', ma), ('mfrag', mf))}
-                  if ma else {'marea': np.full(n, 0.3), 'mfrag': np.ones(n)}),
+                  if ma else {}), seg=bool(ma),
                **{k: np.convolve(np.pad(np.array(box)[:, j], 15, mode='edge'), np.ones(31) / 31, 'valid') for j, k in enumerate(('ex', 'ey', 'sx', 'sy'))})
-    try: json.dump(dict(out, **{k: [round(float(x), 5) for x in out[k]] for k in ('mot', 'con', 'edge', 'cx', 'subj', 'lum', 'ex', 'ey', 'sx', 'sy', 'marea', 'mfrag')}, bad=[bool(x) for x in bad], crop=list(crop)), open(memo, 'w'))
+    try: json.dump(dict(out, **{k: [round(float(x), 5) for x in out[k]] for k in ('mot', 'con', 'edge', 'cx', 'subj', 'lum', 'ex', 'ey', 'sx', 'sy', 'marea', 'mfrag') if k in out}, bad=[bool(x) for x in bad], crop=list(crop)), open(memo, 'w'))
     except OSError: pass
     return out
 
@@ -359,7 +362,7 @@ def best_window(s, L, rng, skip=()):
     if skip is None: return None
     n = s['n']; L = min(L, n)
     # lively AND one clear subject (2026-12-02): a busy crowd or a wall of leaves is lively and reads as noise in type
-    lum = s.get('lum'); lum = np.clip(lum / 0.4, 0.3, 1.0) if lum is not None and len(lum) == s['n'] else 1.0   # a dark stretch reads as a blob
+    lum = s.get('lum') if s.get('nw') else None; lum = np.clip(lum / 0.4, 0.3, 1.0) if lum is not None and len(lum) == s['n'] else 1.0   # a dark stretch reads as a blob
     cs = np.concatenate([[0], np.cumsum(s['mot'] * (0.08 + _subj(s)) * lum)]); bs = np.concatenate([[0], np.cumsum(s['bad'])])
     starts = np.arange(0, n - L + 1)
     ok = (bs[starts + L] - bs[starts]) == 0
@@ -381,16 +384,19 @@ def reads(s, a=0, b=None):
 
 class Plan:
     """Which clip plays when, from which frame, and where the crop sits, cut on the beat grid."""
-    def __init__(self, lib, n, cuts, rng, bar=2 * FPS):
+    def __init__(self, lib, n, cuts, rng, bar=2 * FPS, new=False):
         self.n = n; self.cache = {}; stats = {}
         for e in lib:
-            s = survey(e)
-            if s and e.get('theme') != 'silent' and 'sx' in s:
+            s = survey(e, seg=new)
+            if not new:                                          # launch, orbit, comedy: main's shot choice (2026-12-02 split)
+                if s and s['bad'].mean() < 0.7 and s['mot'].mean() > 0.004: stats[e['asset']] = s
+                continue
+            if s and e.get('theme') != 'silent' and 'marea' in s:
                 # a wide shot (detail everywhere) or a dim stretch (a far-off rocket against the sky) does not read as type on
                 # a phone, however tight the crop: those frames count as unusable
                 s = dict(s, bad=s['bad'] | ((s['sx'] > WIDE) & (s['sy'] > WIDE)) | (s['lum'] < 0.15)
                          | (s['marea'] < MASK[0]) | (s['marea'] > MASK[1]) | (s['mfrag'] < MASK[2]))
-            if s and s['bad'].mean() < 0.7 and s['mot'].mean() > 0.004 and readable(e, s): stats[e['asset']] = s
+            if s and s['bad'].mean() < 0.7 and s['mot'].mean() > 0.004 and readable(e, s): stats[e['asset']] = dict(s, nw=True)
         self.stats = stats
         lib = [e for e in lib if e['asset'] in stats]
         if not lib: sys.exit('no usable clips for this reel')
@@ -472,11 +478,16 @@ class Video:
         self.crt = K.pick('crt', ['on', 'off'], r, weights=[2, 1]) == 'on'
         # glyph (2026-12-02, docs/brain/research/ascii.md): 'shape' picks each letter by the shape of the light in its cell
         # (six parts per cell, asciiviz/glyphs.py) on a black page; 'ink' is the old brightness ramp over a dim wash
-        self.glyph = K.pick('glyph', ['ink', 'shape'], r, weights=[5, 1])     # 2026-12-02: on bright sources the ink ramp at big cells reads as the picture at phone size; shape as texture
+        # 2026-12-02 split (Dylan): the subject-mask look (small coloured letters on the subject only) is for the machine reel
+        # (trains, cars, machines), where it won the review; launch, orbit and comedy render as main did (shape letters 1:3,
+        # big cells 1:3, main's shot choice and colour rule)
+        self.new = self.reel == 'machine'
+        self.glyph = K.pick('glyph', ['ink', 'shape'], r, weights=[5, 1] if self.new else [1, 3])     # 2026-12-02: on bright sources the ink ramp at big cells reads as the picture at phone size; shape as texture
         # cell (shape letters only): small = 12 px (90 across: a halftone on a phone), big = 18 px (60 across: each letter
         # reads as a letter at phone size). The ink look stays at 12 px and records no cell.
         # 2026-12-02 review: small letters read as the picture on a phone; big ones as texture. small is the default now
-        self.cell_name = K.pick('cell', ['small', 'big'], r, weights=[5, 1])
+        if self.new: self.cell_name = K.pick('cell', ['small', 'big'], r, weights=[5, 1])
+        else: self.cell_name = K.pick('cell', ['small', 'big'], r, weights=[1, 3]) if self.glyph == 'shape' else 'small'   # main's rule
         self.cell = 18 if self.cell_name == 'big' else 12
         lib = library(self.reel)
         if len(lib) < 3: lib = library('launch') + library('machine')
@@ -491,7 +502,7 @@ class Video:
             if b % per == 0 and FPS * 2.0 <= fr <= n - FPS * 1.2 and fr - cuts[-1] >= FPS * 2.0: cuts.append(fr)
         if len(cuts) == 1 and n > FPS * 4: cuts += list(range(int(FPS * 2), n - int(FPS * 1.2), int(FPS * 2)))
         self.cuts = cuts
-        self.plan = Plan(lib, n, cuts, r, bar=int(4 * spb * FPS))
+        self.plan = Plan(lib, n, cuts, r, bar=int(4 * spb * FPS), new=self.new)
         # the letter atlas, sorted by measured ink
         self.cw = self.cell; self.ch = int(round(self.cell * 1.8))
         f = ImageFont.truetype(BOLD, int(round(self.cell * 1.62)))
@@ -522,7 +533,7 @@ class Video:
         size = 52
         while size > 30 and ImageFont.truetype(BOLD, size).getlength(self.title) > W - 90: size -= 2     # 'The Big Train, Prelinger Archives' fits
         self.f_title = ImageFont.truetype(BOLD, size)
-        self.clean_page = all(e.get('theme') != 'silent' for _, e, _ in self.plan.plan)   # a true black page
+        self.clean_page = self.new and all(e.get('theme') != 'silent' for _, e, _ in self.plan.plan)   # a true black page
         K.MENU['film'] = sorted({film_name(e) for e in lib}); K.CHOSEN['film'] = film_name(self.plan.plan[0][1])
 
     # ------------------------------------------------------------ the picture
@@ -533,7 +544,7 @@ class Video:
         zoom = (1.0 + 0.05 * self.kick[i]) * (1 + 0.03 * (i - c) / max(1, self.plan.length(k)))
         cw_, ch_ = (h * aspect, h) if w / h > aspect else (w, w / aspect)
         st = self.plan.stats[e['asset']]; j = min(off + i - c, st['n'] - 1)
-        if e.get('theme') != 'silent':
+        if self.new and e.get('theme') != 'silent':
             # 2026-12-02 (third pass): the salient object (U²-Netp, salient.py), every 3rd frame, smoothed within the shot;
             # the crop puts its box at ~60% of the picture with a slow push-in, and letters are drawn only on it
             m = self.salient(i, k, f)
@@ -589,7 +600,7 @@ class Video:
         L = np.clip((Lc - lo) / max(hi - lo, 0.12), 0, 1)
         L = np.clip((L - 0.5) * TONE[0] + 0.5 + TONE[1], 0, 1)                   # an S of contrast: a figure stands off its ground
         L = np.where(L < TONE[2], 0, L)                                       # shadow is empty page, not noise
-        clean = e.get('theme') != 'silent'
+        clean = self.new and e.get('theme') != 'silent'
         if clean and self.mask_now is not None:
             mk = np.clip((self.cells(self.mask_now) - 0.25) / 0.35, 0, 1)          # letters on the subject only, black elsewhere
             if (mk > 0.5).sum() > 12:                                                  # the subject's own range, not the frame's
@@ -639,7 +650,7 @@ class Video:
             ch = np.where(edge, self.stroke[sid], ch)
         Ls = np.where(edge, np.maximum(L, 0.55), L)
         s = self.plan.stats[e['asset']]
-        if s['colour'] or (clean and s.get('sat', 0) > 20):                                                                # a colour film keeps its colour, per letter (2026-12-02: whatever the look; the look tints black-and-white prints)
+        if (s['colour'] or s.get('sat', 0) > 20) if clean else (s['colour'] and self.look in ('paper', 'duo')):                                                                # a colour film keeps its colour, per letter (2026-12-02: whatever the look; the look tints black-and-white prints)
             c = self.cells(rgb.astype(np.float32))
             hsv = cv2.cvtColor(c / 255, cv2.COLOR_RGB2HSV); hsv[..., 1] = np.clip(hsv[..., 1] * (CLEAN['sat'] if clean else 1.35), 0, 1)
             hsv[..., 2] = (CLEAN['v0'] + (1 - CLEAN['v0']) * Ls ** 0.7) if clean else 0.38 + 0.62 * Ls ** 0.8; col = cv2.cvtColor(hsv, cv2.COLOR_HSV2RGB) * 255
