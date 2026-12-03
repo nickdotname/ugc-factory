@@ -37,12 +37,22 @@
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-03T12:24:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the kick makes them run\n🎧 Passage (Waiting) – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nPassage (Waiting) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -83,7 +93,17 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "this is what three rules do\nphysarum simulation · artificial life · emergent behavior · creative coding\n🎧 Prologue: Before – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nlink in bio to stream Prologue: Before"
       },
