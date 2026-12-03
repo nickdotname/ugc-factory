@@ -97,9 +97,9 @@
         {
           "account": "toon_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-693d191c-b16e-4d6b-95bc-51bb3dc9216d",
           "last_error": null,
           "scheduled_for": "2026-12-04T12:08:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "public domain and still going hard\n🎧 Prologue: Before – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
