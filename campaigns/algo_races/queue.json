@@ -41,9 +41,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-009a4e5d-a93b-4671-b854-f636403e5ef8",
           "last_error": null,
           "scheduled_for": "2026-12-03T12:26:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "same problem. same start. different plans\n[sorting visualized] [algorithms] [coding] [computer science]\n🎧 Evil Close Quarters – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
