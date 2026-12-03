@@ -153,9 +153,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b2ea0be2-42ab-4682-a0ff-b512d9c8d4ba",
           "last_error": null,
           "scheduled_for": "2026-12-03T19:25:00-05:00"
         }
@@ -164,7 +164,7 @@
         "instagram": "they shot it on a camera. we printed it in letters\n[silent comedy] [silent film] [ascii art] [public domain film]\n🎧 Recess (Rewind) – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nstream Recess (Rewind): link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
