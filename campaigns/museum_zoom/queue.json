@@ -41,9 +41,9 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-609ee9e4-fd23-4620-ad3c-bc9d0f3441e5",
           "last_error": null,
           "scheduled_for": "2026-12-03T17:42:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "museums are better zoomed in\n[art] [hidden details] [museum collection] [art history]\n🎧 Evil Close Quarters – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
