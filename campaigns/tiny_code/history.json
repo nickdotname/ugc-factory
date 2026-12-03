@@ -928,6 +928,80 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-03T08:32:53.363349Z",
+      "item_id": "6d4f7b7f-1965-455c-a6e5-4d313cff626b",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the k in the code is the kick drum\n🎧 Evil Close Quarters – @close__quarters #creativecoding #mathart #algorithmicart #python",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "the k in the code is the kick drum\ncode art · generative art · python art · math art\n🎧 Evil Close Quarters – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nstream Evil Close Quarters: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.648,
+        "anchor_y": 0.287,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-03T08:32:53.363349Z",
+      "item_id": "50934fbb-f976-480a-b1ac-db0b4becf279",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the kick pushes a number. the number moves everything.\n🎧 Talk – @close__quarters #creativecoding #generativeart #mathart #python",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "the kick pushes a number. the number moves everything.\n🎧 Talk – @close__quarters #creativecoding #generativeart #mathart #python\n\nTalk is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.644,
+        "anchor_y": 0.348,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
     }
   ]
 }
