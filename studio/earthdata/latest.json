@@ -1,17 +1,17 @@
 {
  "tle.txt": {
   "source": "https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=tle",
-  "taken": "2026-12-02T00:28:58Z",
-  "records": 15805
+  "taken": "2026-12-03T05:41:07Z",
+  "records": 15802
  },
  "quakes.json": {
   "source": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_month.geojson",
-  "taken": "2026-12-02T00:28:58Z",
-  "records": 1906
+  "taken": "2026-12-03T05:41:08Z",
+  "records": 1945
  },
  "flights.json": {
   "source": "adsb.lol",
-  "taken": "2026-12-02T00:35:54Z",
-  "records": 4451
+  "taken": "2026-12-03T05:48:42Z",
+  "records": 3480
  }
 }
