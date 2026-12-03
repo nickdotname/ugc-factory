@@ -1,10 +1,17 @@
-# Bio links
+# Bio links (smart links)
 
 `worker.js` runs on Cloudflare as **cq-listen** (Dylan's account), with a KV namespace
 `cq-listen-clicks` bound as `CLICKS`. Every Instagram account's bio links to its own path on
-`https://cq-listen.cantor-dylan.workers.dev/`; all of them send the visitor to the same place
-(`TARGET`, a plain-text variable on the worker; the band site until the song-first listen page exists)
-with `?ref=<path>`, and each path counts its own taps. Robots and link previews are not counted.
+`https://cq-listen.cantor-dylan.workers.dev/` (and, once the custom domain is attached in the worker's
+Domains tab, `https://listen.closequarters.vip/`). Each path counts its own taps and shows a one-screen listen
+page for EDUCATION (Spotify first, then Apple Music, YouTube Music, every other service via album.link, and the
+band site). Each button goes through `/go/<service>?ref=<path>`, which counts the press per account before
+redirecting, so `/stats` says both which accounts send people and which of them go on to a streaming service.
+Robots and link previews are not counted.
+
+Until 2026-12-03 the deployed worker was an older 4-account version whose `/stats` never showed a day after
+2026-11-22, so every account read 0 taps for 11 days; the code below was deployed by pasting it into the
+dashboard editor on 2026-12-03.
 
 | path | account | | path | account |
 |---|---|---|---|---|
@@ -28,7 +35,8 @@ The same table lives in `scripts/dash_data.py` (`LINKS`) and `studio/learn.py` (
 gets a line in all three and its path pasted into the account's bio (Edit profile → Links).
 
 `/stats` returns the last 7 days (`?days=14` at most): one object per day with taps per path (an empty object
-is a day nobody tapped), `week` with the window's total per path, and `last` with the time of the latest tap
+is a day nobody tapped), `week` with the window's total per path, `out` with the listen buttons pressed per path
+(`{"physics": {"spotify": 2}}`), and `last` with the time of the latest tap
 per path and whether it came from the Instagram app or a browser. `studio/learn.py` copies it into
 `studio/clicks.json` and the "Bio link taps" table in `studio/LEARNED.md` every night; `scripts/dash_data.py`
 puts the 7-day taps on each account's card on the dashboard. No secret is needed to read it.
