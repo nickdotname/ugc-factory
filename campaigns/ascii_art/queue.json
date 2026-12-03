@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T04:00:33.849918Z",
+  "generated_at": "2026-12-03T08:32:55.981919Z",
   "items": [
     {
       "id": "6dffef11-2c00-4537-b396-1b81a97418a5",
@@ -142,6 +142,52 @@
       "posts": [],
       "captions": {
         "instagram": "one rider off or on, every beat the doors are open\n🎧 Myth of Sisyphus – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nMyth of Sisyphus is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "833c8095-381a-4c2e-8969-1ac0d2768cd7",
+      "scheduled_for": "2026-12-03T17:14:00-05:00",
+      "rendered_at": "2026-12-03T08:32:55.981919Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-03/833c8095-381a-4c2e-8969-1ac0d2768cd7.mp4",
+      "caption": "a tennis rally played by the drums\npixel art · isometric pixel art · tennis court · generative art\n🎧 Talk – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.293,
+        "anchor_y": 0.381,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Talk – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "a tennis rally played by the drums\npixel art · isometric pixel art · tennis court · generative art\n🎧 Talk – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Talk"
       },
       "titles": {},
       "status": "pending",
