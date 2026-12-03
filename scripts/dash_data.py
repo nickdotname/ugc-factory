@@ -158,7 +158,8 @@ def taps(old):
     link/worker.js's /stats (no secret needed). When the worker cannot be read, each account keeps what the last
     data.json said."""
     prev = {a.get('name'): a for a in old.get('accounts') or []}
-    out = {name: {f: (prev.get(name) or {}).get(f) for f in ('taps7', 'taps', 'tap_last')} | {'link': '/' + k} for k, name in LINKS.items()}
+    out = {name: {f: (prev.get(name) or {}).get(f) for f in ('taps7', 'taps', 'tap_last', 'listens7')} | {'link': '/' + k}
+           for k, name in LINKS.items()}
     site = os.path.join(ROOT, 'site.yaml')
     if not os.path.exists(site): return out
     try:
@@ -173,6 +174,9 @@ def taps(old):
         row = [int((stats[d] or {}).get(k, 0)) for d in days]
         at = last.get(k) if isinstance(last.get(k), dict) else {}
         out[name].update(taps=row, taps7=sum(row), tap_last=at.get('at'))
+        # listen-page buttons pressed after a tap on this account's link (link/worker.js "out"), e.g. {"spotify": 3}
+        presses = (stats.get('out') or {}).get(k) if isinstance(stats.get('out'), dict) else None
+        out[name]['listens7'] = {s: int(n) for s, n in presses.items()} if isinstance(presses, dict) else {}
     return out
 
 

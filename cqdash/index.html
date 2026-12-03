@@ -201,7 +201,7 @@ function drawAccounts() {
       ${denied ? `<div class="warnline bad">insights denied · no numbers on ${day.length} post${day.length > 1 ? 's' : ''} in 24 h</div>` : ''}
       <div class="kpis"><div class="kpi"><b>${wk.length}</b><span>posts 7d</span></div><div class="kpi"><b>${had.length ? n(had.reduce((s, p) => s + p.m.views, 0)) : '–'}</b><span>views 7d</span></div><div class="kpi"><b>${n(med)}</b><span>median views</span></div></div>
       ${a.followers != null || a.taps7 != null ? `<div class="kpis"><div class="kpi"><b>${fn(a.followers)}${delta}</b><span>followers${span ? ` · ${Math.min(span, 7)}d` : ''}</span></div>
-        <div class="kpi"><b>${a.taps7 != null ? a.taps7 : '–'}</b><span>bio taps 7d${a.tap_last ? ` · last ${ago(a.tap_last)}` : a.taps7 != null ? ' · none yet' : ''}</span></div>
+        <div class="kpi"><b>${a.taps7 != null ? a.taps7 : '–'}</b><span>bio taps 7d${a.tap_last ? ` · last ${ago(a.tap_last)}` : a.taps7 != null ? ' · none yet' : ''}${a.listens7 && Object.keys(a.listens7).length ? ` · then ${Object.entries(a.listens7).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${v} ${esc(k)}`).join(', ')}` : ''}</span></div>
         <div class="kpi"><b>${fn(a.media)}</b><span>posts on grid</span></div></div>` : ''}
       ${spark(per)}<div class="next">${nxt ? `next: <b>${dayLabel(nxt.t)} ${fmt(nxt.t, {hour: 'numeric', minute: '2-digit'})}</b> · ${esc(nxt.song || '')}` : 'nothing booked'}</div>
       <div class="next">${last ? `last post: <b>${ago(last.posted || last.due)}</b>` : 'nothing posted yet'}${a.numbers_at ? ` · numbers as of ${ago(a.numbers_at)}` : had.length < wk.length ? ' · numbers not in yet' : ''}</div>
