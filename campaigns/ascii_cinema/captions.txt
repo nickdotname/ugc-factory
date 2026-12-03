@@ -10,7 +10,7 @@ film played back in a terminal, cut to the beat
 🎧 {name} – @close__quarters #asciiart #textmode #terminal #publicdomain #film
 
 ---
-zoom in until the movie turns into punctuation
+zoom in until the footage turns into punctuation
 🎧 {name} – @close__quarters #asciiart #textmode #terminal #publicdomain #film
 
 ---
@@ -30,7 +30,7 @@ public-domain footage, re-cut to the drums, drawn in type
 🎧 {name} – @close__quarters #asciiart #textmode #terminal #publicdomain #film
 
 ---
-they shot it on film. we printed it in letters
+they shot it on a camera. we printed it in letters
 🎧 {name} – @close__quarters #asciiart #textmode #terminal #publicdomain #film
 
 ---
@@ -38,7 +38,7 @@ movie night in the command line
 🎧 {name} – @close__quarters #asciiart #textmode #terminal #publicdomain #film
 
 ---
-old film, new monospace
+archive footage, new monospace
 🎧 {name} – @close__quarters #asciiart #textmode #terminal #publicdomain #film
 
 ---
@@ -50,7 +50,7 @@ what a film looks like when a terminal plays it
 🎧 {name} – @close__quarters #asciiart #textmode #terminal #publicdomain #film
 
 ---
-from arm's length it's a movie. up close it's text
+from arm's length it's footage. up close it's text
 🎧 {name} – @close__quarters #asciiart #textmode #terminal #publicdomain #film
 
 ---
@@ -67,4 +67,16 @@ public-domain reels, set in monospace
 
 ---
 a film the terminal had to type out
+🎧 {name} – @close__quarters #asciiart #textmode #terminal #publicdomain #film
+
+---
+the brightest thing on screen gets the heaviest letters
+🎧 {name} – @close__quarters #asciiart #textmode #terminal #publicdomain #film
+
+---
+real footage, every pixel swapped for a character
+🎧 {name} – @close__quarters #asciiart #textmode #terminal #publicdomain #film
+
+---
+every frame of the footage, typed out
 🎧 {name} – @close__quarters #asciiart #textmode #terminal #publicdomain #film

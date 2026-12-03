@@ -40,3 +40,4 @@ remotion/node_modules/
 remotion/build/
 remotion/build.tmp/
 remotion/.bundle.lock
+studio/models/

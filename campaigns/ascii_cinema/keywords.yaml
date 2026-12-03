@@ -5,6 +5,15 @@
 cinema:
   - [ascii art, ascii video, public domain film, terminal art]
   - [ascii animation, text art, terminal, public domain footage]
+cinema-launch:
+  - [rocket launch, nasa footage, ascii art, public domain footage]
+  - [saturn v, rocket launch, ascii video, nasa archive]
+cinema-orbit:
+  - [earth from space, nasa footage, ascii art, public domain footage]
+  - [space footage, nasa archive, ascii video, terminal art]
+cinema-machine:
+  - [vintage trains, industrial film, ascii art, public domain footage]
+  - [old machines, archive footage, ascii video, prelinger archives]
 cinema-comedy:
   - [silent comedy, silent film, ascii art, public domain film]
   - [old comedy films, silent era, ascii video, public domain]

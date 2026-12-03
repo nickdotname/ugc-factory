@@ -6,7 +6,7 @@
       "sent_at": "2026-11-26T14:47:21.850785Z",
       "metrics": [],
       "account": "fourier_ig",
-      "fetched_at": "2026-12-02T15:55:00.273804Z"
+      "fetched_at": "2026-12-03T03:55:08.722112Z"
     },
     "igo-cbe193a3-db66-4e30-9d92-52085e329c5f": {
       "post_id": "igo-cbe193a3-db66-4e30-9d92-52085e329c5f",
@@ -14,7 +14,7 @@
       "sent_at": "2026-11-26T13:43:20.328804Z",
       "metrics": [],
       "account": "fourier_ig",
-      "fetched_at": "2026-12-02T15:55:00.273804Z"
+      "fetched_at": "2026-12-03T03:55:08.722112Z"
     },
     "igo-a383ee60-2dce-45ca-8b3a-81d96cf228c5": {
       "post_id": "igo-a383ee60-2dce-45ca-8b3a-81d96cf228c5",
@@ -24,13 +24,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 182.0,
+          "value": 183.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 140.0,
+          "value": 141.0,
           "unit": "count"
         },
         {
@@ -60,19 +60,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 10.88,
+          "value": 10.926,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 26.112266666666667,
+          "value": 26.406366666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 45.8,
+          "value": 45.5,
           "unit": "count"
         },
         {
@@ -83,7 +83,7 @@
         }
       ],
       "account": "fourier_ig",
-      "fetched_at": "2026-12-02T15:55:00.273804Z"
+      "fetched_at": "2026-12-03T03:55:08.722112Z"
     },
     "igo-aa2b9c8d-3e79-4a6a-b906-3f7d539347a8": {
       "post_id": "igo-aa2b9c8d-3e79-4a6a-b906-3f7d539347a8",
@@ -93,13 +93,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1475.0,
+          "value": 1476.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1155.0,
+          "value": 1157.0,
           "unit": "count"
         },
         {
@@ -129,13 +129,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 7.243,
+          "value": 7.245,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 139.91431666666668,
+          "value": 140.08308333333335,
           "unit": "count"
         },
         {
@@ -152,7 +152,7 @@
         }
       ],
       "account": "fourier_ig",
-      "fetched_at": "2026-12-02T15:55:00.273804Z"
+      "fetched_at": "2026-12-03T03:55:08.722112Z"
     },
     "igo-d2eda2ca-c611-4a1b-9913-e2dead7f35c7": {
       "post_id": "igo-d2eda2ca-c611-4a1b-9913-e2dead7f35c7",
@@ -162,13 +162,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 179.0,
+          "value": 180.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 136.0,
+          "value": 137.0,
           "unit": "count"
         },
         {
@@ -198,19 +198,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 11.488,
+          "value": 11.508000000000001,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 25.27566666666667,
+          "value": 25.509633333333333,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 24.2,
+          "value": 24.1,
           "unit": "count"
         },
         {
@@ -221,7 +221,7 @@
         }
       ],
       "account": "fourier_ig",
-      "fetched_at": "2026-12-02T15:55:00.273804Z"
+      "fetched_at": "2026-12-03T03:55:08.722112Z"
     },
     "igo-28420739-52c2-446f-83f8-be09bcf839ee": {
       "post_id": "igo-28420739-52c2-446f-83f8-be09bcf839ee",
@@ -231,13 +231,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 193.0,
+          "value": 194.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 126.0,
+          "value": 127.0,
           "unit": "count"
         },
         {
@@ -267,19 +267,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 5.883,
+          "value": 5.8660000000000005,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 12.3558,
+          "value": 12.417633333333335,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 33.3,
+          "value": 33.1,
           "unit": "count"
         },
         {
@@ -290,7 +290,7 @@
         }
       ],
       "account": "fourier_ig",
-      "fetched_at": "2026-12-02T15:55:00.273804Z"
+      "fetched_at": "2026-12-03T03:55:08.722112Z"
     },
     "igo-dac4818a-8df2-41d7-b028-d167111fe3b0": {
       "post_id": "igo-dac4818a-8df2-41d7-b028-d167111fe3b0",
@@ -300,13 +300,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 172.0,
+          "value": 174.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 143.0,
+          "value": 145.0,
           "unit": "count"
         },
         {
@@ -336,19 +336,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 6.157,
+          "value": 6.156,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 14.77795,
+          "value": 14.981916666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 45.5,
+          "value": 44.8,
           "unit": "count"
         },
         {
@@ -359,7 +359,7 @@
         }
       ],
       "account": "fourier_ig",
-      "fetched_at": "2026-12-02T15:55:00.273804Z"
+      "fetched_at": "2026-12-03T03:55:08.722112Z"
     },
     "igo-02cf541d-d88a-4691-81a6-eb3bfa7a9cff": {
       "post_id": "igo-02cf541d-d88a-4691-81a6-eb3bfa7a9cff",
@@ -369,13 +369,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1338.0,
+          "value": 1340.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1112.0,
+          "value": 1115.0,
           "unit": "count"
         },
         {
@@ -405,19 +405,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 8.611,
+          "value": 8.608,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 161.31616666666667,
+          "value": 161.55428333333333,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 34.2,
+          "value": 34.1,
           "unit": "count"
         },
         {
@@ -428,7 +428,7 @@
         }
       ],
       "account": "fourier_ig",
-      "fetched_at": "2026-12-02T15:55:00.273804Z"
+      "fetched_at": "2026-12-03T03:55:08.722112Z"
     },
     "igo-2e6114cd-5dc2-46fc-b2fd-f5daa516d4a5": {
       "post_id": "igo-2e6114cd-5dc2-46fc-b2fd-f5daa516d4a5",
@@ -438,13 +438,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 176.0,
+          "value": 179.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 128.0,
+          "value": 130.0,
           "unit": "count"
         },
         {
@@ -474,19 +474,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 8.215,
+          "value": 8.193,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 17.52545,
+          "value": 17.889300000000002,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 33.6,
+          "value": 32.8,
           "unit": "count"
         },
         {
@@ -497,7 +497,7 @@
         }
       ],
       "account": "fourier_ig",
-      "fetched_at": "2026-12-02T15:55:00.273804Z"
+      "fetched_at": "2026-12-03T03:55:08.722112Z"
     },
     "igo-1996d80e-318e-492b-93a4-1f5c8b2ac008": {
       "post_id": "igo-1996d80e-318e-492b-93a4-1f5c8b2ac008",
@@ -507,13 +507,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 170.0,
+          "value": 173.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 120.0,
+          "value": 123.0,
           "unit": "count"
         },
         {
@@ -543,19 +543,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 6.272,
+          "value": 6.258,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 12.7539,
+          "value": 13.037816666666668,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 36.1,
+          "value": 35.2,
           "unit": "count"
         },
         {
@@ -566,7 +566,7 @@
         }
       ],
       "account": "fourier_ig",
-      "fetched_at": "2026-12-02T15:55:00.273804Z"
+      "fetched_at": "2026-12-03T03:55:08.722112Z"
     },
     "igo-10a29a1b-2593-47a6-9c3d-3391f1524f37": {
       "post_id": "igo-10a29a1b-2593-47a6-9c3d-3391f1524f37",
@@ -576,13 +576,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 162.0,
+          "value": 168.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 124.0,
+          "value": 128.0,
           "unit": "count"
         },
         {
@@ -612,19 +612,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 7.48,
+          "value": 7.488,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 15.210183333333335,
+          "value": 15.725066666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 34.4,
+          "value": 34.1,
           "unit": "count"
         },
         {
@@ -635,7 +635,7 @@
         }
       ],
       "account": "fourier_ig",
-      "fetched_at": "2026-12-02T15:55:00.273804Z"
+      "fetched_at": "2026-12-03T03:55:08.722112Z"
     },
     "igo-b94d969a-737a-4568-8b72-15c34131572b": {
       "post_id": "igo-b94d969a-737a-4568-8b72-15c34131572b",
@@ -645,13 +645,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 158.0,
+          "value": 163.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 110.0,
+          "value": 113.0,
           "unit": "count"
         },
         {
@@ -681,19 +681,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 7.244,
+          "value": 7.375,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 13.281833333333333,
+          "value": 13.890583333333334,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 43.6,
+          "value": 42.5,
           "unit": "count"
         },
         {
@@ -704,7 +704,76 @@
         }
       ],
       "account": "fourier_ig",
-      "fetched_at": "2026-12-02T15:55:00.273804Z"
+      "fetched_at": "2026-12-03T03:55:08.722112Z"
+    },
+    "igo-67947b61-60f8-4447-9978-7777b2145df0": {
+      "post_id": "igo-67947b61-60f8-4447-9978-7777b2145df0",
+      "service": "instagram",
+      "sent_at": "2026-12-02T17:56:34.200413Z",
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 168.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 112.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 6.266,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 11.4877,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 41.8,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
+      "account": "fourier_ig",
+      "fetched_at": "2026-12-03T03:55:08.722112Z"
     }
   }
 }
