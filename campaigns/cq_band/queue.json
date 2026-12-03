@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T08:32:43.896833Z",
+  "generated_at": "2026-12-03T08:07:49.552788Z",
   "items": [
     {
       "id": "a7598ad8-286a-45af-baf6-d81f559bd9ab",
@@ -56,23 +56,67 @@
       "last_error": null
     },
     {
-      "id": "3a01b78b-292c-45c7-a768-81951258cb10",
-      "scheduled_for": "2026-12-01T20:20:00-05:00",
-      "rendered_at": "2026-12-01T22:52:21.120306Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-01/3a01b78b-292c-45c7-a768-81951258cb10.mp4",
-      "caption": "read it like a note passed in class\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "id": "e2b3564f-2a6a-4005-b0bd-72e5c20be136",
+      "scheduled_for": "2026-12-03T09:50:00-05:00",
+      "rendered_at": "2026-12-03T08:07:49.552788Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-03/e2b3564f-2a6a-4005-b0bd-72e5c20be136.mp4",
+      "caption": "made on a desktop that never got updated\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
       "title": null,
       "parts": {
-        "hook": "hook_10.mp4",
+        "hook": "hook_09.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.299,
-        "anchor_y": 0.644,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.354,
+        "anchor_y": 0.317,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "EDUCATION is out now. Notta Problem is just one of them, link in bio",
+      "caption_knobs": {},
+      "posts": [],
+      "captions": {
+        "instagram": "made on a desktop that never got updated\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nNotta Problem is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "1855e29d-9152-4bde-893e-6e074d0f587a",
+      "scheduled_for": "2026-12-03T13:20:00-05:00",
+      "rendered_at": "2026-12-03T08:07:49.552788Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-03/1855e29d-9152-4bde-893e-6e074d0f587a.mp4",
+      "caption": "the line at the end is the one\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.699,
+        "anchor_y": 0.279,
+        "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
@@ -82,137 +126,63 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "full_ride",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "EDUCATION is out now. Full Ride is just one of them, link in bio",
+      "first_comment": "Won't Be the Same Again is on EDUCATION, our album about college at NYU. out now everywhere 🎧",
       "caption_knobs": {},
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-7d5c136e-6b36-4749-ae4b-98c17b20b180",
-          "last_error": null,
-          "scheduled_for": "2026-12-03T09:50:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "read it like a note passed in class\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nFull Ride is out now. link in bio to stream it"
+        "instagram": "the line at the end is the one\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Won't Be the Same Again"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "cb72f16e-0445-48e0-9424-9c1a8df77fa2",
-      "scheduled_for": "2026-12-02T09:50:00-05:00",
-      "rendered_at": "2026-12-01T22:52:21.120306Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-01/cb72f16e-0445-48e0-9424-9c1a8df77fa2.mp4",
-      "caption": "a band from new york making noise\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "id": "1dce20c4-fda7-4b41-be64-63807e07312b",
+      "scheduled_for": "2026-12-03T16:50:00-05:00",
+      "rendered_at": "2026-12-03T08:07:49.552788Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-03/1dce20c4-fda7-4b41-be64-63807e07312b.mp4",
+      "caption": "a band from new york making noise\nEvil Close Quarters – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
       "title": null,
       "parts": {
-        "hook": "hook_21.mp4",
+        "hook": "hook_08.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.456,
-        "anchor_y": 0.677,
+        "anchor_x": 0.54,
+        "anchor_y": 0.617,
         "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "fixation",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "Fixation is on EDUCATION, our album about college at NYU. out now everywhere 🎧",
-      "caption_knobs": {},
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e8cf8e9e-962b-489b-9f2b-344ec99d230b",
-          "last_error": null,
-          "scheduled_for": "2026-12-03T13:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "a band from new york making noise\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Fixation"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "03132605-5131-4455-8964-4e2bf19d37de",
-      "scheduled_for": "2026-12-02T13:20:00-05:00",
-      "rendered_at": "2026-12-01T22:52:21.120306Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-01/03132605-5131-4455-8964-4e2bf19d37de.mp4",
-      "caption": "your new favourite band. you're welcome\nHair of the Dog – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.287,
-        "anchor_y": 0.538,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "hair_of_the_dog",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "Hair of the Dog, from EDUCATION. the whole album is linked in our bio",
+      "first_comment": "Evil Close Quarters, from EDUCATION. the whole album is linked in our bio",
       "caption_knobs": {},
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-0a41ce76-3503-4f36-8ef9-03648f4b2827",
-          "last_error": null,
-          "scheduled_for": "2026-12-03T16:50:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "your new favourite band. you're welcome\nHair of the Dog – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Hair of the Dog: link in bio"
+        "instagram": "a band from new york making noise\nEvil Close Quarters – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
