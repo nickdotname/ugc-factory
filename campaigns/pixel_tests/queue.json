@@ -41,9 +41,9 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-549c9b27-85c4-476d-b8b6-ef7a6b3b87c2",
           "last_error": null,
           "scheduled_for": "2026-12-03T12:33:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "watch it once. no rewinding\n🎧 Notta Problem – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
