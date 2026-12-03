@@ -153,9 +153,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-0d1f54fb-31af-44f9-9136-ea840cfa396a",
           "last_error": null,
           "scheduled_for": "2026-12-03T16:59:00-05:00"
         }
@@ -164,7 +164,7 @@
         "instagram": "real flights from open ADS-B data, taken the morning this was made\n[air traffic] [flight tracker] [airplanes] [aviation]\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nSuspended is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
