@@ -97,18 +97,18 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-03T17:59:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the town has never recovered\n🎧 Myth of Sisyphus – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nlink in bio to stream Myth of Sisyphus\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
