@@ -41,9 +41,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ca533c13-3c72-439c-8c51-26850b4c412f",
           "last_error": null,
           "scheduled_for": "2026-12-03T12:55:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "the k in the code is the kick drum\ncode art · generative art · python art · math art\n🎧 Evil Close Quarters – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
