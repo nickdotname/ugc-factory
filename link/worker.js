@@ -1,7 +1,8 @@
 // Close Quarters smart links: one short link per Instagram account. Each opens a one-screen listen page for
 // EDUCATION and counts, per account, both the tap on the bio link and which listen button was pressed after it.
 //
-//   https://<worker>/<source>          counts a tap for <source>, then shows the listen page (buttons below)
+//   https://<worker>/<source>          counts a tap for <source>, then sends it straight to Spotify (MODE=page, or
+//                                      ?page=1, shows the listen page with every service instead)
 //   https://<worker>/go/<svc>?ref=<s>   counts "<s> pressed <svc>", then sends the visitor to that service
 //   https://<worker>/stats              the last 7 days as JSON (?days=14 for more, 14 at most):
 //      { "<yyyy-mm-dd>": { "<source>": taps },          one entry per day, {} when nobody tapped
@@ -124,6 +125,13 @@ export default {
 
     const src = SOURCES.has(path) ? path : path ? "other" : "direct";
     if (human) ctx.waitUntil(countTap(env, src, ua));
+    // By default a tap goes straight on to Spotify (counted as that account's "spotify" press too), so the bio link
+    // reads as an ordinary closequarters.vip link rather than a link page. ?page=1, or MODE=page on the worker,
+    // shows the listen page with every service instead.
+    if ((env.MODE || "redirect") !== "page" && !url.searchParams.has("page")) {
+      if (human) ctx.waitUntil(bump(env, `out|${day(Date.now())}|${src}|spotify`));
+      return Response.redirect(SERVICES.spotify[1], 302);
+    }
     return new Response(page(src), {
       headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
     });
