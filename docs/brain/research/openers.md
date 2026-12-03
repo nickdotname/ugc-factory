@@ -98,6 +98,7 @@ All draw over the video, which runs underneath from frame 0 (no payoff is delaye
 | reveal | `typed` ("$ draw --fourier --circles 3"; never the country), `punch` |
 | toon, type, rocket, psy | `hit` / `punch` (psy `hit`, `sweep`) |
 | zoom | `punch`, `sweep` (a light glint across the varnish) |
+| satisfy | `punch` (the camera settling on the dish), `sweep` (the key light glinting across it); the dish is already turning and the tool already gliding in on frame 0 (2026-12-02) |
 
 Not built (files other work had open), ideas for when they plug in (`opener.Opener(style, seed, **ctx)`, add to MENU):
 - **ascii** (ascii.terminal.dreams): `typed` "$ python bridge.py" then the world renders in row by row (`print`); or

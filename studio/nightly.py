@@ -116,6 +116,7 @@ VISUAL['tinycode'] = 'tinycode_video.py' # tiny.code.loops: a few lines of numpy
 VISUAL['cinema'] = 'cinema_video.py'     # ascii.cinema.tty: a public-domain film clip played back as coloured ASCII in a terminal
 VISUAL['stopit'] = 'stopit_video.py'    # physics.bounce.lab: 'can you stop this?' (pause it inside the red line)
 VISUAL['alife'] = 'alife_video.py'       # digital.petri.dish: a slime-mould simulation, the music as its weather
+VISUAL['satisfy'] = 'satisfy_video.py'   # digital.petri.dish: satisfying dishes (a comb bar healing a scoop, ferrofluid, a sand table), simulated and lit
 VISUAL['illusion'] = 'illusion_video.py' # rotation.illusions: dot shapes whose turning direction is up to your eyes
 VISUAL['race'] = 'race_video.py'       # algorithm.races: sorting and pathfinding algorithms racing on the same problem
 VISUAL['tests8'] = 'tests8_video.py'   # 8bit.tests: pixel-art tests you take along with the song
