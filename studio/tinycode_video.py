@@ -11,7 +11,8 @@ Since 2026-11-27 the program types itself in over the first bar (two lines a bea
 square, and the picture lands on the first kick after the last line, so the causality code -> picture is seen and the
 first second moves; the k token lights on every kick. Everything written sits inside Instagram's safe area (y 250-1500,
 left of the right-hand 150 px): editor from y 330 in 38 px mono, lines at most 36 characters, credit at y 1478.
-Knobs: program, palette, glow, trail.
+Knobs: program, palette, glow, trail. Since 2026-12-02 two programs end in a finished state (tiles: a 10 PRINT maze
+flipped tile by tile into perfect diamonds; seeds: a sunflower disc filled seed by seed).
 """
 import json, os, random, subprocess, sys, math
 import numpy as np, cv2
@@ -123,6 +124,28 @@ for j in range(6):
     F += .05 * (1 + k) / d
 C = .2 * sin(F) + .05 * t
 F = (F > 1) * .9 + .2 * tanh(F / 6)""",
+    # 2026-12-02 (satisfying, docs/brain/research/satisfying-artsy.md): two programs with a process that ENDS. tiles: a
+    # 12 x 12 grid of 10 PRINT diagonals, half of them the wrong way round, and a wave from the middle flips each wrong
+    # one over like a card (a domino run) until every line joins its neighbours in perfect diamonds; seeds: 1,200 seeds fly in one after another and
+    # land in the sunflower's golden-angle spiral until the disc is full.
+    'tiles': """g = linspace(0, 12, 1000)
+u, v = meshgrid(g, g)
+i, j = u // 1, v // 1
+s = clip(2*t-hypot(i-6, j-6), 0, 1)
+w = sin(9*i + 7*j) * 99 % 1 < .5
+x = (u%1 - .5) / cos(pi * w * (1-s))
+x *= (-1) ** (i + j)
+F = abs(x - v%1 + .5) < .1 + .04*k
+C = hypot(i - 6, j - 6) / 9 + t / 9""",
+    'seeds': """i = arange(N) // 50
+r = sqrt(i / 1200) * (1 + .04*k)
+e = clip(5*t - i / 60, 0, 1)
+R = r + (1.6 - r) * (1 - e) ** 2
+a = i * 2.39996 + 3 * (1 - e)
+m = arange(N) % 50 * 2.4
+x = R * cos(a) + .016 * cos(m)
+y = R * sin(a) + .016 * sin(m)
+c = r + .05 * t""",
     'galaxy': """i = arange(N)
 arm = i % 4
 r = (i / N) ** .6
@@ -137,7 +160,7 @@ PALETTES = {                                    # iq's cosine palettes: colour(h
     'ice': ([.5, .5, .5], [.5, .5, .5], [1, 1, .5], [.8, .9, .3]),
     'acid': ([.5, .5, .5], [.5, .5, .5], [2, 1, 0], [.5, .2, .25]),
 }
-NS = {k: getattr(np, k) for k in ('arange', 'sqrt', 'sin', 'cos', 'exp', 'hypot', 'linspace', 'meshgrid', 'pi', 'round', 'abs', 'tanh', 'arctan2')}
+NS = {k: getattr(np, k) for k in ('arange', 'sqrt', 'sin', 'cos', 'exp', 'hypot', 'linspace', 'meshgrid', 'pi', 'round', 'abs', 'tanh', 'arctan2', 'clip', 'minimum')}
 NS['round'] = round
 NS['range'] = range
 
@@ -146,7 +169,7 @@ class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
         r = random.Random(seed)
-        self.prog = K.pick('program', sorted(PROGRAMS), r, weights=[2 if p in ('tunnel', 'rose', 'metaballs', 'plasma', 'attractor') else 1 for p in sorted(PROGRAMS)])   # the dense, fast ones x2 (review 2026-11-26)
+        self.prog = K.pick('program', sorted(PROGRAMS), r, weights=[2 if p in ('tunnel', 'rose', 'metaballs', 'plasma', 'attractor', 'tiles', 'seeds') else 1 for p in sorted(PROGRAMS)])   # the dense, fast ones x2 (review 2026-11-26); the satisfying two x2 (2026-12-02)
         self.pal = K.pick('palette', sorted(PALETTES), r)
         self.glow = float(K.pick('glow', [0.6, 1.0, 1.5], r))
         self.trail = float(K.pick('trail', [0.0, 0.55, 0.8], r, weights=[1, 2, 1]))

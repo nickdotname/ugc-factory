@@ -12,7 +12,8 @@ terms first) until ~150 circles trace it almost exactly. Each later stage is one
 long, starting on a beat, and the video ends 3-4 beats after the answer (~8-12 s, whatever stretch nightly hands it). The number of circles and how far the
 drawing is from the real outline (mean distance as a share of the country's longer side) are computed, never made up.
 Then the answer: the real outline fills in and the name appears. The last frames fade back into frame 0 (loop).
-Knobs (studio/knobs.py): country (its level, easy or hard, follows from it), palette, ask (the opening line).
+Knobs (studio/knobs.py): country (its level, easy or hard, follows from it), palette, ask (the opening line), finish
+(fade, or flood: the closed outline fills to the brim from the bottom up, then the name).
 """
 import datetime, json, math, os, random, subprocess, sys
 import numpy as np, cv2
@@ -71,6 +72,11 @@ class Video:
         pal = PALETTES[K.pick('palette', sorted(PALETTES), r)]
         self.bg, self.ring, self.arm, self.pen, self.ink = [np.array(c, np.float32) for c in pal]
         self.ask = K.pick('ask', sorted(ASKS), r)
+        # `finish` (2026-12-02, docs/brain/research/satisfying-artsy.md), on its own dice so older seeds come out as before:
+        # fade = the real outline tints in over 0.5 s (as before); flood = the pen closes the loop with a flash, then the
+        # shape fills with its colour from the bottom up, a wavy surface rising to the brim in ~0.8 s, and the name lands
+        # the moment it is full (the satisfying end state: a closed outline, filled exactly, nothing over the line).
+        self.finish = K.pick('finish', ['fade', 'flood'], random.Random(seed * 13 + 5))
         a = audio.load(self.slug, t0, t1); self.n = n = a['n']; self.spb = a['spb']
         self.kick = audio.hits(a['kicks'], n, 7.0)
         song = json.load(open(os.path.join(song_dir, 'song.json'))); self.title = song.get('title', self.slug)
@@ -146,6 +152,10 @@ class Video:
             cv2.polylines(img, [(xy * 16).astype(np.int32)], False, tuple(float(x) for x in self.arm), 2, cv2.LINE_AA, 4)
             cv2.circle(glow, S16(*xy[-1]), int((16 + 10 * k) * 16), tuple(float(x) for x in self.pen), -1, cv2.LINE_AA, 4)
             cv2.circle(img, S16(*xy[-1]), int((7 + 3 * k) * 16), (255.0, 255.0, 255.0), -1, cv2.LINE_AA, 4)
+        elif self.finish == 'flood':                                           # the answer, poured in
+            img = self.flood(img, glow, i, k); last = self.P(self.curves[self.ladder[-1]])
+            cv2.polylines(glow, [(last * 16).astype(np.int32)], True, tuple(float(x) for x in self.pen), 14, cv2.LINE_AA, 4)
+            cv2.polylines(img, [(last * 16).astype(np.int32)], True, tuple(float(x) for x in self.pen), 6, cv2.LINE_AA, 4)
         else:                                                                  # the answer
             u = min(1.0, (i - self.reveal) / (0.5 * FPS)); last = self.P(self.curves[self.ladder[-1]])
             true = self.P(self.true)
@@ -166,8 +176,11 @@ class Video:
             d.text((W / 2, 1350), '%d circle%s' % (N, '' if N == 1 else 's'), font=fn, fill=tuple(int(x) for x in self.pen), anchor='mm')
             d.text((W / 2, 1415), 'off by %s%% of its size' % ('%.0f' % self.err[N] if self.err[N] >= 1.5 else '%.1f' % max(0.1, self.err[N])),
                    font=self.f_mid, fill=sub, anchor='mm')
+        elif self.finish == 'flood' and i < self.reveal + self.FLOOD * FPS:     # the name waits until it is full
+            d.text((W / 2, 1350), 'drawn with %d circles' % self.ladder[-1], font=self.f_mid, fill=sub, anchor='mm')
         else:
-            u = min(1.0, (i - self.reveal) / (0.35 * FPS)); sc = 0.8 + 0.2 * u
+            t0 = self.reveal + (self.FLOOD * FPS if self.finish == 'flood' else 0)
+            u = min(1.0, (i - t0) / (0.35 * FPS)); sc = 0.8 + 0.2 * u
             name = self.country.split(' (')[0].upper(); f = font('Anton-Regular.ttf', int(150 * sc))
             while d.textlength(name, font=f) > 820 and f.size > 60: f = font('Anton-Regular.ttf', f.size - 8)
             d.text((W / 2, 360), name, font=f, fill=ink, anchor='mm')
@@ -176,6 +189,36 @@ class Video:
             d.text((W / 2, 1412), 'outline: natural earth', font=self.f_small, fill=sub, anchor='mm')
         d.text((W / 2, 1470), self.credit, font=self.f_credit, fill=sub, anchor='mm')   # inside Instagram's safe area
         return np.asarray(im)
+
+    FLOOD = 0.8                                                                # seconds from the closed loop to the brim
+
+    def flood(self, img, glow, i, k):
+        """The real outline filling with the pen's colour from the bottom up; a flash where the pen closed the loop."""
+        if not hasattr(self, '_mask'):
+            m = np.zeros((H, W), np.uint8); true = self.P(self.true)
+            cv2.fillPoly(m, [(true * 16).astype(np.int32)], 255, cv2.LINE_AA, 4); self._mask = m.astype(np.float32) / 255
+            ys = np.nonzero(m.max(1))[0]; self._y0, self._y1 = float(ys.min()), float(ys.max())
+            self._end = self.P(np.array([self.curves[self.ladder[-1]][0]]))[0]  # where every turn starts and ends
+        t = (i - self.reveal) / FPS; u = min(1.0, t / self.FLOOD); e = 1 - (1 - u) ** 2.2
+        if t < 0.45:                                                           # the loop closes: a ring flashes out from the pen
+            rr = 10 + 260 * (t / 0.45) ** 0.6; a = 1 - t / 0.45
+            cv2.circle(glow, (int(self._end[0] * 16), int(self._end[1] * 16)), int(rr * 16), tuple(float(x) * a for x in self.pen), 5 * 16 // 16 + 4, cv2.LINE_AA, 4)
+        lvl = self._y1 + 6 - (self._y1 - self._y0 + 40) * e                    # the surface: rises past the top, so it ends full
+        xs = np.arange(W, dtype=np.float32)
+        surf = lvl + (1 - u) * (9 * np.sin(xs / 46 + t * 9) + 5 * np.sin(xs / 19 - t * 13))
+        yy = np.arange(H, dtype=np.float32)[:, None]
+        liq = np.clip(yy - surf[None, :] + 1, 0, 1) * self._mask
+        shade = 0.78 + 0.22 * np.clip((yy - surf[None, :]) / 220.0, 0, 1)        # lighter under the surface, deeper below
+        col = self.pen[None, None, :] * (0.55 + 0.45 * shade[..., None]) + self.bg * (0.45 - 0.45 * shade[..., None])
+        a = 0.88 * liq[..., None]
+        img = img * (1 - a) + col * a
+        if u < 1:                                                              # a bright line on the surface while it rises
+            line = np.clip(1 - np.abs(yy - surf[None, :]) / 3.0, 0, 1) * self._mask
+            glow += line[..., None] * np.array([255.0, 255.0, 255.0], np.float32) * 0.8
+        else:                                                                  # full: one soft pulse through the shape
+            p = max(0.0, 1 - (t - self.FLOOD) / 0.4)
+            glow += self._mask[..., None] * self.pen * 0.35 * p
+        return img
 
     def frame(self, i):
         o = self.draw(i); tail = 9

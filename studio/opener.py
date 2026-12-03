@@ -81,7 +81,7 @@ MENU = {
 STYLE = {
     'physics': dict(y=440, typed={'escape': '$ python escape.py --rings {rings}', 'rings': '$ python rings.py --hits from_song',
                                   'circle': '$ python bounce.py --rule {rule}', '': '$ python bounce.py --hits from_song'}),
-    'fluid':   dict(y=1090, typed='$ solve navier-stokes --shape {obstacle}'),
+    'fluid':   dict(y=1090, typed={'': '$ solve navier-stokes --shape {obstacle}', 'pour': '$ pour --paint --into {obstacle}'}),
     'stopit':  dict(y=1040),
     'earth':   dict(y=440, typed={'flights': '$ curl api.adsb.lol --tracked', 'quakes': '$ curl earthquake.usgs.gov --m2.5',
                                   'satellites': '$ curl celestrak.org --active', 'iss': '$ sgp4 --norad 25544',
