@@ -97,9 +97,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-dbd8eed0-a9d2-4bff-803c-3165626a6f7d",
           "last_error": null,
           "scheduled_for": "2026-12-03T16:06:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "algorithms, but it's a race\n[maze algorithm] [pathfinding visualization] [computer science] [algorithms]\n🎧 Suspended – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Suspended: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
