@@ -1,4 +1,97 @@
 {
-  "generated_at": "2026-12-03T04:00:36.831648Z",
-  "items": []
+  "generated_at": "2026-12-03T08:32:50.417687Z",
+  "items": [
+    {
+      "id": "fd2c81ce-00bf-4aba-8aba-5d647c3932b3",
+      "scheduled_for": "2026-12-03T12:05:00-05:00",
+      "rendered_at": "2026-12-03T08:32:50.417687Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-03/fd2c81ce-00bf-4aba-8aba-5d647c3932b3.mp4",
+      "caption": "zoom in until the footage turns into punctuation\n[old comedy films] [silent era] [ascii video] [public domain]\n🎧 Prologue: Before – @close__quarters #asciiart #textmode #terminal #publicdomain #film",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.499,
+        "anchor_y": 0.654,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "zoom in until the footage turns into punctuation\n[old comedy films] [silent era] [ascii video] [public domain]\n🎧 Prologue: Before – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nPrologue: Before is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "1711a39a-de20-4c04-b6e4-edb00fead621",
+      "scheduled_for": "2026-12-03T15:45:00-05:00",
+      "rendered_at": "2026-12-03T08:32:50.417687Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-03/1711a39a-de20-4c04-b6e4-edb00fead621.mp4",
+      "caption": "public-domain reels, set in monospace\n[silent comedy] [silent film] [ascii art] [public domain film]\n🎧 Full Ride – @close__quarters #asciiart #textmode #terminal #publicdomain #film",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.642,
+        "anchor_y": 0.513,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "full_ride",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Full Ride by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "public-domain reels, set in monospace\n[silent comedy] [silent film] [ascii art] [public domain film]\n🎧 Full Ride – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nlink in bio to stream Full Ride"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }
