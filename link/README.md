@@ -3,8 +3,9 @@
 `worker.js` runs on Cloudflare as **cq-listen** (Dylan's account), with a KV namespace
 `cq-listen-clicks` bound as `CLICKS`. Every Instagram account's bio links to its own path on
 `https://listen.closequarters.vip/` (the same worker also answers on `cq-listen.cantor-dylan.workers.dev`, the
-links in the bios before 2026-12-03). Each path counts its own taps and sends the visitor straight to EDUCATION on
-Spotify (Dylan: the bio link should read as an ordinary closequarters.vip link, not a link page). `?page=1`, or
+links in the bios before 2026-12-03). Each path counts its own taps and sends the visitor on to the band's own listen page,
+`https://www.closequarters.vip/?ref=<path>`, which has every streaming service (Dylan, 2026-12-03: the bio link
+should read as an ordinary closequarters.vip link and open the general streaming page, not Spotify alone). `?page=1`, or
 the worker variable `MODE=page`, shows instead a one-screen listen page for EDUCATION (Spotify first, then Apple Music, YouTube Music, every other service via album.link, and the
 band site). Each button goes through `/go/<service>?ref=<path>`, which counts the press per account before
 redirecting, so `/stats` says both which accounts send people and which of them go on to a streaming service.
