@@ -755,5 +755,33 @@
   ],
   "seed": 223891,
   "collab": []
+ },
+ {
+  "slug": "encarta",
+  "part": 2,
+  "date": "2026-12-03",
+  "post": "igo-168f1fe9-f107-4034-81c9-bc368d23aec3",
+  "account": "nostalgia_ig",
+  "song": "passage-waiting",
+  "window": [
+   82.04,
+   93.94
+  ],
+  "seed": 382980,
+  "collab": []
+ },
+ {
+  "slug": "voynich",
+  "part": 2,
+  "date": "2026-12-03",
+  "post": "igo-1b69f85b-6a73-4587-b967-c4ecb1a9ca22",
+  "account": "psychedelic_station_ig",
+  "song": "talk",
+  "window": [
+   177.27,
+   187.61
+  ],
+  "seed": 678724,
+  "collab": []
  }
 ]
