@@ -236,6 +236,7 @@ targets:
     style: lowpoly
     per_night: 2
     join: 12
+    retire: {voice: ['off']}       # 2026-12-02 Dylan: every what.if.town video has the voice-over (a night without the narrator books none)
   - campaign: notes_college     # @dining.hall.philosopher
     style: notes_college
     per_night: 2

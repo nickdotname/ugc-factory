@@ -17,6 +17,7 @@ An Obsidian vault (open `docs/brain/` as a vault, or just read it on GitHub). Ev
 - [[log]]: dated changes
 - `research/`: [[research/openers]] (the first second of every video), ring-escape, munker
 - `reviews/`: dated whole-network reviews; start with `reviews/2026-11-26/README.md` (every account's verdict and the ranked plan)
+- `research/`: one note per page's research and plan (`research/what-if-town.md`: the what.if.town review, references and build plan, 2026-12-01)
 
 Playbooks (step by step):
 - [[add-account]]: a new Instagram account, from signup to its first post
