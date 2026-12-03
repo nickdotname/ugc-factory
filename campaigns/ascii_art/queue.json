@@ -153,9 +153,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-57b9665e-035b-4844-b9ba-e8cbc278bd12",
           "last_error": null,
           "scheduled_for": "2026-12-03T15:02:00-05:00"
         }
@@ -164,7 +164,7 @@
         "instagram": "one rider off or on, every beat the doors are open\n🎧 Myth of Sisyphus – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
