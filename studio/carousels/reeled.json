@@ -783,5 +783,33 @@
   ],
   "seed": 678724,
   "collab": []
+ },
+ {
+  "slug": "y2k",
+  "part": 2,
+  "date": "2026-12-03",
+  "post": "igo-eaeef23a-c863-4d65-9a3f-395130ada360",
+  "account": "nostalgia_ig",
+  "song": "wont-be-the-same-again",
+  "window": [
+   67.49,
+   78.47
+  ],
+  "seed": 139715,
+  "collab": []
+ },
+ {
+  "slug": "habakkuk",
+  "part": 2,
+  "date": "2026-12-03",
+  "post": "igo-4ce05e61-51fb-4990-a846-b6a8d89022fc",
+  "account": "psychedelic_station_ig",
+  "song": "epilogue-dismissal",
+  "window": [
+   36.48,
+   44.32
+  ],
+  "seed": 295839,
+  "collab": []
  }
 ]
