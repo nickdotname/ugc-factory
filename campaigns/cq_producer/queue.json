@@ -147,9 +147,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c0eb85ab-171b-4d55-9287-fb1f93937b94",
           "last_error": null,
           "scheduled_for": "2026-12-03T18:50:00-05:00"
         }
@@ -158,7 +158,7 @@
         "instagram": "what one stem of Won't Be the Same Again sounds like by itself\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
