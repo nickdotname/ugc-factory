@@ -15,7 +15,7 @@ An Obsidian vault (open `docs/brain/` as a vault, or just read it on GitHub). Ev
 - [[ready-pages]]: pages built and paused, waiting for their Instagram account (with handle ideas)
 - [[backlog]]: ideas and half-built things, with enough detail to pick up
 - [[log]]: dated changes
-- `research/`: [[research/openers]] (the first second of every video), ring-escape, munker
+- `research/`: [[research/openers]] (the first second of every video), [[research/satisfying-artsy]] (what makes a clip satisfying; what each artsy page tries), ring-escape, munker
 - `reviews/`: dated whole-network reviews; start with `reviews/2026-11-26/README.md` (every account's verdict and the ranked plan)
 
 Playbooks (step by step):

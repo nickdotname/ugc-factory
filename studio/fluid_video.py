@@ -277,6 +277,11 @@ class Video:
         frames = a['kicks'] if self.on_kicks else a['onsets']
         self.env = audio.hits(frames, self.n, decay=4.5)
         self.hit_frames = set(int(f) for f in frames)
+        # `scene` (2026-12-02, docs/brain/research/satisfying-artsy.md), on its own dice so a tunnel seed comes out as before:
+        # tunnel = the wind tunnel; pour = paint poured into a vessel until it is full to the brim (studio/pour_sim.py, a
+        # cellular automaton, said so on screen). Captions for pour come from captions/fluid-pour.txt (src/cli.py BANK_KNOBS).
+        self.scene = K.pick('scene', ['tunnel', 'pour'], random.Random(seed * 19 + 7), weights=[3, 1])
+        if self.scene == 'pour': return self.setup_pour(seed, a)
         r_shape = r.getstate(); self.shape = Shape(self.kind, r, self.title, cy=H * 0.33)
         nice = {'title': '"%s" Wake Formation' % self.title, 'guitar': 'Guitar Wake Formation', 'note': 'Music Note Wake Formation',
                 'headphones': 'Headphone Wake Formation', 'plane': 'Paper Plane Wake Formation', 'cassette': 'Cassette Wake Formation',
@@ -327,6 +332,48 @@ class Video:
         if self.view == 'smoke':                      # the smoke has filled the tunnel before the video starts
             for k in range(80): self.smoke_step(*self.flow()[2:], k % 16 == 0); [self.step(U0) for _ in range(STEPS)]
 
+    def setup_pour(self, seed, a):
+        import pour_sim
+        for k in ('obstacle', 'view', 'palette', 'gust'): K.drop(k)          # the tunnel's knobs: not shown, not scored
+        r2 = random.Random(seed * 19 + 8)
+        self.kind = K.pick('vessel', pour_sim.VESSELS, r2); paint = K.pick('paint', sorted(pour_sim.PAINTS), r2)
+        bars = set(int(round(f)) for b, f in a['beats'] if b % 4 == 0 and 0 <= f < self.n)
+        self.bar_frames = sorted(bars)
+        self.pour = pour_sim.Pour(self.kind, paint, self.env, bars, self.n, seed)
+        thing = pour_sim.NAMES[self.kind]
+        self.question = 'how many bars of paint to fill %s to the brim?' % thing
+        self.head = 'Paint Pour · falling-liquid cellular automaton'
+        self.f_head = fraunces(36, 460); self.f_small = font('Montserrat-ExtraBold.ttf', 30); self.f_pct = font('Montserrat-ExtraBold.ttf', 84)
+        for size in range(66, 47, -2):
+            self.f_q, self.q_rows = font('Poppins-Bold.ttf', size), []
+            for w in self.question.split():
+                if self.q_rows and self.f_q.getlength(self.q_rows[-1] + ' ' + w) <= 860: self.q_rows[-1] += ' ' + w
+                else: self.q_rows.append(w)
+            if len(self.q_rows) <= 2: break
+        self.q_step = int(round(size * 1.24))
+        yy = np.arange(H, dtype=np.float32)[:, None, None]
+        self.pour_bg = np.array([14, 12, 24], np.float32) + np.array([16, 12, 30], np.float32) * np.clip(1 - np.abs(yy - 900) / 900, 0, 1)
+
+    def pour_frame(self, i):
+        self.pour.advance(i)
+        img = self.pour.draw(np.broadcast_to(self.pour_bg, (H, W, 3)).astype(np.float32), i, float(self.env[i]))
+        im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+        sh = dict(stroke_width=3, stroke_fill=(20, 12, 24)); y = 300
+        full = self.pour.full_at is not None
+        bar = 1 + sum(1 for f in self.bar_frames if 0 < f <= (self.pour.full_at if full else i))
+        if not full:
+            for row in self.q_rows:
+                d.text((W / 2, y), row, font=self.f_q, fill=(255, 255, 255), anchor='mm', stroke_width=5, stroke_fill=(16, 10, 20)); y += self.q_step
+        else:                                                                  # the answer, counted
+            d.text((W / 2, 300), 'full on bar %d.' % bar, font=self.f_q, fill=(255, 255, 255), anchor='mm', stroke_width=5, stroke_fill=(16, 10, 20))
+            d.text((W / 2, 300 + self.q_step), 'not a drop spilled.', font=self.f_q, fill=(255, 255, 255), anchor='mm', stroke_width=5, stroke_fill=(16, 10, 20))
+        pct = int(math.floor(self.pour.fill() * 100 + 1e-9))
+        d.text((W / 2, 1312), '%d%% full' % pct, font=self.f_pct, fill=(255, 255, 255), anchor='mm', **sh)
+        d.text((W / 2, 1384), 'bar %d · a new colour every bar' % bar, font=self.f_small, fill=(235, 235, 240), anchor='mm', **sh)
+        d.text((W / 2, 1426), self.head, font=self.f_head, fill=(200, 200, 210), anchor='mm', **sh)
+        d.text((W / 2, 1466), self.credit, font=self.f_small, fill=(235, 235, 240), anchor='mm', **sh)
+        return np.asarray(im)
+
     def step(self, uin):
         lbm_step(self.f, self.g, self.solid, np.float32(uin), self.nu0, self.cs2); self.f, self.g = self.g, self.f
 
@@ -345,6 +392,7 @@ class Video:
         return ux, uy, U, V
 
     def frame(self, i):
+        if self.scene == 'pour': return self.pour_frame(i)
         e = float(self.env[i]); uin = U0 * (1 + 0.55 * e)
         for _ in range(STEPS): self.step(uin)
         ux, uy, U, V = self.flow()
@@ -440,7 +488,7 @@ class Video:
 
 Video.frame = _polish.wrap(Video.frame, 'fluid')      # bloom, grain, grade, vignette: studio/polish.py
 import opener as _opener
-_opener.attach(Video, 'fluid', lambda v: dict(obstacle=v.kind))      # the `opener` knob: what moves in the first 1.2 s (studio/opener.py)
+_opener.attach(Video, 'fluid', lambda v: dict(obstacle=v.kind, scene=v.scene))      # the `opener` knob: what moves in the first 1.2 s (studio/opener.py)
 
 if __name__ == '__main__':
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]
