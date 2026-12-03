@@ -209,9 +209,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-3da5cb2b-d823-42bb-a538-59b9962b413a",
           "last_error": null,
           "scheduled_for": "2026-12-03T17:14:00-05:00"
         }
@@ -220,7 +220,7 @@
         "instagram": "a tennis rally played by the drums\npixel art · isometric pixel art · tennis court · generative art\n🎧 Talk – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
