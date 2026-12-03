@@ -54,7 +54,16 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import knobs as 
 # screensavers and were dropped from the menu; spiral (median 21 views, the lowest) is kept at one share.
 FIELDS = ['kaleido', 'kaleido', 'tunnel', 'tunnel', 'marble', 'marble', 'bryce', 'bryce', 'bryce', 'oil', 'julia', 'spiral', 'moire', 'warp', 'voronoi']
 if os.environ.get('CQ_FIELD'): K.FORCED.setdefault('field', os.environ['CQ_FIELD'])      # the old way of asking for one
-plan = dict(field=K.pick('field', FIELDS, rng), sym=K.pick('sym', [3, 4, 5, 6, 8, 12], rng),
+# 2026-12-02 (docs/brain/research/satisfying-artsy.md): two fields that are a process with a finished end, on the beat
+# (studio/psy_satisfy.py): mandala (scattered points snap into a sym-fold rosette ring by ring, then fly back to frame 0
+# for the loop) and pour (paint drops pushed into rings, then pulled into a sym-petal flower). The visualisers are 75-90%
+# skipped (median ~45 views): these are the account's try at "satisfying". Drawn on the old dice (the same draw as
+# before), then 3 in 10 seeds on their own dice become one of the two; nightly's forced field still wins.
+SATISFY = ['mandala', 'pour']
+_f = rng.choice(FIELDS); _r3 = random.Random(seed * 7 + 91)
+if _r3.random() < .3: _f = _r3.choice(SATISFY)
+K.FORCED.setdefault('field', _f)
+plan = dict(field=K.pick('field', FIELDS + SATISFY, random.Random(seed * 7 + 92)), sym=K.pick('sym', [3, 4, 5, 6, 8, 12], rng),
             pal=K.pick('pal', sorted(p for p in PALS if p != 'mono'), rng), feedback=K.flag('feedback', .35, rng), spin=rng.choice([-1, 1]) * rng.uniform(.03, .12),
             warp=rng.uniform(.6, 1.6), mirror=K.flag('mirror', .35, rng), grain=K.flag('grain', .5, rng), strobe=K.flag('strobe', .12, rng),
             lyrics=(lambda pick: None if os.environ.get('CQ_LYRICS') == 'none' else pick)(K.pick('lyrics', ['word', 'line', None, None, None], rng)), ring=K.flag('ring', .2, rng),
@@ -63,13 +72,18 @@ plan = dict(field=K.pick('field', FIELDS, rng), sym=K.pick('sym', [3, 4, 5, 6, 8
             scale=rng.uniform(2.2, 4.5), second=K.pick('second', [None, 'kaleido', 'rings', 'marble', 'spiral', 'warp'], rng), flip_at=rng.uniform(.4, .65),
             speed=K.pick('speed', [.6, 1.0, 1.0, 1.6], rng))
 if plan['field'] == 'bryce': plan.update(motif=None, ring=False, strobe=False, word_y=.5)      # the landscape is busy enough: words only
+if plan['field'] in SATISFY:                                 # the picture is the whole show: nothing drawn over it, and the
+    plan.update(motif=None, ring=False, strobe=False, lyrics=None, second=None, feedback=False, mirror=False, poster=False, contour=False)
+    for _k in ('motif', 'ring', 'strobe', 'lyrics', 'second', 'feedback', 'mirror', 'poster', 'contour', 'font', 'word_y', 'speed'):
+        K.drop(_k)                                           # knobs it does not use are not scored against it
+    if plan['sym'] in (3,): plan['sym'] = 6; K.CHOSEN['sym'] = '6'     # a 3-petal flower or rosette reads thin; record what is shown
 if plan['field'] == 'bryce': plan['trip'] = K.flag('trip', .65, rng)      # the Bryce world in acid colours that turn on the drums (else as rendered in 1996)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import hook as _hook
 plan['hook'] = _hook.pick('psy', seed)                       # the line shown for the first two seconds ('' = none)
 if os.environ.get('CQ_CARDS'): plan.update(motif=None, ring=False, strobe=False)      # fact reels: nothing drawn through the text cards
 # The fields are drawn as real shaders at full size when the machine can (studio/gl.py); numpy at 432x768 is the fallback.
 GLSH = None
-if plan['field'] != 'bryce' and os.environ.get('CQ_GL', '1') != '0':
+if plan['field'] not in ['bryce'] + SATISFY and os.environ.get('CQ_GL', '1') != '0':
     import gl as _gl
     if _gl.available():
         _r2 = random.Random(seed * 7 + 77)                       # its own dice, so every older seed keeps the rest of its plan
@@ -235,8 +249,17 @@ if GLSH is not None:
     for _k in range(7): GLSH.set(**{'uBlobs[%d]' % _k: tuple(BLOBS[_k])})
     for _k in range(14): GLSH.set(**{'uSites[%d]' % _k: tuple(SITES[_k])})
 
+SAT = None
 def frame(i, prev):
+    global SAT
     if plan['field'] == 'bryce': return bryce(i - i % 2)          # 15 pictures a second, like the real thing never managed
+    if plan['field'] in SATISFY:
+        if SAT is None:
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mathviz')); import psy_satisfy, beat as _beat
+            _a = _beat.load(SONG.get('slug') or os.path.basename(SONG_DIR), T0, T1)
+            SAT = (psy_satisfy.Mandala if plan['field'] == 'mandala' else psy_satisfy.Pour)(
+                plan['sym'], lambda t: np.clip(palette(np.asarray(t, np.float32), plan['pal']), 0, 1), [f for _b, f in _a['beats']], N, seed)
+        return SAT.frame(i, float(PUNCH[i]), float(hue_kick[i] * .3))
     if GLSH is not None:
         T = i / FPS; m = min(1.0, (i / N - plan['flip_at']) * 6) if plan['second'] and i / N > plan['flip_at'] else 0.0
         img = GLSH.render(uT=T * plan['speed'], uBass=BASS[i], uDrum=DRUM[i], uVox=VOX[i], uOth=OTH[i], uHue=hue_kick[i], uOnset=onset[i], uMix=m)

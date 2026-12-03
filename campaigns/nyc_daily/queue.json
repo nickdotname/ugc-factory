@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-02T08:32:07.059827Z",
+  "generated_at": "2026-12-03T04:01:20.500291Z",
   "items": [
     {
-      "id": "be47e078-60ca-4556-ab58-818ae66e105d",
-      "scheduled_for": "2026-12-01T18:15:00-05:00",
-      "rendered_at": "2026-12-01T22:53:20.983666Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-01/be47e078-60ca-4556-ab58-818ae66e105d.mp4",
-      "caption": "bridges, trains, fire escapes, light\nnew york · nyc · city walk · nyc aesthetic\n🎧 Prologue: Before – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "id": "b2ac0c03-7fcc-4ae5-948a-6321b1e20360",
+      "scheduled_for": "2026-12-03T12:45:00-05:00",
+      "rendered_at": "2026-12-03T04:01:20.500291Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-03/b2ac0c03-7fcc-4ae5-948a-6321b1e20360.mp4",
+      "caption": "the city never fully switches off\n[new york life] [nyc memes] [living in nyc] [new york city]\n🎧 Evil Close Quarters – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
       "title": null,
       "parts": {
-        "hook": "hook_08.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.446,
-        "anchor_y": 0.291,
+        "anchor_x": 0.466,
+        "anchor_y": 0.538,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -28,31 +28,21 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "prologue",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
+      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {
-        "kw": "line"
+        "kw": "brackets"
       },
-      "posts": [
-        {
-          "account": "nyc_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-35ac8c9d-0bc7-4c16-ac6e-53eec7634268",
-          "last_error": null,
-          "scheduled_for": "2026-12-02T12:45:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "bridges, trains, fire escapes, light\nnew york · nyc · city walk · nyc aesthetic\n🎧 Prologue: Before – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nPrologue: Before is out now. link in bio to stream it"
+        "instagram": "the city never fully switches off\n[new york life] [nyc memes] [living in nyc] [new york city]\n🎧 Evil Close Quarters – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

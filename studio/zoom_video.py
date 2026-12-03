@@ -16,6 +16,7 @@ in (6-20x) and drifts across the detail with the kick; it pulls back out at the 
   wall    a gallery wall with a gilt frame, or the picture blurred and enlarged behind itself
   hook    which true line sits at the top (the artist and year, the age, or where to look)
   tour    one detail, or a second one on the next phrase
+  build   none, or tiles: 20 scattered pieces snap into place (the detail's piece last) before the dive (2026-12-02)
 """
 import json, math, os, random, subprocess, sys
 import numpy as np, cv2
@@ -116,6 +117,10 @@ class Video:
         self.mark = K.pick('mark', ['ring', 'none'], r, weights=[2, 3])
         self.wall = K.pick('wall', ['gallery', 'blur'], r, weights=[3, 2])
         self.tour = K.pick('tour', ['one', 'two'], r, weights=[3, 2])
+        # `build` (2026-12-02, docs/brain/research/satisfying-artsy.md), on its own dice so older seeds come out as before:
+        # none = the work hangs whole from frame 0; tiles = it starts as 20 scattered pieces that snap into place one after
+        # another (the piece holding the detail last), the frame flashes on when it is whole, and the dive follows.
+        self.build = K.pick('build', ['none', 'tiles'], random.Random(seed * 17 + 3))
         a = audio.load(self.slug, t0, t1); self.n = n = a['n']
         self.kick = audio.hits(a['kicks'], n, 6.0)
         bars = [int(round(fr)) for b, fr in a['beats'] if b % 4 == 0 and 0 <= fr < n]
@@ -125,10 +130,16 @@ class Video:
         early = lambda fs: [f for f in fs if 1.0 * FPS <= f <= 2.2 * FPS]
         beats = [int(round(fr)) for b, fr in a['beats'] if 0 <= fr < n]
         self.drop = (early(bars) or early(beats) or [int(1.5 * FPS)])[0]
+        self.built = 0
+        if self.build == 'tiles':                                                  # the last piece lands ~2 s in; the dive on the
+            self.built = int(2.0 * FPS)                                            # first beat at least 0.3 s after it, by 3.2 s
+            after = [f for f in beats if self.built + 0.3 * FPS <= f <= 3.2 * FPS]
+            self.drop = after[0] if after else self.built + int(0.4 * FPS)
         later = [f for f in bars if f >= self.drop + 3 * FPS and f < n - 2.5 * FPS]
         self.second = later[0] if (self.tour == 'two' and later) else None
         self.spots = details(img, r, 2 if self.second else 1)
         if self.second and len(self.spots) < 2: self.second = None
+        if self.build == 'tiles': self.plan_tiles(random.Random(seed * 17 + 4))
         self.fit = max(self.iw / BOX_W, self.ih / BOX_H)                          # picture px per screen px at the start
         self.out_at = n - int(0.8 * FPS)
         cx, cy, _s = self.spots[0]
@@ -158,6 +169,52 @@ class Video:
             self.bg = np.zeros((H, W, 3), np.float32) + self.wall_c
             yy = np.arange(H, dtype=np.float32)[:, None, None]
             self.bg *= np.clip(1.15 - ((yy - CY) / H) ** 2 * 1.4, 0.55, 1.15)     # a lamp over the picture
+
+    def plan_tiles(self, r):
+        """20 pieces (a 4 x 5 grid on the picture, 5 x 4 on a wide one), each scattered on frame 0 and snapped home on
+        its own frame; the piece holding the detail lands last, the farthest first."""
+        cols, rows = (4, 5) if self.ih >= self.iw else (5, 4)
+        tx, ty, _s = self.spots[0]; pcs = []
+        for gy in range(rows):
+            for gx in range(cols):
+                cx, cy = (gx + 0.5) / cols * self.iw, (gy + 0.5) / rows * self.ih
+                pcs.append(dict(g=(gx, gy), d=math.hypot((cx - tx) / self.iw, (cy - ty) / self.ih)))
+        pcs.sort(key=lambda p: -p['d'])
+        n = len(pcs); fly = 7
+        for k, p in enumerate(pcs):                                                # landings spread evenly from 0.4 s to `built`
+            p['land'] = int(round(0.4 * FPS + (self.built - 0.4 * FPS) * k / (n - 1))); p['go'] = p['land'] - fly
+            ang = r.uniform(0, 2 * math.pi); dist = r.uniform(140, 420)
+            p['off'] = (math.cos(ang) * dist, math.sin(ang) * dist); p['rot'] = r.uniform(-28, 28); p['sc'] = r.uniform(0.72, 0.9)
+        self.tiles, self.grid = pcs, (cols, rows)
+
+    def assemble(self, img, rect, i):
+        """The picture as pieces at frame i: landed pieces in place, the rest scattered or flying home."""
+        x0, y0, x1, y1 = rect; cols, rows = self.grid; out = self.bg.copy(); flying = []
+        for p in self.tiles:
+            gx, gy = p['g']; a = (int(round(x0 + (x1 - x0) * gx / cols)), int(round(y0 + (y1 - y0) * gy / rows)))
+            b = (int(round(x0 + (x1 - x0) * (gx + 1) / cols)), int(round(y0 + (y1 - y0) * (gy + 1) / rows)))
+            u = 1.0 if i >= p['land'] else 0.0 if i <= p['go'] else (i - p['go']) / (p['land'] - p['go'])
+            if u >= 1:
+                ya, yb, xa, xb = max(0, a[1]), min(H, b[1]), max(0, a[0]), min(W, b[0])
+                if yb > ya and xb > xa: out[ya:yb, xa:xb] = img[ya:yb, xa:xb]
+            else: flying.append((p, a, b, u))
+        flash = []
+        for p, a, b, u in sorted(flying, key=lambda f: f[3]):                     # the ones about to land on top
+            e = 1 + 2.7 * (u - 1) ** 3 + 1.7 * (u - 1) ** 2 if u > 0 else 0.0       # ease out with a small overshoot: a snap
+            cx, cy = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+            ox, oy = p['off'][0] * (1 - e), p['off'][1] * (1 - e)
+            if u == 0: ox += 10 * math.sin(i / 7 + p['rot']); oy += 8 * math.cos(i / 9 + p['rot'])   # pieces bob while they wait
+            M = cv2.getRotationMatrix2D((cx, cy), p['rot'] * (1 - e), p['sc'] + (1 - p['sc']) * e); M[0, 2] += ox; M[1, 2] += oy
+            m = np.zeros((H, W), np.float32); m[max(0, a[1]):b[1], max(0, a[0]):b[0]] = 1
+            wm = cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_LINEAR)[..., None]
+            wi = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR)
+            sh = cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_LINEAR); sh = cv2.GaussianBlur(np.roll(sh, (14, 10), (0, 1)), (0, 0), 9)[..., None]
+            out = out * (1 - 0.45 * sh * (1 - wm)) ; out = out * (1 - wm) + wi * wm
+        for p in self.tiles:                                                       # a white edge on the piece that just landed
+            if 0 <= i - p['land'] < 5:
+                gx, gy = p['g']; a = (x0 + (x1 - x0) * gx / cols, y0 + (y1 - y0) * gy / rows); b = (x0 + (x1 - x0) * (gx + 1) / cols, y0 + (y1 - y0) * (gy + 1) / rows)
+                flash.append((a, b, 1 - (i - p['land']) / 5))
+        return out, flash
 
     def camera(self, i):
         """(centre x, centre y, picture px per screen px) at frame i."""
@@ -192,8 +249,15 @@ class Video:
         inside = cv2.warpAffine(np.ones(src.shape[:2], np.uint8) * 255, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=0).astype(np.float32)[..., None] / 255
         img = self.bg * (1 - inside) + pic.astype(np.float32) * inside
         x0, y0 = W / 2 - cx / s, CY - cy / s; x1, y1 = x0 + self.iw / s, y0 + self.ih / s
+        flash = []; building = self.build == 'tiles' and i < self.built
+        if building: img, flash = self.assemble(img, (x0, y0, x1, y1), i)
         out = Image.fromarray(np.clip(img[..., ::-1], 0, 255).astype(np.uint8)); d = ImageDraw.Draw(out)
-        if self.wall == 'gallery' and x1 - x0 < W * 1.5:                             # the gilt frame, while the edges are in view
+        for a, b, v in flash:
+            d.rectangle([a[0], a[1], b[0], b[1]], outline=tuple(int(255 * v + 60 * (1 - v)) for _ in range(3)), width=max(2, int(6 * v)))
+        if self.build == 'tiles' and 0 <= i - self.built < 8:                       # whole: one white flash round the work
+            v = 1 - (i - self.built) / 8; g = int(14 * v) + 2
+            d.rectangle([x0 - g, y0 - g, x1 + g, y1 + g], outline=(255, 255, 255), width=max(2, int(8 * v)))
+        if self.wall == 'gallery' and x1 - x0 < W * 1.5 and not building:           # the gilt frame, while the edges are in view (not over loose pieces)
             t = max(6, int(28 * (self.fit / s)))
             for k, col in enumerate(((120, 86, 34), (196, 158, 82), (148, 110, 48))):
                 o = t - k * t // 3

@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-12-02T08:32:11.027760Z",
+  "generated_at": "2026-12-03T04:01:05.172988Z",
   "items": [
     {
-      "id": "55154e71-c5fe-4c3c-ac5c-addc1be07085",
-      "scheduled_for": "2026-12-01T19:11:00-05:00",
-      "rendered_at": "2026-12-01T22:51:45.536644Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-01/55154e71-c5fe-4c3c-ac5c-addc1be07085.mp4",
-      "caption": "planes in the air at one moment, flown on along their headings\nflight tracking · air traffic · ads-b · data visualization\n🎧 Talk – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "id": "75110eee-08a8-42af-ac7e-5adc3dff4a73",
+      "scheduled_for": "2026-12-03T12:35:00-05:00",
+      "rendered_at": "2026-12-03T04:01:05.172988Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-03/75110eee-08a8-42af-ac7e-5adc3dff4a73.mp4",
+      "caption": "somebody is on every one of these\n🎧 Talk – @close__quarters #dataviz #datavisualization #earth #space #maps",
       "title": null,
       "parts": {
-        "hook": "hook_06.mp4",
+        "hook": "hook_07.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.625,
-        "anchor_y": 0.458,
+        "anchor_x": 0.726,
+        "anchor_y": 0.658,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -33,242 +33,16 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Talk. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "song: Talk by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {
-        "kw": "line"
+        "kw": "none"
       },
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-917f05f4-8a82-4fff-8d85-71f11a4b7a67",
-          "last_error": null,
-          "scheduled_for": "2026-12-02T12:35:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "planes in the air at one moment, flown on along their headings\nflight tracking · air traffic · ads-b · data visualization\n🎧 Talk – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Talk: link in bio"
+        "instagram": "somebody is on every one of these\n🎧 Talk – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "9d66c578-dc7f-44de-ae3f-6e653e7e78d4",
-      "scheduled_for": "2026-12-02T12:35:00-05:00",
-      "rendered_at": "2026-12-02T08:32:11.027760Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-02/9d66c578-dc7f-44de-ae3f-6e653e7e78d4.mp4",
-      "caption": "the numbers on screen were counted, not guessed\n🎧 Fixation – @close__quarters #dataviz #datavisualization #earth #space #maps",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.717,
-        "anchor_y": 0.646,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "fixation",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Fixation — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-f2a3b14f-635f-4ccf-a6a7-ea8f4bb96c2d",
-          "last_error": null,
-          "scheduled_for": "2026-12-02T14:47:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the numbers on screen were counted, not guessed\n🎧 Fixation – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nFixation is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "05b5a1a8-43ee-4b1e-b0f2-f72d05bdf179",
-      "scheduled_for": "2026-12-02T14:47:00-05:00",
-      "rendered_at": "2026-12-02T08:32:11.027760Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-02/05b5a1a8-43ee-4b1e-b0f2-f72d05bdf179.mp4",
-      "caption": "a new snapshot every morning, from the same open sources\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.358,
-        "anchor_y": 0.336,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Evil Close Quarters by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {},
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-36a17044-a6c0-479b-8d8e-9f9e0101e717",
-          "last_error": null,
-          "scheduled_for": "2026-12-02T16:59:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "a new snapshot every morning, from the same open sources\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Evil Close Quarters"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "4a4decd4-4ca6-4684-82c6-ea7400bd1aee",
-      "scheduled_for": "2026-12-02T16:59:00-05:00",
-      "rendered_at": "2026-12-02T08:32:11.027760Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-02/4a4decd4-4ca6-4684-82c6-ea7400bd1aee.mp4",
-      "caption": "every dot is real. sound on.\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #space #maps",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.319,
-        "anchor_y": 0.717,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Epilogue: Dismissal. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {},
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d2cbc71f-20fc-4fa8-abf4-10f3a865454e",
-          "last_error": null,
-          "scheduled_for": "2026-12-02T19:11:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "every dot is real. sound on.\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Epilogue: Dismissal: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "e196e29c-b97d-462b-baef-aa4b520dbcfd",
-      "scheduled_for": "2026-12-02T19:11:00-05:00",
-      "rendered_at": "2026-12-02T08:32:11.027760Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-02/e196e29c-b97d-462b-baef-aa4b520dbcfd.mp4",
-      "caption": "real data, taken the morning this was made\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.677,
-        "anchor_y": 0.646,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-2aff3121-ad47-4862-9a58-f65c02a44d1f",
-          "last_error": null,
-          "scheduled_for": "2026-12-02T21:23:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "real data, taken the morning this was made\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nPrologue: Before is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

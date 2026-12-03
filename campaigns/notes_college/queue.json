@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-02T17:45:24.422412Z",
+  "generated_at": "2026-12-03T04:04:33.576120Z",
   "items": [
     {
-      "id": "56ac2c00-5c32-4059-8771-35841b374d9d",
-      "scheduled_for": "2026-12-02T17:52:00-05:00",
-      "rendered_at": "2026-12-02T17:45:24.422412Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-02/56ac2c00-5c32-4059-8771-35841b374d9d.mp4",
-      "caption": "every dorm has that one couple you can hear through 3 floors\n🎧 Silver and Gold – @close__quarters #college #relatable #studentlife",
+      "id": "7dfdec09-10f2-4660-976d-83027461de2b",
+      "scheduled_for": "2026-12-03T12:22:00-05:00",
+      "rendered_at": "2026-12-03T04:04:33.576120Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-03/7dfdec09-10f2-4660-976d-83027461de2b.mp4",
+      "caption": "my roommate put a sock on the door and i've been in the library for 6 hours\n🎧 Passage (Waiting) – @close__quarters #college #collegelife #relatable",
       "title": null,
       "parts": {
-        "hook": "hook_01.mp4",
+        "hook": "hook_02.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.456,
-        "anchor_y": 0.607,
+        "anchor_x": 0.489,
+        "anchor_y": 0.415,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -26,29 +26,19 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "silver_and_gold",
+      "creative": "passage_waiting",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Silver and Gold. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "this one is set to Passage (Waiting) by @close__quarters, off EDUCATION",
       "caption_knobs": {},
-      "posts": [
-        {
-          "account": "college_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-ffbfd4f3-98f2-4dd4-b396-de93c8e870e2",
-          "last_error": null,
-          "scheduled_for": "2026-12-02T17:52:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

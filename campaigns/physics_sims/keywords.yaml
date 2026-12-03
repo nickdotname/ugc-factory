@@ -13,6 +13,9 @@ physics-circle:
 physics-escape:
   - [ring escape, ball escape, bouncing ball, physics simulation]
   - [escape the rings, satisfying physics, ball escape, simulation]
+fluid-pour:
+  - [paint pour, satisfying, cellular automaton, simulation]
+  - [paint pouring, oddly satisfying, layered paint, simulation]
 fluid:
   - [fluid simulation, wind tunnel, airflow, computational fluid dynamics]
   - [fluid dynamics, lattice boltzmann, wind tunnel, vortex shedding]

@@ -1,0 +1,152 @@
+# Renders what.if.town (studio/town_video.py) on the runner's own Python and Blender (bpy 4.x, as studio.yml installs
+# it), so a change to the town renderer is seen working before a night depends on it. Contact sheets and one short
+# video are kept as the run's artifact; three full samples WITH the narrator (Kokoro, installed exactly as studio.yml
+# does) are put on the lowpoly-kit release as town-check-1..3.mp4 (+ .json), replacing the last run's, so a review
+# session can fetch them with `gh api` (artifact downloads are not reachable from every session). Posts nothing,
+# records nothing, commits nothing.
+name: town-check
+
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - ".github/workflows/town-check.yml"
+      - "studio/town_video.py"
+      - "studio/lowpoly/town.py"
+      - "studio/lowpoly/sfx.py"
+      - "studio/voice.py"
+      - "studio/lowpoly/whatif.txt"
+
+concurrency:
+  group: town-check-${{ github.ref }}
+  cancel-in-progress: true   # a newer push replaces the samples anyway
+
+permissions:
+  contents: write    # the voiced samples replace town-check-*.mp4 on the existing lowpoly-kit release
+
+jobs:
+  town:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      CQ_TOWN: strict          # fail loudly instead of falling back to the classic renderer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            studio/requirements.txt
+      - name: Install ffmpeg, fonts, EGL
+        run: |
+          bash scripts/apt_install.sh ffmpeg fonts-dejavu-core libsndfile1
+          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
+      - name: Install dependencies and Blender (same pin as studio.yml)
+        run: |
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          pip install -q "bpy>=4.2,<5"
+          python -c "import bpy; print('bpy', bpy.app.version_string)"
+      - name: Contact sheets (flood, rain, grow, float)
+        run: |
+          mkdir -p out
+          for s in "shower day" "drivesafe golden" "gymday dusk" "sneeze day"; do
+            set -- $s
+            /usr/bin/time -v -o out/$1.time env CQ_WINDOW=23,38 CQ_KNOBS="{\"story\":\"$1\",\"light\":\"$2\",\"voice\":\"off\"}" \
+              python studio/town_video.py studio/songs/talk 3 out/$1.png --frames 0,12,60,150,250,330,420
+            grep -E "Elapsed|Maximum resident" out/$1.time
+          done
+      # Artifacts cannot be opened from every session: print what each sheet's tiles look like (mean colour, saturation,
+      # share of near-grey pixels), comparable with the same sheet rendered elsewhere.
+      - name: Sheet numbers
+        run: |
+          python - <<'PY'
+          import glob, numpy as np
+          from PIL import Image
+          for f in sorted(glob.glob('out/*.png')):
+              a = np.asarray(Image.open(f).convert('RGB'), np.float32) / 255
+              for k in range(a.shape[1] // 360):
+                  t = a[:, 360 * k:360 * (k + 1)]; mx, mn = t.max(-1), t.min(-1)
+                  print('%-14s tile %d  mean %s  sat %.3f  grey %.2f' % (f[4:], k, np.round(t.reshape(-1, 3).mean(0), 3), (mx - mn).mean(), ((mx - mn) < 0.06).mean()))
+          PY
+      - name: One full video (12 s), timed
+        run: |
+          start=$(date +%s)
+          CQ_WINDOW=40,52 CQ_KNOBS='{"story":"roommates","light":"golden","voice":"off"}' python studio/town_video.py studio/songs/notta-problem 4 out/town_check.mp4
+          echo "full render: $(( $(date +%s) - start )) s for 12 s of video"
+          ffprobe -v error -show_entries format=duration:stream=codec_name -of compact out/town_check.mp4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: town-check
+          path: out/
+          retention-days: 7
+
+  voiced:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {k: 1, story: shower, light: day, song: notta-problem, window: "40,54", seed: 11}
+          - {k: 2, story: drivesafe, light: golden, song: talk, window: "23,38", seed: 12}
+          - {k: 3, story: fiveminutes, light: dusk, song: fixation, window: "30,45", seed: 13}
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      CQ_TOWN: strict
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            studio/requirements.txt
+      - name: Install ffmpeg, fonts, EGL, espeak-ng
+        run: |
+          bash scripts/apt_install.sh ffmpeg fonts-dejavu-core libsndfile1 espeak-ng
+          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
+      - name: Install dependencies, Blender and the narrator (same as studio.yml)
+        id: kokoro
+        run: |
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          pip install -q "bpy>=4.2,<5"
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro>=0.9"
+          echo "version=$(pip show kokoro | awk '/^Version/{print $2}')" >> "$GITHUB_OUTPUT"
+      - name: Cache the narrator's model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: kokoro-model-${{ steps.kokoro.outputs.version }}-af_heart
+      - name: Warm the narrator
+        run: python -c "import sys; sys.path.insert(0, 'studio'); import voice; voice.warm(voice.VOICES['lowpoly_stories']); print('narrator ready')"
+      - name: Pull the kits (retried; shows the API's answer when it fails)
+        run: |
+          for i in 1 2 3 4 5; do
+            python -c "import sys; sys.path.insert(0, 'studio/lowpoly'); import fetch; n = fetch.pull(); print(n, 'kits'); sys.exit(0 if n >= 5 else 1)" && exit 0
+            gh api rate_limit --jq '.resources.core' || true
+            sleep $((i * 20))
+          done; exit 1
+      - name: Render the voiced sample
+        run: |
+          mkdir -p out; start=$(date +%s)
+          CQ_WINDOW=${{ matrix.window }} CQ_KNOBS='{"story":"${{ matrix.story }}","light":"${{ matrix.light }}"}' \
+            python studio/town_video.py studio/songs/${{ matrix.song }} ${{ matrix.seed }} out/town-check-${{ matrix.k }}.mp4
+          echo "render: $(( $(date +%s) - start )) s"
+          python -c "import json; r = json.load(open('out/town-check-${{ matrix.k }}.json')); print(r['knobs'], r['plan'])"
+          python -c "import json, sys; sys.exit(0 if json.load(open('out/town-check-${{ matrix.k }}.json'))['knobs'].get('voice') == 'on' else 'the narrator did not speak')"
+      - name: Put it on the lowpoly-kit release (replacing the last run's)
+        run: |
+          # "release not found" here was the repo's API budget running out (2026-12-02: 5000/h shared by every job): wait and retry
+          for i in 1 2 3 4 5 6 7; do
+            gh release upload lowpoly-kit out/town-check-${{ matrix.k }}.mp4 out/town-check-${{ matrix.k }}.json --clobber -R "$GITHUB_REPOSITORY" && exit 0
+            gh api rate_limit --jq '.resources.core' || true; sleep $((i * 30))
+          done; exit 1

@@ -1,0 +1,216 @@
+# what.if.town: review, research, plan (2026-12-01)
+
+Back to [[styles]]. Dylan: "The what if town videos need a ton more improving. Deeply review and research."
+Account: [[accounts]] `@what.if.town` (campaign `lowpoly_stories`, style `lowpoly`). Built from this note:
+`studio/town_video.py` + `studio/lowpoly/town.py` (the old `studio/lowpoly_video.py` stays as the fallback).
+
+## 1. What we posted (blunt)
+
+Four of the latest renders, pulled from the `render-lowpoly_stories-*` releases, a frame a second (the frames were
+looked at in the session's /tmp/review/town/posted/v1..v4; not kept in the repo):
+
+| video | story | length | verdict |
+|---|---|---|---|
+| 11-30 `c971b35f` (Epilogue: Dismissal) | car: "your car got faster the louder the song" | 17.6 s | 5 s of a grey car on a street, then **12 s of one static high shot** of the town with "ALL THE WAY UP" and a few grey cubes. The car never gets faster. No payoff. |
+| 11-30 `fb411494` (Prologue: Before) | thermostat: "it snowed every time someone touched it" | 6.5 s | A box person in a kitchen, a close-up, then a night town. **It never snows.** Cut at 6.5 s. |
+| 11-29 `2de8c06c` (Subway Maintenance) | ex: "your ex appeared every time you said their name" | 12 s | The closest to working: a walk, a face, a crowd, green copies filling a street. Copies are tiny; the box people read as placeholders. |
+| 12-01 `094d7e06` (Fixation, queued) | snooze: "every snooze aged you one year" | 6.0 s | Premise, then four seconds of the same box face saying SNOOZE. **The payoff ("grandpa") is never reached**: the clip ends first. |
+
+Against the questions a scrolling viewer answers in a second:
+
+- **Premise in frame 0?** Half. The whole question is at the top (Montserrat 60, y ~290, inside the safe area), but the
+  picture under it says nothing (a grey car, a box person in a grey room).
+- **Does anything happen?** Rarely. Shots are generic stock kinds (walk, face, town, room) with an optional effect;
+  nothing in the picture *is* the premise. "blast" is a handful of grey cubes; "many" is copies too small to see.
+- **Payoff?** None in 3 of 4. Two were cut at 6-6.5 s by nightly's `short` cut (the 6-9 s loop is the default for
+  every picture style, CUT_PRIOR 3:2:1), so a 4-5 shot story could never finish.
+- **Readable at phone size?** No. The kit buildings and cars render **flat grey**: Workbench in MATERIAL mode shows a
+  material's viewport colour, and the glTF kits keep their colour in a texture, so every Kenney model was grey. The
+  people are our own boxes (the CC0 blocky characters the repo already downloads were never used). Faces fill the frame
+  for seconds; the town shots are high, static and grey-on-grey.
+- **Text?** Legible (white with a heavy black stroke, 118 px chunks at y ~1110, credit at y ~1476): inside 250-1500.
+- **On the beat?** The words are; the picture is not (a 3.5 % zoom punch on kicks is the only motion on most beats).
+- **True?** No: "it snowed" (no snow), "got faster" (no speed), "the city is full" (a few copies). The post captions
+  were the bank's "what if" / "it starts small", not the story.
+- **Numbers:** none to learn from. `cqdash/data.json` (2026-12-01): 6 followers, 11 media, no per-post metrics
+  (`m: {}`: the account has no insights yet).
+
+## 2. Research (what works in this niche)
+
+Text sources (TikTok/YouTube pages themselves cannot be read from here).
+
+**Format and beats**
+- What-if format guide ([kineclip](https://kineclip.com/blog/what-if-video-format-guide-2026/)): state the
+  hypothetical in one clean sentence in 0-3 s (no "have you ever wondered"); then 2-3 consequences ordered "from
+  plausible and immediate to distant and dramatic", each following from the last; the classic failure is "three
+  facts of equal weight instead of rising stakes"; the closing line "resolves the tension, flips the premise, or
+  connects it back to something true". Vague premises ("what if everything changed?") fail.
+- Loops and length ([virvid](https://virvid.ai/blog/looping-structure-shorts-retention-2026)): 20-25 s and under is
+  the highest-completion range; keep motion through the last frame (a freeze says "over"); match the last frame to the
+  first where possible; the CTA goes in the caption, never on screen.
+- Jake Fellman (3D animated mini-stories, 9 M subscribers in a year; [YouTube blog](https://blog.youtube/creator-and-artist-stories/11-tips-from-youtubes-fastest-growing-creator)):
+  mini-stories with odd plots, often under 20 s, that "end before viewers see the ending coming"; "short-form is 99 %
+  content": title/tags/posting time play a minor role; repeat a format, new format every 6-8 months.
+- Land of Boggs ([Tubefilter](https://www.tubefilter.com/2022/05/11/creators-on-the-rise-the-land-of-boggs/amp/)):
+  characters designed as simple shapes "quick to storyboard and animate"; the test is "what's the funniest version
+  of something?"
+- Kurzgesagt ([process page](https://kurzgesagt.org/youtube/)): the narration's timing drives the animation; a visual
+  metaphor is sketched for every line; music and sound effects are made per video; recurring characters carry the
+  emotional connection. Style: rounded shapes and bright, saturated colour ([U-M Arts](https://artsatmichigan.umich.edu/ink/2019/09/27/simple-bright-beautiful-the-work-of-kurzgesagt)).
+
+**Art direction**
+- Miniature/diorama look ([Wikipedia: miniature faking](https://en.wikipedia.org/wiki/Diorama_effect)): a high
+  camera looking down, shallow depth of field ("blurring increases with distance from the plane of focus"), more
+  contrast and more saturation ("brighter colours of a painted miniature"), and, in video, motion a little faster
+  than life.
+- Blender Studio's *Wing It!* ([shading and rendering](https://studio.blender.org/blog/shading-and-rendering-of-wing-it)):
+  outlines "did most of the work in clarity and 2D appeal" (more than planned); flat base colours; shadows kept only
+  for simple, important shapes; what the viewport shows is the render.
+- Townscaper ([Game Developer](https://www.gamedeveloper.com/game-platforms/how-townscaper-works-a-story-four-games-in-the-making)):
+  crisp outlines at any distance, a style that stays readable zoomed out, small ambient life (birds) that reacts to
+  the town; the interesting part is the *transition* (what happens when something changes).
+- Kenney's own preview renders of the kits we use (studio/lowpoly/cache/*/Preview.png): soft key light, AO, bright
+  palette, blocky characters with faces. That is the look the kit was designed for.
+
+**What it means for us** (craft list the build follows)
+1. Frame 0: the question in words *and* the thing it is about, in the middle of the frame.
+2. One rule, visibly applied a step at a time, every step bigger than the last; a counter/label per step that says
+   exactly what the picture shows (the count on screen is the count in the label).
+3. Each step lands on a beat with weight: overshoot, squash, a landing, a shake; the camera cuts on that beat.
+4. Payoff: the extreme state, seen whole (pull back), plus one line that lands it; motion continues to the last frame.
+5. 10-20 s, never the 6-9 s loop (a story cannot finish in it).
+6. Diorama look: town on a slab, high three-quarter camera, depth of field, outlines, saturated pastel roofs, sky.
+7. The caption opens with the premise (search, share preview, and true to the video).
+
+Recurring formats that suit the town (all built as rules, see below): "day 1 vs day N" counters (snow week 1-4,
+nights 1-7), "what happens if X for a minute" (cars rain 0:10-1:00), scale escalation (grow x2 per lie), "how a town
+reacts" (people stop, stare, run; swim; cheer).
+
+## 3. Plan (ranked: gain / cost)
+
+| # | item | gain | cost | status |
+|---|---|---|---|---|
+| 1 | Stories as **rules** that change the town a step at a time (grow, clone, float, flood, snow, rain, stack, vanish), 24 stories, labels true to the picture | the premise is the picture; real escalation and payoff | new renderer (studio/lowpoly/town.py), new bank | **built** |
+| 2 | Never cut a story to the 6-9 s loop: `lowpoly` gets only `tight` (10-20 s); the renderer caps at 18 s | the payoff is always reached | one line in nightly.py | **built** |
+| 3 | Kenney kits shown in colour (Workbench TEXTURE mode), the kit's blocky characters instead of our boxes, recoloured roofs (5 roof colours) | readable, attractive, varied | small | **built** |
+| 4 | Diorama art direction: slab with earth sides, ring of trees, sky gradient per `light` knob, outlines, cavity AO, depth of field, contact shadows, polish bloom/grain | cohesive look | small; Workbench shadows were dropped (2 s/frame) for contact discs | **built** |
+| 5 | Camera language: hook push-in on the square; a cut on every step beat (low worm's-eye, street, three-quarter, top-down); payoff pull-back; dolly follows the size smoothly; occlusion check (ray casts) so no shot opens on a wall; passers-by near the lens hidden | purposeful moves, nothing blocks the subject | moderate | **built** |
+| 6 | Weight: out-back easing on growth, staggered pop-ins with overshoot, falling objects with gravity + bounce + camera shake, squash on stacking, walk/run/cheer/shock/swim poses | things feel physical | moderate | **built** |
+| 7 | Caption = premise (`plan.caption` -> src/cli.py TEXT_CARD_STYLES) and a bank without generic "what if" lines | true captions, searchable | tiny | **built** |
+| 8 | Voice: premise read over the hook, payoff line read at the payoff (Kokoro, song ducked) | voice A/B kept | reuse voice.py | **built** (untested locally: no Kokoro here) |
+| 9 | Sound design: a whoosh on each cut, a thud on landings, a pop on labels, mixed under the song | stronger beats | needs CC0 SFX + mix code | backlog |
+| 10 | More rules (melt, spin, swap sizes, traffic jam, day/night speed-up) and a seasonal skin (autumn trees, snow roofs) | variety | ~40 lines each | backlog |
+| 11 | EEVEE with real soft shadows and bloom | nicer light | 5-20 s/frame on CPU: too slow on runners | rejected |
+| 12 | Remotion + @remotion/three | React tooling, springs | new node+Chrome install (~375 MB, disk-tight here), three.js on SwiftShader is slower than Workbench, our assets/animation already work in bpy | rejected for this page |
+
+Why Blender and not Remotion: bpy is already installed on lowpoly nights in studio.yml, the CC0 kits are glTF that
+Blender imports in 0.1 s, and Workbench renders a 720x1280 frame with outlines, cavity and depth of field in
+~0.5-0.8 s on two cores. Remotion would add Node + Chrome to the job and run three.js on a software GPU for the same
+picture. Remotion stays the tool for typography-led formats ([[remotion]]).
+
+## 4. Built, measured, still weak
+
+- Samples (session only, /tmp/review/town/): `town_new_1.mp4` ("lie": grow person, golden, Talk 23-38 s) and
+  `town_new_2.mp4` ("carsrain": rain car, day, Notta Problem 40-54 s), both voice off (no Kokoro in the cloud session).
+- Render time on this 2-core box: 6 min 25 s for 15 s (450 frames) and 7 min 30 s for 14 s with 60 falling cars,
+  about 0.8-1.0 s a frame (Blender ~0.6 s, the rest compositing and x264, pipelined). A 4-core GitHub runner should be
+  about 3-4 min a video; two a night.
+- Still weak: the hook's first 2 s show the square before anything happens (the rule starts at the first step); no
+  sound design (whooshes, thuds); the people are small in the wide shots; Workbench has no cast shadows (contact discs
+  only); flood/snow surfaces are flat colour; studio.yml installs bpy 4.x and this was built and tested on bpy 5.3
+  (the APIs used exist in 4.2+, and any failure falls back to the classic renderer, but watch the first night's log
+  for `town renderer unavailable`); the narration path is untested here (Kokoro runs only in Actions).
+
+## 5. Second pass (2026-12-02): review of the rebuild, more research, fixes
+
+Dylan, on the rebuild: still needs to be "improved and more high quality like similar accounts. Deeply review and
+research to improve."
+
+**Frame-by-frame review of the two rebuild samples** (`town_new_1` "lie", golden; `town_new_2` "carsrain", day; 2 fps
+sheets):
+- **Hook:** 2.5-3 s of the empty square before the first step (the rule waited for HOOK_MIN 2 s or the spoken premise),
+  and in "lie" the bottom half of the opening is a dark office roof in front of a tiny hero. Nothing moved in the
+  first second but a slow push.
+- **Readability:** in the town shots people are a few pixels; the high three-quarter and top shots are most of the
+  video. The best moments were the low shots of the falling cars and the giant's body: close and from the ground.
+- **Colour:** the commercial kit is grey with near-black roofs; around the square it is most of the picture.
+- **Light:** no cast shadows (contact discs only), so the town reads flat; flood water was one flat blue.
+- **Sound:** the song only; the labels and landings were silent.
+- **Camera:** a cut on every step, but each shot was a slow orbit: no energy on the beat itself.
+
+**More research** (text sources; the platforms' own pages cannot be read from here):
+- Hooks ([OpusClip, 13.5 M clips](https://www.opus.pro/blog/video-editing-tips)): win the first 3 s; lead with the most
+  interesting moment, "not a logo or a slow build"; shock/surprise openers were the most common hook in high
+  performers; the first line of audio should confirm the opening frame within 1 s; "even a subtle reframe or zoom
+  resets attention"; vary shot length; end a beat early.
+- Kotte Animation, Blender what-if parodies ([80.lv](https://80.lv/articles/we-spoke-to-kotte-animation-about-blender-art-style-creating-the-squid-game-parody-video/)):
+  nearly every video is synced to the music's tempo, which drives the camera transitions and key poses; scenes in
+  3-10 s segments with the camera moving freely to show the characters; a simple "what if" premise pushed to absurd
+  extremes; full commitment to exaggerated movement.
+- Jake Fellman ([Tubefilter](https://www.tubefilter.com/2021/07/21/creators-on-the-rise-jake-fellman/)): series-based
+  animation reusing the same models and rigs; his breakout short was 24 s; environment dressing (trees, grass,
+  clouds, rock backdrops) around keyframed characters; renders overnight.
+- Workbench shadows ([Blender developer docs](https://developer.blender.org/docs/features/workbench/shadow/)): stencil
+  shadow volumes, cost driven by the casters' geometry (non-manifold meshes extrude every face), not by resolution.
+  Measured here: 1.0 s a frame without, 2.6-2.9 s with, at 720x1280 and at 540x960 alike; per-object
+  `visible_shadow` does not change it. So: our own projected shadows (below).
+
+**Built** (in order of viewer impact):
+1. Hook: the first step lands on the first beat after 0.33 s, inside an opening shot that swings in and settles over
+   the first second down a clear diagonal, close on the subject; rain drops are already falling at frame 0. The
+   premise narration (voice on) now plays over the first steps instead of holding them back.
+2. Sound design (`studio/lowpoly/sfx.py`): synthesised whoosh (peaks on each cut), pop (labels, pop-ins, vanishings),
+   thud (landings, thinned and quieter when dense), splash/stretch/poof/lift (the rule's step), boom (payoff); song
+   ducked 5 dB around them, soft limit. Seeded, so a re-render sounds the same.
+3. Readable characters: people at toy scale (~2.2 m, +25 %), a `close` shot near the ground and a `face` reaction
+   shot from in front of the hero (whose heading now points at the action); walkers or cars between lens and subject
+   hidden (line-of-sight test, not just distance).
+4. Light: projected sun shadows per light (day high from the left, golden lower from the right, dusk low), ~0.1 s a
+   frame; pastel commercial walls; faceted water (moving waves) and snow (drifts) with their own shadow colour.
+5. Camera energy: whip pan (6 frames, blurred) into every cut, a 14 % punch-in on every step and the payoff.
+6. Stories: "likes" and "followers" cut (too close to asking for them), 12 new (34 in all): small world, drive safe,
+   roommates, five more minutes, sneeze, quick shower, "it's cold", "i'm bored", packages, "it'll fit", "i'll go
+   tomorrow", planted.
+7. Speed: models preloaded into an empty scene, bpy.ops avoided for boxes and clouds, children lists cached (imports and
+   bpy.ops slow down with every object already in the scene). On the runner (town-check, bpy 4.5.17, Python 3.11): a
+   7-frame contact sheet in 17-26 s including Blender's setup and the ground bake; a 12 s video in 320 s (~0.9 s a
+   frame), so an 18 s story is ~8 min, two a night ~16 min.
+8. Camera spring arm (`Walls` in town.py): every building's box; a camera whose line to the subject crosses one, or
+   that stands in one, is pulled in along the line to just in front of it (in at once, out gently). The first full
+   render of this pass opened on 11 frames of a wall and had a second of a mint office wall mid-shot: the ray-cast check
+   only looks at a shot's start and middle, and orbits and whips moved the camera into buildings in between.
+
+**Samples** (session only, /tmp/review/town3/): `town3_1.mp4` "quick shower" (flood, day, Notta Problem 40-54 s),
+`town3_2.mp4` "drive safe" (rain cars, golden, Talk 23-38 s), `town3_3.mp4` "five more minutes" (clone, dusk,
+Fixation 30-45 s), each looked at a frame a second and the first 24 frames one by one. Iterations they forced: the
+spring arm (walls), the reaction shot pulled back to 7.6 m and dropped from clone stories (copies crowd the lens),
+the hero counted as one of the "N of you", and the effects raised from inaudible (+0-1 dB over the song) to +3-10 dB
+at each event, with a look-ahead limiter (peaks -1.6 to -0.9 dBFS).
+
+**bpy version:** studio.yml installs `bpy>=4.2,<5` on Python 3.11 (4.5.17 LTS today); this was written on 5.3.
+`.github/workflows/town-check.yml` renders four sheets and a video on 4.5 on every push that touches the renderer, and
+prints each tile's mean colour/saturation: identical to 5.3 to the third decimal (shower sheet, 7 tiles).
+
+**Still open:** faces have one expression (the kit's texture); no foley for walking crowds; the voice path is still
+only exercised in Actions (no Kokoro here; the timing change is covered by tests only); grey towers still dominate
+the wide payoff shots of the flood stories.
+
+## 6. Third pass (2026-12-02, evening): voice-over, expressions, hook framing
+
+Dylan on the town3 samples: "way closer but could still be improved"; "what if town should have the voice over".
+- **Voice-over on every video** (knob fixed to on; nightly.yaml retires `voice: off` stock). The narrator reads the
+  premise over the first steps (they do not wait for it), a short line per step where it fits (`say:` lines in
+  whatif.txt for 14 stories whose labels do not read aloud, e.g. "0:10" or "week 1: 1 m"), and the payoff. Mix:
+  phone-speaker EQ + 3:1 compression on the voice, -9.5 LUFS (-16 dipped the clip ~5 dB under the loud masters; measured on the CI samples, the voice now stands ~6-8 dB over the ducked bed), song -10 dB with the singer muted, effects -8 dB and no
+  effect-ducking of the bed while the voice speaks.
+- **Frame 0** was ~70 % empty plaza in "drive safe". Now the opening shot frames the hero and the premise's thing:
+  over the hero's shoulder and tilted up at the falling car, or three-quarter on the hero where it happens, at 12-15°
+  elevation so the town is behind; flood/snow/grow are already under way at frame 0.
+- **Payoffs** pulled in (10 m + 1.05 x the subject's size, was 24 m + 2.2 x, then +55 %), and offices round the square
+  cut to 45 % (towers 10 % at ring 4-6): the crowd, the pile, the water fill the frame and the houses read.
+- **Expressions**: the kit draws one calm face; decals on the head's front (wide eyes + O mouth, grin) are shown by
+  the pose. The reaction shot in rain/stack stories is from in front at 4.8 m with the hero at a corner 11 m from the
+  pile (from the pile's side the camera ended up inside the cars).
+- Voiced samples render in Actions (town-check.yml `voiced` job, Kokoro exactly as studio.yml installs it) and are
+  put on the lowpoly-kit release as `town-check-N.mp4`, which a session can fetch with `gh api` (Actions artifact
+  zips redirect to a blob host the session proxy blocks).

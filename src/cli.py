@@ -2794,7 +2794,7 @@ def _trial_clips(config: CampaignConfig) -> dict[str, set[str]]:
 #: Knobs a style bank can be split by: `captions/<style>-<value>.txt` beats `captions/<style>.txt` for a clip whose
 #: recipe has that value. earth.data.live posted "this many things are orbiting us" on an earthquake video and "the
 #: dots are real flights" on quakes (2026-11-29 review): one style, four pictures.
-BANK_KNOBS = ("scene",)
+BANK_KNOBS = ("scene", "field")      # field: psy-mandala / psy-pour (2026-12-02)
 
 
 def _clip_banks(config: CampaignConfig, campaign_dir: Path) -> dict[str, dict[str, str]]:
@@ -2966,8 +2966,9 @@ def _disclosed(text: str | None) -> str | None:
     return f"{text.rstrip()}\n\n{AI_VOICE_LABEL}"
 
 
-#: Styles whose recipe's `plan.caption` is the text on the card (studio/text_*_video.py; nightly.py BANKED).
-TEXT_CARD_STYLES = frozenset({"notes", "notes_her", "notes_him", "notes_date", "notes_college"})
+#: Styles whose recipe's `plan.caption` is the text on the card (studio/text_*_video.py; nightly.py BANKED) or the story's
+#: premise (lowpoly: studio/town_video.py, 2026-12-01), which then opens the post's caption.
+TEXT_CARD_STYLES = frozenset({"notes", "notes_her", "notes_him", "notes_date", "notes_college", "lowpoly"})
 
 
 def _clip_cards(config: CampaignConfig) -> dict[str, dict[str, str]]:

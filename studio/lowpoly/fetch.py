@@ -73,14 +73,22 @@ def pull():
     cache = os.path.join(HERE, 'cache'); os.makedirs(cache, exist_ok=True)
     try: kits = json.load(open(os.path.join(HERE, 'kits.json')))
     except (OSError, ValueError): return 0
-    n = 0
+    n, ids = 0, None
     for name, k in kits.items():
         dest = os.path.join(cache, name)
         if os.path.isdir(dest): n += 1; continue
         try:
-            rel = json.loads(subprocess.run(['gh', 'api', 'repos/%s/releases/tags/%s' % (REPO, RELEASE)], capture_output=True, text=True, check=True).stdout)
-            aid = {a['name']: a['id'] for a in rel.get('assets', [])}[k['asset']]
-            data = subprocess.run(['gh', 'api', '-H', 'Accept: application/octet-stream', 'repos/%s/releases/assets/%d' % (REPO, aid)], capture_output=True, check=True).stdout
+            if ids is None:                     # one listing for every kit (the job's token shares the repo's API budget)
+                try:
+                    rel = json.loads(subprocess.run(['gh', 'api', 'repos/%s/releases/tags/%s' % (REPO, RELEASE)], capture_output=True, text=True, check=True).stdout)
+                    ids = {a['name']: a['id'] for a in rel.get('assets', [])}
+                except Exception: ids = {}
+            if k['asset'] in ids:
+                data = subprocess.run(['gh', 'api', '-H', 'Accept: application/octet-stream', 'repos/%s/releases/assets/%d' % (REPO, ids[k['asset']])], capture_output=True, check=True).stdout
+            else:                               # the API said no (rate limit, 2026-12-02): the public download, outside the API
+                import urllib.request
+                url = 'https://github.com/%s/releases/download/%s/%s' % (REPO, RELEASE, k['asset'])
+                data = urllib.request.urlopen(url, timeout=120).read()
             zipfile.ZipFile(io.BytesIO(data)).extractall(dest); n += 1
         except Exception as exc: print('kit %s not pulled: %s' % (name, exc))
     return n
