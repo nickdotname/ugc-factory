@@ -37,7 +37,17 @@
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "cinema_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "zoom in until the footage turns into punctuation\n[old comedy films] [silent era] [ascii video] [public domain]\n🎧 Prologue: Before – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nPrologue: Before is out now. link in bio to stream it"
       },
@@ -83,7 +93,17 @@
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "cinema_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "public-domain reels, set in monospace\n[silent comedy] [silent film] [ascii art] [public domain film]\n🎧 Full Ride – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nlink in bio to stream Full Ride"
       },
@@ -129,12 +149,22 @@
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "cinema_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-03T19:25:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "they shot it on a camera. we printed it in letters\n[silent comedy] [silent film] [ascii art] [public domain film]\n🎧 Recess (Rewind) – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nstream Recess (Rewind): link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
