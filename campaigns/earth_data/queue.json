@@ -37,12 +37,22 @@
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-03T12:35:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "somebody is on every one of these\n🎧 Talk – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -83,7 +93,17 @@
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "this is what right now looks like\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Evil Close Quarters: link in bio"
       },
@@ -129,7 +149,17 @@
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "real flights from open ADS-B data, taken the morning this was made\n[air traffic] [flight tracker] [airplanes] [aviation]\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nSuspended is out now. link in bio to stream it"
       },
@@ -175,7 +205,17 @@
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "most of these dots are Starlink\n🎧 Hair of the Dog – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Hair of the Dog"
       },
