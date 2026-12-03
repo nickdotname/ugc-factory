@@ -97,9 +97,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-cdcf3dde-1c41-4e89-b94b-240c124c9b50",
           "last_error": null,
           "scheduled_for": "2026-12-03T16:49:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "up on one beat, through the line on a later one\n🎧 Myth of Sisyphus – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
