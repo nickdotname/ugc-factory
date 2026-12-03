@@ -1,60 +1,6 @@
 {
-  "generated_at": "2026-12-03T08:07:49.552788Z",
+  "generated_at": "2026-12-03T08:33:06.444136Z",
   "items": [
-    {
-      "id": "a7598ad8-286a-45af-baf6-d81f559bd9ab",
-      "scheduled_for": "2026-11-30T16:50:00-05:00",
-      "rendered_at": "2026-11-30T08:32:29.520053Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-11-30/a7598ad8-286a-45af-baf6-d81f559bd9ab.mp4",
-      "caption": "the album is called EDUCATION for a reason\nEvil Close Quarters – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
-      "title": null,
-      "parts": {
-        "hook": "hook_11.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.558,
-        "anchor_y": 0.334,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "EDUCATION is out now. Evil Close Quarters is just one of them, link in bio",
-      "caption_knobs": {},
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-663ebac4-876a-4177-aa38-bc69ed4d2480",
-          "last_error": null,
-          "scheduled_for": "2026-12-03T20:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the album is called EDUCATION for a reason\nEvil Close Quarters – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nEvil Close Quarters is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "e2b3564f-2a6a-4005-b0bd-72e5c20be136",
       "scheduled_for": "2026-12-03T09:50:00-05:00",
@@ -110,23 +56,23 @@
       "last_error": null
     },
     {
-      "id": "1855e29d-9152-4bde-893e-6e074d0f587a",
+      "id": "71112b04-d826-4409-9266-3d56da03461f",
       "scheduled_for": "2026-12-03T13:20:00-05:00",
-      "rendered_at": "2026-12-03T08:07:49.552788Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-03/1855e29d-9152-4bde-893e-6e074d0f587a.mp4",
-      "caption": "the line at the end is the one\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "rendered_at": "2026-12-03T08:33:06.444136Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-03/71112b04-d826-4409-9266-3d56da03461f.mp4",
+      "caption": "the line at the end is the point\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
       "title": null,
       "parts": {
-        "hook": "hook_09.mp4",
+        "hook": "hook_08.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.699,
-        "anchor_y": 0.279,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.483,
+        "anchor_y": 0.368,
+        "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
@@ -141,46 +87,80 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "Won't Be the Same Again is on EDUCATION, our album about college at NYU. out now everywhere 🎧",
+      "first_comment": "EDUCATION is out now. Won't Be the Same Again is just one of them, link in bio",
       "caption_knobs": {},
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e94e0b77-a537-497c-894e-4611ea592650",
-          "last_error": null,
-          "scheduled_for": "2026-12-04T09:50:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "the line at the end is the one\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Won't Be the Same Again"
+        "instagram": "the line at the end is the point\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "1dce20c4-fda7-4b41-be64-63807e07312b",
+      "id": "55dbf367-ffa0-4cb5-a165-bf05748a9b4e",
       "scheduled_for": "2026-12-03T16:50:00-05:00",
-      "rendered_at": "2026-12-03T08:07:49.552788Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-03/1dce20c4-fda7-4b41-be64-63807e07312b.mp4",
-      "caption": "a band from new york making noise\nEvil Close Quarters – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "rendered_at": "2026-12-03T08:33:06.444136Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-03/55dbf367-ffa0-4cb5-a165-bf05748a9b4e.mp4",
+      "caption": "this one's better at night\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
       "title": null,
       "parts": {
-        "hook": "hook_08.mp4",
+        "hook": "hook_11.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.54,
-        "anchor_y": 0.617,
+        "anchor_x": 0.736,
+        "anchor_y": 0.683,
         "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "full_ride",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "Full Ride is on EDUCATION, our album about college at NYU. out now everywhere 🎧",
+      "caption_knobs": {},
+      "posts": [],
+      "captions": {
+        "instagram": "this one's better at night\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Full Ride"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "1be418f4-6474-4472-ab1e-b5ca04fe2f13",
+      "scheduled_for": "2026-12-03T20:20:00-05:00",
+      "rendered_at": "2026-12-03T08:33:06.444136Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-03/1be418f4-6474-4472-ab1e-b5ca04fe2f13.mp4",
+      "caption": "every word, typed out\nEvil Close Quarters – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.66,
+        "anchor_y": 0.493,
+        "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -197,22 +177,12 @@
       "variants": {},
       "first_comment": "Evil Close Quarters, from EDUCATION. the whole album is linked in our bio",
       "caption_knobs": {},
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5c4573ec-5a3e-4d17-b645-006d954ccd28",
-          "last_error": null,
-          "scheduled_for": "2026-12-04T13:20:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "a band from new york making noise\nEvil Close Quarters – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Evil Close Quarters: link in bio"
+        "instagram": "every word, typed out\nEvil Close Quarters – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
