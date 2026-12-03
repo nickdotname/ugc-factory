@@ -265,9 +265,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-10ccde58-2f43-4231-a744-3839ac25bd98",
           "last_error": null,
           "scheduled_for": "2026-12-03T21:13:00-05:00"
         }
@@ -276,7 +276,7 @@
         "instagram": "every bounce is a hit from the song. no hand-timing\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
