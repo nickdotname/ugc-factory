@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
+import yaml
 
 from src import cli
 from src.ports import SystemClock
@@ -333,6 +334,9 @@ def test_every_keyword_key_matches_a_style_the_campaign_makes() -> None:
         styles = {str(e.get("style")) for e in (json.loads((path.parent / "recipes.json").read_text())
                                                  .get("nightly") or []) if e.get("style")} \
             if (path.parent / "recipes.json").is_file() else set()
+        # a style nightly.yaml makes for this campaign counts too: a new style has keys before its first recipe
+        styles |= {str(t.get("style")) for t in (yaml.safe_load((CAMPAIGNS.parent / "studio" / "nightly.yaml").read_text()).get("targets") or [])
+                   if t.get("campaign") == path.parent.name and (t.get("per_night") or 0) > 0}
         for key in load_keywords(path.parent):
             style = key.split("-")[0]
             assert style in styles or style in {"measure", "hue", "stare", "physics"}, (path.parent.name, key)

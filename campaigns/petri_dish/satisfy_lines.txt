@@ -1,0 +1,15 @@
+# The optional top line of a satisfying-dish video (studio/satisfy_video.py, knob line=top): neutral, short, true of
+# every video its key can land on. `scene: line` for one scene, a bare line for every scene. No asks, no tags.
+groove: a visual representation of the healing power of time
+groove: every scratch smooths out eventually
+groove: it always finds its way back
+groove: give it a few turns
+groove: nothing stays out of place for long
+groove: slowly, then all at once
+groove: back to where it started
+ferro: calm, then not, then calm again
+ferro: what a magnet looks like
+ferro: liquid that answers to a magnet
+sisyphus: one ball, one line, one flower
+sisyphus: drawn one beat at a time
+sisyphus: the same path, every time

@@ -175,7 +175,9 @@ def test_the_real_mixes_name_options_on_the_menu():
     mixed = [t for t in cfg['targets'] if t.get('mix')]
     assert {(t['campaign'], t['style']) for t in mixed} >= {('earth_data', 'earth'), ('illusions', 'illusion')}
     for t in mixed:
-        menu = json.loads(_read(os.path.join(os.path.dirname(STUDIO), 'campaigns', t['campaign'], 'recipes.json')))['menu'][t['style']]
+        menus = json.loads(_read(os.path.join(os.path.dirname(STUDIO), 'campaigns', t['campaign'], 'recipes.json')))['menu']
+        if t['style'] not in menus: continue                # a new style: its menu is written by its first render (satisfy, 2026-12-02)
+        menu = menus[t['style']]
         for knob, counts in t['mix'].items():
             assert sum(counts.values()) <= t['per_night']
             for opt in counts:

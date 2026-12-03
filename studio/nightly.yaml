@@ -177,8 +177,16 @@ targets:
   - campaign: petri_dish    # digital.petri.dish: a slime-mould simulation moving to the song (studio/alife_video.py)
     style: alife
     retire: {start: [seeds, rain]}                   # only `ring` starts now (docs/brain/reviews/2026-11-26). The warm-up (CQ_WARMUP, 90 steps before
-    per_night: 2               # 5 until 2026-11-26: the arc is being rethought (warm-up off, a frame-0 line) before volume
+    # 2026-12-02: 22 posts, median 190 views, best 254, ~0 shares; the goal arc (11-29 on) lifted watch (4.4 s) and cut
+    # skips (~55%) but not reach. One slot a night keeps it learning beside satisfy (2 : 1); drop it if satisfy wins.
+    per_night: 1               # 2 until 2026-12-02, 5 until 2026-11-26: the arc is being rethought (warm-up off, a frame-0 line) before volume
                                # the song) cannot be switched off here: nightly.py has no per-target env; alife_video.py's default is the place.
+    join: 30
+  - campaign: petri_dish    # satisfying dishes (studio/satisfy_video.py, Dylan 2026-12-02 after an @artvids reel): a comb bar
+    style: satisfy          # healing a scoop / swirl / pour turn by turn, ferrofluid spikes, a sand-table rose; captions/satisfy-<scene>.txt
+    mix: {scene: {groove: 1}}                        # the reference format every night; the second is the learner's
+    retire: {cut: [short]}                           # a 6-9 s cut is under one healing arc (the renderer needs 8 s of whole turns)
+    per_night: 2
     join: 30
   - campaign: eye_tricks     # @eye.trick.lab: replaced 2026-11-26 by stare_lab (its own format, not rotation.illusions')
     style: illusion

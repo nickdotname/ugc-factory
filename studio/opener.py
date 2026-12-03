@@ -73,6 +73,7 @@ MENU = {
     'psy':      ['none', 'hit', 'sweep'],
     'type':     ['none', 'hit', 'punch'],
     'rocket':   ['none', 'punch', 'hit'],
+    'satisfy':  ['none', 'punch', 'sweep'],       # digital.petri.dish dishes: the camera settling on the dish; a glint of the key light across it
 }
 
 # Words and places per style. y: the top of the opener's panel (count/ticker: its centre), in 1080x1920 pixels,
