@@ -1,4 +1,143 @@
 {
-  "generated_at": "2026-12-03T04:01:10.272168Z",
-  "items": []
+  "generated_at": "2026-12-03T08:33:03.323648Z",
+  "items": [
+    {
+      "id": "78b6a2bf-a876-4873-a0fd-58c21ce2959b",
+      "scheduled_for": "2026-12-03T12:37:00-05:00",
+      "rendered_at": "2026-12-03T08:33:03.323648Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-03/78b6a2bf-a876-4873-a0fd-58c21ce2959b.mp4",
+      "caption": "hold your eyes still long enough and the picture changes without changing\n[color illusion] [afterimage] [stare at the dot] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.301,
+        "anchor_y": 0.436,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Epilogue: Dismissal · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "hold your eyes still long enough and the picture changes without changing\n[color illusion] [afterimage] [stare at the dot] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nEpilogue: Dismissal is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "5d160386-c449-4b1a-aaa5-6a028579b065",
+      "scheduled_for": "2026-12-03T16:17:00-05:00",
+      "rendered_at": "2026-12-03T08:33:03.323648Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-03/5d160386-c449-4b1a-aaa5-6a028579b065.mp4",
+      "caption": "one dot, a few seconds, and your eyes do the rest\n🎧 Suspended – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.732,
+        "anchor_y": 0.719,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Suspended by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "one dot, a few seconds, and your eyes do the rest\n🎧 Suspended – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Suspended"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "a3e5ee77-9494-4c46-b128-ceb24befd25a",
+      "scheduled_for": "2026-12-03T19:57:00-05:00",
+      "rendered_at": "2026-12-03T08:33:03.323648Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-03/a3e5ee77-9494-4c46-b128-ceb24befd25a.mp4",
+      "caption": "knowing it's the same colour doesn't switch it off\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.491,
+        "anchor_y": 0.428,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Epilogue: Dismissal by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "knowing it's the same colour doesn't switch it off\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Epilogue: Dismissal: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }
