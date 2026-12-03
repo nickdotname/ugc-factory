@@ -97,9 +97,9 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-75206374-87d7-412e-93a3-a33721ae88ea",
           "last_error": null,
           "scheduled_for": "2026-12-03T16:13:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "built from the song's own hits, so the answer is exact\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
