@@ -2044,6 +2044,117 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-03T04:02:08.359410Z",
+      "item_id": "fe1b07a5-8758-4fc7-b21c-466ac3ccecd4",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "an object in a wind tunnel. the gusts come from the drums.\n🎧 Notta Problem – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "an object in a wind tunnel. the gusts come from the drums.\n🎧 Notta Problem – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nstream Notta Problem: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.683,
+        "anchor_y": 0.593,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-03T04:02:08.359410Z",
+      "item_id": "9fbad0c1-f3de-48cb-9371-8346cd21d00f",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "up on one beat, through the line on a later one\n🎧 Myth of Sisyphus – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {
+        "instagram": "up on one beat, through the line on a later one\n🎧 Myth of Sisyphus – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nMyth of Sisyphus is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.603,
+        "anchor_y": 0.713,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
+      "timestamp": "2026-12-03T04:02:08.359410Z",
+      "item_id": "216a0731-e961-41ac-8a8d-b1ac2c1f7836",
+      "hook": "hook_07.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the air speeds up on every hit. the swirls behind it are computed.\n🎧 Evil Close Quarters – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "the air speeds up on every hit. the swirls behind it are computed.\n🎧 Evil Close Quarters – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nlink in bio to stream Evil Close Quarters"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.625,
+        "anchor_y": 0.336,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
     }
   ]
 }
