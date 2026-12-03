@@ -97,18 +97,18 @@
         {
           "account": "fourier_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-03T18:22:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the circles never see the map. they only know how fast to spin\n🎧 Talk – @close__quarters #geography #maps #fourier #mathart #countries\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
