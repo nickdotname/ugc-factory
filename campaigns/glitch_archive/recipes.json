@@ -1348,6 +1348,67 @@
     ]
    ],
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_glitch_84252.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "glitch",
+   "seed": 84252,
+   "window": [
+    67.41,
+    78.87
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "rocket",
+    "mode": "transition",
+    "accent": "blocks",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "opener": "progress",
+    "cut": "tight"
+   },
+   "chosen": "set",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.56,
+    "bass": 0.93,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "rocket:0532799af1e4d41b.mp4",
+    "rocket:516aeca63f963118.mp4",
+    "rocket:782b545dc68ca15f.mp4",
+    "rocket:7ac8c800c87c1803.mp4"
+   ],
+   "segments": [
+    [
+     "rocket:782b545dc68ca15f.mp4",
+     10.31,
+     14.31
+    ],
+    [
+     "rocket:7ac8c800c87c1803.mp4",
+     5.09,
+     7.37
+    ],
+    [
+     "rocket:516aeca63f963118.mp4",
+     6.23,
+     8.57
+    ],
+    [
+     "rocket:0532799af1e4d41b.mp4",
+     16.55,
+     19.69
+    ]
+   ],
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {

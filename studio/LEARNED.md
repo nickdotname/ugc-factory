@@ -3860,8 +3860,8 @@ No posts with numbers yet.
 - wont_be_the_same_again/s05: weight 1.03 — 1 post, 1476 views, 7.2s watched, 1 shares+saves per 1,000 views
 - recess_rewind/s09: weight 1.03 — 1 post, 180 views, 11.5s watched, 0 shares+saves per 1,000 views
 - notta_problem/s06: weight 1.03 — 1 post, 179 views, 8.2s watched, 0 shares+saves per 1,000 views
+- notta_problem/s07: weight 0.98 — 1 post, 174 views, 6.2s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s04: weight 0.98 — 1 post, 183 views, 10.9s watched, 0 shares+saves per 1,000 views
-- notta_problem/s07: weight 0.97 — 1 post, 174 views, 6.2s watched, 0 shares+saves per 1,000 views
 - prologue/s07: weight 0.96 — 1 post, 168 views, 7.5s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 0.95 — 1 post, 163 views, 7.4s watched, 0 shares+saves per 1,000 views
 - recess_rewind/s04: weight 0.95 — 1 post, 173 views, 6.3s watched, 0 shares+saves per 1,000 views
@@ -3882,7 +3882,7 @@ No posts with numbers yet.
 - the real border, traced by nothing but spinning circles: weight 1.03 — 1 post, 180 views, 11.5s watched, 0 shares+saves per 1,000 views
 - the same math that compresses your music, drawing a map: weight 1.02 — 2 posts, 761 views, 9.8s watched, 1 shares+saves per 1,000 views
 - two circles make a blob. a hundred and fifty make a country: weight 0.98 — 2 posts, 171 views, 7.8s watched, 0 shares+saves per 1,000 views
-- the circles never see the map. they only know how fast to spin: weight 0.97 — 1 post, 174 views, 6.2s watched, 0 shares+saves per 1,000 views
+- the circles never see the map. they only know how fast to spin: weight 0.98 — 1 post, 174 views, 6.2s watched, 0 shares+saves per 1,000 views
 - every outline is just circles turning inside circles. enough of them a: weight 0.95 — 3 posts, 173 views, 7.2s watched, 1 shares+saves per 1,000 views
 
 **knob:ask**
@@ -3896,8 +3896,8 @@ No posts with numbers yet.
 - Vietnam: weight 1.03 — 1 post, 179 views, 8.2s watched, 0 shares+saves per 1,000 views
 - Mexico: weight 1.03 — 1 post, 180 views, 11.5s watched, 0 shares+saves per 1,000 views
 - Finland: weight 1.03 — 1 post, 1476 views, 7.2s watched, 1 shares+saves per 1,000 views
+- Norway: weight 0.98 — 1 post, 174 views, 6.2s watched, 0 shares+saves per 1,000 views
 - Great Britain: weight 0.98 — 1 post, 183 views, 10.9s watched, 0 shares+saves per 1,000 views
-- Norway: weight 0.97 — 1 post, 174 views, 6.2s watched, 0 shares+saves per 1,000 views
 - Thailand: weight 0.96 — 1 post, 168 views, 7.5s watched, 0 shares+saves per 1,000 views
 - New Zealand (South Island): weight 0.95 — 1 post, 163 views, 7.4s watched, 0 shares+saves per 1,000 views
 - Argentina: weight 0.95 — 1 post, 173 views, 6.3s watched, 0 shares+saves per 1,000 views
