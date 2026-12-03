@@ -79,7 +79,14 @@
     "big_trains_rolling",
     "coney_island",
     "launch_of_noaa_m_aboard_titan_ii_r",
-    "the_big_train"
+    "the_big_train",
+    "artemis_ii_launch_2026",
+    "atlas_v_rollout_2021",
+    "rs_25_engine_test",
+    "rs_25_engine_test_2025",
+    "saturn_v_launch",
+    "testing_our_mega_moon_rocket_and_g_2022",
+    "titan_ii_launch_2002"
    ],
    "glyph": [
     "ink",
@@ -1521,6 +1528,81 @@
     ]
    ],
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_cinema_958271.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "cinema",
+   "seed": 958271,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "launch",
+    "look": "duo",
+    "crt": "on",
+    "glyph": "ink",
+    "film": "artemis_ii_launch_2026",
+    "opener": "print",
+    "cut": "full"
+   },
+   "chosen": "set",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "commons:File:Artemis II\u2019s SLS rocket lifted off from Launch Pad 39B at NASA\u2019s Kennedy Space Center (Official NASA Recap).webm",
+    "nasa:SSC_2023-02-08_RS-25_Engine_Test",
+    "nasa:SSC_2021-09-30_RS-25_Engine_Test",
+    "nasa:SSC_2023-04-26_RS-25_Engine_Test"
+   ],
+   "segments": [
+    [
+     "commons:File:Artemis II\u2019s SLS rocket lifted off from Launch Pad 39B at NASA\u2019s Kennedy Space Center (Official NASA Recap).webm",
+     56.13,
+     58.77
+    ],
+    [
+     "nasa:SSC_2023-02-08_RS-25_Engine_Test",
+     220.93,
+     223.73
+    ],
+    [
+     "commons:File:Artemis II\u2019s SLS rocket lifted off from Launch Pad 39B at NASA\u2019s Kennedy Space Center (Official NASA Recap).webm",
+     27.03,
+     29.6
+    ],
+    [
+     "nasa:SSC_2021-09-30_RS-25_Engine_Test",
+     444.2,
+     446.9
+    ],
+    [
+     "commons:File:Artemis II\u2019s SLS rocket lifted off from Launch Pad 39B at NASA\u2019s Kennedy Space Center (Official NASA Recap).webm",
+     56.13,
+     58.77
+    ],
+    [
+     "nasa:SSC_2023-04-26_RS-25_Engine_Test",
+     1276.03,
+     1278.8
+    ],
+    [
+     "commons:File:Artemis II\u2019s SLS rocket lifted off from Launch Pad 39B at NASA\u2019s Kennedy Space Center (Official NASA Recap).webm",
+     54.7,
+     56.13
+    ]
+   ],
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
@@ -1574,19 +1656,13 @@
     "off"
    ],
    "film": [
-    "2_a_m_in_the_subway_1905",
-    "easy_street_1917",
-    "seven_chances_1925",
-    "sherlock_jr_1924",
-    "speedy_1928",
-    "steamboat_bill_jr_1928",
-    "the_adventurer_1917",
-    "the_cameraman_1928",
-    "the_floorwalker_1916",
-    "the_freshman_1925",
-    "the_immigrant_1917",
-    "the_navigator_1924",
-    "west_of_hot_dog_1924"
+    "artemis_ii_launch_2026",
+    "atlas_v_rollout_2021",
+    "rs_25_engine_test",
+    "rs_25_engine_test_2025",
+    "saturn_v_launch",
+    "testing_our_mega_moon_rocket_and_g_2022",
+    "titan_ii_launch_2002"
    ],
    "glyph": [
     "ink",
