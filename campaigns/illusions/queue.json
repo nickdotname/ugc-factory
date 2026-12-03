@@ -209,9 +209,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c7d6da13-3421-40ee-84ae-fb67f862c427",
           "last_error": null,
           "scheduled_for": "2026-12-03T18:56:00-05:00"
         }
@@ -220,7 +220,7 @@
         "instagram": "is it doing what you think it is doing?\n🎧 Silver and Gold – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nSilver and Gold is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
