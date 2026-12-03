@@ -201,9 +201,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-5c4573ec-5a3e-4d17-b645-006d954ccd28",
           "last_error": null,
           "scheduled_for": "2026-12-04T13:20:00-05:00"
         }
@@ -212,7 +212,7 @@
         "instagram": "a band from new york making noise\nEvil Close Quarters – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
