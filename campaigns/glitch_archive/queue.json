@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-02T08:32:16.020966Z",
+  "generated_at": "2026-12-03T04:04:19.649985Z",
   "items": [
     {
-      "id": "1ab3a396-a4b1-47ac-8a7f-f6609a5d727d",
-      "scheduled_for": "2026-12-01T18:08:00-05:00",
-      "rendered_at": "2026-12-01T22:52:39.626450Z",
-      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-01/1ab3a396-a4b1-47ac-8a7f-f6609a5d727d.mp4",
-      "caption": "a datamosh on every cut, landed on the beat\ndatamosh · nasa footage · space · glitch art\n🎧 Evil Close Quarters – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
+      "id": "c52e32c5-c147-46c5-aef1-6f2eefd68dc6",
+      "scheduled_for": "2026-12-03T12:38:00-05:00",
+      "rendered_at": "2026-12-03T04:04:19.649985Z",
+      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-03/c52e32c5-c147-46c5-aef1-6f2eefd68dc6.mp4",
+      "caption": "nothing here is generated. the glitch is the edit\n🎧 Myth of Sisyphus – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
       "title": null,
       "parts": {
-        "hook": "hook_01.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.487,
-        "anchor_y": 0.281,
+        "anchor_x": 0.554,
+        "anchor_y": 0.403,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -28,85 +28,21 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "myth_of_sisyphus",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
+      "first_comment": "track: Myth of Sisyphus. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {
-        "kw": "line"
+        "kw": "none"
       },
-      "posts": [
-        {
-          "account": "glitch_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-28107a97-873c-420c-8651-d271a7f7c6be",
-          "last_error": null,
-          "scheduled_for": "2026-12-02T12:38:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "a datamosh on every cut, landed on the beat\ndatamosh · nasa footage · space · glitch art\n🎧 Evil Close Quarters – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nEvil Close Quarters is out now. link in bio to stream it"
+        "instagram": "nothing here is generated. the glitch is the edit\n🎧 Myth of Sisyphus – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "4c4de7b0-39b6-4386-a91e-4eca2ccee596",
-      "scheduled_for": "2026-12-02T12:38:00-05:00",
-      "rendered_at": "2026-12-02T08:32:16.020966Z",
-      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-02/4c4de7b0-39b6-4386-a91e-4eca2ccee596.mp4",
-      "caption": "the frames are real. the transitions are corrupted on purpose.\n🎧 Subway Maintenance – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.448,
-        "anchor_y": 0.664,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "subway_maintenance",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Subway Maintenance by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {},
-      "posts": [
-        {
-          "account": "glitch_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-22872d8e-224e-418c-8c15-c54da49b3532",
-          "last_error": null,
-          "scheduled_for": "2026-12-02T18:08:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the frames are real. the transitions are corrupted on purpose.\n🎧 Subway Maintenance – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nlink in bio to stream Subway Maintenance"
-      },
-      "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
