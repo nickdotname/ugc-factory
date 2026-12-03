@@ -1,118 +1,6 @@
 {
-  "generated_at": "2026-12-02T08:32:23.678663Z",
+  "generated_at": "2026-12-03T04:00:33.849918Z",
   "items": [
-    {
-      "id": "0d10e9c0-7e2c-4e43-83bc-d8ad90e95e81",
-      "scheduled_for": "2026-12-01T17:14:00-05:00",
-      "rendered_at": "2026-12-01T08:31:58.709338Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-01/0d10e9c0-7e2c-4e43-83bc-d8ad90e95e81.mp4",
-      "caption": "every bounce of the ball is a hit from the song\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_01.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.277,
-        "anchor_y": 0.601,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c25b2ec6-bb8e-41ef-80d7-01a2b184555a",
-          "last_error": null,
-          "scheduled_for": "2026-12-02T12:50:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "every bounce of the ball is a hit from the song\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nNotta Problem is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "f51b3f7d-f947-4977-bc8b-60ea24b7ae11",
-      "scheduled_for": "2026-12-01T19:26:00-05:00",
-      "rendered_at": "2026-12-01T22:51:41.804906Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-01/f51b3f7d-f947-4977-bc8b-60ea24b7ae11.mp4",
-      "caption": "monospace only. no exceptions.\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.34,
-        "anchor_y": 0.585,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Talk – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-359b0299-dc5a-42aa-a99e-aab2828dfec5",
-          "last_error": null,
-          "scheduled_for": "2026-12-02T15:02:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "monospace only. no exceptions.\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nlink in bio to stream Talk"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "6dffef11-2c00-4537-b396-1b81a97418a5",
       "scheduled_for": "2026-12-01T21:38:00-05:00",
@@ -170,67 +58,11 @@
       "last_error": null
     },
     {
-      "id": "018afff3-19b9-40e6-b19c-71ca201efff6",
-      "scheduled_for": "2026-12-02T12:50:00-05:00",
-      "rendered_at": "2026-12-01T22:51:41.804906Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-01/018afff3-19b9-40e6-b19c-71ca201efff6.mp4",
-      "caption": "computer graphics before graphics cards, but louder\n[ascii art] [raymarching] [3d ascii] [creative coding]\n🎧 Prologue: Before – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.438,
-        "anchor_y": 0.283,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-2d0af416-2b5b-4b22-a36d-28ebfc15470c",
-          "last_error": null,
-          "scheduled_for": "2026-12-02T17:14:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "computer graphics before graphics cards, but louder\n[ascii art] [raymarching] [3d ascii] [creative coding]\n🎧 Prologue: Before – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nPrologue: Before is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "067a9f34-0241-4a81-bfe7-2579686ae3bb",
-      "scheduled_for": "2026-12-02T15:02:00-05:00",
-      "rendered_at": "2026-12-02T08:32:23.678663Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-02/067a9f34-0241-4a81-bfe7-2579686ae3bb.mp4",
-      "caption": "the drums move everything you see\n🎧 Hair of the Dog – @close__quarters #creativecoding #generativeart #codeart #python",
+      "id": "5201023c-9dce-45ea-9374-20590d8b0efa",
+      "scheduled_for": "2026-12-03T12:50:00-05:00",
+      "rendered_at": "2026-12-03T04:00:33.849918Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-03/5201023c-9dce-45ea-9374-20590d8b0efa.mp4",
+      "caption": "made of nothing but ASCII\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
       "title": null,
       "parts": {
         "hook": "hook_02.mp4",
@@ -240,41 +72,79 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.366,
-        "anchor_y": 0.67,
+        "anchor_x": 0.687,
+        "anchor_y": 0.587,
         "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "hair_of_the_dog",
+      "creative": "notta_problem",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Hair of the Dog – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-446ea78f-b447-46d5-9c95-df7bcb564bba",
-          "last_error": null,
-          "scheduled_for": "2026-12-02T19:26:00-05:00"
-        }
-      ],
+      "first_comment": "music: Notta Problem · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "posts": [],
       "captions": {
-        "instagram": "the drums move everything you see\n🎧 Hair of the Dog – @close__quarters #creativecoding #generativeart #codeart #python\n\nlink in bio to stream Hair of the Dog"
+        "instagram": "made of nothing but ASCII\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "96a50717-01ff-4eb9-b29c-cedfb22b0af6",
+      "scheduled_for": "2026-12-03T15:02:00-05:00",
+      "rendered_at": "2026-12-03T04:00:33.849918Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-03/96a50717-01ff-4eb9-b29c-cedfb22b0af6.mp4",
+      "caption": "one rider off or on, every beat the doors are open\n🎧 Myth of Sisyphus – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.409,
+        "anchor_y": 0.289,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Myth of Sisyphus — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "one rider off or on, every beat the doors are open\n🎧 Myth of Sisyphus – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nMyth of Sisyphus is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
