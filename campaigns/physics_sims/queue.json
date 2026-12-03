@@ -41,9 +41,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-0e647e20-fb9f-4511-807e-cac3cc07f764",
           "last_error": null,
           "scheduled_for": "2026-12-03T14:37:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "an object in a wind tunnel. the gusts come from the drums.\n🎧 Notta Problem – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
