@@ -97,9 +97,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d9a8aa87-1694-4030-bc8a-19754082f5c6",
           "last_error": null,
           "scheduled_for": "2026-12-03T17:54:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "this is what three rules do\nphysarum simulation · artificial life · emergent behavior · creative coding\n🎧 Prologue: Before – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
