@@ -97,9 +97,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-56d2e2fb-eb6b-4ed1-a708-df97a1fff0e9",
           "last_error": null,
           "scheduled_for": "2026-12-03T12:50:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "made of nothing but ASCII\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
