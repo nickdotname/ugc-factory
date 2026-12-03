@@ -265,9 +265,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-fdb58d01-0d2b-446e-93c2-6f6841a48fbf",
           "last_error": null,
           "scheduled_for": "2026-12-03T21:08:00-05:00"
         }
@@ -276,7 +276,7 @@
         "instagram": "you are not seeing what is on the screen\nspinning illusion · bistable illusion · ambiguous rotation · optical illusion\n🎧 Fixation – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Fixation"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
