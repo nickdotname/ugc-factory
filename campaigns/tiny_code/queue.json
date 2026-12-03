@@ -37,12 +37,22 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-03T12:55:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the k in the code is the kick drum\ncode art · generative art · python art · math art\n🎧 Evil Close Quarters – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -83,7 +93,17 @@
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the kick pushes a number. the number moves everything.\n🎧 Talk – @close__quarters #creativecoding #generativeart #mathart #python\n\nTalk is out now. link in bio to stream it"
       },
