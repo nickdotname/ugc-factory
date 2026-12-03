@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T04:03:21.634505Z",
+  "generated_at": "2026-12-03T08:34:25.508342Z",
   "items": [
     {
       "id": "7a73ef47-b445-413b-8990-bd13a85e2da6",
@@ -86,6 +86,52 @@
       "posts": [],
       "captions": {
         "instagram": "built from the song's own hits, so the answer is exact\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "786854b2-897f-4e4e-adb6-c3b61041df0e",
+      "scheduled_for": "2026-12-03T19:53:00-05:00",
+      "rendered_at": "2026-12-03T08:34:25.508342Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-03/786854b2-897f-4e4e-adb6-c3b61041df0e.mp4",
+      "caption": "the drummer set this test\n[reaction time test] [pixel art] [8 bit] [timing test]\n🎧 Notta Problem – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.577,
+        "anchor_y": 0.295,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Notta Problem by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "the drummer set this test\n[reaction time test] [pixel art] [8 bit] [timing test]\n🎧 Notta Problem – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
       "status": "pending",
