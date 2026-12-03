@@ -41,9 +41,9 @@
         {
           "account": "glitch_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-694c101f-6ee6-4e89-aed3-b0a225254bbe",
           "last_error": null,
           "scheduled_for": "2026-12-03T12:38:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "nothing here is generated. the glitch is the edit\n🎧 Myth of Sisyphus – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
