@@ -41,7 +41,10 @@
    ],
    "opener": [
     "clean",
-    "melt"
+    "melt",
+    "none",
+    "progress",
+    "typed"
    ],
    "mode": [
     "transition",
@@ -1296,6 +1299,55 @@
     ]
    ],
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_glitch_971385.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "glitch",
+   "seed": 971385,
+   "window": [
+    80.65,
+    89.33
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "transition",
+    "accent": "none",
+    "tone": "natural",
+    "pace": "2",
+    "label": "none",
+    "opener": "progress",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.76,
+    "bass": 0.79,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "commons:File:Earth Day 2017 - 4K Earth Views From Space.webm",
+    "nasa:Ultimate Saturn V Launch w Enhanced Sound"
+   ],
+   "segments": [
+    [
+     "nasa:Ultimate Saturn V Launch w Enhanced Sound",
+     117.7,
+     123.7
+    ],
+    [
+     "commons:File:Earth Day 2017 - 4K Earth Views From Space.webm",
+     515.03,
+     518.13
+    ]
+   ],
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {
@@ -1365,8 +1417,9 @@
     "points"
    ],
    "opener": [
-    "clean",
-    "melt"
+    "none",
+    "progress",
+    "typed"
    ]
   }
  }

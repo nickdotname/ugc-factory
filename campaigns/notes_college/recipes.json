@@ -695,6 +695,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_notes_college_112009.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "notes_college",
+   "seed": 112009,
+   "window": [
+    157.93,
+    164.79
+   ],
+   "plan": {
+    "caption": "thanksgiving break: lying to my family about everything i did since august",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c052",
+    "kind": "self",
+    "look": "sky",
+    "ink": "black",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.8,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_notes_college_207664.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "notes_college",
+   "seed": 207664,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "caption": "the thing about the 2am walk back from the library is you're not sad, you're just outside",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c059",
+    "kind": "self",
+    "look": "sky",
+    "ink": "black",
+    "face": "round",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -723,7 +791,6 @@
  "offers": {
   "notes_college": {
    "line": [
-    "c002",
     "c005",
     "c008",
     "c010",
@@ -735,7 +802,6 @@
     "c016",
     "c017",
     "c018",
-    "c019",
     "c022",
     "c024",
     "c025",

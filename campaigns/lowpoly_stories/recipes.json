@@ -21,7 +21,39 @@
     "tiny",
     "town in town",
     "volume",
-    "wifi"
+    "wifi",
+    "bath",
+    "blink",
+    "bored",
+    "break",
+    "bro",
+    "carsrain",
+    "cold",
+    "complain",
+    "cry",
+    "december",
+    "drivesafe",
+    "drop",
+    "fiveminutes",
+    "gymday",
+    "honk",
+    "houserain",
+    "itfits",
+    "lie",
+    "nights",
+    "packages",
+    "parking",
+    "planted",
+    "rainweek",
+    "rent",
+    "roommates",
+    "shower",
+    "smallworld",
+    "sneeze",
+    "traffic",
+    "tree",
+    "treerain",
+    "upward"
    ],
    "caption": [
     "pop",
@@ -34,6 +66,11 @@
    "voice": [
     "on",
     "off"
+   ],
+   "light": [
+    "day",
+    "golden",
+    "dusk"
    ]
   }
  },
@@ -509,6 +546,134 @@
    },
    "lyrics_proven": true,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_lowpoly_382209.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "lowpoly",
+   "seed": 382209,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": {
+    "caption": "what if your house grew a room for every package you ordered",
+    "story": "packages",
+    "rule": "grow",
+    "steps": 4,
+    "step_sec": [
+     0.47,
+     3.9,
+     7.4,
+     10.9
+    ],
+    "payoff_sec": 14.43,
+    "engine": "town",
+    "voice_sec": [
+     [
+      0.1,
+      3.41
+     ],
+     [
+      14.48,
+      16.76
+     ],
+     [
+      3.98,
+      5.41
+     ],
+     [
+      7.48,
+      8.96
+     ],
+     [
+      10.98,
+      12.69
+     ]
+    ]
+   },
+   "knobs": {
+    "story": "packages",
+    "light": "golden",
+    "voice": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_lowpoly_571225.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "lowpoly",
+   "seed": 571225,
+   "window": [
+    59.71,
+    77.49
+   ],
+   "plan": {
+    "caption": "what if gravity switched off every time someone sneezed",
+    "story": "sneeze",
+    "rule": "float",
+    "steps": 4,
+    "step_sec": [
+     0.53,
+     4.23,
+     7.57,
+     11.27
+    ],
+    "payoff_sec": 14.97,
+    "engine": "town",
+    "voice_sec": [
+     [
+      0.1,
+      3.29
+     ],
+     [
+      15.02,
+      16.71
+     ],
+     [
+      4.31,
+      5.67
+     ],
+     [
+      7.65,
+      9.0
+     ],
+     [
+      11.35,
+      12.79
+     ]
+    ]
+   },
+   "knobs": {
+    "story": "sneeze",
+    "light": "golden",
+    "voice": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.87,
+    "bass": 0.64,
+    "other": 0.65
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -520,32 +685,51 @@
    "voice": {
     "on": 3.0,
     "off": 1.0
+   },
+   "light": {
+    "day": 3.0,
+    "golden": 2.0,
+    "dusk": 1.0
    }
   }
  },
  "offers": {
   "lowpoly": {
    "story": [
-    "burps",
-    "car",
-    "crush",
-    "double",
-    "ex",
-    "giant",
-    "gravity",
-    "group chat",
-    "gym",
-    "landlord",
-    "left on read",
+    "bath",
+    "blink",
+    "bored",
+    "break",
+    "bro",
+    "carsrain",
+    "cold",
+    "complain",
+    "cry",
+    "december",
+    "drivesafe",
+    "drop",
+    "fiveminutes",
+    "gymday",
+    "honk",
+    "houserain",
+    "itfits",
+    "lie",
     "monday",
-    "no sleep",
-    "npc",
-    "snooze",
+    "nights",
+    "packages",
+    "parking",
+    "planted",
+    "rainweek",
+    "rent",
+    "roommates",
+    "shower",
+    "smallworld",
+    "sneeze",
     "thermostat",
-    "tiny",
-    "town in town",
-    "volume",
-    "wifi"
+    "traffic",
+    "tree",
+    "treerain",
+    "upward"
    ],
    "caption": [
     "pop",
@@ -556,8 +740,12 @@
     "half"
    ],
    "voice": [
-    "on",
-    "off"
+    "on"
+   ],
+   "light": [
+    "day",
+    "golden",
+    "dusk"
    ]
   }
  }

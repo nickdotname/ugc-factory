@@ -28,6 +28,11 @@
     "words",
     "hook",
     "none"
+   ],
+   "opener": [
+    "none",
+    "hit",
+    "punch"
    ]
   }
  },
@@ -1355,6 +1360,213 @@
     ]
    ],
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_toon_485144.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "toon",
+   "seed": 485144,
+   "window": [
+    47.51,
+    53.44
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat",
+    "punch": "kick",
+    "stutter": "off",
+    "wash": "bw",
+    "frame": "full",
+    "caption": "hook",
+    "opener": "punch",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.59,
+    "bass": 0.79,
+    "other": 0.67
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:SwingYouSinners"
+   ],
+   "segments": [
+    [
+     "silent:SwingYouSinners",
+     90.3,
+     91.2
+    ],
+    [
+     "silent:SwingYouSinners",
+     208.2,
+     208.97
+    ],
+    [
+     "silent:SwingYouSinners",
+     335.7,
+     336.47
+    ],
+    [
+     "silent:SwingYouSinners",
+     335.7,
+     336.47
+    ],
+    [
+     "silent:SwingYouSinners",
+     90.37,
+     91.13
+    ],
+    [
+     "silent:SwingYouSinners",
+     208.2,
+     209.0
+    ],
+    [
+     "silent:SwingYouSinners",
+     208.2,
+     208.97
+    ],
+    [
+     "silent:SwingYouSinners",
+     208.13,
+     208.9
+    ],
+    [
+     "silent:SwingYouSinners",
+     335.7,
+     336.47
+    ],
+    [
+     "silent:SwingYouSinners",
+     90.43,
+     91.2
+    ],
+    [
+     "silent:SwingYouSinners",
+     335.6,
+     336.37
+    ],
+    [
+     "silent:SwingYouSinners",
+     335.63,
+     336.4
+    ],
+    [
+     "silent:SwingYouSinners",
+     90.43,
+     91.2
+    ],
+    [
+     "silent:SwingYouSinners",
+     208.23,
+     209.0
+    ],
+    [
+     "silent:SwingYouSinners",
+     89.67,
+     90.7
+    ]
+   ],
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "prologue",
+   "file": "prologue_s04_toon_121190.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "toon",
+   "seed": 121190,
+   "window": [
+    91.55,
+    102.46
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "kick",
+    "stutter": "off",
+    "wash": "pop",
+    "frame": "tv",
+    "caption": "hook",
+    "opener": "punch",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.58,
+    "bass": 0.73,
+    "other": 0.25
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:TheMuseum1930TobyThePupSoundCartoon",
+    "silent:silent-bobby-bumps-puts-a-beanery-on-the-bum"
+   ],
+   "segments": [
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     215.17,
+     216.2
+    ],
+    [
+     "silent:silent-bobby-bumps-puts-a-beanery-on-the-bum",
+     187.7,
+     189.2
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     139.4,
+     140.9
+    ],
+    [
+     "silent:silent-bobby-bumps-puts-a-beanery-on-the-bum",
+     57.27,
+     58.73
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     61.4,
+     62.9
+    ],
+    [
+     "silent:silent-bobby-bumps-puts-a-beanery-on-the-bum",
+     117.63,
+     119.13
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     61.73,
+     63.2
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     215.17,
+     216.67
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     139.43,
+     140.93
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     139.4,
+     140.9
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     214.73,
+     215.57
+    ]
+   ],
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -1379,7 +1591,7 @@
     "full": 2.0
    },
    "caption": {
-    "words": 0.0,
+    "words": 4.0,
     "hook": 3.0,
     "none": 0.0
    }
@@ -1414,6 +1626,11 @@
     "words",
     "hook",
     "none"
+   ],
+   "opener": [
+    "none",
+    "hit",
+    "punch"
    ]
   }
  }

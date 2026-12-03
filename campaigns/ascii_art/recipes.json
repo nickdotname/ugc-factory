@@ -69,6 +69,14 @@
     "flower",
     "koi",
     "octopus"
+   ],
+   "outline": [
+    "off",
+    "rim"
+   ],
+   "cell": [
+    "small",
+    "big"
    ]
   }
  },
@@ -1593,22 +1601,199 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_ascii_592790.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "ascii",
+   "seed": 592790,
+   "window": [
+    47.66,
+    67.67
+   ],
+   "plan": {
+    "looks": {
+     "bridge_season": "spring",
+     "bridge_roof": "slate",
+     "pixel_camera": "right",
+     "pixel_zoom": "near"
+    }
+   },
+   "knobs": {
+    "scene": "bridge",
+    "pixel_cuts": "bars",
+    "pixel_sky": "dawn",
+    "pixel_weather": "snow",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.71,
+    "bass": 0.28,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "talk",
+   "file": "talk_s03-s04_ascii_903955.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "ascii",
+   "seed": 903955,
+   "window": [
+    67.6,
+    94.91
+   ],
+   "plan": {
+    "looks": {
+     "court_surface": "hard",
+     "court_rally": "crosscourt",
+     "court_kit": "2",
+     "court_crowd": "4",
+     "pixel_camera": "right",
+     "pixel_zoom": "near"
+    }
+   },
+   "knobs": {
+    "scene": "court",
+    "pixel_cuts": "bars",
+    "pixel_sky": "dawn",
+    "pixel_weather": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.83,
+    "bass": 0.73,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "prologue",
+   "file": "prologue_s03_ascii_122861.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "ascii",
+   "seed": 122861,
+   "window": [
+    69.69,
+    80.6
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "jelly",
+    "ramp": "dense",
+    "palette": "ember",
+    "layout": "code",
+    "sparks": "0.5",
+    "outline": "rim",
+    "cell": "big",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.51,
+    "drums": 0.58,
+    "bass": 0.8,
+    "other": 0.4
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_ascii_181106.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "ascii",
+   "seed": 181106,
+   "window": [
+    80.87,
+    91.4
+   ],
+   "plan": {
+    "looks": {
+     "hoops_paint": "green",
+     "hoops_wall": "grey",
+     "pixel_camera": "left",
+     "pixel_zoom": "wide"
+    }
+   },
+   "knobs": {
+    "scene": "hoops",
+    "pixel_cuts": "bars",
+    "pixel_sky": "dawn",
+    "pixel_weather": "snow",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.77,
+    "bass": 0.62,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_ascii_413750.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "ascii",
+   "seed": 413750,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "galaxy",
+    "ramp": "texture",
+    "palette": "ember",
+    "layout": "clean",
+    "sparks": "1.6",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
   "ascii": {
    "scene": {
     "planet": 0.0,
-    "boulder": 1.0,
+    "boulder": 0.0,
     "jelly": 1.0,
     "aurora": 0.0,
     "daisies": 0.0,
     "galaxy": 4.0,
     "goldfish": 1.0,
-    "wild": 2.0,
+    "wild": 0.0,
     "bridge": 4.0,
     "court": 5.0,
-    "hoops": 2.0,
+    "hoops": 3.0,
     "subway": 4.0
    },
    "pixel_weather": {
@@ -1620,7 +1805,7 @@
     "blocks": 1.0,
     "classic": 1.0,
     "dense": 1.0,
-    "texture": 1.0
+    "texture": 4.0
    },
    "layout": {
     "code": 3.0,
@@ -1635,6 +1820,23 @@
     "octopus": 3.0,
     "sunrise": 1.0,
     "zinnias": 1.0
+   },
+   "palette": {
+    "scene": 2.0,
+    "ember": 3.0,
+    "ice": 1.0,
+    "mono": 0.0,
+    "reef": 1.0,
+    "sunset": 2.0,
+    "terminal": 1.0
+   },
+   "outline": {
+    "off": 1.0,
+    "rim": 3.0
+   },
+   "cell": {
+    "small": 1.0,
+    "big": 3.0
    }
   }
  },
@@ -1701,6 +1903,14 @@
     "octopus",
     "sunrise",
     "zinnias"
+   ],
+   "outline": [
+    "off",
+    "rim"
+   ],
+   "cell": [
+    "small",
+    "big"
    ]
   }
  }

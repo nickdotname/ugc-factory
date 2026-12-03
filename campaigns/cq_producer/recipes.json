@@ -19379,6 +19379,391 @@
     ]
    ],
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_producer_854895.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "producer",
+   "seed": 854895,
+   "window": [
+    168.97,
+    183.78
+   ],
+   "plan": {
+    "story": "strip",
+    "first": "Drums",
+    "steps": [
+     [
+      168.97,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "FULL MIX"
+     ],
+     [
+      171.933,
+      [
+       "Drums"
+      ],
+      "DRUMS ONLY"
+     ],
+     [
+      174.896,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "ALL BACK IN"
+     ]
+    ],
+    "drop": 174.896,
+    "line": "the drum track on its own, then back in",
+    "pal": [
+     [
+      255,
+      196,
+      92
+     ],
+     [
+      255,
+      92,
+      120
+     ],
+     [
+      110,
+      170,
+      255
+     ],
+     [
+      90,
+      225,
+      170
+     ]
+    ],
+    "bg": [
+     12,
+     13,
+     17
+    ],
+    "punch": 0.015,
+    "caption": "anton",
+    "segs": [
+     [
+      168.97,
+      [
+       null,
+       110
+      ],
+      0,
+      []
+     ]
+    ],
+    "hook": "",
+    "hook_angle": "none",
+    "hook_mode": "story",
+    "faces": false
+   },
+   "knobs": {
+    "story": "strip",
+    "colours": "0",
+    "first": "Drums",
+    "punch": "0.015",
+    "caption": "anton",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.96,
+    "drums": 0.66,
+    "bass": 0.68,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "prologue",
+   "file": "prologue_s07_producer_86054.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "producer",
+   "seed": 86054,
+   "window": [
+    149.87,
+    162.96
+   ],
+   "plan": {
+    "story": "strip",
+    "first": "Vocals",
+    "steps": [
+     [
+      149.87,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "FULL MIX"
+     ],
+     [
+      154.234,
+      [
+       "Vocals"
+      ],
+      "VOCAL ONLY"
+     ],
+     [
+      158.597,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "ALL BACK IN"
+     ]
+    ],
+    "drop": 158.597,
+    "line": "now the same bars with only the vocal",
+    "pal": [
+     [
+      255,
+      196,
+      92
+     ],
+     [
+      255,
+      92,
+      120
+     ],
+     [
+      110,
+      170,
+      255
+     ],
+     [
+      90,
+      225,
+      170
+     ]
+    ],
+    "bg": [
+     12,
+     13,
+     17
+    ],
+    "punch": 0.03,
+    "caption": "inter",
+    "segs": [
+     [
+      149.87,
+      [
+       null,
+       110
+      ],
+      0,
+      []
+     ]
+    ],
+    "hook": "now the same bars with only the vocal",
+    "hook_angle": "story",
+    "hook_mode": "story",
+    "faces": true,
+    "face_block": 7
+   },
+   "knobs": {
+    "story": "strip",
+    "colours": "0",
+    "first": "Vocals",
+    "punch": "0.03",
+    "caption": "inter",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.62,
+    "bass": 0.65,
+    "other": 0.25
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "full_ride",
+   "file": "full-ride_s01_producer_17008.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "producer",
+   "seed": 17008,
+   "window": [
+    10.49,
+    28.84
+   ],
+   "plan": {
+    "story": "build",
+    "first": "Vocals",
+    "steps": [
+     [
+      10.49,
+      [
+       "Vocals"
+      ],
+      "VOCAL ONLY"
+     ],
+     [
+      13.547,
+      [
+       "Drums",
+       "Vocals"
+      ],
+      "+ DRUMS"
+     ],
+     [
+      15.076,
+      [
+       "Bass",
+       "Drums",
+       "Vocals"
+      ],
+      "+ BASS"
+     ],
+     [
+      16.605,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "FULL MIX"
+     ]
+    ],
+    "drop": 16.605,
+    "line": "how this song stacks up, from the vocal",
+    "pal": [
+     [
+      250,
+      250,
+      250
+     ],
+     [
+      255,
+      210,
+      60
+     ],
+     [
+      90,
+      220,
+      160
+     ],
+     [
+      255,
+      120,
+      200
+     ]
+    ],
+    "bg": [
+     12,
+     13,
+     17
+    ],
+    "punch": 0.03,
+    "caption": "inter",
+    "segs": [
+     [
+      10.49,
+      [
+       null,
+       110
+      ],
+      0,
+      []
+     ]
+    ],
+    "hook": "how this song stacks up, from the vocal",
+    "hook_angle": "story",
+    "hook_mode": "story",
+    "faces": false
+   },
+   "knobs": {
+    "story": "build",
+    "colours": "1",
+    "first": "Vocals",
+    "punch": "0.03",
+    "caption": "inter",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.68,
+    "bass": 0.67,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_mv_141910.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "mv",
+   "seed": 141910,
+   "window": [
+    65.01,
+    82.15
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     82.26,
+     99.4
+    ],
+    "footage": [
+     "montage"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "frame": "fit",
+    "words": "word",
+    "grade": "warm",
+    "punch": "0",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.53,
+    "other": 0.43
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "mv:montage"
+   ],
+   "segments": [
+    [
+     "mv:montage",
+     82.26,
+     99.4
+    ]
+   ],
+   "clip": "hook_11.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",

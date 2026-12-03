@@ -61,6 +61,11 @@
    "beats": [
     "44",
     "24"
+   ],
+   "opener": [
+    "none",
+    "typed",
+    "punch"
    ]
   }
  },
@@ -702,6 +707,80 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "suspended",
+   "file": "suspended_s02_race_226822.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "race",
+   "seed": 226822,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "paths",
+    "beats": "24",
+    "theme": "midnight",
+    "font": "inter",
+    "grid": "dots",
+    "shake": "1.3",
+    "glow": "1.0",
+    "chip": "pill",
+    "maze": "dfs-greedy-astar",
+    "opener": "typed",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_race_482891.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "race",
+   "seed": 482891,
+   "window": [
+    162.4,
+    184.87
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "sorts",
+    "beats": "44",
+    "theme": "synth",
+    "font": "montserrat",
+    "grid": "dots",
+    "shake": "1.3",
+    "glow": "1.0",
+    "chip": "tag",
+    "lineup": "slow",
+    "bars": "48",
+    "bars_look": "bars",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.66,
+    "bass": 0.72,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -789,6 +868,11 @@
     "bars",
     "dots",
     "rainbow"
+   ],
+   "opener": [
+    "none",
+    "typed",
+    "punch"
    ]
   }
  }

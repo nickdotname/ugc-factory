@@ -1189,6 +1189,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "talk",
+   "file": "talk_s07_notes_410250.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "notes",
+   "seed": 410250,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "caption": "forget my ex",
+    "kind": "two-beat"
+   },
+   "knobs": {
+    "line": "n038",
+    "kind": "two-beat",
+    "look": "orchid",
+    "ink": "white",
+    "face": "tall",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_notes_606542.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "notes",
+   "seed": 606542,
+   "window": [
+    130.15,
+    137.03
+   ],
+   "plan": {
+    "caption": "deleted the app. redownloaded the app. the cycle continues",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n024",
+    "kind": "self",
+    "look": "dusk",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.91,
+    "bass": 0.14,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -1216,7 +1284,6 @@
  "offers": {
   "notes": {
    "line": [
-    "n002",
     "n004",
     "n005",
     "n006",
@@ -1234,7 +1301,6 @@
     "n023",
     "n024",
     "n025",
-    "n026",
     "n027",
     "n028",
     "n029",

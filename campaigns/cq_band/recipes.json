@@ -18436,6 +18436,214 @@
     ]
    ],
    "clip": "hook_36.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "full_ride",
+   "file": "full-ride_fullride_b1-4_lofi_486687.mp4",
+   "song": "full-ride",
+   "section": "fullride_b1-4",
+   "style": "lofi",
+   "seed": 486687,
+   "window": [
+    40.77,
+    46.89
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     64.64,
+     70.76
+    ],
+    "scenes": [
+     "flat",
+     "pop",
+     "flat",
+     "rainbow"
+    ],
+    "people": [
+     "b"
+    ],
+    "footage": [
+     "fullride_b1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "chrome": "win95",
+    "wall": "grad",
+    "theme": "wine",
+    "pop": "3",
+    "tint": "0.4",
+    "pace": "1",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.75,
+    "bass": 0.71,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "fullride_b1"
+   ],
+   "segments": [
+    [
+     "fullride_b1",
+     64.64,
+     70.8
+    ]
+   ],
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_cursor_397057.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "cursor",
+   "seed": 397057,
+   "window": [
+    184.5,
+    206.47
+   ],
+   "plan": {
+    "hook": "",
+    "worlds": [
+     "corridor"
+    ]
+   },
+   "knobs": {
+    "world": "mix",
+    "glow": "purple",
+    "cursor": "arrows",
+    "drift": "0.6",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.66,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "fixation",
+   "file": "fixation_fixation_b1-1_cutout_327170.mp4",
+   "song": "fixation",
+   "section": "fixation_b1-1",
+   "style": "cutout",
+   "seed": 327170,
+   "window": [
+    103.81,
+    109.8
+   ],
+   "plan": {
+    "hook": "new album. old moves.",
+    "window": [
+     103.81,
+     109.8
+    ],
+    "scenes": [
+     "echo",
+     "big",
+     "big"
+    ],
+    "people": [
+     "b"
+    ],
+    "footage": [
+     "fixation_b1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "stage": "mix",
+    "palette": "mono",
+    "trip": "glitch",
+    "outline": "0",
+    "bg": "water",
+    "tone": "duo",
+    "hook": "new album. old moves.",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.87,
+    "bass": 0.81,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "fixation_b1"
+   ],
+   "segments": [
+    [
+     "fixation_b1",
+     103.36,
+     109.84
+    ]
+   ],
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_mv_221024.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "mv",
+   "seed": 221024,
+   "window": [
+    135.61,
+    147.61
+   ],
+   "plan": {
+    "hook": "read along",
+    "window": [
+     148.86,
+     160.86
+    ],
+    "footage": [
+     "montage"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "frame": "fit",
+    "words": "word",
+    "grade": "none",
+    "punch": "1",
+    "hook": "read along",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.63,
+    "bass": 0.73,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "mv:montage"
+   ],
+   "segments": [
+    [
+     "mv:montage",
+     148.86,
+     160.86
+    ]
+   ],
+   "clip": "hook_37.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",

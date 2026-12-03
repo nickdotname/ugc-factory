@@ -27,6 +27,11 @@
    "crt": [
     "true",
     "false"
+   ],
+   "opener": [
+    "none",
+    "hit",
+    "punch"
    ]
   }
  },
@@ -834,6 +839,68 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_tests8_658965.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "tests8",
+   "seed": 658965,
+   "window": [
+    25.72,
+    46.33
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "pause",
+    "world": "city",
+    "crt": "true",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.31,
+    "bass": 0.15,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "full_ride",
+   "file": "full-ride_s04_tests8_250423.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "tests8",
+   "seed": 250423,
+   "window": [
+    73.1,
+    95.63
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "count",
+    "world": "city",
+    "crt": "false",
+    "opener": "hit",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.74,
+    "bass": 0.68,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -874,6 +941,11 @@
    "crt": [
     "true",
     "false"
+   ],
+   "opener": [
+    "none",
+    "hit",
+    "punch"
    ]
   }
  }

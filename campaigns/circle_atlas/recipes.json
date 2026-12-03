@@ -51,6 +51,15 @@
     "early",
     "name",
     "when"
+   ],
+   "finish": [
+    "fade",
+    "flood"
+   ],
+   "opener": [
+    "none",
+    "typed",
+    "punch"
    ]
   }
  },
@@ -460,6 +469,68 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_reveal_938643.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "reveal",
+   "seed": 938643,
+   "window": [
+    154.55,
+    164.83
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Finland",
+    "palette": "night",
+    "ask": "when",
+    "finish": "flood",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.82,
+    "bass": 0.47,
+    "other": 0.26
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "suspended",
+   "file": "suspended_s02_reveal_518739.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "reveal",
+   "seed": 518739,
+   "window": [
+    32.99,
+    49.91
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Sweden",
+    "palette": "blueprint",
+    "ask": "early",
+    "finish": "flood",
+    "opener": "punch",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.69,
+    "bass": 0.35,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_01.mp4"
   }
  ],
  "offers": {
@@ -513,6 +584,15 @@
     "early",
     "name",
     "when"
+   ],
+   "finish": [
+    "fade",
+    "flood"
+   ],
+   "opener": [
+    "none",
+    "typed",
+    "punch"
    ]
   }
  },

@@ -5,7 +5,9 @@
    "cell": [
     "12",
     "14",
-    "18"
+    "18",
+    "small",
+    "big"
    ],
    "ramp": [
     "classic",
@@ -16,7 +18,8 @@
     "colour",
     "phosphor",
     "amber",
-    "paper"
+    "paper",
+    "duo"
    ],
    "crt": [
     "on",
@@ -42,7 +45,9 @@
    "reel": [
     "comedy",
     "dream",
-    "launch"
+    "launch",
+    "machine",
+    "orbit"
    ],
    "film": [
     "a_trip_to_the_moon_1902",
@@ -75,6 +80,15 @@
     "coney_island",
     "launch_of_noaa_m_aboard_titan_ii_r",
     "the_big_train"
+   ],
+   "glyph": [
+    "ink",
+    "shape"
+   ],
+   "opener": [
+    "none",
+    "print",
+    "typed"
    ]
   }
  },
@@ -1328,63 +1342,260 @@
     ]
    ],
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "full_ride",
+   "file": "full-ride_s03_cinema_513948.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "cinema",
+   "seed": 513948,
+   "window": [
+    58.83,
+    66.47
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "comedy",
+    "look": "phosphor",
+    "crt": "on",
+    "glyph": "ink",
+    "film": "easy_street_1917",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.67,
+    "bass": 0.82,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:EasyStreet1917"
+   ],
+   "segments": [
+    [
+     "silent:EasyStreet1917",
+     927.4,
+     930.13
+    ],
+    [
+     "silent:EasyStreet1917",
+     588.3,
+     591.37
+    ],
+    [
+     "silent:EasyStreet1917",
+     925.57,
+     927.4
+    ]
+   ],
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "prologue",
+   "file": "prologue_s07_cinema_31240.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "cinema",
+   "seed": 31240,
+   "window": [
+    156.81,
+    165.54
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "comedy",
+    "look": "amber",
+    "crt": "on",
+    "glyph": "shape",
+    "cell": "small",
+    "film": "easy_street_1917",
+    "opener": "print",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.67,
+    "bass": 0.63,
+    "other": 0.28
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:EasyStreet1917",
+    "silent:silent-the-freshman"
+   ],
+   "segments": [
+    [
+     "silent:EasyStreet1917",
+     930.13,
+     934.23
+    ],
+    [
+     "silent:silent-the-freshman",
+     3885.37,
+     3887.57
+    ],
+    [
+     "silent:EasyStreet1917",
+     591.5,
+     593.93
+    ]
+   ],
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_cinema_666474.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "cinema",
+   "seed": 666474,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "comedy",
+    "look": "paper",
+    "crt": "on",
+    "glyph": "shape",
+    "cell": "big",
+    "film": "the_adventurer_1917",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:TheAdventurer1917"
+   ],
+   "segments": [
+    [
+     "silent:TheAdventurer1917",
+     252.17,
+     254.9
+    ],
+    [
+     "silent:TheAdventurer1917",
+     926.37,
+     929.1
+    ],
+    [
+     "silent:TheAdventurer1917",
+     592.0,
+     594.77
+    ],
+    [
+     "silent:TheAdventurer1917",
+     252.33,
+     254.83
+    ],
+    [
+     "silent:TheAdventurer1917",
+     592.1,
+     594.73
+    ],
+    [
+     "silent:TheAdventurer1917",
+     926.77,
+     929.37
+    ],
+    [
+     "silent:TheAdventurer1917",
+     927.17,
+     928.53
+    ]
+   ],
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
   "cinema": {
    "reel": {
-    "comedy": 3.0,
-    "dream": 2.0,
-    "launch": 4.0
+    "launch": 5.0,
+    "machine": 4.0,
+    "orbit": 2.0,
+    "comedy": 1.0
    },
    "cell": {
-    "12": 3.0,
-    "14": 2.0
+    "small": 1.0,
+    "big": 3.0
    },
    "look": {
-    "paper": 4.0,
-    "phosphor": 2.0,
-    "amber": 1.0
+    "paper": 1.0,
+    "phosphor": 3.0,
+    "amber": 2.0,
+    "duo": 3.0
    },
    "crt": {
-    "on": 1.0,
-    "off": 2.0
+    "on": 2.0,
+    "off": 1.0
+   },
+   "glyph": {
+    "ink": 1.0,
+    "shape": 3.0
    }
   }
  },
  "offers": {
   "cinema": {
    "reel": [
-    "comedy",
-    "dream",
-    "launch"
+    "launch",
+    "machine",
+    "orbit",
+    "comedy"
    ],
    "cell": [
-    "12",
-    "14"
+    "small",
+    "big"
    ],
    "look": [
     "paper",
     "phosphor",
-    "amber"
+    "amber",
+    "duo"
    ],
    "crt": [
     "on",
     "off"
    ],
    "film": [
-    "a_trip_to_the_moon_1902",
-    "ballet_mecanique_1924",
-    "emak_bakia_1926",
-    "le_monstre_1903",
-    "lichtspiel_opus_i_1921",
-    "metropolis_1929",
-    "nosferatu_1922",
-    "rhythmus_21_1923",
-    "the_crowd_1928",
-    "the_haunted_castle_1896",
-    "the_impossible_voyage_1904",
-    "the_lost_world_1925"
+    "2_a_m_in_the_subway_1905",
+    "easy_street_1917",
+    "seven_chances_1925",
+    "sherlock_jr_1924",
+    "speedy_1928",
+    "steamboat_bill_jr_1928",
+    "the_adventurer_1917",
+    "the_cameraman_1928",
+    "the_floorwalker_1916",
+    "the_freshman_1925",
+    "the_immigrant_1917",
+    "the_navigator_1924",
+    "west_of_hot_dog_1924"
+   ],
+   "glyph": [
+    "ink",
+    "shape"
+   ],
+   "opener": [
+    "none",
+    "print",
+    "typed"
    ]
   }
  }

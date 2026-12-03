@@ -41,7 +41,16 @@
     "Paris",
     "Frankfurt",
     "Amsterdam",
-    "Madrid"
+    "Madrid",
+    "Dubai",
+    "Doha",
+    "Seoul",
+    "Beijing"
+   ],
+   "opener": [
+    "none",
+    "typed",
+    "ticker"
    ]
   }
  },
@@ -1288,6 +1297,164 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_earth_585080.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "earth",
+   "seed": 585080,
+   "window": [
+    155.73,
+    161.66
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "fact",
+    "place": "Beijing",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.63,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "prologue",
+   "file": "prologue_s09_earth_703220.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "earth",
+   "seed": 703220,
+   "window": [
+    191.79,
+    202.7
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "fact",
+    "place": "Frankfurt",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.71,
+    "bass": 0.62,
+    "other": 0.26
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "suspended",
+   "file": "suspended_s01_earth_172869.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "earth",
+   "seed": 172869,
+   "window": [
+    14.29,
+    28.14
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "fact",
+    "place": "Frankfurt",
+    "opener": "ticker",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.83,
+    "bass": 0.39,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_earth_360929.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "earth",
+   "seed": 360929,
+   "window": [
+    97.71,
+    113.81
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "quakes",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "fact",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.54,
+    "bass": 0.5,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_earth_596820.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "earth",
+   "seed": 596820,
+   "window": [
+    51.63,
+    66.84
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "satellites",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "question",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {
@@ -1303,7 +1470,18 @@
     "question": 2.0
    },
    "place": {
-    "Denver": 71.0
+    "London": 31.0,
+    "Paris": 47.0,
+    "Frankfurt": 39.0,
+    "Istanbul": 32.0,
+    "Dubai": 41.0,
+    "Doha": 31.0,
+    "San Francisco": 29.0,
+    "Tokyo": 67.0,
+    "Seoul": 42.0,
+    "Beijing": 34.0,
+    "Hong Kong": 51.0,
+    "Bangkok": 41.0
    }
   }
  },
@@ -1330,7 +1508,23 @@
     "question"
    ],
    "place": [
-    "Denver"
+    "London",
+    "Paris",
+    "Frankfurt",
+    "Istanbul",
+    "Dubai",
+    "Doha",
+    "San Francisco",
+    "Tokyo",
+    "Seoul",
+    "Beijing",
+    "Hong Kong",
+    "Bangkok"
+   ],
+   "opener": [
+    "none",
+    "typed",
+    "ticker"
    ]
   }
  }

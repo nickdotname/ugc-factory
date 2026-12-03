@@ -15,7 +15,9 @@
     "rose",
     "spirograph",
     "sunflower",
-    "tunnel"
+    "tunnel",
+    "seeds",
+    "tiles"
    ],
    "palette": [
     "acid",
@@ -32,6 +34,11 @@
     "0.0",
     "0.55",
     "0.8"
+   ],
+   "opener": [
+    "none",
+    "peek",
+    "fast"
    ]
   }
  },
@@ -815,6 +822,68 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_tinycode_98447.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "tinycode",
+   "seed": 98447,
+   "window": [
+    129.87,
+    135.8
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "spirograph",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.55",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.77,
+    "bass": 0.74,
+    "other": 0.73
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "talk",
+   "file": "talk_s06_tinycode_599328.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "tinycode",
+   "seed": 599328,
+   "window": [
+    130.19,
+    136.09
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "interference",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.88,
+    "bass": 0.75,
+    "other": 0.43
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -830,8 +899,10 @@
     "plasma": 2.0,
     "ridges": 1.0,
     "rose": 2.0,
+    "seeds": 2.0,
     "spirograph": 1.0,
     "sunflower": 1.0,
+    "tiles": 2.0,
     "tunnel": 2.0
    },
    "trail": {
@@ -854,8 +925,10 @@
     "plasma",
     "ridges",
     "rose",
+    "seeds",
     "spirograph",
     "sunflower",
+    "tiles",
     "tunnel"
    ],
    "palette": [
@@ -873,6 +946,11 @@
     "0.0",
     "0.55",
     "0.8"
+   ],
+   "opener": [
+    "none",
+    "peek",
+    "fast"
    ]
   }
  }

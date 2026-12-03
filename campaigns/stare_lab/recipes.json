@@ -49,7 +49,10 @@
     "gm_white",
     "ob_yellow",
     "rc_pink",
-    "yb_red"
+    "yb_red",
+    "gm_grey",
+    "rc_grey",
+    "yb_grey"
    ],
    "page": [
     "dark",
@@ -657,6 +660,95 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_stare_383198.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "stare",
+   "seed": 383198,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "beach",
+    "hold": "short",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "suspended",
+   "file": "suspended_s06_stare_156390.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "stare",
+   "seed": 156390,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "spiral",
+    "scene": "autumn",
+    "spin": "out",
+    "hold": "short",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_hue_549923.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "hue",
+   "seed": 549923,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "confetti",
+    "set": "gm_grey",
+    "page": "dark",
+    "flip": "true",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -713,10 +805,9 @@
     "munker"
    ],
    "set": [
-    "gm_white",
-    "ob_yellow",
-    "rc_pink",
-    "yb_red"
+    "gm_grey",
+    "rc_grey",
+    "yb_grey"
    ],
    "page": [
     "dark",

@@ -11,7 +11,11 @@
     "stripes",
     "necker",
     "walker",
-    "ames"
+    "ames",
+    "axis",
+    "feet",
+    "pinna",
+    "binding"
    ],
    "shape": [
     "mug",
@@ -33,7 +37,8 @@
     "fish",
     "star",
     "note",
-    "bike"
+    "bike",
+    "dancer"
    ],
    "palette": [
     "acid",
@@ -1300,6 +1305,160 @@
    },
    "lyrics_proven": false,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_illusion_112127.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 112127,
+   "window": [
+    32.75,
+    39.51
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "umbrella",
+    "palette": "ember",
+    "ask": "flip",
+    "phase": "pct",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.91,
+    "bass": 0.92,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "full_ride",
+   "file": "full-ride_s03_illusion_730198.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 730198,
+   "window": [
+    51.26,
+    73.75
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "guitar",
+    "palette": "ice",
+    "ask": "flip",
+    "phase": "pct",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.69,
+    "bass": 0.69,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_illusion_18821.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 18821,
+   "window": [
+    46.05,
+    54.1
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "teapot",
+    "palette": "bone",
+    "ask": "which",
+    "phase": "pct",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.35,
+    "bass": 0.25,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_illusion_382321.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 382321,
+   "window": [
+    62.51,
+    71.19
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "group",
+    "figure": "pentagons",
+    "palette": "ember",
+    "phase": "secs",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.55,
+    "bass": 0.92,
+    "other": 0.45
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "fixation",
+   "file": "fixation_s03_illusion_199167.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 199167,
+   "window": [
+    105.05,
+    111.04
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "chair",
+    "palette": "ice",
+    "ask": "which",
+    "phase": "pct",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.89,
+    "bass": 0.78,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -1313,7 +1472,11 @@
     "stripes": 1.0,
     "necker": 1.0,
     "walker": 1.0,
-    "ames": 1.0
+    "ames": 2.0,
+    "axis": 2.0,
+    "feet": 2.0,
+    "pinna": 2.0,
+    "binding": 2.0
    }
   }
  },
@@ -1328,7 +1491,11 @@
     "stripes",
     "necker",
     "walker",
-    "ames"
+    "ames",
+    "axis",
+    "feet",
+    "pinna",
+    "binding"
    ],
    "shape": [
     "mug",
@@ -1350,7 +1517,8 @@
     "fish",
     "star",
     "note",
-    "bike"
+    "bike",
+    "dancer"
    ],
    "palette": [
     "acid",
@@ -1367,6 +1535,11 @@
    "phase": [
     "pct",
     "secs"
+   ],
+   "figure": [
+    "fours",
+    "pentagons",
+    "squares"
    ]
   }
  }

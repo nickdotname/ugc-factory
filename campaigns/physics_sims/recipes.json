@@ -45,6 +45,11 @@
    "mode": [
     "classic",
     "zoom"
+   ],
+   "opener": [
+    "none",
+    "typed",
+    "punch"
    ]
   },
   "fluid": {
@@ -81,6 +86,15 @@
    "hook": [
     "gust",
     "none"
+   ],
+   "scene": [
+    "tunnel",
+    "pour"
+   ],
+   "opener": [
+    "none",
+    "typed",
+    "punch"
    ]
   },
   "stopit": {
@@ -99,6 +113,11 @@
     "pause",
     "stop",
     "timing"
+   ],
+   "opener": [
+    "none",
+    "count",
+    "punch"
    ]
   }
  },
@@ -1917,6 +1936,212 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "talk",
+   "file": "talk_s05_physics_637193.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "physics",
+   "seed": 637193,
+   "window": [
+    105.01,
+    116.81
+   ],
+   "plan": {
+    "looks": {
+     "rings": 1250,
+     "ring_palette": "gold",
+     "ring_weight": "fine"
+    }
+   },
+   "knobs": {
+    "scene": "escape",
+    "hits": "drums",
+    "trail": "ribbon",
+    "eq": "burst",
+    "mode": "classic",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.84,
+    "bass": 0.74,
+    "other": 0.57
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "prologue",
+   "file": "prologue_s04_physics_108015.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "physics",
+   "seed": 108015,
+   "window": [
+    87.15,
+    93.7
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "circle",
+    "hits": "drums",
+    "palette": "neon",
+    "trail": "ribbon",
+    "hook": "song",
+    "rule": "grow",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.68,
+    "bass": 0.82,
+    "other": 0.25
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_fluid_956872.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "fluid",
+   "seed": 956872,
+   "window": [
+    161.07,
+    169.84
+   ],
+   "plan": {
+    "hook": "where does the air go fastest around a seagull?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "gull",
+    "view": "speed",
+    "palette": "inferno",
+    "gust": "kick",
+    "scene": "tunnel",
+    "opener": "punch",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.67,
+    "bass": 0.33,
+    "other": 0.5
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_fluid_160511.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "fluid",
+   "seed": 160511,
+   "window": [
+    112.21,
+    118.14
+   ],
+   "plan": {
+    "hook": "which way does the air spin behind a heart?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "heart",
+    "view": "vorticity",
+    "palette": "magma",
+    "gust": "kick",
+    "scene": "tunnel",
+    "opener": "punch",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.64,
+    "bass": 0.72,
+    "other": 0.66
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_fluid_692428.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "fluid",
+   "seed": 692428,
+   "window": [
+    56.89,
+    63.77
+   ],
+   "plan": {
+    "hook": "which way does the air spin behind a lightning bolt?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "bolt",
+    "view": "vorticity",
+    "palette": "turbo",
+    "gust": "kick",
+    "scene": "tunnel",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.91,
+    "bass": 0.15,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_stopit_251950.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "stopit",
+   "seed": 251950,
+   "window": [
+    168.97,
+    183.78
+   ],
+   "plan": null,
+   "knobs": {
+    "thing": "car",
+    "sky": "noon",
+    "ask": "timing",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.96,
+    "drums": 0.66,
+    "bass": 0.68,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -1950,6 +2175,10 @@
    "gust": {
     "kick": 3.0,
     "drums": 1.0
+   },
+   "scene": {
+    "tunnel": 3.0,
+    "pour": 1.0
    }
   },
   "stopit": {
@@ -2032,6 +2261,11 @@
    "mode": [
     "classic",
     "zoom"
+   ],
+   "opener": [
+    "none",
+    "typed",
+    "punch"
    ]
   },
   "fluid": {
@@ -2064,6 +2298,15 @@
    "gust": [
     "kick",
     "drums"
+   ],
+   "scene": [
+    "tunnel",
+    "pour"
+   ],
+   "opener": [
+    "none",
+    "typed",
+    "punch"
    ]
   },
   "stopit": {
@@ -2082,6 +2325,11 @@
     "pause",
     "stop",
     "timing"
+   ],
+   "opener": [
+    "none",
+    "count",
+    "punch"
    ]
   }
  }

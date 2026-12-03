@@ -6873,6 +6873,74 @@
    },
    "lyrics_proven": true,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_psy_30306.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "psy",
+   "seed": 30306,
+   "window": [
+    144.37,
+    162.15
+   ],
+   "plan": {
+    "field": "tunnel",
+    "sym": 8,
+    "pal": "ice",
+    "feedback": false,
+    "spin": 0.071670369154776,
+    "warp": 0.7805050906147529,
+    "mirror": true,
+    "grain": false,
+    "strobe": false,
+    "lyrics": "word",
+    "ring": false,
+    "motif": null,
+    "contour": true,
+    "poster": true,
+    "font": "Poppins-Black.ttf",
+    "word_y": 0.5,
+    "scale": 3.841828783711451,
+    "second": "spiral",
+    "flip_at": 0.4852189416153758,
+    "speed": 1.0,
+    "hook": "",
+    "relief": true,
+    "gl": true
+   },
+   "knobs": {
+    "field": "tunnel",
+    "sym": "8",
+    "pal": "ice",
+    "feedback": "false",
+    "mirror": "true",
+    "grain": "false",
+    "strobe": "false",
+    "lyrics": "word",
+    "ring": "false",
+    "motif": "none",
+    "contour": "true",
+    "poster": "true",
+    "font": "Poppins-Black.ttf",
+    "word_y": "0.5",
+    "second": "spiral",
+    "speed": "1.0",
+    "relief": "true",
+    "opener": "hit",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.91,
+    "drums": 0.79,
+    "bass": 0.56,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -6890,7 +6958,9 @@
     "spiral",
     "moire",
     "warp",
-    "voronoi"
+    "voronoi",
+    "mandala",
+    "pour"
    ],
    "sym": [
     "3",
@@ -6982,6 +7052,11 @@
    "relief": [
     "true",
     "false"
+   ],
+   "opener": [
+    "none",
+    "hit",
+    "sweep"
    ]
   },
   "collage": {
@@ -7036,6 +7111,114 @@
     "true": 0.45,
     "false": 0.55
    }
+  }
+ },
+ "offers": {
+  "psy": {
+   "field": [
+    "kaleido",
+    "tunnel",
+    "marble",
+    "bryce",
+    "oil",
+    "julia",
+    "spiral",
+    "moire",
+    "warp",
+    "voronoi",
+    "mandala",
+    "pour"
+   ],
+   "sym": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "8",
+    "12"
+   ],
+   "pal": [
+    "acid",
+    "candy",
+    "gold",
+    "ice",
+    "lava",
+    "neon",
+    "ocean",
+    "sunset",
+    "toxic",
+    "vapor"
+   ],
+   "feedback": [
+    "true",
+    "false"
+   ],
+   "mirror": [
+    "true",
+    "false"
+   ],
+   "grain": [
+    "true",
+    "false"
+   ],
+   "strobe": [
+    "true",
+    "false"
+   ],
+   "lyrics": [
+    "word",
+    "line",
+    "none"
+   ],
+   "ring": [
+    "true",
+    "false"
+   ],
+   "motif": [
+    "none",
+    "poly",
+    "star",
+    "eye"
+   ],
+   "contour": [
+    "true",
+    "false"
+   ],
+   "poster": [
+    "true",
+    "false"
+   ],
+   "font": [
+    "Poppins-Bold.ttf",
+    "Poppins-Black.ttf",
+    "DejaVuSerif-Bold.ttf"
+   ],
+   "word_y": [
+    "0.5",
+    "0.72"
+   ],
+   "second": [
+    "none",
+    "kaleido",
+    "rings",
+    "marble",
+    "spiral",
+    "warp"
+   ],
+   "speed": [
+    "0.6",
+    "1.0",
+    "1.6"
+   ],
+   "relief": [
+    "true",
+    "false"
+   ],
+   "opener": [
+    "none",
+    "hit",
+    "sweep"
+   ]
   }
  }
 }

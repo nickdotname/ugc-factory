@@ -1148,6 +1148,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_notes_him_441563.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "notes_him",
+   "seed": 441563,
+   "window": [
+    181.34,
+    224.45
+   ],
+   "plan": {
+    "caption": "i'm the friend who says \"one more game\" and means four more games",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "m039",
+    "kind": "friend",
+    "look": "reef",
+    "ink": "white",
+    "face": "strong",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.11,
+    "drums": 0.1,
+    "bass": 0.42,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_notes_him_683533.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "notes_him",
+   "seed": 683533,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "caption": "you said \"on my way\" 40 minutes ago. the park is 4 minutes away. i've done 9 tries and a nap",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m107",
+    "kind": "self",
+    "look": "lagoon",
+    "ink": "white",
+    "face": "tall",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "offers": {
@@ -1156,7 +1224,6 @@
     "m001",
     "m002",
     "m003",
-    "m004",
     "m005",
     "m008",
     "m009",
@@ -1197,7 +1264,6 @@
     "m063",
     "m065",
     "m068",
-    "m069",
     "m071",
     "m072",
     "m074",
