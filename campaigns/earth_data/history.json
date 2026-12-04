@@ -1717,6 +1717,80 @@
       "caption_knobs": {
         "kw": "none"
       }
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-04T05:22:41.550725Z",
+      "item_id": "4e87f08f-3403-4416-970a-61961d977a2d",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the bigger the ring, the bigger the quake\n🎧 Subway Maintenance – @close__quarters #dataviz #datavisualization #earth #earthquake #maps",
+      "title": null,
+      "creative": "subway_maintenance",
+      "captions": {
+        "instagram": "the bigger the ring, the bigger the quake\n🎧 Subway Maintenance – @close__quarters #dataviz #datavisualization #earth #earthquake #maps\n\nstream Subway Maintenance: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.399,
+        "anchor_y": 0.642,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-04T05:22:41.550725Z",
+      "item_id": "dd9936bf-21a1-4ca2-abc6-7d6d43c50f7c",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "real flights from open ADS-B data, taken the morning this was made\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "real flights from open ADS-B data, taken the morning this was made\n[flight tracking] [air traffic] [ads-b] [data visualization]\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nPrologue: Before is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.552,
+        "anchor_y": 0.575,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
     }
   ]
 }
