@@ -2840,8 +2840,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-ae6b7c88-36ba-4a6e-80c7-24b263baaddf",
+      "post_ids": {
+        "dylancantor23_ig": "igo-ae6b7c88-36ba-4a6e-80c7-24b263baaddf"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},

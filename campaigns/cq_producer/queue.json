@@ -93,9 +93,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ae6b7c88-36ba-4a6e-80c7-24b263baaddf",
           "last_error": null,
           "scheduled_for": "2026-12-04T14:10:00-05:00"
         }
@@ -104,7 +104,7 @@
         "instagram": "how Prologue: Before sounds from the inside\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
