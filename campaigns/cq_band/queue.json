@@ -197,12 +197,22 @@
       "variants": {},
       "first_comment": "EDUCATION is out now. Notta Problem is just one of them, link in bio",
       "caption_knobs": {},
-      "posts": [],
+      "posts": [
+        {
+          "account": "close_quarters_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-04T20:20:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "your family computer in 2001 if it had taste\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
