@@ -1,4 +1,51 @@
 {
-  "generated_at": "2026-12-04T05:22:23.456000Z",
-  "items": []
+  "generated_at": "2026-12-04T08:33:58.977987Z",
+  "items": [
+    {
+      "id": "11c3845f-7b6e-45d5-87d3-2b5f9fce308c",
+      "scheduled_for": "2026-12-04T12:45:00-05:00",
+      "rendered_at": "2026-12-04T08:33:58.977987Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-04/11c3845f-7b6e-45d5-87d3-2b5f9fce308c.mp4",
+      "caption": "look up next time you're in midtown\nnew york life · nyc memes · living in nyc · new york city\n🎧 Prologue: Before – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.321,
+        "anchor_y": 0.583,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Prologue: Before – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "look up next time you're in midtown\nnew york life · nyc memes · living in nyc · new york city\n🎧 Prologue: Before – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nstream Prologue: Before: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }
