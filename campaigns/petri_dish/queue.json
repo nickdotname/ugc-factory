@@ -1,114 +1,48 @@
 {
-  "generated_at": "2026-12-03T08:32:17.494721Z",
+  "generated_at": "2026-12-04T05:24:56.302511Z",
   "items": [
     {
-      "id": "319d28b2-d7c0-42e4-8c36-0e7325817b61",
-      "scheduled_for": "2026-12-03T12:24:00-05:00",
-      "rendered_at": "2026-12-03T04:00:33.353989Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-03/319d28b2-d7c0-42e4-8c36-0e7325817b61.mp4",
-      "caption": "the kick makes them run\n🎧 Passage (Waiting) – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding",
+      "id": "476db65f-e79b-4c99-86fd-3eea50abeccc",
+      "scheduled_for": "2026-12-04T12:24:00-05:00",
+      "rendered_at": "2026-12-04T05:24:56.302511Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-04/476db65f-e79b-4c99-86fd-3eea50abeccc.mp4",
+      "caption": "scooped, swirled or poured: the dish always comes back\n🎧 Prologue: Before – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.548,
-        "anchor_y": 0.477,
+        "anchor_x": 0.448,
+        "anchor_y": 0.664,
         "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "passage_waiting",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Passage (Waiting) · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e2045381-7a8f-48fb-b55b-a84cb21b285e",
-          "last_error": null,
-          "scheduled_for": "2026-12-03T12:24:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the kick makes them run\n🎧 Passage (Waiting) – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nPassage (Waiting) is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "b33e27f8-e09e-44ee-b1f5-d57075ab9261",
-      "scheduled_for": "2026-12-03T17:54:00-05:00",
-      "rendered_at": "2026-12-03T08:32:17.494721Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-03/b33e27f8-e09e-44ee-b1f5-d57075ab9261.mp4",
-      "caption": "this is what three rules do\nphysarum simulation · artificial life · emergent behavior · creative coding\n🎧 Prologue: Before – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.468,
-        "anchor_y": 0.377,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
       "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
+      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
       "caption_knobs": {
-        "kw": "line"
+        "kw": "none"
       },
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d9a8aa87-1694-4030-bc8a-19754082f5c6",
-          "last_error": null,
-          "scheduled_for": "2026-12-03T17:54:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "this is what three rules do\nphysarum simulation · artificial life · emergent behavior · creative coding\n🎧 Prologue: Before – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nlink in bio to stream Prologue: Before"
+        "instagram": "scooped, swirled or poured: the dish always comes back\n🎧 Prologue: Before – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
