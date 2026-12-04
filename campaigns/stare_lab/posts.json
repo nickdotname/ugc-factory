@@ -6,7 +6,7 @@
       "sent_at": "2026-11-26T14:36:34.839741Z",
       "metrics": [],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-12-04T16:29:40.777988Z"
+      "fetched_at": "2026-12-04T19:29:01.709537Z"
     },
     "igo-93173a5d-58b1-4d4b-94c6-17e639e0b469": {
       "post_id": "igo-93173a5d-58b1-4d4b-94c6-17e639e0b469",
@@ -14,7 +14,7 @@
       "sent_at": "2026-11-26T13:31:52.879604Z",
       "metrics": [],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-12-04T16:29:40.777988Z"
+      "fetched_at": "2026-12-04T19:29:01.709537Z"
     },
     "igo-42350e01-980c-4b7f-84d2-945834630145": {
       "post_id": "igo-42350e01-980c-4b7f-84d2-945834630145",
@@ -83,7 +83,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-12-04T16:29:40.777988Z"
+      "fetched_at": "2026-12-04T19:29:01.709537Z"
     },
     "igo-4d0477a0-fbb0-4403-b8a9-bbf43a2d52a6": {
       "post_id": "igo-4d0477a0-fbb0-4403-b8a9-bbf43a2d52a6",
@@ -152,7 +152,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-12-04T16:29:40.777988Z"
+      "fetched_at": "2026-12-04T19:29:01.709537Z"
     },
     "igo-0e5a3834-3eb6-4db2-8a0d-291500e10d08": {
       "post_id": "igo-0e5a3834-3eb6-4db2-8a0d-291500e10d08",
@@ -221,7 +221,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-12-04T16:29:40.777988Z"
+      "fetched_at": "2026-12-04T19:29:01.709537Z"
     },
     "igo-99dbadf8-3fee-42d3-8166-7480a662623d": {
       "post_id": "igo-99dbadf8-3fee-42d3-8166-7480a662623d",
@@ -290,7 +290,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-12-04T16:29:40.777988Z"
+      "fetched_at": "2026-12-04T19:29:01.709537Z"
     },
     "igo-f209d9e0-c807-47b1-825a-15e1e11d25eb": {
       "post_id": "igo-f209d9e0-c807-47b1-825a-15e1e11d25eb",
@@ -359,7 +359,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-12-04T16:29:40.777988Z"
+      "fetched_at": "2026-12-04T19:29:01.709537Z"
     },
     "igo-b818da41-83fa-448b-a1c1-8ab78fe1eb52": {
       "post_id": "igo-b818da41-83fa-448b-a1c1-8ab78fe1eb52",
@@ -428,7 +428,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-12-04T16:29:40.777988Z"
+      "fetched_at": "2026-12-04T19:29:01.709537Z"
     },
     "igo-46660aa4-70ef-47c3-a931-929ab38a60fa": {
       "post_id": "igo-46660aa4-70ef-47c3-a931-929ab38a60fa",
@@ -497,7 +497,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-12-04T16:29:40.777988Z"
+      "fetched_at": "2026-12-04T19:29:01.709537Z"
     },
     "igo-82615148-7a53-46a6-91e8-534888d38e0c": {
       "post_id": "igo-82615148-7a53-46a6-91e8-534888d38e0c",
@@ -566,7 +566,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-12-04T16:29:40.777988Z"
+      "fetched_at": "2026-12-04T19:29:01.709537Z"
     },
     "igo-cb549cd7-7392-4762-8a7c-88b9eec5e5c6": {
       "post_id": "igo-cb549cd7-7392-4762-8a7c-88b9eec5e5c6",
@@ -635,7 +635,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-12-04T16:29:40.777988Z"
+      "fetched_at": "2026-12-04T19:29:01.709537Z"
     },
     "igo-f14ecfa7-8697-417b-9f0b-0c5bce622a3c": {
       "post_id": "igo-f14ecfa7-8697-417b-9f0b-0c5bce622a3c",
@@ -645,13 +645,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 177.0,
+          "value": 180.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 129.0,
+          "value": 130.0,
           "unit": "count"
         },
         {
@@ -681,19 +681,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 6.829,
+          "value": 6.752,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 15.02565,
+          "value": 15.081466666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 44.7,
+          "value": 45.5,
           "unit": "count"
         },
         {
@@ -704,7 +704,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-12-04T16:29:40.777988Z"
+      "fetched_at": "2026-12-04T19:29:01.709537Z"
     },
     "igo-def6505e-c537-4d62-83d4-61eb5930f73b": {
       "post_id": "igo-def6505e-c537-4d62-83d4-61eb5930f73b",
@@ -773,7 +773,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-12-04T16:29:40.777988Z"
+      "fetched_at": "2026-12-04T19:29:01.709537Z"
     },
     "igo-b5d16ce7-a078-43f0-958c-a276d630e432": {
       "post_id": "igo-b5d16ce7-a078-43f0-958c-a276d630e432",
@@ -842,7 +842,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-12-04T16:29:40.777988Z"
+      "fetched_at": "2026-12-04T19:29:01.709537Z"
     },
     "igo-dd82f1c9-1849-4f16-9489-b6586204ac67": {
       "post_id": "igo-dd82f1c9-1849-4f16-9489-b6586204ac67",
@@ -911,7 +911,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-12-04T16:29:40.777988Z"
+      "fetched_at": "2026-12-04T19:29:01.709537Z"
     },
     "igo-ce86e406-7a8c-4ed1-baa1-d072bee2729c": {
       "post_id": "igo-ce86e406-7a8c-4ed1-baa1-d072bee2729c",
@@ -980,7 +980,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-12-04T16:29:40.777988Z"
+      "fetched_at": "2026-12-04T19:29:01.709537Z"
     },
     "igo-7ca0588c-aa11-45e9-84d2-5821e37aee9b": {
       "post_id": "igo-7ca0588c-aa11-45e9-84d2-5821e37aee9b",
@@ -1049,7 +1049,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-12-04T16:29:40.777988Z"
+      "fetched_at": "2026-12-04T19:29:01.709537Z"
     },
     "igo-d63f4f58-ca59-447f-b598-f9004e0c37b8": {
       "post_id": "igo-d63f4f58-ca59-447f-b598-f9004e0c37b8",
@@ -1118,7 +1118,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-12-04T16:29:40.777988Z"
+      "fetched_at": "2026-12-04T19:29:01.709537Z"
     },
     "igo-a7433795-5501-4f9d-bd08-64bb1c476320": {
       "post_id": "igo-a7433795-5501-4f9d-bd08-64bb1c476320",
@@ -1187,7 +1187,7 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-12-04T16:29:40.777988Z"
+      "fetched_at": "2026-12-04T19:29:01.709537Z"
     },
     "igo-911480af-5bca-4149-bd17-a81f7fa46655": {
       "post_id": "igo-911480af-5bca-4149-bd17-a81f7fa46655",
@@ -1197,13 +1197,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1845.0,
+          "value": 1862.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1305.0,
+          "value": 1321.0,
           "unit": "count"
         },
         {
@@ -1233,19 +1233,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 8.592,
+          "value": 8.571,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 186.60081666666667,
+          "value": 188.29745,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 43.0,
+          "value": 43.1,
           "unit": "count"
         },
         {
@@ -1256,7 +1256,76 @@
         }
       ],
       "account": "eyetrick_ig",
-      "fetched_at": "2026-12-04T16:29:40.777988Z"
+      "fetched_at": "2026-12-04T19:29:01.709537Z"
+    },
+    "igo-d34dc840-276c-45ea-9d05-d9ce6c9fc1d6": {
+      "post_id": "igo-d34dc840-276c-45ea-9d05-d9ce6c9fc1d6",
+      "service": "instagram",
+      "sent_at": "2026-12-04T17:42:04.662899Z",
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 1502.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 1096.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 5.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 9.703,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 177.08501666666666,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 49.9,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
+      "account": "eyetrick_ig",
+      "fetched_at": "2026-12-04T19:29:01.709537Z"
     }
   }
 }
