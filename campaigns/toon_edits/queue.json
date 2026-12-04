@@ -97,18 +97,18 @@
         {
           "account": "toon_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-05T12:08:00-05:00"
         }
       ],
       "captions": {
         "instagram": "cartoons used to just do this\nvintage cartoons · rubber hose · classic animation · old cartoons\n🎧 Full Ride – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
