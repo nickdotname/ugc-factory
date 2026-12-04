@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T05:22:41.550725Z",
+  "generated_at": "2026-12-04T08:32:07.988707Z",
   "items": [
     {
       "id": "4e87f08f-3403-4416-970a-61961d977a2d",
@@ -86,6 +86,52 @@
       "posts": [],
       "captions": {
         "instagram": "real flights from open ADS-B data, taken the morning this was made\n[flight tracking] [air traffic] [ads-b] [data visualization]\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nPrologue: Before is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "ade20dee-9da5-4df2-8302-9f0ebdb0561c",
+      "scheduled_for": "2026-12-04T16:59:00-05:00",
+      "rendered_at": "2026-12-04T08:32:07.988707Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-04/ade20dee-9da5-4df2-8302-9f0ebdb0561c.mp4",
+      "caption": "the dots are real flights. sound on.\nair traffic · flight tracker · airplanes · aviation\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.266,
+        "anchor_y": 0.654,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Suspended by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "the dots are real flights. sound on.\nair traffic · flight tracker · airplanes · aviation\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Suspended"
       },
       "titles": {},
       "status": "pending",

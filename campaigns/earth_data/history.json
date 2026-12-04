@@ -1791,6 +1791,43 @@
       "caption_knobs": {
         "kw": "brackets"
       }
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-04T08:32:07.988707Z",
+      "item_id": "ade20dee-9da5-4df2-8302-9f0ebdb0561c",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the dots are real flights. sound on.\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "suspended",
+      "captions": {
+        "instagram": "the dots are real flights. sound on.\nair traffic · flight tracker · airplanes · aviation\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Suspended"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.266,
+        "anchor_y": 0.654,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
     }
   ]
 }
