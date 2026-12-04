@@ -153,9 +153,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-aac4b806-9c3c-4796-a114-855ac7d74438",
           "last_error": null,
           "scheduled_for": "2026-12-04T19:01:00-05:00"
         }
@@ -164,7 +164,7 @@
         "instagram": "the air speeds up on every hit. the swirls behind it are computed.\nfluid dynamics · lattice boltzmann · wind tunnel · vortex shedding\n🎧 Notta Problem – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
