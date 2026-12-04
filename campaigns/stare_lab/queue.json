@@ -153,9 +153,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7dcaa1ec-9fcf-451c-ae08-ea26d5792635",
           "last_error": null,
           "scheduled_for": "2026-12-04T16:17:00-05:00"
         }
@@ -164,7 +164,7 @@
         "instagram": "knowing it's the same colour doesn't switch it off\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Epilogue: Dismissal: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
