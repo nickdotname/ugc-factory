@@ -41,9 +41,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-1aa86b69-4618-4ba2-aace-d3c66b4d7da1",
           "last_error": null,
           "scheduled_for": "2026-12-04T12:05:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "zoom in until the footage turns into punctuation\n[old comedy films] [silent era] [ascii video] [public domain]\n🎧 Prologue: Before – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
