@@ -839,5 +839,33 @@
   ],
   "seed": 535055,
   "collab": []
+ },
+ {
+  "slug": "dial-up",
+  "part": 2,
+  "date": "2026-12-04",
+  "post": "igo-908df15a-ca26-4f9e-bce2-9b6f2e6736db",
+  "account": "nostalgia_ig",
+  "song": "talk",
+  "window": [
+   26.04,
+   36.19
+  ],
+  "seed": 8213,
+  "collab": []
+ },
+ {
+  "slug": "kryptos",
+  "part": 2,
+  "date": "2026-12-04",
+  "post": "igo-e30f35da-7b5a-43fe-8bfe-5a5e1a1828c4",
+  "account": "psychedelic_station_ig",
+  "song": "suspended",
+  "window": [
+   18.94,
+   29.09
+  ],
+  "seed": 600471,
+  "collab": []
  }
 ]
