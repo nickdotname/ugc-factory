@@ -97,9 +97,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c4f26ca3-b69c-4283-95fe-2a1bbd3ef390",
           "last_error": null,
           "scheduled_for": "2026-12-04T14:37:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "a reflex game cut to the song: the throw is a beat, the fit is a later one\n[low poly] [3d animation] [satisfying loop] [perfect timing]\n🎧 Evil Close Quarters – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
