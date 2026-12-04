@@ -153,9 +153,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-5ac6d974-7aba-4d7f-b7c2-1f9daefddf7a",
           "last_error": null,
           "scheduled_for": "2026-12-04T15:02:00-05:00"
         }
@@ -164,7 +164,7 @@
         "instagram": "Every letter here is placed by code. sound on.\n[ascii art] [galaxy] [generative art] [creative coding]\n🎧 Prologue: Before – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
