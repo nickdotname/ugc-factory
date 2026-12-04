@@ -265,9 +265,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6ee21bd0-b9a3-4805-aef8-23c3a89a65f2",
           "last_error": null,
           "scheduled_for": "2026-12-04T19:26:00-05:00"
         }
@@ -276,7 +276,7 @@
         "instagram": "sound on. it moves with the music.\nascii art · koi fish · text art · creative coding\n🎧 Epilogue: Dismissal – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nstream Epilogue: Dismissal: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
