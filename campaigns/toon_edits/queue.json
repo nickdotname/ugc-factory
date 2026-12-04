@@ -41,9 +41,9 @@
         {
           "account": "toon_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-cb4a75e5-8aa5-4e28-a1a3-20d5a64562db",
           "last_error": null,
           "scheduled_for": "2026-12-04T17:38:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "almost 100 years old and still bouncing\nvintage cartoons · rubber hose · classic animation · old cartoons\n🎧 Epilogue: Dismissal – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
