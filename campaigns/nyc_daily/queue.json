@@ -41,9 +41,9 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a855180d-a7f0-446c-8a14-9b28e7bae040",
           "last_error": null,
           "scheduled_for": "2026-12-04T12:45:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "look up next time you're in midtown\nnew york life · nyc memes · living in nyc · new york city\n🎧 Prologue: Before – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
