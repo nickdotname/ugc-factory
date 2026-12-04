@@ -97,9 +97,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b460ecef-b4d4-4d00-b22d-9a0cc3f02f3d",
           "last_error": null,
           "scheduled_for": "2026-12-04T17:14:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "the diver jumps on the big hit and lands two beats later\npixel art · isometric pixel art · bridge · generative art\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
