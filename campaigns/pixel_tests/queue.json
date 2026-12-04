@@ -41,9 +41,9 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-18ef12fc-6464-42d7-a7e6-8faea50fdd89",
           "last_error": null,
           "scheduled_for": "2026-12-04T12:33:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "the drummer set this test\n[reaction time test] [pixel art] [8 bit] [timing test]\n🎧 Notta Problem – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
