@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T05:28:54.843910Z",
+  "generated_at": "2026-12-04T08:34:44.788504Z",
   "items": [
     {
       "id": "37e01940-0533-41ac-9cd9-0e2a3e8b7edb",
@@ -40,6 +40,52 @@
       "posts": [],
       "captions": {
         "instagram": "every frame is this program, run again\n🎧 Evil Close Quarters – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nlink in bio to stream Evil Close Quarters"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "625903b4-5715-4834-a980-b0ffb066ab66",
+      "scheduled_for": "2026-12-04T16:35:00-05:00",
+      "rendered_at": "2026-12-04T08:34:44.788504Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-04/625903b4-5715-4834-a980-b0ffb066ab66.mp4",
+      "caption": "same code every frame. only t changes.\n🎧 Evil Close Quarters – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.672,
+        "anchor_y": 0.456,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Evil Close Quarters by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "same code every frame. only t changes.\n🎧 Evil Close Quarters – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
       "status": "pending",
