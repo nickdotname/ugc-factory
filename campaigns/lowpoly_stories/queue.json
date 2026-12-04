@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-03T08:32:14.031159Z",
+  "generated_at": "2026-12-04T05:23:02.570939Z",
   "items": [
     {
-      "id": "8f5f2b48-da90-4965-a750-bfbdb096bc0a",
-      "scheduled_for": "2026-12-03T12:29:00-05:00",
-      "rendered_at": "2026-12-03T04:01:34.832586Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-03/8f5f2b48-da90-4965-a750-bfbdb096bc0a.mp4",
-      "caption": "nobody in town saw this coming\n🎧 Suspended – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nvoice: ai narration",
+      "id": "9c08419f-f607-4482-81f2-688b0e999fe2",
+      "scheduled_for": "2026-12-04T12:29:00-05:00",
+      "rendered_at": "2026-12-04T05:23:02.570939Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-04/9c08419f-f607-4482-81f2-688b0e999fe2.mp4",
+      "caption": "what if your house grew a room for every package you ordered\none rule, one town\nwhat if · low poly · 3d animation · blender\n🎧 Epilogue: Dismissal – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nvoice: ai narration",
       "title": null,
       "parts": {
         "hook": "hook_02.mp4",
@@ -16,8 +16,8 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.348,
-        "anchor_y": 0.454,
+        "anchor_x": 0.681,
+        "anchor_y": 0.746,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -28,52 +28,42 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "suspended",
+      "creative": "epilogue_dismissal",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Suspended by @close__quarters. the full album EDUCATION is linked in our bio",
+      "first_comment": "🎧 the song is Epilogue: Dismissal by @close__quarters, from their album EDUCATION",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "line"
       },
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-956fd246-bc5d-41b0-bca1-a4c364a8b3cf",
-          "last_error": null,
-          "scheduled_for": "2026-12-03T12:29:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "nobody in town saw this coming\n🎧 Suspended – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nSuspended is out now. link in bio to stream it\n\nvoice: ai narration"
+        "instagram": "what if your house grew a room for every package you ordered\none rule, one town\nwhat if · low poly · 3d animation · blender\n🎧 Epilogue: Dismissal – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nstream Epilogue: Dismissal: link in bio\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "effc8146-9b2b-474a-925e-24691ebe9f64",
-      "scheduled_for": "2026-12-03T17:59:00-05:00",
-      "rendered_at": "2026-12-03T04:01:34.832586Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-03/effc8146-9b2b-474a-925e-24691ebe9f64.mp4",
-      "caption": "the town has never recovered\n🎧 Myth of Sisyphus – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nvoice: ai narration",
+      "id": "5351929a-3335-4feb-bb47-9ab325ac8902",
+      "scheduled_for": "2026-12-04T17:59:00-05:00",
+      "rendered_at": "2026-12-04T05:23:02.570939Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-04/5351929a-3335-4feb-bb47-9ab325ac8902.mp4",
+      "caption": "what if gravity switched off every time someone sneezed\nthe town did not see this coming\nwhat if scenarios · low poly town · blender animation · 3d\n🎧 Evil Close Quarters – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nvoice: ai narration",
       "title": null,
       "parts": {
-        "hook": "hook_01.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.277,
-        "anchor_y": 0.301,
+        "anchor_x": 0.448,
+        "anchor_y": 0.291,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -84,31 +74,21 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "myth_of_sisyphus",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Myth of Sisyphus — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "first_comment": "song: Evil Close Quarters by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "line"
       },
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-2559e35d-420a-47bd-a350-78bf06b26ae4",
-          "last_error": null,
-          "scheduled_for": "2026-12-03T17:59:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "the town has never recovered\n🎧 Myth of Sisyphus – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nlink in bio to stream Myth of Sisyphus\n\nvoice: ai narration"
+        "instagram": "what if gravity switched off every time someone sneezed\nthe town did not see this coming\nwhat if scenarios · low poly town · blender animation · 3d\n🎧 Evil Close Quarters – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nEvil Close Quarters is out now. link in bio to stream it\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

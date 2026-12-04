@@ -599,6 +599,80 @@
       "caption_knobs": {
         "kw": "none"
       }
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-04T05:23:02.570939Z",
+      "item_id": "9c08419f-f607-4482-81f2-688b0e999fe2",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "what if your house grew a room for every package you ordered\none rule, one town\n🎧 Epilogue: Dismissal – @close__quarters #whatif #story #lowpoly #3danimation #blender",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {
+        "instagram": "what if your house grew a room for every package you ordered\none rule, one town\nwhat if · low poly · 3d animation · blender\n🎧 Epilogue: Dismissal – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nstream Epilogue: Dismissal: link in bio\n\nvoice: ai narration"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.681,
+        "anchor_y": 0.746,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-04T05:23:02.570939Z",
+      "item_id": "5351929a-3335-4feb-bb47-9ab325ac8902",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "what if gravity switched off every time someone sneezed\nthe town did not see this coming\n🎧 Evil Close Quarters – @close__quarters #whatif #story #lowpoly #3danimation #blender",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "what if gravity switched off every time someone sneezed\nthe town did not see this coming\nwhat if scenarios · low poly town · blender animation · 3d\n🎧 Evil Close Quarters – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nEvil Close Quarters is out now. link in bio to stream it\n\nvoice: ai narration"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.448,
+        "anchor_y": 0.291,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
     }
   ]
 }
