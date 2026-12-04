@@ -751,6 +751,80 @@
       "caption_knobs": {
         "kw": "brackets"
       }
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-04T08:32:03.689889Z",
+      "item_id": "12fb3f81-85e2-46d8-9877-b973bdd86316",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "pick one before it starts\n🎧 Epilogue: Dismissal – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {
+        "instagram": "pick one before it starts\n[maze algorithm] [pathfinding visualization] [computer science] [algorithms]\n🎧 Epilogue: Dismissal – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nEpilogue: Dismissal is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.687,
+        "anchor_y": 0.54,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-12-04T08:32:03.689889Z",
+      "item_id": "fc3101e9-d824-499d-95c7-2223f562ce1f",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the slow one is trying its best\n🎧 Recess (Rewind) – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "creative": "recess_rewind",
+      "captions": {
+        "instagram": "the slow one is trying its best\nsorting visualized · algorithms · coding · computer science\n🎧 Recess (Rewind) – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nlink in bio to stream Recess (Rewind)"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.548,
+        "anchor_y": 0.26,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
     }
   ]
 }
