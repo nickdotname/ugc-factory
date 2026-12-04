@@ -41,9 +41,9 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-5fc69c8a-2414-4d55-98b1-08ddd5d5e3a0",
           "last_error": null,
           "scheduled_for": "2026-12-04T12:29:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "what if your house grew a room for every package you ordered\none rule, one town\nwhat if · low poly · 3d animation · blender\n🎧 Epilogue: Dismissal – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nstream Epilogue: Dismissal: link in bio\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
