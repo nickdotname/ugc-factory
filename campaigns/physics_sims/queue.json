@@ -209,18 +209,18 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-04T16:49:00-05:00"
         }
       ],
       "captions": {
         "instagram": "a lattice boltzmann wind tunnel, gusting with the drums\n🎧 Myth of Sisyphus – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
