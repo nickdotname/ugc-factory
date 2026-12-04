@@ -153,9 +153,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b5dc46db-88ac-4b1b-bf68-d66f9260575c",
           "last_error": null,
           "scheduled_for": "2026-12-04T19:25:00-05:00"
         }
@@ -164,7 +164,7 @@
         "instagram": "archive footage, new monospace\n🎧 Recess (Rewind) – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nRecess (Rewind) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
