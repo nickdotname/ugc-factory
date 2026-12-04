@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T05:24:56.302511Z",
+  "generated_at": "2026-12-04T08:33:21.249178Z",
   "items": [
     {
       "id": "476db65f-e79b-4c99-86fd-3eea50abeccc",
@@ -40,6 +40,52 @@
       "posts": [],
       "captions": {
         "instagram": "scooped, swirled or poured: the dish always comes back\n🎧 Prologue: Before – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Prologue: Before: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "9a330a7a-85a4-40df-a657-2c2c2df22be7",
+      "scheduled_for": "2026-12-04T17:54:00-05:00",
+      "rendered_at": "2026-12-04T08:33:21.249178Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-04/9a330a7a-85a4-40df-a657-2c2c2df22be7.mp4",
+      "caption": "calm, then not, then calm again\nferrofluid simulation · satisfying video · creative coding\n🎧 Passage (Waiting) – @close__quarters #ferrofluid #satisfying #oddlysatisfying #simulation #magnet",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.442,
+        "anchor_y": 0.458,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Passage (Waiting) · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "calm, then not, then calm again\nferrofluid simulation · satisfying video · creative coding\n🎧 Passage (Waiting) – @close__quarters #ferrofluid #satisfying #oddlysatisfying #simulation #magnet\n\nPassage (Waiting) is out now. link in bio to stream it"
       },
       "titles": {},
       "status": "pending",

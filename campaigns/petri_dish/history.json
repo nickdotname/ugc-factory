@@ -969,6 +969,43 @@
       "caption_knobs": {
         "kw": "none"
       }
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-04T08:33:21.249178Z",
+      "item_id": "9a330a7a-85a4-40df-a657-2c2c2df22be7",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "calm, then not, then calm again\n🎧 Passage (Waiting) – @close__quarters #ferrofluid #satisfying #oddlysatisfying #simulation #magnet",
+      "title": null,
+      "creative": "passage_waiting",
+      "captions": {
+        "instagram": "calm, then not, then calm again\nferrofluid simulation · satisfying video · creative coding\n🎧 Passage (Waiting) – @close__quarters #ferrofluid #satisfying #oddlysatisfying #simulation #magnet\n\nPassage (Waiting) is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.442,
+        "anchor_y": 0.458,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
     }
   ]
 }
