@@ -97,9 +97,9 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a8a7d74a-84c9-400b-9b05-c633e9dd5666",
           "last_error": null,
           "scheduled_for": "2026-12-05T12:12:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "someone made this by hand, every line of it\n[art history] [public domain art] [museum] [art details]\n🎧 Evil Close Quarters – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
