@@ -97,18 +97,18 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-04T17:54:00-05:00"
         }
       ],
       "captions": {
         "instagram": "calm, then not, then calm again\nferrofluid simulation · satisfying video · creative coding\n🎧 Passage (Waiting) – @close__quarters #ferrofluid #satisfying #oddlysatisfying #simulation #magnet\n\nPassage (Waiting) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
