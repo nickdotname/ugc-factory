@@ -41,9 +41,9 @@
         {
           "account": "glitch_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ad55a023-a25b-4de8-a5c3-46e886f3ed76",
           "last_error": null,
           "scheduled_for": "2026-12-04T12:38:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "the old shot drags across the new one, then lets go\n[datamosh] [nasa footage] [space] [glitch art]\n🎧 Silver and Gold – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nSilver and Gold is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
