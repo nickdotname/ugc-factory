@@ -41,9 +41,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-02367b59-cf85-4eb6-8f57-f0c1ffc3a008",
           "last_error": null,
           "scheduled_for": "2026-12-04T12:50:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "pickup game, two on two, kept in time by the drums\n[pixel art] [isometric pixel art] [basketball court] [generative art]\n🎧 Suspended – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Suspended: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
