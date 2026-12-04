@@ -97,9 +97,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c1c2fb52-9da0-4560-8385-0814b62600cd",
           "last_error": null,
           "scheduled_for": "2026-12-04T16:44:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "this one takes a second to hit\n🎧 Fixation – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nFixation is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
