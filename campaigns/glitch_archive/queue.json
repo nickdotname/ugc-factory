@@ -97,9 +97,9 @@
         {
           "account": "glitch_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6b545bdc-ba2c-4070-9afb-1fafcbb04e68",
           "last_error": null,
           "scheduled_for": "2026-12-04T18:08:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "what a broken keyframe looks like, on the beat\n[datamosh] [rocket league] [glitch effect] [glitch art]\n🎧 Notta Problem – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
