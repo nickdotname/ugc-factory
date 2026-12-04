@@ -41,9 +41,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b5f59007-2a91-418f-8324-b056bbfb1db5",
           "last_error": null,
           "scheduled_for": "2026-12-04T12:55:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "every frame is this program, run again\n🎧 Evil Close Quarters – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
