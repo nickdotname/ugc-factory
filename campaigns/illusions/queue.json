@@ -153,9 +153,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-785d54bb-ed17-4a07-8c60-5d29734a19bf",
           "last_error": null,
           "scheduled_for": "2026-12-04T18:56:00-05:00"
         }
@@ -164,7 +164,7 @@
         "instagram": "sound on. your eyes will argue with you\n[ames window] [rotating trapezoid] [optical illusion] [perception]\n🎧 Full Ride – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
