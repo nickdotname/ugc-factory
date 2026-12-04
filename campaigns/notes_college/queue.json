@@ -91,16 +91,16 @@
         {
           "account": "college_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-3a5fd1e9-c80d-4c9c-9a40-964c1fd92af2",
           "last_error": null,
           "scheduled_for": "2026-12-04T17:52:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
