@@ -97,9 +97,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-978e1156-56b5-42f1-9e59-a127cf482db8",
           "last_error": null,
           "scheduled_for": "2026-12-04T15:45:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "public-domain reels, set in monospace\n[silent comedy] [silent film] [ascii art] [public domain film]\n🎧 Full Ride – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
