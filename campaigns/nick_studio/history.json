@@ -813,6 +813,41 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-04T08:32:15.275011Z",
+      "item_id": "3f726d60-e48c-4ccc-b982-afea80ba6a35",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "read it before you hear it.\nEvil Close Quarters by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "read it before you hear it.\nEvil Close Quarters by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nstream Evil Close Quarters: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.721,
+        "anchor_y": 0.617,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
