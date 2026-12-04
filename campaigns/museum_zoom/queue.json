@@ -41,9 +41,9 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e259d550-70d4-4fca-a52a-2798f1687574",
           "last_error": null,
           "scheduled_for": "2026-12-04T17:42:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "you never notice this part\n🎧 Epilogue: Dismissal – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nlink in bio to stream Epilogue: Dismissal"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
