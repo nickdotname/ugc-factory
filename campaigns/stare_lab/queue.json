@@ -41,9 +41,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d34dc840-276c-45ea-9d05-d9ce6c9fc1d6",
           "last_error": null,
           "scheduled_for": "2026-12-04T12:37:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "hold your eyes still long enough and the picture changes without changing\n[color illusion] [afterimage] [stare at the dot] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
