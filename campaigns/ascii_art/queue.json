@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T08:32:55.981919Z",
+  "generated_at": "2026-12-04T05:24:25.997776Z",
   "items": [
     {
       "id": "6dffef11-2c00-4537-b396-1b81a97418a5",
@@ -58,31 +58,31 @@
       "last_error": null
     },
     {
-      "id": "5201023c-9dce-45ea-9374-20590d8b0efa",
-      "scheduled_for": "2026-12-03T12:50:00-05:00",
-      "rendered_at": "2026-12-03T04:00:33.849918Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-03/5201023c-9dce-45ea-9374-20590d8b0efa.mp4",
-      "caption": "made of nothing but ASCII\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
+      "id": "d955bc06-04d9-4b79-955e-9586bf55a4b2",
+      "scheduled_for": "2026-12-04T12:50:00-05:00",
+      "rendered_at": "2026-12-04T05:24:25.997776Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-04/d955bc06-04d9-4b79-955e-9586bf55a4b2.mp4",
+      "caption": "the diver jumps on the big hit and lands two beats later\npixel art · isometric pixel art · bridge · generative art\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.687,
-        "anchor_y": 0.587,
+        "anchor_x": 0.401,
+        "anchor_y": 0.609,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
       "creative": "notta_problem",
       "overlay": null,
@@ -91,102 +91,36 @@
       "variants": {},
       "first_comment": "music: Notta Problem · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "line"
       },
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-56d2e2fb-eb6b-4ed1-a708-df97a1fff0e9",
-          "last_error": null,
-          "scheduled_for": "2026-12-03T12:50:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "made of nothing but ASCII\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nstream Notta Problem: link in bio"
+        "instagram": "the diver jumps on the big hit and lands two beats later\npixel art · isometric pixel art · bridge · generative art\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "96a50717-01ff-4eb9-b29c-cedfb22b0af6",
-      "scheduled_for": "2026-12-03T15:02:00-05:00",
-      "rendered_at": "2026-12-03T04:00:33.849918Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-03/96a50717-01ff-4eb9-b29c-cedfb22b0af6.mp4",
-      "caption": "one rider off or on, every beat the doors are open\n🎧 Myth of Sisyphus – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "id": "32f109a6-3b85-47ad-bffa-3cf1b1212ff1",
+      "scheduled_for": "2026-12-04T15:02:00-05:00",
+      "rendered_at": "2026-12-04T05:24:25.997776Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-04/32f109a6-3b85-47ad-bffa-3cf1b1212ff1.mp4",
+      "caption": "Every letter here is placed by code. sound on.\n[ascii art] [galaxy] [generative art] [creative coding]\n🎧 Prologue: Before – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_09.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.409,
-        "anchor_y": 0.289,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Myth of Sisyphus — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-57b9665e-035b-4844-b9ba-e8cbc278bd12",
-          "last_error": null,
-          "scheduled_for": "2026-12-03T15:02:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "one rider off or on, every beat the doors are open\n🎧 Myth of Sisyphus – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nMyth of Sisyphus is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "833c8095-381a-4c2e-8969-1ac0d2768cd7",
-      "scheduled_for": "2026-12-03T17:14:00-05:00",
-      "rendered_at": "2026-12-03T08:32:55.981919Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-03/833c8095-381a-4c2e-8969-1ac0d2768cd7.mp4",
-      "caption": "a tennis rally played by the drums\npixel art · isometric pixel art · tennis court · generative art\n🎧 Talk – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.293,
-        "anchor_y": 0.381,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.407,
+        "anchor_y": 0.275,
+        "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
@@ -196,31 +130,21 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "talk",
+      "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Talk – @close__quarters (EDUCATION, out now)",
+      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {
-        "kw": "line"
+        "kw": "brackets"
       },
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-3da5cb2b-d823-42bb-a538-59b9962b413a",
-          "last_error": null,
-          "scheduled_for": "2026-12-03T17:14:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "a tennis rally played by the drums\npixel art · isometric pixel art · tennis court · generative art\n🎧 Talk – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Talk"
+        "instagram": "Every letter here is placed by code. sound on.\n[ascii art] [galaxy] [generative art] [creative coding]\n🎧 Prologue: Before – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
