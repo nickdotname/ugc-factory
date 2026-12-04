@@ -321,6 +321,11 @@
 "followers": 6,
 "follows": 13,
 "media": 14
+},
+"2026-12-04": {
+"followers": 6,
+"follows": 13,
+"media": 16
 }
 },
 "nickdotname_ig": {
@@ -632,6 +637,11 @@
 "followers": 3,
 "follows": 4,
 "media": 14
+},
+"2026-12-04": {
+"followers": 3,
+"follows": 4,
+"media": 16
 }
 },
 "vintage_ig": {
@@ -681,8 +691,13 @@
 "followers": 5,
 "follows": 21,
 "media": 15
+},
+"2026-12-04": {
+"followers": 5,
+"follows": 23,
+"media": 17
 }
 }
 },
-"updated": "2026-12-04T00:10:58.570054Z"
+"updated": "2026-12-04T00:31:07.595942Z"
 }
