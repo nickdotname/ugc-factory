@@ -763,6 +763,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "prologue",
+   "file": "prologue_s03_notes_college_552994.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "notes_college",
+   "seed": 552994,
+   "window": [
+    78.37,
+    84.92
+   ],
+   "plan": {
+    "caption": "my roommate's boyfriend has been \"visiting\" since september",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "c024",
+    "kind": "friend",
+    "look": "sky",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.61,
+    "bass": 0.71,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_notes_college_74879.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "notes_college",
+   "seed": 74879,
+   "window": [
+    139.61,
+    148.38
+   ],
+   "plan": {
+    "caption": "group project went from zoom call to cracking real quick",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c010",
+    "kind": "self",
+    "look": "sky",
+    "ink": "white",
+    "face": "tall",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.82,
+    "bass": 0.15,
+    "other": 0.5
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -820,13 +888,11 @@
     "c047",
     "c048",
     "c051",
-    "c052",
     "c053",
     "c054",
     "c055",
     "c056",
     "c057",
-    "c059",
     "c060",
     "c061",
     "c062"

@@ -901,6 +901,99 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_tests8_965798.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "tests8",
+   "seed": 965798,
+   "window": [
+    99.48,
+    119.15
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "cups",
+    "world": "cave",
+    "crt": "false",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_tests8_7949.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "tests8",
+   "seed": 7949,
+   "window": [
+    67.12,
+    82.67
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "beat",
+    "world": "cave",
+    "crt": "false",
+    "opener": "hit",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.48,
+    "bass": 0.72,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_tests8_76028.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "tests8",
+   "seed": 76028,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "memory",
+    "world": "cave",
+    "crt": "true",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {

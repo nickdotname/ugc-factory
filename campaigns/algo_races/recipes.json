@@ -781,6 +781,79 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_race_874588.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "race",
+   "seed": 874588,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "paths",
+    "beats": "24",
+    "theme": "synth",
+    "font": "poppins",
+    "grid": "grid",
+    "shake": "0.6",
+    "glow": "1.0",
+    "chip": "tag",
+    "maze": "dfs-greedy-astar",
+    "opener": "punch",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_race_971807.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "race",
+   "seed": 971807,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "sorts",
+    "beats": "24",
+    "theme": "mono",
+    "font": "inter",
+    "grid": "grid",
+    "shake": "1.3",
+    "glow": "0.6",
+    "chip": "pill",
+    "lineup": "classic",
+    "bars_look": "dots",
+    "opener": "typed",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {

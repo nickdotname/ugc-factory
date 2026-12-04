@@ -1778,6 +1778,183 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_ascii_309922.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "ascii",
+   "seed": 309922,
+   "window": [
+    31.99,
+    45.74
+   ],
+   "plan": {
+    "looks": {
+     "court_surface": "grass",
+     "court_rally": "crosscourt",
+     "court_kit": "4",
+     "court_crowd": "2",
+     "pixel_camera": "right",
+     "pixel_zoom": "near"
+    }
+   },
+   "knobs": {
+    "scene": "court",
+    "pixel_cuts": "bars",
+    "pixel_sky": "dusk",
+    "pixel_weather": "clear",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.29,
+    "bass": 0.15,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_ascii_540919.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "ascii",
+   "seed": 540919,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": {
+    "looks": {
+     "subway_band": "blue",
+     "subway_stripe": "orange",
+     "pixel_camera": "left",
+     "pixel_zoom": "wide"
+    }
+   },
+   "knobs": {
+    "scene": "subway",
+    "pixel_cuts": "bars",
+    "pixel_sky": "night",
+    "pixel_weather": "snow",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_ascii_905399.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "ascii",
+   "seed": 905399,
+   "window": [
+    3.3,
+    25.83
+   ],
+   "plan": {
+    "looks": {
+     "bridge_season": "late",
+     "bridge_roof": "green",
+     "pixel_camera": "right",
+     "pixel_zoom": "wide"
+    }
+   },
+   "knobs": {
+    "scene": "bridge",
+    "pixel_cuts": "bars",
+    "pixel_sky": "night",
+    "pixel_weather": "snow",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_ascii_613645.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "ascii",
+   "seed": 613645,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "jelly",
+    "ramp": "dense",
+    "palette": "ember",
+    "layout": "clean",
+    "sparks": "1.0",
+    "outline": "rim",
+    "cell": "big",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_ascii_485105.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "ascii",
+   "seed": 485105,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "goldfish",
+    "ramp": "classic",
+    "palette": "reef",
+    "layout": "clean",
+    "sparks": "0.5",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {

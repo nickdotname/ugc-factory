@@ -1257,6 +1257,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "prologue",
+   "file": "prologue_s09_notes_321894.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "notes",
+   "seed": 321894,
+   "window": [
+    190.55,
+    197.1
+   ],
+   "plan": {
+    "caption": "you're the friend i send songs to at 2am and never explain. this is one of them",
+    "kind": "song"
+   },
+   "knobs": {
+    "line": "n086",
+    "kind": "song",
+    "look": "dusk",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.74,
+    "bass": 0.53,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_notes_524682.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "notes",
+   "seed": 524682,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "caption": "\"what are we\" is crazy when i don't even know what i'm having for dinner",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n004",
+    "kind": "self",
+    "look": "dusk",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -1299,7 +1367,6 @@
     "n021",
     "n022",
     "n023",
-    "n024",
     "n025",
     "n027",
     "n028",
@@ -1310,7 +1377,6 @@
     "n034",
     "n035",
     "n037",
-    "n038",
     "n040",
     "n041",
     "n042",

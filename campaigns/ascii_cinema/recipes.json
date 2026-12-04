@@ -86,7 +86,13 @@
     "rs_25_engine_test_2025",
     "saturn_v_launch",
     "testing_our_mega_moon_rocket_and_g_2022",
-    "titan_ii_launch_2002"
+    "titan_ii_launch_2002",
+    "besler_steam_vehicles",
+    "command_performance",
+    "master_hands",
+    "miracle_on_the_delaware",
+    "this_is_my_railroad",
+    "wheels_of_progress"
    ],
    "glyph": [
     "ink",
@@ -1603,6 +1609,182 @@
     ]
    ],
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "talk",
+   "file": "talk_s07_cinema_17392.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "cinema",
+   "seed": 17392,
+   "window": [
+    151.31,
+    157.21
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "machine",
+    "look": "phosphor",
+    "crt": "on",
+    "glyph": "shape",
+    "cell": "big",
+    "film": "this_is_my_railroad",
+    "opener": "print",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.24,
+    "drums": 0.82,
+    "bass": 0.72,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "prelinger:ThisIsMy1940",
+    "prelinger:Wheelsof1950"
+   ],
+   "segments": [
+    [
+     "prelinger:ThisIsMy1940",
+     200.17,
+     203.67
+    ],
+    [
+     "prelinger:Wheelsof1950",
+     211.73,
+     214.13
+    ]
+   ],
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_cinema_960323.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "cinema",
+   "seed": 960323,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "machine",
+    "look": "amber",
+    "crt": "on",
+    "glyph": "shape",
+    "cell": "big",
+    "film": "besler_steam_vehicles",
+    "opener": "print",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "prelinger:BeslerCo1932",
+    "prelinger:Wheelsof1950"
+   ],
+   "segments": [
+    [
+     "prelinger:BeslerCo1932",
+     179.63,
+     182.87
+    ],
+    [
+     "prelinger:Wheelsof1950",
+     207.77,
+     211.03
+    ],
+    [
+     "prelinger:BeslerCo1932",
+     179.63,
+     182.97
+    ],
+    [
+     "prelinger:BeslerCo1932",
+     179.63,
+     182.8
+    ],
+    [
+     "prelinger:BeslerCo1932",
+     179.63,
+     182.93
+    ],
+    [
+     "prelinger:BeslerCo1932",
+     178.03,
+     179.63
+    ]
+   ],
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "suspended",
+   "file": "suspended_s01_cinema_773735.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "cinema",
+   "seed": 773735,
+   "window": [
+    16.31,
+    28.62
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "machine",
+    "look": "paper",
+    "crt": "on",
+    "glyph": "ink",
+    "cell": "big",
+    "film": "besler_steam_vehicles",
+    "opener": "print",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.83,
+    "bass": 0.41,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "prelinger:BeslerCo1932"
+   ],
+   "segments": [
+    [
+     "prelinger:BeslerCo1932",
+     414.87,
+     417.07
+    ],
+    [
+     "prelinger:BeslerCo1932",
+     414.87,
+     417.93
+    ],
+    [
+     "prelinger:BeslerCo1932",
+     414.87,
+     417.97
+    ],
+    [
+     "prelinger:BeslerCo1932",
+     414.87,
+     418.8
+    ]
+   ],
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {
@@ -1614,8 +1796,8 @@
     "comedy": 1.0
    },
    "cell": {
-    "small": 1.0,
-    "big": 3.0
+    "small": 5.0,
+    "big": 1.0
    },
    "look": {
     "paper": 1.0,
@@ -1628,8 +1810,8 @@
     "off": 1.0
    },
    "glyph": {
-    "ink": 1.0,
-    "shape": 3.0
+    "ink": 5.0,
+    "shape": 1.0
    }
   }
  },
@@ -1656,13 +1838,14 @@
     "off"
    ],
    "film": [
-    "artemis_ii_launch_2026",
-    "atlas_v_rollout_2021",
-    "rs_25_engine_test",
-    "rs_25_engine_test_2025",
-    "saturn_v_launch",
-    "testing_our_mega_moon_rocket_and_g_2022",
-    "titan_ii_launch_2002"
+    "besler_steam_vehicles",
+    "big_trains_rolling",
+    "command_performance",
+    "master_hands",
+    "miracle_on_the_delaware",
+    "the_big_train",
+    "this_is_my_railroad",
+    "wheels_of_progress"
    ],
    "glyph": [
     "ink",

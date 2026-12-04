@@ -1459,6 +1459,157 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_illusion_489644.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 489644,
+   "window": [
+    39.07,
+    47.75
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "mug",
+    "palette": "ice",
+    "ask": "flip",
+    "phase": "pct",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.61,
+    "bass": 0.53,
+    "other": 0.79
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "fixation",
+   "file": "fixation_s01_illusion_638987.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 638987,
+   "window": [
+    12.37,
+    20.36
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "donut",
+    "palette": "bone",
+    "ask": "which",
+    "phase": "secs",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.02,
+    "drums": 0.05,
+    "bass": 0.03,
+    "other": 0.42
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_illusion_708228.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 708228,
+   "window": [
+    16.31,
+    23.07
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "note",
+    "palette": "ember",
+    "ask": "which",
+    "phase": "secs",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.93,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "full_ride",
+   "file": "full-ride_s01_illusion_851807.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 851807,
+   "window": [
+    19.35,
+    26.99
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "acid",
+    "phase": "secs",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.66,
+    "bass": 0.72,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_illusion_271470.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 271470,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "ember",
+    "phase": "secs",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {

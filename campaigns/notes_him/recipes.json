@@ -1216,6 +1216,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_notes_him_225952.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "notes_him",
+   "seed": 225952,
+   "window": [
+    77.14,
+    100.13
+   ],
+   "plan": {
+    "caption": "you film every slam and none of the lands. i've seen your camera roll. i know what you are",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m111",
+    "kind": "self",
+    "look": "meadow",
+    "ink": "white",
+    "face": "strong",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.57,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "prologue",
+   "file": "prologue_s08_notes_him_108840.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "notes_him",
+   "seed": 108840,
+   "window": [
+    176.13,
+    189.22
+   ],
+   "plan": {
+    "caption": "the rain cancels skate plans faster than a girl cancels a first date",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m081",
+    "kind": "self",
+    "look": "meadow",
+    "ink": "white",
+    "face": "strong",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {
@@ -1247,7 +1315,6 @@
     "m036",
     "m037",
     "m038",
-    "m039",
     "m042",
     "m043",
     "m044",
@@ -1286,7 +1353,6 @@
     "m102",
     "m103",
     "m106",
-    "m107",
     "m108",
     "m109",
     "m110",

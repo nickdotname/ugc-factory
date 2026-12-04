@@ -1567,6 +1567,354 @@
     ]
    ],
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_toon_437850.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "toon",
+   "seed": 437850,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "cut",
+    "stutter": "on",
+    "wash": "cream",
+    "frame": "full",
+    "caption": "words",
+    "opener": "hit",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:SwingYouSinners",
+    "silent:kokos-earth-control"
+   ],
+   "segments": [
+    [
+     "silent:kokos-earth-control",
+     71.47,
+     72.77
+    ],
+    [
+     "silent:SwingYouSinners",
+     214.63,
+     215.8
+    ],
+    [
+     "silent:kokos-earth-control",
+     71.47,
+     72.7
+    ],
+    [
+     "silent:SwingYouSinners",
+     329.03,
+     330.37
+    ],
+    [
+     "silent:kokos-earth-control",
+     71.47,
+     72.77
+    ],
+    [
+     "silent:SwingYouSinners",
+     97.77,
+     99.03
+    ],
+    [
+     "silent:kokos-earth-control",
+     71.47,
+     72.77
+    ],
+    [
+     "silent:kokos-earth-control",
+     71.47,
+     72.77
+    ],
+    [
+     "silent:kokos-earth-control",
+     71.47,
+     72.7
+    ],
+    [
+     "silent:kokos-earth-control",
+     71.47,
+     72.73
+    ],
+    [
+     "silent:kokos-earth-control",
+     71.47,
+     72.77
+    ],
+    [
+     "silent:kokos-earth-control",
+     71.47,
+     72.7
+    ],
+    [
+     "silent:kokos-earth-control",
+     71.47,
+     72.8
+    ],
+    [
+     "silent:kokos-earth-control",
+     71.47,
+     72.67
+    ],
+    [
+     "silent:kokos-earth-control",
+     71.47,
+     72.8
+    ],
+    [
+     "silent:kokos-earth-control",
+     71.47,
+     72.73
+    ],
+    [
+     "silent:kokos-earth-control",
+     71.47,
+     72.77
+    ],
+    [
+     "silent:kokos-earth-control",
+     71.47,
+     72.73
+    ],
+    [
+     "silent:kokos-earth-control",
+     71.47,
+     72.63
+    ],
+    [
+     "silent:kokos-earth-control",
+     70.53,
+     71.87
+    ]
+   ],
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "full_ride",
+   "file": "full-ride_s03_toon_741184.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "toon",
+   "seed": 741184,
+   "window": [
+    58.83,
+    72.59
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat",
+    "punch": "cut",
+    "stutter": "off",
+    "wash": "bw",
+    "frame": "full",
+    "caption": "hook",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.7,
+    "bass": 0.71,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:FindingH1929",
+    "silent:PuddlePranks1930UbIwerks"
+   ],
+   "segments": [
+    [
+     "silent:FindingH1929",
+     276.57,
+     277.8
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     249.03,
+     249.83
+    ],
+    [
+     "silent:FindingH1929",
+     429.53,
+     430.3
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     161.67,
+     162.47
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     69.3,
+     70.07
+    ],
+    [
+     "silent:FindingH1929",
+     276.57,
+     277.33
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     161.67,
+     162.47
+    ],
+    [
+     "silent:FindingH1929",
+     276.6,
+     277.37
+    ],
+    [
+     "silent:FindingH1929",
+     276.6,
+     277.4
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     156.73,
+     157.5
+    ],
+    [
+     "silent:FindingH1929",
+     277.33,
+     278.13
+    ],
+    [
+     "silent:FindingH1929",
+     276.6,
+     277.37
+    ],
+    [
+     "silent:FindingH1929",
+     277.33,
+     278.13
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     69.87,
+     70.63
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     69.8,
+     70.6
+    ],
+    [
+     "silent:FindingH1929",
+     276.57,
+     277.33
+    ],
+    [
+     "silent:FindingH1929",
+     277.33,
+     278.13
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     156.73,
+     157.5
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     165.5,
+     166.3
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     161.53,
+     162.3
+    ],
+    [
+     "silent:FindingH1929",
+     276.6,
+     277.37
+    ],
+    [
+     "silent:FindingH1929",
+     276.57,
+     277.37
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     69.3,
+     70.07
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     69.8,
+     70.6
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     249.23,
+     250.0
+    ],
+    [
+     "silent:FindingH1929",
+     276.57,
+     277.37
+    ],
+    [
+     "silent:FindingH1929",
+     269.63,
+     270.4
+    ],
+    [
+     "silent:FindingH1929",
+     429.67,
+     430.47
+    ],
+    [
+     "silent:FindingH1929",
+     276.57,
+     277.33
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     249.03,
+     249.83
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     165.53,
+     166.3
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     165.53,
+     166.33
+    ],
+    [
+     "silent:FindingH1929",
+     269.63,
+     270.4
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     160.53,
+     161.63
+    ]
+   ],
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {
@@ -1591,7 +1939,7 @@
     "full": 2.0
    },
    "caption": {
-    "words": 4.0,
+    "words": 0.0,
     "hook": 3.0,
     "none": 0.0
    }

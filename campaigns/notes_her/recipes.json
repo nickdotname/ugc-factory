@@ -1250,6 +1250,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "full_ride",
+   "file": "full-ride_s02_notes_her_996868.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "notes_her",
+   "seed": 996868,
+   "window": [
+    35.25,
+    49.01
+   ],
+   "plan": {
+    "caption": "my aesthetic is \"has five water bottles and drinks none of them\"",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "h045",
+    "kind": "friend",
+    "look": "rainbow",
+    "ink": "white",
+    "face": "strong",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_notes_her_340945.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "notes_her",
+   "seed": 340945,
+   "window": [
+    74.45,
+    81.33
+   ],
+   "plan": {
+    "caption": "the group chat has had \"wine night?\" pinned since march. i'm calling it. friday",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "h076",
+    "kind": "friend",
+    "look": "rainbow",
+    "ink": "white",
+    "face": "strong",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.39,
+    "bass": 0.5,
+    "other": 0.79
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -1281,7 +1349,6 @@
     "h007",
     "h009",
     "h018",
-    "h020",
     "h024",
     "h026",
     "h028",
@@ -1290,7 +1357,6 @@
     "h035",
     "h037",
     "h038",
-    "h039",
     "h040",
     "h042",
     "h045",

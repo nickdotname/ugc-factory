@@ -1,10 +1,146 @@
 {
- "2026-11-22": {
-  "cq": 9,
-  "dc": 13,
-  "direct": 4,
-  "nostalgia": 12,
-  "other": 1,
-  "psy": 13
+ "2026-11-28": {},
+ "2026-11-29": {},
+ "2026-11-30": {},
+ "2026-12-01": {},
+ "2026-12-02": {},
+ "2026-12-03": {
+  "8bit": 6,
+  "ascii": 3,
+  "cinema": 4,
+  "college": 4,
+  "date": 6,
+  "direct": 40,
+  "earth": 6,
+  "glitch": 4,
+  "her": 4,
+  "him": 2,
+  "illusions": 10,
+  "lowpoly": 7,
+  "notes": 3,
+  "other": 14,
+  "petri": 6,
+  "physics": 7,
+  "rocket": 6,
+  "tinycode": 6,
+  "toon": 5
+ },
+ "2026-12-04": {
+  "direct": 2,
+  "other": 22
+ },
+ "last": {
+  "8bit": {
+   "app": "browser",
+   "at": "2026-12-03T20:52:18.885Z"
+  },
+  "ascii": {
+   "app": "browser",
+   "at": "2026-12-03T20:23:44.977Z"
+  },
+  "cinema": {
+   "app": "browser",
+   "at": "2026-12-03T20:21:00.848Z"
+  },
+  "college": {
+   "app": "browser",
+   "at": "2026-12-03T20:19:49.347Z"
+  },
+  "date": {
+   "app": "browser",
+   "at": "2026-12-03T20:53:05.364Z"
+  },
+  "direct": {
+   "app": "browser",
+   "at": "2026-12-04T05:03:51.539Z"
+  },
+  "earth": {
+   "app": "browser",
+   "at": "2026-12-03T20:10:27.677Z"
+  },
+  "glitch": {
+   "app": "browser",
+   "at": "2026-12-03T20:14:18.399Z"
+  },
+  "her": {
+   "app": "browser",
+   "at": "2026-12-03T20:18:40.811Z"
+  },
+  "him": {
+   "app": "browser",
+   "at": "2026-12-03T20:13:36.312Z"
+  },
+  "illusions": {
+   "app": "browser",
+   "at": "2026-12-03T20:50:38.560Z"
+  },
+  "lowpoly": {
+   "app": "browser",
+   "at": "2026-12-03T20:50:02.593Z"
+  },
+  "notes": {
+   "app": "browser",
+   "at": "2026-12-03T20:15:34.753Z"
+  },
+  "other": {
+   "app": "browser",
+   "at": "2026-12-04T05:04:02.752Z"
+  },
+  "petri": {
+   "app": "browser",
+   "at": "2026-12-03T20:51:41.977Z"
+  },
+  "physics": {
+   "app": "browser",
+   "at": "2026-12-03T20:25:31.673Z"
+  },
+  "rocket": {
+   "app": "browser",
+   "at": "2026-12-03T20:49:57.749Z"
+  },
+  "tinycode": {
+   "app": "browser",
+   "at": "2026-12-03T20:49:50.164Z"
+  },
+  "toon": {
+   "app": "browser",
+   "at": "2026-12-03T21:01:53.452Z"
+  }
+ },
+ "out": {
+  "direct": {
+   "spotify": 12
+  },
+  "earth": {
+   "spotify": 6
+  },
+  "other": {
+   "apple": 1,
+   "more": 1,
+   "site": 1,
+   "spotify": 2,
+   "youtube": 1
+  }
+ },
+ "week": {
+  "8bit": 6,
+  "ascii": 3,
+  "cinema": 4,
+  "college": 4,
+  "date": 6,
+  "direct": 42,
+  "earth": 6,
+  "glitch": 4,
+  "her": 4,
+  "him": 2,
+  "illusions": 10,
+  "lowpoly": 7,
+  "notes": 3,
+  "other": 36,
+  "petri": 6,
+  "physics": 7,
+  "rocket": 6,
+  "tinycode": 6,
+  "toon": 5
  }
 }

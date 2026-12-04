@@ -817,6 +817,80 @@
     "cleveland:135840"
    ],
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "talk",
+   "file": "talk_s02_zoom_759410.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "zoom",
+   "seed": 759410,
+   "window": [
+    53.85,
+    61.72
+   ],
+   "plan": null,
+   "knobs": {
+    "work": "cleveland:107251",
+    "dive": "snap",
+    "mark": "none",
+    "wall": "blur",
+    "tour": "one",
+    "build": "none",
+    "hook": "who",
+    "opener": "punch",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.85,
+    "bass": 0.78,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "cleveland:107251"
+   ],
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_zoom_105514.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "zoom",
+   "seed": 105514,
+   "window": [
+    84.83,
+    91.21
+   ],
+   "plan": null,
+   "knobs": {
+    "work": "cleveland:123401",
+    "dive": "glide",
+    "mark": "none",
+    "wall": "gallery",
+    "tour": "two",
+    "build": "tiles",
+    "hook": "where",
+    "opener": "punch",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.85,
+    "bass": 0.71,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "cleveland:123401"
+   ],
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {

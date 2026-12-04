@@ -1257,6 +1257,42 @@
     "pexels:5827624"
    ],
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "full_ride",
+   "file": "full-ride_s02_nyc_969233.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "nyc",
+   "seed": 969233,
+   "window": [
+    33.59,
+    39.71
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "meme",
+    "meme": "10",
+    "mood": "snow",
+    "look": "film",
+    "pace": "bar",
+    "opener": "rec",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.7,
+    "bass": 0.7,
+    "other": 0.42
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "pexels:30512848",
+    "pexels:34677974"
+   ],
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -1329,7 +1365,6 @@
     "0",
     "1",
     "2",
-    "3",
     "6",
     "7",
     "8",
@@ -1358,8 +1393,7 @@
     "33",
     "34",
     "35",
-    "36",
-    "37"
+    "36"
    ],
    "opener": [
     "none",

@@ -95,6 +95,18 @@
     "none",
     "typed",
     "punch"
+   ],
+   "vessel": [
+    "flask",
+    "bottle",
+    "guitar",
+    "bulb"
+   ],
+   "paint": [
+    "candy",
+    "neon",
+    "ocean",
+    "sunset"
    ]
   },
   "stopit": {
@@ -2142,6 +2154,182 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "talk",
+   "file": "talk_s01_physics_433616.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "physics",
+   "seed": 433616,
+   "window": [
+    32.99,
+    44.79
+   ],
+   "plan": {
+    "looks": {
+     "rings": 5000,
+     "ring_palette": "silver",
+     "ring_weight": "hair",
+     "spacing": 2.35,
+     "smashes": 6,
+     "zoom_out": 28.1
+    }
+   },
+   "knobs": {
+    "scene": "escape",
+    "hits": "drums",
+    "trail": "ribbon",
+    "eq": "progress",
+    "mode": "zoom",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.89,
+    "bass": 0.74,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "prologue",
+   "file": "prologue_s09_physics_872384.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "physics",
+   "seed": 872384,
+   "window": [
+    191.79,
+    209.24
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "rings",
+    "hits": "melody",
+    "palette": "neon",
+    "trail": "ribbon",
+    "hook": "ask",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.65,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_fluid_201020.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "fluid",
+   "seed": 201020,
+   "window": [
+    213.49,
+    222.38
+   ],
+   "plan": {
+    "hook": "where does the air go fastest around a guitar?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "guitar",
+    "view": "speed",
+    "palette": "magma",
+    "gust": "kick",
+    "scene": "tunnel",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.58,
+    "bass": 0.78,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_fluid_449625.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "fluid",
+   "seed": 449625,
+   "window": [
+    83.11,
+    92.28
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a lab flask to the brim?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "flask",
+    "paint": "neon",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.29,
+    "bass": 0.28,
+    "other": 0.94
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_fluid_693051.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "fluid",
+   "seed": 693051,
+   "window": [
+    42.31,
+    59.45
+   ],
+   "plan": {
+    "hook": "which way does the air spin behind a microphone?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "mic",
+    "view": "vorticity",
+    "palette": "turbo",
+    "gust": "drums",
+    "scene": "tunnel",
+    "opener": "punch",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.4,
+    "bass": 0.84,
+    "other": 0.65
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -2307,6 +2495,18 @@
     "none",
     "typed",
     "punch"
+   ],
+   "vessel": [
+    "flask",
+    "bottle",
+    "guitar",
+    "bulb"
+   ],
+   "paint": [
+    "candy",
+    "neon",
+    "ocean",
+    "sunset"
    ]
   },
   "stopit": {

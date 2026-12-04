@@ -1409,6 +1409,55 @@
     ]
    ],
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_glitch_914485.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "glitch",
+   "seed": 914485,
+   "window": [
+    102.67,
+    110.72
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "transition",
+    "accent": "blocks",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "opener": "progress",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.52,
+    "bass": 0.57,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "commons:File:Gemini XII Mission (1966).webm",
+    "svs:4313"
+   ],
+   "segments": [
+    [
+     "commons:File:Gemini XII Mission (1966).webm",
+     1293.57,
+     1298.57
+    ],
+    [
+     "svs:4313",
+     5.93,
+     9.63
+    ]
+   ],
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {

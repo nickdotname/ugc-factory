@@ -1455,6 +1455,164 @@
    },
    "lyrics_proven": true,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "prologue",
+   "file": "prologue_s06_earth_230080.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "earth",
+   "seed": 230080,
+   "window": [
+    130.83,
+    139.56
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "question",
+    "place": "Tokyo",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 1.16,
+    "drums": 0.65,
+    "bass": 0.46,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_earth_727074.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "earth",
+   "seed": 727074,
+   "window": [
+    45.85,
+    51.78
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "fact",
+    "place": "Bangkok",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.61,
+    "bass": 0.75,
+    "other": 0.69
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "suspended",
+   "file": "suspended_s04_earth_527180.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "earth",
+   "seed": 527180,
+   "window": [
+    76.37,
+    93.29
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "fact",
+    "place": "London",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.67,
+    "bass": 0.48,
+    "other": 0.65
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_earth_284281.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "earth",
+   "seed": 284281,
+   "window": [
+    52.71,
+    62.77
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "quakes",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "fact",
+    "opener": "ticker",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.48,
+    "bass": 0.12,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_earth_596274.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "earth",
+   "seed": 596274,
+   "window": [
+    14.21,
+    24.35
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "satellites",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "question",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.92,
+    "bass": 0.91,
+    "other": 0.16
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -1470,18 +1628,14 @@
     "question": 2.0
    },
    "place": {
-    "London": 31.0,
-    "Paris": 47.0,
-    "Frankfurt": 39.0,
-    "Istanbul": 32.0,
-    "Dubai": 41.0,
-    "Doha": 31.0,
-    "San Francisco": 29.0,
-    "Tokyo": 67.0,
-    "Seoul": 42.0,
-    "Beijing": 34.0,
-    "Hong Kong": 51.0,
-    "Bangkok": 41.0
+    "London": 96.0,
+    "Paris": 69.0,
+    "Amsterdam": 86.0,
+    "Istanbul": 42.0,
+    "Dubai": 40.0,
+    "Tokyo": 81.0,
+    "Hong Kong": 50.0,
+    "Bangkok": 56.0
    }
   }
  },
@@ -1510,14 +1664,10 @@
    "place": [
     "London",
     "Paris",
-    "Frankfurt",
+    "Amsterdam",
     "Istanbul",
     "Dubai",
-    "Doha",
-    "San Francisco",
     "Tokyo",
-    "Seoul",
-    "Beijing",
     "Hong Kong",
     "Bangkok"
    ],

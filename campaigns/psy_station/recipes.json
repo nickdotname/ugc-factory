@@ -7077,6 +7077,59 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_psy_849417.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "psy",
+   "seed": 849417,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": {
+    "field": "mandala",
+    "sym": 8,
+    "pal": "ice",
+    "feedback": false,
+    "spin": -0.06008852427734174,
+    "warp": 0.8578214467299556,
+    "mirror": false,
+    "grain": true,
+    "strobe": false,
+    "lyrics": null,
+    "ring": false,
+    "motif": null,
+    "contour": false,
+    "poster": false,
+    "font": "DejaVuSerif-Bold.ttf",
+    "word_y": 0.72,
+    "scale": 2.4440110354314974,
+    "second": null,
+    "flip_at": 0.5336974989040357,
+    "speed": 0.6,
+    "hook": "no camera. no AI. just this song"
+   },
+   "knobs": {
+    "field": "mandala",
+    "sym": "8",
+    "pal": "ice",
+    "grain": "true",
+    "opener": "sweep",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",

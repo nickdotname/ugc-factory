@@ -914,6 +914,123 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "prologue",
+   "file": "prologue_s07_alife_988291.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "alife",
+   "seed": 988291,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": null,
+   "knobs": {
+    "palette": "ember",
+    "goal": "race",
+    "opener": "typed",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "prologue",
+   "file": "prologue_s06_satisfy_921003.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "satisfy",
+   "seed": 921003,
+   "window": [
+    126.49,
+    139.58
+   ],
+   "plan": {
+    "material": "foam",
+    "bar": "tines",
+    "disturb": "scoop",
+    "turn_s": 4.364,
+    "disturb_at": 1.697,
+    "settle": 0.342,
+    "turns": 3.0,
+    "taken": 275942,
+    "poured": 0,
+    "line": "back to where it started",
+    "s_per_frame": 0.316
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "foam",
+    "bar": "tines",
+    "disturb": "scoop",
+    "line": "top",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 1.05,
+    "drums": 0.67,
+    "bass": 0.53,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-04",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_satisfy_581424.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "satisfy",
+   "seed": 581424,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "scoop",
+    "turn_s": 5.34,
+    "disturb_at": 1.244,
+    "settle": 0.447,
+    "turns": 3.0,
+    "taken": 245045,
+    "poured": 0,
+    "line": "slowly, then all at once",
+    "s_per_frame": 0.303
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "scoop",
+    "line": "top",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
