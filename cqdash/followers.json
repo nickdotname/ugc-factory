@@ -86,6 +86,11 @@
 "followers": 11,
 "follows": 30,
 "media": 12
+},
+"2026-12-04": {
+"followers": 11,
+"follows": 33,
+"media": 14
 }
 },
 "date_ig": {
@@ -105,6 +110,11 @@
 "media": 6
 },
 "2026-12-03": {
+"followers": 2,
+"follows": 2,
+"media": 6
+},
+"2026-12-04": {
 "followers": 2,
 "follows": 2,
 "media": 6
@@ -674,5 +684,5 @@
 }
 }
 },
-"updated": "2026-12-03T21:46:53.565088Z"
+"updated": "2026-12-04T00:10:58.570054Z"
 }
