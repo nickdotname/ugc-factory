@@ -41,9 +41,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e1a40f9d-cf89-4257-91c4-3d3be742b685",
           "last_error": null,
           "scheduled_for": "2026-12-04T12:24:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "scooped, swirled or poured: the dish always comes back\n🎧 Prologue: Before – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
