@@ -97,9 +97,9 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-fabb173b-0a63-49ed-9678-8030700269a7",
           "last_error": null,
           "scheduled_for": "2026-12-04T16:13:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "headphones help more than you'd think\n[counting test] [fireworks] [pixel art] [8 bit]\n🎧 Full Ride – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Full Ride: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
