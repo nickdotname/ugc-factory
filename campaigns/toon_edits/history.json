@@ -718,6 +718,80 @@
       "caption_knobs": {
         "kw": "line"
       }
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-05T08:34:13.024024Z",
+      "item_id": "f5c6a614-6968-4bbd-9964-e1da39dc69f3",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "almost 100 years old and still bouncing\n🎧 Recess (Rewind) – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon",
+      "title": null,
+      "creative": "recess_rewind",
+      "captions": {
+        "instagram": "almost 100 years old and still bouncing\n[rubber hose animation] [vintage cartoons] [old cartoons] [public domain cartoons]\n🎧 Recess (Rewind) – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nstream Recess (Rewind): link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.311,
+        "anchor_y": 0.407,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-05T08:34:13.024024Z",
+      "item_id": "48a9b420-a20a-4291-8f15-77794500a29a",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "this is what 1930 sounded like in my head\n🎧 Prologue: Before – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "this is what 1930 sounded like in my head\nrubber hose animation · vintage cartoons · old cartoons · public domain cartoons\n🎧 Prologue: Before – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nPrologue: Before is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.738,
+        "anchor_y": 0.436,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
     }
   ]
 }
