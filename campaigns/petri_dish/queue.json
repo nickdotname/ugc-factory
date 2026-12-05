@@ -1,114 +1,48 @@
 {
-  "generated_at": "2026-12-04T08:33:21.249178Z",
+  "generated_at": "2026-12-05T08:33:58.749625Z",
   "items": [
     {
-      "id": "476db65f-e79b-4c99-86fd-3eea50abeccc",
-      "scheduled_for": "2026-12-04T12:24:00-05:00",
-      "rendered_at": "2026-12-04T05:24:56.302511Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-04/476db65f-e79b-4c99-86fd-3eea50abeccc.mp4",
-      "caption": "scooped, swirled or poured: the dish always comes back\n🎧 Prologue: Before – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "id": "289eae65-290c-4d74-9edd-dfb9840c04ba",
+      "scheduled_for": "2026-12-05T12:24:00-05:00",
+      "rendered_at": "2026-12-05T08:33:58.749625Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-05/289eae65-290c-4d74-9edd-dfb9840c04ba.mp4",
+      "caption": "a visual representation of the healing power of time\n🎧 Prologue: Before – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_06.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.448,
-        "anchor_y": 0.664,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e1a40f9d-cf89-4257-91c4-3d3be742b685",
-          "last_error": null,
-          "scheduled_for": "2026-12-04T12:24:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "scooped, swirled or poured: the dish always comes back\n🎧 Prologue: Before – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Prologue: Before: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "9a330a7a-85a4-40df-a657-2c2c2df22be7",
-      "scheduled_for": "2026-12-04T17:54:00-05:00",
-      "rendered_at": "2026-12-04T08:33:21.249178Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-04/9a330a7a-85a4-40df-a657-2c2c2df22be7.mp4",
-      "caption": "calm, then not, then calm again\nferrofluid simulation · satisfying video · creative coding\n🎧 Passage (Waiting) – @close__quarters #ferrofluid #satisfying #oddlysatisfying #simulation #magnet",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.442,
-        "anchor_y": 0.458,
+        "anchor_x": 0.509,
+        "anchor_y": 0.595,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "passage_waiting",
+      "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "music: Passage (Waiting) · @close__quarters · EDUCATION (2026)",
+      "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
       "caption_knobs": {
-        "kw": "line"
+        "kw": "none"
       },
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-7ecf0b08-2b39-45f7-a48f-84ecb6b7e891",
-          "last_error": null,
-          "scheduled_for": "2026-12-04T17:54:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "calm, then not, then calm again\nferrofluid simulation · satisfying video · creative coding\n🎧 Passage (Waiting) – @close__quarters #ferrofluid #satisfying #oddlysatisfying #simulation #magnet\n\nPassage (Waiting) is out now. link in bio to stream it"
+        "instagram": "a visual representation of the healing power of time\n🎧 Prologue: Before – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
