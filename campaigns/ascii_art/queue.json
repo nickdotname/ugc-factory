@@ -1,62 +1,6 @@
 {
-  "generated_at": "2026-12-05T08:32:43.308219Z",
+  "generated_at": "2026-12-05T13:31:08.803198Z",
   "items": [
-    {
-      "id": "9c000eee-1a66-4399-9010-ee3478316043",
-      "scheduled_for": "2026-12-04T17:14:00-05:00",
-      "rendered_at": "2026-12-04T08:32:07.637395Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-04/9c000eee-1a66-4399-9010-ee3478316043.mp4",
-      "caption": "the voxel count is real: that's how many blocks this is\n[pixel art] [isometric pixel art] [tennis court] [generative art]\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.444,
-        "anchor_y": 0.383,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-a6620fe5-e469-4bab-808e-559366cca622",
-          "last_error": null,
-          "scheduled_for": "2026-12-05T12:50:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the voxel count is real: that's how many blocks this is\n[pixel art] [isometric pixel art] [tennis court] [generative art]\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Notta Problem"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "989af2d9-3fc2-4137-bb41-a8defd7d1d38",
       "scheduled_for": "2026-12-05T12:50:00-05:00",
@@ -170,57 +114,47 @@
       "last_error": null
     },
     {
-      "id": "d86809a3-41a6-4c90-91b2-83d247328eb4",
+      "id": "86b83a6b-a0ae-4710-aa46-1139a78e3e54",
       "scheduled_for": "2026-12-05T17:14:00-05:00",
-      "rendered_at": "2026-12-05T08:32:43.308219Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-05/d86809a3-41a6-4c90-91b2-83d247328eb4.mp4",
-      "caption": "lean in and it's letters. lean back and it's a picture.\n[ascii art] [raymarching] [3d ascii] [creative coding]\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
+      "rendered_at": "2026-12-05T13:31:08.803198Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-05/86b83a6b-a0ae-4710-aa46-1139a78e3e54.mp4",
+      "caption": "no sprites, no image files. every block is placed by code.\n[pixel art] [isometric pixel art] [subway station] [generative art]\n🎧 Myth of Sisyphus – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_06.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.362,
-        "anchor_y": 0.407,
+        "anchor_x": 0.723,
+        "anchor_y": 0.475,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "wont_be_the_same_again",
+      "creative": "myth_of_sisyphus",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "music: Won't Be the Same Again · @close__quarters · EDUCATION (2026)",
+      "first_comment": "🎧 Myth of Sisyphus – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-3afa9b67-1dc8-4b4d-9478-506262111782",
-          "last_error": null,
-          "scheduled_for": "2026-12-05T17:14:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "lean in and it's letters. lean back and it's a picture.\n[ascii art] [raymarching] [3d ascii] [creative coding]\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nstream Won't Be the Same Again: link in bio"
+        "instagram": "no sprites, no image files. every block is placed by code.\n[pixel art] [isometric pixel art] [subway station] [generative art]\n🎧 Myth of Sisyphus – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Myth of Sisyphus"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
