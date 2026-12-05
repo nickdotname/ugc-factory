@@ -97,18 +97,18 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-06T12:35:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the bigger the ring, the bigger the quake\nearthquakes · usgs · earthquake map · seismology\n🎧 Subway Maintenance – @close__quarters #dataviz #datavisualization #earth #earthquake #maps\n\nlink in bio to stream Subway Maintenance"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
