@@ -97,9 +97,9 @@
         {
           "account": "toon_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c0d77e15-3efc-4cc0-a0fd-a8be70077f2e",
           "last_error": null,
           "scheduled_for": "2026-12-06T12:08:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "this is what 1930 sounded like in my head\nrubber hose animation · vintage cartoons · old cartoons · public domain cartoons\n🎧 Prologue: Before – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
