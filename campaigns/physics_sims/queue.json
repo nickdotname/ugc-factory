@@ -41,9 +41,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-67a00d99-6c60-4987-b939-de2bee3bb46c",
           "last_error": null,
           "scheduled_for": "2026-12-05T16:49:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "the counter is counted from the simulation, one ring at a time\n🎧 Fixation – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nFixation is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
