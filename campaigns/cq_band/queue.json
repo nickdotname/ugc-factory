@@ -1,60 +1,6 @@
 {
-  "generated_at": "2026-12-04T08:33:03.355741Z",
+  "generated_at": "2026-12-05T08:32:35.621529Z",
   "items": [
-    {
-      "id": "e2b3564f-2a6a-4005-b0bd-72e5c20be136",
-      "scheduled_for": "2026-12-03T09:50:00-05:00",
-      "rendered_at": "2026-12-03T08:07:49.552788Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-03/e2b3564f-2a6a-4005-b0bd-72e5c20be136.mp4",
-      "caption": "made on a desktop that never got updated\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.354,
-        "anchor_y": 0.317,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "EDUCATION is out now. Notta Problem is just one of them, link in bio",
-      "caption_knobs": {},
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-cc50d3ec-0170-410a-a1c6-05ac5ea670ce",
-          "last_error": null,
-          "scheduled_for": "2026-12-05T09:50:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "made on a desktop that never got updated\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nNotta Problem is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "71112b04-d826-4409-9266-3d56da03461f",
       "scheduled_for": "2026-12-03T13:20:00-05:00",
@@ -164,22 +110,66 @@
       "last_error": null
     },
     {
-      "id": "2514dd77-c38d-4661-b4a2-b5a0b5067493",
-      "scheduled_for": "2026-12-04T09:50:00-05:00",
-      "rendered_at": "2026-12-04T05:24:26.352215Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-04/2514dd77-c38d-4661-b4a2-b5a0b5067493.mp4",
-      "caption": "your family computer in 2001 if it had taste\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "id": "cd0958a7-71a4-4c30-8658-6f173ae21aef",
+      "scheduled_for": "2026-12-05T09:50:00-05:00",
+      "rendered_at": "2026-12-05T08:32:35.621529Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-05/cd0958a7-71a4-4c30-8658-6f173ae21aef.mp4",
+      "caption": "pov: it's 2am and this comes on shuffle\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
       "title": null,
       "parts": {
-        "hook": "hook_11.mp4",
+        "hook": "hook_09.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.47,
-        "anchor_y": 0.487,
+        "anchor_x": 0.472,
+        "anchor_y": 0.546,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "fixation",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "Fixation is on EDUCATION, our album about college at NYU. out now everywhere 🎧",
+      "caption_knobs": {},
+      "posts": [],
+      "captions": {
+        "instagram": "pov: it's 2am and this comes on shuffle\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Fixation"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "6d7e7ef8-80ca-4a80-bdca-d3b4c8bc36df",
+      "scheduled_for": "2026-12-05T13:20:00-05:00",
+      "rendered_at": "2026-12-05T08:32:35.621529Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-05/6d7e7ef8-80ca-4a80-bdca-d3b4c8bc36df.mp4",
+      "caption": "the whole album sounds like this\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "title": null,
+      "parts": {
+        "hook": "hook_15.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.287,
+        "anchor_y": 0.66,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -188,31 +178,21 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
       "creative": "notta_problem",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "EDUCATION is out now. Notta Problem is just one of them, link in bio",
+      "first_comment": "Notta Problem, from EDUCATION. the whole album is linked in our bio",
       "caption_knobs": {},
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-ede939a8-e928-459d-bfa8-c7dc68cb3492",
-          "last_error": null,
-          "scheduled_for": "2026-12-04T20:20:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "your family computer in 2001 if it had taste\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nNotta Problem is out now. link in bio to stream it"
+        "instagram": "the whole album sounds like this\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
