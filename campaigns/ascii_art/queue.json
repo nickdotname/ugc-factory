@@ -209,9 +209,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-3afa9b67-1dc8-4b4d-9478-506262111782",
           "last_error": null,
           "scheduled_for": "2026-12-05T17:14:00-05:00"
         }
@@ -220,7 +220,7 @@
         "instagram": "lean in and it's letters. lean back and it's a picture.\n[ascii art] [raymarching] [3d ascii] [creative coding]\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
