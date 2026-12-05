@@ -153,9 +153,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-16959a74-bf39-4207-a428-68e30ba2611d",
           "last_error": null,
           "scheduled_for": "2026-12-05T19:57:00-05:00"
         }
@@ -164,7 +164,7 @@
         "instagram": "everything here is drawn in code. the strange part happens in you\n[motion aftereffect] [spiral illusion] [waterfall illusion] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Epilogue: Dismissal"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
