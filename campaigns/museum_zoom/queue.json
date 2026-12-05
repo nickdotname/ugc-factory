@@ -37,12 +37,22 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "zoom_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-05T17:42:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "public domain, full resolution\nart · hidden details · museum collection · art history\n🎧 Full Ride – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nFull Ride is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -83,7 +93,17 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "zoom_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the small parts are the best parts\nart · hidden details · museum collection · art history\n🎧 Silver and Gold – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nlink in bio to stream Silver and Gold"
       },
