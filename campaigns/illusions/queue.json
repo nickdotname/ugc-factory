@@ -153,18 +153,18 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-05T16:44:00-05:00"
         }
       ],
       "captions": {
         "instagram": "your brain made a decision here without asking you\nspinning illusion · bistable illusion · ambiguous rotation · optical illusion\n🎧 Hair of the Dog – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Hair of the Dog: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
