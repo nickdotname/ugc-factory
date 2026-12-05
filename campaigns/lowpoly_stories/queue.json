@@ -41,9 +41,9 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e2d92f20-cd88-4c58-80bb-6ea888bd587c",
           "last_error": null,
           "scheduled_for": "2026-12-05T12:29:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "what if the town flooded a little every time you cried\nsmall town, big problem\n[what if] [low poly] [3d animation] [blender]\n🎧 Full Ride – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nlink in bio to stream Full Ride\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
