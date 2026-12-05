@@ -209,9 +209,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6ac3b10c-35ec-4e89-b98b-893b4da31480",
           "last_error": null,
           "scheduled_for": "2026-12-05T19:11:00-05:00"
         }
@@ -220,7 +220,7 @@
         "instagram": "the sky's traffic, flown on for twenty minutes, set to a song\n[flight tracking] [air traffic] [ads-b] [data visualization]\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

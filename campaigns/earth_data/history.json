@@ -1980,8 +1980,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-6ac3b10c-35ec-4e89-b98b-893b4da31480",
+      "post_ids": {
+        "earth_ig": "igo-6ac3b10c-35ec-4e89-b98b-893b4da31480"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
