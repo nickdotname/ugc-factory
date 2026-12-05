@@ -542,6 +542,11 @@
 "followers": 24,
 "follows": 30,
 "media": 33
+},
+"2026-12-05": {
+"followers": 25,
+"follows": 30,
+"media": 35
 }
 },
 "nyc_ig": {
@@ -808,6 +813,11 @@
 "followers": 25,
 "follows": 31,
 "media": 23
+},
+"2026-12-05": {
+"followers": 26,
+"follows": 31,
+"media": 24
 }
 },
 "tinycode_ig": {
@@ -944,5 +954,5 @@
 }
 }
 },
-"updated": "2026-12-05T18:02:32.693672Z"
+"updated": "2026-12-05T18:22:33.218468Z"
 }
