@@ -1,12 +1,58 @@
 {
-  "generated_at": "2026-12-04T08:32:07.988707Z",
+  "generated_at": "2026-12-05T08:32:28.284392Z",
   "items": [
     {
-      "id": "4e87f08f-3403-4416-970a-61961d977a2d",
-      "scheduled_for": "2026-12-04T12:35:00-05:00",
-      "rendered_at": "2026-12-04T05:22:41.550725Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-04/4e87f08f-3403-4416-970a-61961d977a2d.mp4",
-      "caption": "the bigger the ring, the bigger the quake\n🎧 Subway Maintenance – @close__quarters #dataviz #datavisualization #earth #earthquake #maps",
+      "id": "7336271b-147e-456f-8470-c96352f0e6d5",
+      "scheduled_for": "2026-12-05T12:35:00-05:00",
+      "rendered_at": "2026-12-05T08:32:28.284392Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-05/7336271b-147e-456f-8470-c96352f0e6d5.mp4",
+      "caption": "the date on screen is the real one\n[earthquake data] [seismic activity] [data visualization] [earth]\n🎧 Subway Maintenance – @close__quarters #dataviz #datavisualization #earth #earthquake #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.677,
+        "anchor_y": 0.46,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Subway Maintenance. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "the date on screen is the real one\n[earthquake data] [seismic activity] [data visualization] [earth]\n🎧 Subway Maintenance – @close__quarters #dataviz #datavisualization #earth #earthquake #maps\n\nstream Subway Maintenance: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "21eca54f-ad0f-415c-ada3-ef549d9c8c3c",
+      "scheduled_for": "2026-12-05T14:47:00-05:00",
+      "rendered_at": "2026-12-05T08:32:28.284392Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-05/21eca54f-ad0f-415c-ada3-ef549d9c8c3c.mp4",
+      "caption": "satellites, sorted by who flies them\n🎧 Hair of the Dog – @close__quarters #dataviz #datavisualization #earth #space #maps",
       "title": null,
       "parts": {
         "hook": "hook_02.mp4",
@@ -16,64 +62,54 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.399,
-        "anchor_y": 0.642,
+        "anchor_x": 0.556,
+        "anchor_y": 0.505,
         "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "subway_maintenance",
+      "creative": "hair_of_the_dog",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Subway Maintenance. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "♪ Hair of the Dog — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-0823f1bd-2de2-44df-966e-01e4ff970085",
-          "last_error": null,
-          "scheduled_for": "2026-12-04T12:35:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "the bigger the ring, the bigger the quake\n🎧 Subway Maintenance – @close__quarters #dataviz #datavisualization #earth #earthquake #maps\n\nstream Subway Maintenance: link in bio"
+        "instagram": "satellites, sorted by who flies them\n🎧 Hair of the Dog – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nHair of the Dog is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "dd9936bf-21a1-4ca2-abc6-7d6d43c50f7c",
-      "scheduled_for": "2026-12-04T14:47:00-05:00",
-      "rendered_at": "2026-12-04T05:22:41.550725Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-04/dd9936bf-21a1-4ca2-abc6-7d6d43c50f7c.mp4",
-      "caption": "real flights from open ADS-B data, taken the morning this was made\n[flight tracking] [air traffic] [ads-b] [data visualization]\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "id": "017b7556-cb28-443e-af83-dfeea117c36a",
+      "scheduled_for": "2026-12-05T16:59:00-05:00",
+      "rendered_at": "2026-12-05T08:32:28.284392Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-05/017b7556-cb28-443e-af83-dfeea117c36a.mp4",
+      "caption": "somebody is on every one of these\nflight tracking · air traffic · ads-b · data visualization\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps",
       "title": null,
       "parts": {
-        "hook": "hook_08.mp4",
+        "hook": "hook_09.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.552,
-        "anchor_y": 0.575,
+        "anchor_x": 0.281,
+        "anchor_y": 0.595,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -89,47 +125,37 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "first_comment": "song: Prologue: Before by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "line"
       },
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b4acdcc4-5430-4223-85c3-1e4541148064",
-          "last_error": null,
-          "scheduled_for": "2026-12-04T14:47:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "real flights from open ADS-B data, taken the morning this was made\n[flight tracking] [air traffic] [ads-b] [data visualization]\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nPrologue: Before is out now. link in bio to stream it"
+        "instagram": "somebody is on every one of these\nflight tracking · air traffic · ads-b · data visualization\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "ade20dee-9da5-4df2-8302-9f0ebdb0561c",
-      "scheduled_for": "2026-12-04T16:59:00-05:00",
-      "rendered_at": "2026-12-04T08:32:07.988707Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-04/ade20dee-9da5-4df2-8302-9f0ebdb0561c.mp4",
-      "caption": "the dots are real flights. sound on.\nair traffic · flight tracker · airplanes · aviation\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "id": "8693be50-5b84-402e-bec0-b0ad92e49f34",
+      "scheduled_for": "2026-12-05T19:11:00-05:00",
+      "rendered_at": "2026-12-05T08:32:28.284392Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-05/8693be50-5b84-402e-bec0-b0ad92e49f34.mp4",
+      "caption": "the sky's traffic, flown on for twenty minutes, set to a song\n[flight tracking] [air traffic] [ads-b] [data visualization]\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps",
       "title": null,
       "parts": {
-        "hook": "hook_06.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.266,
-        "anchor_y": 0.654,
+        "anchor_x": 0.285,
+        "anchor_y": 0.452,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -140,31 +166,21 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "suspended",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Suspended by @close__quarters. the full album EDUCATION is linked in our bio",
+      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {
-        "kw": "line"
+        "kw": "brackets"
       },
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e0dce686-fed9-4942-af96-21a34b77daae",
-          "last_error": null,
-          "scheduled_for": "2026-12-04T16:59:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "the dots are real flights. sound on.\nair traffic · flight tracker · airplanes · aviation\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Suspended"
+        "instagram": "the sky's traffic, flown on for twenty minutes, set to a song\n[flight tracking] [air traffic] [ads-b] [data visualization]\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
