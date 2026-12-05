@@ -153,9 +153,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ce1a5c91-ec1e-4bf7-a5df-6dbfbef2de1a",
           "last_error": null,
           "scheduled_for": "2026-12-05T15:02:00-05:00"
         }
@@ -164,7 +164,7 @@
         "instagram": "no sprites, no image files. every block is placed by code.\n[pixel art] [isometric pixel art] [subway station] [generative art]\n🎧 Myth of Sisyphus – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Myth of Sisyphus"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
