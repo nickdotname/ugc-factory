@@ -29,7 +29,7 @@
   "other": 43
  },
  "2026-12-05": {
-  "direct": 6,
+  "direct": 7,
   "other": 11
  },
  "last": {
@@ -55,7 +55,7 @@
   },
   "direct": {
    "app": "browser",
-   "at": "2026-12-05T05:54:48.695Z"
+   "at": "2026-12-05T07:28:13.619Z"
   },
   "earth": {
    "app": "browser",
@@ -131,7 +131,7 @@
   "cinema": 4,
   "college": 4,
   "date": 6,
-  "direct": 69,
+  "direct": 70,
   "earth": 6,
   "glitch": 4,
   "her": 4,
