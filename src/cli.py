@@ -669,7 +669,13 @@ def _render(
     # Demand-driven: top the backlog up to the configured depth rather than
     # adding a fixed batch every night regardless of what is still waiting.
     target = config.posting.posts_per_day * config.posting.max_backlog_days
-    room = max(0, target - len(carried))
+    # A carried clip the same-subject guard will hold back tomorrow books nothing, so it does not fill the backlog:
+    # counted as carried, it stopped render making anything else and the account went quiet (2026-12-05:
+    # the.loose.change's one clip was the same layout as the day before; held, carried, nothing new for two days).
+    stuck = _held_carried(carried, reachable, config, full_history, today, log)
+    if stuck:
+        log.info("carried_held_back", count=stuck, carried=len(carried))
+    room = max(0, target - (len(carried) - stuck))
 
     # Hand-picked posts go first. Timed entries always render once their
     # moment is inside the window being filled — they asked for a time, so
@@ -1842,6 +1848,31 @@ def _held_subjects(
         if when is not None and when >= since:
             held.setdefault(subj, pid)
     return held
+
+
+def _held_carried(
+    carried: Sequence[QueueItem], accounts: Sequence[Any], config: CampaignConfig, history: History,
+    now: datetime, log: StructuredLogger,
+) -> int:
+    """How many carried items the same-subject guard (_without_repeats) would hold back on every account right now:
+    they wait days for their subject to clear, so render makes that many more instead of counting them as tomorrow's."""
+    if not carried or not accounts:
+        return 0
+    quiet = log.bind(during="render")
+    stuck: int | None = None
+    for account in accounts:
+        # top-up gives an item its account records (ensure_posts), so a freshly carried one may have none yet
+        ready = sorted(
+            (i for i in carried
+             if (p := post_for(i, account.name)) is None or p.status is QueueStatus.PENDING),
+            key=lambda i: i.scheduled_for,
+        )
+        if not ready:
+            continue
+        ok = _without_repeats(ready, len(ready), account.name, config, history, now, quiet)
+        n = len(ready) - len(ok)
+        stuck = n if stuck is None else min(stuck, n)
+    return stuck or 0
 
 
 def _without_repeats(
