@@ -147,3 +147,22 @@ def test_retired_subjects_do_not_stretch_the_window(tmp_path, monkeypatch) -> No
     got = cli._without_repeats([_item("talk", "hook_03.mp4"), _item("talk", "hook_02.mp4")], 2, "ascii_ig",
                                config, hist, NOW, _log()[0], outbox)
     assert [i.parts["hook"] for i in got] == ["hook_03.mp4", "hook_02.mp4"]   # space a day ago is out of a half-day window
+
+
+def test_render_does_not_count_a_held_carried_clip_as_tomorrows(tmp_path, monkeypatch) -> None:
+    """2026-12-05: the.loose.change's one carried clip was the layout it posted the day before. Top-up held it, render
+    counted it as carried and made nothing, and the account went two days without a post."""
+    from types import SimpleNamespace
+    config = _config(tmp_path, monkeypatch)
+    entry = HistoryEntry(tuple_hash="b", timestamp=NOW - timedelta(days=1), item_id="b", hook="hook_01.mp4", bodies=(),
+                         music=None, caption="c", creative="talk", post_ids={"ascii_ig": "buffer-123"})   # court, yesterday
+    history = History(entries=[entry])
+    acct = [SimpleNamespace(name="ascii_ig")]
+    held = _item("talk", "hook_02.mp4")                                      # court again: held
+    fresh = _item("talk", "hook_03.mp4")                                     # galaxy: books
+    bare = _item("prologue", "hook_06.mp4"); bare.posts = []                 # court, no account record yet (top-up adds it)
+    assert cli._held_carried([held, fresh, bare], acct, config, history, NOW, _log()[0]) == 2
+    assert cli._held_carried([fresh], acct, config, history, NOW, _log()[0]) == 0
+    assert cli._held_carried([held], [], config, history, NOW, _log()[0]) == 0   # no fan-out accounts: unchanged
+    src = (Path(cli.__file__)).read_text(encoding="utf-8")
+    assert "room = max(0, target - (len(carried) - stuck))" in src
