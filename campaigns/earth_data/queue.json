@@ -153,9 +153,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-eb645b0a-9fc2-4abc-9c15-6e557876d14d",
           "last_error": null,
           "scheduled_for": "2026-12-05T16:59:00-05:00"
         }
@@ -164,7 +164,7 @@
         "instagram": "somebody is on every one of these\nflight tracking · air traffic · ads-b · data visualization\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
