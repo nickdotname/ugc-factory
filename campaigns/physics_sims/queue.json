@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-05T08:32:28.858779Z",
+  "generated_at": "2026-12-05T13:32:12.834182Z",
   "items": [
     {
-      "id": "c0f13c02-e1f7-417b-b84b-006e555a8bb1",
+      "id": "91562a63-fe33-4990-9988-da1c34a6a125",
       "scheduled_for": "2026-12-05T12:25:00-05:00",
-      "rendered_at": "2026-12-05T08:32:28.858779Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-05/c0f13c02-e1f7-417b-b84b-006e555a8bb1.mp4",
-      "caption": "a wind tunnel set to Won't Be the Same Again\n🎧 Won't Be the Same Again – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel",
+      "rendered_at": "2026-12-05T13:32:12.834182Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-05/91562a63-fe33-4990-9988-da1c34a6a125.mp4",
+      "caption": "the counter is counted from the simulation, one ring at a time\n🎧 Fixation – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
       "title": null,
       "parts": {
-        "hook": "hook_06.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.493,
-        "anchor_y": 0.509,
+        "anchor_x": 0.491,
+        "anchor_y": 0.717,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -26,33 +26,23 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "wont_be_the_same_again",
+      "creative": "fixation",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
+      "first_comment": "🎧 Fixation – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-798ffe2d-2268-4493-b5fd-7dd2683fa554",
-          "last_error": null,
-          "scheduled_for": "2026-12-05T12:25:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "a wind tunnel set to Won't Be the Same Again\n🎧 Won't Be the Same Again – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nstream Won't Be the Same Again: link in bio"
+        "instagram": "the counter is counted from the simulation, one ring at a time\n🎧 Fixation – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nFixation is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -170,57 +160,47 @@
       "last_error": null
     },
     {
-      "id": "4a80448c-834e-4598-8335-3449e100e21a",
+      "id": "56e53169-66d1-4c3e-8394-41d248a039ca",
       "scheduled_for": "2026-12-05T19:01:00-05:00",
-      "rendered_at": "2026-12-05T08:32:28.858779Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-05/4a80448c-834e-4598-8335-3449e100e21a.mp4",
-      "caption": "the wake sheds on the beat. nothing is keyframed.\n🎧 Evil Close Quarters – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel",
+      "rendered_at": "2026-12-05T13:32:12.834182Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-05/56e53169-66d1-4c3e-8394-41d248a039ca.mp4",
+      "caption": "each ring breaks where the ball goes through its gap\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
       "title": null,
       "parts": {
-        "hook": "hook_10.mp4",
+        "hook": "hook_07.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.475,
-        "anchor_y": 0.644,
+        "anchor_x": 0.674,
+        "anchor_y": 0.55,
         "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "talk",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Evil Close Quarters by @close__quarters, off EDUCATION",
+      "first_comment": "song: Talk by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-f215f578-2605-4c55-a649-e89e19400344",
-          "last_error": null,
-          "scheduled_for": "2026-12-05T19:01:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "the wake sheds on the beat. nothing is keyframed.\n🎧 Evil Close Quarters – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nstream Evil Close Quarters: link in bio"
+        "instagram": "each ring breaks where the ball goes through its gap\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
