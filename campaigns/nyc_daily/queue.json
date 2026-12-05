@@ -1,58 +1,48 @@
 {
-  "generated_at": "2026-12-05T08:32:35.379597Z",
+  "generated_at": "2026-12-05T13:30:26.553063Z",
   "items": [
     {
-      "id": "f5d6eccc-1c6d-44bf-87c0-67b73c333ac2",
+      "id": "57a8dcc0-b943-4896-b427-6b04e035b9a2",
       "scheduled_for": "2026-12-05T12:45:00-05:00",
-      "rendered_at": "2026-12-05T08:32:35.379597Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-05/f5d6eccc-1c6d-44bf-87c0-67b73c333ac2.mp4",
-      "caption": "new york keeps its own tempo\n🎧 Full Ride – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "rendered_at": "2026-12-05T13:30:26.553063Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-05/57a8dcc0-b943-4896-b427-6b04e035b9a2.mp4",
+      "caption": "the skyline never gets old\nnyc memes · new york memes · new york city · nyc\n🎧 Full Ride – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
       "title": null,
       "parts": {
-        "hook": "hook_03.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.666,
-        "anchor_y": 0.583,
+        "anchor_x": 0.295,
+        "anchor_y": 0.25,
         "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
       "creative": "full_ride",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "the sound is Full Ride, by @close__quarters. album: EDUCATION",
+      "first_comment": "track: Full Ride. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "line"
       },
-      "posts": [
-        {
-          "account": "nyc_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d8de9629-e20b-4303-aaa0-95d12b544c27",
-          "last_error": null,
-          "scheduled_for": "2026-12-05T12:45:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "new york keeps its own tempo\n🎧 Full Ride – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nFull Ride is out now. link in bio to stream it"
+        "instagram": "the skyline never gets old\nnyc memes · new york memes · new york city · nyc\n🎧 Full Ride – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
