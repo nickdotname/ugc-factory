@@ -97,9 +97,9 @@
         {
           "account": "fourier_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-0b7334e3-c39c-461d-97c5-5b1078a33973",
           "last_error": null,
           "scheduled_for": "2026-12-05T18:22:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "the circles never see the map. they only know how fast to spin\nfourier transform · drawing with circles · epicycles · geography\n🎧 Notta Problem – @close__quarters #geography #maps #fourier #mathart #countries\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
