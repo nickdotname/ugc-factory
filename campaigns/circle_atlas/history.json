@@ -603,6 +603,80 @@
       "caption_knobs": {
         "kw": "none"
       }
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-05T08:32:04.726368Z",
+      "item_id": "7e60e915-0e94-42c7-a0c0-a8d8bb692c26",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "Fourier said any closed shape is a sum of circles. here is a country to prove it\n🎧 Talk – @close__quarters #geography #maps #fourier #mathart #countries",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "Fourier said any closed shape is a sum of circles. here is a country to prove it\n[fourier series] [epicycles] [math animation] [maps]\n🎧 Talk – @close__quarters #geography #maps #fourier #mathart #countries\n\nstream Talk: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.399,
+        "anchor_y": 0.526,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-05T08:32:04.726368Z",
+      "item_id": "a8d1c0a8-3578-407b-8fa7-65afe5e1780b",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the circles never see the map. they only know how fast to spin\n🎧 Notta Problem – @close__quarters #geography #maps #fourier #mathart #countries",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "the circles never see the map. they only know how fast to spin\nfourier transform · drawing with circles · epicycles · geography\n🎧 Notta Problem – @close__quarters #geography #maps #fourier #mathart #countries\n\nNotta Problem is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.266,
+        "anchor_y": 0.348,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
     }
   ]
 }
