@@ -97,9 +97,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9420caf8-6db2-4821-b1e5-57d40d649267",
           "last_error": null,
           "scheduled_for": "2026-12-05T14:47:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "satellites, sorted by who flies them\n🎧 Hair of the Dog – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nHair of the Dog is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
