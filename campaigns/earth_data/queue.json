@@ -41,9 +41,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6452e27a-5707-430a-b40d-6b07ee044623",
           "last_error": null,
           "scheduled_for": "2026-12-05T12:35:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "the date on screen is the real one\n[earthquake data] [seismic activity] [data visualization] [earth]\n🎧 Subway Maintenance – @close__quarters #dataviz #datavisualization #earth #earthquake #maps\n\nstream Subway Maintenance: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
