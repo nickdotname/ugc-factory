@@ -41,9 +41,9 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ae9f0139-5643-4c05-95d3-5f3c8427b1cf",
           "last_error": null,
           "scheduled_for": "2026-12-05T12:33:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "the music is counting with you\n🎧 Recess (Rewind) – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nRecess (Rewind) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
