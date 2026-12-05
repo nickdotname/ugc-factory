@@ -1,12 +1,58 @@
 {
-  "generated_at": "2026-12-04T08:32:03.689889Z",
+  "generated_at": "2026-12-05T08:32:09.868189Z",
   "items": [
     {
-      "id": "12fb3f81-85e2-46d8-9877-b973bdd86316",
-      "scheduled_for": "2026-12-04T12:26:00-05:00",
-      "rendered_at": "2026-12-04T08:32:03.689889Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-04/12fb3f81-85e2-46d8-9877-b973bdd86316.mp4",
-      "caption": "pick one before it starts\n[maze algorithm] [pathfinding visualization] [computer science] [algorithms]\n🎧 Epilogue: Dismissal – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "id": "453d86cc-876e-408e-bbd6-4eb0f17cf56e",
+      "scheduled_for": "2026-12-05T12:26:00-05:00",
+      "rendered_at": "2026-12-05T08:32:09.868189Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-05/453d86cc-876e-408e-bbd6-4eb0f17cf56e.mp4",
+      "caption": "every step lands on the beat\n🎧 Full Ride – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.619,
+        "anchor_y": 0.595,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "full_ride",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Full Ride, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "every step lands on the beat\n🎧 Full Ride – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Full Ride: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "d6b921d2-0923-4547-973b-3a6e495ed8e3",
+      "scheduled_for": "2026-12-05T16:06:00-05:00",
+      "rendered_at": "2026-12-05T08:32:09.868189Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-05/d6b921d2-0923-4547-973b-3a6e495ed8e3.mp4",
+      "caption": "nobody told the last one it was a race\n[sorting algorithms] [sorting algorithm visualization] [computer science] [algorithms]\n🎧 Recess (Rewind) – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
       "title": null,
       "parts": {
         "hook": "hook_02.mp4",
@@ -16,68 +62,12 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.687,
-        "anchor_y": 0.54,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Epilogue: Dismissal by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-51784826-e94f-4733-8669-a3241ab8ce64",
-          "last_error": null,
-          "scheduled_for": "2026-12-04T12:26:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "pick one before it starts\n[maze algorithm] [pathfinding visualization] [computer science] [algorithms]\n🎧 Epilogue: Dismissal – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nEpilogue: Dismissal is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "fc3101e9-d824-499d-95c7-2223f562ce1f",
-      "scheduled_for": "2026-12-04T16:06:00-05:00",
-      "rendered_at": "2026-12-04T08:32:03.689889Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-04/fc3101e9-d824-499d-95c7-2223f562ce1f.mp4",
-      "caption": "the slow one is trying its best\nsorting visualized · algorithms · coding · computer science\n🎧 Recess (Rewind) – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
-      "title": null,
-      "parts": {
-        "hook": "hook_01.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.548,
-        "anchor_y": 0.26,
+        "anchor_x": 0.579,
+        "anchor_y": 0.668,
         "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -89,26 +79,16 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Recess (Rewind). band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "this one is set to Recess (Rewind) by @close__quarters, off EDUCATION",
       "caption_knobs": {
-        "kw": "line"
+        "kw": "brackets"
       },
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-85e58510-9f8c-450c-b658-bb3d23383180",
-          "last_error": null,
-          "scheduled_for": "2026-12-04T16:06:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "the slow one is trying its best\nsorting visualized · algorithms · coding · computer science\n🎧 Recess (Rewind) – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nlink in bio to stream Recess (Rewind)"
+        "instagram": "nobody told the last one it was a race\n[sorting algorithms] [sorting algorithm visualization] [computer science] [algorithms]\n🎧 Recess (Rewind) – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nRecess (Rewind) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
