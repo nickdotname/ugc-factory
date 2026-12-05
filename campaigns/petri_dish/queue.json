@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-05T08:33:58.749625Z",
+  "generated_at": "2026-12-05T13:31:41.759411Z",
   "items": [
     {
-      "id": "289eae65-290c-4d74-9edd-dfb9840c04ba",
+      "id": "0d8c313a-c296-4b8a-ba68-dab53c2a26d1",
       "scheduled_for": "2026-12-05T12:24:00-05:00",
-      "rendered_at": "2026-12-05T08:33:58.749625Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-05/289eae65-290c-4d74-9edd-dfb9840c04ba.mp4",
-      "caption": "a visual representation of the healing power of time\n🎧 Prologue: Before – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "rendered_at": "2026-12-05T13:31:41.759411Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-05/0d8c313a-c296-4b8a-ba68-dab53c2a26d1.mp4",
+      "caption": "a visual representation of the healing power of time\n🎧 Recess (Rewind) – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
       "title": null,
       "parts": {
-        "hook": "hook_06.mp4",
+        "hook": "hook_02.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.509,
-        "anchor_y": 0.595,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.67,
+        "anchor_y": 0.468,
+        "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
@@ -26,33 +26,23 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "prologue",
+      "creative": "recess_rewind",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
+      "first_comment": "this one is set to Recess (Rewind) by @close__quarters, off EDUCATION",
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-18da3450-bb65-4b4e-925f-6d7df92bde32",
-          "last_error": null,
-          "scheduled_for": "2026-12-05T12:24:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "a visual representation of the healing power of time\n🎧 Prologue: Before – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Prologue: Before"
+        "instagram": "a visual representation of the healing power of time\n🎧 Recess (Rewind) – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Recess (Rewind): link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
