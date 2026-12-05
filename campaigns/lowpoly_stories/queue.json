@@ -41,9 +41,9 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-fd715043-555e-40d2-bf95-05b7efa5aadb",
           "last_error": null,
           "scheduled_for": "2026-12-06T12:29:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "what if your house got bigger every time rent went up\nsmall town, big problem\n[what if scenarios] [low poly town] [blender animation] [3d]\n🎧 Suspended – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nSuspended is out now. link in bio to stream it\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
