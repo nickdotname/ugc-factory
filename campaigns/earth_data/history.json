@@ -2019,8 +2019,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-9431e355-b45f-4fba-93f5-0a31d504956a",
+      "post_ids": {
+        "earth_ig": "igo-9431e355-b45f-4fba-93f5-0a31d504956a"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
