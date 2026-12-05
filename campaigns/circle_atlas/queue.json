@@ -1,68 +1,12 @@
 {
-  "generated_at": "2026-12-05T08:32:04.726368Z",
+  "generated_at": "2026-12-05T13:30:20.619263Z",
   "items": [
     {
-      "id": "7e60e915-0e94-42c7-a0c0-a8d8bb692c26",
+      "id": "ca0290d6-abd4-4054-abd6-f0ebf702a825",
       "scheduled_for": "2026-12-05T12:52:00-05:00",
-      "rendered_at": "2026-12-05T08:32:04.726368Z",
-      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-05/7e60e915-0e94-42c7-a0c0-a8d8bb692c26.mp4",
-      "caption": "Fourier said any closed shape is a sum of circles. here is a country to prove it\n[fourier series] [epicycles] [math animation] [maps]\n🎧 Talk – @close__quarters #geography #maps #fourier #mathart #countries",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.399,
-        "anchor_y": 0.526,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Talk by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "posts": [
-        {
-          "account": "fourier_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-3b7640a5-e39a-400e-9c51-d60ba473df24",
-          "last_error": null,
-          "scheduled_for": "2026-12-05T12:52:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "Fourier said any closed shape is a sum of circles. here is a country to prove it\n[fourier series] [epicycles] [math animation] [maps]\n🎧 Talk – @close__quarters #geography #maps #fourier #mathart #countries\n\nstream Talk: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "a8d1c0a8-3578-407b-8fa7-65afe5e1780b",
-      "scheduled_for": "2026-12-05T18:22:00-05:00",
-      "rendered_at": "2026-12-05T08:32:04.726368Z",
-      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-05/a8d1c0a8-3578-407b-8fa7-65afe5e1780b.mp4",
-      "caption": "the circles never see the map. they only know how fast to spin\nfourier transform · drawing with circles · epicycles · geography\n🎧 Notta Problem – @close__quarters #geography #maps #fourier #mathart #countries",
+      "rendered_at": "2026-12-05T13:30:20.619263Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-05/ca0290d6-abd4-4054-abd6-f0ebf702a825.mp4",
+      "caption": "every outline is just circles turning inside circles. enough of them and you get a coastline\n🎧 Won't Be the Same Again – @close__quarters #geography #maps #fourier #mathart #countries",
       "title": null,
       "parts": {
         "hook": "hook_03.mp4",
@@ -72,8 +16,8 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.266,
-        "anchor_y": 0.348,
+        "anchor_x": 0.328,
+        "anchor_y": 0.356,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -84,31 +28,67 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "notta_problem",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
+      "first_comment": "♪ Won't Be the Same Again — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "every outline is just circles turning inside circles. enough of them and you get a coastline\n🎧 Won't Be the Same Again – @close__quarters #geography #maps #fourier #mathart #countries\n\nlink in bio to stream Won't Be the Same Again"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "ad5aea45-a179-4be1-8a7e-f8c31e31a9dc",
+      "scheduled_for": "2026-12-05T18:22:00-05:00",
+      "rendered_at": "2026-12-05T13:30:20.619263Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-05/ad5aea45-a179-4be1-8a7e-f8c31e31a9dc.mp4",
+      "caption": "Fourier said any closed shape is a sum of circles. here is a country to prove it\nfourier series · epicycles · math animation · maps\n🎧 Won't Be the Same Again – @close__quarters #geography #maps #fourier #mathart #countries",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.297,
+        "anchor_y": 0.526,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Won't Be the Same Again by @close__quarters, from their album EDUCATION",
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [
-        {
-          "account": "fourier_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-0b7334e3-c39c-461d-97c5-5b1078a33973",
-          "last_error": null,
-          "scheduled_for": "2026-12-05T18:22:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "the circles never see the map. they only know how fast to spin\nfourier transform · drawing with circles · epicycles · geography\n🎧 Notta Problem – @close__quarters #geography #maps #fourier #mathart #countries\n\nNotta Problem is out now. link in bio to stream it"
+        "instagram": "Fourier said any closed shape is a sum of circles. here is a country to prove it\nfourier series · epicycles · math animation · maps\n🎧 Won't Be the Same Again – @close__quarters #geography #maps #fourier #mathart #countries\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
