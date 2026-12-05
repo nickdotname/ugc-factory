@@ -1,27 +1,73 @@
 {
-  "generated_at": "2026-12-05T08:33:42.397904Z",
+  "generated_at": "2026-12-05T13:31:54.843648Z",
   "items": [
     {
-      "id": "82307743-8459-4453-af49-27a4bde50d00",
+      "id": "9971e94b-d080-41bc-b20e-c831a7e050c9",
       "scheduled_for": "2026-12-05T12:55:00-05:00",
-      "rendered_at": "2026-12-05T08:33:42.397904Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-05/82307743-8459-4453-af49-27a4bde50d00.mp4",
-      "caption": "no shaders, no 3D software. just these lines.\ncreative coding · generative art · python · numpy\n🎧 Talk – @close__quarters #generativeart #creativecoding #codeart #tinycode",
+      "rendered_at": "2026-12-05T13:31:54.843648Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-05/9971e94b-d080-41bc-b20e-c831a7e050c9.mp4",
+      "caption": "the code on top draws the picture below. live.\n[creative coding] [python] [tiny code] [generative art]\n🎧 Prologue: Before – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_06.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.57,
+        "anchor_x": 0.697,
         "anchor_y": 0.742,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "the code on top draws the picture below. live.\n[creative coding] [python] [tiny code] [generative art]\n🎧 Prologue: Before – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nlink in bio to stream Prologue: Before"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "de60edfe-bbea-4651-a5cf-ff94af028fb8",
+      "scheduled_for": "2026-12-05T16:35:00-05:00",
+      "rendered_at": "2026-12-05T13:31:54.843648Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-05/de60edfe-bbea-4651-a5cf-ff94af028fb8.mp4",
+      "caption": "short enough to read before the drop\ncreative coding · python · tiny code · generative art\n🎧 Talk – @close__quarters #creativecoding #generativeart #mathart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.595,
+        "anchor_y": 0.262,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -33,26 +79,16 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Talk by @close__quarters, off EDUCATION",
+      "first_comment": "🎧 the song is Talk by @close__quarters, from their album EDUCATION",
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-626f9650-9b0f-479d-8d7a-c8242cda34ac",
-          "last_error": null,
-          "scheduled_for": "2026-12-05T12:55:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "no shaders, no 3D software. just these lines.\ncreative coding · generative art · python · numpy\n🎧 Talk – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nTalk is out now. link in bio to stream it"
+        "instagram": "short enough to read before the drop\ncreative coding · python · tiny code · generative art\n🎧 Talk – @close__quarters #creativecoding #generativeart #mathart #python\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
