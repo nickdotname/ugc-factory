@@ -41,9 +41,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-1aca8ba2-0c93-425c-833e-ec4d0411d978",
           "last_error": null,
           "scheduled_for": "2026-12-05T12:20:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "your eyes are guessing and they are very confident\n🎧 Full Ride – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nFull Ride is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
