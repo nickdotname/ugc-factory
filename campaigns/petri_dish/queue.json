@@ -41,9 +41,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-18da3450-bb65-4b4e-925f-6d7df92bde32",
           "last_error": null,
           "scheduled_for": "2026-12-05T12:24:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "a visual representation of the healing power of time\n🎧 Prologue: Before – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
