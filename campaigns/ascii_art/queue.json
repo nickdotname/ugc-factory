@@ -1,174 +1,6 @@
 {
-  "generated_at": "2026-12-04T08:32:07.637395Z",
+  "generated_at": "2026-12-05T08:32:43.308219Z",
   "items": [
-    {
-      "id": "6dffef11-2c00-4537-b396-1b81a97418a5",
-      "scheduled_for": "2026-12-01T21:38:00-05:00",
-      "rendered_at": "2026-12-01T22:51:41.804906Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-01/6dffef11-2c00-4537-b396-1b81a97418a5.mp4",
-      "caption": "pickup game, two on two, kept in time by the drums\n[pixel art] [isometric pixel art] [basketball court] [generative art]\n🎧 Suspended – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.338,
-        "anchor_y": 0.57,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "suspended",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Suspended · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-02367b59-cf85-4eb6-8f57-f0c1ffc3a008",
-          "last_error": null,
-          "scheduled_for": "2026-12-04T12:50:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "pickup game, two on two, kept in time by the drums\n[pixel art] [isometric pixel art] [basketball court] [generative art]\n🎧 Suspended – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Suspended: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "d955bc06-04d9-4b79-955e-9586bf55a4b2",
-      "scheduled_for": "2026-12-04T12:50:00-05:00",
-      "rendered_at": "2026-12-04T05:24:25.997776Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-04/d955bc06-04d9-4b79-955e-9586bf55a4b2.mp4",
-      "caption": "the diver jumps on the big hit and lands two beats later\npixel art · isometric pixel art · bridge · generative art\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.401,
-        "anchor_y": 0.609,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Notta Problem · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b460ecef-b4d4-4d00-b22d-9a0cc3f02f3d",
-          "last_error": null,
-          "scheduled_for": "2026-12-04T17:14:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the diver jumps on the big hit and lands two beats later\npixel art · isometric pixel art · bridge · generative art\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Notta Problem: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "32f109a6-3b85-47ad-bffa-3cf1b1212ff1",
-      "scheduled_for": "2026-12-04T15:02:00-05:00",
-      "rendered_at": "2026-12-04T05:24:25.997776Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-04/32f109a6-3b85-47ad-bffa-3cf1b1212ff1.mp4",
-      "caption": "Every letter here is placed by code. sound on.\n[ascii art] [galaxy] [generative art] [creative coding]\n🎧 Prologue: Before – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.407,
-        "anchor_y": 0.275,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5ac6d974-7aba-4d7f-b7c2-1f9daefddf7a",
-          "last_error": null,
-          "scheduled_for": "2026-12-04T15:02:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "Every letter here is placed by code. sound on.\n[ascii art] [galaxy] [generative art] [creative coding]\n🎧 Prologue: Before – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nPrologue: Before is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "9c000eee-1a66-4399-9010-ee3478316043",
       "scheduled_for": "2026-12-04T17:14:00-05:00",
@@ -226,23 +58,23 @@
       "last_error": null
     },
     {
-      "id": "6612a18c-87a6-4a6d-9edc-4cf2d50742c5",
-      "scheduled_for": "2026-12-04T19:26:00-05:00",
-      "rendered_at": "2026-12-04T08:32:07.637395Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-04/6612a18c-87a6-4a6d-9edc-4cf2d50742c5.mp4",
-      "caption": "sound on. it moves with the music.\nascii art · koi fish · text art · creative coding\n🎧 Epilogue: Dismissal – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
+      "id": "989af2d9-3fc2-4137-bb41-a8defd7d1d38",
+      "scheduled_for": "2026-12-05T12:50:00-05:00",
+      "rendered_at": "2026-12-05T08:32:43.308219Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-05/989af2d9-3fc2-4137-bb41-a8defd7d1d38.mp4",
+      "caption": "no sprites, no image files. every block is placed by code.\n🎧 Talk – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_06.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.632,
-        "anchor_y": 0.491,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.528,
+        "anchor_y": 0.699,
+        "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
@@ -252,31 +84,159 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "epilogue_dismissal",
+      "creative": "talk",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "music: Epilogue: Dismissal · @close__quarters · EDUCATION (2026)",
+      "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {
-        "kw": "line"
+        "kw": "none"
       },
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-6ee21bd0-b9a3-4805-aef8-23c3a89a65f2",
-          "last_error": null,
-          "scheduled_for": "2026-12-04T19:26:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "sound on. it moves with the music.\nascii art · koi fish · text art · creative coding\n🎧 Epilogue: Dismissal – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nstream Epilogue: Dismissal: link in bio"
+        "instagram": "no sprites, no image files. every block is placed by code.\n🎧 Talk – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "588b9a94-c971-4b8e-ab7a-a3e86ed4ec27",
+      "scheduled_for": "2026-12-05T15:02:00-05:00",
+      "rendered_at": "2026-12-05T08:32:43.308219Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-05/588b9a94-c971-4b8e-ab7a-a3e86ed4ec27.mp4",
+      "caption": "the snare throws sparks off the tops of things\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.252,
+        "anchor_y": 0.528,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "the snare throws sparks off the tops of things\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Notta Problem"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "d86809a3-41a6-4c90-91b2-83d247328eb4",
+      "scheduled_for": "2026-12-05T17:14:00-05:00",
+      "rendered_at": "2026-12-05T08:32:43.308219Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-05/d86809a3-41a6-4c90-91b2-83d247328eb4.mp4",
+      "caption": "lean in and it's letters. lean back and it's a picture.\n[ascii art] [raymarching] [3d ascii] [creative coding]\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.362,
+        "anchor_y": 0.407,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Won't Be the Same Again · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "lean in and it's letters. lean back and it's a picture.\n[ascii art] [raymarching] [3d ascii] [creative coding]\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nstream Won't Be the Same Again: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "67cb35a6-a070-40dc-8e39-65bc3d8709b8",
+      "scheduled_for": "2026-12-05T19:26:00-05:00",
+      "rendered_at": "2026-12-05T08:32:43.308219Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-05/67cb35a6-a070-40dc-8e39-65bc3d8709b8.mp4",
+      "caption": "sound on. it moves with the music.\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.313,
+        "anchor_y": 0.668,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "sound on. it moves with the music.\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
