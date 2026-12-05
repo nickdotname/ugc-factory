@@ -97,18 +97,18 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-05T16:06:00-05:00"
         }
       ],
       "captions": {
         "instagram": "nobody told the last one it was a race\n[sorting algorithms] [sorting algorithm visualization] [computer science] [algorithms]\n🎧 Recess (Rewind) – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nRecess (Rewind) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
