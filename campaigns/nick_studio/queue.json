@@ -35,12 +35,22 @@
       "variants": {},
       "first_comment": null,
       "caption_knobs": {},
-      "posts": [],
+      "posts": [
+        {
+          "account": "nickdotname_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-05T18:00:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "read it before you hear it.\nEvil Close Quarters by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
