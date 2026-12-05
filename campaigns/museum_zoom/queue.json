@@ -97,9 +97,9 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-024bf27a-8435-4235-80fc-2e92f215954d",
           "last_error": null,
           "scheduled_for": "2026-12-06T12:12:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "the small parts are the best parts\nart · hidden details · museum collection · art history\n🎧 Silver and Gold – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nlink in bio to stream Silver and Gold"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
