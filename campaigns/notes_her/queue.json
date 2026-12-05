@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-04T08:32:53.170780Z",
+  "generated_at": "2026-12-05T08:32:55.529236Z",
   "items": [
     {
-      "id": "8b944630-d29d-4ddf-a831-e6ec616685bc",
-      "scheduled_for": "2026-12-04T12:58:00-05:00",
-      "rendered_at": "2026-12-04T08:32:53.170780Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_her-2026-12-04/8b944630-d29d-4ddf-a831-e6ec616685bc.mp4",
-      "caption": "my aesthetic is \"has five water bottles and drinks none of them\"\n🎧 Full Ride – @close__quarters #girlhumor #relatable #girlythings",
+      "id": "0168cae7-fae2-483d-959b-50157e86a57d",
+      "scheduled_for": "2026-12-05T12:58:00-05:00",
+      "rendered_at": "2026-12-05T08:32:55.529236Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_her-2026-12-05/0168cae7-fae2-483d-959b-50157e86a57d.mp4",
+      "caption": "girls will be like \"i'm not mad\" and then go clean the entire apartment\n🎧 Talk – @close__quarters #girlhumor #relatable #girlythings",
       "title": null,
       "parts": {
         "hook": "hook_02.mp4",
@@ -16,91 +16,29 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.258,
-        "anchor_y": 0.701,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.597,
+        "anchor_y": 0.487,
+        "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "full_ride",
+      "creative": "talk",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Full Ride. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "song: Talk by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {},
-      "posts": [
-        {
-          "account": "her_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-7597e8ec-71f5-42dd-8264-28eb6d753b5e",
-          "last_error": null,
-          "scheduled_for": "2026-12-04T18:58:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "85fd3a60-e51c-4e8e-a86b-8e2c15bb032c",
-      "scheduled_for": "2026-12-04T18:58:00-05:00",
-      "rendered_at": "2026-12-04T08:32:53.170780Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_her-2026-12-04/85fd3a60-e51c-4e8e-a86b-8e2c15bb032c.mp4",
-      "caption": "the group chat has had \"wine night?\" pinned since march. i'm calling it. friday\n🎧 Notta Problem – @close__quarters #relatable #girlhumor #overthinking #mood",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.572,
-        "anchor_y": 0.417,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Notta Problem by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "posts": [
-        {
-          "account": "her_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d225bdea-4d56-46b0-8972-f6ff6d24bdac",
-          "last_error": null,
-          "scheduled_for": "2026-12-05T12:58:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
