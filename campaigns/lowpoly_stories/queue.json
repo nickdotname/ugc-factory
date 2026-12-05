@@ -97,9 +97,9 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-5f12b1ab-746d-4b8b-9b0f-65876fa2b264",
           "last_error": null,
           "scheduled_for": "2026-12-06T17:59:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "what if something disappeared every time you said \"i'm bored\"\nthe town did not see this coming\n[what if] [low poly] [3d animation] [blender]\n🎧 Passage (Waiting) – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nlink in bio to stream Passage (Waiting)\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
