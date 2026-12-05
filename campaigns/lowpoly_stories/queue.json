@@ -1,68 +1,58 @@
 {
-  "generated_at": "2026-12-04T08:31:52.295684Z",
+  "generated_at": "2026-12-05T08:32:08.867335Z",
   "items": [
     {
-      "id": "9c08419f-f607-4482-81f2-688b0e999fe2",
-      "scheduled_for": "2026-12-04T12:29:00-05:00",
-      "rendered_at": "2026-12-04T05:23:02.570939Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-04/9c08419f-f607-4482-81f2-688b0e999fe2.mp4",
-      "caption": "what if your house grew a room for every package you ordered\none rule, one town\nwhat if · low poly · 3d animation · blender\n🎧 Epilogue: Dismissal – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nvoice: ai narration",
+      "id": "99e8f922-ba95-4ac7-b175-f2e2da12dddd",
+      "scheduled_for": "2026-12-05T12:29:00-05:00",
+      "rendered_at": "2026-12-05T08:32:08.867335Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-05/99e8f922-ba95-4ac7-b175-f2e2da12dddd.mp4",
+      "caption": "what if the town flooded a little every time you cried\nsmall town, big problem\n[what if] [low poly] [3d animation] [blender]\n🎧 Full Ride – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nvoice: ai narration",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_01.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.681,
-        "anchor_y": 0.746,
+        "anchor_x": 0.64,
+        "anchor_y": 0.356,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "epilogue_dismissal",
+      "creative": "full_ride",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Epilogue: Dismissal by @close__quarters, from their album EDUCATION",
+      "first_comment": "♪ Full Ride — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {
-        "kw": "line"
+        "kw": "brackets"
       },
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5fc69c8a-2414-4d55-98b1-08ddd5d5e3a0",
-          "last_error": null,
-          "scheduled_for": "2026-12-04T12:29:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "what if your house grew a room for every package you ordered\none rule, one town\nwhat if · low poly · 3d animation · blender\n🎧 Epilogue: Dismissal – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nstream Epilogue: Dismissal: link in bio\n\nvoice: ai narration"
+        "instagram": "what if the town flooded a little every time you cried\nsmall town, big problem\n[what if] [low poly] [3d animation] [blender]\n🎧 Full Ride – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nlink in bio to stream Full Ride\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "5351929a-3335-4feb-bb47-9ab325ac8902",
-      "scheduled_for": "2026-12-04T17:59:00-05:00",
-      "rendered_at": "2026-12-04T05:23:02.570939Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-04/5351929a-3335-4feb-bb47-9ab325ac8902.mp4",
-      "caption": "what if gravity switched off every time someone sneezed\nthe town did not see this coming\nwhat if scenarios · low poly town · blender animation · 3d\n🎧 Evil Close Quarters – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nvoice: ai narration",
+      "id": "7d4decad-b92c-4a05-90d4-1022ebcdf2a7",
+      "scheduled_for": "2026-12-05T17:59:00-05:00",
+      "rendered_at": "2026-12-05T08:32:08.867335Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-05/7d4decad-b92c-4a05-90d4-1022ebcdf2a7.mp4",
+      "caption": "what if a stranger fell from the sky every time you said \"small world\"\nthe town did not see this coming\nwhat if · low poly · 3d animation · blender\n🎧 Recess (Rewind) – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nvoice: ai narration",
       "title": null,
       "parts": {
         "hook": "hook_03.mp4",
@@ -72,8 +62,8 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.448,
-        "anchor_y": 0.291,
+        "anchor_x": 0.285,
+        "anchor_y": 0.666,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -84,31 +74,21 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "recess_rewind",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Evil Close Quarters by @close__quarters. the full album EDUCATION is linked in our bio",
+      "first_comment": "🎧 the song is Recess (Rewind) by @close__quarters, from their album EDUCATION",
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d919ef73-1e05-4c98-86de-e8721dc7324a",
-          "last_error": null,
-          "scheduled_for": "2026-12-04T17:59:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "what if gravity switched off every time someone sneezed\nthe town did not see this coming\nwhat if scenarios · low poly town · blender animation · 3d\n🎧 Evil Close Quarters – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nEvil Close Quarters is out now. link in bio to stream it\n\nvoice: ai narration"
+        "instagram": "what if a stranger fell from the sky every time you said \"small world\"\nthe town did not see this coming\nwhat if · low poly · 3d animation · blender\n🎧 Recess (Rewind) – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nstream Recess (Rewind): link in bio\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

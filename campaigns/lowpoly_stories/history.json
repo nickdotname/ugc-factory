@@ -677,6 +677,80 @@
       "caption_knobs": {
         "kw": "line"
       }
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-12-05T08:32:08.867335Z",
+      "item_id": "99e8f922-ba95-4ac7-b175-f2e2da12dddd",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "what if the town flooded a little every time you cried\nsmall town, big problem\n🎧 Full Ride – @close__quarters #whatif #story #lowpoly #3danimation #blender",
+      "title": null,
+      "creative": "full_ride",
+      "captions": {
+        "instagram": "what if the town flooded a little every time you cried\nsmall town, big problem\n[what if] [low poly] [3d animation] [blender]\n🎧 Full Ride – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nlink in bio to stream Full Ride\n\nvoice: ai narration"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.64,
+        "anchor_y": 0.356,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-05T08:32:08.867335Z",
+      "item_id": "7d4decad-b92c-4a05-90d4-1022ebcdf2a7",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "what if a stranger fell from the sky every time you said \"small world\"\nthe town did not see this coming\n🎧 Recess (Rewind) – @close__quarters #whatif #story #lowpoly #3danimation #blender",
+      "title": null,
+      "creative": "recess_rewind",
+      "captions": {
+        "instagram": "what if a stranger fell from the sky every time you said \"small world\"\nthe town did not see this coming\nwhat if · low poly · 3d animation · blender\n🎧 Recess (Rewind) – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nstream Recess (Rewind): link in bio\n\nvoice: ai narration"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.285,
+        "anchor_y": 0.666,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
     }
   ]
 }
