@@ -97,9 +97,9 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e29cd03c-aa92-4e6f-ae04-9ea596cc07d7",
           "last_error": null,
           "scheduled_for": "2026-12-05T16:13:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "your ears are allowed to help\nshell game · cup game · pixel art · 8 bit\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
