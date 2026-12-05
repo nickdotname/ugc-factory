@@ -41,9 +41,9 @@
         {
           "account": "fourier_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-0db1bfcd-8dbe-4be9-b064-e8766f1032df",
           "last_error": null,
           "scheduled_for": "2026-12-06T12:52:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "every outline is just circles turning inside circles. enough of them and you get a coastline\n🎧 Won't Be the Same Again – @close__quarters #geography #maps #fourier #mathart #countries\n\nlink in bio to stream Won't Be the Same Again"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
