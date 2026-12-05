@@ -37,12 +37,22 @@
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-05T12:25:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "a wind tunnel set to Won't Be the Same Again\n🎧 Won't Be the Same Again – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -83,7 +93,17 @@
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the gaps turn at their own speeds. the ball still finds each one on the beat\n[ring escape] [ball escape] [bouncing ball] [physics simulation]\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nTalk is out now. link in bio to stream it"
       },
@@ -129,7 +149,17 @@
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the ball falls under gravity and still lands on every drum hit\n[escape the rings] [bouncing ball] [physics simulation] [satisfying]\n🎧 Prologue: Before – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Prologue: Before"
       },
@@ -175,7 +205,17 @@
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the wake sheds on the beat. nothing is keyframed.\n🎧 Evil Close Quarters – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nstream Evil Close Quarters: link in bio"
       },
