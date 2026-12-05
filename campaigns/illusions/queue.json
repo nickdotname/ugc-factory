@@ -41,9 +41,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-26601417-e798-4f08-8f08-6f6b41193714",
           "last_error": null,
           "scheduled_for": "2026-12-05T21:08:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "you are not seeing what is on the screen\nspinning illusion · bistable illusion · ambiguous rotation · optical illusion\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Myth of Sisyphus"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
