@@ -97,9 +97,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-35a62206-1635-48bf-afa4-4b901b5ead02",
           "last_error": null,
           "scheduled_for": "2026-12-05T16:17:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "the trick only works if your eyes don't move. blink and it starts over\n[motion aftereffect] [spiral illusion] [waterfall illusion] [optical illusion]\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
