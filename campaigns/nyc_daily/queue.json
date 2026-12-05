@@ -41,9 +41,9 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d8de9629-e20b-4303-aaa0-95d12b544c27",
           "last_error": null,
           "scheduled_for": "2026-12-05T12:45:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "new york keeps its own tempo\n🎧 Full Ride – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nFull Ride is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
