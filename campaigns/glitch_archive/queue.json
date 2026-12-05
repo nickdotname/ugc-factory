@@ -37,12 +37,22 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "glitch_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-05T12:38:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the cut is where it breaks\ndatamosh · nasa footage · space · glitch art\n🎧 Silver and Gold – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nstream Silver and Gold: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
