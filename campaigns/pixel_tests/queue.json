@@ -1,118 +1,6 @@
 {
-  "generated_at": "2026-12-04T08:33:04.757755Z",
+  "generated_at": "2026-12-05T08:32:10.145816Z",
   "items": [
-    {
-      "id": "786854b2-897f-4e4e-adb6-c3b61041df0e",
-      "scheduled_for": "2026-12-03T19:53:00-05:00",
-      "rendered_at": "2026-12-03T08:34:25.508342Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-03/786854b2-897f-4e4e-adb6-c3b61041df0e.mp4",
-      "caption": "the drummer set this test\n[reaction time test] [pixel art] [8 bit] [timing test]\n🎧 Notta Problem – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.577,
-        "anchor_y": 0.295,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Notta Problem by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-18ef12fc-6464-42d7-a7e6-8faea50fdd89",
-          "last_error": null,
-          "scheduled_for": "2026-12-04T12:33:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the drummer set this test\n[reaction time test] [pixel art] [8 bit] [timing test]\n🎧 Notta Problem – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Notta Problem"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "eb33b2c7-371b-467d-b72e-4f38ab31773a",
-      "scheduled_for": "2026-12-04T12:33:00-05:00",
-      "rendered_at": "2026-12-04T05:35:18.328982Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-04/eb33b2c7-371b-467d-b72e-4f38ab31773a.mp4",
-      "caption": "headphones help more than you'd think\n[counting test] [fireworks] [pixel art] [8 bit]\n🎧 Full Ride – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.374,
-        "anchor_y": 0.744,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "full_ride",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Full Ride – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-fabb173b-0a63-49ed-9678-8030700269a7",
-          "last_error": null,
-          "scheduled_for": "2026-12-04T16:13:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "headphones help more than you'd think\n[counting test] [fireworks] [pixel art] [8 bit]\n🎧 Full Ride – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Full Ride: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "30ef380e-8f9c-4027-8a22-16c37b4e2936",
       "scheduled_for": "2026-12-04T16:13:00-05:00",
@@ -162,6 +50,52 @@
       ],
       "captions": {
         "instagram": "the music is counting with you\n🎧 Recess (Rewind) – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nRecess (Rewind) is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "42866b13-e4d3-42a9-8c7d-bf20574c4963",
+      "scheduled_for": "2026-12-05T12:33:00-05:00",
+      "rendered_at": "2026-12-05T08:32:10.145816Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-05/42866b13-e4d3-42a9-8c7d-bf20574c4963.mp4",
+      "caption": "your ears are allowed to help\nshell game · cup game · pixel art · 8 bit\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.275,
+        "anchor_y": 0.407,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Evil Close Quarters by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "your ears are allowed to help\nshell game · cup game · pixel art · 8 bit\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
       "status": "pending",
