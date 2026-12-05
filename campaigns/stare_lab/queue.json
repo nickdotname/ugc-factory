@@ -41,9 +41,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ce6f4172-3ffa-4898-b3dd-c73612a1602c",
           "last_error": null,
           "scheduled_for": "2026-12-05T12:37:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "one dot, a few seconds, and your eyes do the rest\n🎧 Suspended – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Suspended"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
