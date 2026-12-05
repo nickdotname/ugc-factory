@@ -97,18 +97,18 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-05T17:59:00-05:00"
         }
       ],
       "captions": {
         "instagram": "what if a stranger fell from the sky every time you said \"small world\"\nthe town did not see this coming\nwhat if · low poly · 3d animation · blender\n🎧 Recess (Rewind) – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nstream Recess (Rewind): link in bio\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
