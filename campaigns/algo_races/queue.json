@@ -97,9 +97,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-80f69537-5bb1-4010-9eda-d43096e415a7",
           "last_error": null,
           "scheduled_for": "2026-12-05T16:06:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "nobody told the last one it was a race\n[sorting algorithms] [sorting algorithm visualization] [computer science] [algorithms]\n🎧 Recess (Rewind) – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nRecess (Rewind) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
