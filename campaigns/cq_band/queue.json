@@ -201,9 +201,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-fd419c79-486e-4b21-a115-8fcc2d309406",
           "last_error": null,
           "scheduled_for": "2026-12-05T20:20:00-05:00"
         }
@@ -212,7 +212,7 @@
         "instagram": "the whole album sounds like this\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
