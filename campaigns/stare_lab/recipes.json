@@ -839,6 +839,94 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_stare_741088.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "stare",
+   "seed": 741088,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "sunset",
+    "hold": "long",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "prologue",
+   "file": "prologue_s07_stare_663309.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "stare",
+   "seed": 663309,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "chaser",
+    "disc": "gold",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_hue_296292.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "hue",
+   "seed": 296292,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "munker",
+    "set": "gm_white",
+    "page": "light",
+    "flip": "true",
+    "shape": "sphere",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -895,9 +983,10 @@
     "munker"
    ],
    "set": [
-    "cobalt",
-    "crimson",
-    "emerald"
+    "gm_white",
+    "ob_yellow",
+    "rc_pink",
+    "yb_red"
    ],
    "page": [
     "dark",

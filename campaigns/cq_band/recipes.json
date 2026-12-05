@@ -18860,6 +18860,240 @@
     ]
    ],
    "clip": "hook_38.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "fixation",
+   "file": "fixation_fixation_a1-1_lofi_585218.mp4",
+   "song": "fixation",
+   "section": "fixation_a1-1",
+   "style": "lofi",
+   "seed": 585218,
+   "window": [
+    78.54,
+    94.54
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     78.54,
+     94.54
+    ],
+    "scenes": [
+     "flat",
+     "rainbow",
+     "flat",
+     "rainbow",
+     "pop",
+     "flat",
+     "rainbow",
+     "flat",
+     "split"
+    ],
+    "people": [
+     "a"
+    ],
+    "footage": [
+     "fixation_a1",
+     "fixation_b1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "chrome": "win95",
+    "wall": "grad",
+    "theme": "mono",
+    "pop": "3",
+    "tint": "0.0",
+    "pace": "1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.98,
+    "drums": 0.89,
+    "bass": 0.53,
+    "other": 0.43
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "fixation_a1",
+    "fixation_b1"
+   ],
+   "segments": [
+    [
+     "fixation_a1",
+     78.54,
+     94.61
+    ],
+    [
+     "fixation_b1",
+     93.14,
+     94.61
+    ]
+   ],
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_cursor_112775.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "cursor",
+   "seed": 112775,
+   "window": [
+    41.11,
+    55.92
+   ],
+   "plan": {
+    "hook": "",
+    "worlds": [
+     "cube",
+     "cube",
+     "cube",
+     "cube",
+     "cube",
+     "cube"
+    ]
+   },
+   "knobs": {
+    "world": "cube",
+    "glow": "red",
+    "cursor": "mixed",
+    "drift": "0.6",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.63,
+    "bass": 0.75,
+    "other": 0.67
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "fixation",
+   "file": "fixation_fixation_b1-0_cutout_955383.mp4",
+   "song": "fixation",
+   "section": "fixation_b1-0",
+   "style": "cutout",
+   "seed": 955383,
+   "window": [
+    94.33,
+    102.32
+   ],
+   "plan": {
+    "hook": "we danced to our own album",
+    "window": [
+     94.33,
+     102.32
+    ],
+    "scenes": [
+     "big",
+     "big",
+     "big",
+     "big",
+     "big"
+    ],
+    "people": [
+     "a",
+     "b"
+    ],
+    "footage": [
+     "fixation_a1",
+     "fixation_b1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "stage": "big",
+    "palette": "acid",
+    "trip": "melt",
+    "outline": "14",
+    "bg": "space",
+    "tone": "duo",
+    "hook": "we danced to our own album",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.93,
+    "drums": 0.89,
+    "bass": 0.69,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "fixation_a1",
+    "fixation_b1"
+   ],
+   "segments": [
+    [
+     "fixation_a1",
+     94.33,
+     96.4
+    ],
+    [
+     "fixation_b1",
+     96.33,
+     102.36
+    ]
+   ],
+   "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_mv_679368.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "mv",
+   "seed": 679368,
+   "window": [
+    65.23,
+    82.37
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     80.73,
+     97.87
+    ],
+    "footage": [
+     "montage"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "frame": "fit",
+    "words": "word",
+    "grade": "none",
+    "punch": "0",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.53,
+    "other": 0.43
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "mv:montage"
+   ],
+   "segments": [
+    [
+     "mv:montage",
+     80.73,
+     97.87
+    ]
+   ],
+   "clip": "hook_39.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",

@@ -1318,6 +1318,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_notes_her_699218.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "notes_her",
+   "seed": 699218,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "caption": "i don't hold grudges i just have a really good memory",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h035",
+    "kind": "self",
+    "look": "rainbow",
+    "ink": "white",
+    "face": "strong",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "talk",
+   "file": "talk_s06_notes_her_931919.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "notes_her",
+   "seed": 931919,
+   "window": [
+    130.19,
+    138.06
+   ],
+   "plan": {
+    "caption": "girls will be like \"i'm not mad\" and then go clean the entire apartment",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h007",
+    "kind": "self",
+    "look": "sorbet",
+    "ink": "white",
+    "face": "strong",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.88,
+    "bass": 0.75,
+    "other": 0.43
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -1359,11 +1427,9 @@
     "h038",
     "h040",
     "h042",
-    "h045",
     "h071",
     "h072",
     "h075",
-    "h076",
     "h077",
     "h078",
     "h080"

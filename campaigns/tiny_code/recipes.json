@@ -946,6 +946,68 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "talk",
+   "file": "talk_s01_tinycode_6487.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "tinycode",
+   "seed": 6487,
+   "window": [
+    25.85,
+    45.52
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "metaballs",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.73,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "prologue",
+   "file": "prologue_s04_tinycode_261471.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "tinycode",
+   "seed": 261471,
+   "window": [
+    87.15,
+    93.7
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "plasma",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "fast",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.68,
+    "bass": 0.82,
+    "other": 0.25
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {

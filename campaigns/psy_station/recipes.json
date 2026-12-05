@@ -7130,6 +7130,73 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_psy_271249.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "psy",
+   "seed": 271249,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "field": "bryce",
+    "sym": 8,
+    "pal": "ice",
+    "feedback": false,
+    "spin": -0.11714369184721685,
+    "warp": 1.5136846933448123,
+    "mirror": true,
+    "grain": true,
+    "strobe": false,
+    "lyrics": null,
+    "ring": false,
+    "motif": null,
+    "contour": false,
+    "poster": true,
+    "font": "DejaVuSerif-Bold.ttf",
+    "word_y": 0.5,
+    "scale": 3.582680341983423,
+    "second": "marble",
+    "flip_at": 0.6010100020311735,
+    "speed": 1.0,
+    "trip": true,
+    "hook": "made from the song's own drum track"
+   },
+   "knobs": {
+    "field": "bryce",
+    "sym": "8",
+    "pal": "ice",
+    "feedback": "false",
+    "mirror": "true",
+    "grain": "true",
+    "strobe": "false",
+    "lyrics": "line",
+    "ring": "true",
+    "motif": "poly",
+    "contour": "false",
+    "poster": "true",
+    "font": "DejaVuSerif-Bold.ttf",
+    "word_y": "0.72",
+    "second": "marble",
+    "speed": "1.0",
+    "trip": "true",
+    "opener": "hit",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -7299,6 +7366,10 @@
    "relief": {
     "true": 0.45,
     "false": 0.55
+   },
+   "trip": {
+    "true": 0.65,
+    "false": 0.35
    }
   }
  },
@@ -7407,6 +7478,10 @@
     "none",
     "hit",
     "sweep"
+   ],
+   "trip": [
+    "true",
+    "false"
    ]
   }
  }

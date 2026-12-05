@@ -854,6 +854,80 @@
    },
    "lyrics_proven": false,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "full_ride",
+   "file": "full-ride_s03_race_331296.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "race",
+   "seed": 331296,
+   "window": [
+    51.26,
+    73.75
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "paths",
+    "beats": "44",
+    "theme": "midnight",
+    "font": "poppins",
+    "grid": "none",
+    "shake": "1.0",
+    "glow": "0.6",
+    "chip": "tag",
+    "maze": "dfs-greedy-astar",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.69,
+    "bass": 0.69,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_race_478865.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "race",
+   "seed": 478865,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "sorts",
+    "beats": "44",
+    "theme": "synth",
+    "font": "inter",
+    "grid": "grid",
+    "shake": "1.3",
+    "glow": "0.6",
+    "chip": "tag",
+    "lineup": "bogo",
+    "bars": "32",
+    "bars_look": "dots",
+    "opener": "typed",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {

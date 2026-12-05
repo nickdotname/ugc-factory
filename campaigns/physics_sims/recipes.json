@@ -2330,6 +2330,212 @@
    },
    "lyrics_proven": true,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "fixation",
+   "file": "fixation_s03_physics_1924.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "physics",
+   "seed": 1924,
+   "window": [
+    103.81,
+    111.8
+   ],
+   "plan": {
+    "looks": {
+     "rings": 5000,
+     "ring_palette": "gold",
+     "ring_weight": "bold",
+     "spacing": 1.99,
+     "smashes": 3,
+     "zoom_out": 23.9
+    }
+   },
+   "knobs": {
+    "scene": "escape",
+    "hits": "kick",
+    "trail": "ribbon",
+    "eq": "progress",
+    "mode": "zoom",
+    "opener": "punch",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.86,
+    "bass": 0.8,
+    "other": 0.49
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "prologue",
+   "file": "prologue_s03_physics_343053.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "physics",
+   "seed": 343053,
+   "window": [
+    69.69,
+    84.96
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "rings",
+    "hits": "drums",
+    "palette": "neon",
+    "trail": "ribbon",
+    "hook": "ask",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.59,
+    "bass": 0.75,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_fluid_83241.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "fluid",
+   "seed": 83241,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "hook": "where does the air go fastest around a paper plane?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "plane",
+    "view": "speed",
+    "palette": "magma",
+    "gust": "kick",
+    "scene": "tunnel",
+    "opener": "typed",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_fluid_107538.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "fluid",
+   "seed": 107538,
+   "window": [
+    157.93,
+    164.79
+   ],
+   "plan": {
+    "hook": "which way does the air spin behind a wing tilted 16\u00b0?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "airfoil",
+    "view": "vorticity",
+    "palette": "plasma",
+    "gust": "drums",
+    "scene": "tunnel",
+    "opener": "punch",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.8,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "prologue",
+   "file": "prologue_s08_fluid_879452.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "fluid",
+   "seed": 879452,
+   "window": [
+    179.99,
+    190.47
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a light bulb to the brim?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "bulb",
+    "paint": "neon",
+    "opener": "punch",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.62,
+    "bass": 0.5,
+    "other": 0.32
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "prologue",
+   "file": "prologue_s07_stopit_323573.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "stopit",
+   "seed": 323573,
+   "window": [
+    156.81,
+    163.36
+   ],
+   "plan": null,
+   "knobs": {
+    "thing": "crate",
+    "sky": "golden",
+    "ask": "pause",
+    "opener": "count",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.6,
+    "bass": 0.69,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {

@@ -1458,6 +1458,98 @@
     ]
    ],
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_glitch_166481.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "glitch",
+   "seed": 166481,
+   "window": [
+    31.99,
+    38.87
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "rocket",
+    "mode": "bed",
+    "main": "mosh",
+    "opener": "progress",
+    "accent": "blocks",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.3,
+    "bass": 0.14,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "rocket:0532799af1e4d41b.mp4"
+   ],
+   "segments": [
+    [
+     "rocket:0532799af1e4d41b.mp4",
+     25.36,
+     28.76
+    ],
+    [
+     "rocket:0532799af1e4d41b.mp4",
+     25.73,
+     29.56
+    ]
+   ],
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_glitch_227465.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "glitch",
+   "seed": 227465,
+   "window": [
+    67.45,
+    73.96
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "transition",
+    "accent": "blocks",
+    "tone": "natural",
+    "pace": "2",
+    "label": "none",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.7,
+    "bass": 0.89,
+    "other": 0.49
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "svs:5677"
+   ],
+   "segments": [
+    [
+     "svs:5677",
+     25.8,
+     32.6
+    ]
+   ],
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {

@@ -994,6 +994,99 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "suspended",
+   "file": "suspended_s03_tests8_686416.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "tests8",
+   "seed": 686416,
+   "window": [
+    50.1,
+    73.09
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "cups",
+    "world": "forest",
+    "crt": "true",
+    "opener": "punch",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.66,
+    "bass": 0.3,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_tests8_724012.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "tests8",
+   "seed": 724012,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "pause",
+    "world": "cave",
+    "crt": "true",
+    "opener": "punch",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_tests8_623210.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "tests8",
+   "seed": 623210,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "count",
+    "world": "city",
+    "crt": "false",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {

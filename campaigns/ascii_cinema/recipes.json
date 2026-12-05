@@ -92,7 +92,16 @@
     "master_hands",
     "miracle_on_the_delaware",
     "this_is_my_railroad",
-    "wheels_of_progress"
+    "wheels_of_progress",
+    "earth_at_night_seen_from_space_vid",
+    "earth_from_orbit",
+    "earth_from_space_expedition_65_edi",
+    "earth_rotation_during_galileo_flyb",
+    "gemini_xii_1966",
+    "perseverance_landing_2021",
+    "space_shuttle_landing",
+    "spacewalk",
+    "the_earth_from_outer_space"
    ],
    "glyph": [
     "ink",
@@ -1782,6 +1791,167 @@
      "prelinger:BeslerCo1932",
      414.87,
      418.8
+    ]
+   ],
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_cinema_973024.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "cinema",
+   "seed": 973024,
+   "window": [
+    86.93,
+    98.78
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "orbit",
+    "look": "phosphor",
+    "crt": "on",
+    "glyph": "shape",
+    "cell": "small",
+    "film": "perseverance_landing_2021",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.71,
+    "bass": 0.7,
+    "other": 0.58
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "nasa:NHQ_2021_0222_VF_NASA Provides First Front-Row Seat to Perseverance Rover\u2019s Landing on Mars",
+    "commons:File:Earth rotation during Galileo flyby (PIA00114) (color-adjusted).webm",
+    "commons:File:Earth rotation during Galileo flyby (PIA00114).webm"
+   ],
+   "segments": [
+    [
+     "nasa:NHQ_2021_0222_VF_NASA Provides First Front-Row Seat to Perseverance Rover\u2019s Landing on Mars",
+     377.53,
+     380.83
+    ],
+    [
+     "commons:File:Earth rotation during Galileo flyby (PIA00114) (color-adjusted).webm",
+     4.13,
+     7.1
+    ],
+    [
+     "commons:File:Earth rotation during Galileo flyby (PIA00114) (color-adjusted).webm",
+     9.7,
+     12.67
+    ],
+    [
+     "commons:File:Earth rotation during Galileo flyby (PIA00114).webm",
+     4.2,
+     6.8
+    ]
+   ],
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "talk",
+   "file": "talk_s03-s04_cinema_889327.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "cinema",
+   "seed": 889327,
+   "window": [
+    67.89,
+    73.79
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "machine",
+    "look": "amber",
+    "crt": "on",
+    "glyph": "shape",
+    "cell": "small",
+    "film": "this_is_my_railroad",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.85,
+    "bass": 0.82,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "prelinger:ThisIsMy1940"
+   ],
+   "segments": [
+    [
+     "prelinger:ThisIsMy1940",
+     456.1,
+     460.37
+    ],
+    [
+     "prelinger:ThisIsMy1940",
+     714.3,
+     715.93
+    ]
+   ],
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_cinema_639785.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "cinema",
+   "seed": 639785,
+   "window": [
+    16.31,
+    24.76
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "machine",
+    "look": "duo",
+    "crt": "on",
+    "glyph": "shape",
+    "cell": "small",
+    "film": "this_is_my_railroad",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.91,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "prelinger:ThisIsMy1940"
+   ],
+   "segments": [
+    [
+     "prelinger:ThisIsMy1940",
+     718.7,
+     720.9
+    ],
+    [
+     "prelinger:ThisIsMy1940",
+     718.7,
+     722.1
+    ],
+    [
+     "prelinger:ThisIsMy1940",
+     718.7,
+     721.57
     ]
    ],
    "clip": "hook_01.mp4"

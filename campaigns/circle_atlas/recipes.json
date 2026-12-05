@@ -593,6 +593,68 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_reveal_668920.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "reveal",
+   "seed": 668920,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Japan",
+    "palette": "night",
+    "ask": "name",
+    "finish": "flood",
+    "opener": "typed",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "talk",
+   "file": "talk_s01_reveal_139059.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "reveal",
+   "seed": 139059,
+   "window": [
+    32.99,
+    44.79
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "France",
+    "palette": "chalk",
+    "ask": "early",
+    "finish": "flood",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.89,
+    "bass": 0.74,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {

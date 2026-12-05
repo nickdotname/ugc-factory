@@ -2363,6 +2363,40 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_type_906146.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "type",
+   "seed": 906146,
+   "window": [
+    55.58,
+    77.49
+   ],
+   "plan": null,
+   "knobs": {
+    "layout": "block",
+    "palette": "mint",
+    "font": "anton",
+    "motion": "block",
+    "texture": "photocopy",
+    "echo": "none",
+    "flip": "line",
+    "opener": "punch",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "since": "2026-11-22T20:42:47.589548+00:00",

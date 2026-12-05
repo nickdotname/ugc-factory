@@ -1284,6 +1284,74 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_notes_him_522765.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "notes_him",
+   "seed": 522765,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "caption": "you said \"just push\" and that's how i met the ground. i need a hospital playlist",
+    "kind": "song"
+   },
+   "knobs": {
+    "line": "m115",
+    "kind": "song",
+    "look": "meadow",
+    "ink": "white",
+    "face": "strong",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_notes_him_192944.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "notes_him",
+   "seed": 192944,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": {
+    "caption": "i'm built different. mostly out of snacks and unfinished projects",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m029",
+    "kind": "self",
+    "look": "meadow",
+    "ink": "white",
+    "face": "strong",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "offers": {
@@ -1337,7 +1405,6 @@
     "m075",
     "m077",
     "m079",
-    "m081",
     "m082",
     "m083",
     "m084",
@@ -1356,7 +1423,6 @@
     "m108",
     "m109",
     "m110",
-    "m111",
     "m113",
     "m114",
     "m115",

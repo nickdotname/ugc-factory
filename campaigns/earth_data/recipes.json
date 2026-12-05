@@ -1613,6 +1613,164 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_earth_273383.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "earth",
+   "seed": 273383,
+   "window": [
+    26.21,
+    32.14
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "question",
+    "place": "Hong Kong",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.68,
+    "bass": 0.77,
+    "other": 0.68
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_earth_48620.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "earth",
+   "seed": 48620,
+   "window": [
+    26.09,
+    42.99
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "fact",
+    "place": "Hong Kong",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.9,
+    "bass": 0.92,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_earth_42799.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "earth",
+   "seed": 42799,
+   "window": [
+    62.51,
+    69.02
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "fact",
+    "place": "Dubai",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.52,
+    "bass": 0.89,
+    "other": 0.46
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_earth_186397.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "earth",
+   "seed": 186397,
+   "window": [
+    23.21,
+    29.25
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "quakes",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "question",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.93,
+    "drums": 0.82,
+    "bass": 0.31,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_earth_992617.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "earth",
+   "seed": 992617,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "satellites",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "question",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -1628,14 +1786,13 @@
     "question": 2.0
    },
    "place": {
-    "London": 96.0,
     "Paris": 69.0,
     "Amsterdam": 86.0,
+    "Madrid": 41.0,
     "Istanbul": 42.0,
     "Dubai": 40.0,
-    "Tokyo": 81.0,
-    "Hong Kong": 50.0,
-    "Bangkok": 56.0
+    "Los Angeles": 55.0,
+    "Hong Kong": 50.0
    }
   }
  },
@@ -1662,14 +1819,13 @@
     "question"
    ],
    "place": [
-    "London",
     "Paris",
     "Amsterdam",
+    "Madrid",
     "Istanbul",
     "Dubai",
-    "Tokyo",
-    "Hong Kong",
-    "Bangkok"
+    "Los Angeles",
+    "Hong Kong"
    ],
    "opener": [
     "none",

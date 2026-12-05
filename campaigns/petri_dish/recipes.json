@@ -1031,6 +1031,121 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "prologue",
+   "file": "prologue_s09_alife_281995.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "alife",
+   "seed": 281995,
+   "window": [
+    190.11,
+    196.66
+   ],
+   "plan": null,
+   "knobs": {
+    "start": "ring",
+    "palette": "gold",
+    "sense": "9",
+    "steps": "1",
+    "line": "cells",
+    "species": "1",
+    "goal": "none",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.76,
+    "bass": 0.5,
+    "other": 0.26
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "prologue",
+   "file": "prologue_s02_satisfy_268075.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "satisfy",
+   "seed": 268075,
+   "window": [
+    27.33,
+    38.24
+   ],
+   "plan": {
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "pour",
+    "turn_s": 4.364,
+    "disturb_at": 1.038,
+    "settle": 0.2,
+    "turns": 2.0,
+    "taken": 0,
+    "poured": 150104,
+    "line": "",
+    "s_per_frame": 0.49
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "pour",
+    "line": "none",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.11,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s02_satisfy_757880.mp4",
+   "song": "recess-rewind",
+   "section": "s02",
+   "style": "satisfy",
+   "seed": 757880,
+   "window": [
+    17.83,
+    35.57
+   ],
+   "plan": {
+    "material": "foam",
+    "petals": 20,
+    "beats_a_petal": 2,
+    "overlap": 2.0,
+    "line": "the same path, every time",
+    "s_per_frame": 0.376
+   },
+   "knobs": {
+    "scene": "sisyphus",
+    "material": "foam",
+    "line": "top",
+    "opener": "punch",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -1052,8 +1167,8 @@
     "sisyphus": 2.0
    },
    "material": {
-    "black": 1.0,
-    "foam": 3.0,
+    "black": 2.0,
+    "foam": 1.0,
     "pink": 2.0,
     "sand": 3.0
    },

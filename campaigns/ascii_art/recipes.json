@@ -1955,6 +1955,185 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_ascii_64061.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "ascii",
+   "seed": 64061,
+   "window": [
+    83.11,
+    96.86
+   ],
+   "plan": {
+    "looks": {
+     "bridge_season": "autumn",
+     "bridge_roof": "green",
+     "pixel_camera": "left",
+     "pixel_zoom": "wide"
+    }
+   },
+   "knobs": {
+    "scene": "bridge",
+    "pixel_cuts": "bars",
+    "pixel_sky": "night",
+    "pixel_weather": "snow",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.26,
+    "bass": 0.3,
+    "other": 0.93
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_ascii_605769.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "ascii",
+   "seed": 605769,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": {
+    "looks": {
+     "subway_band": "brown",
+     "subway_stripe": "purple",
+     "pixel_camera": "left",
+     "pixel_zoom": "wide"
+    }
+   },
+   "knobs": {
+    "scene": "subway",
+    "pixel_cuts": "bars",
+    "pixel_sky": "dawn",
+    "pixel_weather": "rain",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_ascii_512218.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "ascii",
+   "seed": 512218,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "looks": {
+     "court_surface": "indoor",
+     "court_rally": "baseline",
+     "court_kit": "3",
+     "court_crowd": "6",
+     "pixel_camera": "left",
+     "pixel_zoom": "wide"
+    }
+   },
+   "knobs": {
+    "scene": "court",
+    "pixel_cuts": "bars",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "talk",
+   "file": "talk_s05_ascii_52784.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "ascii",
+   "seed": 52784,
+   "window": [
+    105.01,
+    116.81
+   ],
+   "plan": {
+    "looks": {
+     "hoops_paint": "teal",
+     "hoops_wall": "cream",
+     "pixel_camera": "right",
+     "pixel_zoom": "wide"
+    }
+   },
+   "knobs": {
+    "scene": "hoops",
+    "pixel_cuts": "none",
+    "pixel_sky": "night",
+    "pixel_weather": "snow",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.84,
+    "bass": 0.74,
+    "other": 0.57
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_ascii_868941.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "ascii",
+   "seed": 868941,
+   "window": [
+    99.48,
+    119.15
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "galaxy",
+    "ramp": "classic",
+    "palette": "sunset",
+    "layout": "code",
+    "sparks": "1.0",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {

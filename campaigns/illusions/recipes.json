@@ -1610,6 +1610,157 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "full_ride",
+   "file": "full-ride_s02_illusion_284125.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 284125,
+   "window": [
+    31.47,
+    37.59
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "cube",
+    "palette": "candy",
+    "ask": "sure",
+    "phase": "secs",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.97,
+    "drums": 0.6,
+    "bass": 0.69,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_illusion_773773.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "illusion",
+   "seed": 773773,
+   "window": [
+    181.63,
+    188.65
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "heart",
+    "palette": "candy",
+    "ask": "flip",
+    "phase": "secs",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.35,
+    "drums": 0.35,
+    "bass": 0.38,
+    "other": 0.7
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_illusion_873295.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "illusion",
+   "seed": 873295,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "bike",
+    "palette": "candy",
+    "ask": "which",
+    "phase": "pct",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_illusion_38744.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 38744,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "walker",
+    "palette": "ember",
+    "phase": "pct",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_illusion_800243.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 800243,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "acid",
+    "phase": "pct",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {

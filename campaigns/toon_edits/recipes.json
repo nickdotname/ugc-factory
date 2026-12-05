@@ -1915,6 +1915,308 @@
     ]
    ],
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_toon_576816.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "toon",
+   "seed": 576816,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "kick",
+    "stutter": "on",
+    "wash": "pop",
+    "frame": "full",
+    "caption": "hook",
+    "opener": "hit",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:TheMuseum1930TobyThePupSoundCartoon"
+   ],
+   "segments": [
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     66.53,
+     67.7
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     216.67,
+     217.8
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     136.9,
+     138.0
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     216.83,
+     217.8
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     66.53,
+     67.6
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     136.97,
+     138.07
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     66.57,
+     67.57
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     66.57,
+     67.53
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     136.97,
+     138.03
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     216.73,
+     217.8
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     136.9,
+     137.9
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     216.93,
+     217.93
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     136.9,
+     137.9
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     216.7,
+     217.77
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     216.7,
+     217.7
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     216.73,
+     217.8
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     216.83,
+     217.83
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     216.77,
+     217.8
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     66.57,
+     67.67
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     66.6,
+     67.67
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     216.83,
+     217.83
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     66.57,
+     67.57
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     136.93,
+     138.07
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     136.9,
+     137.97
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     66.4,
+     67.4
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     65.93,
+     66.93
+    ]
+   ],
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "prologue",
+   "file": "prologue_s03_toon_291661.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "toon",
+   "seed": 291661,
+   "window": [
+    73.93,
+    84.84
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat",
+    "punch": "cut",
+    "stutter": "off",
+    "wash": "pop",
+    "frame": "full",
+    "caption": "hook",
+    "opener": "hit",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.63,
+    "bass": 0.72,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:FindingH1929",
+    "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929"
+   ],
+   "segments": [
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     177.47,
+     178.67
+    ],
+    [
+     "silent:FindingH1929",
+     428.17,
+     429.1
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     266.87,
+     267.83
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     177.47,
+     178.4
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     177.47,
+     178.43
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     177.47,
+     178.4
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     177.47,
+     178.4
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     177.47,
+     178.43
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     177.47,
+     178.4
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     177.47,
+     178.4
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     177.47,
+     178.43
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     177.47,
+     178.4
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     177.47,
+     178.4
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     177.47,
+     178.43
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     177.47,
+     178.4
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     177.47,
+     178.43
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     177.47,
+     178.4
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     177.47,
+     178.4
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     176.63,
+     177.87
+    ]
+   ],
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {

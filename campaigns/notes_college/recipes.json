@@ -831,6 +831,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_notes_college_175056.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "notes_college",
+   "seed": 175056,
+   "window": [
+    23.21,
+    35.28
+   ],
+   "plan": {
+    "caption": "i'm not saying the party was crazy but someone's mattress ended up on the roof",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c025",
+    "kind": "self",
+    "look": "sky",
+    "ink": "white",
+    "face": "round",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.73,
+    "bass": 0.34,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-05",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_notes_college_751295.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "notes_college",
+   "seed": 751295,
+   "window": [
+    173.69,
+    182.58
+   ],
+   "plan": {
+    "caption": "i took a gap year from my morals",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c047",
+    "kind": "self",
+    "look": "sky",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.97,
+    "drums": 0.61,
+    "bass": 0.68,
+    "other": 0.5
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -861,7 +929,6 @@
    "line": [
     "c005",
     "c008",
-    "c010",
     "c011",
     "c012",
     "c013",
@@ -871,7 +938,6 @@
     "c017",
     "c018",
     "c022",
-    "c024",
     "c025",
     "c026",
     "c027",
