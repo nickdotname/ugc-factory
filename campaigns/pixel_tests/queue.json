@@ -153,9 +153,9 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6470be56-94b3-4601-a48f-5341b61daadd",
           "last_error": null,
           "scheduled_for": "2026-12-06T16:13:00-05:00"
         }
@@ -164,7 +164,7 @@
         "instagram": "watch it once. no rewinding\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Epilogue: Dismissal: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
