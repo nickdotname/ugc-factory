@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-05T13:30:25.809187Z",
+  "generated_at": "2026-12-06T08:32:26.309188Z",
   "items": [
     {
-      "id": "92e5217b-b3ae-4b38-9bbc-900a42cac40f",
-      "scheduled_for": "2026-12-05T12:05:00-05:00",
-      "rendered_at": "2026-12-05T08:32:28.650889Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-05/92e5217b-b3ae-4b38-9bbc-900a42cac40f.mp4",
-      "caption": "every frame of this is typed. no pixels, only letters\nold machines · archive footage · ascii video · prelinger archives\n🎧 Hair of the Dog – @close__quarters #asciiart #textmode #terminal #publicdomain #film",
+      "id": "e1cbcaff-97e2-4cc4-8d07-f198b17289aa",
+      "scheduled_for": "2026-12-06T12:05:00-05:00",
+      "rendered_at": "2026-12-06T08:32:26.309188Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-06/e1cbcaff-97e2-4cc4-8d07-f198b17289aa.mp4",
+      "caption": "from arm's length it's footage. up close it's text\n🎧 Myth of Sisyphus – @close__quarters #asciiart #textmode #terminal #publicdomain #film",
       "title": null,
       "parts": {
         "hook": "hook_01.mp4",
@@ -16,65 +16,9 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.43,
-        "anchor_y": 0.591,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "hair_of_the_dog",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Hair of the Dog by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "posts": [
-        {
-          "account": "cinema_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-95146791-ece8-4679-ae28-9de9a0b5d6aa",
-          "last_error": null,
-          "scheduled_for": "2026-12-06T12:05:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "every frame of this is typed. no pixels, only letters\nold machines · archive footage · ascii video · prelinger archives\n🎧 Hair of the Dog – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nlink in bio to stream Hair of the Dog"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "f2d44770-b006-4c95-9488-533356b8b222",
-      "scheduled_for": "2026-12-05T15:45:00-05:00",
-      "rendered_at": "2026-12-05T08:32:28.650889Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-05/f2d44770-b006-4c95-9488-533356b8b222.mp4",
-      "caption": "the brightest thing on screen gets the heaviest letters\n[space footage] [nasa archive] [ascii video] [terminal art]\n🎧 Evil Close Quarters – @close__quarters #asciiart #textmode #terminal #publicdomain #film",
-      "title": null,
-      "parts": {
-        "hook": "hook_01.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.54,
-        "anchor_y": 0.452,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.681,
+        "anchor_y": 0.389,
+        "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
@@ -84,87 +28,21 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "myth_of_sisyphus",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
+      "first_comment": "song: Myth of Sisyphus by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "none"
       },
-      "posts": [
-        {
-          "account": "cinema_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c4e10819-971f-40e2-ba61-cac9c37027ab",
-          "last_error": null,
-          "scheduled_for": "2026-12-06T15:45:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "the brightest thing on screen gets the heaviest letters\n[space footage] [nasa archive] [ascii video] [terminal art]\n🎧 Evil Close Quarters – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nstream Evil Close Quarters: link in bio"
+        "instagram": "from arm's length it's footage. up close it's text\n🎧 Myth of Sisyphus – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nlink in bio to stream Myth of Sisyphus"
       },
       "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "9ed9ed4b-0672-4683-b76b-260380c8ec43",
-      "scheduled_for": "2026-12-05T19:25:00-05:00",
-      "rendered_at": "2026-12-05T08:32:28.650889Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-05/9ed9ed4b-0672-4683-b76b-260380c8ec43.mp4",
-      "caption": "the brightest letters flash on the snare\nold machines · archive footage · ascii video · prelinger archives\n🎧 Talk – @close__quarters #asciiart #textmode #terminal #publicdomain #film",
-      "title": null,
-      "parts": {
-        "hook": "hook_01.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.721,
-        "anchor_y": 0.438,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "posts": [
-        {
-          "account": "cinema_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-758074d2-46b6-4360-b08e-5dac09fb0fa7",
-          "last_error": null,
-          "scheduled_for": "2026-12-06T19:25:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the brightest letters flash on the snare\nold machines · archive footage · ascii video · prelinger archives\n🎧 Talk – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nTalk is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
