@@ -97,9 +97,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c643e5c0-8154-4ce9-8072-eb89de699b52",
           "last_error": null,
           "scheduled_for": "2026-12-06T16:35:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "creative coding, small enough to read\ncreative coding · generative art · python · numpy\n🎧 Prologue: Before – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
