@@ -23,6 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOSTS = {'facebook': 'https://graph.facebook.com', 'instagram': 'https://graph.instagram.com'}
 V = 'v27.0'
 INSIGHTS = ('instagram_business_manage_insights', 'instagram_manage_insights')
+APP_ID = '1880800686386898'      # "Close Quarters Clip Engine" (an app id is public; its secret is not)
 PAGE_FIELDS = 'name,tasks,instagram_business_account{username}'
 
 
@@ -37,9 +38,27 @@ def ask(host, path, token, **params):
     return body, None
 
 
+def app_token():
+    """The app's own token (id|secret) when META_APP_SECRET is set. debug_token on a Unified-login or Business-login token
+    (IG_TOKEN_2..11) answers "(#100) You must provide an app access token" when asked with the token itself, so before
+    2026-12-06 this check could never say whether those tokens carry the insights permission."""
+    sec = os.environ.get('META_APP_SECRET', '').strip()
+    return '%s|%s' % (os.environ.get('META_APP_ID') or APP_ID, sec) if sec else ''
+
+
 def scopes(host, token):
     """(permission names, token type, expiry) from debug_token, or (None, error). Names only: nothing from the token itself."""
     body, err = ask(host, 'debug_token', token, input_token=token)
+    if not body and app_token():
+        app = app_token()
+        try:   # the app token as a parameter, as scripts/refresh_tokens.py sends it
+            got = requests.get('%s/%s/debug_token' % (HOSTS['facebook'], V), params={'input_token': token, 'access_token': app}, timeout=30).json()
+        except Exception as exc:
+            got = {'error': {'message': type(exc).__name__}}
+        if isinstance(got, dict) and not got.get('error'): body = got
+        else:
+            e = (got or {}).get('error') or {}
+            err = ('%s; with the app token: %s (code %s)' % (err, e.get('message'), e.get('code'))).replace(app, '[app]').replace(token, '[token]')[:300]
     if not body: return None, err
     d = body.get('data') or {}
     names = set(d.get('scopes') or []) | {g.get('scope') for g in (d.get('granular_scopes') or []) if g.get('scope')}

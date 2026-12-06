@@ -122,6 +122,24 @@ def test_a_reel_points_at_a_carousel_only_when_it_is_up():
     assert not F['carousel_up']('a', 'psychedelic_station_ig') and not F['carousel_up']('b', 'nostalgia_ig')
 
 
+def test_fact_reels_per_day_count_a_rolling_window(tmp_path):
+    """2026-12-06: psychedelic.station gets one fact reel a day (PER_DAY). The two runs fall on different UTC dates,
+    so what counts is the outbox's fact reels for the account in the last 20 hours."""
+    import datetime, json
+    F = script_defs('post_factreel.py')
+    assert F['PER_DAY'].get('psychedelic_station_ig') == 1 and 'nostalgia_ig' not in F['PER_DAY']
+    (tmp_path / 'outbox').mkdir(); now = datetime.datetime.now(datetime.timezone.utc)
+    def item(n, ch, url, hours):
+        (tmp_path / 'outbox' / ('igo-%d.json' % n)).write_text(json.dumps(dict(channel_id=ch, video_url=url,
+            created_at=(now - datetime.timedelta(hours=hours)).isoformat())))
+    item(1, '7', 'https://x/render-factreels-2026-12-06/a.mp4', 3)      # tonight's first run
+    item(2, '7', 'https://x/render-factreels-2026-12-05/b.mp4', 30)     # yesterday's: outside the window
+    item(3, '7', 'https://x/render-psy_station-2026-12-06/c.mp4', 2)    # a visualiser, not a fact reel
+    item(4, '8', 'https://x/render-factreels-2026-12-06/d.mp4', 1)      # another account
+    F['REPO'] = str(tmp_path)
+    assert F['made_lately']('7') == 1 and F['made_lately']('8') == 1 and F['made_lately']('9') == 0
+
+
 # ---------------------------------------------------------------- liminal tapes (nostalgia.hub.vhs)
 def _liminal_consts():
     tree = ast.parse(_read(os.path.join(STUDIO, 'liminal_video.py'))); out = {}

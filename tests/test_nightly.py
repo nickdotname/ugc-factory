@@ -169,6 +169,23 @@ def test_a_mix_fixes_the_first_videos_of_the_night():
     assert N['mix_for'](None, 0, {}, random.Random(0)) == {}
 
 
+def test_a_mixed_subject_never_repeats_in_a_night():
+    """2026-12-06: tiny_code mixes its subject (program). A group's pick keeps off tonight's programs, and off the
+    window's where the group allows; a single named option is still forced as written."""
+    mix = {'program': {'seeds|plasma|tiles|metaballs': 3}}
+    for seed in range(50):
+        tonight = []
+        for k in range(3):
+            got = N['mix_for'](mix, k, {}, random.Random(seed * 10 + k), 'program', ['plasma'] + tonight, tonight)['program']
+            assert got not in tonight and got != 'plasma'
+            tonight.append(got)
+    # every winner in the window: only tonight's are kept off
+    got = N['mix_for'](mix, 1, {}, random.Random(0), 'program', ['seeds', 'plasma', 'tiles', 'metaballs'], ['seeds'])['program']
+    assert got != 'seeds'
+    # not the subject knob: the old behaviour (illusions mixes kind; its subject is shape)
+    assert N['mix_for']({'kind': {'ames': 1}}, 0, {}, random.Random(0), 'shape', ['ames'], ['ames']) == {'kind': 'ames'}
+
+
 def test_the_real_mixes_name_options_on_the_menu():
     import json, yaml
     cfg = yaml.safe_load(_read(os.path.join(STUDIO, 'nightly.yaml')))

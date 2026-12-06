@@ -16,7 +16,7 @@ An Obsidian vault (open `docs/brain/` as a vault, or just read it on GitHub). Ev
 - [[backlog]]: ideas and half-built things, with enough detail to pick up
 - [[log]]: dated changes
 - `research/`: [[research/openers]] (the first second of every video), [[research/satisfying-artsy]] (what makes a clip satisfying; what each artsy page tries), [[research/satisfying]] (the satisfying dishes on digital.petri.dish), ring-escape, munker
-- `reviews/`: dated whole-network reviews; start with `reviews/2026-11-26/README.md` (every account's verdict and the ranked plan)
+- `reviews/`: dated whole-network reviews; start with `reviews/2026-11-26/README.md` (every account's verdict and the ranked plan); the latest is [[reviews/2026-12-06]] (volume to the winners, insights fix steps)
 - `research/`: one note per page's research and plan (`research/what-if-town.md`: the what.if.town review, references and build plan, 2026-12-01)
 
 Playbooks (step by step):

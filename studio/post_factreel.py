@@ -35,6 +35,9 @@ LOOKS = {'retro': ('liminal_video.py', '#nostalgia #2000s #90skids #liminalspace
 OPEN_S, END_S, MAX_S = 2.2, 1.8, 12.0        # headline (at least; 3.4 s for a long one), pointer card, the whole reel (2.8 / 2.4 / ~18-22 s until 2026-11-27)
 SLIDES = 2                                    # at most this many slides a reel; a second one only if it fits in MAX_S
 ACCOUNTS = ('nostalgia_ig', 'psychedelic_station_ig')     # the only accounts fact reels go to (2026-11-26)
+# Fact reels a day per account (the job runs twice a day). psychedelic.station is cut to one (2026-12-06 review: median
+# 76 views; its visualiser plus one fact reel is two posts a day); any other account in ACCOUNTS gets both runs.
+PER_DAY = {'psychedelic_station_ig': 1}
 # psychedelic.station's fact reels were all LSD / psilocybin stories, and Instagram's Recommendation Guidelines keep
 # posts about regulated substances out of non-followers' feeds: the account's test batches fell to 0 of 8
 # (docs/brain/reviews/2026-11-26). A spec whose headline or slides match this gets no reel (its carousel may be up
@@ -152,6 +155,18 @@ def clear_slot(channel_id, now, gap_min=60):
     while when < now + datetime.timedelta(hours=24) and any(abs(when - t) < gap for t in times): when += datetime.timedelta(minutes=5)
     return when
 
+def made_lately(channel_id, hours=20):
+    """Fact reels this job booked for the account in the last `hours` (outbox/ items served from a render-factreels-
+    release). A rolling window, not a date: the two runs (22:45 and 01:45 UTC) fall on different UTC days."""
+    since, n = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=hours), 0
+    for f in glob.glob(os.path.join(REPO, 'outbox', '*.json')):
+        it = _json(f)
+        if str(it.get('channel_id')) != str(channel_id) or '/render-factreels-' not in str(it.get('video_url') or ''): continue
+        try: t = datetime.datetime.fromisoformat(str(it.get('created_at')))
+        except ValueError: continue
+        if (t if t.tzinfo else t.replace(tzinfo=datetime.timezone.utc)) >= since: n += 1
+    return n
+
 def reel(slug, name):
     """Each posted carousel gets two reels: part 1 tells the first one or two slides, part 2 the next for people who
     saw part 1 (and its own hook for people who didn't)."""
@@ -210,7 +225,9 @@ if a.spec:
     if drug_spec(a.spec): sys.exit('%s is about a regulated substance (DRUGS in post_factreel.py): no fact reel' % a.spec)
     made = [reel(a.spec, a.account or _json(specs[a.spec]).get('account', ''))]
 else:
-    best = {n: c[0] for n in ACCOUNTS if n in ACCTS and (not a.account or n == a.account) for c in [queue(n)] if c}
+    full = {n for n in ACCOUNTS if n in ACCTS and made_lately(ACCTS[n]['channel_id']) >= PER_DAY.get(n, 2)}
+    for n in sorted(full): print('skip %s: %d fact reel(s) a day (PER_DAY), already made today' % (n, PER_DAY.get(n, 2)))
+    best = {n: c[0] for n in ACCOUNTS if n in ACCTS and n not in full and (not a.account or n == a.account) for c in [queue(n)] if c}
     if not best: print('no spec waiting for a reel'); sys.exit(0)
     made = [reel(k[2], n) for n, k in sorted(best.items())]
 made = [m for m in made if m]
