@@ -97,9 +97,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c4e10819-971f-40e2-ba61-cac9c37027ab",
           "last_error": null,
           "scheduled_for": "2026-12-06T15:45:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "the brightest thing on screen gets the heaviest letters\n[space footage] [nasa archive] [ascii video] [terminal art]\n🎧 Evil Close Quarters – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
