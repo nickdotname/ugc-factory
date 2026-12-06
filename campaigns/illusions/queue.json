@@ -153,9 +153,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b7a62887-b102-4050-9e4b-4fc2f30486be",
           "last_error": null,
           "scheduled_for": "2026-12-06T18:56:00-05:00"
         }
@@ -164,7 +164,7 @@
         "instagram": "watch it twice. it will not look the same\npinna illusion · rotating rings illusion · optical illusion · motion illusion\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Epilogue: Dismissal: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
