@@ -264,16 +264,22 @@ def drew_other(asked, got, sub, recent):
     return ''
 
 
-def mix_for(mix, k, learned, r):
+def mix_for(mix, k, learned, r, sub=None, recent=(), tonight=()):
     """The knobs the k-th video of tonight (from 0) must take under a target's `mix:` ({knob: {option: videos}}).
     The night's first videos take the listed options in order, so `mix: {scene: {flights: 3, quakes: 1}}` makes
     videos 0-2 flights and video 3 quakes, and any further video is the learner's. An option may name a group,
-    'cloud|shadow': 3, and the learner picks within it. Videos the renderer skips are not made up."""
+    'cloud|shadow': 3, and the learner picks within it. Videos the renderer skips are not made up.
+    When the mixed knob is the style's subject (`sub`, e.g. tiny_code's program), a group's pick keeps off what the
+    account showed recently (`recent`: the window plus tonight) where the group allows, and off tonight's subjects
+    whenever it can: a mix of winners must not post the same program twice in a night (2026-12-06)."""
     out = {}
     for knob, counts in (mix or {}).items():
         slots = [str(o) for o, n in (counts or {}).items() for _ in range(int(n))]
         if k < len(slots):
             opts = slots[k].split('|')
+            if len(opts) > 1 and sub and str(knob) == sub:
+                opts = ([o for o in opts if o not in {str(v) for v in recent}]
+                        or [o for o in opts if o not in {str(v) for v in tonight}] or opts)
             out[str(knob)] = opts[0] if len(opts) == 1 else thompson(opts, (learned.get('stats') or {}).get('knob:' + str(knob)) or {}, r)
     return out
 
@@ -462,7 +468,11 @@ def run_target(t):
         ret = {k: list(v) for k, v in (L.get('retired') or {}).items()}
         for knob, opts in t['retire'].items(): ret.setdefault('knob:' + knob, []).extend(opts)
         L = dict(L, retired=ret)
-    W = L.get('weights', {}); wsong = W.get('song', {}); wsec = W.get('section', {})
+    W = L.get('weights', {}); wsec = W.get('section', {})
+    # A creative's `weight:` in the campaign's config.yaml (render's song odds) leans tonight's songs the same way, on top
+    # of what the learner says (2026-12-06: Won't Be the Same Again and Notta Problem convert best on Spotify, 1.3).
+    cw = {c['name']: float(c.get('weight', 1.0)) for c in ccfg}
+    wsong = {cr: W.get('song', {}).get(cr, 1.0) * cw.get(cr, 1.0) for cr in creatives}
     menu = offered(rec, style)                                # every knob this style's renderer offers now (not ones it dropped)
     # fewest videos first, but a song or section that gets watched counts as having fewer (so it gets more), and vice versa
     # ... and in the footage styles, where only a few songs have footage and every stretch is new, the song with the
@@ -498,7 +508,7 @@ def run_target(t):
         kn = freshen(style, menu, kn, recent, L, random.Random(seed + 2), first=not tonight)
         if kn is None: continue                                 # nothing fresh left tonight: one video fewer, not a repeat
         if style in BANKED: kn = dict(kn, **{sub: fresh_line(style, recent, random.Random(seed + 3))})
-        kn = dict(kn, **mix_for(t.get('mix'), len(jobs), L, random.Random(seed + 4)))   # the night's fixed share of a knob (nightly.yaml `mix:`)
+        kn = dict(kn, **mix_for(t.get('mix'), len(jobs), L, random.Random(seed + 4), sub, recent, tonight))   # the night's fixed share of a knob (nightly.yaml `mix:`)
         if sub in kn: tonight.append(kn[sub])
         if SET: kn, how = dict(kn, **SET), 'set'                  # a run asked for a particular look (a new format to see now)
         cut = choose_cut(style, how, L, rng, seed)              # how much of the stretch: the whole of it, 10-20s from its strongest line, or a 6-9s loop

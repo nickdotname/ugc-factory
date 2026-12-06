@@ -41,7 +41,7 @@ accounts:
   names: [eyetrick_ig]          # @eye.trick.lab (Adrianne's), from 2026-11-26
 
 posting:
-  posts_per_day: 3            # stare 2 + hue 1 a night (studio/nightly.yaml); measure off until stare and hue have 5 posts each
+  posts_per_day: 4            # 2026-12-06 review: stare (colour) 2 + hue (munker/confetti first) 2 a day; 3 until 12-06 (stare 2 + hue 1 a night (studio/nightly.yaml); measure off until stare and hue have 5 posts each
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 10
@@ -140,6 +140,7 @@ funnel:
   end_card_sec: 2.0
 
 selection:
+  style_quota: {stare: 2, hue: 2}   # 2026-12-06: the day's split, so the library's older measure stock never takes a slot
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0

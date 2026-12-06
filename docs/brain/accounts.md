@@ -4,24 +4,24 @@ Back to [[README]]. Source of truth: `accounts.yaml` (channels) and `campaigns/*
 
 | account | `accounts.yaml` name | campaign | style(s) / renderer | posts/day | window (NY) |
 |---|---|---|---|---|---|
-| @close__quarters | close_quarters_ig | cq_band | lofi, cutout, cursor, mv (band dropped: its library stock is no longer booked) (lyric styles: the band's own footage) | 4 (lofi 1, cutout 1, cursor 1, mv 1; the style quota is also a cap, 2026-11-29) | 9–23 |
-| @dylancantor23 | dylancantor23_ig | cq_producer | producer (stems build / strip in a DAW; 10-14 s, no full cut since 2026-11-29), mv (the band's music video) | 3 (mv 1; style quota) | 9–23 |
+| @close__quarters | close_quarters_ig | cq_band | lofi, cutout, cursor, mv (band dropped: its library stock is no longer booked) (lyric styles: the band's own footage) | **1** since 2026-12-06 (lofi; cutout/cursor/mv stock fills a day lofi is short; `style_quota {lofi: 1}`). 4 until then; Dylan adds filmed posts | 9–23 |
+| @dylancantor23 | dylancantor23_ig | cq_producer | producer (stems build / strip in a DAW; 10-14 s, no full cut since 2026-11-29), mv (the band's music video) | **1** since 2026-12-06 (producer 1 a night; mv stock kept, no quota). 3 until then; trial setting untouched | 9–23 |
 | @the.loose.change (was nickdotname) | nickdotname_ig (Buffer) | nick_studio, closequarters (**paused** 2026-11-24: every meme clip in its pool was ripped film/TV/game footage) | type (kinetic lyrics) + memes | 1 + 0 | 12–23 / all day |
-| @psychedelic.station | psychedelic_station_ig | psy_station | psy (+ fact reels; collage dropped, its stock no longer booked) | 1 + 2 fact reels (non-drug specs) | 12–23 |
+| @psychedelic.station | psychedelic_station_ig | psy_station | psy (+ fact reels; collage dropped, its stock no longer booked) | 1 + **1** fact reel since 2026-12-06 (`PER_DAY` in studio/post_factreel.py; 2 until then) | 12–23 |
 | @nostalgia.hub.vhs | nostalgia_ig | nostalgia | fact reels (liminal tapes 0 since 2026-11-29: render auto_fill off) | 0 + 2 fact reels | 12–23 |
 | @math.explainers (**deleted 2026-11-27**: linked to the wrong profile; a new account will replace it) | math_ig | math_time | math (integrals, Fourier, zeta, fold, sci8) | **paused** | — |
-| @glitch.archive.exe | glitch_ig | glitch_archive | glitch | 2 | 12–23 |
+| @glitch.archive.exe | glitch_ig | glitch_archive | glitch | **1** since 2026-12-06 (2 before) | 12–23 |
 | @ascii.terminal.dreams | ascii_ig | ascii_art | ascii | 5 | 12–23 |
 | @physics.bounce.lab | physics_ig | physics_sims | physics (needs the song's Ableton hits) | 5 (nightly: fluid 4, stopit 1, physics 1 since 2026-11-29) | 12–23 |
 | @earth.data.live | earth_ig | earth_data | earth (captions by scene: captions/earth-<scene>.txt) | 5 (flights 3, quakes 1, satellites 1; short or tight cuts) | 12–23 |
 | @retro.vibes.arcade | retro_ig | retro_arcade | retro (Kaggle-made PS2 clips) | **paused** 2026-11-27 (review) | — |
 | @rocket.league.lit | rocket_ig | rocket_league | rocket (our own clips) | 3 | 12–23 |
 | @vintage.media.archive | vintage_ig | vintage_archive | vintage (pre-1931 films as old prints) | **paused** 2026-11-27 (review; originality notice) | — |
-| @nyc.daily.aesthetic ("Daily NYC Memes & Culture") | nyc_ig | nyc_daily | nyc (city walk, memes, then/now, facts) | 4 | 12–23 |
-| @tiny.code.loops ("Tiny Code & Generative Art") | tinycode_ig | tiny_code | tinycode (a short numpy program and what it draws) | 3 | 12–23 |
-| @ascii.cinema.tty ("ASCII Cinema & Film") | cinema_ig | ascii_cinema | cinema (bright public-domain footage set in type in a terminal, cut on the bar: NASA launches and engine fires, spacewalks, Prelinger trains and machines; silent comedy only where it reads. Separate from @ascii.terminal.dreams by Dylan's decision, 2026-12-02) | 3 | 12–23 |
-| @digital.petri.dish ("Digital Petri Dish & Artificial Life") | petri_ig | petri_dish | satisfy (satisfying dishes: a comb bar healing a scoop turn by turn, ferrofluid, a sand-table rose; 2 a night since 2026-12-02) + alife (a slime-mould simulation of thousands of simple agents, 1 a night) | 2 | 12–23 |
-| @rotation.illusions ("Rotation Illusions") | illusions_ig | illusions | illusion (dot shapes and silhouettes whose turning direction is up to your eyes; a wheel that runs backwards; since 2026-12-02 dual-axis lines, stepping feet, Pinna rings, motion binding) | 5 (at least 3 cloud or shadow a night) | 12–23 |
+| @nyc.daily.aesthetic ("Daily NYC Memes & Culture") | nyc_ig | nyc_daily | nyc (city walk, memes, then/now, facts) | **1** since 2026-12-06 (2 before) | 12–23 |
+| @tiny.code.loops ("Tiny Code & Generative Art") | tinycode_ig | tiny_code | tinycode (a short numpy program and what it draws) | **5** since 2026-12-06 (3 winners a night by `mix`; 3 before) | 12–23 |
+| @ascii.cinema.tty ("ASCII Cinema & Film") | cinema_ig | ascii_cinema | cinema (bright public-domain footage set in type in a terminal, cut on the bar: NASA launches and engine fires, spacewalks, Prelinger trains and machines; silent comedy only where it reads. Separate from @ascii.terminal.dreams by Dylan's decision, 2026-12-02) | **1** since 2026-12-06 (3 before) | 12–23 |
+| @digital.petri.dish ("Digital Petri Dish & Artificial Life") | petri_ig | petri_dish | satisfy (satisfying dishes: a comb bar healing a scoop turn by turn, ferrofluid, a sand-table rose; 2 a night since 2026-12-02) + alife (a slime-mould simulation of thousands of simple agents, 1 a night) | **5** since 2026-12-06: satisfy 4 (groove 3) + alife 1, `style_quota` (2 before) | 12–23 |
+| @rotation.illusions ("Rotation Illusions") | illusions_ig | illusions | illusion (dot shapes and silhouettes whose turning direction is up to your eyes; a wheel that runs backwards; since 2026-12-02 dual-axis lines, stepping feet, Pinna rings, motion binding) | **6** since 2026-12-06 (cloud/shadow 3 + ames 1 + learner 2 a night; 5 before) | 12–23 |
 | @algorithm.races ("Algorithm Races", no Page: Unified login, token `IG_TOKEN_2`) | races_ig | algo_races | race (sorting algorithms on the same shuffled numbers; search algorithms through one maze) | 3 | 12–23 |
 | @8bit.tests ("8-Bit Tests", no Page, token `IG_TOKEN_3`) | tests8_ig | pixel_tests | tests8 (play-along pixel tests: pause when it fits, follow the gem, watch the order, count the fireworks, early or late) | 3 | 12–23 |
 | @moth.ate.my.notes (no Page, token `IG_TOKEN_4`) | notes_ig | notes_app | notes (one thought on a gradient, like an Instagram text post; no song label on the card) | 2 | 12–23 |
@@ -32,6 +32,14 @@ Back to [[README]]. Source of truth: `accounts.yaml` (channels) and `campaigns/*
 
 `clubs` is the Clubs app's own campaign: blocked from every Close Quarters account. `knick_creates_*` are
 Nick's older Buffer channels (not Close Quarters).
+
+**2026-12-06 review** ([[reviews/2026-12-06]]): more posts on the four winning pages (rotation.illusions 6, tiny.code.loops 5,
+digital.petri.dish 5, eye.trick.lab 4: stare 2 + hue 2 by `style_quota`), fewer on the losing ones (close__quarters and
+dylancantor23 1 automated a day, glitch / ascii.cinema / nyc 1, psychedelic.station one fact reel instead of two); nothing
+paused. Network ~68 posts a day (was ~71); the most on one account is 6, far under Instagram's 100-per-24 h API cap
+(`content_publishing_limit`, shown by ig-check). In every live campaign Won't Be the Same Again and Notta Problem carry
+`weight: 1.3` (render's song odds; studio/nightly.py multiplies the learner's song weight by it), except dylancantor23's
+resting Notta Problem.
 
 ## How an Instagram account is connected
 
@@ -69,7 +77,7 @@ on footage marked `trial` (studio/mv/index.json), so they post as trial reels on
 ### Adrianne's pages (2026-11-25)
 - **@eye.trick.lab** (`eyetrick_ig`, campaign `eye_tricks`): the illusion style, its own renders. Page "Eye Tricks".
 - **@fourier.reveal** (`fourier_ig`, campaign `fourier_reveal`): the math style. Page "Fournir".
-Both post through their Page tokens (IG_PAGE_TOKENS, from IG_TOKEN's grant; Dylan manages the Pages by invite), 2 a day.
+Both post through their Page tokens (IG_PAGE_TOKENS, from IG_TOKEN's grant; Dylan manages the Pages by invite), 2 a day (eye.trick.lab: 4 since 2026-12-06, stare 2 + hue 2).
 satisfying.sims.physics, creature.sim and code.makes.art have no Page yet (creation errored); they can come in
 through connect.closequarters.vip (tester invite + "Continue with Instagram"), IG_TOKEN_13/14/16 reserved.
 - 2026-11-26: eye.trick.lab and fourier.reveal were rendering rotation.illusions' and math_time's style with the same

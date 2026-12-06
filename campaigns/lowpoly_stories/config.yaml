@@ -21,6 +21,7 @@ creatives:
     title: "Fixation"
     assets_release: assets-lowpoly_stories-fixation
   - name: wont_be_the_same_again
+    weight: 1.3   # 2026-12-06: converts best on Spotify; a modest lean (render and studio), never a repeat
     title: "Won't Be the Same Again"
     assets_release: assets-lowpoly_stories-wont_be_the_same_again
   - name: myth_of_sisyphus
@@ -42,6 +43,7 @@ creatives:
     title: "Evil Close Quarters"
     assets_release: assets-lowpoly_stories-evil_close_quarters
   - name: notta_problem
+    weight: 1.3   # 2026-12-06: converts best on Spotify; a modest lean (render and studio), never a repeat
     title: "Notta Problem"
     assets_release: assets-lowpoly_stories-notta_problem
   - name: recess_rewind

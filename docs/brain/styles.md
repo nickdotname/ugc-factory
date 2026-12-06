@@ -73,6 +73,29 @@ from frame 0; each slide stays up for its reading time (1.2 s + 0.26 s a word, 3
 caption opens on the carousel's hook minus its "slide N" sentence (or a spec's own `reel_hook`). Carousel specs:
 every fact sourced in the spec's `sources`; no dose amounts or sourcing information on any slide; no follow-asks.
 
+## Settings after the 2026-12-06 review
+
+The style rows above keep their history; what changed on 2026-12-06 ([[reviews/2026-12-06]], studio/nightly.yaml):
+
+| style (account) | per night | `mix:` | newly retired (n, median views) |
+|---|---|---|---|
+| illusion (rotation.illusions) | 6 (was 5) | kind: cloud or shadow 3, ames 1; 2 the learner's (axis/feet/pinna/binding/walker on trial) | kind wheel (3, 474), group (7, 314); cone already |
+| tinycode (tiny.code.loops) | 5 (was 2) | program: seeds, plasma, tiles or metaballs 3 (never twice a night) | program interference (3, 229), tunnel (4, 189), spirograph (3, 155) |
+| satisfy (digital.petri.dish) | 4 (was 2) | scene: groove 3; 1 the learner's | none (ferro n=1) |
+| alife (digital.petri.dish) | 1 | | none |
+| stare (eye.trick.lab) | 2 | | kind chaser (6, 191), spiral (5, 155): colour only |
+| hue (eye.trick.lab) | 2 (was 1) | kind: munker or confetti 1 | none (bezold n=1) |
+| ascii (ascii.terminal.dreams) | 5 | | scene jelly (6, 179), goldfish (4, 170); `WEIGHTS` 0 for both |
+| fluid (physics.bounce.lab) | 3 | | obstacle note (3, 165), title (3, 161), airfoil (4, 150) |
+| stopit (physics.bounce.lab) | 1 | | thing car (3, 177) |
+| lofi / cursor / cutout / mv (close__quarters) | 1 / 0 / 0 / 0 (`keep_stock`) | | |
+| producer / mv (dylancantor23) | 1 / 0 (`keep_stock`) | | |
+| glitch, nyc, cinema | 1 each (were 2, 2, 3) | | |
+
+`mix:` on a style's **subject** knob (tinycode's program) now keeps a group's pick off tonight's subjects, and off the
+no-repeat window where the group allows (studio/nightly.py `mix_for`). A target with `per_night: 0` and `keep_stock: true`
+makes nothing new but its library stock stays bookable (src/cli.py `_retired_clips`).
+
 ## Captions
 
 A post's caption is chosen in `src/cli.py` render: the clip's style bank (`captions/<style>.txt`, or

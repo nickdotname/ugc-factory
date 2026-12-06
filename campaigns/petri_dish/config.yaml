@@ -25,6 +25,7 @@ creatives:
     title: "Fixation"
     assets_release: assets-petri_dish-fixation
   - name: wont_be_the_same_again
+    weight: 1.3   # 2026-12-06: converts best on Spotify; a modest lean (render and studio), never a repeat
     title: "Won't Be the Same Again"
     assets_release: assets-petri_dish-wont_be_the_same_again
   - name: myth_of_sisyphus
@@ -46,6 +47,7 @@ creatives:
     title: "Evil Close Quarters"
     assets_release: assets-petri_dish-evil_close_quarters
   - name: notta_problem
+    weight: 1.3   # 2026-12-06: converts best on Spotify; a modest lean (render and studio), never a repeat
     title: "Notta Problem"
     assets_release: assets-petri_dish-notta_problem
   - name: recess_rewind
@@ -64,7 +66,7 @@ accounts:
   names: [petri_ig]
 
 posting:
-  posts_per_day: 2            # 5 until docs/brain/reviews/2026-11-26: rethinking the arc (warm-up off, frame-0 line) before volume
+  posts_per_day: 5            # 2026-12-06 review: satisfy groove median 3,677; 2 until 12-06. 5 until docs/brain/reviews/2026-11-26: rethinking the arc (warm-up off, frame-0 line) before volume
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 10
@@ -163,6 +165,8 @@ funnel:
   end_card_sec: 2.0
 
 selection:
+  # 2026-12-06: satisfy 4 (groove 3 of them, studio/nightly.yaml mix) and alife 1 a day; a style gets its slots and no more.
+  style_quota: {satisfy: 4, alife: 1}
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0

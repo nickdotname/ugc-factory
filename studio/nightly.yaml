@@ -15,7 +15,7 @@ targets:
     # 2026-11-29 review: windows under 12 s n=9 median 119 views (completion 0.34) against 36-58 for 12-35 s; the
     # build/strip stories should land in 10-14 s, so no whole-stretch cut and nothing joined past 14 s.
     retire: {cut: [full]}
-    per_night: 3               # 8 until 2026-11-25: 8 a day from 3 visuals, median ~40; extra posts split the same audience
+    per_night: 1               # 2026-12-06 review: dylancantor23 median 38 (trial reels); ~1 automated a day, Dylan adds filmed posts. 3 until 12-06, 8 until 2026-11-25: 8 a day from 3 visuals, median ~40; extra posts split the same audience
     join: 14                # glue neighbouring sections into videos up to this many seconds (45 until 2026-11-29)
   # close__quarters, 2026-11-24: the band's own dance footage is what has worked (two hand-posted dance videos: 169 and
   # 346 views, 5-6 s watched, 21 shares on one) and the desktop lyric videos have not (median 76 views, 2.9 s, n=27).
@@ -33,24 +33,31 @@ targets:
     join: 20
   - campaign: cq_band       # close__quarters: the band's own dance footage, cut out, in a Y2K media player (studio/lofi_video.py)
     style: lofi
-    per_night: 1               # 0 from 2026-11-26 to 11-28
+    per_night: 1               # 0 from 2026-11-26 to 11-28. 2026-12-06: the one automated close__quarters video a night (posts_per_day 1)
     join: 20
   - campaign: cq_band       # close__quarters: the band made of mouse cursors in a 3D Windows 98 world (studio/cursor_video.py)
     style: cursor
     retire: {world: [stairs]}  # 50 and 52 views against 107-185 for the other worlds (2026-11-28)
-    per_night: 1               # 0 from 2026-11-26 to 11-28
+    # 2026-12-06 review: every close__quarters style sits at ~110 views; the account goes to 1 automated post a day (lofi
+    # made nightly, selection.style_quota {lofi: 1}) and Dylan adds filmed posts. cursor, cutout and mv stop rendering;
+    # keep_stock lets what is already in their libraries fill the slot on a day lofi is short.
+    per_night: 0               # 1 until 2026-12-06; 0 from 2026-11-26 to 11-28
+    keep_stock: true
     join: 20
   - campaign: cq_band       # close__quarters: the band's dance footage cut out full screen and thrown around on the beat (studio/cutout_video.py)
     style: cutout
-    per_night: 1               # 2 until 2026-11-28, 7 until 2026-11-26
+    per_night: 0               # 1 until 2026-12-06 (see cursor), 2 until 2026-11-28, 7 until 2026-11-26
+    keep_stock: true
     join: 20
   - campaign: cq_band       # close__quarters: the band's own posted music video, a stretch of it upright with the words (studio/mv_video.py), as trial reels
     style: mv
-    per_night: 1               # since 2026-11-28; one daily slot (selection.style_quota)
+    per_night: 0               # 1 from 2026-11-28 to 12-06 (see cursor); its stock stays bookable
+    keep_stock: true
     join: 20
   - campaign: cq_producer   # dylancantor23: the same music-video clips (band footage is allowed here), as trial reels
     style: mv
-    per_night: 1               # since 2026-11-28; one of its three daily slots (selection.style_quota)
+    per_night: 0               # 1 from 2026-11-28 to 12-06; dylancantor23 is 1 a day now (producer), this stock stays bookable
+    keep_stock: true
     join: 20
   - campaign: psy_station   # psychedelic.station: audio-reactive visuals
     style: psy
@@ -87,7 +94,7 @@ targets:
     # sources stay retired here so the recorded menu never forces them. Duotone made a launch mud; accent rgb got views
     # with no keeps; main track 38 median over 5.
     retire: {source: [water, nature, city, archive, mixed], tone: [duotone], accent: [rgb], main: [track]}
-    per_night: 2               # 5 until 2026-11-26
+    per_night: 1               # 2026-12-06 review: median 82; 2 until 12-06, 5 until 2026-11-26
     join: 20                   # 30 until 2026-11-27: <=10 s completed 0.35, 20-35 s 0.13
   - campaign: rocket_league  # rocket.league.lit: our Rocket League clips to the songs, straight or as montages (studio/rocket_lib.py for the clips)
     style: rocket
@@ -115,11 +122,13 @@ targets:
     # speed 623); the cylinder (138, 3.5 s watch) and the smoke view (131, 3.2 s, the account's shortest watch) were the floor.
     # fluid_video.py added five shapes the same night: 12 live obstacles is what nightly's 3-night fresh-subject rule needs
     # for 3 a night (with 8 it made 2, and was about to make 1).
-    retire: {obstacle: [cylinder], view: [smoke]}
+    # 2026-12-06 review: note (n=3, median 165), title (n=3, 161) and airfoil (n=4, 150) against headphones 633 and mic 414.
+    retire: {obstacle: [cylinder, note, title, airfoil], view: [smoke]}
     per_night: 3               # 4 until 2026-12-02 (a slot to the ring escape), 3 until 2026-11-29, 2 until 2026-11-26
     join: 30
   - campaign: physics_sims  # "can you stop this?" (studio/stopit_video.py): our own low-poly street, a thing thrown through a red line on a beat
     style: stopit
+    retire: {thing: [car]}     # 2026-12-06 review: car n=3 median 177 against bollard 745
     per_night: 1               # 2 until 2026-11-26
     join: 30
   - campaign: ascii_art     # the ASCII account: 3D scenes drawn in letters, with their code (scene and look are knobs)
@@ -129,7 +138,9 @@ targets:
     # floor (bridge 6.9 s 171 views and 0 saves against the same world at 15 s, 560 and 8; aurora 6 s, daisies 9 s ~150, 0 saves)
     # 2026-12-02 (38 posts): wild (a picture set in type: 137 and 139 views, 83% skipped) and boulder (188/178/147, the
     # learner's 0.93) join them; the pixel worlds, galaxy and hoops carry the account
-    retire: {scene: [aurora, daisies, planet, wild, boulder], cut: [short], palette: [mono]}   # mono: jelly as a grey statue (144)
+    # 2026-12-06 review: jelly (n=6, median 179) and goldfish (n=4, 170, already retired by learn.py) join them; subway 612,
+    # court 549, galaxy 479, bridge 308 carry the account, hoops stays.
+    retire: {scene: [aurora, daisies, planet, wild, boulder, jelly, goldfish], cut: [short], palette: [mono]}   # mono: jelly as a grey statue (144)
     per_night: 5
     join: 30
   - campaign: earth_data    # the real planet on the beat: satellites, airliners, earthquakes (studio/earthdata.py fetches them daily)
@@ -160,19 +171,25 @@ targets:
     retire: {kind: [fact, thennow]}                  # fact 16 views vs meme 116 (2026-11-25); thennow off until its old film looks right (2026-11-27). meme : walk 1 : 1
     # 2026-11-28: a Pexels clip the account has shown is spent (studio/used.py); a video uses 2-4 clips, so the 37 usable
     # clips are ~10-12 videos. Two a night until the library grows (footage theme nyc_now, Nick's own clips).
-    per_night: 2               # 4 until 2026-11-28, 5 until 2026-11-26
+    per_night: 1               # 2026-12-06 review: median 23; 2 until 12-06, 4 until 2026-11-28, 5 until 2026-11-26
     join: 30
   - campaign: tiny_code     # tiny.code.loops: a few lines of numpy shown in an editor, and what they draw (studio/tinycode_video.py)
     style: tinycode
-    retire: {program: [lissajous, galaxy, ridges, orbits]}   # the thin programs (docs/brain/reviews/2026-11-26, science.md)
-    # 2 (not 3) on purpose: nightly never repeats a program shown in the last per_night x 3 videos, and 9 live programs
-    # are all inside a window of 9, so 3 made ONE video a night (1 a night since 2026-11-26); a window of 6 leaves 3 fresh.
-    per_night: 2               # 3 until 2026-11-28, 5 until 2026-11-26
+    # the thin programs (docs/brain/reviews/2026-11-26, science.md); 2026-12-06 review (docs/brain/reviews/2026-12-06.md):
+    # interference (n=3, median 229), tunnel (n=4, 189) and spirograph (n=3, 155) against seeds 2,295 / plasma 2,126 /
+    # tiles 1,775 / metaballs 1,490. knot and sunflower (n=2) stay in the learner's hands.
+    retire: {program: [lissajous, galaxy, ridges, orbits, interference, tunnel, spirograph]}
+    # Three of the five a night are the winners (no program twice in a night: mix_for keeps a group's pick off tonight's
+    # and, where it can, the window's programs); the other two are the learner's (attractor, rose, knot, sunflower...).
+    mix: {program: {'seeds|plasma|tiles|metaballs': 3}}
+    # nightly.py window_of now caps the no-repeat window at live programs - per_night (8 live - 5 = 3), so 5 a night
+    # no longer collapses to one (the reason this was 2).
+    per_night: 5               # 2026-12-06 review (account median ~1,480): 2 until 12-06, 3 until 2026-11-28, 5 until 2026-11-26
     join: 30
   - campaign: ascii_cinema  # ascii.cinema.tty: bright public-domain footage (NASA launches, Prelinger trains and machines) as coloured ASCII in a terminal (studio/cinema_video.py)
     style: cinema
     retire: {reel: [dream]}  # 2026-12-02 (Dylan): dark 1910s-20s prints read as murky blobs in type; dream (Méliès, Nosferatu, abstract films) is off, comedy stays only for shots that pass BRIGHT_SILENT
-    per_night: 3               # 5 until 2026-11-26
+    per_night: 1               # 2026-12-06 review: median 50; 3 until 12-06, 5 until 2026-11-26
     join: 30
   - campaign: petri_dish    # digital.petri.dish: a slime-mould simulation moving to the song (studio/alife_video.py)
     style: alife
@@ -184,9 +201,12 @@ targets:
     join: 30
   - campaign: petri_dish    # satisfying dishes (studio/satisfy_video.py, Dylan 2026-12-02 after an @artvids reel): a comb bar
     style: satisfy          # healing a scoop / swirl / pour turn by turn, ferrofluid spikes, a sand-table rose; captions/satisfy-<scene>.txt
-    mix: {scene: {groove: 1}}                        # the reference format every night; the second is the learner's
+    # 2026-12-06 review: groove median 3,677 (n=3, one 10,661) against ferro 447 (n=1) and alife ~150-224: groove takes
+    # three of the four a night, the fourth is the learner's (ferro, sisyphus); alife keeps its one (selection.style_quota
+    # in campaigns/petri_dish/config.yaml: satisfy 4, alife 1).
+    mix: {scene: {groove: 3}}
     retire: {cut: [short]}                           # a 6-9 s cut is under one healing arc (the renderer needs 8 s of whole turns)
-    per_night: 2
+    per_night: 4               # 2 from 2026-12-02 to 12-06
     join: 30
   - campaign: eye_tricks     # @eye.trick.lab: replaced 2026-11-26 by stare_lab (its own format, not rotation.illusions')
     style: illusion
@@ -194,17 +214,21 @@ targets:
     join: 30
   - campaign: illusions     # rotation.illusions: turning shapes your eyes cannot pin down (studio/illusion_video.py)
     style: illusion
-    retire: {kind: [cone]}                           # cone: 0 of 3 posts got a batch. The renderer's free-draw weights (2026-11-28, watched): cloud 6 / shadow 5 /
+    # 2026-12-06 review: wheel (n=3, median 474) and group (n=7, 314) retired beside cone (n=3, 209); walker (n=1) and the
+    # new axis/feet/pinna/binding stay on trial.
+    retire: {kind: [cone, wheel, group]}             # cone: 0 of 3 posts got a batch. The renderer's free-draw weights (2026-11-28, watched): cloud 6 / shadow 5 /
                                                      # group 2 / wheel 1 / stripes, necker, walker, ames 1 each. Every cloud and shadow post (a new object each time) got
                                                      # a batch; group and wheel won only their first post (the same picture every time), so they now vary per video.
                                                      # 20 shapes since 2026-11-28: with 12, the 15-video fresh-shape window left one video a night (11-26..28).
     # 2026-11-29 review: cloud (median 2,334, n=3) and shadow (1,755, n=3) won every post; group and wheel only their
     # first. At least three of the five a night are cloud or shadow (studio/nightly.py mix_for), the rest the learner's.
-    mix: {kind: {'cloud|shadow': 3}}
+    # 2026-12-06: cloud 2,336 (n=17) / ames 1,929 (n=6) / shadow 1,500 (n=13): three cloud or shadow and one ames a night,
+    # the other two the learner's (where the trial kinds get their posts).
+    mix: {kind: {'cloud|shadow': 3, ames: 1}}
     # 2026-12-02 (docs/brain/research/rotation-illusions.md): four new kinds as trials (axis, feet, pinna, binding, weight 2
     # each), ames up to 2 (2 of 2 posts over 1,600), shadow drawn crisp, a dancer shape. Nothing new retired: the two
     # flops since 11-29 (cloud·helix 488, shadow·heart 216) are one post each.
-    per_night: 5
+    per_night: 6               # 5 until 2026-12-06 (posts_per_day 6)
     join: 30
   - campaign: algo_races    # algorithm.races: sorting and pathfinding algorithms racing each other (studio/race_video.py)
     style: race
@@ -264,11 +288,15 @@ targets:
   # pick of the two unproven ones) the third; measure waits until stare and hue have five posts each. posts_per_day 3.
   - campaign: stare_lab        # stare-at-the-dot illusions (studio/stare_video.py)
     style: stare
+    retire: {kind: [chaser, spiral]}   # 2026-12-06 review: chaser n=6 median 191, spiral n=5 155, against colour n=8 1,405
     per_night: 2               # 1 from 2026-11-27, 2 from 2026-11-28 (the two posts with numbers are both stare)
     join: 24
   - campaign: stare_lab        # colour illusions proven with hex codes read off the frame (studio/hue_video.py); captions/hue.txt
     style: hue
-    per_night: 1
+    # 2026-12-06 review: munker 1,896 and confetti 1,690 (bezold 180, n=1, stays in rotation): one of the two a night is
+    # munker or confetti, the other the learner's. 2 a night (1 until 12-06); posts_per_day 4 = stare 2 + hue 2.
+    mix: {kind: {'munker|confetti': 1}}
+    per_night: 2
     join: 24
     # 2026-11-30: rebuilt (Munker field with no gaps, 12 px stripes; docs/brain/research/munker.md). Every set before it
     # was renamed, so the old look (black gaps, nobody saw the colour) is never booked again; contrast left rotation.
