@@ -41,18 +41,18 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-06T12:50:00-05:00"
         }
       ],
       "captions": {
         "instagram": "no sprites, no image files. every block is placed by code.\n🎧 Talk – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -205,7 +205,17 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the whole world hops a pixel on every kick\npixel art · isometric pixel art · basketball court · generative art\n🎧 Evil Close Quarters – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Evil Close Quarters: link in bio"
       },
