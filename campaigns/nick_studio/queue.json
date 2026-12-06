@@ -35,12 +35,22 @@
       "variants": {},
       "first_comment": null,
       "caption_knobs": {},
-      "posts": [],
+      "posts": [
+        {
+          "account": "nickdotname_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-06T18:00:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "a lyric sheet that prints itself.\nPrologue: Before by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
