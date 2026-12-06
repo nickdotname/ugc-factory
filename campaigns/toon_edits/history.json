@@ -835,6 +835,43 @@
       "caption_knobs": {
         "kw": "none"
       }
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-06T13:43:58.262809Z",
+      "item_id": "666f0df1-1a6b-4f1c-92dc-e2991c60bc69",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "they drew every frame of this by hand\n🎧 Prologue: Before – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "they drew every frame of this by hand\n🎧 Prologue: Before – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nstream Prologue: Before: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.562,
+        "anchor_y": 0.609,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
     }
   ]
 }

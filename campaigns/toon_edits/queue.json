@@ -1,58 +1,48 @@
 {
-  "generated_at": "2026-12-06T08:34:21.559501Z",
+  "generated_at": "2026-12-06T13:43:58.262809Z",
   "items": [
     {
-      "id": "b0b01308-dcb3-433f-90ee-df38b18ed5a8",
+      "id": "666f0df1-1a6b-4f1c-92dc-e2991c60bc69",
       "scheduled_for": "2026-12-06T12:08:00-05:00",
-      "rendered_at": "2026-12-06T08:34:21.559501Z",
-      "video_url": "https://factory.nickbenak.com/v/render-toon_edits-2026-12-06/b0b01308-dcb3-433f-90ee-df38b18ed5a8.mp4",
-      "caption": "the original animators were not sleeping\n🎧 Suspended – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon",
+      "rendered_at": "2026-12-06T13:43:58.262809Z",
+      "video_url": "https://factory.nickbenak.com/v/render-toon_edits-2026-12-06/666f0df1-1a6b-4f1c-92dc-e2991c60bc69.mp4",
+      "caption": "they drew every frame of this by hand\n🎧 Prologue: Before – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon",
       "title": null,
       "parts": {
-        "hook": "hook_01.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.393,
-        "anchor_y": 0.717,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.562,
+        "anchor_y": 0.609,
+        "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "suspended",
+      "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Suspended. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [
-        {
-          "account": "toon_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-cc60e8ea-1ded-4c3a-8d88-fd595cda3210",
-          "last_error": null,
-          "scheduled_for": "2026-12-06T17:38:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "the original animators were not sleeping\n🎧 Suspended – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nlink in bio to stream Suspended"
+        "instagram": "they drew every frame of this by hand\n🎧 Prologue: Before – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
