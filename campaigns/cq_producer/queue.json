@@ -93,9 +93,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6ee38ae9-21d5-4230-98ab-4dfb7e6fa937",
           "last_error": null,
           "scheduled_for": "2026-12-06T14:10:00-05:00"
         }
@@ -104,7 +104,7 @@
         "instagram": "what the full mix is hiding\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
