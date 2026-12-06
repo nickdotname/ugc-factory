@@ -433,9 +433,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c36bfbec-48e4-4c39-8ec8-1d76d90b45b7",
           "last_error": null,
           "scheduled_for": "2026-12-06T21:13:00-05:00"
         }
@@ -444,7 +444,7 @@
         "instagram": "a new colour every bar, until it's exactly full\npaint pour · satisfying · cellular automaton · simulation\n🎧 Fixation – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nlink in bio to stream Fixation"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
