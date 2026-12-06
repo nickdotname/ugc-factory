@@ -1238,6 +1238,117 @@
       "caption_knobs": {
         "kw": "line"
       }
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-06T08:32:56.226036Z",
+      "item_id": "19fd30a9-a0ad-4e00-b868-ea0e563a057e",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "keep your eyes on it until the end\n🎧 Recess (Rewind) – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "title": null,
+      "creative": "recess_rewind",
+      "captions": {
+        "instagram": "keep your eyes on it until the end\nshell game · cup game · pixel art · 8 bit\n🎧 Recess (Rewind) – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Recess (Rewind)"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.33,
+        "anchor_y": 0.375,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-06T08:32:56.226036Z",
+      "item_id": "95042e31-a847-4470-bd9d-9fb32a958c32",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "watch it once. no rewinding\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {
+        "instagram": "watch it once. no rewinding\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Epilogue: Dismissal: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.381,
+        "anchor_y": 0.593,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-06T08:32:56.226036Z",
+      "item_id": "129b2a32-c849-4e06-b989-d7f409dd4cf0",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "one try, then the answer\n🎧 Silver and Gold – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "title": null,
+      "creative": "silver_and_gold",
+      "captions": {
+        "instagram": "one try, then the answer\nmemory test · memory game · pixel art · 8 bit\n🎧 Silver and Gold – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nSilver and Gold is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.675,
+        "anchor_y": 0.383,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
     }
   ]
 }
