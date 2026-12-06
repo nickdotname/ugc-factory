@@ -153,9 +153,9 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-cf042cd1-0789-461a-bad1-5fb1b8165b28",
           "last_error": null,
           "scheduled_for": "2026-12-06T12:33:00-05:00"
         }
@@ -164,7 +164,7 @@
         "instagram": "everything here moves on a kick or a snare\n🎧 Notta Problem – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
