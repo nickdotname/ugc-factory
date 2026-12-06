@@ -97,9 +97,9 @@
         {
           "account": "fourier_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6326297b-bf2a-43fc-b74f-7912fbb14462",
           "last_error": null,
           "scheduled_for": "2026-12-07T12:52:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "the real border, traced by nothing but spinning circles\n[fourier series] [epicycles] [math animation] [maps]\n🎧 Talk – @close__quarters #geography #maps #fourier #mathart #countries\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
