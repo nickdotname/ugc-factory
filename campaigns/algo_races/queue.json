@@ -41,9 +41,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e377a15d-be86-47ca-bc9d-cec1526b0f38",
           "last_error": null,
           "scheduled_for": "2026-12-06T12:26:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "your professor drew this on a whiteboard. this moves\npathfinding · maze solving · a star search · breadth first search · depth first search\n🎧 Subway Maintenance – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nlink in bio to stream Subway Maintenance"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
