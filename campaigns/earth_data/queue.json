@@ -209,9 +209,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9c957605-b278-4ba0-8cf0-3e3d047a3d83",
           "last_error": null,
           "scheduled_for": "2026-12-07T16:59:00-05:00"
         }
@@ -220,7 +220,7 @@
         "instagram": "planes in the air at one moment, flown on along their headings\n🎧 Hair of the Dog – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Hair of the Dog: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
