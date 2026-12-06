@@ -93,7 +93,17 @@
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "no sprites, no image files. every block is placed by code.\n🎧 Silver and Gold – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nSilver and Gold is out now. link in bio to stream it"
       },
@@ -139,12 +149,22 @@
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-06T19:26:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the code that builds it is scrolling underneath\n[subway] [pixel art] [isometric art] [creative coding]\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -185,7 +205,17 @@
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the ball's shadow runs along the court between hits\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Epilogue: Dismissal: link in bio"
       },
@@ -231,12 +261,22 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "cancelled",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": "not booked: ascii scene=jelly is retired in studio/nightly.yaml",
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "sound on. the letters follow the drums.\nascii art · raymarching · 3d ascii · creative coding\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -277,7 +317,17 @@
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "every shot is struck on a kick or a snare\n[pixel art] [isometric pixel art] [tennis court] [generative art]\n🎧 Talk – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Talk"
       },
