@@ -97,9 +97,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e072c3ce-d012-4d04-a657-2f6b65f97dce",
           "last_error": null,
           "scheduled_for": "2026-12-06T17:54:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "the bass lets them see further\n🎧 Prologue: Before – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
