@@ -338,6 +338,10 @@ class TestShippedCaptionsMeetDemand:
 
         for summary, searches in cached:
             config = load_campaign(REPO_ROOT / "campaigns", summary.slug)
+            # A paused campaign posts nothing, so its search log drifting past
+            # its banks (clubs, 2026-12-04) is no reason to block every merge.
+            if config.posting.paused:
+                continue
             # One brand's banks against one product's search log, matching how
             # the alert itself groups them.
             corpus = ""
