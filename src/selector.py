@@ -432,8 +432,17 @@ class Selector:
         performance: Mapping[str, Mapping[str, Mapping[str, float]]] | None = None,
         boost: Mapping[str, Mapping[str, float]] | None = None,
         visual_pools: Mapping[str, str] | None = None,
+        repeats: bool = True,
     ) -> list[tuple[str, SelectionOutcome]]:
         """Pick ``count`` combinations, weighted-choosing a creative per slot.
+
+        ``repeats=False`` (an account that never reposts, ``selection.repeats``):
+        a creative that can only give a relaxed pick (a video already posted)
+        sits out like an exhausted one and the slot goes to another creative.
+        The caller used to drop such picks after the batch, so a draw that kept
+        landing on spent songs left the night empty while other songs still had
+        unposted videos (tiny_code, 2026-12-06: 3 picks dropped, 2 fresh videos
+        never drawn).
 
         ``visual_pools`` maps a creative to the clip library its hooks come
         from (its Release tag). Creatives that name the same pool share their
@@ -573,6 +582,10 @@ class Selector:
             except SelectionError as exc:
                 exhausted.add(name)
                 self._log.warning("creative_exhausted", creative=name, reason=str(exc)[:200])
+                continue
+            if not repeats and outcome.relaxation is not Relaxation.NONE:
+                exhausted.add(name)
+                self._log.info("creative_spent", creative=name, level=outcome.relaxation.value)
                 continue
             used[name] += 1
             in_batch[name] += 1
