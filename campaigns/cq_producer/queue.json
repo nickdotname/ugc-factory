@@ -93,9 +93,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-3dcb307e-2582-41d9-91b5-7a5815c4e4f5",
           "last_error": null,
           "scheduled_for": "2026-12-07T14:10:00-05:00"
         }
@@ -104,7 +104,7 @@
         "instagram": "what one stem of Fixation sounds like by itself\nFixation – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nstream Fixation: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
