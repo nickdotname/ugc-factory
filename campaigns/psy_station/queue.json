@@ -41,9 +41,9 @@
         {
           "account": "psychedelic_station_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-fb0676b8-2b37-45a1-95a3-46aee768eceb",
           "last_error": null,
           "scheduled_for": "2026-12-06T17:53:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "the bass is what's bending the picture\n[voronoi] [psychedelic art] [generative art] [music visualizer]\n🎧 Talk – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
