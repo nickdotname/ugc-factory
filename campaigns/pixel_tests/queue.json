@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T08:32:56.226036Z",
+  "generated_at": "2026-12-06T13:44:57.696945Z",
   "items": [
     {
       "id": "05855a5d-82c6-43d6-9bdf-4d5f22940c50",
@@ -114,24 +114,24 @@
       "last_error": null
     },
     {
-      "id": "95042e31-a847-4470-bd9d-9fb32a958c32",
+      "id": "6f181c75-65f2-4f31-86d1-b5aed37e039b",
       "scheduled_for": "2026-12-06T16:13:00-05:00",
-      "rendered_at": "2026-12-06T08:32:56.226036Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-06/95042e31-a847-4470-bd9d-9fb32a958c32.mp4",
-      "caption": "watch it once. no rewinding\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "rendered_at": "2026-12-06T13:44:57.696945Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-06/6f181c75-65f2-4f31-86d1-b5aed37e039b.mp4",
+      "caption": "everything here moves on a kick or a snare\n🎧 Notta Problem – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
       "title": null,
       "parts": {
-        "hook": "hook_03.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.381,
-        "anchor_y": 0.593,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.428,
+        "anchor_y": 0.66,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -140,31 +140,21 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "epilogue_dismissal",
+      "creative": "notta_problem",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Epilogue: Dismissal – @close__quarters (EDUCATION, out now)",
+      "first_comment": "song: Notta Problem by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-6470be56-94b3-4601-a48f-5341b61daadd",
-          "last_error": null,
-          "scheduled_for": "2026-12-06T16:13:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "watch it once. no rewinding\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Epilogue: Dismissal: link in bio"
+        "instagram": "everything here moves on a kick or a snare\n🎧 Notta Problem – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -218,6 +208,52 @@
       ],
       "captions": {
         "instagram": "one try, then the answer\nmemory test · memory game · pixel art · 8 bit\n🎧 Silver and Gold – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nSilver and Gold is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "0a796086-e53a-40d8-8f2d-e2863d40e9d6",
+      "scheduled_for": "2026-12-07T12:33:00-05:00",
+      "rendered_at": "2026-12-06T13:44:57.696945Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-06/0a796086-e53a-40d8-8f2d-e2863d40e9d6.mp4",
+      "caption": "a test that keeps time\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.421,
+        "anchor_y": 0.254,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "a test that keeps time\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
       "status": "pending",
