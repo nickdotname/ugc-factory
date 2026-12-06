@@ -41,9 +41,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f2eb9910-22ff-4343-ac3c-686ef80a0585",
           "last_error": null,
           "scheduled_for": "2026-12-07T16:17:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "what you see at the end comes from your own eyes, not the screen\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
