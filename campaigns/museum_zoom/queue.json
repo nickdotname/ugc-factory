@@ -97,9 +97,9 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e9475c76-4740-4c4a-b1d6-034b7c639a1b",
           "last_error": null,
           "scheduled_for": "2026-12-08T12:12:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "you never notice this part\n[art] [hidden details] [museum collection] [art history]\n🎧 Won't Be the Same Again – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
