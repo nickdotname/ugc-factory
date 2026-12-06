@@ -601,9 +601,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-63d3dc2e-7fe5-489c-84b6-d048ca6f7f3b",
           "last_error": null,
           "scheduled_for": "2026-12-07T16:49:00-05:00"
         }
@@ -612,7 +612,7 @@
         "instagram": "it stops at 100%. not a drop over.\npaint pour · satisfying · cellular automaton · simulation\n🎧 Notta Problem – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
