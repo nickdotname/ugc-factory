@@ -37,12 +37,22 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-06T12:26:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "your professor drew this on a whiteboard. this moves\npathfinding · maze solving · a star search · breadth first search · depth first search\n🎧 Subway Maintenance – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nlink in bio to stream Subway Maintenance"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -83,7 +93,17 @@
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "pick one before it starts\n🎧 Won't Be the Same Again – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Won't Be the Same Again: link in bio"
       },
