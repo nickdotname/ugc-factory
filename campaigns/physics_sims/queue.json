@@ -321,9 +321,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-62592a9d-c4c8-4dbe-9315-ec49005e1f7c",
           "last_error": null,
           "scheduled_for": "2026-12-06T12:25:00-05:00"
         }
@@ -332,7 +332,7 @@
         "instagram": "what the air does behind a shape, gust by gust\nfluid simulation · wind tunnel · airflow · computational fluid dynamics\n🎧 Won't Be the Same Again – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
