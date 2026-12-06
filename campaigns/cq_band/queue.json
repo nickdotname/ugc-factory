@@ -201,9 +201,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-8fd925a8-2839-4707-8bc9-07b46c616634",
           "last_error": null,
           "scheduled_for": "2026-12-07T09:50:00-05:00"
         }
@@ -212,7 +212,7 @@
         "instagram": "pov: it's 2am and this comes on shuffle\nEvil Close Quarters – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
