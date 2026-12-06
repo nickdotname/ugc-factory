@@ -153,9 +153,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-df135d81-f29d-4668-924b-ab92c6e0d24e",
           "last_error": null,
           "scheduled_for": "2026-12-06T19:11:00-05:00"
         }
@@ -164,7 +164,7 @@
         "instagram": "real orbits (CelesTrak), run faster on every kick\n[satellites] [satellite tracking] [orbits] [space]\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Epilogue: Dismissal"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
