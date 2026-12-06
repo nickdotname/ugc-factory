@@ -1,81 +1,25 @@
 {
-  "generated_at": "2026-12-06T08:32:33.335534Z",
+  "generated_at": "2026-12-06T13:43:22.352737Z",
   "items": [
     {
-      "id": "a6104944-8428-485f-b844-8758fd609f5c",
-      "scheduled_for": "2026-12-05T12:38:00-05:00",
-      "rendered_at": "2026-12-05T13:30:36.003390Z",
-      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-05/a6104944-8428-485f-b844-8758fd609f5c.mp4",
-      "caption": "the last frame melts into the first. it never ends.\ndatamosh · nasa footage · space · glitch art\n🎧 Subway Maintenance – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.33,
-        "anchor_y": 0.748,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "subway_maintenance",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Subway Maintenance, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "posts": [
-        {
-          "account": "glitch_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-73ae60c8-a60c-48d9-82f5-2622788ae03c",
-          "last_error": null,
-          "scheduled_for": "2026-12-06T12:38:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the last frame melts into the first. it never ends.\ndatamosh · nasa footage · space · glitch art\n🎧 Subway Maintenance – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nSubway Maintenance is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "82bad290-e50e-40a9-863f-0c654ed1a3cc",
+      "id": "4de2a95c-dfaf-4ea4-b03a-5097fe9f6c7e",
       "scheduled_for": "2026-12-06T12:38:00-05:00",
-      "rendered_at": "2026-12-06T08:32:33.335534Z",
-      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-06/82bad290-e50e-40a9-863f-0c654ed1a3cc.mp4",
-      "caption": "the file is fine. the picture isn't.\n[datamosh] [rocket league] [glitch effect] [glitch art]\n🎧 Notta Problem – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
+      "rendered_at": "2026-12-06T13:43:22.352737Z",
+      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-06/4de2a95c-dfaf-4ea4-b03a-5097fe9f6c7e.mp4",
+      "caption": "space footage or our own clips, cut to the music\ndatamosh · nasa footage · space · glitch art\n🎧 Notta Problem – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.444,
-        "anchor_y": 0.701,
+        "anchor_x": 0.65,
+        "anchor_y": 0.423,
         "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -89,26 +33,62 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Notta Problem by @close__quarters. the full album EDUCATION is linked in our bio",
+      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "line"
       },
-      "posts": [
-        {
-          "account": "glitch_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-a7a16433-cb52-4898-aac8-77d74220f8ce",
-          "last_error": null,
-          "scheduled_for": "2026-12-06T18:08:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "the file is fine. the picture isn't.\n[datamosh] [rocket league] [glitch effect] [glitch art]\n🎧 Notta Problem – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nlink in bio to stream Notta Problem"
+        "instagram": "space footage or our own clips, cut to the music\ndatamosh · nasa footage · space · glitch art\n🎧 Notta Problem – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "abd06ab8-627b-4dab-aa2a-9df78a38da36",
+      "scheduled_for": "2026-12-06T18:08:00-05:00",
+      "rendered_at": "2026-12-06T13:43:22.352737Z",
+      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-06/abd06ab8-627b-4dab-aa2a-9df78a38da36.mp4",
+      "caption": "signal lost / signal found\ndatamosh · rocket league · glitch effect · glitch art\n🎧 Myth of Sisyphus – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.275,
+        "anchor_y": 0.519,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Myth of Sisyphus, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "signal lost / signal found\ndatamosh · rocket league · glitch effect · glitch art\n🎧 Myth of Sisyphus – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nMyth of Sisyphus is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
