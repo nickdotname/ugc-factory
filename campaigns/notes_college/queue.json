@@ -35,10 +35,20 @@
       "variants": {},
       "first_comment": "music: Prologue: Before · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
-      "posts": [],
+      "posts": [
+        {
+          "account": "college_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-06T17:52:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
