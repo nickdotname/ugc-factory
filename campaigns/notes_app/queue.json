@@ -1,75 +1,65 @@
 {
-  "generated_at": "2026-12-06T08:32:20.001202Z",
+  "generated_at": "2026-12-06T13:44:53.820358Z",
   "items": [
     {
-      "id": "6f4487bf-abb0-4da2-85c8-b2854be28ff1",
+      "id": "86a5e387-62e7-435a-9690-041d50acfaf7",
       "scheduled_for": "2026-12-06T12:41:00-05:00",
-      "rendered_at": "2026-12-06T08:32:20.001202Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_app-2026-12-06/6f4487bf-abb0-4da2-85c8-b2854be28ff1.mp4",
-      "caption": "i don't want a relationship i want someone to send me songs and leave me alone\n🎧 Prologue: Before – @close__quarters #notesapp #relatable #thoughts #latenight",
+      "rendered_at": "2026-12-06T13:44:53.820358Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_app-2026-12-06/86a5e387-62e7-435a-9690-041d50acfaf7.mp4",
+      "caption": "the situationship ended and i still have to see their mutuals like nothing happened\n🎧 Suspended – @close__quarters #notesapp #relatable #thoughts #latenight",
       "title": null,
       "parts": {
-        "hook": "hook_05.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.726,
-        "anchor_y": 0.33,
+        "anchor_x": 0.505,
+        "anchor_y": 0.458,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "prologue",
+      "creative": "suspended",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
+      "first_comment": "♪ Suspended — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
-      "posts": [
-        {
-          "account": "notes_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5abbe40a-d84c-4216-b8ac-47af1a3dff6b",
-          "last_error": null,
-          "scheduled_for": "2026-12-06T12:41:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "85897e59-bdb2-4461-acfd-06d7a2ab438b",
+      "id": "bd881c8e-1eba-42c0-949b-1503704a8f12",
       "scheduled_for": "2026-12-06T18:11:00-05:00",
-      "rendered_at": "2026-12-06T08:32:20.001202Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_app-2026-12-06/85897e59-bdb2-4461-acfd-06d7a2ab438b.mp4",
-      "caption": "kissing someone with great music taste is a religious experience. that's all i'm saying\n🎧 Epilogue: Dismissal – @close__quarters #notesapp #relatable #thoughts #latenight",
+      "rendered_at": "2026-12-06T13:44:53.820358Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_app-2026-12-06/bd881c8e-1eba-42c0-949b-1503704a8f12.mp4",
+      "caption": "we don't talk anymore but i still know when their rent is due\n🎧 Won't Be the Same Again – @close__quarters #notesapp #relatable #overthinking",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_02.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.485,
-        "anchor_y": 0.626,
+        "anchor_x": 0.699,
+        "anchor_y": 0.611,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -78,29 +68,19 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "epilogue_dismissal",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "the sound is Epilogue: Dismissal, by @close__quarters. album: EDUCATION",
+      "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
       "caption_knobs": {},
-      "posts": [
-        {
-          "account": "notes_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-bfafb5a0-9f02-4efd-9963-d16b75a2a765",
-          "last_error": null,
-          "scheduled_for": "2026-12-06T18:11:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
