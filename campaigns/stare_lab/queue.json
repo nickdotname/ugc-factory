@@ -41,9 +41,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6d876eda-dbb1-4f03-a173-4183ec33f2ee",
           "last_error": null,
           "scheduled_for": "2026-12-06T19:57:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "cells in your eyes get used to what they see, and for a moment everything leans the other way\ncolor illusion · afterimage · stare at the dot · optical illusion\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Epilogue: Dismissal"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
