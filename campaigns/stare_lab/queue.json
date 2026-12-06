@@ -97,9 +97,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b33094af-a67b-4008-b2ca-308c6af3d29d",
           "last_error": null,
           "scheduled_for": "2026-12-06T18:07:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "your eyes judge colour by its neighbours\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
