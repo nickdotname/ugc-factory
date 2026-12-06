@@ -2011,8 +2011,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-8fee266b-4b92-430a-98d2-0aa5f987c10e",
+      "post_ids": {
+        "ascii_ig": "igo-8fee266b-4b92-430a-98d2-0aa5f987c10e"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
