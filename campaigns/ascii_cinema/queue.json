@@ -41,9 +41,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a11416b1-09c8-4fb0-b28c-3fa6aeadc535",
           "last_error": null,
           "scheduled_for": "2026-12-07T15:45:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "movie night in the command line\n[old machines] [archive footage] [ascii video] [prelinger archives]\n🎧 Talk – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
