@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-06T08:32:59.141832Z",
+  "generated_at": "2026-12-06T13:44:24.312871Z",
   "items": [
     {
-      "id": "0daac266-6100-4a2f-b113-6e32996fbca1",
+      "id": "27ae0eae-71be-4b84-ab70-527b306ad85e",
       "scheduled_for": "2026-12-06T12:24:00-05:00",
-      "rendered_at": "2026-12-06T08:32:59.141832Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-06/0daac266-6100-4a2f-b113-6e32996fbca1.mp4",
-      "caption": "a liquid that answers to a magnet, made in code\n[ferrofluid simulation] [satisfying video] [creative coding]\n🎧 Passage (Waiting) – @close__quarters #ferrofluid #satisfying #oddlysatisfying #simulation #magnet",
+      "rendered_at": "2026-12-06T13:44:24.312871Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-06/27ae0eae-71be-4b84-ab70-527b306ad85e.mp4",
+      "caption": "a sisyphus table, simulated\n🎧 Recess (Rewind) – @close__quarters #sandtable #satisfying #oddlysatisfying #zengarden #simulation",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.475,
-        "anchor_y": 0.413,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
+        "anchor_x": 0.47,
+        "anchor_y": 0.405,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -28,53 +28,43 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "passage_waiting",
+      "creative": "recess_rewind",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "music: Passage (Waiting) · @close__quarters · EDUCATION (2026)",
+      "first_comment": "this one is set to Recess (Rewind) by @close__quarters, off EDUCATION",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "none"
       },
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5818ec69-5ac4-4f21-b3b8-b12f44090cf4",
-          "last_error": null,
-          "scheduled_for": "2026-12-06T12:24:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "a liquid that answers to a magnet, made in code\n[ferrofluid simulation] [satisfying video] [creative coding]\n🎧 Passage (Waiting) – @close__quarters #ferrofluid #satisfying #oddlysatisfying #simulation #magnet\n\nPassage (Waiting) is out now. link in bio to stream it"
+        "instagram": "a sisyphus table, simulated\n🎧 Recess (Rewind) – @close__quarters #sandtable #satisfying #oddlysatisfying #zengarden #simulation\n\nstream Recess (Rewind): link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "0cf1222b-e23f-4272-b01d-8fea4b37e8b8",
+      "id": "a9414656-124a-4dd3-b5ed-72dbbd70cdcd",
       "scheduled_for": "2026-12-06T17:54:00-05:00",
-      "rendered_at": "2026-12-06T08:32:59.141832Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-06/0cf1222b-e23f-4272-b01d-8fea4b37e8b8.mp4",
-      "caption": "the bass lets them see further\n🎧 Prologue: Before – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding",
+      "rendered_at": "2026-12-06T13:44:24.312871Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-06/a9414656-124a-4dd3-b5ed-72dbbd70cdcd.mp4",
+      "caption": "scooped, swirled or poured: the dish always comes back\noddly satisfying · satisfying video · simulation · generative art\n🎧 Prologue: Before – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
       "title": null,
       "parts": {
-        "hook": "hook_07.mp4",
+        "hook": "hook_08.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.397,
-        "anchor_y": 0.252,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.705,
+        "anchor_y": 0.468,
+        "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -89,26 +79,16 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
+      "first_comment": "music: Prologue: Before · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "line"
       },
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e072c3ce-d012-4d04-a657-2f6b65f97dce",
-          "last_error": null,
-          "scheduled_for": "2026-12-06T17:54:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "the bass lets them see further\n🎧 Prologue: Before – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nlink in bio to stream Prologue: Before"
+        "instagram": "scooped, swirled or poured: the dish always comes back\noddly satisfying · satisfying video · simulation · generative art\n🎧 Prologue: Before – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
