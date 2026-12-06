@@ -1269,6 +1269,43 @@
       "caption_knobs": {
         "kw": "line"
       }
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-06T08:33:03.153711Z",
+      "item_id": "e975650e-8730-4201-bfd7-302a0e399716",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "every block here has its own soundtrack\n🎧 Evil Close Quarters – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "every block here has its own soundtrack\n[new york life] [nyc memes] [living in nyc] [new york city]\n🎧 Evil Close Quarters – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nstream Evil Close Quarters: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.575,
+        "anchor_y": 0.37,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
     }
   ]
 }

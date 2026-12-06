@@ -1,58 +1,48 @@
 {
-  "generated_at": "2026-12-05T13:30:26.553063Z",
+  "generated_at": "2026-12-06T08:33:03.153711Z",
   "items": [
     {
-      "id": "57a8dcc0-b943-4896-b427-6b04e035b9a2",
-      "scheduled_for": "2026-12-05T12:45:00-05:00",
-      "rendered_at": "2026-12-05T13:30:26.553063Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-05/57a8dcc0-b943-4896-b427-6b04e035b9a2.mp4",
-      "caption": "the skyline never gets old\nnyc memes · new york memes · new york city · nyc\n🎧 Full Ride – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "id": "e975650e-8730-4201-bfd7-302a0e399716",
+      "scheduled_for": "2026-12-06T12:45:00-05:00",
+      "rendered_at": "2026-12-06T08:33:03.153711Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-06/e975650e-8730-4201-bfd7-302a0e399716.mp4",
+      "caption": "every block here has its own soundtrack\n[new york life] [nyc memes] [living in nyc] [new york city]\n🎧 Evil Close Quarters – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_06.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.295,
-        "anchor_y": 0.25,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.575,
+        "anchor_y": 0.37,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "full_ride",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Full Ride. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {
-        "kw": "line"
+        "kw": "brackets"
       },
-      "posts": [
-        {
-          "account": "nyc_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-3107eedf-e296-4d8c-bee2-79da53e43913",
-          "last_error": null,
-          "scheduled_for": "2026-12-05T18:15:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "the skyline never gets old\nnyc memes · new york memes · new york city · nyc\n🎧 Full Ride – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nlink in bio to stream Full Ride"
+        "instagram": "every block here has its own soundtrack\n[new york life] [nyc memes] [living in nyc] [new york city]\n🎧 Evil Close Quarters – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
