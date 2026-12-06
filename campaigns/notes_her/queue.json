@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-06T08:32:54.236956Z",
+  "generated_at": "2026-12-06T13:45:18.785719Z",
   "items": [
     {
-      "id": "2ee193ff-e135-460d-8803-73e82a49b77b",
+      "id": "409c63bc-5623-4b87-af65-ef829f143431",
       "scheduled_for": "2026-12-06T12:58:00-05:00",
-      "rendered_at": "2026-12-06T08:32:54.236956Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_her-2026-12-06/2ee193ff-e135-460d-8803-73e82a49b77b.mp4",
-      "caption": "i'm not mad. i'm cleaning the whole apartment with this song on. ask me again in an hour\n🎧 Silver and Gold – @close__quarters #girlythings #relatable #thoughts",
+      "rendered_at": "2026-12-06T13:45:18.785719Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_her-2026-12-06/409c63bc-5623-4b87-af65-ef829f143431.mp4",
+      "caption": "i'm in my soft era but if you test me the hard era is still installed\n🎧 Suspended – @close__quarters #girlhumor #relatable #girlythings",
       "title": null,
       "parts": {
-        "hook": "hook_01.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.336,
-        "anchor_y": 0.53,
+        "anchor_x": 0.574,
+        "anchor_y": 0.307,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -26,29 +26,61 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "silver_and_gold",
+      "creative": "suspended",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Silver and Gold. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "this one is set to Suspended by @close__quarters, off EDUCATION",
       "caption_knobs": {},
-      "posts": [
-        {
-          "account": "her_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-081a7cfe-a359-4141-b15c-042829d22d6d",
-          "last_error": null,
-          "scheduled_for": "2026-12-06T12:58:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7a3b9470-21a9-472b-8703-9cd2dbd5b7df",
+      "scheduled_for": "2026-12-06T18:58:00-05:00",
+      "rendered_at": "2026-12-06T13:45:18.785719Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_her-2026-12-06/7a3b9470-21a9-472b-8703-9cd2dbd5b7df.mp4",
+      "caption": "i don't hold grudges i just have a really good memory\n🎧 Recess (Rewind) – @close__quarters #relatable #girlhumor #overthinking #mood",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.55,
+        "anchor_y": 0.689,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Recess (Rewind) by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {},
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
