@@ -97,9 +97,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-227d8be9-4c13-49fe-8370-abfcd13824c2",
           "last_error": null,
           "scheduled_for": "2026-12-06T15:02:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "the snare throws sparks off the tops of things\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
