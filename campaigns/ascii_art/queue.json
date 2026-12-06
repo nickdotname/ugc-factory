@@ -153,9 +153,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2456e0cd-6f27-43ef-9d54-640743d44851",
           "last_error": null,
           "scheduled_for": "2026-12-06T17:14:00-05:00"
         }
@@ -164,7 +164,7 @@
         "instagram": "sound on. it moves with the music.\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
