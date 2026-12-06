@@ -37,12 +37,22 @@
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "psychedelic_station_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-06T17:53:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the bass is what's bending the picture\n[voronoi] [psychedelic art] [generative art] [music visualizer]\n🎧 Talk – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -83,7 +93,17 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "psychedelic_station_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "no camera. no AI. just code, one song and a lot of colour\nvoronoi · psychedelic art · generative art · music visualizer\n🎧 Recess (Rewind) – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nlink in bio to stream Recess (Rewind)"
       },
