@@ -37,12 +37,22 @@
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-07T12:24:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "a sisyphus table, simulated\n🎧 Recess (Rewind) – @close__quarters #sandtable #satisfying #oddlysatisfying #zengarden #simulation\n\nstream Recess (Rewind): link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -83,7 +93,17 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "scooped, swirled or poured: the dish always comes back\noddly satisfying · satisfying video · simulation · generative art\n🎧 Prologue: Before – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nPrologue: Before is out now. link in bio to stream it"
       },
