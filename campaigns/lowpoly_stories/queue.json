@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-05T13:30:24.588424Z",
+  "generated_at": "2026-12-06T08:32:14.105373Z",
   "items": [
     {
-      "id": "5284dc57-ad7a-497b-a1ff-57299cca0603",
-      "scheduled_for": "2026-12-05T12:29:00-05:00",
-      "rendered_at": "2026-12-05T13:30:24.588424Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-05/5284dc57-ad7a-497b-a1ff-57299cca0603.mp4",
-      "caption": "what if your house got bigger every time rent went up\nsmall town, big problem\n[what if scenarios] [low poly town] [blender animation] [3d]\n🎧 Suspended – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nvoice: ai narration",
+      "id": "a402e0b0-dbcd-4c9a-8fd3-7bde8cf3d4a0",
+      "scheduled_for": "2026-12-06T12:29:00-05:00",
+      "rendered_at": "2026-12-06T08:32:14.105373Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-06/a402e0b0-dbcd-4c9a-8fd3-7bde8cf3d4a0.mp4",
+      "caption": "what if it rained houses instead of water\none rule, one town\n[what if] [low poly] [3d animation] [blender]\n🎧 Epilogue: Dismissal – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nvoice: ai narration",
       "title": null,
       "parts": {
         "hook": "hook_03.mp4",
@@ -16,8 +16,8 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.346,
-        "anchor_y": 0.713,
+        "anchor_x": 0.509,
+        "anchor_y": 0.352,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -28,52 +28,42 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "suspended",
+      "creative": "epilogue_dismissal",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Suspended by @close__quarters. the full album EDUCATION is linked in our bio",
+      "first_comment": "🎧 the song is Epilogue: Dismissal by @close__quarters, from their album EDUCATION",
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-fd715043-555e-40d2-bf95-05b7efa5aadb",
-          "last_error": null,
-          "scheduled_for": "2026-12-06T12:29:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "what if your house got bigger every time rent went up\nsmall town, big problem\n[what if scenarios] [low poly town] [blender animation] [3d]\n🎧 Suspended – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nSuspended is out now. link in bio to stream it\n\nvoice: ai narration"
+        "instagram": "what if it rained houses instead of water\none rule, one town\n[what if] [low poly] [3d animation] [blender]\n🎧 Epilogue: Dismissal – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nstream Epilogue: Dismissal: link in bio\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "cef67ec2-5b8d-4e19-b3a8-d1d4bc922cbc",
-      "scheduled_for": "2026-12-05T17:59:00-05:00",
-      "rendered_at": "2026-12-05T13:30:24.588424Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-05/cef67ec2-5b8d-4e19-b3a8-d1d4bc922cbc.mp4",
-      "caption": "what if something disappeared every time you said \"i'm bored\"\nthe town did not see this coming\n[what if] [low poly] [3d animation] [blender]\n🎧 Passage (Waiting) – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nvoice: ai narration",
+      "id": "0fdd5af5-43c0-4fa3-92df-ea4e67f6fe20",
+      "scheduled_for": "2026-12-06T17:59:00-05:00",
+      "rendered_at": "2026-12-06T08:32:14.105373Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-06/0fdd5af5-43c0-4fa3-92df-ea4e67f6fe20.mp4",
+      "caption": "what if something disappeared every time you blinked\nthe town did not see this coming\n🎧 Evil Close Quarters – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nvoice: ai narration",
       "title": null,
       "parts": {
-        "hook": "hook_01.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.628,
-        "anchor_y": 0.275,
+        "anchor_x": 0.597,
+        "anchor_y": 0.63,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -84,31 +74,21 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "passage_waiting",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Passage (Waiting) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "first_comment": "song: Evil Close Quarters by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "none"
       },
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5f12b1ab-746d-4b8b-9b0f-65876fa2b264",
-          "last_error": null,
-          "scheduled_for": "2026-12-06T17:59:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "what if something disappeared every time you said \"i'm bored\"\nthe town did not see this coming\n[what if] [low poly] [3d animation] [blender]\n🎧 Passage (Waiting) – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nlink in bio to stream Passage (Waiting)\n\nvoice: ai narration"
+        "instagram": "what if something disappeared every time you blinked\nthe town did not see this coming\n🎧 Evil Close Quarters – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nEvil Close Quarters is out now. link in bio to stream it\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
