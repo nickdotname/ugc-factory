@@ -41,9 +41,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-95146791-ece8-4679-ae28-9de9a0b5d6aa",
           "last_error": null,
           "scheduled_for": "2026-12-06T12:05:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "every frame of this is typed. no pixels, only letters\nold machines · archive footage · ascii video · prelinger archives\n🎧 Hair of the Dog – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nlink in bio to stream Hair of the Dog"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
