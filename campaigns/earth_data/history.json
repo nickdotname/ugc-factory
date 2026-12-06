@@ -2068,6 +2068,117 @@
       "caption_knobs": {
         "kw": "line"
       }
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-06T08:32:25.726825Z",
+      "item_id": "42efc704-c563-4680-b390-d795a1eaa35c",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "everything up there, counted\n🎧 Recess (Rewind) – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "recess_rewind",
+      "captions": {
+        "instagram": "everything up there, counted\n🎧 Recess (Rewind) – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Recess (Rewind): link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.323,
+        "anchor_y": 0.583,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-06T08:32:25.726825Z",
+      "item_id": "dc61fc54-4cc1-45f4-947a-d04e1f083c49",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the dots are real flights. sound on.\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "the dots are real flights. sound on.\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nNotta Problem is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.526,
+        "anchor_y": 0.719,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-06T08:32:25.726825Z",
+      "item_id": "5cec1976-6f4a-49f6-99fd-8384c1c77849",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "real orbits (CelesTrak), run faster on every kick\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {
+        "instagram": "real orbits (CelesTrak), run faster on every kick\n[satellites] [satellite tracking] [orbits] [space]\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Epilogue: Dismissal"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.456,
+        "anchor_y": 0.391,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
     }
   ]
 }
