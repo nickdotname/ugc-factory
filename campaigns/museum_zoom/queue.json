@@ -41,9 +41,9 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e988f3da-c76b-469a-b58e-8f907ac24296",
           "last_error": null,
           "scheduled_for": "2026-12-07T17:42:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "someone made this by hand, every line of it\nart history · public domain art · museum · art details\n🎧 Suspended – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nlink in bio to stream Suspended"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
