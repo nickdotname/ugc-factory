@@ -166,3 +166,16 @@ def test_render_does_not_count_a_held_carried_clip_as_tomorrows(tmp_path, monkey
     assert cli._held_carried([held], [], config, history, NOW, _log()[0]) == 0   # no fan-out accounts: unchanged
     src = (Path(cli.__file__)).read_text(encoding="utf-8")
     assert "room = max(0, target - (len(carried) - stuck))" in src
+
+
+def test_cinema_has_no_subject_hold():
+    """ascii.cinema.tty's look is cosmetic (frozen) and its footage never repeats (studio/used.py): no subject hold
+    (2026-12-06: the look hold booked 0 of 3 rendered clips and the account went 28 h without a post)."""
+    import ast, pathlib
+    src = (pathlib.Path(__file__).resolve().parents[1] / "studio" / "nightly.py").read_text(encoding="utf-8")
+    for node in ast.parse(src).body:
+        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "SUBJECT":
+            assert "cinema" not in ast.literal_eval(node.value)
+            break
+    else:
+        raise AssertionError("SUBJECT not found")
