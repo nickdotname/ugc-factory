@@ -1061,6 +1061,80 @@
       "caption_knobs": {
         "kw": "line"
       }
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-06T08:33:56.221252Z",
+      "item_id": "a6b8e0ca-2487-4441-8236-a288141fc704",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "cells in your eyes get used to what they see, and for a moment everything leans the other way\n🎧 Suspended – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "creative": "suspended",
+      "captions": {
+        "instagram": "cells in your eyes get used to what they see, and for a moment everything leans the other way\n🎧 Suspended – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Suspended: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.297,
+        "anchor_y": 0.334,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-06T08:33:56.221252Z",
+      "item_id": "4ccc2340-50a5-40ec-929e-acff1ab4013b",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "your eyes judge colour by its neighbours\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {
+        "instagram": "your eyes judge colour by its neighbours\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nEpilogue: Dismissal is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.393,
+        "anchor_y": 0.556,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
     }
   ]
 }
