@@ -41,9 +41,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-de12411b-7b0a-4eee-b4f1-c86582b2b9f8",
           "last_error": null,
           "scheduled_for": "2026-12-06T21:23:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "the busiest skies on the planet, on the beat\n[air traffic] [flight tracker] [airplanes] [aviation]\n🎧 Silver and Gold – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Silver and Gold: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
