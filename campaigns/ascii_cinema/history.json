@@ -1279,6 +1279,117 @@
       "caption_knobs": {
         "kw": "none"
       }
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-06T13:43:19.675040Z",
+      "item_id": "8a7b5609-fec3-4a2e-ae46-633262a2950f",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "movie night in the command line\n🎧 Talk – @close__quarters #asciiart #textmode #terminal #publicdomain #film",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "movie night in the command line\n[old machines] [archive footage] [ascii video] [prelinger archives]\n🎧 Talk – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nstream Talk: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.356,
+        "anchor_y": 0.43,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-12-06T13:43:19.675040Z",
+      "item_id": "db6c2741-ba4f-45b1-b387-15ec26627482",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a film the terminal had to type out\n🎧 Passage (Waiting) – @close__quarters #asciiart #textmode #terminal #publicdomain #film",
+      "title": null,
+      "creative": "passage_waiting",
+      "captions": {
+        "instagram": "a film the terminal had to type out\nold machines · archive footage · ascii video · prelinger archives\n🎧 Passage (Waiting) – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nPassage (Waiting) is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.401,
+        "anchor_y": 0.679,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-12-06T13:43:19.675040Z",
+      "item_id": "22757a60-40bc-4d4c-a28f-33152c7ec5ef",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "what a film looks like when a terminal plays it\n🎧 Suspended – @close__quarters #asciiart #textmode #terminal #publicdomain #film",
+      "title": null,
+      "creative": "suspended",
+      "captions": {
+        "instagram": "what a film looks like when a terminal plays it\n[vintage trains] [industrial film] [ascii art] [public domain footage]\n🎧 Suspended – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nlink in bio to stream Suspended"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.27,
+        "anchor_y": 0.709,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
     }
   ]
 }
