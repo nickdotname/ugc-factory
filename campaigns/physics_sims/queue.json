@@ -545,9 +545,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-61aa42e4-10cc-4b5e-91db-b35a9f4d0b04",
           "last_error": null,
           "scheduled_for": "2026-12-07T14:37:00-05:00"
         }
@@ -556,7 +556,7 @@
         "instagram": "a street made of boxes, something in the air, one red outline\n🎧 Prologue: Before – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
