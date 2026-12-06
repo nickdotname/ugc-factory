@@ -209,9 +209,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-22cdab11-f68e-452e-9c38-413f79ecf6e1",
           "last_error": null,
           "scheduled_for": "2026-12-06T21:08:00-05:00"
         }
@@ -220,7 +220,7 @@
         "instagram": "no tricks in the edit. the trick is in your head\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Full Ride – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nFull Ride is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
