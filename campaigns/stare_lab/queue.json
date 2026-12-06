@@ -97,9 +97,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e8584d1d-1128-437d-b497-d15bf81a5250",
           "last_error": null,
           "scheduled_for": "2026-12-07T12:37:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "cells in your eyes get used to what they see, and for a moment everything leans the other way\n🎧 Suspended – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Suspended: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
