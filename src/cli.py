@@ -890,6 +890,7 @@ def _render(
                 performance=performance,
                 boost=boost,
                 visual_pools=_visual_pools(config, resources),
+                repeats=config.selection.repeats,
             )
     relaxed = [(name, o) for name, o in picks if o.relaxation is not Relaxation.NONE]
     if relaxed and not config.selection.repeats:

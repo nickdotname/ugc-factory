@@ -846,6 +846,35 @@ class TestSelectBatchMulti:
             o.relaxation is Relaxation.NONE for o in by_creative["b"]
         ), "b's history is untouched and empty — it must never need to relax"
 
+    def test_no_repeats_draws_past_spent_songs_to_unposted_videos(self) -> None:
+        """tiny_code, 2026-12-06: three songs whose only video was posted 12 days ago (outside the 10-day
+        cooldown, so they look fresh to the spread) and one song with two unposted videos. With repeats off,
+        every slot must land on an unposted video instead of drawing a spent song and dropping the pick."""
+        def lib(name, hooks):
+            return AssetLibrary(
+                hooks=tuple(hooks), bodies=(), music=(),
+                captions=tuple(f"{name} caption {i}" for i in range(24)), bodies_required=False,
+            )
+        dims = [DedupeDimension.HOOK]
+        old = NOW - timedelta(days=12)
+        pools = {
+            name: (lib(name, [f"{name}.mp4"]), History(entries=[
+                entry(Selection(hook=f"{name}.mp4", bodies=(), music=None, caption=f"{name} caption 0"), old, dims),
+            ]))
+            for name in ("suspended", "notta", "subway")
+        }
+        pools["talk"] = (lib("talk", ["talk_a.mp4", "talk_b.mp4"]), History())
+        weights = {"suspended": 5.0, "notta": 5.0, "subway": 5.0, "talk": 1.0}
+        for seed in range(30):
+            sel = make_selector(seed=seed, dedupe_on=dims, hook_cooldown_days=10, caption_cooldown_days=0)
+            picks = sel.select_batch_multi(pools, weights, 3, 0, repeats=False)
+            assert all(o.relaxation is Relaxation.NONE for _, o in picks), seed
+            assert {o.selection.hook for _, o in picks} == {"talk_a.mp4", "talk_b.mp4"}, seed
+        # the default keeps the old behaviour: spent songs still come back as relaxed picks
+        sel = make_selector(seed=1, dedupe_on=dims, hook_cooldown_days=10, caption_cooldown_days=0)
+        picks = sel.select_batch_multi(pools, weights, 3, 0)
+        assert len(picks) == 3
+
     def test_weights_shift_the_pick_rate(self) -> None:
         # Weights decide which song gets a slot when there are fewer slots than
         # songs: one slot, drawn 200 times, lands on the 9x song far more often.
