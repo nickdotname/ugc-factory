@@ -209,9 +209,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b0798d4a-8e2e-4bcd-8a0d-33b3970338a3",
           "last_error": null,
           "scheduled_for": "2026-12-06T21:38:00-05:00"
         }
@@ -220,7 +220,7 @@
         "instagram": "the ball's shadow runs along the court between hits\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Epilogue: Dismissal: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
