@@ -153,9 +153,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-758074d2-46b6-4360-b08e-5dac09fb0fa7",
           "last_error": null,
           "scheduled_for": "2026-12-06T19:25:00-05:00"
         }
@@ -164,7 +164,7 @@
         "instagram": "the brightest letters flash on the snare\nold machines · archive footage · ascii video · prelinger archives\n🎧 Talk – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
