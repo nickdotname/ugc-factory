@@ -35,12 +35,22 @@
       "variants": {},
       "first_comment": "🎧 Talk by @close__quarters, off our album EDUCATION. full album in bio",
       "caption_knobs": {},
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-07T09:30:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "what one stem of Talk sounds like by itself\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -79,7 +89,17 @@
       "variants": {},
       "first_comment": "this is Fixation from EDUCATION (@close__quarters)",
       "caption_knobs": {},
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "what one stem of Fixation sounds like by itself\nFixation – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nstream Fixation: link in bio"
       },
