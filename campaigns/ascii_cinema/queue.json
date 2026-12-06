@@ -37,12 +37,22 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "cinema_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-06T12:05:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "every frame of this is typed. no pixels, only letters\nold machines · archive footage · ascii video · prelinger archives\n🎧 Hair of the Dog – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nlink in bio to stream Hair of the Dog"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -83,7 +93,17 @@
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "cinema_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the brightest thing on screen gets the heaviest letters\n[space footage] [nasa archive] [ascii video] [terminal art]\n🎧 Evil Close Quarters – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nstream Evil Close Quarters: link in bio"
       },
@@ -129,7 +149,17 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "cinema_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the brightest letters flash on the snare\nold machines · archive footage · ascii video · prelinger archives\n🎧 Talk – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nTalk is out now. link in bio to stream it"
       },
