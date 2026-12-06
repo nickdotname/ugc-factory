@@ -1,174 +1,6 @@
 {
-  "generated_at": "2026-12-06T08:34:30.938718Z",
+  "generated_at": "2026-12-06T13:43:24.998445Z",
   "items": [
-    {
-      "id": "989af2d9-3fc2-4137-bb41-a8defd7d1d38",
-      "scheduled_for": "2026-12-05T12:50:00-05:00",
-      "rendered_at": "2026-12-05T08:32:43.308219Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-05/989af2d9-3fc2-4137-bb41-a8defd7d1d38.mp4",
-      "caption": "no sprites, no image files. every block is placed by code.\n🎧 Talk – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.528,
-        "anchor_y": 0.699,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-8fee266b-4b92-430a-98d2-0aa5f987c10e",
-          "last_error": null,
-          "scheduled_for": "2026-12-06T12:50:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "no sprites, no image files. every block is placed by code.\n🎧 Talk – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nTalk is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "588b9a94-c971-4b8e-ab7a-a3e86ed4ec27",
-      "scheduled_for": "2026-12-05T15:02:00-05:00",
-      "rendered_at": "2026-12-05T08:32:43.308219Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-05/588b9a94-c971-4b8e-ab7a-a3e86ed4ec27.mp4",
-      "caption": "the snare throws sparks off the tops of things\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.252,
-        "anchor_y": 0.528,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-227d8be9-4c13-49fe-8370-abfcd13824c2",
-          "last_error": null,
-          "scheduled_for": "2026-12-06T15:02:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the snare throws sparks off the tops of things\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Notta Problem"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "67cb35a6-a070-40dc-8e39-65bc3d8709b8",
-      "scheduled_for": "2026-12-05T19:26:00-05:00",
-      "rendered_at": "2026-12-05T08:32:43.308219Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-05/67cb35a6-a070-40dc-8e39-65bc3d8709b8.mp4",
-      "caption": "sound on. it moves with the music.\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.313,
-        "anchor_y": 0.668,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-2456e0cd-6f27-43ef-9d54-640743d44851",
-          "last_error": null,
-          "scheduled_for": "2026-12-06T17:14:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "sound on. it moves with the music.\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nEvil Close Quarters is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "d4c2d38f-ad93-4534-a17a-27dfe3f9f431",
       "scheduled_for": "2026-12-06T12:50:00-05:00",
@@ -218,6 +50,236 @@
       ],
       "captions": {
         "instagram": "the whole world hops a pixel on every kick\npixel art · isometric pixel art · basketball court · generative art\n🎧 Evil Close Quarters – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Evil Close Quarters: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "879520c0-19b5-41e9-b8f5-aa4905a87cc8",
+      "scheduled_for": "2026-12-06T15:02:00-05:00",
+      "rendered_at": "2026-12-06T13:43:24.998445Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-06/879520c0-19b5-41e9-b8f5-aa4905a87cc8.mp4",
+      "caption": "no sprites, no image files. every block is placed by code.\n🎧 Silver and Gold – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.417,
+        "anchor_y": 0.513,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "silver_and_gold",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Silver and Gold — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "no sprites, no image files. every block is placed by code.\n🎧 Silver and Gold – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nSilver and Gold is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "9f3433fe-0c44-4ad7-a291-1edf0a608e0d",
+      "scheduled_for": "2026-12-06T17:14:00-05:00",
+      "rendered_at": "2026-12-06T13:43:24.998445Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-06/9f3433fe-0c44-4ad7-a291-1edf0a608e0d.mp4",
+      "caption": "the code that builds it is scrolling underneath\n[subway] [pixel art] [isometric art] [creative coding]\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.697,
+        "anchor_y": 0.711,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "the code that builds it is scrolling underneath\n[subway] [pixel art] [isometric art] [creative coding]\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Notta Problem"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "73233438-a8e5-4e3b-9fa9-3805ec1cad5c",
+      "scheduled_for": "2026-12-06T19:26:00-05:00",
+      "rendered_at": "2026-12-06T13:43:24.998445Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-06/73233438-a8e5-4e3b-9fa9-3805ec1cad5c.mp4",
+      "caption": "the ball's shadow runs along the court between hits\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.538,
+        "anchor_y": 0.558,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Epilogue: Dismissal · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "the ball's shadow runs along the court between hits\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Epilogue: Dismissal: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "a6f5763f-0ded-4600-9868-f7619416711f",
+      "scheduled_for": "2026-12-06T21:38:00-05:00",
+      "rendered_at": "2026-12-06T13:43:24.998445Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-06/a6f5763f-0ded-4600-9868-f7619416711f.mp4",
+      "caption": "sound on. the letters follow the drums.\nascii art · raymarching · 3d ascii · creative coding\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.619,
+        "anchor_y": 0.709,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Won't Be the Same Again — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "sound on. the letters follow the drums.\nascii art · raymarching · 3d ascii · creative coding\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nWon't Be the Same Again is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "9ef60d8c-6f0c-4f7d-82be-6d68e58b5cea",
+      "scheduled_for": "2026-12-07T12:50:00-05:00",
+      "rendered_at": "2026-12-06T13:43:24.998445Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-06/9ef60d8c-6f0c-4f7d-82be-6d68e58b5cea.mp4",
+      "caption": "every shot is struck on a kick or a snare\n[pixel art] [isometric pixel art] [tennis court] [generative art]\n🎧 Talk – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.423,
+        "anchor_y": 0.446,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Talk – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "every shot is struck on a kick or a snare\n[pixel art] [isometric pixel art] [tennis court] [generative art]\n🎧 Talk – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Talk"
       },
       "titles": {},
       "status": "pending",
