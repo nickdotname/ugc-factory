@@ -41,9 +41,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6034acf4-f32e-4472-b8e2-7658f0496abd",
           "last_error": null,
           "scheduled_for": "2026-12-06T12:55:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "t is time. k is the kick. that's the whole trick.\n[creative coding] [generative art] [python] [numpy]\n🎧 Talk – @close__quarters #creativecoding #generativeart #mathart #python\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
