@@ -41,9 +41,9 @@
         {
           "account": "toon_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-56265574-8305-40c6-b7bc-bd81b1ef83a5",
           "last_error": null,
           "scheduled_for": "2026-12-07T12:08:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "they drew every frame of this by hand\n🎧 Prologue: Before – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
