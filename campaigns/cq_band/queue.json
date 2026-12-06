@@ -201,9 +201,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-eb06c4da-865b-4042-a555-bc5245640176",
           "last_error": null,
           "scheduled_for": "2026-12-07T20:20:00-05:00"
         }
@@ -212,7 +212,7 @@
         "instagram": "the start menu of your feelings\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
