@@ -759,6 +759,80 @@
       "caption_knobs": {
         "kw": "line"
       }
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-06T08:32:19.362687Z",
+      "item_id": "6bd43145-118f-4b6e-961d-d2a155b78b47",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "Fourier said any closed shape is a sum of circles. here is a country to prove it\n🎧 Prologue: Before – @close__quarters #geography #maps #fourier #mathart #countries",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "Fourier said any closed shape is a sum of circles. here is a country to prove it\nfourier series · country outline · math art · epicycle drawing\n🎧 Prologue: Before – @close__quarters #geography #maps #fourier #mathart #countries\n\nPrologue: Before is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.623,
+        "anchor_y": 0.474,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-06T08:32:19.362687Z",
+      "item_id": "934fac66-daff-4eff-b53f-3171195e905a",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the real border, traced by nothing but spinning circles\n🎧 Talk – @close__quarters #geography #maps #fourier #mathart #countries",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "the real border, traced by nothing but spinning circles\n[fourier series] [epicycles] [math animation] [maps]\n🎧 Talk – @close__quarters #geography #maps #fourier #mathart #countries\n\nlink in bio to stream Talk"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.256,
+        "anchor_y": 0.499,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
     }
   ]
 }
