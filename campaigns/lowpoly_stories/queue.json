@@ -41,9 +41,9 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-450653ec-35ba-4bf3-92f9-d9697c91e43b",
           "last_error": null,
           "scheduled_for": "2026-12-07T12:29:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "what if it rained houses instead of water\none rule, one town\n[what if] [low poly] [3d animation] [blender]\n🎧 Epilogue: Dismissal – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nstream Epilogue: Dismissal: link in bio\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
