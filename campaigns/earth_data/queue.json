@@ -1,27 +1,119 @@
 {
-  "generated_at": "2026-12-06T08:32:25.726825Z",
+  "generated_at": "2026-12-06T13:43:41.324514Z",
   "items": [
     {
-      "id": "42efc704-c563-4680-b390-d795a1eaa35c",
+      "id": "2da7ef98-35f1-40c7-a5e6-e79589c0ff72",
       "scheduled_for": "2026-12-06T12:35:00-05:00",
-      "rendered_at": "2026-12-06T08:32:25.726825Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-06/42efc704-c563-4680-b390-d795a1eaa35c.mp4",
-      "caption": "everything up there, counted\n🎧 Recess (Rewind) – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "rendered_at": "2026-12-06T13:43:41.324514Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-06/2da7ef98-35f1-40c7-a5e6-e79589c0ff72.mp4",
+      "caption": "the busiest skies on the planet, on the beat\n[air traffic] [flight tracker] [airplanes] [aviation]\n🎧 Silver and Gold – @close__quarters #dataviz #datavisualization #earth #space #maps",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.323,
-        "anchor_y": 0.583,
+        "anchor_x": 0.283,
+        "anchor_y": 0.344,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "silver_and_gold",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Silver and Gold. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "the busiest skies on the planet, on the beat\n[air traffic] [flight tracker] [airplanes] [aviation]\n🎧 Silver and Gold – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Silver and Gold: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "aa2e6f31-88c6-40ba-8a53-0032e73b7307",
+      "scheduled_for": "2026-12-06T14:47:00-05:00",
+      "rendered_at": "2026-12-06T13:43:41.324514Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-06/aa2e6f31-88c6-40ba-8a53-0032e73b7307.mp4",
+      "caption": "real flights from open ADS-B data, taken the morning this was made\nair traffic · flight tracker · airplanes · aviation\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.585,
+        "anchor_y": 0.303,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "real flights from open ADS-B data, taken the morning this was made\nair traffic · flight tracker · airplanes · aviation\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7e6082d4-86a7-49c9-83d2-daab4e9f4904",
+      "scheduled_for": "2026-12-06T16:59:00-05:00",
+      "rendered_at": "2026-12-06T13:43:41.324514Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-06/7e6082d4-86a7-49c9-83d2-daab4e9f4904.mp4",
+      "caption": "the ground moves more often than you think\n[earthquakes] [usgs] [earthquake map] [seismology]\n🎧 Recess (Rewind) – @close__quarters #dataviz #datavisualization #earth #earthquake #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.532,
+        "anchor_y": 0.611,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -33,92 +125,72 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Recess (Rewind). band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "song: Recess (Rewind) by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "brackets"
       },
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-37fe2911-4f0a-4424-81a5-c18c2227cd0e",
-          "last_error": null,
-          "scheduled_for": "2026-12-06T14:47:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "everything up there, counted\n🎧 Recess (Rewind) – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Recess (Rewind): link in bio"
+        "instagram": "the ground moves more often than you think\n[earthquakes] [usgs] [earthquake map] [seismology]\n🎧 Recess (Rewind) – @close__quarters #dataviz #datavisualization #earth #earthquake #maps\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "dc61fc54-4cc1-45f4-947a-d04e1f083c49",
-      "scheduled_for": "2026-12-06T14:47:00-05:00",
-      "rendered_at": "2026-12-06T08:32:25.726825Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-06/dc61fc54-4cc1-45f4-947a-d04e1f083c49.mp4",
-      "caption": "the dots are real flights. sound on.\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "id": "279a39c5-6013-4ad5-bcb4-aeee49e9548a",
+      "scheduled_for": "2026-12-06T19:11:00-05:00",
+      "rendered_at": "2026-12-06T13:43:41.324514Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-06/279a39c5-6013-4ad5-bcb4-aeee49e9548a.mp4",
+      "caption": "planes in the air at one moment, flown on along their headings\n🎧 Hair of the Dog – @close__quarters #dataviz #datavisualization #earth #space #maps",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.526,
-        "anchor_y": 0.719,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
+        "anchor_x": 0.313,
+        "anchor_y": 0.434,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "notta_problem",
+      "creative": "hair_of_the_dog",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "first_comment": "track: Hair of the Dog. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-a308c9ae-77d0-48b8-874d-627ef5fe05f3",
-          "last_error": null,
-          "scheduled_for": "2026-12-06T16:59:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "the dots are real flights. sound on.\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nNotta Problem is out now. link in bio to stream it"
+        "instagram": "planes in the air at one moment, flown on along their headings\n🎧 Hair of the Dog – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Hair of the Dog: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "5cec1976-6f4a-49f6-99fd-8384c1c77849",
-      "scheduled_for": "2026-12-06T16:59:00-05:00",
-      "rendered_at": "2026-12-06T08:32:25.726825Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-06/5cec1976-6f4a-49f6-99fd-8384c1c77849.mp4",
-      "caption": "real orbits (CelesTrak), run faster on every kick\n[satellites] [satellite tracking] [orbits] [space]\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "id": "9cf1536b-3928-49f2-84f2-7bac72c73c39",
+      "scheduled_for": "2026-12-06T21:23:00-05:00",
+      "rendered_at": "2026-12-06T13:43:41.324514Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-06/9cf1536b-3928-49f2-84f2-7bac72c73c39.mp4",
+      "caption": "the dots are real flights. sound on.\nflight tracking · air traffic · ads-b · data visualization\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps",
       "title": null,
       "parts": {
         "hook": "hook_06.mp4",
@@ -128,8 +200,8 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.456,
-        "anchor_y": 0.391,
+        "anchor_x": 0.407,
+        "anchor_y": 0.538,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -140,31 +212,21 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "epilogue_dismissal",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Epilogue: Dismissal by @close__quarters. the full album EDUCATION is linked in our bio",
+      "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "line"
       },
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-df135d81-f29d-4668-924b-ab92c6e0d24e",
-          "last_error": null,
-          "scheduled_for": "2026-12-06T19:11:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "real orbits (CelesTrak), run faster on every kick\n[satellites] [satellite tracking] [orbits] [space]\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Epilogue: Dismissal"
+        "instagram": "the dots are real flights. sound on.\nflight tracking · air traffic · ads-b · data visualization\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
