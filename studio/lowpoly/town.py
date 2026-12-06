@@ -491,8 +491,10 @@ class Town:
         for lot in self.lots: lot['h'] = self.height_of(lot['root'])
         # the square: paving, four small trees at its corners, open for the story
         cube('square', (3 * S - 0.4, 3 * S - 0.4, G), (0, 0, G / 2), (0.90, 0.87, 0.80))
+        self.square_trees = []
         for (x, y) in ((-4.6, 0.6), (4.6, -0.6), (0.6, 4.6), (-0.6, -4.6)):
-            self.trees.append(place(kit('suburban', 'tree-small'), (x, y, 0.05), r.uniform(0, 6), S * 1.3))
+            self.square_trees.append(place(kit('suburban', 'tree-small'), (x, y, 0.05), r.uniform(0, 6), S * 1.3))
+        self.trees += self.square_trees
         # the slab the town stands on: grass on top, earth sides
         e = (SPAN + 0.5) * S + 3
         self.edge = e
@@ -886,7 +888,8 @@ class Story:
         elif s == 'house': o = place(kit('suburban', 'building-type-c'), (0, -1.5, G), 0, HOUSE); self.base_h = 4.2
         elif s == 'label': o, self.base_h = label_tower(self.r); o.location = (0, -1.5, G)
         elif s in PROPS:
-            o = prop(s, self.r); o.location = (0, -1.5, G); o.rotation_euler = (0, 0, 0.35); self.base_h = PROPS[s][0]
+            o = prop(s, self.r); o.location = (0, -1.5, G); o.rotation_euler = (0, 0, 0.12); self.base_h = PROPS[s][0]
+            self.prop_ext = 1.45                                           # its shots stand further back: a box seen close is a wall
         else:
             self.grower = self.hero; self.base_h = 1.75; self.hero.root.location = (0, -1.5, G); return
         self.grower = None; self.grow_obj = o; self.base_scale = o.scale[0]
@@ -905,7 +908,7 @@ class Story:
             self.hero.at((3.2, -3.0, G), toward((3.2, -3.0), (0, -1.5)) + 0.3)
         self.react(f, since=self.steps[1] if len(self.steps) > 1 else self.steps[0])
         h = self.base_h * v
-        return Vector((0, -1.5, h * 0.5)), max(h, 3.0)
+        return Vector((0, -1.5, h * 0.5)), max(h * getattr(self, 'prop_ext', 1.0), 3.0)
 
     # ---- clone: the subject appears value times
     def init_clone(self):
@@ -1217,7 +1220,7 @@ def aim(cam, frm, at, roll=0.0):
     cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler(); cam.rotation_euler.rotate_axis('Z', roll)
 
 
-def shot_list(rule, r, n_cuts, giant=False):
+def shot_list(rule, r, n_cuts, giant=False, prop_grow=False):
     """The camera's plan: the opening (from frame 0, the first step lands in it), one shot per later step (a cut on the
     step's beat) and the payoff's pull-back. 'face' is the hero's reaction, close; 'close' is the subject from near the
     ground, so the people read at phone size."""
@@ -1226,6 +1229,8 @@ def shot_list(rule, r, n_cuts, giant=False):
             'rain': ['low', 'face', 'close', 'hero'], 'stack': ['low', 'face', 'close', 'hero'], 'vanish': ['close', 'face', 'top', 'hero'],
             'counter': ['open', 'hero', 'open']}[rule]                       # 'open' here: the board square on (main())               # the board faces -y: only front shots read it
     if giant: pool = [k for k in pool if k != 'face']
+    if prop_grow: pool = ['hero', 'top']                         # a growing box: low and close shots (capped at ~13 m by
+                                                                          # the street corridors) see only its side, a grey wall
     k = r.randint(0, 1)
     return ['open'] + [pool[(k + j) % len(pool)] for j in range(max(0, n_cuts - 2))] + ['wide']
 
@@ -1338,11 +1343,12 @@ def main():
     st = Story(plan)
     cuts = [0] + list(plan['steps'][1:]) + [plan['payoff']]             # the first step lands inside the opening shot
     giant = plan['rule'] == 'grow' and (plan.get('subject') or 'person') == 'person'
-    shots = shot_list(plan['rule'], r, len(cuts), giant)
+    shots = shot_list(plan['rule'], r, len(cuts), giant, plan['rule'] == 'grow' and (plan.get('subject') or '') in PROPS)
     whips = [(c, r.choice([-1, 1])) for c in cuts[1:]]
     json.dump(dict(st.events(), cuts=cuts[1:], whips=whips, shots=shots), open(os.path.join(out, 'events.json'), 'w'))
     only = set(plan.get('only') or [])
-    movers = [c['o'] for c in st.cars] + [q['p'].root for q in st.people]
+    movers = [c['o'] for c in st.cars] + [q['p'].root for q in st.people] + list(st.town.square_trees)   # the square's trees too:
+                                                                                                         # one hid a payoff
     walls = Walls(st.town.lots, plan['rule'] in ('float', 'vanish'))
     ext_s, chosen, arm_s = None, {}, 1.0
     for f in range(plan['n']):
@@ -1357,7 +1363,9 @@ def main():
         fc, ex = (st.hero_head() - Vector((0, 0, 0.5)), 4.8 if pile else 7.6) if want == 'face' else (focus, ext_s)
         shoulder = False
         if want == 'open' and plan['rule'] == 'counter':                 # the board, square on, the hero and the pile under it
-            fc, ex, a = Vector((1.0 if k % 2 == 0 else -0.6, 1.8, 5.0)), (17.0, 16.0, 18.0)[k % 3], (0.32, -0.28, 0.12)[k % 3]   # high enough to see over the pile
+            fc, ex, a = Vector((0.4 if k % 2 == 0 else -0.2, 1.8, 5.0)), (17.0, 16.0, 18.0)[k % 3], (0.32, -0.28, 0.12)[k % 3]   # high enough to see over the pile
+        elif want == 'open' and plan['rule'] == 'grow' and (plan.get('subject') or '') in PROPS:   # a small prop: from its front,
+            fc = focus.lerp(st.hero_head(), 0.3); fc.z = max(1.4, focus.z); a, ex = 0.45, clamp(7.0 + 0.3 * ext_s, 7.0, 14.0)   # the hero beside it
         elif want == 'open':                                             # the hero and the premise's thing, both in a tight frame
             hp = st.hero_head(); gap = Vector((focus.x - hp.x, focus.y - hp.y, 0)).length
             if gap > 3.0:                                                # the thing is elsewhere: from behind the hero's shoulder

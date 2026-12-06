@@ -2,6 +2,12 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-06: @what.if.town is now a music-industry page: a 36-story bank of producer and music-marketing jokes
+  (`studio/lowpoly/whatif.txt`; the general stories retired to `whatif_general.txt`), a counter billboard rule, music
+  props (coins, speakers, guitars, vinyl, phones, a label tower, a studio desk), headphones on the hero, a payoff flip
+  (shrink/gone) and a 0.4 s record-scratch hush before every payoff; captions and keywords moved to the music angle
+  (#producerlife #musicproducer #indieartist #musicindustry #whatif). Research: research/what-if-town §7.
+
 - 2026-11-24: quality passes merged for ascii.terminal.dreams (#134: `asciiviz/letters.py` typesetter, footage scene
   `wild`, painted skies and weather for the pixel worlds, `subject-*` clip prompts for Kaggle, fireworks retired) and
   psychedelic.station (#135: kick punch, fewer overlays, readable fact reels, facts corrected, no follow-asks). Its mix
