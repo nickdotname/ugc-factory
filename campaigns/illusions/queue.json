@@ -37,12 +37,22 @@
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-06T14:32:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the screen shows one thing. the rest is you\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -83,7 +93,17 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "once you see it you cannot unsee it\nspinning illusion · bistable illusion · ambiguous rotation · optical illusion\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Recess (Rewind)"
       },
@@ -129,7 +149,17 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "watch it twice. it will not look the same\npinna illusion · rotating rings illusion · optical illusion · motion illusion\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Epilogue: Dismissal: link in bio"
       },
@@ -175,7 +205,17 @@
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "no tricks in the edit. the trick is in your head\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Full Ride – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nFull Ride is out now. link in bio to stream it"
       },
@@ -221,7 +261,17 @@
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "sound on. your eyes will argue with you\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Myth of Sisyphus"
       },
