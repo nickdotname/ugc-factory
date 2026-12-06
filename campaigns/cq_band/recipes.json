@@ -19094,6 +19094,222 @@
     ]
    ],
    "clip": "hook_39.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "full_ride",
+   "file": "full-ride_fullride_b1-0_lofi_443007.mp4",
+   "song": "full-ride",
+   "section": "fullride_b1-0",
+   "style": "lofi",
+   "seed": 443007,
+   "window": [
+    7.87,
+    20.1
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     7.87,
+     20.1
+    ],
+    "scenes": [
+     "rainbow",
+     "pop",
+     "rainbow",
+     "flat",
+     "rainbow",
+     "flat",
+     "rainbow",
+     "flat"
+    ],
+    "people": [
+     "b"
+    ],
+    "footage": [
+     "fullride_b1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "chrome": "win95",
+    "wall": "grad",
+    "theme": "purple",
+    "pop": "3",
+    "tint": "0.4",
+    "pace": "1",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.72,
+    "bass": 0.7,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "fullride_b1"
+   ],
+   "segments": [
+    [
+     "fullride_b1",
+     7.87,
+     20.14
+    ]
+   ],
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_cursor_338436.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "cursor",
+   "seed": 338436,
+   "window": [
+    152.95,
+    163.05
+   ],
+   "plan": {
+    "hook": "",
+    "worlds": [
+     "cube"
+    ]
+   },
+   "knobs": {
+    "world": "mix",
+    "glow": "green",
+    "cursor": "busy",
+    "drift": "1.6",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.69,
+    "bass": 0.7,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_cutout_527693.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "cutout",
+   "seed": 527693,
+   "window": [
+    108.21,
+    121.96
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     108.21,
+     121.96
+    ],
+    "scenes": [
+     "big",
+     "grid",
+     "grid",
+     "grid",
+     "grid",
+     "grid",
+     "grid"
+    ],
+    "people": [
+     "a"
+    ],
+    "footage": [
+     "notta_a1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "stage": "grid",
+    "palette": "acid",
+    "trip": "melt",
+    "outline": "8",
+    "words": "none",
+    "bg": "color",
+    "tone": "duo",
+    "hook": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.69,
+    "bass": 0.68,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "notta_a1"
+   ],
+   "segments": [
+    [
+     "notta_a1",
+     108.21,
+     122.01
+    ]
+   ],
+   "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_mv_830612.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "mv",
+   "seed": 830612,
+   "window": [
+    42.31,
+    54.31
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     3.6,
+     15.6
+    ],
+    "footage": [
+     "montage"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "frame": "square",
+    "words": "word",
+    "grade": "none",
+    "punch": "0",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.36,
+    "bass": 0.86,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "mv:montage"
+   ],
+   "segments": [
+    [
+     "mv:montage",
+     3.6,
+     15.6
+    ]
+   ],
+   "clip": "hook_40.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",

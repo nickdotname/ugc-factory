@@ -1146,6 +1146,122 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "prologue",
+   "file": "prologue_s10_alife_961995.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "alife",
+   "seed": 961995,
+   "window": [
+    226.24,
+    243.87
+   ],
+   "plan": null,
+   "knobs": {
+    "start": "ring",
+    "palette": "bio",
+    "sense": "6",
+    "steps": "1",
+    "line": "cells",
+    "species": "1",
+    "goal": "none",
+    "opener": "typed",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.64,
+    "bass": 0.56,
+    "other": 0.89
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_satisfy_313569.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "satisfy",
+   "seed": 313569,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": {
+    "material": "sand",
+    "bar": "comb",
+    "disturb": "swirl",
+    "turn_s": 5.34,
+    "disturb_at": 1.719,
+    "settle": 0.342,
+    "turns": 3.0,
+    "taken": 0,
+    "poured": 0,
+    "line": "it always finds its way back",
+    "s_per_frame": 0.351
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "sand",
+    "bar": "comb",
+    "disturb": "swirl",
+    "line": "top",
+    "opener": "sweep",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_satisfy_806467.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "satisfy",
+   "seed": 806467,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "dish": "steel",
+    "spikes_at": 1.587,
+    "calm_from": 12.733,
+    "lattice": 66.0,
+    "orbit": 142,
+    "line": "",
+    "s_per_frame": 0.333
+   },
+   "knobs": {
+    "scene": "ferro",
+    "dish": "steel",
+    "line": "none",
+    "opener": "punch",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -1167,8 +1283,8 @@
     "sisyphus": 2.0
    },
    "material": {
-    "black": 2.0,
-    "foam": 1.0,
+    "black": 1.0,
+    "foam": 3.0,
     "pink": 2.0,
     "sand": 3.0
    },

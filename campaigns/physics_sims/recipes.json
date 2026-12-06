@@ -2536,6 +2536,208 @@
    },
    "lyrics_proven": true,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "prologue",
+   "file": "prologue_s05_physics_576621.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "physics",
+   "seed": 576621,
+   "window": [
+    109.85,
+    116.4
+   ],
+   "plan": {
+    "looks": {
+     "rings": 1000,
+     "ring_palette": "gold",
+     "ring_weight": "fine"
+    }
+   },
+   "knobs": {
+    "scene": "escape",
+    "hits": "melody",
+    "trail": "ribbon",
+    "eq": "progress",
+    "mode": "classic",
+    "opener": "punch",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.93,
+    "drums": 0.69,
+    "bass": 0.74,
+    "other": 0.14
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "suspended",
+   "file": "suspended_s03_physics_731492.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "physics",
+   "seed": 731492,
+   "window": [
+    60.07,
+    66.22
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "circle",
+    "hits": "melody",
+    "palette": "neon",
+    "trail": "ribbon",
+    "hook": "ask",
+    "rule": "multiply",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.57,
+    "bass": 0.48,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_fluid_585392.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "fluid",
+   "seed": 585392,
+   "window": [
+    161.07,
+    168.09
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a lab flask to the brim?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "flask",
+    "paint": "ocean",
+    "opener": "punch",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.65,
+    "bass": 0.35,
+    "other": 0.49
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "prologue",
+   "file": "prologue_s02_fluid_567718.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "fluid",
+   "seed": 567718,
+   "window": [
+    27.33,
+    36.06
+   ],
+   "plan": {
+    "hook": "which way does the air spin behind a music note?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "note",
+    "view": "vorticity",
+    "palette": "plasma",
+    "gust": "drums",
+    "scene": "tunnel",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.04,
+    "drums": 0.06,
+    "bass": 0.11,
+    "other": 0.21
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "fixation",
+   "file": "fixation_s01_fluid_988594.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "fluid",
+   "seed": 988594,
+   "window": [
+    12.37,
+    20.36
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a bottle to the brim?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "bottle",
+    "paint": "ocean",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.02,
+    "drums": 0.05,
+    "bass": 0.03,
+    "other": 0.42
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_stopit_770813.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "stopit",
+   "seed": 770813,
+   "window": [
+    139.61,
+    146.63
+   ],
+   "plan": null,
+   "knobs": {
+    "thing": "cone",
+    "sky": "golden",
+    "ask": "stop",
+    "opener": "punch",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.56,
+    "drums": 0.81,
+    "bass": 0.18,
+    "other": 0.49
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {

@@ -1087,6 +1087,99 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_tests8_709828.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "tests8",
+   "seed": 709828,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "memory",
+    "world": "cave",
+    "crt": "true",
+    "opener": "punch",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_tests8_224071.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "tests8",
+   "seed": 224071,
+   "window": [
+    205.82,
+    227.94
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "beat",
+    "world": "forest",
+    "crt": "true",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.63,
+    "bass": 0.74,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s02_tests8_785433.mp4",
+   "song": "recess-rewind",
+   "section": "s02",
+   "style": "tests8",
+   "seed": 785433,
+   "window": [
+    17.83,
+    35.57
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "cups",
+    "world": "city",
+    "crt": "false",
+    "opener": "hit",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {

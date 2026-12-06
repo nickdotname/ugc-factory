@@ -928,6 +928,79 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_race_749010.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "race",
+   "seed": 749010,
+   "window": [
+    22.92,
+    36.03
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "paths",
+    "beats": "24",
+    "theme": "synth",
+    "font": "poppins",
+    "grid": "grid",
+    "shake": "1.3",
+    "glow": "0.6",
+    "chip": "pill",
+    "maze": "dfs-greedy-astar",
+    "opener": "punch",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.34,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_race_241663.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "race",
+   "seed": 241663,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "sorts",
+    "beats": "24",
+    "theme": "mono",
+    "font": "inter",
+    "grid": "none",
+    "shake": "1.0",
+    "glow": "1.0",
+    "chip": "pill",
+    "lineup": "mixed",
+    "bars_look": "bars",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {

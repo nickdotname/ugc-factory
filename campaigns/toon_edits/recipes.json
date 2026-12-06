@@ -2217,6 +2217,238 @@
     ]
    ],
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "prologue",
+   "file": "prologue_s06_toon_492534.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "toon",
+   "seed": 492534,
+   "window": [
+    126.49,
+    137.4
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "kick",
+    "stutter": "off",
+    "wash": "cream",
+    "frame": "full",
+    "caption": "hook",
+    "opener": "hit",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.99,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.21
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+    "silent:silent-bobby-bumps-puts-a-beanery-on-the-bum"
+   ],
+   "segments": [
+    [
+     "silent:silent-bobby-bumps-puts-a-beanery-on-the-bum",
+     121.97,
+     122.97
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     272.57,
+     274.07
+    ],
+    [
+     "silent:silent-bobby-bumps-puts-a-beanery-on-the-bum",
+     52.27,
+     53.77
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     173.37,
+     174.83
+    ],
+    [
+     "silent:silent-bobby-bumps-puts-a-beanery-on-the-bum",
+     186.37,
+     187.87
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     78.3,
+     79.8
+    ],
+    [
+     "silent:silent-bobby-bumps-puts-a-beanery-on-the-bum",
+     121.5,
+     123.0
+    ],
+    [
+     "silent:silent-bobby-bumps-puts-a-beanery-on-the-bum",
+     121.5,
+     122.97
+    ],
+    [
+     "silent:silent-bobby-bumps-puts-a-beanery-on-the-bum",
+     121.47,
+     122.97
+    ],
+    [
+     "silent:aesops-sound-fables-skating-hounds-pathe-distributors-april-28-1929",
+     272.57,
+     274.07
+    ],
+    [
+     "silent:silent-bobby-bumps-puts-a-beanery-on-the-bum",
+     121.5,
+     122.37
+    ]
+   ],
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "suspended",
+   "file": "suspended_s02_toon_224587.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "toon",
+   "seed": 224587,
+   "window": [
+    30.71,
+    46.09
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "kick",
+    "stutter": "off",
+    "wash": "cream",
+    "frame": "tv",
+    "caption": "hook",
+    "opener": "punch",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.66,
+    "bass": 0.34,
+    "other": 0.4
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:HotDog1930Talkartoon"
+   ],
+   "segments": [
+    [
+     "silent:HotDog1930Talkartoon",
+     279.23,
+     280.5
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     179.47,
+     180.63
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     77.7,
+     78.87
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     81.37,
+     82.57
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     279.27,
+     280.43
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     179.43,
+     180.6
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     279.27,
+     280.43
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     179.5,
+     180.67
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     81.3,
+     82.47
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     179.5,
+     180.67
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     179.47,
+     180.63
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     179.47,
+     180.63
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     179.47,
+     180.63
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     81.33,
+     82.5
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     179.5,
+     180.67
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     179.47,
+     180.63
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     179.47,
+     180.67
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     277.63,
+     278.8
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     277.63,
+     278.8
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     278.6,
+     279.63
+    ]
+   ],
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {
@@ -2241,7 +2473,7 @@
     "full": 2.0
    },
    "caption": {
-    "words": 0.0,
+    "words": 4.0,
     "hook": 3.0,
     "none": 0.0
    }

@@ -927,6 +927,94 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "prologue",
+   "file": "prologue_s04_stare_907111.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "stare",
+   "seed": 907111,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "tulips",
+    "hold": "long",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "suspended",
+   "file": "suspended_s01_stare_17807.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "stare",
+   "seed": 17807,
+   "window": [
+    7.04,
+    29.53
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "balloons",
+    "hold": "long",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.76,
+    "bass": 0.32,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "prologue",
+   "file": "prologue_s08_hue_304162.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "hue",
+   "seed": 304162,
+   "window": [
+    168.4,
+    190.47
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "confetti",
+    "set": "yb_grey",
+    "page": "light",
+    "flip": "true",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.68,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -983,10 +1071,9 @@
     "munker"
    ],
    "set": [
-    "gm_white",
-    "ob_yellow",
-    "rc_pink",
-    "yb_red"
+    "gm_grey",
+    "rc_grey",
+    "yb_grey"
    ],
    "page": [
     "dark",

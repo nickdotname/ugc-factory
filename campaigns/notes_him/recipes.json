@@ -1352,6 +1352,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_notes_him_925601.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "notes_him",
+   "seed": 925601,
+   "window": [
+    139.61,
+    146.63
+   ],
+   "plan": {
+    "caption": "the shoe has a hole in the exact spot where the kickflip happens. it's a sign",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m087",
+    "kind": "self",
+    "look": "cobalt",
+    "ink": "white",
+    "face": "strong",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.56,
+    "drums": 0.81,
+    "bass": 0.18,
+    "other": 0.49
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "prologue",
+   "file": "prologue_s07_notes_him_857801.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "notes_him",
+   "seed": 857801,
+   "window": [
+    156.81,
+    163.36
+   ],
+   "plan": {
+    "caption": "no thoughts. one song. the lot is empty and your shift ends at 11",
+    "kind": "song"
+   },
+   "knobs": {
+    "line": "m116",
+    "kind": "song",
+    "look": "lagoon",
+    "ink": "black",
+    "face": "tall",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.6,
+    "bass": 0.69,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
@@ -1375,7 +1443,6 @@
     "m024",
     "m025",
     "m026",
-    "m029",
     "m030",
     "m031",
     "m033",
@@ -1425,7 +1492,6 @@
     "m110",
     "m113",
     "m114",
-    "m115",
     "m116"
    ],
    "kind": [

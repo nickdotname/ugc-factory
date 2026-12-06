@@ -1955,6 +1955,109 @@
     ]
    ],
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_cinema_874635.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "cinema",
+   "seed": 874635,
+   "window": [
+    181.34,
+    224.45
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "machine",
+    "look": "phosphor",
+    "crt": "on",
+    "glyph": "shape",
+    "cell": "big",
+    "film": "besler_steam_vehicles",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.11,
+    "drums": 0.1,
+    "bass": 0.42,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "prelinger:BeslerCo1932"
+   ],
+   "segments": [
+    [
+     "prelinger:BeslerCo1932",
+     185.43,
+     187.77
+    ],
+    [
+     "prelinger:BeslerCo1932",
+     185.43,
+     188.97
+    ],
+    [
+     "prelinger:BeslerCo1932",
+     185.43,
+     188.93
+    ],
+    [
+     "prelinger:BeslerCo1932",
+     185.43,
+     188.97
+    ],
+    [
+     "prelinger:BeslerCo1932",
+     185.43,
+     188.93
+    ],
+    [
+     "prelinger:BeslerCo1932",
+     185.43,
+     188.83
+    ],
+    [
+     "prelinger:BeslerCo1932",
+     185.43,
+     188.77
+    ],
+    [
+     "prelinger:BeslerCo1932",
+     185.43,
+     188.77
+    ],
+    [
+     "prelinger:BeslerCo1932",
+     185.43,
+     188.8
+    ],
+    [
+     "prelinger:BeslerCo1932",
+     185.43,
+     188.87
+    ],
+    [
+     "prelinger:BeslerCo1932",
+     185.43,
+     188.83
+    ],
+    [
+     "prelinger:BeslerCo1932",
+     185.43,
+     188.93
+    ],
+    [
+     "prelinger:BeslerCo1932",
+     185.43,
+     188.37
+    ]
+   ],
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {

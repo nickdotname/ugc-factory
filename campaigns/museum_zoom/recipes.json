@@ -965,6 +965,80 @@
     "cleveland:107275"
    ],
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "suspended",
+   "file": "suspended_s02_zoom_487525.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "zoom",
+   "seed": 487525,
+   "window": [
+    32.99,
+    45.3
+   ],
+   "plan": null,
+   "knobs": {
+    "work": "cleveland:103244",
+    "dive": "snap",
+    "mark": "none",
+    "wall": "blur",
+    "tour": "one",
+    "build": "none",
+    "hook": "where",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.66,
+    "bass": 0.32,
+    "other": 0.4
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "cleveland:103244"
+   ],
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_zoom_761686.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "zoom",
+   "seed": 761686,
+   "window": [
+    114.39,
+    122.96
+   ],
+   "plan": null,
+   "knobs": {
+    "work": "cleveland:106963",
+    "dive": "glide",
+    "mark": "none",
+    "wall": "blur",
+    "tour": "two",
+    "build": "none",
+    "hook": "who",
+    "opener": "punch",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.5,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "cleveland:106963"
+   ],
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {

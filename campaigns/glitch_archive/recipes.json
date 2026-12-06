@@ -1550,6 +1550,96 @@
     ]
    ],
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_glitch_541245.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "glitch",
+   "seed": 541245,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "transition",
+    "accent": "blocks",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "commons:File:Alaskan Aurora Time Lapse (SVS15077).webm",
+    "commons:File:Launch Replays of Antares Rocket with Cygnus OA-8 from Wallops.webm",
+    "commons:File:Launch of NOAA-M aboard Titan II rocket.webm",
+    "nasa:KSC-19850101-MH-NAS01-0001-Apollo_11_Buzz_Aldrin_Experts-B_2141",
+    "nasa:NHQ_2021_0708_NASA's Final Space Shuttle Launch 10th Anniversary Replay",
+    "nasa:Ultimate Saturn V Launch w Enhanced Sound",
+    "nasa:jsc2022m000172_Earth_in_4K_Expedition_65_Edition",
+    "svs:5677"
+   ],
+   "segments": [
+    [
+     "nasa:NHQ_2021_0708_NASA's Final Space Shuttle Launch 10th Anniversary Replay",
+     532.37,
+     536.6
+    ],
+    [
+     "nasa:Ultimate Saturn V Launch w Enhanced Sound",
+     80.93,
+     83.2
+    ],
+    [
+     "commons:File:Launch of NOAA-M aboard Titan II rocket.webm",
+     45.77,
+     48.07
+    ],
+    [
+     "svs:5677",
+     9.87,
+     12.17
+    ],
+    [
+     "nasa:KSC-19850101-MH-NAS01-0001-Apollo_11_Buzz_Aldrin_Experts-B_2141",
+     1922.7,
+     1925.0
+    ],
+    [
+     "commons:File:Alaskan Aurora Time Lapse (SVS15077).webm",
+     7.47,
+     9.73
+    ],
+    [
+     "nasa:KSC-19850101-MH-NAS01-0001-Apollo_11_Buzz_Aldrin_Experts-B_2141",
+     530.13,
+     532.43
+    ],
+    [
+     "nasa:jsc2022m000172_Earth_in_4K_Expedition_65_Edition",
+     1260.27,
+     1262.57
+    ],
+    [
+     "commons:File:Launch Replays of Antares Rocket with Cygnus OA-8 from Wallops.webm",
+     197.53,
+     201.37
+    ]
+   ],
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {

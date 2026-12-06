@@ -2134,6 +2134,189 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_ascii_857303.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "ascii",
+   "seed": 857303,
+   "window": [
+    111.87,
+    123.33
+   ],
+   "plan": {
+    "looks": {
+     "subway_band": "red",
+     "subway_stripe": "red",
+     "pixel_camera": "left",
+     "pixel_zoom": "near"
+    }
+   },
+   "knobs": {
+    "scene": "subway",
+    "pixel_cuts": "none",
+    "pixel_sky": "dawn",
+    "pixel_weather": "snow",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.65,
+    "bass": 0.85,
+    "other": 0.35
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "talk",
+   "file": "talk_s04_ascii_851966.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "ascii",
+   "seed": 851966,
+   "window": [
+    77.99,
+    89.79
+   ],
+   "plan": {
+    "looks": {
+     "court_surface": "grass",
+     "court_rally": "doubles",
+     "court_kit": "6",
+     "court_crowd": "2",
+     "pixel_camera": "left",
+     "pixel_zoom": "near"
+    }
+   },
+   "knobs": {
+    "scene": "court",
+    "pixel_cuts": "bars",
+    "pixel_sky": "dusk",
+    "pixel_weather": "clear",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.33,
+    "drums": 0.82,
+    "bass": 0.68,
+    "other": 0.75
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_ascii_466638.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "ascii",
+   "seed": 466638,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "jelly",
+    "ramp": "blocks",
+    "palette": "terminal",
+    "layout": "clean",
+    "sparks": "0.5",
+    "outline": "off",
+    "cell": "small",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_ascii_765015.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "ascii",
+   "seed": 765015,
+   "window": [
+    119.28,
+    141.91
+   ],
+   "plan": {
+    "looks": {
+     "hoops_paint": "green",
+     "hoops_wall": "grey",
+     "pixel_camera": "right",
+     "pixel_zoom": "wide"
+    }
+   },
+   "knobs": {
+    "scene": "hoops",
+    "pixel_cuts": "none",
+    "pixel_sky": "night",
+    "pixel_weather": "snow",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.76,
+    "bass": 0.77,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_ascii_982167.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "ascii",
+   "seed": 982167,
+   "window": [
+    39.07,
+    49.93
+   ],
+   "plan": {
+    "looks": {
+     "bridge_season": "summer",
+     "bridge_roof": "red",
+     "pixel_camera": "right",
+     "pixel_zoom": "near"
+    }
+   },
+   "knobs": {
+    "scene": "bridge",
+    "pixel_cuts": "none",
+    "pixel_sky": "dawn",
+    "pixel_weather": "rain",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.59,
+    "bass": 0.51,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -2161,7 +2344,7 @@
     "blocks": 1.0,
     "classic": 1.0,
     "dense": 1.0,
-    "texture": 4.0
+    "texture": 1.0
    },
    "layout": {
     "code": 3.0,

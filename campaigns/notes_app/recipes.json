@@ -1393,6 +1393,74 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "suspended",
+   "file": "suspended_s01_notes_924939.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "notes",
+   "seed": 924939,
+   "window": [
+    20.95,
+    28.64
+   ],
+   "plan": {
+    "caption": "the situationship ended and i still have to see their mutuals like nothing happened",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "n006",
+    "kind": "friend",
+    "look": "berry",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.84,
+    "bass": 0.48,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "prologue",
+   "file": "prologue_s08_notes_627009.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "notes",
+   "seed": 627009,
+   "window": [
+    168.4,
+    190.47
+   ],
+   "plan": {
+    "caption": "i don't want a relationship i want someone to send me songs and leave me alone",
+    "kind": "song"
+   },
+   "knobs": {
+    "line": "n019",
+    "kind": "song",
+    "look": "dusk",
+    "ink": "white",
+    "face": "round",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.68,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -1431,7 +1499,6 @@
     "n018",
     "n019",
     "n020",
-    "n021",
     "n022",
     "n023",
     "n025",
@@ -1467,7 +1534,6 @@
     "n080",
     "n081",
     "n083",
-    "n084",
     "n085",
     "n087",
     "n088",

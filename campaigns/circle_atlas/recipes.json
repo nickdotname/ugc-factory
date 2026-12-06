@@ -655,6 +655,68 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "talk",
+   "file": "talk_s06_reveal_62008.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "reveal",
+   "seed": 62008,
+   "window": [
+    120.57,
+    128.44
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Madagascar",
+    "palette": "night",
+    "ask": "when",
+    "finish": "fade",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.96,
+    "drums": 0.91,
+    "bass": 0.78,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-06",
+   "creative": "prologue",
+   "file": "prologue_s09_reveal_110010.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "reveal",
+   "seed": 110010,
+   "window": [
+    190.11,
+    196.66
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Australia",
+    "palette": "paper",
+    "ask": "early",
+    "finish": "fade",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.76,
+    "bass": 0.5,
+    "other": 0.26
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
