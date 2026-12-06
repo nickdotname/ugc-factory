@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T08:35:04.413392Z",
+  "generated_at": "2026-12-06T13:45:02.545694Z",
   "items": [
     {
       "id": "20805833-853f-40a5-9555-837988cd342d",
@@ -282,11 +282,11 @@
       "last_error": null
     },
     {
-      "id": "bedb03b9-e191-4b9e-996b-b1eef2fa3fef",
+      "id": "c6a7be2e-1a92-4dad-8b86-baca371d8a2a",
       "scheduled_for": "2026-12-06T16:49:00-05:00",
-      "rendered_at": "2026-12-06T08:35:04.413392Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-06/bedb03b9-e191-4b9e-996b-b1eef2fa3fef.mp4",
-      "caption": "every cell falls, slides or spreads. that's the whole rule.\n🎧 Myth of Sisyphus – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
+      "rendered_at": "2026-12-06T13:45:02.545694Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-06/c6a7be2e-1a92-4dad-8b86-baca371d8a2a.mp4",
+      "caption": "what the air does behind a shape, gust by gust\nfluid simulation · wind tunnel · airflow · computational fluid dynamics\n🎧 Won't Be the Same Again – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel",
       "title": null,
       "parts": {
         "hook": "hook_07.mp4",
@@ -296,9 +296,9 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.623,
-        "anchor_y": 0.552,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.436,
+        "anchor_y": 0.405,
+        "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -306,33 +306,23 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "myth_of_sisyphus",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Myth of Sisyphus by @close__quarters. the full album EDUCATION is linked in our bio",
+      "first_comment": "🎧 Won't Be the Same Again – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "line"
       },
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-6d53b2fa-8d41-4853-8f57-26ab75fa76a3",
-          "last_error": null,
-          "scheduled_for": "2026-12-06T16:49:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "every cell falls, slides or spreads. that's the whole rule.\n🎧 Myth of Sisyphus – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nlink in bio to stream Myth of Sisyphus"
+        "instagram": "what the air does behind a shape, gust by gust\nfluid simulation · wind tunnel · airflow · computational fluid dynamics\n🎧 Won't Be the Same Again – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -386,6 +376,190 @@
       ],
       "captions": {
         "instagram": "solved backwards from the drums: each wall it reaches is a hit you hear\nbouncing ball · circle · gravity simulation · satisfying\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Suspended: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "de80d9db-180e-4adc-9fc4-b659885c5111",
+      "scheduled_for": "2026-12-06T21:13:00-05:00",
+      "rendered_at": "2026-12-06T13:45:02.545694Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-06/de80d9db-180e-4adc-9fc4-b659885c5111.mp4",
+      "caption": "a new colour every bar, until it's exactly full\npaint pour · satisfying · cellular automaton · simulation\n🎧 Fixation – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.472,
+        "anchor_y": 0.419,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "fixation",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Fixation by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "a new colour every bar, until it's exactly full\npaint pour · satisfying · cellular automaton · simulation\n🎧 Fixation – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nlink in bio to stream Fixation"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "a07c2524-18bf-4071-a780-5cb508399608",
+      "scheduled_for": "2026-12-07T12:25:00-05:00",
+      "rendered_at": "2026-12-06T13:45:02.545694Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-06/a07c2524-18bf-4071-a780-5cb508399608.mp4",
+      "caption": "it tumbles through the red line exactly once\n[low poly] [3d animation] [satisfying loop] [perfect timing]\n🎧 Myth of Sisyphus – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.709,
+        "anchor_y": 0.499,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Myth of Sisyphus by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "it tumbles through the red line exactly once\n[low poly] [3d animation] [satisfying loop] [perfect timing]\n🎧 Myth of Sisyphus – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nstream Myth of Sisyphus: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "d1d7c4bb-cd19-4f9e-a1e7-38d2683b29e8",
+      "scheduled_for": "2026-12-07T14:37:00-05:00",
+      "rendered_at": "2026-12-06T13:45:02.545694Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-06/d1d7c4bb-cd19-4f9e-a1e7-38d2683b29e8.mp4",
+      "caption": "a street made of boxes, something in the air, one red outline\n🎧 Prologue: Before – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "parts": {
+        "hook": "hook_14.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.54,
+        "anchor_y": 0.726,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Prologue: Before – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "a street made of boxes, something in the air, one red outline\n🎧 Prologue: Before – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nPrologue: Before is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7ad1994b-9267-485c-972f-b287eada8a2e",
+      "scheduled_for": "2026-12-07T16:49:00-05:00",
+      "rendered_at": "2026-12-06T13:45:02.545694Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-06/7ad1994b-9267-485c-972f-b287eada8a2e.mp4",
+      "caption": "it stops at 100%. not a drop over.\npaint pour · satisfying · cellular automaton · simulation\n🎧 Notta Problem – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.356,
+        "anchor_y": 0.36,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Notta Problem by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "it stops at 100%. not a drop over.\npaint pour · satisfying · cellular automaton · simulation\n🎧 Notta Problem – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
       "status": "pending",
