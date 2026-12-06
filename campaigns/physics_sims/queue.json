@@ -1,62 +1,6 @@
 {
-  "generated_at": "2026-12-05T13:32:12.834182Z",
+  "generated_at": "2026-12-06T08:35:04.413392Z",
   "items": [
-    {
-      "id": "91562a63-fe33-4990-9988-da1c34a6a125",
-      "scheduled_for": "2026-12-05T12:25:00-05:00",
-      "rendered_at": "2026-12-05T13:32:12.834182Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-05/91562a63-fe33-4990-9988-da1c34a6a125.mp4",
-      "caption": "the counter is counted from the simulation, one ring at a time\n🎧 Fixation – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.491,
-        "anchor_y": 0.717,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "fixation",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Fixation – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-67a00d99-6c60-4987-b939-de2bee3bb46c",
-          "last_error": null,
-          "scheduled_for": "2026-12-05T16:49:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the counter is counted from the simulation, one ring at a time\n🎧 Fixation – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nFixation is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "20805833-853f-40a5-9555-837988cd342d",
       "scheduled_for": "2026-12-05T14:37:00-05:00",
@@ -218,6 +162,190 @@
       ],
       "captions": {
         "instagram": "each ring breaks where the ball goes through its gap\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Talk"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e8860eaf-a55d-4dd7-8f86-aeb4dda90a8a",
+      "scheduled_for": "2026-12-06T12:25:00-05:00",
+      "rendered_at": "2026-12-06T08:35:04.413392Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-06/e8860eaf-a55d-4dd7-8f86-aeb4dda90a8a.mp4",
+      "caption": "it starts muffled on purpose: the filter opens with every ring it clears\n🎧 Prologue: Before – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "parts": {
+        "hook": "hook_15.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.738,
+        "anchor_y": 0.709,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "it starts muffled on purpose: the filter opens with every ring it clears\n🎧 Prologue: Before – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Prologue: Before: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "1d0e3e6a-6a6c-471c-9644-18a46f40818b",
+      "scheduled_for": "2026-12-06T14:37:00-05:00",
+      "rendered_at": "2026-12-06T08:35:04.413392Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-06/1d0e3e6a-6a6c-471c-9644-18a46f40818b.mp4",
+      "caption": "the wake is computed, not animated\n🎧 Notta Problem – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.691,
+        "anchor_y": 0.275,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "the wake is computed, not animated\n🎧 Notta Problem – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nNotta Problem is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "bedb03b9-e191-4b9e-996b-b1eef2fa3fef",
+      "scheduled_for": "2026-12-06T16:49:00-05:00",
+      "rendered_at": "2026-12-06T08:35:04.413392Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-06/bedb03b9-e191-4b9e-996b-b1eef2fa3fef.mp4",
+      "caption": "every cell falls, slides or spreads. that's the whole rule.\n🎧 Myth of Sisyphus – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.623,
+        "anchor_y": 0.552,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Myth of Sisyphus by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "every cell falls, slides or spreads. that's the whole rule.\n🎧 Myth of Sisyphus – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nlink in bio to stream Myth of Sisyphus"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7657d09c-8809-4c58-80cc-e3d8acf70f82",
+      "scheduled_for": "2026-12-06T19:01:00-05:00",
+      "rendered_at": "2026-12-06T08:35:04.413392Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-06/7657d09c-8809-4c58-80cc-e3d8acf70f82.mp4",
+      "caption": "solved backwards from the drums: each wall it reaches is a hit you hear\nbouncing ball · circle · gravity simulation · satisfying\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.67,
+        "anchor_y": 0.528,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Suspended by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "solved backwards from the drums: each wall it reaches is a hit you hear\nbouncing ball · circle · gravity simulation · satisfying\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Suspended: link in bio"
       },
       "titles": {},
       "status": "pending",
