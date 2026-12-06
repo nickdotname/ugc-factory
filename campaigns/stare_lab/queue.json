@@ -97,18 +97,18 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-07T12:37:00-05:00"
         }
       ],
       "captions": {
         "instagram": "cells in your eyes get used to what they see, and for a moment everything leans the other way\n🎧 Suspended – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Suspended: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
