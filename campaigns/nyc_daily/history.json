@@ -1298,8 +1298,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-8ec54279-5e2a-4cd3-9285-21ab71a51410",
+      "post_ids": {
+        "nyc_ig": "igo-8ec54279-5e2a-4cd3-9285-21ab71a51410"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
