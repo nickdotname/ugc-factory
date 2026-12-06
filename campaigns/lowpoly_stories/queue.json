@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-05T08:32:08.867335Z",
+  "generated_at": "2026-12-05T13:30:24.588424Z",
   "items": [
     {
-      "id": "99e8f922-ba95-4ac7-b175-f2e2da12dddd",
+      "id": "5284dc57-ad7a-497b-a1ff-57299cca0603",
       "scheduled_for": "2026-12-05T12:29:00-05:00",
-      "rendered_at": "2026-12-05T08:32:08.867335Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-05/99e8f922-ba95-4ac7-b175-f2e2da12dddd.mp4",
-      "caption": "what if the town flooded a little every time you cried\nsmall town, big problem\n[what if] [low poly] [3d animation] [blender]\n🎧 Full Ride – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nvoice: ai narration",
+      "rendered_at": "2026-12-05T13:30:24.588424Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-05/5284dc57-ad7a-497b-a1ff-57299cca0603.mp4",
+      "caption": "what if your house got bigger every time rent went up\nsmall town, big problem\n[what if scenarios] [low poly town] [blender animation] [3d]\n🎧 Suspended – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nvoice: ai narration",
       "title": null,
       "parts": {
-        "hook": "hook_01.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.64,
-        "anchor_y": 0.356,
+        "anchor_x": 0.346,
+        "anchor_y": 0.713,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -28,42 +28,52 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "full_ride",
+      "creative": "suspended",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Full Ride — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "first_comment": "song: Suspended by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "lowpoly_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-fd715043-555e-40d2-bf95-05b7efa5aadb",
+          "last_error": null,
+          "scheduled_for": "2026-12-06T12:29:00-05:00"
+        }
+      ],
       "captions": {
-        "instagram": "what if the town flooded a little every time you cried\nsmall town, big problem\n[what if] [low poly] [3d animation] [blender]\n🎧 Full Ride – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nlink in bio to stream Full Ride\n\nvoice: ai narration"
+        "instagram": "what if your house got bigger every time rent went up\nsmall town, big problem\n[what if scenarios] [low poly town] [blender animation] [3d]\n🎧 Suspended – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nSuspended is out now. link in bio to stream it\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "7d4decad-b92c-4a05-90d4-1022ebcdf2a7",
+      "id": "cef67ec2-5b8d-4e19-b3a8-d1d4bc922cbc",
       "scheduled_for": "2026-12-05T17:59:00-05:00",
-      "rendered_at": "2026-12-05T08:32:08.867335Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-05/7d4decad-b92c-4a05-90d4-1022ebcdf2a7.mp4",
-      "caption": "what if a stranger fell from the sky every time you said \"small world\"\nthe town did not see this coming\nwhat if · low poly · 3d animation · blender\n🎧 Recess (Rewind) – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nvoice: ai narration",
+      "rendered_at": "2026-12-05T13:30:24.588424Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-05/cef67ec2-5b8d-4e19-b3a8-d1d4bc922cbc.mp4",
+      "caption": "what if something disappeared every time you said \"i'm bored\"\nthe town did not see this coming\n[what if] [low poly] [3d animation] [blender]\n🎧 Passage (Waiting) – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nvoice: ai narration",
       "title": null,
       "parts": {
-        "hook": "hook_03.mp4",
+        "hook": "hook_01.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.285,
-        "anchor_y": 0.666,
+        "anchor_x": 0.628,
+        "anchor_y": 0.275,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -74,21 +84,31 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "recess_rewind",
+      "creative": "passage_waiting",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Recess (Rewind) by @close__quarters, from their album EDUCATION",
+      "first_comment": "♪ Passage (Waiting) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {
-        "kw": "line"
+        "kw": "brackets"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "lowpoly_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-5f12b1ab-746d-4b8b-9b0f-65876fa2b264",
+          "last_error": null,
+          "scheduled_for": "2026-12-06T17:59:00-05:00"
+        }
+      ],
       "captions": {
-        "instagram": "what if a stranger fell from the sky every time you said \"small world\"\nthe town did not see this coming\nwhat if · low poly · 3d animation · blender\n🎧 Recess (Rewind) – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nstream Recess (Rewind): link in bio\n\nvoice: ai narration"
+        "instagram": "what if something disappeared every time you said \"i'm bored\"\nthe town did not see this coming\n[what if] [low poly] [3d animation] [blender]\n🎧 Passage (Waiting) – @close__quarters #whatif #story #lowpoly #3danimation #blender\n\nlink in bio to stream Passage (Waiting)\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

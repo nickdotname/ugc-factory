@@ -1,34 +1,34 @@
 {
-  "generated_at": "2026-12-05T08:32:53.840198Z",
+  "generated_at": "2026-12-05T13:31:42.404821Z",
   "items": [
     {
-      "id": "3f726d60-e48c-4ccc-b982-afea80ba6a35",
-      "scheduled_for": "2026-12-04T18:00:00-05:00",
-      "rendered_at": "2026-12-04T08:32:15.275011Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-04/3f726d60-e48c-4ccc-b982-afea80ba6a35.mp4",
-      "caption": "read it before you hear it.\nEvil Close Quarters by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
+      "id": "f41a8d1d-2cf0-409a-9512-081125590810",
+      "scheduled_for": "2026-12-05T18:00:00-05:00",
+      "rendered_at": "2026-12-05T09:17:43.630859Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-05/f41a8d1d-2cf0-409a-9512-081125590810.mp4",
+      "caption": "a lyric sheet that prints itself.\nPrologue: Before by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_01.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.721,
-        "anchor_y": 0.617,
+        "anchor_x": 0.65,
+        "anchor_y": 0.668,
         "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
@@ -37,7 +37,7 @@
       "caption_knobs": {},
       "posts": [],
       "captions": {
-        "instagram": "read it before you hear it.\nEvil Close Quarters by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nstream Evil Close Quarters: link in bio"
+        "instagram": "a lyric sheet that prints itself.\nPrologue: Before by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
       "status": "pending",

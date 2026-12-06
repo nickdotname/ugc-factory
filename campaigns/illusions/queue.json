@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-05T08:32:10.573707Z",
+  "generated_at": "2026-12-05T13:30:34.703386Z",
   "items": [
     {
-      "id": "1abedb9d-eabf-478f-88a2-aacda660118a",
+      "id": "f996461f-06ef-4ba3-a61e-480885dcd237",
       "scheduled_for": "2026-12-05T12:20:00-05:00",
-      "rendered_at": "2026-12-05T08:32:10.573707Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-05/1abedb9d-eabf-478f-88a2-aacda660118a.mp4",
-      "caption": "your eyes are guessing and they are very confident\n🎧 Full Ride – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "rendered_at": "2026-12-05T13:30:34.703386Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-05/f996461f-06ef-4ba3-a61e-480885dcd237.mp4",
+      "caption": "you are not seeing what is on the screen\nspinning illusion · bistable illusion · ambiguous rotation · optical illusion\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
       "title": null,
       "parts": {
         "hook": "hook_03.mp4",
@@ -17,88 +17,52 @@
       "treatment": {
         "zoom": 0.0,
         "anchor_x": 0.675,
-        "anchor_y": 0.34,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "anchor_y": 0.336,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "full_ride",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Full Ride by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "posts": [],
-      "captions": {
-        "instagram": "your eyes are guessing and they are very confident\n🎧 Full Ride – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nFull Ride is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "0762c75d-3dbb-4703-ae3f-886265a51f81",
-      "scheduled_for": "2026-12-05T14:32:00-05:00",
-      "rendered_at": "2026-12-05T08:32:10.573707Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-05/0762c75d-3dbb-4703-ae3f-886265a51f81.mp4",
-      "caption": "which did you see first?\n[ames window] [rotating trapezoid] [optical illusion] [perception]\n🎧 Passage (Waiting) – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.293,
-        "anchor_y": 0.723,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "passage_waiting",
+      "creative": "myth_of_sisyphus",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Passage (Waiting) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "first_comment": "♪ Myth of Sisyphus — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "line"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-26601417-e798-4f08-8f08-6f6b41193714",
+          "last_error": null,
+          "scheduled_for": "2026-12-05T21:08:00-05:00"
+        }
+      ],
       "captions": {
-        "instagram": "which did you see first?\n[ames window] [rotating trapezoid] [optical illusion] [perception]\n🎧 Passage (Waiting) – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Passage (Waiting)"
+        "instagram": "you are not seeing what is on the screen\nspinning illusion · bistable illusion · ambiguous rotation · optical illusion\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Myth of Sisyphus"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "a6cfb158-d4cd-4dd0-889d-1ae187336f2d",
-      "scheduled_for": "2026-12-05T16:44:00-05:00",
-      "rendered_at": "2026-12-05T08:32:10.573707Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-05/a6cfb158-d4cd-4dd0-889d-1ae187336f2d.mp4",
-      "caption": "your brain made a decision here without asking you\nspinning illusion · bistable illusion · ambiguous rotation · optical illusion\n🎧 Hair of the Dog – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "id": "070ee7b2-b51e-4c9c-8055-55d908c34aa4",
+      "scheduled_for": "2026-12-05T14:32:00-05:00",
+      "rendered_at": "2026-12-05T13:30:34.703386Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-05/070ee7b2-b51e-4c9c-8055-55d908c34aa4.mp4",
+      "caption": "the person next to you might be seeing it differently right now\n[point light walker] [biological motion] [optical illusion] [perception]\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
       "title": null,
       "parts": {
         "hook": "hook_03.mp4",
@@ -108,9 +72,9 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.587,
-        "anchor_y": 0.628,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.303,
+        "anchor_y": 0.701,
+        "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
@@ -118,69 +82,33 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "hair_of_the_dog",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Hair of the Dog, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "posts": [],
-      "captions": {
-        "instagram": "your brain made a decision here without asking you\nspinning illusion · bistable illusion · ambiguous rotation · optical illusion\n🎧 Hair of the Dog – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Hair of the Dog: link in bio"
-      },
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "dd5c2520-6290-4db2-ac71-0e6cfdf69a0a",
-      "scheduled_for": "2026-12-05T18:56:00-05:00",
-      "rendered_at": "2026-12-05T08:32:10.573707Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-05/dd5c2520-6290-4db2-ac71-0e6cfdf69a0a.mp4",
-      "caption": "no tricks in the edit. the trick is in your head\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.511,
-        "anchor_y": 0.589,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "recess_rewind",
+      "creative": "epilogue_dismissal",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Recess (Rewind) by @close__quarters. the full album EDUCATION is linked in our bio",
+      "first_comment": "the sound is Epilogue: Dismissal, by @close__quarters. album: EDUCATION",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "brackets"
       },
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-bd365d29-6c67-402d-b7af-1b90fb314c05",
+          "last_error": null,
+          "scheduled_for": "2026-12-06T12:20:00-05:00"
+        }
+      ],
       "captions": {
-        "instagram": "no tricks in the edit. the trick is in your head\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nRecess (Rewind) is out now. link in bio to stream it"
+        "instagram": "the person next to you might be seeing it differently right now\n[point light walker] [biological motion] [optical illusion] [perception]\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Epilogue: Dismissal: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-05T08:32:04.330800Z",
+  "generated_at": "2026-12-05T13:31:42.544998Z",
   "items": [
     {
-      "id": "9a29e230-7158-4f3b-90f1-a6922cc62d0f",
+      "id": "b1d83679-3969-4200-9388-56b7c600b889",
       "scheduled_for": "2026-12-05T12:22:00-05:00",
-      "rendered_at": "2026-12-05T08:32:04.330800Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-05/9a29e230-7158-4f3b-90f1-a6922cc62d0f.mp4",
-      "caption": "i'm not saying the party was crazy but someone's mattress ended up on the roof\n🎧 Subway Maintenance – @close__quarters #college #collegelife #relatable",
+      "rendered_at": "2026-12-05T13:31:42.544998Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-05/b1d83679-3969-4200-9388-56b7c600b889.mp4",
+      "caption": "group project went from zoom call to cracking real quick\n🎧 Myth of Sisyphus – @close__quarters #college #collegelife #relatable",
       "title": null,
       "parts": {
         "hook": "hook_02.mp4",
@@ -16,50 +16,8 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.438,
-        "anchor_y": 0.55,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "subway_maintenance",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Subway Maintenance · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {},
-      "posts": [],
-      "captions": {},
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "d6755340-ed5e-4a98-8c29-7415dcb2fac5",
-      "scheduled_for": "2026-12-05T17:52:00-05:00",
-      "rendered_at": "2026-12-05T08:32:04.330800Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-05/d6755340-ed5e-4a98-8c29-7415dcb2fac5.mp4",
-      "caption": "i took a gap year from my morals\n🎧 Evil Close Quarters – @close__quarters #dormlife #collegelife #relatable",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.275,
-        "anchor_y": 0.403,
+        "anchor_x": 0.493,
+        "anchor_y": 0.672,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -70,17 +28,27 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "myth_of_sisyphus",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "this one is set to Myth of Sisyphus by @close__quarters, off EDUCATION",
       "caption_knobs": {},
-      "posts": [],
+      "posts": [
+        {
+          "account": "college_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-b26bebda-3ed5-4616-9c3a-280d22758e47",
+          "last_error": null,
+          "scheduled_for": "2026-12-06T12:22:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

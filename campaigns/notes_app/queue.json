@@ -1,47 +1,4 @@
 {
-  "generated_at": "2026-12-05T08:33:21.242932Z",
-  "items": [
-    {
-      "id": "c6ee5628-f879-4eeb-8585-e16bc9781901",
-      "scheduled_for": "2026-12-05T12:41:00-05:00",
-      "rendered_at": "2026-12-05T08:33:21.242932Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_app-2026-12-05/c6ee5628-f879-4eeb-8585-e16bc9781901.mp4",
-      "caption": "you're the friend i send songs to at 2am and never explain. this is one of them\n🎧 Prologue: Before – @close__quarters #notesapp #relatable #overthinking",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.432,
-        "anchor_y": 0.75,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "posts": [],
-      "captions": {},
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    }
-  ]
+  "generated_at": "2026-12-05T13:32:05.141952Z",
+  "items": []
 }

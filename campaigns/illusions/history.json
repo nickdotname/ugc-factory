@@ -1795,8 +1795,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-1aca8ba2-0c93-425c-833e-ec4d0411d978",
+      "post_ids": {
+        "illusions_ig": "igo-1aca8ba2-0c93-425c-833e-ec4d0411d978"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -1832,8 +1834,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-88737d8b-3c67-4fc9-b51e-4a664e8a1814",
+      "post_ids": {
+        "illusions_ig": "igo-88737d8b-3c67-4fc9-b51e-4a664e8a1814"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -1869,8 +1873,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-b25a7f37-bbe4-48fc-9b0e-9dae3416abd0",
+      "post_ids": {
+        "illusions_ig": "igo-b25a7f37-bbe4-48fc-9b0e-9dae3416abd0"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -1906,13 +1912,93 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-085b20aa-f617-4a60-8be4-1f7b07d850c7",
+      "post_ids": {
+        "illusions_ig": "igo-085b20aa-f617-4a60-8be4-1f7b07d850c7"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {
         "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-05T13:30:34.703386Z",
+      "item_id": "f996461f-06ef-4ba3-a61e-480885dcd237",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "you are not seeing what is on the screen\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {
+        "instagram": "you are not seeing what is on the screen\nspinning illusion · bistable illusion · ambiguous rotation · optical illusion\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Myth of Sisyphus"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.675,
+        "anchor_y": 0.336,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-26601417-e798-4f08-8f08-6f6b41193714",
+      "post_ids": {
+        "illusions_ig": "igo-26601417-e798-4f08-8f08-6f6b41193714"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-05T13:30:34.703386Z",
+      "item_id": "070ee7b2-b51e-4c9c-8055-55d908c34aa4",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the person next to you might be seeing it differently right now\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {
+        "instagram": "the person next to you might be seeing it differently right now\n[point light walker] [biological motion] [optical illusion] [perception]\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Epilogue: Dismissal: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.303,
+        "anchor_y": 0.701,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-bd365d29-6c67-402d-b7af-1b90fb314c05",
+      "post_ids": {
+        "illusions_ig": "igo-bd365d29-6c67-402d-b7af-1b90fb314c05"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
       }
     }
   ]

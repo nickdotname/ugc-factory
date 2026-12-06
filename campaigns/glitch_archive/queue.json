@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-05T08:32:08.261985Z",
+  "generated_at": "2026-12-05T13:30:36.003390Z",
   "items": [
     {
-      "id": "0a345c62-5d95-446d-adf6-57aefe1ff653",
+      "id": "a6104944-8428-485f-b844-8758fd609f5c",
       "scheduled_for": "2026-12-05T12:38:00-05:00",
-      "rendered_at": "2026-12-05T08:32:08.261985Z",
-      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-05/0a345c62-5d95-446d-adf6-57aefe1ff653.mp4",
-      "caption": "the cut is where it breaks\ndatamosh · nasa footage · space · glitch art\n🎧 Silver and Gold – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
+      "rendered_at": "2026-12-05T13:30:36.003390Z",
+      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-05/a6104944-8428-485f-b844-8758fd609f5c.mp4",
+      "caption": "the last frame melts into the first. it never ends.\ndatamosh · nasa footage · space · glitch art\n🎧 Subway Maintenance – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.452,
-        "anchor_y": 0.611,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.33,
+        "anchor_y": 0.748,
+        "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -28,18 +28,18 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "silver_and_gold",
+      "creative": "subway_maintenance",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Silver and Gold. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "the sound is Subway Maintenance, by @close__quarters. album: EDUCATION",
       "caption_knobs": {
         "kw": "line"
       },
       "posts": [],
       "captions": {
-        "instagram": "the cut is where it breaks\ndatamosh · nasa footage · space · glitch art\n🎧 Silver and Gold – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nstream Silver and Gold: link in bio"
+        "instagram": "the last frame melts into the first. it never ends.\ndatamosh · nasa footage · space · glitch art\n🎧 Subway Maintenance – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nSubway Maintenance is out now. link in bio to stream it"
       },
       "titles": {},
       "status": "pending",

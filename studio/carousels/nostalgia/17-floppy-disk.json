@@ -1,0 +1,39 @@
+{
+ "slug": "floppy-disk",
+ "handle": "nostalgia.hub.vhs",
+ "account": "nostalgia_ig",
+ "theme": "retro",
+ "headline": "Sony, the last big maker of floppy disks, stopped in 2011.",
+ "slides": [
+  [
+   "1.44 MB",
+   "A 3.5 inch floppy held 1.44 megabytes. One phone photo is bigger.",
+   []
+  ],
+  [
+   "2010",
+   "Sony announced it would stop selling floppy disks in Japan.",
+   []
+  ],
+  [
+   "MARCH 2011",
+   "Production ended. Sony had been the last major maker.",
+   []
+  ],
+  [
+   "THE ICON",
+   "The save button in most apps is still a floppy disk.",
+   []
+  ],
+  [
+   "THE KIDS",
+   "Plenty of people click it without ever having held one.",
+   []
+  ]
+ ],
+ "sources": "Sources: PCWorld, Tom's Hardware, TidBITS (2010)",
+ "music": "soundtrack: EDUCATION by Close Quarters",
+ "caption": "the save icon is a thing you held\nsoundtrack: EDUCATION by @close__quarters #floppydisk #90skids #nostalgia #retrotech #y2k",
+ "place": "lab",
+ "reel_hook": "the save icon is a thing you held"
+}
