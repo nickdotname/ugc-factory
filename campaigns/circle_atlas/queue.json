@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T08:32:19.362687Z",
+  "generated_at": "2026-12-06T13:45:12.246295Z",
   "items": [
     {
       "id": "6bd43145-118f-4b6e-961d-d2a155b78b47",
@@ -53,62 +53,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "934fac66-daff-4eff-b53f-3171195e905a",
-      "scheduled_for": "2026-12-06T18:22:00-05:00",
-      "rendered_at": "2026-12-06T08:32:19.362687Z",
-      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-06/934fac66-daff-4eff-b53f-3171195e905a.mp4",
-      "caption": "the real border, traced by nothing but spinning circles\n[fourier series] [epicycles] [math animation] [maps]\n🎧 Talk – @close__quarters #geography #maps #fourier #mathart #countries",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.256,
-        "anchor_y": 0.499,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "posts": [
-        {
-          "account": "fourier_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-6326297b-bf2a-43fc-b74f-7912fbb14462",
-          "last_error": null,
-          "scheduled_for": "2026-12-07T12:52:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the real border, traced by nothing but spinning circles\n[fourier series] [epicycles] [math animation] [maps]\n🎧 Talk – @close__quarters #geography #maps #fourier #mathart #countries\n\nlink in bio to stream Talk"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
