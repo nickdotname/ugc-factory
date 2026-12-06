@@ -97,9 +97,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9ce1bcb3-9972-4586-b75a-daa6ede70c39",
           "last_error": null,
           "scheduled_for": "2026-12-06T16:44:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "once you see it you cannot unsee it\nspinning illusion · bistable illusion · ambiguous rotation · optical illusion\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
