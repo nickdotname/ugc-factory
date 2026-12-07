@@ -39,9 +39,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-072e683c-c287-427e-86a7-cbe755122e70",
           "last_error": null,
           "scheduled_for": "2026-12-07T12:26:00-05:00"
         }
@@ -50,7 +50,7 @@
         "instagram": "it's not luck. it's the algorithm\n🎧 Notta Problem – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
