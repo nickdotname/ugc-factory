@@ -42,9 +42,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ab5bba75-52bd-4dc5-b85a-2f236b3ec7d8",
           "last_error": null,
           "scheduled_for": "2026-12-07T20:52:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "a slow one. it's worth holding still for\n🎧 Silver and Gold – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nSilver and Gold is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
