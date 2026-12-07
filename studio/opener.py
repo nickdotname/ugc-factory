@@ -74,6 +74,8 @@ MENU = {
     'type':     ['none', 'hit', 'punch'],
     'rocket':   ['none', 'punch', 'hit'],
     'satisfy':  ['none', 'punch', 'sweep'],       # digital.petri.dish dishes: the camera settling on the dish; a glint of the key light across it
+    'cover':    ['none', 'print', 'typed'],       # ascii cover art: the art printed down like a terminal; "$ python great_wave.py"
+    'cover_band': ['none', 'print', 'typed'],     # the same on close__quarters (cover_band_video.py draws it as style 'cover')
 }
 
 # Words and places per style. y: the top of the opener's panel (count/ticker: its centre), in 1080x1920 pixels,
@@ -91,13 +93,15 @@ STYLE = {
     'glitch':  dict(y=1240, typed='$ mosh {name}'),
     'nyc':     dict(y=420),
     'cinema':  dict(y=1250, typed='$ ascii --film {film}'),
+    'cover':   dict(y=1120, typed='$ python {file}'),
+    'cover_band': dict(y=1120, typed='$ python {file}'),
     'alife':   dict(y=980, typed='$ spawn {agents} agents --smell --turn'),
     'race':    dict(y=1000, typed={'sorts': '$ race --sorts --bars {bars} --same-numbers', 'paths': '$ race --solvers 3 --same-maze',
                                    '': '$ race --same-start'}),
     'tests8':  dict(y=760),
     'reveal':  dict(y=1190, typed='$ draw --fourier --circles {circles}'),
 }
-DEFAULTS = dict(bars='48', rings='1500', rule='grow', obstacle='shape', name='clip.mp4', film='film.mp4', agents='1,200,000',
+DEFAULTS = dict(bars='48', rings='1500', rule='grow', obstacle='shape', name='clip.mp4', film='film.mp4', file='cover.py', agents='1,200,000',
                 circles='3', count='', what='')
 
 _FONTS = {}

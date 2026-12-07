@@ -1,0 +1,10 @@
+The Starry Night (1889), Vincent van Gogh, in ASCII
+redrawn in about sixty lines of numpy, the code is underneath
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+The Starry Night (1889), Vincent van Gogh, in ASCII
+every brush stroke is a slash that follows the wind
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---

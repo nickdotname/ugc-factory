@@ -147,3 +147,22 @@ Also fixed then: `fetch` looked the release up with `gh release view`, which fai
 `gh release create` after it failed ('tag_name already exists'), losing a 45-minute fetch; it now asks the API.
 `python studio/footage.py fetch --max N --themes a,b` fetches only those themes.
 
+
+## Cover art: `studio/coverart.py` → `studio/coverart/pictures/` (2026-12-07)
+
+A short hand-picked list (`PINNED`) for the ASCII cover-art format ([[styles]] `cover`), fetched by `art.yml`
+(`python studio/coverart.py fetch`; cloud sessions cannot reach the sources). The pictures are 1600 px JPEGs kept in the
+repo (the release `cover-art` holds the first two; uploads from a branch run were refused). Index:
+`studio/coverart/index.json` (title, artist, year, source, licence, page per picture).
+
+| key | picture | source | licence |
+|---|---|---|---|
+| great_wave, wheat_cypresses, water_lilies, irises, water_pitcher, starry_night, scream | Hokusai c. 1831; Van Gogh 1889, 1890, 1889; Monet 1899; Vermeer c. 1662; Munch 1893 | Wikimedia Commons (the museums' own scans; found by `search`, or by file name for The Scream) | Public domain (PD-Art: a faithful photo of a 2D work whose artist died before 1930; recorded per picture with its Commons page) |
+| earthrise, blue_marble | Apollo 8 (1968), Apollo 17 (1972) | NASA Image and Video Library | Public domain (NASA, US government work) |
+| education | the EDUCATION cover | Close Quarters' own artwork (Spotify oEmbed, 300 px) | own work. **It shows both of us**: a band piece (`band: true`), heavily processed and capped on ascii.cinema.tty, as it is on close__quarters |
+
+The Met's collection API answered 410 Gone on 2026-12-07 (art.py's `met>` queries are affected too). The code scenes
+(`starry`, `wave`, `earthrise`) use no picture at all. zoom.into.art's library (studio/art, CC0 museum scans) is
+readable too (`fuji_red`, `awa`, `ryogoku` in coverviz/picture.py, off by weight). The band pieces' footage: the lofi
+cut-outs (`dance`) and the Paris montage in band-video (`paris`, and glitch's `source: band`, cut once into upright 8 s
+pieces in studio/mv/cache/).
