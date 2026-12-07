@@ -93,9 +93,9 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-242ff588-c78e-442d-99a9-c0aa2aef376c",
           "last_error": null,
           "scheduled_for": "2026-12-09T12:12:00-05:00"
         }
@@ -104,7 +104,7 @@
         "instagram": "the small parts are the best parts\n🎧 Notta Problem – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
