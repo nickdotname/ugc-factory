@@ -95,9 +95,9 @@
         {
           "account": "psychedelic_station_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-71c4e47e-2dc7-4421-964b-459d6e00c9da",
           "last_error": null,
           "scheduled_for": "2026-12-08T17:53:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "the drums are driving every flash\n🎧 Notta Problem – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
