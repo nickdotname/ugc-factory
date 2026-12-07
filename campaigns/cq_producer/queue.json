@@ -40,9 +40,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-bc3d9ffb-63ab-45a6-8164-24688e848eac",
           "last_error": null,
           "scheduled_for": "2026-12-07T16:30:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "the session, opened up\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
