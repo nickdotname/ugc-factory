@@ -41,9 +41,9 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a95735fc-c8d7-4151-9b4b-2df2f5cc9ce3",
           "last_error": null,
           "scheduled_for": "2026-12-07T18:15:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "the walk home is the best part of the day\n🎧 Notta Problem – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
