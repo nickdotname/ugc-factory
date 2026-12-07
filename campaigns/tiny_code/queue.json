@@ -93,9 +93,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d1208d88-a7b7-4741-97af-8451713fcc2c",
           "last_error": null,
           "scheduled_for": "2026-12-07T15:07:00-05:00"
         }
@@ -104,7 +104,7 @@
         "instagram": "under 300 characters of code\n🎧 Hair of the Dog – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nHair of the Dog is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
