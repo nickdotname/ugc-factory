@@ -375,9 +375,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a1f0ff99-3620-4a2c-82e7-fe8bf8eb386a",
           "last_error": null,
           "scheduled_for": "2026-12-07T21:13:00-05:00"
         }
@@ -386,7 +386,7 @@
         "instagram": "exactly as much paint as it holds. watch the last drop.\n🎧 Prologue: Before – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
