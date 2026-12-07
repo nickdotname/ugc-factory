@@ -2738,6 +2738,211 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "prologue",
+   "file": "prologue_s06_physics_625402.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "physics",
+   "seed": 625402,
+   "window": [
+    130.83,
+    139.56
+   ],
+   "plan": {
+    "looks": {
+     "rings": 1000,
+     "ring_palette": "silver",
+     "ring_weight": "bold"
+    }
+   },
+   "knobs": {
+    "scene": "escape",
+    "hits": "drums",
+    "trail": "ribbon",
+    "eq": "burst",
+    "mode": "classic",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 1.16,
+    "drums": 0.65,
+    "bass": 0.46,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "fixation",
+   "file": "fixation_s02_physics_154922.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "physics",
+   "seed": 154922,
+   "window": [
+    80.3,
+    102.55
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "rings",
+    "hits": "melody",
+    "palette": "neon",
+    "trail": "ribbon",
+    "hook": "song",
+    "opener": "punch",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.97,
+    "drums": 0.89,
+    "bass": 0.58,
+    "other": 0.44
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_fluid_302511.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "fluid",
+   "seed": 302511,
+   "window": [
+    114.39,
+    129.82
+   ],
+   "plan": {
+    "hook": "which way does the air spin behind a microphone?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "mic",
+    "view": "vorticity",
+    "palette": "inferno",
+    "gust": "drums",
+    "scene": "tunnel",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_fluid_678372.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "fluid",
+   "seed": 678372,
+   "window": [
+    115.79,
+    122.67
+   ],
+   "plan": {
+    "hook": "where does the air go fastest around a seagull?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "gull",
+    "view": "speed",
+    "palette": "turbo",
+    "gust": "drums",
+    "scene": "tunnel",
+    "opener": "punch",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.58,
+    "bass": 0.99,
+    "other": 0.32
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_fluid_844504.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "fluid",
+   "seed": 844504,
+   "window": [
+    181.34,
+    224.45
+   ],
+   "plan": {
+    "hook": "which way does the air spin behind headphones?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "headphones",
+    "view": "vorticity",
+    "palette": "plasma",
+    "gust": "kick",
+    "scene": "tunnel",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.11,
+    "drums": 0.1,
+    "bass": 0.42,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_stopit_911777.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "stopit",
+   "seed": 911777,
+   "window": [
+    135.61,
+    142.47
+   ],
+   "plan": null,
+   "knobs": {
+    "thing": "bollard",
+    "sky": "noon",
+    "ask": "timing",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.64,
+    "bass": 0.78,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {

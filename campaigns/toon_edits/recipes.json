@@ -2449,6 +2449,313 @@
     ]
    ],
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_toon_362545.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "toon",
+   "seed": 362545,
+   "window": [
+    65.01,
+    83.87
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "kick",
+    "stutter": "on",
+    "wash": "cream",
+    "frame": "full",
+    "caption": "hook",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.69,
+    "bass": 0.51,
+    "other": 0.41
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:HotDog1930Talkartoon"
+   ],
+   "segments": [
+    [
+     "silent:HotDog1930Talkartoon",
+     276.17,
+     277.77
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     174.03,
+     175.3
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     76.13,
+     77.37
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     76.2,
+     77.47
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     276.2,
+     277.47
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     276.13,
+     277.4
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     174.03,
+     175.27
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     174.07,
+     175.33
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     276.13,
+     277.4
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     276.2,
+     277.43
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     276.17,
+     277.43
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     76.13,
+     77.4
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     174.07,
+     175.33
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     276.2,
+     277.43
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     76.2,
+     77.47
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     174.03,
+     175.3
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     174.0,
+     175.23
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     276.2,
+     277.47
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     276.2,
+     277.47
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     276.2,
+     277.47
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     76.13,
+     77.37
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     276.17,
+     277.1
+    ]
+   ],
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_toon_996862.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "toon",
+   "seed": 996862,
+   "window": [
+    67.41,
+    81.16
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat",
+    "punch": "cut",
+    "stutter": "off",
+    "wash": "ink",
+    "frame": "full",
+    "caption": "hook",
+    "opener": "hit",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.51,
+    "drums": 0.5,
+    "bass": 0.76,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:FindingH1929",
+    "silent:SwingYouSinners"
+   ],
+   "segments": [
+    [
+     "silent:SwingYouSinners",
+     92.57,
+     93.63
+    ],
+    [
+     "silent:FindingH1929",
+     430.7,
+     431.67
+    ],
+    [
+     "silent:SwingYouSinners",
+     211.77,
+     212.67
+    ],
+    [
+     "silent:SwingYouSinners",
+     92.57,
+     93.43
+    ],
+    [
+     "silent:SwingYouSinners",
+     92.57,
+     93.47
+    ],
+    [
+     "silent:SwingYouSinners",
+     92.57,
+     93.47
+    ],
+    [
+     "silent:SwingYouSinners",
+     92.57,
+     93.5
+    ],
+    [
+     "silent:SwingYouSinners",
+     92.57,
+     93.53
+    ],
+    [
+     "silent:SwingYouSinners",
+     92.57,
+     93.57
+    ],
+    [
+     "silent:SwingYouSinners",
+     92.57,
+     93.5
+    ],
+    [
+     "silent:SwingYouSinners",
+     92.57,
+     93.53
+    ],
+    [
+     "silent:SwingYouSinners",
+     92.57,
+     93.57
+    ],
+    [
+     "silent:SwingYouSinners",
+     92.57,
+     93.57
+    ],
+    [
+     "silent:SwingYouSinners",
+     92.57,
+     93.5
+    ],
+    [
+     "silent:SwingYouSinners",
+     92.57,
+     93.57
+    ],
+    [
+     "silent:SwingYouSinners",
+     92.57,
+     93.53
+    ],
+    [
+     "silent:SwingYouSinners",
+     92.57,
+     93.53
+    ],
+    [
+     "silent:SwingYouSinners",
+     92.57,
+     93.57
+    ],
+    [
+     "silent:SwingYouSinners",
+     92.57,
+     93.57
+    ],
+    [
+     "silent:SwingYouSinners",
+     92.57,
+     93.5
+    ],
+    [
+     "silent:SwingYouSinners",
+     92.57,
+     93.53
+    ],
+    [
+     "silent:SwingYouSinners",
+     92.57,
+     93.53
+    ],
+    [
+     "silent:SwingYouSinners",
+     92.57,
+     93.57
+    ],
+    [
+     "silent:SwingYouSinners",
+     91.77,
+     92.97
+    ]
+   ],
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -2473,7 +2780,7 @@
     "full": 2.0
    },
    "caption": {
-    "words": 4.0,
+    "words": 0.0,
     "hook": 3.0,
     "none": 0.0
    }

@@ -1929,6 +1929,164 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_earth_18244.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "earth",
+   "seed": 18244,
+   "window": [
+    125.03,
+    131.91
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "question",
+    "place": "Chicago",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.8,
+    "bass": 0.31,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_earth_642389.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "earth",
+   "seed": 642389,
+   "window": [
+    65.01,
+    83.87
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "question",
+    "place": "Chicago",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.69,
+    "bass": 0.51,
+    "other": 0.41
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_earth_500069.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "earth",
+   "seed": 500069,
+   "window": [
+    119.57,
+    128.46
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "fact",
+    "place": "Chicago",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.72,
+    "bass": 0.83,
+    "other": 0.72
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_earth_784845.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "earth",
+   "seed": 784845,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "quakes",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "question",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_earth_801058.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "earth",
+   "seed": 801058,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "satellites",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "fact",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -1944,13 +2102,12 @@
     "question": 2.0
    },
    "place": {
-    "Paris": 88.0,
-    "Amsterdam": 72.0,
-    "Istanbul": 54.0,
-    "New York": 94.0,
-    "Chicago": 112.0,
-    "Atlanta": 65.0,
-    "Dallas": 76.0
+    "Frankfurt": 86.0,
+    "Istanbul": 67.0,
+    "Chicago": 121.0,
+    "Atlanta": 94.0,
+    "Dallas": 55.0,
+    "Los Angeles": 51.0
    }
   }
  },
@@ -1977,13 +2134,12 @@
     "question"
    ],
    "place": [
-    "Paris",
-    "Amsterdam",
+    "Frankfurt",
     "Istanbul",
-    "New York",
     "Chicago",
     "Atlanta",
-    "Dallas"
+    "Dallas",
+    "Los Angeles"
    ],
    "opener": [
     "none",

@@ -7265,6 +7265,59 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_psy_169229.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "psy",
+   "seed": 169229,
+   "window": [
+    125.03,
+    134.2
+   ],
+   "plan": {
+    "field": "pour",
+    "sym": 8,
+    "pal": "ice",
+    "feedback": false,
+    "spin": 0.09834177741371158,
+    "warp": 1.1220825268683714,
+    "mirror": false,
+    "grain": true,
+    "strobe": false,
+    "lyrics": null,
+    "ring": false,
+    "motif": null,
+    "contour": false,
+    "poster": false,
+    "font": "Poppins-Black.ttf",
+    "word_y": 0.72,
+    "scale": 3.0484079411677696,
+    "second": null,
+    "flip_at": 0.5470347660247967,
+    "speed": 0.6,
+    "hook": ""
+   },
+   "knobs": {
+    "field": "pour",
+    "sym": "8",
+    "pal": "ice",
+    "grain": "true",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.84,
+    "bass": 0.24,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",

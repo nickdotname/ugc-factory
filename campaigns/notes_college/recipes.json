@@ -967,6 +967,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_notes_college_826607.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "notes_college",
+   "seed": 826607,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": {
+    "caption": "the omelet guy knows your order, your ex and your midterm grade. he is the only consistent man on campus",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "c053",
+    "kind": "friend",
+    "look": "mint",
+    "ink": "white",
+    "face": "strong",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_notes_college_937337.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "notes_college",
+   "seed": 937337,
+   "window": [
+    59.95,
+    66.83
+   ],
+   "plan": {
+    "caption": "went to a frat party for the free drinks and left with a guy named either kyle or kevin",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c005",
+    "kind": "self",
+    "look": "lilac",
+    "ink": "black",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.79,
+    "bass": 0.39,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -1002,7 +1070,6 @@
     "c013",
     "c014",
     "c015",
-    "c016",
     "c017",
     "c018",
     "c022",
@@ -1018,7 +1085,6 @@
     "c043",
     "c044",
     "c046",
-    "c048",
     "c051",
     "c053",
     "c054",

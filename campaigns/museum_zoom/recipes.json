@@ -1039,6 +1039,80 @@
     "cleveland:106963"
    ],
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_zoom_317116.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "zoom",
+   "seed": 317116,
+   "window": [
+    130.4,
+    149.97
+   ],
+   "plan": null,
+   "knobs": {
+    "work": "cleveland:150504",
+    "dive": "glide",
+    "mark": "none",
+    "wall": "blur",
+    "tour": "two",
+    "build": "tiles",
+    "hook": "where",
+    "opener": "sweep",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "cleveland:150504"
+   ],
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_zoom_203786.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "zoom",
+   "seed": 203786,
+   "window": [
+    67.41,
+    81.16
+   ],
+   "plan": null,
+   "knobs": {
+    "work": "cleveland:107280",
+    "dive": "glide",
+    "mark": "none",
+    "wall": "gallery",
+    "tour": "one",
+    "build": "tiles",
+    "hook": "where",
+    "opener": "punch",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.51,
+    "drums": 0.5,
+    "bass": 0.76,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "cleveland:107280"
+   ],
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {

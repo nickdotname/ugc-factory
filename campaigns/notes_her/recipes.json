@@ -1454,6 +1454,74 @@
    },
    "lyrics_proven": true,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_notes_her_110009.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "notes_her",
+   "seed": 110009,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "caption": "to the one who holds my bag, my drink and my opinions while i try things on: you're the one",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h078",
+    "kind": "self",
+    "look": "sorbet",
+    "ink": "white",
+    "face": "round",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_notes_her_541298.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "notes_her",
+   "seed": 541298,
+   "window": [
+    135.61,
+    144.18
+   ],
+   "plan": {
+    "caption": "the audacity of my alarm to go off like it's not the worst thing that's ever happened to me",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h040",
+    "kind": "self",
+    "look": "rainbow",
+    "ink": "white",
+    "face": "strong",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.6,
+    "bass": 0.77,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -1484,7 +1552,6 @@
     "h001",
     "h009",
     "h018",
-    "h024",
     "h026",
     "h028",
     "h032",
@@ -1496,7 +1563,6 @@
     "h071",
     "h072",
     "h075",
-    "h077",
     "h078",
     "h080"
    ],

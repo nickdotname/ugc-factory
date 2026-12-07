@@ -1461,6 +1461,74 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_notes_360038.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "notes",
+   "seed": 360038,
+   "window": [
+    66.99,
+    78.99
+   ],
+   "plan": {
+    "caption": "if you see me being normal about it no you didn't",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n029",
+    "kind": "self",
+    "look": "dusk",
+    "ink": "white",
+    "face": "round",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.67,
+    "bass": 0.6,
+    "other": 0.44
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_notes_559476.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "notes",
+   "seed": 559476,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": {
+    "caption": "\"we should catch up soon\"",
+    "kind": "two-beat"
+   },
+   "knobs": {
+    "line": "n041",
+    "kind": "two-beat",
+    "look": "orchid",
+    "ink": "white",
+    "face": "round",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -1489,7 +1557,6 @@
   "notes": {
    "line": [
     "n005",
-    "n006",
     "n007",
     "n009",
     "n013",
@@ -1497,7 +1564,6 @@
     "n016",
     "n017",
     "n018",
-    "n019",
     "n020",
     "n022",
     "n023",

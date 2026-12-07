@@ -1420,6 +1420,74 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_notes_him_554067.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "notes_him",
+   "seed": 554067,
+   "window": [
+    114.07,
+    120.95
+   ],
+   "plan": {
+    "caption": "she said \"it's me or the board\"",
+    "kind": "two-beat"
+   },
+   "knobs": {
+    "line": "m098",
+    "kind": "two-beat",
+    "look": "lagoon",
+    "ink": "white",
+    "face": "tall",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.58,
+    "bass": 1.01,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_notes_him_515745.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "notes_him",
+   "seed": 515745,
+   "window": [
+    87.95,
+    96.52
+   ],
+   "plan": {
+    "caption": "grip tape has eaten more of my shoes than i have eaten food this week",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m084",
+    "kind": "self",
+    "look": "meadow",
+    "ink": "white",
+    "face": "strong",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.84,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "offers": {
@@ -1476,7 +1544,6 @@
     "m083",
     "m084",
     "m086",
-    "m087",
     "m089",
     "m090",
     "m092",
@@ -1491,8 +1558,7 @@
     "m109",
     "m110",
     "m113",
-    "m114",
-    "m116"
+    "m114"
    ],
    "kind": [
     "song",

@@ -19310,6 +19310,64 @@
     ]
    ],
    "clip": "hook_40.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "notta_problem",
+   "file": "notta-problem_notta_a1-2_lofi_238639.mp4",
+   "song": "notta-problem",
+   "section": "notta_a1-2",
+   "style": "lofi",
+   "seed": 238639,
+   "window": [
+    115.79,
+    124.96
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     115.79,
+     124.96
+    ],
+    "scenes": [
+     "flat"
+    ],
+    "people": [
+     "a"
+    ],
+    "footage": [
+     "notta_a1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "chrome": "win95",
+    "wall": "grad",
+    "theme": "wine",
+    "pop": "3",
+    "tint": "0.0",
+    "pace": "1",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.6,
+    "bass": 0.97,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "notta_a1"
+   ],
+   "segments": [
+    [
+     "notta_a1",
+     115.79,
+     125.02
+    ]
+   ],
+   "clip": "hook_26.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",

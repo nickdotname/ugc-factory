@@ -53,7 +53,42 @@
     "traffic",
     "tree",
     "treerain",
-    "upward"
+    "upward",
+    "algorithm",
+    "bought",
+    "cartest",
+    "clearance",
+    "collab",
+    "deal",
+    "demos",
+    "ego",
+    "exposure",
+    "final",
+    "finish",
+    "forfree",
+    "gear",
+    "ghost",
+    "guaranteed",
+    "guitars",
+    "loud",
+    "makeitpop",
+    "minimum",
+    "momstreams",
+    "perstream",
+    "phones",
+    "plugins",
+    "presave",
+    "refresh",
+    "reverb",
+    "samplepack",
+    "signed",
+    "snippets",
+    "speakers",
+    "stems",
+    "tweak",
+    "typebeat",
+    "unfinished",
+    "vinyl"
    ],
    "caption": [
     "pop",
@@ -1058,6 +1093,132 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_lowpoly_682076.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "lowpoly",
+   "seed": 682076,
+   "window": [
+    152.55,
+    164.55
+   ],
+   "plan": {
+    "caption": "what if gravity stayed off until you finished your song",
+    "story": "finish",
+    "rule": "float",
+    "steps": 4,
+    "hush": 0.4,
+    "step_sec": [
+     0.67,
+     2.8,
+     4.5,
+     6.23
+    ],
+    "payoff_sec": 8.37,
+    "engine": "town",
+    "voice_sec": [
+     [
+      0.1,
+      3.25
+     ],
+     [
+      8.42,
+      11.27
+     ],
+     [
+      4.58,
+      5.67
+     ],
+     [
+      6.31,
+      7.48
+     ]
+    ]
+   },
+   "knobs": {
+    "story": "finish",
+    "light": "golden",
+    "voice": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.8,
+    "bass": 0.49,
+    "other": 0.27
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_lowpoly_683717.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "lowpoly",
+   "seed": 683717,
+   "window": [
+    138.69,
+    152.44
+   ],
+   "plan": {
+    "caption": "what if every speaker you added made the show louder",
+    "story": "speakers",
+    "rule": "stack",
+    "steps": 4,
+    "hush": 0.4,
+    "step_sec": [
+     0.67,
+     2.97,
+     5.83,
+     8.1
+    ],
+    "payoff_sec": 10.4,
+    "engine": "town",
+    "voice_sec": [
+     [
+      0.1,
+      3.04
+     ],
+     [
+      10.45,
+      13.23
+     ],
+     [
+      3.19,
+      4.2
+     ],
+     [
+      5.91,
+      7.1
+     ],
+     [
+      8.18,
+      9.19
+     ]
+    ]
+   },
+   "knobs": {
+    "story": "speakers",
+    "light": "day",
+    "voice": "on",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.87,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -1080,40 +1241,42 @@
  "offers": {
   "lowpoly": {
    "story": [
-    "bath",
-    "blink",
-    "bored",
-    "break",
-    "bro",
-    "carsrain",
-    "cold",
-    "complain",
-    "cry",
-    "december",
-    "drivesafe",
+    "algorithm",
+    "bought",
+    "cartest",
+    "clearance",
+    "collab",
+    "deal",
+    "demos",
     "drop",
-    "fiveminutes",
-    "gymday",
-    "honk",
-    "houserain",
-    "itfits",
-    "lie",
-    "monday",
-    "nights",
-    "packages",
-    "parking",
-    "planted",
-    "rainweek",
-    "rent",
-    "roommates",
-    "shower",
-    "smallworld",
-    "sneeze",
-    "thermostat",
-    "traffic",
-    "tree",
-    "treerain",
-    "upward"
+    "ego",
+    "exposure",
+    "final",
+    "finish",
+    "forfree",
+    "gear",
+    "ghost",
+    "guaranteed",
+    "guitars",
+    "loud",
+    "makeitpop",
+    "minimum",
+    "momstreams",
+    "perstream",
+    "phones",
+    "plugins",
+    "presave",
+    "refresh",
+    "reverb",
+    "samplepack",
+    "signed",
+    "snippets",
+    "speakers",
+    "stems",
+    "tweak",
+    "typebeat",
+    "unfinished",
+    "vinyl"
    ],
    "caption": [
     "pop",

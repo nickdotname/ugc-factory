@@ -2317,6 +2317,187 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_ascii_758823.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "ascii",
+   "seed": 758823,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": {
+    "looks": {
+     "subway_band": "green",
+     "subway_stripe": "orange",
+     "pixel_camera": "left",
+     "pixel_zoom": "near"
+    }
+   },
+   "knobs": {
+    "scene": "subway",
+    "pixel_cuts": "bars",
+    "pixel_sky": "dawn",
+    "pixel_weather": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_ascii_655985.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "ascii",
+   "seed": 655985,
+   "window": [
+    133.41,
+    143.7
+   ],
+   "plan": {
+    "looks": {
+     "hoops_paint": "blue",
+     "hoops_wall": "brick",
+     "pixel_camera": "right",
+     "pixel_zoom": "wide"
+    }
+   },
+   "knobs": {
+    "scene": "hoops",
+    "pixel_cuts": "none",
+    "pixel_sky": "dusk",
+    "pixel_weather": "snow",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.65,
+    "bass": 0.73,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_ascii_409068.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "ascii",
+   "seed": 409068,
+   "window": [
+    76.11,
+    89.14
+   ],
+   "plan": {
+    "looks": {
+     "bridge_season": "late",
+     "bridge_roof": "red",
+     "pixel_camera": "right",
+     "pixel_zoom": "near"
+    }
+   },
+   "knobs": {
+    "scene": "bridge",
+    "pixel_cuts": "none",
+    "pixel_sky": "dusk",
+    "pixel_weather": "snow",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.7,
+    "bass": 0.82,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_ascii_999095.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "ascii",
+   "seed": 999095,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "looks": {
+     "court_surface": "hard",
+     "court_rally": "crosscourt",
+     "court_kit": "2",
+     "court_crowd": "4",
+     "pixel_camera": "right",
+     "pixel_zoom": "near"
+    }
+   },
+   "knobs": {
+    "scene": "court",
+    "pixel_cuts": "none",
+    "pixel_sky": "dawn",
+    "pixel_weather": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_ascii_484040.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "ascii",
+   "seed": 484040,
+   "window": [
+    213.49,
+    225.34
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "galaxy",
+    "ramp": "blocks",
+    "palette": "scene",
+    "layout": "code",
+    "sparks": "1.0",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.63,
+    "bass": 0.78,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -2324,11 +2505,11 @@
    "scene": {
     "planet": 0.0,
     "boulder": 0.0,
-    "jelly": 1.0,
+    "jelly": 0.0,
     "aurora": 0.0,
     "daisies": 0.0,
     "galaxy": 4.0,
-    "goldfish": 1.0,
+    "goldfish": 0.0,
     "wild": 0.0,
     "bridge": 4.0,
     "court": 5.0,
@@ -2344,7 +2525,7 @@
     "blocks": 1.0,
     "classic": 1.0,
     "dense": 1.0,
-    "texture": 1.0
+    "texture": 4.0
    },
    "layout": {
     "code": 3.0,

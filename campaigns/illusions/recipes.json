@@ -1911,6 +1911,186 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_illusion_857012.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 857012,
+   "window": [
+    42.31,
+    61.17
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "teapot",
+    "palette": "acid",
+    "ask": "which",
+    "phase": "pct",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.39,
+    "bass": 0.85,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_illusion_645600.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 645600,
+   "window": [
+    68.27,
+    75.29
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "hourglass",
+    "palette": "ember",
+    "ask": "flip",
+    "phase": "secs",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.65,
+    "bass": 0.81,
+    "other": 0.43
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_illusion_296571.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 296571,
+   "window": [
+    23.21,
+    35.28
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "key",
+    "palette": "acid",
+    "ask": "sure",
+    "phase": "secs",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.73,
+    "bass": 0.34,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_illusion_911881.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "illusion",
+   "seed": 911881,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "acid",
+    "phase": "pct",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s02_illusion_270876.mp4",
+   "song": "recess-rewind",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 270876,
+   "window": [
+    17.83,
+    35.57
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "walker",
+    "palette": "acid",
+    "phase": "secs",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_illusion_579669.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 579669,
+   "window": [
+    65.57,
+    71.5
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "candy",
+    "phase": "secs",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.9,
+    "bass": 0.67,
+    "other": 0.7
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {

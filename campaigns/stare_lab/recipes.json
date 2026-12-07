@@ -1015,6 +1015,125 @@
    },
    "lyrics_proven": true,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "prologue",
+   "file": "prologue_s09_stare_704526.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "stare",
+   "seed": 704526,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "desert",
+    "hold": "short",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_stare_441860.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "stare",
+   "seed": 441860,
+   "window": [
+    50.6,
+    75.35
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "beach",
+    "hold": "long",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.55,
+    "bass": 0.84,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "prologue",
+   "file": "prologue_s03_hue_732897.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "hue",
+   "seed": 732897,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "munker",
+    "set": "rc_pink",
+    "page": "dark",
+    "flip": "false",
+    "shape": "sphere",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_hue_571519.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "hue",
+   "seed": 571519,
+   "window": [
+    181.34,
+    224.45
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "bezold",
+    "set": "cobalt",
+    "page": "dark",
+    "flip": "false",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.11,
+    "drums": 0.1,
+    "bass": 0.42,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -1071,9 +1190,9 @@
     "munker"
    ],
    "set": [
-    "gm_grey",
-    "rc_grey",
-    "yb_grey"
+    "cobalt",
+    "crimson",
+    "emerald"
    ],
    "page": [
     "dark",

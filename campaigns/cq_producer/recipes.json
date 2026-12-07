@@ -20939,6 +20939,115 @@
     ]
    ],
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_producer_552077.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "producer",
+   "seed": 552077,
+   "window": [
+    123.21,
+    138.02
+   ],
+   "plan": {
+    "story": "strip",
+    "first": "Drums",
+    "steps": [
+     [
+      123.21,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "FULL MIX"
+     ],
+     [
+      126.173,
+      [
+       "Drums"
+      ],
+      "DRUMS ONLY"
+     ],
+     [
+      129.136,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "ALL BACK IN"
+     ]
+    ],
+    "drop": 129.136,
+    "line": "the drum track on its own, then back in",
+    "pal": [
+     [
+      250,
+      250,
+      250
+     ],
+     [
+      255,
+      210,
+      60
+     ],
+     [
+      90,
+      220,
+      160
+     ],
+     [
+      255,
+      120,
+      200
+     ]
+    ],
+    "bg": [
+     12,
+     13,
+     17
+    ],
+    "punch": 0.03,
+    "caption": "inter",
+    "segs": [
+     [
+      123.21,
+      [
+       null,
+       110
+      ],
+      0,
+      []
+     ]
+    ],
+    "hook": "the drum track on its own, then back in",
+    "hook_angle": "story",
+    "hook_mode": "story",
+    "faces": false
+   },
+   "knobs": {
+    "story": "strip",
+    "colours": "1",
+    "first": "Drums",
+    "punch": "0.03",
+    "caption": "inter",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.76,
+    "bass": 0.74,
+    "other": 0.75
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
