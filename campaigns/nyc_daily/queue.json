@@ -42,9 +42,9 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-102b98e6-30c6-4545-bc3a-7343e27bbb85",
           "last_error": null,
           "scheduled_for": "2026-12-08T18:15:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "the streets were built for this tempo\nnew york life · nyc memes · living in nyc · new york city\n🎧 Evil Close Quarters – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
