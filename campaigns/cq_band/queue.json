@@ -1,60 +1,6 @@
 {
-  "generated_at": "2026-12-06T13:44:24.501888Z",
+  "generated_at": "2026-12-07T08:36:10.799636Z",
   "items": [
-    {
-      "id": "3a1713e7-a456-4e71-b0f0-9f1c716e5809",
-      "scheduled_for": "2026-12-05T09:50:00-05:00",
-      "rendered_at": "2026-12-05T13:31:06.873319Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-05/3a1713e7-a456-4e71-b0f0-9f1c716e5809.mp4",
-      "caption": "lesson 13 of 15. class is in session.\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
-      "title": null,
-      "parts": {
-        "hook": "hook_27.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.519,
-        "anchor_y": 0.723,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "EDUCATION is out now. Won't Be the Same Again is just one of them, link in bio",
-      "caption_knobs": {},
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-a0c016a8-de1d-4f72-bb01-c78701282320",
-          "last_error": null,
-          "scheduled_for": "2026-12-07T16:50:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "lesson 13 of 15. class is in session.\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nWon't Be the Same Again is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "5feb3e10-2ec0-4de3-a2af-f866bf5fcca1",
       "scheduled_for": "2026-12-06T09:50:00-05:00",
@@ -164,60 +110,6 @@
       "last_error": null
     },
     {
-      "id": "3c5fe497-c004-47ce-9286-96f1e4e1b877",
-      "scheduled_for": "2026-12-06T16:50:00-05:00",
-      "rendered_at": "2026-12-06T13:44:24.501888Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-06/3c5fe497-c004-47ce-9286-96f1e4e1b877.mp4",
-      "caption": "the start menu of your feelings\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
-      "title": null,
-      "parts": {
-        "hook": "hook_20.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.268,
-        "anchor_y": 0.419,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "Won't Be the Same Again, from EDUCATION. the whole album is linked in our bio",
-      "caption_knobs": {},
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-eb06c4da-865b-4042-a555-bc5245640176",
-          "last_error": null,
-          "scheduled_for": "2026-12-07T20:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the start menu of your feelings\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Won't Be the Same Again: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "52ed9318-9111-4f6a-b7b0-130356913abe",
       "scheduled_for": "2026-12-06T20:20:00-05:00",
       "rendered_at": "2026-12-06T13:44:24.501888Z",
@@ -264,6 +156,50 @@
       ],
       "captions": {
         "instagram": "your new favourite band. you're welcome\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nNotta Problem is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "9ef25610-67b1-4268-bd9b-368b2bc3ec92",
+      "scheduled_for": "2026-12-07T16:50:00-05:00",
+      "rendered_at": "2026-12-07T08:36:10.799636Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-07/9ef25610-67b1-4268-bd9b-368b2bc3ec92.mp4",
+      "caption": "every word, typed out\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "title": null,
+      "parts": {
+        "hook": "hook_23.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.354,
+        "anchor_y": 0.695,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "full_ride",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "Full Ride is on EDUCATION, our album about college at NYU. out now everywhere 🎧",
+      "caption_knobs": {},
+      "posts": [],
+      "captions": {
+        "instagram": "every word, typed out\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
       "status": "pending",
