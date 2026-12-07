@@ -128,17 +128,33 @@ def fetch():
         except Exception as exc:
             print('  - %s: %s' % (p['key'], exc), flush=True)
         time.sleep(0.5)
-    if new:
-        r = subprocess.run(['gh', 'api', 'repos/%s/releases/tags/%s' % (REPO, RELEASE)], capture_output=True)
-        if r.returncode:
-            subprocess.run(['gh', 'api', '-X', 'POST', 'repos/%s/releases' % REPO, '-f', 'tag_name=' + RELEASE, '-f', 'name=Cover art (public domain, NASA, our own)',
-                            '-f', 'body=Pictures for the ASCII cover-art format. Sources and licences: studio/coverart/index.json'], capture_output=True)
-        files = [os.path.join(CACHE, e['asset']) for e in new]
-        subprocess.run(['gh', 'release', 'upload', RELEASE, '-R', REPO, '--clobber'] + files, check=True)
+    if new: upload([os.path.join(CACHE, e['asset']) for e in new])
     idx['pictures'].sort(key=lambda e: e['key'])
     os.makedirs(DIR, exist_ok=True)
     with open(INDEX, 'w') as f: json.dump(idx, f, indent=1, ensure_ascii=False); f.write('\n')
     print('%d new, %d in all' % (len(new), len(idx['pictures'])))
+
+
+def _api(method, url, data=None, ctype='application/json'):
+    """GitHub REST with the job's token (gh's release commands have failed on the ubuntu26 runners)."""
+    tok = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN')
+    req = urllib.request.Request(url, data=data, method=method, headers={'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json',
+                                                                          'Content-Type': ctype, 'User-Agent': 'ugc-factory'})
+    with urllib.request.urlopen(req, timeout=120) as r: return json.loads(r.read() or b'{}')
+
+
+def upload(files):
+    api = 'https://api.github.com/repos/%s/releases' % REPO
+    try: rel = _api('GET', api + '/tags/' + RELEASE)
+    except urllib.error.HTTPError:
+        rel = _api('POST', api, json.dumps(dict(tag_name=RELEASE, name='Cover art (public domain, NASA, our own)',
+                                                 body='Pictures for the ASCII cover-art format. Sources and licences: studio/coverart/index.json')).encode())
+    have = {a['name']: a['id'] for a in rel.get('assets', [])}
+    for f in files:
+        name = os.path.basename(f)
+        if name in have: _api('DELETE', api + '/assets/%d' % have[name])
+        _api('POST', 'https://uploads.github.com/repos/%s/releases/%d/assets?name=%s' % (REPO, rel['id'], name), open(f, 'rb').read(), 'image/jpeg')
+        print('  uploaded', name, flush=True)
 
 
 def path(key):
