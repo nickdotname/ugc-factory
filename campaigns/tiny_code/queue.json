@@ -39,9 +39,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-44f3a0c1-9769-49ec-8b37-d5e716bb3384",
           "last_error": null,
           "scheduled_for": "2026-12-07T12:55:00-05:00"
         }
@@ -50,7 +50,7 @@
         "instagram": "a picture you could fit in a tweet\n🎧 Notta Problem – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
