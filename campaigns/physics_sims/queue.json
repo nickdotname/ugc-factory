@@ -213,9 +213,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d1e690eb-7ee2-443a-974a-b83f3e482219",
           "last_error": null,
           "scheduled_for": "2026-12-08T14:37:00-05:00"
         }
@@ -224,7 +224,7 @@
         "instagram": "solved backwards from the drums: each wall it reaches is a hit you hear\nbouncing ball · circle · gravity simulation · satisfying\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Suspended: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
