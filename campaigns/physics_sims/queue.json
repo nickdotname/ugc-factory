@@ -97,9 +97,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7fcd493a-74ba-4589-909a-f6c126385f26",
           "last_error": null,
           "scheduled_for": "2026-12-07T19:01:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "the ball falls under gravity and still lands on every drum hit\n[escape the rings] [bouncing ball] [physics simulation] [satisfying]\n🎧 Prologue: Before – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
