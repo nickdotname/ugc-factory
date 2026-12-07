@@ -37,12 +37,23 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "cover_at_ms": null,
+      "posts": [
+        {
+          "account": "glitch_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-07T18:08:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "space footage or our own clips, cut to the music\ndatamosh · nasa footage · space · glitch art\n🎧 Notta Problem – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -83,7 +94,18 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "cover_at_ms": null,
+      "posts": [
+        {
+          "account": "glitch_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "signal lost / signal found\ndatamosh · rocket league · glitch effect · glitch art\n🎧 Myth of Sisyphus – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
