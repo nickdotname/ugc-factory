@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T13:44:43.526694Z",
+  "generated_at": "2026-12-07T08:32:21.333448Z",
   "items": [
     {
       "id": "34a3f1b9-56df-49a6-a3e9-5bada668118c",
@@ -58,11 +58,11 @@
       "last_error": null
     },
     {
-      "id": "fd6f4621-b76d-4102-adf2-8d067da697d7",
-      "scheduled_for": "2026-12-06T17:53:00-05:00",
-      "rendered_at": "2026-12-06T13:44:43.526694Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-06/fd6f4621-b76d-4102-adf2-8d067da697d7.mp4",
-      "caption": "thousands of points, each one flying home\n🎧 Recess (Rewind) – @close__quarters #satisfying #mandala #generativeart #psychedelicart #oddlysatisfying",
+      "id": "5672419b-007c-46d8-b9f8-c0dd0feec315",
+      "scheduled_for": "2026-12-07T17:53:00-05:00",
+      "rendered_at": "2026-12-07T08:32:21.333448Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-07/5672419b-007c-46d8-b9f8-c0dd0feec315.mp4",
+      "caption": "the drums are driving every flash\n🎧 Notta Problem – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
       "title": null,
       "parts": {
         "hook": "hook_06.mp4",
@@ -72,43 +72,31 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.434,
-        "anchor_y": 0.477,
+        "anchor_x": 0.338,
+        "anchor_y": 0.381,
         "rotate_deg": -0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "recess_rewind",
+      "creative": "notta_problem",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Recess (Rewind). band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c15008ab-d3bf-49db-adda-89e65a19c77b",
-          "last_error": null,
-          "scheduled_for": "2026-12-07T17:53:00-05:00"
-        }
-      ],
+      "first_comment": "🎧 the song is Notta Problem by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {},
+      "posts": [],
       "captions": {
-        "instagram": "thousands of points, each one flying home\n🎧 Recess (Rewind) – @close__quarters #satisfying #mandala #generativeart #psychedelicart #oddlysatisfying\n\nstream Recess (Rewind): link in bio"
+        "instagram": "the drums are driving every flash\n🎧 Notta Problem – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
