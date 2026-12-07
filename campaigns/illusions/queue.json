@@ -1,4 +1,269 @@
 {
-  "generated_at": "2026-12-06T13:43:31.563864Z",
-  "items": []
+  "generated_at": "2026-12-07T08:32:37.078941Z",
+  "items": [
+    {
+      "id": "5a835c31-55fc-4f6b-8c38-e1354526ebdc",
+      "scheduled_for": "2026-12-07T12:20:00-05:00",
+      "rendered_at": "2026-12-07T08:32:37.078941Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-07/5a835c31-55fc-4f6b-8c38-e1354526ebdc.mp4",
+      "caption": "two people watching the same screen can see two different things here\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.675,
+        "anchor_y": 0.272,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Epilogue: Dismissal, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "posts": [],
+      "captions": {
+        "instagram": "two people watching the same screen can see two different things here\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Epilogue: Dismissal: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "21e38f4c-a884-4ac0-abcd-a7ce6d74d3f9",
+      "scheduled_for": "2026-12-07T14:10:00-05:00",
+      "rendered_at": "2026-12-07T08:32:37.078941Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-07/21e38f4c-a884-4ac0-abcd-a7ce6d74d3f9.mp4",
+      "caption": "it is doing exactly one thing. count how many you see\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.668,
+        "anchor_y": 0.279,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Won't Be the Same Again by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {},
+      "posts": [],
+      "captions": {
+        "instagram": "it is doing exactly one thing. count how many you see\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nWon't Be the Same Again is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "4d3e91de-d641-4c2d-b9bc-6c23c8b8e133",
+      "scheduled_for": "2026-12-07T16:00:00-05:00",
+      "rendered_at": "2026-12-07T08:32:37.078941Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-07/4d3e91de-d641-4c2d-b9bc-6c23c8b8e133.mp4",
+      "caption": "your brain made a decision here without asking you\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.328,
+        "anchor_y": 0.705,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Myth of Sisyphus — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "posts": [],
+      "captions": {
+        "instagram": "your brain made a decision here without asking you\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Myth of Sisyphus"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "8788507e-e5de-4e81-b95c-6b172594291a",
+      "scheduled_for": "2026-12-07T17:50:00-05:00",
+      "rendered_at": "2026-12-07T08:32:37.078941Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-07/8788507e-e5de-4e81-b95c-6b172594291a.mp4",
+      "caption": "try to see it the other way. now try to stop\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.626,
+        "anchor_y": 0.377,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "posts": [],
+      "captions": {
+        "instagram": "try to see it the other way. now try to stop\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Evil Close Quarters: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "aa5b9e88-8a11-4174-a336-df299822ea8f",
+      "scheduled_for": "2026-12-07T19:40:00-05:00",
+      "rendered_at": "2026-12-07T08:32:37.078941Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-07/aa5b9e88-8a11-4174-a336-df299822ea8f.mp4",
+      "caption": "it is doing exactly one thing. count how many you see\n🎧 Subway Maintenance – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.685,
+        "anchor_y": 0.462,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Subway Maintenance by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {},
+      "posts": [],
+      "captions": {
+        "instagram": "it is doing exactly one thing. count how many you see\n🎧 Subway Maintenance – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nSubway Maintenance is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "6c8f38e8-9769-4703-97e2-daa9730a16d7",
+      "scheduled_for": "2026-12-07T21:30:00-05:00",
+      "rendered_at": "2026-12-07T08:32:37.078941Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-07/6c8f38e8-9769-4703-97e2-daa9730a16d7.mp4",
+      "caption": "you are not seeing what is on the screen\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.377,
+        "anchor_y": 0.672,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Recess (Rewind) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "posts": [],
+      "captions": {
+        "instagram": "you are not seeing what is on the screen\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Recess (Rewind)"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }
