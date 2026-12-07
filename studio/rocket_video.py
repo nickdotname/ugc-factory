@@ -47,6 +47,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import beat as audio
 import knobs as K
+import credit as _credit
 import polish as _polish
 import rocket_lib as lib
 import hook as _hook
@@ -235,9 +236,10 @@ class Video:
         if since < 0.07 and seg[0] > 0: img = img * 0.5 + 127                 # a flash on the cut (and into the replay)
         if self.snare[i] > 0.7: img *= 1.08
         im = Image.fromarray(cv2.cvtColor(np.clip(img, 0, 255).astype(np.uint8), cv2.COLOR_BGR2RGB)); d = ImageDraw.Draw(im)
-        tw = d.textlength(self.credit, font=self.f_credit)
-        d.rounded_rectangle([W / 2 - tw / 2 - 18, H - 470, W / 2 + tw / 2 + 18, H - 424], 20, fill=(0, 0, 0))
-        d.text((W / 2, H - 447), self.credit, font=self.f_credit, fill=(245, 245, 245), anchor='mm')
+        if self.credit:                                                       # '' on frames the `credit` knob leaves it off (studio/credit.py)
+            tw = d.textlength(self.credit, font=self.f_credit)
+            d.rounded_rectangle([W / 2 - tw / 2 - 18, H - 470, W / 2 + tw / 2 + 18, H - 424], 20, fill=(0, 0, 0))
+            d.text((W / 2, H - 447), self.credit, font=self.f_credit, fill=(245, 245, 245), anchor='mm')
         return _hook.draw_hold(np.asarray(im), self.line, 1.0, LINE_Y)       # full strength from frame 0 (the cover)
 
     def render(self, out):
@@ -342,6 +344,8 @@ def label(asset, pairs):
         k, v = kv.split('=', 1); c[k] = float(v) if k == 'at' else v
     save(idx); print(c['asset'], {k: c.get(k) for k in ('at', 'event', 'clock', 'score', 'line')}, '->', repr(situation(c)))
 
+
+_credit.attach(Video, 'rocket')      # the `credit` knob: the song named on screen, small, at the end, both or not (studio/credit.py)
 
 if __name__ == '__main__':
     if sys.argv[1:2] == ['label']: label(sys.argv[2], sys.argv[3:]); sys.exit()

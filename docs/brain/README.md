@@ -25,6 +25,7 @@ Playbooks (step by step):
 - [[new-format]]: a new video style
 - [[health-check]]: is everything posting? what to look at, in order
 - [[add-youtube-channel]]: a YouTube channel posting Shorts through the direct publisher
+- [[spotify-canvas]]: Spotify Canvas loops for the 15 tracks (the workflow, then the upload steps)
 - [[narration]]: the AI narration on what.if.town (voice, ducking, disclosure)
 - [[operator-checklist-2026-11-27]]: the hand steps left after the 2026-11-26 review (tokens, audio pages, link worker, Google)
 

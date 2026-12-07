@@ -13,6 +13,7 @@ All times New York (UTC−5 in winter). Back to [[README]].
 | 17:45 20:45 | 22:45 01:45 | `factreel.yml` | fact reels: nostalgia, and psychedelic.station with non-drug specs only; booked ≥ 60 min from the account's other posts |
 | 01:30 | 06:30 | `metrics.yml` | every account's per-post numbers → `campaigns/<c>/posts.json` (Buffer too: the only run that spends Buffer requests; campaigns whose accounts all post directly skip Buffer) |
 | every 3 h | 00:30 03:30 09:30 12:30 15:30 18:30 21:30 | `metrics.yml --instagram-only` | the Instagram accounts' numbers, so the dashboard and [[learning]] are never more than a few hours behind |
+| by hand | | `canvas.yml` | Spotify Canvas loops for the 15 tracks (`studio/canvas.py`) into a release `canvas-<date>-<run>`; [[spotify-canvas]] |
 | Mon 04:41 | 09:41 Mon | `footage.yml` | grows the public-domain footage library ([[footage]]) |
 | Mon/Thu | | `retro.yml` | PS2-style clips made on Kaggle GPUs for retro.vibes.arcade |
 
@@ -30,7 +31,7 @@ moving render to 08:30 UTC, after studio).
 - `campaigns/<c>/queue.json`: rendered posts waiting for a slot. `history.json`: what was used (dedupe).
   `posts.json`: published posts and their numbers. `recipes.json`: what each library video was made of (knobs).
 - `outbox/igo-*.json`: Instagram posts booked for a slot (status QUEUED → PUBLISHING → PUBLISHED).
-- `cqdash/data.json`: the dashboard's numbers.
+- `cqdash/data.json`: the dashboard's numbers. `cqdash/repost.md` / `repost.json`: yesterday's best network posts to repost by hand ([[dashboard]]).
 - `studio/weights.json`: what [[learning]] concluded.
 - `studio/songs/<slug>/`: each song's master, stems, lyrics timing, beat grid ([[songs]]).
 

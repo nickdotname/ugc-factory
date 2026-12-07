@@ -39,6 +39,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import beat as audio
 import knobs as K
+import credit as _credit
 import footage
 
 W, H, FPS = 1080, 1920, 30
@@ -539,6 +540,8 @@ class Video:
         used = sorted({e['key'] for _, e, _o in self.clips.plan})
         json.dump(dict(K.record(), footage=used), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
 
+
+_credit.attach(Video, 'vintage')      # the `credit` knob: the song named on screen, small, at the end, both or not (studio/credit.py)
 
 if __name__ == '__main__':
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]

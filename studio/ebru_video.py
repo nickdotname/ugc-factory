@@ -28,6 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import beat as audio
 import knobs as K
+import credit as _credit
 
 W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
 PW = PH = 1000                               # the tray: a square in the middle, clear of Instagram's top and bottom
@@ -326,6 +327,8 @@ class Video:
         rec = K.record(); rec['pictures'] = 'drawn in code (mathematical marbling)'
         json.dump(rec, open(out[:-4] + '.json', 'w')); print('done', out, rec['knobs'])
 
+
+_credit.attach(Video, 'ebru')      # the `credit` knob: the song named on screen, small, at the end, both or not (studio/credit.py)
 
 if __name__ == '__main__':
     w = os.environ.get('CQ_WINDOW'); t0, t1 = (float(x) for x in w.split(',')) if w else (30.0, 52.0)

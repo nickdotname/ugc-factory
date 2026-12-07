@@ -394,3 +394,5 @@ class Video:
 
 import polish as _polish
 Video.frame = _polish.wrap(Video.frame, 'ascii')      # phosphor glow, grain, vignette: studio/polish.py
+import credit as _credit
+_credit.attach(Video, 'ascii', seed_arg=2, song_arg=1, attr='label')      # the `credit` knob (studio/credit.py)

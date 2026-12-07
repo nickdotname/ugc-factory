@@ -70,3 +70,12 @@ Back to [[README]]. Ideas and half-built work, with enough detail to pick up. Ne
 ## Account ideas (from the 2026-11 research)
 More faceless niches, one format per account: gaming (other games we record), more visualisers, historical events
 animated in a distinct style. Don't merge formats into existing accounts; make a new one ([[add-account]]).
+
+## Conversion follow-ups (2026-12-07)
+
+- Show `repost` (data.json) on the dashboard page: a "Repost by hand" tab with the mp4 links (today only in `cqdash/repost.md`).
+- Once `knob:credit` has a winner (LEARNED.md), make it the default; if `end` or `both` wins, also raise the small line on
+  the 26 px styles (angle, depth, ebru, hue, measure, stare, turing, reveal) to 30-32 px and move turing/depth/angle's
+  credit (y 1590-1650) inside the safe area.
+- If Instagram answers `follows` / `profile_visits` for Reels on some accounts, the `fans` share (15%) can go up.
+- The band styles (band, producer, lofi, cursor, cutout, mv) have no `credit` knob: they post on the band's own accounts.

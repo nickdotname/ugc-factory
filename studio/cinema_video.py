@@ -41,6 +41,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import beat as audio
 import knobs as K
+import credit as _credit
 import footage
 import used as _used
 sys.path.append(os.path.join(HERE, 'asciiviz'))     # glyphs.py (the shape letters), after the studio's own modules
@@ -685,7 +686,7 @@ class Video:
         p = (i + 1) / self.n; t = i / FPS
         d.rectangle([self.ox, PIC_Y1 + 6, self.ox + int((W - 2 * self.ox) * p), PIC_Y1 + 9], fill=(120, 120, 128))
         d.text((40, PIC_Y1 + 38), '$ play %s.mp4' % film_name(e), font=self.f_ui, fill=(126, 231, 135), anchor='lm')
-        d.text((40, PIC_Y1 + 76), '%s   %02d:%02d' % (self.credit, int(t) // 60, int(t) % 60), font=self.f_small, fill=(205, 205, 212), anchor='lm')
+        d.text((40, PIC_Y1 + 76), ('%s   %02d:%02d' % (self.credit, int(t) // 60, int(t) % 60)).strip(), font=self.f_small, fill=(205, 205, 212), anchor='lm')
         if i < 2 * FPS + 10:                                                  # the film's name and year, two seconds from frame 0, then it fades
             a = int(255 * min(1.0, (2 * FPS + 10 - i) / 10)); hi = LOOKS[self.look][2]
             lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
@@ -733,6 +734,7 @@ import polish as _polish
 Video.frame = _polish.wrap(Video.frame, 'ascii')      # phosphor glow, grain, vignette: studio/polish.py
 import opener as _opener
 _opener.attach(Video, 'cinema', None)      # the `opener` knob: what moves in the first 1.2 s (studio/opener.py)
+_credit.attach(Video, 'cinema')      # the `credit` knob: the song named on screen, small, at the end, both or not (studio/credit.py)
 
 if __name__ == '__main__':
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]

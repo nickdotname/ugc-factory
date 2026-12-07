@@ -283,7 +283,10 @@ def render(frame, clock, out, style=None):
     _op = _opener.Opener(os.path.basename(sys.argv[0]).replace('_video.py', ''), int(os.environ.get('CQ_MATH_SEED', '0') or 0),
                          scene=K.CHOSEN.get('topic'), bars=K.CHOSEN.get('bars'))
     if _op: _raw = (lambda fr: lambda i: _op(fr(i), i))(frame)
-    _polished = lambda i: polish.look(_raw(i), _look, i)
+    import credit as _credit                                        # the `credit` knob's end card (studio/credit.py); the small line
+    _cr = _credit.Credit(os.path.basename(sys.argv[0]).replace('_video.py', ''), int(os.environ.get('CQ_MATH_SEED', '0') or 0),   # in the top band stays
+                         clock.n, os.path.join(audio.SONGS, clock.slug), own=True, switch=False)
+    _polished = lambda i: _cr(polish.look(_raw(i), _look, i), i)
     if getattr(clock, 'loop', False):
         first = []
         def frame(i):

@@ -41,6 +41,7 @@ SKIP = 3          # exit code for "this stretch makes no video": studio/nightly.
 sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import beat as audio
 import knobs as K
+import credit as _credit
 import polish as _polish
 
 W, H = 1080, 1920
@@ -1222,6 +1223,8 @@ def dead_air(hits, n, first=1.2, gap=4.0):
     if waits.max() > gap * FPS: return 'a %.1f s wait between collisions' % (waits.max() / FPS)
     return None
 
+
+_credit.attach(Video, 'physics')      # the `credit` knob: the song named on screen, small, at the end, both or not (studio/credit.py)
 
 if __name__ == '__main__':
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]
