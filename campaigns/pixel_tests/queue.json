@@ -1,62 +1,6 @@
 {
-  "generated_at": "2026-12-07T08:34:07.067902Z",
+  "generated_at": "2026-12-07T15:48:03.104651Z",
   "items": [
-    {
-      "id": "05855a5d-82c6-43d6-9bdf-4d5f22940c50",
-      "scheduled_for": "2026-12-05T16:13:00-05:00",
-      "rendered_at": "2026-12-05T13:30:24.656412Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-05/05855a5d-82c6-43d6-9bdf-4d5f22940c50.mp4",
-      "caption": "every move in this lands on the drums\nshell game · cup game · pixel art · 8 bit\n🎧 Suspended – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.732,
-        "anchor_y": 0.379,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "suspended",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Suspended by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-099510b2-865e-4c4e-bcd7-076b751090ff",
-          "last_error": null,
-          "scheduled_for": "2026-12-07T12:33:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "every move in this lands on the drums\nshell game · cup game · pixel art · 8 bit\n🎧 Suspended – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nSuspended is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "19fd30a9-a0ad-4e00-b868-ea0e563a057e",
       "scheduled_for": "2026-12-06T12:33:00-05:00",
@@ -114,113 +58,47 @@
       "last_error": null
     },
     {
-      "id": "129b2a32-c849-4e06-b989-d7f409dd4cf0",
-      "scheduled_for": "2026-12-06T19:53:00-05:00",
-      "rendered_at": "2026-12-06T08:32:56.226036Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-06/129b2a32-c849-4e06-b989-d7f409dd4cf0.mp4",
-      "caption": "one try, then the answer\nmemory test · memory game · pixel art · 8 bit\n🎧 Silver and Gold – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.675,
-        "anchor_y": 0.383,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "silver_and_gold",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Silver and Gold by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d57af758-8a5f-40d6-94f9-e547d4316655",
-          "last_error": null,
-          "scheduled_for": "2026-12-07T16:13:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "one try, then the answer\nmemory test · memory game · pixel art · 8 bit\n🎧 Silver and Gold – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nSilver and Gold is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "0a796086-e53a-40d8-8f2d-e2863d40e9d6",
+      "id": "78202d2b-ebee-424f-bbd9-6a64bf2c1f87",
       "scheduled_for": "2026-12-07T12:33:00-05:00",
-      "rendered_at": "2026-12-06T13:44:57.696945Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-06/0a796086-e53a-40d8-8f2d-e2863d40e9d6.mp4",
-      "caption": "a test that keeps time\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "rendered_at": "2026-12-07T15:48:03.104651Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-07/78202d2b-ebee-424f-bbd9-6a64bf2c1f87.mp4",
+      "caption": "sound on. the beat gives it away\ncounting test · fireworks · pixel art · 8 bit\n🎧 Won't Be the Same Again – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
       "title": null,
       "parts": {
-        "hook": "hook_05.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.421,
-        "anchor_y": 0.254,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "anchor_x": 0.54,
+        "anchor_y": 0.67,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
+      "first_comment": "song: Won't Be the Same Again by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "line"
       },
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e85b4aea-c9e1-4253-89fd-7f639108070c",
-          "last_error": null,
-          "scheduled_for": "2026-12-07T19:53:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "a test that keeps time\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Evil Close Quarters: link in bio"
+        "instagram": "sound on. the beat gives it away\ncounting test · fireworks · pixel art · 8 bit\n🎧 Won't Be the Same Again – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Won't Be the Same Again"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
