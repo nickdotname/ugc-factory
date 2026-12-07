@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-07T11:10:24.366113Z",
+  "generated_at": "2026-12-07T15:44:23.785211Z",
   "items": [
     {
-      "id": "74372aae-9c41-465e-bdd5-dc268491345c",
+      "id": "ff488182-0288-40b9-84e2-9a4cf1059a23",
       "scheduled_for": "2026-12-07T18:15:00-05:00",
-      "rendered_at": "2026-12-07T11:10:24.366113Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-07/74372aae-9c41-465e-bdd5-dc268491345c.mp4",
-      "caption": "the walk home is the best part of the day\n🎧 Notta Problem – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "rendered_at": "2026-12-07T15:44:23.785211Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-07/ff488182-0288-40b9-84e2-9a4cf1059a23.mp4",
+      "caption": "the streets were built for this tempo\nnew york life · nyc memes · living in nyc · new york city\n🎧 Evil Close Quarters – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_07.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.742,
-        "anchor_y": 0.293,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.554,
+        "anchor_y": 0.525,
+        "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
@@ -28,31 +28,21 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "notta_problem",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "the sound is Notta Problem, by @close__quarters. album: EDUCATION",
+      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "line"
       },
-      "posts": [
-        {
-          "account": "nyc_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-a95735fc-c8d7-4151-9b4b-2df2f5cc9ce3",
-          "last_error": null,
-          "scheduled_for": "2026-12-07T18:15:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "the walk home is the best part of the day\n🎧 Notta Problem – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nNotta Problem is out now. link in bio to stream it"
+        "instagram": "the streets were built for this tempo\nnew york life · nyc memes · living in nyc · new york city\n🎧 Evil Close Quarters – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
