@@ -1,56 +1,46 @@
 {
-  "generated_at": "2026-12-07T08:32:04.928891Z",
+  "generated_at": "2026-12-07T15:51:55.647418Z",
   "items": [
     {
-      "id": "c789cb5c-8324-4fd2-9803-82667f8bb9f1",
+      "id": "4b97764e-93c7-4ae7-9866-fcf7c77afd88",
       "scheduled_for": "2026-12-07T18:00:00-05:00",
-      "rendered_at": "2026-12-07T08:32:04.928891Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-07/c789cb5c-8324-4fd2-9803-82667f8bb9f1.mp4",
-      "caption": "read along. the last line is the one.\nNotta Problem by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
+      "rendered_at": "2026-12-07T15:51:55.647418Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-07/4b97764e-93c7-4ae7-9866-fcf7c77afd88.mp4",
+      "caption": "the words land where he says them.\nEvil Close Quarters by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
       "title": null,
       "parts": {
-        "hook": "hook_01.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.53,
-        "anchor_y": 0.342,
+        "anchor_x": 0.556,
+        "anchor_y": 0.581,
         "rotate_deg": -0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "notta_problem",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
       "first_comment": null,
       "caption_knobs": {},
-      "posts": [
-        {
-          "account": "nickdotname_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "6b1678926f5b46a2efe3a9cf",
-          "last_error": null,
-          "scheduled_for": "2026-12-08T18:00:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "read along. the last line is the one.\nNotta Problem by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nstream Notta Problem: link in bio"
+        "instagram": "the words land where he says them.\nEvil Close Quarters by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
