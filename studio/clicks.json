@@ -40,7 +40,7 @@
   "tinycode": 1
  },
  "2026-12-07": {
-  "direct": 5,
+  "direct": 11,
   "other": 7
  },
  "last": {
@@ -70,7 +70,7 @@
   },
   "direct": {
    "app": "browser",
-   "at": "2026-12-07T06:43:59.788Z"
+   "at": "2026-12-07T07:52:56.047Z"
   },
   "earth": {
    "app": "browser",
@@ -155,7 +155,7 @@
   "college": 4,
   "cq": 1,
   "date": 6,
-  "direct": 86,
+  "direct": 92,
   "earth": 6,
   "glitch": 4,
   "her": 4,

@@ -1293,6 +1293,116 @@
     "pexels:34677974"
    ],
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_nyc_23011.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "nyc",
+   "seed": 23011,
+   "window": [
+    138.69,
+    145.57
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "meme",
+    "meme": "31",
+    "mood": "day",
+    "look": "clean",
+    "pace": "bar",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.6,
+    "bass": 0.98,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "pexels:30221464",
+    "pexels:36233953"
+   ],
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_nyc_592369.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "nyc",
+   "seed": 592369,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "meme",
+    "meme": "25",
+    "mood": "snow",
+    "look": "clean",
+    "pace": "bar",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "pexels:19332992",
+    "pexels:34737117",
+    "pexels:37053042"
+   ],
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-07",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_nyc_85945.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "nyc",
+   "seed": 85945,
+   "window": [
+    213.49,
+    219.42
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "meme",
+    "meme": "25",
+    "mood": "snow",
+    "look": "film",
+    "pace": "bar",
+    "opener": "rec",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.57,
+    "bass": 0.75,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "pexels:28858054",
+    "pexels:29934702",
+    "pexels:41381527"
+   ],
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -1369,7 +1479,6 @@
     "7",
     "8",
     "9",
-    "10",
     "11",
     "12",
     "13",
