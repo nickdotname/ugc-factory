@@ -64,6 +64,7 @@ accounts:
 
 posting:
   posts_per_day: 2
+  cover_at_sec: 0          # the grid cover: frame 0 asks the story's question (docs/brain/styles.md town); the auto pick could land on a later shot
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 10

@@ -84,6 +84,9 @@ def _small(raw):
 PROFILE_FIELDS = 'profile_picture_url,followers_count,follows_count,media_count'
 COUNTS = {'followers': 'followers_count', 'follows': 'follows_count', 'media': 'media_count'}
 KEEP_DAYS = 90                                    # days of follower counts kept in cqdash/followers.json
+#: What each account's profile says, for the discoverability check (display name and bio are searched: docs/brain/research/
+#: discoverability.md). Read by handle through business discovery, once a day with the picture; read-only.
+PROFILE_TEXT = {'display_name': 'name', 'bio': 'biography', 'website': 'website'}
 
 
 def profiles(accounts, old, campaign_of_account, hist, now=None):
@@ -101,7 +104,7 @@ def profiles(accounts, old, campaign_of_account, hist, now=None):
     out = {}
     for name, handle in HANDLES.items():
         p = prev.get(name) or {}
-        keep = {'pfp': p.get('pfp'), 'pfp_at': p.get('pfp_at')}
+        keep = {'pfp': p.get('pfp'), 'pfp_at': p.get('pfp_at'), **{k: p.get(k) for k in PROFILE_TEXT}}
         at = p.get('pfp_at')
         if p.get('pfp') and at and (now - datetime.fromisoformat(at.replace('Z', '+00:00'))).total_seconds() < PFP_EVERY:
             out[name] = keep; continue
@@ -119,6 +122,13 @@ def profiles(accounts, old, campaign_of_account, hist, now=None):
                     f = urllib.parse.quote('business_discovery.username(%s){%s}' % (handle, PROFILE_FIELDS))
                     prof = json.loads(_get(GRAPH + str(asker['channel_id']) + '?fields=' + f, os.environ[asker['api_key_secret']])).get('business_discovery') or {}
                 url = prof.get('profile_picture_url')
+                if asker:
+                    try:                             # the name and bio, on their own ask: a refusal never costs the picture
+                        f = urllib.parse.quote('business_discovery.username(%s){%s}' % (handle, ','.join(PROFILE_TEXT.values())))
+                        bd = json.loads(_get(GRAPH + str(asker['channel_id']) + '?fields=' + f, os.environ[asker['api_key_secret']])).get('business_discovery') or {}
+                        keep.update({k: bd.get(fld) for k, fld in PROFILE_TEXT.items() if bd.get(fld) is not None})
+                    except Exception as e:
+                        print('profile text for %s: %s' % (handle, str(e)[:160]))
                 if url:
                     keep.update(pfp=_small(_get(url)), pfp_at=stamp)
                     counts = {k: int(prof[fld]) for k, fld in COUNTS.items() if prof.get(fld) is not None}
@@ -310,6 +320,7 @@ def main(out):
     data = dict(generated=datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z'),
                 accounts=[dict(name=a, handle=HANDLES.get(a, a), campaign=campaign_of_account.get(a),
                                pfp=(prof.get(a) or {}).get('pfp'), pfp_at=(prof.get(a) or {}).get('pfp_at'),
+                               **{k: (prof.get(a) or {}).get(k) for k in PROFILE_TEXT if (prof.get(a) or {}).get(k)},
                                numbers_at=max((r['mt'] for r in rows if r['account'] == a and r['mt']), default=None),
                                **followers(hist, a, today), **(tapped.get(a) or {}))
                           for a in accs],

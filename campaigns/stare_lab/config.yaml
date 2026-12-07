@@ -42,6 +42,7 @@ accounts:
 
 posting:
   posts_per_day: 4            # 2026-12-06 review: stare (colour) 2 + hue (munker/confetti first) 2 a day; 3 until 12-06 (stare 2 + hue 1 a night (studio/nightly.yaml); measure off until stare and hue have 5 posts each
+  cover_at_sec: 1          # the grid cover: the question ("which blue is brighter?"), never the reveal the auto pick can land on (src/cover.py)
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 10
