@@ -41,18 +41,18 @@
         {
           "account": "fourier_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-07T18:22:00-05:00"
         }
       ],
       "captions": {
         "instagram": "Fourier said any closed shape is a sum of circles. here is a country to prove it\nfourier series · country outline · math art · epicycle drawing\n🎧 Prologue: Before – @close__quarters #geography #maps #fourier #mathart #countries\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
