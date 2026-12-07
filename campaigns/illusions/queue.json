@@ -35,12 +35,22 @@
       "variants": {},
       "first_comment": "the sound is Epilogue: Dismissal, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-07T14:10:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "two people watching the same screen can see two different things here\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Epilogue: Dismissal: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -79,7 +89,17 @@
       "variants": {},
       "first_comment": "song: Won't Be the Same Again by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {},
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "it is doing exactly one thing. count how many you see\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
@@ -123,7 +143,17 @@
       "variants": {},
       "first_comment": "♪ Myth of Sisyphus — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "your brain made a decision here without asking you\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Myth of Sisyphus"
       },
@@ -167,7 +197,17 @@
       "variants": {},
       "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "try to see it the other way. now try to stop\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Evil Close Quarters: link in bio"
       },
@@ -211,7 +251,17 @@
       "variants": {},
       "first_comment": "song: Subway Maintenance by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {},
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "it is doing exactly one thing. count how many you see\n🎧 Subway Maintenance – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nSubway Maintenance is out now. link in bio to stream it"
       },
@@ -255,7 +305,17 @@
       "variants": {},
       "first_comment": "♪ Recess (Rewind) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "you are not seeing what is on the screen\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Recess (Rewind)"
       },
