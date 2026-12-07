@@ -41,9 +41,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-53d36a67-ba21-4575-bcfc-ca238ae631ac",
           "last_error": null,
           "scheduled_for": "2026-12-07T18:07:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "the colour around a thing changes the colour you see. not the colour it is\nconfetti illusion · color illusion · same color illusion · optical illusion\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
