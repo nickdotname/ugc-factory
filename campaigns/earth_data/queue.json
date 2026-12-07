@@ -147,9 +147,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9bb30642-6a6e-4e71-840a-12563da663e3",
           "last_error": null,
           "scheduled_for": "2026-12-08T14:47:00-05:00"
         }
@@ -158,7 +158,7 @@
         "instagram": "the sun on the globe is where the sun really was\n🎧 Won't Be the Same Again – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
