@@ -39,9 +39,9 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d47ecc77-9064-42c7-9115-170a2b14292c",
           "last_error": null,
           "scheduled_for": "2026-12-08T17:42:00-05:00"
         }
@@ -50,7 +50,7 @@
         "instagram": "the details are the whole point\n🎧 Won't Be the Same Again – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
