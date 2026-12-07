@@ -156,9 +156,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d656e654-905c-452d-a784-81ed9b0cc021",
           "last_error": null,
           "scheduled_for": "2026-12-08T12:24:00-05:00"
         }
@@ -167,7 +167,7 @@
         "instagram": "one turn at a time, it remembers its shape\n🎧 Recess (Rewind) – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Recess (Rewind): link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
