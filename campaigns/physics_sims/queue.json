@@ -37,6 +37,7 @@
       "caption_knobs": {
         "kw": "brackets"
       },
+      "cover_at_ms": null,
       "posts": [
         {
           "account": "physics_ig",
@@ -93,6 +94,7 @@
       "caption_knobs": {
         "kw": "none"
       },
+      "cover_at_ms": null,
       "posts": [
         {
           "account": "physics_ig",
@@ -149,6 +151,7 @@
       "caption_knobs": {
         "kw": "none"
       },
+      "cover_at_ms": null,
       "posts": [
         {
           "account": "physics_ig",
@@ -205,22 +208,23 @@
       "caption_knobs": {
         "kw": "line"
       },
+      "cover_at_ms": null,
       "posts": [
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-08T14:37:00-05:00"
         }
       ],
       "captions": {
         "instagram": "solved backwards from the drums: each wall it reaches is a hit you hear\nbouncing ball · circle · gravity simulation · satisfying\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Suspended: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -259,6 +263,7 @@
       "variants": {},
       "first_comment": "this one is set to Notta Problem by @close__quarters, off EDUCATION",
       "caption_knobs": {},
+      "cover_at_ms": null,
       "posts": [
         {
           "account": "physics_ig",
@@ -315,7 +320,18 @@
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [],
+      "cover_at_ms": null,
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "each ring breaks where the ball goes through its gap\n🎧 Prologue: Before – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nPrologue: Before is out now. link in bio to stream it"
       },
@@ -361,7 +377,18 @@
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [],
+      "cover_at_ms": null,
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "an object in a wind tunnel. the gusts come from the drums.\n[fluid dynamics] [lattice boltzmann] [wind tunnel] [vortex shedding]\n🎧 Won't Be the Same Again – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nlink in bio to stream Won't Be the Same Again"
       },
@@ -405,6 +432,7 @@
       "variants": {},
       "first_comment": "this one is set to Fixation by @close__quarters, off EDUCATION",
       "caption_knobs": {},
+      "cover_at_ms": null,
       "posts": [
         {
           "account": "physics_ig",
@@ -461,7 +489,18 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "cover_at_ms": null,
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "gravity, a circle and Prologue: Before. the bounces are the beat\nball escape · rotating rings · bouncing ball · physics simulation\n🎧 Prologue: Before – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Prologue: Before: link in bio"
       },
@@ -507,7 +546,18 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "cover_at_ms": null,
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "an object in a wind tunnel. the gusts come from the drums.\nairflow simulation · aerodynamics · cfd · fluid simulation\n🎧 Myth of Sisyphus – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
