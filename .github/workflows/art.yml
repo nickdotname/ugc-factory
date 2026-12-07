@@ -42,7 +42,7 @@ jobs:
         run: |
           git config user.name  "ugc-factory"
           git config user.email "ugc-factory@users.noreply.github.com"
-          git add studio/art/index.json studio/coverart/index.json
+          git add studio/art/index.json studio/coverart/index.json studio/coverart/pictures
           git diff --cached --quiet && exit 0
           git commit -q -m "art fetched [skip ci]"
           for i in 1 2 3 4 5; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

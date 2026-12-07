@@ -10,16 +10,18 @@ Every entry in PINNED is one named picture, with where it comes from and its lic
   - NASA photographs (US government work, public domain), from the NASA Image and Video Library;
   - Close Quarters' own album cover (EDUCATION), from the band's Spotify page (oEmbed thumbnail, 640 px). It is
     the band's own artwork: `band: true` keeps it to the band's accounts unless it is band-free (cover_video.py).
-The index (studio/coverart/index.json) records title, artist, year, source, licence and page for each picture.
+The index (studio/coverart/index.json) records title, artist, year, source, licence and page for each picture. The
+pictures themselves are small (1600 px) and kept in the repo, studio/coverart/pictures/ (the first two went to the
+release `cover-art` before that; path() still reads it).
 Cloud sessions cannot reach these sites; art.yml runs this on GitHub Actions.
 """
 import json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__)); DIR = os.path.join(HERE, 'coverart')
-INDEX = os.path.join(DIR, 'index.json'); CACHE = os.path.join(DIR, 'cache')
+INDEX = os.path.join(DIR, 'index.json'); CACHE = os.path.join(DIR, 'cache'); PICS = os.path.join(DIR, 'pictures')
 REPO = os.environ.get('GITHUB_REPOSITORY', 'nickdotname/ugc-factory'); RELEASE = 'cover-art'
 UA = {'User-Agent': 'CloseQuartersCoverArt/1.0 (https://closequarters.vip) python-urllib/3'}
-MAX_SIDE = 2400
+MAX_SIDE = 1600                 # kept in the repo (studio/coverart/pictures/, ~250 KB each): letters need no more
 
 COMMONS_PD = 'Public domain (PD-Art: artist died before 1930; Wikimedia Commons)'
 PINNED = [
@@ -111,7 +113,7 @@ def spotify(p):
 def fetch():
     import numpy as np, cv2
     idx = index(); have = {e['key'] for e in idx['pictures']}
-    os.makedirs(CACHE, exist_ok=True); new = []
+    os.makedirs(PICS, exist_ok=True); new = []
     for p in PINNED:
         if p['key'] in have: continue
         how = next(f for f in (met, search, commons, nasa, spotify) if f.__name__ in p)
@@ -121,14 +123,13 @@ def fetch():
             if img is None: raise ValueError('not an image: %s' % url)
             h, w = img.shape[:2]; s = min(1.0, MAX_SIDE / max(h, w))
             if s < 1: img = cv2.resize(img, (int(w * s), int(h * s)), interpolation=cv2.INTER_AREA)
-            name = p['key'] + '.jpg'; cv2.imwrite(os.path.join(CACHE, name), img, [cv2.IMWRITE_JPEG_QUALITY, 92])
+            name = p['key'] + '.jpg'; cv2.imwrite(os.path.join(PICS, name), img, [cv2.IMWRITE_JPEG_QUALITY, 88])
             e = {k: v for k, v in p.items() if k in ('key', 'title', 'artist', 'year', 'band')}
             e.update(meta, asset=name, w=img.shape[1], h=img.shape[0]); idx['pictures'].append(e); new.append(e)
             print('+ %s (%dx%d) %s' % (p['key'], img.shape[1], img.shape[0], meta['licence']), flush=True)
         except Exception as exc:
             print('  - %s: %s' % (p['key'], exc), flush=True)
         time.sleep(0.5)
-    if new: upload([os.path.join(CACHE, e['asset']) for e in new])
     idx['pictures'].sort(key=lambda e: e['key'])
     os.makedirs(DIR, exist_ok=True)
     with open(INDEX, 'w') as f: json.dump(idx, f, indent=1, ensure_ascii=False); f.write('\n')
@@ -161,6 +162,7 @@ def path(key):
     """The local file of one picture, downloaded from the release on first use (None if it is not in the library)."""
     e = next((x for x in index()['pictures'] if x['key'] == key), None)
     if e is None: return None
+    if os.path.exists(os.path.join(PICS, e['asset'])): return os.path.join(PICS, e['asset'])
     p = os.path.join(CACHE, e['asset'])
     if not os.path.exists(p):
         os.makedirs(CACHE, exist_ok=True)
