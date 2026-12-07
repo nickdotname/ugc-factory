@@ -41,9 +41,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-708951e6-a456-4d03-bd98-aea43dcdd5ce",
           "last_error": null,
           "scheduled_for": "2026-12-07T14:36:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "every pass of the bar fills a little more\n[satisfying] [relaxing video] [3d simulation] [creative coding]\n🎧 Recess (Rewind) – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
