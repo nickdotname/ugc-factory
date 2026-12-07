@@ -97,9 +97,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-dd49de19-1232-4d97-9794-ff23a8153fc1",
           "last_error": null,
           "scheduled_for": "2026-12-07T16:48:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "life, sort of, in a grid\n[physarum simulation] [artificial life] [emergent behavior] [creative coding]\n🎧 Prologue: Before – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
