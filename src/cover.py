@@ -68,7 +68,7 @@ def frame_score(frame: bytes | Sequence[int], width: int = SAMPLE_W, height: int
     s_rg = (sum((v - m_rg) ** 2 for v in rg) / n) ** 0.5
     s_yb = (sum((v - m_yb) ** 2 for v in yb) / n) ** 0.5
     colour = (s_rg ** 2 + s_yb ** 2) ** 0.5 + 0.3 * (m_rg ** 2 + m_yb ** 2) ** 0.5
-    return edges / max(count, 1) + 0.5 * std + 0.5 * colour
+    return float(edges / max(count, 1) + 0.5 * std + 0.5 * colour)
 
 
 def pick_cover(
