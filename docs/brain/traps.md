@@ -244,6 +244,11 @@ so the 29 Nov studio run stopped at ascii and every campaign after it got no new
   REPEAT_NIGHTS from studio/nightly.py and will not book a clip whose subject the account published or queued in the
   window (outbox status queued/publishing/published; a Buffer post by when it was booked) or that the same batch
   already books. A held clip stays pending until the window passes.
+- **A subject hold is measured from the slot, not from now.** With `distinct` subjects at `per_day` a day the hold is
+  (distinct - 1) / per_day days; measured back from a 09:00 top-up it also covered the evening before, so a page
+  posting 5 a day from its last day's 5 subjects booked none for slots a full day after them (2026-12-07:
+  ascii.terminal.dreams 0 of 8). `_without_repeats(slots=)` ends each clip's window at the slot it will take
+  (`_free_slots`), with an hour's grace for posts that go out a few minutes late.
 - **The same subject can still look like a rerun.** Every court was the same clay court from the same corner (7,656
   voxels every time). Pixel worlds now vary per seed (`vary()` in each scene, the engine's camera corner and zoom).
   These are not knobs, so the learner cannot score them; they are recorded in `plan.looks` if they need judging later.
