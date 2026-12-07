@@ -99,9 +99,9 @@
         {
           "account": "psychedelic_station_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b66aef03-660a-42b4-b538-47a44fc422f3",
           "last_error": null,
           "scheduled_for": "2026-12-09T17:53:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "late-night visuals. the song is steering all of it\n🎧 Recess (Rewind) – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
