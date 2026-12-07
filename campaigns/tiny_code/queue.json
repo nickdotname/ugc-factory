@@ -147,9 +147,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-5e0f5a63-59b5-4bcf-aa67-fa3e1ea35d74",
           "last_error": null,
           "scheduled_for": "2026-12-07T17:19:00-05:00"
         }
@@ -158,7 +158,7 @@
         "instagram": "math you can watch\n🎧 Won't Be the Same Again – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nlink in bio to stream Won't Be the Same Again"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
