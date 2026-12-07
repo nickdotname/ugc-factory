@@ -99,9 +99,9 @@
         {
           "account": "fourier_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e40374ac-128a-48dd-ba52-fef0e39792e7",
           "last_error": null,
           "scheduled_for": "2026-12-08T18:22:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "the real border, traced by nothing but spinning circles\n[fourier series] [country outline] [math art] [epicycle drawing]\n🎧 Notta Problem – @close__quarters #geography #maps #fourier #mathart #countries\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
