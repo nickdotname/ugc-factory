@@ -1,4 +1,225 @@
 {
-  "generated_at": "2026-12-06T13:43:34.227333Z",
-  "items": []
+  "generated_at": "2026-12-07T08:34:13.807561Z",
+  "items": [
+    {
+      "id": "a8b918f3-c3ff-4872-9800-64589d38a05c",
+      "scheduled_for": "2026-12-07T12:55:00-05:00",
+      "rendered_at": "2026-12-07T08:34:13.807561Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-07/a8b918f3-c3ff-4872-9800-64589d38a05c.mp4",
+      "caption": "a picture you could fit in a tweet\n🎧 Notta Problem – @close__quarters #creativecoding #mathart #algorithmicart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.317,
+        "anchor_y": 0.252,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Notta Problem by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {},
+      "posts": [],
+      "captions": {
+        "instagram": "a picture you could fit in a tweet\n🎧 Notta Problem – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nstream Notta Problem: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "5fd73282-5137-45ea-88fa-f7f77e25782b",
+      "scheduled_for": "2026-12-07T15:07:00-05:00",
+      "rendered_at": "2026-12-07T08:34:13.807561Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-07/5fd73282-5137-45ea-88fa-f7f77e25782b.mp4",
+      "caption": "under 300 characters of code\n🎧 Hair of the Dog – @close__quarters #creativecoding #mathart #algorithmicart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_01.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.338,
+        "anchor_y": 0.548,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "hair_of_the_dog",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Hair of the Dog by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "posts": [],
+      "captions": {
+        "instagram": "under 300 characters of code\n🎧 Hair of the Dog – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nHair of the Dog is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "40ec3878-e39d-4195-a383-1aee9eb5accf",
+      "scheduled_for": "2026-12-07T17:19:00-05:00",
+      "rendered_at": "2026-12-07T08:34:13.807561Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-07/40ec3878-e39d-4195-a383-1aee9eb5accf.mp4",
+      "caption": "math you can watch\n🎧 Won't Be the Same Again – @close__quarters #generativeart #creativecoding #codeart #tinycode",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.672,
+        "anchor_y": 0.254,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Won't Be the Same Again. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "posts": [],
+      "captions": {
+        "instagram": "math you can watch\n🎧 Won't Be the Same Again – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nlink in bio to stream Won't Be the Same Again"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "44164b2b-4fc1-4bf3-aad4-3cf6c4191184",
+      "scheduled_for": "2026-12-07T19:31:00-05:00",
+      "rendered_at": "2026-12-07T08:34:13.807561Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-07/44164b2b-4fc1-4bf3-aad4-3cf6c4191184.mp4",
+      "caption": "one loop, sixty thousand points\n🎧 Prologue: Before – @close__quarters #generativeart #creativecoding #codeart #tinycode",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.505,
+        "anchor_y": 0.483,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {},
+      "posts": [],
+      "captions": {
+        "instagram": "one loop, sixty thousand points\n🎧 Prologue: Before – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nstream Prologue: Before: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "364ad3ee-2255-4e63-8eff-e194480ef30d",
+      "scheduled_for": "2026-12-07T21:43:00-05:00",
+      "rendered_at": "2026-12-07T08:34:13.807561Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-07/364ad3ee-2255-4e63-8eff-e194480ef30d.mp4",
+      "caption": "a tiny program and a loud song\n🎧 Talk – @close__quarters #creativecoding #mathart #algorithmicart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.487,
+        "anchor_y": 0.321,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Talk by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "posts": [],
+      "captions": {
+        "instagram": "a tiny program and a loud song\n🎧 Talk – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nTalk is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }
