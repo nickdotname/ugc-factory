@@ -201,9 +201,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-92988b6b-5aae-4264-acba-b220d40b8b08",
           "last_error": null,
           "scheduled_for": "2026-12-07T19:40:00-05:00"
         }
@@ -212,7 +212,7 @@
         "instagram": "try to see it the other way. now try to stop\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
