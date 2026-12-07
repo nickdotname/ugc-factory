@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-07T08:33:48.909023Z",
+  "generated_at": "2026-12-07T15:45:08.522280Z",
   "items": [
     {
-      "id": "6bd43145-118f-4b6e-961d-d2a155b78b47",
-      "scheduled_for": "2026-12-06T12:52:00-05:00",
-      "rendered_at": "2026-12-06T08:32:19.362687Z",
-      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-06/6bd43145-118f-4b6e-961d-d2a155b78b47.mp4",
-      "caption": "Fourier said any closed shape is a sum of circles. here is a country to prove it\nfourier series · country outline · math art · epicycle drawing\n🎧 Prologue: Before – @close__quarters #geography #maps #fourier #mathart #countries",
+      "id": "30ec7eb5-1c6c-464c-94fa-a14c6f83118f",
+      "scheduled_for": "2026-12-07T12:52:00-05:00",
+      "rendered_at": "2026-12-07T15:45:08.522280Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-07/30ec7eb5-1c6c-464c-94fa-a14c6f83118f.mp4",
+      "caption": "two circles make a blob. a hundred and fifty make a country\nfourier series · country outline · math art · epicycle drawing\n🎧 Won't Be the Same Again – @close__quarters #geography #maps #fourier #mathart #countries",
       "title": null,
       "parts": {
         "hook": "hook_05.mp4",
@@ -16,8 +16,8 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.623,
-        "anchor_y": 0.474,
+        "anchor_x": 0.523,
+        "anchor_y": 0.574,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -28,31 +28,67 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "prologue",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Prologue: Before – @close__quarters (EDUCATION, out now)",
+      "first_comment": "🎧 the song is Won't Be the Same Again by @close__quarters, from their album EDUCATION",
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [
-        {
-          "account": "fourier_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-6015363b-5eef-49ff-b6ef-8fc7a22f65d0",
-          "last_error": null,
-          "scheduled_for": "2026-12-07T18:22:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "Fourier said any closed shape is a sum of circles. here is a country to prove it\nfourier series · country outline · math art · epicycle drawing\n🎧 Prologue: Before – @close__quarters #geography #maps #fourier #mathart #countries\n\nPrologue: Before is out now. link in bio to stream it"
+        "instagram": "two circles make a blob. a hundred and fifty make a country\nfourier series · country outline · math art · epicycle drawing\n🎧 Won't Be the Same Again – @close__quarters #geography #maps #fourier #mathart #countries\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "0ded19b0-e964-499e-9cd0-7442fa3315c6",
+      "scheduled_for": "2026-12-07T18:22:00-05:00",
+      "rendered_at": "2026-12-07T15:45:08.522280Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-07/0ded19b0-e964-499e-9cd0-7442fa3315c6.mp4",
+      "caption": "the real border, traced by nothing but spinning circles\n[fourier series] [country outline] [math art] [epicycle drawing]\n🎧 Notta Problem – @close__quarters #geography #maps #fourier #mathart #countries",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.723,
+        "anchor_y": 0.493,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "the real border, traced by nothing but spinning circles\n[fourier series] [country outline] [math art] [epicycle drawing]\n🎧 Notta Problem – @close__quarters #geography #maps #fourier #mathart #countries\n\nNotta Problem is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
