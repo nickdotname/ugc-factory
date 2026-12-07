@@ -1219,6 +1219,154 @@
       "caption_knobs": {
         "kw": "line"
       }
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-07T15:46:49.636628Z",
+      "item_id": "b9d8c09c-db5a-46f3-9f18-a9582757c029",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a slow one. it's worth holding still for\n🎧 Silver and Gold – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "creative": "silver_and_gold",
+      "captions": {
+        "instagram": "a slow one. it's worth holding still for\n🎧 Silver and Gold – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nSilver and Gold is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.64,
+        "anchor_y": 0.466,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-07T15:46:49.636628Z",
+      "item_id": "6a08e3d8-9dee-4f73-8251-a6a0f4b945b2",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "hold your eyes still long enough and the picture changes without changing\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "hold your eyes still long enough and the picture changes without changing\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Prologue: Before"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.591,
+        "anchor_y": 0.564,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "fe91b0e15ead7d6c4e7263b7d77c4863e967ff23077f7207a76d051a3dd39ba9",
+      "timestamp": "2026-12-07T15:46:49.636628Z",
+      "item_id": "87175183-cd02-4357-874a-2f61db1940da",
+      "hook": "hook_09.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the codes are read off this video's own pixels\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "the codes are read off this video's own pixels\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Prologue: Before: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.732,
+        "anchor_y": 0.432,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-07T15:46:49.636628Z",
+      "item_id": "893ef7f4-144a-4e4c-8709-1e79ef11013a",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the codes are read off this video's own pixels\n🎧 Myth of Sisyphus – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {
+        "instagram": "the codes are read off this video's own pixels\nbezold effect · color illusion · color assimilation · optical illusion\n🎧 Myth of Sisyphus – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nMyth of Sisyphus is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.481,
+        "anchor_y": 0.35,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
     }
   ]
 }
