@@ -1,25 +1,117 @@
 {
-  "generated_at": "2026-12-07T08:32:15.315093Z",
+  "generated_at": "2026-12-07T15:49:15.987916Z",
   "items": [
     {
-      "id": "06d5c970-b75f-4f4b-ac76-9b99177f3177",
+      "id": "8e21d715-4824-4432-942e-3b30a15b3295",
       "scheduled_for": "2026-12-07T12:24:00-05:00",
-      "rendered_at": "2026-12-07T08:32:15.315093Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/06d5c970-b75f-4f4b-ac76-9b99177f3177.mp4",
-      "caption": "every pass of the bar fills a little more\n[satisfying] [relaxing video] [3d simulation] [creative coding]\n🎧 Recess (Rewind) – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "rendered_at": "2026-12-07T15:49:15.987916Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/8e21d715-4824-4432-942e-3b30a15b3295.mp4",
+      "caption": "one turn at a time, it remembers its shape\n[oddly satisfying] [satisfying video] [simulation] [generative art]\n🎧 Notta Problem – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_02.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.646,
-        "anchor_y": 0.523,
+        "anchor_x": 0.532,
+        "anchor_y": 0.401,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Notta Problem · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "one turn at a time, it remembers its shape\n[oddly satisfying] [satisfying video] [simulation] [generative art]\n🎧 Notta Problem – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nNotta Problem is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e7543ac9-224d-4f1d-9bf1-80b53d9e324d",
+      "scheduled_for": "2026-12-07T14:36:00-05:00",
+      "rendered_at": "2026-12-07T15:49:15.987916Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/e7543ac9-224d-4f1d-9bf1-80b53d9e324d.mp4",
+      "caption": "the comb never hurries\noddly satisfying · satisfying video · simulation · generative art\n🎧 Won't Be the Same Again – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.515,
+        "anchor_y": 0.299,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Won't Be the Same Again by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "the comb never hurries\noddly satisfying · satisfying video · simulation · generative art\n🎧 Won't Be the Same Again – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Won't Be the Same Again"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "535b7c7d-c9ce-4666-91cb-d609a92de151",
+      "scheduled_for": "2026-12-07T16:48:00-05:00",
+      "rendered_at": "2026-12-07T15:49:15.987916Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/535b7c7d-c9ce-4666-91cb-d609a92de151.mp4",
+      "caption": "one turn at a time, it remembers its shape\n🎧 Recess (Rewind) – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.619,
+        "anchor_y": 0.485,
         "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -33,36 +125,26 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Recess (Rewind) by @close__quarters, from their album EDUCATION",
+      "first_comment": "this one is set to Recess (Rewind) by @close__quarters, off EDUCATION",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "none"
       },
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-708951e6-a456-4d03-bd98-aea43dcdd5ce",
-          "last_error": null,
-          "scheduled_for": "2026-12-07T14:36:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "every pass of the bar fills a little more\n[satisfying] [relaxing video] [3d simulation] [creative coding]\n🎧 Recess (Rewind) – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Recess (Rewind)"
+        "instagram": "one turn at a time, it remembers its shape\n🎧 Recess (Rewind) – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Recess (Rewind): link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "d59f3ee9-a099-4c48-83a9-ad1794258f87",
-      "scheduled_for": "2026-12-07T14:36:00-05:00",
-      "rendered_at": "2026-12-07T08:32:15.315093Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/d59f3ee9-a099-4c48-83a9-ad1794258f87.mp4",
-      "caption": "life, sort of, in a grid\n[physarum simulation] [artificial life] [emergent behavior] [creative coding]\n🎧 Prologue: Before – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding",
+      "id": "11c04f8f-f6a7-47b2-92f0-d3f626a856e7",
+      "scheduled_for": "2026-12-07T19:00:00-05:00",
+      "rendered_at": "2026-12-07T15:49:15.987916Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/11c04f8f-f6a7-47b2-92f0-d3f626a856e7.mp4",
+      "caption": "one ball, one line, one flower\n[sand table] [sisyphus table] [oddly satisfying] [simulation]\n🎧 Passage (Waiting) – @close__quarters #sandtable #satisfying #oddlysatisfying #zengarden #simulation",
       "title": null,
       "parts": {
         "hook": "hook_05.mp4",
@@ -72,43 +154,79 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.489,
-        "anchor_y": 0.346,
+        "anchor_x": 0.387,
+        "anchor_y": 0.464,
         "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "prologue",
+      "creative": "passage_waiting",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
+      "first_comment": "music: Passage (Waiting) · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-dd49de19-1232-4d97-9794-ff23a8153fc1",
-          "last_error": null,
-          "scheduled_for": "2026-12-07T16:48:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "life, sort of, in a grid\n[physarum simulation] [artificial life] [emergent behavior] [creative coding]\n🎧 Prologue: Before – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nstream Prologue: Before: link in bio"
+        "instagram": "one ball, one line, one flower\n[sand table] [sisyphus table] [oddly satisfying] [simulation]\n🎧 Passage (Waiting) – @close__quarters #sandtable #satisfying #oddlysatisfying #zengarden #simulation\n\nPassage (Waiting) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "32382fa6-7e80-4bbe-844e-eaf22db903fd",
+      "scheduled_for": "2026-12-07T21:12:00-05:00",
+      "rendered_at": "2026-12-07T15:49:15.987916Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/32382fa6-7e80-4bbe-844e-eaf22db903fd.mp4",
+      "caption": "1,200,000 agents. three rules. no plan\n[slime mold] [physarum] [artificial life] [simulation]\n🎧 Notta Problem – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding",
+      "title": null,
+      "parts": {
+        "hook": "hook_01.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.364,
+        "anchor_y": 0.595,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Notta Problem by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "posts": [],
+      "captions": {
+        "instagram": "1,200,000 agents. three rules. no plan\n[slime mold] [physarum] [artificial life] [simulation]\n🎧 Notta Problem – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nlink in bio to stream Notta Problem"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
