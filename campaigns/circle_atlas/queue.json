@@ -37,12 +37,23 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "cover_at_ms": null,
+      "posts": [
+        {
+          "account": "fourier_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-08T12:52:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "two circles make a blob. a hundred and fifty make a country\nfourier series · country outline · math art · epicycle drawing\n🎧 Won't Be the Same Again – @close__quarters #geography #maps #fourier #mathart #countries\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -83,7 +94,18 @@
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [],
+      "cover_at_ms": null,
+      "posts": [
+        {
+          "account": "fourier_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the real border, traced by nothing but spinning circles\n[fourier series] [country outline] [math art] [epicycle drawing]\n🎧 Notta Problem – @close__quarters #geography #maps #fourier #mathart #countries\n\nNotta Problem is out now. link in bio to stream it"
       },
