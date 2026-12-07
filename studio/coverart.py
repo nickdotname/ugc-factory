@@ -34,7 +34,7 @@ PINNED = [
     dict(key='water_pitcher', title='Young Woman with a Water Pitcher', artist='Johannes Vermeer', year='c. 1662',
          search='Young Woman with a Water Pitcher Vermeer'),
     dict(key='starry_night', title='The Starry Night', artist='Vincent van Gogh', year='1889',
-         commons='File:Van Gogh - Starry Night - Google Art Project.jpg'),
+         search='Van Gogh Starry Night Google Art Project'),
     dict(key='scream', title='The Scream', artist='Edvard Munch', year='1893',
          commons='File:Edvard Munch, 1893, The Scream, oil, tempera and pastel on cardboard, 91 x 73 cm, National Gallery of Norway.jpg'),
     dict(key='earthrise', title='Earthrise', artist='William Anders, Apollo 8, NASA', year='1968', nasa='as08-14-2383'),
@@ -132,7 +132,7 @@ def fetch():
         r = subprocess.run(['gh', 'api', 'repos/%s/releases/tags/%s' % (REPO, RELEASE)], capture_output=True)
         if r.returncode:
             subprocess.run(['gh', 'api', '-X', 'POST', 'repos/%s/releases' % REPO, '-f', 'tag_name=' + RELEASE, '-f', 'name=Cover art (public domain, NASA, our own)',
-                            '-f', 'body=Pictures for the ASCII cover-art format. Sources and licences: studio/coverart/index.json'], check=True, capture_output=True)
+                            '-f', 'body=Pictures for the ASCII cover-art format. Sources and licences: studio/coverart/index.json'], capture_output=True)
         files = [os.path.join(CACHE, e['asset']) for e in new]
         subprocess.run(['gh', 'release', 'upload', RELEASE, '-R', REPO, '--clobber'] + files, check=True)
     idx['pictures'].sort(key=lambda e: e['key'])
