@@ -39,9 +39,9 @@
         {
           "account": "toon_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-cd9fa4ed-384c-4466-b60e-d6810cbc0217",
           "last_error": null,
           "scheduled_for": "2026-12-07T17:38:00-05:00"
         }
@@ -50,7 +50,7 @@
         "instagram": "rubber hose era\n🎧 Won't Be the Same Again – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
