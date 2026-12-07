@@ -25,14 +25,14 @@ COMMONS_PD = 'Public domain (PD-Art: artist died before 1930; Wikimedia Commons)
 PINNED = [
     # key, title, artist, year, how to find it
     dict(key='great_wave', title='The Great Wave off Kanagawa', artist='Katsushika Hokusai', year='c. 1831',
-         met='Under the Wave off Kanagawa', met_artist='Hokusai'),
+         search='Great Wave off Kanagawa Hokusai'),
     dict(key='wheat_cypresses', title='Wheat Field with Cypresses', artist='Vincent van Gogh', year='1889',
-         met='Wheat Field with Cypresses', met_artist='Gogh'),
+         search='Wheat Field with Cypresses Van Gogh Metropolitan'),
     dict(key='water_lilies', title='Bridge over a Pond of Water Lilies', artist='Claude Monet', year='1899',
-         met='Bridge over a Pond of Water Lilies', met_artist='Monet'),
-    dict(key='irises', title='Irises', artist='Vincent van Gogh', year='1890', met='Irises', met_artist='Gogh'),
+         search='Bridge over a Pond of Water Lilies Monet Metropolitan'),
+    dict(key='irises', title='Irises', artist='Vincent van Gogh', year='1890', search='Irises Van Gogh 1890 Metropolitan'),
     dict(key='water_pitcher', title='Young Woman with a Water Pitcher', artist='Johannes Vermeer', year='c. 1662',
-         met='Young Woman with a Water Pitcher', met_artist='Vermeer'),
+         search='Young Woman with a Water Pitcher Vermeer'),
     dict(key='starry_night', title='The Starry Night', artist='Vincent van Gogh', year='1889',
          commons='File:Van Gogh - Starry Night - Google Art Project.jpg'),
     dict(key='scream', title='The Scream', artist='Edvard Munch', year='1893',
@@ -73,17 +73,30 @@ def met(p):
 
 
 def commons(p):
-    q = urllib.parse.urlencode(dict(action='query', titles=p['commons'], prop='imageinfo', iiprop='url|extmetadata', iiurlwidth=MAX_SIDE, format='json'))
+    q = urllib.parse.urlencode(dict(action='query', titles=p['commons'], prop='imageinfo', iiprop='url|extmetadata', iiurlwidth=1920, format='json'))
     page = next(iter(_open('https://commons.wikimedia.org/w/api.php?' + q)['query']['pages'].values()))
     ii = page['imageinfo'][0]; lic = (ii.get('extmetadata', {}).get('LicenseShortName', {}) or {}).get('value', '')
     if 'public domain' not in lic.lower() and 'pd' not in lic.lower(): raise LookupError('not public domain on Commons: %s (%s)' % (p['commons'], lic))
     return ii.get('thumburl') or ii['url'], dict(source='Wikimedia Commons', licence=COMMONS_PD, page=ii.get('descriptionurl', ''))
 
 
+def search(p):
+    """The best public-domain match on Wikimedia Commons for a painting's name (the museums' own scans are there)."""
+    q = urllib.parse.urlencode(dict(action='query', generator='search', gsrsearch=p['search'] + ' filetype:bitmap', gsrnamespace=6,
+                                    gsrlimit=10, prop='imageinfo', iiprop='url|size|extmetadata', iiurlwidth=1920, format='json'))
+    pages = sorted(_open('https://commons.wikimedia.org/w/api.php?' + q).get('query', {}).get('pages', {}).values(), key=lambda x: x.get('index', 99))
+    for page in pages:
+        ii = (page.get('imageinfo') or [{}])[0]; lic = ((ii.get('extmetadata') or {}).get('LicenseShortName') or {}).get('value', '')
+        if ii.get('width', 0) >= 1200 and ('public domain' in lic.lower() or lic.lower().startswith('pd') or 'cc0' in lic.lower()):
+            return ii.get('thumburl') or ii['url'], dict(source='Wikimedia Commons', licence=COMMONS_PD, page=ii.get('descriptionurl', ''), file=page.get('title'))
+    raise LookupError('nothing public domain on Commons for %r' % p['search'])
+
+
 def nasa(p):
     items = _open('https://images-api.nasa.gov/search?' + urllib.parse.urlencode(dict(nasa_id=p['nasa'])))['collection']['items']
     if not items: raise LookupError('not at NASA: %s' % p['nasa'])
-    hrefs = [h['href'] for h in _open(items[0]['href'])] if items[0].get('href') else []
+    got = _open(items[0]['href']) if items[0].get('href') else []
+    hrefs = [h if isinstance(h, str) else h.get('href', '') for h in got]
     jpg = [h for h in hrefs if h.lower().endswith('.jpg')]
     best = next((h for h in jpg if '~large' in h), None) or next((h for h in jpg if '~orig' in h), None) or jpg[0]
     return best.replace('http://', 'https://'), dict(source='NASA Image and Video Library', licence='Public Domain (NASA)',
@@ -101,7 +114,7 @@ def fetch():
     os.makedirs(CACHE, exist_ok=True); new = []
     for p in PINNED:
         if p['key'] in have: continue
-        how = next(f for f in (met, commons, nasa, spotify) if f.__name__ in p)
+        how = next(f for f in (met, search, commons, nasa, spotify) if f.__name__ in p)
         try:
             url, meta = how(p)
             img = cv2.imdecode(np.frombuffer(_open(url, raw=True), np.uint8), cv2.IMREAD_COLOR)
