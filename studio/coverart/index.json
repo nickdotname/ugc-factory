@@ -1,1 +1,29 @@
-{"pictures": []}
+{
+ "pictures": [
+  {
+   "key": "education",
+   "title": "EDUCATION",
+   "artist": "Close Quarters",
+   "year": "2026",
+   "band": true,
+   "source": "Close Quarters (own artwork, via Spotify)",
+   "licence": "Own work (Close Quarters)",
+   "page": "https://open.spotify.com/album/79He5pOQsqaCvkb3B4il9Z",
+   "asset": "education.jpg",
+   "w": 300,
+   "h": 300
+  },
+  {
+   "key": "scream",
+   "title": "The Scream",
+   "artist": "Edvard Munch",
+   "year": "1893",
+   "source": "Wikimedia Commons",
+   "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+   "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg",
+   "asset": "scream.jpg",
+   "w": 1933,
+   "h": 2400
+  }
+ ]
+}
