@@ -127,6 +127,10 @@ def _shape(kind, rgb):
             v = [(x, y, z) for x in (-.5, .5) for y in (-.5, .5) for z in (-.5, .5)]
             f = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
             me = bpy.data.meshes.new('cube'); me.from_pydata(v, [], f)
+        elif kind == 'cyl':                                                # radius 1, height 1 (z -0.5..0.5), 14 facets
+            n = 14; v = [(math.cos(2 * math.pi * k / n), math.sin(2 * math.pi * k / n), z) for z in (-.5, .5) for k in range(n)]
+            f = [tuple(range(n - 1, -1, -1)), tuple(range(n, 2 * n))] + [(k, (k + 1) % n, n + (k + 1) % n, n + k) for k in range(n)]
+            me = bpy.data.meshes.new('cyl'); me.from_pydata(v, [], f)
         else:
             bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=kind[1], radius=1.0)
             tmp = bpy.context.object; me = tmp.data; bpy.data.objects.remove(tmp)
@@ -137,6 +141,15 @@ def _shape(kind, rgb):
 def cube(name, size, loc, rgb, parent=None):
     o = bpy.data.objects.new(name, _shape('cube', rgb)); bpy.context.scene.collection.objects.link(o)
     o.location = loc; o.scale = size
+    if parent: o.parent = parent
+    return o
+
+
+def cyl(name, r, h, loc, rgb, parent=None, rot=None):
+    """A cylinder (axis z unless rot turns it) of radius r and height h centred on loc."""
+    o = bpy.data.objects.new(name, _shape('cyl', rgb)); bpy.context.scene.collection.objects.link(o)
+    o.location = loc; o.scale = (r, r, h)
+    if rot: o.rotation_euler = rot
     if parent: o.parent = parent
     return o
 
@@ -211,10 +224,159 @@ def wall_variants():
     return out
 
 
+# ---------------------------------------------------------------- music props (2026-12-06: the music-industry bank)
+# Built from boxes and cylinders here (the Kenney furniture kit we have is ASCII FBX, which Blender cannot import), at
+# toy scale beside the ~2.2 m people, a little oversized so they read on a phone. Each faces -y like the kit models.
+REPO = os.path.dirname(os.path.dirname(HERE))
+INK = (0.10, 0.09, 0.12)
+GOLD, GOLD_D = (1.0, 0.78, 0.18), (0.86, 0.58, 0.08)
+BRIGHT = [(0.98, 0.36, 0.36), (0.30, 0.62, 0.98), (0.98, 0.74, 0.20), (0.55, 0.85, 0.40), (0.75, 0.48, 0.95), (0.98, 0.55, 0.78)]
+# kind: (height when it stands, spacing on a pile, layer height on a pile, the pile's base radius)
+PROPS = {'coin': (0.22, 1.2, 0.22, 2.6), 'cash': (0.3, 1.6, 0.32, 3.2), 'vinyl': (0.1, 1.8, 0.14, 3.4),
+         'speaker': (1.7, 1.6, 0.9, 4.6), 'guitar': (1.9, 1.5, 0.5, 4.2), 'phone': (1.0, 1.1, 0.25, 3.4),
+         'headphones': (1.0, 1.3, 0.5, 3.6), 'box': (1.2, 1.3, 0.7, 4.0)}
+
+
+STACK_SCALE = {'box': 2.3, 'speaker': 1.7, 'vinyl': 2.6, 'cash': 2.0, 'coin': 2.0}
+
+
+def _empty(name):
+    o = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(o); return o
+
+
+def prop(kind, r):
+    """A music prop under a new empty (its origin on the floor) -> the empty. kind: coin, cash, vinyl, speaker, guitar,
+    phone, headphones, box (a software box: a plugin, a file), gear (one of speaker, guitar, headphones, box)."""
+    if kind == 'gear': kind = r.choice(['speaker', 'guitar', 'headphones', 'box', 'speaker'])
+    root = _empty('prop_' + kind); c = r.choice(BRIGHT)
+    if kind == 'coin':
+        cyl('coin', 0.6, 0.18, (0, 0, 0.11), GOLD, root); cyl('coin_face', 0.42, 0.22, (0, 0, 0.11), GOLD_D, root)
+    elif kind == 'cash':
+        cube('bills', (1.5, 0.7, 0.24), (0, 0, 0.13), (0.42, 0.74, 0.44), root); cube('band', (0.3, 0.74, 0.27), (0, 0, 0.13), (0.95, 0.92, 0.78), root)
+    elif kind == 'vinyl':
+        cyl('disc', 0.9, 0.06, (0, 0, 0.04), INK, root); cyl('label', 0.3, 0.08, (0, 0, 0.04), c, root)
+    elif kind == 'speaker':
+        cube('cab', (1.1, 0.9, 1.7), (0, 0, 0.85), (0.16, 0.15, 0.19), root)
+        for z, rad in ((0.55, 0.40), (1.3, 0.17)):
+            cyl('cone', rad, 0.08, (0, -0.46, z), (0.42, 0.42, 0.46), root, rot=(math.pi / 2, 0, 0))
+            cyl('cap', rad * 0.38, 0.1, (0, -0.47, z), (0.08, 0.08, 0.1), root, rot=(math.pi / 2, 0, 0))
+    elif kind == 'guitar':
+        wood = r.choice([(0.92, 0.38, 0.22), (0.95, 0.62, 0.25), (0.25, 0.55, 0.85), (0.15, 0.15, 0.18)])
+        cyl('body', 0.44, 0.24, (0, 0, 0.48), wood, root, rot=(math.pi / 2, 0, 0)); cyl('waist', 0.35, 0.24, (0, 0, 0.92), wood, root, rot=(math.pi / 2, 0, 0))
+        cyl('hole', 0.12, 0.26, (0, 0, 0.78), INK, root, rot=(math.pi / 2, 0, 0))
+        cube('neck', (0.15, 0.1, 0.8), (0, -0.04, 1.45), (0.45, 0.28, 0.16), root); cube('head', (0.24, 0.1, 0.26), (0, -0.04, 1.96), (0.30, 0.18, 0.10), root)
+    elif kind == 'phone':
+        cube('phone', (0.52, 0.1, 1.0), (0, 0, 0.5), (0.12, 0.12, 0.15), root); cube('screen', (0.44, 0.02, 0.86), (0, -0.055, 0.5), r.choice([(0.40, 0.70, 1.0), (0.98, 0.45, 0.62), (0.55, 0.95, 0.70)]), root)
+    elif kind == 'headphones':
+        headphones(root, 1.0, (0, 0, 0), c)
+    else:                                                                # box
+        cube('box', (0.9, 0.42, 1.2), (0, 0, 0.6), c, root); cube('stripe', (0.92, 0.44, 0.22), (0, 0, 0.78), (0.98, 0.97, 0.94), root)
+    root['kind'] = kind
+    return root
+
+
+def headphones(parent, s, at, cups=(0.86, 0.22, 0.26)):
+    """Over-ear headphones in parent's space, s = half the width, at = the centre of the head (z up through the band)."""
+    x, y, z = at
+    out = [cube('hp_band', (2.0 * s, 0.24 * s, 0.18 * s), (x, y, z + 1.02 * s), INK, parent)]
+    for sx in (-1, 1):
+        out.append(cube('hp_arm', (0.16 * s, 0.24 * s, 0.6 * s), (x + sx * 0.98 * s, y, z + 0.72 * s), INK, parent))
+        out.append(cube('hp_cup', (0.3 * s, 0.62 * s, 0.68 * s), (x + sx * 1.0 * s, y, z + 0.2 * s), cups, parent))
+    return out
+
+
+FONT = os.path.join(REPO, 'fonts', 'Montserrat-ExtraBold.ttf')
+
+
+def text_image(name, main, sub='', bg=(26, 28, 64), fg=(255, 214, 64), size=(768, 384)):
+    """A sign's face: big words, a small line under them, drawn with PIL -> a Blender image."""
+    from PIL import Image, ImageDraw, ImageFont
+    w, h = size; im = Image.new('RGBA', size, bg + (255,)); d = ImageDraw.Draw(im)
+    d.rectangle((10, 10, w - 11, h - 11), outline=(255, 255, 255, 60), width=4)
+    def fit(t, maxw, maxh):
+        for sz in range(maxh, 20, -6):
+            f = ImageFont.truetype(FONT, sz) if os.path.exists(FONT) else ImageFont.load_default()
+            if f.getlength(t) <= maxw: return f
+        return f
+    f = fit(main, w - 70, int(h * (0.52 if sub else 0.7)))
+    d.text((w / 2, h * (0.42 if sub else 0.5)), main, font=f, fill=fg, anchor='mm')
+    if sub:
+        g = fit(sub.upper(), w - 120, int(h * 0.15)); d.text((w / 2, h * 0.80), sub.upper(), font=g, fill=(255, 255, 255), anchor='mm')
+    px = np.asarray(im, np.float32)[::-1] / 255.0
+    img = bpy.data.images.new(name, w, h, alpha=True); img.pixels.foreach_set(px.ravel())
+    return img
+
+
+def sign_plane(name, w, h, loc, parent=None):
+    """A flat face w x h (metres) in the x-z plane facing -y, its image chosen later -> (object, texture node)."""
+    me = bpy.data.meshes.new(name); x, z = w / 2, h / 2
+    me.from_pydata([(-x, 0, -z), (x, 0, -z), (x, 0, z), (-x, 0, z)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new(name='uv'); uv.data.foreach_set('uv', [0, 0, 1, 0, 1, 1, 0, 1])
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
+    t = nt.nodes.new('ShaderNodeTexImage'); b = nt.nodes.get('Principled BSDF')
+    if b: nt.links.new(t.outputs['Color'], b.inputs['Base Color'])
+    nt.nodes.active = t; me.materials.append(m)
+    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); o.location = loc
+    if parent: o.parent = parent
+    return o, t
+
+
+class Board:
+    """A billboard on two legs (the counter's): its face shows a big number or words, redrawn when they change."""
+    def __init__(self, loc, face=0.0, w=8.4, h=4.2, z0=3.0):
+        self.root = _empty('board'); self.root.location = loc; self.root.rotation_euler = (0, 0, face)
+        for sx in (-1, 1): cube('leg', (0.4, 0.4, z0), (sx * w * 0.32, 0.35, z0 / 2), (0.36, 0.36, 0.40), self.root)
+        cube('frame', (w + 0.6, 0.5, h + 0.6), (0, 0.3, z0 + h / 2), (0.14, 0.12, 0.20), self.root)
+        for k in range(9): cube('bulb', (0.22, 0.22, 0.22), (-w / 2 + w * k / 8, 0.0, z0 + h + 0.42), (1.0, 0.92, 0.55), self.root)
+        self.face, self.tex = sign_plane('board_face', w, h, (0, 0.02, z0 + h / 2), self.root)
+        self.top = z0 + h + 0.6; self.text = None
+
+    def show(self, main, sub='', alarm=False):
+        if (main, sub, alarm) == self.text: return
+        old = self.tex.image
+        self.tex.image = text_image('board_txt', main, sub, bg=(196, 36, 52) if alarm else (26, 28, 64), fg=(255, 255, 255) if alarm else (255, 214, 64))
+        if old is not None: bpy.data.images.remove(old)
+        self.text = (main, sub, alarm)
+
+
+def label_tower(r):
+    """The record label's tower: a kit skyscraper with a lit sign on its roof -> (root, height)."""
+    root = _empty('label'); body = place(kit('commercial', 'building-skyscraper-b') or kit('commercial', 'building-a'), (0, 0, 0), 0, OFFICE)
+    body.parent = root; bpy.context.view_layer.update(); h = Town.height_of(body)
+    cube('sign_back', (6.4, 0.4, 2.0), (0, 0.4, h + 1.4), (0.12, 0.10, 0.16), root)
+    for sx in (-1, 1): cube('sign_leg', (0.3, 0.3, 0.6), (sx * 2.4, 0.4, h + 0.3), (0.3, 0.3, 0.34), root)
+    face, tex = sign_plane('label_face', 6.0, 1.7, (0, 0.17, h + 1.4), root)
+    tex.image = text_image('label_txt', 'RECORDS', '', bg=(18, 16, 24), fg=(255, 214, 64), size=(768, 218))
+    return root, h + 2.4
+
+
+def studio_desk(r, loc, face):
+    """A bedroom-studio desk: wood top on legs, a monitor showing a song's arrangement (coloured clips), two small
+    speakers and a keyboard. Faces the way `face` turns -y (towards whoever stands at it)."""
+    root = _empty('studio'); root.location = loc; root.rotation_euler = (0, 0, face)
+    wood = (0.74, 0.54, 0.36)
+    cube('top', (2.6, 1.1, 0.1), (0, 0, 0.95), wood, root)
+    for sx in (-1, 1):
+        for sy in (-1, 1): cube('leg', (0.1, 0.1, 0.9), (sx * 1.2, sy * 0.45, 0.45), (0.4, 0.3, 0.22), root)
+    cube('stand', (0.12, 0.12, 0.4), (0, 0.2, 1.2), INK, root); cube('monitor', (1.5, 0.08, 0.85), (0, 0.18, 1.75), INK, root)
+    cube('screen', (1.38, 0.02, 0.74), (0, 0.13, 1.75), (0.20, 0.21, 0.26), root)
+    for row in range(4):                                                 # the arrangement: four tracks of clips
+        x = -0.62
+        while x < 0.6:
+            L = r.uniform(0.12, 0.38); L = min(L, 0.62 - x)
+            if r.random() < 0.8: cube('clip', (L - 0.03, 0.02, 0.12), (x + L / 2, 0.11, 2.0 - row * 0.165), BRIGHT[(row + int(x * 7)) % len(BRIGHT)], root)
+            x += L
+    cube('playhead', (0.025, 0.02, 0.7), (0.1, 0.10, 1.75), (1.0, 1.0, 1.0), root)
+    cube('keys', (1.0, 0.32, 0.06), (0, -0.25, 1.03), (0.92, 0.92, 0.95), root)
+    for sx in (-1, 1):
+        sp = prop('speaker', r); sp.parent = root; sp.location = (sx * 1.05, 0.15, 1.0); sp.scale = (0.38,) * 3
+    return root
+
+
 # ---------------------------------------------------------------- people
 class Person:
     """A Kenney blocky character with its parts posed by hand: legs from the hips, arms from the shoulders."""
-    def __init__(self, cid, loc=(0, 0, 0), face=0.0, scale=PERSON):
+    def __init__(self, cid, loc=(0, 0, 0), face=0.0, scale=PERSON, phones=False):
         self.root = place(kit('blocky', 'character-' + cid), loc, face, scale)
         parts = {o.name.split('.')[0]: o for o in kids(self.root)}
         self.legs = [parts.get('leg-left'), parts.get('leg-right')]
@@ -225,6 +387,8 @@ class Person:
         self.phase = (hash(cid) % 100) / 100 * 6.28
         self.faces = self.expressions() if self.head else {}
         self.face_now = None
+        if phones and self.head:                                         # the producer: headphones on (head-local units)
+            KIDS.setdefault(self.root.name, []).extend(headphones(self.head, 4.4, (0, 0, 4.0)))
 
     def expressions(self):
         """Expression decals on the head's front (the kit draws one calm face into its texture): wide eyes and an O
@@ -238,12 +402,13 @@ class Person:
                 part('pupL', (0.95, 0.06, 1.05), (-1.8, y - 0.05, 3.7), ink), part('pupR', (0.95, 0.06, 1.05), (1.8, y - 0.05, 3.7), ink)]
         o_mouth = [part('omouth', (1.5, 0.06, 1.7), (0.0, y, 1.15), mouth)]
         grin = [part('grin', (3.8, 0.06, 1.3), (0.0, y, 1.25), mouth), part('teeth', (3.4, 0.06, 0.45), (0.0, y - 0.05, 1.62), teeth)]
-        made = eyes + o_mouth + grin
+        flat = [part('flat', (3.2, 0.06, 0.5), (0.0, y, 1.15), (0.12, 0.06, 0.08))]            # deadpan: a flat mouth over the smile
+        made = eyes + o_mouth + grin + flat
         KIDS.setdefault(self.root.name, []).extend(made)
-        return {'shock': eyes + o_mouth, 'cheer': grin, 'swim': o_mouth, 'all': made}
+        return {'shock': eyes + o_mouth, 'cheer': grin, 'swim': o_mouth, 'slump': flat, 'all': made}
 
     def express(self, mode):
-        want = mode if mode in ('shock', 'cheer', 'swim') else None
+        want = mode if mode in ('shock', 'cheer', 'swim', 'slump') else None
         if want == self.face_now or not self.faces: return
         for o in self.faces['all']: o.hide_render = True
         for o in self.faces.get(want, []): o.hide_render = False
@@ -267,6 +432,8 @@ class Person:
             A = [3.0 + 0.25 * math.sin(w), 3.0 + 0.25 * math.sin(w + 1)]; side = [0.25, -0.25]; bob = abs(math.sin(w)) * 0.25
         elif mode == 'shock':
             A = [2.2, 2.2]; side = [0.6, -0.6]; lean = -0.18; bob = 0.02 * math.sin(t * 30)
+        elif mode == 'slump':                                                       # the payoff landed on you: arms hang, head down
+            A = [-0.12, -0.12]; side = [0.08, -0.08]; lean = 0.22; head = 0.0; bob = -0.04
         elif mode == 'swim':
             w = t * 2 * math.pi * 1.2; A = [2.6 + 0.6 * math.sin(w), 2.6 - 0.6 * math.sin(w)]; side = [0.4, -0.4]
         else:                                                                       # idle: breathing, a look around
@@ -277,7 +444,7 @@ class Person:
         for k, a in enumerate(self.arms):
             if a: a.rotation_euler = (A[k], side[k] * (1 if k == 0 else 1), 0)
         if self.top: self.top.location.z = bob * 2.4; self.top.rotation_euler = (lean, 0, 0)
-        if self.head: self.head.rotation_euler = (0, 0, head)
+        if self.head: self.head.rotation_euler = (0.42 if mode == 'slump' else 0, 0, head)
         self.express(mode)
 
 
@@ -324,8 +491,10 @@ class Town:
         for lot in self.lots: lot['h'] = self.height_of(lot['root'])
         # the square: paving, four small trees at its corners, open for the story
         cube('square', (3 * S - 0.4, 3 * S - 0.4, G), (0, 0, G / 2), (0.90, 0.87, 0.80))
+        self.square_trees = []
         for (x, y) in ((-4.6, 0.6), (4.6, -0.6), (0.6, 4.6), (-0.6, -4.6)):
-            self.trees.append(place(kit('suburban', 'tree-small'), (x, y, 0.05), r.uniform(0, 6), S * 1.3))
+            self.square_trees.append(place(kit('suburban', 'tree-small'), (x, y, 0.05), r.uniform(0, 6), S * 1.3))
+        self.trees += self.square_trees
         # the slab the town stands on: grass on top, earth sides
         e = (SPAN + 0.5) * S + 3
         self.edge = e
@@ -525,6 +694,12 @@ def toward(frm, to):
     return math.atan2(to[0] - frm[0], -(to[1] - frm[1]))
 
 
+HERO_SPOT = {   # rule -> where the hero stands and faces (x, y, heading): the studio desk is put beside it
+    'grow': (3.2, -3.0, toward((3.2, -3.0), (0, -1.5)) + 0.3), 'rain': (7.8, -7.8, toward((7.8, -7.8), (0, 0))),
+    'stack': (4.5, -5.0, toward((4.5, -5.0), (0, 0)) + 0.35), 'counter': (4.2, -3.4, toward((4.2, -3.4), (0, 3.0))),
+    'clone': (0, 0.8, 0.0)}
+
+
 def clamp(x, a=0.0, b=1.0): return a if x < a else b if x > b else x
 def smooth(u): u = clamp(u); return u * u * (3 - 2 * u)
 def out_cubic(u): u = clamp(u); return 1 - (1 - u) ** 3
@@ -584,12 +759,12 @@ def clouds(r, away, n=9):
 
 
 # ---------------------------------------------------------------- the story
-def mound(n, size, base=5.5, rng=None):
+def mound(n, size, base=5.5, rng=None, dz=None):
     """n spots on a pile: each layer a hex grid of `size` spacing inside a circle that shrinks as the layers rise,
-    filled from the middle out, so the pile is a mound with a peak (not a ring)."""
-    out, layer = [], 0
+    filled from the middle out, so the pile is a mound with a peak (not a ring). dz: the layer height (size * 0.55)."""
+    out, layer = [], 0; shrink = size * 0.55 if dz is None else dz * 1.3; dz = size * 0.55 if dz is None else dz
     while len(out) < n:
-        rad = max(size * 0.5, base - layer * size * 0.55)
+        rad = max(size * 0.5, base - layer * shrink)
         pts = []
         for i in range(-12, 13):
             for j in range(-12, 13):
@@ -598,7 +773,7 @@ def mound(n, size, base=5.5, rng=None):
         pts.sort()
         for _d, x, y in pts:
             jx, jy = (rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3)) if rng else (0, 0)
-            out.append((x + jx, y + jy, G + layer * size * 0.55))
+            out.append((x + jx, y + jy, G + layer * dz))
         layer += 1
     return out[:n]
 
@@ -607,8 +782,9 @@ class Story:
     def __init__(self, plan):
         self.p = plan; self.fps = plan['fps']; self.n = plan['n']
         self.r = random.Random(plan['seed'])
-        self.rule = plan['rule']; self.subject = plan.get('subject') or 'person'
+        self.rule = plan['rule']; self.subject = plan.get('subject') or ('coin' if plan['rule'] == 'counter' else 'person')
         self.steps = plan['steps']; self.values = plan['values']; self.payoff = plan['payoff']
+        self.flip = plan.get('flip'); self.end_pose = plan.get('pose')     # flip: shrink (one thing is left) or gone, at the payoff
         self.dur = int(0.4 * self.fps)
         r = self.r
         self.town = Town(r, roof_variants(), wall_variants())
@@ -619,7 +795,9 @@ class Story:
         self.clouds = clouds(r, plan.get('az0', 0.0))
         cids = list(CHAR_IDS); r.shuffle(cids)
         self.hero_cid = cids[0]
-        self.hero = Person(cids[0], (0, 0.8, G), 0.0)                     # "you": in the square, facing the camera side
+        phones = plan.get('phones', True)                                    # the music bank's hero is a producer: headphones on
+        self.hero = Person(cids[0], (0, 0.8, G), 0.0, phones=phones)       # "you": in the square, facing the camera side
+        self.phones = phones
         self.people = []                                                      # (Person, path, offset, speed)
         for k in range(18):
             seg = self.walk_path(r); p = Person(cids[1 + k % (len(cids) - 1)], (seg[0][0], seg[0][1], 0), 0)
@@ -632,11 +810,18 @@ class Story:
             c = place(kit('cars', r.choice(names)), (0, 0, 0), 0, CAR)
             self.cars.append(dict(o=c, loop=loop, d0=r.uniform(0, 200), v=r.uniform(6.5, 9.0)))
         self.extra = []                                                        # the rule's own things
+        self.desk = None
+        if plan.get('set') == 'studio':                                        # a desk beside where the hero stands for this rule
+            hx, hy, hf = HERO_SPOT.get(self.rule, HERO_SPOT['clone'])
+            fx, fy = math.sin(hf), -math.cos(hf); rx, ry = math.cos(hf), math.sin(hf)
+            self.desk_xy = (hx - fx * 0.5 + rx * 2.0, hy - fy * 0.5 + ry * 2.0)      # at the hero's side, a step back: out of the hook's view
+            self.desk = studio_desk(r, (self.desk_xy[0], self.desk_xy[1], G), hf + math.pi)
         getattr(self, 'init_' + self.rule)()
         self.shadows.add([self.hero.root] + [q['p'].root for q in self.people], moves=True)
         self.shadows.add([c['o'] for c in self.cars])
         self.shadows.add([getattr(self, 'grow_obj', None)] + [o for o, _p, _k in getattr(self, 'copies', [])] +
-                         [d['o'] for d in getattr(self, 'drops', [])] + [b['o'] for b in getattr(self, 'blocks', [])])
+                         [d['o'] for d in getattr(self, 'drops', [])] + [b['o'] for b in getattr(self, 'blocks', [])] +
+                         [self.desk, getattr(getattr(self, 'board', None), 'root', None)])
 
     def walk_path(self, r):
         a = r.choice([-2, 2]) * S; off = r.choice([-2.1, 2.1])            # the pavements of the roads round the square
@@ -678,8 +863,19 @@ class Story:
                 lim = self.town.edge - 2; nx, ny = clamp(nx, -lim, lim), clamp(ny, -lim, lim)
                 q['p'].at((nx, ny, G), look + math.pi); q['p'].pose(t, 'run')
 
+    def flip_k(self, f, k=0, n=1, keep=0):
+        """The payoff's flip: 1 before it, then thing k of n shrinks away (staggered over 0.45 s, out-back) to 0; the
+        first `keep` stay (flip 'shrink' keeps one: "you're still broke"; 'gone' keeps none)."""
+        if self.flip not in ('shrink', 'gone') or f < self.payoff or k < keep: return 1.0
+        at = self.payoff + int(0.45 * self.fps * ((k * 0.6180339) % 1.0)); u = (f - at) / (0.22 * self.fps)
+        if u <= 0: return 1.0
+        return max(0.0, 1.0 + 0.18 * math.sin(min(u, 0.5) * math.pi) - (max(0.0, u - 0.5) * 2.0)) if u < 1.0 else 0.0
+
+    def keep(self): return 1 if self.flip == 'shrink' else 0
+
     def hero_pose(self, f, mode=None):
         t = self.t(f)
+        if self.end_pose and f >= self.payoff: self.hero.pose(t, self.end_pose); return
         last = max([s for s in self.steps if s <= f] or [-999])
         m = mode or ('shock' if 0 <= f - last < 0.7 * self.fps else 'idle')
         self.hero.pose(t, m)
@@ -690,6 +886,10 @@ class Story:
         if s == 'car': o = place(kit('cars', 'sedan'), (0, -1.5, G), 0.4, CAR); self.base_h = 1.9
         elif s == 'tree': o = place(kit('suburban', 'tree-large'), (0, -1.5, G), 0, S * 1.5); self.base_h = 4.6
         elif s == 'house': o = place(kit('suburban', 'building-type-c'), (0, -1.5, G), 0, HOUSE); self.base_h = 4.2
+        elif s == 'label': o, self.base_h = label_tower(self.r); o.location = (0, -1.5, G)
+        elif s in PROPS:
+            o = prop(s, self.r); o.location = (0, -1.5, G); o.rotation_euler = (0, 0, 0.12); self.base_h = PROPS[s][0]
+            self.prop_ext = 1.45                                           # its shots stand further back: a box seen close is a wall
         else:
             self.grower = self.hero; self.base_h = 1.75; self.hero.root.location = (0, -1.5, G); return
         self.grower = None; self.grow_obj = o; self.base_scale = o.scale[0]
@@ -697,6 +897,9 @@ class Story:
     def frame_grow(self, f):
         v = stepped(f, self.steps, self.values, self.dur * 1.4, ease=out_back, logscale=True)
         if f < self.steps[0]: v *= 1 + 0.06 * abs(math.sin(f / self.fps * 9))      # the hook: already straining to grow
+        if self.flip and f >= self.payoff:                                          # the flip: back down, smaller than it began
+            u = (f - self.payoff) / (0.35 * self.fps); low = self.values[0] * (0.45 if self.flip == 'shrink' else 0.02)
+            v = math.exp(math.log(v) + (math.log(low) - math.log(v)) * out_back(u, 1.2)) if u > 0 else v
         self.live(f)
         if self.grower is not None:
             self.hero.at((0, -1.5, G), 0.0, PERSON * v); self.hero.pose(self.t(f), 'shock' if v > 1.5 else 'idle', 0.6)
@@ -705,18 +908,20 @@ class Story:
             self.hero.at((3.2, -3.0, G), toward((3.2, -3.0), (0, -1.5)) + 0.3)
         self.react(f, since=self.steps[1] if len(self.steps) > 1 else self.steps[0])
         h = self.base_h * v
-        return Vector((0, -1.5, h * 0.5)), max(h, 3.0)
+        return Vector((0, -1.5, h * 0.5)), max(h * getattr(self, 'prop_ext', 1.0), 3.0)
 
     # ---- clone: the subject appears value times
     def init_clone(self):
         r = self.r; spots = []
-        if self.subject != 'car': self.values = [max(0.0, v - 1) for v in self.values]   # the hero is one of the "N of you"
+        if self.subject == 'person': self.values = [max(0.0, v - 1) for v in self.values]   # the hero is one of the "N of you"
         for i in range(-60, 61):                                               # the square, then the streets, by distance
             for j in range(-60, 61):
                 x, y = i * 1.25, j * 1.25
                 if max(abs(x), abs(y)) > SPAN * S: continue
                 on_road = min(abs(abs(x) % (4 * S) - 2 * S), abs(abs(y) % (4 * S) - 2 * S)) < 2.6
                 in_square = max(abs(x), abs(y)) < 1.5 * S - 0.6
+                if self.desk is not None and math.dist((x, y), self.desk_xy) < 2.4: continue      # not through the studio desk
+                if self.subject == 'crowd' and math.dist((x, y), (0, 0.8)) < 1.2: continue      # strangers keep off the hero
                 if in_square or on_road: spots.append((math.hypot(x, y) + r.uniform(0, 1.5), x + r.uniform(-0.3, 0.3), y + r.uniform(-0.3, 0.3), G))
         spots.sort()
         roofs = [(0, l['x'] + r.uniform(-1, 1), l['y'] + r.uniform(-1, 1), l['h']) for l in self.town.lots if l['kind'] == 'house']
@@ -744,7 +949,8 @@ class Story:
                 o = place(kit('cars', 'sedan'), (x, y, z), self.car_rot[k] + r.choice([0, math.pi]) + r.uniform(-0.08, 0.08), CAR); o.scale = (1e-4,) * 3
                 self.copies.append((o, None, k))
             else:
-                p = Person(self.hero_cid, (x, y, z), r.uniform(0, 6.28))
+                crowd = self.subject == 'crowd'                                    # strangers (fans, DMs), or copies of you
+                p = Person(r.choice(CHAR_IDS) if crowd else self.hero_cid, (x, y, z), toward((x, y), (0, 0.8)) if crowd else r.uniform(0, 6.28), phones=not crowd and self.phones)
                 p.root.scale = (1e-4,) * 3; self.copies.append((p.root, p, k))
 
     def frame_clone(self, f):
@@ -758,9 +964,9 @@ class Story:
                 s = self.steps[st - 1]; lo = self.values[st - 1]; hi = self.values[st]
                 at = s + int((k - lo) / max(1, hi - lo) * 0.6 * self.fps)
                 show = out_back((f - at) / (0.25 * self.fps), 2.4) if f >= at else 0.0
-            sc = (PERSON if p else CAR) * max(show, 1e-4)
-            o.scale = (sc,) * 3
-            if p: p.pose(t + k * 0.13, 'cheer' if k % 3 == 0 and f > self.payoff else 'idle')
+            sc = (PERSON if p else CAR) * max(show, 1e-4) * self.flip_k(f, k, len(self.copies), 0)
+            o.scale = (max(sc, 1e-4),) * 3
+            if p: p.pose(t + k * 0.13, ('cheer' if k % 3 == 0 and f > self.payoff and not self.flip else 'cheer' if self.subject == 'crowd' and k % 4 == 0 and f > self.steps[-1] else 'idle'))
         self.hero_pose(f, 'cheer' if f >= self.payoff else None)
         n = stepped(f, self.steps, self.values, self.dur)
         rad = math.sqrt(max(1.0, n)) * (1.4 if self.subject != 'car' else 4.0)
@@ -809,7 +1015,8 @@ class Story:
     def events(self):
         """What the sound design needs, in frames: landings (thuds), pop-ins and vanishings (pops); the rule's own
         sound on each step (grow: a stretch, flood: a splash, snow: a soft whoosh, float: a lift) comes from rule+steps."""
-        ev = dict(rule=self.rule, steps=list(self.steps), payoff=self.payoff, hits=sorted(getattr(self, 'hits', [])), pops=[])
+        ev = dict(rule=self.rule, steps=list(self.steps), payoff=self.payoff, hits=sorted(getattr(self, 'hits', [])), pops=[],
+                  hit_kind=self.subject, flip=self.flip)
         if self.rule == 'float':
             ev['hits'] = sorted(self.payoff + int(math.sqrt(2 * q['h'] / 30) * self.fps) for q in self.floaters)
         if self.rule == 'clone':
@@ -870,64 +1077,122 @@ class Story:
     frame_snow = frame_flood
 
     # ---- rain: the subject falls from the sky onto a pile in the square
-    def init_rain(self):
-        r = self.r; n = int(max(self.values)); s = self.subject
+    def drop_thing(self, s):
+        """One falling thing of kind s, hidden below the slab -> (root, its scale)."""
+        r = self.r
         model = {'car': ('cars', ['sedan', 'taxi', 'police', 'van', 'suv']), 'house': ('suburban', ['building-type-%s' % c for c in 'abcdefgh']),
                  'tree': ('suburban', ['tree-large', 'tree-small'])}.get(s)
-        size = {'car': 1.8, 'house': 3.2, 'tree': 2.6}.get(s, 1.2)
+        if model:
+            o = place(kit(model[0], r.choice(model[1])), (0, 0, -100), r.uniform(0, 6.3), {'car': CAR * 0.9, 'house': HOUSE * 0.7, 'tree': S * 1.3}[s])
+        elif s in PROPS or s == 'gear':
+            o = prop(s, r); o.location = (0, 0, -100)
+        else:
+            o = Person(r.choice(CHAR_IDS), (0, 0, -100), r.uniform(0, 6.3)).root
+        return o, Vector(o.scale)
+
+    def rain_on(self, counts, s, centre=(0.0, 0.0)):
+        """counts[k] things have landed after step k-1 (counts[0] before the first step): each step's new ones fall over
+        its first 0.9 s onto a mound at centre."""
+        r = self.r; n = int(max(counts)); flat = s in ('coin', 'cash', 'vinyl', 'phone')
+        size, dz, base = ({'car': 1.8, 'house': 3.2, 'tree': 2.6}.get(s, 1.2), None, 5.5) if s not in PROPS and s != 'gear' else PROPS.get(s, PROPS['speaker'])[1:]
         self.drops, self.hits = [], []
-        spots = mound(n, size, base=5.5, rng=r)
+        spots = mound(n, size, base=base, rng=r, dz=dz)
         for k in range(n):
-            pos = spots[k]
-            if model:
-                o = place(kit(model[0], r.choice(model[1])), (0, 0, -100), r.uniform(0, 6.3), {'car': CAR * 0.9, 'house': HOUSE * 0.7, 'tree': S * 1.3}[s])
-            else:
-                o = Person(r.choice(CHAR_IDS), (0, 0, -100), r.uniform(0, 6.3)).root
-            st = next(j for j, v in enumerate(self.values) if v > k)
-            s0 = self.steps[st - 1] if st > 0 else 0; lo = self.values[st - 1] if st > 0 else 0; hi = self.values[st]
-            land = s0 + int((k - lo) / max(1, hi - lo) * 0.9 * self.fps) + 6
-            self.drops.append(dict(o=o, pos=pos, land=land, rot=(r.uniform(-0.5, 0.5), r.uniform(-0.5, 0.5), r.uniform(0, 6.3))))
-            self.hits.append(land)
+            o, sc = self.drop_thing(s)
+            st = next(j for j, v in enumerate(counts) if v > k)
+            s0 = self.steps[st - 1] if st > 0 else 0; lo = counts[st - 1] if st > 0 else 0; hi = counts[st]
+            land = s0 + int((k - lo) / max(1, hi - lo) * 0.9 * self.fps) + 6 if st > 0 else -1
+            tilt = 0.25 if flat else 0.5
+            x, y, z = spots[k]
+            self.drops.append(dict(o=o, sc=sc, pos=(x + centre[0], y + centre[1], z), land=land, rot=(r.uniform(-tilt, tilt), r.uniform(-tilt, tilt), r.uniform(0, 6.3))))
+            if land >= 0: self.hits.append(land)
         self.top_of = lambda f: max([d['pos'][2] for d in self.drops if d['land'] <= f] or [0.0])
 
-    def frame_rain(self, f):
-        self.live(f); self.hero.at((7.8, -7.8, G), toward((7.8, -7.8), (0, 0))); self.hero_pose(f, 'shock')
-        self.react(f, radius=14, since=self.steps[0])
-        for d in self.drops:
+    def init_rain(self):
+        self.rain_on(self.values, self.subject)
+
+    def rain_frame(self, f):
+        """Every drop at frame f: falling (gravity, tumbling), landed (a bounce), or shrinking away at the payoff's flip."""
+        for k, d in enumerate(self.drops):
             o, (x, y, z) = d['o'], d['pos']; dt = (d['land'] - f) / self.fps
             if dt > 1.2: o.location = (0, 0, -100); continue
             if dt > 0: o.location = (x, y, z + 0.5 * 40 * dt * dt); o.rotation_euler = (d['rot'][0] + dt * 3, d['rot'][1] + dt * 2, d['rot'][2])
             else:
                 since = -dt; o.location = (x, y, z + abs(math.sin(since * 10)) * 0.5 * math.exp(-since * 7)); o.rotation_euler = d['rot']
+            k_ = self.flip_k(f, k, len(self.drops), self.keep())
+            o.scale = d['sc'] * max(k_, 1e-4)
+
+    def frame_rain(self, f):
+        self.live(f); self.hero.at((7.8, -7.8, G), toward((7.8, -7.8), (0, 0))); self.hero_pose(f, 'shock')
+        self.react(f, radius=14, since=self.steps[0])
+        self.rain_frame(f)
         h = self.top_of(f)
         return Vector((0, 0, 1 + h * 0.5)), 10 + h * 1.6
+
+    # ---- counter: a billboard in the square counts up a step at a time (money, streams, followers) while the
+    # subject (coins, cash, phones) piles up in front of it; at the payoff the board flips to the `end` words
+    def init_counter(self):
+        self.board = Board((0, 4.6, 0.0), w=6.2, h=3.4, z0=3.4)
+        k = len(self.steps); total = {'coin': 55, 'cash': 40, 'phone': 45, 'vinyl': 50}.get(self.subject, 0)
+        counts = [0] + [int(round(total * ((j + 1) / k) ** 1.5)) for j in range(k)]
+        self.drops, self.hits = [], []
+        if total: self.rain_on(counts, self.subject, centre=(0.0, 2.2))
+        self.fmt = self.p.get('board') or '{v:,.0f}'; self.end = self.p.get('end')
+        self.ticks = list(self.steps)
+
+    def board_text(self, v):
+        main, _, sub = self.fmt.partition('|')
+        try: main = main.strip().format(v=v)
+        except (ValueError, KeyError, IndexError): main = main.strip()
+        return main, sub.strip()
+
+    def frame_counter(self, f):
+        self.live(f); hx, hy = HERO_SPOT['counter'][:2]
+        self.hero.at((hx, hy, G), HERO_SPOT['counter'][2]); self.hero_pose(f, 'cheer' if f >= self.steps[0] else None)
+        v = stepped(f, self.steps, self.values, 0.55 * self.fps, ease=out_cubic, logscale=self.values[0] > 0)
+        if f >= self.payoff and self.end:
+            main, _, sub = self.end.partition('|'); self.board.show(main.strip(), sub.strip(), alarm=True)
+        else:
+            self.board.show(*self.board_text(v))
+        if self.drops: self.rain_frame(f)
+        return Vector((0, 2.0, 4.0)), 12.0
 
     # ---- stack: houses on top of each other in the square
     def init_stack(self):
         r = self.r; n = int(max(self.values)); self.blocks, self.hits = [], []
-        z = G
+        z = G; s = self.subject if self.subject in PROPS else 'house'
+        step = 3.55 if s == 'house' else PROPS[s][0] * STACK_SCALE.get(s, 2.0) * (1.0 if s in ('speaker', 'box') else 1.15)
         for k in range(n):
-            m = kit('suburban', 'building-type-%s' % r.choice('abcdefghijklmnopqrstu'))
-            o = place(m, (0, 0, -100), r.choice([0, math.pi / 2, math.pi, -math.pi / 2]), HOUSE * 0.85, mat=r.choice(self.town.roofs))
+            if s == 'house':
+                m = kit('suburban', 'building-type-%s' % r.choice('abcdefghijklmnopqrstu'))
+                o = place(m, (0, 0, -100), r.choice([0, math.pi / 2, math.pi, -math.pi / 2]), HOUSE * 0.85, mat=r.choice(self.town.roofs))
+            else:                                                        # props at 2-2.5x, so the stack reads as a tower
+                o = prop(s, r); o.location = (0, 0, -100); o.rotation_euler = (0, 0, r.choice([0, math.pi / 2, math.pi, -math.pi / 2]) + r.uniform(-0.12, 0.12))
+                o.scale = (STACK_SCALE.get(s, 2.0),) * 3
             st = next(j for j, v in enumerate(self.values) if v > k)
             s0 = self.steps[st - 1] if st > 0 else 0; lo = self.values[st - 1] if st > 0 else 0; hi = self.values[st]
             land = s0 + int((k - lo) / max(1, hi - lo) * 0.9 * self.fps) + 5 if st > 0 else 0
-            self.blocks.append(dict(o=o, z=z, land=land, wob=r.uniform(-0.12, 0.12))); self.hits.append(land)
-            z += 3.55
-        self.tower = lambda f: max([b['z'] + 3.6 for b in self.blocks if b['land'] <= f] or [0.0])
+            self.blocks.append(dict(o=o, z=z, land=land, wob=r.uniform(-0.12, 0.12), sc=Vector(o.scale))); self.hits.append(land)
+            z += step
+        self.piece = step
+        self.tower = lambda f: max([b['z'] + step for b in self.blocks if b['land'] <= f] or [0.0])
 
     def frame_stack(self, f):
         self.live(f); self.hero.at((4.5, -5.0, G), toward((4.5, -5.0), (0, 0)) + 0.35); self.hero_pose(f, 'cheer' if f >= self.payoff else None)
-        t = self.t(f); h = self.tower(f)
-        for b in self.blocks:
-            o = b['o']; dt = (b['land'] - f) / self.fps
+        t = self.t(f); h = self.tower(f); nb = len(self.blocks)
+        for j, b in enumerate(self.blocks):
+            o = b['o']; dt = (b['land'] - f) / self.fps; s0 = b['sc'].x
             if dt > 0.8: o.location = (0, 0, -100); continue
             sway = math.sin(t * 1.1) * 0.0025 * b['z']
             if dt > 0: o.location = (sway * 6, 0, b['z'] + 0.5 * 60 * dt * dt)
             else:
                 since = -dt; o.location = (sway * 6, 0, b['z']); sq = 1 + 0.12 * math.exp(-since * 9) * math.cos(since * 25)
-                o.scale = (HOUSE * 0.85 / sq ** 0.5, HOUSE * 0.85 / sq ** 0.5, HOUSE * 0.85 * sq)
+                o.scale = (s0 / sq ** 0.5, s0 / sq ** 0.5, s0 * sq)
             o.rotation_euler.y = sway * 0.5
+            if self.flip and f >= self.payoff:                                   # the flip: the tower goes, top first
+                k_ = self.flip_k(f - int((nb - 1 - j) / max(1, nb) * 0.5 * self.fps), j, nb, self.keep())
+                o.scale = b['sc'] * max(k_, 1e-4)
+        if self.flip and f >= self.payoff: h = max(self.piece, h * (1 - clamp((f - self.payoff) / (0.9 * self.fps))))
         return Vector((0, 0, h * 0.5 + 1)), max(8.0, h * 1.05)
 
     # ---- vanish: one kind of thing after another is gone
@@ -955,14 +1220,17 @@ def aim(cam, frm, at, roll=0.0):
     cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler(); cam.rotation_euler.rotate_axis('Z', roll)
 
 
-def shot_list(rule, r, n_cuts, giant=False):
+def shot_list(rule, r, n_cuts, giant=False, prop_grow=False):
     """The camera's plan: the opening (from frame 0, the first step lands in it), one shot per later step (a cut on the
     step's beat) and the payoff's pull-back. 'face' is the hero's reaction, close; 'close' is the subject from near the
     ground, so the people read at phone size."""
     pool = {'grow': ['low', 'close', 'top', 'face', 'hero'], 'clone': ['street', 'close', 'top', 'hero'],   # no 'face': the copies crowd the lens
             'float': ['low', 'face', 'close', 'hero'], 'flood': ['street', 'face', 'close', 'hero'], 'snow': ['street', 'face', 'close', 'hero'],
-            'rain': ['low', 'face', 'close', 'hero'], 'stack': ['low', 'face', 'close', 'hero'], 'vanish': ['close', 'face', 'top', 'hero']}[rule]
+            'rain': ['low', 'face', 'close', 'hero'], 'stack': ['low', 'face', 'close', 'hero'], 'vanish': ['close', 'face', 'top', 'hero'],
+            'counter': ['open', 'hero', 'open']}[rule]                       # 'open' here: the board square on (main())               # the board faces -y: only front shots read it
     if giant: pool = [k for k in pool if k != 'face']
+    if prop_grow: pool = ['hero', 'top']                         # a growing box: low and close shots (capped at ~13 m by
+                                                                          # the street corridors) see only its side, a grey wall
     k = r.randint(0, 1)
     return ['open'] + [pool[(k + j) % len(pool)] for j in range(max(0, n_cuts - 2))] + ['wide']
 
@@ -1075,11 +1343,12 @@ def main():
     st = Story(plan)
     cuts = [0] + list(plan['steps'][1:]) + [plan['payoff']]             # the first step lands inside the opening shot
     giant = plan['rule'] == 'grow' and (plan.get('subject') or 'person') == 'person'
-    shots = shot_list(plan['rule'], r, len(cuts), giant)
+    shots = shot_list(plan['rule'], r, len(cuts), giant, plan['rule'] == 'grow' and (plan.get('subject') or '') in PROPS)
     whips = [(c, r.choice([-1, 1])) for c in cuts[1:]]
     json.dump(dict(st.events(), cuts=cuts[1:], whips=whips, shots=shots), open(os.path.join(out, 'events.json'), 'w'))
     only = set(plan.get('only') or [])
-    movers = [c['o'] for c in st.cars] + [q['p'].root for q in st.people]
+    movers = [c['o'] for c in st.cars] + [q['p'].root for q in st.people] + list(st.town.square_trees)   # the square's trees too:
+                                                                                                         # one hid a payoff
     walls = Walls(st.town.lots, plan['rule'] in ('float', 'vanish'))
     ext_s, chosen, arm_s = None, {}, 1.0
     for f in range(plan['n']):
@@ -1093,7 +1362,11 @@ def main():
         pile = plan['rule'] in ('rain', 'stack')
         fc, ex = (st.hero_head() - Vector((0, 0, 0.5)), 4.8 if pile else 7.6) if want == 'face' else (focus, ext_s)
         shoulder = False
-        if want == 'open':                                               # the hero and the premise's thing, both in a tight frame
+        if want == 'open' and plan['rule'] == 'counter':                 # the board, square on, the hero and the pile under it
+            fc, ex, a = Vector((0.4 if k % 2 == 0 else -0.2, 1.8, 5.0)), (17.0, 16.0, 18.0)[k % 3], (0.32, -0.28, 0.12)[k % 3]   # high enough to see over the pile
+        elif want == 'open' and plan['rule'] == 'grow' and (plan.get('subject') or '') in PROPS:   # a small prop: from its front,
+            fc = focus.lerp(st.hero_head(), 0.3); fc.z = max(1.4, focus.z); a, ex = 0.45, clamp(7.0 + 0.3 * ext_s, 7.0, 14.0)   # the hero beside it
+        elif want == 'open':                                             # the hero and the premise's thing, both in a tight frame
             hp = st.hero_head(); gap = Vector((focus.x - hp.x, focus.y - hp.y, 0)).length
             if gap > 3.0:                                                # the thing is elsewhere: from behind the hero's shoulder
                 fc = hp.lerp(focus, 0.3); fc.z = 3.4; a = toward((hp.x, hp.y), (focus.x, focus.y)) + math.pi + 0.4

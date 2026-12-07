@@ -1,0 +1,273 @@
+# RETIRED 2026-12-06 (Dylan: make what.if.town about music marketing and producing). The general town stories, kept
+# for the record and for reuse; town_video.py does not draw from this file. The rotation is studio/lowpoly/whatif.txt.
+#
+# Stories for @what.if.town (studio/town_video.py, drawn by studio/lowpoly/town.py). Ours, written here.
+#
+# One story:
+#   === name
+#   rule: RULE [SUBJECT]          grow (car, person, tree, house), clone (person, car), float, flood, snow,
+#                                 rain (car, house, tree, person), stack, vanish  (what each does: town.py's docstring)
+#   premise: what if ...          on screen from frame 0, read aloud when the voice is on, and the post's first line
+#   steps: label | label | ...    one per step, shown big on the step's beat; 3 to 5 of them
+#   values: v0 | v1 | ...         one more than the steps: the state before the first step, then after each step
+#                                 (grow: size x; clone/rain/stack: how many; flood/snow: metres; float/vanish: what kind:
+#                                 people, cars, trees, houses)
+#   say: line | line | ...        optional: what the narrator says on each step (default: the label, when it reads
+#                                 aloud well; '-' = nothing). Said only where it fits before the next step.
+#   payoff: line                  the last beat: what the town looks like now
+#
+# The labels must say what the picture shows: the count on screen is the count in the label, the snow is as deep as
+# it says. When a clip is too short for every step, the middle ones are left out, so each label must be true alone.
+# Cheeky is fine; nothing explicit, no real people or brands, no jokes about religion, race or bodies, no asks.
+
+=== honk
+rule: grow car
+premise: what if your car got bigger every time you honked
+steps: honk 1 | honk 2 | honk 3 | honk 4
+values: 1 | 1.7 | 2.8 | 4.6 | 7.5
+payoff: parking is now everyone else's problem
+
+=== lie
+rule: grow person
+premise: what if you grew twice as tall every time you lied
+steps: "i'm on my way" | "i read the terms" | "i'm not mad" | "last episode"
+values: 1 | 2 | 4 | 8 | 16
+payoff: you can see your house from here. and your lies.
+
+=== tree
+rule: grow tree
+premise: what if your tree grew every time you watered it
+steps: day 1: x2 | day 2: x3 | day 3: x5 | day 4: x8
+say: day one|day two|day three|day four
+values: 1 | 2 | 3 | 5 | 8
+payoff: the whole town lives in its shade now
+
+=== rent
+rule: grow house
+premise: what if your house got bigger every time rent went up
+steps: january | april | august | december
+values: 1 | 1.5 | 2.2 | 3.4 | 5
+payoff: the landlord calls it "character"
+
+=== bro
+rule: clone person
+premise: what if a copy of you appeared every time you said "bro"
+steps: 1 "bro" | 6 "bro"s | 40 "bro"s | 150 "bro"s
+values: 0 | 1 | 6 | 40 | 150
+payoff: the town is just you now
+
+=== nights
+rule: clone person
+premise: what if there were twice as many of you every night
+steps: night 1: 2 | night 3: 8 | night 5: 32 | night 7: 128
+say: night one|night three|night five|night seven
+values: 1 | 2 | 8 | 32 | 128
+payoff: group projects have never gone better
+
+=== parking
+rule: clone car
+premise: what if your car copied itself every time you parked
+steps: park 1: 2 cars | park 2: 4 cars | park 4: 16 cars | park 6: 64 cars
+say: two cars|four cars|sixteen|sixty-four
+values: 1 | 2 | 4 | 16 | 64
+payoff: you will never find yours again
+
+=== drop
+rule: float
+premise: what if gravity turned off every time the beat dropped
+steps: drop 1: people | drop 2: cars | drop 3: trees | drop 4: houses
+say: people|cars|trees|houses
+values: none | people | cars | trees | houses
+payoff: and then the beat came back
+
+=== monday
+rule: float
+premise: what if gravity stopped working on mondays
+steps: 8:00 people | 8:01 cars | 8:02 trees | 8:03 houses
+say: eight o'clock. people|cars|trees|houses
+values: none | people | cars | trees | houses
+payoff: 12:00 lunch. gravity is back.
+
+=== break
+rule: float
+premise: what if gravity took a ten second break
+steps: 10 s left | 7 s left | 4 s left | 1 s left
+say: ten seconds left|seven|four|one
+values: none | people | cars | trees | houses
+payoff: break's over
+
+=== rainweek
+rule: flood
+premise: what if it rained all week and never stopped
+steps: monday | wednesday | friday | sunday
+values: 0 | 0.4 | 1.4 | 2.8 | 5.5
+payoff: the office is a pier now
+
+=== bath
+rule: flood
+premise: what if your bath never turned off
+steps: 1 hour | 1 day | 1 week | 1 month
+values: 0 | 0.3 | 1.2 | 3 | 5.5
+payoff: the whole town is a bathtub
+
+=== cry
+rule: flood
+premise: what if the town flooded a little every time you cried
+steps: sad movie | onions | breakup | the ending of a show
+values: 0 | 0.3 | 1 | 2.6 | 5.5
+payoff: everybody learned to swim
+
+=== thermostat
+rule: snow
+premise: what if it snowed every time someone touched the thermostat
+steps: mom | dad | your brother | everyone at once
+values: 0 | 0.3 | 1 | 2.2 | 4.5
+payoff: school is cancelled until june
+
+=== december
+rule: snow
+premise: what if it snowed one metre every week of december
+steps: week 1: 1 m | week 2: 2 m | week 3: 3 m | week 4: 4 m
+say: one metre|two metres|three metres|four metres
+values: 0 | 1 | 2 | 3 | 4
+payoff: santa can't find a single chimney
+
+=== carsrain
+rule: rain car
+premise: what if it rained cars for one minute
+steps: 0:10 | 0:25 | 0:40 | 1:00
+say: ten seconds in|twenty-five seconds|forty seconds|one minute
+values: 0 | 3 | 12 | 30 | 60
+payoff: the forecast said light showers
+
+=== traffic
+rule: rain car
+premise: what if a car fell from the sky every time you said "traffic"
+steps: "traffic" x1 | x5 | x20 | x50
+say: traffic|five times|twenty|fifty
+values: 0 | 1 | 5 | 20 | 50
+payoff: you made it worse
+
+=== houserain
+rule: rain house
+premise: what if it rained houses instead of water
+steps: drizzle | shower | storm | monsoon
+values: 0 | 2 | 6 | 14 | 28
+payoff: rent finally went down
+
+=== treerain
+rule: rain tree
+premise: what if every time someone said "go green" a tree fell from the sky
+steps: 1 time | 5 times | 15 times | 40 times
+values: 0 | 1 | 5 | 15 | 40
+payoff: it worked. kind of.
+
+=== upward
+rule: stack
+premise: what if every new home had to be built on top of the last one
+steps: 3 homes | 8 homes | 16 homes | 30 homes
+values: 1 | 3 | 8 | 16 | 30
+payoff: the top floor has its own weather
+
+=== blink
+rule: vanish
+premise: what if something disappeared every time you blinked
+steps: blink 1: cars | blink 2: trees | blink 3: houses | blink 4: people
+say: cars|trees|houses|people
+values: none | cars | trees | houses | people
+payoff: don't blink again
+
+=== complain
+rule: vanish
+premise: what if your town deleted whatever you complained about
+steps: "traffic" | "pollen" | "my neighbours" | "people"
+values: none | cars | trees | houses | people
+payoff: careful what you complain about
+
+=== smallworld
+rule: rain person
+premise: what if a stranger fell from the sky every time you said "small world"
+steps: 1 stranger | 8 strangers | 30 strangers | 90 strangers
+say: one stranger|eight|thirty|ninety
+values: 0 | 1 | 8 | 30 | 90
+payoff: it is now, actually, a small world
+
+=== drivesafe
+rule: rain car
+premise: what if a car dropped from the sky every time someone texted "drive safe"
+steps: mom: 1 | the group chat: 6 | grandma: 20 | everyone: 55
+say: mom|the group chat|grandma|everyone
+values: 0 | 1 | 6 | 20 | 55
+payoff: nobody is driving anywhere
+
+=== roommates
+rule: stack
+premise: what if every new roommate added a floor to your house
+steps: 3 floors | 7 floors | 15 floors | 28 floors
+values: 1 | 3 | 7 | 15 | 28
+payoff: still one bathroom
+
+=== fiveminutes
+rule: clone person
+premise: what if a copy of you appeared every time you said "five more minutes"
+steps: 2 of you | 9 of you | 35 of you | 120 of you
+values: 1 | 2 | 9 | 35 | 120
+payoff: all of you are late
+
+=== sneeze
+rule: float
+premise: what if gravity switched off every time someone sneezed
+steps: achoo: people | achoo: cars | achoo: trees | achoo: houses
+values: none | people | cars | trees | houses
+payoff: bless you. all of you.
+
+=== shower
+rule: flood
+premise: what if every "quick shower" raised the water in town
+steps: 10 minutes | 40 minutes | 2 hours | a podcast later
+values: 0 | 0.4 | 1.3 | 3 | 5.8
+payoff: the town has a lifeguard now
+
+=== cold
+rule: snow
+premise: what if it snowed every time someone said "it's cold"
+steps: october | november | december | the group chat
+values: 0 | 0.3 | 1.2 | 2.6 | 4.8
+payoff: you said it. we heard you.
+
+=== bored
+rule: vanish
+premise: what if something disappeared every time you said "i'm bored"
+steps: no more cars | no more trees | no more houses | no more people
+values: none | cars | trees | houses | people
+payoff: now you're bored
+
+=== packages
+rule: grow house
+premise: what if your house grew a room for every package you ordered
+steps: 1 package | 5 packages | 20 packages | 100 packages
+values: 1 | 1.6 | 2.5 | 3.8 | 6
+payoff: the boxes needed somewhere to live
+
+=== itfits
+rule: grow car
+premise: what if your car got bigger every time you said "it'll fit"
+steps: the couch | the fridge | the band | the whole move
+values: 1 | 1.8 | 3 | 5 | 8.5
+payoff: it fit. nothing else does.
+
+=== gymday
+rule: grow person
+premise: what if you grew every time you said "i'll go tomorrow"
+steps: monday | tuesday | wednesday | every day after
+say: monday|tuesday|wednesday|every day after
+values: 1 | 1.8 | 3.2 | 6 | 12
+payoff: tomorrow you are the gym
+
+=== planted
+rule: rain tree
+premise: what if every tree you ever planted came back at once
+steps: school trip: 1 | birthday: 6 | climate week: 18 | your whole life: 45
+say: one|six|eighteen|forty-five
+values: 0 | 1 | 6 | 18 | 45
+payoff: the town is a forest with a parking problem

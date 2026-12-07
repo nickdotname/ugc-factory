@@ -2,6 +2,7 @@
 # Key: the clip's studio style, or <style>-<value> for a knob in KW_KNOBS (that wins over the plain style).
 # Every line under a key must be TRUE of every video that key can land on: 3-6 plain search terms, words people
 # search, no hype. A clip whose style has no key gets no line.
-lowpoly:
-  - [what if, low poly, 3d animation, blender]
-  - [what if scenarios, low poly town, blender animation, 3d]
+lowpoly:                       # since 2026-12-06 every story is a music-making or music-marketing joke
+  - [what if, music producer, music industry, producer memes]
+  - [producer life, indie artist, music marketing, 3d animation]
+  - [bedroom producer, independent musician, music industry jokes, what if]

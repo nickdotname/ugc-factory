@@ -97,7 +97,45 @@ def lift(r, dur=0.6):
     return _norm(w + 0.25 * np.sin(2 * np.pi * np.cumsum(300 * 3 ** (t / dur)) / SR) * _env(len(t), 0.3, 0.2), 1.0)
 
 
-STEP_SOUND = {'grow': (stretch, 0.55), 'flood': (splash, 0.6), 'snow': (poof, 0.5), 'float': (lift, 0.5)}
+def clink(r, dur=0.35):
+    """A coin landing: a few bright inharmonic partials (a struck metal disc) ringing out fast."""
+    t = _t(dur); f0 = r.uniform(2300, 3100); out = np.zeros(len(t))
+    for ratio, amp, dec in ((1.0, 1.0, 0.09), (1.47, 0.6, 0.07), (2.09, 0.45, 0.05), (2.76, 0.3, 0.035)):
+        out += amp * np.sin(2 * np.pi * f0 * ratio * t + r.uniform(0, 6)) * np.exp(-t / dec)
+    out += r.normal(0, 1, len(t)) * _env(len(t), 0.0005, 0.004) * 0.4
+    return _norm(out, 1.0)
+
+
+def register(r, dur=0.7):
+    """Money in: a cash-register "cha-ching": a short noisy "cha" and a bell's two notes."""
+    n = int(dur * SR); out = np.zeros(n); t = _t(dur)
+    cha = _band(r.normal(0, 1, int(0.09 * SR)), 2000, 9000) * _env(int(0.09 * SR), 0.002, 0.03)
+    out[:len(cha)] += cha * 0.7
+    for at, f in ((0.10, 2093.0), (0.10, 2637.0)):
+        i = int(at * SR); tt = t[:n - i]
+        out[i:] += (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * f * 2.01 * tt)) * np.exp(-tt / 0.22) * 0.5
+    return _norm(out, 1.0)
+
+
+def scratch(r, dur=0.32):
+    """A record scratch (the song stops): a band of noise whose pitch is dragged down and back, twice."""
+    n = int(dur * SR); t = np.arange(n) / SR; u = t / dur
+    speed = np.abs(np.sin(np.pi * 2 * u)) ** 0.7 * (1 - 0.5 * u)                  # the hand moving the record
+    ph = np.cumsum(220 + 1400 * speed) / SR
+    tone = np.sign(np.sin(2 * np.pi * ph)) * 0.35 + np.sin(2 * np.pi * ph * 1.5) * 0.3
+    hiss = _band(r.normal(0, 1, n), 700, 5000) * (0.3 + speed)
+    return _norm((tone + hiss) * _env(n, 0.004, 0.12) * (0.4 + speed), 1.0)
+
+
+def deflate(r, dur=0.75):
+    """The flip: a slide whistle falling, the sound of a balloon let go (things shrink away)."""
+    t = _t(dur); f = 1300 * (0.18 ** (t / dur) ** 0.8) * (1 + 0.03 * np.sin(2 * np.pi * 7 * t))
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.15 * np.sin(4 * np.pi * np.cumsum(f) / SR)
+    return _norm(s * _env(len(t), 0.02, 0.4) * np.clip((dur - t) / 0.08, 0, 1), 1.0)
+
+
+STEP_SOUND = {'grow': (stretch, 0.55), 'flood': (splash, 0.6), 'snow': (poof, 0.5), 'float': (lift, 0.5), 'counter': (register, 0.5)}
+LIGHT_HITS = {'coin': clink, 'cash': None, 'vinyl': None, 'phone': None, 'headphones': None, 'box': None}   # None: a light pop
 
 
 def thin(frames, gap):
@@ -125,15 +163,20 @@ def track(events, fps, n, seed=0):
     snd = STEP_SOUND.get(events.get('rule'))
     if snd:
         for f in events.get('steps', []): put(snd[0](r), f / fps, snd[1])
-    hits = thin(events.get('hits', []), 3)
+    hits = thin(events.get('hits', []), 3); kind = events.get('hit_kind')
     for f, k in hits:
-        put(thud(r, 1.0 if k > 1 else 0.6), f / fps, min(0.75, 0.42 + 0.06 * k) / (1 + 0.15 * max(0, len(hits) - 20) ** 0.5))
+        g = min(0.75, 0.42 + 0.06 * k) / (1 + 0.15 * max(0, len(hits) - 20) ** 0.5)
+        if kind in LIGHT_HITS: put(LIGHT_HITS[kind](r) if LIGHT_HITS[kind] else pop(r, r.uniform(0.45, 0.7), 0.08), f / fps, g * 0.55)
+        else: put(thud(r, 1.0 if k > 1 else 0.6), f / fps, g)
     pops = thin(events.get('pops', []), 2)
     dense = len(pops) / max(1.0, n / SR)
     for f, k in pops:
         put(pop(r, r.uniform(1.1, 1.6), 0.06), f / fps, 0.26 / (1 + 0.04 * dense))
-    if events.get('payoff') is not None:              # the payoff: a low boom under the label's pop
-        put(thud(r, 1.4, 0.6), events['payoff'] / fps, 0.6)
+    if events.get('payoff') is not None:              # the payoff: a low boom under the label's pop (and a deflating whistle
+        put(thud(r, 1.4, 0.6), events['payoff'] / fps, 0.6)          # when things shrink away)
+        if events.get('flip') in ('shrink', 'gone'): put(deflate(r), events['payoff'] / fps + 0.05, 0.45)
+    if events.get('hush'):                           # the record scratch that stops the song before the payoff
+        put(scratch(r), events['hush'][0], 0.55)
     env = np.abs(out); k = int(0.08 * SR)
     env = np.convolve(env, np.ones(k) / k, mode='same'); env = np.clip(env / (env.max() or 1) * 2.5, 0, 1)
     return np.stack([out, out], 1), env
@@ -162,18 +205,28 @@ def voice_mask(n, voice, up=0.08, down=0.3):
     return m
 
 
-def mix(song, events, fps, out, seed=0, duck_db=-5.0, voice=(), voice_db=-8.0):
+def hush_gain(n, hush, floor_db=-32.0, down=0.03, up=0.012):
+    """0..1 gain over the samples: 1, except inside hush (start, end seconds) where the bed falls to floor_db."""
+    g = np.ones(n, np.float32)
+    if not hush: return g
+    a, b = hush; t = np.arange(n) / SR; lo = 10 ** (floor_db / 20)
+    inside = np.clip(np.minimum((t - a) / down, (b - t) / up), 0, 1)
+    return (1 - (1 - lo) * inside).astype(np.float32)
+
+
+def mix(song, events, fps, out, seed=0, duck_db=-5.0, voice=(), voice_db=-8.0, hush=None):
     """song (any audio ffmpeg reads; with the narration already in it) + the effects -> out (.m4a, AAC 192k). While the
-    narrator speaks (voice: (start, end) seconds) the effects drop voice_db and stop ducking the bed, so the words win."""
+    narrator speaks (voice: (start, end) seconds) the effects drop voice_db and stop ducking the bed, so the words win.
+    hush (start, end seconds): the song and voice drop out there (a record scratch at its start), back on the payoff."""
     tmp = tempfile.mkdtemp(prefix='sfx-')
     try:
         wav = os.path.join(tmp, 'song.wav')
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', song, '-ar', str(SR), '-ac', '2', wav], check=True)
         y, _sr = sf.read(wav, dtype='float32')
-        fx, env = track(events, fps, len(y), seed)
+        fx, env = track(dict(events, hush=hush), fps, len(y), seed)
         g = 10 ** (duck_db / 20); vm = voice_mask(len(y), voice)
         env = env * (1 - vm); fxg = 1.6 * (1 - (1 - 10 ** (voice_db / 20)) * vm)
-        mixd = y * (1 - (1 - g) * env)[:, None] + fx * fxg[:, None]
+        mixd = y * ((1 - (1 - g) * env) * hush_gain(len(y), hush))[:, None] + fx * fxg[:, None]
         mixd = limit(mixd)
         sf.write(os.path.join(tmp, 'mix.wav'), mixd.astype(np.float32), SR)
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', os.path.join(tmp, 'mix.wav'), '-c:a', 'aac', '-b:a', '192k', out], check=True)

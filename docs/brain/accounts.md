@@ -62,7 +62,9 @@ Each campaign's `brand/profile.jpg` is the account picture; the dashboard shows 
 - @rubberhose.radio: toon_edits (toon), IG_TOKEN_7
 - @zoom.into.art: museum_zoom (zoom), IG_TOKEN_8
 - @situationship.notes: notes_date (notes_date), IG_TOKEN_9
-- @what.if.town: lowpoly_stories (lowpoly), IG_TOKEN_11
+- @what.if.town: lowpoly_stories (lowpoly), IG_TOKEN_11. Niche since 2026-12-06: music-industry "what if" stories (making and
+  marketing music: streaming pay, mixes, gear, labels, the algorithm) for musicians, producers and fans; tags
+  #producerlife #musicproducer #indieartist #musicindustry #whatif
 - @dining.hall.philosopher: notes_college (notes_college), IG_TOKEN_10
 New accounts post 2 a day for their first week. situationship.notes is **paused** since 2026-11-27 (its bank overlapped
 crying.in.trader.joes and carried the recommendation-guideline risk; the clean lines moved to the other banks).

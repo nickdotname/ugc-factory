@@ -51,10 +51,10 @@ jobs:
           pip install -q -r requirements.txt -r studio/requirements.txt
           pip install -q "bpy>=4.2,<5"
           python -c "import bpy; print('bpy', bpy.app.version_string)"
-      - name: Contact sheets (flood, rain, grow, float)
+      - name: Contact sheets (counter, stack + studio, grow + flip, crowd)
         run: |
           mkdir -p out
-          for s in "shower day" "drivesafe golden" "gymday dusk" "sneeze day"; do
+          for s in "perstream day" "final golden" "loud dusk" "presave day"; do
             set -- $s
             /usr/bin/time -v -o out/$1.time env CQ_WINDOW=23,38 CQ_KNOBS="{\"story\":\"$1\",\"light\":\"$2\",\"voice\":\"off\"}" \
               python studio/town_video.py studio/songs/talk 3 out/$1.png --frames 0,12,60,150,250,330,420
@@ -76,7 +76,7 @@ jobs:
       - name: One full video (12 s), timed
         run: |
           start=$(date +%s)
-          CQ_WINDOW=40,52 CQ_KNOBS='{"story":"roommates","light":"golden","voice":"off"}' python studio/town_video.py studio/songs/notta-problem 4 out/town_check.mp4
+          CQ_WINDOW=40,52 CQ_KNOBS='{"story":"snippets","light":"golden","voice":"off"}' python studio/town_video.py studio/songs/notta-problem 4 out/town_check.mp4
           echo "full render: $(( $(date +%s) - start )) s for 12 s of video"
           ffprobe -v error -show_entries format=duration:stream=codec_name -of compact out/town_check.mp4
       - uses: actions/upload-artifact@v4
@@ -93,9 +93,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {k: 1, story: shower, light: day, song: notta-problem, window: "40,54", seed: 11}
-          - {k: 2, story: drivesafe, light: golden, song: talk, window: "23,38", seed: 12}
-          - {k: 3, story: fiveminutes, light: dusk, song: fixation, window: "30,45", seed: 13}
+          - {k: 1, story: perstream, light: day, song: talk, window: "23,38", seed: 11}
+          - {k: 2, story: loud, light: golden, song: notta-problem, window: "40,55", seed: 12}
+          - {k: 3, story: tweak, light: dusk, song: fixation, window: "30,45", seed: 13}
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GITHUB_REPOSITORY: ${{ github.repository }}

@@ -214,3 +214,66 @@ Dylan on the town3 samples: "way closer but could still be improved"; "what if t
 - Voiced samples render in Actions (town-check.yml `voiced` job, Kokoro exactly as studio.yml installs it) and are
   put on the lowpoly-kit release as `town-check-N.mp4`, which a session can fetch with `gh api` (Actions artifact
   zips redirect to a blob host the session proxy blocks).
+
+## 7. Music-industry jokes (2026-12-06): the page becomes a music-making and music-marketing page
+
+Dylan: "make what if town better... about music marketing and producing with common jokes of the two... like what if
+u got paid for every stream on a song, and it keeps going up but at the end says 'you're still broke'." The audience
+we want is musicians, producers and fans: the people most likely to stay for the Close Quarters song under every video.
+
+**Why these jokes work** (text sources; TikTok/IG/Reddit pages themselves cannot be read from here):
+- Benign violation ([McGraw, Benign Violation Theory](https://leeds-faculty.colorado.edu/mcgrawp/PDF/Benign_Violation_Theory.html)):
+  humour happens when something threatens how the world should work *and* feels safe, at once. Musicians' pain points
+  (pay, gatekeepers, endless revisions) are the violation; a toy town makes them safe. So: relatable pain, pushed to an
+  absurd extreme (the what-if format's escalation), landed with a deadpan flip that admits the pain was real.
+- The jokes that recur in producer meme pages and forums are the industry's real frictions, each with a true fact
+  under it, which is why they get shared ("this is me"):
+  - **Streaming pays fractions of a cent.** TuneCore (2026): "$0.003 to $0.005 per stream", $4.37 per 1,000
+    ([TuneCore](https://www.tunecore.com/how-much-does-spotify-pay)). The biggest service pays no recording royalty for a
+    track under 1,000 streams in the previous 12 months (since April 2024; Spotify, *Track monetization eligibility*,
+    support.spotify.com/artists). → `perstream`, `minimum`, `ego`, `forfree`, `momstreams`.
+  - **"Exposure."** "Artist dies of exposure" goes back to a 1996 Usenet quip "every year, thousands of people die of
+    exposure" ([Quote Investigator](https://quoteinvestigator.com/2016/10/08/exposure/)). → `exposure` (snow).
+  - **The car test.** A standard mixing check, and a standard joke because cars lie: "you cannot really trust what you
+    hear, particularly in modern cars" ([Sound On Sound](https://www.soundonsound.com/sound-advice/7-reasons-not-check-your-mixes-car)). → `cartest`.
+  - **Loudness war.** Streaming turns loud masters down: "We adjust tracks to -14 dB LUFS... Negative gain is applied
+    to louder masters" (Spotify, *Loudness normalization*, support.spotify.com/artists). → `loud` (the speaker grows, then
+    the app shrinks it back).
+  - **Client notes.** "Make it pop" means "it needs to be more exciting"; "just a few small changes" means everything
+    changes ([Ashore](https://ashoreapp.com/client-feedback-translation/)). → `makeitpop`, `final` (`mix_final_FINAL_v7`), `tweak`.
+  - **Gear acquisition syndrome.** Dissatisfaction, desire, "research", purchase, guilt, acceptance, relapse
+    ([MusicRadar](https://www.musicradar.com/news/7-stages-of-gear-acquisition-syndrome)). → `gear`, `guitars`, `plugins` ("you used the stock EQ").
+  - **Paid promotion and bought numbers.** Services that guarantee streams "often rely on fraudulent tactics" that can
+    mean "withheld royalties, deleted streams, or even permanent removal" ([eMastered help, on Spotify's warning](https://help.emastered.com/hc/en-us/articles/40187219034509-Spotify-s-Warning-About-Risky-Promotion-Services-and-Artificial-Streaming)).
+    → `guaranteed`, `bought` ("100,000 followers. 4 likes.").
+  - **Type beats, release day, the algorithm, snippets, pre-saves, collabs, sample packs, ghost producers, unsold
+    vinyl, phones at shows**: the everyday rest of it ([type beats](https://www.musicradar.com/news/what-are-type-beats);
+    Friday is the global release day since 2015, [Wikipedia](https://en.wikipedia.org/wiki/Global_Release_Day)).
+- Musicians reach people by being funny and relatable online ("if you want to go viral on TikTok, you have to be okay
+  with sometimes looking silly", [ManyChat](https://manychat.com/blog/how-to-create-viral-moments-why-musicians-need-to-lean-into-internet-culture)).
+- Hashtags: Instagram caps a post at **5** since December 2025 and says targeted tags beat generic ones
+  ([Business Today](https://www.businesstoday.in/technology/news/story/no-more-hashtag-stuffing-instagram-limits-hashtag-usage-to-just-5-per-reel-and-post-507444-2025-12-19));
+  #producerproblems has ~199 k posts and travels with #producerlife, #musicproducer, #producermemes, #bedroomproducer
+  ([Display Purposes](https://displaypurposes.com/hashtags/hashtag/producerproblems)); a mix of 1-2 broad and 2-3 niche
+  tags is the usual advice ([Unison](https://unison.audio/music-production-hashtags/)). We use `#producerlife
+  #musicproducer #indieartist #musicindustry #whatif`.
+
+**Built:**
+1. A new bank (`studio/lowpoly/whatif.txt`, 36 stories); the 34 general ones are retired to `whatif_general.txt`
+   (kept, not drawn). Rules of the bank: money on screen is real money ($0.004 a stream, tested), punch up at
+   situations never at people, no named artists/labels/platforms/brands, no asks.
+2. A **counter** rule: a billboard in the square (bulbs on top) counts up a step at a time (rolling numbers,
+   `board: ${v:,.0f} | earned`) while coins, cash or phones pile up in front; at the payoff it turns red with the
+   `end:` words ("$800 / each, split five ways"; "$0.00"; "taken down"). Its shots are square on to the board.
+3. **Props** made of boxes and cylinders (the furniture kit is ASCII FBX, which Blender cannot import): coins, cash,
+   vinyl, speakers, guitars, phones, headphones, software boxes, a record-label tower (kit skyscraper + a lit
+   RECORDS sign), a bedroom-studio desk (monitor with an arrangement of coloured clips, speakers, keyboard;
+   `set: studio`). New subjects for grow, rain and stack; `clone crowd` (strangers, not copies of you).
+4. The hero is a producer: **headphones** on (and on every copy of you); a **slump** pose (head down, flat mouth)
+   for the deadpan.
+5. **The flip** (`flip: shrink | gone`): at the payoff what the rule built shrinks away (one coin left: "you're still
+   broke"; the speaker back to a toy; the crowd gone), with a falling slide-whistle.
+6. **The hush**: 0.4 s before the payoff the song stops on a record scratch and the step label clears, then the payoff
+   lands with the narrator. Coins clink, the counter's steps go "cha-ching".
+7. Narration: `say_payoff:` spells out what the voice should read ("eight hundred dollars"); the last step line ends
+   before the hush.

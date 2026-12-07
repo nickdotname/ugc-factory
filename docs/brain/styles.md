@@ -162,8 +162,21 @@ drawn as a dot in the corner). One a night since 2026-11-26. Captions (captions/
 promise no fixed number of beats between the throw and the fit: the caption cannot see the knobs.
 
 ## lowpoly (what.if.town)
+**Since 2026-12-06 the page is about making and marketing music** (Dylan: "music marketing and producing with common
+jokes of the two"): `studio/lowpoly/whatif.txt` is a 36-story music-industry bank (streaming pay, "exposure", the car
+test, the loudness war, "make it pop", `mix_final_FINAL`, plugins and gear, bought followers, guaranteed streams,
+pre-saves, snippets, type beats, the algorithm, sample clearance, ghost producers...); the general stories are retired to
+`whatif_general.txt` (kept, not drawn). New in the renderer: a **counter** rule (a billboard in the square counting up
+money/streams/followers with a pile of coins, cash or phones in front, turning red with the `end:` words at the
+payoff; shots square on to it), music props made of primitives (coins, cash, vinyl, speakers, guitars, phones,
+headphones, software boxes, a RECORDS label tower, a bedroom-studio desk via `set: studio`), `clone crowd`, the hero
+in headphones with a `slump` pose, a **flip** (`flip: shrink|gone`: what the rule built shrinks away on the payoff,
+slide-whistle), and a **hush** (0.4 s before the payoff the song stops on a record scratch and the label clears).
+Coins clink, counter steps "cha-ching". `say_payoff:` spells out numbers for the narrator. On-screen money is real
+($0.004 a stream; tests/test_town.py checks it). Research: [[research/what-if-town]] §7.
+
 Since 2026-12-01 `studio/town_video.py` (nightly `VISUAL['lowpoly']`), drawn by `studio/lowpoly/town.py` (Blender
-Workbench on the CPU). A story (`studio/lowpoly/whatif.txt`, 34 of them) is a premise, a **rule**, 3-5 step labels with
+Workbench on the CPU). A story (`studio/lowpoly/whatif.txt`, 36 of them) is a premise, a **rule**, 3-5 step labels with
 the rule's value after each, and a payoff line. Rules: `grow` (car, person, tree, house; people run), `clone` (person,
 car; roofs at the end), `float` (gravity off for people, cars, trees, houses; everything falls back at the payoff),
 `flood`, `snow` (a level in metres; people swim), `rain` (car, house, tree, person onto a mound), `stack` (houses on

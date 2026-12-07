@@ -12,10 +12,14 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'studio')); sys.path.insert(0, os.path.join(REPO, 'studio', 'mathviz'))
 T = pytest.importorskip("town_video")
 
-RULES = {'grow': {'car', 'person', 'tree', 'house'}, 'clone': {'person', 'car'}, 'rain': {'car', 'house', 'tree', 'person'},
-         'float': {None}, 'flood': {None}, 'snow': {None}, 'stack': {None}, 'vanish': {None}}
+PROPS = {'coin', 'cash', 'vinyl', 'speaker', 'guitar', 'phone', 'headphones', 'box'}
+RULES = {'grow': {'car', 'person', 'tree', 'house', 'speaker', 'phone', 'guitar', 'headphones', 'label'},
+         'clone': {'person', 'crowd', 'car'}, 'rain': {'car', 'house', 'tree', 'person', 'gear'} | PROPS,
+         'float': {None}, 'flood': {None}, 'snow': {None}, 'stack': {None, 'house', 'speaker', 'box', 'vinyl'}, 'vanish': {None},
+         'counter': {None, 'coin', 'cash', 'phone', 'vinyl', 'none'}}
 KINDS = {'people', 'cars', 'trees', 'houses'}
-BAIT = re.compile(r"\b(comment|tag a|tag your|like this|follow for|share this|link in bio)\b", re.I)
+BAIT = re.compile(r"\b(comment|tag a|tag your|like this|follow for|share this|link in bio|follow me|save this)\b", re.I)
+NUM = re.compile(r'(?<![\w:.,])(\d[\d,]*)(?![\w:])')
 
 
 def test_every_story_is_well_formed():
@@ -25,26 +29,61 @@ def test_every_story_is_well_formed():
         assert s['rule'] in RULES and s.get('subject') in RULES[s['rule']], name
         assert s['premise'].startswith('what if '), name                        # the cover asks the question
         assert 3 <= len(s['steps']) <= 5 and len(s['values']) == len(s['steps']) + 1, name
-        assert s['payoff'] and not BAIT.search(s['premise'] + ' ' + s['payoff'] + ' ' + ' '.join(s['steps'])), name
+        assert s['payoff'] and not BAIT.search(' '.join([s['premise'], s['payoff'], s.get('say_payoff', '')] + s['steps'])), name
+        assert s.get('flip') in (None, 'shrink', 'gone') and s.get('set') in (None, 'studio'), name
+        assert s.get('pose') in (None, 'slump', 'cheer', 'shock'), name
+        assert ('board' in s) == (s['rule'] == 'counter') and ('end' not in s or s['rule'] == 'counter'), name
         if s['rule'] in ('float', 'vanish'):
             assert s['values'][0] is None and set(s['values'][1:]) <= KINDS and len(set(s['values'][1:])) == len(s['steps']), name
         else:
             assert all(b >= a for a, b in zip(s['values'], s['values'][1:])), name     # every step makes it more so
 
 
+def test_the_bank_is_about_making_and_marketing_music():
+    """2026-12-06 Dylan: the page is music marketing and producing jokes; the general stories are retired, not deleted."""
+    words = re.compile(r"stream|song|mix|beat|label|record|gig|producer|plugin|gear|guitar|speaker|master|follower|reverb|"
+                       r"demo|sample|stems|pre-save|snippet|collab|drum|show|algorithm|client|gravity|exposure|play for free|ghost producer|tweak", re.I)
+    for name, s in T.stories().items():
+        assert words.search(s['premise']), name
+    old = T.stories(T.RETIRED)
+    assert len(old) >= 30 and 'honk' in old and 'honk' not in T.stories()
+    assert os.path.basename(T.STORIES) == 'whatif.txt'
+
+
 def test_counts_in_labels_match_what_is_shown():
-    """A label that names a count says the count the picture shows (the clone/rain/stack value after that step)."""
+    """A label that names a count says the count the picture shows (the clone/rain/stack value after that step; a ghost
+    story shows you plus the ghosts)."""
     for name, s in T.stories().items():
         if s['rule'] not in ('clone', 'rain', 'stack', 'snow'): continue
         for label, v in zip(s['steps'], s['values'][1:]):
-            nums = [float(x) for x in re.findall(r'(?<![:\d])(\d+(?:\.\d+)?)(?![:\d])', label)]
-            if s['rule'] == 'snow' and nums: assert nums[-1] == v, (name, label, v)
-            elif name in ('nights', 'parking') and nums: assert nums[-1] == v, (name, label, v)
-            elif name == 'upward' and nums: assert nums[0] == v, (name, label, v)
+            nums = [float(x.replace(',', '')) for x in NUM.findall(label)]
+            if nums: assert nums[-1] + (1 if name == 'ghost' else 0) == v, (name, label, v)
+
+
+def test_money_on_screen_is_true():
+    """Streaming pays the rights holder about $0.003-0.005 a stream (TuneCore 2026: $4.37 per 1,000); under 1,000 streams in
+    12 months the biggest service pays nothing (its rule since April 2024). Every on-screen dollar follows from that."""
+    bank = T.stories()
+    s = bank['perstream']
+    for label, dollars in zip(s['steps'], s['values'][1:]):
+        n = float(label.split()[0].replace(',', '')) * (1e6 if 'million' in label else 1)
+        assert 0.003 <= dollars / n <= 0.005, (label, dollars)
+    assert s['end'].startswith('$%d' % (s['values'][-1] / 5)) and '$%d' % (s['values'][-1] / 5) in s['payoff']
+    m = bank['minimum']
+    assert m['values'][-1] < 1000 and m['end'].startswith('$0.00') and '1,000' in m['payoff']
+    e = bank['ego']
+    assert '10,000' in e['steps'][-1] and 0.003 <= 40 / 10000 <= 0.005 and '$40' in e['payoff']
+
+
+def test_boards_format_their_numbers():
+    import importlib.util
+    v = T.stories()['perstream']; main, _, sub = v['board'].partition('|')
+    assert main.strip().format(v=4000.0) == '$4,000' and sub.strip() == 'earned'
+    assert T.stories()['bought']['board'].split('|')[0].strip().format(v=75000.4) == '75,000'
 
 
 def test_keep_steps_keeps_first_and_last_and_their_values():
-    s = T.stories()['honk']
+    s = T.stories()['cartest']
     k2 = T.keep_steps(s, 2)
     assert k2['steps'] == [s['steps'][0], s['steps'][-1]] and k2['values'] == [s['values'][0], s['values'][1], s['values'][-1]]
     k3 = T.keep_steps(s, 3)
@@ -53,7 +92,7 @@ def test_keep_steps_keeps_first_and_last_and_their_values():
     assert T.keep_steps(s, 9) == s
 
 
-def _plan(n, spb_frames, story='honk', voices=None):
+def _plan(n, spb_frames, story='cartest', voices=None):
     v = T.Video.__new__(T.Video)
     v.n = n; v.beats = [(b, f) for b, f in enumerate(range(4, n, spb_frames))]; v.story = T.stories()[story]; v.name = story
     v.voices = voices or []
@@ -127,8 +166,8 @@ def test_say_lines_match_their_steps_and_labels_read_aloud():
     v = T.Video.__new__(T.Video)
     v.st = dict(steps=['0:10', 'x5', '"i\'m not mad"', 'mom: 1'])
     assert v.step_lines() == ['', '5 times', "i'm not mad", 'mom, 1']           # clock times are not read; quotes dropped
-    v.st = T.keep_steps(T.stories()['carsrain'], 2)
-    assert v.step_lines() == ['ten seconds in', 'one minute']                      # say: is thinned with the steps
+    v.st = T.keep_steps(T.stories()['perstream'], 2)
+    assert v.step_lines() == ['four dollars', 'four thousand dollars']             # say: is thinned with the steps
 
 
 def test_the_voice_is_always_on_and_step_lines_fit_between_steps(tmp_path, monkeypatch):
@@ -138,7 +177,7 @@ def test_the_voice_is_always_on_and_step_lines_fit_between_steps(tmp_path, monke
         calls.append(text); return out_wav, len(text) * 0.06 / speed, []
     monkeypatch.setattr(voice, 'speak', speak)
     v = T.Video.__new__(T.Video); v.vdir = str(tmp_path)
-    v.st = T.stories()['shower']; v.steps = [20, 100, 190, 280]; v.payoff = 370
+    v.st = T.stories()['reverb']; v.steps = [20, 100, 190, 280]; v.payoff = 370
     v.voices = [('p.wav', 0.1, 2.6), ('q.wav', 12.4, 1.5)]
     v.speak_steps()
     spoken = v.voices[2:]
@@ -146,7 +185,8 @@ def test_the_voice_is_always_on_and_step_lines_fit_between_steps(tmp_path, monke
     nxt = v.steps[1:] + [v.payoff]
     for _w, o, d in spoken:
         k = max(j for j, f in enumerate(v.steps) if f / T.FPS <= o)
-        assert o + d <= nxt[k] / T.FPS                                             # finished before the next step lands
+        limit = nxt[k] / T.FPS - (T.HUSH if k == len(v.steps) - 1 else 0)
+        assert o + d <= limit + 1e-6                                               # finished before the next step (or the hush)
     src = open(os.path.join(REPO, 'studio', 'town_video.py')).read()
     assert "K.pick('voice', ['on'], r)" in src
 
@@ -156,3 +196,18 @@ def test_effects_duck_under_the_voice():
     import sfx
     m = sfx.voice_mask(sfx.SR * 3, [(1.0, 2.0)])
     assert m[int(1.5 * sfx.SR)] == 1.0 and m[int(0.5 * sfx.SR)] == 0.0 and 0 < m[int(2.1 * sfx.SR)] < 1
+
+
+def test_the_hush_before_the_payoff():
+    """0.4 s before the payoff the song drops out (a record scratch) and the step label clears; the payoff lands after."""
+    sys.path.insert(0, os.path.join(REPO, 'studio', 'lowpoly'))
+    import sfx
+    g = sfx.hush_gain(sfx.SR * 6, (4.6, 5.0))
+    assert g[int(4.8 * sfx.SR)] < 0.05 and g[int(5.05 * sfx.SR)] == 1.0 and g[int(4.0 * sfx.SR)] == 1.0
+    fx, _ = sfx.track(dict(rule='counter', cuts=[], labels=[], steps=[30], hits=[40], pops=[], payoff=150, hit_kind='coin',
+                           flip='shrink', hush=(4.6, 5.0)), 30, sfx.SR * 6, seed=2)
+    a = abs(fx[:, 0])
+    assert a[int(4.6 * sfx.SR):int(4.9 * sfx.SR)].max() > 0.1                        # the scratch
+    assert a[int(5.05 * sfx.SR):int(5.6 * sfx.SR)].max() > 0.1                        # the boom and the deflating whistle
+    src = open(os.path.join(REPO, 'studio', 'town_video.py')).read()
+    assert 'hush=(self.payoff / FPS - HUSH, self.payoff / FPS)' in src and 0.25 <= T.HUSH <= 0.6

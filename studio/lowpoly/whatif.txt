@@ -1,73 +1,241 @@
 # Stories for @what.if.town (studio/town_video.py, drawn by studio/lowpoly/town.py). Ours, written here.
+# Since 2026-12-06 the page is about making and marketing music (Dylan: "make it about music marketing and producing
+# with common jokes of the two"): the running jokes of producers and independent artists, each pushed from plausible to
+# absurd, then flipped deadpan. Research and sources: docs/brain/research/what-if-town.md, "music-industry jokes".
+# The general town stories are retired to whatif_general.txt (kept, not drawn).
 #
 # One story:
 #   === name
-#   rule: RULE [SUBJECT]          grow (car, person, tree, house), clone (person, car), float, flood, snow,
-#                                 rain (car, house, tree, person), stack, vanish  (what each does: town.py's docstring)
-#   premise: what if ...          on screen from frame 0, read aloud when the voice is on, and the post's first line
+#   rule: RULE [SUBJECT]          grow (car, person, tree, house, speaker, phone, guitar, headphones, label), clone
+#                                 (person: copies of you; crowd: strangers; car), float, flood, snow, rain (car, house,
+#                                 tree, person, coin, cash, vinyl, speaker, guitar, phone, headphones, box, gear), stack
+#                                 (house, speaker, box, vinyl), vanish, counter (coin, cash, phone, vinyl, none: what
+#                                 piles up under the board)  (what each does: town.py's docstring)
+#   premise: what if ...          on screen from frame 0, read aloud, and the post's first line
 #   steps: label | label | ...    one per step, shown big on the step's beat; 3 to 5 of them
 #   values: v0 | v1 | ...         one more than the steps: the state before the first step, then after each step
 #                                 (grow: size x; clone/rain/stack: how many; flood/snow: metres; float/vanish: what kind:
-#                                 people, cars, trees, houses)
+#                                 people, cars, trees, houses; counter: the number on the board)
+#   board: FORMAT | small line    counter only: the board's words; {v...} is the number ({v:,.0f} = 12,345)
+#   end: WORDS | small line       counter only: the board at the payoff (red)
+#   flip: shrink | gone           optional: at the payoff what the rule made shrinks away (shrink leaves one; gone none)
+#   set: studio                   optional: a bedroom-studio desk beside the hero
+#   pose: slump | cheer | shock   optional: the hero at the payoff (slump: head down, flat mouth: the deadpan)
 #   say: line | line | ...        optional: what the narrator says on each step (default: the label, when it reads
 #                                 aloud well; '-' = nothing). Said only where it fits before the next step.
-#   payoff: line                  the last beat: what the town looks like now
+#   payoff: line                  the last beat, after a 0.4 s hush (the song stops on a record scratch)
+#   say_payoff: line              optional: the payoff as the narrator should read it (numbers and symbols spelled out)
 #
-# The labels must say what the picture shows: the count on screen is the count in the label, the snow is as deep as
-# it says. When a clip is too short for every step, the middle ones are left out, so each label must be true alone.
-# Cheeky is fine; nothing explicit, no real people or brands, no jokes about religion, race or bodies, no asks.
+# Truth: the labels say what the picture shows (the count on screen is the count in the label), and any money is real
+# money: streaming pays the rights holder about $0.003-0.005 a stream (we use $0.004: $4 per 1,000; TuneCore, 2026),
+# and the biggest service pays nothing for a track under 1,000 streams in 12 months (its own rule since April 2024).
+# Punch up at situations, never at people: no real artists, labels, platforms or brands named; no asks (comment, tag,
+# follow, link in bio); nothing explicit.
 
-=== honk
-rule: grow car
-premise: what if your car got bigger every time you honked
-steps: honk 1 | honk 2 | honk 3 | honk 4
-values: 1 | 1.7 | 2.8 | 4.6 | 7.5
-payoff: parking is now everyone else's problem
+# ---------------------------------------------------------------- money (the board counts)
 
-=== lie
+=== perstream
+rule: counter coin
+premise: what if you got paid for every single stream
+steps: 1,000 streams | 10,000 streams | 100,000 streams | 1 million streams
+values: 0 | 4 | 40 | 400 | 4000
+board: ${v:,.0f} | earned
+end: $800 | each, split five ways
+flip: shrink
+pose: slump
+say: four dollars|forty|four hundred|four thousand dollars
+payoff: split five ways: $800 each. you're still broke.
+say_payoff: split five ways. eight hundred dollars each. you're still broke.
+
+=== minimum
+rule: counter coin
+premise: what if your song stopped at 999 streams
+steps: your mom | the group chat | a playlist | so close
+values: 0 | 60 | 300 | 800 | 999
+board: {v:,.0f} | streams this year
+end: $0.00 | earned
+flip: gone
+pose: slump
+payoff: under 1,000 a year, it pays $0. you're still broke.
+say_payoff: under a thousand a year, it pays nothing. you're still broke.
+
+=== refresh
+rule: counter phone
+premise: what if your streams went up every time you refreshed
+steps: refresh 1 | refresh 40 | refresh 300 | refresh 2,000
+values: 0 | 1 | 2 | 3 | 4
+board: {v:,.0f} | streams today
+end: 4 | 3 were you
+pose: slump
+say: one|forty|three hundred|two thousand
+payoff: release day: 4 streams. 3 were you.
+say_payoff: release day. four streams. three were you.
+
+=== bought
+rule: counter phone
+premise: what if you bought 100,000 followers
+steps: day 1 | day 2 | day 3 | day 4
+values: 300 | 10000 | 40000 | 75000 | 100000
+board: {v:,.0f} | followers
+end: 4 likes | on the new single
+pose: slump
+say: ten thousand|forty thousand|seventy-five thousand|a hundred thousand
+payoff: 100,000 followers. 4 likes.
+say_payoff: a hundred thousand followers. four likes.
+
+=== guaranteed
+rule: counter phone
+premise: what if you paid $200 for "guaranteed streams"
+steps: hour 1 | day 1 | day 3 | week 1
+values: 0 | 5000 | 40000 | 90000 | 150000
+board: {v:,.0f} | streams
+end: taken down | artificial streams
+flip: gone
+pose: shock
+say: five thousand|forty thousand|ninety thousand|a hundred and fifty thousand
+payoff: they were bots. the song is gone. so is the $200.
+say_payoff: they were bots. the song is gone. so is the two hundred dollars.
+
+=== momstreams
+rule: counter coin
+premise: what if your mom streamed your song every time she missed you
+steps: day 1 | week 1 | month 1 | year 1
+values: 0 | 40 | 600 | 2500 | 30000
+board: {v:,.0f} | streams
+end: flagged | listening pattern
+flip: gone
+pose: slump
+say: day one|week one|month one|a year
+payoff: flagged as a bot. sorry, mom.
+
+=== forfree
+rule: counter cash
+premise: what if you got a dollar every time someone asked you to play for free
+steps: a friend | a friend's band | a wedding | a brand
+values: 0 | 1 | 6 | 25 | 60
+board: ${v:,.0f} | from "can you do it for free"
+pose: cheer
+payoff: $60. more than streaming paid you this year.
+say_payoff: sixty dollars. more than streaming paid you this year.
+
+=== ego
 rule: grow person
-premise: what if you grew twice as tall every time you lied
-steps: "i'm on my way" | "i read the terms" | "i'm not mad" | "last episode"
-values: 1 | 2 | 4 | 8 | 16
-payoff: you can see your house from here. and your lies.
+premise: what if you grew every time your song got a stream
+steps: 10 streams | 100 streams | 1,000 streams | 10,000 streams
+values: 1 | 1.8 | 3.2 | 6 | 12
+flip: shrink
+pose: slump
+say: ten|a hundred|a thousand|ten thousand
+payoff: 10,000 streams is about $40. you can come down now.
+say_payoff: ten thousand streams is about forty dollars. you can come down now.
 
-=== tree
-rule: grow tree
-premise: what if your tree grew every time you watered it
-steps: day 1: x2 | day 2: x3 | day 3: x5 | day 4: x8
-say: day one|day two|day three|day four
-values: 1 | 2 | 3 | 5 | 8
-payoff: the whole town lives in its shade now
+=== signed
+rule: grow person
+premise: what if you grew every time a label said "we love it"
+steps: the email | the meeting | the contract | the advance
+values: 1 | 1.8 | 3.2 | 6 | 12
+flip: shrink
+pose: slump
+payoff: then the single flopped. you're dropped.
 
-=== rent
-rule: grow house
-premise: what if your house got bigger every time rent went up
-steps: january | april | august | december
-values: 1 | 1.5 | 2.2 | 3.4 | 5
-payoff: the landlord calls it "character"
+=== deal
+rule: grow label
+premise: what if the label's tower grew with every part of your 360 deal
+steps: your records | your shows | your merch | your name
+values: 1 | 1.3 | 1.7 | 2.2 | 2.9
+pose: slump
+payoff: you got a really nice pen
 
-=== bro
+# ---------------------------------------------------------------- making it (the studio)
+
+=== makeitpop
+rule: grow speaker
+premise: what if the song got bigger every time the client said "make it pop"
+steps: version 2 | version 5 | version 9 | version 14
+values: 1 | 1.8 | 3 | 5 | 8
+set: studio
+flip: shrink
+pose: slump
+payoff: they went with version 1
+say_payoff: they went with version one.
+
+=== loud
+rule: grow speaker
+premise: what if your speakers grew every time you made the master louder
+steps: -14 LUFS | -10 LUFS | -7 LUFS | -4 LUFS
+values: 1 | 1.8 | 3.2 | 5.5 | 9
+flip: shrink
+pose: slump
+say: minus fourteen|minus ten|minus seven|minus four
+payoff: the app turned it back down anyway
+say_payoff: the app turned it back down anyway.
+
+=== cartest
+rule: grow car
+premise: what if your car got bigger every time you checked the mix in it
+steps: check 1 | check 4 | check 12 | check 30
+values: 1 | 1.7 | 2.8 | 4.6 | 7.5
+say: check one|four|twelve|thirty
+payoff: it sounds amazing in here. only in here.
+
+=== tweak
 rule: clone person
-premise: what if a copy of you appeared every time you said "bro"
-steps: 1 "bro" | 6 "bro"s | 40 "bro"s | 150 "bro"s
-values: 0 | 1 | 6 | 40 | 150
-payoff: the town is just you now
+premise: what if a copy of you appeared for every "one more tweak"
+steps: 1 a.m.: 2 of you | 2 a.m.: 9 of you | 4 a.m.: 35 of you | sunrise: 120 of you
+values: 1 | 2 | 9 | 35 | 120
+set: studio
+say: one a.m.|two a.m.|four a.m.|sunrise
+payoff: all of you agree: the first version was better
+say_payoff: all of you agree. the first version was better.
 
-=== nights
-rule: clone person
-premise: what if there were twice as many of you every night
-steps: night 1: 2 | night 3: 8 | night 5: 32 | night 7: 128
-say: night one|night three|night five|night seven
-values: 1 | 2 | 8 | 32 | 128
-payoff: group projects have never gone better
+=== final
+rule: stack box
+premise: what if every "final" mix you saved stacked up in the square
+steps: mix_final | mix_final_FINAL | mix_final_v7 | mix_USE_THIS_ONE
+values: 1 | 2 | 6 | 14 | 30
+set: studio
+pose: slump
+say: final|final final|final version seven|use this one
+payoff: the notes came back on v2
+say_payoff: the notes came back on version two.
 
-=== parking
-rule: clone car
-premise: what if your car copied itself every time you parked
-steps: park 1: 2 cars | park 2: 4 cars | park 4: 16 cars | park 6: 64 cars
-say: two cars|four cars|sixteen|sixty-four
-values: 1 | 2 | 4 | 16 | 64
-payoff: you will never find yours again
+=== plugins
+rule: stack box
+premise: what if every plugin you bought stacked up in your studio
+steps: 5 plugins | 20 plugins | 50 plugins | 100 plugins
+values: 1 | 5 | 20 | 50 | 100
+set: studio
+pose: slump
+say: five|twenty|fifty|a hundred
+payoff: you used the stock EQ
+say_payoff: you used the stock e q.
+
+=== reverb
+rule: flood
+premise: what if reverb filled the town like water
+steps: a little | a bit more | "more" | "MORE"
+values: 0 | 0.4 | 1.3 | 3 | 5.8
+say: a little|a bit more|more|more!
+payoff: you can't hear the vocal. or the town.
+
+=== unfinished
+rule: rain speaker
+premise: what if every beat you never finished fell from the sky
+steps: this week: 4 | this month: 15 | this year: 50 | since 2020: 100
+values: 0 | 4 | 15 | 50 | 100
+pose: slump
+say: this week|this month|this year|since twenty twenty
+payoff: you open one. it's called "idea 3".
+say_payoff: you open one. it's called idea three.
+
+=== finish
+rule: float
+premise: what if gravity stayed off until you finished your song
+steps: month 1: people | month 6: cars | year 1: trees | year 3: houses
+values: none | people | cars | trees | houses
+say: one month|six months|one year|three years
+payoff: you finished it. it's 52 seconds long.
+say_payoff: you finished it. it's fifty-two seconds long.
 
 === drop
 rule: float
@@ -77,194 +245,146 @@ say: people|cars|trees|houses
 values: none | people | cars | trees | houses
 payoff: and then the beat came back
 
-=== monday
-rule: float
-premise: what if gravity stopped working on mondays
-steps: 8:00 people | 8:01 cars | 8:02 trees | 8:03 houses
-say: eight o'clock. people|cars|trees|houses
-values: none | people | cars | trees | houses
-payoff: 12:00 lunch. gravity is back.
-
-=== break
-rule: float
-premise: what if gravity took a ten second break
-steps: 10 s left | 7 s left | 4 s left | 1 s left
-say: ten seconds left|seven|four|one
-values: none | people | cars | trees | houses
-payoff: break's over
-
-=== rainweek
-rule: flood
-premise: what if it rained all week and never stopped
-steps: monday | wednesday | friday | sunday
-values: 0 | 0.4 | 1.4 | 2.8 | 5.5
-payoff: the office is a pier now
-
-=== bath
-rule: flood
-premise: what if your bath never turned off
-steps: 1 hour | 1 day | 1 week | 1 month
-values: 0 | 0.3 | 1.2 | 3 | 5.5
-payoff: the whole town is a bathtub
-
-=== cry
-rule: flood
-premise: what if the town flooded a little every time you cried
-steps: sad movie | onions | breakup | the ending of a show
-values: 0 | 0.3 | 1 | 2.6 | 5.5
-payoff: everybody learned to swim
-
-=== thermostat
-rule: snow
-premise: what if it snowed every time someone touched the thermostat
-steps: mom | dad | your brother | everyone at once
-values: 0 | 0.3 | 1 | 2.2 | 4.5
-payoff: school is cancelled until june
-
-=== december
-rule: snow
-premise: what if it snowed one metre every week of december
-steps: week 1: 1 m | week 2: 2 m | week 3: 3 m | week 4: 4 m
-say: one metre|two metres|three metres|four metres
-values: 0 | 1 | 2 | 3 | 4
-payoff: santa can't find a single chimney
-
-=== carsrain
-rule: rain car
-premise: what if it rained cars for one minute
-steps: 0:10 | 0:25 | 0:40 | 1:00
-say: ten seconds in|twenty-five seconds|forty seconds|one minute
-values: 0 | 3 | 12 | 30 | 60
-payoff: the forecast said light showers
-
-=== traffic
-rule: rain car
-premise: what if a car fell from the sky every time you said "traffic"
-steps: "traffic" x1 | x5 | x20 | x50
-say: traffic|five times|twenty|fifty
-values: 0 | 1 | 5 | 20 | 50
-payoff: you made it worse
-
-=== houserain
-rule: rain house
-premise: what if it rained houses instead of water
-steps: drizzle | shower | storm | monsoon
-values: 0 | 2 | 6 | 14 | 28
-payoff: rent finally went down
-
-=== treerain
+=== stems
 rule: rain tree
-premise: what if every time someone said "go green" a tree fell from the sky
-steps: 1 time | 5 times | 15 times | 40 times
-values: 0 | 1 | 5 | 15 | 40
-payoff: it worked. kind of.
+premise: what if it rained stems every time someone said "send me the stems"
+steps: drums | bass | vocals | "everything, separately"
+values: 0 | 4 | 10 | 22 | 45
+payoff: they wanted them labelled
 
-=== upward
-rule: stack
-premise: what if every new home had to be built on top of the last one
-steps: 3 homes | 8 homes | 16 homes | 30 homes
-values: 1 | 3 | 8 | 16 | 30
-payoff: the top floor has its own weather
+=== samplepack
+rule: clone crowd
+premise: what if everyone with your exact drum sounds moved to your town
+steps: your snare: 4 | your 808: 30 | your hi-hats: 90 | your whole kit: 200
+values: 0 | 4 | 30 | 90 | 200
+pose: shock
+say: your snare|your eight-oh-eight|your hi-hats|your whole kit
+payoff: it was a free pack. so was theirs.
 
-=== blink
-rule: vanish
-premise: what if something disappeared every time you blinked
-steps: blink 1: cars | blink 2: trees | blink 3: houses | blink 4: people
-say: cars|trees|houses|people
-values: none | cars | trees | houses | people
-payoff: don't blink again
-
-=== complain
-rule: vanish
-premise: what if your town deleted whatever you complained about
-steps: "traffic" | "pollen" | "my neighbours" | "people"
-values: none | cars | trees | houses | people
-payoff: careful what you complain about
-
-=== smallworld
-rule: rain person
-premise: what if a stranger fell from the sky every time you said "small world"
-steps: 1 stranger | 8 strangers | 30 strangers | 90 strangers
-say: one stranger|eight|thirty|ninety
-values: 0 | 1 | 8 | 30 | 90
-payoff: it is now, actually, a small world
-
-=== drivesafe
-rule: rain car
-premise: what if a car dropped from the sky every time someone texted "drive safe"
-steps: mom: 1 | the group chat: 6 | grandma: 20 | everyone: 55
-say: mom|the group chat|grandma|everyone
-values: 0 | 1 | 6 | 20 | 55
-payoff: nobody is driving anywhere
-
-=== roommates
-rule: stack
-premise: what if every new roommate added a floor to your house
-steps: 3 floors | 7 floors | 15 floors | 28 floors
-values: 1 | 3 | 7 | 15 | 28
-payoff: still one bathroom
-
-=== fiveminutes
+=== ghost
 rule: clone person
-premise: what if a copy of you appeared every time you said "five more minutes"
-steps: 2 of you | 9 of you | 35 of you | 120 of you
-values: 1 | 2 | 9 | 35 | 120
-payoff: all of you are late
+premise: what if your ghost producer had a ghost producer
+steps: 1 ghost | 4 ghosts | 16 ghosts | 64 ghosts
+values: 1 | 2 | 5 | 17 | 65
+say: one ghost|four|sixteen|sixty-four
+payoff: and it's still "your" track
 
-=== sneeze
-rule: float
-premise: what if gravity switched off every time someone sneezed
-steps: achoo: people | achoo: cars | achoo: trees | achoo: houses
-values: none | people | cars | trees | houses
-payoff: bless you. all of you.
+=== guitars
+rule: rain guitar
+premise: what if every guitar you bought instead of practicing fell from the sky
+steps: guitar 1 | guitar 3 | guitar 8 | guitar 20
+values: 0 | 1 | 3 | 8 | 20
+pose: slump
+say: one|three|eight|twenty
+payoff: you still know four chords
 
-=== shower
-rule: flood
-premise: what if every "quick shower" raised the water in town
-steps: 10 minutes | 40 minutes | 2 hours | a podcast later
-values: 0 | 0.4 | 1.3 | 3 | 5.8
-payoff: the town has a lifeguard now
+=== gear
+rule: rain gear
+premise: what if all the gear you bought this year fell on your town
+steps: january: 2 | june: 10 | black friday: 30 | december: 45
+values: 0 | 2 | 10 | 30 | 45
+pose: slump
+say: january|june|black friday|december
+payoff: your best song was made on a laptop
 
-=== cold
+# ---------------------------------------------------------------- getting heard (the town)
+
+=== exposure
 rule: snow
-premise: what if it snowed every time someone said "it's cold"
-steps: october | november | december | the group chat
-values: 0 | 0.3 | 1.2 | 2.6 | 4.8
-payoff: you said it. we heard you.
+premise: what if it snowed every time a gig paid you in "exposure"
+steps: open mic | brand party | a wedding | a festival
+values: 0 | 0.3 | 1 | 2.2 | 4.5
+pose: shock
+payoff: turns out you really can freeze from exposure
 
-=== bored
+=== demos
+rule: flood
+premise: what if the town flooded a little with every unanswered demo email
+steps: 10 emails | 50 emails | 200 emails | 500 emails
+values: 0 | 0.3 | 1 | 2.6 | 5.5
+say: ten|fifty|two hundred|five hundred
+payoff: one reply. it was an auto-reply.
+
+=== algorithm
 rule: vanish
-premise: what if something disappeared every time you said "i'm bored"
-steps: no more cars | no more trees | no more houses | no more people
+premise: what if the algorithm deleted something every time it changed
+steps: update 1: cars | update 2: trees | update 3: houses | update 4: your fans
 values: none | cars | trees | houses | people
-payoff: now you're bored
+say: cars|trees|houses|your fans
+payoff: the advice: post more consistently
+say_payoff: the advice? post more consistently.
 
-=== packages
-rule: grow house
-premise: what if your house grew a room for every package you ordered
-steps: 1 package | 5 packages | 20 packages | 100 packages
-values: 1 | 1.6 | 2.5 | 3.8 | 6
-payoff: the boxes needed somewhere to live
+=== clearance
+rule: vanish
+premise: what if everything in town needed sample clearance
+steps: not cleared: cars | not cleared: trees | not cleared: houses | not cleared: everyone
+values: none | cars | trees | houses | people
+say: cars|trees|houses|everyone
+payoff: just you left. and a copyright claim.
 
-=== itfits
-rule: grow car
-premise: what if your car got bigger every time you said "it'll fit"
-steps: the couch | the fridge | the band | the whole move
-values: 1 | 1.8 | 3 | 5 | 8.5
-payoff: it fit. nothing else does.
+=== presave
+rule: clone crowd
+premise: what if every pre-save showed up in person
+steps: 3 pre-saves | 12 pre-saves | 40 pre-saves | 90 pre-saves
+values: 0 | 3 | 12 | 40 | 90
+flip: gone
+pose: shock
+say: three|twelve|forty|ninety
+payoff: release day. you forgot to hit upload.
 
-=== gymday
-rule: grow person
-premise: what if you grew every time you said "i'll go tomorrow"
-steps: monday | tuesday | wednesday | every day after
-say: monday|tuesday|wednesday|every day after
-values: 1 | 1.8 | 3.2 | 6 | 12
-payoff: tomorrow you are the gym
+=== collab
+rule: clone crowd
+premise: what if every "we should collab" turned into a real person
+steps: 3 DMs | 12 DMs | 40 DMs | 100 DMs
+values: 0 | 3 | 12 | 40 | 100
+flip: gone
+pose: slump
+say: three|twelve|forty|a hundred
+payoff: nobody sent a file
 
-=== planted
-rule: rain tree
-premise: what if every tree you ever planted came back at once
-steps: school trip: 1 | birthday: 6 | climate week: 18 | your whole life: 45
-say: one|six|eighteen|forty-five
-values: 0 | 1 | 6 | 18 | 45
-payoff: the town is a forest with a parking problem
+=== snippets
+rule: stack house
+premise: what if every snippet you posted added a floor to your house
+steps: 3 snippets | 10 snippets | 25 snippets | 40 snippets
+values: 1 | 3 | 10 | 25 | 40
+pose: slump
+say: three|ten|twenty-five|forty
+payoff: the song still isn't out
+
+=== typebeat
+rule: rain house
+premise: what if every type beat you uploaded built a house in town
+steps: 5 uploads | 20 uploads | 60 uploads | 120 uploads
+values: 0 | 5 | 20 | 60 | 120
+pose: slump
+say: five|twenty|sixty|a hundred and twenty
+payoff: one lease sold. to your cousin.
+
+=== vinyl
+rule: rain vinyl
+premise: what if every record you pressed and didn't sell fell on the town
+steps: 10 records | 50 records | 150 records | 300 records
+values: 0 | 10 | 50 | 150 | 300
+pose: slump
+say: ten|fifty|a hundred and fifty|three hundred
+payoff: you're a record store now. one customer: your mom.
+say_payoff: you're a record store now. one customer. your mom.
+
+=== phones
+rule: rain phone
+premise: what if every phone filming your show fell from the sky
+steps: song 1: 5 | the drop: 30 | the encore: 80 | the end: 120
+values: 0 | 5 | 30 | 80 | 120
+pose: shock
+say: song one|the drop|the encore|the end
+payoff: everyone has it in 4K. nobody heard it.
+say_payoff: everyone has it in four k. nobody heard it.
+
+=== speakers
+rule: stack speaker
+premise: what if every speaker you added made the show louder
+steps: 2 speakers | 6 speakers | 16 speakers | 40 speakers
+values: 1 | 2 | 6 | 16 | 40
+pose: cheer
+say: two|six|sixteen|forty
+payoff: one new listener: the neighbour. he hates it.

@@ -4,12 +4,15 @@
     python studio/town_video.py SONG_DIR SEED OUT.mp4        (CQ_WINDOW="t0,t1" picks the stretch of the song)
     python studio/town_video.py SONG_DIR SEED SHEET.png --frames 0,60,200   (a contact sheet; renders only those frames)
 
-A story (studio/lowpoly/whatif.txt) is a premise, a rule (grow, clone, float, flood, snow, rain, stack, vanish), 3-5
-step labels with the rule's value after each, and a payoff line. The video:
+A story (studio/lowpoly/whatif.txt: since 2026-12-06 the music-industry bank; the general stories are retired to
+whatif_general.txt) is a premise, a rule (grow, clone, float, flood, snow, rain, stack, vanish, counter), 3-5 step labels
+with the rule's value after each, and a payoff line (optionally a board, an end, a flip and a studio set). The video:
   frame 0 ..   the premise in words at the top, over the town with the thing it is about in the middle of the frame;
   each step    lands on a beat: the rule moves one step (with weight: overshoot, squash, a landing), the camera cuts to
                a new angle, and the step's label pops in (the count on screen is the count in the label);
-  the payoff   the last ~3 s: the camera pulls back to the whole town and the payoff line lands.
+  the hush     0.4 s before the payoff the song cuts out on a record scratch and the label clears (a held breath);
+  the payoff   the last ~3 s: the camera pulls back, the flip happens (the pile shrinks away, the board turns red) and the
+               payoff line lands.
 Blender (studio/lowpoly/town.py, Workbench on the CPU, run as its own process) draws the town on a transparent
 background; this script paints the sky under it, grades it, sets the words and muxes the song. Frames are read as
 Blender writes them and deleted at once, so a render never holds more than a few frames on disk.
@@ -36,7 +39,10 @@ import polish as _polish
 W, H, FPS = 1080, 1920, 30
 RW, RH = 720, 1280                        # Blender renders at this size; scaled up under the words
 SAFE_TOP, SAFE_BOTTOM = 250, H - 420      # Instagram's own chrome sits outside this band
-STORIES = os.path.join(HERE, 'lowpoly', 'whatif.txt')
+STORIES = os.path.join(HERE, 'lowpoly', 'whatif.txt')            # the music-industry bank (2026-12-06), the rotation
+RETIRED = os.path.join(HERE, 'lowpoly', 'whatif_general.txt')    # the general town stories (2026-12-01/02), kept, not drawn
+HUSH = 0.4                                # seconds of held breath before the payoff: the song cuts out on a record scratch,
+                                          # the step label clears, then the payoff line lands on the beat
 HOOK_MIN, STEP_MIN, PAYOFF_MIN = 0.33, 1.25, 2.6    # seconds: the first step lands on the first beat after this (the rule is
                                                     # acted out from the opening second, under the premise), the least between steps, the payoff's hold
 VOICE_LUFS = -9.5                         # the songs are mastered loud (~-9 LUFS): at voice.py's -16 the narration dipped
@@ -64,7 +70,7 @@ def stories(path=STORIES):
             w = val.split(); out[cur]['rule'] = w[0]; out[cur]['subject'] = w[1] if len(w) > 1 else None
         elif key in ('steps', 'values', 'say'):
             out[cur][key] = [x.strip() for x in val.split('|')]
-        else: out[cur][key] = val
+        else: out[cur][key] = val                 # premise, payoff, say_payoff, board, end, flip, set, pose
     for name, s in out.items():
         if s.get('rule') in ('float', 'vanish'): s['values'] = [None if v == 'none' else v for v in s['values']]
         else: s['values'] = [float(v) for v in s['values']]
@@ -134,7 +140,7 @@ class Video:
             wav, dur, _w = narr.speak(self.story['premise'], voice=narr.VOICES['lowpoly_stories'], out_wav=os.path.join(self.vdir, 'premise.wav'))
             if dur > 4.2:
                 wav, dur, _w = narr.speak(self.story['premise'], voice=narr.VOICES['lowpoly_stories'], speed=min(1.3, dur / 3.8), out_wav=os.path.join(self.vdir, 'premise.wav'))
-            pw, pd, _ = narr.speak(self.story['payoff'], voice=narr.VOICES['lowpoly_stories'], out_wav=os.path.join(self.vdir, 'payoff.wav'))
+            pw, pd, _ = narr.speak(self.story.get('say_payoff') or self.story['payoff'], voice=narr.VOICES['lowpoly_stories'], out_wav=os.path.join(self.vdir, 'payoff.wav'))
         except narr.VoiceUnavailable as exc:
             print('no voice tonight: %s' % exc, flush=True); self.voice = K.CHOSEN['voice'] = 'off'; self.cleanup(); return None
         self.voices = [(wav, 0.1, dur), (pw, None, pd)]
@@ -157,7 +163,7 @@ class Video:
         """Short step lines where they fit: after the previous line has ended, finished before the next step lands."""
         import voice as narr
         ends = [self.voices[0][1] + self.voices[0][2]]
-        nxt = self.steps[1:] + [self.payoff]
+        nxt = self.steps[1:] + [self.payoff - int(HUSH * FPS)]          # the last line is done before the hush
         for k, (f, line) in enumerate(zip(self.steps, self.step_lines())):
             if not line: continue
             start = max(f / FPS + 0.08, ends[-1] + 0.15); room = nxt[k] / FPS - 0.12 - start
@@ -213,7 +219,8 @@ class Video:
     def plan_json(self, only=None):
         st = self.st
         return dict(w=RW, h=RH, fps=FPS, n=self.n, seed=self.seed, rule=st['rule'], subject=st.get('subject'), values=st['values'],
-                    steps=self.steps, payoff=self.payoff, light=self.light, only=sorted(only) if only else None)
+                    steps=self.steps, payoff=self.payoff, light=self.light, only=sorted(only) if only else None,
+                    board=st.get('board'), end=st.get('end'), flip=st.get('flip'), set=st.get('set'), pose=st.get('pose'), phones=True)
 
     def blender(self, only=None):
         """Start town.py on the plan: -> (process, folder its frames appear in)."""
@@ -305,6 +312,8 @@ class Video:
         cur = [k for k, f in enumerate(self.steps) if f <= i]
         if i >= self.payoff:
             self.pill(im, i, self.payoff, self.pay_rows, self.f_pay, (255, 214, 64), fg=(30, 24, 40), y=1270)
+        elif i >= self.payoff - int(HUSH * FPS):
+            pass                                                        # the hush: an empty beat before the payoff
         elif cur:
             k = cur[-1]; label = self.st['steps'][k].upper()
             self.pill(im, i, self.steps[k], wrap(label, self.f_label, W - 260), self.f_label, PILL[self.light], y=1270)
@@ -314,7 +323,7 @@ class Video:
 
     # ---------------------------------------------------------------- output
     def record(self):
-        return dict(K.record(), plan=dict(caption=self.story['premise'], story=self.name, rule=self.st['rule'], steps=len(self.steps),
+        return dict(K.record(), plan=dict(caption=self.story['premise'], story=self.name, rule=self.st['rule'], steps=len(self.steps), hush=HUSH,
                                           step_sec=[round(f / FPS, 2) for f in self.steps], payoff_sec=round(self.payoff / FPS, 2), engine='town',
                                           voice_sec=self.voice_ranges() if self.voice == 'on' else []))
 
@@ -362,7 +371,8 @@ class Video:
             sys.path.insert(0, os.path.join(HERE, 'lowpoly'))
             try:
                 import sfx; withfx = out[:-4] + '.fx.m4a'
-                sfx.mix(aud, self.sound_events(), FPS, withfx, seed=self.seed, voice=self.voice_ranges() if self.voice == 'on' else []); os.replace(withfx, aud)
+                sfx.mix(aud, self.sound_events(), FPS, withfx, seed=self.seed, voice=self.voice_ranges() if self.voice == 'on' else [],
+                        hush=(self.payoff / FPS - HUSH, self.payoff / FPS)); os.replace(withfx, aud)
             except Exception as exc:
                 print('::warning::sound design failed, song only: %s' % exc, flush=True)
         r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', part, '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', out])
