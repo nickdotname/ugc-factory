@@ -99,9 +99,9 @@
         {
           "account": "glitch_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-1467e829-922b-4119-a12b-4c6c1e70a7b3",
           "last_error": null,
           "scheduled_for": "2026-12-08T18:08:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "signal lost / signal found\ndatamosh · rocket league · glitch effect · glitch art\n🎧 Myth of Sisyphus – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
