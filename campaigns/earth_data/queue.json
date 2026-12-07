@@ -93,9 +93,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-aa2caabe-7ea5-4b5f-8649-fd2747e20ccd",
           "last_error": null,
           "scheduled_for": "2026-12-08T12:35:00-05:00"
         }
@@ -104,7 +104,7 @@
         "instagram": "one snapshot of the planet, set to music\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
