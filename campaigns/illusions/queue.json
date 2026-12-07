@@ -39,9 +39,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f76c4e25-dfdd-4396-83f1-95c411261e6b",
           "last_error": null,
           "scheduled_for": "2026-12-07T14:10:00-05:00"
         }
@@ -50,7 +50,7 @@
         "instagram": "two people watching the same screen can see two different things here\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Epilogue: Dismissal: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
