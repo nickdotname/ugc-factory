@@ -378,9 +378,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c66c5096-a153-4fd3-921e-cb74616ce057",
           "last_error": null,
           "scheduled_for": "2026-12-07T21:38:00-05:00"
         }
@@ -389,7 +389,7 @@
         "instagram": "the snare throws sparks. watch for them.\n🎧 Evil Close Quarters – @close__quarters #creativecoding #generativeart #codeart #python\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
