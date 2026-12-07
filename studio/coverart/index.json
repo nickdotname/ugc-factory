@@ -1,6 +1,30 @@
 {
  "pictures": [
   {
+   "key": "blue_marble",
+   "title": "The Blue Marble",
+   "artist": "Apollo 17 crew, NASA",
+   "year": "1972",
+   "source": "NASA Image and Video Library",
+   "licence": "Public Domain (NASA)",
+   "page": "https://images.nasa.gov/details/as17-148-22727",
+   "asset": "blue_marble.jpg",
+   "w": 1600,
+   "h": 1600
+  },
+  {
+   "key": "earthrise",
+   "title": "Earthrise",
+   "artist": "William Anders, Apollo 8, NASA",
+   "year": "1968",
+   "source": "NASA Image and Video Library",
+   "licence": "Public Domain (NASA)",
+   "page": "https://images.nasa.gov/details/as08-14-2383",
+   "asset": "earthrise.jpg",
+   "w": 1600,
+   "h": 1600
+  },
+  {
    "key": "education",
    "title": "EDUCATION",
    "artist": "Close Quarters",
@@ -14,6 +38,32 @@
    "h": 300
   },
   {
+   "key": "great_wave",
+   "title": "The Great Wave off Kanagawa",
+   "artist": "Katsushika Hokusai",
+   "year": "c. 1831",
+   "source": "Wikimedia Commons",
+   "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+   "page": "https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg",
+   "file": "File:Tsunami by hokusai 19th century.jpg",
+   "asset": "great_wave.jpg",
+   "w": 1600,
+   "h": 1075
+  },
+  {
+   "key": "irises",
+   "title": "Irises",
+   "artist": "Vincent van Gogh",
+   "year": "1890",
+   "source": "Wikimedia Commons",
+   "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+   "page": "https://commons.wikimedia.org/wiki/File:VanGogh-Irises_3.jpg",
+   "file": "File:VanGogh-Irises 3.jpg",
+   "asset": "irises.jpg",
+   "w": 1270,
+   "h": 1599
+  },
+  {
    "key": "scream",
    "title": "The Scream",
    "artist": "Edvard Munch",
@@ -24,6 +74,58 @@
    "asset": "scream.jpg",
    "w": 1933,
    "h": 2400
+  },
+  {
+   "key": "starry_night",
+   "title": "The Starry Night",
+   "artist": "Vincent van Gogh",
+   "year": "1889",
+   "source": "Wikimedia Commons",
+   "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+   "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+   "file": "File:Vincent van Gogh - Starry Night - Google Art Project.jpg",
+   "asset": "starry_night.jpg",
+   "w": 1600,
+   "h": 1235
+  },
+  {
+   "key": "water_lilies",
+   "title": "Bridge over a Pond of Water Lilies",
+   "artist": "Claude Monet",
+   "year": "1899",
+   "source": "Wikimedia Commons",
+   "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+   "page": "https://commons.wikimedia.org/wiki/File:Bridge_over_a_Pond_of_Water_Lilies_MET_DT1854.jpg",
+   "file": "File:Bridge over a Pond of Water Lilies MET DT1854.jpg",
+   "asset": "water_lilies.jpg",
+   "w": 1275,
+   "h": 1600
+  },
+  {
+   "key": "water_pitcher",
+   "title": "Young Woman with a Water Pitcher",
+   "artist": "Johannes Vermeer",
+   "year": "c. 1662",
+   "source": "Wikimedia Commons",
+   "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+   "page": "https://commons.wikimedia.org/wiki/File:Young_Woman_with_a_Water_Pitcher_MET_DP353257.jpg",
+   "file": "File:Young Woman with a Water Pitcher MET DP353257.jpg",
+   "asset": "water_pitcher.jpg",
+   "w": 1422,
+   "h": 1600
+  },
+  {
+   "key": "wheat_cypresses",
+   "title": "Wheat Field with Cypresses",
+   "artist": "Vincent van Gogh",
+   "year": "1889",
+   "source": "Wikimedia Commons",
+   "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+   "page": "https://commons.wikimedia.org/wiki/File:Wheat-Field-with-Cypresses-(1889)-Vincent-van-Gogh-Met.jpg",
+   "file": "File:Wheat-Field-with-Cypresses-(1889)-Vincent-van-Gogh-Met.jpg",
+   "asset": "wheat_cypresses.jpg",
+   "w": 1600,
+   "h": 1253
   }
  ]
 }
