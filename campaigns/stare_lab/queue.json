@@ -99,9 +99,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2aa3e5c1-ec3c-4ef5-bc14-0456d021e415",
           "last_error": null,
           "scheduled_for": "2026-12-08T12:37:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "hold your eyes still long enough and the picture changes without changing\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
