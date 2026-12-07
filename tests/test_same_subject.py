@@ -117,7 +117,34 @@ def test_a_buffer_post_goes_by_when_it_was_booked(tmp_path, monkeypatch) -> None
 
 def test_topup_books_through_the_guard() -> None:
     src = (Path(cli.__file__)).read_text(encoding="utf-8")
-    assert "to_push = _without_repeats(ready, need, account.name, config, load_history(history_path), clock.now(), alog)" in src
+    assert "to_push = _without_repeats(ready, need, account.name, config, load_history(history_path), clock.now(), alog,\n" in src
+    assert "slots=slots)" in src
+
+
+def test_hold_is_measured_from_the_slot_not_from_now(tmp_path, monkeypatch) -> None:
+    """2026-12-07: ascii.terminal.dreams posts 5 a day from 6 scenes (a 1-day hold). The 09:00 top-up measured the day
+    back from 09:00, so all five scenes posted the evening before were held for tonight's slots, a full day after
+    them: 0 of 8 booked. Each clip's window now ends at the slot it goes out at."""
+    config = _config(tmp_path, monkeypatch)
+    subj = {f"hook_0{k}.mp4": f"s{k}" for k in range(1, 7)}
+    monkeypatch.setattr(cli, "_clip_subjects", lambda cfg, subject: {"talk": subj})
+    config = config.model_copy(update={"posting": config.posting.model_copy(update={"posts_per_day": 5})})
+    outbox = tmp_path / "outbox"
+    morning = NOW.replace(hour=9)
+    evening = morning.replace(hour=17, minute=50) - timedelta(days=1)                # yesterday's five slots
+    yesterday = [evening + timedelta(hours=2 * k, minutes=2) for k in range(5)]       # posted 2 min after each
+    hist = History(entries=[_booked(outbox, "talk", f"hook_0{k + 1}.mp4", f"igo-{k}", "published", yesterday[k])
+                            for k in range(5)])
+    ready = [_item("talk", f"hook_0{k}.mp4") for k in range(1, 6)]
+    # measured from now (no slots): every scene of the last day is held
+    assert cli._without_repeats(ready, 5, "ascii_ig", config, hist, morning, _log()[0], outbox) == []
+    # measured from tonight's slots, a day after each: all five book, in order
+    tonight = [t + timedelta(days=1) - timedelta(minutes=2) for t in yesterday]
+    got = cli._without_repeats(ready, 5, "ascii_ig", config, hist, morning, _log()[0], outbox, slots=tonight)
+    assert [i.parts["hook"] for i in got] == [f"hook_0{k}.mp4" for k in range(1, 6)]
+    # a slot well inside the day still holds
+    early = [morning + timedelta(hours=1)] * 5
+    assert cli._without_repeats(ready, 5, "ascii_ig", config, hist, morning, _log()[0], outbox, slots=early) == []
 
 
 def test_with_few_subjects_the_window_shrinks_so_posts_still_go_out(tmp_path, monkeypatch) -> None:
