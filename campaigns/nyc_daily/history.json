@@ -1308,6 +1308,43 @@
       "caption_knobs": {
         "kw": "brackets"
       }
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-07T11:10:24.366113Z",
+      "item_id": "74372aae-9c41-465e-bdd5-dc268491345c",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the walk home is the best part of the day\n🎧 Notta Problem – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "the walk home is the best part of the day\n🎧 Notta Problem – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nNotta Problem is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.742,
+        "anchor_y": 0.293,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
     }
   ]
 }
