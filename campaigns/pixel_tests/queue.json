@@ -41,9 +41,9 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-099510b2-865e-4c4e-bcd7-076b751090ff",
           "last_error": null,
           "scheduled_for": "2026-12-07T12:33:00-05:00"
         }
@@ -52,7 +52,7 @@
         "instagram": "every move in this lands on the drums\nshell game · cup game · pixel art · 8 bit\n🎧 Suspended – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nSuspended is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
