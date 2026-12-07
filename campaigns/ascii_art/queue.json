@@ -99,9 +99,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-114f71b7-a30b-4b9d-add3-1a6b2ec76e4a",
           "last_error": null,
           "scheduled_for": "2026-12-07T17:14:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "no sprites, no image files. every block is placed by code.\n🎧 Silver and Gold – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nSilver and Gold is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
