@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-06T13:44:24.312871Z",
+  "generated_at": "2026-12-07T08:32:15.315093Z",
   "items": [
     {
-      "id": "27ae0eae-71be-4b84-ab70-527b306ad85e",
-      "scheduled_for": "2026-12-06T12:24:00-05:00",
-      "rendered_at": "2026-12-06T13:44:24.312871Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-06/27ae0eae-71be-4b84-ab70-527b306ad85e.mp4",
-      "caption": "a sisyphus table, simulated\n🎧 Recess (Rewind) – @close__quarters #sandtable #satisfying #oddlysatisfying #zengarden #simulation",
+      "id": "06d5c970-b75f-4f4b-ac76-9b99177f3177",
+      "scheduled_for": "2026-12-07T12:24:00-05:00",
+      "rendered_at": "2026-12-07T08:32:15.315093Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/06d5c970-b75f-4f4b-ac76-9b99177f3177.mp4",
+      "caption": "every pass of the bar fills a little more\n[satisfying] [relaxing video] [3d simulation] [creative coding]\n🎧 Recess (Rewind) – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
       "title": null,
       "parts": {
-        "hook": "hook_03.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.47,
-        "anchor_y": 0.405,
+        "anchor_x": 0.646,
+        "anchor_y": 0.523,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -26,56 +26,46 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
       "creative": "recess_rewind",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Recess (Rewind) by @close__quarters, off EDUCATION",
+      "first_comment": "🎧 the song is Recess (Rewind) by @close__quarters, from their album EDUCATION",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "brackets"
       },
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e839148f-6f30-47ea-9d6a-0e254d137a65",
-          "last_error": null,
-          "scheduled_for": "2026-12-07T12:24:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "a sisyphus table, simulated\n🎧 Recess (Rewind) – @close__quarters #sandtable #satisfying #oddlysatisfying #zengarden #simulation\n\nstream Recess (Rewind): link in bio"
+        "instagram": "every pass of the bar fills a little more\n[satisfying] [relaxing video] [3d simulation] [creative coding]\n🎧 Recess (Rewind) – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "a9414656-124a-4dd3-b5ed-72dbbd70cdcd",
-      "scheduled_for": "2026-12-06T17:54:00-05:00",
-      "rendered_at": "2026-12-06T13:44:24.312871Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-06/a9414656-124a-4dd3-b5ed-72dbbd70cdcd.mp4",
-      "caption": "scooped, swirled or poured: the dish always comes back\noddly satisfying · satisfying video · simulation · generative art\n🎧 Prologue: Before – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "id": "d59f3ee9-a099-4c48-83a9-ad1794258f87",
+      "scheduled_for": "2026-12-07T14:36:00-05:00",
+      "rendered_at": "2026-12-07T08:32:15.315093Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/d59f3ee9-a099-4c48-83a9-ad1794258f87.mp4",
+      "caption": "life, sort of, in a grid\n[physarum simulation] [artificial life] [emergent behavior] [creative coding]\n🎧 Prologue: Before – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding",
       "title": null,
       "parts": {
-        "hook": "hook_08.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.705,
-        "anchor_y": 0.468,
+        "anchor_x": 0.489,
+        "anchor_y": 0.346,
         "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -89,26 +79,16 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "music: Prologue: Before · @close__quarters · EDUCATION (2026)",
+      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
       "caption_knobs": {
-        "kw": "line"
+        "kw": "brackets"
       },
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-dc47e4b0-ac6c-4f96-b394-d58f38e692a6",
-          "last_error": null,
-          "scheduled_for": "2026-12-07T17:54:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "scooped, swirled or poured: the dish always comes back\noddly satisfying · satisfying video · simulation · generative art\n🎧 Prologue: Before – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nPrologue: Before is out now. link in bio to stream it"
+        "instagram": "life, sort of, in a grid\n[physarum simulation] [artificial life] [emergent behavior] [creative coding]\n🎧 Prologue: Before – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
