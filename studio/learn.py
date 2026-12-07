@@ -9,13 +9,20 @@ video it used (song, section, look, opening line, lyric style, palette, length) 
 A post is scored on the signals Instagram says it ranks Reels by, each as its rank among the campaign's own
 posts (0 = worst, 1 = best):
 
-    watched, as a share of length   completion (over 1 = people looped it)     30%
-    sends per reach                 people DMing it on: the strongest signal   30%
+    watched, as a share of length   completion (over 1 = people looped it)     25%
+    sends per reach                 people DMing it on: the strongest signal   25%
                                     for reaching people who don't follow you
-    views                           how far Instagram pushed it                15%
+    fans per reach                  follows the post brought, plus a fifth of  15%
+                                    its profile visits: what makes listeners
+    views                           how far Instagram pushed it                10%
     saves per reach                 people wanting it again                    10%
     not skipped                     1 - the share who swiped away in the first 15%
                                     3 seconds (Instagram's reels_skip_rate)
+
+(2026-12-07, conversion: until then views were 15% and there was no fans term, so the network learned what gets watched,
+not what gets followed. Instagram documents `follows` and `profile_visits` for feed posts and stories, not Reels; the
+publisher asks for them per post anyway and keeps them where they come back. A post without them scores the middle on
+that measure, so a campaign with none at all is ranked exactly as before, just on the other 85%.)
 
 Ranks are used rather than raw numbers because one runaway post would otherwise drown everything else.
 Only posts at least MIN_AGE_H hours old are counted, so a video posted an hour ago is not compared with
@@ -55,7 +62,8 @@ MIN_RETIRE_LOW = 4      # posts after which an option under the campaign's 25th-
 # Dimensions written down and shown but not learned from: nightly never chooses the hour (the publisher's slots do), so a
 # weight on it would only hand a slot's effect to whatever topic the post carried. They get a table in LEARNED.md, nothing in weights.
 DISPLAY_ONLY = ('hour posted',)
-MIX = (('done', 0.3), ('sends', 0.3), ('views', 0.15), ('saved', 0.1), ('held', 0.15))
+MIX = (('done', 0.25), ('sends', 0.25), ('fans', 0.15), ('views', 0.1), ('saved', 0.1), ('held', 0.15))
+VISIT = 0.2             # a profile visit counts this much of a follow in `fans`
 # A mix for campaigns that want people talking (comments per reach). Nobody uses it today: cq_band and rocket_league did
 # until 2026-11-26, when the debate hook angles they were added for had been gone two days and every post carried exactly
 # one comment, our own song credit, so `talk` was 1/reach and rewarded the least-reached posts. numbers() now takes that
@@ -64,7 +72,7 @@ TALK = (('done', 0.25), ('sends', 0.25), ('talk', 0.15), ('views', 0.15), ('save
 MIX_FOR = {}
 OWN_COMMENTS = 1        # comments on every post that are ours (the first comment credits the song): not people talking
 NAMES = {'done': 'completion', 'sends': 'sends per reach', 'talk': 'comments per reach', 'views': 'views',
-         'saved': 'saves per reach', 'held': 'not being skipped'}
+         'saved': 'saves per reach', 'held': 'not being skipped', 'fans': 'follows and profile visits per reach'}
 
 
 def load(path, default):
@@ -85,7 +93,9 @@ def numbers(post):
     reach = max(float(m.get('reach') or 0) or views, 30.0)            # floored: 2 sends from 5 people is luck
     keep = (float(m.get('shares') or 0) + float(m.get('saves') or 0)) / max(views, 30.0)
     skip = m.get('skipRate')
-    return dict(views=views, watch=m.get('averageTimeWatched'), keep=keep,
+    fol, vis = m.get('follows'), m.get('profileVisits')
+    fans = None if fol is None and vis is None else (float(fol or 0) + VISIT * float(vis or 0)) / reach
+    return dict(views=views, fans=fans, follows=None if fol is None else float(fol or 0), watch=m.get('averageTimeWatched'), keep=keep,
                 sends=float(m.get('shares') or 0) / reach, saved=float(m.get('saves') or 0) / reach,
                 talk=None if m.get('comments') is None else max(float(m['comments'] or 0) - OWN_COMMENTS, 0.0) / reach,
                 held=None if skip is None else 1 - float(skip) / (100.0 if float(skip) > 1 else 1.0),
@@ -284,7 +294,7 @@ def main():
     out = {'updated': now.date().isoformat(), 'campaigns': {}}
     lines = ['# What the numbers say', '',
              'Updated %s by studio/learn.py. A weight of 1.0 is typical, 2.0 is consistently the best, 0.5 the worst.' % out['updated'],
-             'Each post is ranked on completion (30%), sends per reach (30%), views (15%), saves per reach (10%) and not being skipped (15%).', '']
+             'Each post is ranked on %s.' % ', '.join('%s (%d%%)' % (NAMES[k], round(v * 100)) for k, v in MIX), '']
     for t in cfg['targets']:
         camp = t['campaign']
         try:

@@ -2,6 +2,12 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-07: conversion (views into listeners). `credit` knob on every picture style (`studio/credit.py`: persistent /
+  end card / both / none, [[styles]]); nightly leans a little to hook stretches (`HOOK_W`, [[songs]]); learn.py scores
+  `fans` (follows + profile visits per reach, 15%) and the publisher asks Instagram for them per post ([[learning]]);
+  `cqdash/repost.md` lists yesterday's best posts to repost by hand with the real track ([[dashboard]]); Spotify Canvas
+  loops for all 15 tracks (`studio/canvas.py`, `canvas.yml`, [[spotify-canvas]]).
+
 - 2026-12-06: @what.if.town is now a music-industry page: a 36-story bank of producer and music-marketing jokes
   (`studio/lowpoly/whatif.txt`; the general stories retired to `whatif_general.txt`), a counter billboard rule, music
   props (coins, speakers, guitars, vinyl, phones, a label tower, a studio desk), headphones on the hero, a payoff flip

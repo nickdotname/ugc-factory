@@ -1,0 +1,58 @@
+# Spotify Canvas loops for the 15 EDUCATION tracks (studio/canvas.py): a 3-8 s seamless 9:16 loop per track, picture
+# only (no words, logos or band), from the network's best picture styles. Rendered into a release named
+# canvas-<date>; Dylan downloads them and adds each in Spotify for Artists by hand
+# (docs/brain/playbooks/spotify-canvas.md). Started by hand only.
+name: canvas
+
+on:
+  workflow_dispatch:
+    inputs:
+      songs:
+        description: "song slugs, space separated (blank = all 15)"
+        required: false
+        default: ""
+      source:
+        description: "one style for all (plasma, cloud, groove, metaballs, rose, tunnel); blank = each track its own"
+        required: false
+        default: ""
+
+permissions:
+  contents: write   # creates the release
+
+concurrency:
+  group: canvas
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: studio/requirements.txt
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q numpy soundfile librosa numba opencv-python-headless Pillow PyYAML
+      - name: Render
+        env:
+          SONGS: ${{ github.event.inputs.songs }}
+          SOURCE: ${{ github.event.inputs.source }}
+        run: |
+          set -eo pipefail
+          args="out"
+          [ -n "$SONGS" ] && args="$args $SONGS"
+          [ -n "$SOURCE" ] && args="$args --source $SOURCE"
+          python studio/canvas.py $args
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          REL="canvas-$(date -u +%Y-%m-%d)-${GITHUB_RUN_NUMBER}"
+          gh release create "$REL" out/*.mp4 out/canvas.json --title "$REL" \
+            --notes "Spotify Canvas loops for EDUCATION (studio/canvas.py): 608x1080, 3-8 s, no sound, no text. Add each in Spotify for Artists: Music, the track, Add Canvas (docs/brain/playbooks/spotify-canvas.md)."
+          echo "### $REL" >> "$GITHUB_STEP_SUMMARY"
+          python -c "import json; [print('- %(track)s %(title)s: %(source)s, %(seconds)ss, seam %(seam)s' % r) for r in json.load(open('out/canvas.json'))]" >> "$GITHUB_STEP_SUMMARY"

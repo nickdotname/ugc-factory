@@ -29,6 +29,13 @@ Back to [[README]].
    so learn.py scores `knob:opener` with no change and nightly leans toward winners. Its own metric is the skip rate
    (`held`, 15% of the score); read that column first. Text pages have none. Why and what: [[research/openers]].
 
+8. **Fans (2026-12-07).** The score now has a `fans` term, 15%: (follows + 0.2 × profile visits) per reach, from the
+   per-post `follows` / `profile_visits` the publisher now asks Instagram for (`_FAN_INSIGHTS`; Instagram documents them
+   for feed posts and stories, not Reels, so an account that refuses them 3 times in a run is not asked again that run).
+   Views went 15 → 10% and completion and sends 30 → 25% each. A post without the figures scores the middle on it, so a
+   campaign with none is ranked as before on the other 85%. The `credit` knob (the song on screen, [[styles]]) is
+   scored like any knob, so the network learns which way of naming the song makes fans.
+
 `studio/tried.json` / `clicks.json` hold side experiments (hooks, link clicks). The dashboard's account cards show
 which knob values are winning ([[dashboard]]).
 

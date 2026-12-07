@@ -334,6 +334,34 @@ TIGHT = 0.75          # share of lyric videos cut short, hook first; the rest ke
 # (2026-11-26 review), so a 6-9 s loop is the default; real results on `knob:cut` replace these, so data can still say otherwise.
 CUT_PRIOR = {'short': [0, 3, 0.7], 'tight': [0, 2, 0.5], 'full': [0, 1, 0.3]}
 
+HOOK_W = 0.3     # how much a sung, recurring stretch is preferred (at most 1.3x): what a viewer can search or Shazam
+_LINES = {}
+
+def _words(ws):
+    import re
+    return [w for w in (re.sub(r"[^a-z']", '', str(x).lower()) for x, _ in ws) if w]
+
+def hookiness(song_dir, win, lv=None):
+    """0..1: how much of a stretch is the song's hook, so a viewer who wants the song can find it. Its sung lines that come
+    back elsewhere in the song (a chorus or refrain: the same words, give or take a word, 8+ s apart; 70%) and whether the
+    vocal is really in it (30%). An instrumental, or a song whose lines.json is missing, is 0 everywhere (no preference).
+    Shazam matches any unaltered stretch of the master, so this is about the words people remember and type into search."""
+    if song_dir not in _LINES:
+        try:
+            with open(os.path.join(song_dir, 'lines.json')) as fh: lines = json.load(fh)
+        except (OSError, ValueError):
+            lines = []
+        ws = [(_words(w), w[0][1]) for _, w in lines if w]
+        def back(i):
+            a, t = ws[i]
+            return len(a) >= 3 and any(j != i and abs(ws[j][1] - t) > 8 and len(set(a) & set(ws[j][0])) / max(1, len(set(a) | set(ws[j][0]))) >= 0.6 for j in range(len(ws)))
+        _LINES[song_dir] = [(t, back(i)) for i, (_, t) in enumerate(ws)]
+    rows = [r for t, r in _LINES[song_dir] if win[0] - 0.05 <= t < win[1]]
+    if not _LINES[song_dir]: return 0.0
+    rep = sum(rows) / len(rows) if rows else 0.0
+    voc = 1.0 if rows and (lv is None or playing(lv, win).get('vocals', 1.0) >= PLAYS) else 0.0
+    return round(0.7 * rep + 0.3 * voc, 3)
+
 def tighten(song_dir, win, rng, short=False):
     """A 10-20 second (short: 6-9 second) piece of `win` that starts on its strongest line and lasts a whole number of bars, so it
     loops cleanly. A line is strong when it recurs in the song (a hook) and the music under it is loud."""
@@ -441,7 +469,7 @@ def run_target(t):
     made = [v for c in rec.get('clips', {}).values() if isinstance(c, dict) for v in c.values() if isinstance(v, dict) and 'seed' in v] + rec.get('nightly', [])
     seeds = {m['seed'] for m in made}; uses = {}
     for m in made: uses[(m.get('song'), m.get('section'))] = uses.get((m.get('song'), m.get('section')), 0) + 1
-    cands = []; LV = {}
+    cands = []; LV = {}; HOOK = {}
     for slug in sorted(os.listdir(os.path.join(HERE, 'songs'))):
         sd = os.path.join(HERE, 'songs', slug); cr = slug.replace('-', '_')
         if cr not in creatives or not os.path.exists(os.path.join(sd, 'song.json')): continue
@@ -460,7 +488,8 @@ def run_target(t):
             if style in FOOTAGE and lofi_cover(slug, win) < 0.7: continue          # only where the band filmed themselves
             if style == 'mv' and _mv.cover(slug, win) < 1.0: continue              # only inside a posted video's usable picture
             past = sid in own and all(len(v) < (win[0] + win[1]) / 2 for v in lv.values())   # footage beyond where the stems reach (Notta Problem): they are performing, so it suits
-            if past or suits(style, playing(lv, win)): cands.append((slug, cr, sid, win, sid in sure or sid in proven))
+            if past or suits(style, playing(lv, win)):
+                cands.append((slug, cr, sid, win, sid in sure or sid in proven)); HOOK[(slug, sid)] = hookiness(sd, win, lv)
             else: print('   skip %s %s for %s: %s' % (slug, sid, style, playing(lv, win)))
         LV[slug] = lv
     L = LEARNED.get(camp) or {}
@@ -484,7 +513,9 @@ def run_target(t):
     # New band footage marked `trial` (studio/lofi/index.json) goes first until TRIAL_FIRST videos are made from it: it was
     # added to be tried, and the song-spread rule below would otherwise leave a well-covered song's new clip waiting.
     fresh_trial = lambda c: style in FOOTAGE and c[2].split('-')[0] in TRIAL_CLIPS and uses.get((c[0], c[2]), 0) < TRIAL_FIRST
-    cands.sort(key=lambda c: (not fresh_trial(c), of_song.get(c[0], 0) if style in FOOTAGE else 0, (uses.get((c[0], c[2]), 0) + 1) / (wsong.get(c[1], 1.0) * wsec.get('%s/%s' % (c[1], c[2]), 1.0))))
+    # ... and a stretch with the song's hook in it (sung, and its words come back in the song) a little ahead (HOOK_W, 2026-12-07):
+    # the clip is where a viewer hears the song they might go and look for
+    cands.sort(key=lambda c: (not fresh_trial(c), of_song.get(c[0], 0) if style in FOOTAGE else 0, (uses.get((c[0], c[2]), 0) + 1) / (wsong.get(c[1], 1.0) * wsec.get('%s/%s' % (c[1], c[2]), 1.0) * (1 + HOOK_W * HOOK.get((c[0], c[2]), 0.0)))))
     have = len(rec.get('nightly', []))                       # what the current libraries hold
     want = a.count or max(t['per_night'], min(cfg.get('first_fill_cap', 16), t.get('first_fill', cfg.get('first_fill', 0)) - have) if t['style'] not in VISUAL else t['per_night'])
     picked, per_song = [], {}

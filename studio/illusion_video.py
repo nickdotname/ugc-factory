@@ -60,6 +60,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import beat as audio
 import knobs as K
+import credit as _credit
 
 W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
 CX, CY, S = W / 2, H * 0.47, 480.0
@@ -588,6 +589,8 @@ class Video:
         if r.returncode: sys.exit('mux failed')
         json.dump(K.record(), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
 
+
+_credit.attach(Video, 'illusion')      # the `credit` knob: the song named on screen, small, at the end, both or not (studio/credit.py)
 
 if __name__ == '__main__':
     w = os.environ.get('CQ_WINDOW'); t0, t1 = (float(x) for x in w.split(',')) if w else (30.0, 44.0)

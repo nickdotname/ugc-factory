@@ -129,6 +129,17 @@ _EXTRA_INSIGHTS: tuple[tuple[str, str, str, float], ...] = (
     ("reposts", "reposts", "Reposts", 1.0),
 )
 
+#: Asked for on their own, last: what a post did for the account rather than
+#: for itself (studio/learn.py's `fans` measure, 2026-12-07). Instagram documents
+#: both for feed posts and stories, not Reels, so a Reel may well be refused;
+#: after FAN_TRIES refusals in a row with none answered, an account is not asked
+#: again in that run (a few wasted requests a run, not one per post).
+_FAN_INSIGHTS: tuple[tuple[str, str, str, float], ...] = (
+    ("follows", "follows", "Follows", 1.0),
+    ("profile_visits", "profileVisits", "Profile Visits", 1.0),
+)
+FAN_TRIES = 3
+
 #: What Instagram says when a token may not read a post's insights: code 10
 #: ("Application does not have permission for this action", the token lacks
 #: instagram_business_manage_insights / instagram_manage_insights), code 200
@@ -248,6 +259,8 @@ class InstagramPublisher(Publisher):
         #: account being worked on, it is used instead of the shared login token.
         self._page_tokens: dict[str, str] = _page_tokens() if login == "facebook" else {}
         self._acting: str | None = None
+        #: per account, this run: refusals of the fan figures in a row (None once one was answered)
+        self._fan_refusals: dict[str, int | None] = {}
         self._log = log
         self._login = login
         self._base = f"{HOSTS[login]}/{api_version}"
@@ -786,6 +799,7 @@ class InstagramPublisher(Publisher):
         except (InvalidPostError, PublishError) as exc:
             self._log.info("instagram_extra_insights_unavailable",
                            media_id=media_id, error=str(exc)[:120])
+        body = self._fan_metrics(media_id, body)
         values: dict[str, float] = {}
         for row in body.get("data") or []:
             points = row.get("values") or []
@@ -796,9 +810,30 @@ class InstagramPublisher(Publisher):
                 continue
         return tuple(
             MetricRow(type=kind, name=label, value=values[name] * scale)
-            for name, kind, label, scale in _INSIGHTS + _EXTRA_INSIGHTS
+            for name, kind, label, scale in _INSIGHTS + _EXTRA_INSIGHTS + _FAN_INSIGHTS
             if name in values
         )
+
+    def _fan_metrics(self, media_id: str, body: dict[str, Any]) -> dict[str, Any]:
+        """The post's follows and profile visits added to ``body`` when Instagram
+        gives them. Never fails the post's other figures."""
+        key = self._acting or ""
+        tries = self._fan_refusals.get(key, 0)
+        if tries is not None and tries >= FAN_TRIES:
+            return body
+        try:
+            fans = self._call(
+                "GET", f"{media_id}/insights",
+                {"metric": ",".join(name for name, *_ in _FAN_INSIGHTS)},
+            )
+        except (InvalidPostError, PublishError) as exc:
+            if tries is not None:
+                self._fan_refusals[key] = tries + 1
+            self._log.info("instagram_fan_insights_unavailable",
+                           media_id=media_id, error=str(exc)[:120])
+            return body
+        self._fan_refusals[key] = None
+        return {"data": list(body.get("data") or []) + list(fans.get("data") or [])}
 
     def fetch_post_metrics(self, channel_id: str, limit: int = 200) -> list[PostMetrics]:
         """Per-post figures for what this account published through here."""

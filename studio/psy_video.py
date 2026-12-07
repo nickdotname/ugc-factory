@@ -426,7 +426,9 @@ def finish(img, i):
         a = cv2.resize(a[y0:y0 + ch, x0:x0 + cw], (W, H), interpolation=cv2.INTER_LINEAR); d = int(16 * p_)
         if d: a = a.copy(); a[:, d:, 0] = a[:, :-d, 0]; a[:, :-d, 2] = a[:, d:, 2]
     a = _hook.draw(overlays(np.ascontiguousarray(a), i), plan['hook'], i / FPS, y=.165)
-    a = cards(np.ascontiguousarray(a), i / FPS) if CARDS else credit(a)       # a fact reel's cards have their own layout
+    if CARDS: a = cards(np.ascontiguousarray(a), i / FPS)       # a fact reel's cards have their own layout (and no credit knob)
+    elif CREDIT is None or CREDIT.small(i): a = credit(a)
+    if CREDIT is not None: a = CREDIT(a, i)                    # the `credit` knob's end card (studio/credit.py)
     # No fade-in: Instagram uses the first frame as the cover, and a black one is a black square on the profile.
     # The end only dips (never to black) so the loop back to frame one is a breath, not a blink.
     if OPENER: a = OPENER(a, i)                                # the `opener` knob's first 1.2 s (studio/opener.py)
@@ -434,6 +436,8 @@ def finish(img, i):
 
 import opener as _opener
 OPENER = None if CARDS else _opener.Opener('psy', seed)        # not under a fact reel's cards: they have their own first second
+import credit as _credit
+CREDIT = None if CARDS else _credit.Credit('psy', seed, N, SONG_DIR)   # the `credit` knob: small line, end card, both or none
 recipe = dict(song=SONG['slug'], style='psy', seed=seed, window=[T0, T1], plan=plan, **K.record())
 if '--frames' in sys.argv:
     want = [int(x) for x in sys.argv[sys.argv.index('--frames') + 1].split(',')]; prev = None; got = []

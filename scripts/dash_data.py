@@ -39,7 +39,7 @@ NOT_CQ = {'clubs'}                   # campaigns that are not Close Quarters (th
 # are shown (the.loose.change was nickdotname, the Clubs account, until mid-November).
 OURS_ONLY = {'nickdotname_ig'}
 METRICS = {'views': 'views', 'reach': 'reach', 'reactions': 'likes', 'comments': 'comments', 'shares': 'shares',
-           'saves': 'saves', 'averageTimeWatched': 'watch', 'skipRate': 'skip', 'follows': 'follows'}
+           'saves': 'saves', 'averageTimeWatched': 'watch', 'skipRate': 'skip', 'follows': 'follows', 'profileVisits': 'visits'}
 # the knobs that say what a studio video is about, per style (same idea as studio/nightly.py's SUBJECT)
 WHAT = {'math': ['topic', 'subject', 'lineup', 'maze'], 'physics': ['scene', 'rule'], 'fluid': ['obstacle', 'view'], 'ascii': ['scene'],
         'psy': ['field'], 'collage': ['palette'], 'liminal': ['place'], 'earth': ['scene'], 'glitch': ['source'],
@@ -325,10 +325,15 @@ def main(out):
                                **followers(hist, a, today), **(tapped.get(a) or {}))
                           for a in accs],
                 posts=rows)
+    try:                                         # yesterday's winners to repost by hand with the real track (scripts/repost_list.py)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import repost_list
+        data['repost'] = repost_list.write(rows, os.path.dirname(os.path.abspath(out)))
+    except Exception as exc:
+        print('::warning::repost list skipped: %r' % (exc,))
     if json.dumps(hist, sort_keys=True) != before:
         with open(log_path + '.tmp', 'w') as f: json.dump(dict(updated=data['generated'], accounts=hist), f, indent=0, sort_keys=True)
         os.replace(log_path + '.tmp', log_path)
-    if old.get('posts') == json.loads(json.dumps(rows)) and old.get('accounts') == json.loads(json.dumps(data['accounts'])):
+    if old.get('posts') == json.loads(json.dumps(rows)) and old.get('accounts') == json.loads(json.dumps(data['accounts'])) and old.get('repost') == json.loads(json.dumps(data.get('repost'))):
         print('no change since %s' % old.get('generated')); return      # nothing new: leave the file (and the repo) alone
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     tmp = out + '.tmp'
