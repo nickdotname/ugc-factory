@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T08:36:10.799636Z",
+  "generated_at": "2026-12-07T15:51:58.143961Z",
   "items": [
     {
       "id": "5feb3e10-2ec0-4de3-a2af-f866bf5fcca1",
@@ -200,6 +200,50 @@
       "posts": [],
       "captions": {
         "instagram": "every word, typed out\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Full Ride"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "2091ec57-70d2-46a2-9190-1bf3771c3c38",
+      "scheduled_for": "2026-12-08T16:50:00-05:00",
+      "rendered_at": "2026-12-07T15:51:58.143961Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-07/2091ec57-70d2-46a2-9190-1bf3771c3c38.mp4",
+      "caption": "class is in. the lyrics are on screen.\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "title": null,
+      "parts": {
+        "hook": "hook_24.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.313,
+        "anchor_y": 0.693,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "Notta Problem, from EDUCATION. the whole album is linked in our bio",
+      "caption_knobs": {},
+      "posts": [],
+      "captions": {
+        "instagram": "class is in. the lyrics are on screen.\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
       "status": "pending",
