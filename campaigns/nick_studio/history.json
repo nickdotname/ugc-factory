@@ -953,8 +953,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "6b1678926f5b46a2efe3a9cf",
+      "post_ids": {
+        "nickdotname_ig": "6b1678926f5b46a2efe3a9cf"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
