@@ -255,9 +255,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d66d60e0-e96b-469b-a7c5-01588af580dc",
           "last_error": null,
           "scheduled_for": "2026-12-07T21:43:00-05:00"
         }
@@ -266,7 +266,7 @@
         "instagram": "a tiny program and a loud song\n🎧 Talk – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
