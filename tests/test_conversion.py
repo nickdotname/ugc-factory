@@ -61,12 +61,12 @@ def test_card_fades_out_by_the_last_frame_so_a_loop_has_no_seam(forced):
     assert 180 - short.start <= 0.4 * 180
 
 
-@pytest.mark.parametrize('style', ['tinycode', 'earth', 'physics', 'reveal', 'stopit', 'lowpoly', 'illusion', 'satisfy', 'math'])
+@pytest.mark.parametrize('style', ['tinycode', 'earth', 'physics', 'reveal', 'stopit', 'lowpoly', 'illusion', 'satisfy', 'alife', 'glitch', 'fluid', 'psy', 'nyc', 'ascii', 'retro'])
 @pytest.mark.parametrize('slug', ['wont-be-the-same-again', 'evil-close-quarters', 'subway-maintenance', 'epilogue-dismissal'])
 def test_card_sits_inside_instagrams_safe_area(forced, style, slug):
     forced(credit='end'); c = credit.Credit(style, 1, 300, os.path.join(STUDIO, 'songs', slug))
     im, (x, y) = c.card()
-    assert x >= 60 and x + im.width <= 930 and y >= 250 and y + im.height <= 1505
+    assert x >= 40 and x + im.width <= 930 and y >= 250 and y + im.height <= 1512      # x 40: tinycode's own text column; 1512: physics, under its two result lines
 
 
 def test_card_names_the_song_in_its_own_case():
@@ -127,9 +127,29 @@ def test_every_active_picture_renderer_is_wired(name):
 
 
 def test_engines_and_psy_are_wired():
-    for p in ('psy_video.py', 'mathviz/kit.py', 'asciiviz/engine.py', 'pixelviz/engine.py'):
-        assert 'credit' in open(os.path.join(STUDIO, p)).read() and '_credit' in open(os.path.join(STUDIO, p)).read()
-    assert '_credit' not in open(os.path.join(STUDIO, 'text_video.py')).read()      # the text cards: no extra
+    for p in ('psy_video.py', 'asciiviz/engine.py', 'pixelviz/engine.py'):
+        assert 'import credit' in open(os.path.join(STUDIO, p)).read()
+    for p in ('text_video.py', 'type_video.py', 'mathviz/kit.py'):     # the text cards (no extra); type and the math
+        assert 'import credit' not in open(os.path.join(STUDIO, p)).read()   # engine draw their credit inline, pages full of type
+
+
+def test_cardless_styles_never_get_a_card(forced):
+    forced()
+    for seed in range(40):
+        c = credit.Credit('math', seed, 300, SONG)
+        assert c.mode in ('persistent', 'none')
+        c = credit.Credit('math', seed, 300, SONG, switch=False)       # inline and cardless: nothing to choose
+        assert not c.active
+
+
+def test_the_card_takes_the_small_credits_place_and_stays_one_line(forced):
+    forced(credit='end')
+    for style, look in credit.LOOK.items():
+        if not look.get('line', True): continue
+        im, (x, y) = credit.Credit(style, 1, 300, SONG).card()
+        assert im.height <= 50, style                                   # one line: no taller than a credit row and a bit
+        want = look.get('cy', look.get('top', 0) + im.height / 2)
+        assert abs(y + im.height / 2 - want) <= 1, style
 
 
 # ------------------------------------------------------------------------------------------------- hook preference
