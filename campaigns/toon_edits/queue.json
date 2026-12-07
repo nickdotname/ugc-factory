@@ -35,12 +35,22 @@
       "variants": {},
       "first_comment": "🎧 the song is Won't Be the Same Again by @close__quarters, from their album EDUCATION",
       "caption_knobs": {},
-      "posts": [],
+      "posts": [
+        {
+          "account": "toon_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-07T17:38:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "rubber hose era\n🎧 Won't Be the Same Again – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -79,7 +89,17 @@
       "variants": {},
       "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
-      "posts": [],
+      "posts": [
+        {
+          "account": "toon_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "old cartoon, new song\n🎧 Notta Problem – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nlink in bio to stream Notta Problem"
       },
