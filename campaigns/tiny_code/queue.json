@@ -201,9 +201,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-35c0278e-4b15-45b5-9c93-6c92ed290a0c",
           "last_error": null,
           "scheduled_for": "2026-12-07T19:31:00-05:00"
         }
@@ -212,7 +212,7 @@
         "instagram": "one loop, sixty thousand points\n🎧 Prologue: Before – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

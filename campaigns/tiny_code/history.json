@@ -1419,8 +1419,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-35c0278e-4b15-45b5-9c93-6c92ed290a0c",
+      "post_ids": {
+        "tinycode_ig": "igo-35c0278e-4b15-45b5-9c93-6c92ed290a0c"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
