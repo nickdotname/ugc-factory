@@ -42,9 +42,9 @@
         {
           "account": "fourier_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-54aeb488-ba27-4cca-b5bd-78ba97e6aed8",
           "last_error": null,
           "scheduled_for": "2026-12-08T12:52:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "two circles make a blob. a hundred and fifty make a country\nfourier series · country outline · math art · epicycle drawing\n🎧 Won't Be the Same Again – @close__quarters #geography #maps #fourier #mathart #countries\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
