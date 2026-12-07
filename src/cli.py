@@ -1859,7 +1859,7 @@ def _held_subjects(
             held.setdefault(subj, pid)
             if subj not in latest or (latest[subj][1] or since) < when:
                 latest[subj] = (pid, when)
-    return latest if with_times else held
+    return dict(latest) if with_times else dict(held)
 
 
 def _held_carried(
