@@ -255,9 +255,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d0042c42-06dc-4f14-b78d-3824a364fd80",
           "last_error": null,
           "scheduled_for": "2026-12-08T19:11:00-05:00"
         }
@@ -266,7 +266,7 @@
         "instagram": "maps, but they move\n🎧 Recess (Rewind) – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Recess (Rewind): link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
