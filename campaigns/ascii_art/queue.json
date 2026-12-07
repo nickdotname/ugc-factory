@@ -37,22 +37,23 @@
       "caption_knobs": {
         "kw": "line"
       },
+      "cover_at_ms": null,
       "posts": [
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-07T15:02:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the whole world hops a pixel on every kick\npixel art · isometric pixel art · basketball court · generative art\n🎧 Evil Close Quarters – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -93,6 +94,7 @@
       "caption_knobs": {
         "kw": "none"
       },
+      "cover_at_ms": null,
       "posts": [
         {
           "account": "ascii_ig",
@@ -149,6 +151,7 @@
       "caption_knobs": {
         "kw": "brackets"
       },
+      "cover_at_ms": null,
       "posts": [
         {
           "account": "ascii_ig",
@@ -203,7 +206,18 @@
       "variants": {},
       "first_comment": "music: Passage (Waiting) · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
-      "posts": [],
+      "cover_at_ms": null,
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "nothing here was drawn by hand\n🎧 Passage (Waiting) – @close__quarters #creativecoding #generativeart #codeart #python\n\nstream Passage (Waiting): link in bio"
       },
@@ -247,7 +261,18 @@
       "variants": {},
       "first_comment": "♪ Silver and Gold — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
-      "posts": [],
+      "cover_at_ms": null,
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "thirty frames a second, every one computed\n🎧 Silver and Gold – @close__quarters #creativecoding #generativeart #codeart #python\n\nSilver and Gold is out now. link in bio to stream it"
       },
@@ -293,7 +318,18 @@
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [],
+      "cover_at_ms": null,
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a subway platform, cut open and built block by block\n[subway] [pixel art] [isometric art] [creative coding]\n🎧 Won't Be the Same Again – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Won't Be the Same Again"
       },
@@ -337,7 +373,18 @@
       "variants": {},
       "first_comment": "music: Evil Close Quarters · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
-      "posts": [],
+      "cover_at_ms": null,
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the snare throws sparks. watch for them.\n🎧 Evil Close Quarters – @close__quarters #creativecoding #generativeart #codeart #python\n\nstream Evil Close Quarters: link in bio"
       },
@@ -383,7 +430,18 @@
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [],
+      "cover_at_ms": null,
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the whole world hops a pixel on every kick\n🎧 Hair of the Dog – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nHair of the Dog is out now. link in bio to stream it"
       },
@@ -429,7 +487,18 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "cover_at_ms": null,
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "one rider off or on, every beat the doors are open\npixel art · isometric pixel art · subway station · generative art\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Notta Problem"
       },
@@ -475,7 +544,18 @@
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [],
+      "cover_at_ms": null,
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "every bounce of the ball is a hit from the song\n🎧 Myth of Sisyphus – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Myth of Sisyphus: link in bio"
       },
@@ -521,7 +601,18 @@
       "caption_knobs": {
         "kw": "brackets"
       },
-      "posts": [],
+      "cover_at_ms": null,
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the snare throws sparks off the tops of things\n[pixel art] [isometric pixel art] [basketball court] [generative art]\n🎧 Won't Be the Same Again – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
@@ -567,7 +658,18 @@
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [],
+      "cover_at_ms": null,
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "sound on. it moves with the music.\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nlink in bio to stream Won't Be the Same Again"
       },
