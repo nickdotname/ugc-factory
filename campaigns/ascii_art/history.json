@@ -2403,6 +2403,185 @@
       "caption_knobs": {
         "kw": "brackets"
       }
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-07T08:32:45.601698Z",
+      "item_id": "10e583bf-2991-4da4-add4-b7b36449f7ce",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "nothing here was drawn by hand\n🎧 Passage (Waiting) – @close__quarters #creativecoding #generativeart #codeart #python",
+      "title": null,
+      "creative": "passage_waiting",
+      "captions": {
+        "instagram": "nothing here was drawn by hand\n🎧 Passage (Waiting) – @close__quarters #creativecoding #generativeart #codeart #python\n\nstream Passage (Waiting): link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.287,
+        "anchor_y": 0.583,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-07T08:32:45.601698Z",
+      "item_id": "4617a5a1-297c-4b45-8029-21d4e080fa1b",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "thirty frames a second, every one computed\n🎧 Silver and Gold – @close__quarters #creativecoding #generativeart #codeart #python",
+      "title": null,
+      "creative": "silver_and_gold",
+      "captions": {
+        "instagram": "thirty frames a second, every one computed\n🎧 Silver and Gold – @close__quarters #creativecoding #generativeart #codeart #python\n\nSilver and Gold is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.538,
+        "anchor_y": 0.513,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-07T08:32:45.601698Z",
+      "item_id": "021992a0-8215-4a08-b047-b3ab22cde424",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a subway platform, cut open and built block by block\n🎧 Won't Be the Same Again – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "a subway platform, cut open and built block by block\n[subway] [pixel art] [isometric art] [creative coding]\n🎧 Won't Be the Same Again – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Won't Be the Same Again"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.283,
+        "anchor_y": 0.336,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-07T08:32:45.601698Z",
+      "item_id": "db5c2f79-6360-4c37-af6c-eb13fa25266e",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the snare throws sparks. watch for them.\n🎧 Evil Close Quarters – @close__quarters #creativecoding #generativeart #codeart #python",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "the snare throws sparks. watch for them.\n🎧 Evil Close Quarters – @close__quarters #creativecoding #generativeart #codeart #python\n\nstream Evil Close Quarters: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.519,
+        "anchor_y": 0.515,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-07T08:32:45.601698Z",
+      "item_id": "69d055ed-0f17-4165-aa8d-c46de688e3da",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the whole world hops a pixel on every kick\n🎧 Hair of the Dog – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "creative": "hair_of_the_dog",
+      "captions": {
+        "instagram": "the whole world hops a pixel on every kick\n🎧 Hair of the Dog – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nHair of the Dog is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.634,
+        "anchor_y": 0.505,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
     }
   ]
 }
