@@ -1240,6 +1240,8 @@ def _render(
                         "music_offset_sec": f"{version.music_offset_sec:g}",
                     },
                     treatment=result.treatment,
+                    # The cover: the frame with the most to see, past the opener (src/cover.py).
+                    cover_at_ms=renderer.cover_ms(result.output_path, result.probe.duration_sec),
                 ),
             ))
 
@@ -1331,6 +1333,7 @@ def _render(
                 lineup_id=pinned.id if pinned is not None else None,
                 first_comment=first_comment or None,
                 caption_knobs=caption_knobs,
+                cover_at_ms=first.cover_at_ms,
             ),
             selection,
             creative_name,
@@ -2172,10 +2175,7 @@ def _push_to_account(
                 post_type=account.post_type,
                 trial=trial,
                 trial_graduation=account.trial_graduation.value if trial else None,
-                cover_at_ms=(
-                    None if config.posting.cover_at_sec is None
-                    else int(config.posting.cover_at_sec * 1000)
-                ),
+                cover_at_ms=_cover_ms(config, item, variant),
             )
             try:
                 result = publisher.create_post(request)
@@ -2809,6 +2809,17 @@ def _recipes(config: CampaignConfig) -> list[dict[str, Any]]:
     except (OSError, ValueError):
         return []
     return [e for e in (rec.get("nightly", []) if isinstance(rec, dict) else []) if isinstance(e, dict)]
+
+
+def _cover_ms(config: CampaignConfig, item: QueueItem, variant: Variant | None) -> int | None:
+    """Where the post's grid cover is (Instagram's ``thumb_offset``, ms): the campaign's fixed ``posting.cover_at_sec``
+    when it has one (a format whose question is its first second, or whose frame 0 is drawn as the cover); else the
+    frame render picked for this account's version, else for the video (src/cover.py); else None, frame 0."""
+    if config.posting.cover_at_sec is not None:
+        return int(config.posting.cover_at_sec * 1000)
+    if variant is not None and variant.cover_at_ms is not None:
+        return variant.cover_at_ms
+    return item.cover_at_ms
 
 
 def _trial_clips(config: CampaignConfig) -> dict[str, set[str]]:

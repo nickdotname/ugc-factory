@@ -27,6 +27,7 @@ from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import Sequence
 
+from src import cover
 from src.config import CampaignConfig
 from src.errors import RenderError, ValidationError
 from src.logging import StructuredLogger
@@ -97,6 +98,11 @@ class Renderer(ABC):
 
         Implementations must never return a file that fails ``validate_output``.
         """
+
+    def cover_ms(self, path: Path, duration_sec: float) -> int | None:
+        """Where in a rendered video its cover frame should be, in milliseconds (src/cover.py), or None to leave
+        Instagram's default (frame 0). Never raises: a cover is a nicety, the video is the point."""
+        return None
 
 
 def _run(
@@ -179,6 +185,27 @@ class FfmpegRenderer(Renderer):
             per[floor_svc][0], per[ceiling_svc][1],
             min(limit[2] for limit in per.values()), floor_svc, ceiling_svc,
         )
+
+    # ------------------------------------------------------------------ cover
+
+    def cover_ms(self, path: Path, duration_sec: float) -> int | None:
+        """Decode the video as tiny RGB frames (cover.SAMPLE_FPS a second) and let src/cover.py pick the
+        frame with the most to see. Any failure leaves Instagram's frame 0."""
+        try:
+            proc = subprocess.run(
+                [
+                    self._ffmpeg, "-v", "error", "-nostdin", "-i", str(path), "-an",
+                    "-vf", f"fps={cover.SAMPLE_FPS},scale={cover.SAMPLE_W}:{cover.SAMPLE_H},format=rgb24",
+                    "-f", "rawvideo", "-pix_fmt", "rgb24", "-",
+                ],
+                capture_output=True, timeout=FFPROBE_TIMEOUT_SEC, check=False,
+            )
+            if proc.returncode != 0:
+                return None
+            return cover.pick_cover(proc.stdout, duration_sec)
+        except Exception as exc:  # noqa: BLE001 - the cover never fails a render
+            self._log.warning("cover_pick_failed", path=str(path), reason=str(exc)[:160])
+            return None
 
     # ---------------------------------------------------------------- probing
 
