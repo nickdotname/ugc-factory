@@ -209,18 +209,18 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-07T19:53:00-05:00"
         }
       ],
       "captions": {
         "instagram": "a test that keeps time\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
