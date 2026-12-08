@@ -26,6 +26,18 @@
    "saves": 12
   },
   {
+   "handle": "physics.bounce.lab",
+   "song": "Prologue: Before",
+   "style": "physics",
+   "what": "rings",
+   "posted": "2026-12-08T00:07:28.194480Z",
+   "video": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-05/e5cd048e-147d-4ed1-8723-9ca8f87acace.mp4",
+   "score": 60.1,
+   "views": 5609,
+   "shares": 0,
+   "saves": 1
+  },
+  {
    "handle": "tiny.code.loops",
    "song": "Won't Be the Same Again",
    "style": "tinycode",
@@ -72,18 +84,6 @@
    "views": 1439,
    "shares": 1,
    "saves": 7
-  },
-  {
-   "handle": "physics.bounce.lab",
-   "song": "Prologue: Before",
-   "style": "physics",
-   "what": "rings",
-   "posted": "2026-12-08T00:07:28.194480Z",
-   "video": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-05/e5cd048e-147d-4ed1-8723-9ca8f87acace.mp4",
-   "score": 50.3,
-   "views": 4631,
-   "shares": 0,
-   "saves": 1
   },
   {
    "handle": "digital.petri.dish",
