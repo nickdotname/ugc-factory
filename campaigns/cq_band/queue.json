@@ -40,9 +40,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-407365a7-66a9-410e-b01f-8f1b0e4284c6",
           "last_error": null,
           "scheduled_for": "2026-12-08T16:50:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "first listen? wait for the chorus\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nFull Ride is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
