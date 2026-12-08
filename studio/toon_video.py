@@ -37,6 +37,7 @@ import used as _used
 W, H, FPS = 1080, 1920, 30
 SKIP = 3                                          # nightly's exit code for "no video"
 SAFE_TOP, SAFE_BOTTOM = 250, H - 420
+CARD_W, CARD_H, CARD_Y = 1000, 750, 450        # frame `card`: the whole 4:3 drawing, below the hook line and above the word
 POP = [(255, 92, 170), (70, 170, 255), (255, 214, 40), (120, 230, 150), (255, 130, 60), (180, 120, 255)]
 WASHES = ['bw', 'cream', 'pop', 'ink']
 SKIP = re.compile(r'accordion.?joe|fiddlesticks', re.I)   # seen on review: a channel watermark burned in; a Mickey look-alike at the piano
@@ -105,7 +106,9 @@ class Video:
         self.punch = K.pick('punch', ['kick', 'cut'], r, weights=[3, 2])
         self.stutter = K.pick('stutter', ['on', 'off'], r)
         self.wash = K.pick('wash', WASHES, r, weights=[2, 3, 3, 2])
-        self.frame_k = K.pick('frame', ['fit', 'tv', 'full'], r, weights=[0, 1, 2])   # fit (a third of the screen blur) off 2026-11-28: full fills the phone
+        # card (2026-12-08, docs/brain/reviews/2026-12-08.md): the whole 4:3 drawing on a paper ground with the word under it.
+        # full fills the phone but shows 42% of the drawing's width, and a frame of it was a nose and a blur.
+        self.frame_k = K.pick('frame', ['fit', 'tv', 'full', 'card'], r, weights=[0, 1, 1, 4])   # fit (a third of the screen blur) off 2026-11-28
         lib = [e for e in footage.pull(('toons',)) if not footage.BLOCK.search('%s %s' % (e.get('title', ''), e.get('key', '')))
                and footage.fits(e) and not SKIP.search(e.get('key', ''))]
         if len(lib) < 3: sys.exit('the toons library has fewer than 3 clips: run the footage workflow first')
@@ -160,6 +163,7 @@ class Video:
         k = self.cut_index(i); since = i - self.cuts[k]
         if self.frame_k == 'tv': pw, ph = W - 140, H - 800
         elif self.frame_k == 'fit': pw, ph = W, int(W * 3 / 4) + 120
+        elif self.frame_k == 'card': pw, ph = CARD_W, CARD_H
         else: pw, ph = W, H
         g, *_x = self.plan.picture(src, int(pw * (1 + 2 * EDGE)), int(ph * (1 + 2 * EDGE)))
         ey, ex = int(ph * EDGE), int(pw * EDGE); g = g[ey:ey + ph, ex:ex + pw]
@@ -179,6 +183,12 @@ class Video:
             bg = cv2.GaussianBlur(cv2.resize(img, (W // 6, H // 6)), (0, 0), 4)
             canvas = cv2.resize(bg, (W, H)) * 0.42
             y0 = 960 - ph // 2; canvas[y0:y0 + ph] = img
+            img = canvas
+        if self.frame_k == 'card':                                                # the whole drawing, framed in black on paper
+            paper = np.array(POP[k % len(POP)], np.float32) * 0.92 if self.wash == 'pop' else np.array((244, 236, 214), np.float32)
+            canvas = np.zeros((H, W, 3), np.float32) + paper
+            x0 = (W - pw) // 2; canvas[CARD_Y - 12:CARD_Y + ph + 12, x0 - 12:x0 + pw + 12] = 14
+            canvas[CARD_Y:CARD_Y + ph, x0:x0 + pw] = img
             img = canvas
         if self.frame_k == 'tv':
             c = np.array(POP[k % len(POP)] if self.wash == 'pop' else (40, 32, 26), np.float32)
@@ -214,7 +224,8 @@ class Video:
             fnt = self.f_word if s == 1.0 else font('Anton-Regular.ttf', int(150 * s))
             while fnt.getlength(w) > W - 200 and fnt.size > 70: fnt = font('Anton-Regular.ttf', fnt.size - 10)
             fill = POP[(len(cur)) % len(POP)] if self.wash != 'pop' else (255, 255, 255)
-            d.text((W / 2, H * 0.62), w, font=fnt, fill=fill, anchor='mm', stroke_width=10, stroke_fill=(0, 0, 0))
+            wy = CARD_Y + CARD_H + 105 if self.frame_k == 'card' else H * 0.62         # card: the word sits under the picture
+            d.text((W / 2, wy), w, font=fnt, fill=fill, anchor='mm', stroke_width=10, stroke_fill=(0, 0, 0))
 
     def render(self, out):
         if '--frames' in sys.argv:

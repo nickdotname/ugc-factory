@@ -276,6 +276,7 @@ targets:
   - campaign: toon_edits     # @rubberhose.radio
     style: toon
     retire: {frame: [fit], caption: [none]}          # 2026-11-28: fit is a third of the screen blur; caption none left frame 0 blank (a cream flash)
+    # 2026-12-08: frame `card` (the whole 4:3 drawing on paper, the word under it) leads the renderer's odds: `full` showed 42% of the drawing
     per_night: 2
     join: 12
   - campaign: museum_zoom     # @zoom.into.art
