@@ -9,7 +9,7 @@
    "posted": "2026-12-08T00:01:22.388055Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/8e21d715-4824-4432-942e-3b30a15b3295.mp4",
    "score": 140.5,
-   "views": 13646,
+   "views": 13654,
    "shares": 0,
    "saves": 1
   },
@@ -26,6 +26,18 @@
    "saves": 14
   },
   {
+   "handle": "physics.bounce.lab",
+   "song": "Prologue: Before",
+   "style": "physics",
+   "what": "rings",
+   "posted": "2026-12-08T00:07:28.194480Z",
+   "video": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-05/e5cd048e-147d-4ed1-8723-9ca8f87acace.mp4",
+   "score": 66.2,
+   "views": 6221,
+   "shares": 0,
+   "saves": 1
+  },
+  {
    "handle": "tiny.code.loops",
    "song": "Won't Be the Same Again",
    "style": "tinycode",
@@ -36,18 +48,6 @@
    "views": 1565,
    "shares": 0,
    "saves": 12
-  },
-  {
-   "handle": "physics.bounce.lab",
-   "song": "Prologue: Before",
-   "style": "physics",
-   "what": "rings",
-   "posted": "2026-12-08T00:07:28.194480Z",
-   "video": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-05/e5cd048e-147d-4ed1-8723-9ca8f87acace.mp4",
-   "score": 60.1,
-   "views": 5609,
-   "shares": 0,
-   "saves": 1
   },
   {
    "handle": "tiny.code.loops",
@@ -68,8 +68,8 @@
    "what": "groove · swirl · sand",
    "posted": "2026-12-07T19:37:44.748465Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/06d5c970-b75f-4f4b-ac76-9b99177f3177.mp4",
-   "score": 52.7,
-   "views": 4869,
+   "score": 53.0,
+   "views": 4900,
    "shares": 0,
    "saves": 1
   },
@@ -92,8 +92,8 @@
    "what": "groove · pour · foam",
    "posted": "2026-12-07T22:57:52.647742Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-06/a9414656-124a-4dd3-b5ed-72dbbd70cdcd.mp4",
-   "score": 49.5,
-   "views": 4952,
+   "score": 49.6,
+   "views": 4957,
    "shares": 0,
    "saves": 0
   }
