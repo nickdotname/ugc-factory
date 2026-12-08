@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""glitch.archive: NASA's own footage and ours (Rocket League, Nick's New York), clean shots with a datamosh on the cut.
+"""glitch.archive: NASA's own footage and ours (Rocket League, Nick's New York), datamoshed: a plain shot, then one long melt.
 
     python studio/glitch_video.py SONG_DIR SEED OUT.mp4        (CQ_WINDOW="t0,t1" picks the stretch of the song)
 
@@ -11,7 +11,9 @@ frames are unusable: black, fades, a title card on a plain ground), and are cut 
 most colourful clip, and what it is ("Antares launch, NASA") is written large at the top for its first 2 s
 (docs/brain/reviews/2026-11-26: 84% skipped a melting grey crowd nobody could name; space and named things got tested).
 
-The knob `mode` says how much of the video is broken. `transition` (3 in 4): the footage plays clean and only the cut
+The knob `mode` says how much of the video is broken. `full` (4 in 5 since 2026-12-08, Video.full_step): the first
+0.7 s is the plain shot, then the key frames stop coming and every later clip arrives as its own motion dragging the
+old clips' colours (the real P-frame arithmetic), with blooms on kicks; no text but the song credit. `transition` (1 in 5): the footage plays clean and only the cut
 melts, for half a second, the way a datamosh transition is used everywhere else. `bed` (the old look): every cut is a
 datamosh melt, the way a video file breaks when a key frame is lost: the old picture is not replaced
 but dragged along the new clip's motion, block by block (16 px macroblocks, as a codec moves them), with the new
@@ -90,7 +92,9 @@ MAINS = ['mosh', 'track', 'sort', 'slit', 'points']
 ACCENTS = ['rgb', 'blocks', 'none']
 TONES = ['natural', 'thermal', 'mono', 'duotone', 'xray', 'night']
 TONE_ODDS = [6, 1, 1, 0, 1, 2]                             # natural first; duotone only when nightly forces it
-MODES = ['transition', 'bed']
+MODES = ['transition', 'bed', 'full']
+MODE_ODDS = [1, 0, 4]                                     # full since 2026-12-08 (the reference pages: the mosh is the picture); bed only when forced (the band)
+FULL_CLEAN = 21                                            # frames of plain picture before a `full` video starts to melt (0.7 s)
 TRANSITION = 15                                            # frames a cut melts for in mode `transition` (0.5 s)
 MIN_SHOT, FIRST_SHOT = 60, 90                              # frames: no shot under 2 s, the first at least 3 s
 TITLE_FRAMES = 60                                          # the opener's name is up for the first 2 s
@@ -441,7 +445,7 @@ class Video:
             if not have: sys.exit('the footage library is empty: run the footage workflow (and rocket_lib.py pull) first')
             self.theme = K.pick('source', have, r, weights=[SOURCE_ODDS[t] for t in have])
         # transition: clean shots, half a second of mosh on each cut; bed: the old 15 s of melt (the learner compares them)
-        self.mode_kind = K.pick('mode', MODES, r, weights=[3, 1])
+        self.mode_kind = K.pick('mode', MODES, r, weights=MODE_ODDS)
         self.main = K.pick('main', MAINS, r) if self.mode_kind == 'bed' else 'mosh'
         # the first frame: a clean, readable shot (the melt starts on the first cut) or mid-melt so the loop has no seam.
         # Glitch had the highest early skip on the network (85%, 2026-11-25) and every frame 0 was unreadable mush.
@@ -449,6 +453,9 @@ class Video:
         self.accent = K.pick('accent', ACCENTS, r); self.tone = K.pick('tone', TONES, r, weights=TONE_ODDS)
         self.pace = int(K.pick('pace', [1, 2], r, weights=[1, 3])); self.label = K.pick('label', ['rec', 'none'], r)
         self.block = 0
+        if self.mode_kind == 'full':                               # one long melt: nothing drawn over it but the song credit
+            self.main, self.opener, self.accent, self.tone, self.label, self.pace = 'mosh', 'clean', 'none', 'natural', 'none', 1
+            K.CHOSEN.update(main='mosh', opener='clean', accent='none', tone='natural', label='none', pace='1')
         if self.theme == 'band':                                   # the band: processed until nobody is recognisable
             self.mode_kind, self.opener, self.accent = 'bed', 'melt', 'blocks'
             self.main = r.choice(['mosh', 'sort']); self.tone = r.choice(['thermal', 'xray', 'night'])
@@ -467,9 +474,10 @@ class Video:
         # cuts on bar lines (every bar, or every other), no shot under MIN_SHOT and the first at least FIRST_SHOT: with
         # pace 1 the Antares rocket was cut away before it left the pad (review 2026-11-26)
         bar = 4 * self.pace
+        first_shot = 45 if self.mode_kind == 'full' else FIRST_SHOT          # full: the second clip arrives while the first is still melting
         cuts = [0]
         for b, f in beats:
-            if b % bar == 0 and f >= cuts[-1] + (FIRST_SHOT if len(cuts) == 1 else MIN_SHOT) and f <= n - 24: cuts.append(f)
+            if b % bar == 0 and f >= cuts[-1] + (first_shot if len(cuts) == 1 else MIN_SHOT) and f <= n - 24: cuts.append(f)
         # the seam: from the last beat (8-24 frames before the end) the picture melts into the opening frame
         last = [f for f in self.beat_frames if 8 <= n - f <= 24]
         self.seam = last[-1] if last else n - 12
@@ -487,6 +495,8 @@ class Video:
         self.title = name(self.plan.plan[0][1])
         self.buf = []; self.tracks = {}; self.next_id = 1; self.dropped = 0
         self.mode = None; self.acc = None; self.until = 0; self.F = None
+        # full: the melt starts on the first kick after FULL_CLEAN frames, and no key frame comes after that
+        self.melt_from = next((k for k in sorted(self.kicks) if k >= FULL_CLEAN), FULL_CLEAN); self.bloom_until = 0; self.prev_half = None
         self.preroll()
 
     # ---------------------------------------------------------------- the mosh engine
@@ -517,8 +527,47 @@ class Video:
         seep = np.clip(np.hypot(fl[..., 0], fl[..., 1]) / 12.0, 0.0, 0.08)[..., None] + 0.006
         self.acc = push(self.acc, fl) * (1 - seep) + half * seep
 
+    def full_step(self, i):
+        """Mode `full`: what a decoder draws when the key frames are gone. Every frame is a P-frame applied to whatever
+        is on screen: the picture is moved by the clip's motion (one vector a macroblock) and the clip's residual is
+        added (what the motion did not predict), so a new clip arrives as its own movement dragging the old clip's
+        colours, and only shows through where it moves. Blocks the prediction fails on badly come whole (a codec's
+        intra blocks), which is how the new picture heals in patches. On kicks one frame's motion is repeated with no
+        residual (P-frame duplication): the pixels stream on in the direction they were going.
+
+        Why (2026-12-08): the pages this account is measured against (@pixelord.eth, a musician: 39.4M, 26.3M, 3.3M
+        views) open on a plain handheld shot and then never give the picture back; ours showed clean footage for all
+        but half a second a cut, and a frame from the middle of a video looked unprocessed."""
+        seam = i >= self.seam
+        cur, k = (self.plan.leadin(i - self.seam), None) if seam else self.plan.raw(i)
+        g = qgray(cur); half = cv2.resize(cur, (HW, HH), interpolation=cv2.INTER_AREA).astype(np.float32)
+        if i < self.melt_from or self.acc is None or self.prev_half is None:   # the opening: the plain picture
+            self.acc = half.copy(); self.prev_g, self.prev_half = g, half
+            return cur.astype(np.float32), cur
+        if (i in self.cuts and i > 0) or i == self.seam:                       # a cut with no key frame: the screen holds a frame
+            self.dropped += 1; self.prev_g, self.prev_half = g, half; self.bloom_until = min(self.bloom_until, i)
+            return cv2.resize(self.acc, (W, H)), cur
+        fl = block_flow(self.prev_g, g); m = float(np.median(np.hypot(fl[..., 0], fl[..., 1])))
+        beat = self.spb * FPS
+        if i >= self.bloom_until and (i == self.melt_from or (i in self.kicks and self.r.random() < 0.55)):
+            self.F = fl * min(8.0, max(1.5, 5.0 / max(m, 1e-3)))               # a bloom: this motion, again and again
+            self.bloom_until = i + int(beat * (0.75 if i == self.melt_from else self.r.choice([0.5, 0.5, 1.0])))
+        if i < self.bloom_until:
+            self.acc = push(self.acc, self.F)
+        else:
+            res = half - push(self.prev_half, fl)                              # what the motion did not predict
+            gain = min(4.0, max(1.0 + 0.8 * float(self.bass[i]), 1.6 / max(m, 1e-3)))   # slow shots still drag
+            self.acc = np.clip(push(self.acc, fl * gain) + res, 0, 255)
+            err = cv2.resize(np.abs(res).mean(-1), (HW // 8, HH // 8), interpolation=cv2.INTER_AREA)
+            intra = (err > max(30.0, float(np.percentile(err, 94)))).astype(np.float32)   # the worst 6% of blocks at most
+            mask = cv2.resize(intra, (HW, HH), interpolation=cv2.INTER_NEAREST)[..., None]
+            self.acc = self.acc * (1 - mask) + half * mask
+        self.prev_g, self.prev_half = g, half
+        return cv2.resize(self.acc, (W, H)), cur
+
     def base(self, i):
         """Frame i before treatment: the clean footage, or the datamosh while a melt or bloom is running."""
+        if self.mode_kind == 'full': return self.full_step(i)
         seam = i >= self.seam
         cur, k = (self.plan.leadin(i - self.seam), None) if seam else self.plan.raw(i)
         g = qgray(cur)
@@ -670,12 +719,15 @@ class Video:
         if self.block:                                                     # band footage: the whole picture in big blocks
             b = self.block; small = cv2.resize(np.clip(img, 0, 255).astype(np.uint8), (W // b, H // b), interpolation=cv2.INTER_AREA)
             img = cv2.resize(small, (W, H), interpolation=cv2.INTER_NEAREST).astype(np.float32)
+        if self.mode_kind == 'full' and i >= self.melt_from:                 # a codec's errors pile up as colour: push it the same way
+            grey = img.mean(-1, keepdims=True); img = grey + (img - grey) * 1.2
         img = img * (1 + 0.12 * self.kick[i])                              # a little lift on the kick
         g = np.random.default_rng(i).normal(0, 6, (H // 4, W // 4)).astype(np.float32)
         img = img + cv2.resize(g, (W, H), interpolation=cv2.INTER_NEAREST)[..., None]   # grain
         out = Image.fromarray(cv2.cvtColor(np.clip(img, 0, 255).astype(np.uint8), cv2.COLOR_BGR2RGB)); d = ImageDraw.Draw(out)
         if self.main == 'track': self.draw_tracks(d, i)
-        if i < TITLE_FRAMES: self.draw_title(d, i)                         # what this is, for the first 2 s
+        if self.mode_kind == 'full': pass                                  # nothing over the picture: the reference pages show no text at all
+        elif i < TITLE_FRAMES: self.draw_title(d, i)                       # what this is, for the first 2 s
         elif self.label == 'rec':                                          # below Instagram's top bar
             e = self.plan.plan[0][1] if i >= self.seam else self.plan.segment(i)[1][1]
             t = self.t0 + i / FPS; y = SAFE_TOP + 16
@@ -738,6 +790,15 @@ class Video:
 import opener as _opener
 _opener.attach(Video, 'glitch', lambda v: dict(name=_opener.slug(v.title.split(',')[0]) + '.mp4'))      # the `opener` knob: what moves in the first 1.2 s (studio/opener.py)
 _credit.attach(Video, 'glitch')      # the `credit` knob: the song named on screen, small, at the end, both or not (studio/credit.py)
+
+
+_attached_init = Video.__init__
+def _init_full(self, *a, **k):
+    """Mode `full` shows nothing over the picture: its opening is the plain shot itself, then the melt."""
+    _attached_init(self, *a, **k)
+    if self.mode_kind == 'full' and getattr(self, 'opener', None):
+        self.opener.kind = 'none'; K.CHOSEN['opener'] = 'none'
+Video.__init__ = _init_full
 
 if __name__ == '__main__':
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]
