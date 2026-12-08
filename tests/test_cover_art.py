@@ -3,9 +3,12 @@ band pieces only processed, capped at 1 in 4 on ascii.cinema.tty and glitch.arch
 import ast, json, os, subprocess, sys, tempfile
 from pathlib import Path
 
-import numpy as np
 import pytest
 import yaml
+
+np = pytest.importorskip("numpy")          # studio tests: the posting core's CI job has no numpy / cv2 / PIL
+pytest.importorskip("cv2")
+pytest.importorskip("PIL")
 
 REPO = Path(__file__).resolve().parents[1]
 STUDIO = REPO / "studio"
