@@ -42,9 +42,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6633295b-5c4a-4f2e-9038-ab8d4c03ee95",
           "last_error": null,
           "scheduled_for": "2026-12-08T19:00:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "the comb never hurries\n[satisfying] [relaxing video] [3d simulation] [creative coding]\n🎧 Evil Close Quarters – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
