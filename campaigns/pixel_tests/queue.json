@@ -156,9 +156,9 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-026f726d-1985-49ad-ab64-ff2b785680fe",
           "last_error": null,
           "scheduled_for": "2026-12-09T16:13:00-05:00"
         }
@@ -167,7 +167,7 @@
         "instagram": "everything here moves on a kick or a snare\n🎧 Won't Be the Same Again – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
