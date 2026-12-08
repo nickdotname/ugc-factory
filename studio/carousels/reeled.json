@@ -965,5 +965,47 @@
   ],
   "seed": 267834,
   "collab": []
+ },
+ {
+  "slug": "last-vhs",
+  "part": 1,
+  "date": "2026-12-07",
+  "post": "igo-f309e1c0-aece-4cf4-895b-3dffee8bcb09",
+  "account": "nostalgia_ig",
+  "song": "epilogue-dismissal",
+  "window": [
+   40.1,
+   51.49
+  ],
+  "seed": 315046,
+  "collab": []
+ },
+ {
+  "slug": "gulf-of-tonkin",
+  "part": 2,
+  "date": "2026-12-07",
+  "post": "igo-a739ade9-5fb1-42c3-99ad-93fc54dea590",
+  "account": "psychedelic_station_ig",
+  "song": "epilogue-dismissal",
+  "window": [
+   109.15,
+   116.48
+  ],
+  "seed": 932167,
+  "collab": []
+ },
+ {
+  "slug": "msn-messenger",
+  "part": 1,
+  "date": "2026-12-08",
+  "post": "igo-08e36ba7-2d57-43af-adb6-5aa350e56712",
+  "account": "nostalgia_ig",
+  "song": "prologue",
+  "window": [
+   113.07,
+   122.07
+  ],
+  "seed": 234933,
+  "collab": []
  }
 ]

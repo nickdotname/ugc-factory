@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T15:50:30.633606Z",
+  "generated_at": "2026-12-08T15:44:08.815544Z",
   "items": [
     {
       "id": "34a3f1b9-56df-49a6-a3e9-5bada668118c",
@@ -37,6 +37,7 @@
       "caption_knobs": {
         "kw": "line"
       },
+      "cover_at_ms": null,
       "posts": [
         {
           "account": "psychedelic_station_ig",
@@ -58,44 +59,45 @@
       "last_error": null
     },
     {
-      "id": "110310ff-de4b-4214-9b66-4a68ad91ac4f",
-      "scheduled_for": "2026-12-07T17:53:00-05:00",
-      "rendered_at": "2026-12-07T15:50:30.633606Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-07/110310ff-de4b-4214-9b66-4a68ad91ac4f.mp4",
-      "caption": "late-night visuals. the song is steering all of it\n🎧 Recess (Rewind) – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
+      "id": "a8117029-ce30-402e-a9e2-84f626a80b42",
+      "scheduled_for": "2026-12-08T17:53:00-05:00",
+      "rendered_at": "2026-12-08T15:44:08.815544Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-08/a8117029-ce30-402e-a9e2-84f626a80b42.mp4",
+      "caption": "a psychedelic visualiser that follows the song, not a timer\n[tunnel visuals] [psychedelic art] [trippy visuals] [music visualizer]\n🎧 Suspended – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
       "title": null,
       "parts": {
-        "hook": "hook_08.mp4",
+        "hook": "hook_07.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.305,
-        "anchor_y": 0.74,
+        "anchor_x": 0.444,
+        "anchor_y": 0.738,
         "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "recess_rewind",
+      "creative": "suspended",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Recess (Rewind) – @close__quarters (EDUCATION, out now)",
+      "first_comment": "🎧 the song is Suspended by @close__quarters, from their album EDUCATION",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "brackets"
       },
+      "cover_at_ms": 8000,
       "posts": [],
       "captions": {
-        "instagram": "late-night visuals. the song is steering all of it\n🎧 Recess (Rewind) – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nlink in bio to stream Recess (Rewind)"
+        "instagram": "a psychedelic visualiser that follows the song, not a timer\n[tunnel visuals] [psychedelic art] [trippy visuals] [music visualizer]\n🎧 Suspended – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nSuspended is out now. link in bio to stream it"
       },
       "titles": {},
       "status": "pending",

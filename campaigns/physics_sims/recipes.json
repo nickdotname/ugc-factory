@@ -50,6 +50,12 @@
     "none",
     "typed",
     "punch"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   },
   "fluid": {
@@ -107,6 +113,12 @@
     "neon",
     "ocean",
     "sunset"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   },
   "stopit": {
@@ -130,6 +142,12 @@
     "none",
     "count",
     "punch"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  },
@@ -2943,6 +2961,219 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "talk",
+   "file": "talk_s04_physics_387462.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "physics",
+   "seed": 387462,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": {
+    "looks": {
+     "rings": 7500,
+     "ring_palette": "silver",
+     "ring_weight": "hair",
+     "spacing": 2.79,
+     "smashes": 8,
+     "zoom_out": 50.0
+    }
+   },
+   "knobs": {
+    "scene": "escape",
+    "hits": "drums",
+    "trail": "ribbon",
+    "eq": "progress",
+    "mode": "zoom",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "prologue",
+   "file": "prologue_s10_physics_262944.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "physics",
+   "seed": 262944,
+   "window": [
+    237.13,
+    243.68
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "circle",
+    "hits": "melody",
+    "palette": "neon",
+    "trail": "ribbon",
+    "hook": "ask",
+    "rule": "lines",
+    "opener": "typed",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.48,
+    "drums": 0.68,
+    "bass": 0.53,
+    "other": 0.85
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_fluid_28031.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "fluid",
+   "seed": 28031,
+   "window": [
+    58.39,
+    65.25
+   ],
+   "plan": {
+    "hook": "where does the air go fastest around a heart?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "heart",
+    "view": "speed",
+    "palette": "magma",
+    "gust": "drums",
+    "scene": "tunnel",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.91,
+    "drums": 0.44,
+    "bass": 0.76,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_fluid_639178.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "fluid",
+   "seed": 639178,
+   "window": [
+    67.41,
+    78.87
+   ],
+   "plan": {
+    "hook": "where does the air go fastest around a guitar?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "guitar",
+    "view": "speed",
+    "palette": "inferno",
+    "gust": "drums",
+    "scene": "tunnel",
+    "opener": "typed",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.56,
+    "bass": 0.93,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_fluid_652379.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "fluid",
+   "seed": 652379,
+   "window": [
+    80.87,
+    87.89
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a light bulb to the brim?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "bulb",
+    "paint": "candy",
+    "opener": "punch",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.8,
+    "bass": 0.61,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_stopit_580668.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "stopit",
+   "seed": 580668,
+   "window": [
+    175.27,
+    182.04
+   ],
+   "plan": null,
+   "knobs": {
+    "thing": "crate",
+    "sky": "overcast",
+    "ask": "pause",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.71,
+    "bass": 0.61,
+    "other": 0.34
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -2980,6 +3211,12 @@
    "scene": {
     "tunnel": 3.0,
     "pour": 1.0
+   },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    }
   },
   "stopit": {
@@ -2993,6 +3230,12 @@
     "golden": 2.0,
     "noon": 3.0,
     "overcast": 1.0
+   },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    }
   },
   "physics": {
@@ -3018,6 +3261,12 @@
    "mode": {
     "classic": 1.0,
     "zoom": 1.0
+   },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    }
   }
  },
@@ -3067,6 +3316,12 @@
     "none",
     "typed",
     "punch"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   },
   "fluid": {
@@ -3120,6 +3375,12 @@
     "neon",
     "ocean",
     "sunset"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   },
   "stopit": {
@@ -3143,6 +3404,12 @@
     "none",
     "count",
     "punch"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  }

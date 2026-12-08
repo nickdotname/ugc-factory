@@ -1591,6 +1591,76 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-08T08:34:03.039560Z",
+      "item_id": "0ec65618-49c1-40fb-b7d8-82bf19f200ac",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "i can't say it so here's the chorus. if you know, you know. you know\n🎧 Notta Problem – @close__quarters #girlhumor #relatable #girlythings",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.348,
+        "anchor_y": 0.407,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-49a2a41b-62a0-4ba6-9c12-faaba7b8a220",
+      "post_ids": {
+        "her_ig": "igo-49a2a41b-62a0-4ba6-9c12-faaba7b8a220"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-08T08:34:03.039560Z",
+      "item_id": "6bcb274b-04bb-4b44-a3e9-a8519084eeb7",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a man who can cook is attractive. a man who cleans while he cooks is a different religion\n🎧 Won't Be the Same Again – @close__quarters #relatable #mood #girlythings #overthinking",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.668,
+        "anchor_y": 0.705,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-afe6dec4-3f1c-4c30-81f8-f11af06d15e9",
+      "post_ids": {
+        "her_ig": "igo-afe6dec4-3f1c-4c30-81f8-f11af06d15e9"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

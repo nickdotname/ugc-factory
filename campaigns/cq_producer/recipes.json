@@ -21048,6 +21048,123 @@
    },
    "lyrics_proven": true,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_producer_745477.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "producer",
+   "seed": 745477,
+   "window": [
+    44.33,
+    56.16
+   ],
+   "plan": {
+    "story": "build",
+    "first": "Drums",
+    "steps": [
+     [
+      44.33,
+      [
+       "Drums"
+      ],
+      "DRUMS ONLY"
+     ],
+     [
+      47.293,
+      [
+       "Bass",
+       "Drums"
+      ],
+      "+ BASS"
+     ],
+     [
+      48.774,
+      [
+       "Bass",
+       "Drums",
+       "Other"
+      ],
+      "+ INSTRUMENTS"
+     ],
+     [
+      50.256,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "FULL MIX"
+     ]
+    ],
+    "drop": 50.256,
+    "line": "drums to full song in 6 seconds",
+    "pal": [
+     [
+      255,
+      196,
+      92
+     ],
+     [
+      255,
+      92,
+      120
+     ],
+     [
+      110,
+      170,
+      255
+     ],
+     [
+      90,
+      225,
+      170
+     ]
+    ],
+    "bg": [
+     12,
+     13,
+     17
+    ],
+    "punch": 0.03,
+    "caption": "montserrat",
+    "segs": [
+     [
+      44.33,
+      [
+       null,
+       110
+      ],
+      0,
+      []
+     ]
+    ],
+    "hook": "drums to full song in 6 seconds",
+    "hook_angle": "story",
+    "hook_mode": "story",
+    "faces": true,
+    "face_block": 6
+   },
+   "knobs": {
+    "story": "build",
+    "colours": "0",
+    "first": "Drums",
+    "punch": "0.03",
+    "caption": "montserrat",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.62,
+    "bass": 0.77,
+    "other": 0.66
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",

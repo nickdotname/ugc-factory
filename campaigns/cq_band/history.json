@@ -4096,8 +4096,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-407365a7-66a9-410e-b01f-8f1b0e4284c6",
+      "post_ids": {
+        "close_quarters_ig": "igo-407365a7-66a9-410e-b01f-8f1b0e4284c6"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -4314,8 +4316,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-09528ffc-b472-4f1b-a206-a43c06264b50",
+      "post_ids": {
+        "close_quarters_ig": "igo-09528ffc-b472-4f1b-a206-a43c06264b50"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -4378,6 +4382,78 @@
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-12affbc1-010a-40e1-9378-44b607f86f4f",
+      "post_ids": {
+        "close_quarters_ig": "igo-12affbc1-010a-40e1-9378-44b607f86f4f"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "819ce7b860039d63289a091d2840b6e4355bb52a9d6ecbc4111bfbfa22e349ec",
+      "timestamp": "2026-12-08T08:33:07.090010Z",
+      "item_id": "f625e11b-ad3e-45a5-9f2a-80cb8afc7d99",
+      "hook": "hook_25.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "for walking home with your headphones on\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "title": null,
+      "creative": "fixation",
+      "captions": {
+        "instagram": "for walking home with your headphones on\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nFixation is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.511,
+        "anchor_y": 0.53,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "b694d9a4ef6004eccf290dd5b2efbeceee4cdf9ae7034bd677137d2f754cb6c6",
+      "timestamp": "2026-12-08T15:43:17.947191Z",
+      "item_id": "3ea67e65-0919-4740-9912-919ae0be903a",
+      "hook": "hook_30.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "lyrics on the screen. volume up.\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "lyrics on the screen. volume up.\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Won't Be the Same Again"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.691,
+        "anchor_y": 0.638,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,

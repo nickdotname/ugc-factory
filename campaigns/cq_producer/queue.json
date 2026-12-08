@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-07T15:44:46.788876Z",
+  "generated_at": "2026-12-08T15:42:44.025765Z",
   "items": [
     {
-      "id": "4d7a42ef-841c-480d-a2ae-66e4fb3118bb",
-      "scheduled_for": "2026-12-07T16:30:00-05:00",
-      "rendered_at": "2026-12-07T15:44:46.788876Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-07/4d7a42ef-841c-480d-a2ae-66e4fb3118bb.mp4",
-      "caption": "the session, opened up\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
+      "id": "0911d5b2-d2b9-41d5-9bd5-fb25b10b13dc",
+      "scheduled_for": "2026-12-08T16:30:00-05:00",
+      "rendered_at": "2026-12-08T15:42:44.025765Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-08/0911d5b2-d2b9-41d5-9bd5-fb25b10b13dc.mp4",
+      "caption": "Subway Maintenance, one part at a time\nSubway Maintenance – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
       "title": null,
       "parts": {
-        "hook": "hook_14.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.303,
-        "anchor_y": 0.742,
+        "anchor_x": 0.726,
+        "anchor_y": 0.489,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -28,16 +28,17 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "subway_maintenance",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Evil Close Quarters by @close__quarters, off our album EDUCATION. full album in bio",
+      "first_comment": "Subway Maintenance – @close__quarters. EDUCATION is out now, link in bio",
       "caption_knobs": {},
+      "cover_at_ms": 9000,
       "posts": [],
       "captions": {
-        "instagram": "the session, opened up\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nlink in bio to stream Evil Close Quarters"
+        "instagram": "Subway Maintenance, one part at a time\nSubway Maintenance – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nSubway Maintenance is out now. link in bio to stream it"
       },
       "titles": {},
       "status": "pending",

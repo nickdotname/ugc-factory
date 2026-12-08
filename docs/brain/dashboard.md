@@ -27,6 +27,12 @@ Back to [[README]].
   numbers although the oldest went out over 6 h ago, so the 3-hourly metrics run has had its turn and Instagram
   answered nothing. Buffer accounts (read once a day) are left out of the check. Usually a token that cannot read
   that account's insights: see [[traps]].
+- **Repost by hand** (`cqdash/repost.md`, `repost.json`, and `repost` in data.json; 2026-12-07): every refresh,
+  `scripts/repost_list.py` lists the top 8 network posts published yesterday (New York), ranked on follows, shares,
+  saves, profile visits, then views, without the two band accounts' own posts, each with its mp4 link and song. Dylan
+  reposts the ones he likes from @close__quarters / @dylancantor23 as trial reels with the clip's sound at 0 and the song
+  added from Instagram's music, so the reel carries the real track (the network's own posts cannot). Read it on GitHub:
+  the page itself does not show it yet.
 - **Followers** (`cqdash/followers.json`, one row per account per day, 90 days kept): `followers_count`,
   `follows_count` and `media_count` come free with the daily profile-picture call. `data.json` carries, per
   account, `followers`, `follows`, `media`, `followers_at` (the row's day), `followers_7d` (the change since the

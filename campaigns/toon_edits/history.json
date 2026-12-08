@@ -948,6 +948,84 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-08T08:34:30.445372Z",
+      "item_id": "75c6d335-6167-486f-9555-6ebf9fd3a62b",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "almost 100 years old and still bouncing\n🎧 Notta Problem – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "almost 100 years old and still bouncing\nvintage cartoons · rubber hose · classic animation · old cartoons\n🎧 Notta Problem – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nstream Notta Problem: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.705,
+        "anchor_y": 0.526,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-8594a84a-c9be-42a8-bb10-9cb944bf4126",
+      "post_ids": {
+        "toon_ig": "igo-8594a84a-c9be-42a8-bb10-9cb944bf4126"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-08T08:34:30.445372Z",
+      "item_id": "1a6a5702-eac3-440a-a044-3d5abdbf6cbf",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "this is what 1930 sounded like in my head\n🎧 Won't Be the Same Again – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "this is what 1930 sounded like in my head\n🎧 Won't Be the Same Again – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nWon't Be the Same Again is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.411,
+        "anchor_y": 0.364,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-f35988a3-ace4-45fd-b77c-86e074cf9921",
+      "post_ids": {
+        "toon_ig": "igo-f35988a3-ace4-45fd-b77c-86e074cf9921"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
     }
   ]
 }

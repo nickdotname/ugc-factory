@@ -1,98 +1,6 @@
 {
-  "generated_at": "2026-12-07T15:46:49.636628Z",
+  "generated_at": "2026-12-08T08:34:34.293354Z",
   "items": [
-    {
-      "id": "b9d8c09c-db5a-46f3-9f18-a9582757c029",
-      "scheduled_for": "2026-12-07T12:37:00-05:00",
-      "rendered_at": "2026-12-07T15:46:49.636628Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-07/b9d8c09c-db5a-46f3-9f18-a9582757c029.mp4",
-      "caption": "a slow one. it's worth holding still for\n🎧 Silver and Gold – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.64,
-        "anchor_y": 0.466,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "silver_and_gold",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Silver and Gold · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "posts": [],
-      "captions": {
-        "instagram": "a slow one. it's worth holding still for\n🎧 Silver and Gold – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nSilver and Gold is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "6a08e3d8-9dee-4f73-8251-a6a0f4b945b2",
-      "scheduled_for": "2026-12-07T15:22:00-05:00",
-      "rendered_at": "2026-12-07T15:46:49.636628Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-07/6a08e3d8-9dee-4f73-8251-a6a0f4b945b2.mp4",
-      "caption": "hold your eyes still long enough and the picture changes without changing\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.591,
-        "anchor_y": 0.564,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "posts": [],
-      "captions": {
-        "instagram": "hold your eyes still long enough and the picture changes without changing\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Prologue: Before"
-      },
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "87175183-cd02-4357-874a-2f61db1940da",
       "scheduled_for": "2026-12-07T18:07:00-05:00",
@@ -129,7 +37,18 @@
       "caption_knobs": {
         "kw": "none"
       },
-      "posts": [],
+      "cover_at_ms": null,
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the codes are read off this video's own pixels\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Prologue: Before: link in bio"
       },
@@ -175,9 +94,248 @@
       "caption_knobs": {
         "kw": "line"
       },
-      "posts": [],
+      "cover_at_ms": null,
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the codes are read off this video's own pixels\nbezold effect · color illusion · color assimilation · optical illusion\n🎧 Myth of Sisyphus – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nMyth of Sisyphus is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "731d0b69-942b-4229-baef-eaff717a7898",
+      "scheduled_for": "2026-12-08T12:37:00-05:00",
+      "rendered_at": "2026-12-08T08:34:34.293354Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-08/731d0b69-942b-4229-baef-eaff717a7898.mp4",
+      "caption": "hold your eyes still long enough and the picture changes without changing\ncolor illusion · afterimage · stare at the dot · optical illusion\n🎧 Suspended – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.47,
+        "anchor_y": 0.685,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Suspended by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 13000,
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-bb1165ec-76ac-4916-b89e-89da7fc68f89",
+          "last_error": null,
+          "scheduled_for": "2026-12-08T15:22:00-05:00"
+        }
+      ],
+      "captions": {
+        "instagram": "hold your eyes still long enough and the picture changes without changing\ncolor illusion · afterimage · stare at the dot · optical illusion\n🎧 Suspended – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Suspended"
+      },
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "3413eddc-fd7c-4739-8338-23f7ee346336",
+      "scheduled_for": "2026-12-08T15:22:00-05:00",
+      "rendered_at": "2026-12-08T08:34:34.293354Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-08/3413eddc-fd7c-4739-8338-23f7ee346336.mp4",
+      "caption": "stare long enough and your eyes start filling in what isn't there\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Myth of Sisyphus – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.636,
+        "anchor_y": 0.36,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Myth of Sisyphus by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 8500,
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {
+        "instagram": "stare long enough and your eyes start filling in what isn't there\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Myth of Sisyphus – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Myth of Sisyphus: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "b76f9443-3e68-410e-9368-8e46360c9bff",
+      "scheduled_for": "2026-12-08T18:07:00-05:00",
+      "rendered_at": "2026-12-08T08:34:34.293354Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-08/b76f9443-3e68-410e-9368-8e46360c9bff.mp4",
+      "caption": "the codes are read off this video's own pixels\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.315,
+        "anchor_y": 0.523,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Passage (Waiting) · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 4500,
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {
+        "instagram": "the codes are read off this video's own pixels\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nPassage (Waiting) is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "d2e9d0d0-79a8-4abc-8fd5-efbc79cb4bff",
+      "scheduled_for": "2026-12-08T20:52:00-05:00",
+      "rendered_at": "2026-12-08T08:34:34.293354Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-08/d2e9d0d0-79a8-4abc-8fd5-efbc79cb4bff.mp4",
+      "caption": "the codes are read off this video's own pixels\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.381,
+        "anchor_y": 0.336,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Epilogue: Dismissal by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 5000,
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {
+        "instagram": "the codes are read off this video's own pixels\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nlink in bio to stream Epilogue: Dismissal"
       },
       "titles": {},
       "status": "pending",

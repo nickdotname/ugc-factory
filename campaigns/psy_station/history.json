@@ -3251,13 +3251,91 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
+      "buffer_post_id": "igo-b66aef03-660a-42b4-b538-47a44fc422f3",
+      "post_ids": {
+        "psychedelic_station_ig": "igo-b66aef03-660a-42b4-b538-47a44fc422f3"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
+      "timestamp": "2026-12-08T08:34:31.208000Z",
+      "item_id": "bc5d2d90-135d-4ef4-8e74-5e5efbe511ce",
+      "hook": "hook_07.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "screensavers wish they moved like this\n🎧 Notta Problem – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "screensavers wish they moved like this\n[moire pattern] [psychedelic art] [trippy visuals] [music visualizer]\n🎧 Notta Problem – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nstream Notta Problem: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.626,
+        "anchor_y": 0.74,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-1753796e-c2a0-4957-82da-64d3e3ba17e2",
+      "post_ids": {
+        "psychedelic_station_ig": "igo-1753796e-c2a0-4957-82da-64d3e3ba17e2"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
+      "timestamp": "2026-12-08T15:44:08.815544Z",
+      "item_id": "a8117029-ce30-402e-a9e2-84f626a80b42",
+      "hook": "hook_07.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a psychedelic visualiser that follows the song, not a timer\n🎧 Suspended – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
+      "title": null,
+      "creative": "suspended",
+      "captions": {
+        "instagram": "a psychedelic visualiser that follows the song, not a timer\n[tunnel visuals] [psychedelic art] [trippy visuals] [music visualizer]\n🎧 Suspended – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nSuspended is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.444,
+        "anchor_y": 0.738,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
       "buffer_post_id": null,
       "post_ids": {},
       "overlay": null,
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {
-        "kw": "none"
+        "kw": "brackets"
       }
     }
   ]

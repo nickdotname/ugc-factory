@@ -1240,6 +1240,8 @@ def _render(
                         "music_offset_sec": f"{version.music_offset_sec:g}",
                     },
                     treatment=result.treatment,
+                    # The cover: the frame with the most to see, past the opener (src/cover.py).
+                    cover_at_ms=renderer.cover_ms(result.output_path, result.probe.duration_sec),
                 ),
             ))
 
@@ -1331,6 +1333,7 @@ def _render(
                 lineup_id=pinned.id if pinned is not None else None,
                 first_comment=first_comment or None,
                 caption_knobs=caption_knobs,
+                cover_at_ms=first.cover_at_ms,
             ),
             selection,
             creative_name,
@@ -1718,7 +1721,10 @@ def _topup_fanout(
             need = min(need, max(0, share - own))
         ready = claimable_for(queue, account.name)
         # never the same subject twice on one account within REPEAT_NIGHTS days (_without_repeats)
-        to_push = _without_repeats(ready, need, account.name, config, load_history(history_path), clock.now(), alog)
+        # the hold is measured from the slot each clip will go out at, not from now (_without_repeats `slots`)
+        slots = _free_slots(config, account, clock.now(), [at for _, at in state.scheduled], len(ready) + 1)
+        to_push = _without_repeats(ready, need, account.name, config, load_history(history_path), clock.now(), alog,
+                                   slots=slots)
         gap = state.gap_hours(clock.now())
         held[account.name] = [(pid, at) for pid, at in state.scheduled if pid in own_post_ids]
 
@@ -1817,11 +1823,14 @@ _HELD_STATUSES = ("queued", "publishing", "published")
 
 def _held_subjects(
     history: History, account: str, subjects: Mapping[str, Mapping[str, str]], since: datetime, outbox_dir: Path,
-) -> dict[str, str]:
+    with_times: bool = False,
+) -> dict[str, Any]:
     """subject -> the post id holding it, for every post of this campaign on one account that is published or
     queued at or after `since`. A post held in outbox/ goes by its file (cancelled and failed ones hold nothing,
-    and its time is when it went out or is due); a Buffer post by when it was booked."""
+    and its time is when it went out or is due); a Buffer post by when it was booked. `with_times`: subject ->
+    (post id, its latest time) instead."""
     held: dict[str, str] = {}
+    latest: dict[str, tuple[str, datetime | None]] = {}
     for entry in history.entries:
         pid = entry.post_ids.get(account)
         if not pid:
@@ -1848,7 +1857,9 @@ def _held_subjects(
             when = when.replace(tzinfo=since.tzinfo)
         if when is not None and when >= since:
             held.setdefault(subj, pid)
-    return held
+            if subj not in latest or (latest[subj][1] or since) < when:
+                latest[subj] = (pid, when)
+    return dict(latest) if with_times else dict(held)
 
 
 def _held_carried(
@@ -1876,16 +1887,43 @@ def _held_carried(
     return stuck or 0
 
 
+def _free_slots(
+    config: CampaignConfig, account: Any, now: datetime, booked: Sequence[datetime | None], count: int,
+) -> list[datetime]:
+    """The account's next `count` posting slots the backend does not already hold a post for: roughly where the
+    next clips booked by a top-up go (_push_to_account hands out the same grid)."""
+    taken = {t.replace(second=0, microsecond=0) for t in booked if t is not None}
+    try:
+        grid = upcoming_slots(
+            now, count + len(taken) + 2, config.posting.start_hour, config.posting.end_hour,
+            config.posting.posts_per_day, config.zone,
+            offset_min=config.posting.slot_offset_min + int(getattr(account, "slot_offset_min", 0) or 0),
+        )
+    except Exception:  # noqa: BLE001 - without a grid the hold is measured from now, as before
+        return []
+    return [s for s in grid if s.replace(second=0, microsecond=0) not in taken][:count]
+
+
+#: A post goes out a few minutes after its slot; a subject whose last post is this close to a full hold before the
+#: slot counts as clear (2026-12-07: hoops posted 17:52 held tonight's 17:50 slot).
+_HOLD_GRACE = timedelta(hours=1)
+
+
 def _without_repeats(
     ready: Sequence[QueueItem], need: int, account: str, config: CampaignConfig, history: History,
-    now: datetime, log: StructuredLogger, outbox_dir: Path | None = None,
+    now: datetime, log: StructuredLogger, outbox_dir: Path | None = None, slots: Sequence[datetime] | None = None,
 ) -> list[QueueItem]:
     """Up to `need` of `ready`, in order, leaving out any clip whose subject (studio/nightly.py SUBJECT: ascii's
     scene, math's topic, a text page's line) this account has published or queued within REPEAT_NIGHTS days, or that
     an earlier item of this same batch already takes. nightly.py keeps one night's renders apart; this keeps the
     account's posts apart whatever made them (2026-11-29: two court videos from one night, booked a few hours apart
     on ascii.terminal.dreams). A held-back item stays pending and is booked once the subject is out of the window.
-    Clips with no recipe pass."""
+    Clips with no recipe pass.
+
+    `slots`: the account's next free posting slots; the n-th clip let through goes out at the n-th, and its subject
+    window ends there, not at now. Measured from now, a 09:00 top-up held every subject posted since 09:00 the day
+    before, so an account posting 5 a day from its last day's 5 subjects booked none of them for a slot a full day
+    after their last post (2026-12-07: ascii.terminal.dreams 0 of 8 booked, glitch.archive.exe 0 of 2)."""
     subject, nights = _studio_subjects()
     subjects = _clip_subjects(config, subject) if subject and nights > 0 else {}
     if not subjects:
@@ -1902,7 +1940,9 @@ def _without_repeats(
                     if clip not in (retired.get(creative) or {})})
     per_day = max(1, int(getattr(config.posting, "posts_per_day", 1) or 1))
     days = min(float(nights), max(distinct - 1, 0) / per_day)
-    held = _held_subjects(history, account, subjects, now - timedelta(days=days), outbox_dir or REPO_ROOT / OUTBOX_DIR) if days > 0 else {}
+    window = timedelta(days=days)
+    last = _held_subjects(history, account, subjects, now - window, outbox_dir or REPO_ROOT / OUTBOX_DIR,
+                          with_times=True) if days > 0 else {}
     gap = max(distinct - 1, 0)                     # inside one batch: the same subject waits this many items
     out: list[QueueItem] = []
     order: list[str] = []
@@ -1912,8 +1952,14 @@ def _without_repeats(
         variant = item.variants.get(account)
         hook = (variant.parts.get("hook") if variant else None) or item.parts.get("hook", "")
         subj = (subjects.get(item.creative) or {}).get(hook)
-        if subj and (subj in held or (gap and subj in order[-gap:])):
-            log.info("same_subject_held_back", item_id=item.id, subject=subj, held_by=held.get(subj, "this batch"), days=round(days, 2))
+        at = slots[len(out)] if slots and len(out) < len(slots) else None
+        prior = last.get(subj) if subj else None
+        blocked = prior is not None and (
+            at is None or prior[1] is None or prior[1] > at - window + _HOLD_GRACE)
+        if subj and (blocked or (gap and subj in order[-gap:])):
+            log.info("same_subject_held_back", item_id=item.id, subject=subj,
+                     held_by=prior[0] if blocked and prior else "this batch", days=round(days, 2),
+                     slot=at.isoformat() if at else None)
             continue
         if subj:
             order.append(subj)
@@ -2172,10 +2218,7 @@ def _push_to_account(
                 post_type=account.post_type,
                 trial=trial,
                 trial_graduation=account.trial_graduation.value if trial else None,
-                cover_at_ms=(
-                    None if config.posting.cover_at_sec is None
-                    else int(config.posting.cover_at_sec * 1000)
-                ),
+                cover_at_ms=_cover_ms(config, item, variant),
             )
             try:
                 result = publisher.create_post(request)
@@ -2809,6 +2852,17 @@ def _recipes(config: CampaignConfig) -> list[dict[str, Any]]:
     except (OSError, ValueError):
         return []
     return [e for e in (rec.get("nightly", []) if isinstance(rec, dict) else []) if isinstance(e, dict)]
+
+
+def _cover_ms(config: CampaignConfig, item: QueueItem, variant: Variant | None) -> int | None:
+    """Where the post's grid cover is (Instagram's ``thumb_offset``, ms): the campaign's fixed ``posting.cover_at_sec``
+    when it has one (a format whose question is its first second, or whose frame 0 is drawn as the cover); else the
+    frame render picked for this account's version, else for the video (src/cover.py); else None, frame 0."""
+    if config.posting.cover_at_sec is not None:
+        return int(config.posting.cover_at_sec * 1000)
+    if variant is not None and variant.cover_at_ms is not None:
+        return variant.cover_at_ms
+    return item.cover_at_ms
 
 
 def _trial_clips(config: CampaignConfig) -> dict[str, set[str]]:

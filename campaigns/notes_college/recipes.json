@@ -1035,6 +1035,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_notes_college_894728.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "notes_college",
+   "seed": 894728,
+   "window": [
+    175.27,
+    182.04
+   ],
+   "plan": {
+    "caption": "i hooked up with my TA's roommate so i feel like i should get extra credit",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "c014",
+    "kind": "friend",
+    "look": "lilac",
+    "ink": "white",
+    "face": "strong",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.71,
+    "bass": 0.61,
+    "other": 0.34
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_notes_college_486705.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "notes_college",
+   "seed": 486705,
+   "window": [
+    67.41,
+    76.58
+   ],
+   "plan": {
+    "caption": "he texted \"wyd\" during my final and honestly i considered it",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "c026",
+    "kind": "friend",
+    "look": "lilac",
+    "ink": "black",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.42,
+    "drums": 0.62,
+    "bass": 0.99,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -1063,7 +1131,6 @@
  "offers": {
   "notes_college": {
    "line": [
-    "c005",
     "c008",
     "c011",
     "c012",
@@ -1086,7 +1153,6 @@
     "c044",
     "c046",
     "c051",
-    "c053",
     "c054",
     "c055",
     "c056",

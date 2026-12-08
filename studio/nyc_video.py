@@ -37,6 +37,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import beat as audio
 import knobs as K
+import credit as _credit
 import footage
 import used as _used
 
@@ -455,6 +456,7 @@ class Video:
 
 import opener as _opener
 _opener.attach(Video, 'nyc', None)      # the `opener` knob: what moves in the first 1.2 s (studio/opener.py)
+_credit.attach(Video, 'nyc')      # the `credit` knob: the song named on screen, small, at the end, both or not (studio/credit.py)
 
 if __name__ == '__main__':
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]

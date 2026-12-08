@@ -69,7 +69,8 @@ def test_one_readable_post_means_the_token_can_read_and_nothing_is_flagged(tmp_p
     session = happy(FakeSession())
     answers = iter([NO_PERMISSION, FIGURES])
     session.route("GET", "/media-9/insights", lambda call: (
-        FakeResponse(200, {"data": []}) if "reels_skip_rate" in call.kwargs["params"]["metric"] else next(answers)
+        FakeResponse(200, {"data": []}) if any(m in call.kwargs["params"]["metric"] for m in ("reels_skip_rate", "follows"))
+        else next(answers)
     ))
     publisher = _two_published(tmp_path, session)
     publisher.fetch_post_metrics(CHANNEL)

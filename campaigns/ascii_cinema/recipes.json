@@ -111,6 +111,12 @@
     "none",
     "print",
     "typed"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  },
@@ -2058,6 +2064,80 @@
     ]
    ],
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_cinema_756300.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "cinema",
+   "seed": 756300,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "comedy",
+    "look": "phosphor",
+    "crt": "on",
+    "glyph": "shape",
+    "cell": "small",
+    "film": "west_of_hot_dog_1924",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:westofhotdog"
+   ],
+   "segments": [
+    [
+     "silent:westofhotdog",
+     332.57,
+     335.33
+    ],
+    [
+     "silent:westofhotdog",
+     1216.27,
+     1219.7
+    ],
+    [
+     "silent:westofhotdog",
+     771.37,
+     774.8
+    ],
+    [
+     "silent:westofhotdog",
+     331.93,
+     335.33
+    ],
+    [
+     "silent:westofhotdog",
+     331.8,
+     335.23
+    ],
+    [
+     "silent:westofhotdog",
+     331.83,
+     335.27
+    ],
+    [
+     "silent:westofhotdog",
+     771.37,
+     774.8
+    ]
+   ],
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -2069,8 +2149,8 @@
     "comedy": 1.0
    },
    "cell": {
-    "small": 5.0,
-    "big": 1.0
+    "small": 1.0,
+    "big": 3.0
    },
    "look": {
     "paper": 1.0,
@@ -2083,8 +2163,14 @@
     "off": 1.0
    },
    "glyph": {
-    "ink": 5.0,
-    "shape": 1.0
+    "ink": 1.0,
+    "shape": 3.0
+   },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    }
   }
  },
@@ -2111,14 +2197,19 @@
     "off"
    ],
    "film": [
-    "besler_steam_vehicles",
-    "big_trains_rolling",
-    "command_performance",
-    "master_hands",
-    "miracle_on_the_delaware",
-    "the_big_train",
-    "this_is_my_railroad",
-    "wheels_of_progress"
+    "2_a_m_in_the_subway_1905",
+    "easy_street_1917",
+    "seven_chances_1925",
+    "sherlock_jr_1924",
+    "speedy_1928",
+    "steamboat_bill_jr_1928",
+    "the_adventurer_1917",
+    "the_cameraman_1928",
+    "the_floorwalker_1916",
+    "the_freshman_1925",
+    "the_immigrant_1917",
+    "the_navigator_1924",
+    "west_of_hot_dog_1924"
    ],
    "glyph": [
     "ink",
@@ -2128,6 +2219,12 @@
     "none",
     "print",
     "typed"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  }

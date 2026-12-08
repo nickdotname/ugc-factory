@@ -39,6 +39,12 @@
     "none",
     "peek",
     "fast"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  },
@@ -1225,6 +1231,166 @@
    },
    "lyrics_proven": false,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_tinycode_539573.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "tinycode",
+   "seed": 539573,
+   "window": [
+    44.67,
+    58.38
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "plasma",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "fast",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_tinycode_270942.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "tinycode",
+   "seed": 270942,
+   "window": [
+    47.66,
+    67.67
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "metaballs",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.55",
+    "opener": "none",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.71,
+    "bass": 0.28,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "talk",
+   "file": "talk_s02_tinycode_661566.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "tinycode",
+   "seed": 661566,
+   "window": [
+    55.45,
+    63.32
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "seeds",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "peek",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.94,
+    "drums": 0.85,
+    "bass": 0.81,
+    "other": 0.37
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_tinycode_821798.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "tinycode",
+   "seed": 821798,
+   "window": [
+    77.14,
+    100.07
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "attractor",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "fast",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "fixation",
+   "file": "fixation_s03_tinycode_230106.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "tinycode",
+   "seed": 230106,
+   "window": [
+    102.19,
+    114.17
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "rose",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.0",
+    "opener": "fast",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.82,
+    "bass": 0.76,
+    "other": 0.57
+   },
+   "lyrics_proven": true,
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {
@@ -1250,6 +1416,12 @@
     "0.0": 1.0,
     "0.55": 2.0,
     "0.8": 1.0
+   },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    }
   }
  },
@@ -1292,6 +1464,12 @@
     "none",
     "peek",
     "fast"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  }

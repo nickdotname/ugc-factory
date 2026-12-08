@@ -1478,8 +1478,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-b2b00f07-daf1-408c-8e3b-30afa08a72f4",
+      "post_ids": {
+        "him_ig": "igo-b2b00f07-daf1-408c-8e3b-30afa08a72f4"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -1511,8 +1513,80 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-1a89be78-6612-457e-87a0-83d31b13d223",
+      "post_ids": {
+        "him_ig": "igo-1a89be78-6612-457e-87a0-83d31b13d223"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-08T08:34:31.940621Z",
+      "item_id": "9f5e96aa-d364-42c8-88ff-79d43ac087a5",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "bro landed one trick and started talking about sponsors\n🎧 Notta Problem – @close__quarters #skateboarding #skatelife #relatable",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.738,
+        "anchor_y": 0.642,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-d0eac1de-c7de-4ba9-be62-57968ce40b45",
+      "post_ids": {
+        "him_ig": "igo-d0eac1de-c7de-4ba9-be62-57968ce40b45"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-08T08:34:31.940621Z",
+      "item_id": "f2ce395a-fd3a-40eb-8d98-941135d56093",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a new deck smells like possibility and also like i'm broke again\n🎧 Won't Be the Same Again – @close__quarters #skater #skatelife #relatable #mood",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.642,
+        "anchor_y": 0.587,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-30682cb0-54f1-433f-a2f6-75af27683e74",
+      "post_ids": {
+        "him_ig": "igo-30682cb0-54f1-433f-a2f6-75af27683e74"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},

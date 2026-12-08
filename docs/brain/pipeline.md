@@ -7,12 +7,13 @@ All times New York (UTC−5 in winter). Back to [[README]].
 | every 5 min | */5 | `publish.yml` | sends due Instagram posts from `outbox/`, posts first comments, answers "what song is this?" comments once a quarter hour (`studio/replies.py`, state in `replies/state.json`), refreshes `cqdash/data.json`, starts the jobs below on the minutes listed |
 | 00:52 | 05:52 | `earthdata.yml` | satellites, flights, earthquakes for [[styles#earth]] |
 | 01:45 | 06:45 | `studio.yml` | `studio/nightly.py`: new videos for every target in `studio/nightly.yaml` → each song's clip library (GitHub release `assets-<campaign>-<song>`). On runs with a `notes*` target it also installs node 22 and `remotion/` (npm and the Chrome Headless Shell cached) for the text pages' `engine: remotion` half ([[remotion]]); if that fails the pages are drawn with PIL |
-| 03:30 | 08:30 | `render.yml` | `ugc render`: picks unused library videos per campaign up to `posts_per_day × max_backlog_days` (1), writes `campaigns/<c>/queue.json` |
+| 03:30 | 08:30 | `render.yml` | `ugc render`: picks unused library videos per campaign up to `posts_per_day × max_backlog_days` (1), writes `campaigns/<c>/queue.json`; each video's grid cover is picked here (`src/cover.py` → `cover_at_ms`, sent as `thumb_offset`; a campaign's `posting.cover_at_sec` wins) |
 | 04:00, 10:00, 16:00 | 09:00, 15:00, 21:00 | `topup.yml` | books queued posts into the next free slots of each account (Instagram → `outbox/igo-*.json`; Buffer → Buffer's queue) |
 | (off since 2026-11-27; `gh workflow run carousel.yml` by hand) | | `carousel.yml` | info carousels: reached 3–18 people each, so no longer scheduled |
 | 17:45 20:45 | 22:45 01:45 | `factreel.yml` | fact reels: nostalgia, and psychedelic.station with non-drug specs only; booked ≥ 60 min from the account's other posts |
 | 01:30 | 06:30 | `metrics.yml` | every account's per-post numbers → `campaigns/<c>/posts.json` (Buffer too: the only run that spends Buffer requests; campaigns whose accounts all post directly skip Buffer) |
 | every 3 h | 00:30 03:30 09:30 12:30 15:30 18:30 21:30 | `metrics.yml --instagram-only` | the Instagram accounts' numbers, so the dashboard and [[learning]] are never more than a few hours behind |
+| by hand | | `canvas.yml` | Spotify Canvas loops for the 15 tracks (`studio/canvas.py`) into a release `canvas-<date>-<run>`; [[spotify-canvas]] |
 | Mon 04:41 | 09:41 Mon | `footage.yml` | grows the public-domain footage library ([[footage]]) |
 | Mon/Thu | | `retro.yml` | PS2-style clips made on Kaggle GPUs for retro.vibes.arcade |
 
@@ -30,7 +31,7 @@ moving render to 08:30 UTC, after studio).
 - `campaigns/<c>/queue.json`: rendered posts waiting for a slot. `history.json`: what was used (dedupe).
   `posts.json`: published posts and their numbers. `recipes.json`: what each library video was made of (knobs).
 - `outbox/igo-*.json`: Instagram posts booked for a slot (status QUEUED → PUBLISHING → PUBLISHED).
-- `cqdash/data.json`: the dashboard's numbers.
+- `cqdash/data.json`: the dashboard's numbers. `cqdash/repost.md` / `repost.json`: yesterday's best network posts to repost by hand ([[dashboard]]).
 - `studio/weights.json`: what [[learning]] concluded.
 - `studio/songs/<slug>/`: each song's master, stems, lyrics timing, beat grid ([[songs]]).
 

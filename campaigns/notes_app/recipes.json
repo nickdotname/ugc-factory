@@ -1529,6 +1529,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_notes_578198.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "notes",
+   "seed": 578198,
+   "window": [
+    67.41,
+    74.29
+   ],
+   "plan": {
+    "caption": "you say \"5 minutes away\" from your bed. i say \"take your time\" from the parking lot. balance",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n091",
+    "kind": "self",
+    "look": "dusk",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.4,
+    "drums": 0.6,
+    "bass": 1.03,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_notes_440159.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "notes",
+   "seed": 440159,
+   "window": [
+    135.61,
+    144.18
+   ],
+   "plan": {
+    "caption": "my situationship knows every lyric and none of my feelings",
+    "kind": "song"
+   },
+   "knobs": {
+    "line": "n046",
+    "kind": "song",
+    "look": "dusk",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.6,
+    "bass": 0.77,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -1570,7 +1638,6 @@
     "n025",
     "n027",
     "n028",
-    "n029",
     "n030",
     "n031",
     "n032",
@@ -1578,7 +1645,6 @@
     "n035",
     "n037",
     "n040",
-    "n041",
     "n042",
     "n046",
     "n048",

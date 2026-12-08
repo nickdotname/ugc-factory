@@ -60,6 +60,12 @@
     "none",
     "typed",
     "punch"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  },
@@ -779,6 +785,38 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_reveal_398456.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "reveal",
+   "seed": 398456,
+   "window": [
+    165.08,
+    182.04
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Norway",
+    "palette": "night",
+    "ask": "when",
+    "finish": "fade",
+    "opener": "punch",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "offers": {
@@ -841,6 +879,12 @@
     "none",
     "typed",
     "punch"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  },
@@ -884,6 +928,12 @@
     "Venezuela": 1.0,
     "Vietnam": 6.0,
     "the USA": 6.0
+   },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    }
   }
  }

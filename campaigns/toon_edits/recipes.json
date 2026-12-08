@@ -33,6 +33,12 @@
     "none",
     "hit",
     "punch"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  },
@@ -2756,6 +2762,250 @@
     ]
    ],
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_toon_930126.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "toon",
+   "seed": 930126,
+   "window": [
+    58.39,
+    65.25
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "cut",
+    "stutter": "off",
+    "wash": "cream",
+    "frame": "full",
+    "caption": "hook",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.91,
+    "drums": 0.44,
+    "bass": 0.76,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:jazz-rhythm-1930"
+   ],
+   "segments": [
+    [
+     "silent:jazz-rhythm-1930",
+     343.7,
+     345.07
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     94.83,
+     96.1
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     213.13,
+     214.37
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     343.8,
+     345.07
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     94.77,
+     96.03
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     94.8,
+     96.03
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     94.83,
+     96.1
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     342.93,
+     344.1
+    ]
+   ],
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_toon_658941.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "toon",
+   "seed": 658941,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat",
+    "punch": "kick",
+    "stutter": "off",
+    "wash": "cream",
+    "frame": "full",
+    "caption": "hook",
+    "opener": "hit",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:FindingH1929",
+    "silent:FireBugs1930Talkartoon"
+   ],
+   "segments": [
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.17
+    ],
+    [
+     "silent:FindingH1929",
+     423.87,
+     424.87
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     91.33,
+     92.3
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.17
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.17
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.17
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.2
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.17
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.17
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.17
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.17
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.2
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.17
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.17
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.17
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.17
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.17
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.2
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.17
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.17
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.17
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.17
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.2
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     202.2,
+     203.17
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     201.67,
+     202.6
+    ]
+   ],
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -2783,6 +3033,12 @@
     "words": 0.0,
     "hook": 3.0,
     "none": 0.0
+   },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    }
   }
  },
@@ -2820,6 +3076,12 @@
     "none",
     "hit",
     "punch"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  }

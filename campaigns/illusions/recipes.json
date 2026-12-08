@@ -60,6 +60,12 @@
     "fours",
     "pentagons",
     "squares"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  },
@@ -2091,6 +2097,194 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_illusion_555877.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "illusion",
+   "seed": 555877,
+   "window": [
+    168.55,
+    177.12
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "umbrella",
+    "palette": "candy",
+    "ask": "which",
+    "phase": "pct",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.76,
+    "bass": 0.61,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_illusion_740390.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "illusion",
+   "seed": 740390,
+   "window": [
+    215.87,
+    224.76
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "fish",
+    "palette": "ember",
+    "ask": "sure",
+    "phase": "pct",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.61,
+    "bass": 0.81,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_illusion_434264.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "illusion",
+   "seed": 434264,
+   "window": [
+    137.81,
+    144.83
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "mug",
+    "palette": "ice",
+    "ask": "which",
+    "phase": "pct",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.8,
+    "bass": 0.2,
+    "other": 0.49
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_illusion_202291.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 202291,
+   "window": [
+    97.71,
+    105.76
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "acid",
+    "phase": "secs",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.76,
+    "bass": 0.65,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "prologue",
+   "file": "prologue_s08_illusion_203690.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "illusion",
+   "seed": 203690,
+   "window": [
+    168.4,
+    190.47
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "guitar",
+    "palette": "acid",
+    "ask": "which",
+    "phase": "pct",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.68,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_illusion_316424.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 316424,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "walker",
+    "palette": "acid",
+    "phase": "secs",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -2109,6 +2303,12 @@
     "feet": 2.0,
     "pinna": 2.0,
     "binding": 2.0
+   },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    }
   }
  },
@@ -2172,6 +2372,12 @@
     "fours",
     "pentagons",
     "squares"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  }

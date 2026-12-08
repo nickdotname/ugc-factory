@@ -7318,6 +7318,75 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02-s03_psy_11092.mp4",
+   "song": "notta-problem",
+   "section": "s02-s03",
+   "style": "psy",
+   "seed": 11092,
+   "window": [
+    67.41,
+    81.16
+   ],
+   "plan": {
+    "field": "moire",
+    "sym": 8,
+    "pal": "ice",
+    "feedback": false,
+    "spin": -0.06636289474209836,
+    "warp": 0.9236787723325605,
+    "mirror": true,
+    "grain": false,
+    "strobe": false,
+    "lyrics": null,
+    "ring": false,
+    "motif": "eye",
+    "contour": false,
+    "poster": true,
+    "font": "Poppins-Bold.ttf",
+    "word_y": 0.72,
+    "scale": 2.6056374998854124,
+    "second": "marble",
+    "flip_at": 0.5459767379164208,
+    "speed": 1.6,
+    "hook": "",
+    "relief": false,
+    "gl": true
+   },
+   "knobs": {
+    "field": "moire",
+    "sym": "8",
+    "pal": "ice",
+    "feedback": "false",
+    "mirror": "true",
+    "grain": "false",
+    "strobe": "false",
+    "lyrics": "none",
+    "ring": "false",
+    "motif": "eye",
+    "contour": "false",
+    "poster": "true",
+    "font": "Poppins-Bold.ttf",
+    "word_y": "0.72",
+    "second": "marble",
+    "speed": "1.6",
+    "relief": "false",
+    "opener": "hit",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.51,
+    "drums": 0.5,
+    "bass": 0.76,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -7434,6 +7503,12 @@
     "none",
     "hit",
     "sweep"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   },
   "collage": {
@@ -7491,6 +7566,12 @@
    "trip": {
     "true": 0.65,
     "false": 0.35
+   },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    }
   }
  },
@@ -7603,6 +7684,12 @@
    "trip": [
     "true",
     "false"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  }

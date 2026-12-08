@@ -50,6 +50,16 @@ offset. A section passes when its median |offset| ≤ 45 ms, it is ≥ 1.4× bet
 silence, and it has ≥ 8 words: force-aligned sections measure 13–47 ms at 1.45–3.6×, Whisper-only timing 39–80 ms at
 1.0–1.37×. `tests/test_lyric_sync.py` keeps every song free of a whole-song offset and of words past its vocal stem.
 
+**Hooks first, a little (2026-12-07).** nightly's section order multiplies a stretch's weight by
+`1 + HOOK_W × hookiness` (HOOK_W 0.3): 70% the share of its sung lines whose words come back elsewhere in the song (a chorus
+or refrain, ≥ 60% the same words, 8+ s apart), 30% whether the vocal really plays there. Measured on lines.json: most
+EDUCATION songs are through-sung (Fixation, Full Ride, Hair of the Dog, Subway Maintenance, Suspended, Prologue: no line
+comes back), so for them it only prefers stretches with the voice in; Won't Be the Same Again s01 (0.85 of its lines
+recur), Talk s01/s03/s04, Evil Close Quarters s10/s11 are the chorus stretches it leans to. `tighten` already starts cuts
+on the strongest recurring line. Shazam matches any unaltered stretch of the master once the distributor has delivered
+it, so the clips that cannot be Shazamed are the ones whose sound is changed: physics escape's low-pass sweep, the
+producer's soloed stems.
+
 Sections are 14–24 s stretches; nightly glues neighbours up to a style's `join` seconds, and may tighten a stretch
 to its strongest line (10–20 s) or a 6–9 s loop for picture styles.
 

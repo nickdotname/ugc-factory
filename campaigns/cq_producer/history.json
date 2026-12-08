@@ -3247,6 +3247,80 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
+      "buffer_post_id": "igo-bc3d9ffb-63ab-45a6-8164-24688e848eac",
+      "post_ids": {
+        "dylancantor23_ig": "igo-bc3d9ffb-63ab-45a6-8164-24688e848eac"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "5b729c43aa10886906271dee4c9c6a7e420746d2eecfd2202c5514d032345754",
+      "timestamp": "2026-12-08T08:33:34.013499Z",
+      "item_id": "ac9e5ea1-afa9-41ab-bbeb-7b95e07fcf15",
+      "hook": "hook_15.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "Evil Close Quarters, one part at a time\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "Evil Close Quarters, one part at a time\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nstream Evil Close Quarters: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.464,
+        "anchor_y": 0.536,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-6684f699-63d2-4c24-bbb6-6265f92f13c5",
+      "post_ids": {
+        "dylancantor23_ig": "igo-6684f699-63d2-4c24-bbb6-6265f92f13c5"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-08T15:42:44.025765Z",
+      "item_id": "0911d5b2-d2b9-41d5-9bd5-fb25b10b13dc",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "Subway Maintenance, one part at a time\nSubway Maintenance – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
+      "title": null,
+      "creative": "subway_maintenance",
+      "captions": {
+        "instagram": "Subway Maintenance, one part at a time\nSubway Maintenance – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nSubway Maintenance is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.726,
+        "anchor_y": 0.489,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
       "buffer_post_id": null,
       "post_ids": {},
       "overlay": null,

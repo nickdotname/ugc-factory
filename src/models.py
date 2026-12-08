@@ -201,6 +201,8 @@ class Variant(Model):
     overlay: str | None = None
     parts: dict[str, str] = Field(default_factory=dict)
     treatment: dict[str, float] | None = None
+    #: Where this version's cover frame is, in ms (src/cover.py; Instagram's ``thumb_offset``). None: frame 0.
+    cover_at_ms: int | None = Field(default=None, ge=0)
 
 
 class QueueItem(Model):
@@ -248,6 +250,9 @@ class QueueItem(Model):
     #: Choices made for the caption rather than the picture (``{"kw": "line"}``: the search keyword A/B,
     #: src/captions.py). Copied to history, where studio/learn.py scores them as ``knob:<name>``.
     caption_knobs: dict[str, str] = Field(default_factory=dict)
+    #: Where the video's cover frame is, in milliseconds (src/cover.py picks the frame with the most to see, past the
+    #: opener). Sent as Instagram's ``thumb_offset`` unless the campaign fixes ``posting.cover_at_sec``. None: frame 0.
+    cover_at_ms: int | None = Field(default=None, ge=0)
     #: One entry per account this video is going to (HANDOFF phase 2). Empty
     #: means "not expanded yet": top-up fills it in from the resolved accounts
     #: at push time, which is what lets a video rendered before fan-out

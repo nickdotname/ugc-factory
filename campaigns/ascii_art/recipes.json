@@ -77,6 +77,12 @@
    "cell": [
     "small",
     "big"
+   ],
+   "credit": [
+    "persistent",
+    "none",
+    "end",
+    "both"
    ]
   }
  },
@@ -2498,6 +2504,190 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_ascii_114548.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "ascii",
+   "seed": 114548,
+   "window": [
+    44.33,
+    56.16
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "galaxy",
+    "ramp": "classic",
+    "palette": "ice",
+    "layout": "code",
+    "sparks": "1.0",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.62,
+    "bass": 0.77,
+    "other": 0.66
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_ascii_73154.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "ascii",
+   "seed": 73154,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "looks": {
+     "court_surface": "indoor",
+     "court_rally": "doubles",
+     "court_kit": "3",
+     "court_crowd": "4",
+     "pixel_camera": "right",
+     "pixel_zoom": "wide"
+    }
+   },
+   "knobs": {
+    "scene": "court",
+    "pixel_cuts": "bars",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_ascii_65947.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "ascii",
+   "seed": 65947,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "looks": {
+     "subway_band": "blue",
+     "subway_stripe": "red",
+     "pixel_camera": "left",
+     "pixel_zoom": "wide"
+    }
+   },
+   "knobs": {
+    "scene": "subway",
+    "pixel_cuts": "none",
+    "pixel_sky": "dawn",
+    "pixel_weather": "snow",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_ascii_330849.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "ascii",
+   "seed": 330849,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "looks": {
+     "bridge_season": "late",
+     "bridge_roof": "slate",
+     "pixel_camera": "left",
+     "pixel_zoom": "near"
+    }
+   },
+   "knobs": {
+    "scene": "bridge",
+    "pixel_cuts": "none",
+    "pixel_sky": "dusk",
+    "pixel_weather": "clear",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_ascii_397174.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "ascii",
+   "seed": 397174,
+   "window": [
+    111.87,
+    123.33
+   ],
+   "plan": {
+    "looks": {
+     "hoops_paint": "red",
+     "hoops_wall": "cream",
+     "pixel_camera": "right",
+     "pixel_zoom": "near"
+    }
+   },
+   "knobs": {
+    "scene": "hoops",
+    "pixel_cuts": "bars",
+    "pixel_sky": "night",
+    "pixel_weather": "clear",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.65,
+    "bass": 0.85,
+    "other": 0.35
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -2557,6 +2747,12 @@
    "cell": {
     "small": 1.0,
     "big": 3.0
+   },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    }
   }
  },
@@ -2631,6 +2827,12 @@
    "cell": [
     "small",
     "big"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  }

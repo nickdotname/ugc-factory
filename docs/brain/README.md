@@ -17,6 +17,7 @@ An Obsidian vault (open `docs/brain/` as a vault, or just read it on GitHub). Ev
 - [[log]]: dated changes
 - `research/`: [[research/openers]] (the first second of every video), [[research/satisfying-artsy]] (what makes a clip satisfying; what each artsy page tries), [[research/satisfying]] (the satisfying dishes on digital.petri.dish), ring-escape, munker
 - `reviews/`: dated whole-network reviews; start with `reviews/2026-11-26/README.md` (every account's verdict and the ranked plan); the latest is [[reviews/2026-12-06]] (volume to the winners, insights fix steps)
+- [[research/discoverability]]: what drives Reels search and reach (2026-12-07), the audit, the cover picker, Facebook and YouTube steps; profile texts in [[reviews/2026-12-07-profiles]]
 - `research/`: one note per page's research and plan (`research/what-if-town.md`: the what.if.town review, references and build plan, 2026-12-01)
 
 Playbooks (step by step):
@@ -25,6 +26,7 @@ Playbooks (step by step):
 - [[new-format]]: a new video style
 - [[health-check]]: is everything posting? what to look at, in order
 - [[add-youtube-channel]]: a YouTube channel posting Shorts through the direct publisher
+- [[spotify-canvas]]: Spotify Canvas loops for the 15 tracks (the workflow, then the upload steps)
 - [[narration]]: the AI narration on what.if.town (voice, ducking, disclosure)
 - [[operator-checklist-2026-11-27]]: the hand steps left after the 2026-11-26 review (tokens, audio pages, link worker, Google)
 

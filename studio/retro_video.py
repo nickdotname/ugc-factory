@@ -33,6 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import beat as audio
 import knobs as K
+import credit as _credit
 import retro_gen as lib
 import used as _used
 
@@ -306,6 +307,8 @@ class Video:
         used = sorted({e['asset'] for _, e, *_r in self.clips.plan})
         json.dump(dict(K.record(), clips=used), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
 
+
+_credit.attach(Video, 'retro')      # the `credit` knob: the song named on screen, small, at the end, both or not (studio/credit.py)
 
 if __name__ == '__main__':
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]

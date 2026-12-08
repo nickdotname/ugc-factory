@@ -16,6 +16,26 @@ psy `hit`/`sweep` (not under fact-reel cards), zoom `punch`/`sweep`. Not yet: as
 pages (static cards). Force one with `CQ_KNOBS='{"opener":"typed"}'`; draw one over any finished video with
 `python studio/opener.py demo IN.mp4 STYLE KIND OUT.mp4 [k=v ...]`.
 
+**Song credit (`credit` knob, 2026-12-07, `studio/credit.py`).** The posts go out as each account's own "original audio"
+(no tappable song), so the screen is where a viewer finds the song. Audit before the change: every active picture style
+already drew a small credit ('♪ song — close quarters', lower case, 26-36 px: angle, depth, ebru, hue, measure, stare,
+turing, reveal at 26 px, mostly 60-70% grey; turing/depth/angle at y 1590-1650, under Instagram's caption overlay); nyc
+drew none; the text pages none by design. Now every Video-class picture renderer plus psy and the ascii/pixel engines pick `credit` on their own dice:
+`persistent` (the small line, as before: the control), `end` (no small line; a bold one-line card '♪ Song Title · Close
+Quarters', in the song's real case on a dark pill, for the last 2.4 s, at most 40% of a loop), `both` (the small line,
+which the card replaces at the end), `none` (2:2:2:1). **The card takes the small credit's own place** (`credit.LOOK`:
+that credit's y and alignment), so it never lands on a style's HUD, counters or labels, which were laid out around the
+credit line; checked on an end frame of every style that renders locally (2026-12-07: tinycode under its status line,
+the illusion wheel under '214 turns a minute', physics under 'escaped / after N bounces', alife under its two HUD lines,
+fluid between its labels and the equations, ebru under 'drops N'). stopit keeps a two-line card in the empty road; ascii
+and pixel worlds put it in the top label row, and ascii's code layout gets none (`persistent | none`). The card fades out
+over the last 9 frames, so loops stay seamless. Renderers draw `self.credit` each frame and `credit.attach` blanks it on
+frames it should not show. Not wired (`CARDLESS`, no knob): type and the math engine (math, race, tests8), whose
+credit is drawn inline on a page full of type; the text pages (never); the band styles (band, producer, lofi, cursor,
+cutout, mv: the band's own accounts). Not checked on a frame (footage or data not in a cloud session): glitch, cinema,
+rocket, retro, toon, zoom, vintage, nyc, earth; they use their own credit's spot. `CQ_KNOBS='{"credit":"end"}'`
+forces one.
+
 | style | script | account | what it is | knobs (as of 2026-11-23) |
 |---|---|---|---|---|
 | band | lyric_video.py | close__quarters | Y2K desktop lyric video with band photos and, on most videos (75% when left to chance), Dylan and Nick reacting line by line. Opening line flashed for 2 s (`studio/hook.py`): relatable / curious / plain / **statement** (hot takes said, not asked; half of videos open on one). The 'debate' and 'comment' angles ("change my mind", "agree?", "which line hit hardest?") were removed 2026-11-24 as engagement bait (also the weakest angle: median 67 views, n=8). Held lines dropped (they sat under Instagram's caption). Title under the top 250 px | wall, chrome, theme, caption, pictures, punch, chroma, scan (+ hook angle, faces) |
