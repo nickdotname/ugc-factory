@@ -42,9 +42,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-fe0a7c2e-5ac6-4441-9604-8823b18a7c9a",
           "last_error": null,
           "scheduled_for": "2026-12-09T17:35:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "a projector made of letters\n🎧 Won't Be the Same Again – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
