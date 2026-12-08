@@ -213,18 +213,18 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-09T14:36:00-05:00"
         }
       ],
       "captions": {
         "instagram": "a visual representation of the healing power of time\n🎧 Notta Problem – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
