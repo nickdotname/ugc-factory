@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T08:34:31.208000Z",
+  "generated_at": "2026-12-08T15:44:08.815544Z",
   "items": [
     {
       "id": "34a3f1b9-56df-49a6-a3e9-5bada668118c",
@@ -59,11 +59,11 @@
       "last_error": null
     },
     {
-      "id": "bc5d2d90-135d-4ef4-8e74-5e5efbe511ce",
+      "id": "a8117029-ce30-402e-a9e2-84f626a80b42",
       "scheduled_for": "2026-12-08T17:53:00-05:00",
-      "rendered_at": "2026-12-08T08:34:31.208000Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-08/bc5d2d90-135d-4ef4-8e74-5e5efbe511ce.mp4",
-      "caption": "screensavers wish they moved like this\n[moire pattern] [psychedelic art] [trippy visuals] [music visualizer]\n🎧 Notta Problem – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
+      "rendered_at": "2026-12-08T15:44:08.815544Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-08/a8117029-ce30-402e-a9e2-84f626a80b42.mp4",
+      "caption": "a psychedelic visualiser that follows the song, not a timer\n[tunnel visuals] [psychedelic art] [trippy visuals] [music visualizer]\n🎧 Suspended – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
       "title": null,
       "parts": {
         "hook": "hook_07.mp4",
@@ -73,44 +73,34 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.626,
-        "anchor_y": 0.74,
+        "anchor_x": 0.444,
+        "anchor_y": 0.738,
         "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "notta_problem",
+      "creative": "suspended",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "🎧 the song is Suspended by @close__quarters, from their album EDUCATION",
       "caption_knobs": {
         "kw": "brackets"
       },
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-1753796e-c2a0-4957-82da-64d3e3ba17e2",
-          "last_error": null,
-          "scheduled_for": "2026-12-10T17:53:00-05:00"
-        }
-      ],
+      "cover_at_ms": 8000,
+      "posts": [],
       "captions": {
-        "instagram": "screensavers wish they moved like this\n[moire pattern] [psychedelic art] [trippy visuals] [music visualizer]\n🎧 Notta Problem – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nstream Notta Problem: link in bio"
+        "instagram": "a psychedelic visualiser that follows the song, not a timer\n[tunnel visuals] [psychedelic art] [trippy visuals] [music visualizer]\n🎧 Suspended – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nSuspended is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
