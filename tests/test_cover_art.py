@@ -58,6 +58,8 @@ def test_nightly_yaml_caps_band_pieces_on_both_niche_pages():
     assert cinema["per_night"] == 0 and not cinema.get("keep_stock")     # the old format is retired, stock too
     (band,) = _targets("cq_band", "cover_band")
     assert band["per_night"] >= 1
+    # 2026-12-08: built, and off until Dylan has said yes to the samples
+    assert band.get("paused") and set(cover["retire"]["scene"]) == CV.BAND and "band" in glitch["retire"]["source"]
 
 
 def test_knobs_exclude_redraws_from_the_rest():
@@ -100,7 +102,7 @@ def test_every_live_piece_has_a_caption_bank_without_bait():
 
 def test_code_scenes_show_their_own_draw_function():
     import page, importlib
-    for name in ("starry", "wave", "earthrise", "dance", "picture"):
+    for name in ("lighthouse", "tunnel", "record", "starry", "wave", "earthrise", "dance", "picture"):
         M = importlib.import_module(name)
         code = page.source(M)
         assert any(l.startswith("def draw") for l in code)
@@ -175,3 +177,25 @@ def test_glitch_band_source_is_processed_and_checked():
     tree = ast.parse(src)
     blk = next(n for n in tree.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "BAND_BLOCK")
     assert min(ast.literal_eval(blk.value)) >= 32                     # blocks big enough that a face is a few squares
+
+
+def test_fine_scenes_fill_the_frame_on_a_120_letter_grid(tmp_path):
+    """The 3D code scenes (space.py): 120 x 60 letters, most of the art lit, on both ASCII pages."""
+    import importlib, cover_ascii_video as CA, cover_video as CV
+    assert set(CA.PIECES) <= set(CV.PIECES) and not (set(CA.PIECES) & CV.BAND)
+    for name in ("lighthouse", "tunnel", "record"):
+        assert importlib.import_module(name).GRID == (60, 120)
+    out = tmp_path / "s.png"
+    env = dict(os.environ, CQ_KNOBS='{"scene": "tunnel", "opener": "none"}', CQ_WINDOW="23.4,30")
+    r = subprocess.run([sys.executable, str(STUDIO / "cover_ascii_video.py"), str(STUDIO / "songs" / "talk"), "3", str(out), "--frames", "0,60"],
+                       env=env, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-800:]
+    from PIL import Image
+    im = np.asarray(Image.open(out).convert("RGB")).astype(float)
+    assert (im[60:360].max(-1) > 40).mean() > 0.12                                  # letters over most of the art, not a dark frame
+    (t,) = _targets("ascii_art", "cover_ascii")
+    assert t["per_night"] == 2
+    cfg = yaml.safe_load((REPO / "campaigns" / "ascii_art" / "config.yaml").read_text(encoding="utf-8"))
+    assert cfg["selection"]["style_quota"] == {"ascii": 3, "cover_ascii": 2}
+    for scene in CA.PIECES:
+        assert (REPO / "campaigns" / "ascii_art" / "captions" / f"cover_ascii-{scene}.txt").exists()

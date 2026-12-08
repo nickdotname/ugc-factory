@@ -50,21 +50,22 @@ def running_lines(code):
 
 class Atlas:
     """Letters drawn once at the cell size, looked up by code point."""
-    def __init__(self, size=22):
-        self.f = ImageFont.truetype(BOLD, size); self.lut = np.zeros(0x3000, np.int32); self.glyphs = [np.zeros((CH, CW), np.float32)]
+    def __init__(self, cw=CW, ch=CH):
+        self.cw, self.ch = cw, ch
+        self.f = ImageFont.truetype(BOLD, int(round(ch * 0.86))); self.lut = np.zeros(0x3000, np.int32); self.glyphs = [np.zeros((ch, cw), np.float32)]
 
     def ids(self, ch):
         cp = ch.view(np.uint32).reshape(ch.shape)
         for c in np.unique(cp):
             if c and not self.lut[c] and c != 32:
-                im = Image.new('L', (CW, CH)); ImageDraw.Draw(im).text((CW / 2, CH / 2 + 1), chr(c), font=self.f, fill=255, anchor='mm')
+                im = Image.new('L', (self.cw, self.ch)); ImageDraw.Draw(im).text((self.cw / 2, self.ch / 2 + 1), chr(c), font=self.f, fill=255, anchor='mm')
                 self.lut[c] = len(self.glyphs); self.glyphs.append(np.asarray(im, np.float32) / 255)
         return self.lut[np.minimum(cp, 0x2fff)]
 
     def draw(self, ch, col):
         k = self.ids(ch); g = np.stack(self.glyphs)[k]                            # R x C x CH x CW
-        mask = g.transpose(0, 2, 1, 3).reshape(ch.shape[0] * CH, ch.shape[1] * CW)
-        return mask[..., None] * np.repeat(np.repeat(col.astype(np.float32), CH, 0), CW, 1), mask
+        mask = g.transpose(0, 2, 1, 3).reshape(ch.shape[0] * self.ch, ch.shape[1] * self.cw)
+        return mask[..., None] * np.repeat(np.repeat(col.astype(np.float32), self.ch, 0), self.cw, 1), mask
 
 
 class Ctx(dict):
@@ -76,15 +77,19 @@ class Video:
     def __init__(self, SC, song_dir, seed, t0, t1, handle='@ascii.cinema.tty', strength=0):
         self.SC = SC; self.seed = seed; self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
         self.song = json.load(open(os.path.join(song_dir, 'song.json'))); self.handle = handle
+        # a scene may ask for its own letter grid: CELL = (px wide, px tall), GRID = (rows, columns). The fine 3D scenes
+        # (space.py) use 9 x 16 cells, 60 x 120 of them: the art then runs from y 134 to the status line, under the HUD.
+        self.cw, self.ch = getattr(SC, 'CELL', (CW, CH)); self.R, self.C = getattr(SC, 'GRID', (R, C))
+        self.art_y = STATUS_Y - 16 - self.R * self.ch; self.fine = self.art_y < HUD_Y + 50
         a = audio.load(self.slug, t0, t1); self.n = n = a['n']
         kick = audio.hits(a['kicks'], n, 5.0); snare = audio.hits(a['snares'], n, 8.0)
         bass = np.convolve(a['bass'], np.ones(3) / 3, 'same')
         self.beat = np.array([audio.beat_of_time(self.song, t0 + i / FPS) for i in range(n)])
-        s = Ctx(R=R, C=C, n=n, fps=FPS, dur=t1 - t0, seed=seed, kick=kick, snare=snare, bass=bass,
+        s = Ctx(R=self.R, C=self.C, title=self.song.get('title', self.slug), n=n, fps=FPS, dur=t1 - t0, seed=seed, kick=kick, snare=snare, bass=bass,
                 pulse=np.clip(0.75 * kick + 0.4 * bass, 0, 1), beat=self.beat, strength=strength, t0=t0)
-        import ink; ink.CW, ink.CH = CW, CH
+        import ink; ink.CW, ink.CH = self.cw, self.ch
         SC.setup(s); self.s = s
-        self.atlas = Atlas()
+        self.atlas = Atlas(self.cw, self.ch)
         pal = getattr(SC, 'PALETTE', {}); self.accent = np.array(pal.get('accent', (150, 110, 255)), np.float32)
         self.hud = tuple(pal.get('hud', (170, 176, 190)))
         self.code = source(SC); self.run = running_lines(self.code)
@@ -124,7 +129,10 @@ class Video:
 
     def frame(self, i):
         img = np.zeros((H, W, 3), np.float32)
-        a, _ = self.art(i); x0 = (W - a.shape[1]) // 2; img[ART_Y:ART_Y + a.shape[0], x0:x0 + a.shape[1]] = a
+        a, _ = self.art(i); x0 = (W - a.shape[1]) // 2; img[self.art_y:self.art_y + a.shape[0], x0:x0 + a.shape[1]] = a
+        if self.fine:                                                           # the HUD sits on the art: a dark band under it
+            band = np.clip(1 - np.abs(np.arange(H) - (HUD_Y + 18)) / 46.0, 0, 1)[:, None, None] ** 0.6
+            img *= 1 - 0.82 * band
         cur, scroll = self.running(i); view = H - PANEL_Y - 52; s0 = int(scroll)
         crop = self.panel[s0:s0 + view].copy()
         y = cur * LH + 2 - s0
@@ -136,7 +144,7 @@ class Video:
         b = self.beat[i]; bpm = int(round(self.song.get('tempo') or 120))
         d.text((40, HUD_Y), '%d bpm   bar %d   beat %d' % (bpm, int(b // 4) + 1, int(b % 4) + 1), font=self.fh, fill=self.hud)
         d.text((W - 40, HUD_Y), self.handle, font=self.fh, fill=self.hud, anchor='ra')
-        d.line([40, HUD_Y + 42, W - 40, HUD_Y + 42], fill=(48, 52, 64), width=2)
+        if not self.fine: d.line([40, HUD_Y + 42, W - 40, HUD_Y + 42], fill=(48, 52, 64), width=2)
         d.text((40, STATUS_Y), 'lines %d   %s' % (cur + 1, self.song.get('title', self.slug).lower()), font=self.fs, fill=self.hud)
         d.rectangle([0, PANEL_Y, W, PANEL_Y + 52], fill=(22, 25, 33)); d.line([0, PANEL_Y, W, PANEL_Y], fill=(48, 54, 66), width=2)
         tab = self.SC.FILE; tw = self.fh.getlength(tab)

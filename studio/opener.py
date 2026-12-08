@@ -75,6 +75,7 @@ MENU = {
     'rocket':   ['none', 'punch', 'hit'],
     'satisfy':  ['none', 'punch', 'sweep'],       # digital.petri.dish dishes: the camera settling on the dish; a glint of the key light across it
     'cover':    ['none', 'print', 'typed'],       # ascii cover art: the art printed down like a terminal; "$ python great_wave.py"
+    'cover_ascii': ['none', 'print', 'typed'],    # the same on ascii.terminal.dreams (cover_ascii_video.py)
     'cover_band': ['none', 'print', 'typed'],     # the same on close__quarters (cover_band_video.py draws it as style 'cover')
 }
 
@@ -94,6 +95,7 @@ STYLE = {
     'nyc':     dict(y=420),
     'cinema':  dict(y=1250, typed='$ ascii --film {film}'),
     'cover':   dict(y=1120, typed='$ python {file}'),
+    'cover_ascii': dict(y=1120, typed='$ python {file}'),
     'cover_band': dict(y=1120, typed='$ python {file}'),
     'alife':   dict(y=980, typed='$ spawn {agents} agents --smell --turn'),
     'race':    dict(y=1000, typed={'sorts': '$ race --sorts --bars {bars} --same-numbers', 'paths': '$ race --solvers 3 --same-maze',

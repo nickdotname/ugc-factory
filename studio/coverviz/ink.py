@@ -36,6 +36,11 @@ def mix(a, b, t):
     return a * (1 - t) + b * t
 
 
+def lit(colour, k):
+    """A colour made dimmer or brighter by k, one number a cell."""
+    return np.asarray(colour, np.float32) * np.asarray(k, np.float32)[..., None]
+
+
 def paint(ch, col, where, letter, colour):
     """Put a letter (one, or an array like `where`) and a colour into the cells where `where` is true."""
     ch[where] = letter if np.ndim(letter) == 0 else np.asarray(letter)[where]

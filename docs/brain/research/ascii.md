@@ -74,6 +74,28 @@ Lessons: Harri's strong contrast steps are for clean renders; on film texture th
 the picture. numpy at six rays a letter is 0.8 s a frame, under the old 1.8 s, so studio/gl.py was not needed (the
 scene code shown in the panel stays the Python that draws it).
 
+## Third pass (2026-12-08): what the reference actually is
+
+Dylan: "our ascii still isn't nearly on par with the references". Looked at @ascii.in.motion again (five posts, 1,700
+followers; reels at 965K, 270K, 6.7K, 5.1K, 5.0K): top = a 3D scene in letters, bottom = its code, HUD with bpm / bar /
+beat. We had copied the layout and missed the picture:
+
+| | reference | ours until today |
+|---|---|---|
+| grid | about 120 letters across; a letter is a pixel-sized stroke | 77 x 32 (cover) / 60-77 (ascii, cinema): letters as blobs |
+| picture | 3D, in perspective, lit; depth fades to black | flat 2D diagrams; film frames turned to mush |
+| strokes | / \ | - follow the surface, so the lines carry the shape | brightness ramp, or stripes with no direction |
+| colour | two hues and white on black; one hot highlight | many flat colours, or one dim tint |
+| subject | one thing to watch (a ball, a manta), moving | small subject in a big black frame (galaxy), or none |
+
+Built: `studio/coverviz/space.py` + scenes lighthouse, tunnel, record on a 120 x 60 grid (9 x 16 px cells); the painted
+scenes moved to the same grid (Starry Night gained the most: the swirls are strokes now). Lessons: wobble on a line
+field must stay well under one line spacing or the strokes turn to zig-zag; thin letters (- _) carry a third of the ink
+of / and |, so flat runs read dim; lines that converge on the subject (the sea to the tower) do the composition for you.
+Still short of the reference: its shading is smoother (several rays a letter) and its scenes have a moving hero object.
+Next: six rays a letter for solids (the old shape letters), a comet / koi / train as the moving subject, and retire the
+flat picture pieces if the 3D scenes win.
+
 ## Ideas not built
 
 - Shape letters in the typesetter (letters.py, goldfish): needs per-family shape vectors.

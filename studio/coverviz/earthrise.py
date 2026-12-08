@@ -3,6 +3,7 @@ converted from the photograph. The panel shows everything below the `# ---` line
 FILE = 'earthrise.py'
 TITLE, ARTIST, YEAR = 'Earthrise', 'William Anders, Apollo 8', '1968'
 PALETTE = dict(accent=(60, 120, 210), hud=(180, 190, 205))
+CELL = (9, 16); GRID = (60, 120)
 # ---
 # Earthrise (1968), Apollo 8, as letters: the Earth comes up
 import numpy as np

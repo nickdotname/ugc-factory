@@ -3,6 +3,7 @@ not converted from a picture. The panel shows everything below the `# ---` line.
 FILE = 'great_wave.py'
 TITLE, ARTIST, YEAR = 'The Great Wave off Kanagawa', 'Katsushika Hokusai', 'c. 1831'
 PALETTE = dict(accent=(46, 96, 190), hud=(214, 204, 178))
+CELL = (9, 16); GRID = (60, 120)
 # ---
 # The Great Wave off Kanagawa (c. 1831), Hokusai, in letters
 import numpy as np

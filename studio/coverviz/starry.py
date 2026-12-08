@@ -3,6 +3,7 @@ from a picture. The panel shows everything below the `# ---` line."""
 FILE = 'starry_night.py'
 TITLE, ARTIST, YEAR = 'The Starry Night', 'Vincent van Gogh', '1889'
 PALETTE = dict(accent=(70, 110, 220), hud=(176, 186, 214))
+CELL = (9, 16); GRID = (60, 120)
 # ---
 # The Starry Night (1889), Vincent van Gogh, redrawn as letters
 import numpy as np

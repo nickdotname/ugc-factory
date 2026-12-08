@@ -8,7 +8,9 @@ made of letters, a HUD line above it counts the song's real bpm / bar / beat, a 
 of code is running and the song; the bottom is an editor with the scene's own Python, the running line marked and
 moving on with the beat (studio/coverviz/page.py). The `scene` knob is the piece:
 
-  hand-written code scenes (the hero pieces, no picture behind them): starry (The Starry Night), wave (The Great Wave
+  3D code scenes on a fine grid of 120 x 60 letters (studio/coverviz/space.py: a ray through every letter, strokes that
+  follow the surface, lit): lighthouse, tunnel, record. Our own pictures, not copies of anyone's;
+  hand-written code scenes of public-domain pictures on the same grid: starry (The Starry Night), wave (The Great Wave
   off Kanagawa), earthrise (Earthrise, Apollo 8);
   pictures set in shape letters with code-driven motion (studio/coverviz/picture.py) from studio/coverart (pinned
   public-domain paintings and NASA photographs) and studio/art (the museum page's public-domain library);
@@ -29,7 +31,10 @@ MAX_S = 15.5
 SKIP = 3
 # scene -> (module, band?, weight). Weights: the hero code scenes lead (the reference was a code scene); pictures next.
 PIECES = {
-    'starry': ('starry', False, 5), 'wave': ('wave', False, 5), 'earthrise': ('earthrise', False, 4),
+    # the fine 3D scenes (space.py, 120 x 60 letters): lit, in strokes that follow the surface, one bright thing to watch
+    # (2026-12-08, after @ascii.in.motion); the painted hero scenes run on the same fine grid.
+    'lighthouse': ('lighthouse', False, 8), 'tunnel': ('tunnel', False, 8), 'record': ('record', False, 6),
+    'starry': ('starry', False, 6), 'wave': ('wave', False, 4), 'earthrise': ('earthrise', False, 4),
     'great_wave': ('picture', False, 2), 'blue_marble': ('picture', False, 2), 'wheat_cypresses': ('picture', False, 1),
     'irises': ('picture', False, 1), 'scream': ('picture', False, 1),
     # in the library but off (weight 0, never drawn): too dark or too busy in letters at 77 x 32 (looked at 2026-12-07)

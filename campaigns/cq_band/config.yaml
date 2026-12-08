@@ -55,7 +55,7 @@ accounts:
   names: [close_quarters_ig]
 
 posting:
-  posts_per_day: 2            # 2026-12-07 (Dylan): + 1 ASCII cover-art trial reel a day (cover_band). 1 from the 2026-12-06 review: every style ~110 views; one automated post a day (Dylan adds filmed posts). 4 until 12-06: lofi 1 + cutout 1 + cursor 1 + mv 1 a day (2026-11-28 review; mv posts as trial reels); 3 from 11-26, 8 before
+  posts_per_day: 1            # 2 once cover_band is on (2026-12-07, Dylan: + 1 ASCII cover-art trial reel a day; paused in nightly.yaml until he has seen the samples). 1 from the 2026-12-06 review: every style ~110 views; one automated post a day (Dylan adds filmed posts). 4 until 12-06: lofi 1 + cutout 1 + cursor 1 + mv 1 a day (2026-11-28 review; mv posts as trial reels); 3 from 11-26, 8 before
   cover_at_sec: 0          # the grid cover: frame 0 is a face by design (docs/brain/styles.md, band styles); the auto pick (src/cover.py) is for the niche pages
   start_hour: 9
   end_hour: 23

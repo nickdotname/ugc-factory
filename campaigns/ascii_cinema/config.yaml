@@ -65,7 +65,7 @@ accounts:
   names: [cinema_ig]
 
 posting:
-  posts_per_day: 1            # 2026-12-06 review (median 50): 3 until 12-06, 5 until docs/brain/reviews/2026-11-26
+  posts_per_day: 2            # 2026-12-08: cover art, 2 a day. 1 from the 2026-12-06 review (median 50): 3 until 12-06, 5 until docs/brain/reviews/2026-11-26
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 10
