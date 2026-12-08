@@ -492,12 +492,22 @@
         "kw": "brackets"
       },
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-09T19:01:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "layer by layer, one bar a colour\n[paint pour] [satisfying] [cellular automaton] [simulation]\n🎧 Myth of Sisyphus – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
