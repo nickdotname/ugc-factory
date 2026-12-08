@@ -131,7 +131,8 @@ def test_opener_and_wiring():
     assert "VISUAL['cover'] = 'cover_video.py'" in src and "VISUAL['cover_band'] = 'cover_band_video.py'" in src
     assert "'cover': ['scene']" in (REPO / "scripts" / "dash_data.py").read_text(encoding="utf-8")
     cfg = yaml.safe_load((REPO / "campaigns" / "cq_band" / "config.yaml").read_text(encoding="utf-8"))
-    assert cfg["selection"]["style_quota"].get("cover_band") == 1
+    (band,) = _targets("cq_band", "cover_band")                 # the quota holds a slot for it only once it is switched on
+    assert cfg["selection"]["style_quota"].get("cover_band", 0) == (0 if band.get("paused") else 1)
 
 
 def test_cover_art_index_records_a_licence_for_every_picture():
