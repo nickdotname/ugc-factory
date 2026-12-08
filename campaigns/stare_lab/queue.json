@@ -156,9 +156,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-bb1165ec-76ac-4916-b89e-89da7fc68f89",
           "last_error": null,
           "scheduled_for": "2026-12-08T15:22:00-05:00"
         }
@@ -167,7 +167,7 @@
         "instagram": "hold your eyes still long enough and the picture changes without changing\ncolor illusion · afterimage · stare at the dot · optical illusion\n🎧 Suspended – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Suspended"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
