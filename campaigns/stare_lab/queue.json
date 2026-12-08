@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T08:34:34.293354Z",
+  "generated_at": "2026-12-08T21:25:46.437863Z",
   "items": [
     {
       "id": "87175183-cd02-4357-874a-2f61db1940da",
@@ -111,63 +111,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "731d0b69-942b-4229-baef-eaff717a7898",
-      "scheduled_for": "2026-12-08T12:37:00-05:00",
-      "rendered_at": "2026-12-08T08:34:34.293354Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-08/731d0b69-942b-4229-baef-eaff717a7898.mp4",
-      "caption": "hold your eyes still long enough and the picture changes without changing\ncolor illusion · afterimage · stare at the dot · optical illusion\n🎧 Suspended – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.47,
-        "anchor_y": 0.685,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "suspended",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Suspended by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 13000,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-bb1165ec-76ac-4916-b89e-89da7fc68f89",
-          "last_error": null,
-          "scheduled_for": "2026-12-08T15:22:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "hold your eyes still long enough and the picture changes without changing\ncolor illusion · afterimage · stare at the dot · optical illusion\n🎧 Suspended – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Suspended"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
