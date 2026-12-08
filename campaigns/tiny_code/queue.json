@@ -156,9 +156,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2bd73a25-4433-4ba6-9b1b-fbd2630fa827",
           "last_error": null,
           "scheduled_for": "2026-12-08T17:19:00-05:00"
         }
@@ -167,7 +167,7 @@
         "instagram": "generative art, one tiny program at a time\n[creative coding] [python] [tiny code] [generative art]\n🎧 Fixation – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nFixation is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
