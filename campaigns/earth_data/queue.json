@@ -213,9 +213,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c25ccea3-5c22-4d29-b22e-adf71214b07f",
           "last_error": null,
           "scheduled_for": "2026-12-09T16:59:00-05:00"
         }
@@ -224,7 +224,7 @@
         "instagram": "planes in the air at one moment, flown on along their headings\n[flight tracking] [air traffic] [ads-b] [data visualization]\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
