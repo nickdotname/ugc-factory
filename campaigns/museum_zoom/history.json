@@ -1088,8 +1088,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-53748d58-1a41-4b08-882a-14b1e70b8db3",
+      "post_ids": {
+        "zoom_ig": "igo-53748d58-1a41-4b08-882a-14b1e70b8db3"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
