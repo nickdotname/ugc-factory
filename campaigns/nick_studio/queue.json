@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-07T15:51:55.647418Z",
+  "generated_at": "2026-12-08T08:34:36.272969Z",
   "items": [
     {
-      "id": "4b97764e-93c7-4ae7-9866-fcf7c77afd88",
-      "scheduled_for": "2026-12-07T18:00:00-05:00",
-      "rendered_at": "2026-12-07T15:51:55.647418Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-07/4b97764e-93c7-4ae7-9866-fcf7c77afd88.mp4",
-      "caption": "the words land where he says them.\nEvil Close Quarters by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
+      "id": "47b75030-a1ed-4e70-aff4-7c2f72015aca",
+      "scheduled_for": "2026-12-08T18:00:00-05:00",
+      "rendered_at": "2026-12-08T08:34:36.272969Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-08/47b75030-a1ed-4e70-aff4-7c2f72015aca.mp4",
+      "caption": "a poster for every line.\nWon't Be the Same Again by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
       "title": null,
       "parts": {
         "hook": "hook_05.mp4",
@@ -16,10 +16,10 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.556,
-        "anchor_y": 0.581,
+        "anchor_x": 0.332,
+        "anchor_y": 0.26,
         "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -28,30 +28,20 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
       "first_comment": null,
       "caption_knobs": {},
-      "cover_at_ms": null,
-      "posts": [
-        {
-          "account": "nickdotname_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "6b17219a509b37cfc28472e9",
-          "last_error": null,
-          "scheduled_for": "2026-12-09T18:00:00-05:00"
-        }
-      ],
+      "cover_at_ms": 13000,
+      "posts": [],
       "captions": {
-        "instagram": "the words land where he says them.\nEvil Close Quarters by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nEvil Close Quarters is out now. link in bio to stream it"
+        "instagram": "a poster for every line.\nWon't Be the Same Again by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nlink in bio to stream Won't Be the Same Again"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
