@@ -3465,6 +3465,43 @@
       "caption_knobs": {
         "kw": "none"
       }
+    },
+    {
+      "tuple_hash": "4321edd8881a9b22f4ade7604be99899022ac143e29ae9cb27fe955df54575bc",
+      "timestamp": "2026-12-08T15:46:00.199438Z",
+      "item_id": "75fb5f15-f348-4cd8-988d-119f29118f77",
+      "hook": "hook_10.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "layer by layer, one bar a colour\n🎧 Myth of Sisyphus – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {
+        "instagram": "layer by layer, one bar a colour\n[paint pour] [satisfying] [cellular automaton] [simulation]\n🎧 Myth of Sisyphus – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nMyth of Sisyphus is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.519,
+        "anchor_y": 0.695,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
     }
   ]
 }
