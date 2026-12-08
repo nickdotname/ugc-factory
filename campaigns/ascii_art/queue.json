@@ -1,63 +1,6 @@
 {
-  "generated_at": "2026-12-08T08:34:56.502231Z",
+  "generated_at": "2026-12-08T15:42:37.421734Z",
   "items": [
-    {
-      "id": "9ef60d8c-6f0c-4f7d-82be-6d68e58b5cea",
-      "scheduled_for": "2026-12-07T12:50:00-05:00",
-      "rendered_at": "2026-12-06T13:43:24.998445Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-06/9ef60d8c-6f0c-4f7d-82be-6d68e58b5cea.mp4",
-      "caption": "every shot is struck on a kick or a snare\n[pixel art] [isometric pixel art] [tennis court] [generative art]\n🎧 Talk – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.423,
-        "anchor_y": 0.446,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Talk – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": null,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-6318ca21-deb9-4313-b230-83c59d8df7fb",
-          "last_error": null,
-          "scheduled_for": "2026-12-08T12:50:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "every shot is struck on a kick or a snare\n[pixel art] [isometric pixel art] [tennis court] [generative art]\n🎧 Talk – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Talk"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "10e583bf-2991-4da4-add4-b7b36449f7ce",
       "scheduled_for": "2026-12-07T15:02:00-05:00",
@@ -283,58 +226,48 @@
       "last_error": null
     },
     {
-      "id": "e3237e6e-4638-4ba2-923e-8dfb0ed3364c",
+      "id": "ebfeb2ae-303e-44a1-ad2d-e60fc30af44e",
       "scheduled_for": "2026-12-08T17:14:00-05:00",
-      "rendered_at": "2026-12-07T15:48:07.531941Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-07/e3237e6e-4638-4ba2-923e-8dfb0ed3364c.mp4",
-      "caption": "every bounce of the ball is a hit from the song\n🎧 Myth of Sisyphus – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "rendered_at": "2026-12-08T15:42:37.421734Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-08/ebfeb2ae-303e-44a1-ad2d-e60fc30af44e.mp4",
+      "caption": "every shot is struck on a kick or a snare\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
       "title": null,
       "parts": {
-        "hook": "hook_05.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.73,
-        "anchor_y": 0.507,
+        "anchor_x": 0.658,
+        "anchor_y": 0.689,
         "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "myth_of_sisyphus",
+      "creative": "epilogue_dismissal",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "music: Myth of Sisyphus · @close__quarters · EDUCATION (2026)",
+      "first_comment": "♪ Epilogue: Dismissal — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {
         "kw": "none"
       },
-      "cover_at_ms": null,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b1957ac6-b5a7-47df-b9d6-863e45243505",
-          "last_error": null,
-          "scheduled_for": "2026-12-08T17:14:00-05:00"
-        }
-      ],
+      "cover_at_ms": 9500,
+      "posts": [],
       "captions": {
-        "instagram": "every bounce of the ball is a hit from the song\n🎧 Myth of Sisyphus – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Myth of Sisyphus: link in bio"
+        "instagram": "every shot is struck on a kick or a snare\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -620,63 +553,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "40b6a980-11b3-4f18-aaa1-593fb9cef2e4",
-      "scheduled_for": "2026-12-09T19:26:00-05:00",
-      "rendered_at": "2026-12-08T08:34:56.502231Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-08/40b6a980-11b3-4f18-aaa1-593fb9cef2e4.mp4",
-      "caption": "the whole world hops a pixel on every kick\npixel art · isometric pixel art · bridge · generative art\n🎧 Recess (Rewind) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.53,
-        "anchor_y": 0.628,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Recess (Rewind) · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 10000,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-a5896cfb-ab25-4dcb-9fec-4da2922060f4",
-          "last_error": null,
-          "scheduled_for": "2026-12-09T19:26:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the whole world hops a pixel on every kick\npixel art · isometric pixel art · bridge · generative art\n🎧 Recess (Rewind) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Recess (Rewind): link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
