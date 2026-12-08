@@ -36,12 +36,22 @@
       "first_comment": null,
       "caption_knobs": {},
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nickdotname_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-11T18:00:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the hook, set in type.\nWon't Be the Same Again by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
