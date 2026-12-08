@@ -270,9 +270,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-84d37181-22bd-4fd9-85ec-7e32c1af9fd7",
           "last_error": null,
           "scheduled_for": "2026-12-09T16:48:00-05:00"
         }
@@ -281,7 +281,7 @@
         "instagram": "a colony with no brain\nphysarum simulation · artificial life · emergent behavior · creative coding\n🎧 Won't Be the Same Again – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
