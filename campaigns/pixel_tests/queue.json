@@ -42,18 +42,18 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-08T19:53:00-05:00"
         }
       ],
       "captions": {
         "instagram": "keep your eyes on it until the end\nshell game · cup game · pixel art · 8 bit\n🎧 Recess (Rewind) – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -95,7 +95,17 @@
         "kw": "line"
       },
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the answer is hiding in the song\nmemory test · memory game · pixel art · 8 bit\n🎧 Notta Problem – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Notta Problem: link in bio"
       },
@@ -142,7 +152,17 @@
         "kw": "none"
       },
       "cover_at_ms": 12500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "everything here moves on a kick or a snare\n🎧 Won't Be the Same Again – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
