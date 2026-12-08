@@ -270,9 +270,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-5c3f09a3-16dd-4254-b0cb-9d35aaaa3b6b",
           "last_error": null,
           "scheduled_for": "2026-12-09T19:11:00-05:00"
         }
@@ -281,7 +281,7 @@
         "instagram": "this many things are orbiting us\n[satellites in orbit] [celestrak] [orbital mechanics] [data visualization]\n🎧 Recess (Rewind) – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
