@@ -99,9 +99,9 @@
         {
           "account": "toon_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f35988a3-ace4-45fd-b77c-86e074cf9921",
           "last_error": null,
           "scheduled_for": "2026-12-09T12:08:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "this is what 1930 sounded like in my head\n🎧 Won't Be the Same Again – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
