@@ -59,9 +59,13 @@ if os.environ.get('CQ_FIELD'): K.FORCED.setdefault('field', os.environ['CQ_FIELD
 # for the loop) and pour (paint drops pushed into rings, then pulled into a sym-petal flower). The visualisers are 75-90%
 # skipped (median ~45 views): these are the account's try at "satisfying". Drawn on the old dice (the same draw as
 # before), then 3 in 10 seeds on their own dice become one of the two; nightly's forced field still wins.
-SATISFY = ['mandala', 'pour']
+SATISFY = ['mandala', 'pour', 'portal']
+# portal (2026-12-08, studio/psy_portal.py, docs/brain/reviews/2026-12-08.md): hard-edged rings in flat colour at full
+# size streaming out of one centre, a walker in silhouette in front, no words. Half the visualiser seeds, on its own dice;
+# never under a fact reel's cards.
 _f = rng.choice(FIELDS); _r3 = random.Random(seed * 7 + 91)
-if _r3.random() < .3: _f = _r3.choice(SATISFY)
+if _r3.random() < .3: _f = _r3.choice(SATISFY[:2])
+if random.Random(seed * 7 + 93).random() < .5 and not os.environ.get('CQ_CARDS'): _f = 'portal'
 K.FORCED.setdefault('field', _f)
 plan = dict(field=K.pick('field', FIELDS + SATISFY, random.Random(seed * 7 + 92)), sym=K.pick('sym', [3, 4, 5, 6, 8, 12], rng),
             pal=K.pick('pal', sorted(p for p in PALS if p != 'mono'), rng), feedback=K.flag('feedback', .35, rng), spin=rng.choice([-1, 1]) * rng.uniform(.03, .12),
@@ -77,9 +81,10 @@ if plan['field'] in SATISFY:                                 # the picture is th
     for _k in ('motif', 'ring', 'strobe', 'lyrics', 'second', 'feedback', 'mirror', 'poster', 'contour', 'font', 'word_y', 'speed'):
         K.drop(_k)                                           # knobs it does not use are not scored against it
     if plan['sym'] in (3,): plan['sym'] = 6; K.CHOSEN['sym'] = '6'     # a 3-petal flower or rosette reads thin; record what is shown
+if plan['field'] == 'portal': plan.update(grain=False, subject=K.pick('subject', ['walker', 'walker', 'walker', 'none'], random.Random(seed * 7 + 94)))
 if plan['field'] == 'bryce': plan['trip'] = K.flag('trip', .65, rng)      # the Bryce world in acid colours that turn on the drums (else as rendered in 1996)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import hook as _hook
-plan['hook'] = _hook.pick('psy', seed)                       # the line shown for the first two seconds ('' = none)
+plan['hook'] = '' if plan['field'] == 'portal' else _hook.pick('psy', seed)   # the line shown for the first two seconds ('' = none; portal shows no words)
 if os.environ.get('CQ_CARDS'): plan.update(motif=None, ring=False, strobe=False)      # fact reels: nothing drawn through the text cards
 # The fields are drawn as real shaders at full size when the machine can (studio/gl.py); numpy at 432x768 is the fallback.
 GLSH = None
@@ -257,8 +262,12 @@ def frame(i, prev):
         if SAT is None:
             sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mathviz')); import psy_satisfy, beat as _beat
             _a = _beat.load(SONG.get('slug') or os.path.basename(SONG_DIR), T0, T1)
-            SAT = (psy_satisfy.Mandala if plan['field'] == 'mandala' else psy_satisfy.Pour)(
-                plan['sym'], lambda t: np.clip(palette(np.asarray(t, np.float32), plan['pal']), 0, 1), [f for _b, f in _a['beats']], N, seed)
+            _col = lambda t: np.clip(palette(np.asarray(t, np.float32), plan['pal']), 0, 1)
+            if plan['field'] == 'portal':
+                import psy_portal
+                SAT = psy_portal.Portal(plan['sym'], _col, [f for _b, f in _a['beats']], N, seed, plan['subject'])
+            else: SAT = (psy_satisfy.Mandala if plan['field'] == 'mandala' else psy_satisfy.Pour)(plan['sym'], _col, [f for _b, f in _a['beats']], N, seed)
+        if plan['field'] == 'portal': return SAT.frame(i, float(PUNCH[i]), float(hue_kick[i]), float(BASS[i]))
         return SAT.frame(i, float(PUNCH[i]), float(hue_kick[i] * .3))
     if GLSH is not None:
         T = i / FPS; m = min(1.0, (i / N - plan['flip_at']) * 6) if plan['second'] and i / N > plan['flip_at'] else 0.0
