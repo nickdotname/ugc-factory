@@ -38,12 +38,22 @@
         "kw": "none"
       },
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nyc_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-09T18:15:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "some days this city looks like a film set\n🎧 Won't Be the Same Again – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
