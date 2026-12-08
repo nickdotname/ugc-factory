@@ -8,8 +8,8 @@
    "what": "groove · scoop · pink",
    "posted": "2026-12-08T00:01:22.388055Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/8e21d715-4824-4432-942e-3b30a15b3295.mp4",
-   "score": 129.8,
-   "views": 12575,
+   "score": 139.4,
+   "views": 13540,
    "shares": 0,
    "saves": 1
   },
@@ -32,10 +32,22 @@
    "what": "groove · swirl · sand",
    "posted": "2026-12-07T19:37:44.748465Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/06d5c970-b75f-4f4b-ac76-9b99177f3177.mp4",
-   "score": 49.7,
-   "views": 4571,
+   "score": 50.6,
+   "views": 4656,
    "shares": 0,
    "saves": 1
+  },
+  {
+   "handle": "digital.petri.dish",
+   "song": "Prologue: Before",
+   "style": "satisfy",
+   "what": "groove · pour · foam",
+   "posted": "2026-12-07T22:57:52.647742Z",
+   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-06/a9414656-124a-4dd3-b5ed-72dbbd70cdcd.mp4",
+   "score": 47.7,
+   "views": 4774,
+   "shares": 0,
+   "saves": 0
   },
   {
    "handle": "tiny.code.loops",
@@ -50,16 +62,16 @@
    "saves": 6
   },
   {
-   "handle": "digital.petri.dish",
+   "handle": "physics.bounce.lab",
    "song": "Prologue: Before",
-   "style": "satisfy",
-   "what": "groove · pour · foam",
-   "posted": "2026-12-07T22:57:52.647742Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-06/a9414656-124a-4dd3-b5ed-72dbbd70cdcd.mp4",
-   "score": 44.1,
-   "views": 4406,
+   "style": "physics",
+   "what": "rings",
+   "posted": "2026-12-08T00:07:28.194480Z",
+   "video": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-05/e5cd048e-147d-4ed1-8723-9ca8f87acace.mp4",
+   "score": 35.7,
+   "views": 3165,
    "shares": 0,
-   "saves": 0
+   "saves": 1
   },
   {
    "handle": "rotation.illusions",
@@ -84,18 +96,6 @@
    "views": 1447,
    "shares": 1,
    "saves": 2
-  },
-  {
-   "handle": "rotation.illusions",
-   "song": "Myth of Sisyphus",
-   "style": "illusion",
-   "what": "cloud · house",
-   "posted": "2026-12-07T17:22:01.913687Z",
-   "video": "https://factory.nickbenak.com/v/render-illusions-2026-12-06/8bd82e51-bf25-4311-91cd-569ed5ab7099.mp4",
-   "score": 26.3,
-   "views": 1428,
-   "shares": 0,
-   "saves": 3
   }
  ]
 }
