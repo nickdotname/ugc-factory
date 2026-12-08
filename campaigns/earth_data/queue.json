@@ -156,9 +156,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f03da16f-6f09-43d1-95e0-6f2b2319706d",
           "last_error": null,
           "scheduled_for": "2026-12-09T14:47:00-05:00"
         }
@@ -167,7 +167,7 @@
         "instagram": "the busiest skies on the planet, on the beat\n🎧 Won't Be the Same Again – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
