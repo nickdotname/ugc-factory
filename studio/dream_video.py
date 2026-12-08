@@ -23,6 +23,17 @@ W, H, FPS = 1080, 1920, 30
 SCENES = ['doorway', 'hill', 'pool']
 PUSH = 1.14                                   # how far the picture has grown by the last frame
 SAFE_BOTTOM = 420
+# The line over the picture (knob `words`: line 3 in 4, none 1 in 4). Dylan, 2026-12-08, on the first samples: "they
+# need something more over it ... stuff like 'do you remember this from a dream'". Said to one person, about a place
+# they half know; never an ask to comment, tag or follow. A scene's own lines come up as often as the general ones.
+LINES = {
+    'any': ['do you remember this from a dream?', 'you have been here before', 'nobody else remembers this place',
+            'it looks smaller than you remember', 'you were six the last time you saw this', 'this is where you always wake up',
+            'you can stay as long as you like', 'it was always this quiet'],
+    'doorway': ['you left this light on', 'do you remember where this door goes?', 'it only shows up at dusk', 'someone is still waiting inside'],
+    'hill': ['the door was not here yesterday', 'you dreamed about this hill as a kid', 'it has never been locked', 'you already know what is behind it'],
+    'pool': ['the pool from the dream you keep having', 'everyone went home years ago', 'you learned to swim here, remember?', 'the lights never went off'],
+}
 
 
 class Video:
@@ -30,12 +41,16 @@ class Video:
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
         r = random.Random(seed); self.seed = seed
         self.scene = K.pick('scene', SCENES, r)
+        self.words = K.pick('words', ['line', 'line', 'line', 'none'], r)
+        own = r.random() < 0.5; self.line = r.choice(LINES[self.scene] if own else LINES['any']) if self.words == 'line' else ''
         a = audio.load(self.slug, t0, t1); self.n = a['n']
         self.kick = audio.hits([int(k) for k in a['kicks'] if 0 <= int(k) < self.n], self.n, 7.0)
         song = json.load(open(os.path.join(song_dir, 'song.json')))
         self.credit = '♪ %s — %s' % (song.get('title', self.slug).lower(), song.get('artist', 'Close Quarters').lower())
         sans = next((p for p in ('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', '/Library/Fonts/Arial Unicode.ttf') if os.path.exists(p)), None)
         self.font = ImageFont.truetype(sans, 30) if sans else ImageFont.load_default()
+        serif = os.path.join(REPO, 'fonts', 'Fraunces.ttf')
+        self.f_line = ImageFont.truetype(serif, 62) if os.path.exists(serif) else self.font
         self.still(small)
 
     def still(self, small):
@@ -78,8 +93,23 @@ class Video:
         img = img + g * (0.30 + 0.45 * float(self.kick[i]))                             # the light breathes on the kick
         img = img + cv2.resize(self.grain[i % 6], (W, H), interpolation=cv2.INTER_LINEAR)[..., None] * 0.014
         out = Image.fromarray((np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8)); d = ImageDraw.Draw(out)
+        if self.line: self.say(out, d)
         d.text((96, H - SAFE_BOTTOM - 24), self.credit, font=self.font, fill=(240, 240, 240), anchor='ls', stroke_width=3, stroke_fill=(0, 0, 0))
         return np.asarray(out)
+
+    def say(self, out, d):
+        """The line, in a soft serif in the sky above the thing: white, a dark halo so it reads on any sky, there from frame 0."""
+        words, rows = self.line.split(), ['']
+        for w_ in words:
+            t = (rows[-1] + ' ' + w_).strip()
+            if d.textlength(t, font=self.f_line) <= W - 260 or not rows[-1]: rows[-1] = t
+            else: rows.append(w_)
+        y = 470 - 40 * (len(rows) - 1)
+        halo = Image.new('L', out.size, 0); hd = ImageDraw.Draw(halo)
+        for k, row in enumerate(rows): hd.text((W / 2, y + 80 * k), row, font=self.f_line, fill=255, anchor='mm', stroke_width=10, stroke_fill=255)
+        soft = np.asarray(halo, np.float32) / 255.0; soft = cv2.GaussianBlur(soft, (0, 0), 12)[..., None] * 0.55
+        a = np.asarray(out, np.float32) * (1 - soft); out.paste(Image.fromarray(a.astype(np.uint8)))
+        for k, row in enumerate(rows): d.text((W / 2, y + 80 * k), row, font=self.f_line, fill=(255, 252, 244), anchor='mm')
 
     def render(self, out):
         if '--frames' in sys.argv:
@@ -98,7 +128,7 @@ class Video:
         r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-i', aud, '-map', '0:v', '-map', '1:a', '-c', 'copy', '-shortest', '-movflags', '+faststart', out])
         os.remove(tmp); os.remove(aud)
         if r.returncode: sys.exit('mux failed')
-        rec = K.record(); rec['pictures'] = 'built and rendered in Blender from primitives (studio/dream/scenes.py)'; rec['plan'] = dict(scene=self.scene, push=PUSH)
+        rec = K.record(); rec['pictures'] = 'built and rendered in Blender from primitives (studio/dream/scenes.py)'; rec['plan'] = dict(scene=self.scene, push=PUSH, line=self.line)
         json.dump(rec, open(out[:-4] + '.json', 'w')); print('done', out, rec['knobs'])
 
 
