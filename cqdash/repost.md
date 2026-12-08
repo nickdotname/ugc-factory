@@ -1,16 +1,16 @@
 # Repost by hand
 
-Yesterday's (2026-12-06, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
+Yesterday's (2026-12-07, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
 
 For each one you want: download the video (the link), post it from @close__quarters or @dylancantor23 as a **trial reel**, turn the clip's own sound to 0 and add the song from Instagram's music at the same part, so the reel carries the real track and its audio page. Caption: the song credit and up to 5 hashtags, no asks.
 
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | tiny.code.loops | Talk | 2176 | 3 | 16 | - | tinycode rose | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-06/2ab44cba-9480-4855-8d74-5ededd31b179.mp4) |
-| 2 | tiny.code.loops | Prologue: Before | 2292 | 3 | 15 | - | tinycode attractor | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-06/10069193-29b5-4331-86ff-4d5810927b4b.mp4) |
-| 3 | rotation.illusions | Epilogue: Dismissal | 6327 | 0 | 6 | - | illusion walker | [mp4](https://factory.nickbenak.com/v/render-illusions-2026-12-05/070ee7b2-b51e-4c9c-8055-55d908c34aa4.mp4) |
-| 4 | ascii.terminal.dreams | Epilogue: Dismissal | 470 | 2 | 5 | - | ascii court | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-06/73233438-a8e5-4e3b-9fa9-3805ec1cad5c.mp4) |
-| 5 | ascii.terminal.dreams | Notta Problem | 563 | 2 | 3 | - | ascii subway | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-06/9f3433fe-0c44-4ad7-a291-1edf0a608e0d.mp4) |
-| 6 | eye.trick.lab | Epilogue: Dismissal | 1560 | 1 | 1 | - | hue munker · gm_white | [mp4](https://factory.nickbenak.com/v/render-stare_lab-2026-12-06/4ccc2340-50a5-40ec-929e-acff1ab4013b.mp4) |
-| 7 | digital.petri.dish | Prologue: Before | 2289 | 0 | 1 | - | alife ring · gold | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-06/0cf1222b-e23f-4272-b01d-8fea4b37e8b8.mp4) |
-| 8 | ascii.terminal.dreams | Talk | 211 | 2 | 2 | - | ascii hoops | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-05/989af2d9-3fc2-4137-bb41-a8defd7d1d38.mp4) |
+| 1 | digital.petri.dish | Notta Problem | 12575 | 0 | 1 | - | satisfy groove · scoop · pink | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/8e21d715-4824-4432-942e-3b30a15b3295.mp4) |
+| 2 | tiny.code.loops | Hair of the Dog | 1993 | 1 | 7 | - | tinycode knot | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-07/5fd73282-5137-45ea-88fa-f7f77e25782b.mp4) |
+| 3 | digital.petri.dish | Recess (Rewind) | 4571 | 0 | 1 | - | satisfy groove · swirl · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/06d5c970-b75f-4f4b-ac76-9b99177f3177.mp4) |
+| 4 | tiny.code.loops | Notta Problem | 1423 | 1 | 6 | - | tinycode seeds | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-07/a8b918f3-c3ff-4872-9800-64589d38a05c.mp4) |
+| 5 | digital.petri.dish | Prologue: Before | 4406 | 0 | 0 | - | satisfy groove · pour · foam | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-06/a9414656-124a-4dd3-b5ed-72dbbd70cdcd.mp4) |
+| 6 | rotation.illusions | Epilogue: Dismissal | 3125 | 0 | 0 | - | illusion ames | [mp4](https://factory.nickbenak.com/v/render-illusions-2026-12-07/5a835c31-55fc-4f6b-8c38-e1354526ebdc.mp4) |
+| 7 | eye.trick.lab | Prologue: Before | 1447 | 1 | 2 | - | hue confetti · yb_grey | [mp4](https://factory.nickbenak.com/v/render-stare_lab-2026-12-06/e7711d9a-7272-4375-9641-de1b1cc0da6b.mp4) |
+| 8 | rotation.illusions | Myth of Sisyphus | 1424 | 0 | 3 | - | illusion cloud · house | [mp4](https://factory.nickbenak.com/v/render-illusions-2026-12-06/8bd82e51-bf25-4311-91cd-569ed5ab7099.mp4) |
