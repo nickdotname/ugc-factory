@@ -99,9 +99,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-bf7f7572-64d5-4a5f-b53b-fbe9760cecb5",
           "last_error": null,
           "scheduled_for": "2026-12-08T16:06:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "how computers actually decide things\n🎧 Won't Be the Same Again – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
