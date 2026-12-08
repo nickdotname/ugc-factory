@@ -149,6 +149,12 @@
     "none",
     "rec",
     "punch"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  },
@@ -1403,6 +1409,44 @@
     "pexels:41381527"
    ],
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_nyc_119444.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "nyc",
+   "seed": 119444,
+   "window": [
+    168.55,
+    180.55
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "meme",
+    "meme": "6",
+    "mood": "snow",
+    "look": "film",
+    "pace": "bar",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.73,
+    "bass": 0.61,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "pexels:35224814",
+    "pexels:36232527",
+    "pexels:38103742"
+   ],
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -1424,6 +1468,12 @@
     "night": 0.0,
     "film": 2.0,
     "clean": 1.0
+   },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    }
   }
  },
@@ -1492,12 +1542,10 @@
     "22",
     "23",
     "24",
-    "25",
     "26",
     "27",
     "29",
     "30",
-    "31",
     "32",
     "33",
     "34",
@@ -1508,6 +1556,12 @@
     "none",
     "rec",
     "punch"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  }

@@ -1,5 +1,4 @@
 {
- "2026-12-01": {},
  "2026-12-02": {},
  "2026-12-03": {
   "8bit": 6,
@@ -40,8 +39,17 @@
   "tinycode": 1
  },
  "2026-12-07": {
-  "direct": 11,
-  "other": 7
+  "ascii": 2,
+  "direct": 15,
+  "other": 32,
+  "rocket": 1,
+  "tinycode": 1
+ },
+ "2026-12-08": {
+  "direct": 6,
+  "earth": 1,
+  "illusions": 1,
+  "tinycode": 1
  },
  "last": {
   "8bit": {
@@ -50,7 +58,7 @@
   },
   "ascii": {
    "app": "browser",
-   "at": "2026-12-03T20:23:44.977Z"
+   "at": "2026-12-07T20:39:06.741Z"
   },
   "cinema": {
    "app": "browser",
@@ -70,11 +78,11 @@
   },
   "direct": {
    "app": "browser",
-   "at": "2026-12-07T07:52:56.047Z"
+   "at": "2026-12-08T01:07:41.251Z"
   },
   "earth": {
    "app": "browser",
-   "at": "2026-12-03T20:10:27.677Z"
+   "at": "2026-12-08T05:18:06.934Z"
   },
   "glitch": {
    "app": "browser",
@@ -89,8 +97,8 @@
    "at": "2026-12-03T20:13:36.312Z"
   },
   "illusions": {
-   "app": "browser",
-   "at": "2026-12-03T20:50:38.560Z"
+   "app": "instagram",
+   "at": "2026-12-08T04:08:17.704Z"
   },
   "lowpoly": {
    "app": "browser",
@@ -106,7 +114,7 @@
   },
   "other": {
    "app": "browser",
-   "at": "2026-12-07T00:47:24.555Z"
+   "at": "2026-12-07T21:36:57.470Z"
   },
   "petri": {
    "app": "browser",
@@ -122,11 +130,11 @@
   },
   "rocket": {
    "app": "browser",
-   "at": "2026-12-03T20:49:57.749Z"
+   "at": "2026-12-07T21:16:40.479Z"
   },
   "tinycode": {
    "app": "instagram",
-   "at": "2026-12-06T09:04:25.561Z"
+   "at": "2026-12-08T03:51:10.627Z"
   },
   "toon": {
    "app": "browser",
@@ -150,26 +158,26 @@
  },
  "week": {
   "8bit": 6,
-  "ascii": 3,
+  "ascii": 5,
   "cinema": 4,
   "college": 4,
   "cq": 1,
   "date": 6,
-  "direct": 92,
-  "earth": 6,
+  "direct": 102,
+  "earth": 7,
   "glitch": 4,
   "her": 4,
   "him": 2,
-  "illusions": 10,
+  "illusions": 11,
   "lowpoly": 7,
   "nostalgia": 1,
   "notes": 3,
-  "other": 80,
+  "other": 105,
   "petri": 6,
   "physics": 7,
   "psy": 2,
-  "rocket": 6,
-  "tinycode": 8,
+  "rocket": 7,
+  "tinycode": 10,
   "toon": 5
  }
 }

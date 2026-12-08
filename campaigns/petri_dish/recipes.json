@@ -45,6 +45,12 @@
     "none",
     "typed",
     "punch"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   },
   "satisfy": {
@@ -81,6 +87,12 @@
     "blush",
     "steel",
     "white"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  },
@@ -1465,6 +1477,218 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_alife_441930.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "alife",
+   "seed": 441930,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": null,
+   "knobs": {
+    "palette": "violet",
+    "steps": "1",
+    "goal": "food",
+    "meals": "4",
+    "opener": "none",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_satisfy_225397.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "satisfy",
+   "seed": 225397,
+   "window": [
+    56.89,
+    67.67
+   ],
+   "plan": {
+    "material": "black",
+    "bar": "comb",
+    "disturb": "swirl",
+    "turn_s": 4.584,
+    "disturb_at": 1.059,
+    "settle": 0.04,
+    "turns": 2.0,
+    "taken": 0,
+    "poured": 0,
+    "line": "back to where it started",
+    "s_per_frame": 0.862
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "black",
+    "bar": "comb",
+    "disturb": "swirl",
+    "line": "top",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.82,
+    "bass": 0.37,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_satisfy_831206.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "satisfy",
+   "seed": 831206,
+   "window": [
+    154.55,
+    164.83
+   ],
+   "plan": {
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "swirl",
+    "turn_s": 3.429,
+    "disturb_at": 1.23,
+    "settle": 0.2,
+    "turns": 2.5,
+    "taken": 0,
+    "poured": 0,
+    "line": "",
+    "s_per_frame": 0.826
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "swirl",
+    "line": "none",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.82,
+    "bass": 0.47,
+    "other": 0.26
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_satisfy_559807.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "satisfy",
+   "seed": 559807,
+   "window": [
+    205.82,
+    227.94
+   ],
+   "plan": {
+    "material": "sand",
+    "bar": "comb",
+    "disturb": "pour",
+    "turn_s": 5.926,
+    "disturb_at": 1.079,
+    "settle": 0.2,
+    "turns": 2.0,
+    "taken": 0,
+    "poured": 150000,
+    "line": "",
+    "s_per_frame": 0.751
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "sand",
+    "bar": "comb",
+    "disturb": "pour",
+    "line": "none",
+    "opener": "punch",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.63,
+    "bass": 0.74,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_satisfy_73152.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "satisfy",
+   "seed": 73152,
+   "window": [
+    87.05,
+    97.58
+   ],
+   "plan": {
+    "material": "sand",
+    "bar": "comb",
+    "disturb": "swirl",
+    "turn_s": 3.51,
+    "disturb_at": 1.313,
+    "settle": 0.342,
+    "turns": 3.0,
+    "taken": 0,
+    "poured": 0,
+    "line": "",
+    "s_per_frame": 0.807
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "sand",
+    "bar": "comb",
+    "disturb": "swirl",
+    "line": "none",
+    "opener": "sweep",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 1.09,
+    "drums": 0.68,
+    "bass": 0.61,
+    "other": 0.49
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {
@@ -1477,6 +1701,12 @@
     "food": 3.0,
     "race": 2.0,
     "none": 1.0
+   },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    }
   },
   "satisfy": {
@@ -1486,8 +1716,8 @@
     "sisyphus": 2.0
    },
    "material": {
-    "black": 2.0,
-    "foam": 1.0,
+    "black": 1.0,
+    "foam": 3.0,
     "pink": 2.0,
     "sand": 3.0
    },
@@ -1502,6 +1732,12 @@
    },
    "line": {
     "top": 2.0,
+    "none": 1.0
+   },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
     "none": 1.0
    }
   }
@@ -1551,6 +1787,12 @@
     "none",
     "typed",
     "punch"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   },
   "satisfy": {
@@ -1587,6 +1829,12 @@
     "blush",
     "steel",
     "white"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  }

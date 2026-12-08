@@ -140,6 +140,12 @@
     "none",
     "punch",
     "sweep"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  },
@@ -1113,6 +1119,82 @@
     "cleveland:107280"
    ],
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_zoom_841701.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "zoom",
+   "seed": 841701,
+   "window": [
+    165.37,
+    173.94
+   ],
+   "plan": null,
+   "knobs": {
+    "work": "cleveland:134863",
+    "dive": "snap",
+    "mark": "none",
+    "wall": "gallery",
+    "tour": "one",
+    "build": "none",
+    "hook": "where",
+    "opener": "sweep",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.73,
+    "bass": 0.59,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "cleveland:134863"
+   ],
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_zoom_795158.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "zoom",
+   "seed": 795158,
+   "window": [
+    47.66,
+    67.67
+   ],
+   "plan": null,
+   "knobs": {
+    "work": "cleveland:74228",
+    "dive": "glide",
+    "mark": "ring",
+    "wall": "blur",
+    "tour": "one",
+    "build": "tiles",
+    "hook": "who",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.71,
+    "bass": 0.28,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "cleveland:74228"
+   ],
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -1128,6 +1210,12 @@
    "tour": {
     "one": 3.0,
     "two": 2.0
+   },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    }
   }
  },
@@ -1261,8 +1349,7 @@
    ],
    "hook": [
     "where",
-    "who",
-    "age"
+    "who"
    ],
    "build": [
     "none",
@@ -1272,6 +1359,12 @@
     "none",
     "punch",
     "sweep"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  }

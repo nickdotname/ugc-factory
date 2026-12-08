@@ -51,6 +51,12 @@
     "none",
     "typed",
     "ticker"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  },
@@ -2087,6 +2093,169 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_earth_368735.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "earth",
+   "seed": 368735,
+   "window": [
+    165.37,
+    173.94
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "question",
+    "place": "Istanbul",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.73,
+    "bass": 0.59,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_earth_782046.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "earth",
+   "seed": 782046,
+   "window": [
+    55.25,
+    66.71
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "question",
+    "place": "Los Angeles",
+    "opener": "typed",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.85,
+    "bass": 0.3,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_earth_810070.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "earth",
+   "seed": 810070,
+   "window": [
+    213.49,
+    222.38
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "fact",
+    "place": "Dallas",
+    "opener": "typed",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.58,
+    "bass": 0.78,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_earth_23709.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "earth",
+   "seed": 23709,
+   "window": [
+    79.53,
+    86.55
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "quakes",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "fact",
+    "opener": "typed",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.82,
+    "bass": 0.62,
+    "other": 0.49
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_earth_167344.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "earth",
+   "seed": 167344,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "satellites",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "fact",
+    "opener": "none",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -2102,12 +2271,18 @@
     "question": 2.0
    },
    "place": {
+    "London": 109.0,
     "Frankfurt": 86.0,
     "Istanbul": 67.0,
-    "Chicago": 121.0,
     "Atlanta": 94.0,
     "Dallas": 55.0,
     "Los Angeles": 51.0
+   },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    }
   }
  },
@@ -2134,9 +2309,9 @@
     "question"
    ],
    "place": [
+    "London",
     "Frankfurt",
     "Istanbul",
-    "Chicago",
     "Atlanta",
     "Dallas",
     "Los Angeles"
@@ -2145,6 +2320,12 @@
     "none",
     "typed",
     "ticker"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  }

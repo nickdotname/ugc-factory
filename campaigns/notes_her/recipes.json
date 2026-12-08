@@ -1522,6 +1522,74 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_notes_her_745082.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "notes_her",
+   "seed": 745082,
+   "window": [
+    65.23,
+    73.8
+   ],
+   "plan": {
+    "caption": "a man who can cook is attractive. a man who cleans while he cooks is a different religion",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "h026",
+    "kind": "friend",
+    "look": "citrus",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.64,
+    "bass": 0.64,
+    "other": 0.51
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_notes_her_332456.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "notes_her",
+   "seed": 332456,
+   "window": [
+    125.03,
+    131.91
+   ],
+   "plan": {
+    "caption": "i can't say it so here's the chorus. if you know, you know. you know",
+    "kind": "song"
+   },
+   "knobs": {
+    "line": "h080",
+    "kind": "song",
+    "look": "blush",
+    "ink": "white",
+    "face": "strong",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.8,
+    "bass": 0.31,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -1558,12 +1626,10 @@
     "h034",
     "h037",
     "h038",
-    "h040",
     "h042",
     "h071",
     "h072",
     "h075",
-    "h078",
     "h080"
    ],
    "kind": [

@@ -1488,6 +1488,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_notes_him_48160.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "notes_him",
+   "seed": 48160,
+   "window": [
+    58.39,
+    65.25
+   ],
+   "plan": {
+    "caption": "a new deck smells like possibility and also like i'm broke again",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m092",
+    "kind": "self",
+    "look": "lagoon",
+    "ink": "black",
+    "face": "strong",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.91,
+    "drums": 0.44,
+    "bass": 0.76,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_notes_him_300019.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "notes_him",
+   "seed": 300019,
+   "window": [
+    74.45,
+    81.33
+   ],
+   "plan": {
+    "caption": "bro landed one trick and started talking about sponsors",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "m106",
+    "kind": "friend",
+    "look": "reef",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.39,
+    "bass": 0.5,
+    "other": 0.79
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "offers": {
@@ -1542,14 +1610,12 @@
     "m079",
     "m082",
     "m083",
-    "m084",
     "m086",
     "m089",
     "m090",
     "m092",
     "m095",
     "m097",
-    "m098",
     "m100",
     "m102",
     "m103",

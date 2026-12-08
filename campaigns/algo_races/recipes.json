@@ -1074,6 +1074,79 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_race_469980.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "race",
+   "seed": 469980,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "paths",
+    "beats": "24",
+    "theme": "synth",
+    "font": "poppins",
+    "grid": "grid",
+    "shake": "1.0",
+    "glow": "1.0",
+    "chip": "pill",
+    "maze": "dijkstra-greedy-astar",
+    "opener": "punch",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-08",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_race_313271.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "race",
+   "seed": 313271,
+   "window": [
+    67.12,
+    82.67
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "sorts",
+    "beats": "24",
+    "theme": "paper",
+    "font": "montserrat",
+    "grid": "grid",
+    "shake": "0.6",
+    "glow": "0.6",
+    "chip": "pill",
+    "lineup": "mixed",
+    "bars_look": "bars",
+    "opener": "typed",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.48,
+    "bass": 0.72,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
