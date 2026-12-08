@@ -99,18 +99,18 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-10T12:12:00-05:00"
         }
       ],
       "captions": {
         "instagram": "museums are better zoomed in\nart history · public domain art · museum · art details\n🎧 Won't Be the Same Again – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
