@@ -8,19 +8,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 211.0,
+          "value": 213.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 166.0,
+          "value": 168.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 3.0,
+          "value": 4.0,
           "unit": "count"
         },
         {
@@ -44,19 +44,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 4.448,
+          "value": 4.527,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 12.973366666666667,
+          "value": 13.356850000000001,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 71.4,
+          "value": 71.2,
           "unit": "count"
         },
         {
@@ -67,7 +67,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-263e6977-d862-47ad-a9cc-77a813ce4c38": {
       "post_id": "igo-263e6977-d862-47ad-a9cc-77a813ce4c38",
@@ -77,13 +77,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 205.0,
+          "value": 206.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 165.0,
+          "value": 166.0,
           "unit": "count"
         },
         {
@@ -113,19 +113,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 4.043,
+          "value": 4.023,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 11.794966666666667,
+          "value": 11.803316666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 79.4,
+          "value": 79.5,
           "unit": "count"
         },
         {
@@ -136,7 +136,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-f32f9d55-2e90-4369-b6c2-8ced6aa7602e": {
       "post_id": "igo-f32f9d55-2e90-4369-b6c2-8ced6aa7602e",
@@ -146,13 +146,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 142.0,
+          "value": 143.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 125.0,
+          "value": 126.0,
           "unit": "count"
         },
         {
@@ -182,19 +182,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 3.241,
+          "value": 3.223,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 6.96955,
+          "value": 6.983983333333334,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 69.0,
+          "value": 69.2,
           "unit": "count"
         },
         {
@@ -205,7 +205,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-3fa3316d-5420-47b1-a714-a3d8f86ed594": {
       "post_id": "igo-3fa3316d-5420-47b1-a714-a3d8f86ed594",
@@ -215,13 +215,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 126.0,
+          "value": 127.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 107.0,
+          "value": 108.0,
           "unit": "count"
         },
         {
@@ -251,19 +251,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 3.206,
+          "value": 3.19,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 5.93145,
+          "value": 5.956116666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 74.8,
+          "value": 75.0,
           "unit": "count"
         },
         {
@@ -274,7 +274,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-738d7f20-3bde-4727-beb7-da8d8ef39701": {
       "post_id": "igo-738d7f20-3bde-4727-beb7-da8d8ef39701",
@@ -284,13 +284,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 164.0,
+          "value": 166.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 124.0,
+          "value": 126.0,
           "unit": "count"
         },
         {
@@ -320,19 +320,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 3.924,
+          "value": 3.9450000000000003,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 9.09165,
+          "value": 9.271416666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 67.6,
+          "value": 67.4,
           "unit": "count"
         },
         {
@@ -343,7 +343,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-fd7cf7ea-5ca4-4b5c-9372-77d3bc65cac9": {
       "post_id": "igo-fd7cf7ea-5ca4-4b5c-9372-77d3bc65cac9",
@@ -353,13 +353,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 112.0,
+          "value": 113.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 102.0,
+          "value": 103.0,
           "unit": "count"
         },
         {
@@ -389,19 +389,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 2.504,
+          "value": 2.492,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 4.3418833333333335,
+          "value": 4.3610500000000005,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 78.8,
+          "value": 79.0,
           "unit": "count"
         },
         {
@@ -412,7 +412,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-e690326f-a46a-48e8-a382-39a4c6912820": {
       "post_id": "igo-e690326f-a46a-48e8-a382-39a4c6912820",
@@ -422,13 +422,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 139.0,
+          "value": 140.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 120.0,
+          "value": 121.0,
           "unit": "count"
         },
         {
@@ -458,19 +458,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 3.786,
+          "value": 3.761,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 8.07835,
+          "value": 8.08735,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 71.1,
+          "value": 71.3,
           "unit": "count"
         },
         {
@@ -481,7 +481,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-fe852d99-ebe4-4094-acf5-cd1548cc1f13": {
       "post_id": "igo-fe852d99-ebe4-4094-acf5-cd1548cc1f13",
@@ -491,13 +491,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 121.0,
+          "value": 122.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 104.0,
+          "value": 105.0,
           "unit": "count"
         },
         {
@@ -527,19 +527,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 2.585,
+          "value": 2.568,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 4.653300000000001,
+          "value": 4.666733333333333,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 82.4,
+          "value": 82.6,
           "unit": "count"
         },
         {
@@ -550,7 +550,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-81c7281c-d4ae-4fee-9ce0-1fe00d70526c": {
       "post_id": "igo-81c7281c-d4ae-4fee-9ce0-1fe00d70526c",
@@ -560,13 +560,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 168.0,
+          "value": 169.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 134.0,
+          "value": 135.0,
           "unit": "count"
         },
         {
@@ -596,19 +596,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 2.58,
+          "value": 2.569,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 6.40925,
+          "value": 6.424616666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 81.2,
+          "value": 81.3,
           "unit": "count"
         },
         {
@@ -619,7 +619,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-dd992040-9e1b-4dab-9e22-6f6179636f02": {
       "post_id": "igo-dd992040-9e1b-4dab-9e22-6f6179636f02",
@@ -629,13 +629,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 119.0,
+          "value": 120.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 105.0,
+          "value": 106.0,
           "unit": "count"
         },
         {
@@ -665,19 +665,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 2.2840000000000003,
+          "value": 2.281,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 4.26435,
+          "value": 4.296466666666666,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 85.7,
+          "value": 85.8,
           "unit": "count"
         },
         {
@@ -688,7 +688,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-2941392b-31e7-4cc5-9f36-a3010af7c110": {
       "post_id": "igo-2941392b-31e7-4cc5-9f36-a3010af7c110",
@@ -698,13 +698,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 208.0,
+          "value": 209.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 189.0,
+          "value": 190.0,
           "unit": "count"
         },
         {
@@ -734,19 +734,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 3.826,
+          "value": 3.875,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 12.117366666666667,
+          "value": 12.337133333333334,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 66.8,
+          "value": 66.5,
           "unit": "count"
         },
         {
@@ -757,7 +757,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-1debd737-5ab4-4424-be60-2659af275957": {
       "post_id": "igo-1debd737-5ab4-4424-be60-2659af275957",
@@ -826,7 +826,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-a027592c-f3f0-4a27-b6e9-0622ab63eecd": {
       "post_id": "igo-a027592c-f3f0-4a27-b6e9-0622ab63eecd",
@@ -836,13 +836,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 151.0,
+          "value": 153.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 124.0,
+          "value": 125.0,
           "unit": "count"
         },
         {
@@ -872,19 +872,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 3.871,
+          "value": 3.9250000000000003,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 8.00135,
+          "value": 8.1773,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 72.6,
+          "value": 72.0,
           "unit": "count"
         },
         {
@@ -895,7 +895,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-a5722f99-141d-4b4b-bc7c-3615a0aa4320": {
       "post_id": "igo-a5722f99-141d-4b4b-bc7c-3615a0aa4320",
@@ -964,7 +964,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-a1f198ec-7474-4f14-ae32-efc973041b05": {
       "post_id": "igo-a1f198ec-7474-4f14-ae32-efc973041b05",
@@ -1033,7 +1033,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-d4846f4d-3d65-4e09-9d48-26f087f6f12b": {
       "post_id": "igo-d4846f4d-3d65-4e09-9d48-26f087f6f12b",
@@ -1102,7 +1102,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-562ac3c7-50fb-432e-b016-a887e7cb32ff": {
       "post_id": "igo-562ac3c7-50fb-432e-b016-a887e7cb32ff",
@@ -1112,19 +1112,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 200.0,
+          "value": 202.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 169.0,
+          "value": 170.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 6.0,
+          "value": 7.0,
           "unit": "count"
         },
         {
@@ -1148,19 +1148,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 3.59,
+          "value": 3.628,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 10.352633333333333,
+          "value": 10.522350000000001,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 66.5,
+          "value": 66.1,
           "unit": "count"
         },
         {
@@ -1171,7 +1171,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-697c832a-b291-4cbd-9e08-09d1506a812e": {
       "post_id": "igo-697c832a-b291-4cbd-9e08-09d1506a812e",
@@ -1240,7 +1240,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-786c3368-4a7c-401b-ab8a-a513d64c908d": {
       "post_id": "igo-786c3368-4a7c-401b-ab8a-a513d64c908d",
@@ -1309,7 +1309,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-eb90c203-0e9d-465f-88b6-325c3cd032e9": {
       "post_id": "igo-eb90c203-0e9d-465f-88b6-325c3cd032e9",
@@ -1319,13 +1319,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 232.0,
+          "value": 234.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 168.0,
+          "value": 169.0,
           "unit": "count"
         },
         {
@@ -1355,19 +1355,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 3.484,
+          "value": 3.515,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 10.277833333333334,
+          "value": 10.429616666666668,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 69.9,
+          "value": 69.5,
           "unit": "count"
         },
         {
@@ -1378,7 +1378,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-1c7cab04-4ec2-45e2-8bbb-334a16496b73": {
       "post_id": "igo-1c7cab04-4ec2-45e2-8bbb-334a16496b73",
@@ -1388,13 +1388,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1134.0,
+          "value": 1135.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 940.0,
+          "value": 942.0,
           "unit": "count"
         },
         {
@@ -1424,13 +1424,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 4.41,
+          "value": 4.414,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 70.57033333333334,
+          "value": 70.70005,
           "unit": "count"
         },
         {
@@ -1447,7 +1447,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-7d25fcda-3f94-4175-b994-a58182c64697": {
       "post_id": "igo-7d25fcda-3f94-4175-b994-a58182c64697",
@@ -1516,7 +1516,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-2c9d042d-2934-4bb7-8d14-e4f050acbf37": {
       "post_id": "igo-2c9d042d-2934-4bb7-8d14-e4f050acbf37",
@@ -1585,7 +1585,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-f7b85b5e-ac89-437b-989f-124211a2fb7c": {
       "post_id": "igo-f7b85b5e-ac89-437b-989f-124211a2fb7c",
@@ -1654,7 +1654,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-30e35135-3be6-4b49-ab07-dd60b7c814db": {
       "post_id": "igo-30e35135-3be6-4b49-ab07-dd60b7c814db",
@@ -1723,7 +1723,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-ca533c13-3c72-439c-8c51-26850b4c412f": {
       "post_id": "igo-ca533c13-3c72-439c-8c51-26850b4c412f",
@@ -1792,7 +1792,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-b3e77abf-e5f9-4864-81e6-7dbd721bbe6e": {
       "post_id": "igo-b3e77abf-e5f9-4864-81e6-7dbd721bbe6e",
@@ -1861,7 +1861,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-b5f59007-2a91-418f-8324-b056bbfb1db5": {
       "post_id": "igo-b5f59007-2a91-418f-8324-b056bbfb1db5",
@@ -1871,13 +1871,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1650.0,
+          "value": 1652.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1224.0,
+          "value": 1225.0,
           "unit": "count"
         },
         {
@@ -1907,19 +1907,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 4.33,
+          "value": 4.328,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 88.69415000000001,
+          "value": 88.73700000000001,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 66.1,
+          "value": 66.2,
           "unit": "count"
         },
         {
@@ -1930,7 +1930,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-0522f1fc-e20b-4fe3-b38d-989bdb1155a3": {
       "post_id": "igo-0522f1fc-e20b-4fe3-b38d-989bdb1155a3",
@@ -1999,7 +1999,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-626f9650-9b0f-479d-8d7a-c8242cda34ac": {
       "post_id": "igo-626f9650-9b0f-479d-8d7a-c8242cda34ac",
@@ -2068,7 +2068,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-66cc8e82-ec8c-479b-a830-258b404c0cde": {
       "post_id": "igo-66cc8e82-ec8c-479b-a830-258b404c0cde",
@@ -2078,7 +2078,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1818.0,
+          "value": 1819.0,
           "unit": "count"
         },
         {
@@ -2114,19 +2114,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 6.748,
+          "value": 6.744,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 180.5302,
+          "value": 180.5406,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 49.2,
+          "value": 49.3,
           "unit": "count"
         },
         {
@@ -2137,7 +2137,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-2d9e2879-be65-437d-b675-2b3691997bd2": {
       "post_id": "igo-2d9e2879-be65-437d-b675-2b3691997bd2",
@@ -2206,7 +2206,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-6034acf4-f32e-4472-b8e2-7658f0496abd": {
       "post_id": "igo-6034acf4-f32e-4472-b8e2-7658f0496abd",
@@ -2275,7 +2275,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-c643e5c0-8154-4ce9-8072-eb89de699b52": {
       "post_id": "igo-c643e5c0-8154-4ce9-8072-eb89de699b52",
@@ -2344,7 +2344,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-d1208d88-a7b7-4741-97af-8451713fcc2c": {
       "post_id": "igo-d1208d88-a7b7-4741-97af-8451713fcc2c",
@@ -2354,7 +2354,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 2018.0,
+          "value": 2019.0,
           "unit": "count"
         },
         {
@@ -2390,13 +2390,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 5.206,
+          "value": 5.203,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 121.39746666666667,
+          "value": 121.41151666666667,
           "unit": "count"
         },
         {
@@ -2413,7 +2413,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-44f3a0c1-9769-49ec-8b37-d5e716bb3384": {
       "post_id": "igo-44f3a0c1-9769-49ec-8b37-d5e716bb3384",
@@ -2423,13 +2423,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1441.0,
+          "value": 1442.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1058.0,
+          "value": 1059.0,
           "unit": "count"
         },
         {
@@ -2459,19 +2459,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 4.933,
+          "value": 4.928,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 86.41256666666668,
+          "value": 86.41845,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 55.7,
+          "value": 55.8,
           "unit": "count"
         },
         {
@@ -2482,7 +2482,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-5e0f5a63-59b5-4bcf-aa67-fa3e1ea35d74": {
       "post_id": "igo-5e0f5a63-59b5-4bcf-aa67-fa3e1ea35d74",
@@ -2492,19 +2492,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1679.0,
+          "value": 1744.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1450.0,
+          "value": 1528.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 17.0,
+          "value": 18.0,
           "unit": "count"
         },
         {
@@ -2528,19 +2528,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 5.966,
+          "value": 5.948,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 143.49496666666667,
+          "value": 150.50483333333335,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 54.7,
+          "value": 55.2,
           "unit": "count"
         },
         {
@@ -2551,7 +2551,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-d66d60e0-e96b-469b-a7c5-01588af580dc": {
       "post_id": "igo-d66d60e0-e96b-469b-a7c5-01588af580dc",
@@ -2561,13 +2561,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 2137.0,
+          "value": 2142.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1546.0,
+          "value": 1549.0,
           "unit": "count"
         },
         {
@@ -2597,19 +2597,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 5.176,
+          "value": 5.166,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 133.2142166666667,
+          "value": 133.30285,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 52.7,
+          "value": 52.8,
           "unit": "count"
         },
         {
@@ -2620,7 +2620,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-35c0278e-4b15-45b5-9c93-6c92ed290a0c": {
       "post_id": "igo-35c0278e-4b15-45b5-9c93-6c92ed290a0c",
@@ -2630,19 +2630,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1476.0,
+          "value": 1512.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1253.0,
+          "value": 1286.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 30.0,
+          "value": 32.0,
           "unit": "count"
         },
         {
@@ -2660,25 +2660,25 @@
         {
           "type": "saves",
           "name": "Saves",
-          "value": 14.0,
+          "value": 15.0,
           "unit": "count"
         },
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 5.434,
+          "value": 5.438,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 115.11596666666667,
+          "value": 118.3888,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 60.0,
+          "value": 60.2,
           "unit": "count"
         },
         {
@@ -2689,7 +2689,7 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     },
     "igo-b346a6ab-ea9d-4a11-ac39-e55811c21f53": {
       "post_id": "igo-b346a6ab-ea9d-4a11-ac39-e55811c21f53",
@@ -2758,7 +2758,76 @@
         }
       ],
       "account": "tinycode_ig",
-      "fetched_at": "2026-12-08T19:34:45.098663Z"
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
+    },
+    "igo-f1216c2d-7d2f-45a3-9378-e94deb12d285": {
+      "post_id": "igo-f1216c2d-7d2f-45a3-9378-e94deb12d285",
+      "service": "instagram",
+      "sent_at": "2026-12-08T20:11:53.586374Z",
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 1332.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 1073.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 14.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 8.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 5.9,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 105.92293333333333,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 49.6,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
+      "account": "tinycode_ig",
+      "fetched_at": "2026-12-08T22:36:06.869196Z"
     }
   }
 }
