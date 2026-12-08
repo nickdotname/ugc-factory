@@ -42,9 +42,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e25020c0-4c6f-4bcc-8a91-a6c957a55180",
           "last_error": null,
           "scheduled_for": "2026-12-08T12:26:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "same input. very different afternoons\n[sorting visualized] [algorithms] [coding] [computer science]\n🎧 Notta Problem – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
