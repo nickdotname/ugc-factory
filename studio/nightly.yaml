@@ -77,6 +77,10 @@ targets:
     # the libraries' tape stock from being booked (src/cli.py _retired_clips).
     per_night: 0               # 1 until 2026-11-29, 3 until 2026-11-27 (4 before, 7 before that)
     join: 40
+  - campaign: nostalgia     # nostalgia.hub.vhs, 2026-12-08: bright liminal places built in Blender, a slow push toward the one thing in them
+    style: dream            # studio/dream_video.py + studio/dream/scenes.py (doorway, hill, pool); docs/brain/reviews/2026-12-08.md
+    per_night: 1            # one Cycles still a video (minutes on the runner's CPU); the two fact reels a day go on as before
+    join: 15
   - campaign: nick_studio   # Loose Change (formerly nickdotname, through Buffer): kinetic type, its own look, unlike close__quarters and dylancantor23
     style: type
     per_night: 1               # 4 until 2026-11-25: type videos median ~20; one a day while the account is checked

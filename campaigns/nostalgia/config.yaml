@@ -68,7 +68,7 @@ accounts:
   names: [nostalgia_ig]
 
 posting:
-  posts_per_day: 1            # tapes: none from 2026-11-29 (auto_fill false; studio/nightly.yaml liminal per_night 0). Fact reels (2 a day, factreel.yml) are the account
+  posts_per_day: 1            # 2026-12-08: one `dream` video a day (studio/nightly.yaml). The old tapes: none since 2026-11-29. Fact reels (2 a day, factreel.yml) go on beside it
   # 2026-11-28: the old tapes are dead (0 test batches in 9 since 11-26, median 5 views); the fact reels about a thing
   # (a toy, a shop, a game) are not (6 of 6 batches, 223-255 views). The one tape a day is a last test of the new tape
   # (second-person line, the lights die in second 1), none of which has posted yet: if its first 5 get no batch
@@ -179,7 +179,7 @@ selection:
   performance_weight: 0.5
   performance_statistic: mean
   # false = post ONLY what lineup.yaml spells out.
-  auto_fill: false           # 2026-11-29: no tapes (17 since 11-25, no test batch); fact reels are posted by factreel.yml, not render
+  auto_fill: true            # 2026-12-08: on again for the `dream` videos (1 a day). Off 2026-11-29 for the old tapes, which stay unbooked: liminal is per_night 0 (src/cli.py _retired_clips)
 
 # Legacy single-channel binding. Fan-out posts through accounts.yaml; this
 # only decides which network's limits captions are checked against first.
