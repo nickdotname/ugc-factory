@@ -61,8 +61,8 @@ def test_nightly_yaml_caps_band_pieces_on_both_niche_pages():
     assert cinema["per_night"] == 0 and not cinema.get("keep_stock")     # the old format is retired, stock too
     (band,) = _targets("cq_band", "cover_band")
     assert band["per_night"] >= 1
-    # 2026-12-08: built, and off until Dylan has said yes to the samples
-    assert band.get("paused") and set(cover["retire"]["scene"]) == CV.BAND and "band" in glitch["retire"]["source"]
+    # 2026-12-08: Dylan saw the samples and said yes: on, under the cap
+    assert not band.get("paused") and not cover.get("retire") and "band" not in glitch["retire"]["source"]
 
 
 def test_knobs_exclude_redraws_from_the_rest():
