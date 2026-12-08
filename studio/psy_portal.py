@@ -35,7 +35,7 @@ class Portal:
         c = [sat(colour(h % 1.0)) for h in hues]
         black, white = np.zeros(3, np.float32), np.ones(3, np.float32)
         self.cols = np.stack([black, c[0], white, c[1], black, c[2]]).astype(np.float32)
-        self.turns = max(4, int(round(n / fps * 1.6)))                       # whole rings that pass over the video
+        self.turns = 6 * max(1, int(round(n / fps * 1.6 / 6)))               # rings that pass over the video: a whole turn of the six colours, so it loops
         self.twist = float(rng.choice([-1, 1])) * float(rng.uniform(0.25, 0.6))
         self.petal = float(rng.uniform(0.16, 0.3)); self.rays = self.sym * int(rng.choice([2, 3]))
         self.beats = sorted(int(b) for b in beats) or list(range(0, n, 15))
