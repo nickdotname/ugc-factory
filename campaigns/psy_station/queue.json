@@ -95,12 +95,22 @@
         "kw": "brackets"
       },
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "psychedelic_station_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-10T17:53:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "screensavers wish they moved like this\n[moire pattern] [psychedelic art] [trippy visuals] [music visualizer]\n🎧 Notta Problem – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
