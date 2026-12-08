@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T15:48:03.104651Z",
+  "generated_at": "2026-12-08T08:33:44.780252Z",
   "items": [
     {
       "id": "19fd30a9-a0ad-4e00-b868-ea0e563a057e",
@@ -59,79 +59,22 @@
       "last_error": null
     },
     {
-      "id": "78202d2b-ebee-424f-bbd9-6a64bf2c1f87",
-      "scheduled_for": "2026-12-07T12:33:00-05:00",
-      "rendered_at": "2026-12-07T15:48:03.104651Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-07/78202d2b-ebee-424f-bbd9-6a64bf2c1f87.mp4",
-      "caption": "sound on. the beat gives it away\ncounting test · fireworks · pixel art · 8 bit\n🎧 Won't Be the Same Again – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "id": "2ceb7640-27e3-4c7d-ab7d-2ab7e79b8ace",
+      "scheduled_for": "2026-12-08T12:33:00-05:00",
+      "rendered_at": "2026-12-08T08:33:44.780252Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-08/2ceb7640-27e3-4c7d-ab7d-2ab7e79b8ace.mp4",
+      "caption": "the answer is hiding in the song\nmemory test · memory game · pixel art · 8 bit\n🎧 Notta Problem – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_06.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.54,
-        "anchor_y": 0.67,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Won't Be the Same Again by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": null,
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-80ba9389-f077-4a40-b1b5-eb2b4c7ce749",
-          "last_error": null,
-          "scheduled_for": "2026-12-08T12:33:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "sound on. the beat gives it away\ncounting test · fireworks · pixel art · 8 bit\n🎧 Won't Be the Same Again – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Won't Be the Same Again"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "9756a603-24aa-45be-bb31-288d0267ab08",
-      "scheduled_for": "2026-12-07T16:13:00-05:00",
-      "rendered_at": "2026-12-07T08:34:07.067902Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-07/9756a603-24aa-45be-bb31-288d0267ab08.mp4",
-      "caption": "it gets faster when the drums do\n🎧 Notta Problem – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.725,
-        "anchor_y": 0.73,
+        "anchor_x": 0.489,
+        "anchor_y": 0.328,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -147,25 +90,64 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Notta Problem by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": null,
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-66c4df70-82f3-4e08-bc97-ecb4e3b1b58a",
-          "last_error": null,
-          "scheduled_for": "2026-12-08T16:13:00-05:00"
-        }
-      ],
+      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 9500,
+      "posts": [],
       "captions": {
-        "instagram": "it gets faster when the drums do\n🎧 Notta Problem – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nNotta Problem is out now. link in bio to stream it"
+        "instagram": "the answer is hiding in the song\nmemory test · memory game · pixel art · 8 bit\n🎧 Notta Problem – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "102033e5-dbf2-4834-a802-c8922fdc865e",
+      "scheduled_for": "2026-12-08T16:13:00-05:00",
+      "rendered_at": "2026-12-08T08:33:44.780252Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-08/102033e5-dbf2-4834-a802-c8922fdc865e.mp4",
+      "caption": "everything here moves on a kick or a snare\n🎧 Won't Be the Same Again – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.477,
+        "anchor_y": 0.577,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 12500,
+      "posts": [],
+      "captions": {
+        "instagram": "everything here moves on a kick or a snare\n🎧 Won't Be the Same Again – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nWon't Be the Same Again is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
