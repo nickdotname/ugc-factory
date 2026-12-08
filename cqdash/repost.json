@@ -8,8 +8,8 @@
    "what": "groove · scoop · pink",
    "posted": "2026-12-08T00:01:22.388055Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/8e21d715-4824-4432-942e-3b30a15b3295.mp4",
-   "score": 139.9,
-   "views": 13589,
+   "score": 140.3,
+   "views": 13626,
    "shares": 0,
    "saves": 1
   },
@@ -44,8 +44,8 @@
    "what": "groove · swirl · sand",
    "posted": "2026-12-07T19:37:44.748465Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/06d5c970-b75f-4f4b-ac76-9b99177f3177.mp4",
-   "score": 51.2,
-   "views": 4716,
+   "score": 51.9,
+   "views": 4787,
    "shares": 0,
    "saves": 1
   },
@@ -62,14 +62,26 @@
    "saves": 7
   },
   {
+   "handle": "physics.bounce.lab",
+   "song": "Prologue: Before",
+   "style": "physics",
+   "what": "rings",
+   "posted": "2026-12-08T00:07:28.194480Z",
+   "video": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-05/e5cd048e-147d-4ed1-8723-9ca8f87acace.mp4",
+   "score": 50.3,
+   "views": 4631,
+   "shares": 0,
+   "saves": 1
+  },
+  {
    "handle": "digital.petri.dish",
    "song": "Prologue: Before",
    "style": "satisfy",
    "what": "groove · pour · foam",
    "posted": "2026-12-07T22:57:52.647742Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-06/a9414656-124a-4dd3-b5ed-72dbbd70cdcd.mp4",
-   "score": 49.4,
-   "views": 4944,
+   "score": 49.5,
+   "views": 4949,
    "shares": 0,
    "saves": 0
   },
@@ -84,18 +96,6 @@
    "views": 1190,
    "shares": 0,
    "saves": 9
-  },
-  {
-   "handle": "tiny.code.loops",
-   "song": "Talk",
-   "style": "tinycode",
-   "what": "tiles",
-   "posted": "2026-12-08T02:47:40.755933Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-07/364ad3ee-2255-4e63-8eff-e194480ef30d.mp4",
-   "score": 41.2,
-   "views": 2119,
-   "shares": 1,
-   "saves": 3
   }
  ]
 }
