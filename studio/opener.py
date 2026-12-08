@@ -69,6 +69,7 @@ MENU = {
     'tests8':   ['none', 'hit', 'punch'],         # no 3-2-1: every test has its own countdown to the answer
     'toon':     ['none', 'hit', 'punch'],
     'zoom':     ['none', 'punch', 'sweep'],       # the painting settles; a gallery light glints across the varnish
+    'dream':    ['none', 'sweep', 'punch'],       # nostalgia.hub.vhs dream: a light passes over the place; the picture settles
     'reveal':   ['none', 'typed', 'punch'],       # "$ draw --fourier --circles 3" (never the country: that is the payoff)
     'psy':      ['none', 'hit', 'sweep'],
     'type':     ['none', 'hit', 'punch'],
