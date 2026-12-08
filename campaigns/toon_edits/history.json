@@ -977,8 +977,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-8594a84a-c9be-42a8-bb10-9cb944bf4126",
+      "post_ids": {
+        "toon_ig": "igo-8594a84a-c9be-42a8-bb10-9cb944bf4126"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
