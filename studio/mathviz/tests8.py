@@ -17,6 +17,9 @@ tense middle and a reveal:
   count   COUNT THE FIREWORKS: one bursts on every snare of the stretch (each rocket launched so it bursts exactly on
           the snare), high in the sky only; while you count, the world's small lights (window lights, string lights,
           antenna blinks, dust) are turned down so nothing else looks like a burst. HOW MANY? then a replay that tallies them.
+  tap     TAP ALONG (2026-12-08, half the videos): the song's kicks fall down a left lane and its snares down a right
+          one, each reaching the line on the frame it sounds; level 1 left hand (kicks), level 2 both, level 3 the notes
+          vanish halfway down; a running tally of hits, then DID YOU KEEP UP?
   beat    EARLY OR LATE? a creature bounces on a drum, landing exactly on every hit; the last landing is moved 3-4
           frames early or late, or left on time. Reveal: a slow-motion timeline of the hit and the landing, in ms.
 
@@ -33,12 +36,15 @@ from pix8 import (World, LW, LH, GY, INK, BY, ramp, solid, glow, title, tmask, d
 
 SLUG, B0, SEED = conf('talk', 96)
 _r = random.Random(SEED)
-TEST = K.pick('test', ['pause', 'cups', 'memory', 'count', 'beat'], _r, weights=[3, 3, 3, 2, 2])
+# tap (2026-12-08, docs/brain/reviews/2026-12-08.md): the page's five tests are watched, not played (median ~130 views,
+# read off the profile); the reels that lead "rhythm test" on Instagram are played with your hands ("tap the table on
+# every beat", levels, "where do you fall off?"). tap is that, made of the song's own kicks and snares. Half the videos.
+TEST = K.pick('test', ['pause', 'cups', 'memory', 'count', 'beat', 'tap'], _r, weights=[2, 2, 2, 1, 1, 8])
 WORLD_NAME = K.pick('world', ['city', 'forest', 'cave'], _r)
 if TEST == 'count' and WORLD_NAME == 'cave':            # fireworks need a sky: the cave gets the city instead
     WORLD_NAME = 'city'; K.CHOSEN['world'] = 'city'
 CRT = K.flag('crt', 0.6, _r)
-BEATS = {'pause': 26, 'cups': 25, 'memory': 28, 'count': 28, 'beat': 25}[TEST]
+BEATS = {'pause': 26, 'cups': 25, 'memory': 28, 'count': 28, 'beat': 25, 'tap': 28}[TEST]
 
 
 class HalfClock(Clock):
@@ -686,7 +692,72 @@ class Beat:
                    sub='%d MS %s THE HIT' % (self.ms, 'BEFORE' if self.off < 0 else 'AFTER'), col=ROSE if self.off < 0 else GOLD)
 
 
-T = {'pause': Pause, 'cups': Cups, 'memory': Memory, 'count': Count, 'beat': Beat}[TEST]()
+class Tap:
+    """TAP ALONG: the song's own kicks fall down the left lane and its snares down the right, each reaching the line
+    on the frame it sounds. Level 1 is the kick alone (left hand), level 2 both hands, level 3 the notes vanish
+    halfway down and you carry on from memory. A counter tallies every hit; the end asks how many you landed."""
+    LX, RX, TOP, LINE = XC - 40, XC + 40, 150, GY - 44
+    KICK, SNARE = (255, 120, 90), (110, 190, 255)
+
+    def __init__(self):
+        k0, k1 = fr(1.0), fr(25.0)
+        thin = lambda fs, gap: [f for j, f in enumerate(fs) if j == 0 or f - fs[j - 1] >= gap]
+        kicks = thin([f for f in CL.kick_frames if k0 <= f < k1], 5); snares = thin([f for f in CL.snare_frames if k0 <= f < k1], 5)
+        if len(kicks) < 8: kicks = [int(round(fr(b))) for b in range(1, 25, 2)]       # thin drums here: the beats themselves
+        if len(snares) < 5: snares = [int(round(fr(b))) for b in range(2, 25, 2)]
+        self.l2, self.l3, self.kr = 9.0, 17.0, 25.0
+        self.fall = max(14, int(round(1.5 * CL.spb * FPS)))                          # a note is on its way for a beat and a half
+        self.notes = sorted([(f, 0) for f in kicks] + [(f, 1) for f in snares if CL.beat(f) >= self.l2])
+        self.total = len(self.notes)
+
+    def level(self, k): return 1 if k < self.l2 else 2 if k < self.l3 else 3
+
+    def pad(self, c, x, col, lit, locked=False):
+        y = self.LINE
+        m = np.zeros((LH, LW), bool); m[y + 6:y + 22, x - 26:x + 26] = True
+        base = (70, 64, 96) if locked else col
+        solid(c, m, np.minimum(255, np.array(base, np.float32) * (0.75 + 0.5 * lit)), grad=0.5)
+        top = np.zeros((LH, LW), bool); top[y + 2:y + 7, x - 28:x + 28] = True
+        solid(c, top, np.minimum(255, np.array((225, 225, 240), np.float32) * (0.55 if locked else 1) + 30 * lit))
+        if not locked: glow(c, x, y + 4, 34, col, 0.75 * lit)
+
+    def stage(self, c, i, k, e):
+        lv = self.level(k); f = float(i); over = k >= self.kr
+        for x, col, lane in ((self.LX, self.KICK, 0), (self.RX, self.SNARE, 1)):
+            locked = lane == 1 and lv == 1 and not over
+            lanem = np.zeros((LH, LW), bool); lanem[self.TOP:self.LINE + 2, x - 22:x + 22] = True
+            c[lanem] = c[lanem] * 0.45 + np.array(col, np.float32) * (0.05 if locked else 0.13)
+            c[self.TOP:self.LINE + 2, x - 23] = INK; c[self.TOP:self.LINE + 2, x + 22] = INK
+            since = min([f - n for n, l in self.notes if l == lane and 0 <= f - n < 9] or [99])
+            lit = max(0.0, 1 - since / 7)
+            c[self.LINE:self.LINE + 2, x - 26:x + 26] = np.minimum(255, np.array((235, 235, 250), np.float32) * (0.6 + 0.4 * lit) * (0.5 if locked else 1))
+            self.pad(c, x, col, lit, locked)
+            if since < 9:                                  # the hit: a ring off the line
+                rr = 8 + since * 3; yy, xx = np.ogrid[0:LH, 0:LW]; ring = ((xx - x) / rr) ** 2 + ((yy - self.LINE) / (rr * 0.45)) ** 2
+                c[(ring <= 1) & (ring > 0.72)] = np.array((255, 244, 210), np.float32) * (1 - since / 9) + c[(ring <= 1) & (ring > 0.72)] * (since / 9)
+        if over: return
+        for n, lane in self.notes:                          # the notes on their way down
+            u = 1 - (n - f) / self.fall
+            if not (0 <= u <= 1): continue
+            if self.level(CL.beat(n)) == 3 and u > 0.5: continue      # level 3: gone for the second half of the fall
+            x = self.LX if lane == 0 else self.RX; y = int(self.TOP + u * (self.LINE - self.TOP)); col = self.KICK if lane == 0 else self.SNARE
+            m = disc_mask(x, y, 9); solid(c, m, col, hi=(255, 240, 220), grad=0.4); c[y - 4:y - 2, x - 4:x - 1] = WHITE
+            if self.level(CL.beat(n)) == 3 and u > 0.38: tint(c, m, (20, 14, 34), (u - 0.38) / 0.12)
+
+    def hud(self, c, i, k):
+        done = sum(1 for n, _l in self.notes if n <= i)
+        if k >= self.kr:
+            header(c, 'DID YOU', 'KEEP UP?', sub='%d HITS  HOW MANY WERE YOURS' % self.total, col=MINT); return
+        lv = self.level(k)
+        header(c, 'TAP ALONG', sub='TAP THE TABLE ON EVERY HIT')
+        what = {1: 'LEVEL 1  LEFT HAND', 2: 'LEVEL 2  BOTH HANDS', 3: 'LEVEL 3  THEY VANISH'}[lv]
+        fresh = (k - {1: 0.0, 2: self.l2, 3: self.l3}[lv]) < 1.0 and int(k * 4) % 2 == 0      # the new level blinks in
+        title(c, what, XC, 112, 1, GOLD if not fresh else WHITE, plate=(20, 14, 34))
+        title(c, 'LEFT', self.LX, self.LINE + 28, 1, self.KICK); title(c, 'RIGHT', self.RX, self.LINE + 28, 1, self.SNARE if lv > 1 else (120, 116, 150))
+        title(c, 'HITS %d / %d' % (done, self.total), XC, 128, 1, (220, 226, 255))
+
+
+T = {'pause': Pause, 'cups': Cups, 'memory': Memory, 'count': Count, 'beat': Beat, 'tap': Tap}[TEST]()
 VIG = np.clip(1.12 - 0.55 * (((np.arange(LW)[None, :] - LW / 2) / LW) ** 2 * 2 + ((np.arange(LH)[:, None] - LH / 2) / LH) ** 2 * 1.4), 0.6, 1.0)[..., None].astype(np.float32)
 _yy, _xx = np.mgrid[0:LH, 0:LW]
 _box = np.exp(-np.maximum(0, np.abs(_xx - XC) - 80) ** 2 / 300.0) * np.exp(-np.maximum(0, np.abs(_yy - 248) - 92) ** 2 / 300.0)
