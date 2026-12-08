@@ -99,9 +99,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f1216c2d-7d2f-45a3-9378-e94deb12d285",
           "last_error": null,
           "scheduled_for": "2026-12-08T15:07:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "made of trigonometry and a kick drum\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #mathart #python\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
