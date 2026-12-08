@@ -42,9 +42,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d286e4a1-6cee-48aa-9018-759e8b9cd45c",
           "last_error": null,
           "scheduled_for": "2026-12-08T21:23:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "the planet's shakes, timed to the kicks. the dates are real.\n[earthquake data] [seismic activity] [data visualization] [earth]\n🎧 Myth of Sisyphus – @close__quarters #dataviz #datavisualization #earth #earthquake #maps\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
