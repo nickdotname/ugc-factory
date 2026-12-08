@@ -213,9 +213,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f750c9ed-2e53-402c-8779-d9253acbff56",
           "last_error": null,
           "scheduled_for": "2026-12-08T19:40:00-05:00"
         }
@@ -224,7 +224,7 @@
         "instagram": "two people watching the same screen can see two different things here\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
