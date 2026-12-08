@@ -71,7 +71,10 @@ class TestGlitch:
 
     def test_mosh_is_a_transition_by_default_and_duotone_off(self):
         G = self.G
-        assert G.MODES == ['transition', 'bed'] and G.TRANSITION == 15          # half a second at 30 fps
+        assert G.MODES == ['transition', 'bed', 'full'] and G.TRANSITION == 15   # half a second at 30 fps
+        # 2026-12-08: `full` (one long melt, the reference pages' look) leads; `bed` only when forced (the band)
+        assert G.MODE_ODDS[G.MODES.index('full')] > G.MODE_ODDS[G.MODES.index('transition')] > G.MODE_ODDS[G.MODES.index('bed')] == 0
+        assert hasattr(G.Video, 'full_step') and G.FULL_CLEAN <= 30
         assert G.TONE_ODDS[G.TONES.index('duotone')] == 0
         assert G.MIN_SHOT >= 60 and G.FIRST_SHOT >= G.MIN_SHOT                  # shots of 2 s and more; the first longer
         t = target('glitch_archive', 'glitch')

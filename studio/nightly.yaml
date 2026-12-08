@@ -92,7 +92,7 @@ targets:
     retire: {topic: [derivative]}                    # the weakest topic in the 2026-11-26 review (fourier 3 / zeta 3 / fold 2 / sci8 1 is the renderer's menu weight)
     per_night: 5
     join: 40
-  - campaign: glitch_archive  # glitch.archive: NASA footage and our own (Rocket League, Nick's NYC), clean shots with a mosh on the cut (studio/glitch_video.py)
+  - campaign: glitch_archive  # glitch.archive: NASA footage and our own (Rocket League, Nick's NYC), a plain shot then one long datamosh (mode full, 2026-12-08; studio/glitch_video.py)
     style: glitch
     # 2026-11-27 (docs/brain/reviews/2026-11-26, archive.md 3): the renderer offers only space / rocket / nyc now; the old
     # sources stay retired here so the recorded menu never forces them. Duotone made a launch mud; accent rgb got views
