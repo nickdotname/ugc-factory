@@ -99,9 +99,9 @@
         {
           "account": "psychedelic_station_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-4561db16-2d8e-4ee9-9ad5-fea43d1686e1",
           "last_error": null,
           "scheduled_for": "2026-12-11T17:53:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "a psychedelic visualiser that follows the song, not a timer\n[tunnel visuals] [psychedelic art] [trippy visuals] [music visualizer]\n🎧 Suspended – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nSuspended is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
