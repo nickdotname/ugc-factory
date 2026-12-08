@@ -38,12 +38,22 @@
         "kw": "brackets"
       },
       "cover_at_ms": 14000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nyc_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-10T18:15:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "this city has no off switch\n[new york life] [nyc memes] [living in nyc] [new york city]\n🎧 Won't Be the Same Again – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
