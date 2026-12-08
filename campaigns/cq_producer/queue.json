@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-08T08:33:34.013499Z",
+  "generated_at": "2026-12-08T15:42:44.025765Z",
   "items": [
     {
-      "id": "ac9e5ea1-afa9-41ab-bbeb-7b95e07fcf15",
+      "id": "0911d5b2-d2b9-41d5-9bd5-fb25b10b13dc",
       "scheduled_for": "2026-12-08T16:30:00-05:00",
-      "rendered_at": "2026-12-08T08:33:34.013499Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-08/ac9e5ea1-afa9-41ab-bbeb-7b95e07fcf15.mp4",
-      "caption": "Evil Close Quarters, one part at a time\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
+      "rendered_at": "2026-12-08T15:42:44.025765Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-08/0911d5b2-d2b9-41d5-9bd5-fb25b10b13dc.mp4",
+      "caption": "Subway Maintenance, one part at a time\nSubway Maintenance – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
       "title": null,
       "parts": {
-        "hook": "hook_15.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.464,
-        "anchor_y": 0.536,
+        "anchor_x": 0.726,
+        "anchor_y": 0.489,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -28,30 +28,20 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "subway_maintenance",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this is Evil Close Quarters from EDUCATION (@close__quarters)",
+      "first_comment": "Subway Maintenance – @close__quarters. EDUCATION is out now, link in bio",
       "caption_knobs": {},
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-6684f699-63d2-4c24-bbb6-6265f92f13c5",
-          "last_error": null,
-          "scheduled_for": "2026-12-09T16:30:00-05:00"
-        }
-      ],
+      "cover_at_ms": 9000,
+      "posts": [],
       "captions": {
-        "instagram": "Evil Close Quarters, one part at a time\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nstream Evil Close Quarters: link in bio"
+        "instagram": "Subway Maintenance, one part at a time\nSubway Maintenance – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nSubway Maintenance is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
