@@ -99,9 +99,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6cff3e1e-9206-4506-b927-c5b811541a6a",
           "last_error": null,
           "scheduled_for": "2026-12-08T21:12:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "a visual representation of the healing power of time\n[oddly satisfying] [satisfying video] [simulation] [generative art]\n🎧 Myth of Sisyphus – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
