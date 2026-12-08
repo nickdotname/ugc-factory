@@ -20,3 +20,32 @@ cinema-comedy:
 cinema-dream:
   - [silent film, early cinema, ascii art, public domain film]
   - [vintage film, ascii video, silent era, public domain film]
+# ASCII cover art (style cover, 2026-12-07): every video is a picture drawn in letters by the Python shown under it.
+cover:
+  - [ascii art, creative coding, generative art, python art]
+  - [ascii animation, code art, text art, creative coding]
+cover-starry:
+  - [starry night, van gogh, ascii art, creative coding]
+  - [van gogh starry night, generative art, ascii animation, python art]
+cover-wave:
+  - [great wave, hokusai, ascii art, creative coding]
+  - [great wave off kanagawa, generative art, ascii animation, python art]
+cover-great_wave:
+  - [great wave, hokusai, ascii art, creative coding]
+cover-earthrise:
+  - [earthrise, apollo 8, ascii art, creative coding]
+  - [earth from the moon, apollo 8, ascii animation, python art]
+cover-blue_marble:
+  - [blue marble, apollo 17, ascii art, creative coding]
+cover-wheat_cypresses:
+  - [van gogh, wheat field with cypresses, ascii art, creative coding]
+cover-irises:
+  - [van gogh irises, ascii art, creative coding, generative art]
+cover-scream:
+  - [the scream, edvard munch, ascii art, creative coding]
+cover-education:
+  - [ascii cover art, album cover, ascii art, creative coding]
+cover-dance:
+  - [ascii art, ascii animation, creative coding, dance]
+cover-paris:
+  - [ascii art, ascii animation, creative coding, paris]

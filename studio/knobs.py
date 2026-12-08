@@ -32,6 +32,12 @@ try:
     FORCED = {str(k): str(v) for k, v in json.loads(os.environ.get('CQ_KNOBS') or '{}').items()}
 except ValueError:
     FORCED = {}
+# Options a renderer must not draw for this video (nightly.yaml `cap:`, e.g. no band piece when the page's last three
+# videos had one): CQ_EXCLUDE='{"scene": ["dance", "education"]}'. The whole menu is still recorded.
+try:
+    EXCLUDE = {str(k): {str(o) for o in v} for k, v in json.loads(os.environ.get('CQ_EXCLUDE') or '{}').items()}
+except ValueError:
+    EXCLUDE = {}
 MENU, CHOSEN, WEIGHTS = {}, {}, {}      # WEIGHTS: the renderer's own odds for a knob, which nightly starts its learning from
 
 
@@ -46,12 +52,20 @@ def pick(name, options, rng, weights=None):
     """One of options: the forced one if nightly chose it, else a random draw (weights, or repeats, set the odds)."""
     opts = list(options)
     v = rng.choices(opts, weights=weights)[0] if weights else rng.choice(opts)
+    if name in EXCLUDE and name_of(v) in EXCLUDE[name]:        # a capped option: draw again from the rest (same dice)
+        keep = [k for k, o in enumerate(opts) if name_of(o) not in EXCLUDE[name]]
+        if keep:
+            ws = [weights[k] for k in keep] if weights else None
+            v = opts[rng.choices(keep, weights=ws)[0] if ws and sum(ws) > 0 else rng.choice(keep)]
     want = FORCED.get(name)
     if want is not None:
         on = next((o for o in opts if name_of(o) == want), None)
         if on is None:          # nightly asked for an option this renderer no longer has: say so (nightly.py drew_other)
             import sys
             print('knobs: %s=%s is not on the menu %s; drew %s' % (name, want, [name_of(o) for o in opts], name_of(v)), file=sys.stderr)
+        elif name in EXCLUDE and name_of(on) in EXCLUDE[name]:
+            import sys
+            print('knobs: %s=%s is capped tonight (CQ_EXCLUDE); drew %s' % (name, want, name_of(v)), file=sys.stderr)
         else: v = on
     MENU[name] = list(dict.fromkeys(name_of(o) for o in opts))
     CHOSEN[name] = name_of(v)

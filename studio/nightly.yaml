@@ -54,6 +54,11 @@ targets:
     per_night: 0               # 1 from 2026-11-28 to 12-06 (see cursor); its stock stays bookable
     keep_stock: true
     join: 20
+  - campaign: cq_band       # close__quarters: ASCII cover art from the band's own cover and footage (studio/cover_band_video.py), every one a trial reel
+    style: cover_band
+    paused: true               # 2026-12-08: built and waiting for Dylan's yes on the samples (are the band pieces processed enough?)
+    per_night: 1               # 2026-12-07 (Dylan): an extra style beside lofi; campaigns/cq_band style_quota {lofi: 1, cover_band: 1}
+    join: 16
   - campaign: cq_producer   # dylancantor23: the same music-video clips (band footage is allowed here), as trial reels
     style: mv
     per_night: 0               # 1 from 2026-11-28 to 12-06; dylancantor23 is 1 a day now (producer), this stock stays bookable
@@ -93,7 +98,10 @@ targets:
     # 2026-11-27 (docs/brain/reviews/2026-11-26, archive.md 3): the renderer offers only space / rocket / nyc now; the old
     # sources stay retired here so the recorded menu never forces them. Duotone made a launch mud; accent rgb got views
     # with no keeps; main track 38 median over 5.
-    retire: {source: [water, nature, city, archive, mixed], tone: [duotone], accent: [rgb], main: [track]}
+    # 2026-12-08: `band` is retired here until Dylan has said yes to the sample (take it out of this list to switch it on).
+    retire: {source: [water, nature, city, archive, mixed, band], tone: [duotone], accent: [rgb], main: [track]}
+    # 2026-12-07 (Dylan): source `band` (the Paris video, moshed into blocks, face-checked) at most 1 in every 4 videos
+    cap: {source: {options: [band], every: 4}}
     per_night: 1               # 2026-12-06 review: median 82; 2 until 12-06, 5 until 2026-11-26
     join: 20                   # 30 until 2026-11-27: <=10 s completed 0.35, 20-35 s 0.13
   - campaign: rocket_league  # rocket.league.lit: our Rocket League clips to the songs, straight or as montages (studio/rocket_lib.py for the clips)
@@ -141,8 +149,12 @@ targets:
     # 2026-12-06 review: jelly (n=6, median 179) and goldfish (n=4, 170, already retired by learn.py) join them; subway 612,
     # court 549, galaxy 479, bridge 308 carry the account, hoops stays.
     retire: {scene: [aurora, daisies, planet, wild, boulder, jelly, goldfish], cut: [short], palette: [mono]}   # mono: jelly as a grey statue (144)
-    per_night: 5
+    per_night: 3               # 5 until 2026-12-08: two of the five slots go to the fine-grid 3D code scenes below
     join: 30
+  - campaign: ascii_art     # ascii.terminal.dreams, 2026-12-08: lit 3D scenes in 120 x 60 letters with their code (studio/cover_ascii_video.py)
+    style: cover_ascii      # the format of the reference pages (docs/brain/research/ascii.md, third pass); campaigns/ascii_art style_quota
+    per_night: 2
+    join: 16
   - campaign: earth_data    # the real planet on the beat: satellites, airliners, earthquakes (studio/earthdata.py fetches them daily)
     style: earth
     # 2026-11-29 review: flights is the only scene with a tail (median 167, max 1,113, n=5), quakes the most posts and
@@ -186,11 +198,22 @@ targets:
     # no longer collapses to one (the reason this was 2).
     per_night: 5               # 2026-12-06 review (account median ~1,480): 2 until 12-06, 3 until 2026-11-28, 5 until 2026-11-26
     join: 30
-  - campaign: ascii_cinema  # ascii.cinema.tty: bright public-domain footage (NASA launches, Prelinger trains and machines) as coloured ASCII in a terminal (studio/cinema_video.py)
+  - campaign: ascii_cinema  # ascii.cinema.tty until 2026-12-07: bright public-domain footage as coloured ASCII in a terminal (studio/cinema_video.py)
     style: cinema
     retire: {reel: [dream]}  # 2026-12-02 (Dylan): dark 1910s-20s prints read as murky blobs in type; dream (Méliès, Nosferatu, abstract films) is off, comedy stays only for shots that pass BRIGHT_SILENT
-    per_night: 1               # 2026-12-06 review: median 50; 3 until 12-06, 5 until 2026-11-26
+    # 2026-12-07 (Dylan): retired, replaced by `cover` below (the page's weakest format, median ~50). per_night 0 with no
+    # keep_stock also retires its unposted library clips (src/cli.py _retired_clips). The renderer stays in the repo.
+    per_night: 0               # 1 from 2026-12-06, 3 until 12-06, 5 until 2026-11-26
     join: 30
+  - campaign: ascii_cinema  # ascii.cinema.tty since 2026-12-07: ASCII cover art (studio/cover_video.py): a picture in letters on top, the
+    style: cover            # Python that draws it running underneath, HUD with the song's bpm / bar / beat (after a viral reel Dylan sent)
+    # Band pieces (the EDUCATION cover, the dance cut-outs, the Paris video; heavily processed, face-checked) at most 1 in
+    # every 4 of the page's videos (Dylan, 2026-12-07; CLAUDE.md): nightly sends CQ_EXCLUDE when the last 3 had one.
+    cap: {scene: {options: [education, dance, paris], every: 4}}
+    # 2026-12-08: the band pieces are retired here until Dylan has said yes to the samples (delete this line to switch them on).
+    retire: {scene: [education, dance, paris]}
+    per_night: 2               # 1 until 2026-12-08: the new format gets two a day to learn from (campaigns/ascii_cinema/config.yaml)
+    join: 16                   # 10-15 s pieces, like the reference (cover_video.py clamps to whole bars under 15.5 s)
   - campaign: petri_dish    # digital.petri.dish: a slime-mould simulation moving to the song (studio/alife_video.py)
     style: alife
     retire: {start: [seeds, rain]}                   # only `ring` starts now (docs/brain/reviews/2026-11-26). The warm-up (CQ_WARMUP, 90 steps before

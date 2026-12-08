@@ -41,3 +41,4 @@ remotion/build/
 remotion/build.tmp/
 remotion/.bundle.lock
 studio/models/
+studio/coverart/cache/

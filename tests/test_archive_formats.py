@@ -52,7 +52,8 @@ class TestGlitch:
 
     def test_sources_are_nasa_and_our_own_footage(self):
         G = self.G
-        assert set(G.THEMES) == {'space', 'rocket', 'nyc'} and G.OWN == ('space',)
+        # band (2026-12-07, Dylan): the band's own Paris video, moshed into blocks and face-checked, at most 1 in 4 (test_cover_art.py)
+        assert set(G.THEMES) == {'space', 'rocket', 'nyc', 'band'} and G.OWN == ('space',)
         ok = dict(asset='x.mp4', title='Launch Replays of Antares Rocket with Cygnus OA-8 from Wallops.webm', key='k', query='q')
         assert G.usable(dict(ok, theme='space'))
         for theme in ('archive', 'silent', 'water', 'nature', 'city', 'toons', 'nyc_now'):

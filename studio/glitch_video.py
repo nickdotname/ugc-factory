@@ -77,9 +77,14 @@ W, H, FPS = 1080, 1920, 30
 # What a video is made of (knob `source`): NASA's footage, our Rocket League clips, or our own New York clips. The
 # creeks, forests, cities and Prelinger films went 2026-11-26 (review: 26-72 views against space 83; vintage and cinema
 # have the old films). A source with too few clips on this checkout is not offered.
-THEMES = ['space', 'rocket', 'nyc']
-SOURCE_ODDS = {'space': 3, 'rocket': 2, 'nyc': 2}
-MIN_CLIPS = {'space': 6, 'rocket': 4, 'nyc': 4}
+THEMES = ['space', 'rocket', 'nyc', 'band']
+SOURCE_ODDS = {'space': 3, 'rocket': 2, 'nyc': 2, 'band': 1}
+MIN_CLIPS = {'space': 6, 'rocket': 4, 'nyc': 4, 'band': 3}
+# `band` (Dylan, 2026-12-07): the band's own posted video (studio/mv, the Paris montage), moshed so hard nobody can be
+# recognised: always the melt bed (mosh or pixel sort), a false-colour tone, macroblock smears, and the whole picture in
+# BAND_BLOCK px blocks. Every band render is checked for faces (studio/facecheck.py): one more go with bigger blocks,
+# then dropped (exit 3). At most 1 in 4 of the page's posts (nightly.yaml `cap:`). The title says the place, never "us".
+BAND_BLOCK = (40, 60)
 OWN = ('space',)                                           # the footage library's themes this account may use (nyc: our own clips only)
 MAINS = ['mosh', 'track', 'sort', 'slit', 'points']
 ACCENTS = ['rgb', 'blocks', 'none']
@@ -180,8 +185,33 @@ def own_nyc():
             and e['asset'] not in skip and usable(e)]
 
 
+def band_library(piece=8.0, step=26.0):
+    """The band's own posted videos (studio/mv/index.json), cut once into upright `piece`-second files every `step`
+    seconds of their usable picture (a video laid on its side is turned back), as library entries."""
+    import mv_lib
+    out = []
+    for c in mv_lib.index().get('clips', []):
+        try: src = mv_lib.fetch(c)
+        except Exception: continue
+        for a, b in mv_lib.usable(c):
+            v = a - c['offset'] + 1.0
+            while v + piece <= b - c['offset']:
+                p = os.path.join(mv_lib.CACHE, '%s_band_%03d.mp4' % (c['id'], int(v)))
+                if not os.path.exists(p):
+                    vf = ('transpose=2,' if c.get('rotate') else '') + 'scale=-2:720'
+                    r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', '%.2f' % v, '-t', '%.2f' % piece, '-i', src, '-vf', vf, '-an',
+                                        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', p + '.part.mp4'])
+                    if r.returncode: v += step; continue
+                    os.replace(p + '.part.mp4', p)
+                out.append(dict(theme='band', title='Paris', key='band:%s:%d' % (c['id'], int(v)), film='%s_%03d' % (c['id'], int(v)),
+                                asset=os.path.basename(p), path=p, start=0))
+                v += step
+    return out
+
+
 def library(theme):
     """The clips of one source on this machine (pulled from their release when missing)."""
+    if theme == 'band': return band_library()
     if theme == 'rocket':                                  # our Rocket League recordings (rocket.league.lit's library)
         try: clips = rocket_lib.pull()
         except Exception: clips = [c for c in rocket_lib.index()['clips'] if os.path.exists(os.path.join(rocket_lib.CACHE, c['asset']))]
@@ -201,6 +231,7 @@ def library(theme):
 def name(e):
     """What a clip is, for the title line: 'Antares launch, NASA', 'Rocket League, our clip', 'Central Park'."""
     if e.get('theme') == 'rocket': return 'Rocket League, our clip'
+    if e.get('theme') == 'band': return e.get('title') or 'Paris'
     if e.get('theme') == 'nyc': return (_places().get(e['asset']) or {}).get('place') or 'New York, our own footage'
     t = e.get('title', '')
     for pat, nm in NAMES:
@@ -397,13 +428,18 @@ def push(acc, fl):
 
 
 class Video:
-    def __init__(self, song_dir, seed, t0, t1):
+    def __init__(self, song_dir, seed, t0, t1, strength=0):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
         r = random.Random(seed); self.r = r
-        libs = {t: library(t) for t in THEMES}
-        have = [t for t in THEMES if len(libs[t]) >= MIN_CLIPS[t]] or [t for t in THEMES if libs[t]]
-        if not have: sys.exit('the footage library is empty: run the footage workflow (and rocket_lib.py pull) first')
-        self.theme = K.pick('source', have, r, weights=[SOURCE_ODDS[t] for t in have])
+        forced = K.FORCED.get('source')
+        if forced in THEMES and len(library(forced)) >= MIN_CLIPS[forced] and not (forced in K.EXCLUDE.get('source', ())):
+            libs = {forced: library(forced)}                       # nightly chose the source: only its library is loaded
+            self.theme = K.pick('source', THEMES, r, weights=[SOURCE_ODDS[t] for t in THEMES])
+        else:
+            libs = {t: library(t) for t in THEMES}
+            have = [t for t in THEMES if len(libs[t]) >= MIN_CLIPS[t]] or [t for t in THEMES if libs[t]]
+            if not have: sys.exit('the footage library is empty: run the footage workflow (and rocket_lib.py pull) first')
+            self.theme = K.pick('source', have, r, weights=[SOURCE_ODDS[t] for t in have])
         # transition: clean shots, half a second of mosh on each cut; bed: the old 15 s of melt (the learner compares them)
         self.mode_kind = K.pick('mode', MODES, r, weights=[3, 1])
         self.main = K.pick('main', MAINS, r) if self.mode_kind == 'bed' else 'mosh'
@@ -412,6 +448,12 @@ class Video:
         self.opener = K.pick('opener', ['clean', 'melt'], r, weights=[3, 1]) if self.mode_kind == 'bed' else 'clean'
         self.accent = K.pick('accent', ACCENTS, r); self.tone = K.pick('tone', TONES, r, weights=TONE_ODDS)
         self.pace = int(K.pick('pace', [1, 2], r, weights=[1, 3])); self.label = K.pick('label', ['rec', 'none'], r)
+        self.block = 0
+        if self.theme == 'band':                                   # the band: processed until nobody is recognisable
+            self.mode_kind, self.opener, self.accent = 'bed', 'melt', 'blocks'
+            self.main = r.choice(['mosh', 'sort']); self.tone = r.choice(['thermal', 'xray', 'night'])
+            self.block = BAND_BLOCK[min(strength, len(BAND_BLOCK) - 1)]
+            K.CHOSEN.update(mode='bed', main=self.main, tone=self.tone, accent='blocks')
         lib = libs[self.theme]
         a = audio.load(self.slug, t0, t1); self.n = n = a['n']; self.spb = a['spb']
         P = audio.project(self.slug, t0, t1)                                  # the song's own hits where it has a project
@@ -625,6 +667,9 @@ class Video:
         elif self.main in ('sort', 'slit', 'points'): img = getattr(self, self.main)(f, i)
         else: img = f
         img = self.tone_fx(self.accent_fx(img, i) if self.mode_kind == 'bed' or self.mode else img)   # transition: the accent is part of the cut
+        if self.block:                                                     # band footage: the whole picture in big blocks
+            b = self.block; small = cv2.resize(np.clip(img, 0, 255).astype(np.uint8), (W // b, H // b), interpolation=cv2.INTER_AREA)
+            img = cv2.resize(small, (W, H), interpolation=cv2.INTER_NEAREST).astype(np.float32)
         img = img * (1 + 0.12 * self.kick[i])                              # a little lift on the kick
         g = np.random.default_rng(i).normal(0, 6, (H // 4, W // 4)).astype(np.float32)
         img = img + cv2.resize(g, (W, H), interpolation=cv2.INTER_NEAREST)[..., None]   # grain
@@ -697,4 +742,12 @@ _credit.attach(Video, 'glitch')      # the `credit` knob: the song named on scre
 if __name__ == '__main__':
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]
     w = os.environ.get('CQ_WINDOW'); t0, t1 = (float(x) for x in w.split(',')) if w else (30.0, 45.0)
-    Video(song_dir, seed, t0, t1).render(out)
+    for strength in range(len(BAND_BLOCK)):
+        v = Video(song_dir, seed, t0, t1, strength=strength); v.render(out)
+        if v.theme != 'band' or '--frames' in sys.argv: break
+        import facecheck
+        found = facecheck.share(out); print('faces found in %.0f%% of sampled frames' % (100 * found))
+        if found <= facecheck.MAX_SHARE: break
+        os.remove(out)
+        if os.path.exists(out[:-4] + '.json'): os.remove(out[:-4] + '.json')
+        if strength == len(BAND_BLOCK) - 1: print('a face is still recognisable: dropped'); sys.exit(SKIP_EXIT)

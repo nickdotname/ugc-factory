@@ -136,6 +136,9 @@ VISUAL['turing'] = 'turing_video.py'  # two.chemicals (planned): Turing patterns
 VISUAL['angle'] = 'angle_video.py'    # one.angle.only (planned): impossible objects built in 3D, turned on the beat to show the gap
 VISUAL['hue'] = 'hue_video.py'        # colour.lies (planned): one colour that looks like two; an eyedropper reads both hex codes off the frame
 VISUAL['reveal'] = 'reveal_video.py'  # circle.atlas (planned): a country's outline drawn by Fourier circles, the name at the end
+VISUAL['cover'] = 'cover_video.py'     # ascii.cinema.tty since 2026-12-07: ASCII cover art (a picture in letters, the Python that draws it running underneath)
+VISUAL['cover_ascii'] = 'cover_ascii_video.py'   # ascii.terminal.dreams: the fine-grid 3D code scenes only (2026-12-08)
+VISUAL['cover_band'] = 'cover_band_video.py'   # close__quarters: the same format from the band's own cover and footage, trial reels
 VISUAL['zoom'] = 'zoom_video.py'       # museum-zoom page: a public-domain painting, then a dive into one detail on the drop (studio/art.py)
 
 def lofi_cover(slug, win):
@@ -181,7 +184,7 @@ def thompson(options, stats, r, retired=()):
 # one the account showed in its last REPEAT_NIGHTS nights (see freshen).
 SUBJECT = {'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
            'glitch': 'source', 'retro': 'theme', 'cursor': 'world', 'fluid': 'obstacle', 'growth': 'look',
-           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern'}
+           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern', 'cover': 'scene', 'cover_band': 'scene', 'cover_ascii': 'scene'}
 REPEAT_NIGHTS = 3                                     # a subject is not shown again on an account for this many nights
 # cinema is not in SUBJECT (2026-12-06): its subject was `look`, a cosmetic knob FROZEN to phosphor, so with 5 looks at 3
 # posts a day top-up held almost every clip (12-05: 3 rendered, 0 booked, 28 h with no post); cinema_video.py never
@@ -281,6 +284,20 @@ def mix_for(mix, k, learned, r, sub=None, recent=(), tonight=()):
                 opts = ([o for o in opts if o not in {str(v) for v in recent}]
                         or [o for o in opts if o not in {str(v) for v in tonight}] or opts)
             out[str(knob)] = opts[0] if len(opts) == 1 else thompson(opts, (learned.get('stats') or {}).get('knob:' + str(knob)) or {}, r)
+    return out
+
+
+def capped(cap, past, tonight):
+    """nightly.yaml `cap: {knob: {options: [...], every: N}}` on a target: at most one video in every N on the account
+    takes one of `options` (2026-12-07, Dylan: band pieces at most 1 in 4 on ascii.cinema.tty and glitch.archive.exe).
+    `past` is the campaign's recorded videos' knobs (oldest first), `tonight` the knobs chosen so far tonight. Returns
+    {knob: [options]} that this video must not take (sent to the renderer as CQ_EXCLUDE; knobs.pick draws from the rest)."""
+    out = {}
+    for knob, c in (cap or {}).items():
+        opts = [str(o) for o in (c or {}).get('options') or ()]
+        every = max(1, int((c or {}).get('every') or 4))
+        seen = [str((k or {}).get(knob)) for k in list(past) + list(tonight)][-(every - 1):] if every > 1 else []
+        if every == 1 or any(v in opts for v in seen): out[str(knob)] = opts
     return out
 
 
@@ -524,6 +541,7 @@ def run_target(t):
             if len(picked) >= want: break
             if c not in picked and per_song.get(c[0], 0) < lap: picked.append(c); per_song[c[0]] = per_song.get(c[0], 0) + 1
     jobs, meta, tonight = [], [], []
+    tonight_knobs = []                                        # every knob set tonight, for `cap:`
     shown = os.path.join(cdir, 'shown.json')                 # footage shown before recipes kept the record (filled once by hand, from the posted videos)
     past_shown = json.load(open(shown)) if os.path.exists(shown) else []
     used_path = _used.write(past_shown + rec.get('nightly', []), os.path.join(tempfile.gettempdir(), 'cq_used_%s.json' % camp))   # footage this account has shown (studio/used.py)
@@ -540,8 +558,15 @@ def run_target(t):
         if kn is None: continue                                 # nothing fresh left tonight: one video fewer, not a repeat
         if style in BANKED: kn = dict(kn, **{sub: fresh_line(style, recent, random.Random(seed + 3))})
         kn = dict(kn, **mix_for(t.get('mix'), len(jobs), L, random.Random(seed + 4), sub, recent, tonight))   # the night's fixed share of a knob (nightly.yaml `mix:`)
-        if sub in kn: tonight.append(kn[sub])
         if SET: kn, how = dict(kn, **SET), 'set'                  # a run asked for a particular look (a new format to see now)
+        if t.get('cap'):                                         # at most 1 in N of a kind (band pieces on a niche page)
+            off = capped(t['cap'], [e.get('knobs') or {} for e in rec.get('nightly', [])], tonight_knobs)
+            if off:
+                kn = {k: v for k, v in kn.items() if not (k in off and str(v) in off[k])}
+                extra = dict(extra, CQ_EXCLUDE=json.dumps(off))
+            # a knob left to the renderer's dice may still come out as a capped option: count it as one (safe side)
+            tonight_knobs.append(dict({k: [str(o) for o in c.get('options') or ()][0] for k, c in t['cap'].items() if k not in kn and c.get('options')}, **kn))
+        if sub in kn: tonight.append(kn[sub])
         cut = choose_cut(style, how, L, rng, seed)              # how much of the stretch: the whole of it, 10-20s from its strongest line, or a 6-9s loop
         if cut != 'full': win = tighten(os.path.join(HERE, 'songs', slug), win, random.Random(seed), short=cut == 'short')
         if cut == 'short' and style in FOOTAGE: lyr, extra = False, dict(extra, CQ_LOOP='1')   # a 6-9 s loop of the band: no words on it (CQ_LYRICS=none), its last 9 frames fade into frame 0

@@ -165,6 +165,7 @@ funnel:
   end_card_sec: 2.0
 
 selection:
+  style_quota: {ascii: 3, cover_ascii: 2}    # 2026-12-08: two of the five posts a day are the fine-grid 3D code scenes
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0

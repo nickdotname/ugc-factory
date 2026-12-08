@@ -11,7 +11,7 @@ on:
         default: "60"
   push:
     branches: [main]
-    paths: ["studio/art.py", "studio/art/queries.json", ".github/workflows/art.yml"]
+    paths: ["studio/art.py", "studio/art/queries.json", "studio/coverart.py", ".github/workflows/art.yml"]
 
 permissions:
   contents: write
@@ -34,11 +34,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python studio/art.py fetch --max "${{ github.event.inputs.max || '60' }}"
+      - name: Cover art (studio/coverart.py, the ASCII cover-art format's pinned pictures)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python studio/coverart.py fetch
       - name: Keep the index
         run: |
           git config user.name  "ugc-factory"
           git config user.email "ugc-factory@users.noreply.github.com"
-          git add studio/art/index.json
+          git add studio/art/index.json studio/coverart/index.json studio/coverart/pictures
           git diff --cached --quiet && exit 0
           git commit -q -m "art fetched [skip ci]"
           for i in 1 2 3 4 5; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
