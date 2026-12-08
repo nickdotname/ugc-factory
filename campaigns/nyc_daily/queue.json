@@ -42,9 +42,9 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-dc650fda-da42-4d63-a766-5bcd35c81fb5",
           "last_error": null,
           "scheduled_for": "2026-12-10T18:15:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "this city has no off switch\n[new york life] [nyc memes] [living in nyc] [new york city]\n🎧 Won't Be the Same Again – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
