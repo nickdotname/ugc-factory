@@ -323,9 +323,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b1957ac6-b5a7-47df-b9d6-863e45243505",
           "last_error": null,
           "scheduled_for": "2026-12-08T17:14:00-05:00"
         }
@@ -334,7 +334,7 @@
         "instagram": "every bounce of the ball is a hit from the song\n🎧 Myth of Sisyphus – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
