@@ -1,120 +1,6 @@
 {
-  "generated_at": "2026-12-07T15:48:07.531941Z",
+  "generated_at": "2026-12-08T08:34:56.502231Z",
   "items": [
-    {
-      "id": "d4c2d38f-ad93-4534-a17a-27dfe3f9f431",
-      "scheduled_for": "2026-12-06T12:50:00-05:00",
-      "rendered_at": "2026-12-06T08:34:30.938718Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-06/d4c2d38f-ad93-4534-a17a-27dfe3f9f431.mp4",
-      "caption": "the whole world hops a pixel on every kick\npixel art · isometric pixel art · basketball court · generative art\n🎧 Evil Close Quarters – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.597,
-        "anchor_y": 0.374,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Evil Close Quarters · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": null,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-67d7ac3e-0dda-4060-9e28-ca8cdc130968",
-          "last_error": null,
-          "scheduled_for": "2026-12-07T15:02:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the whole world hops a pixel on every kick\npixel art · isometric pixel art · basketball court · generative art\n🎧 Evil Close Quarters – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Evil Close Quarters: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "879520c0-19b5-41e9-b8f5-aa4905a87cc8",
-      "scheduled_for": "2026-12-06T15:02:00-05:00",
-      "rendered_at": "2026-12-06T13:43:24.998445Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-06/879520c0-19b5-41e9-b8f5-aa4905a87cc8.mp4",
-      "caption": "no sprites, no image files. every block is placed by code.\n🎧 Silver and Gold – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.417,
-        "anchor_y": 0.513,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "silver_and_gold",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Silver and Gold — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": null,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-114f71b7-a30b-4b9d-add3-1a6b2ec76e4a",
-          "last_error": null,
-          "scheduled_for": "2026-12-07T17:14:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "no sprites, no image files. every block is placed by code.\n🎧 Silver and Gold – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nSilver and Gold is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "9ef60d8c-6f0c-4f7d-82be-6d68e58b5cea",
       "scheduled_for": "2026-12-07T12:50:00-05:00",
@@ -278,118 +164,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "021992a0-8215-4a08-b047-b3ab22cde424",
-      "scheduled_for": "2026-12-07T19:26:00-05:00",
-      "rendered_at": "2026-12-07T08:32:45.601698Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-07/021992a0-8215-4a08-b047-b3ab22cde424.mp4",
-      "caption": "a subway platform, cut open and built block by block\n[subway] [pixel art] [isometric art] [creative coding]\n🎧 Won't Be the Same Again – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.283,
-        "anchor_y": 0.336,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Won't Be the Same Again – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": null,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b94f5458-a7cd-408a-8d5d-b8ed0e7f373f",
-          "last_error": null,
-          "scheduled_for": "2026-12-07T19:26:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "a subway platform, cut open and built block by block\n[subway] [pixel art] [isometric art] [creative coding]\n🎧 Won't Be the Same Again – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Won't Be the Same Again"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "db5c2f79-6360-4c37-af6c-eb13fa25266e",
-      "scheduled_for": "2026-12-07T21:38:00-05:00",
-      "rendered_at": "2026-12-07T08:32:45.601698Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-07/db5c2f79-6360-4c37-af6c-eb13fa25266e.mp4",
-      "caption": "the snare throws sparks. watch for them.\n🎧 Evil Close Quarters – @close__quarters #creativecoding #generativeart #codeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.519,
-        "anchor_y": 0.515,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Evil Close Quarters · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {},
-      "cover_at_ms": null,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c66c5096-a153-4fd3-921e-cb74616ce057",
-          "last_error": null,
-          "scheduled_for": "2026-12-07T21:38:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the snare throws sparks. watch for them.\n🎧 Evil Close Quarters – @close__quarters #creativecoding #generativeart #codeart #python\n\nstream Evil Close Quarters: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -672,6 +446,194 @@
       ],
       "captions": {
         "instagram": "sound on. it moves with the music.\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nlink in bio to stream Won't Be the Same Again"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "0e2a6731-675b-4d4b-8584-18103a843036",
+      "scheduled_for": "2026-12-09T12:50:00-05:00",
+      "rendered_at": "2026-12-08T08:34:56.502231Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-08/0e2a6731-675b-4d4b-8584-18103a843036.mp4",
+      "caption": "the brighter the spot, the heavier the letter\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.725,
+        "anchor_y": 0.289,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Evil Close Quarters · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 7000,
+      "posts": [],
+      "captions": {
+        "instagram": "the brighter the spot, the heavier the letter\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nstream Evil Close Quarters: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "67140cdf-127e-4783-b2c4-cc32c0bf514d",
+      "scheduled_for": "2026-12-09T15:02:00-05:00",
+      "rendered_at": "2026-12-08T08:34:56.502231Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-08/67140cdf-127e-4783-b2c4-cc32c0bf514d.mp4",
+      "caption": "a subway platform, cut open and built block by block\n🎧 Passage (Waiting) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.315,
+        "anchor_y": 0.472,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Passage (Waiting) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 7000,
+      "posts": [],
+      "captions": {
+        "instagram": "a subway platform, cut open and built block by block\n🎧 Passage (Waiting) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nPassage (Waiting) is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "74bab487-7588-4259-ab84-3dcd4f9d3075",
+      "scheduled_for": "2026-12-09T17:14:00-05:00",
+      "rendered_at": "2026-12-08T08:34:56.502231Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-08/74bab487-7588-4259-ab84-3dcd4f9d3075.mp4",
+      "caption": "the snare throws sparks off the tops of things\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.37,
+        "anchor_y": 0.746,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 2000,
+      "posts": [],
+      "captions": {
+        "instagram": "the snare throws sparks off the tops of things\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Notta Problem"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "40b6a980-11b3-4f18-aaa1-593fb9cef2e4",
+      "scheduled_for": "2026-12-09T19:26:00-05:00",
+      "rendered_at": "2026-12-08T08:34:56.502231Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-08/40b6a980-11b3-4f18-aaa1-593fb9cef2e4.mp4",
+      "caption": "the whole world hops a pixel on every kick\npixel art · isometric pixel art · bridge · generative art\n🎧 Recess (Rewind) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.53,
+        "anchor_y": 0.628,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Recess (Rewind) · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {
+        "instagram": "the whole world hops a pixel on every kick\npixel art · isometric pixel art · bridge · generative art\n🎧 Recess (Rewind) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Recess (Rewind): link in bio"
       },
       "titles": {},
       "status": "pending",
