@@ -1,27 +1,74 @@
 {
-  "generated_at": "2026-12-08T08:33:04.656363Z",
+  "generated_at": "2026-12-08T21:27:02.955185Z",
   "items": [
     {
-      "id": "4ab2b405-fc77-44d2-8371-99ad4b6e1bb4",
-      "scheduled_for": "2026-12-07T12:29:00-05:00",
-      "rendered_at": "2026-12-07T15:45:55.933056Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-07/4ab2b405-fc77-44d2-8371-99ad4b6e1bb4.mp4",
-      "caption": "what if gravity stayed off until you finished your song\nproducer problems, one little town at a time\n[what if] [music producer] [music industry] [producer memes]\n🎧 Won't Be the Same Again – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nvoice: ai narration",
+      "id": "1f979338-ca8c-4680-9fa5-c5d9c23d1d7f",
+      "scheduled_for": "2026-12-08T17:59:00-05:00",
+      "rendered_at": "2026-12-08T21:27:02.955185Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-08/1f979338-ca8c-4680-9fa5-c5d9c23d1d7f.mp4",
+      "caption": "what if everyone with your exact drum sounds moved to your town\nproducer problems, one little town at a time\nbedroom producer · independent musician · music industry jokes · what if\n🎧 Notta Problem – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nvoice: ai narration",
       "title": null,
       "parts": {
-        "hook": "hook_01.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.587,
-        "anchor_y": 0.734,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.413,
+        "anchor_y": 0.617,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Notta Problem by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 6500,
+      "posts": [],
+      "captions": {
+        "instagram": "what if everyone with your exact drum sounds moved to your town\nproducer problems, one little town at a time\nbedroom producer · independent musician · music industry jokes · what if\n🎧 Notta Problem – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nNotta Problem is out now. link in bio to stream it\n\nvoice: ai narration"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "56718a18-3c6c-4002-8d96-81990ac5f42d",
+      "scheduled_for": "2026-12-09T12:29:00-05:00",
+      "rendered_at": "2026-12-08T21:27:02.955185Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-08/56718a18-3c6c-4002-8d96-81990ac5f42d.mp4",
+      "caption": "what if your mom streamed your song every time she missed you\nthe music industry, explained by a very small town\n[bedroom producer] [independent musician] [music industry jokes] [what if]\n🎧 Won't Be the Same Again – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nvoice: ai narration",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.597,
+        "anchor_y": 0.738,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -37,80 +84,13 @@
       "caption_knobs": {
         "kw": "brackets"
       },
-      "cover_at_ms": null,
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-8955db21-76af-4431-b064-7aa27fbd8fe2",
-          "last_error": null,
-          "scheduled_for": "2026-12-08T12:29:00-05:00"
-        }
-      ],
+      "cover_at_ms": 6000,
+      "posts": [],
       "captions": {
-        "instagram": "what if gravity stayed off until you finished your song\nproducer problems, one little town at a time\n[what if] [music producer] [music industry] [producer memes]\n🎧 Won't Be the Same Again – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nlink in bio to stream Won't Be the Same Again\n\nvoice: ai narration"
+        "instagram": "what if your mom streamed your song every time she missed you\nthe music industry, explained by a very small town\n[bedroom producer] [independent musician] [music industry jokes] [what if]\n🎧 Won't Be the Same Again – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nlink in bio to stream Won't Be the Same Again\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "3237684a-0e9b-4cfa-af7e-dcf3b0fe41c4",
-      "scheduled_for": "2026-12-07T17:59:00-05:00",
-      "rendered_at": "2026-12-07T15:45:55.933056Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-07/3237684a-0e9b-4cfa-af7e-dcf3b0fe41c4.mp4",
-      "caption": "what if every speaker you added made the show louder\nevery musician has lived at least one of these\n[what if] [music producer] [music industry] [producer memes]\n🎧 Notta Problem – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nvoice: ai narration",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.734,
-        "anchor_y": 0.252,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Notta Problem by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": null,
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-1f327d83-0f4e-440f-8c52-22b94602c992",
-          "last_error": null,
-          "scheduled_for": "2026-12-08T17:59:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "what if every speaker you added made the show louder\nevery musician has lived at least one of these\n[what if] [music producer] [music industry] [producer memes]\n🎧 Notta Problem – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nstream Notta Problem: link in bio\n\nvoice: ai narration"
-      },
-      "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
