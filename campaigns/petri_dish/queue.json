@@ -270,9 +270,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-5dea6e19-b92e-4bed-b976-59d4358220d8",
           "last_error": null,
           "scheduled_for": "2026-12-10T16:48:00-05:00"
         }
@@ -281,7 +281,7 @@
         "instagram": "a visual representation of the healing power of time\nsatisfying · relaxing video · 3d simulation · creative coding\n🎧 Won't Be the Same Again – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
