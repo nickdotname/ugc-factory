@@ -156,9 +156,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-70dd10db-85c3-4af4-8bc9-2f9cb8ea269b",
           "last_error": null,
           "scheduled_for": "2026-12-10T14:47:00-05:00"
         }
@@ -167,7 +167,7 @@
         "instagram": "most of these dots are Starlink\nsatellites in orbit · celestrak · orbital mechanics · data visualization\n🎧 Recess (Rewind) – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
