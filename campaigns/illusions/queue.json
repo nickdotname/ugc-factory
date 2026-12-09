@@ -42,9 +42,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-df283874-8556-4c5b-b0fe-0b3e6c01b0bf",
           "last_error": null,
           "scheduled_for": "2026-12-09T14:10:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "it is doing exactly one thing. count how many you see\nspinning illusion · bistable illusion · ambiguous rotation · optical illusion\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
