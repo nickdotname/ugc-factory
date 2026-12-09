@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-08T15:46:26.148048Z",
+  "generated_at": "2026-12-09T08:33:22.983015Z",
   "items": [
     {
-      "id": "11edfb0c-36e8-41af-a4fe-6727a6d537bc",
-      "scheduled_for": "2026-12-08T18:15:00-05:00",
-      "rendered_at": "2026-12-08T15:46:26.148048Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-08/11edfb0c-36e8-41af-a4fe-6727a6d537bc.mp4",
-      "caption": "this city has no off switch\n[new york life] [nyc memes] [living in nyc] [new york city]\n🎧 Won't Be the Same Again – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "id": "9e3f2deb-8036-48aa-9ed4-6a83980cadcf",
+      "scheduled_for": "2026-12-09T18:15:00-05:00",
+      "rendered_at": "2026-12-09T08:33:22.983015Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-09/9e3f2deb-8036-48aa-9ed4-6a83980cadcf.mp4",
+      "caption": "the city at full volume\nnyc aesthetic · new york city · nyc walk · city vibes\n🎧 Notta Problem – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.289,
-        "anchor_y": 0.399,
+        "anchor_x": 0.37,
+        "anchor_y": 0.54,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -26,34 +26,24 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "wont_be_the_same_again",
+      "creative": "notta_problem",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "the sound is Won't Be the Same Again, by @close__quarters. album: EDUCATION",
+      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "line"
       },
-      "cover_at_ms": 14000,
-      "posts": [
-        {
-          "account": "nyc_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-dc650fda-da42-4d63-a766-5bcd35c81fb5",
-          "last_error": null,
-          "scheduled_for": "2026-12-10T18:15:00-05:00"
-        }
-      ],
+      "cover_at_ms": 7500,
+      "posts": [],
       "captions": {
-        "instagram": "this city has no off switch\n[new york life] [nyc memes] [living in nyc] [new york city]\n🎧 Won't Be the Same Again – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nWon't Be the Same Again is out now. link in bio to stream it"
+        "instagram": "the city at full volume\nnyc aesthetic · new york city · nyc walk · city vibes\n🎧 Notta Problem – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
