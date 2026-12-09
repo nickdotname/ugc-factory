@@ -32,8 +32,8 @@
    "what": "groove · swirl · foam",
    "posted": "2026-12-08T17:26:39.005594Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/535b7c7d-c9ce-4666-91cb-d609a92de151.mp4",
-   "score": 72.5,
-   "views": 6848,
+   "score": 73.5,
+   "views": 6952,
    "shares": 0,
    "saves": 1
   },
@@ -56,8 +56,8 @@
    "what": "groove · swirl · sand",
    "posted": "2026-12-09T02:17:26.543512Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-08/d2fa5c56-b20e-46bd-af84-c404b4efe11b.mp4",
-   "score": 24.3,
-   "views": 2428,
+   "score": 24.4,
+   "views": 2435,
    "shares": 0,
    "saves": 0
   },
@@ -68,8 +68,20 @@
    "what": "groove · pour · sand",
    "posted": "2026-12-09T00:02:11.582777Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-08/88556c8d-5120-4107-abe8-aab1d8f933cf.mp4",
-   "score": 22.7,
-   "views": 2266,
+   "score": 23.0,
+   "views": 2302,
+   "shares": 0,
+   "saves": 0
+  },
+  {
+   "handle": "digital.petri.dish",
+   "song": "Passage (Waiting)",
+   "style": "satisfy",
+   "what": "sisyphus · foam",
+   "posted": "2026-12-08T19:36:54.935716Z",
+   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/11c04f8f-f6a7-47b2-92f0-d3f626a856e7.mp4",
+   "score": 22.3,
+   "views": 2234,
    "shares": 0,
    "saves": 0
   },
@@ -84,18 +96,6 @@
    "views": 1826,
    "shares": 0,
    "saves": 1
-  },
-  {
-   "handle": "digital.petri.dish",
-   "song": "Passage (Waiting)",
-   "style": "satisfy",
-   "what": "sisyphus · foam",
-   "posted": "2026-12-08T19:36:54.935716Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/11c04f8f-f6a7-47b2-92f0-d3f626a856e7.mp4",
-   "score": 22.2,
-   "views": 2223,
-   "shares": 0,
-   "saves": 0
   }
  ]
 }
