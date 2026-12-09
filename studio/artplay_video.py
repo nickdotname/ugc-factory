@@ -166,7 +166,8 @@ class Video:
                 self.looks = [(f, restyle(p, kind, seed), label) for f, (kind, label) in zip([0] + bars, order)]
         self.f_hook, self.f_title, self.f_small, self.f_credit = Z.font('Montserrat-ExtraBold.ttf', 54), Z.font('Fraunces.ttf', 46), Z.font('Figtree.ttf', 32), Z.font('Figtree.ttf', 28)
         song = json.load(open(os.path.join(song_dir, 'song.json')))
-        self.credit = '♪ %s — %s' % (song.get('title', self.slug).lower(), song.get('artist', 'Close Quarters').lower())
+        self.credit = '%s — %s' % (song.get('title', self.slug).lower(), song.get('artist', 'Close Quarters').lower())
+        self.f_note = Z.font('DejaVuSansMono-Bold.ttf', 26); self.f_two = Z.font('Figtree.ttf', 29)
 
     # ---------------------------------------------------------------- the picture
     def hang(self, canvas, img, cx, cy, glow=0.0):
@@ -231,15 +232,35 @@ class Video:
         if label: d.text((W / 2, 424), label, font=self.f_small, fill=(236, 206, 130), anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0))
         y = 1426                                                                 # the plate: the name, when it is given
         if i >= self.name_at:
-            e = self.works[0]; title = e['title'] if len(self.works) == 1 else ' / '.join(w_['title'][:26] for w_ in self.works)
-            by = ', '.join(x for x in (e.get('artist'), e.get('date')) if x) if len(self.works) == 1 else ' / '.join((w_.get('artist') or 'unknown')[:24] for w_ in self.works)
-            while d.textlength(title, font=self.f_title) > W - 140 and len(title) > 12: title = title[:-2].rstrip() + '…'
-            d.text((W / 2, y - 34), title, font=self.f_title, fill=(250, 244, 230), anchor='mm', stroke_width=4, stroke_fill=(0, 0, 0))
-            d.text((W / 2, y + 16), (by + ' · ' + e['museum'].replace('The ', ''))[:60], font=self.f_small, fill=(226, 220, 206), anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0))
+            where = lambda e: e['museum'].replace('The ', '')
+            if len(self.works) == 1:
+                e = self.works[0]
+                d.text((W / 2, y - 34), self.cut(d, e['title'], self.f_title, W - 140), font=self.f_title, fill=(250, 244, 230), anchor='mm', stroke_width=4, stroke_fill=(0, 0, 0))
+                by = ', '.join(x for x in (e.get('artist'), e.get('date')) if x)
+                d.text((W / 2, y + 16), self.cut(d, by, self.f_small, W - 140 - d.textlength(' · ' + where(e), font=self.f_small)) + ' · ' + where(e), font=self.f_small, fill=(226, 220, 206), anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0))
+            else:                         # two works, two museums: a row each, the name shortened before the painter or the museum is
+                for j, e in enumerate(self.works):
+                    tail = ' · %s · %s' % ((e.get('artist') or 'unknown').split(' (')[0], where(e)); f = self.f_two
+                    row = self.cut(d, e['title'].split(' (')[0], f, max(200, W - 90 - d.textlength(tail, font=f))) + tail
+                    d.text((W / 2, y - 36 + 42 * j), self.cut(d, row, f, W - 70), font=f, fill=(250, 244, 230) if j == 0 else (226, 220, 206), anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0))
         elif self.play in ('reveal', 'puzzle'):
             d.text((W / 2, y - 20), '?  ?  ?', font=self.f_title, fill=(236, 206, 130), anchor='mm', stroke_width=4, stroke_fill=(0, 0, 0))
-        d.text((W / 2, H - 432), self.credit, font=self.f_credit, fill=(230, 230, 236), anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0))
+        # the song. Figtree has no ♪ (it drew an empty box, 2026-12-08), so the note is set in DejaVu and the words follow it
+        nw, tw = d.textlength('\u266a ', font=self.f_note), d.textlength(self.credit, font=self.f_credit); x = (W - nw - tw) / 2
+        d.text((x, H - 432), '\u266a ', font=self.f_note, fill=(230, 230, 236), anchor='lm', stroke_width=3, stroke_fill=(0, 0, 0))
+        d.text((x + nw, H - 432), self.credit, font=self.f_credit, fill=(230, 230, 236), anchor='lm', stroke_width=3, stroke_fill=(0, 0, 0))
         return np.asarray(out)
+
+    @staticmethod
+    def cut(d, text, font, width):
+        """`text` as it is if it fits `width`, else shortened at a word with an ellipsis: never chopped mid-word or
+        mid-name the way a fixed number of letters did ("National Gallery of A", 2026-12-08)."""
+        if d.textlength(text, font=font) <= width: return text
+        words = text.split()
+        while len(words) > 1 and d.textlength(' '.join(words).rstrip(',;:') + '…', font=font) > width: words.pop()
+        out = ' '.join(words).rstrip(',;:')
+        while len(out) > 4 and d.textlength(out + '…', font=font) > width: out = out[:-1]
+        return out.rstrip() + '…'
 
     def render(self, out):
         if '--frames' in sys.argv:

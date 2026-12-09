@@ -275,4 +275,4 @@ The token Actions gives a job (`GITHUB_TOKEN`) gets 1,000 API requests an hour f
 - Don't merge between 05:30 and 09:15 UTC (the hour before the studio starts until topup has run).
 - `studio/art.py` waits for the second the allowance comes back (`_wait`) instead of a fixed ten minutes.
 - A refused request says so only in its headers (`x-ratelimit-remaining: 0`, `x-ratelimit-reset`); gh prints "API rate limit exceeded for installation".
-
+- The "release not found" answers from `gh release view` / `gh release upload` that evening came inside the same spent hour and were most likely this, not the runner image (fact reels upload with `gh release upload` every day and work). `studio/art.py` was moved to plain REST anyway; `studio/footage.py`, `earthdata.py` and the fact-reel poster still use gh and need no change.

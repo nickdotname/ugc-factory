@@ -2,6 +2,11 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-08 (late): the painting library is whole again: 219 works (120 before), 39 of them the Art Institute and
+  National Gallery paintings the index lost on 11-25, 60 new (Monet, Renoir, Degas, Gainsborough). artplay's song line
+  drew an empty box for the note (Figtree has no ♪: it is set in DejaVu now) and the two-painting plate cut names
+  mid-word and credited one museum for both; each painting now has its own row with its own museum.
+
 - 2026-12-08 (late): the job token's hourly GitHub allowance (1,000 requests, shared by every job) was spent by three
   full preflight runs started twice each; the art fetch and one metrics start were refused. Pull requests now check
   only the campaigns they change (`scripts/preflight_scope.py`), the art fetch waits for the allowance to come back,
