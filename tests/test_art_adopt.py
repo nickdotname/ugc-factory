@@ -31,3 +31,15 @@ def test_painting_queries_ask_one_museum_for_paintings():
     import json
     q = json.loads((STUDIO / "art" / "queries.json").read_text(encoding="utf-8"))
     assert sum(1 for x in q if x.startswith("cleveland>painting:")) >= 10 and sum(1 for x in q if x.startswith("aic>")) >= 20
+
+
+def test_a_spent_allowance_is_waited_out_until_it_comes_back():
+    """2026-12-09: the hour's allowance was spent, and ten one-minute waits gave up 20 minutes before it returned."""
+    import art
+    class Refused:
+        def __init__(self, **h): self.headers = h
+    assert art._wait(Refused(**{'X-RateLimit-Remaining': '0', 'X-RateLimit-Reset': '2000'}), now=1000) == 1005
+    assert art._wait(Refused(**{'X-RateLimit-Remaining': '0', 'X-RateLimit-Reset': '99999'}), now=1000) == 3660   # an hour at most
+    assert art._wait(Refused(**{'X-RateLimit-Remaining': '0', 'X-RateLimit-Reset': '900'}), now=1000) == 5        # already back
+    assert art._wait(Refused(**{'Retry-After': '30'})) == 32
+    assert art._wait(Refused()) == 60                                                                             # some other refusal

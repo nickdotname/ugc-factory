@@ -265,3 +265,14 @@ so the 29 Nov studio run stopped at ascii and every campaign after it got no new
 ## A job uploads first and commits its list last (2026-12-08)
 
 art.yml uploads pictures to the `art-library` release, then commits `studio/art/index.json`. On 2026-11-25 three runs overlapped with other pushes, one index commit was lost without an error, and 39 works (every oil painting we had) sat in the release for two weeks with nothing listing them. Fix: `studio/art.py adopt` re-lists orphans on every fetch, and the commit step now exits 1 when the push fails. Check for the same shape wherever a job writes to a release and to the repo: compare the release's asset count with the index now and then (`gh api repos/.../releases/tags/art-library --jq '.assets|length'`).
+
+## Every job shares 1,000 GitHub requests an hour (2026-12-08)
+
+The token Actions gives a job (`GITHUB_TOKEN`) gets 1,000 API requests an hour for the whole repo, not per job. One full preflight run (40 campaigns, each asking for every creative's library) uses about 600. On 2026-12-08 three pull requests were opened in 25 minutes, each also started by hand (the `pull_request` run starts by itself: a hand dispatch doubles it), and the hour was spent: the art fetch was refused three times, a metrics start was refused, and `config` jobs failed with "GitHub rate limit exhausted". The night's studio, render and topup are started by `publish.yml` with the same token, so a spent hour at 06:45 UTC means no new videos.
+
+- Never dispatch `preflight.yml` by hand for a pull request: it is already running. Read the `tests` check on the PR's head commit.
+- A pull request now checks only the campaigns it changes (`scripts/preflight_scope.py`; none for a renderer-only change, all for `src/`, `accounts.yaml` or the workflow). The push to main still checks all 40.
+- Don't merge between 05:30 and 09:15 UTC (the hour before the studio starts until topup has run).
+- `studio/art.py` waits for the second the allowance comes back (`_wait`) instead of a fixed ten minutes.
+- A refused request says so only in its headers (`x-ratelimit-remaining: 0`, `x-ratelimit-reset`); gh prints "API rate limit exceeded for installation".
+

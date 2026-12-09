@@ -175,10 +175,22 @@ def keep(data, path):
     return img.shape[1], img.shape[0]
 
 
-def _gh(method, url, data=None, ctype='application/json', waits=10):
+def _wait(exc, now=None):
+    """How long to sit out a refused GitHub request. The job token's allowance is hourly and shared with every job in
+    the repo: when it is spent the answer is 403 with x-ratelimit-remaining 0 and the second it comes back, and asking
+    again before then only fails again (2026-12-09: ten one-minute waits ended the fetch 20 minutes early). So wait
+    for that second, an hour at most; any other refusal gets a minute."""
+    h = exc.headers or {}
+    if h.get('Retry-After', '').isdigit(): return min(3660, int(h['Retry-After']) + 2)
+    if h.get('X-RateLimit-Remaining') == '0' and h.get('X-RateLimit-Reset', '').isdigit():
+        return min(3660, max(5, int(h['X-RateLimit-Reset']) - int(now if now is not None else time.time()) + 5))
+    return 60
+
+
+def _gh(method, url, data=None, ctype='application/json', waits=6):
     """GitHub REST with the job's token. gh's `release` commands fail on the ubuntu26 runners ("release not found",
     2026-12-08; studio/coverart.py uploads this way too), and the token's hourly allowance is shared with every other
-    job, so a 403 / 429 is waited out (a minute at a time) instead of ending the run with the pictures not uploaded."""
+    job, so a 403 / 429 is waited out (see _wait) instead of ending the run with the pictures not uploaded."""
     tok = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN') or ''
     for k in range(waits + 1):
         req = urllib.request.Request(url, data=data, method=method, headers={'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json', 'Content-Type': ctype, 'User-Agent': 'ugc-factory'})
@@ -186,7 +198,8 @@ def _gh(method, url, data=None, ctype='application/json', waits=10):
             with urllib.request.urlopen(req, timeout=180) as r: return json.loads(r.read() or b'{}')
         except urllib.error.HTTPError as exc:
             if exc.code not in (403, 429, 500, 502, 503) or k == waits: raise
-            print('  github %d, waiting a minute (%d/%d)' % (exc.code, k + 1, waits), flush=True); time.sleep(60)
+            nap = _wait(exc) if exc.code in (403, 429) else 60
+            print('  github %d, waiting %d s (%d/%d)' % (exc.code, nap, k + 1, waits), flush=True); time.sleep(nap)
 
 
 def release():

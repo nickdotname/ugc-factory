@@ -2,6 +2,11 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-08 (late): the job token's hourly GitHub allowance (1,000 requests, shared by every job) was spent by three
+  full preflight runs started twice each; the art fetch and one metrics start were refused. Pull requests now check
+  only the campaigns they change (`scripts/preflight_scope.py`), the art fetch waits for the allowance to come back,
+  and the rules are in [[traps]] (no hand-dispatched preflight, no merges 05:30 to 09:15 UTC).
+
 - 2026-12-07: conversion (views into listeners). `credit` knob on every picture style (`studio/credit.py`: persistent /
   end card / both / none, [[styles]]); nightly leans a little to hook stretches (`HOOK_W`, [[songs]]); learn.py scores
   `fans` (follows + profile visits per reach, 15%) and the publisher asks Instagram for them per post ([[learning]]);
