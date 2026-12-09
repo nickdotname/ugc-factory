@@ -9,7 +9,9 @@
     "space",
     "archive",
     "mixed",
-    "rocket"
+    "rocket",
+    "nyc",
+    "band"
    ],
    "main": [
     "mosh",
@@ -48,7 +50,14 @@
    ],
    "mode": [
     "transition",
-    "bed"
+    "bed",
+    "full"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  },
@@ -1640,17 +1649,157 @@
     ]
    ],
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_glitch_140104.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "glitch",
+   "seed": 140104,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "bed",
+    "main": "points",
+    "opener": "none",
+    "accent": "blocks",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "commons:File:Earth Views from the International Space Station.webm",
+    "commons:File:Earth rotation during Galileo flyby (PIA00114) (color-adjusted).webm",
+    "commons:File:Earth rotation during Galileo flyby (PIA00114).webm",
+    "commons:File:Gemini XII Mission (1966).webm",
+    "commons:File:Launch of NOAA-M aboard Titan II rocket.webm",
+    "svs:5616"
+   ],
+   "segments": [
+    [
+     "commons:File:Earth rotation during Galileo flyby (PIA00114).webm",
+     4.1,
+     9.0
+    ],
+    [
+     "commons:File:Gemini XII Mission (1966).webm",
+     282.0,
+     285.43
+    ],
+    [
+     "svs:5616",
+     34.97,
+     38.4
+    ],
+    [
+     "commons:File:Launch of NOAA-M aboard Titan II rocket.webm",
+     27.4,
+     30.83
+    ],
+    [
+     "commons:File:Earth rotation during Galileo flyby (PIA00114) (color-adjusted).webm",
+     9.77,
+     13.2
+    ],
+    [
+     "commons:File:Earth Views from the International Space Station.webm",
+     88.93,
+     94.07
+    ]
+   ],
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_glitch_325959.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "glitch",
+   "seed": 325959,
+   "window": [
+    55.25,
+    66.71
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "full",
+    "accent": "none",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "main": "mosh",
+    "opener": "none",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.85,
+    "bass": 0.3,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "nasa:jsc2022m000172_Earth_in_4K_Expedition_65_Edition",
+    "svs:5616",
+    "svs:5622",
+    "svs:5677"
+   ],
+   "segments": [
+    [
+     "svs:5677",
+     38.67,
+     42.1
+    ],
+    [
+     "svs:5622",
+     87.43,
+     89.73
+    ],
+    [
+     "nasa:jsc2022m000172_Earth_in_4K_Expedition_65_Edition",
+     1987.03,
+     1989.3
+    ],
+    [
+     "svs:5616",
+     51.93,
+     56.13
+    ]
+   ],
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
   "glitch": {
    "source": {
     "space": 3.0,
-    "rocket": 2.0
+    "rocket": 2.0,
+    "band": 1.0
    },
    "mode": {
-    "transition": 3.0,
-    "bed": 1.0
+    "transition": 1.0,
+    "bed": 0.0,
+    "full": 4.0
    },
    "tone": {
     "natural": 6.0,
@@ -1667,6 +1816,12 @@
    "opener": {
     "clean": 3.0,
     "melt": 1.0
+   },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    }
   }
  },
@@ -1674,11 +1829,13 @@
   "glitch": {
    "source": [
     "space",
-    "rocket"
+    "rocket",
+    "band"
    ],
    "mode": [
     "transition",
-    "bed"
+    "bed",
+    "full"
    ],
    "accent": [
     "rgb",
@@ -1712,6 +1869,12 @@
     "none",
     "progress",
     "typed"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  }
