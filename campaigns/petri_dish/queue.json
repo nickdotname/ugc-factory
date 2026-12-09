@@ -42,9 +42,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-291a42c8-5cfb-473b-a2a8-33438b4bd79b",
           "last_error": null,
           "scheduled_for": "2026-12-09T19:00:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "every vein here built itself\nslime mold · physarum · artificial life · simulation\n🎧 Prologue: Before – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
