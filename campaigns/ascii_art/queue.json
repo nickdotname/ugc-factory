@@ -209,18 +209,18 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-09T12:50:00-05:00"
         }
       ],
       "captions": {
         "instagram": "one rider off or on, every beat the doors are open\npixel art · isometric pixel art · subway station · generative art\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -262,7 +262,17 @@
         "kw": "none"
       },
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "every shot is struck on a kick or a snare\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
@@ -594,7 +604,17 @@
         "kw": "line"
       },
       "cover_at_ms": 6500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "watch the letters move with the kick\nascii art · galaxy · generative art · creative coding\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nlink in bio to stream Evil Close Quarters"
       },
@@ -641,7 +661,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 10000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the rally counter is counting the drums\n[pixel art] [isometric pixel art] [tennis court] [generative art]\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Epilogue: Dismissal: link in bio"
       },
@@ -688,7 +718,17 @@
         "kw": "none"
       },
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the train pulls in and stops on a bar line\n🎧 Passage (Waiting) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nPassage (Waiting) is out now. link in bio to stream it"
       },
@@ -733,7 +773,17 @@
       "first_comment": "🎧 Epilogue: Dismissal – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "The Starry Night (1889), Vincent van Gogh, in ASCII\nredrawn in about sixty lines of numpy, the code is underneath\n🎧 Epilogue: Dismissal – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Epilogue: Dismissal"
       },
@@ -778,7 +828,17 @@
       "first_comment": "music: Evil Close Quarters · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "riding the front car, in ASCII\nabout fifty lines of numpy, running under the picture\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Evil Close Quarters: link in bio"
       },
