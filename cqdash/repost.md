@@ -1,16 +1,16 @@
 # Repost by hand
 
-Yesterday's (2026-12-07, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
+Yesterday's (2026-12-08, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
 
 For each one you want: download the video (the link), post it from @close__quarters or @dylancantor23 as a **trial reel**, turn the clip's own sound to 0 and add the song from Instagram's music at the same part, so the reel carries the real track and its audio page. Caption: the song credit and up to 5 hashtags, no asks.
 
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | digital.petri.dish | Notta Problem | 13663 | 0 | 1 | - | satisfy groove · scoop · pink | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/8e21d715-4824-4432-942e-3b30a15b3295.mp4) |
-| 2 | tiny.code.loops | Prologue: Before | 1529 | 4 | 16 | - | tinycode sunflower | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-07/44164b2b-4fc1-4bf3-aad4-3cf6c4191184.mp4) |
-| 3 | physics.bounce.lab | Prologue: Before | 6834 | 0 | 1 | - | physics rings | [mp4](https://factory.nickbenak.com/v/render-physics_sims-2026-12-05/e5cd048e-147d-4ed1-8723-9ca8f87acace.mp4) |
-| 4 | tiny.code.loops | Won't Be the Same Again | 1746 | 0 | 12 | - | tinycode metaballs | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-07/40ec3878-e39d-4195-a383-1aee9eb5accf.mp4) |
-| 5 | tiny.code.loops | Hair of the Dog | 2021 | 1 | 7 | - | tinycode knot | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-07/5fd73282-5137-45ea-88fa-f7f77e25782b.mp4) |
-| 6 | digital.petri.dish | Recess (Rewind) | 4909 | 0 | 1 | - | satisfy groove · swirl · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/06d5c970-b75f-4f4b-ac76-9b99177f3177.mp4) |
-| 7 | tiny.code.loops | Notta Problem | 1444 | 1 | 7 | - | tinycode seeds | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-07/a8b918f3-c3ff-4872-9800-64589d38a05c.mp4) |
-| 8 | digital.petri.dish | Prologue: Before | 4961 | 0 | 0 | - | satisfy groove · pour · foam | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-06/a9414656-124a-4dd3-b5ed-72dbbd70cdcd.mp4) |
+| 1 | rotation.illusions | Recess (Rewind) | 5680 | 3 | 4 | - | illusion walker | [mp4](https://factory.nickbenak.com/v/render-illusions-2026-12-07/6c8f38e8-9769-4703-97e2-daa9730a16d7.mp4) |
+| 2 | tiny.code.loops | Fixation | 976 | 1 | 13 | - | tinycode rose | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-08/84f720db-b099-41ab-908e-96d904e93c97.mp4) |
+| 3 | digital.petri.dish | Recess (Rewind) | 6482 | 0 | 1 | - | satisfy groove · swirl · foam | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/535b7c7d-c9ce-4666-91cb-d609a92de151.mp4) |
+| 4 | tiny.code.loops | Won't Be the Same Again | 1525 | 0 | 9 | - | tinycode plasma | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-08/6a1d0d38-bbbe-49d0-9c17-44454dece9cd.mp4) |
+| 5 | digital.petri.dish | Passage (Waiting) | 2175 | 0 | 0 | - | satisfy sisyphus · foam | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/11c04f8f-f6a7-47b2-92f0-d3f626a856e7.mp4) |
+| 6 | rotation.illusions | Won't Be the Same Again | 2065 | 0 | 0 | - | illusion cloud · umbrella | [mp4](https://factory.nickbenak.com/v/render-illusions-2026-12-08/af5ee8f4-df79-4216-a4f6-392717d45af8.mp4) |
+| 7 | rotation.illusions | Evil Close Quarters | 2035 | 0 | 0 | - | illusion cloud · fish | [mp4](https://factory.nickbenak.com/v/render-illusions-2026-12-08/68a80dc6-e953-45b4-a4a2-355cda0855ab.mp4) |
+| 8 | rotation.illusions | Subway Maintenance | 1749 | 0 | 0 | - | illusion ames | [mp4](https://factory.nickbenak.com/v/render-illusions-2026-12-08/c2b16476-36fb-4cee-866b-44ccb58e9243.mp4) |
