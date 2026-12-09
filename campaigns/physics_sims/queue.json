@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T08:33:12.864375Z",
+  "generated_at": "2026-12-09T18:05:59.096361Z",
   "items": [
     {
       "id": "56e53169-66d1-4c3e-8394-41d248a039ca",
@@ -513,80 +513,23 @@
       "last_error": null
     },
     {
-      "id": "8292a9b3-2814-4c9a-9d3c-7d83f37a96b3",
+      "id": "9879bbee-1111-435f-ad2e-d9e92f08f185",
       "scheduled_for": "2026-12-09T14:37:00-05:00",
-      "rendered_at": "2026-12-09T08:33:12.864375Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-09/8292a9b3-2814-4c9a-9d3c-7d83f37a96b3.mp4",
-      "caption": "filled to the brim. not one cell spilled.\n[paint pour] [satisfying] [cellular automaton] [simulation]\n🎧 Notta Problem – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
+      "rendered_at": "2026-12-09T18:05:59.096361Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-09/9879bbee-1111-435f-ad2e-d9e92f08f185.mp4",
+      "caption": "poured on the kick, stacked by the bar\npaint pour · satisfying · cellular automaton · simulation\n🎧 Won't Be the Same Again – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
       "title": null,
       "parts": {
-        "hook": "hook_10.mp4",
+        "hook": "hook_12.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.605,
-        "anchor_y": 0.405,
+        "anchor_x": 0.417,
+        "anchor_y": 0.434,
         "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Notta Problem by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 5500,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-16bf234b-8500-426b-a6a8-fefdf5d625e2",
-          "last_error": null,
-          "scheduled_for": "2026-12-09T21:13:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "filled to the brim. not one cell spilled.\n[paint pour] [satisfying] [cellular automaton] [simulation]\n🎧 Notta Problem – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nstream Notta Problem: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "d2ab3795-ae23-4abd-82f3-b195035559f3",
-      "scheduled_for": "2026-12-09T16:49:00-05:00",
-      "rendered_at": "2026-12-09T08:33:12.864375Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-09/d2ab3795-ae23-4abd-82f3-b195035559f3.mp4",
-      "caption": "poured on the kick, stacked by the bar\n🎧 Evil Close Quarters – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
-      "title": null,
-      "parts": {
-        "hook": "hook_11.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.383,
-        "anchor_y": 0.697,
-        "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -596,32 +539,22 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
+      "first_comment": "🎧 Won't Be the Same Again – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "line"
       },
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-f0070312-814b-4723-9487-334ba3775af1",
-          "last_error": null,
-          "scheduled_for": "2026-12-10T12:25:00-05:00"
-        }
-      ],
+      "cover_at_ms": 12500,
+      "posts": [],
       "captions": {
-        "instagram": "poured on the kick, stacked by the bar\n🎧 Evil Close Quarters – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nEvil Close Quarters is out now. link in bio to stream it"
+        "instagram": "poured on the kick, stacked by the bar\npaint pour · satisfying · cellular automaton · simulation\n🎧 Won't Be the Same Again – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
