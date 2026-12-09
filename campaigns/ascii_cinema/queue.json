@@ -42,9 +42,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-fa134ec5-7196-4ab8-8e2f-e1e9feb13b67",
           "last_error": null,
           "scheduled_for": "2026-12-09T12:05:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "a lighthouse at night, in ASCII\nabout sixty lines of numpy, running under the picture\n[ascii animation] [code art] [text art] [creative coding]\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
