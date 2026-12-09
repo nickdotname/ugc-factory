@@ -777,9 +777,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-cbc30bff-e151-45b1-ba0b-f153e1fb5594",
           "last_error": null,
           "scheduled_for": "2026-12-10T15:02:00-05:00"
         }
@@ -788,7 +788,7 @@
         "instagram": "The Starry Night (1889), Vincent van Gogh, in ASCII\nredrawn in about sixty lines of numpy, the code is underneath\n🎧 Epilogue: Dismissal – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Epilogue: Dismissal"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
