@@ -156,9 +156,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-cdbdb3c2-a11f-449b-8581-b7d68fb65925",
           "last_error": null,
           "scheduled_for": "2026-12-10T12:24:00-05:00"
         }
@@ -167,7 +167,7 @@
         "instagram": "the comb never hurries\n[oddly satisfying] [satisfying video] [simulation] [generative art]\n🎧 Notta Problem – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
