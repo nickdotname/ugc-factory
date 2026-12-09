@@ -42,9 +42,9 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a447182a-e612-475f-a5d0-4e8e2b55e7c7",
           "last_error": null,
           "scheduled_for": "2026-12-11T18:15:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "the city at full volume\nnyc aesthetic · new york city · nyc walk · city vibes\n🎧 Notta Problem – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
