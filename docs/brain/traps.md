@@ -266,7 +266,12 @@ so the 29 Nov studio run stopped at ascii and every campaign after it got no new
 
 art.yml uploads pictures to the `art-library` release, then commits `studio/art/index.json`. On 2026-11-25 three runs overlapped with other pushes, one index commit was lost without an error, and 39 works (every oil painting we had) sat in the release for two weeks with nothing listing them. Fix: `studio/art.py adopt` re-lists orphans on every fetch, and the commit step now exits 1 when the push fails. Check for the same shape wherever a job writes to a release and to the repo: compare the release's asset count with the index now and then (`gh api repos/.../releases/tags/art-library --jq '.assets|length'`).
 
-<<<<<<< HEAD
+## A no-repeat subject that is also a footage source can deadlock (2026-12-09)
+glitch's SUBJECT was `source`. After a space night the only fresh source was rocket, which glitch.archive had shown in
+full, so nightly forced rocket and the renderer skipped (exit 3), night after night, until the page had nothing booked.
+A footage renderer that keeps its own never-re-show record (studio/used.py) should not also have its source as the
+subject; and a renderer must fall back to another source rather than skip when a forced one is spent.
+
 ## Every job shares 1,000 GitHub requests an hour (2026-12-08)
 
 The token Actions gives a job (`GITHUB_TOKEN`) gets 1,000 API requests an hour for the whole repo, not per job. One full preflight run (40 campaigns, each asking for every creative's library) uses about 600. On 2026-12-08 three pull requests were opened in 25 minutes, each also started by hand (the `pull_request` run starts by itself: a hand dispatch doubles it), and the hour was spent: the art fetch was refused three times, a metrics start was refused, and `config` jobs failed with "GitHub rate limit exhausted". The night's studio, render and topup are started by `publish.yml` with the same token, so a spent hour at 06:45 UTC means no new videos.
@@ -277,10 +282,3 @@ The token Actions gives a job (`GITHUB_TOKEN`) gets 1,000 API requests an hour f
 - `studio/art.py` waits for the second the allowance comes back (`_wait`) instead of a fixed ten minutes.
 - A refused request says so only in its headers (`x-ratelimit-remaining: 0`, `x-ratelimit-reset`); gh prints "API rate limit exceeded for installation".
 - The "release not found" answers from `gh release view` / `gh release upload` that evening came inside the same spent hour and were most likely this, not the runner image (fact reels upload with `gh release upload` every day and work). `studio/art.py` was moved to plain REST anyway; `studio/footage.py`, `earthdata.py` and the fact-reel poster still use gh and need no change.
-=======
-## A no-repeat subject that is also a footage source can deadlock (2026-12-09)
-glitch's SUBJECT was `source`. After a space night the only fresh source was rocket, which glitch.archive had shown in
-full, so nightly forced rocket and the renderer skipped (exit 3), night after night, until the page had nothing booked.
-A footage renderer that keeps its own never-re-show record (studio/used.py) should not also have its source as the
-subject; and a renderer must fall back to another source rather than skip when a forced one is spent.
->>>>>>> origin/main
