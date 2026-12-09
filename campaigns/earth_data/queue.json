@@ -270,18 +270,18 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-10T19:11:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the busiest skies on the planet, on the beat\nflight tracking · air traffic · ads-b · data visualization\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
