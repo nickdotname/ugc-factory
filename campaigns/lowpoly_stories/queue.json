@@ -42,9 +42,9 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-0dd250fb-c60c-4290-acbf-015f927dd444",
           "last_error": null,
           "scheduled_for": "2026-12-10T12:29:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "what if the algorithm deleted something every time it changed\nproducer problems, one little town at a time\n🎧 Won't Be the Same Again – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nstream Won't Be the Same Again: link in bio\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
