@@ -36,12 +36,22 @@
       "first_comment": null,
       "caption_knobs": {},
       "cover_at_ms": 2500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nickdotname_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-12T18:00:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "this is how the verse reads.\nNotta Problem by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
