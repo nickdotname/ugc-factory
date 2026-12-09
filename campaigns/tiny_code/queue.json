@@ -213,9 +213,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6eefb682-530d-42c6-981f-991d4684f221",
           "last_error": null,
           "scheduled_for": "2026-12-09T21:43:00-05:00"
         }
@@ -224,7 +224,7 @@
         "instagram": "a sketch in numpy, set to the album\ncreative coding · generative art · python · numpy\n🎧 Won't Be the Same Again – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nlink in bio to stream Won't Be the Same Again"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
