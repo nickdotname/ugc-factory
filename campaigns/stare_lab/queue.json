@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T21:25:46.437863Z",
+  "generated_at": "2026-12-09T08:33:17.162696Z",
   "items": [
     {
       "id": "87175183-cd02-4357-874a-2f61db1940da",
@@ -42,18 +42,18 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-93ee6504-5d65-48b6-8cf6-95cb8558e85a",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-09T12:37:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the codes are read off this video's own pixels\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -99,18 +99,18 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a3b002ef-2788-4d14-98c0-fd64a7d3ccd4",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-09T15:22:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the codes are read off this video's own pixels\nbezold effect · color illusion · color assimilation · optical illusion\n🎧 Myth of Sisyphus – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -156,18 +156,18 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-25eff890-f2f1-4016-98ad-37b66b6340d5",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-09T18:07:00-05:00"
         }
       ],
       "captions": {
         "instagram": "stare long enough and your eyes start filling in what isn't there\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Myth of Sisyphus – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -279,6 +279,63 @@
       ],
       "captions": {
         "instagram": "the codes are read off this video's own pixels\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nlink in bio to stream Epilogue: Dismissal"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "03a56c4f-2af3-46e9-8058-41772f3ac6ff",
+      "scheduled_for": "2026-12-09T12:37:00-05:00",
+      "rendered_at": "2026-12-09T08:33:17.162696Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-09/03a56c4f-2af3-46e9-8058-41772f3ac6ff.mp4",
+      "caption": "stare long enough and your eyes start filling in what isn't there\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.679,
+        "anchor_y": 0.73,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 8500,
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {
+        "instagram": "stare long enough and your eyes start filling in what isn't there\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
       "status": "pending",

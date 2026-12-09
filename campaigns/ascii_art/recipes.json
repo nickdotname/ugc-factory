@@ -84,6 +84,21 @@
     "end",
     "both"
    ]
+  },
+  "cover_ascii": {
+   "scene": [
+    "lighthouse",
+    "tunnel",
+    "record",
+    "starry",
+    "wave",
+    "earthrise"
+   ],
+   "opener": [
+    "none",
+    "print",
+    "typed"
+   ]
   }
  },
  "nightly": [
@@ -2688,6 +2703,194 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_ascii_194368.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "ascii",
+   "seed": 194368,
+   "window": [
+    173.69,
+    184.87
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "galaxy",
+    "ramp": "texture",
+    "palette": "ember",
+    "layout": "code",
+    "sparks": "1.6",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.94,
+    "drums": 0.65,
+    "bass": 0.67,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_ascii_846542.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "ascii",
+   "seed": 846542,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": {
+    "looks": {
+     "court_surface": "hard",
+     "court_rally": "doubles",
+     "court_kit": "0",
+     "court_crowd": "4",
+     "pixel_camera": "left",
+     "pixel_zoom": "wide"
+    }
+   },
+   "knobs": {
+    "scene": "court",
+    "pixel_cuts": "none",
+    "pixel_sky": "night",
+    "pixel_weather": "clear",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_ascii_885574.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "ascii",
+   "seed": 885574,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "looks": {
+     "subway_band": "red",
+     "subway_stripe": "teal",
+     "pixel_camera": "left",
+     "pixel_zoom": "near"
+    }
+   },
+   "knobs": {
+    "scene": "subway",
+    "pixel_cuts": "none",
+    "pixel_sky": "dawn",
+    "pixel_weather": "clear",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_cover_ascii_845386.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 845386,
+   "window": [
+    23.73,
+    34.43
+   ],
+   "plan": {
+    "window": [
+     23.73,
+     34.43
+    ],
+    "piece": "tunnel",
+    "band": false,
+    "trial": false,
+    "title": "Tunnel",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "tunnel",
+    "opener": "print",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.65,
+    "bass": 0.8,
+    "other": 0.68
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_cover_ascii_762033.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "cover_ascii",
+   "seed": 762033,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "window": [
+     105.89,
+     120.01
+    ],
+    "piece": "starry",
+    "band": false,
+    "trial": false,
+    "title": "The Starry Night",
+    "artist": "Vincent van Gogh",
+    "year": "1889"
+   },
+   "knobs": {
+    "scene": "starry",
+    "opener": "print",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -2753,6 +2956,16 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   }
+  },
+  "cover_ascii": {
+   "scene": {
+    "lighthouse": 8.0,
+    "tunnel": 8.0,
+    "record": 6.0,
+    "starry": 6.0,
+    "wave": 4.0,
+    "earthrise": 4.0
    }
   }
  },
@@ -2833,6 +3046,21 @@
     "end",
     "both",
     "none"
+   ]
+  },
+  "cover_ascii": {
+   "scene": [
+    "lighthouse",
+    "tunnel",
+    "record",
+    "starry",
+    "wave",
+    "earthrise"
+   ],
+   "opener": [
+    "none",
+    "print",
+    "typed"
    ]
   }
  }

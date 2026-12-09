@@ -461,6 +461,11 @@
 "followers": 22,
 "follows": 23,
 "media": 21
+},
+"2026-12-09": {
+"followers": 25,
+"follows": 23,
+"media": 23
 }
 },
 "glitch_ig": {
@@ -929,6 +934,11 @@
 "followers": 23,
 "follows": 9,
 "media": 36
+},
+"2026-12-09": {
+"followers": 23,
+"follows": 9,
+"media": 37
 }
 },
 "petri_ig": {
@@ -1449,6 +1459,11 @@
 "followers": 34,
 "follows": 40,
 "media": 17
+},
+"2026-12-09": {
+"followers": 35,
+"follows": 41,
+"media": 17
 }
 },
 "zoom_ig": {
@@ -1504,5 +1519,5 @@
 }
 }
 },
-"updated": "2026-12-09T04:16:03.659607Z"
+"updated": "2026-12-09T16:05:57.684077Z"
 }

@@ -817,6 +817,70 @@
    },
    "lyrics_proven": true,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_reveal_596992.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "reveal",
+   "seed": 596992,
+   "window": [
+    74.45,
+    81.33
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Chile",
+    "palette": "chalk",
+    "ask": "early",
+    "finish": "flood",
+    "opener": "none",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.39,
+    "bass": 0.5,
+    "other": 0.79
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_reveal_450163.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "reveal",
+   "seed": 450163,
+   "window": [
+    87.95,
+    94.81
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Argentina",
+    "palette": "chalk",
+    "ask": "early",
+    "finish": "flood",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.84,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "offers": {

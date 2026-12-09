@@ -3504,6 +3504,195 @@
       "caption_knobs": {
         "kw": "brackets"
       }
+    },
+    {
+      "tuple_hash": "da6a2687e2156b043b1ad24d0709af55cb1e08e28bb859f6c036db7d39512996",
+      "timestamp": "2026-12-09T08:33:12.864375Z",
+      "item_id": "16472dfc-6cb3-45cd-8b62-edbd7d613054",
+      "hook": "hook_13.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "nothing here is footage: the street, the thing and the line are drawn\n🎧 Won't Be the Same Again – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "nothing here is footage: the street, the thing and the line are drawn\n[satisfying animation] [low poly] [loop] [procedural animation]\n🎧 Won't Be the Same Again – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nlink in bio to stream Won't Be the Same Again"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.262,
+        "anchor_y": 0.691,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "4321edd8881a9b22f4ade7604be99899022ac143e29ae9cb27fe955df54575bc",
+      "timestamp": "2026-12-09T08:33:12.864375Z",
+      "item_id": "8292a9b3-2814-4c9a-9d3c-7d83f37a96b3",
+      "hook": "hook_10.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "filled to the brim. not one cell spilled.\n🎧 Notta Problem – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "filled to the brim. not one cell spilled.\n[paint pour] [satisfying] [cellular automaton] [simulation]\n🎧 Notta Problem – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nstream Notta Problem: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.605,
+        "anchor_y": 0.405,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-16bf234b-8500-426b-a6a8-fefdf5d625e2",
+      "post_ids": {
+        "physics_ig": "igo-16bf234b-8500-426b-a6a8-fefdf5d625e2"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "c544e8ea1087abf53ce2403c69e0828cd6aee90b4b63cf389ef1016b1ce3ddce",
+      "timestamp": "2026-12-09T08:33:12.864375Z",
+      "item_id": "d2ab3795-ae23-4abd-82f3-b195035559f3",
+      "hook": "hook_11.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "poured on the kick, stacked by the bar\n🎧 Evil Close Quarters – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "poured on the kick, stacked by the bar\n🎧 Evil Close Quarters – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.383,
+        "anchor_y": 0.697,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-f0070312-814b-4723-9487-334ba3775af1",
+      "post_ids": {
+        "physics_ig": "igo-f0070312-814b-4723-9487-334ba3775af1"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-09T08:33:12.864375Z",
+      "item_id": "87194eaa-f368-41fa-a505-6b2f7d17d8e6",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "nothing here was nudged by hand. the song decides where it lands\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "creative": "suspended",
+      "captions": {
+        "instagram": "nothing here was nudged by hand. the song decides where it lands\n[escape the rings] [bouncing ball] [physics simulation] [satisfying]\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Suspended"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.632,
+        "anchor_y": 0.446,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "fe91b0e15ead7d6c4e7263b7d77c4863e967ff23077f7207a76d051a3dd39ba9",
+      "timestamp": "2026-12-09T08:33:12.864375Z",
+      "item_id": "1b24d879-b3f7-46fb-9904-364f75cbcd64",
+      "hook": "hook_09.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "every escape lands on a hit from the song\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "every escape lands on a hit from the song\nring escape · ball escape · bouncing ball · physics simulation\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Talk: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.521,
+        "anchor_y": 0.544,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
     }
   ]
 }

@@ -2651,6 +2651,201 @@
       "caption_knobs": {
         "kw": "brackets"
       }
+    },
+    {
+      "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
+      "timestamp": "2026-12-09T08:32:40.295001Z",
+      "item_id": "397c4cbb-9b1b-4f5b-a322-3de2558a387b",
+      "hook": "hook_07.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "it is doing exactly one thing. count how many you see\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "it is doing exactly one thing. count how many you see\nspinning illusion · bistable illusion · ambiguous rotation · optical illusion\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Prologue: Before: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.577,
+        "anchor_y": 0.607,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-df283874-8556-4c5b-b0fe-0b3e6c01b0bf",
+      "post_ids": {
+        "illusions_ig": "igo-df283874-8556-4c5b-b0fe-0b3e6c01b0bf"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-09T08:32:40.295001Z",
+      "item_id": "22ae31c5-7f14-4cbe-b98e-1774a6adc363",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "no tricks in the edit. the trick is in your head\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {
+        "instagram": "no tricks in the edit. the trick is in your head\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nEpilogue: Dismissal is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.593,
+        "anchor_y": 0.468,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-b5ad2c36-8253-4d3c-85c1-67540f3709a1",
+      "post_ids": {
+        "illusions_ig": "igo-b5ad2c36-8253-4d3c-85c1-67540f3709a1"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-09T08:32:40.295001Z",
+      "item_id": "aed5caf4-8689-496b-b3ec-4face27ef626",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the person next to you might be seeing it differently right now\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "the person next to you might be seeing it differently right now\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Evil Close Quarters"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.568,
+        "anchor_y": 0.389,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-73b4043f-53b0-4ca4-b4a5-a6fd8b70692d",
+      "post_ids": {
+        "illusions_ig": "igo-73b4043f-53b0-4ca4-b4a5-a6fd8b70692d"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-09T08:32:40.295001Z",
+      "item_id": "ab05db39-906c-4162-abcb-b42912c3ca62",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "which way is it moving for you?\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "creative": "recess_rewind",
+      "captions": {
+        "instagram": "which way is it moving for you?\npoint light walker · biological motion · optical illusion · perception\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Recess (Rewind): link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.658,
+        "anchor_y": 0.501,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-2c86b425-5af8-45bf-947f-5ff2aef45353",
+      "post_ids": {
+        "illusions_ig": "igo-2c86b425-5af8-45bf-947f-5ff2aef45353"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-09T08:32:40.295001Z",
+      "item_id": "21de9451-e67d-44ba-9084-71222e7873c9",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "this one takes a second to hit\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "this one takes a second to hit\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nWon't Be the Same Again is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.57,
+        "anchor_y": 0.397,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-5978e369-f934-4903-8a5b-2f391a0a3557",
+      "post_ids": {
+        "illusions_ig": "igo-5978e369-f934-4903-8a5b-2f391a0a3557"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
     }
   ]
 }

@@ -3174,6 +3174,214 @@
    },
    "lyrics_proven": true,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "talk",
+   "file": "talk_s01_physics_27463.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "physics",
+   "seed": 27463,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "looks": {
+     "rings": 10000,
+     "ring_palette": "rose",
+     "ring_weight": "fine",
+     "spacing": 2.06,
+     "smashes": 5,
+     "zoom_out": 49.2
+    }
+   },
+   "knobs": {
+    "scene": "escape",
+    "hits": "drums",
+    "trail": "ribbon",
+    "eq": "burst",
+    "mode": "zoom",
+    "opener": "none",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "suspended",
+   "file": "suspended_s01_physics_655658.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "physics",
+   "seed": 655658,
+   "window": [
+    14.29,
+    25.06
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "rings",
+    "hits": "melody",
+    "palette": "neon",
+    "trail": "ribbon",
+    "hook": "none",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.82,
+    "bass": 0.42,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_fluid_882247.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "fluid",
+   "seed": 882247,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a bottle to the brim?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "bottle",
+    "paint": "neon",
+    "opener": "none",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_fluid_815157.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "fluid",
+   "seed": 815157,
+   "window": [
+    34.89,
+    44.06
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a guitar to the brim?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "guitar",
+    "paint": "neon",
+    "opener": "typed",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.3,
+    "bass": 0.14,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_fluid_508445.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "fluid",
+   "seed": 508445,
+   "window": [
+    213.49,
+    225.34
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a bottle to the brim?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "bottle",
+    "paint": "ocean",
+    "opener": "typed",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.63,
+    "bass": 0.78,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_stopit_993462.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "stopit",
+   "seed": 993462,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": null,
+   "knobs": {
+    "thing": "cone",
+    "sky": "noon",
+    "ask": "stop",
+    "opener": "none",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
   }
  ],
  "odds": {

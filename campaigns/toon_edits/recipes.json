@@ -22,7 +22,8 @@
    "frame": [
     "fit",
     "tv",
-    "full"
+    "full",
+    "card"
    ],
    "caption": [
     "words",
@@ -3006,6 +3007,300 @@
     ]
    ],
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_toon_123005.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "toon",
+   "seed": 123005,
+   "window": [
+    168.55,
+    180.55
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat",
+    "punch": "kick",
+    "stutter": "off",
+    "wash": "cream",
+    "frame": "full",
+    "caption": "hook",
+    "opener": "none",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.73,
+    "bass": 0.61,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:SwingYouSinners1930Talkartoon"
+   ],
+   "segments": [
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     90.53,
+     91.43
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     204.3,
+     205.13
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     323.57,
+     324.4
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     87.13,
+     87.97
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     204.27,
+     205.1
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     323.53,
+     324.37
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     323.6,
+     324.43
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     323.6,
+     324.4
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     204.33,
+     205.17
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     204.3,
+     205.13
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     204.3,
+     205.13
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     323.6,
+     324.43
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     323.6,
+     324.43
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     87.13,
+     87.97
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     87.07,
+     87.87
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     90.6,
+     91.43
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     87.13,
+     87.97
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     204.27,
+     205.1
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     87.13,
+     87.97
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     204.33,
+     205.17
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     87.13,
+     87.97
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     204.3,
+     205.1
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     204.33,
+     205.17
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     87.13,
+     87.97
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     204.3,
+     205.13
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     90.6,
+     91.43
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     89.77,
+     90.93
+    ]
+   ],
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_toon_338787.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "toon",
+   "seed": 338787,
+   "window": [
+    140.29,
+    158.62
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "cut",
+    "stutter": "off",
+    "wash": "pop",
+    "frame": "full",
+    "caption": "hook",
+    "opener": "hit",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.73,
+    "bass": 0.63,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:DieAbenteuerDesPrinzenAchmedVOSELotteReiniger1926",
+    "silent:PlaneCrazy_201511"
+   ],
+   "segments": [
+    [
+     "silent:PlaneCrazy_201511",
+     244.0,
+     245.17
+    ],
+    [
+     "silent:DieAbenteuerDesPrinzenAchmedVOSELotteReiniger1926",
+     3283.93,
+     3285.5
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     66.3,
+     67.83
+    ],
+    [
+     "silent:DieAbenteuerDesPrinzenAchmedVOSELotteReiniger1926",
+     1642.83,
+     1644.4
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     156.73,
+     158.27
+    ],
+    [
+     "silent:DieAbenteuerDesPrinzenAchmedVOSELotteReiniger1926",
+     709.7,
+     711.23
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     66.3,
+     67.87
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     245.33,
+     246.87
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     245.4,
+     246.93
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     245.37,
+     246.93
+    ],
+    [
+     "silent:DieAbenteuerDesPrinzenAchmedVOSELotteReiniger1926",
+     1642.93,
+     1644.47
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     245.4,
+     246.97
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     245.4,
+     246.93
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     156.73,
+     158.27
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     156.73,
+     158.3
+    ],
+    [
+     "silent:DieAbenteuerDesPrinzenAchmedVOSELotteReiniger1926",
+     3276.8,
+     3278.7
+    ]
+   ],
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -3027,7 +3322,8 @@
    "frame": {
     "fit": 0.0,
     "tv": 1.0,
-    "full": 2.0
+    "full": 1.0,
+    "card": 4.0
    },
    "caption": {
     "words": 0.0,
@@ -3065,7 +3361,8 @@
    "frame": [
     "fit",
     "tv",
-    "full"
+    "full",
+    "card"
    ],
    "caption": [
     "words",

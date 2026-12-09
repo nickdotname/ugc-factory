@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T21:27:02.955185Z",
+  "generated_at": "2026-12-09T08:34:33.657956Z",
   "items": [
     {
       "id": "1f979338-ca8c-4680-9fa5-c5d9c23d1d7f",
@@ -38,12 +38,22 @@
         "kw": "line"
       },
       "cover_at_ms": 6500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "lowpoly_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-198a56dc-48eb-4fbc-99dc-ed2b4f2d7473",
+          "last_error": null,
+          "scheduled_for": "2026-12-09T12:29:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "what if everyone with your exact drum sounds moved to your town\nproducer problems, one little town at a time\nbedroom producer · independent musician · music industry jokes · what if\n🎧 Notta Problem – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nNotta Problem is out now. link in bio to stream it\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -85,12 +95,22 @@
         "kw": "brackets"
       },
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "lowpoly_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-1357fe44-dd99-4e55-baf6-8818e8e42969",
+          "last_error": null,
+          "scheduled_for": "2026-12-09T17:59:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "what if your mom streamed your song every time she missed you\nthe music industry, explained by a very small town\n[bedroom producer] [independent musician] [music industry jokes] [what if]\n🎧 Won't Be the Same Again – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nlink in bio to stream Won't Be the Same Again\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

@@ -173,6 +173,11 @@ def usable(e):
             and e.get('asset') not in SKIP_ASSET)
 
 
+def fresh(lib):
+    """The clips of `lib` with at least one stretch this account has not shown (studio/used.py)."""
+    return [e for e in lib if avoid(e) is not None]
+
+
 def path_of(e):
     return e.get('path') or os.path.join(footage.CACHE, e['asset'])
 
@@ -322,6 +327,10 @@ def film(e):
     return re.sub(r'\s+', ' ', t).strip()
 
 
+class NothingUnseen(Exception):
+    """No clip of the source has an unseen stretch long enough to open the video."""
+
+
 class Plan:
     """Which clip plays when and from which frame, cut on the song's bar lines. The opener is the liveliest, most
     colourful clip (and has `lead` clean frames before its window, which the end of the video melts through)."""
@@ -347,7 +356,7 @@ class Plan:
         for h in hooks:
             if film(h[1]) not in [film(b[1]) for b in best]: best.append(h)
         if not best:
-            if USED: print('nothing unseen on this account can open the video'); sys.exit(SKIP_EXIT)
+            if USED: raise NothingUnseen('nothing unseen on this account can open the video')
             sys.exit('no clip can open the video')
         _, first, off0 = rng.choice(best[:3])
         self.plan = [(0, first, off0, rng.uniform(1.0, 1.1), rng.uniform(-0.2, 0.2))]; used = {first['asset']}; last = film(first)
@@ -436,11 +445,15 @@ class Video:
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
         r = random.Random(seed); self.r = r
         forced = K.FORCED.get('source')
-        if forced in THEMES and len(library(forced)) >= MIN_CLIPS[forced] and not (forced in K.EXCLUDE.get('source', ())):
-            libs = {forced: library(forced)}                       # nightly chose the source: only its library is loaded
+        # only clips with a stretch this account has not shown count (2026-12-09: rocket forced on a page that had shown
+        # every Rocket League clip in full skipped four nights running); a source left with too few is not offered
+        flib = fresh(library(forced)) if forced in THEMES and not (forced in K.EXCLUDE.get('source', ())) else []
+        if len(flib) >= MIN_CLIPS.get(forced, 1):
+            libs = {forced: flib}                                  # nightly chose the source: only its library is loaded
             self.theme = K.pick('source', THEMES, r, weights=[SOURCE_ODDS[t] for t in THEMES])
         else:
-            libs = {t: library(t) for t in THEMES}
+            if forced in THEMES: K.FORCED.pop('source', None)       # spent: the dice choose among the sources left
+            libs = {t: fresh(library(t)) for t in THEMES}
             have = [t for t in THEMES if len(libs[t]) >= MIN_CLIPS[t]] or [t for t in THEMES if libs[t]]
             if not have: sys.exit('the footage library is empty: run the footage workflow (and rocket_lib.py pull) first')
             self.theme = K.pick('source', have, r, weights=[SOURCE_ODDS[t] for t in have])
@@ -483,7 +496,16 @@ class Video:
         self.seam = last[-1] if last else n - 12
         while len(cuts) > 1 and cuts[-1] > self.seam - MIN_SHOT: cuts.pop()
         self.lead = n - self.seam
-        self.plan = Plan(lib, n, cuts, r, self.lead, motion_first=self.main in ('mosh', 'slit'))
+        try: self.plan = Plan(lib, n, cuts, r, self.lead, motion_first=self.main in ('mosh', 'slit'))
+        except NothingUnseen as why:
+            # the source is spent on this account (2026-12-09: rocket, every clip's good stretch shown): another
+            # footage source instead of no video (the band is never a stand-in: it has its own cap and set-up)
+            alt = [t for t in THEMES if t not in (self.theme, 'band') and len(fresh(library(t))) >= MIN_CLIPS[t]]
+            if self.theme == 'band' or not alt: print(why); sys.exit(SKIP_EXIT)
+            was, self.theme = self.theme, r.choices(alt, weights=[SOURCE_ODDS[t] for t in alt])[0]; K.CHOSEN['source'] = self.theme
+            print('%s: source %s spent, using %s' % (why, was, self.theme), file=sys.stderr)
+            try: self.plan = Plan(fresh(library(self.theme)), n, cuts, r, self.lead, motion_first=self.main in ('mosh', 'slit'))
+            except NothingUnseen as why2: print(why2); sys.exit(SKIP_EXIT)
         self.cuts = set(c for c, *_r in self.plan.plan)
         song = json.load(open(os.path.join(song_dir, 'song.json')))
         self.credit = '♪ %s — %s' % (song.get('title', self.slug).lower(), song.get('artist', 'Close Quarters').lower())

@@ -4466,6 +4466,80 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "0b0dcfa27c351350970215d55d3d73116868fe8287d0b397ebbc3267a170e6a3",
+      "timestamp": "2026-12-09T08:34:07.190812Z",
+      "item_id": "93a6e02e-62e4-44d2-afeb-132fda746fd6",
+      "hook": "hook_24.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the lyrics are the video. turn the sound on.\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "title": null,
+      "creative": "full_ride",
+      "captions": {
+        "instagram": "the lyrics are the video. turn the sound on.\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Full Ride: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.266,
+        "anchor_y": 0.372,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-234dd925-4e6b-4f89-b731-da59d3650ea1",
+      "post_ids": {
+        "close_quarters_ig": "igo-234dd925-4e6b-4f89-b731-da59d3650ea1"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "ae4f6bfd7322ac51f2d6359d63f0a8122ee9f65cfbed466f6b089cf0cae41254",
+      "timestamp": "2026-12-09T08:34:07.190812Z",
+      "item_id": "f6d9f9a4-f2ea-49f6-9b24-9ecd5b6fd985",
+      "hook": "hook_27.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "ASCII cover art for Notta Problem — Close Quarters\nthe picture is code, the code is underneath\nNotta Problem – Close Quarters · EDUCATION out now #asciiart #creativecoding #newmusic #indiemusic #psychedelichiphop",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "ASCII cover art for Notta Problem — Close Quarters\nthe picture is code, the code is underneath\nNotta Problem – Close Quarters · EDUCATION out now #asciiart #creativecoding #newmusic #indiemusic #psychedelichiphop\n\nNotta Problem is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.591,
+        "anchor_y": 0.73,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-3f068eee-19a2-447d-8179-40237b61ca95",
+      "post_ids": {
+        "close_quarters_ig": "igo-3f068eee-19a2-447d-8179-40237b61ca95"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

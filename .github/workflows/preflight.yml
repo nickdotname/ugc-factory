@@ -36,18 +36,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2   # a pull request is checked out as its merge commit: HEAD^1 is main, so the diff below is the PR's own
+          fetch-depth: 2   # a pull request is checked out as its merge commit and a merge lands as one commit: HEAD^1 is main before it
       - id: list
         env:
           EVENT: ${{ github.event_name }}
         run: |
           slugs=$(find campaigns -mindepth 1 -maxdepth 1 -type d \
                     -not -name '_*' -exec basename {} \; | sort)
-          # A pull request checks only the campaigns it can have changed. Each campaign's check asks GitHub for every
-          # creative's library, about 600 requests for all of them, and the job token gets 1,000 an hour for the whole
-          # repo: three pull requests in 25 minutes spent it (2026-12-09), the art fetch and a metrics start were
-          # refused, and the night's studio is started with the same token. The push to main still checks them all.
-          if [ "$EVENT" = pull_request ]; then
+          # A pull request, and the push that merges it, check only the campaigns the change can have touched. Each
+          # campaign's check asks GitHub for every creative's library, about 600 requests for all of them, and the job
+          # token gets 1,000 an hour for the whole repo: three pull requests in 25 minutes spent it (2026-12-09), the art
+          # fetch and a metrics start were refused, and the night's studio is started with the same token. A change to
+          # src/, accounts.yaml or this workflow still checks every campaign; a run started by hand always does.
+          if [ "$EVENT" = pull_request ] || [ "$EVENT" = push ]; then
             changed=$(git diff --name-only HEAD^1 HEAD 2>/dev/null) || changed=__all__
             slugs=$(printf '%s\n' "$changed" | python3 scripts/preflight_scope.py $slugs)
           fi

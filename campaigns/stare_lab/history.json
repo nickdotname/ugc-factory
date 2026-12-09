@@ -1326,8 +1326,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-93ee6504-5d65-48b6-8cf6-95cb8558e85a",
+      "post_ids": {
+        "eyetrick_ig": "igo-93ee6504-5d65-48b6-8cf6-95cb8558e85a"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -1363,8 +1365,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-a3b002ef-2788-4d14-98c0-fd64a7d3ccd4",
+      "post_ids": {
+        "eyetrick_ig": "igo-a3b002ef-2788-4d14-98c0-fd64a7d3ccd4"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -1439,8 +1443,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-25eff890-f2f1-4016-98ad-37b66b6340d5",
+      "post_ids": {
+        "eyetrick_ig": "igo-25eff890-f2f1-4016-98ad-37b66b6340d5"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -1505,6 +1511,43 @@
         "anchor_y": 0.336,
         "rotate_deg": 0.0,
         "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "4321edd8881a9b22f4ade7604be99899022ac143e29ae9cb27fe955df54575bc",
+      "timestamp": "2026-12-09T08:33:17.162696Z",
+      "item_id": "03a56c4f-2af3-46e9-8058-41772f3ac6ff",
+      "hook": "hook_10.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "stare long enough and your eyes start filling in what isn't there\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "stare long enough and your eyes start filling in what isn't there\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Prologue: Before: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.679,
+        "anchor_y": 0.73,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,

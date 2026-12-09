@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-08T15:42:44.025765Z",
+  "generated_at": "2026-12-09T08:34:46.020579Z",
   "items": [
     {
-      "id": "0911d5b2-d2b9-41d5-9bd5-fb25b10b13dc",
-      "scheduled_for": "2026-12-08T16:30:00-05:00",
-      "rendered_at": "2026-12-08T15:42:44.025765Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-08/0911d5b2-d2b9-41d5-9bd5-fb25b10b13dc.mp4",
-      "caption": "Subway Maintenance, one part at a time\nSubway Maintenance – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
+      "id": "60301954-6578-4850-a867-a66f3801f341",
+      "scheduled_for": "2026-12-09T16:30:00-05:00",
+      "rendered_at": "2026-12-09T08:34:46.020579Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-09/60301954-6578-4850-a867-a66f3801f341.mp4",
+      "caption": "four stems. one song\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.726,
-        "anchor_y": 0.489,
+        "anchor_x": 0.734,
+        "anchor_y": 0.603,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -28,12 +28,12 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "subway_maintenance",
+      "creative": "talk",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "Subway Maintenance – @close__quarters. EDUCATION is out now, link in bio",
+      "first_comment": "🎧 Talk by @close__quarters, off our album EDUCATION. full album in bio",
       "caption_knobs": {},
       "cover_at_ms": 9000,
       "posts": [
@@ -42,13 +42,13 @@
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-aeb0916f-3345-4129-accb-19aab54bacda",
+          "buffer_post_id": "igo-bd5cd153-e847-4ba1-8616-f5f7156a8005",
           "last_error": null,
-          "scheduled_for": "2026-12-10T16:30:00-05:00"
+          "scheduled_for": "2026-12-11T16:30:00-05:00"
         }
       ],
       "captions": {
-        "instagram": "Subway Maintenance, one part at a time\nSubway Maintenance – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nSubway Maintenance is out now. link in bio to stream it"
+        "instagram": "four stems. one song\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nlink in bio to stream Talk"
       },
       "titles": {},
       "status": "pushed",

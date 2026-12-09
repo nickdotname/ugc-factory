@@ -19429,6 +19429,114 @@
     ]
    ],
    "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "full_ride",
+   "file": "full-ride_fullride_b1-2_lofi_957550.mp4",
+   "song": "full-ride",
+   "section": "fullride_b1-2",
+   "style": "lofi",
+   "seed": 957550,
+   "window": [
+    21.69,
+    35.45
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     21.69,
+     35.45
+    ],
+    "scenes": [
+     "flat",
+     "rainbow",
+     "flat",
+     "rainbow",
+     "flat",
+     "rainbow",
+     "flat",
+     "rainbow",
+     "flat"
+    ],
+    "people": [
+     "b"
+    ],
+    "footage": [
+     "fullride_b1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "chrome": "mac",
+    "wall": "tiles",
+    "theme": "mono",
+    "pop": "0",
+    "tint": "0.0",
+    "pace": "1",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.62,
+    "bass": 0.68,
+    "other": 0.51
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "fullride_b1"
+   ],
+   "segments": [
+    [
+     "fullride_b1",
+     21.69,
+     35.49
+    ]
+   ],
+   "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_cover_band_449417.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "cover_band",
+   "seed": 449417,
+   "window": [
+    67.41,
+    81.16
+   ],
+   "plan": {
+    "window": [
+     67.41,
+     81.16
+    ],
+    "piece": "education",
+    "band": true,
+    "trial": true,
+    "title": "EDUCATION",
+    "artist": "Close Quarters",
+    "year": "2026",
+    "source": "Close Quarters (own artwork, via Spotify)",
+    "licence": "Own work (Close Quarters)",
+    "page": "https://open.spotify.com/album/79He5pOQsqaCvkb3B4il9Z"
+   },
+   "knobs": {
+    "scene": "education",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.51,
+    "drums": 0.5,
+    "bass": 0.76,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_27.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -19613,6 +19721,18 @@
     "we made a music video in paris",
     "none"
    ]
+  },
+  "cover_band": {
+   "scene": [
+    "dance",
+    "education",
+    "paris"
+   ],
+   "opener": [
+    "none",
+    "print",
+    "typed"
+   ]
   }
  },
  "odds": {
@@ -19675,6 +19795,13 @@
     "none": 3.0,
     "warm": 1.0,
     "mono": 1.0
+   }
+  },
+  "cover_band": {
+   "scene": {
+    "dance": 3.0,
+    "education": 2.0,
+    "paris": 1.0
    }
   }
  },
@@ -19807,6 +19934,18 @@
     "day 14 of playing music in paris",
     "we made a music video in paris",
     "none"
+   ]
+  },
+  "cover_band": {
+   "scene": [
+    "dance",
+    "education",
+    "paris"
+   ],
+   "opener": [
+    "none",
+    "print",
+    "typed"
    ]
   }
  }

@@ -2256,6 +2256,169 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_earth_601536.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "earth",
+   "seed": 601536,
+   "window": [
+    83.11,
+    92.28
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "question",
+    "place": "Atlanta",
+    "opener": "ticker",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.29,
+    "bass": 0.28,
+    "other": 0.94
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_earth_343028.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "earth",
+   "seed": 343028,
+   "window": [
+    152.55,
+    159.41
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "fact",
+    "place": "Madrid",
+    "opener": "ticker",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.79,
+    "bass": 0.51,
+    "other": 0.26
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_earth_27940.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "earth",
+   "seed": 27940,
+   "window": [
+    173.69,
+    179.62
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "question",
+    "place": "Denver",
+    "opener": "typed",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 1.0,
+    "drums": 0.61,
+    "bass": 0.65,
+    "other": 0.45
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_earth_57868.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "earth",
+   "seed": 57868,
+   "window": [
+    33.71,
+    42.48
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "quakes",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "fact",
+    "opener": "none",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.35,
+    "drums": 0.36,
+    "bass": 0.14,
+    "other": 0.61
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_earth_319450.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "earth",
+   "seed": 319450,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "satellites",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "question",
+    "opener": "ticker",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -2271,12 +2434,13 @@
     "question": 2.0
    },
    "place": {
-    "London": 109.0,
-    "Frankfurt": 86.0,
-    "Istanbul": 67.0,
-    "Atlanta": 94.0,
-    "Dallas": 55.0,
-    "Los Angeles": 51.0
+    "London": 76.0,
+    "Frankfurt": 71.0,
+    "Madrid": 47.0,
+    "Atlanta": 67.0,
+    "Denver": 91.0,
+    "San Francisco": 49.0,
+    "Miami": 46.0
    },
    "credit": {
     "persistent": 2.0,
@@ -2311,10 +2475,11 @@
    "place": [
     "London",
     "Frankfurt",
-    "Istanbul",
+    "Madrid",
     "Atlanta",
-    "Dallas",
-    "Los Angeles"
+    "Denver",
+    "San Francisco",
+    "Miami"
    ],
    "opener": [
     "none",

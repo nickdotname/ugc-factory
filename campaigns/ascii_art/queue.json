@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T15:42:37.421734Z",
+  "generated_at": "2026-12-09T08:32:37.173620Z",
   "items": [
     {
       "id": "10e583bf-2991-4da4-add4-b7b36449f7ce",
@@ -209,18 +209,18 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-114ea982-7f85-408a-82b1-c6ea9d9154a7",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-09T12:50:00-05:00"
         }
       ],
       "captions": {
         "instagram": "one rider off or on, every beat the doors are open\npixel art · isometric pixel art · subway station · generative art\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -262,7 +262,17 @@
         "kw": "none"
       },
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "every shot is struck on a kick or a snare\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
@@ -370,18 +380,18 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-008295ec-91a0-426f-98ef-cdf845de8a36",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-09T15:02:00-05:00"
         }
       ],
       "captions": {
         "instagram": "sound on. it moves with the music.\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nlink in bio to stream Won't Be the Same Again"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -553,6 +563,287 @@
       },
       "titles": {},
       "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "3ef2f525-60bc-4987-8caa-bf1b69a41810",
+      "scheduled_for": "2026-12-09T19:26:00-05:00",
+      "rendered_at": "2026-12-09T08:32:37.173620Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-09/3ef2f525-60bc-4987-8caa-bf1b69a41810.mp4",
+      "caption": "watch the letters move with the kick\nascii art · galaxy · generative art · creative coding\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.689,
+        "anchor_y": 0.348,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 6500,
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {
+        "instagram": "watch the letters move with the kick\nascii art · galaxy · generative art · creative coding\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nlink in bio to stream Evil Close Quarters"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "6d8e0659-c813-433d-b4bb-9745d3be61aa",
+      "scheduled_for": "2026-12-09T21:38:00-05:00",
+      "rendered_at": "2026-12-09T08:32:37.173620Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-09/6d8e0659-c813-433d-b4bb-9745d3be61aa.mp4",
+      "caption": "the rally counter is counting the drums\n[pixel art] [isometric pixel art] [tennis court] [generative art]\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.574,
+        "anchor_y": 0.356,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Epilogue: Dismissal · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 10000,
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {
+        "instagram": "the rally counter is counting the drums\n[pixel art] [isometric pixel art] [tennis court] [generative art]\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Epilogue: Dismissal: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "631b2dd0-065b-4a2c-8093-5d88f4c91d58",
+      "scheduled_for": "2026-12-10T12:50:00-05:00",
+      "rendered_at": "2026-12-09T08:32:37.173620Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-09/631b2dd0-065b-4a2c-8093-5d88f4c91d58.mp4",
+      "caption": "the train pulls in and stops on a bar line\n🎧 Passage (Waiting) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.344,
+        "anchor_y": 0.674,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Passage (Waiting) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 9000,
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {
+        "instagram": "the train pulls in and stops on a bar line\n🎧 Passage (Waiting) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nPassage (Waiting) is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "f844db04-1460-40ae-bdf5-25eb50e71351",
+      "scheduled_for": "2026-12-10T15:02:00-05:00",
+      "rendered_at": "2026-12-09T08:32:37.173620Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-09/f844db04-1460-40ae-bdf5-25eb50e71351.mp4",
+      "caption": "The Starry Night (1889), Vincent van Gogh, in ASCII\nredrawn in about sixty lines of numpy, the code is underneath\n🎧 Epilogue: Dismissal – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.53,
+        "anchor_y": 0.744,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Epilogue: Dismissal – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 8000,
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-cbc30bff-e151-45b1-ba0b-f153e1fb5594",
+          "last_error": null,
+          "scheduled_for": "2026-12-10T15:02:00-05:00"
+        }
+      ],
+      "captions": {
+        "instagram": "The Starry Night (1889), Vincent van Gogh, in ASCII\nredrawn in about sixty lines of numpy, the code is underneath\n🎧 Epilogue: Dismissal – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Epilogue: Dismissal"
+      },
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "fd745b3f-dac8-45a5-bff6-0129a90f7cb9",
+      "scheduled_for": "2026-12-10T17:14:00-05:00",
+      "rendered_at": "2026-12-09T08:32:37.173620Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-09/fd745b3f-dac8-45a5-bff6-0129a90f7cb9.mp4",
+      "caption": "riding the front car, in ASCII\nabout fifty lines of numpy, running under the picture\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.374,
+        "anchor_y": 0.675,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Evil Close Quarters · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {},
+      "cover_at_ms": 6000,
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-05421e4f-9ecf-4a58-8e4b-4a1a706a60cf",
+          "last_error": null,
+          "scheduled_for": "2026-12-10T17:14:00-05:00"
+        }
+      ],
+      "captions": {
+        "instagram": "riding the front car, in ASCII\nabout fifty lines of numpy, running under the picture\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Evil Close Quarters: link in bio"
+      },
+      "titles": {},
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

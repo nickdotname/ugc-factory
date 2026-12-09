@@ -1447,6 +1447,45 @@
     "pexels:38103742"
    ],
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_nyc_185372.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "nyc",
+   "seed": 185372,
+   "window": [
+    67.12,
+    82.67
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "walk",
+    "mood": "snow",
+    "look": "cine",
+    "pace": "bar",
+    "hook": "new york doesn't look real sometimes",
+    "opener": "punch",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.48,
+    "bass": 0.72,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "pexels:18266840",
+    "pexels:29968088",
+    "pexels:35419122",
+    "pexels:38103782"
+   ],
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {

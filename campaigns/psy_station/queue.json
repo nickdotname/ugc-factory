@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T15:44:08.815544Z",
+  "generated_at": "2026-12-09T08:32:44.219720Z",
   "items": [
     {
       "id": "34a3f1b9-56df-49a6-a3e9-5bada668118c",
@@ -42,28 +42,28 @@
         {
           "account": "psychedelic_station_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2732bf2a-5675-4664-9f7d-bf9de88a6bbd",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-12T17:53:00-05:00"
         }
       ],
       "captions": {
         "instagram": "no camera. no AI. just code, one song and a lot of colour\nvoronoi · psychedelic art · generative art · music visualizer\n🎧 Recess (Rewind) – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "a8117029-ce30-402e-a9e2-84f626a80b42",
-      "scheduled_for": "2026-12-08T17:53:00-05:00",
-      "rendered_at": "2026-12-08T15:44:08.815544Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-08/a8117029-ce30-402e-a9e2-84f626a80b42.mp4",
-      "caption": "a psychedelic visualiser that follows the song, not a timer\n[tunnel visuals] [psychedelic art] [trippy visuals] [music visualizer]\n🎧 Suspended – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
+      "id": "5a6d4458-2ae4-48c5-8f80-dc049501a3c5",
+      "scheduled_for": "2026-12-09T17:53:00-05:00",
+      "rendered_at": "2026-12-09T08:32:44.219720Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-09/5a6d4458-2ae4-48c5-8f80-dc049501a3c5.mp4",
+      "caption": "every pattern here comes from the song's own drum, bass and vocal tracks\npsychedelic visuals · music visualizer · trippy · abstract art\n🎧 Won't Be the Same Again – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
       "title": null,
       "parts": {
         "hook": "hook_07.mp4",
@@ -73,41 +73,41 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.444,
-        "anchor_y": 0.738,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.707,
+        "anchor_y": 0.57,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "suspended",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Suspended by @close__quarters, from their album EDUCATION",
+      "first_comment": "🎧 Won't Be the Same Again – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "line"
       },
-      "cover_at_ms": 8000,
+      "cover_at_ms": 5000,
       "posts": [
         {
           "account": "psychedelic_station_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-4561db16-2d8e-4ee9-9ad5-fea43d1686e1",
+          "buffer_post_id": "igo-381019da-34de-475d-9988-b256c78e0534",
           "last_error": null,
-          "scheduled_for": "2026-12-11T17:53:00-05:00"
+          "scheduled_for": "2026-12-13T17:53:00-05:00"
         }
       ],
       "captions": {
-        "instagram": "a psychedelic visualiser that follows the song, not a timer\n[tunnel visuals] [psychedelic art] [trippy visuals] [music visualizer]\n🎧 Suspended – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nSuspended is out now. link in bio to stream it"
+        "instagram": "every pattern here comes from the song's own drum, bass and vocal tracks\npsychedelic visuals · music visualizer · trippy · abstract art\n🎧 Won't Be the Same Again – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nlink in bio to stream Won't Be the Same Again"
       },
       "titles": {},
       "status": "pushed",

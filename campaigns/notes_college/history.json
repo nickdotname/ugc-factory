@@ -1065,6 +1065,76 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-09T08:32:54.751775Z",
+      "item_id": "0443c55b-dc21-441b-877a-07507fe2d7a4",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "laundry day is the only day i look like i have my life together, because i'm wearing the last clean thing\n🎧 Won't Be the Same Again – @close__quarters #college #collegelife #relatable",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.356,
+        "anchor_y": 0.483,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-f6016149-fc84-449c-8eed-f9cd09cb4e14",
+      "post_ids": {
+        "college_ig": "igo-f6016149-fc84-449c-8eed-f9cd09cb4e14"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-09T08:32:54.751775Z",
+      "item_id": "8d6c6315-7881-47c3-bf4d-045b2ef18a87",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "my roommate and i have a system: one sock = do not enter, two socks = call the fire department\n🎧 Notta Problem – @close__quarters #college #relatable #studentlife",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.525,
+        "anchor_y": 0.319,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-9478f44e-97e2-4719-97b8-ff50ab947427",
+      "post_ids": {
+        "college_ig": "igo-9478f44e-97e2-4719-97b8-ff50ab947427"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

@@ -1454,6 +1454,45 @@
       "caption_knobs": {
         "kw": "line"
       }
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-09T12:42:24.191700Z",
+      "item_id": "e920038e-f88e-47da-9b49-e3aa80eb3a0a",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "every cut loses its keyframe, and the picture comes back on the beat\n🎧 Won't Be the Same Again – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "every cut loses its keyframe, and the picture comes back on the beat\n[datamosh] [nasa footage] [space] [glitch art]\n🎧 Won't Be the Same Again – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nlink in bio to stream Won't Be the Same Again"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.254,
+        "anchor_y": 0.315,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-b9a58b41-704b-46ae-bc84-f4ba5071eff6",
+      "post_ids": {
+        "glitch_ig": "igo-b9a58b41-704b-46ae-bc84-f4ba5071eff6"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
     }
   ]
 }

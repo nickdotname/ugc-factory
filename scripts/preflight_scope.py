@@ -1,6 +1,6 @@
-"""Which campaigns a pull request's preflight has to check (.github/workflows/preflight.yml, discover).
+"""Which campaigns the preflight of a pull request, or of the push that merges it, has to check (.github/workflows/preflight.yml, discover).
 
-stdin: the files the pull request changes, one per line. argv: every campaign. stdout: the campaigns to check.
+stdin: the files the change touches, one per line. argv: every campaign. stdout: the campaigns to check.
 
 A campaign's check reads campaigns/<slug>/, the shared campaign files, accounts.yaml and the posting core in src/. So a
 change under campaigns/<slug>/ means that campaign; a change to anything the check itself runs on means all of them;

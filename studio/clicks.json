@@ -1,5 +1,4 @@
 {
- "2026-12-02": {},
  "2026-12-03": {
   "8bit": 6,
   "ascii": 3,
@@ -46,10 +45,15 @@
   "tinycode": 1
  },
  "2026-12-08": {
-  "direct": 6,
+  "direct": 9,
   "earth": 1,
   "illusions": 1,
-  "tinycode": 1
+  "other": 5,
+  "tinycode": 2
+ },
+ "2026-12-09": {
+  "other": 1,
+  "petri": 2
  },
  "last": {
   "8bit": {
@@ -78,7 +82,7 @@
   },
   "direct": {
    "app": "browser",
-   "at": "2026-12-08T01:07:41.251Z"
+   "at": "2026-12-08T13:57:09.372Z"
   },
   "earth": {
    "app": "browser",
@@ -114,11 +118,11 @@
   },
   "other": {
    "app": "browser",
-   "at": "2026-12-07T21:36:57.470Z"
+   "at": "2026-12-09T04:15:03.648Z"
   },
   "petri": {
-   "app": "browser",
-   "at": "2026-12-03T20:51:41.977Z"
+   "app": "instagram",
+   "at": "2026-12-09T02:35:01.507Z"
   },
   "physics": {
    "app": "browser",
@@ -134,7 +138,7 @@
   },
   "tinycode": {
    "app": "instagram",
-   "at": "2026-12-08T03:51:10.627Z"
+   "at": "2026-12-08T14:47:19.529Z"
   },
   "toon": {
    "app": "browser",
@@ -163,7 +167,7 @@
   "college": 4,
   "cq": 1,
   "date": 6,
-  "direct": 102,
+  "direct": 105,
   "earth": 7,
   "glitch": 4,
   "her": 4,
@@ -172,12 +176,12 @@
   "lowpoly": 7,
   "nostalgia": 1,
   "notes": 3,
-  "other": 105,
-  "petri": 6,
+  "other": 111,
+  "petri": 8,
   "physics": 7,
   "psy": 2,
   "rocket": 7,
-  "tinycode": 10,
+  "tinycode": 11,
   "toon": 5
  }
 }

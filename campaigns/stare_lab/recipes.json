@@ -1269,6 +1269,130 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "prologue",
+   "file": "prologue_s08_stare_710863.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "stare",
+   "seed": 710863,
+   "window": [
+    168.4,
+    190.47
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "tulips",
+    "hold": "short",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.68,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_stare_484693.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "stare",
+   "seed": 484693,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "spiral",
+    "scene": "autumn",
+    "spin": "in",
+    "hold": "long",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "prologue",
+   "file": "prologue_s07_hue_988143.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "hue",
+   "seed": 988143,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "munker",
+    "set": "rc_pink",
+    "page": "dark",
+    "flip": "true",
+    "shape": "sphere",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_hue_306700.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "hue",
+   "seed": 306700,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "bezold",
+    "set": "emerald",
+    "page": "light",
+    "flip": "false",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -1345,9 +1469,9 @@
     "munker"
    ],
    "set": [
-    "gm_grey",
-    "rc_grey",
-    "yb_grey"
+    "cobalt",
+    "crimson",
+    "emerald"
    ],
    "page": [
     "dark",

@@ -1597,6 +1597,74 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_notes_869042.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "notes",
+   "seed": 869042,
+   "window": [
+    108.95,
+    117.52
+   ],
+   "plan": {
+    "caption": "we matched energies and both gave nothing",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n069",
+    "kind": "self",
+    "look": "dusk",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.52,
+    "drums": 0.79,
+    "bass": 0.57,
+    "other": 0.33
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "talk",
+   "file": "talk_s04_notes_317566.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "notes",
+   "seed": 317566,
+   "window": [
+    77.99,
+    85.86
+   ],
+   "plan": {
+    "caption": "being in a band is easy:",
+    "kind": "list"
+   },
+   "knobs": {
+    "line": "n034",
+    "kind": "list",
+    "look": "dusk",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.41,
+    "drums": 0.77,
+    "bass": 0.58,
+    "other": 0.81
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -1646,7 +1714,6 @@
     "n037",
     "n040",
     "n042",
-    "n046",
     "n048",
     "n051",
     "n052",
@@ -1671,7 +1738,6 @@
     "n088",
     "n089",
     "n090",
-    "n091",
     "n092",
     "n093",
     "n094",
