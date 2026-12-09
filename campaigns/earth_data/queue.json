@@ -38,12 +38,22 @@
         "kw": "none"
       },
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-09T21:23:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "earthquake data you can listen to\n🎧 Myth of Sisyphus – @close__quarters #dataviz #datavisualization #earth #earthquake #maps\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -85,7 +95,17 @@
         "kw": "line"
       },
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the sky's traffic, flown on for twenty minutes, set to a song\nflight tracking · air traffic · ads-b · data visualization\n🎧 Won't Be the Same Again – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
@@ -132,7 +152,17 @@
         "kw": "line"
       },
       "cover_at_ms": 10000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "most of these dots are Starlink\nsatellites in orbit · celestrak · orbital mechanics · data visualization\n🎧 Recess (Rewind) – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Recess (Rewind)"
       },
@@ -179,7 +209,17 @@
         "kw": "none"
       },
       "cover_at_ms": 1500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "somebody is on every one of these\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Evil Close Quarters: link in bio"
       },
@@ -226,7 +266,17 @@
         "kw": "line"
       },
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the busiest skies on the planet, on the beat\nflight tracking · air traffic · ads-b · data visualization\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nNotta Problem is out now. link in bio to stream it"
       },
