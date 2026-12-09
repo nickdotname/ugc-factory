@@ -38,12 +38,22 @@
         "kw": "brackets"
       },
       "cover_at_ms": 14500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-09T12:26:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "rewatch and follow a different one\n[maze algorithm] [pathfinding visualization] [computer science] [algorithms]\n🎧 Notta Problem – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -85,7 +95,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "big O, but you can hear it\n[sorting visualized] [algorithms] [coding] [computer science]\n🎧 Won't Be the Same Again – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Won't Be the Same Again: link in bio"
       },
