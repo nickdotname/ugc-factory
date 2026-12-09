@@ -44,3 +44,20 @@ def test_restyles_and_colour_trade_keep_the_picture_size():
         assert out.shape == a.shape and out.dtype == np.uint8 and np.abs(out.astype(int) - a.astype(int)).mean() > 1, kind
     t = A.trade(a, b)
     assert t.shape == a.shape and abs(float(t[..., 0].mean()) - float(b[..., 0].mean())) < abs(float(a[..., 0].mean()) - float(b[..., 0].mean()))
+
+
+def test_the_plate_shortens_names_at_a_word_and_the_note_has_a_glyph():
+    """2026-12-08: the song line drew an empty box (Figtree has no note) and two paintings' names were cut mid-word."""
+    pytest.importorskip("numpy"); pytest.importorskip("cv2"); PIL = pytest.importorskip("PIL")
+    from PIL import Image, ImageDraw, ImageFont
+    sys.path.insert(0, str(STUDIO))
+    import artplay_video as A
+    f = ImageFont.truetype(str(REPO / "fonts" / "Figtree.ttf"), 29); d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    long = "Lunch at the Restaurant Fournaise and a Great Many Other Words"
+    got = A.Video.cut(d, long, f, 300)
+    assert got.endswith("…") and d.textlength(got, font=f) <= 300 and long.startswith(got[:-1]) and got[:-1].split()[-1] in long.split()
+    assert A.Video.cut(d, "The Dancer", f, 300) == "The Dancer"
+    src = (STUDIO / "artplay_video.py").read_text(encoding="utf-8")
+    assert "self.credit = '♪" not in src and "f_note" in src            # the note is drawn in a font that has it
+    note = ImageFont.truetype(str(REPO / "fonts" / "DejaVuSansMono-Bold.ttf"), 26)
+    assert note.getmask("\u266a").getbbox() != ImageFont.truetype(str(REPO / "fonts" / "DejaVuSansMono-Bold.ttf"), 26).getmask("\uffff").getbbox()
