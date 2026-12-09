@@ -38,12 +38,22 @@
         "kw": "none"
       },
       "cover_at_ms": 3000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "lowpoly_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-10T12:29:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "what if the algorithm deleted something every time it changed\nproducer problems, one little town at a time\n🎧 Won't Be the Same Again – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nstream Won't Be the Same Again: link in bio\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -85,7 +95,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 2500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "lowpoly_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "what if it snowed every time a gig paid you in \"exposure\"\nthe music industry, explained by a very small town\n[bedroom producer] [independent musician] [music industry jokes] [what if]\n🎧 Notta Problem – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nNotta Problem is out now. link in bio to stream it\n\nvoice: ai narration"
       },
