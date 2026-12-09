@@ -213,9 +213,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2c86b425-5af8-45bf-947f-5ff2aef45353",
           "last_error": null,
           "scheduled_for": "2026-12-09T19:40:00-05:00"
         }
@@ -224,7 +224,7 @@
         "instagram": "which way is it moving for you?\npoint light walker · biological motion · optical illusion · perception\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Recess (Rewind): link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
