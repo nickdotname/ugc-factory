@@ -265,3 +265,9 @@ so the 29 Nov studio run stopped at ascii and every campaign after it got no new
 ## A job uploads first and commits its list last (2026-12-08)
 
 art.yml uploads pictures to the `art-library` release, then commits `studio/art/index.json`. On 2026-11-25 three runs overlapped with other pushes, one index commit was lost without an error, and 39 works (every oil painting we had) sat in the release for two weeks with nothing listing them. Fix: `studio/art.py adopt` re-lists orphans on every fetch, and the commit step now exits 1 when the push fails. Check for the same shape wherever a job writes to a release and to the repo: compare the release's asset count with the index now and then (`gh api repos/.../releases/tags/art-library --jq '.assets|length'`).
+
+## A no-repeat subject that is also a footage source can deadlock (2026-12-09)
+glitch's SUBJECT was `source`. After a space night the only fresh source was rocket, which glitch.archive had shown in
+full, so nightly forced rocket and the renderer skipped (exit 3), night after night, until the page had nothing booked.
+A footage renderer that keeps its own never-re-show record (studio/used.py) should not also have its source as the
+subject; and a renderer must fall back to another source rather than skip when a forced one is spent.
