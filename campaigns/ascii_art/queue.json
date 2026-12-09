@@ -209,9 +209,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-114ea982-7f85-408a-82b1-c6ea9d9154a7",
           "last_error": null,
           "scheduled_for": "2026-12-09T12:50:00-05:00"
         }
@@ -220,7 +220,7 @@
         "instagram": "one rider off or on, every beat the doors are open\npixel art · isometric pixel art · subway station · generative art\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
