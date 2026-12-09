@@ -174,6 +174,15 @@ def keep(data, path):
     return img.shape[1], img.shape[0]
 
 
+def download(name, asset_id=None):
+    """One picture from the release. The repo is public, so the plain download address is tried first: it costs no API
+    call (2026-12-08: the art job died on "API rate limit exceeded for installation" while other jobs were running)."""
+    try: return _open('https://github.com/%s/releases/download/%s/%s' % (REPO, RELEASE, name), raw=True)
+    except Exception:
+        if asset_id is None: return b''
+        return subprocess.run(['gh', 'api', '-H', 'Accept: application/octet-stream', 'repos/%s/releases/assets/%s' % (REPO, asset_id)], capture_output=True).stdout
+
+
 def by_id(src, oid):
     """One work's record, asked for again by its id (for adopt): the same fields the searches give, or None."""
     if src == 'aic':
@@ -208,7 +217,7 @@ def adopt(idx, assets=None, size=None):
         assets = dict(l.split() for l in r.stdout.splitlines() if l.strip()) if r.returncode == 0 else {}
     if size is None:
         def size(name):
-            data = subprocess.run(['gh', 'api', '-H', 'Accept: application/octet-stream', 'repos/%s/releases/assets/%s' % (REPO, assets[name])], capture_output=True).stdout
+            data = download(name)
             img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
             return None if img is None else (img.shape[1], img.shape[0])
     have = {e['asset'] for e in idx.get('works', [])}; added = []
@@ -257,7 +266,13 @@ def fetch(maximum):
             print('  %s %r: %s' % (src, q, exc))
     idx['seen'] = sorted(seen)
     if new:
-        if subprocess.run(['gh', 'release', 'view', RELEASE, '-R', REPO], capture_output=True).returncode:
+        # looked up through the API, and more than once: `gh release view` fails on the ubuntu26 runners (studio/footage.py,
+        # 2026-12-02), and a rate-limited lookup looked like "no release" and sent this to a create that could only fail
+        for k in range(4):
+            there = subprocess.run(['gh', 'api', 'repos/%s/releases/tags/%s' % (REPO, RELEASE)], capture_output=True, text=True)
+            if there.returncode == 0 or 'Not Found' in (there.stdout + there.stderr): break
+            time.sleep(60)
+        if there.returncode and 'Not Found' in (there.stdout + there.stderr):
             subprocess.run(['gh', 'release', 'create', RELEASE, '-R', REPO, '--title', 'Art library (public domain)', '--notes',
                             'Public-domain and CC0 paintings and prints for the museum-zoom page. Sources and licences: studio/art/index.json'], check=True)
         files = [os.path.join(work, e['asset']) for e in new]
@@ -270,13 +285,18 @@ def pull():
     os.makedirs(CACHE, exist_ok=True)
     want = [e for e in index().get('works', []) if not blocked('%s %s' % (e.get('title'), e.get('artist')))]
     missing = [e for e in want if not os.path.exists(os.path.join(CACHE, e['asset']))]
-    if missing:
-        rel = json.loads(subprocess.run(['gh', 'api', 'repos/%s/releases/tags/%s' % (REPO, RELEASE)], capture_output=True, text=True, check=True).stdout)
-        ids = {a['name']: a['id'] for a in rel.get('assets', [])}
-        for e in missing:
+    ids = None
+    for e in missing:
+        try: data = _open('https://github.com/%s/releases/download/%s/%s' % (REPO, RELEASE, e['asset']), raw=True, tries=2)   # public: no API call
+        except Exception: data = b''
+        if not data:                                                              # where github.com is not reachable: the API, with the token
+            if ids is None:
+                rel = json.loads(subprocess.run(['gh', 'api', '--paginate', 'repos/%s/releases/tags/%s' % (REPO, RELEASE)], capture_output=True, text=True, check=True).stdout)
+                ids = {a['name']: a['id'] for a in rel.get('assets', [])}
             if e['asset'] not in ids: continue
-            with open(os.path.join(CACHE, e['asset']), 'wb') as fh:
-                fh.write(subprocess.run(['gh', 'api', '-H', 'Accept: application/octet-stream', 'repos/%s/releases/assets/%d' % (REPO, ids[e['asset']])], capture_output=True, check=True).stdout)
+            data = subprocess.run(['gh', 'api', '-H', 'Accept: application/octet-stream', 'repos/%s/releases/assets/%d' % (REPO, ids[e['asset']])], capture_output=True, check=True).stdout
+        if data:
+            with open(os.path.join(CACHE, e['asset']), 'wb') as fh: fh.write(data)
     return [e for e in want if os.path.exists(os.path.join(CACHE, e['asset']))]
 
 
