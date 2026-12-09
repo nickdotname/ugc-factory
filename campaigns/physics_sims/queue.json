@@ -553,9 +553,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-16bf234b-8500-426b-a6a8-fefdf5d625e2",
           "last_error": null,
           "scheduled_for": "2026-12-09T21:13:00-05:00"
         }
@@ -564,7 +564,7 @@
         "instagram": "filled to the brim. not one cell spilled.\n[paint pour] [satisfying] [cellular automaton] [simulation]\n🎧 Notta Problem – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
