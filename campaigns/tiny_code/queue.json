@@ -42,9 +42,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7aa713d3-ff4b-4ec7-a538-90cbb91c500f",
           "last_error": null,
           "scheduled_for": "2026-12-09T12:55:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "this runs in plain python\n🎧 Notta Problem – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
