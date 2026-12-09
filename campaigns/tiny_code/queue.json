@@ -270,9 +270,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ed15df19-f008-482d-9ed9-89e0b731721c",
           "last_error": null,
           "scheduled_for": "2026-12-09T17:19:00-05:00"
         }
@@ -281,7 +281,7 @@
         "instagram": "nothing hand-drawn. nothing keyframed.\n🎧 Myth of Sisyphus – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
