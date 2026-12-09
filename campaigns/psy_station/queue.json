@@ -42,9 +42,9 @@
         {
           "account": "psychedelic_station_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2732bf2a-5675-4664-9f7d-bf9de88a6bbd",
           "last_error": null,
           "scheduled_for": "2026-12-12T17:53:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "no camera. no AI. just code, one song and a lot of colour\nvoronoi · psychedelic art · generative art · music visualizer\n🎧 Recess (Rewind) – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
