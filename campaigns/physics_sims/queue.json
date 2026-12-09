@@ -553,9 +553,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b2dc7ffd-e9f3-42fe-97b3-ceb20e34dcc6",
           "last_error": null,
           "scheduled_for": "2026-12-10T14:37:00-05:00"
         }
@@ -564,7 +564,7 @@
         "instagram": "poured on the kick, stacked by the bar\npaint pour · satisfying · cellular automaton · simulation\n🎧 Won't Be the Same Again – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
