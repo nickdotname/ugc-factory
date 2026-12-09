@@ -832,9 +832,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-05421e4f-9ecf-4a58-8e4b-4a1a706a60cf",
           "last_error": null,
           "scheduled_for": "2026-12-10T17:14:00-05:00"
         }
@@ -843,7 +843,7 @@
         "instagram": "riding the front car, in ASCII\nabout fifty lines of numpy, running under the picture\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
