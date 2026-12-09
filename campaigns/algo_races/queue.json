@@ -1,4 +1,99 @@
 {
-  "generated_at": "2026-12-08T15:42:24.367455Z",
-  "items": []
+  "generated_at": "2026-12-09T08:32:24.655861Z",
+  "items": [
+    {
+      "id": "94a52457-ee9c-4956-8293-f3c56014a341",
+      "scheduled_for": "2026-12-09T12:26:00-05:00",
+      "rendered_at": "2026-12-09T08:32:24.655861Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-09/94a52457-ee9c-4956-8293-f3c56014a341.mp4",
+      "caption": "rewatch and follow a different one\n[maze algorithm] [pathfinding visualization] [computer science] [algorithms]\n🎧 Notta Problem – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.475,
+        "anchor_y": 0.485,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 14500,
+      "posts": [],
+      "captions": {
+        "instagram": "rewatch and follow a different one\n[maze algorithm] [pathfinding visualization] [computer science] [algorithms]\n🎧 Notta Problem – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nlink in bio to stream Notta Problem"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "5a694e2d-3b8a-4b70-994c-451efa834feb",
+      "scheduled_for": "2026-12-09T16:06:00-05:00",
+      "rendered_at": "2026-12-09T08:32:24.655861Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-09/5a694e2d-3b8a-4b70-994c-451efa834feb.mp4",
+      "caption": "big O, but you can hear it\n[sorting visualized] [algorithms] [coding] [computer science]\n🎧 Won't Be the Same Again – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.311,
+        "anchor_y": 0.475,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Won't Be the Same Again, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 6000,
+      "posts": [],
+      "captions": {
+        "instagram": "big O, but you can hear it\n[sorting visualized] [algorithms] [coding] [computer science]\n🎧 Won't Be the Same Again – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Won't Be the Same Again: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }
