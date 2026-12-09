@@ -152,9 +152,9 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-0654064e-01a1-46d4-bc8d-d334d339bf61",
           "last_error": null,
           "scheduled_for": "2026-12-10T19:32:00-05:00"
         }
@@ -163,7 +163,7 @@
         "instagram": "old paintings, new tricks\n🎧 Won't Be the Same Again – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
