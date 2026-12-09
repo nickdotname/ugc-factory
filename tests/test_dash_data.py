@@ -10,6 +10,12 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
+def utc_today():
+    """The day dash_data works in. date.today() is the machine's own day: on a New York machine the two differ from
+    7pm to midnight and the 7-day follower test failed there every evening (2026-12-08)."""
+    from datetime import datetime, timezone
+    return datetime.now(timezone.utc).date()
+
 
 @pytest.fixture()
 def dash(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
@@ -125,16 +131,16 @@ def graph(mod, monkeypatch, profile: dict, stats: dict | None = None):
 
 
 def test_follower_counts_are_logged_once_a_day(dash, monkeypatch: pytest.MonkeyPatch) -> None:
-    from datetime import date, timedelta
+    from datetime import timedelta
 
     mod, root = dash
     monkeypatch.setenv("IG_TOKEN", "x")
     prof = {"profile_picture_url": "https://example.test/p.jpg", "followers_count": 120, "follows_count": 7, "media_count": 31}
     calls = graph(mod, monkeypatch, prof)
     outbox(root, "igo-a")
-    today = date.today().isoformat()
-    week_ago = (date.today() - timedelta(days=7)).isoformat()
-    long_ago = (date.today() - timedelta(days=120)).isoformat()
+    today = utc_today().isoformat()
+    week_ago = (utc_today() - timedelta(days=7)).isoformat()
+    long_ago = (utc_today() - timedelta(days=120)).isoformat()
     (root / "followers.json").write_text(json.dumps({"accounts": {"nyc_ig": {
         week_ago: {"followers": 100, "follows": 7, "media": 20}, long_ago: {"followers": 1}}}}))
     data = build(mod, root)
@@ -156,13 +162,13 @@ def test_follower_counts_are_logged_once_a_day(dash, monkeypatch: pytest.MonkeyP
 
 
 def test_the_follower_log_is_rebuilt_from_data_json_when_the_file_is_missing(dash, monkeypatch: pytest.MonkeyPatch) -> None:
-    from datetime import date, timedelta
+    from datetime import timedelta
 
     mod, root = dash
     monkeypatch.setenv("IG_TOKEN", "x")
     graph(mod, monkeypatch, {"profile_picture_url": "https://example.test/p.jpg", "followers_count": 130})
     outbox(root, "igo-a")
-    y = (date.today() - timedelta(days=1)).isoformat()
+    y = (utc_today() - timedelta(days=1)).isoformat()
     (root / "data.json").write_text(json.dumps({"accounts": [{"name": "nyc_ig", "followers_log": {y: 125}}], "posts": []}))
     nyc = next(a for a in build(mod, root)["accounts"] if a["name"] == "nyc_ig")
     assert nyc["followers"] == 130 and nyc["followers_7d"] == 5 and nyc["followers_since"] == y
@@ -170,11 +176,11 @@ def test_the_follower_log_is_rebuilt_from_data_json_when_the_file_is_missing(das
 
 
 def test_bio_link_taps_per_account(dash, monkeypatch: pytest.MonkeyPatch) -> None:
-    from datetime import date, timedelta
+    from datetime import timedelta
 
     mod, root = dash
     (root / "site.yaml").write_text("link_base: https://links.example.test\n")
-    days = [(date.today() - timedelta(days=k)).isoformat() for k in range(6, -1, -1)]
+    days = [(utc_today() - timedelta(days=k)).isoformat() for k in range(6, -1, -1)]
     stats = {d: {} for d in days}
     stats[days[-1]] = {"nyc": 3, "other": 9}
     stats[days[0]] = {"nyc": 1}
