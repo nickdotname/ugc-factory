@@ -99,18 +99,18 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-09T21:12:00-05:00"
         }
       ],
       "captions": {
         "instagram": "one turn at a time, it remembers its shape\noddly satisfying · satisfying video · simulation · generative art\n🎧 Silver and Gold – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Silver and Gold: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
