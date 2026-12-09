@@ -42,18 +42,18 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-09T12:55:00-05:00"
         }
       ],
       "captions": {
         "instagram": "this runs in plain python\n🎧 Notta Problem – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -152,7 +152,17 @@
         "kw": "none"
       },
       "cover_at_ms": 2500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the whole program is on screen. this is all of it.\n🎧 Hair of the Dog – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nHair of the Dog is out now. link in bio to stream it"
       },
@@ -199,7 +209,17 @@
         "kw": "line"
       },
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a few lines of numpy, running to the beat\ncreative coding · generative art · python · numpy\n🎧 Notta Problem – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Notta Problem"
       },
@@ -246,7 +266,17 @@
         "kw": "none"
       },
       "cover_at_ms": 4500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "nothing hand-drawn. nothing keyframed.\n🎧 Myth of Sisyphus – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Myth of Sisyphus: link in bio"
       },
