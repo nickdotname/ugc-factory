@@ -14,6 +14,18 @@
    "saves": 4
   },
   {
+   "handle": "digital.petri.dish",
+   "song": "Recess (Rewind)",
+   "style": "satisfy",
+   "what": "groove · swirl · foam",
+   "posted": "2026-12-08T17:26:39.005594Z",
+   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/535b7c7d-c9ce-4666-91cb-d609a92de151.mp4",
+   "score": 71.6,
+   "views": 6758,
+   "shares": 0,
+   "saves": 1
+  },
+  {
    "handle": "tiny.code.loops",
    "song": "Fixation",
    "style": "tinycode",
@@ -24,18 +36,6 @@
    "views": 976,
    "shares": 1,
    "saves": 13
-  },
-  {
-   "handle": "digital.petri.dish",
-   "song": "Recess (Rewind)",
-   "style": "satisfy",
-   "what": "groove · swirl · foam",
-   "posted": "2026-12-08T17:26:39.005594Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/535b7c7d-c9ce-4666-91cb-d609a92de151.mp4",
-   "score": 68.8,
-   "views": 6482,
-   "shares": 0,
-   "saves": 1
   },
   {
    "handle": "tiny.code.loops",
@@ -62,6 +62,30 @@
    "saves": 0
   },
   {
+   "handle": "digital.petri.dish",
+   "song": "Evil Close Quarters",
+   "style": "satisfy",
+   "what": "groove · pour · sand",
+   "posted": "2026-12-09T00:02:11.582777Z",
+   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-08/88556c8d-5120-4107-abe8-aab1d8f933cf.mp4",
+   "score": 22.6,
+   "views": 2256,
+   "shares": 0,
+   "saves": 0
+  },
+  {
+   "handle": "digital.petri.dish",
+   "song": "Passage (Waiting)",
+   "style": "satisfy",
+   "what": "sisyphus · foam",
+   "posted": "2026-12-08T19:36:54.935716Z",
+   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/11c04f8f-f6a7-47b2-92f0-d3f626a856e7.mp4",
+   "score": 22.2,
+   "views": 2217,
+   "shares": 0,
+   "saves": 0
+  },
+  {
    "handle": "rotation.illusions",
    "song": "Passage (Waiting)",
    "style": "illusion",
@@ -72,30 +96,6 @@
    "views": 1776,
    "shares": 0,
    "saves": 1
-  },
-  {
-   "handle": "digital.petri.dish",
-   "song": "Passage (Waiting)",
-   "style": "satisfy",
-   "what": "sisyphus · foam",
-   "posted": "2026-12-08T19:36:54.935716Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-07/11c04f8f-f6a7-47b2-92f0-d3f626a856e7.mp4",
-   "score": 21.8,
-   "views": 2175,
-   "shares": 0,
-   "saves": 0
-  },
-  {
-   "handle": "rotation.illusions",
-   "song": "Won't Be the Same Again",
-   "style": "illusion",
-   "what": "cloud · umbrella",
-   "posted": "2026-12-08T22:51:55.959124Z",
-   "video": "https://factory.nickbenak.com/v/render-illusions-2026-12-08/af5ee8f4-df79-4216-a4f6-392717d45af8.mp4",
-   "score": 20.8,
-   "views": 2082,
-   "shares": 0,
-   "saves": 0
   }
  ]
 }
