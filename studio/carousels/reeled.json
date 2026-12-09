@@ -1035,5 +1035,33 @@
   ],
   "seed": 668399,
   "collab": []
+ },
+ {
+  "slug": "netflix-dvd",
+  "part": 1,
+  "date": "2026-12-09",
+  "post": "igo-e05a6a08-44bd-47f4-ac2c-4ab3217d736f",
+  "account": "nostalgia_ig",
+  "song": "subway-maintenance",
+  "window": [
+   23.12,
+   32.7
+  ],
+  "seed": 487364,
+  "collab": []
+ },
+ {
+  "slug": "acoustic-kitty",
+  "part": 2,
+  "date": "2026-12-09",
+  "post": "igo-24dd8784-e40d-496a-a05c-f5bf89d7525f",
+  "account": "psychedelic_station_ig",
+  "song": "recess-rewind",
+  "window": [
+   145.56,
+   155.45
+  ],
+  "seed": 451657,
+  "collab": []
  }
 ]
