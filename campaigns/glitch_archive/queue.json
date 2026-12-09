@@ -38,12 +38,22 @@
         "kw": "brackets"
       },
       "cover_at_ms": 3000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "glitch_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-10T18:08:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "every glitch lands on a beat\n[datamosh] [nasa footage] [space] [glitch art]\n🎧 Notta Problem – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
