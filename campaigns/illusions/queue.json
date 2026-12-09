@@ -270,9 +270,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-5978e369-f934-4903-8a5b-2f391a0a3557",
           "last_error": null,
           "scheduled_for": "2026-12-09T21:30:00-05:00"
         }
@@ -281,7 +281,7 @@
         "instagram": "this one takes a second to hit\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
