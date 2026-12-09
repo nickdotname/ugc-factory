@@ -45,4 +45,7 @@ jobs:
           git add studio/art/index.json studio/coverart/index.json studio/coverart/pictures
           git diff --cached --quiet && exit 0
           git commit -q -m "art fetched [skip ci]"
-          for i in 1 2 3 4 5; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
+          # the pictures are already uploaded: if this push is lost the works are in the release and in no list (2026-11-25).
+          # So say so loudly; the next run adopts them anyway (studio/art.py adopt).
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 8; done
+          echo "::error::the art index was not pushed: the next art run will adopt the uploaded pictures"; exit 1

@@ -73,7 +73,9 @@ def met(q, n=PER_QUERY):
 
 
 def cleveland(q, n=PER_QUERY):
-    res = (_open('https://openaccess-api.clevelandart.org/api/artworks/?' + urllib.parse.urlencode(dict(q=q, cc0=1, has_image=1, limit=60))) or {}).get('data') or []
+    p = dict(q=q, cc0=1, has_image=1, limit=60)
+    if q.startswith('painting:'): p.update(q=q[9:].strip(), type='Painting')       # "cleveland>painting:landscape": oil and tempera only, no prints
+    res = (_open('https://openaccess-api.clevelandart.org/api/artworks/?' + urllib.parse.urlencode(p)) or {}).get('data') or []
     got = 0
     for o in res:
         if got >= n: return
@@ -172,8 +174,62 @@ def keep(data, path):
     return img.shape[1], img.shape[0]
 
 
+def by_id(src, oid):
+    """One work's record, asked for again by its id (for adopt): the same fields the searches give, or None."""
+    if src == 'aic':
+        o = (_open('https://api.artic.edu/api/v1/artworks/%s?fields=id,title,artist_title,date_display,is_public_domain,classification_title,subject_titles,term_titles' % oid) or {}).get('data') or {}
+        if not o.get('is_public_domain'): return None
+        return dict(key='aic:%s' % oid, title=o.get('title') or '', artist=o.get('artist_title') or '', date=o.get('date_display') or '', kind=(o.get('classification_title') or '').lower(),
+                    museum='The Art Institute of Chicago', licence='CC0 (Art Institute of Chicago)', page='https://www.artic.edu/artworks/%s' % oid,
+                    check='%s %s %s' % (o.get('classification_title'), ' '.join(o.get('subject_titles') or []), ' '.join(o.get('term_titles') or [])))
+    if src == 'cleveland':
+        o = (_open('https://openaccess-api.clevelandart.org/api/artworks/%s' % oid) or {}).get('data') or {}
+        if o.get('share_license_status') != 'CC0': return None
+        who = ((o.get('creators') or [{}])[0] or {}).get('description') or ''
+        return dict(key='cleveland:%s' % oid, title=o.get('title') or '', artist=re.sub(r'\s*\(.*$', '', who), date=o.get('creation_date') or '', kind=(o.get('type') or '').lower(),
+                    museum='The Cleveland Museum of Art', licence='CC0 (Cleveland Museum of Art Open Access)', page=o.get('url') or '', check='%s %s' % (o.get('type'), ' '.join(o.get('culture') or [])))
+    if src == 'nga':
+        t = _nga_tables(); o = next((x for x in t['objects'] if x['objectid'] == str(oid)), None); img = t['img'].get(str(oid))
+        if not o or not img: return None
+        return dict(key='nga:%s' % oid, title=o.get('title') or '', artist=o.get('attribution') or '', date=o.get('displaydate') or '', kind=(o.get('classification') or '').lower(),
+                    museum='National Gallery of Art', licence='CC0 (National Gallery of Art open access)', page='https://www.nga.gov/collection/art-object-page.%s.html' % oid,
+                    check='%s %s' % (o.get('medium'), img.get('assistivetext')))
+    return None
+
+
+def adopt(idx, assets=None, size=None):
+    """Pictures that are in the release but not in the index: a run uploads its pictures first and commits the index
+    last, and when that commit was lost (2026-11-25: 29 Art Institute and 10 National Gallery works, the library's only
+    oil paintings, sat unused for two weeks) nothing ever listed them. Each is looked up again by the id in its file
+    name, checked against the block list as a new find would be, and recorded. Returns the entries added."""
+    import numpy as np, cv2
+    if assets is None:
+        r = subprocess.run(['gh', 'api', '--paginate', 'repos/%s/releases/tags/%s' % (REPO, RELEASE), '--jq', '.assets[] | "\(.name) \(.id)"'], capture_output=True, text=True)
+        assets = dict(l.split() for l in r.stdout.splitlines() if l.strip()) if r.returncode == 0 else {}
+    if size is None:
+        def size(name):
+            data = subprocess.run(['gh', 'api', '-H', 'Accept: application/octet-stream', 'repos/%s/releases/assets/%s' % (REPO, assets[name])], capture_output=True).stdout
+            img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
+            return None if img is None else (img.shape[1], img.shape[0])
+    have = {e['asset'] for e in idx.get('works', [])}; added = []
+    for name in sorted(set(assets) - have):
+        m = re.match(r'(aic|cleveland|nga)_(\w+)\.jpg$', name)
+        if not m: continue
+        try: o = by_id(m.group(1), m.group(2))
+        except Exception as exc: print('  adopt %s: %s' % (name, exc)); continue
+        if not o or blocked('%s %s %s' % (o['title'], o['artist'], o.pop('check', ''))): continue
+        wh = size(name)
+        if not wh: continue
+        e = dict(o, asset=name, w=wh[0], h=wh[1], year=_yr(o['date'])); idx.setdefault('works', []).append(e); added.append(e)
+        print('+ adopted %-10s %s, %s' % (m.group(1), e['title'][:50], e['artist'][:30]), flush=True)
+    return added
+
+
 def fetch(maximum):
     idx = index(); seen = set(idx.get('seen', [])); SEEN.clear(); SEEN.update(seen)
+    adopted = adopt(idx)
+    if adopted:
+        with open(INDEX, 'w') as f: json.dump(idx, f, indent=1, ensure_ascii=False); f.write('\n')
     with open(QUERIES) as f: qs = json.load(f)
     work = os.path.join(DIR, 'new'); os.makedirs(work, exist_ok=True); new = []
     jobs = []

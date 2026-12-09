@@ -261,3 +261,7 @@ so the 29 Nov studio run stopped at ascii and every campaign after it got no new
   a commenter said we forgot the illusion. Before an illusion style goes out, encode a frame at a low bitrate and
   scaled to 720 (`ffmpeg ... -vf scale=720:1280 -crf 32 -pix_fmt yuv420p`), look at it at phone size, and build it
   from the strongest known construction ([[research/munker]]), not a sketch of it.
+
+## A job uploads first and commits its list last (2026-12-08)
+
+art.yml uploads pictures to the `art-library` release, then commits `studio/art/index.json`. On 2026-11-25 three runs overlapped with other pushes, one index commit was lost without an error, and 39 works (every oil painting we had) sat in the release for two weeks with nothing listing them. Fix: `studio/art.py adopt` re-lists orphans on every fetch, and the commit step now exits 1 when the push fails. Check for the same shape wherever a job writes to a release and to the repo: compare the release's asset count with the index now and then (`gh api repos/.../releases/tags/art-library --jq '.assets|length'`).
