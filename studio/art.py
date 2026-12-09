@@ -130,8 +130,9 @@ def nga(q, n=PER_QUERY):
     t = _nga_tables(); words = [w.lower() for w in q.split()]; got = 0
     for o in t['objects']:
         if got >= n: return
-        hay = ('%s %s' % (o.get('title'), o.get('attribution'))).lower()
+        hay = set(re.findall(r'[a-zà-ÿ]+', ('%s %s' % (o.get('title'), o.get('attribution'))).lower()))        # whole words: "monet" is not in "Simonet"
         if not all(w in hay for w in words): continue
+        if q.split()[0][:1].isupper() and (o.get('classification') or '').lower() != 'painting': continue   # a painter's name: his paintings, not prints after him
         if (o.get('classification') or '').lower() not in ('painting', 'print', 'drawing'): continue
         img = t['img'].get(o['objectid']); key = 'nga:%s' % o['objectid']
         if not img or key in SEEN or int(img.get('width') or 0) < MIN_SIDE and int(img.get('height') or 0) < MIN_SIDE: continue
@@ -174,6 +175,34 @@ def keep(data, path):
     return img.shape[1], img.shape[0]
 
 
+def _gh(method, url, data=None, ctype='application/json', waits=10):
+    """GitHub REST with the job's token. gh's `release` commands fail on the ubuntu26 runners ("release not found",
+    2026-12-08; studio/coverart.py uploads this way too), and the token's hourly allowance is shared with every other
+    job, so a 403 / 429 is waited out (a minute at a time) instead of ending the run with the pictures not uploaded."""
+    tok = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN') or ''
+    for k in range(waits + 1):
+        req = urllib.request.Request(url, data=data, method=method, headers={'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json', 'Content-Type': ctype, 'User-Agent': 'ugc-factory'})
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r: return json.loads(r.read() or b'{}')
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (403, 429, 500, 502, 503) or k == waits: raise
+            print('  github %d, waiting a minute (%d/%d)' % (exc.code, k + 1, waits), flush=True); time.sleep(60)
+
+
+def release():
+    """The art-library release: (id, {asset name: asset id}), every page of its assets. (None, {}) if there is none."""
+    try: rel = _gh('GET', 'https://api.github.com/repos/%s/releases/tags/%s' % (REPO, RELEASE))
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404: return None, {}
+        raise
+    assets, page = {}, 1
+    while True:
+        got = _gh('GET', 'https://api.github.com/repos/%s/releases/%d/assets?per_page=100&page=%d' % (REPO, rel['id'], page))
+        assets.update({a['name']: a['id'] for a in got})
+        if len(got) < 100: return rel['id'], assets
+        page += 1
+
+
 def download(name, asset_id=None):
     """One picture from the release. The repo is public, so the plain download address is tried first: it costs no API
     call (2026-12-08: the art job died on "API rate limit exceeded for installation" while other jobs were running)."""
@@ -212,9 +241,7 @@ def adopt(idx, assets=None, size=None):
     oil paintings, sat unused for two weeks) nothing ever listed them. Each is looked up again by the id in its file
     name, checked against the block list as a new find would be, and recorded. Returns the entries added."""
     import numpy as np, cv2
-    if assets is None:
-        r = subprocess.run(['gh', 'api', '--paginate', 'repos/%s/releases/tags/%s' % (REPO, RELEASE), '--jq', '.assets[] | "\(.name) \(.id)"'], capture_output=True, text=True)
-        assets = dict(l.split() for l in r.stdout.splitlines() if l.strip()) if r.returncode == 0 else {}
+    if assets is None: assets = release()[1]
     if size is None:
         def size(name):
             data = download(name)
@@ -266,17 +293,14 @@ def fetch(maximum):
             print('  %s %r: %s' % (src, q, exc))
     idx['seen'] = sorted(seen)
     if new:
-        # looked up through the API, and more than once: `gh release view` fails on the ubuntu26 runners (studio/footage.py,
-        # 2026-12-02), and a rate-limited lookup looked like "no release" and sent this to a create that could only fail
-        for k in range(4):
-            there = subprocess.run(['gh', 'api', 'repos/%s/releases/tags/%s' % (REPO, RELEASE)], capture_output=True, text=True)
-            if there.returncode == 0 or 'Not Found' in (there.stdout + there.stderr): break
-            time.sleep(60)
-        if there.returncode and 'Not Found' in (there.stdout + there.stderr):
-            subprocess.run(['gh', 'release', 'create', RELEASE, '-R', REPO, '--title', 'Art library (public domain)', '--notes',
-                            'Public-domain and CC0 paintings and prints for the museum-zoom page. Sources and licences: studio/art/index.json'], check=True)
-        files = [os.path.join(work, e['asset']) for e in new]
-        for k in range(0, len(files), 20): subprocess.run(['gh', 'release', 'upload', RELEASE, '-R', REPO, '--clobber'] + files[k:k + 20], check=True)
+        rid, there = release()
+        if rid is None:
+            rid = _gh('POST', 'https://api.github.com/repos/%s/releases' % REPO, json.dumps(dict(tag_name=RELEASE, name='Art library (public domain)',
+                      body='Public-domain and CC0 paintings and prints for the museum-zoom page. Sources and licences: studio/art/index.json')).encode())['id']
+        for e in new:
+            if e['asset'] in there: continue                                       # already up (a run that died after uploading)
+            with open(os.path.join(work, e['asset']), 'rb') as fh:
+                _gh('POST', 'https://uploads.github.com/repos/%s/releases/%d/assets?name=%s' % (REPO, rid, e['asset']), fh.read(), 'image/jpeg')
     with open(INDEX, 'w') as f: json.dump(idx, f, indent=1, ensure_ascii=False); f.write('\n')
     print('%d new works, %d in the library' % (len(new), len(idx.get('works', []))))
 
