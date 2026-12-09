@@ -1590,6 +1590,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_notes_her_295784.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "notes_her",
+   "seed": 295784,
+   "window": [
+    114.39,
+    121.25
+   ],
+   "plan": {
+    "caption": "we went in for one thing. you're holding a plant, i'm holding a candle, neither of us has the one thing",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h072",
+    "kind": "self",
+    "look": "rainbow",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.51,
+    "drums": 0.8,
+    "bass": 0.56,
+    "other": 0.33
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_notes_her_971407.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "notes_her",
+   "seed": 971407,
+   "window": [
+    83.11,
+    89.99
+   ],
+   "plan": {
+    "caption": "i'm a catch. a confusing, chronically late catch",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h038",
+    "kind": "self",
+    "look": "citrus",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.3,
+    "bass": 0.17,
+    "other": 1.02
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -1620,7 +1688,6 @@
     "h001",
     "h009",
     "h018",
-    "h026",
     "h028",
     "h032",
     "h034",
@@ -1629,8 +1696,7 @@
     "h042",
     "h071",
     "h072",
-    "h075",
-    "h080"
+    "h075"
    ],
    "kind": [
     "song",

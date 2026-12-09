@@ -2533,6 +2533,40 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_type_693835.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "type",
+   "seed": 693835,
+   "window": [
+    110.27,
+    121.73
+   ],
+   "plan": null,
+   "knobs": {
+    "layout": "slam",
+    "palette": "mint",
+    "font": "montserrat",
+    "motion": "block",
+    "texture": "clean",
+    "echo": "none",
+    "flip": "none",
+    "opener": "hit",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.66,
+    "bass": 0.77,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "since": "2026-11-22T20:42:47.589548+00:00",

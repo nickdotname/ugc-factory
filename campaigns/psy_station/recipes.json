@@ -7387,6 +7387,75 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_psy_654702.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "psy",
+   "seed": 654702,
+   "window": [
+    108.95,
+    115.81
+   ],
+   "plan": {
+    "field": "voronoi",
+    "sym": 8,
+    "pal": "ice",
+    "feedback": false,
+    "spin": 0.08303276916359846,
+    "warp": 1.5010735108743063,
+    "mirror": true,
+    "grain": false,
+    "strobe": true,
+    "lyrics": null,
+    "ring": false,
+    "motif": null,
+    "contour": false,
+    "poster": false,
+    "font": "Poppins-Bold.ttf",
+    "word_y": 0.5,
+    "scale": 3.7722251229800543,
+    "second": "kaleido",
+    "flip_at": 0.46855246085045454,
+    "speed": 1.0,
+    "hook": "",
+    "relief": true,
+    "gl": true
+   },
+   "knobs": {
+    "field": "voronoi",
+    "sym": "8",
+    "pal": "ice",
+    "feedback": "false",
+    "mirror": "true",
+    "grain": "false",
+    "strobe": "true",
+    "lyrics": "none",
+    "ring": "false",
+    "motif": "none",
+    "contour": "false",
+    "poster": "false",
+    "font": "Poppins-Bold.ttf",
+    "word_y": "0.5",
+    "second": "kaleido",
+    "speed": "1.0",
+    "relief": "true",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.56,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -7406,7 +7475,8 @@
     "warp",
     "voronoi",
     "mandala",
-    "pour"
+    "pour",
+    "portal"
    ],
    "sym": [
     "3",
@@ -7589,7 +7659,8 @@
     "warp",
     "voronoi",
     "mandala",
-    "pour"
+    "pour",
+    "portal"
    ],
    "sym": [
     "3",

@@ -1643,6 +1643,39 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_dream_445448.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "dream",
+   "seed": 445448,
+   "window": [
+    165.37,
+    180.8
+   ],
+   "plan": {
+    "scene": "pool",
+    "push": 1.14,
+    "line": ""
+   },
+   "knobs": {
+    "scene": "pool",
+    "words": "none",
+    "opener": "punch",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "menu": {
@@ -1682,6 +1715,40 @@
    "stamp": [
     "date",
     "none"
+   ]
+  },
+  "dream": {
+   "scene": [
+    "doorway",
+    "hill",
+    "pool"
+   ],
+   "words": [
+    "line",
+    "none"
+   ],
+   "opener": [
+    "none",
+    "sweep",
+    "punch"
+   ]
+  }
+ },
+ "offers": {
+  "dream": {
+   "scene": [
+    "doorway",
+    "hill",
+    "pool"
+   ],
+   "words": [
+    "line",
+    "none"
+   ],
+   "opener": [
+    "none",
+    "sweep",
+    "punch"
    ]
   }
  }

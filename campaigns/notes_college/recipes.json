@@ -1103,6 +1103,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_notes_college_545952.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "notes_college",
+   "seed": 545952,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": {
+    "caption": "laundry day is the only day i look like i have my life together, because i'm wearing the last clean thing",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c061",
+    "kind": "self",
+    "look": "tangerine",
+    "ink": "white",
+    "face": "strong",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_notes_college_708934.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "notes_college",
+   "seed": 708934,
+   "window": [
+    34.89,
+    41.77
+   ],
+   "plan": {
+    "caption": "my roommate and i have a system: one sock = do not enter, two socks = call the fire department",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "c008",
+    "kind": "friend",
+    "look": "lilac",
+    "ink": "black",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.31,
+    "bass": 0.13,
+    "other": 0.58
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -1135,12 +1203,10 @@
     "c011",
     "c012",
     "c013",
-    "c014",
     "c015",
     "c017",
     "c018",
     "c022",
-    "c026",
     "c027",
     "c028",
     "c030",

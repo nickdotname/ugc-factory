@@ -12,7 +12,8 @@
     "cups",
     "memory",
     "count",
-    "beat"
+    "beat",
+    "tap"
    ],
    "sky": [
     "night",
@@ -1304,6 +1305,68 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_tests8_915160.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "tests8",
+   "seed": 915160,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "count",
+    "world": "city",
+    "crt": "true",
+    "opener": "hit",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_tests8_340408.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "tests8",
+   "seed": 340408,
+   "window": [
+    101.28,
+    123.57
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "pause",
+    "world": "forest",
+    "crt": "true",
+    "opener": "punch",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.75,
+    "bass": 0.55,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -1312,11 +1375,12 @@
     "tests8": 1.0
    },
    "test": {
-    "pause": 3.0,
-    "cups": 3.0,
-    "memory": 3.0,
-    "count": 2.0,
-    "beat": 2.0
+    "pause": 2.0,
+    "cups": 2.0,
+    "memory": 2.0,
+    "count": 1.0,
+    "beat": 1.0,
+    "tap": 8.0
    },
    "crt": {
     "true": 0.6,
@@ -1334,7 +1398,8 @@
     "cups",
     "memory",
     "count",
-    "beat"
+    "beat",
+    "tap"
    ],
    "world": [
     "city",

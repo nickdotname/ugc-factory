@@ -21165,6 +21165,123 @@
    },
    "lyrics_proven": true,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "talk",
+   "file": "talk_s06_producer_268462.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "producer",
+   "seed": 268462,
+   "window": [
+    118.11,
+    133.85
+   ],
+   "plan": {
+    "story": "build",
+    "first": "Drums",
+    "steps": [
+     [
+      118.11,
+      [
+       "Drums"
+      ],
+      "DRUMS ONLY"
+     ],
+     [
+      122.044,
+      [
+       "Bass",
+       "Drums"
+      ],
+      "+ BASS"
+     ],
+     [
+      124.012,
+      [
+       "Bass",
+       "Drums",
+       "Other"
+      ],
+      "+ INSTRUMENTS"
+     ],
+     [
+      125.979,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "FULL MIX"
+     ]
+    ],
+    "drop": 125.979,
+    "line": "the beat on its own, then everything",
+    "pal": [
+     [
+      255,
+      196,
+      92
+     ],
+     [
+      255,
+      92,
+      120
+     ],
+     [
+      110,
+      170,
+      255
+     ],
+     [
+      90,
+      225,
+      170
+     ]
+    ],
+    "bg": [
+     12,
+     13,
+     17
+    ],
+    "punch": 0.03,
+    "caption": "anton",
+    "segs": [
+     [
+      118.11,
+      [
+       null,
+       110
+      ],
+      0,
+      []
+     ]
+    ],
+    "hook": "the beat on its own, then everything",
+    "hook_angle": "story",
+    "hook_mode": "story",
+    "faces": true,
+    "face_block": 7
+   },
+   "knobs": {
+    "story": "build",
+    "colours": "0",
+    "first": "Drums",
+    "punch": "0.03",
+    "caption": "anton",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.87,
+    "bass": 0.78,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",

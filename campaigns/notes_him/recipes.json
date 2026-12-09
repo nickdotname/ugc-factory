@@ -1556,6 +1556,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_notes_him_478138.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "notes_him",
+   "seed": 478138,
+   "window": [
+    168.55,
+    178.84
+   ],
+   "plan": {
+    "caption": "my knees, your wrist, his elbow. between the three of us we have one working skater",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "m114",
+    "kind": "friend",
+    "look": "meadow",
+    "ink": "white",
+    "face": "strong",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.72,
+    "bass": 0.63,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_notes_him_910877.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "notes_him",
+   "seed": 910877,
+   "window": [
+    125.03,
+    134.2
+   ],
+   "plan": {
+    "caption": "me: i'm going to bed early",
+    "kind": "two-beat"
+   },
+   "knobs": {
+    "line": "m008",
+    "kind": "two-beat",
+    "look": "lagoon",
+    "ink": "white",
+    "face": "strong",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.84,
+    "bass": 0.24,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {
@@ -1613,13 +1681,11 @@
     "m086",
     "m089",
     "m090",
-    "m092",
     "m095",
     "m097",
     "m100",
     "m102",
     "m103",
-    "m106",
     "m108",
     "m109",
     "m110",

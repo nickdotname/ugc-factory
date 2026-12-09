@@ -118,6 +118,35 @@
     "both",
     "none"
    ]
+  },
+  "cover": {
+   "scene": [
+    "lighthouse",
+    "tunnel",
+    "record",
+    "starry",
+    "wave",
+    "earthrise",
+    "great_wave",
+    "blue_marble",
+    "wheat_cypresses",
+    "irises",
+    "scream",
+    "starry_night",
+    "water_lilies",
+    "water_pitcher",
+    "fuji_red",
+    "awa",
+    "ryogoku",
+    "dance",
+    "education",
+    "paris"
+   ],
+   "opener": [
+    "none",
+    "print",
+    "typed"
+   ]
   }
  },
  "nightly": [
@@ -2138,6 +2167,84 @@
     ]
    ],
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_cover_849081.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "cover",
+   "seed": 849081,
+   "window": [
+    168.55,
+    175.41
+   ],
+   "plan": {
+    "window": [
+     168.55,
+     175.41
+    ],
+    "piece": "lighthouse",
+    "band": false,
+    "trial": false,
+    "title": "Lighthouse",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "lighthouse",
+    "opener": "print",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.76,
+    "bass": 0.61,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-09",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_cover_322113.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "cover",
+   "seed": 322113,
+   "window": [
+    67.41,
+    74.29
+   ],
+   "plan": {
+    "window": [
+     67.41,
+     74.29
+    ],
+    "piece": "lighthouse",
+    "band": false,
+    "trial": false,
+    "title": "Lighthouse",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "lighthouse",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.4,
+    "drums": 0.6,
+    "bass": 1.03,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -2171,6 +2278,30 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   }
+  },
+  "cover": {
+   "scene": {
+    "lighthouse": 8.0,
+    "tunnel": 8.0,
+    "record": 6.0,
+    "starry": 6.0,
+    "wave": 4.0,
+    "earthrise": 4.0,
+    "great_wave": 2.0,
+    "blue_marble": 2.0,
+    "wheat_cypresses": 1.0,
+    "irises": 1.0,
+    "scream": 1.0,
+    "starry_night": 0.0,
+    "water_lilies": 0.0,
+    "water_pitcher": 0.0,
+    "fuji_red": 0.0,
+    "awa": 0.0,
+    "ryogoku": 0.0,
+    "dance": 1.0,
+    "education": 1.0,
+    "paris": 1.0
    }
   }
  },
@@ -2225,6 +2356,35 @@
     "end",
     "both",
     "none"
+   ]
+  },
+  "cover": {
+   "scene": [
+    "lighthouse",
+    "tunnel",
+    "record",
+    "starry",
+    "wave",
+    "earthrise",
+    "great_wave",
+    "blue_marble",
+    "wheat_cypresses",
+    "irises",
+    "scream",
+    "starry_night",
+    "water_lilies",
+    "water_pitcher",
+    "fuji_red",
+    "awa",
+    "ryogoku",
+    "dance",
+    "education",
+    "paris"
+   ],
+   "opener": [
+    "none",
+    "print",
+    "typed"
    ]
   }
  }
