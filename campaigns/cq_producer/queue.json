@@ -40,9 +40,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-bd5cd153-e847-4ba1-8616-f5f7156a8005",
           "last_error": null,
           "scheduled_for": "2026-12-11T16:30:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "four stems. one song\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
