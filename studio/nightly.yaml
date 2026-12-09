@@ -281,8 +281,12 @@ targets:
     join: 12
   - campaign: museum_zoom     # @zoom.into.art
     style: zoom
-    per_night: 2
+    per_night: 1               # 2 until 2026-12-08: the games below take two of the page's three posts a day
     join: 12
+  - campaign: museum_zoom     # @zoom.into.art, 2026-12-08 (Dylan: reveal it, puzzle it, restyle it, put paintings together): studio/artplay_video.py
+    style: artplay            # knob `play`: reveal, puzzle, restyle, swap; the learner finds which the page is for
+    per_night: 2
+    join: 15
   - campaign: notes_date     # @situationship.notes
     style: notes_date          # PAUSED 2026-11-26 (docs/brain/reviews/2026-11-26): merge into crying.in.trader.joes or make it the clean mixed-signals page first
     paused: true

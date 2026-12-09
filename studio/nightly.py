@@ -73,7 +73,7 @@ LYRIC['cutout'] = 'cutout_video.py'  # the same dance footage, full screen and t
 NEEDS_PROJECT = {'physics'}
 # Styles whose renderer cuts from a footage library and skips what the account has shown (studio/used.py, CQ_USED):
 # rendered one at a time, so each sees what the night's earlier videos took.
-SHOWS_FOOTAGE = {'glitch', 'cinema', 'nyc', 'toon', 'zoom', 'rocket', 'retro', 'lofi', 'mv'}             # styles whose hits come from the song's Ableton project (project_hits.json)
+SHOWS_FOOTAGE = {'glitch', 'cinema', 'nyc', 'toon', 'zoom', 'artplay', 'rocket', 'retro', 'lofi', 'mv'}             # styles whose hits come from the song's Ableton project (project_hits.json)
 VISUAL['collage'] = 'collage_video.py'
 STORY = {'lowpoly'}   # a premise, 3-5 steps and a payoff need 10-20 s: never the 6-9 s loop (2026-12-01: 2 of 4 posted stories were cut before their payoff)
 WHOLE = {'math', 'race', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing'}      # styles choreographed to a fixed number of beats: never cut shorter
@@ -138,6 +138,7 @@ VISUAL['hue'] = 'hue_video.py'        # colour.lies (planned): one colour that l
 VISUAL['reveal'] = 'reveal_video.py'  # circle.atlas (planned): a country's outline drawn by Fourier circles, the name at the end
 VISUAL['cover'] = 'cover_video.py'     # ascii.cinema.tty since 2026-12-07: ASCII cover art (a picture in letters, the Python that draws it running underneath)
 VISUAL['cover_ascii'] = 'cover_ascii_video.py'   # ascii.terminal.dreams: the fine-grid 3D code scenes only (2026-12-08)
+VISUAL['artplay'] = 'artplay_video.py'      # zoom.into.art: a painting as a game (reveal, puzzle, restyle, swap), 2026-12-08
 VISUAL['dream'] = 'dream_video.py'          # nostalgia.hub.vhs: a liminal place rendered in Blender, one slow push in (2026-12-08)
 VISUAL['cover_band'] = 'cover_band_video.py'   # close__quarters: the same format from the band's own cover and footage, trial reels
 VISUAL['zoom'] = 'zoom_video.py'       # museum-zoom page: a public-domain painting, then a dive into one detail on the drop (studio/art.py)
@@ -185,7 +186,7 @@ def thompson(options, stats, r, retired=()):
 # one the account showed in its last REPEAT_NIGHTS nights (see freshen).
 SUBJECT = {'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
            'glitch': 'source', 'retro': 'theme', 'cursor': 'world', 'fluid': 'obstacle', 'growth': 'look',
-           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern', 'cover': 'scene', 'cover_band': 'scene', 'cover_ascii': 'scene', 'dream': 'scene'}
+           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern', 'cover': 'scene', 'cover_band': 'scene', 'cover_ascii': 'scene', 'dream': 'scene', 'artplay': 'play'}
 REPEAT_NIGHTS = 3                                     # a subject is not shown again on an account for this many nights
 # cinema is not in SUBJECT (2026-12-06): its subject was `look`, a cosmetic knob FROZEN to phosphor, so with 5 looks at 3
 # posts a day top-up held almost every clip (12-05: 3 rendered, 0 booked, 28 h with no post); cinema_video.py never
