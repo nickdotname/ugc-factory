@@ -1,0 +1,46 @@
+"""zoom.into.art games (studio/artplay_video.py, 2026-12-08): reveal, puzzle, restyle, swap."""
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+REPO = Path(__file__).resolve().parents[1]
+STUDIO = REPO / "studio"
+PLAYS = ("reveal", "puzzle", "restyle", "swap")
+
+
+def test_artplay_is_wired_beside_the_dives():
+    plan = yaml.safe_load((STUDIO / "nightly.yaml").read_text(encoding="utf-8"))
+    by = {t["style"]: t for t in plan["targets"] if t["campaign"] == "museum_zoom"}
+    assert by["artplay"]["per_night"] == 2 and by["zoom"]["per_night"] == 1
+    cfg = yaml.safe_load((REPO / "campaigns" / "museum_zoom" / "config.yaml").read_text(encoding="utf-8"))
+    assert cfg["selection"]["style_quota"] == {"zoom": 1, "artplay": 2} and cfg["posting"]["posts_per_day"] == 3
+    src = (STUDIO / "nightly.py").read_text(encoding="utf-8")
+    assert "VISUAL['artplay'] = 'artplay_video.py'" in src and "'artplay': 'play'" in src and "'artplay', 'rocket'" in src
+
+
+def test_every_play_has_captions_and_hooks_without_bait():
+    video = (STUDIO / "artplay_video.py").read_text(encoding="utf-8")
+    assert "PLAYS = ['reveal', 'puzzle', 'restyle', 'swap']" in video
+    for name in ("artplay",) + tuple("artplay-" + p for p in PLAYS):
+        bank = (REPO / "campaigns" / "museum_zoom" / "captions" / (name + ".txt")).read_text(encoding="utf-8")
+        blocks = [b for b in bank.split("---") if b.strip()]
+        assert len(blocks) >= 3 and all("{name}" in b and b.count("#") <= 5 for b in blocks)
+        assert not any(w in bank.lower() for w in ("comment", "tag a", "like if", "follow for"))
+    hooks = video[video.index("HOOKS = {"):video.index("STYLES = [")].lower()
+    assert not any(w in hooks for w in ("comment", "tag a", "like if", "follow"))
+
+
+def test_restyles_and_colour_trade_keep_the_picture_size():
+    np = pytest.importorskip("numpy"); pytest.importorskip("cv2"); pytest.importorskip("PIL")
+    sys.path.insert(0, str(STUDIO)); sys.path.insert(0, str(STUDIO / "mathviz"))
+    import artplay_video as A
+    rng = np.random.default_rng(1)
+    a = (rng.random((120, 90, 3)) * 255).astype(np.uint8); a[:60] = (200, 60, 40)
+    b = np.zeros((100, 140, 3), np.uint8); b[..., 2] = 220; b[50:] = (20, 160, 90)
+    for kind, _label in A.STYLES:
+        out = A.restyle(a, kind, 3)
+        assert out.shape == a.shape and out.dtype == np.uint8 and np.abs(out.astype(int) - a.astype(int)).mean() > 1, kind
+    t = A.trade(a, b)
+    assert t.shape == a.shape and abs(float(t[..., 0].mean()) - float(b[..., 0].mean())) < abs(float(a[..., 0].mean()) - float(b[..., 0].mean()))
