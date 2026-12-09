@@ -1,59 +1,49 @@
 {
-  "generated_at": "2026-12-09T12:42:24.191700Z",
+  "generated_at": "2026-12-09T18:04:04.965551Z",
   "items": [
     {
-      "id": "e920038e-f88e-47da-9b49-e3aa80eb3a0a",
+      "id": "3475b82a-795f-4723-be2b-8d1a81386569",
       "scheduled_for": "2026-12-09T18:08:00-05:00",
-      "rendered_at": "2026-12-09T12:42:24.191700Z",
-      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-09/e920038e-f88e-47da-9b49-e3aa80eb3a0a.mp4",
-      "caption": "every cut loses its keyframe, and the picture comes back on the beat\n[datamosh] [nasa footage] [space] [glitch art]\n🎧 Won't Be the Same Again – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
+      "rendered_at": "2026-12-09T18:04:04.965551Z",
+      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-09/3475b82a-795f-4723-be2b-8d1a81386569.mp4",
+      "caption": "every glitch lands on a beat\n[datamosh] [nasa footage] [space] [glitch art]\n🎧 Notta Problem – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
       "title": null,
       "parts": {
-        "hook": "hook_03.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.254,
-        "anchor_y": 0.315,
+        "anchor_x": 0.601,
+        "anchor_y": 0.474,
         "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "wont_be_the_same_again",
+      "creative": "notta_problem",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Won't Be the Same Again by @close__quarters. the full album EDUCATION is linked in our bio",
+      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {
         "kw": "brackets"
       },
-      "cover_at_ms": 10000,
-      "posts": [
-        {
-          "account": "glitch_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b9a58b41-704b-46ae-bc84-f4ba5071eff6",
-          "last_error": null,
-          "scheduled_for": "2026-12-09T18:08:00-05:00"
-        }
-      ],
+      "cover_at_ms": 3000,
+      "posts": [],
       "captions": {
-        "instagram": "every cut loses its keyframe, and the picture comes back on the beat\n[datamosh] [nasa footage] [space] [glitch art]\n🎧 Won't Be the Same Again – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nlink in bio to stream Won't Be the Same Again"
+        "instagram": "every glitch lands on a beat\n[datamosh] [nasa footage] [space] [glitch art]\n🎧 Notta Problem – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

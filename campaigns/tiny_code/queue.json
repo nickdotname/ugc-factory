@@ -1,120 +1,6 @@
 {
-  "generated_at": "2026-12-09T08:32:26.512770Z",
+  "generated_at": "2026-12-09T18:03:31.224031Z",
   "items": [
-    {
-      "id": "fcce4b76-22c2-4ebd-acdb-eef68a97ebf0",
-      "scheduled_for": "2026-12-08T19:31:00-05:00",
-      "rendered_at": "2026-12-08T08:32:34.684824Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-08/fcce4b76-22c2-4ebd-acdb-eef68a97ebf0.mp4",
-      "caption": "this runs in plain python\n🎧 Notta Problem – @close__quarters #generativeart #creativecoding #codeart #tinycode",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.293,
-        "anchor_y": 0.407,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 9500,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-7aa713d3-ff4b-4ec7-a538-90cbb91c500f",
-          "last_error": null,
-          "scheduled_for": "2026-12-09T12:55:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "this runs in plain python\n🎧 Notta Problem – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nlink in bio to stream Notta Problem"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "824d7e37-c5c0-489c-80d3-3776dc8b57a4",
-      "scheduled_for": "2026-12-08T21:43:00-05:00",
-      "rendered_at": "2026-12-08T08:32:34.684824Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-08/824d7e37-c5c0-489c-80d3-3776dc8b57a4.mp4",
-      "caption": "change one number and it's a different picture\n[code art] [generative art] [python art] [math art]\n🎧 Talk – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.662,
-        "anchor_y": 0.742,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Talk by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-4cd7c3a3-54a0-481b-83c9-1e5e894b772f",
-          "last_error": null,
-          "scheduled_for": "2026-12-09T15:07:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "change one number and it's a different picture\n[code art] [generative art] [python art] [math art]\n🎧 Talk – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Talk: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "92da56ae-0dae-47cc-9de1-776992b02458",
       "scheduled_for": "2026-12-09T12:55:00-05:00",
@@ -230,11 +116,11 @@
       "last_error": null
     },
     {
-      "id": "2b2eea9b-ba3d-40d2-9bd9-e78128ae21bf",
+      "id": "f70659c6-e5ee-48a5-991a-74c47cf94b00",
       "scheduled_for": "2026-12-09T17:19:00-05:00",
-      "rendered_at": "2026-12-09T08:32:26.512770Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-09/2b2eea9b-ba3d-40d2-9bd9-e78128ae21bf.mp4",
-      "caption": "nothing hand-drawn. nothing keyframed.\n🎧 Myth of Sisyphus – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "rendered_at": "2026-12-09T18:03:31.224031Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-09/f70659c6-e5ee-48a5-991a-74c47cf94b00.mp4",
+      "caption": "this is what sin and cos look like when they dance\n[creative coding] [python] [tiny code] [generative art]\n🎧 Fixation – @close__quarters #generativeart #creativecoding #codeart #tinycode",
       "title": null,
       "parts": {
         "hook": "hook_02.mp4",
@@ -244,10 +130,57 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.66,
-        "anchor_y": 0.272,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.309,
+        "anchor_y": 0.415,
+        "rotate_deg": -0.0,
         "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "fixation",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Fixation by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 3000,
+      "posts": [],
+      "captions": {
+        "instagram": "this is what sin and cos look like when they dance\n[creative coding] [python] [tiny code] [generative art]\n🎧 Fixation – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nFixation is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "72237263-07ae-4b0c-b71f-ea6504a0bf20",
+      "scheduled_for": "2026-12-09T19:31:00-05:00",
+      "rendered_at": "2026-12-09T18:03:31.224031Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-09/72237263-07ae-4b0c-b71f-ea6504a0bf20.mp4",
+      "caption": "a sketch in numpy, set to the album\ncreative coding · generative art · python · numpy\n🎧 Won't Be the Same Again – @close__quarters #generativeart #creativecoding #codeart #tinycode",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.591,
+        "anchor_y": 0.554,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -256,32 +189,22 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "myth_of_sisyphus",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Myth of Sisyphus by @close__quarters, from their album EDUCATION",
+      "first_comment": "track: Won't Be the Same Again. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "line"
       },
-      "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-ed15df19-f008-482d-9ed9-89e0b731721c",
-          "last_error": null,
-          "scheduled_for": "2026-12-09T17:19:00-05:00"
-        }
-      ],
+      "cover_at_ms": 4000,
+      "posts": [],
       "captions": {
-        "instagram": "nothing hand-drawn. nothing keyframed.\n🎧 Myth of Sisyphus – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Myth of Sisyphus: link in bio"
+        "instagram": "a sketch in numpy, set to the album\ncreative coding · generative art · python · numpy\n🎧 Won't Be the Same Again – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nlink in bio to stream Won't Be the Same Again"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

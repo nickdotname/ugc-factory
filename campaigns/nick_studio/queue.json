@@ -1,57 +1,47 @@
 {
-  "generated_at": "2026-12-09T08:34:00.251241Z",
+  "generated_at": "2026-12-09T18:03:14.246619Z",
   "items": [
     {
-      "id": "56cac456-98a2-4a44-9a07-ebdd65bdd3fc",
+      "id": "a6936d3a-3a72-40e2-823d-0e9a0a110592",
       "scheduled_for": "2026-12-09T18:00:00-05:00",
-      "rendered_at": "2026-12-09T08:34:00.251241Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-09/56cac456-98a2-4a44-9a07-ebdd65bdd3fc.mp4",
-      "caption": "this is how the verse reads.\nNotta Problem by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
+      "rendered_at": "2026-12-09T18:03:14.246619Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-09/a6936d3a-3a72-40e2-823d-0e9a0a110592.mp4",
+      "caption": "sound off, you can still read it. sound on is better.\nFixation by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.556,
-        "anchor_y": 0.521,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.311,
+        "anchor_y": 0.526,
+        "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "notta_problem",
+      "creative": "fixation",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
       "first_comment": null,
       "caption_knobs": {},
-      "cover_at_ms": 2500,
-      "posts": [
-        {
-          "account": "nickdotname_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "6b191cab3df816a45e53e838",
-          "last_error": null,
-          "scheduled_for": "2026-12-12T18:00:00-05:00"
-        }
-      ],
+      "cover_at_ms": 8000,
+      "posts": [],
       "captions": {
-        "instagram": "this is how the verse reads.\nNotta Problem by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nNotta Problem is out now. link in bio to stream it"
+        "instagram": "sound off, you can still read it. sound on is better.\nFixation by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nlink in bio to stream Fixation"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

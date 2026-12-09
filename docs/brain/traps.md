@@ -271,3 +271,14 @@ glitch's SUBJECT was `source`. After a space night the only fresh source was roc
 full, so nightly forced rocket and the renderer skipped (exit 3), night after night, until the page had nothing booked.
 A footage renderer that keeps its own never-re-show record (studio/used.py) should not also have its source as the
 subject; and a renderer must fall back to another source rather than skip when a forced one is spent.
+
+## Every job shares 1,000 GitHub requests an hour (2026-12-08)
+
+The token Actions gives a job (`GITHUB_TOKEN`) gets 1,000 API requests an hour for the whole repo, not per job. One full preflight run (40 campaigns, each asking for every creative's library) uses about 600. On 2026-12-08 three pull requests were opened in 25 minutes, each also started by hand (the `pull_request` run starts by itself: a hand dispatch doubles it), and the hour was spent: the art fetch was refused three times, a metrics start was refused, and `config` jobs failed with "GitHub rate limit exhausted". The night's studio, render and topup are started by `publish.yml` with the same token, so a spent hour at 06:45 UTC means no new videos.
+
+- Never dispatch `preflight.yml` by hand for a pull request: it is already running. Read the `tests` check on the PR's head commit.
+- A pull request, and the push that merges it, now check only the campaigns the change touches (`scripts/preflight_scope.py`; none for a renderer-only change, all for `src/`, `accounts.yaml` or the workflow). A run started by hand still checks all 40, so starting one costs about 600 requests.
+- Don't merge between 05:30 and 09:15 UTC (the hour before the studio starts until topup has run), and leave an hour between two merges that each touch `src/`, `accounts.yaml` or the workflow.
+- `studio/art.py` waits for the second the allowance comes back (`_wait`) instead of a fixed ten minutes.
+- A refused request says so only in its headers (`x-ratelimit-remaining: 0`, `x-ratelimit-reset`); gh prints "API rate limit exceeded for installation".
+- The "release not found" answers from `gh release view` / `gh release upload` that evening came inside the same spent hour and were most likely this, not the runner image (fact reels upload with `gh release upload` every day and work). `studio/art.py` was moved to plain REST anyway; `studio/footage.py`, `earthdata.py` and the fact-reel poster still use gh and need no change.

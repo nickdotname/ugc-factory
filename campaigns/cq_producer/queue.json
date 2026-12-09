@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-09T08:34:46.020579Z",
+  "generated_at": "2026-12-09T18:20:22.467516Z",
   "items": [
     {
-      "id": "60301954-6578-4850-a867-a66f3801f341",
+      "id": "eddc6895-4ce5-4601-adf8-df640a66853b",
       "scheduled_for": "2026-12-09T16:30:00-05:00",
-      "rendered_at": "2026-12-09T08:34:46.020579Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-09/60301954-6578-4850-a867-a66f3801f341.mp4",
-      "caption": "four stems. one song\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
+      "rendered_at": "2026-12-09T18:20:22.467516Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-09/eddc6895-4ce5-4601-adf8-df640a66853b.mp4",
+      "caption": "the moment it all plays together\nFull Ride – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
       "title": null,
       "parts": {
-        "hook": "hook_05.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.734,
-        "anchor_y": 0.603,
+        "anchor_x": 0.605,
+        "anchor_y": 0.615,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -28,30 +28,20 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "talk",
+      "creative": "full_ride",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Talk by @close__quarters, off our album EDUCATION. full album in bio",
+      "first_comment": "this is Full Ride from EDUCATION (@close__quarters)",
       "caption_knobs": {},
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-bd5cd153-e847-4ba1-8616-f5f7156a8005",
-          "last_error": null,
-          "scheduled_for": "2026-12-11T16:30:00-05:00"
-        }
-      ],
+      "cover_at_ms": 10000,
+      "posts": [],
       "captions": {
-        "instagram": "four stems. one song\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nlink in bio to stream Talk"
+        "instagram": "the moment it all plays together\nFull Ride – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nstream Full Ride: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

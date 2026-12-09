@@ -1,146 +1,32 @@
 {
-  "generated_at": "2026-12-09T08:33:13.023979Z",
+  "generated_at": "2026-12-09T18:03:15.798479Z",
   "items": [
     {
-      "id": "0c2aaa65-69ea-424a-a1d1-851b2236dcc6",
-      "scheduled_for": "2026-12-08T16:48:00-05:00",
-      "rendered_at": "2026-12-08T21:27:03.937718Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-08/0c2aaa65-69ea-424a-a1d1-851b2236dcc6.mp4",
-      "caption": "every vein here built itself\nslime mold · physarum · artificial life · simulation\n🎧 Prologue: Before – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding",
+      "id": "c71cb178-c7cd-491a-b5dd-51deaaee7587",
+      "scheduled_for": "2026-12-09T14:36:00-05:00",
+      "rendered_at": "2026-12-09T18:03:15.798479Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-09/c71cb178-c7cd-491a-b5dd-51deaaee7587.mp4",
+      "caption": "the kick makes them run\nslime mold · physarum · artificial life · simulation\n🎧 Notta Problem – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding",
       "title": null,
       "parts": {
-        "hook": "hook_09.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.268,
-        "anchor_y": 0.375,
+        "anchor_x": 0.256,
+        "anchor_y": 0.485,
         "rotate_deg": -0.0,
         "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 3000,
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-291a42c8-5cfb-473b-a2a8-33438b4bd79b",
-          "last_error": null,
-          "scheduled_for": "2026-12-09T19:00:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "every vein here built itself\nslime mold · physarum · artificial life · simulation\n🎧 Prologue: Before – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nlink in bio to stream Prologue: Before"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "7ae8852f-6750-42b0-adf2-10b531ea3250",
-      "scheduled_for": "2026-12-09T12:24:00-05:00",
-      "rendered_at": "2026-12-09T08:33:13.023979Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-09/7ae8852f-6750-42b0-adf2-10b531ea3250.mp4",
-      "caption": "one turn at a time, it remembers its shape\noddly satisfying · satisfying video · simulation · generative art\n🎧 Silver and Gold – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_01.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.326,
-        "anchor_y": 0.313,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "silver_and_gold",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Silver and Gold by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 7500,
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c62d9cf3-b63f-4801-a99f-b08446f9b8ea",
-          "last_error": null,
-          "scheduled_for": "2026-12-09T21:12:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "one turn at a time, it remembers its shape\noddly satisfying · satisfying video · simulation · generative art\n🎧 Silver and Gold – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Silver and Gold: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "bed3a878-15bf-4455-861c-d3e03bfb180e",
-      "scheduled_for": "2026-12-09T14:36:00-05:00",
-      "rendered_at": "2026-12-09T08:33:13.023979Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-09/bed3a878-15bf-4455-861c-d3e03bfb180e.mp4",
-      "caption": "the comb never hurries\n[oddly satisfying] [satisfying video] [simulation] [generative art]\n🎧 Notta Problem – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.313,
-        "anchor_y": 0.552,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
       "creative": "notta_problem",
       "overlay": null,
@@ -149,139 +35,15 @@
       "variants": {},
       "first_comment": "music: Notta Problem · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-cdbdb3c2-a11f-449b-8581-b7d68fb65925",
-          "last_error": null,
-          "scheduled_for": "2026-12-10T12:24:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the comb never hurries\n[oddly satisfying] [satisfying video] [simulation] [generative art]\n🎧 Notta Problem – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nNotta Problem is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "9f5a61bb-5219-4119-89d5-7c0d229bdc6f",
-      "scheduled_for": "2026-12-09T16:48:00-05:00",
-      "rendered_at": "2026-12-09T08:33:13.023979Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-09/9f5a61bb-5219-4119-89d5-7c0d229bdc6f.mp4",
-      "caption": "a dish that puts itself back together\nsatisfying · relaxing video · 3d simulation · creative coding\n🎧 Evil Close Quarters – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.258,
-        "anchor_y": 0.748,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Evil Close Quarters by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
         "kw": "line"
       },
       "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-cfbcba6f-23fc-4a03-933f-a90fc24b9233",
-          "last_error": null,
-          "scheduled_for": "2026-12-10T14:36:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "a dish that puts itself back together\nsatisfying · relaxing video · 3d simulation · creative coding\n🎧 Evil Close Quarters – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Evil Close Quarters"
+        "instagram": "the kick makes them run\nslime mold · physarum · artificial life · simulation\n🎧 Notta Problem – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "15aa5ec5-caf2-4b09-8850-89cb0783c4ab",
-      "scheduled_for": "2026-12-09T19:00:00-05:00",
-      "rendered_at": "2026-12-09T08:33:13.023979Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-09/15aa5ec5-caf2-4b09-8850-89cb0783c4ab.mp4",
-      "caption": "a visual representation of the healing power of time\nsatisfying · relaxing video · 3d simulation · creative coding\n🎧 Won't Be the Same Again – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.501,
-        "anchor_y": 0.352,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5dea6e19-b92e-4bed-b976-59d4358220d8",
-          "last_error": null,
-          "scheduled_for": "2026-12-10T16:48:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "a visual representation of the healing power of time\nsatisfying · relaxing video · 3d simulation · creative coding\n🎧 Won't Be the Same Again – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Won't Be the Same Again: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

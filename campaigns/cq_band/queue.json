@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T08:34:07.190812Z",
+  "generated_at": "2026-12-09T18:03:57.818963Z",
   "items": [
     {
       "id": "f7234ae2-c31c-4cf5-bb6f-e612b8023827",
@@ -167,61 +167,6 @@
       "last_error": null
     },
     {
-      "id": "93a6e02e-62e4-44d2-afeb-132fda746fd6",
-      "scheduled_for": "2026-12-09T09:50:00-05:00",
-      "rendered_at": "2026-12-09T08:34:07.190812Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-09/93a6e02e-62e4-44d2-afeb-132fda746fd6.mp4",
-      "caption": "the lyrics are the video. turn the sound on.\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
-      "title": null,
-      "parts": {
-        "hook": "hook_24.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.266,
-        "anchor_y": 0.372,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "full_ride",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "Full Ride, from EDUCATION. the whole album is linked in our bio",
-      "caption_knobs": {},
-      "cover_at_ms": 5500,
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-234dd925-4e6b-4f89-b731-da59d3650ea1",
-          "last_error": null,
-          "scheduled_for": "2026-12-09T09:50:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the lyrics are the video. turn the sound on.\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Full Ride: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "f625e11b-ad3e-45a5-9f2a-80cb8afc7d99",
       "scheduled_for": "2026-12-09T16:50:00-05:00",
       "rendered_at": "2026-12-08T08:33:07.090010Z",
@@ -277,56 +222,46 @@
       "last_error": null
     },
     {
-      "id": "f6d9f9a4-f2ea-49f6-9b24-9ecd5b6fd985",
+      "id": "eaaa1ad2-6538-4480-8592-b7f37eaf8566",
       "scheduled_for": "2026-12-10T09:50:00-05:00",
-      "rendered_at": "2026-12-09T08:34:07.190812Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-09/f6d9f9a4-f2ea-49f6-9b24-9ecd5b6fd985.mp4",
-      "caption": "ASCII cover art for Notta Problem — Close Quarters\nthe picture is code, the code is underneath\nNotta Problem – Close Quarters · EDUCATION out now #asciiart #creativecoding #newmusic #indiemusic #psychedelichiphop",
+      "rendered_at": "2026-12-09T18:03:57.818963Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-09/eaaa1ad2-6538-4480-8592-b7f37eaf8566.mp4",
+      "caption": "the song you didn't know you needed today\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
       "title": null,
       "parts": {
-        "hook": "hook_27.mp4",
+        "hook": "hook_23.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.591,
-        "anchor_y": 0.73,
+        "anchor_x": 0.581,
+        "anchor_y": 0.542,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "notta_problem",
+      "creative": "fixation",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "EDUCATION is out now. Notta Problem is just one of them, link in bio",
+      "first_comment": "Fixation is on EDUCATION, our album about college at NYU. out now everywhere 🎧",
       "caption_knobs": {},
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-3f068eee-19a2-447d-8179-40237b61ca95",
-          "last_error": null,
-          "scheduled_for": "2026-12-10T09:50:00-05:00"
-        }
-      ],
+      "cover_at_ms": 6000,
+      "posts": [],
       "captions": {
-        "instagram": "ASCII cover art for Notta Problem — Close Quarters\nthe picture is code, the code is underneath\nNotta Problem – Close Quarters · EDUCATION out now #asciiart #creativecoding #newmusic #indiemusic #psychedelichiphop\n\nNotta Problem is out now. link in bio to stream it"
+        "instagram": "the song you didn't know you needed today\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Fixation"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

@@ -35,12 +35,25 @@ jobs:
       campaigns: ${{ steps.list.outputs.campaigns }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2   # a pull request is checked out as its merge commit and a merge lands as one commit: HEAD^1 is main before it
       - id: list
+        env:
+          EVENT: ${{ github.event_name }}
         run: |
           slugs=$(find campaigns -mindepth 1 -maxdepth 1 -type d \
                     -not -name '_*' -exec basename {} \; | sort)
+          # A pull request, and the push that merges it, check only the campaigns the change can have touched. Each
+          # campaign's check asks GitHub for every creative's library, about 600 requests for all of them, and the job
+          # token gets 1,000 an hour for the whole repo: three pull requests in 25 minutes spent it (2026-12-09), the art
+          # fetch and a metrics start were refused, and the night's studio is started with the same token. A change to
+          # src/, accounts.yaml or this workflow still checks every campaign; a run started by hand always does.
+          if [ "$EVENT" = pull_request ] || [ "$EVENT" = push ]; then
+            changed=$(git diff --name-only HEAD^1 HEAD 2>/dev/null) || changed=__all__
+            slugs=$(printf '%s\n' "$changed" | python3 scripts/preflight_scope.py $slugs)
+          fi
           echo "found: $slugs"
-          echo "campaigns=$(printf '%s\n' $slugs | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+          echo "campaigns=$(printf '%s\n' $slugs | jq -R . | jq -sc 'map(select(. != ""))')" >> "$GITHUB_OUTPUT"
 
   tests:
     runs-on: ubuntu-latest
@@ -77,6 +90,7 @@ jobs:
 
   config:
     needs: discover
+    if: ${{ needs.discover.outputs.campaigns != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
