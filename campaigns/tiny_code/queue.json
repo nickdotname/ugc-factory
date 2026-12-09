@@ -156,9 +156,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-37383a33-66c6-44f9-bc9c-70922215318e",
           "last_error": null,
           "scheduled_for": "2026-12-09T19:31:00-05:00"
         }
@@ -167,7 +167,7 @@
         "instagram": "this is what sin and cos look like when they dance\n[creative coding] [python] [tiny code] [generative art]\n🎧 Fixation – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nFixation is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
