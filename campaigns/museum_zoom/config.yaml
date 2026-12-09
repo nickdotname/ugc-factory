@@ -62,7 +62,7 @@ accounts:
   names: [zoom_ig]
 
 posting:
-  posts_per_day: 2
+  posts_per_day: 3            # 2 until 2026-12-08: one dive (zoom) and two games (artplay) a day; selection.style_quota
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 10
@@ -170,6 +170,7 @@ selection:
   performance_statistic: mean
   # false = post ONLY what lineup.yaml spells out.
   auto_fill: true
+  style_quota: {zoom: 1, artplay: 2}     # 2026-12-08
 
 # Legacy single-channel binding. Fan-out posts through accounts.yaml; this
 # only decides which network's limits captions are checked against first.
