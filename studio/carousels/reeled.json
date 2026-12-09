@@ -1007,5 +1007,33 @@
   ],
   "seed": 234933,
   "collab": []
+ },
+ {
+  "slug": "neopets",
+  "part": 1,
+  "date": "2026-12-09",
+  "post": "igo-d59c820f-6d5c-4ed0-bd8d-7d2fe3e42d18",
+  "account": "nostalgia_ig",
+  "song": "notta-problem",
+  "window": [
+   125.85,
+   137.24
+  ],
+  "seed": 666392,
+  "collab": []
+ },
+ {
+  "slug": "petrov",
+  "part": 2,
+  "date": "2026-12-09",
+  "post": "igo-d71fd7c4-2d8e-4041-91f5-78b6eb17d403",
+  "account": "psychedelic_station_ig",
+  "song": "passage-waiting",
+  "window": [
+   81.42,
+   92.12
+  ],
+  "seed": 668399,
+  "collab": []
  }
 ]
