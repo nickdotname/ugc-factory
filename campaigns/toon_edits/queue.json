@@ -38,12 +38,22 @@
         "kw": "brackets"
       },
       "cover_at_ms": 3000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "toon_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-09T17:38:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "public domain and still going hard\n[vintage cartoons] [rubber hose] [classic animation] [old cartoons]\n🎧 Notta Problem – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -85,7 +95,17 @@
         "kw": "line"
       },
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "toon_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the original animators were not sleeping\nvintage cartoons · rubber hose · classic animation · old cartoons\n🎧 Won't Be the Same Again – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nstream Won't Be the Same Again: link in bio"
       },
