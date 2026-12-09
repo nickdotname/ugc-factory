@@ -99,9 +99,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-4cd7c3a3-54a0-481b-83c9-1e5e894b772f",
           "last_error": null,
           "scheduled_for": "2026-12-09T15:07:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "change one number and it's a different picture\n[code art] [generative art] [python art] [math art]\n🎧 Talk – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
