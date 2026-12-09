@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T21:25:28.498389Z",
+  "generated_at": "2026-12-09T08:32:26.512770Z",
   "items": [
     {
       "id": "fcce4b76-22c2-4ebd-acdb-eef68a97ebf0",
@@ -108,6 +108,147 @@
       ],
       "captions": {
         "instagram": "change one number and it's a different picture\n[code art] [generative art] [python art] [math art]\n🎧 Talk – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Talk: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "92da56ae-0dae-47cc-9de1-776992b02458",
+      "scheduled_for": "2026-12-09T12:55:00-05:00",
+      "rendered_at": "2026-12-09T08:32:26.512770Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-09/92da56ae-0dae-47cc-9de1-776992b02458.mp4",
+      "caption": "the whole program is on screen. this is all of it.\n🎧 Hair of the Dog – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.715,
+        "anchor_y": 0.283,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "hair_of_the_dog",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Hair of the Dog by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 2500,
+      "posts": [],
+      "captions": {
+        "instagram": "the whole program is on screen. this is all of it.\n🎧 Hair of the Dog – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nHair of the Dog is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "9c795452-dc0c-4db8-b767-281a8979b3b3",
+      "scheduled_for": "2026-12-09T15:07:00-05:00",
+      "rendered_at": "2026-12-09T08:32:26.512770Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-09/9c795452-dc0c-4db8-b767-281a8979b3b3.mp4",
+      "caption": "a few lines of numpy, running to the beat\ncreative coding · generative art · python · numpy\n🎧 Notta Problem – @close__quarters #creativecoding #generativeart #mathart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.275,
+        "anchor_y": 0.725,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {
+        "instagram": "a few lines of numpy, running to the beat\ncreative coding · generative art · python · numpy\n🎧 Notta Problem – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Notta Problem"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "2b2eea9b-ba3d-40d2-9bd9-e78128ae21bf",
+      "scheduled_for": "2026-12-09T17:19:00-05:00",
+      "rendered_at": "2026-12-09T08:32:26.512770Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-09/2b2eea9b-ba3d-40d2-9bd9-e78128ae21bf.mp4",
+      "caption": "nothing hand-drawn. nothing keyframed.\n🎧 Myth of Sisyphus – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.66,
+        "anchor_y": 0.272,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Myth of Sisyphus by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {
+        "instagram": "nothing hand-drawn. nothing keyframed.\n🎧 Myth of Sisyphus – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
       "status": "pending",
