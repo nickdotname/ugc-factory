@@ -42,9 +42,9 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-198a56dc-48eb-4fbc-99dc-ed2b4f2d7473",
           "last_error": null,
           "scheduled_for": "2026-12-09T12:29:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "what if everyone with your exact drum sounds moved to your town\nproducer problems, one little town at a time\nbedroom producer · independent musician · music industry jokes · what if\n🎧 Notta Problem – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nNotta Problem is out now. link in bio to stream it\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
