@@ -99,18 +99,18 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-09T15:07:00-05:00"
         }
       ],
       "captions": {
         "instagram": "change one number and it's a different picture\n[code art] [generative art] [python art] [math art]\n🎧 Talk – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
