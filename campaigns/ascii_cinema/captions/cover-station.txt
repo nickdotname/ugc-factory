@@ -1,0 +1,13 @@
+a subway platform in ASCII, the board counts the bars until the train
+riders step off and on, one a beat; the code is underneath
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+waiting for a train, in ASCII
+the board over the platform says how many bars are left
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+a train coming in, drawn in 7,200 letters, in ASCII
+every line on the platform runs to one point; about a hundred lines of numpy
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart

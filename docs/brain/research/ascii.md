@@ -96,6 +96,30 @@ Still short of the reference: its shading is smoother (several rays a letter) an
 Next: six rays a letter for solids (the old shape letters), a comet / koi / train as the moving subject, and retire the
 flat picture pieces if the 3D scenes win.
 
+## Fourth pass (2026-12-09): the page itself
+
+Dylan: "make sure the normal ascii account is also as optimized as possible". What @ascii.terminal.dreams posted on
+12-08/09: three `ascii` videos a night that were pixel worlds (bridge, court, subway: blown-up pixels, no letters) and
+two fine-grid code scenes. Its numbers (61 posts, typical 214 views): court 479, subway 554, galaxy 346, bridge 258;
+every retired scene was a coarse letter picture. So the page's best subjects were not ASCII, and its ASCII was not its
+best subject.
+
+- **Tried and dropped: the voxel worlds set in type automatically** (a letter per 2 x 2 canvas pixels, chosen by
+  material and face: tops `- = #`, walls `| H` and `/ %`, water `~`, leaves `& % @`, people `o # A`). The court read;
+  the subway (a white-blue block, the station's lettering gone) and hoops did not. A voxel world has a detail every
+  pixel; at 120 letters across that is static. A converted picture is the 12-02 lesson again ("film frames turned to
+  mush"): a scene has to be designed for the letters.
+- **Built: the same subject drawn for the letters.** `rally` (coverviz/rally.py): the court in perspective, the lines
+  doing the composition (they all run to one point), the surface as strokes lying on it, the ball hit on the beat as
+  the only yellow thing, two players who run to where it will land. `station` (coverviz/station.py): the subway from
+  the platform, the train coming in along the lines, a board that counts the bars until it arrives. `saturn`: the smooth day-to-night ramp the 12-08
+  scenes lacked, and a moon that passes in front of the planet, behind it and through its shadow.
+- Mix: cover_ascii 3 a night, ascii 2 (it was 2 and 3). The pixel worlds stay as the measured control until the code
+  scenes have numbers (their first posts go out 12-10).
+- Next, in order: read the first week of cover_ascii numbers by scene; a basketball court and a bridge drawn for the
+  letters if rally and station beat their pixel versions; retire the galaxy if a code scene beats 346.
+- A scene file must not be named after a Python library (`platform.py` broke every import that came after it).
+
 ## Ideas not built
 
 - Shape letters in the typesetter (letters.py, goldfish): needs per-family shape vectors.

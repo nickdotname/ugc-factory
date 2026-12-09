@@ -1,0 +1,13 @@
+a ringed planet in ASCII, shaded from day to night in ten letters
+the moon goes round once every two bars; the code is underneath
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+a planet and its ring, in ASCII
+the ring goes dark where the planet stands in the sun's way
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+a moon crossing a planet drawn in 7,200 letters, in ASCII
+about sixty lines of numpy, running under the picture
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart

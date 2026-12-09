@@ -10,7 +10,7 @@ import numpy as np
 from ink import blank, mix, paint, lit
 from space import camera, lines, tube
 
-DARK, STEEL, RAIL = (30, 50, 130), (96, 150, 250), (200, 222, 255)
+DARK, STEEL, RAIL = (44, 70, 170), (110, 165, 255), (200, 222, 255)
 LAMP, HOT, GREEN = (255, 168, 66), (255, 248, 230), (90, 255, 160)
 WIDE, GAP = 2.3, 7.0                      # radius, metres between lamps
 
@@ -49,9 +49,10 @@ def draw(i):
     near = (np.floor(z / GAP) + .5) * GAP
     side, up = x + WIDE * .75, y - 2.6
     reach = np.sqrt((z - near) ** 2 + side ** 2 + up ** 2)
-    glow = 1 / (1 + (reach / 1.5) ** 2)
+    glow = 1 / (1 + (reach / 2.1) ** 2)
     fog = np.exp(-far / 16)
-    tone = lit(mix(DARK, STEEL, ink), (.3 + .7 * fog) * (.3 + .7 * ink))
+    seen = (.45 + .55 * fog) * (.5 + .5 * ink)
+    tone = lit(mix(DARK, STEEL, ink), seen)
     warm = np.clip(2.2 * glow, 0, 1) * (.3 + .7 * fog)
     tone = mix(tone, lit(LAMP, .35 + .65 * ink), warm)
     paint(ch, col, far < 59, np.where(crowd > .8, ':', letter), tone)

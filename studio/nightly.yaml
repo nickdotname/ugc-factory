@@ -151,11 +151,11 @@ targets:
     # 2026-12-06 review: jelly (n=6, median 179) and goldfish (n=4, 170, already retired by learn.py) join them; subway 612,
     # court 549, galaxy 479, bridge 308 carry the account, hoops stays.
     retire: {scene: [aurora, daisies, planet, wild, boulder, jelly, goldfish], cut: [short], palette: [mono]}   # mono: jelly as a grey statue (144)
-    per_night: 3               # 5 until 2026-12-08: two of the five slots go to the fine-grid 3D code scenes below
+    per_night: 2               # 5 until 2026-12-08, 3 until 12-09: three of the five slots go to the fine-grid 3D code scenes below
     join: 30
   - campaign: ascii_art     # ascii.terminal.dreams, 2026-12-08: lit 3D scenes in 120 x 60 letters with their code (studio/cover_ascii_video.py)
     style: cover_ascii      # the format of the reference pages (docs/brain/research/ascii.md, third pass); campaigns/ascii_art style_quota
-    per_night: 2
+    per_night: 3               # 2 until 2026-12-09 (Dylan: "make sure the normal ascii account is as optimized as possible"): the page is ASCII first
     join: 16
   - campaign: earth_data    # the real planet on the beat: satellites, airliners, earthquakes (studio/earthdata.py fetches them daily)
     style: earth

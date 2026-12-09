@@ -1,0 +1,13 @@
+a night tennis rally in ASCII, the ball is hit on the beat
+every line of the court runs to one vanishing point; the code is underneath
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+tennis under floodlights, in ASCII
+the ball is the only yellow thing in 7,200 letters
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+a tennis court drawn in letters, in ASCII
+about a hundred lines of numpy play the rally; it is running under the picture
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
