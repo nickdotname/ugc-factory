@@ -6,6 +6,9 @@
 # apt on the hosted runners sometimes stalls for an hour (a dead mirror, or the man-page index being
 # rebuilt), and a stalled install step held a nightly studio run and three render jobs on 2026-11-24.
 # Each try gets a few minutes; a stalled try is killed and started again, three times in all.
+# A mirror that half-answers lets `apt-get update` exit 0 with a partial index, and the install then fails with
+# "Unable to locate package" (render jobs on 2026-12-08 and 12-09), so each retry starts from an empty index after
+# a longer wait.
 set -u
 [ "$#" -gt 0 ] || { echo "usage: apt_install.sh PACKAGE..."; exit 2; }
 OPTS="-o Acquire::Retries=3 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o DPkg::Lock::Timeout=60"
@@ -18,7 +21,8 @@ for try in 1 2 3; do
   echo "::warning::apt try $try failed or timed out; trying again"
   sudo pkill -9 -x apt-get 2>/dev/null; sudo pkill -9 -x dpkg 2>/dev/null
   sudo dpkg --configure -a >/dev/null 2>&1
-  sleep 5
+  sudo rm -rf /var/lib/apt/lists/* 2>/dev/null   # start the next try from a fresh index
+  [ "$try" -lt 3 ] && sleep $((try * 30))   # a mirror blip usually clears within a minute
 done
 echo "::error::could not install: $*"
 exit 1
