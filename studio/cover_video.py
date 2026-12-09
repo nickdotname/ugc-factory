@@ -35,6 +35,8 @@ PIECES = {
     # (2026-12-08, after @ascii.in.motion); the painted hero scenes run on the same fine grid.
     'lighthouse': ('lighthouse', False, 8), 'tunnel': ('tunnel', False, 8), 'record': ('record', False, 6),
     'starry': ('starry', False, 6), 'wave': ('wave', False, 4), 'earthrise': ('earthrise', False, 4),
+    # 2026-12-09: a thing that moves through the picture (the ball hit on the beat; a train coming in, its board counting the bars; a moon crossing a planet)
+    'rally': ('rally', False, 8), 'station': ('station', False, 8), 'saturn': ('saturn', False, 7),
     'great_wave': ('picture', False, 2), 'blue_marble': ('picture', False, 2), 'wheat_cypresses': ('picture', False, 1),
     'irises': ('picture', False, 1), 'scream': ('picture', False, 1),
     # in the library but off (weight 0, never drawn): too dark or too busy in letters at 77 x 32 (looked at 2026-12-07)

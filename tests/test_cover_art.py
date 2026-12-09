@@ -105,7 +105,7 @@ def test_every_live_piece_has_a_caption_bank_without_bait():
 
 def test_code_scenes_show_their_own_draw_function():
     import page, importlib
-    for name in ("lighthouse", "tunnel", "record", "starry", "wave", "earthrise", "dance", "picture"):
+    for name in ("lighthouse", "tunnel", "record", "starry", "wave", "earthrise", "rally", "saturn", "station", "dance", "picture"):
         M = importlib.import_module(name)
         code = page.source(M)
         assert any(l.startswith("def draw") for l in code)
@@ -187,7 +187,7 @@ def test_fine_scenes_fill_the_frame_on_a_120_letter_grid(tmp_path):
     """The 3D code scenes (space.py): 120 x 60 letters, most of the art lit, on both ASCII pages."""
     import importlib, cover_ascii_video as CA, cover_video as CV
     assert set(CA.PIECES) <= set(CV.PIECES) and not (set(CA.PIECES) & CV.BAND)
-    for name in ("lighthouse", "tunnel", "record"):
+    for name in ("lighthouse", "tunnel", "record", "rally", "saturn", "station"):
         assert importlib.import_module(name).GRID == (60, 120)
     out = tmp_path / "s.png"
     env = dict(os.environ, CQ_KNOBS='{"scene": "tunnel", "opener": "none"}', CQ_WINDOW="23.4,30")
@@ -198,8 +198,56 @@ def test_fine_scenes_fill_the_frame_on_a_120_letter_grid(tmp_path):
     im = np.asarray(Image.open(out).convert("RGB")).astype(float)
     assert (im[60:360].max(-1) > 40).mean() > 0.12                                  # letters over most of the art, not a dark frame
     (t,) = _targets("ascii_art", "cover_ascii")
-    assert t["per_night"] == 2
+    assert t["per_night"] == 3
     cfg = yaml.safe_load((REPO / "campaigns" / "ascii_art" / "config.yaml").read_text(encoding="utf-8"))
-    assert cfg["selection"]["style_quota"] == {"ascii": 3, "cover_ascii": 2}
+    assert cfg["selection"]["style_quota"] == {"ascii": 2, "cover_ascii": 3}
     for scene in CA.PIECES:
         assert (REPO / "campaigns" / "ascii_art" / "captions" / f"cover_ascii-{scene}.txt").exists()
+
+
+def test_the_rally_is_hit_on_the_beat_and_the_moon_crosses_the_planet():
+    """2026-12-09 hero scenes: a thing that moves through the picture. The ball is at a baseline on every hit and over
+    the net between; the moon is drawn in front of the planet at one point of its orbit and hidden behind at another."""
+    import importlib, ink, page
+    ink.CW, ink.CH = 9, 16
+    beat = np.linspace(40, 56, 16 * 30)
+    s = page.Ctx(R=60, C=120, title="t", n=len(beat), fps=30, dur=16.0, seed=3, kick=np.zeros(len(beat)), snare=np.zeros(len(beat)),
+                 bass=np.zeros(len(beat)), pulse=np.zeros(len(beat)), beat=beat, strength=0, t0=0.0)
+    R = importlib.import_module("rally"); R.setup(s)
+    assert R.step == 1                                                          # 60 bpm here: a hit on every beat
+    for b in (40.0, 41.0, 42.0):
+        assert abs(abs(R.flight(b)[2]) - (R.LONG - .4)) < 1e-6                  # at a baseline on the beat
+    assert abs(R.flight(40.5)[2]) < 1e-6 and R.flight(40.5)[1] > 1.07           # over the net, above the tape, half a beat later
+    assert R.flight(40.0)[2] * R.flight(41.0)[2] < 0                            # and at the other end a beat on
+    ch, col = R.draw(100)
+    yellow = (col[..., 0] > 200) & (col[..., 1] > 230) & (col[..., 2] < 120)
+    assert 1 <= yellow.sum() <= 40 and (ch == "#").sum() > 300                  # one small yellow thing, and the court's lines
+    M = importlib.import_module("saturn"); M.setup(s)
+    import space
+    far, _ = space.ball(M.eye, M.rays, (0, 0, 0), M.BIG)
+    north = np.isfinite(far) & (np.arange(60)[:, None] < np.where(np.isfinite(far).any(1))[0].mean() - 2)   # the planet's upper half: no ring, no storm
+    seen = []
+    for i in range(0, len(beat), 6):
+        ch, col = M.draw(i)
+        seen.append(int(((col.min(-1) > 200) & north).sum()))
+    assert max(seen) >= 6 and min(seen) == 0                                    # white on the planet's face as it crosses, nothing when it is behind
+    ch, col = M.draw(0)
+    lit = [c for c in ".:-=+*#%@" if (ch == c).sum() > 8]
+    assert len(lit) >= 7                                                        # day to night in a ramp, not two tones
+
+
+def test_the_station_board_counts_the_bars_until_the_train_is_in():
+    """2026-12-09: the train comes in, waits with its doors open and leaves; the board over the platform reads the
+    bars left from the song's own beat grid, then DOORS OPEN, then STAND CLEAR."""
+    import importlib, ink, page
+    ink.CW, ink.CH = 9, 16
+    n = 15 * 30; beat = np.linspace(40, 40 + 15 * 2, n)                          # 120 bpm
+    s = page.Ctx(R=60, C=120, title="t", n=n, fps=30, dur=15.0, seed=3, kick=np.zeros(n), snare=np.zeros(n), bass=np.zeros(n),
+                 pulse=np.zeros(n), beat=beat, strength=0, t0=0.0)
+    T = importlib.import_module("station"); T.setup(s)
+    text = lambda i: " ".join("".join(r) for r in T.draw(i)[0])
+    assert "NEXT TRAIN  3 BARS" in text(0) and "NEXT TRAIN  1 BAR " in text(int(.30 * n))
+    assert "DOORS OPEN" in text(int(.5 * n)) and "STAND CLEAR" in text(int(.9 * n))
+    fronts = [T.train(u)[0] for u in np.linspace(0, 1, 60)]
+    assert all(a >= b - 1e-6 for a, b in zip(fronts, fronts[1:])) and fronts[0] > 50 and fronts[-1] < -80   # in from far ahead, out past us
+    assert T.train(.5) == (T.STOP, 1) and T.train(.2)[1] == 0                   # doors open only at the stop

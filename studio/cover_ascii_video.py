@@ -11,7 +11,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cover_video as CV          # importing it attaches the `opener` knob (studio/opener.py) to the page, as style cover
 
-PIECES = {k: CV.PIECES[k] for k in ('lighthouse', 'tunnel', 'record', 'starry', 'wave', 'earthrise')}
+PIECES = {k: CV.PIECES[k] for k in ('rally', 'station', 'saturn', 'lighthouse', 'tunnel', 'record', 'starry', 'wave', 'earthrise')}
 
 if __name__ == '__main__':
     CV.main(PIECES, handle='@ascii.terminal.dreams', check_faces=False)

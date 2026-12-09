@@ -2,6 +2,12 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-09: ascii.terminal.dreams ([[research/ascii]], fourth pass). Three new fine-grid code scenes: `rally` (a night
+  tennis court in perspective, the ball hit on the beat), `station` (a subway platform, the train coming in, a board
+  counting the bars) and `saturn` (a ringed planet shaded in a ten-letter ramp, a
+  moon crossing it); the tunnel is brighter. cover_ascii 3 a night, ascii 2 (was 2 and 3). Setting the pixel worlds in
+  type automatically was tried and dropped (static, not a picture). Both scenes also join ascii.cinema.tty's menu.
+
 - 2026-12-08 (late): the painting library is whole again: 219 works (120 before), 39 of them the Art Institute and
   National Gallery paintings the index lost on 11-25, 60 new (Monet, Renoir, Degas, Gainsborough). artplay's song line
   drew an empty box for the note (Figtree has no ♪: it is set in DejaVu now) and the two-painting plate cut names
