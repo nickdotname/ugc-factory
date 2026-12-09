@@ -51,6 +51,18 @@
   },
   {
    "handle": "digital.petri.dish",
+   "song": "Myth of Sisyphus",
+   "style": "satisfy",
+   "what": "groove · swirl · sand",
+   "posted": "2026-12-09T02:17:26.543512Z",
+   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-08/d2fa5c56-b20e-46bd-af84-c404b4efe11b.mp4",
+   "score": 24.2,
+   "views": 2422,
+   "shares": 0,
+   "saves": 0
+  },
+  {
+   "handle": "digital.petri.dish",
    "song": "Passage (Waiting)",
    "style": "satisfy",
    "what": "sisyphus · foam",
@@ -63,6 +75,18 @@
   },
   {
    "handle": "rotation.illusions",
+   "song": "Passage (Waiting)",
+   "style": "illusion",
+   "what": "walker",
+   "posted": "2026-12-09T02:32:59.158105Z",
+   "video": "https://factory.nickbenak.com/v/render-illusions-2026-12-08/3b844e55-c382-49f7-94de-e37f0aa2ce66.mp4",
+   "score": 21.7,
+   "views": 1771,
+   "shares": 0,
+   "saves": 1
+  },
+  {
+   "handle": "rotation.illusions",
    "song": "Won't Be the Same Again",
    "style": "illusion",
    "what": "cloud · umbrella",
@@ -70,30 +94,6 @@
    "video": "https://factory.nickbenak.com/v/render-illusions-2026-12-08/af5ee8f4-df79-4216-a4f6-392717d45af8.mp4",
    "score": 20.7,
    "views": 2065,
-   "shares": 0,
-   "saves": 0
-  },
-  {
-   "handle": "rotation.illusions",
-   "song": "Evil Close Quarters",
-   "style": "illusion",
-   "what": "cloud · fish",
-   "posted": "2026-12-08T21:01:48.469140Z",
-   "video": "https://factory.nickbenak.com/v/render-illusions-2026-12-08/68a80dc6-e953-45b4-a4a2-355cda0855ab.mp4",
-   "score": 20.4,
-   "views": 2035,
-   "shares": 0,
-   "saves": 0
-  },
-  {
-   "handle": "rotation.illusions",
-   "song": "Subway Maintenance",
-   "style": "illusion",
-   "what": "ames",
-   "posted": "2026-12-08T19:12:38.081487Z",
-   "video": "https://factory.nickbenak.com/v/render-illusions-2026-12-08/c2b16476-36fb-4cee-866b-44ccb58e9243.mp4",
-   "score": 17.5,
-   "views": 1749,
    "shares": 0,
    "saves": 0
   }
