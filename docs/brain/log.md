@@ -2,6 +2,11 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-08 (late): the painting library is whole again: 219 works (120 before), 39 of them the Art Institute and
+  National Gallery paintings the index lost on 11-25, 60 new (Monet, Renoir, Degas, Gainsborough). artplay's song line
+  drew an empty box for the note (Figtree has no ♪: it is set in DejaVu now) and the two-painting plate cut names
+  mid-word and credited one museum for both; each painting now has its own row with its own museum.
+
 - 2026-12-07: conversion (views into listeners). `credit` knob on every picture style (`studio/credit.py`: persistent /
   end card / both / none, [[styles]]); nightly leans a little to hook stretches (`HOOK_W`, [[songs]]); learn.py scores
   `fans` (follows + profile visits per reach, 15%) and the publisher asks Instagram for them per post ([[learning]]);
