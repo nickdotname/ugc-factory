@@ -39,12 +39,12 @@ _r = random.Random(SEED)
 # tap (2026-12-08, docs/brain/reviews/2026-12-08.md): the page's five tests are watched, not played (median ~130 views,
 # read off the profile); the reels that lead "rhythm test" on Instagram are played with your hands ("tap the table on
 # every beat", levels, "where do you fall off?"). tap is that, made of the song's own kicks and snares. Half the videos.
-TEST = K.pick('test', ['pause', 'cups', 'memory', 'count', 'beat', 'tap'], _r, weights=[2, 2, 2, 1, 1, 8])
+TEST = K.pick('test', ['pause', 'cups', 'memory', 'count', 'beat', 'tap', 'code'], _r, weights=[2, 2, 2, 1, 1, 8, 6])
 WORLD_NAME = K.pick('world', ['city', 'forest', 'cave'], _r)
 if TEST == 'count' and WORLD_NAME == 'cave':            # fireworks need a sky: the cave gets the city instead
     WORLD_NAME = 'city'; K.CHOSEN['world'] = 'city'
 CRT = K.flag('crt', 0.6, _r)
-BEATS = {'pause': 26, 'cups': 25, 'memory': 28, 'count': 28, 'beat': 25, 'tap': 28}[TEST]
+BEATS = {'pause': 26, 'cups': 25, 'memory': 28, 'count': 28, 'beat': 25, 'tap': 28, 'code': 28}[TEST]
 
 
 class HalfClock(Clock):
@@ -757,7 +757,63 @@ class Tap:
         title(c, 'HITS %d / %d' % (done, self.total), XC, 128, 1, (220, 226, 255))
 
 
-T = {'pause': Pause, 'cups': Cups, 'memory': Memory, 'count': Count, 'beat': Beat, 'tap': Tap}[TEST]()
+class Code:
+    """TYPE THE CODE (2026-12-10, after a reference Dylan sent: a keypad over the picture, "type the password fast"):
+    a keypad and a code; you type it on the screen, a key a beat. Level 1 the code stays up and each key lights on its
+    beat. Level 2 the code hides before you start: the empty slot blinks on the beat and the digit only shows after it.
+    Level 3 is eight digits at two a beat, hidden. A tally counts the keys; the end asks how many were yours."""
+    KW, KH, GAP, TOP = 30, 26, 6, 196
+    PLAN = ((1.0, 4, 4.0, 1.0, False), (9.0, 5, 12.0, 1.0, True), (17.0, 8, 20.0, 0.5, True))   # level starts, digits, first key, beats a key, hidden
+
+    def __init__(self):
+        r = random.Random(SEED * 17 + 5); self.kr = 25.0; self.rounds = []
+        for start, n, first, gap, hidden in self.PLAN:
+            code = [r.randrange(1, 10)]
+            while len(code) < n: code.append(r.choice([d for d in range(1, 10) if d != code[-1]]))   # never the same key twice running
+            self.rounds.append(dict(start=start, code=code, at=[first + j * gap for j in range(n)], hidden=hidden, hide=first - 0.5))
+        self.total = sum(len(q['code']) for q in self.rounds)
+
+    def now(self, k): return [q for q in self.rounds if k >= q['start']][-1]
+
+    def key(self, d): return (XC - (3 * self.KW + 2 * self.GAP) // 2 + ((d - 1) % 3) * (self.KW + self.GAP), self.TOP + ((d - 1) // 3) * (self.KH + self.GAP))
+
+    def stage(self, c, i, k, e):
+        q = self.now(k); over = k >= self.kr
+        delay = 0.4 * (q['at'][1] - q['at'][0]) if q['hidden'] else 0.0
+        for d in range(1, 10):
+            x, y = self.key(d)
+            since = min([k - (t + delay) for t, v in zip(q['at'], q['code']) if v == d and 0 <= k - (t + delay) < 0.6] or [9]) if not over else 9
+            lit = max(0.0, 1 - since / 0.45); down = 2 if since < 0.2 else 0
+            m = np.zeros((LH, LW), bool); m[y + down:y + self.KH, x:x + self.KW] = True
+            base = np.array((232, 232, 244), np.float32) * (1 - lit) + np.array(GOLD if not q['hidden'] else MINT, np.float32) * lit
+            solid(c, m, base, grad=0.35)
+            if lit > 0: glow(c, x + self.KW // 2, y + self.KH // 2, 30, GOLD if not q['hidden'] else MINT, 0.8 * lit)
+            title(c, str(d), x + self.KW // 2, y + 6 + down, 2, INK, INK, ink=(232, 232, 244) if lit < 0.5 else (255, 250, 220))
+
+    def hud(self, c, i, k):
+        if k >= self.kr:
+            header(c, 'DID YOU', 'GET IN?', sub='%d KEYS  HOW MANY WERE YOURS' % self.total, col=MINT); return
+        q = self.now(k); lv = self.rounds.index(q) + 1; n = len(q['code'])
+        header(c, 'TYPE THE CODE', sub='TAP THE KEYS ON THE BEAT')
+        what = {1: 'LEVEL 1  FOUR DIGITS', 2: 'LEVEL 2  FROM MEMORY', 3: 'LEVEL 3  TWICE AS FAST'}[lv]
+        fresh = (k - q['start']) < 1.0 and int(k * 4) % 2 == 0
+        title(c, what, XC, 112, 1, GOLD if not fresh else WHITE, plate=(20, 14, 34))
+        done = sum(1 for qq in self.rounds for t in qq['at'] if t <= k)
+        title(c, 'KEYS %d / %d' % (done, self.total), XC, 128, 1, (220, 226, 255))
+        # the code: a slot a digit. Shown until the level hides it; then each slot fills a little after its beat
+        gap = q['at'][1] - q['at'][0]; delay = 0.4 * gap if q['hidden'] else 0.0
+        w = 13 if n > 5 else 18; x0 = XC - (n * w) // 2
+        for j, (d, t) in enumerate(zip(q['code'], q['at'])):
+            x = x0 + j * w + w // 2; typed = k >= t + delay; nextup = (not typed) and all(k >= tt + delay for tt in q['at'][:j])
+            visible = typed or not q['hidden'] or k < q['hide']
+            beat = nextup and k >= q['hide'] and abs(k - t) < 0.18                      # the empty slot blinks on its beat
+            m = np.zeros((LH, LW), bool); m[172:174, x - w // 2 + 2:x + w // 2 - 1] = True
+            c[m] = np.array(WHITE if beat else MINT if typed else (150, 150, 176), np.float32)
+            if visible: title(c, str(d), x, 154, 2, MINT if typed else WHITE, MINT if typed else GOLD)
+            elif beat: title(c, '?', x, 154, 2, WHITE, GOLD)
+
+
+T = {'pause': Pause, 'cups': Cups, 'memory': Memory, 'count': Count, 'beat': Beat, 'tap': Tap, 'code': Code}[TEST]()
 VIG = np.clip(1.12 - 0.55 * (((np.arange(LW)[None, :] - LW / 2) / LW) ** 2 * 2 + ((np.arange(LH)[:, None] - LH / 2) / LH) ** 2 * 1.4), 0.6, 1.0)[..., None].astype(np.float32)
 _yy, _xx = np.mgrid[0:LH, 0:LW]
 _box = np.exp(-np.maximum(0, np.abs(_xx - XC) - 80) ** 2 / 300.0) * np.exp(-np.maximum(0, np.abs(_yy - 248) - 92) ** 2 / 300.0)
