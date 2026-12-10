@@ -87,3 +87,23 @@ def test_shadow_silhouette_is_antialiased_without_holes(monkeypatch):
     al = iv.silhouette(540 + rr * np.cos(a), 900 + rr * np.sin(a))
     assert al[900, 540] == 1.0 and al[900, 540 - 150] == 1.0             # solid inside
     assert ((al > 0.02) & (al < 0.98)).sum() > 200                       # a soft (anti-aliased) edge all round
+
+
+@pytest.mark.parametrize('level', ['easy', 'hard', 'extreme'])
+def test_the_dare_has_a_real_level_and_a_ring(monkeypatch, level):
+    """2026-12-10 ("REVERSE THE SPIN / Level: Extreme"): the level is how fast it turns, the shape stands on 480 ring
+    dots that keep their oval under either cue, the clip is still whole turns, and the other asks have no level."""
+    iv, v = video(monkeypatch, '{"kind": "cloud", "ask": "dare", "shape": "dancer", "level": "%s"}' % level)
+    assert v.level == level and abs(v.turn - iv.LEVELS[level] * v.spb * iv.FPS) < 1e-6
+    assert iv.LEVELS['extreme'] < iv.LEVELS['hard'] < iv.LEVELS['easy']                # fewer beats a turn: faster: harder
+    assert abs(v.n - round(v.n / v.turn) * v.turn) <= 0.5 and v.n >= 5.5 * iv.FPS
+    assert len(v.pts) == 5200 + 480 and np.ptp(v.pts[-480:, 1]) < 1e-9 and v.pts[-480:, 1].max() < v.pts[:5200, 1].min()
+    a, b, c = v.marks
+    before = v.draw(a // 2); after = v.draw((a + b) // 2)
+    assert np.abs(before[230:460].astype(int) - after[230:460].astype(int)).mean() > 2    # the dare's capitals, then the cue's line
+    for i in ((a + b) // 2, (b + c) // 2):                                              # the ring is an oval, not a line, under both cues
+        rows = np.where((v.draw(i)[1150:1500, 150:930].astype(int).sum(-1) > 250).any(1))[0]
+        assert len(rows) and rows.max() - rows.min() > 60
+    assert iv.K.record()['knobs']['level'] == level
+    iv, w = video(monkeypatch, '{"kind": "cloud", "ask": "which", "shape": "dancer"}')
+    assert w.level is None and len(w.pts) == 5200 and 'level' not in iv.K.record()['knobs']

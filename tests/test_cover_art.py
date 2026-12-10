@@ -105,7 +105,7 @@ def test_every_live_piece_has_a_caption_bank_without_bait():
 
 def test_code_scenes_show_their_own_draw_function():
     import page, importlib
-    for name in ("lighthouse", "tunnel", "record", "starry", "wave", "earthrise", "rally", "saturn", "station", "crossing", "spill", "dance", "picture"):
+    for name in ("lighthouse", "tunnel", "record", "starry", "wave", "earthrise", "rally", "saturn", "station", "crossing", "spill", "dragon", "dance", "picture"):
         M = importlib.import_module(name)
         code = page.source(M)
         assert any(l.startswith("def draw") for l in code)
@@ -271,3 +271,19 @@ def test_the_dot_grid_fills_every_cell_and_the_spill_keeps_every_letter():
     assert int(P.there.sum()) + len(P.loose) + int((P.heap != " ").sum()) == start and int((P.heap != " ").sum()) > 300
     assert (P.heap[:20] == " ").all()                                            # the heap is at the bottom
     a = P.draw(40)[0].copy(); P.draw(n - 1); assert (P.draw(40)[0] == a).all()   # asking for an earlier frame reruns to the same picture
+
+
+def test_the_dragon_doubles_on_the_even_beats_and_never_crosses_itself():
+    """2026-12-10: a fold every two beats, the count under the picture says so, and the finished curve visits no
+    segment twice (a dragon curve touches itself at corners but never crosses)."""
+    import importlib, ink, page
+    n = 15 * 30; beat = np.linspace(40, 66, n)
+    s = page.Ctx(R=96, C=108, title="t", n=n, fps=30, dur=15.0, seed=3, kick=np.zeros(n), snare=np.zeros(n), bass=np.zeros(n),
+                 pulse=np.zeros(n), beat=beat, strength=0, t0=0.0)
+    D = importlib.import_module("dragon"); ink.CW, ink.CH = D.CELL; D.setup(s)
+    assert D.where(40.0) == (D.FIRST, 0.0) and D.where(42.0)[0] == D.FIRST + 1 and D.where(41.0)[0] == D.FIRST and 0 < D.where(41.0)[1] < 1
+    assert D.where(90.0) == (D.LAST, 1.0) and D.count(0) == "FOLD = 4   segments 16"
+    arm = np.round(D.curve(8, 1.0), 6); seg = {frozenset((complex(a), complex(b))) for a, b in zip(arm[:-1], arm[1:])}
+    assert len(arm) == 2 ** 9 + 1 and len(seg) == 2 ** 9 and np.allclose(np.abs(np.diff(arm)), 1)
+    ch, col = D.draw(n - 1)
+    assert (ch == "\u25cf").sum() > 1500 and len({tuple(c) for c in (col[ch == "\u25cf"] // 64).astype(int)}) >= 6   # a rainbow, not one colour

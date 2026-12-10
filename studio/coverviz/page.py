@@ -155,6 +155,8 @@ class Video:
         d.text((W - 40, HUD_Y), self.handle, font=self.fh, fill=self.hud, anchor='ra')
         if not self.fine: d.line([40, HUD_Y + 42, W - 40, HUD_Y + 42], fill=(48, 52, 64), width=2)
         d.text((40, STATUS_Y), 'lines %d   %s' % (cur + 1, self.song.get('title', self.slug).lower()), font=self.fs, fill=self.hud)
+        if hasattr(self.SC, 'count'):                # a scene's own running number ("FOLD = 10   segments 1,024"), right of the status line
+            d.text((W - 40, STATUS_Y), self.SC.count(i), font=self.fs, fill=tuple(self.SC.PALETTE['accent']), anchor='ra')
         d.rectangle([0, PANEL_Y, W, PANEL_Y + 52], fill=(22, 25, 33)); d.line([0, PANEL_Y, W, PANEL_Y], fill=(48, 54, 66), width=2)
         tab = self.SC.FILE; tw = self.fh.getlength(tab)
         d.rectangle([24, PANEL_Y + 8, 24 + tw + 36, PANEL_Y + 52], fill=(12, 14, 20)); d.text((42, PANEL_Y + 14), tab, font=self.fh, fill=(225, 230, 238))

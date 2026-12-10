@@ -107,3 +107,33 @@ def test_nightly_retires_the_old_text_cards():
     for slug, retire in by.items():
         assert "beat" in retire.get("reveal", []) and "remotion" in retire.get("engine", []), slug
     assert "notes" in by["notes_app"]["look"] and "paper" in by["notes_college"]["look"] and "asphalt" in by["notes_him"]["look"]
+
+
+
+class TestPosterSetting:
+    """2026-12-10: the 'poster' setting (a small line, one huge word, a spaced line; still a still card on the page's own
+    gradient) says the line exactly as written, and is OFF until Dylan turns it on (his 12-01 ask was the plain card)."""
+
+    def test_it_is_off_by_default(self, monkeypatch):
+        monkeypatch.delenv("CQ_KNOBS", raising=False)
+        k = importlib.reload(K); t = importlib.reload(T)
+        assert all(t.Video(SONG, seed, 23.0, 32.0).set == "card" for seed in range(1, 25))
+
+    def test_the_heavy_word_is_a_real_word_and_not_the_first(self):
+        assert T.heavy('i said "i\'m fine" so convincingly that now i have to actually be fine'.split()) == 5
+        assert T.heavy("bro i'm not lazy i'm in energy saving mode".split()) in (6, 7)
+        assert T.heavy("nothing else here".split()) != 0                        # a poster needs a line above its big word
+        assert T.heavy(["ok"]) == 0
+
+    def test_the_poster_reads_top_to_bottom_as_the_line(self, monkeypatch):
+        monkeypatch.setenv("CQ_KNOBS", '{"set": "poster"}')
+        k = importlib.reload(K); t = importlib.reload(T)
+        v = t.Video(SONG, 11, 23.0, 32.0)
+        assert v.set == "poster" and t.K.record()["knobs"]["set"] == "poster"
+        rows = v.poster(); strip = lambda ws: [w.strip('.,!?;:"()') for w in ws]
+        assert strip(" ".join(r[0] for r in rows).lower().split()) == strip(v.text.replace(" / ", " ").lower().split())   # nothing added, dropped or reordered
+        big = max(rows, key=lambda r: r[1].size)
+        assert big[0].isupper() and big[1].size >= 96 and big[1].getlength(big[0]) <= t.SAFE_X[1] - t.SAFE_X[0]
+        assert sum(r[3] for r in rows) <= t.SAFE_Y[1] - t.SAFE_Y[0]
+        assert v.frame(0) is v.frame(v.n - 1)                                   # still one picture from first frame to last
+        monkeypatch.delenv("CQ_KNOBS"); importlib.reload(K); importlib.reload(T)
