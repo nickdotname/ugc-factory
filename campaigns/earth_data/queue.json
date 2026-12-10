@@ -36,12 +36,22 @@
       "first_comment": "song: Recess (Rewind) by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {},
       "cover_at_ms": 10500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-10T21:23:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "nothing here is made up except the soundtrack\n🎧 Recess (Rewind) – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -81,7 +91,17 @@
       "first_comment": "track: Won't Be the Same Again. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "what is up there, what is flying, what is shaking\n🎧 Won't Be the Same Again – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Won't Be the Same Again: link in bio"
       },
@@ -126,7 +146,17 @@
       "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "every dot is real. sound on.\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nNotta Problem is out now. link in bio to stream it"
       },
@@ -171,7 +201,17 @@
       "first_comment": "song: Evil Close Quarters by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {},
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "real data, taken the morning this was made\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Evil Close Quarters"
       },
@@ -216,7 +256,17 @@
       "first_comment": "track: Myth of Sisyphus. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "earth, from far enough away to see all of it\n🎧 Myth of Sisyphus – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Myth of Sisyphus: link in bio"
       },
