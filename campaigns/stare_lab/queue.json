@@ -156,9 +156,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-5123be63-9526-4dfb-9fb1-952ebede8f2c",
           "last_error": null,
           "scheduled_for": "2026-12-10T18:07:00-05:00"
         }
@@ -167,7 +167,7 @@
         "instagram": "nothing on the screen changes the way you think it does. your eyes do\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Myth of Sisyphus – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
