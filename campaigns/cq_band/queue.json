@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T18:03:57.818963Z",
+  "generated_at": "2026-12-10T08:34:30.314698Z",
   "items": [
     {
       "id": "f7234ae2-c31c-4cf5-bb6f-e612b8023827",
@@ -259,6 +259,51 @@
       "posts": [],
       "captions": {
         "instagram": "the song you didn't know you needed today\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Fixation"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "9bbac652-a1bf-4d80-97a9-bd216b513458",
+      "scheduled_for": "2026-12-10T16:50:00-05:00",
+      "rendered_at": "2026-12-10T08:34:30.314698Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-10/9bbac652-a1bf-4d80-97a9-bd216b513458.mp4",
+      "caption": "for whoever needed this today\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "title": null,
+      "parts": {
+        "hook": "hook_17.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.695,
+        "anchor_y": 0.383,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "Notta Problem, from EDUCATION. the whole album is linked in our bio",
+      "caption_knobs": {},
+      "cover_at_ms": 7500,
+      "posts": [],
+      "captions": {
+        "instagram": "for whoever needed this today\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
       "status": "pending",
