@@ -1,4 +1,50 @@
 {
-  "generated_at": "2026-12-09T18:06:23.682743Z",
-  "items": []
+  "generated_at": "2026-12-10T08:33:05.518700Z",
+  "items": [
+    {
+      "id": "99d069e0-10cb-4a52-a17b-44ebfe8a040a",
+      "scheduled_for": "2026-12-10T18:15:00-05:00",
+      "rendered_at": "2026-12-10T08:33:05.518700Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-10/99d069e0-10cb-4a52-a17b-44ebfe8a040a.mp4",
+      "caption": "bridges, trains, fire escapes, light\n🎧 Notta Problem – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.528,
+        "anchor_y": 0.434,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {
+        "instagram": "bridges, trains, fire escapes, light\n🎧 Notta Problem – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nstream Notta Problem: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }
