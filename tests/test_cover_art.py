@@ -105,7 +105,7 @@ def test_every_live_piece_has_a_caption_bank_without_bait():
 
 def test_code_scenes_show_their_own_draw_function():
     import page, importlib
-    for name in ("lighthouse", "tunnel", "record", "starry", "wave", "earthrise", "rally", "saturn", "station", "dance", "picture"):
+    for name in ("lighthouse", "tunnel", "record", "starry", "wave", "earthrise", "rally", "saturn", "station", "crossing", "spill", "dance", "picture"):
         M = importlib.import_module(name)
         code = page.source(M)
         assert any(l.startswith("def draw") for l in code)
@@ -251,3 +251,23 @@ def test_the_station_board_counts_the_bars_until_the_train_is_in():
     fronts = [T.train(u)[0] for u in np.linspace(0, 1, 60)]
     assert all(a >= b - 1e-6 for a, b in zip(fronts, fronts[1:])) and fronts[0] > 50 and fronts[-1] < -80   # in from far ahead, out past us
     assert T.train(.5) == (T.STOP, 1) and T.train(.2)[1] == 0                   # doors open only at the stop
+
+
+def test_the_dot_grid_fills_every_cell_and_the_spill_keeps_every_letter():
+    """2026-12-10: crossing is a solid picture (a mark and a colour in every cell, a cab only on the fourth bar);
+    spill moves letters, it never loses one (on the page + in the air + on the heap stays the same)."""
+    import importlib, ink, page
+    n = 16 * 15; beat = np.linspace(32, 48, n)                                   # four bars in 8 s
+    mk = lambda R, C: page.Ctx(R=R, C=C, title="t", n=n, fps=30, dur=n / 30, seed=3, kick=np.zeros(n), snare=np.zeros(n), bass=np.zeros(n),
+                               pulse=np.zeros(n), beat=beat, strength=0, t0=0.0)
+    X = importlib.import_module("crossing"); assert X.CELL == (10, 10) and X.BACKING > 0.2
+    ink.CW, ink.CH = X.CELL; X.setup(mk(*X.GRID))
+    ch, col = X.draw(int(n * 0.3))
+    assert (ch != " ").all() and (col.max(-1) > 8).mean() > 0.97                 # a mark everywhere, almost no black
+    yellow = lambda c: int(((c[..., 0] > 200) & (c[..., 1] > 150) & (c[..., 2] < 80) & (np.arange(96)[:, None] > 28) & (np.arange(96)[:, None] < 46)).sum())
+    assert yellow(X.draw(int(n * 0.9))[1]) > 150 and yellow(col) < 60          # the cab's body is there in bar 4 only
+    P = importlib.import_module("spill"); ink.CW, ink.CH = P.CELL; P.setup(mk(*P.GRID))
+    start = int(P.there.sum()); P.draw(n - 1)
+    assert int(P.there.sum()) + len(P.loose) + int((P.heap != " ").sum()) == start and int((P.heap != " ").sum()) > 300
+    assert (P.heap[:20] == " ").all()                                            # the heap is at the bottom
+    a = P.draw(40)[0].copy(); P.draw(n - 1); assert (P.draw(40)[0] == a).all()   # asking for an earlier frame reruns to the same picture

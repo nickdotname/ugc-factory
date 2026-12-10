@@ -1,0 +1,13 @@
+a crossing in the rain from above, in ASCII: ten thousand dots
+the umbrellas have three bars, the cab has the fourth; the code is underneath
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+rain on a crossing at night, in ASCII
+every dot is a character; the signal on the wet road turns on the bar
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+umbrellas from above in ASCII, one character at a time
+a ripple opens under every step; about a hundred lines of numpy
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart

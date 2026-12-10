@@ -1,0 +1,13 @@
+a ball dropped into a page of code, in ASCII
+every letter it touches falls and piles up; the page is the program that draws it
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+code with gravity, in ASCII
+the heap at the bottom is the source, in the order it fell
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+what a bouncing ball does to 5,000 letters, in ASCII
+it reaches a wall on every other beat; the code is underneath, for now
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart

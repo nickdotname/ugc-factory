@@ -2,6 +2,12 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-10: six references from Dylan ([[research/ascii]], fifth pass). Built: the dot grid (small square cells, a
+  mark and a colour in every one) with `crossing` (rain, umbrellas, a cab on the fourth bar), and `spill` (a ball
+  knocks the page's own code loose and it heaps like sand). Both on the two ASCII pages' menus. Still to build from
+  the same set: a dragon curve, a quiet side-on pixel scene, "reverse the spin" for rotation.illusions, a keypad
+  test for 8bit.tests, kinetic type for the notes pages.
+
 - 2026-12-09: ascii.terminal.dreams ([[research/ascii]], fourth pass). Three new fine-grid code scenes: `rally` (a night
   tennis court in perspective, the ball hit on the beat), `station` (a subway platform, the train coming in, a board
   counting the bars) and `saturn` (a ringed planet shaded in a ten-letter ramp, a
