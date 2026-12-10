@@ -1590,6 +1590,41 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-10T08:32:59.035148Z",
+      "item_id": "8d041489-0d07-4aac-a514-514f7d2b2e9e",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "you're on a tape nobody labelled\n🎧 Notta Problem – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "you're on a tape nobody labelled\n🎧 Notta Problem – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s\n\nstream Notta Problem: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.615,
+        "anchor_y": 0.419,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
