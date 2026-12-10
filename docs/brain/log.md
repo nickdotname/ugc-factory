@@ -2,6 +2,10 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-10 (day): the rest of Dylan's references. `dragon` (ASCII pages), the illusions dare ("REVERSE THE SPIN",
+  a real level, a ring of dots), TYPE THE CODE on 8bit.tests, and a `poster` setting for the notes pages that is
+  built but off (his 12-01 ask was the plain card). Not built yet: a quiet side-on pixel scene (after "solitude").
+
 - 2026-12-10: six references from Dylan ([[research/ascii]], fifth pass). Built: the dot grid (small square cells, a
   mark and a colour in every one) with `crossing` (rain, umbrellas, a cab on the fourth bar), and `spill` (a ball
   knocks the page's own code loose and it heaps like sand). Both on the two ASCII pages' menus. Still to build from
