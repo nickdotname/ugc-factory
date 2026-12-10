@@ -3732,6 +3732,181 @@
       "caption_knobs": {
         "kw": "line"
       }
+    },
+    {
+      "tuple_hash": "c544e8ea1087abf53ce2403c69e0828cd6aee90b4b63cf389ef1016b1ce3ddce",
+      "timestamp": "2026-12-10T08:34:02.577575Z",
+      "item_id": "8cfd58ee-fbc2-4e39-8423-1d9648a1b548",
+      "hook": "hook_11.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the ball plays the song\n🎧 Notta Problem – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "the ball plays the song\n🎧 Notta Problem – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Notta Problem"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.448,
+        "anchor_y": 0.634,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "fe91b0e15ead7d6c4e7263b7d77c4863e967ff23077f7207a76d051a3dd39ba9",
+      "timestamp": "2026-12-10T08:34:02.577575Z",
+      "item_id": "407221c3-5028-4b9c-9c77-34237c3fe859",
+      "hook": "hook_09.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "nothing here is animated by hand\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "creative": "suspended",
+      "captions": {
+        "instagram": "nothing here is animated by hand\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Suspended: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.472,
+        "anchor_y": 0.585,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "4321edd8881a9b22f4ade7604be99899022ac143e29ae9cb27fe955df54575bc",
+      "timestamp": "2026-12-10T08:34:02.577575Z",
+      "item_id": "f19f4b5e-9c0e-4e0d-97b8-7cd5823407e2",
+      "hook": "hook_10.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "count the bounces\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "count the bounces\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nTalk is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.468,
+        "anchor_y": 0.356,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "401b4099b41b145801b2022bfc1009334bf1d8968d374864839a65e82e3f83a1",
+      "timestamp": "2026-12-10T08:34:02.577575Z",
+      "item_id": "5064ea6a-c113-4284-b0ca-a37fb1d625da",
+      "hook": "hook_14.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "sound on, trust me\n🎧 Won't Be the Same Again – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "sound on, trust me\n🎧 Won't Be the Same Again – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Won't Be the Same Again"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.683,
+        "anchor_y": 0.607,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "d565a8161d572a1641684aaeaaf5e24dea574a6b4ee1cfd96368afc81244b276",
+      "timestamp": "2026-12-10T08:34:02.577575Z",
+      "item_id": "e665af78-28cf-4515-b6c5-1b076727d810",
+      "hook": "hook_12.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "it's all collisions\n🎧 Notta Problem – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "it's all collisions\n🎧 Notta Problem – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Notta Problem: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.358,
+        "anchor_y": 0.66,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

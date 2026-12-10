@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T18:05:59.096361Z",
+  "generated_at": "2026-12-10T08:34:02.577575Z",
   "items": [
     {
       "id": "56e53169-66d1-4c3e-8394-41d248a039ca",
@@ -513,63 +513,6 @@
       "last_error": null
     },
     {
-      "id": "9879bbee-1111-435f-ad2e-d9e92f08f185",
-      "scheduled_for": "2026-12-09T14:37:00-05:00",
-      "rendered_at": "2026-12-09T18:05:59.096361Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-09/9879bbee-1111-435f-ad2e-d9e92f08f185.mp4",
-      "caption": "poured on the kick, stacked by the bar\npaint pour · satisfying · cellular automaton · simulation\n🎧 Won't Be the Same Again – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
-      "title": null,
-      "parts": {
-        "hook": "hook_12.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.417,
-        "anchor_y": 0.434,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Won't Be the Same Again – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 12500,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b2dc7ffd-e9f3-42fe-97b3-ceb20e34dcc6",
-          "last_error": null,
-          "scheduled_for": "2026-12-10T14:37:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "poured on the kick, stacked by the bar\npaint pour · satisfying · cellular automaton · simulation\n🎧 Won't Be the Same Again – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nWon't Be the Same Again is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "87194eaa-f368-41fa-a505-6b2f7d17d8e6",
       "scheduled_for": "2026-12-09T19:01:00-05:00",
       "rendered_at": "2026-12-09T08:33:12.864375Z",
@@ -676,6 +619,231 @@
       ],
       "captions": {
         "instagram": "every escape lands on a hit from the song\nring escape · ball escape · bouncing ball · physics simulation\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Talk: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "8cfd58ee-fbc2-4e39-8423-1d9648a1b548",
+      "scheduled_for": "2026-12-10T12:25:00-05:00",
+      "rendered_at": "2026-12-10T08:34:02.577575Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-10/8cfd58ee-fbc2-4e39-8423-1d9648a1b548.mp4",
+      "caption": "the ball plays the song\n🎧 Notta Problem – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "parts": {
+        "hook": "hook_11.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.448,
+        "anchor_y": 0.634,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Notta Problem by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {},
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {
+        "instagram": "the ball plays the song\n🎧 Notta Problem – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Notta Problem"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "407221c3-5028-4b9c-9c77-34237c3fe859",
+      "scheduled_for": "2026-12-10T14:37:00-05:00",
+      "rendered_at": "2026-12-10T08:34:02.577575Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-10/407221c3-5028-4b9c-9c77-34237c3fe859.mp4",
+      "caption": "nothing here is animated by hand\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.472,
+        "anchor_y": 0.585,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Suspended by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {
+        "instagram": "nothing here is animated by hand\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Suspended: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "f19f4b5e-9c0e-4e0d-97b8-7cd5823407e2",
+      "scheduled_for": "2026-12-10T16:49:00-05:00",
+      "rendered_at": "2026-12-10T08:34:02.577575Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-10/f19f4b5e-9c0e-4e0d-97b8-7cd5823407e2.mp4",
+      "caption": "count the bounces\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.468,
+        "anchor_y": 0.356,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Talk – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 16000,
+      "posts": [],
+      "captions": {
+        "instagram": "count the bounces\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nTalk is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "5064ea6a-c113-4284-b0ca-a37fb1d625da",
+      "scheduled_for": "2026-12-10T19:01:00-05:00",
+      "rendered_at": "2026-12-10T08:34:02.577575Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-10/5064ea6a-c113-4284-b0ca-a37fb1d625da.mp4",
+      "caption": "sound on, trust me\n🎧 Won't Be the Same Again – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "parts": {
+        "hook": "hook_14.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.683,
+        "anchor_y": 0.607,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Won't Be the Same Again by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {},
+      "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {
+        "instagram": "sound on, trust me\n🎧 Won't Be the Same Again – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Won't Be the Same Again"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e665af78-28cf-4515-b6c5-1b076727d810",
+      "scheduled_for": "2026-12-10T21:13:00-05:00",
+      "rendered_at": "2026-12-10T08:34:02.577575Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-10/e665af78-28cf-4515-b6c5-1b076727d810.mp4",
+      "caption": "it's all collisions\n🎧 Notta Problem – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "parts": {
+        "hook": "hook_12.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.358,
+        "anchor_y": 0.66,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Notta Problem by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 7000,
+      "posts": [],
+      "captions": {
+        "instagram": "it's all collisions\n🎧 Notta Problem – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
       "status": "pending",
