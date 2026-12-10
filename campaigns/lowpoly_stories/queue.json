@@ -40,9 +40,9 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d1a0a00c-d4a4-4a06-824f-434053872560",
           "last_error": null,
           "scheduled_for": "2026-12-11T12:29:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "the music industry, explained by a very small town\n🎧 Notta Problem – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
