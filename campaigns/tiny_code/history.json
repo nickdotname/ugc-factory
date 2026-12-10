@@ -1986,8 +1986,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-2ac53804-210b-444e-a162-51a65b6cba55",
+      "post_ids": {
+        "tinycode_ig": "igo-2ac53804-210b-444e-a162-51a65b6cba55"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},

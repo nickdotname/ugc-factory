@@ -319,9 +319,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2ac53804-210b-444e-a162-51a65b6cba55",
           "last_error": null,
           "scheduled_for": "2026-12-10T19:31:00-05:00"
         }
@@ -330,7 +330,7 @@
         "instagram": "change one number and it's a different picture\n🎧 Prologue: Before – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
