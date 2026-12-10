@@ -1,57 +1,47 @@
 {
-  "generated_at": "2026-12-10T08:32:07.194419Z",
+  "generated_at": "2026-12-10T20:25:58.548459Z",
   "items": [
     {
-      "id": "a6936d3a-3a72-40e2-823d-0e9a0a110592",
-      "scheduled_for": "2026-12-09T18:00:00-05:00",
-      "rendered_at": "2026-12-09T18:03:14.246619Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-09/a6936d3a-3a72-40e2-823d-0e9a0a110592.mp4",
-      "caption": "sound off, you can still read it. sound on is better.\nFixation by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
+      "id": "57606dc0-4066-485d-8d77-954e92475066",
+      "scheduled_for": "2026-12-10T18:00:00-05:00",
+      "rendered_at": "2026-12-10T20:25:58.548459Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-10/57606dc0-4066-485d-8d77-954e92475066.mp4",
+      "caption": "keep up with the verse.\nEvil Close Quarters by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
       "title": null,
       "parts": {
-        "hook": "hook_03.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.311,
-        "anchor_y": 0.526,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
+        "anchor_x": 0.301,
+        "anchor_y": 0.623,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "fixation",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
       "first_comment": null,
       "caption_knobs": {},
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "nickdotname_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "6b1a6d9665cd15da035420dc",
-          "last_error": null,
-          "scheduled_for": "2026-12-13T18:00:00-05:00"
-        }
-      ],
+      "cover_at_ms": 6000,
+      "posts": [],
       "captions": {
-        "instagram": "sound off, you can still read it. sound on is better.\nFixation by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nlink in bio to stream Fixation"
+        "instagram": "keep up with the verse.\nEvil Close Quarters by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
