@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T08:34:42.262428Z",
+  "generated_at": "2026-12-10T19:54:11.169258Z",
   "items": [
     {
       "id": "92da56ae-0dae-47cc-9de1-776992b02458",
@@ -54,63 +54,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "9c795452-dc0c-4db8-b767-281a8979b3b3",
-      "scheduled_for": "2026-12-09T15:07:00-05:00",
-      "rendered_at": "2026-12-09T08:32:26.512770Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-09/9c795452-dc0c-4db8-b767-281a8979b3b3.mp4",
-      "caption": "a few lines of numpy, running to the beat\ncreative coding · generative art · python · numpy\n🎧 Notta Problem – @close__quarters #creativecoding #generativeart #mathart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.275,
-        "anchor_y": 0.725,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-f7db4afc-ca85-442e-8697-955a12c641ea",
-          "last_error": null,
-          "scheduled_for": "2026-12-10T12:55:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "a few lines of numpy, running to the beat\ncreative coding · generative art · python · numpy\n🎧 Notta Problem – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Notta Problem"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -281,56 +224,48 @@
       "last_error": null
     },
     {
-      "id": "44f4e4bf-f6ef-4e20-9153-e274ca9bbc08",
+      "id": "0c5d40c6-6fc3-4019-b6e9-c8b0a480ea4c",
       "scheduled_for": "2026-12-10T19:31:00-05:00",
-      "rendered_at": "2026-12-10T08:34:42.262428Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-10/44f4e4bf-f6ef-4e20-9153-e274ca9bbc08.mp4",
-      "caption": "change one number and it's a different picture\n🎧 Prologue: Before – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "rendered_at": "2026-12-10T19:54:11.169258Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-10/0c5d40c6-6fc3-4019-b6e9-c8b0a480ea4c.mp4",
+      "caption": "every frame is this program, run again\n🎧 Fixation – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
       "title": null,
       "parts": {
-        "hook": "hook_09.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.677,
-        "anchor_y": 0.603,
+        "anchor_x": 0.715,
+        "anchor_y": 0.287,
         "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "prologue",
+      "creative": "fixation",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 10000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-2ac53804-210b-444e-a162-51a65b6cba55",
-          "last_error": null,
-          "scheduled_for": "2026-12-10T19:31:00-05:00"
-        }
-      ],
+      "first_comment": "this one is set to Fixation by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 4500,
+      "posts": [],
       "captions": {
-        "instagram": "change one number and it's a different picture\n🎧 Prologue: Before – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Prologue: Before: link in bio"
+        "instagram": "every frame is this program, run again\n🎧 Fixation – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nFixation is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
