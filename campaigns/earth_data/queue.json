@@ -40,9 +40,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-84ca287c-76ad-4a43-a604-2f87c6c2fd5e",
           "last_error": null,
           "scheduled_for": "2026-12-10T21:23:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "nothing here is made up except the soundtrack\n🎧 Recess (Rewind) – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
