@@ -40,9 +40,9 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2c376d16-14aa-40e9-896b-d3c6a2589a92",
           "last_error": null,
           "scheduled_for": "2026-12-12T18:15:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "bridges, trains, fire escapes, light\n🎧 Notta Problem – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
