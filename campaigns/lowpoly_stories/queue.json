@@ -1,57 +1,49 @@
 {
-  "generated_at": "2026-12-10T08:32:17.056728Z",
+  "generated_at": "2026-12-10T19:54:36.251760Z",
   "items": [
     {
-      "id": "9035fe5a-e77e-45a6-bde2-355229f29d22",
-      "scheduled_for": "2026-12-10T12:29:00-05:00",
-      "rendered_at": "2026-12-10T08:32:17.056728Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-10/9035fe5a-e77e-45a6-bde2-355229f29d22.mp4",
-      "caption": "the music industry, explained by a very small town\n🎧 Notta Problem – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif",
+      "id": "2a47d341-825c-4633-b880-9f1353f01bb4",
+      "scheduled_for": "2026-12-10T17:59:00-05:00",
+      "rendered_at": "2026-12-10T19:54:36.251760Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-10/2a47d341-825c-4633-b880-9f1353f01bb4.mp4",
+      "caption": "what if you got a dollar every time someone asked you to play for free\nproducer problems, one little town at a time\nbedroom producer · independent musician · music industry jokes · what if\n🎧 Won't Be the Same Again – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nvoice: ai narration",
       "title": null,
       "parts": {
-        "hook": "hook_05.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.572,
-        "anchor_y": 0.615,
+        "anchor_x": 0.297,
+        "anchor_y": 0.681,
         "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "notta_problem",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d1a0a00c-d4a4-4a06-824f-434053872560",
-          "last_error": null,
-          "scheduled_for": "2026-12-11T12:29:00-05:00"
-        }
-      ],
+      "first_comment": "🎧 the song is Won't Be the Same Again by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 7000,
+      "posts": [],
       "captions": {
-        "instagram": "the music industry, explained by a very small town\n🎧 Notta Problem – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nlink in bio to stream Notta Problem"
+        "instagram": "what if you got a dollar every time someone asked you to play for free\nproducer problems, one little town at a time\nbedroom producer · independent musician · music industry jokes · what if\n🎧 Won't Be the Same Again – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nstream Won't Be the Same Again: link in bio\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
