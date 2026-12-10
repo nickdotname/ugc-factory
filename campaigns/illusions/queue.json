@@ -260,9 +260,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-69972a8b-67b1-4e0d-98e0-c67d61f1930e",
           "last_error": null,
           "scheduled_for": "2026-12-10T19:40:00-05:00"
         }
@@ -271,7 +271,7 @@
         "instagram": "your eyes are guessing and they are very confident\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
