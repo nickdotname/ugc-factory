@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T08:34:30.314698Z",
+  "generated_at": "2026-12-10T19:54:32.347615Z",
   "items": [
     {
       "id": "f7234ae2-c31c-4cf5-bb6f-e612b8023827",
@@ -304,6 +304,96 @@
       "posts": [],
       "captions": {
         "instagram": "for whoever needed this today\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Notta Problem: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "017f0477-beb9-4fc5-ad8c-d3c8dc01c1ef",
+      "scheduled_for": "2026-12-11T09:50:00-05:00",
+      "rendered_at": "2026-12-10T19:54:32.347615Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-10/017f0477-beb9-4fc5-ad8c-d3c8dc01c1ef.mp4",
+      "caption": "a song for the walk home\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "title": null,
+      "parts": {
+        "hook": "hook_19.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.664,
+        "anchor_y": 0.252,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "EDUCATION is out now. Won't Be the Same Again is just one of them, link in bio",
+      "caption_knobs": {},
+      "cover_at_ms": 6000,
+      "posts": [],
+      "captions": {
+        "instagram": "a song for the walk home\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nWon't Be the Same Again is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "ef7769dc-49f2-4c1f-8a12-ce6f9d4c72a8",
+      "scheduled_for": "2026-12-11T16:50:00-05:00",
+      "rendered_at": "2026-12-10T19:54:32.347615Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-10/ef7769dc-49f2-4c1f-8a12-ce6f9d4c72a8.mp4",
+      "caption": "ASCII cover art for Notta Problem — Close Quarters\nevery frame typed by the Python underneath\nNotta Problem – Close Quarters · EDUCATION out now #asciiart #creativecoding #newmusic #indiemusic #psychedelichiphop",
+      "title": null,
+      "parts": {
+        "hook": "hook_29.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.56,
+        "anchor_y": 0.55,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "Notta Problem is on EDUCATION, our album about college at NYU. out now everywhere 🎧",
+      "caption_knobs": {},
+      "cover_at_ms": 6500,
+      "posts": [],
+      "captions": {
+        "instagram": "ASCII cover art for Notta Problem — Close Quarters\nevery frame typed by the Python underneath\nNotta Problem – Close Quarters · EDUCATION out now #asciiart #creativecoding #newmusic #indiemusic #psychedelichiphop\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
       "status": "pending",
