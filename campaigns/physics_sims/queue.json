@@ -885,9 +885,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-175e1ae2-f852-4b3a-aab1-3687c5988ca9",
           "last_error": null,
           "scheduled_for": "2026-12-11T19:01:00-05:00"
         }
@@ -896,7 +896,7 @@
         "instagram": "it's all collisions\n🎧 Notta Problem – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
