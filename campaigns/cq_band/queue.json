@@ -425,9 +425,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b667365b-e822-46a0-ab4e-e22f9f696463",
           "last_error": null,
           "scheduled_for": "2026-12-11T16:50:00-05:00"
         }
@@ -436,7 +436,7 @@
         "instagram": "ASCII cover art for Notta Problem — Close Quarters\nevery frame typed by the Python underneath\nNotta Problem – Close Quarters · EDUCATION out now #asciiart #creativecoding #newmusic #indiemusic #psychedelichiphop\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
