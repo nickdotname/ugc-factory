@@ -773,7 +773,7 @@ class Code:
             self.rounds.append(dict(start=start, code=code, at=[first + j * gap for j in range(n)], hidden=hidden, hide=first - 0.5))
         self.total = sum(len(q['code']) for q in self.rounds)
 
-    def now(self, k): return [q for q in self.rounds if k >= q['start']][-1]
+    def now(self, k): return ([q for q in self.rounds if k >= q['start']] or self.rounds[:1])[-1]   # before beat 1 (the opening frames): level 1
 
     def key(self, d): return (XC - (3 * self.KW + 2 * self.GAP) // 2 + ((d - 1) % 3) * (self.KW + self.GAP), self.TOP + ((d - 1) // 3) * (self.KH + self.GAP))
 

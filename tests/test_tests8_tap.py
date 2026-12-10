@@ -29,5 +29,6 @@ def test_code_is_a_keypad_you_type_on_the_beat():
     assert [p[1] for p in plan] == [4, 5, 8] and [p[4] for p in plan] == [False, True, True] and plan[2][3] == 0.5
     for start, n, first, gap, hidden in plan:                                           # each level's keys end before the next begins, the last before the end card
         assert start < first and first + (n - 1) * gap < start + 8
+    assert "or self.rounds[:1]" in body                                                 # the frames before beat 1 are level 1 (the first full render died on frame 0)
     assert "if d != code[-1]" in body                                                   # never the same key twice running: a double press cannot be seen
     assert not any(w in body.upper() for w in ("COMMENT", "FOLLOW", "TAG A", "SHARE", "LIKE IF"))
