@@ -319,18 +319,18 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-10T19:31:00-05:00"
         }
       ],
       "captions": {
         "instagram": "change one number and it's a different picture\n🎧 Prologue: Before – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
