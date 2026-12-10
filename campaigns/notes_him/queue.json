@@ -40,16 +40,16 @@
         {
           "account": "him_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-18d53f5e-0ee9-4a25-9955-98ab50eaf1f5",
           "last_error": null,
           "scheduled_for": "2026-12-11T15:23:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
