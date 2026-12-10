@@ -211,9 +211,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-77a7eb5c-5d37-464c-a216-202fc30c89ea",
           "last_error": null,
           "scheduled_for": "2026-12-10T19:26:00-05:00"
         }
@@ -222,7 +222,7 @@
         "instagram": "the snare throws sparks off the tops of things\n[pixel art] [isometric pixel art] [basketball court] [generative art]\n🎧 Won't Be the Same Again – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
