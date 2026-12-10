@@ -553,9 +553,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-dd64cfbb-9b70-4c93-b169-9273a7970411",
           "last_error": null,
           "scheduled_for": "2026-12-10T21:13:00-05:00"
         }
@@ -564,7 +564,7 @@
         "instagram": "nothing here was nudged by hand. the song decides where it lands\n[escape the rings] [bouncing ball] [physics simulation] [satisfying]\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Suspended"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
