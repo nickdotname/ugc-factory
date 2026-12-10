@@ -40,9 +40,9 @@
         {
           "account": "toon_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c8edac83-6694-4527-9136-74cb7e8ad345",
           "last_error": null,
           "scheduled_for": "2026-12-10T17:38:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "this is what 1930 sounded like in my head\n🎧 Notta Problem – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
