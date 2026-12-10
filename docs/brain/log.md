@@ -2,6 +2,11 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-10 (eve): band-account CTAs reframed from "stream / link in bio" to **saving** (cq_band, cq_producer,
+  closequarters end card, nick_studio) — saves are weighted ~3x raw streams and Listeners Collection is stuck at 4.6%
+  ([[conversion-2026-12]]). Band accounts only; niche loopers untouched. Benefit framing ("save it so it comes back"),
+  not a like/tag ask.
+
 - 2026-12-10 (day): the rest of Dylan's references. `dragon` (ASCII pages), the illusions dare ("REVERSE THE SPIN",
   a real level, a ring of dots), TYPE THE CODE on 8bit.tests, and a `poster` setting for the notes pages that is
   built but off (his 12-01 ask was the plain card). Not built yet: a quiet side-on pixel scene (after "solitude").
