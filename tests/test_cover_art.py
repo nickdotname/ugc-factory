@@ -284,6 +284,6 @@ def test_the_dragon_doubles_on_the_even_beats_and_never_crosses_itself():
     assert D.where(40.0) == (D.FIRST, 0.0) and D.where(42.0)[0] == D.FIRST + 1 and D.where(41.0)[0] == D.FIRST and 0 < D.where(41.0)[1] < 1
     assert D.where(90.0) == (D.LAST, 1.0) and D.count(0) == "FOLD = 4   segments 16"
     arm = np.round(D.curve(8, 1.0), 6); seg = {frozenset((complex(a), complex(b))) for a, b in zip(arm[:-1], arm[1:])}
-    assert len(arm) == 2 ** 10 + 1 and len(seg) == 2 ** 10 and np.allclose(np.abs(np.diff(arm)), 1)
+    assert len(arm) == 2 ** 9 + 1 and len(seg) == 2 ** 9 and np.allclose(np.abs(np.diff(arm)), 1)
     ch, col = D.draw(n - 1)
     assert (ch == "\u25cf").sum() > 1500 and len({tuple(c) for c in (col[ch == "\u25cf"] // 64).astype(int)}) >= 6   # a rainbow, not one colour
