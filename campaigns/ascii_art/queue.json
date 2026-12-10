@@ -40,18 +40,18 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-10T12:50:00-05:00"
         }
       ],
       "captions": {
         "instagram": "nothing here was drawn by hand\n🎧 Passage (Waiting) – @close__quarters #creativecoding #generativeart #codeart #python\n\nstream Passage (Waiting): link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
