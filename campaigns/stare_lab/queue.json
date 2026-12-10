@@ -156,9 +156,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ba8d5cb7-d967-4597-ac69-d0f0aec1d496",
           "last_error": null,
           "scheduled_for": "2026-12-10T15:22:00-05:00"
         }
@@ -167,7 +167,7 @@
         "instagram": "stare long enough and your eyes start filling in what isn't there\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
