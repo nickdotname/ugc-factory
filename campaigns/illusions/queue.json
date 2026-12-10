@@ -40,9 +40,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-45a5f5a0-5fd8-463e-b838-da777cbcf6b2",
           "last_error": null,
           "scheduled_for": "2026-12-10T12:20:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "look at it again. it can flip while you watch\n🎧 Passage (Waiting) – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Passage (Waiting)"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
