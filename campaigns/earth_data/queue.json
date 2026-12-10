@@ -260,9 +260,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e508ef07-102d-4f87-b10e-99e2ad980dfd",
           "last_error": null,
           "scheduled_for": "2026-12-11T19:11:00-05:00"
         }
@@ -271,7 +271,7 @@
         "instagram": "earth, from far enough away to see all of it\n🎧 Myth of Sisyphus – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
