@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T18:03:31.224031Z",
+  "generated_at": "2026-12-10T08:34:42.262428Z",
   "items": [
     {
       "id": "92da56ae-0dae-47cc-9de1-776992b02458",
@@ -116,24 +116,24 @@
       "last_error": null
     },
     {
-      "id": "f70659c6-e5ee-48a5-991a-74c47cf94b00",
-      "scheduled_for": "2026-12-09T17:19:00-05:00",
-      "rendered_at": "2026-12-09T18:03:31.224031Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-09/f70659c6-e5ee-48a5-991a-74c47cf94b00.mp4",
-      "caption": "this is what sin and cos look like when they dance\n[creative coding] [python] [tiny code] [generative art]\n🎧 Fixation – @close__quarters #generativeart #creativecoding #codeart #tinycode",
+      "id": "66b5335c-419b-4e88-aa46-f8aa98b7459a",
+      "scheduled_for": "2026-12-10T12:55:00-05:00",
+      "rendered_at": "2026-12-10T08:34:42.262428Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-10/66b5335c-419b-4e88-aa46-f8aa98b7459a.mp4",
+      "caption": "the k in the code is the kick drum\n🎧 Notta Problem – @close__quarters #creativecoding #mathart #algorithmicart #python",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.309,
-        "anchor_y": 0.415,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.356,
+        "anchor_y": 0.481,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -142,45 +142,33 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "fixation",
+      "creative": "notta_problem",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Fixation by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 3000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-37383a33-66c6-44f9-bc9c-70922215318e",
-          "last_error": null,
-          "scheduled_for": "2026-12-09T19:31:00-05:00"
-        }
-      ],
+      "first_comment": "🎧 the song is Notta Problem by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 6500,
+      "posts": [],
       "captions": {
-        "instagram": "this is what sin and cos look like when they dance\n[creative coding] [python] [tiny code] [generative art]\n🎧 Fixation – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nFixation is out now. link in bio to stream it"
+        "instagram": "the k in the code is the kick drum\n🎧 Notta Problem – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "72237263-07ae-4b0c-b71f-ea6504a0bf20",
-      "scheduled_for": "2026-12-09T19:31:00-05:00",
-      "rendered_at": "2026-12-09T18:03:31.224031Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-09/72237263-07ae-4b0c-b71f-ea6504a0bf20.mp4",
-      "caption": "a sketch in numpy, set to the album\ncreative coding · generative art · python · numpy\n🎧 Won't Be the Same Again – @close__quarters #generativeart #creativecoding #codeart #tinycode",
+      "id": "b190655f-8ff8-489a-8b49-0eb8c1a3ea79",
+      "scheduled_for": "2026-12-10T15:07:00-05:00",
+      "rendered_at": "2026-12-10T08:34:42.262428Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-10/b190655f-8ff8-489a-8b49-0eb8c1a3ea79.mp4",
+      "caption": "the kick pushes a number. the number moves everything.\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #mathart #python",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
@@ -188,9 +176,9 @@
       "treatment": {
         "zoom": 0.0,
         "anchor_x": 0.591,
-        "anchor_y": 0.554,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "anchor_y": 0.472,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -204,27 +192,105 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Won't Be the Same Again. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-6eefb682-530d-42c6-981f-991d4684f221",
-          "last_error": null,
-          "scheduled_for": "2026-12-09T21:43:00-05:00"
-        }
-      ],
+      "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 6500,
+      "posts": [],
       "captions": {
-        "instagram": "a sketch in numpy, set to the album\ncreative coding · generative art · python · numpy\n🎧 Won't Be the Same Again – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nlink in bio to stream Won't Be the Same Again"
+        "instagram": "the kick pushes a number. the number moves everything.\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #mathart #python\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "96075cc0-f300-4ad4-97e8-6f98bc1b8c8f",
+      "scheduled_for": "2026-12-10T17:19:00-05:00",
+      "rendered_at": "2026-12-10T08:34:42.262428Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-10/96075cc0-f300-4ad4-97e8-6f98bc1b8c8f.mp4",
+      "caption": "the code on top draws the picture below. live.\n🎧 Hair of the Dog – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.701,
+        "anchor_y": 0.542,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "hair_of_the_dog",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Hair of the Dog. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {
+        "instagram": "the code on top draws the picture below. live.\n🎧 Hair of the Dog – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nlink in bio to stream Hair of the Dog"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "44f4e4bf-f6ef-4e20-9153-e274ca9bbc08",
+      "scheduled_for": "2026-12-10T19:31:00-05:00",
+      "rendered_at": "2026-12-10T08:34:42.262428Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-10/44f4e4bf-f6ef-4e20-9153-e274ca9bbc08.mp4",
+      "caption": "change one number and it's a different picture\n🎧 Prologue: Before – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.677,
+        "anchor_y": 0.603,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {
+        "instagram": "change one number and it's a different picture\n🎧 Prologue: Before – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Prologue: Before: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
