@@ -147,6 +147,23 @@ def caption_of(text):
     return ' '.join(text.replace(' / ', ' ').split())
 
 
+FILLER = set("""a an the and but or so if then than that this these those to of in on at by for with from into over under up down out off as is are was
+were be been am do does did has have had i i'm i've i'll i'd me my mine you your you're we our they them their he she him her his it it's its not no
+just like really very still even also too only when while because about how what who why where which will would could should can can't don't
+didn't won't isn't one two get got going go gonna some any every all more most much many now here there again""".split())
+
+
+def heavy(words, start=0):
+    """Which word carries the thought: the longest word that is not a filler, looked for in the payoff (from `start`)
+    when it has one, and never the very first word of the line when anything else will do (a poster needs a line above
+    its big word). Ties go to the later word: a joke lands at its end."""
+    plain = [w.strip('.,!?;:"()').lower() for w in words]
+    for lo in (max(start, 1), 1, 0):
+        pool = [k for k in range(lo, len(words)) if len(plain[k]) >= 4 and plain[k] not in FILLER and plain[k].isalpha()]
+        if pool: return max(pool, key=lambda k: (len(plain[k]), k))
+    return max(range(len(words)), key=lambda k: (len(plain[k]), k))
+
+
 def wrap(text, font, width):
     """The card's rows: the block's own line breaks kept, long lines broken at spaces to fit the width. '' is a gap."""
     rows = []
@@ -184,6 +201,10 @@ class Video:
         if self.ink == 'black' and self.look not in BLACK_OK: self.ink = 'white'; K.CHOSEN['ink'] = 'white'
         faces = sorted(FACE_W); self.face = K.pick('face', faces, r, weights=[FACE_W[k] for k in faces])
         self.head, self.tail, self.gap = beats(self.text)
+        # 'poster' (2026-12-10, after a reference Dylan sent: a small line, one huge word, a spaced line): the same thought
+        # set with one word carrying the frame. Its own dice, so the other knobs come out as they did; 'card' is the old setting.
+        # OFF (weight 0) until Dylan says so: on 2026-12-01 he asked for these pages to stay the plain card ("no extra bs").
+        self.set = K.pick('set', ['card', 'poster'], random.Random(seed * 31 + 7), weights=[1, 0])
         self.written = '\n' in self.text.strip('\n') or ' / ' in self.text   # a pause the writer put in: the payoff goes under a gap
         self.t1 = min(t1, t0 + MAX_SEC['one' if self.tail is None else 'two'])
         self.n = int(round((self.t1 - t0) * FPS))
@@ -233,21 +254,56 @@ class Video:
     def draw_card(self):
         """The one picture every frame of the video is."""
         if self.card is not None: return self.card
-        f, rows, ys, _ = self.layout()
         g = self.gradient()
         layer = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
         shadow = Image.new('L', (W, H), 0); ds = ImageDraw.Draw(shadow)
         x = sum(SAFE_X) / 2
-        for row, y in zip(rows, ys):
-            if row:
-                d.text((x, y), row, font=f, fill=self.ink_rgb() + (255,), anchor='ms')
-                ds.text((x, y + 4), row, font=f, fill=255, anchor='ms')
+        if self.set == 'poster':
+            rows = self.poster(); y = (SAFE_Y[0] + SAFE_Y[1]) / 2 - sum(r[3] for r in rows) / 2
+            for text, f, track, hgt in rows:
+                wide = f.getlength(text) + track * max(0, len(text) - 1); cx = x - wide / 2
+                for chunk in (text if track else [text]):                       # spaced capitals go down a letter at a time
+                    d.text((cx, y + hgt / 2), chunk, font=f, fill=self.ink_rgb() + (255,), anchor='lm')
+                    ds.text((cx, y + hgt / 2 + 4), chunk, font=f, fill=255, anchor='lm')
+                    cx += f.getlength(chunk) + track
+                y += hgt
+        else:
+            f, rows, ys, _ = self.layout()
+            for row, y in zip(rows, ys):
+                if row:
+                    d.text((x, y), row, font=f, fill=self.ink_rgb() + (255,), anchor='ms')
+                    ds.text((x, y + 4), row, font=f, fill=255, anchor='ms')
         if self.ink == 'white':                                                     # a soft dark halo under white text
             sh = np.asarray(shadow.filter(ImageFilter.GaussianBlur(7))).astype(np.float32) / 255.0
             g = g * (1 - SHADOW * sh[..., None])
         lay = np.asarray(layer).astype(np.float32); a = lay[..., 3:4] / 255.0
         self.card = np.clip(g * (1 - a) + lay[..., :3] * a, 0, 255).astype(np.uint8)
         return self.card
+
+    def poster(self):
+        """The rows of the poster setting: [(text, font, tracking px, row height)]. The thought is cut at its heaviest word
+        (heavy(): the longest word that is not a filler, in the payoff when there is one): what comes before it is set
+        small in sentence case, the word itself in capitals as wide as the column, what comes after in small spaced
+        capitals. Nothing is added, dropped or reordered: read top to bottom it is the line as written."""
+        words = self.text.replace(' / ', ' ').split(); k = heavy(words, len((self.head or '').split()) if self.tail else 0)
+        width = SAFE_X[1] - SAFE_X[0]; fd = os.path.join(REPO, 'fonts')
+        def fig(sz, wt):
+            f = ImageFont.truetype(os.path.join(fd, 'Figtree.ttf'), sz); f.set_variation_by_axes([wt]); return f
+        key = words[k].strip('.,!?;:"()').upper() or words[k].upper(); size = 330
+        while size > 96 and ImageFont.truetype(os.path.join(fd, 'Montserrat-ExtraBold.ttf'), size).getlength(key) > width: size -= 6
+        big = ImageFont.truetype(os.path.join(fd, 'Montserrat-ExtraBold.ttf'), size)
+        rows = []; small = 76 if k <= 9 else 60; f = fig(small, 600)
+        for row in wrap(' '.join(words[:k]), f, width) if k else []: rows.append((row, f, 0, small * 1.22))
+        rows.append((key, big, 0, size * 0.98 + 26))
+        rest = ' '.join(words[k + 1:]).upper()
+        if rest:
+            caps = 56 if len(rest) <= 44 else 46; f = fig(caps, 500); track = int(caps * 0.26)
+            line = ''; cut = []
+            for w in rest.split():                                              # wrapped by hand: the tracking widens every letter
+                if line and f.getlength(line + ' ' + w) + track * (len(line) + len(w) + 1) > width: cut.append(line); line = w
+                else: line = (line + ' ' + w).strip()
+            for row in cut + [line]: rows.append((row, f, track, caps * 1.5))
+        return rows
 
     def frame(self, i):
         return self.draw_card()
