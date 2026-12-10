@@ -99,9 +99,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f7db4afc-ca85-442e-8697-955a12c641ea",
           "last_error": null,
           "scheduled_for": "2026-12-10T12:55:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "a few lines of numpy, running to the beat\ncreative coding · generative art · python · numpy\n🎧 Notta Problem – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
