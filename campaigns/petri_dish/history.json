@@ -2014,8 +2014,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-c105aa3d-39f0-43e1-80c3-6b66cec5e161",
+      "post_ids": {
+        "petri_ig": "igo-c105aa3d-39f0-43e1-80c3-6b66cec5e161"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},

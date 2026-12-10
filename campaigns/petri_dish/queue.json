@@ -99,9 +99,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c105aa3d-39f0-43e1-80c3-6b66cec5e161",
           "last_error": null,
           "scheduled_for": "2026-12-11T12:24:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "every pass of the bar fills a little more\nsatisfying · relaxing video · 3d simulation · creative coding\n🎧 Myth of Sisyphus – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
