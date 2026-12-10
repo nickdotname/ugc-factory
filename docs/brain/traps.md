@@ -282,3 +282,13 @@ The token Actions gives a job (`GITHUB_TOKEN`) gets 1,000 API requests an hour f
 - `studio/art.py` waits for the second the allowance comes back (`_wait`) instead of a fixed ten minutes.
 - A refused request says so only in its headers (`x-ratelimit-remaining: 0`, `x-ratelimit-reset`); gh prints "API rate limit exceeded for installation".
 - The "release not found" answers from `gh release view` / `gh release upload` that evening came inside the same spent hour and were most likely this, not the runner image (fact reels upload with `gh release upload` every day and work). `studio/art.py` was moved to plain REST anyway; `studio/footage.py`, `earthdata.py` and the fact-reel poster still use gh and need no change.
+
+## OpenCV 5 has no face detector (2026-12-10)
+- The 12-10 studio run went red on one render: an ascii.cinema.tty band cover (`scene: paris`) crashed in
+  `studio/facecheck.py` with `module 'cv2' has no attribute 'CascadeClassifier'`. The runner had installed
+  opencv-python-headless 5.1 (unpinned), which moved the Haar cascades out of the main module and requires numpy>=2,
+  while kokoro / spaCy later pin numpy back to 1.26 (pip prints the conflict and carries on).
+- Every other cv2 call still worked, so only the band pieces (cover scenes education / dance / paris, glitch `source: band`)
+  failed, and they fail closed: no face check, no render, nothing posted.
+- Fix: `studio/requirements.txt` pins `opencv-python-headless>=4.8,<4.12` (4.11 runs on numpy 1.26 and 2.x).
+  Lift the pin only when facecheck has a cascade-free detector and numpy 2 is held across the whole job.

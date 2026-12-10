@@ -2,7 +2,7 @@
 numpy
 soundfile
 librosa
-opencv-python-headless
+opencv-python-headless>=4.8,<4.12   # 5.x dropped cv2.CascadeClassifier (studio/facecheck.py) and wants numpy>=2; kokoro/spaCy hold numpy at 1.26
 Pillow
 matplotlib
 PyYAML
