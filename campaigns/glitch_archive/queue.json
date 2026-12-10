@@ -40,9 +40,9 @@
         {
           "account": "glitch_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d10b4900-e644-45c9-a5a4-1b450bd88641",
           "last_error": null,
           "scheduled_for": "2026-12-11T18:08:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "NASA's footage or our own, melted on the cut\n🎧 Notta Problem – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
