@@ -144,7 +144,7 @@ funnel:
   cta_every: 1
   # Off: Buffer's free plan refuses posts that carry a first comment.
   first_comment: []
-  end_card: "{name} | link in bio to stream"
+  end_card: "{name} · out now | save EDUCATION"
   end_card_sec: 2.0
 
 selection:

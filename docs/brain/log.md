@@ -2,6 +2,10 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-10 (eve): band-account CTAs reframed from "stream / link in bio" to **saving** (cq_band, cq_producer,
+  closequarters end card, nick_studio) — saves are weighted ~3x raw streams and Listeners Collection is stuck at 4.6%
+  ([[conversion-2026-12]]). Band accounts only; niche loopers untouched. Benefit framing ("save it so it comes back"),
+  not a like/tag ask.
 - 2026-12-10 (eve): conversion research + plan after Dylan pulled the SoulSpazm/AudioSalad Source of Streams. Key finds:
   the audio-attribution lever is already built (named original audio everywhere; the licensed `ig_audio_id` path is wired
   but dormant); the real unlocks are operator/distributor actions (EDUCATION into Meta's library, `MODE=page` for
