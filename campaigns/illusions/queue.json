@@ -150,9 +150,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-35caa824-eba0-46be-9406-248e21c4361e",
           "last_error": null,
           "scheduled_for": "2026-12-10T16:00:00-05:00"
         }
@@ -161,7 +161,7 @@
         "instagram": "which did you see first?\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
