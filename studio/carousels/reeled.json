@@ -1077,5 +1077,33 @@
   ],
   "seed": 517721,
   "collab": []
+ },
+ {
+  "slug": "toys-r-us",
+  "part": 1,
+  "date": "2026-12-10",
+  "post": "igo-630048e6-83df-4dd7-b8e8-d3ada3bef030",
+  "account": "nostalgia_ig",
+  "song": "prologue",
+  "window": [
+   71.51,
+   81.58
+  ],
+  "seed": 850745,
+  "collab": []
+ },
+ {
+  "slug": "operation-popeye",
+  "part": 2,
+  "date": "2026-12-10",
+  "post": "igo-2861a4ce-9582-4151-84a1-39e3f91ddb1e",
+  "account": "psychedelic_station_ig",
+  "song": "epilogue-dismissal",
+  "window": [
+   54.03,
+   65.55
+  ],
+  "seed": 167818,
+  "collab": []
  }
 ]
