@@ -99,9 +99,9 @@
         {
           "account": "fourier_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-329b7fa4-87cc-4558-abdc-add0b7b7a173",
           "last_error": null,
           "scheduled_for": "2026-12-11T12:52:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "Fourier said any closed shape is a sum of circles. here is a country to prove it\n🎧 Talk – @close__quarters #geography #maps #fourier #mathart #countries\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
