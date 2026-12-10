@@ -120,6 +120,23 @@ best subject.
   letters if rally and station beat their pixel versions; retire the galaxy if a code scene beats 346.
 - A scene file must not be named after a Python library (`platform.py` broke every import that came after it).
 
+## Fifth pass (2026-12-10): six references from Dylan ("use all of this as improvements/inspo")
+
+| reference | what it is | what makes it work | where it goes here |
+|---|---|---|---|
+| @lucentride.studio, `living-pond.js` (24 s video) | a koi pond from above in about 110 x 145 small square cells, code panel under it | a mark in **every** cell (a dash in the dark, a bigger dot the brighter, a stroke along edges) and the cell's own colour behind it, so the picture is solid and lush, not marks on black; several living things on keyed paths; small events timed to the music (a petal lands "on the phrase at 9.51 s", the light goes gold, a dragonfly comes); the comments in the code tell that story | **built**: the dot grid (`page.py` `BACKING`, `INK`, 10 px cells, 96 x 108) and `crossing` |
+| @motionmadsnail, "KOI ERROR" (4.0K likes, 2.0K saves) | a typed receipt; a painted koi swims through and the type is pushed aside, piles up, turns purple | type as a material; a plain document as the world; one body disturbing it | **built** as our own: `spill` (the page is the program, a ball knocks letters loose, they fall and heap like sand) |
+| @dwcminh.ascii, dragon curve | a fractal drawn in `+ - |`, rainbow along its length, unfolding, a big serif `FOLD = 10` counter; same picture + code panel layout as ours | a mathematical object that grows by a rule you can watch; one number counting up | next: `dragon` on the fine grid, a fold a bar |
+| @dwcminh.ascii, "solitude" (2.5K likes, 1.2K saves) | side-on pixel painting: snow, three street lamps, a bus shelter, a cat under a lamp; `lamps lit 3/3  flakes 420`; one lamp stutters | mood before spectacle: warm light in cold blue, one small living thing, one flaw (the failing lamp) | next: a side-on quiet scene for the pixel worlds (they are all isometric and busy) |
+| @vayrenlabs, "REVERSE THE SPIN / Level: Extreme" (6.5K likes, 1.7K shares) | the spinning-dancer illusion on a dotted ring, a title and a level | a dare in three words, a difficulty level, a figure that can be seen turning either way | next: rotation.illusions, with our own figure (theirs are game characters: not ours to draw) |
+| @mindgrainss (12.9K likes, 4.3K shares, 6.0K saves) | black and white kinetic type: a small line, one huge word, a spaced line; a glowing figure among grey ones | one word carries the frame; the picture is a diagram of the sentence | next: the four notes pages, as a second format |
+| "Type the password 2278 fast" template | a keypad over the picture, a code to tap | the viewer's thumbs are the content | next: 8bit.tests, a keypad test |
+
+What the dot grid changes about an old lesson. "A converted picture turns to mush" (12-02, 12-09) was true of 60 to 120
+letters on black. It is not true of ten thousand small square cells with a mark and a colour in every one: at that
+size the marks are a texture and the colours are the picture. So a scene for the dot grid is painted as a picture
+(soft fields, discs, glows), then marked; a scene for the letter grid is drawn as lines.
+
 ## Ideas not built
 
 - Shape letters in the typesetter (letters.py, goldfish): needs per-family shape vectors.

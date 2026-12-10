@@ -50,15 +50,15 @@ def running_lines(code):
 
 class Atlas:
     """Letters drawn once at the cell size, looked up by code point."""
-    def __init__(self, cw=CW, ch=CH):
+    def __init__(self, cw=CW, ch=CH, ink=0.86):
         self.cw, self.ch = cw, ch
-        self.f = ImageFont.truetype(BOLD, int(round(ch * 0.86))); self.lut = np.zeros(0x3000, np.int32); self.glyphs = [np.zeros((ch, cw), np.float32)]
+        self.f = ImageFont.truetype(BOLD, int(round(ch * ink))); self.lut = np.zeros(0x3000, np.int32); self.glyphs = [np.zeros((ch, cw), np.float32)]
 
     def ids(self, ch):
         cp = ch.view(np.uint32).reshape(ch.shape)
         for c in np.unique(cp):
             if c and not self.lut[c] and c != 32:
-                im = Image.new('L', (self.cw, self.ch)); ImageDraw.Draw(im).text((self.cw / 2, self.ch / 2 + 1), chr(c), font=self.f, fill=255, anchor='mm')
+                im = Image.new('L', (self.cw, self.ch)); ImageDraw.Draw(im).text((self.cw / 2, self.ch / 2 + (1 if self.ch > self.cw else 0)), chr(c), font=self.f, fill=255, anchor='mm')
                 self.lut[c] = len(self.glyphs); self.glyphs.append(np.asarray(im, np.float32) / 255)
         return self.lut[np.minimum(cp, 0x2fff)]
 
@@ -89,7 +89,10 @@ class Video:
                 pulse=np.clip(0.75 * kick + 0.4 * bass, 0, 1), beat=self.beat, strength=strength, t0=t0)
         import ink; ink.CW, ink.CH = self.cw, self.ch
         SC.setup(s); self.s = s
-        self.atlas = Atlas(self.cw, self.ch)
+        # A scene of dots (2026-12-10, the reference in docs/brain/research/ascii.md, fifth pass): square cells a third
+        # the size, a mark in every one, and each cell's own colour, dimmed, behind its mark, so the picture is solid
+        # and not marks on black. INK is the mark's size against its cell, BACKING how much of the colour lies behind.
+        self.backing = float(getattr(SC, 'BACKING', 0)); self.atlas = Atlas(self.cw, self.ch, getattr(SC, 'INK', 0.86))
         pal = getattr(SC, 'PALETTE', {}); self.accent = np.array(pal.get('accent', (150, 110, 255)), np.float32)
         self.hud = tuple(pal.get('hud', (170, 176, 190)))
         self.code = source(SC); self.run = running_lines(self.code)
@@ -121,6 +124,12 @@ class Video:
     def art(self, i):
         ch, col = self.SC.draw(i)
         layer, mask = self.atlas.draw(ch, col)
+        if self.backing:
+            under = np.repeat(np.repeat(col.astype(np.float32) * self.backing, self.ch, 0), self.cw, 1)
+            layer = under + layer * (1 - self.backing); p = float(self.s.pulse[i])
+            q = cv2.resize(layer, (layer.shape[1] // 4, layer.shape[0] // 4), interpolation=cv2.INTER_AREA)
+            soft = cv2.resize(cv2.GaussianBlur(q, (0, 0), 2.2), (layer.shape[1], layer.shape[0]), interpolation=cv2.INTER_LINEAR)
+            return np.clip(layer + soft * (0.22 + 0.12 * p), 0, 255), int((ch != ' ').sum())
         q = cv2.resize(layer, (layer.shape[1] // 4, layer.shape[0] // 4), interpolation=cv2.INTER_AREA)
         up = lambda b: cv2.resize(b, (layer.shape[1], layer.shape[0]), interpolation=cv2.INTER_LINEAR)
         p = float(self.s.pulse[i])
