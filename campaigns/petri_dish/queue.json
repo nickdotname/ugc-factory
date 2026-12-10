@@ -213,9 +213,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-3f99dbb8-7387-4df2-828b-5c7e5665e56d",
           "last_error": null,
           "scheduled_for": "2026-12-11T16:48:00-05:00"
         }
@@ -224,7 +224,7 @@
         "instagram": "every pass of the bar fills a little more\n🎧 Won't Be the Same Again – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Won't Be the Same Again"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
