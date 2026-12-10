@@ -1723,8 +1723,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-e5d07884-7eca-4aa2-ace2-010a8ad42a2a",
+      "post_ids": {
+        "him_ig": "igo-e5d07884-7eca-4aa2-ace2-010a8ad42a2a"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
