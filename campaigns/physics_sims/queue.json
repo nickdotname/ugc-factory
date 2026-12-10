@@ -775,9 +775,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2d2868ee-9b19-4741-a5d9-2560564d859c",
           "last_error": null,
           "scheduled_for": "2026-12-11T14:37:00-05:00"
         }
@@ -786,7 +786,7 @@
         "instagram": "count the bounces\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
