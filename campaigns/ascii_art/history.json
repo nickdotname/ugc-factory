@@ -3120,6 +3120,185 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
+      "timestamp": "2026-12-10T19:54:15.687310Z",
+      "item_id": "06a22a0b-bec5-4e5a-9b25-cc57dbd20cc4",
+      "hook": "hook_07.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the diver jumps on the big hit and lands two beats later\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {
+        "instagram": "the diver jumps on the big hit and lands two beats later\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nEpilogue: Dismissal is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.334,
+        "anchor_y": 0.501,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-10T19:54:15.687310Z",
+      "item_id": "4973030f-4cca-48a8-8d0c-8818ea8ead07",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "every bounce of the ball is a hit from the song\n🎧 Evil Close Quarters – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "every bounce of the ball is a hit from the song\n[basketball] [pixel art] [isometric art] [creative coding]\n🎧 Evil Close Quarters – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Evil Close Quarters"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.417,
+        "anchor_y": 0.277,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-10T19:54:15.687310Z",
+      "item_id": "6c04d5f8-e596-4140-b9e9-a7cac46ea26e",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "Earthrise (1968), Apollo 8, in ASCII\nredrawn in about forty lines of numpy, the code is underneath\n🎧 Recess (Rewind) – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "creative": "recess_rewind",
+      "captions": {
+        "instagram": "Earthrise (1968), Apollo 8, in ASCII\nredrawn in about forty lines of numpy, the code is underneath\n🎧 Recess (Rewind) – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Recess (Rewind): link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.299,
+        "anchor_y": 0.687,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-10T19:54:15.687310Z",
+      "item_id": "5a9987a5-2693-4505-a482-4d63d7fa0f0f",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a lighthouse in ASCII, every letter is a ray of light\nthe lamp turns once every two bars; the code is underneath\n🎧 Epilogue: Dismissal – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {
+        "instagram": "a lighthouse in ASCII, every letter is a ray of light\nthe lamp turns once every two bars; the code is underneath\n🎧 Epilogue: Dismissal – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nEpilogue: Dismissal is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.73,
+        "anchor_y": 0.315,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "fe91b0e15ead7d6c4e7263b7d77c4863e967ff23077f7207a76d051a3dd39ba9",
+      "timestamp": "2026-12-10T19:54:15.687310Z",
+      "item_id": "49c56f38-2dd5-46a3-a8fe-71058de1c641",
+      "hook": "hook_09.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a record turning in ASCII, 33 turns a minute\nthe light stays put while the grooves go round; the code is underneath\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "a record turning in ASCII, 33 turns a minute\nthe light stays put while the grooves go round; the code is underneath\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Evil Close Quarters"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.575,
+        "anchor_y": 0.346,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

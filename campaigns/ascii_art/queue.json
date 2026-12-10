@@ -1,61 +1,6 @@
 {
-  "generated_at": "2026-12-10T08:32:34.438666Z",
+  "generated_at": "2026-12-10T19:54:15.687310Z",
   "items": [
-    {
-      "id": "10e583bf-2991-4da4-add4-b7b36449f7ce",
-      "scheduled_for": "2026-12-07T15:02:00-05:00",
-      "rendered_at": "2026-12-07T08:32:45.601698Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-07/10e583bf-2991-4da4-add4-b7b36449f7ce.mp4",
-      "caption": "nothing here was drawn by hand\n🎧 Passage (Waiting) – @close__quarters #creativecoding #generativeart #codeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.287,
-        "anchor_y": 0.583,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "passage_waiting",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Passage (Waiting) · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {},
-      "cover_at_ms": null,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-6f599fb7-2e8a-492c-b8c4-e396270eb230",
-          "last_error": null,
-          "scheduled_for": "2026-12-10T12:50:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "nothing here was drawn by hand\n🎧 Passage (Waiting) – @close__quarters #creativecoding #generativeart #codeart #python\n\nstream Passage (Waiting): link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "4617a5a1-297c-4b45-8029-21d4e080fa1b",
       "scheduled_for": "2026-12-07T17:14:00-05:00",
@@ -617,6 +562,235 @@
       ],
       "captions": {
         "instagram": "the train pulls in and stops on a bar line\n🎧 Passage (Waiting) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nPassage (Waiting) is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "06a22a0b-bec5-4e5a-9b25-cc57dbd20cc4",
+      "scheduled_for": "2026-12-10T17:14:00-05:00",
+      "rendered_at": "2026-12-10T19:54:15.687310Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-10/06a22a0b-bec5-4e5a-9b25-cc57dbd20cc4.mp4",
+      "caption": "the diver jumps on the big hit and lands two beats later\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.334,
+        "anchor_y": 0.501,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Epilogue: Dismissal — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 7500,
+      "posts": [],
+      "captions": {
+        "instagram": "the diver jumps on the big hit and lands two beats later\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nEpilogue: Dismissal is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "4973030f-4cca-48a8-8d0c-8818ea8ead07",
+      "scheduled_for": "2026-12-10T19:26:00-05:00",
+      "rendered_at": "2026-12-10T19:54:15.687310Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-10/4973030f-4cca-48a8-8d0c-8818ea8ead07.mp4",
+      "caption": "every bounce of the ball is a hit from the song\n[basketball] [pixel art] [isometric art] [creative coding]\n🎧 Evil Close Quarters – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.417,
+        "anchor_y": 0.277,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {
+        "instagram": "every bounce of the ball is a hit from the song\n[basketball] [pixel art] [isometric art] [creative coding]\n🎧 Evil Close Quarters – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Evil Close Quarters"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "6c04d5f8-e596-4140-b9e9-a7cac46ea26e",
+      "scheduled_for": "2026-12-10T21:38:00-05:00",
+      "rendered_at": "2026-12-10T19:54:15.687310Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-10/6c04d5f8-e596-4140-b9e9-a7cac46ea26e.mp4",
+      "caption": "Earthrise (1968), Apollo 8, in ASCII\nredrawn in about forty lines of numpy, the code is underneath\n🎧 Recess (Rewind) – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.299,
+        "anchor_y": 0.687,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Recess (Rewind) · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {},
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {
+        "instagram": "Earthrise (1968), Apollo 8, in ASCII\nredrawn in about forty lines of numpy, the code is underneath\n🎧 Recess (Rewind) – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Recess (Rewind): link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "5a9987a5-2693-4505-a482-4d63d7fa0f0f",
+      "scheduled_for": "2026-12-11T12:50:00-05:00",
+      "rendered_at": "2026-12-10T19:54:15.687310Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-10/5a9987a5-2693-4505-a482-4d63d7fa0f0f.mp4",
+      "caption": "a lighthouse in ASCII, every letter is a ray of light\nthe lamp turns once every two bars; the code is underneath\n🎧 Epilogue: Dismissal – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.73,
+        "anchor_y": 0.315,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Epilogue: Dismissal — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {
+        "instagram": "a lighthouse in ASCII, every letter is a ray of light\nthe lamp turns once every two bars; the code is underneath\n🎧 Epilogue: Dismissal – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nEpilogue: Dismissal is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "49c56f38-2dd5-46a3-a8fe-71058de1c641",
+      "scheduled_for": "2026-12-11T15:02:00-05:00",
+      "rendered_at": "2026-12-10T19:54:15.687310Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-10/49c56f38-2dd5-46a3-a8fe-71058de1c641.mp4",
+      "caption": "a record turning in ASCII, 33 turns a minute\nthe light stays put while the grooves go round; the code is underneath\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.575,
+        "anchor_y": 0.346,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {
+        "instagram": "a record turning in ASCII, 33 turns a minute\nthe light stays put while the grooves go round; the code is underneath\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
       "status": "pending",
