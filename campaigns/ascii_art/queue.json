@@ -211,18 +211,18 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-10T19:26:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the snare throws sparks off the tops of things\n[pixel art] [isometric pixel art] [basketball court] [generative art]\n🎧 Won't Be the Same Again – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -606,7 +606,17 @@
         "kw": "none"
       },
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the diver jumps on the big hit and lands two beats later\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
@@ -653,7 +663,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "every bounce of the ball is a hit from the song\n[basketball] [pixel art] [isometric art] [creative coding]\n🎧 Evil Close Quarters – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Evil Close Quarters"
       },
@@ -698,7 +718,17 @@
       "first_comment": "music: Recess (Rewind) · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 4500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "Earthrise (1968), Apollo 8, in ASCII\nredrawn in about forty lines of numpy, the code is underneath\n🎧 Recess (Rewind) – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Recess (Rewind): link in bio"
       },
@@ -743,7 +773,17 @@
       "first_comment": "♪ Epilogue: Dismissal — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a lighthouse in ASCII, every letter is a ray of light\nthe lamp turns once every two bars; the code is underneath\n🎧 Epilogue: Dismissal – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
@@ -788,7 +828,17 @@
       "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a record turning in ASCII, 33 turns a minute\nthe light stays put while the grooves go round; the code is underneath\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Evil Close Quarters"
       },
