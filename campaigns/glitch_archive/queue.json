@@ -1,59 +1,47 @@
 {
-  "generated_at": "2026-12-09T18:04:04.965551Z",
+  "generated_at": "2026-12-10T08:32:24.335027Z",
   "items": [
     {
-      "id": "3475b82a-795f-4723-be2b-8d1a81386569",
-      "scheduled_for": "2026-12-09T18:08:00-05:00",
-      "rendered_at": "2026-12-09T18:04:04.965551Z",
-      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-09/3475b82a-795f-4723-be2b-8d1a81386569.mp4",
-      "caption": "every glitch lands on a beat\n[datamosh] [nasa footage] [space] [glitch art]\n🎧 Notta Problem – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
+      "id": "ae3cddb2-54a2-404e-b547-07ab6454418c",
+      "scheduled_for": "2026-12-10T18:08:00-05:00",
+      "rendered_at": "2026-12-10T08:32:24.335027Z",
+      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-10/ae3cddb2-54a2-404e-b547-07ab6454418c.mp4",
+      "caption": "NASA's footage or our own, melted on the cut\n🎧 Notta Problem – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.601,
-        "anchor_y": 0.474,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "anchor_x": 0.597,
+        "anchor_y": 0.287,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
       "creative": "notta_problem",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 3000,
-      "posts": [
-        {
-          "account": "glitch_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-f98aa310-9062-413b-a7bf-32a775df5460",
-          "last_error": null,
-          "scheduled_for": "2026-12-10T18:08:00-05:00"
-        }
-      ],
+      "first_comment": "the sound is Notta Problem, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 2500,
+      "posts": [],
       "captions": {
-        "instagram": "every glitch lands on a beat\n[datamosh] [nasa footage] [space] [glitch art]\n🎧 Notta Problem – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nstream Notta Problem: link in bio"
+        "instagram": "NASA's footage or our own, melted on the cut\n🎧 Notta Problem – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
