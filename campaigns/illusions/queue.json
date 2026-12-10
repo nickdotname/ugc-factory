@@ -95,9 +95,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e711d833-3ab8-44bc-81f5-e6d51dac2618",
           "last_error": null,
           "scheduled_for": "2026-12-10T14:10:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "is it doing what you think it is doing?\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Recess (Rewind): link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
