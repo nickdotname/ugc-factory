@@ -1,63 +1,6 @@
 {
-  "generated_at": "2026-12-10T08:32:14.919844Z",
+  "generated_at": "2026-12-10T19:53:44.333978Z",
   "items": [
-    {
-      "id": "b76f9443-3e68-410e-9368-8e46360c9bff",
-      "scheduled_for": "2026-12-08T18:07:00-05:00",
-      "rendered_at": "2026-12-08T08:34:34.293354Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-08/b76f9443-3e68-410e-9368-8e46360c9bff.mp4",
-      "caption": "the codes are read off this video's own pixels\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.315,
-        "anchor_y": 0.523,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "passage_waiting",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Passage (Waiting) · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-fbf7b0b1-e7c8-4296-9cf3-1840146f26e7",
-          "last_error": null,
-          "scheduled_for": "2026-12-10T12:37:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the codes are read off this video's own pixels\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nPassage (Waiting) is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "d2e9d0d0-79a8-4abc-8fd5-efbc79cb4bff",
       "scheduled_for": "2026-12-08T20:52:00-05:00",
@@ -116,63 +59,6 @@
       "last_error": null
     },
     {
-      "id": "03a56c4f-2af3-46e9-8058-41772f3ac6ff",
-      "scheduled_for": "2026-12-09T12:37:00-05:00",
-      "rendered_at": "2026-12-09T08:33:17.162696Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-09/03a56c4f-2af3-46e9-8058-41772f3ac6ff.mp4",
-      "caption": "stare long enough and your eyes start filling in what isn't there\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
-      "title": null,
-      "parts": {
-        "hook": "hook_10.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.679,
-        "anchor_y": 0.73,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-ba8d5cb7-d967-4597-ac69-d0f0aec1d496",
-          "last_error": null,
-          "scheduled_for": "2026-12-10T15:22:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "stare long enough and your eyes start filling in what isn't there\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Prologue: Before: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "44bc8d2f-826d-47f1-9a1a-8c5fa851edc0",
       "scheduled_for": "2026-12-09T15:22:00-05:00",
       "rendered_at": "2026-12-09T18:05:15.778472Z",
@@ -222,6 +108,194 @@
       ],
       "captions": {
         "instagram": "take the surroundings away and only one colour is left\nmunker illusion · color illusion · same color illusion · optical illusion\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nPrologue: Before is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "1b223c4e-8232-49da-a368-d23c9cf59d6a",
+      "scheduled_for": "2026-12-10T15:22:00-05:00",
+      "rendered_at": "2026-12-10T19:53:44.333978Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-10/1b223c4e-8232-49da-a368-d23c9cf59d6a.mp4",
+      "caption": "nothing on the screen changes the way you think it does. your eyes do\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Myth of Sisyphus – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.628,
+        "anchor_y": 0.607,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Myth of Sisyphus by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 8500,
+      "posts": [],
+      "captions": {
+        "instagram": "nothing on the screen changes the way you think it does. your eyes do\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Myth of Sisyphus – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Myth of Sisyphus: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "6cb5593b-ca0b-44a4-854a-6bd22b12de80",
+      "scheduled_for": "2026-12-10T18:07:00-05:00",
+      "rendered_at": "2026-12-10T19:53:44.333978Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-10/6cb5593b-ca0b-44a4-854a-6bd22b12de80.mp4",
+      "caption": "the trick only works if your eyes don't move. blink and it starts over\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.279,
+        "anchor_y": 0.356,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Passage (Waiting) · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 10500,
+      "posts": [],
+      "captions": {
+        "instagram": "the trick only works if your eyes don't move. blink and it starts over\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nPassage (Waiting) is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "6aa7481f-28e2-4ed4-80f1-7fb2e93e201e",
+      "scheduled_for": "2026-12-10T20:52:00-05:00",
+      "rendered_at": "2026-12-10T19:53:44.333978Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-10/6aa7481f-28e2-4ed4-80f1-7fb2e93e201e.mp4",
+      "caption": "knowing it's the same colour doesn't switch it off\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "parts": {
+        "hook": "hook_12.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.479,
+        "anchor_y": 0.321,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 5500,
+      "posts": [],
+      "captions": {
+        "instagram": "knowing it's the same colour doesn't switch it off\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nlink in bio to stream Prologue: Before"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "62e85e37-5f7d-4c38-a8f4-f1565fe82a9f",
+      "scheduled_for": "2026-12-11T12:37:00-05:00",
+      "rendered_at": "2026-12-10T19:53:44.333978Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-10/62e85e37-5f7d-4c38-a8f4-f1565fe82a9f.mp4",
+      "caption": "knowing it's the same colour doesn't switch it off\nconfetti illusion · color illusion · same color illusion · optical illusion\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.577,
+        "anchor_y": 0.491,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Passage (Waiting) by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {
+        "instagram": "knowing it's the same colour doesn't switch it off\nconfetti illusion · color illusion · same color illusion · optical illusion\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Passage (Waiting): link in bio"
       },
       "titles": {},
       "status": "pending",
