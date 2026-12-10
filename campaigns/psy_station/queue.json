@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T08:34:01.318161Z",
+  "generated_at": "2026-12-10T19:56:48.528694Z",
   "items": [
     {
       "id": "cff91152-129b-4fea-8aab-9be8d8dd2400",
@@ -59,56 +59,48 @@
       "last_error": null
     },
     {
-      "id": "1c715c79-6ddb-4bd0-985b-eb70f7aea34e",
+      "id": "261e1cec-8bd7-44c6-a743-98b688e07b16",
       "scheduled_for": "2026-12-10T17:53:00-05:00",
-      "rendered_at": "2026-12-10T08:34:01.318161Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-10/1c715c79-6ddb-4bd0-985b-eb70f7aea34e.mp4",
-      "caption": "watch it twice. the second time you'll see the drums\n🎧 Notta Problem – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
+      "rendered_at": "2026-12-10T19:56:48.528694Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-10/261e1cec-8bd7-44c6-a743-98b688e07b16.mp4",
+      "caption": "it never draws the same frame twice\ntunnel visuals · psychedelic art · trippy visuals · music visualizer\n🎧 Evil Close Quarters – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
       "title": null,
       "parts": {
-        "hook": "hook_08.mp4",
+        "hook": "hook_11.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.599,
-        "anchor_y": 0.57,
+        "anchor_x": 0.574,
+        "anchor_y": 0.391,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "notta_problem",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Notta Problem by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 19500,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-ccba3d32-5b27-4b20-bc82-e24e3770ab51",
-          "last_error": null,
-          "scheduled_for": "2026-12-14T17:53:00-05:00"
-        }
-      ],
+      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 10500,
+      "posts": [],
       "captions": {
-        "instagram": "watch it twice. the second time you'll see the drums\n🎧 Notta Problem – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nNotta Problem is out now. link in bio to stream it"
+        "instagram": "it never draws the same frame twice\ntunnel visuals · psychedelic art · trippy visuals · music visualizer\n🎧 Evil Close Quarters – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
