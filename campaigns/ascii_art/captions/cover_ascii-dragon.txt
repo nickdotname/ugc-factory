@@ -1,0 +1,13 @@
+a dragon curve in ASCII, folding once more every two beats
+the same line, copied and swung a quarter turn, thirteen times; the code is underneath
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #fractal
+
+---
+one line folded thirteen times, in ASCII
+8,192 segments by the end, and it never crosses itself
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #fractal
+
+---
+a fractal that folds on the beat, in ASCII
+the hue changes along the line so you can see where each copy went
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #fractal

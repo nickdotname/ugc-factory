@@ -38,7 +38,7 @@ PIECES = {
     # 2026-12-09: a thing that moves through the picture (the ball hit on the beat; a train coming in, its board counting the bars; a moon crossing a planet)
     'rally': ('rally', False, 8), 'station': ('station', False, 8), 'saturn': ('saturn', False, 7),
     # 2026-12-10: the dot grid (page.py BACKING): a solid picture of ten thousand marks, things that happen on the bars
-    'crossing': ('crossing', False, 9), 'spill': ('spill', False, 7),
+    'crossing': ('crossing', False, 9), 'spill': ('spill', False, 7), 'dragon': ('dragon', False, 7),
     'great_wave': ('picture', False, 2), 'blue_marble': ('picture', False, 2), 'wheat_cypresses': ('picture', False, 1),
     'irises': ('picture', False, 1), 'scream': ('picture', False, 1),
     # in the library but off (weight 0, never drawn): too dark or too busy in letters at 77 x 32 (looked at 2026-12-07)
