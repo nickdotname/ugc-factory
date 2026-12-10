@@ -2,6 +2,12 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-10 (eve): conversion research + plan after Dylan pulled the SoulSpazm/AudioSalad Source of Streams. Key finds:
+  the audio-attribution lever is already built (named original audio everywhere; the licensed `ig_audio_id` path is wired
+  but dormant); the real unlocks are operator/distributor actions (EDUCATION into Meta's library, `MODE=page` for
+  tap→press, Canvas upload, insights tokens); and blasting one track across the faceless network would get it throttled
+  (Meta Nov-2026 originality update targets AI visuals reusing a creator's audio). Full playbook: [[conversion-2026-12]].
+
 - 2026-12-10 (day): the rest of Dylan's references. `dragon` (ASCII pages), the illusions dare ("REVERSE THE SPIN",
   a real level, a ring of dots), TYPE THE CODE on 8bit.tests, and a `poster` setting for the notes pages that is
   built but off (his 12-01 ask was the plain card). Not built yet: a quiet side-on pixel scene (after "solitude").
