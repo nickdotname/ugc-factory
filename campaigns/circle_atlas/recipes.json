@@ -881,6 +881,70 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_reveal_966968.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "reveal",
+   "seed": 966968,
+   "window": [
+    101.28,
+    123.57
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Thailand",
+    "palette": "blueprint",
+    "ask": "early",
+    "finish": "fade",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.75,
+    "bass": 0.55,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "talk",
+   "file": "talk_s07_reveal_511227.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "reveal",
+   "seed": 511227,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Finland",
+    "palette": "night",
+    "ask": "name",
+    "finish": "fade",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "offers": {

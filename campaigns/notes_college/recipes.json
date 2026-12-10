@@ -1171,6 +1171,74 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_notes_college_401177.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "notes_college",
+   "seed": 401177,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "caption": "my bop era coincided with my dean's list era. balance",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c013",
+    "kind": "self",
+    "look": "tangerine",
+    "ink": "white",
+    "face": "tall",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_notes_college_29593.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "notes_college",
+   "seed": 29593,
+   "window": [
+    133.41,
+    140.27
+   ],
+   "plan": {
+    "caption": "the RA asked if everything's ok in our room. ma'am no",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c022",
+    "kind": "self",
+    "look": "lilac",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.7,
+    "bass": 0.74,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -1199,7 +1267,6 @@
  "offers": {
   "notes_college": {
    "line": [
-    "c008",
     "c011",
     "c012",
     "c013",
@@ -1224,7 +1291,6 @@
     "c056",
     "c057",
     "c060",
-    "c061",
     "c062"
    ],
    "kind": [

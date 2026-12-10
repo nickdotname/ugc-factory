@@ -1787,6 +1787,56 @@
     ]
    ],
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_glitch_261010.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "glitch",
+   "seed": 261010,
+   "window": [
+    117.17,
+    123.57
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "rocket",
+    "mode": "full",
+    "accent": "none",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "main": "mosh",
+    "opener": "none",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.6,
+    "bass": 0.98,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "rocket:7730fd3a5aa2ec65.mp4"
+   ],
+   "segments": [
+    [
+     "rocket:7730fd3a5aa2ec65.mp4",
+     0.87,
+     3.3
+    ],
+    [
+     "rocket:7730fd3a5aa2ec65.mp4",
+     1.14,
+     5.45
+    ]
+   ],
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {

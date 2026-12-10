@@ -1901,6 +1901,212 @@
    },
    "lyrics_proven": true,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_alife_339917.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "alife",
+   "seed": 339917,
+   "window": [
+    140.29,
+    149.46
+   ],
+   "plan": null,
+   "knobs": {
+    "palette": "ember",
+    "steps": "2",
+    "goal": "food",
+    "meals": "5",
+    "opener": "typed",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.63,
+    "bass": 0.96,
+    "other": 0.26
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_satisfy_185593.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "satisfy",
+   "seed": 185593,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": {
+    "material": "pink",
+    "bar": "tines",
+    "disturb": "swirl",
+    "turn_s": 4.584,
+    "disturb_at": 1.156,
+    "settle": 0.342,
+    "turns": 3.0,
+    "taken": 0,
+    "poured": 0,
+    "line": "",
+    "s_per_frame": 0.741
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "pink",
+    "bar": "tines",
+    "disturb": "swirl",
+    "line": "none",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_satisfy_626220.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "satisfy",
+   "seed": 626220,
+   "window": [
+    87.95,
+    98.24
+   ],
+   "plan": {
+    "material": "sand",
+    "bar": "tines",
+    "disturb": "scoop",
+    "turn_s": 3.429,
+    "disturb_at": 1.83,
+    "settle": 0.342,
+    "turns": 3.0,
+    "taken": 275939,
+    "poured": 0,
+    "line": "slowly, then all at once",
+    "s_per_frame": 0.811
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "sand",
+    "bar": "tines",
+    "disturb": "scoop",
+    "line": "top",
+    "opener": "none",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.83,
+    "bass": 0.48,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_satisfy_739496.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "satisfy",
+   "seed": 739496,
+   "window": [
+    149.34,
+    172.11
+   ],
+   "plan": {
+    "material": "sand",
+    "bar": "tines",
+    "disturb": "scoop",
+    "turn_s": 3.51,
+    "disturb_at": 1.252,
+    "settle": 0.525,
+    "turns": 4.0,
+    "taken": 276047,
+    "poured": 0,
+    "line": "slowly, then all at once",
+    "s_per_frame": 0.726
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "sand",
+    "bar": "tines",
+    "disturb": "scoop",
+    "line": "top",
+    "opener": "sweep",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.66,
+    "bass": 0.32,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_satisfy_944770.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "satisfy",
+   "seed": 944770,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": {
+    "dish": "steel",
+    "spikes_at": 1.157,
+    "calm_from": 13.0,
+    "lattice": 66.0,
+    "orbit": 136,
+    "line": "",
+    "s_per_frame": 0.733
+   },
+   "knobs": {
+    "scene": "ferro",
+    "dish": "steel",
+    "line": "none",
+    "opener": "sweep",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {

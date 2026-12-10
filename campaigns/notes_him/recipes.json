@@ -1624,6 +1624,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_notes_him_654205.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "notes_him",
+   "seed": 654205,
+   "window": [
+    143.39,
+    150.27
+   ],
+   "plan": {
+    "caption": "i don't cuddle. unless it's cold. or you're warm. or it's tuesday",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m052",
+    "kind": "self",
+    "look": "lagoon",
+    "ink": "white",
+    "face": "strong",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.64,
+    "bass": 0.94,
+    "other": 0.23
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_notes_him_654829.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "notes_him",
+   "seed": 654829,
+   "window": [
+    108.95,
+    117.52
+   ],
+   "plan": {
+    "caption": "i'm not jealous i just happen to know the guy's whole family tree and his credit score",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "m065",
+    "kind": "friend",
+    "look": "lagoon",
+    "ink": "white",
+    "face": "strong",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.52,
+    "drums": 0.79,
+    "bass": 0.57,
+    "other": 0.33
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "offers": {
@@ -1633,7 +1701,6 @@
     "m002",
     "m003",
     "m005",
-    "m008",
     "m009",
     "m010",
     "m014",
@@ -1689,8 +1756,7 @@
     "m108",
     "m109",
     "m110",
-    "m113",
-    "m114"
+    "m113"
    ],
    "kind": [
     "song",

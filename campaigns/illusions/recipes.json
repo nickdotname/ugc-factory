@@ -2472,6 +2472,194 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_illusion_13004.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "illusion",
+   "seed": 13004,
+   "window": [
+    135.61,
+    144.18
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "house",
+    "palette": "acid",
+    "ask": "flip",
+    "phase": "secs",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.6,
+    "bass": 0.77,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_illusion_467539.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 467539,
+   "window": [
+    88.75,
+    94.68
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "rocket",
+    "palette": "candy",
+    "ask": "flip",
+    "phase": "secs",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.69,
+    "bass": 0.67,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "prologue",
+   "file": "prologue_s04_illusion_482131.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 482131,
+   "window": [
+    95.93,
+    102.48
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "key",
+    "palette": "ice",
+    "ask": "which",
+    "phase": "pct",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.52,
+    "bass": 0.68,
+    "other": 0.25
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_illusion_960467.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "illusion",
+   "seed": 960467,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "ember",
+    "phase": "pct",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_illusion_516251.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "illusion",
+   "seed": 516251,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "donut",
+    "palette": "acid",
+    "ask": "sure",
+    "phase": "secs",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_illusion_145127.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 145127,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "walker",
+    "palette": "ember",
+    "phase": "pct",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {

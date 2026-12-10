@@ -7456,6 +7456,62 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05-s06_psy_146767.mp4",
+   "song": "notta-problem",
+   "section": "s05-s06",
+   "style": "psy",
+   "seed": 146767,
+   "window": [
+    101.28,
+    137.59
+   ],
+   "plan": {
+    "field": "portal",
+    "sym": 8,
+    "pal": "ice",
+    "feedback": false,
+    "spin": 0.05451731421175782,
+    "warp": 1.45882906244037,
+    "mirror": false,
+    "grain": false,
+    "strobe": false,
+    "lyrics": null,
+    "ring": false,
+    "motif": null,
+    "contour": false,
+    "poster": false,
+    "font": "DejaVuSerif-Bold.ttf",
+    "word_y": 0.5,
+    "scale": 3.789198311104372,
+    "second": null,
+    "flip_at": 0.4295466008641093,
+    "speed": 1.0,
+    "subject": "walker",
+    "hook": ""
+   },
+   "knobs": {
+    "field": "portal",
+    "sym": "8",
+    "pal": "ice",
+    "grain": "true",
+    "subject": "walker",
+    "opener": "sweep",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.77,
+    "bass": 0.46,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -7578,6 +7634,10 @@
     "persistent",
     "end",
     "both",
+    "none"
+   ],
+   "subject": [
+    "walker",
     "none"
    ]
   },
@@ -7760,6 +7820,10 @@
     "persistent",
     "end",
     "both",
+    "none"
+   ],
+   "subject": [
+    "walker",
     "none"
    ]
   }

@@ -3382,6 +3382,177 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "suspended",
+   "file": "suspended_s05_physics_248427.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "physics",
+   "seed": 248427,
+   "window": [
+    97.03,
+    106.26
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "circle",
+    "hits": "melody",
+    "palette": "neon",
+    "trail": "ribbon",
+    "hook": "ask",
+    "rule": "multiply",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.57,
+    "bass": 0.24,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_fluid_289953.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "fluid",
+   "seed": 289953,
+   "window": [
+    86.65,
+    93.51
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a guitar to the brim?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "guitar",
+    "paint": "sunset",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.51,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_fluid_235722.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "fluid",
+   "seed": 235722,
+   "window": [
+    138.69,
+    150.15
+   ],
+   "plan": {
+    "hook": "where does the air go fastest around a lightning bolt?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "bolt",
+    "view": "speed",
+    "palette": "inferno",
+    "gust": "kick",
+    "scene": "tunnel",
+    "opener": "punch",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.63,
+    "bass": 0.95,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "talk",
+   "file": "talk_s03-s04_fluid_507090.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "fluid",
+   "seed": 507090,
+   "window": [
+    67.6,
+    94.91
+   ],
+   "plan": {
+    "hook": "where does the air go fastest around a paper plane?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "plane",
+    "view": "speed",
+    "palette": "inferno",
+    "gust": "drums",
+    "scene": "tunnel",
+    "opener": "punch",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.83,
+    "bass": 0.73,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_stopit_52998.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "stopit",
+   "seed": 52998,
+   "window": [
+    53.11,
+    66.86
+   ],
+   "plan": null,
+   "knobs": {
+    "thing": "bollard",
+    "sky": "noon",
+    "ask": "stop",
+    "opener": "count",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.85,
+    "bass": 0.29,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {

@@ -1658,6 +1658,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "talk",
+   "file": "talk_s04_notes_her_997308.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "notes_her",
+   "seed": 997308,
+   "window": [
+    77.99,
+    91.76
+   ],
+   "plan": {
+    "caption": "i'm not jealous i'm just aware of everyone she follows",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "h028",
+    "kind": "friend",
+    "look": "sorbet",
+    "ink": "white",
+    "face": "strong",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.32,
+    "drums": 0.82,
+    "bass": 0.68,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_notes_her_380753.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "notes_her",
+   "seed": 380753,
+   "window": [
+    217.23,
+    223.16
+   ],
+   "plan": {
+    "caption": "you're the friend who says \"two minutes away\" while still choosing earrings. i love you. hurry up",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "h071",
+    "kind": "friend",
+    "look": "sorbet",
+    "ink": "black",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.6,
+    "bass": 0.77,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -1692,10 +1760,8 @@
     "h032",
     "h034",
     "h037",
-    "h038",
     "h042",
     "h071",
-    "h072",
     "h075"
    ],
    "kind": [

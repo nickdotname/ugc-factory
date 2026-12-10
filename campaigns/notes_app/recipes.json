@@ -1665,6 +1665,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_notes_552532.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "notes",
+   "seed": 552532,
+   "window": [
+    152.55,
+    164.55
+   ],
+   "plan": {
+    "caption": "not me rehearsing an argument in the shower with someone who is asleep",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n027",
+    "kind": "self",
+    "look": "berry",
+    "ink": "white",
+    "face": "round",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.8,
+    "bass": 0.49,
+    "other": 0.27
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_notes_707607.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "notes",
+   "seed": 707607,
+   "window": [
+    217.23,
+    226.12
+   ],
+   "plan": {
+    "caption": "if this song is playing i'm either healed or about to make a mistake",
+    "kind": "song"
+   },
+   "knobs": {
+    "line": "n051",
+    "kind": "song",
+    "look": "orchid",
+    "ink": "white",
+    "face": "round",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.66,
+    "bass": 0.79,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -1709,7 +1777,6 @@
     "n030",
     "n031",
     "n032",
-    "n034",
     "n035",
     "n037",
     "n040",
@@ -1724,7 +1791,6 @@
     "n062",
     "n063",
     "n067",
-    "n069",
     "n072",
     "n073",
     "n076",

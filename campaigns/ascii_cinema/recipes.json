@@ -140,7 +140,12 @@
     "ryogoku",
     "dance",
     "education",
-    "paris"
+    "paris",
+    "rally",
+    "station",
+    "saturn",
+    "crossing",
+    "spill"
    ],
    "opener": [
     "none",
@@ -2245,6 +2250,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_cover_174283.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "cover",
+   "seed": 174283,
+   "window": [
+    66.99,
+    73.85
+   ],
+   "plan": {
+    "window": [
+     66.99,
+     73.85
+    ],
+    "piece": "earthrise",
+    "band": false,
+    "trial": false,
+    "title": "Earthrise",
+    "artist": "William Anders, Apollo 8",
+    "year": "1968"
+   },
+   "knobs": {
+    "scene": "earthrise",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.64,
+    "bass": 0.61,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -2288,6 +2332,11 @@
     "starry": 6.0,
     "wave": 4.0,
     "earthrise": 4.0,
+    "rally": 8.0,
+    "station": 8.0,
+    "saturn": 7.0,
+    "crossing": 9.0,
+    "spill": 7.0,
     "great_wave": 2.0,
     "blue_marble": 2.0,
     "wheat_cypresses": 1.0,
@@ -2366,6 +2415,11 @@
     "starry",
     "wave",
     "earthrise",
+    "rally",
+    "station",
+    "saturn",
+    "crossing",
+    "spill",
     "great_wave",
     "blue_marble",
     "wheat_cypresses",

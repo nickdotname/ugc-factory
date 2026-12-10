@@ -2419,6 +2419,169 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_earth_781658.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "earth",
+   "seed": 781658,
+   "window": [
+    34.89,
+    41.77
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "question",
+    "place": "Miami",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.31,
+    "bass": 0.13,
+    "other": 0.58
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_earth_904369.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "earth",
+   "seed": 904369,
+   "window": [
+    114.39,
+    129.82
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "question",
+    "place": "London",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_earth_616792.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "earth",
+   "seed": 616792,
+   "window": [
+    59.71,
+    74.52
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "fast",
+    "hook": "question",
+    "place": "Miami",
+    "opener": "typed",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.87,
+    "bass": 0.64,
+    "other": 0.68
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_earth_2641.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "earth",
+   "seed": 2641,
+   "window": [
+    55.91,
+    71.7
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "quakes",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "fact",
+    "opener": "ticker",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.7,
+    "bass": 0.78,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_earth_494092.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "earth",
+   "seed": 494092,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "satellites",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "question",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -2434,13 +2597,14 @@
     "question": 2.0
    },
    "place": {
-    "London": 76.0,
-    "Frankfurt": 71.0,
-    "Madrid": 47.0,
-    "Atlanta": 67.0,
-    "Denver": 91.0,
-    "San Francisco": 49.0,
-    "Miami": 46.0
+    "London": 72.0,
+    "Paris": 57.0,
+    "Frankfurt": 76.0,
+    "Amsterdam": 53.0,
+    "New York": 114.0,
+    "San Francisco": 46.0,
+    "Miami": 55.0,
+    "Toronto": 47.0
    },
    "credit": {
     "persistent": 2.0,
@@ -2474,12 +2638,13 @@
    ],
    "place": [
     "London",
+    "Paris",
     "Frankfurt",
-    "Madrid",
-    "Atlanta",
-    "Denver",
+    "Amsterdam",
+    "New York",
     "San Francisco",
-    "Miami"
+    "Miami",
+    "Toronto"
    ],
    "opener": [
     "none",

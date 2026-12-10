@@ -1393,6 +1393,129 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_stare_302845.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "stare",
+   "seed": 302845,
+   "window": [
+    77.14,
+    100.07
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "desert",
+    "hold": "short",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_stare_112297.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "stare",
+   "seed": 112297,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "balloons",
+    "hold": "long",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "prologue",
+   "file": "prologue_s10_hue_952972.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "hue",
+   "seed": 952972,
+   "window": [
+    226.24,
+    243.87
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "munker",
+    "set": "rc_pink",
+    "page": "dark",
+    "flip": "false",
+    "shape": "sphere",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.64,
+    "bass": 0.56,
+    "other": 0.89
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_hue_425604.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "hue",
+   "seed": 425604,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "confetti",
+    "set": "rc_grey",
+    "page": "dark",
+    "flip": "false",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -1469,9 +1592,9 @@
     "munker"
    ],
    "set": [
-    "cobalt",
-    "crimson",
-    "emerald"
+    "gm_grey",
+    "rc_grey",
+    "yb_grey"
    ],
    "page": [
     "dark",

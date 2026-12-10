@@ -3301,6 +3301,155 @@
     ]
    ],
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_toon_757161.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "toon",
+   "seed": 757161,
+   "window": [
+    38.31,
+    45.19
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "kick",
+    "stutter": "off",
+    "wash": "ink",
+    "frame": "card",
+    "caption": "words",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.29,
+    "bass": 0.16,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:PlaneCrazy_201511",
+    "silent:SwingYouSinners1930Talkartoon"
+   ],
+   "segments": [
+    [
+     "silent:PlaneCrazy_201511",
+     158.8,
+     160.53
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     324.4,
+     325.93
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     237.57,
+     239.13
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     93.1,
+     94.63
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     72.37,
+     73.9
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     209.93,
+     211.3
+    ]
+   ],
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_toon_660838.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "toon",
+   "seed": 660838,
+   "window": [
+    133.41,
+    140.27
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "kick",
+    "stutter": "off",
+    "wash": "ink",
+    "frame": "card",
+    "caption": "hook",
+    "opener": "hit",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.7,
+    "bass": 0.74,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:jazz-rhythm-1930"
+   ],
+   "segments": [
+    [
+     "silent:jazz-rhythm-1930",
+     342.13,
+     343.03
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     214.43,
+     215.7
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     97.1,
+     98.37
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     97.1,
+     98.37
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     214.47,
+     215.7
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     97.27,
+     98.53
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     340.9,
+     342.17
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     340.93,
+     342.53
+    ]
+   ],
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -3326,7 +3475,7 @@
     "card": 4.0
    },
    "caption": {
-    "words": 0.0,
+    "words": 4.0,
     "hook": 3.0,
     "none": 0.0
    },

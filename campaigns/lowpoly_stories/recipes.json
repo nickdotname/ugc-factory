@@ -1461,6 +1461,134 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_lowpoly_351967.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "lowpoly",
+   "seed": 351967,
+   "window": [
+    65.23,
+    77.23
+   ],
+   "plan": {
+    "caption": "what if you got a dollar every time someone asked you to play for free",
+    "story": "forfree",
+    "rule": "counter",
+    "steps": 4,
+    "hush": 0.4,
+    "step_sec": [
+     0.53,
+     2.7,
+     4.4,
+     6.13
+    ],
+    "payoff_sec": 8.27,
+    "engine": "town",
+    "voice_sec": [
+     [
+      0.1,
+      4.16
+     ],
+     [
+      8.32,
+      11.54
+     ],
+     [
+      4.48,
+      5.55
+     ],
+     [
+      6.21,
+      7.32
+     ]
+    ]
+   },
+   "knobs": {
+    "story": "forfree",
+    "light": "day",
+    "voice": "on",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.68,
+    "bass": 0.61,
+    "other": 0.46
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_lowpoly_821591.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "lowpoly",
+   "seed": 821591,
+   "window": [
+    108.21,
+    121.96
+   ],
+   "plan": {
+    "caption": "what if you got paid for every single stream",
+    "story": "perstream",
+    "rule": "counter",
+    "steps": 4,
+    "hush": 0.4,
+    "step_sec": [
+     0.77,
+     3.07,
+     4.8,
+     6.5
+    ],
+    "payoff_sec": 8.8,
+    "engine": "town",
+    "voice_sec": [
+     [
+      0.1,
+      2.71
+     ],
+     [
+      8.85,
+      12.89
+     ],
+     [
+      3.15,
+      4.15
+     ],
+     [
+      4.88,
+      6.11
+     ],
+     [
+      6.58,
+      8.19
+     ]
+    ]
+   },
+   "knobs": {
+    "story": "perstream",
+    "light": "dusk",
+    "voice": "on",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.69,
+    "bass": 0.68,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {

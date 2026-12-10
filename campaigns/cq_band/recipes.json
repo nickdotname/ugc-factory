@@ -19537,6 +19537,111 @@
    },
    "lyrics_proven": false,
    "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "notta_problem",
+   "file": "notta-problem_notta_a1-4_lofi_768862.mp4",
+   "song": "notta-problem",
+   "section": "notta_a1-4",
+   "style": "lofi",
+   "seed": 768862,
+   "window": [
+    140.29,
+    147.17
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     140.29,
+     147.17
+    ],
+    "scenes": [
+     "flat"
+    ],
+    "people": [
+     "a"
+    ],
+    "footage": [
+     "notta_a1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "chrome": "mac",
+    "wall": "tiles",
+    "theme": "purple",
+    "pop": "1",
+    "tint": "0.0",
+    "pace": "1",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.62,
+    "bass": 0.97,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "notta_a1"
+   ],
+   "segments": [
+    [
+     "notta_a1",
+     140.29,
+     147.22
+    ]
+   ],
+   "clip": "hook_28.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_cover_band_517694.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "cover_band",
+   "seed": 517694,
+   "window": [
+    125.03,
+    136.49
+   ],
+   "plan": {
+    "window": [
+     125.03,
+     136.49
+    ],
+    "piece": "dance",
+    "band": true,
+    "trial": true,
+    "title": "EDUCATION",
+    "artist": "Close Quarters",
+    "year": "2026",
+    "source": "Close Quarters (own dance footage)",
+    "licence": "Own work (Close Quarters)",
+    "footage": [
+     "notta_a1"
+    ]
+   },
+   "knobs": {
+    "scene": "dance",
+    "opener": "print",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.85,
+    "bass": 0.23,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "notta_a1"
+   ],
+   "clip": "hook_29.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",

@@ -1,25 +1,4 @@
 {
- "2026-12-03": {
-  "8bit": 6,
-  "ascii": 3,
-  "cinema": 4,
-  "college": 4,
-  "date": 6,
-  "direct": 40,
-  "earth": 6,
-  "glitch": 4,
-  "her": 4,
-  "him": 2,
-  "illusions": 10,
-  "lowpoly": 7,
-  "notes": 3,
-  "other": 14,
-  "petri": 6,
-  "physics": 7,
-  "rocket": 6,
-  "tinycode": 6,
-  "toon": 5
- },
  "2026-12-04": {
   "direct": 23,
   "other": 43
@@ -52,8 +31,14 @@
   "tinycode": 2
  },
  "2026-12-09": {
+  "direct": 1,
   "other": 1,
   "petri": 2
+ },
+ "2026-12-10": {
+  "direct": 4,
+  "other": 18,
+  "petri": 1
  },
  "last": {
   "8bit": {
@@ -82,7 +67,7 @@
   },
   "direct": {
    "app": "browser",
-   "at": "2026-12-08T13:57:09.372Z"
+   "at": "2026-12-10T06:36:28.252Z"
   },
   "earth": {
    "app": "browser",
@@ -118,11 +103,11 @@
   },
   "other": {
    "app": "browser",
-   "at": "2026-12-09T04:15:03.648Z"
+   "at": "2026-12-10T03:23:56.267Z"
   },
   "petri": {
-   "app": "instagram",
-   "at": "2026-12-09T02:35:01.507Z"
+   "app": "browser",
+   "at": "2026-12-10T02:50:47.533Z"
   },
   "physics": {
    "app": "browser",
@@ -145,43 +130,18 @@
    "at": "2026-12-03T21:01:53.452Z"
   }
  },
- "out": {
-  "direct": {
-   "spotify": 12
-  },
-  "earth": {
-   "spotify": 6
-  },
-  "other": {
-   "apple": 1,
-   "more": 1,
-   "site": 1,
-   "spotify": 2,
-   "youtube": 1
-  }
- },
+ "out": {},
  "week": {
-  "8bit": 6,
-  "ascii": 5,
-  "cinema": 4,
-  "college": 4,
+  "ascii": 2,
   "cq": 1,
-  "date": 6,
-  "direct": 105,
-  "earth": 7,
-  "glitch": 4,
-  "her": 4,
-  "him": 2,
-  "illusions": 11,
-  "lowpoly": 7,
+  "direct": 70,
+  "earth": 1,
+  "illusions": 1,
   "nostalgia": 1,
-  "notes": 3,
-  "other": 111,
-  "petri": 8,
-  "physics": 7,
+  "other": 115,
+  "petri": 3,
   "psy": 2,
-  "rocket": 7,
-  "tinycode": 11,
-  "toon": 5
+  "rocket": 1,
+  "tinycode": 5
  }
 }

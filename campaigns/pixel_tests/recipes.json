@@ -1367,6 +1367,68 @@
    },
    "lyrics_proven": true,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_tests8_624849.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "tests8",
+   "seed": 624849,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "beat",
+    "world": "cave",
+    "crt": "true",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_tests8_977554.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "tests8",
+   "seed": 977554,
+   "window": [
+    33.78,
+    56.16
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "cups",
+    "world": "city",
+    "crt": "false",
+    "opener": "punch",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {

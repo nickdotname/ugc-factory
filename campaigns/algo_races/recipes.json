@@ -1220,6 +1220,79 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_race_648911.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "race",
+   "seed": 648911,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "paths",
+    "beats": "24",
+    "theme": "chalk",
+    "font": "inter",
+    "grid": "dots",
+    "shake": "1.0",
+    "glow": "1.0",
+    "chip": "pill",
+    "maze": "dijkstra-greedy-astar",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-10",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_race_680870.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "race",
+   "seed": 680870,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "sorts",
+    "beats": "24",
+    "theme": "midnight",
+    "font": "montserrat",
+    "grid": "grid",
+    "shake": "1.0",
+    "glow": "0.6",
+    "chip": "pill",
+    "lineup": "classic",
+    "bars_look": "rainbow",
+    "opener": "punch",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
