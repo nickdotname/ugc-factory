@@ -156,9 +156,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-0e4baa12-6e70-4eba-888e-f37ab39e5db4",
           "last_error": null,
           "scheduled_for": "2026-12-11T14:36:00-05:00"
         }
@@ -167,7 +167,7 @@
         "instagram": "ferrofluid over a magnet, simulated\n[ferrofluid] [magnet] [oddly satisfying] [simulation]\n🎧 Silver and Gold – @close__quarters #ferrofluid #satisfying #oddlysatisfying #simulation #magnet\n\nSilver and Gold is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
