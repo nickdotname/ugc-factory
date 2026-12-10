@@ -78,7 +78,11 @@ NO_PALETTE = ('feet', 'pinna')            # their colours are the illusion (equi
 FIGURES = {'squares': (3, 4, 'three squares', 'four triangles'), 'pentagons': (3, 5, 'three pentagons', 'five triangles'),
            'fours': (4, 5, 'four pentagons', 'five squares')}
 NUMBER = {12: 'twelve', 15: 'fifteen', 20: 'twenty'}
-ASKS = {'which': 'which way\nis it turning?', 'flip': 'left or right?\nnow make it switch', 'sure': 'it turns one way.\nare you sure which?'}
+# 'dare' (2026-12-10, after a reference Dylan sent: "REVERSE THE SPIN / Level: Extreme", 6.5K likes): three words and a
+# level instead of a question. The level is real: it is how fast the shape turns (LEVELS, beats a turn), and a faster
+# turn is harder to flip. The shape stands on a ring of dots that turns with it and is as undecided as it is.
+LEVELS = {'easy': 16, 'hard': 8, 'extreme': 4}
+ASKS = {'dare': 'REVERSE THE SPIN', 'which': 'which way\nis it turning?', 'flip': 'left or right?\nnow make it switch', 'sure': 'it turns one way.\nare you sure which?'}
 
 
 def font(size):
@@ -304,11 +308,13 @@ class Video:
         self.lissa = v.choice([(3, 2), (5, 4), (4, 3), (5, 3)]); self.mark = v.randrange(1000)   # axis: the figure; pinna: which squares are marked
         self.pal = [np.array(c, np.float32) for c in PALETTES[K.pick('palette', sorted(PALETTES), r)]]
         if self.kind in NO_PALETTE: K.drop('palette')                         # drawn in the illusion's own colours
-        self.ask = K.pick('ask', sorted(ASKS), r); self.phase = K.pick('phase', ['pct', 'secs'], r)
-        if self.kind not in ('cloud', 'shadow'): K.drop('ask')                 # the other kinds ask their own question
+        self.ask = K.pick('ask', sorted(ASKS), r, weights=[3, 1, 1, 1]); self.phase = K.pick('phase', ['pct', 'secs'], r)
+        if self.kind not in ('cloud', 'shadow'): K.drop('ask'); self.ask = None  # the other kinds ask their own question
+        self.level = K.pick('level', sorted(LEVELS), random.Random(seed * 13 + 1)) if self.ask == 'dare' else None   # its own dice: the knobs after it come out as before
         a = audio.load(self.slug, t0, t1); n = a['n']; self.spb = a['spb']
         self.kick = audio.hits(a['kicks'], n, 6.0)
         self.turn = 8 * self.spb * FPS                                         # frames in a turn: two bars (necker: a quarter turn, after which the cube looks the same)
+        if self.level: self.turn = LEVELS[self.level] * self.spb * FPS         # the dare's level is the speed: four bars, two, or one a turn
         if self.kind == 'walker':                                              # a stride (two steps) every two beats: a step on the beat, kept to 75-145 steps a minute
             self.turn = (4 if self.spb < 0.42 else 1 if self.spb > 0.8 else 2) * self.spb * FPS
         if self.kind == 'feet':                                                # there and back in four bars: ~180 px/s at 120 bpm
@@ -321,6 +327,10 @@ class Video:
         self.n = n = int(round(turns * self.turn)); self.t1 = t0 + n / FPS
         if self.n > a['n']: a = audio.load(self.slug, t0, self.t1); self.kick = audio.hits(a['kicks'], self.n, 6.0)
         if self.shape: self.pts = shape(self.shape, 5200, seed); self.col = np.array([self.pal[k % len(self.pal)] for k in range(len(self.pts))], np.float32)
+        if self.shape and self.level:                                          # the ring it stands on: five circles of dots under its lowest point
+            ang = np.linspace(0, 2 * np.pi, 96, endpoint=False); rad = np.linspace(.60, .88, 5)
+            ring = np.c_[np.outer(rad, np.cos(ang)).ravel(), np.full(480, self.pts[:, 1].min() - .05), np.outer(rad, np.sin(ang)).ravel()]
+            self.pts = np.r_[self.pts, ring]; self.col = np.r_[self.col, np.tile(np.array([[255, 226, 150]], np.float32) * .8, (480, 1))]
         if self.kind == 'necker':                                              # evenly spaced dots, so a quarter turn later every dot is where another was
             e = np.repeat(np.arange(12), 17); self.cube = cube_edges(e, np.tile(np.linspace(-.6, .6, 17), 12)); self.upright = (e // 4) == 1
         if self.kind == 'ames': self.win = ames_window()
@@ -460,6 +470,7 @@ class Video:
             x = self.pts[:, 0] * ct + self.pts[:, 2] * st; z = -self.pts[:, 0] * st + self.pts[:, 2] * ct
             y = self.pts[:, 1] * math.cos(e) - z * math.sin(e); near = cu * z                                # +1: towards us
             pers = 1 / (1 - 0.22 * near); sx = CX + S * x * pers; sy = CY - S * y * pers
+            if self.level: sy[-480:] = CY - S * y[-480:]                       # the ring keeps its oval under either cue (scaled about the middle of the frame it closed to a line); its near dots still grow
             sh = max(0.0, 1 - abs(cu) / 0.35) if self.kind == 'shadow' else 0.0  # a flat shadow: no dot tells you front from back
             if sh < 1:
                 rad = (3.6 + 1.6 * k) * (1 + 0.75 * near); lum = np.clip(0.9 + 0.75 * near, 0.18, 1.6)
@@ -470,7 +481,12 @@ class Video:
                 img[:] = img * (1 - al[..., None]) + (self.pal[0] * (0.85 + 0.15 * k))[None, None, :] * al[..., None]
         if self.kind not in ('stripes', 'feet', 'pinna', 'binding'): img = img + cv2.GaussianBlur(img, (0, 0), 9) * 0.35   # no glow where it would change the illusion (feet: luminance; binding: it lights the hidden corners)
         im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
-        if top:
+        if top and self.level and i < self.marks[0]:                           # the dare: three words in tall capitals, and its level
+            d.text((W / 2, 300), ASKS['dare'], font=self._tall(132), fill=(255, 255, 255), anchor='mm', stroke_width=4, stroke_fill=(0, 0, 0))
+            f = self._tall(74, 'BarlowCondensed-Medium.ttf'); a, b = 'Level: ', self.level.capitalize(); wa, wb = d.textlength(a, font=f), d.textlength(b, font=f)
+            d.text((W / 2 - (wa + wb) / 2, 412), a, font=f, fill=(255, 255, 255), anchor='lm', stroke_width=3, stroke_fill=(0, 0, 0))
+            d.text((W / 2 - (wa + wb) / 2 + wa, 412), b, font=f, fill=tuple(int(c) for c in self.pal[-1]), anchor='lm', stroke_width=3, stroke_fill=(0, 0, 0))
+        elif top:
             txt = self.says(i); f = self.f_big
             for size in (64, 58, 52):                                          # never wider than the safe area (2026-12-02: pinna's line ran off both sides)
                 if d.multiline_textbbox((0, 0), txt, font=f, spacing=16, stroke_width=4)[2] <= 960: break
@@ -479,6 +495,10 @@ class Video:
         if self.kind == 'wheel': d.text((W / 2, 1418), '%d turns a minute' % self._rpm, font=self.f_mid, fill=(235, 235, 245), anchor='mm')
         d.text((W / 2, 1472), self.credit, font=self.f_small, fill=(180, 180, 195), anchor='mm')   # inside Instagram's safe area (y 250-1500)
         return np.asarray(im)
+
+    def _tall(self, size, name='Anton-Regular.ttf'):
+        if not hasattr(self, '_talls'): self._talls = {}
+        return self._talls.setdefault((size, name), ImageFont.truetype(os.path.join(REPO, 'fonts', name), size))
 
     def _font(self, size):
         if not hasattr(self, '_fonts'): self._fonts = {}
