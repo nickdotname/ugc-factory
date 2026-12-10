@@ -1,80 +1,23 @@
 {
-  "generated_at": "2026-12-09T18:04:12.267998Z",
+  "generated_at": "2026-12-10T08:32:17.056728Z",
   "items": [
     {
-      "id": "5d2e00a9-766b-4cc1-9880-9d8c32daf53a",
-      "scheduled_for": "2026-12-09T17:59:00-05:00",
-      "rendered_at": "2026-12-09T18:04:12.267998Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-09/5d2e00a9-766b-4cc1-9880-9d8c32daf53a.mp4",
-      "caption": "what if the algorithm deleted something every time it changed\nproducer problems, one little town at a time\n🎧 Won't Be the Same Again – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nvoice: ai narration",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.309,
-        "anchor_y": 0.474,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Won't Be the Same Again by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 3000,
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-0dd250fb-c60c-4290-acbf-015f927dd444",
-          "last_error": null,
-          "scheduled_for": "2026-12-10T12:29:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "what if the algorithm deleted something every time it changed\nproducer problems, one little town at a time\n🎧 Won't Be the Same Again – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nstream Won't Be the Same Again: link in bio\n\nvoice: ai narration"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "be3b3bc5-26dd-4cfe-85ec-8d86b3a79a6b",
+      "id": "9035fe5a-e77e-45a6-bde2-355229f29d22",
       "scheduled_for": "2026-12-10T12:29:00-05:00",
-      "rendered_at": "2026-12-09T18:04:12.267998Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-09/be3b3bc5-26dd-4cfe-85ec-8d86b3a79a6b.mp4",
-      "caption": "what if it snowed every time a gig paid you in \"exposure\"\nthe music industry, explained by a very small town\n[bedroom producer] [independent musician] [music industry jokes] [what if]\n🎧 Notta Problem – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nvoice: ai narration",
+      "rendered_at": "2026-12-10T08:32:17.056728Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-10/9035fe5a-e77e-45a6-bde2-355229f29d22.mp4",
+      "caption": "the music industry, explained by a very small town\n🎧 Notta Problem – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.374,
-        "anchor_y": 0.744,
+        "anchor_x": 0.572,
+        "anchor_y": 0.615,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -83,34 +26,22 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
       "creative": "notta_problem",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Notta Problem by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 2500,
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-2e233a0d-12f3-4ea7-8660-40a3f5977f3e",
-          "last_error": null,
-          "scheduled_for": "2026-12-10T17:59:00-05:00"
-        }
-      ],
+      "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 6000,
+      "posts": [],
       "captions": {
-        "instagram": "what if it snowed every time a gig paid you in \"exposure\"\nthe music industry, explained by a very small town\n[bedroom producer] [independent musician] [music industry jokes] [what if]\n🎧 Notta Problem – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nNotta Problem is out now. link in bio to stream it\n\nvoice: ai narration"
+        "instagram": "the music industry, explained by a very small town\n🎧 Notta Problem – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
