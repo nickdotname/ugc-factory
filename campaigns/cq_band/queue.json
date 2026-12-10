@@ -256,7 +256,17 @@
       "first_comment": "Fixation is on EDUCATION, our album about college at NYU. out now everywhere 🎧",
       "caption_knobs": {},
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "close_quarters_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the song you didn't know you needed today\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Fixation"
       },
@@ -301,7 +311,17 @@
       "first_comment": "Notta Problem, from EDUCATION. the whole album is linked in our bio",
       "caption_knobs": {},
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "close_quarters_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "for whoever needed this today\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Notta Problem: link in bio"
       },
@@ -346,7 +366,17 @@
       "first_comment": "EDUCATION is out now. Won't Be the Same Again is just one of them, link in bio",
       "caption_knobs": {},
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "close_quarters_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a song for the walk home\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
@@ -391,12 +421,22 @@
       "first_comment": "Notta Problem is on EDUCATION, our album about college at NYU. out now everywhere 🎧",
       "caption_knobs": {},
       "cover_at_ms": 6500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "close_quarters_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-11T16:50:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "ASCII cover art for Notta Problem — Close Quarters\nevery frame typed by the Python underneath\nNotta Problem – Close Quarters · EDUCATION out now #asciiart #creativecoding #newmusic #indiemusic #psychedelichiphop\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
