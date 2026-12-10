@@ -38,12 +38,22 @@
         "kw": "line"
       },
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "lowpoly_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-11T17:59:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "what if you got a dollar every time someone asked you to play for free\nproducer problems, one little town at a time\nbedroom producer · independent musician · music industry jokes · what if\n🎧 Won't Be the Same Again – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nstream Won't Be the Same Again: link in bio\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
