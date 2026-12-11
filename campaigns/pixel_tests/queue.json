@@ -154,9 +154,9 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d5df5f98-e40a-4d60-9eee-9b8d308cb6ac",
           "last_error": null,
           "scheduled_for": "2026-12-11T19:53:00-05:00"
         }
@@ -165,7 +165,7 @@
         "instagram": "watch it once. no rewinding\ncounting test · fireworks · pixel art · 8 bit\n🎧 Silver and Gold – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nSilver and Gold is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
