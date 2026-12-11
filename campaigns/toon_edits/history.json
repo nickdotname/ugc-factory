@@ -1178,6 +1178,80 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-11T08:32:13.572029Z",
+      "item_id": "353d6c3c-13e4-46dd-8585-aabe4f6c1195",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "cartoons used to just do this\n🎧 Notta Problem – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "cartoons used to just do this\nvintage cartoons · rubber hose · classic animation · old cartoons\n🎧 Notta Problem – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nstream Notta Problem: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.687,
+        "anchor_y": 0.723,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-11T08:32:13.572029Z",
+      "item_id": "8e0fef02-d2bc-4a8c-8b7d-6f40922e5039",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "rubber hose era\n🎧 Won't Be the Same Again – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "rubber hose era\n[vintage cartoons] [rubber hose] [classic animation] [old cartoons]\n🎧 Won't Be the Same Again – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nWon't Be the Same Again is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.674,
+        "anchor_y": 0.279,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
     }
   ]
 }
