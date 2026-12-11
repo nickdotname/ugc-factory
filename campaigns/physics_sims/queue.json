@@ -665,9 +665,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-5eff4ee9-e2fc-40e9-a2f7-a6b6a60e1b64",
           "last_error": null,
           "scheduled_for": "2026-12-12T14:37:00-05:00"
         }
@@ -676,7 +676,7 @@
         "instagram": "headphones help: listen to the song open up as the rings go\nring escape · ball escape · bouncing ball · physics simulation\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
