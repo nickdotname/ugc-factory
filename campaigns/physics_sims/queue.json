@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T19:56:49.577417Z",
+  "generated_at": "2026-12-11T08:34:31.244511Z",
   "items": [
     {
       "id": "56e53169-66d1-4c3e-8394-41d248a039ca",
@@ -503,6 +503,241 @@
       ],
       "captions": {
         "instagram": "nothing here is animated by hand\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Suspended: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "4ed8940a-94da-4973-8280-07cabe83a44e",
+      "scheduled_for": "2026-12-11T12:25:00-05:00",
+      "rendered_at": "2026-12-11T08:34:31.244511Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-11/4ed8940a-94da-4973-8280-07cabe83a44e.mp4",
+      "caption": "a new colour every bar, until it's exactly full\npaint pour · satisfying · cellular automaton · simulation\n🎧 Subway Maintenance – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.293,
+        "anchor_y": 0.662,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Subway Maintenance – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 7000,
+      "posts": [],
+      "captions": {
+        "instagram": "a new colour every bar, until it's exactly full\npaint pour · satisfying · cellular automaton · simulation\n🎧 Subway Maintenance – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nSubway Maintenance is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "46de1621-4ed9-4a2a-806b-b16f67df175f",
+      "scheduled_for": "2026-12-11T14:37:00-05:00",
+      "rendered_at": "2026-12-11T08:34:31.244511Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-11/46de1621-4ed9-4a2a-806b-b16f67df175f.mp4",
+      "caption": "a ball, a wall and the kick drum of Suspended\n[ball escape] [rotating rings] [bouncing ball] [physics simulation]\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.456,
+        "anchor_y": 0.54,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Suspended by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 3500,
+      "posts": [],
+      "captions": {
+        "instagram": "a ball, a wall and the kick drum of Suspended\n[ball escape] [rotating rings] [bouncing ball] [physics simulation]\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Suspended"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "fa574c9e-bf95-4fef-a2f1-aa0441f88a79",
+      "scheduled_for": "2026-12-11T16:49:00-05:00",
+      "rendered_at": "2026-12-11T08:34:31.244511Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-11/fa574c9e-bf95-4fef-a2f1-aa0441f88a79.mp4",
+      "caption": "headphones help: listen to the song open up as the rings go\nring escape · ball escape · bouncing ball · physics simulation\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "parts": {
+        "hook": "hook_11.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.26,
+        "anchor_y": 0.562,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Talk by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 2000,
+      "posts": [],
+      "captions": {
+        "instagram": "headphones help: listen to the song open up as the rings go\nring escape · ball escape · bouncing ball · physics simulation\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Talk: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "bbf59973-ae92-44b3-a733-2564728f88f6",
+      "scheduled_for": "2026-12-11T19:01:00-05:00",
+      "rendered_at": "2026-12-11T08:34:31.244511Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-11/bbf59973-ae92-44b3-a733-2564728f88f6.mp4",
+      "caption": "the vortices peel off on the beat\n[fluid simulation] [wind tunnel] [airflow] [computational fluid dynamics]\n🎧 Evil Close Quarters – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel",
+      "title": null,
+      "parts": {
+        "hook": "hook_12.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.444,
+        "anchor_y": 0.274,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 13000,
+      "posts": [],
+      "captions": {
+        "instagram": "the vortices peel off on the beat\n[fluid simulation] [wind tunnel] [airflow] [computational fluid dynamics]\n🎧 Evil Close Quarters – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c3ab0e57-3781-46e5-9aa5-88c2cc9c7300",
+      "scheduled_for": "2026-12-11T21:13:00-05:00",
+      "rendered_at": "2026-12-11T08:34:31.244511Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-11/c3ab0e57-3781-46e5-9aa5-88c2cc9c7300.mp4",
+      "caption": "it goes up on a beat and passes through the outline on a later one\nsatisfying animation · low poly · loop · procedural animation\n🎧 Notta Problem – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "parts": {
+        "hook": "hook_14.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.45,
+        "anchor_y": 0.399,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Notta Problem by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {
+        "instagram": "it goes up on a beat and passes through the outline on a later one\nsatisfying animation · low poly · loop · procedural animation\n🎧 Notta Problem – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
       "status": "pending",
