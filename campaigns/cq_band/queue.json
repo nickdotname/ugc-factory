@@ -425,9 +425,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-0c950452-7abe-4c23-9f59-63e5f0867714",
           "last_error": null,
           "scheduled_for": "2026-12-11T09:50:00-05:00"
         }
@@ -436,7 +436,7 @@
         "instagram": "pov: you found this on limewire in 2003\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Fixation: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
