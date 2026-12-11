@@ -99,9 +99,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7310e402-8feb-4f70-b86a-7b9036044287",
           "last_error": null,
           "scheduled_for": "2026-12-12T12:24:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "a sisyphus table, simulated\n🎧 Evil Close Quarters – @close__quarters #sandtable #satisfying #oddlysatisfying #zengarden #simulation\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
