@@ -97,9 +97,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b3c15f07-dc3d-4d74-bca2-d16c6d4a3de0",
           "last_error": null,
           "scheduled_for": "2026-12-11T15:07:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "the k in the code is the kick drum\n🎧 Notta Problem – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
