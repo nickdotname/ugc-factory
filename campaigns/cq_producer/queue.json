@@ -40,9 +40,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ea76fbaa-c447-4738-8112-86bdd3ed9502",
           "last_error": null,
           "scheduled_for": "2026-12-15T16:30:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "a song is four tracks agreeing with each other\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
