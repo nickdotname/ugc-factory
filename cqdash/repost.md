@@ -6,7 +6,7 @@ For each one you want: download the video (the link), post it from @close__quart
 
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | tiny.code.loops | Prologue: Before | 950 | 4 | 17 | - | tinycode attractor | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-10/44f4e4bf-f6ef-4e20-9153-e274ca9bbc08.mp4) |
+| 1 | tiny.code.loops | Prologue: Before | 1405 | 6 | 21 | - | tinycode attractor | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-10/44f4e4bf-f6ef-4e20-9153-e274ca9bbc08.mp4) |
 | 2 | digital.petri.dish | Notta Problem | 6654 | 0 | 0 | - | satisfy groove · swirl · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-09/bed3a878-15bf-4455-861c-d3e03bfb180e.mp4) |
 | 3 | digital.petri.dish | Won't Be the Same Again | 5767 | 0 | 0 | - | satisfy groove · swirl · foam | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-09/15aa5ec5-caf2-4b09-8850-89cb0783c4ab.mp4) |
 | 4 | ascii.terminal.dreams | Evil Close Quarters | 1720 | 0 | 7 | - | cover_ascii tunnel | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-09/fd745b3f-dac8-45a5-bff6-0129a90f7cb9.mp4) |
