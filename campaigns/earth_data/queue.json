@@ -156,9 +156,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-fdbfc577-1624-4b6b-ad26-c46da45242d8",
           "last_error": null,
           "scheduled_for": "2026-12-12T14:47:00-05:00"
         }
@@ -167,7 +167,7 @@
         "instagram": "every dot is an airliner that was in the air when this was taken\n[air traffic] [flight tracker] [airplanes] [aviation]\n🎧 Won't Be the Same Again – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
