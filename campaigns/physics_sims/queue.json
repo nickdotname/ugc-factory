@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T08:34:31.244511Z",
+  "generated_at": "2026-12-11T21:06:39.351421Z",
   "items": [
     {
       "id": "56e53169-66d1-4c3e-8394-41d248a039ca",
@@ -285,63 +285,6 @@
       "last_error": null
     },
     {
-      "id": "3b14c753-2720-4d68-a570-2218bd0c0551",
-      "scheduled_for": "2026-12-08T14:37:00-05:00",
-      "rendered_at": "2026-12-08T08:33:12.782737Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-08/3b14c753-2720-4d68-a570-2218bd0c0551.mp4",
-      "caption": "solved backwards from the drums: each wall it reaches is a hit you hear\n[bouncing ball] [circle] [gravity simulation] [satisfying]\n🎧 Prologue: Before – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
-      "title": null,
-      "parts": {
-        "hook": "hook_18.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.719,
-        "anchor_y": 0.383,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 3500,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-ff591ed6-4179-4f37-93bc-27adee830281",
-          "last_error": null,
-          "scheduled_for": "2026-12-11T21:13:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "solved backwards from the drums: each wall it reaches is a hit you hear\n[bouncing ball] [circle] [gravity simulation] [satisfying]\n🎧 Prologue: Before – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Prologue: Before: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "1f275a75-4fa0-4604-a563-69e859d16500",
       "scheduled_for": "2026-12-08T16:49:00-05:00",
       "rendered_at": "2026-12-08T08:33:12.782737Z",
@@ -511,63 +454,6 @@
       "last_error": null
     },
     {
-      "id": "4ed8940a-94da-4973-8280-07cabe83a44e",
-      "scheduled_for": "2026-12-11T12:25:00-05:00",
-      "rendered_at": "2026-12-11T08:34:31.244511Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-11/4ed8940a-94da-4973-8280-07cabe83a44e.mp4",
-      "caption": "a new colour every bar, until it's exactly full\npaint pour · satisfying · cellular automaton · simulation\n🎧 Subway Maintenance – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.293,
-        "anchor_y": 0.662,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "subway_maintenance",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Subway Maintenance – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-2b996be2-97c7-4602-a854-da0768e10517",
-          "last_error": null,
-          "scheduled_for": "2026-12-12T12:25:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "a new colour every bar, until it's exactly full\npaint pour · satisfying · cellular automaton · simulation\n🎧 Subway Maintenance – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nSubway Maintenance is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "46de1621-4ed9-4a2a-806b-b16f67df175f",
       "scheduled_for": "2026-12-11T14:37:00-05:00",
       "rendered_at": "2026-12-11T08:34:31.244511Z",
@@ -625,58 +511,48 @@
       "last_error": null
     },
     {
-      "id": "fa574c9e-bf95-4fef-a2f1-aa0441f88a79",
+      "id": "57ec3a28-ef6c-4f95-b5f2-2aa46669fd18",
       "scheduled_for": "2026-12-11T16:49:00-05:00",
-      "rendered_at": "2026-12-11T08:34:31.244511Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-11/fa574c9e-bf95-4fef-a2f1-aa0441f88a79.mp4",
-      "caption": "headphones help: listen to the song open up as the rings go\nring escape · ball escape · bouncing ball · physics simulation\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "rendered_at": "2026-12-11T21:06:39.351421Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-11/57ec3a28-ef6c-4f95-b5f2-2aa46669fd18.mp4",
+      "caption": "the wake sheds on the beat. nothing is keyframed.\nfluid dynamics · lattice boltzmann · wind tunnel · vortex shedding\n🎧 Notta Problem – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel",
       "title": null,
       "parts": {
-        "hook": "hook_11.mp4",
+        "hook": "hook_13.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.26,
-        "anchor_y": 0.562,
+        "anchor_x": 0.668,
+        "anchor_y": 0.74,
         "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "talk",
+      "creative": "notta_problem",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Talk by @close__quarters, off EDUCATION",
+      "first_comment": "this one is set to Notta Problem by @close__quarters, off EDUCATION",
       "caption_knobs": {
         "kw": "line"
       },
-      "cover_at_ms": 2000,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5eff4ee9-e2fc-40e9-a2f7-a6b6a60e1b64",
-          "last_error": null,
-          "scheduled_for": "2026-12-12T14:37:00-05:00"
-        }
-      ],
+      "cover_at_ms": 3500,
+      "posts": [],
       "captions": {
-        "instagram": "headphones help: listen to the song open up as the rings go\nring escape · ball escape · bouncing ball · physics simulation\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Talk: link in bio"
+        "instagram": "the wake sheds on the beat. nothing is keyframed.\nfluid dynamics · lattice boltzmann · wind tunnel · vortex shedding\n🎧 Notta Problem – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
