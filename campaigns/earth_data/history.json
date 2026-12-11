@@ -3140,6 +3140,191 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-11T08:32:31.259341Z",
+      "item_id": "c50e39a2-2b17-4378-a8b5-8f7733525d51",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the date on screen is the real one\n🎧 Recess (Rewind) – @close__quarters #dataviz #datavisualization #earth #earthquake #maps",
+      "title": null,
+      "creative": "recess_rewind",
+      "captions": {
+        "instagram": "the date on screen is the real one\n🎧 Recess (Rewind) – @close__quarters #dataviz #datavisualization #earth #earthquake #maps\n\nRecess (Rewind) is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.366,
+        "anchor_y": 0.709,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-11T08:32:31.259341Z",
+      "item_id": "bced92dd-0fa4-42e5-87ce-b677468bd3f0",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "everything up there, counted\n🎧 Passage (Waiting) – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "passage_waiting",
+      "captions": {
+        "instagram": "everything up there, counted\nsatellites · satellite tracking · orbits · space\n🎧 Passage (Waiting) – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Passage (Waiting)"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.417,
+        "anchor_y": 0.472,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
+      "timestamp": "2026-12-11T08:32:31.259341Z",
+      "item_id": "dbf165d9-10bb-4843-a509-be4ef087b234",
+      "hook": "hook_07.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "every dot is an airliner that was in the air when this was taken\n🎧 Won't Be the Same Again – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "every dot is an airliner that was in the air when this was taken\n[air traffic] [flight tracker] [airplanes] [aviation]\n🎧 Won't Be the Same Again – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Won't Be the Same Again: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.748,
+        "anchor_y": 0.556,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-11T08:32:31.259341Z",
+      "item_id": "163e20fd-cbd9-4212-9fc1-583147ddc973",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "this is what right now looks like\n🎧 Myth of Sisyphus – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {
+        "instagram": "this is what right now looks like\nflight tracking · air traffic · ads-b · data visualization\n🎧 Myth of Sisyphus – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nMyth of Sisyphus is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.552,
+        "anchor_y": 0.252,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
+      "timestamp": "2026-12-11T08:32:31.259341Z",
+      "item_id": "a82a4fb8-5ab6-436d-896e-197ca392da09",
+      "hook": "hook_07.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the count on screen is every plane tracked there\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "the count on screen is every plane tracked there\n[air traffic] [flight tracker] [airplanes] [aviation]\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Notta Problem"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.444,
+        "anchor_y": 0.391,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
     }
   ]
 }
