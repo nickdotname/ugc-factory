@@ -156,9 +156,9 @@
         {
           "account": "psychedelic_station_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-1c18818b-61de-4951-8a6a-75eccbd8b063",
           "last_error": null,
           "scheduled_for": "2026-12-15T17:53:00-05:00"
         }
@@ -167,7 +167,7 @@
         "instagram": "scattered dust, then one ring a beat\n[mandala] [satisfying] [generative art] [psychedelic art]\n🎧 Notta Problem – @close__quarters #satisfying #mandala #generativeart #psychedelicart #oddlysatisfying\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
