@@ -42,9 +42,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-642a2607-34fa-4694-af2d-289d8a8d7059",
           "last_error": null,
           "scheduled_for": "2026-12-11T12:26:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "algorithms, but it's a race\nsorting algorithms · sorting algorithm visualization · computer science · algorithms\n🎧 Notta Problem – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
