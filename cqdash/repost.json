@@ -32,8 +32,8 @@
    "what": "tunnel",
    "posted": "2026-12-10T22:16:41.316796Z",
    "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-09/fd745b3f-dac8-45a5-bff6-0129a90f7cb9.mp4",
-   "score": 44.0,
-   "views": 1604,
+   "score": 45.0,
+   "views": 1702,
    "shares": 0,
    "saves": 7
   },
@@ -62,6 +62,18 @@
    "saves": 0
   },
   {
+   "handle": "ascii.terminal.dreams",
+   "song": "Epilogue: Dismissal",
+   "style": "cover_ascii",
+   "what": "starry",
+   "posted": "2026-12-10T20:06:52.366632Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-09/f844db04-1460-40ae-bdf5-25eb50e71351.mp4",
+   "score": 25.9,
+   "views": 193,
+   "shares": 1,
+   "saves": 4
+  },
+  {
    "handle": "digital.petri.dish",
    "song": "Evil Close Quarters",
    "style": "satisfy",
@@ -83,18 +95,6 @@
    "score": 22.8,
    "views": 2280,
    "shares": 0,
-   "saves": 0
-  },
-  {
-   "handle": "eye.trick.lab",
-   "song": "Passage (Waiting)",
-   "style": "stare",
-   "what": "colour · balloons",
-   "posted": "2026-12-11T01:56:40.895817Z",
-   "video": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-10/6cb5593b-ca0b-44a4-854a-6bd22b12de80.mp4",
-   "score": 22.7,
-   "views": 1471,
-   "shares": 1,
    "saves": 0
   }
  ]
