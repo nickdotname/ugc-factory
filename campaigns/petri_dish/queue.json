@@ -213,9 +213,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-22d1f452-0487-42c8-9061-618d22fc5fbc",
           "last_error": null,
           "scheduled_for": "2026-12-12T16:48:00-05:00"
         }
@@ -224,7 +224,7 @@
         "instagram": "the comb never hurries\n[oddly satisfying] [satisfying video] [simulation] [generative art]\n🎧 Silver and Gold – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nSilver and Gold is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
