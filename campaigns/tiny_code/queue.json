@@ -264,18 +264,18 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-11T19:31:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the k in the code is the kick drum\ncode art · generative art · python art · math art\n🎧 Suspended – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nlink in bio to stream Suspended"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
