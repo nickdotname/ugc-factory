@@ -1,144 +1,124 @@
 {
-  "generated_at": "2026-12-10T19:56:04.454391Z",
+  "generated_at": "2026-12-11T08:32:20.586934Z",
   "items": [
     {
-      "id": "be04160a-6912-4879-8bf9-1ba33c6067db",
-      "scheduled_for": "2026-12-10T15:52:00-05:00",
-      "rendered_at": "2026-12-10T19:56:04.454391Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-10/be04160a-6912-4879-8bf9-1ba33c6067db.mp4",
-      "caption": "someone made this by hand, every line of it\n🎧 Won't Be the Same Again – @close__quarters #arthistory #museum #artdetails #oldart #closerlook",
+      "id": "0e2ec05f-9928-4dcd-b627-c0bb8d841a1f",
+      "scheduled_for": "2026-12-11T12:12:00-05:00",
+      "rendered_at": "2026-12-11T08:32:20.586934Z",
+      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-11/0e2ec05f-9928-4dcd-b627-c0bb8d841a1f.mp4",
+      "caption": "the details are the whole point\n[art history] [public domain art] [museum] [art details]\n🎧 Talk – @close__quarters #arthistory #museum #artdetails #oldart #closerlook",
       "title": null,
       "parts": {
-        "hook": "hook_07.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.67,
-        "anchor_y": 0.623,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "anchor_x": 0.675,
+        "anchor_y": 0.464,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Won't Be the Same Again by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-7597521b-c78b-4c26-bbc9-a2a2fd028cc2",
-          "last_error": null,
-          "scheduled_for": "2026-12-11T12:12:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "someone made this by hand, every line of it\n🎧 Won't Be the Same Again – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nlink in bio to stream Won't Be the Same Again"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "92abab5f-99e3-4f7a-b205-1712e9cbf8b3",
-      "scheduled_for": "2026-12-10T19:32:00-05:00",
-      "rendered_at": "2026-12-10T19:56:04.454391Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-10/92abab5f-99e3-4f7a-b205-1712e9cbf8b3.mp4",
-      "caption": "the name is at the end\n🎧 Notta Problem – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.56,
-        "anchor_y": 0.332,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "notta_problem",
+      "creative": "talk",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 2000,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5ee2c82b-8a6c-42d5-85c8-1e8c7311c407",
-          "last_error": null,
-          "scheduled_for": "2026-12-11T15:52:00-05:00"
-        }
-      ],
+      "first_comment": "🎧 the song is Talk by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 2500,
+      "posts": [],
       "captions": {
-        "instagram": "the name is at the end\n🎧 Notta Problem – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nstream Notta Problem: link in bio"
+        "instagram": "the details are the whole point\n[art history] [public domain art] [museum] [art details]\n🎧 Talk – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "3453d2f5-bead-4774-a18d-e38920772554",
-      "scheduled_for": "2026-12-11T12:12:00-05:00",
-      "rendered_at": "2026-12-10T19:56:04.454391Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-10/3453d2f5-bead-4774-a18d-e38920772554.mp4",
-      "caption": "old paintings, new tricks\n🎧 Talk – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
+      "id": "c82ece8d-00ea-42e1-8633-de854f92d56f",
+      "scheduled_for": "2026-12-11T15:52:00-05:00",
+      "rendered_at": "2026-12-11T08:32:20.586934Z",
+      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-11/c82ece8d-00ea-42e1-8633-de854f92d56f.mp4",
+      "caption": "how fast did you get it?\n🎧 Evil Close Quarters – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.387,
-        "anchor_y": 0.658,
+        "anchor_x": 0.746,
+        "anchor_y": 0.654,
         "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {
+        "instagram": "how fast did you get it?\n🎧 Evil Close Quarters – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nstream Evil Close Quarters: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c1c5ca97-bdc0-4916-bb94-bff7030bc20b",
+      "scheduled_for": "2026-12-11T19:32:00-05:00",
+      "rendered_at": "2026-12-11T08:32:20.586934Z",
+      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-11/c1c5ca97-bdc0-4916-bb94-bff7030bc20b.mp4",
+      "caption": "the name is at the end\n🎧 Talk – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.572,
+        "anchor_y": 0.701,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
       },
       "creative": "talk",
       "overlay": null,
@@ -147,23 +127,13 @@
       "variants": {},
       "first_comment": "the sound is Talk, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-53776e8c-d934-47c3-ac39-da94fbbe1613",
-          "last_error": null,
-          "scheduled_for": "2026-12-11T19:32:00-05:00"
-        }
-      ],
+      "cover_at_ms": 12000,
+      "posts": [],
       "captions": {
-        "instagram": "old paintings, new tricks\n🎧 Talk – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nTalk is out now. link in bio to stream it"
+        "instagram": "the name is at the end\n🎧 Talk – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
