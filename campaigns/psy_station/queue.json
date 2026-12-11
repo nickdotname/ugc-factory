@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T19:56:48.528694Z",
+  "generated_at": "2026-12-11T08:33:32.742622Z",
   "items": [
     {
       "id": "cff91152-129b-4fea-8aab-9be8d8dd2400",
@@ -98,6 +98,53 @@
       "posts": [],
       "captions": {
         "instagram": "it never draws the same frame twice\ntunnel visuals · psychedelic art · trippy visuals · music visualizer\n🎧 Evil Close Quarters – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nlink in bio to stream Evil Close Quarters"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "3f270528-b33a-4c29-a004-34fb7b09eb37",
+      "scheduled_for": "2026-12-11T17:53:00-05:00",
+      "rendered_at": "2026-12-11T08:33:32.742622Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-11/3f270528-b33a-4c29-a004-34fb7b09eb37.mp4",
+      "caption": "scattered dust, then one ring a beat\n[mandala] [satisfying] [generative art] [psychedelic art]\n🎧 Notta Problem – @close__quarters #satisfying #mandala #generativeart #psychedelicart #oddlysatisfying",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.33,
+        "anchor_y": 0.544,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 3500,
+      "posts": [],
+      "captions": {
+        "instagram": "scattered dust, then one ring a beat\n[mandala] [satisfying] [generative art] [psychedelic art]\n🎧 Notta Problem – @close__quarters #satisfying #mandala #generativeart #psychedelicart #oddlysatisfying\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
       "status": "pending",

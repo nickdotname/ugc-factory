@@ -3491,6 +3491,43 @@
       "caption_knobs": {
         "kw": "line"
       }
+    },
+    {
+      "tuple_hash": "fe91b0e15ead7d6c4e7263b7d77c4863e967ff23077f7207a76d051a3dd39ba9",
+      "timestamp": "2026-12-11T08:33:32.742622Z",
+      "item_id": "3f270528-b33a-4c29-a004-34fb7b09eb37",
+      "hook": "hook_09.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "scattered dust, then one ring a beat\n🎧 Notta Problem – @close__quarters #satisfying #mandala #generativeart #psychedelicart #oddlysatisfying",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "scattered dust, then one ring a beat\n[mandala] [satisfying] [generative art] [psychedelic art]\n🎧 Notta Problem – @close__quarters #satisfying #mandala #generativeart #psychedelicart #oddlysatisfying\n\nstream Notta Problem: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.33,
+        "anchor_y": 0.544,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
     }
   ]
 }
