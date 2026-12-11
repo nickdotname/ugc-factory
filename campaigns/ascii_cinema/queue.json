@@ -42,9 +42,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ff4eefcf-101d-4c66-aab2-e3a34b25b3ed",
           "last_error": null,
           "scheduled_for": "2026-12-11T12:05:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "a record turning in ASCII, 33 turns a minute\nthe light stays put while the grooves go round; the code is underneath\nascii art · creative coding · generative art · python art\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
