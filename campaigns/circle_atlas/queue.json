@@ -42,9 +42,9 @@
         {
           "account": "fourier_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-98f460e7-4889-4219-aafa-5038d61dc622",
           "last_error": null,
           "scheduled_for": "2026-12-11T18:22:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "every outline is just circles turning inside circles. enough of them and you get a coastline\nfourier series · epicycles · math animation · maps\n🎧 Evil Close Quarters – @close__quarters #geography #maps #fourier #mathart #countries\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
