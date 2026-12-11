@@ -2,6 +2,18 @@
  "day": "2026-12-10",
  "posts": [
   {
+   "handle": "tiny.code.loops",
+   "song": "Prologue: Before",
+   "style": "tinycode",
+   "what": "attractor",
+   "posted": "2026-12-11T00:32:02.090223Z",
+   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-10/44f4e4bf-f6ef-4e20-9153-e274ca9bbc08.mp4",
+   "score": 109.5,
+   "views": 950,
+   "shares": 4,
+   "saves": 17
+  },
+  {
    "handle": "digital.petri.dish",
    "song": "Notta Problem",
    "style": "satisfy",
@@ -12,18 +24,6 @@
    "views": 6650,
    "shares": 0,
    "saves": 0
-  },
-  {
-   "handle": "tiny.code.loops",
-   "song": "Prologue: Before",
-   "style": "tinycode",
-   "what": "attractor",
-   "posted": "2026-12-11T00:32:02.090223Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-10/44f4e4bf-f6ef-4e20-9153-e274ca9bbc08.mp4",
-   "score": 62.0,
-   "views": 595,
-   "shares": 2,
-   "saves": 10
   },
   {
    "handle": "digital.petri.dish",
@@ -86,16 +86,16 @@
    "saves": 0
   },
   {
-   "handle": "digital.petri.dish",
-   "song": "Evil Close Quarters",
-   "style": "satisfy",
-   "what": "groove · swirl · foam",
-   "posted": "2026-12-10T19:37:07.245072Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-09/9f5a61bb-5219-4119-89d5-7c0d229bdc6f.mp4",
-   "score": 25.5,
-   "views": 2551,
+   "handle": "tiny.code.loops",
+   "song": "Fixation",
+   "style": "tinycode",
+   "what": "rose",
+   "posted": "2026-12-10T22:22:05.306171Z",
+   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-10/0c5d40c6-6fc3-4019-b6e9-c8b0a480ea4c.mp4",
+   "score": 26.0,
+   "views": 200,
    "shares": 0,
-   "saves": 0
+   "saves": 6
   }
  ]
 }
