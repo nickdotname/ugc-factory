@@ -38,12 +38,22 @@
         "kw": "none"
       },
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-11T21:23:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the date on screen is the real one\n🎧 Recess (Rewind) – @close__quarters #dataviz #datavisualization #earth #earthquake #maps\n\nRecess (Rewind) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -85,7 +95,17 @@
         "kw": "line"
       },
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "everything up there, counted\nsatellites · satellite tracking · orbits · space\n🎧 Passage (Waiting) – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Passage (Waiting)"
       },
@@ -132,7 +152,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "every dot is an airliner that was in the air when this was taken\n[air traffic] [flight tracker] [airplanes] [aviation]\n🎧 Won't Be the Same Again – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Won't Be the Same Again: link in bio"
       },
@@ -179,7 +209,17 @@
         "kw": "line"
       },
       "cover_at_ms": 2000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "this is what right now looks like\nflight tracking · air traffic · ads-b · data visualization\n🎧 Myth of Sisyphus – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
@@ -226,7 +266,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the count on screen is every plane tracked there\n[air traffic] [flight tracker] [airplanes] [aviation]\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Notta Problem"
       },
