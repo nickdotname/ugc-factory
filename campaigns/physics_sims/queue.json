@@ -325,9 +325,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ff591ed6-4179-4f37-93bc-27adee830281",
           "last_error": null,
           "scheduled_for": "2026-12-11T21:13:00-05:00"
         }
@@ -336,7 +336,7 @@
         "instagram": "solved backwards from the drums: each wall it reaches is a hit you hear\n[bouncing ball] [circle] [gravity simulation] [satisfying]\n🎧 Prologue: Before – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
