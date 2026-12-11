@@ -270,9 +270,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2dfb7ce4-f512-4f3a-b547-5dec5454e4e7",
           "last_error": null,
           "scheduled_for": "2026-12-12T19:11:00-05:00"
         }
@@ -281,7 +281,7 @@
         "instagram": "the count on screen is every plane tracked there\n[air traffic] [flight tracker] [airplanes] [aviation]\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
