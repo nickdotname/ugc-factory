@@ -213,9 +213,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-41bd467d-68f6-4cc2-b4a4-911c8eeb9193",
           "last_error": null,
           "scheduled_for": "2026-12-12T16:59:00-05:00"
         }
@@ -224,7 +224,7 @@
         "instagram": "this is what right now looks like\nflight tracking · air traffic · ads-b · data visualization\n🎧 Myth of Sisyphus – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
