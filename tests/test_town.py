@@ -211,3 +211,45 @@ def test_the_hush_before_the_payoff():
     assert a[int(5.05 * sfx.SR):int(5.6 * sfx.SR)].max() > 0.1                        # the boom and the deflating whistle
     src = open(os.path.join(REPO, 'studio', 'town_video.py')).read()
     assert 'hush=(self.payoff / FPS - HUSH, self.payoff / FPS)' in src and 0.25 <= T.HUSH <= 0.6
+
+
+def _drawable(intro):
+    """A minimal Video, enough to call words(): no Blender, no audio, no voice."""
+    import numpy as np
+    v = T.Video.__new__(T.Video)
+    v.story = T.stories()['exposure']; v.name = 'exposure'; v.st = v.story
+    v.light = 'dusk'
+    v.intro = intro; v.intro_end = int(1.0 * T.FPS) if intro == 'town' else 0
+    v.steps = [8, 100, 186, 255]; v.payoff = 341
+    v.f_prem = T.font('Montserrat-ExtraBold.ttf', 66); v.f_label = T.font('Montserrat-ExtraBold.ttf', 92)
+    v.f_pay = T.font('Montserrat-ExtraBold.ttf', 70); v.f_intro = T.font('Montserrat-ExtraBold.ttf', 104)
+    v.f_credit = v.f_prem
+    v.prem_rows = T.wrap(v.story['premise'].lower(), v.f_prem, T.W - 180)
+    v.pay_rows = T.wrap(v.story['payoff'].lower(), v.f_pay, T.W - 220)
+    v.credit = '♪ x — close quarters'
+    return v
+
+
+def _bright(frame, y0, y1):
+    import numpy as np
+    return int((frame[y0:y1].max(axis=2) > 170).sum())
+
+
+def test_in_this_town_intro_cold_opens_then_reveals_the_premise():
+    """intro=town opens on the 'in this town…' card with the premise hidden, then the premise takes the top and the
+    card is gone by intro_end; the step pills wait out the cold open. intro=none leaves the premise up from frame 0."""
+    import numpy as np
+    bg = np.zeros((T.H, T.W, 3), np.uint8)
+    top, card = (T.SAFE_TOP, T.SAFE_TOP + 300), (860, 1020)
+
+    v = _drawable('town')
+    f0 = v.words(0, __import__('PIL.Image', fromlist=['Image']).fromarray(bg.copy()))
+    assert _bright(f0, *card) > 500 and _bright(f0, *top) < 50          # the card is up, the premise is not
+    assert _bright(f0, 1180, 1360) < 50                                  # no step pill during the cold open
+    fe = v.words(v.intro_end, __import__('PIL.Image', fromlist=['Image']).fromarray(bg.copy()))
+    assert _bright(fe, *top) > 500 and _bright(fe, *card) < 50          # the premise has the top, the card is gone
+
+    n = _drawable('none')
+    assert n.intro_end == 0
+    g0 = n.words(0, __import__('PIL.Image', fromlist=['Image']).fromarray(bg.copy()))
+    assert _bright(g0, *top) > 500 and _bright(g0, *card) < 50          # premise up from frame 0, no cold-open card

@@ -2,6 +2,10 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-11: what.if.town **"in this town…" cold-open intro** — `intro` knob (town 1 : none 2, an A/B) in
+  `studio/town_video.py`: opens on a centred "in this town…" card for the first second, cross-fades to the premise,
+  narrator opens on the same line; pills wait out the card. Trial per Dylan ("should probably try in this town intros");
+  read retention over 3-4 nights before changing the weight. [[research/what-if-town]] §8. Test in tests/test_town.py.
 - 2026-12-10 (eve): band-account CTAs reframed from "stream / link in bio" to **saving** (cq_band, cq_producer,
   closequarters end card, nick_studio) — saves are weighted ~3x raw streams and Listeners Collection is stuck at 4.6%
   ([[conversion-2026-12]]). Band accounts only; niche loopers untouched. Benefit framing ("save it so it comes back"),
