@@ -264,9 +264,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-61334af3-049b-4d0a-b46f-63efd7aa9ada",
           "last_error": null,
           "scheduled_for": "2026-12-11T19:31:00-05:00"
         }
@@ -275,7 +275,7 @@
         "instagram": "the k in the code is the kick drum\ncode art · generative art · python art · math art\n🎧 Suspended – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nlink in bio to stream Suspended"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
