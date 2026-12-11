@@ -50,7 +50,8 @@
    "ask": [
     "flip",
     "sure",
-    "which"
+    "which",
+    "dare"
    ],
    "phase": [
     "pct",
@@ -2660,6 +2661,192 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_illusion_707614.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 707614,
+   "window": [
+    116.89,
+    130.6
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "umbrella",
+    "palette": "candy",
+    "ask": "flip",
+    "phase": "pct",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.52,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_illusion_139427.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "illusion",
+   "seed": 139427,
+   "window": [
+    99.48,
+    119.15
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "mug",
+    "palette": "ember",
+    "ask": "flip",
+    "phase": "pct",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "prologue",
+   "file": "prologue_s07_illusion_99072.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "illusion",
+   "seed": 99072,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "helix",
+    "palette": "candy",
+    "ask": "sure",
+    "phase": "secs",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_illusion_521635.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 521635,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "ember",
+    "phase": "pct",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_illusion_43364.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 43364,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "acid",
+    "phase": "secs",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_illusion_840729.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "illusion",
+   "seed": 840729,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "stripes",
+    "palette": "ice",
+    "phase": "pct",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -2684,6 +2871,12 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   },
+   "ask": {
+    "dare": 3.0,
+    "flip": 1.0,
+    "sure": 1.0,
+    "which": 1.0
    }
   }
  },
@@ -2735,6 +2928,7 @@
     "ice"
    ],
    "ask": [
+    "dare",
     "flip",
     "sure",
     "which"

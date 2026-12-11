@@ -19642,6 +19642,67 @@
     "notta_a1"
    ],
    "clip": "hook_29.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "fixation",
+   "file": "fixation_fixation_b1-1_lofi_487319.mp4",
+   "song": "fixation",
+   "section": "fixation_b1-1",
+   "style": "lofi",
+   "seed": 487319,
+   "window": [
+    105.05,
+    113.04
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     105.05,
+     113.04
+    ],
+    "scenes": [
+     "pop",
+     "flat",
+     "rainbow",
+     "flat"
+    ],
+    "people": [
+     "b"
+    ],
+    "footage": [
+     "fixation_b1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "chrome": "win95",
+    "wall": "grad",
+    "theme": "wine",
+    "pop": "3",
+    "tint": "0.0",
+    "pace": "1",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "fixation_b1"
+   ],
+   "segments": [
+    [
+     "fixation_b1",
+     105.05,
+     113.08
+    ]
+   ],
+   "clip": "hook_26.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",

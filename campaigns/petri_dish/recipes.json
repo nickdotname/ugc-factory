@@ -2107,6 +2107,211 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_alife_900504.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "alife",
+   "seed": 900504,
+   "window": [
+    33.71,
+    49.5
+   ],
+   "plan": null,
+   "knobs": {
+    "palette": "gold",
+    "steps": "1",
+    "goal": "food",
+    "meals": "4",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.51,
+    "drums": 0.5,
+    "bass": 0.49,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_satisfy_247251.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "satisfy",
+   "seed": 247251,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": {
+    "material": "black",
+    "bar": "comb",
+    "disturb": "swirl",
+    "turn_s": 3.51,
+    "disturb_at": 1.12,
+    "settle": 0.525,
+    "turns": 4.0,
+    "taken": 0,
+    "poured": 0,
+    "line": "every scratch smooths out eventually",
+    "s_per_frame": 0.553
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "black",
+    "bar": "comb",
+    "disturb": "swirl",
+    "line": "top",
+    "opener": "sweep",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_satisfy_231047.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "satisfy",
+   "seed": 231047,
+   "window": [
+    39.07,
+    49.93
+   ],
+   "plan": {
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "scoop",
+    "turn_s": 4.342,
+    "disturb_at": 1.341,
+    "settle": 0.04,
+    "turns": 2.0,
+    "taken": 244108,
+    "poured": 0,
+    "line": "",
+    "s_per_frame": 0.658
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "scoop",
+    "line": "none",
+    "opener": "sweep",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.59,
+    "bass": 0.51,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "talk",
+   "file": "talk_s07_satisfy_905657.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "satisfy",
+   "seed": 905657,
+   "window": [
+    141.65,
+    157.39
+   ],
+   "plan": {
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "scoop",
+    "turn_s": 3.934,
+    "disturb_at": 1.341,
+    "settle": 0.342,
+    "turns": 3.0,
+    "taken": 244407,
+    "poured": 0,
+    "line": "slowly, then all at once",
+    "s_per_frame": 0.58
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "scoop",
+    "line": "top",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.25,
+    "drums": 0.84,
+    "bass": 0.68,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_satisfy_900583.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "satisfy",
+   "seed": 900583,
+   "window": [
+    88.75,
+    100.13
+   ],
+   "plan": {
+    "material": "black",
+    "petals": 12,
+    "beats_a_petal": 2,
+    "overlap": 2.0,
+    "line": "the same path, every time",
+    "s_per_frame": 0.534
+   },
+   "knobs": {
+    "scene": "sisyphus",
+    "material": "black",
+    "line": "top",
+    "opener": "sweep",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.71,
+    "bass": 0.69,
+    "other": 0.58
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -2134,8 +2339,8 @@
     "sisyphus": 2.0
    },
    "material": {
-    "black": 1.0,
-    "foam": 3.0,
+    "black": 2.0,
+    "foam": 1.0,
     "pink": 2.0,
     "sand": 3.0
    },

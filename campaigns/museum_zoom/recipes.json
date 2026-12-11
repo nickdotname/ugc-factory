@@ -1853,6 +1853,114 @@
     "aic:14650"
    ],
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "talk",
+   "file": "talk_s01_zoom_571908.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "zoom",
+   "seed": 571908,
+   "window": [
+    36.51,
+    44.38
+   ],
+   "plan": null,
+   "knobs": {
+    "work": "cleveland:107276",
+    "dive": "glide",
+    "mark": "none",
+    "wall": "gallery",
+    "tour": "two",
+    "build": "tiles",
+    "hook": "who",
+    "opener": "sweep",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.88,
+    "bass": 0.74,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "cleveland:107276"
+   ],
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_artplay_437310.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "artplay",
+   "seed": 437310,
+   "window": [
+    215.87,
+    224.76
+   ],
+   "plan": {
+    "play": "restyle",
+    "hook": "which version would you hang?"
+   },
+   "knobs": {
+    "play": "restyle",
+    "work": "aic:18951",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.61,
+    "bass": 0.81,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "aic:18951"
+   ],
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "talk",
+   "file": "talk_s07_artplay_598580.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "artplay",
+   "seed": 598580,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "play": "reveal",
+    "hook": "name this painting before it is clear"
+   },
+   "knobs": {
+    "play": "reveal",
+    "work": "cleveland:130650",
+    "opener": "sweep",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "cleveland:130650"
+   ],
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {

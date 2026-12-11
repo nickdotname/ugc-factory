@@ -21399,6 +21399,123 @@
    },
    "lyrics_proven": true,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_producer_434609.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "producer",
+   "seed": 434609,
+   "window": [
+    59.71,
+    77.49
+   ],
+   "plan": {
+    "story": "build",
+    "first": "Drums",
+    "steps": [
+     [
+      59.71,
+      [
+       "Drums"
+      ],
+      "DRUMS ONLY"
+     ],
+     [
+      62.673,
+      [
+       "Bass",
+       "Drums"
+      ],
+      "+ BASS"
+     ],
+     [
+      64.154,
+      [
+       "Bass",
+       "Drums",
+       "Other"
+      ],
+      "+ INSTRUMENTS"
+     ],
+     [
+      65.636,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "FULL MIX"
+     ]
+    ],
+    "drop": 65.636,
+    "line": "built up from the drums, one part at a time",
+    "pal": [
+     [
+      250,
+      250,
+      250
+     ],
+     [
+      255,
+      210,
+      60
+     ],
+     [
+      90,
+      220,
+      160
+     ],
+     [
+      255,
+      120,
+      200
+     ]
+    ],
+    "bg": [
+     12,
+     13,
+     17
+    ],
+    "punch": 0.015,
+    "caption": "inter",
+    "segs": [
+     [
+      59.71,
+      [
+       null,
+       110
+      ],
+      0,
+      []
+     ]
+    ],
+    "hook": "built up from the drums, one part at a time",
+    "hook_angle": "story",
+    "hook_mode": "story",
+    "faces": true,
+    "face_block": 5
+   },
+   "knobs": {
+    "story": "build",
+    "colours": "1",
+    "first": "Drums",
+    "punch": "0.015",
+    "caption": "inter",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.87,
+    "bass": 0.64,
+    "other": 0.65
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",

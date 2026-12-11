@@ -2582,6 +2582,169 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_earth_514324.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "earth",
+   "seed": 514324,
+   "window": [
+    136.79,
+    145.36
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "marble",
+    "spin": "slow",
+    "hook": "question",
+    "place": "Amsterdam",
+    "opener": "none",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.61,
+    "bass": 0.73,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_earth_861717.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "earth",
+   "seed": 861717,
+   "window": [
+    140.29,
+    147.17
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "fact",
+    "place": "San Francisco",
+    "opener": "none",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.62,
+    "bass": 0.97,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_earth_666053.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "earth",
+   "seed": 666053,
+   "window": [
+    159.99,
+    170.52
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "marble",
+    "spin": "slow",
+    "hook": "fact",
+    "place": "Toronto",
+    "opener": "none",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.61,
+    "bass": 0.32,
+    "other": 0.49
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s02_earth_581667.mp4",
+   "song": "recess-rewind",
+   "section": "s02",
+   "style": "earth",
+   "seed": 581667,
+   "window": [
+    17.83,
+    35.57
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "quakes",
+    "palette": "night",
+    "spin": "slow",
+    "hook": "question",
+    "opener": "ticker",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_earth_480431.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "earth",
+   "seed": 480431,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "satellites",
+    "palette": "marble",
+    "spin": "slow",
+    "hook": "fact",
+    "opener": "ticker",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -2597,14 +2760,13 @@
     "question": 2.0
    },
    "place": {
-    "London": 72.0,
-    "Paris": 57.0,
-    "Frankfurt": 76.0,
-    "Amsterdam": 53.0,
-    "New York": 114.0,
-    "San Francisco": 46.0,
-    "Miami": 55.0,
-    "Toronto": 47.0
+    "Paris": 64.0,
+    "Frankfurt": 75.0,
+    "Amsterdam": 64.0,
+    "New York": 110.0,
+    "Chicago": 81.0,
+    "San Francisco": 54.0,
+    "Toronto": 51.0
    },
    "credit": {
     "persistent": 2.0,
@@ -2637,13 +2799,12 @@
     "question"
    ],
    "place": [
-    "London",
     "Paris",
     "Frankfurt",
     "Amsterdam",
     "New York",
+    "Chicago",
     "San Francisco",
-    "Miami",
     "Toronto"
    ],
    "opener": [

@@ -1837,6 +1837,61 @@
     ]
    ],
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_glitch_537189.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "glitch",
+   "seed": 537189,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "transition",
+    "accent": "blocks",
+    "tone": "night",
+    "pace": "2",
+    "label": "none",
+    "opener": "progress",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "commons:File:Launch Replays of Antares Rocket with Cygnus OA-8 from Wallops.webm",
+    "svs:5616"
+   ],
+   "segments": [
+    [
+     "svs:5616",
+     46.2,
+     51.9
+    ],
+    [
+     "commons:File:Launch Replays of Antares Rocket with Cygnus OA-8 from Wallops.webm",
+     192.87,
+     197.43
+    ],
+    [
+     "svs:5616",
+     46.73,
+     51.3
+    ]
+   ],
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {

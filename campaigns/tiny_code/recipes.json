@@ -1711,6 +1711,166 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_tinycode_601248.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "tinycode",
+   "seed": 601248,
+   "window": [
+    140.29,
+    147.17
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "seeds",
+    "palette": "ice",
+    "glow": "1.0",
+    "trail": "0.55",
+    "opener": "peek",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.62,
+    "bass": 0.97,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_tinycode_328938.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "tinycode",
+   "seed": 328938,
+   "window": [
+    135.61,
+    144.18
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "metaballs",
+    "palette": "neon",
+    "glow": "1.5",
+    "trail": "0.0",
+    "opener": "none",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.6,
+    "bass": 0.77,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_tinycode_247290.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "tinycode",
+   "seed": 247290,
+   "window": [
+    92.6,
+    118.77
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "tiles",
+    "palette": "sunset",
+    "glow": "0.6",
+    "trail": "0.0",
+    "opener": "fast",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.54,
+    "bass": 0.49,
+    "other": 0.71
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_tinycode_717717.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "tinycode",
+   "seed": 717717,
+   "window": [
+    149.34,
+    172.11
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "sunflower",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.0",
+    "opener": "peek",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.66,
+    "bass": 0.32,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "suspended",
+   "file": "suspended_s05_tinycode_351870.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "tinycode",
+   "seed": 351870,
+   "window": [
+    98.79,
+    104.94
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "knot",
+    "palette": "sunset",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "fast",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.57,
+    "bass": 0.26,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {

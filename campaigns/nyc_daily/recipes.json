@@ -1524,6 +1524,44 @@
     "pexels:34737123"
    ],
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_nyc_120805.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "nyc",
+   "seed": 120805,
+   "window": [
+    66.99,
+    73.85
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "walk",
+    "mood": "snow",
+    "look": "clean",
+    "pace": "bar",
+    "hook": "the buildings never get old",
+    "opener": "rec",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.64,
+    "bass": 0.61,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "pexels:19332990",
+    "pexels:30288221",
+    "pexels:5834559"
+   ],
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {

@@ -111,6 +111,10 @@
    "reveal": [
     "beat",
     "none"
+   ],
+   "set": [
+    "card",
+    "poster"
    ]
   }
  },
@@ -1726,6 +1730,76 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "talk",
+   "file": "talk_s01_notes_her_430393.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "notes_her",
+   "seed": 430393,
+   "window": [
+    32.99,
+    44.79
+   ],
+   "plan": {
+    "caption": "i don't need closure i need the last word and a new haircut",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h042",
+    "kind": "self",
+    "look": "rainbow",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.89,
+    "bass": 0.74,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_notes_her_44729.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "notes_her",
+   "seed": 44729,
+   "window": [
+    80.87,
+    87.89
+   ],
+   "plan": {
+    "caption": "being a girl is buying a candle that smells like a place you've never been and getting emotional about it",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h018",
+    "kind": "self",
+    "look": "blush",
+    "ink": "black",
+    "face": "strong",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.8,
+    "bass": 0.61,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -1747,6 +1821,10 @@
    "reveal": {
     "beat": 3.0,
     "none": 1.0
+   },
+   "set": {
+    "card": 1.0,
+    "poster": 0.0
    }
   }
  },
@@ -1756,12 +1834,10 @@
     "h001",
     "h009",
     "h018",
-    "h028",
     "h032",
     "h034",
     "h037",
     "h042",
-    "h071",
     "h075"
    ],
    "kind": [
@@ -1788,6 +1864,10 @@
    "reveal": [
     "beat",
     "none"
+   ],
+   "set": [
+    "card",
+    "poster"
    ]
   }
  }

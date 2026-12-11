@@ -3450,6 +3450,260 @@
     ]
    ],
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_toon_169774.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "toon",
+   "seed": 169774,
+   "window": [
+    83.11,
+    92.28
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "kick",
+    "stutter": "off",
+    "wash": "cream",
+    "frame": "card",
+    "caption": "words",
+    "opener": "punch",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.29,
+    "bass": 0.28,
+    "other": 0.94
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:jazz-rhythm-1930"
+   ],
+   "segments": [
+    [
+     "silent:jazz-rhythm-1930",
+     100.47,
+     101.57
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     335.97,
+     337.47
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     218.5,
+     220.07
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     335.97,
+     337.5
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     336.1,
+     337.63
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     336.1,
+     337.67
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     100.07,
+     101.6
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     99.97,
+     101.53
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     100.0,
+     100.87
+    ]
+   ],
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_toon_279281.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "toon",
+   "seed": 279281,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "cut",
+    "stutter": "off",
+    "wash": "ink",
+    "frame": "card",
+    "caption": "hook",
+    "opener": "none",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:FireBugs1930Talkartoon",
+    "silent:flip-the-frog-4x-04-bulloney"
+   ],
+   "segments": [
+    [
+     "silent:FireBugs1930Talkartoon",
+     200.2,
+     201.87
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     67.87,
+     69.13
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     89.83,
+     91.1
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     159.3,
+     160.53
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     310.47,
+     311.73
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     253.2,
+     254.47
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     253.17,
+     254.43
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     67.7,
+     68.93
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     253.03,
+     254.3
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     89.97,
+     91.23
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     159.33,
+     160.57
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     159.37,
+     160.63
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     67.83,
+     69.1
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     159.33,
+     160.6
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     310.5,
+     311.73
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     89.83,
+     91.1
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     200.47,
+     201.73
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     90.03,
+     91.27
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     309.5,
+     310.77
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     67.87,
+     69.13
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     67.87,
+     69.13
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     67.73,
+     68.97
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     90.0,
+     91.27
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     159.37,
+     160.63
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     309.57,
+     310.8
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     199.07,
+     200.6
+    ]
+   ],
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -3475,7 +3729,7 @@
     "card": 4.0
    },
    "caption": {
-    "words": 4.0,
+    "words": 0.0,
     "hook": 3.0,
     "none": 0.0
    },

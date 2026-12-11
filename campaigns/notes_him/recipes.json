@@ -150,6 +150,10 @@
    "reveal": [
     "beat",
     "none"
+   ],
+   "set": [
+    "card",
+    "poster"
    ]
   }
  },
@@ -1692,6 +1696,76 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_notes_him_564142.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "notes_him",
+   "seed": 564142,
+   "window": [
+    133.41,
+    141.98
+   ],
+   "plan": {
+    "caption": "my love language is you holding my phone while i try the same trick for an hour",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m086",
+    "kind": "self",
+    "look": "meadow",
+    "ink": "white",
+    "face": "tall",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.73,
+    "bass": 0.68,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_notes_him_337202.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "notes_him",
+   "seed": 337202,
+   "window": [
+    25.72,
+    46.33
+   ],
+   "plan": {
+    "caption": "yo bro you got a charger?",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "m095",
+    "kind": "friend",
+    "look": "meadow",
+    "ink": "white",
+    "face": "tall",
+    "set": "card",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.31,
+    "bass": 0.15,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "offers": {
@@ -1727,7 +1801,6 @@
     "m049",
     "m050",
     "m051",
-    "m052",
     "m055",
     "m057",
     "m058",
@@ -1735,7 +1808,6 @@
     "m060",
     "m061",
     "m063",
-    "m065",
     "m068",
     "m071",
     "m072",
@@ -1783,6 +1855,10 @@
    "reveal": [
     "beat",
     "none"
+   ],
+   "set": [
+    "card",
+    "poster"
    ]
   }
  },
@@ -1806,6 +1882,10 @@
    "reveal": {
     "beat": 3.0,
     "none": 1.0
+   },
+   "set": {
+    "card": 1.0,
+    "poster": 0.0
    }
   }
  }

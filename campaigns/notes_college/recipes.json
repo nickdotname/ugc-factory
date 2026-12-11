@@ -95,6 +95,10 @@
    "reveal": [
     "beat",
     "none"
+   ],
+   "set": [
+    "card",
+    "poster"
    ]
   }
  },
@@ -1239,6 +1243,41 @@
    },
    "lyrics_proven": true,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_notes_college_592914.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "notes_college",
+   "seed": 592914,
+   "window": [
+    108.95,
+    126.09
+   ],
+   "plan": {
+    "caption": "one couch, three roommates and a guy who's been \"visiting\" since september. he pays for nothing. he gets the couch",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "c055",
+    "kind": "friend",
+    "look": "sky",
+    "ink": "black",
+    "face": "strong",
+    "set": "card",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.79,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -1261,6 +1300,10 @@
    "reveal": {
     "beat": 3.0,
     "none": 1.0
+   },
+   "set": {
+    "card": 1.0,
+    "poster": 0.0
    }
   }
  },
@@ -1269,11 +1312,9 @@
    "line": [
     "c011",
     "c012",
-    "c013",
     "c015",
     "c017",
     "c018",
-    "c022",
     "c027",
     "c028",
     "c030",
@@ -1318,6 +1359,10 @@
    "reveal": [
     "beat",
     "none"
+   ],
+   "set": [
+    "card",
+    "poster"
    ]
   }
  }

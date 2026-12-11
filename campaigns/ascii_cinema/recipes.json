@@ -145,7 +145,8 @@
     "station",
     "saturn",
     "crossing",
-    "spill"
+    "spill",
+    "dragon"
    ],
    "opener": [
     "none",
@@ -2289,6 +2290,84 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_cover_866997.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "cover",
+   "seed": 866997,
+   "window": [
+    108.95,
+    124.38
+   ],
+   "plan": {
+    "window": [
+     108.95,
+     124.38
+    ],
+    "piece": "rally",
+    "band": false,
+    "trial": false,
+    "title": "Night rally",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "rally",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.79,
+    "bass": 0.54,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_cover_427551.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "cover",
+   "seed": 427551,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": {
+    "window": [
+     82.82,
+     97.95
+    ],
+    "piece": "record",
+    "band": false,
+    "trial": false,
+    "title": "Side A",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "record",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -2337,6 +2416,7 @@
     "saturn": 7.0,
     "crossing": 9.0,
     "spill": 7.0,
+    "dragon": 7.0,
     "great_wave": 2.0,
     "blue_marble": 2.0,
     "wheat_cypresses": 1.0,
@@ -2420,6 +2500,7 @@
     "saturn",
     "crossing",
     "spill",
+    "dragon",
     "great_wave",
     "blue_marble",
     "wheat_cypresses",

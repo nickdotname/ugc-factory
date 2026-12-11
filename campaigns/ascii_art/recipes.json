@@ -97,7 +97,8 @@
     "spill",
     "rally",
     "station",
-    "saturn"
+    "saturn",
+    "dragon"
    ],
    "opener": [
     "none",
@@ -3089,6 +3090,195 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_ascii_818543.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "ascii",
+   "seed": 818543,
+   "window": [
+    59.71,
+    74.52
+   ],
+   "plan": {
+    "looks": {
+     "court_surface": "clay",
+     "court_rally": "doubles",
+     "court_kit": "0",
+     "court_crowd": "2",
+     "pixel_camera": "left",
+     "pixel_zoom": "wide"
+    }
+   },
+   "knobs": {
+    "scene": "court",
+    "pixel_cuts": "none",
+    "pixel_sky": "night",
+    "pixel_weather": "clear",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.87,
+    "bass": 0.64,
+    "other": 0.68
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_ascii_898869.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "ascii",
+   "seed": 898869,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "galaxy",
+    "ramp": "blocks",
+    "palette": "sunset",
+    "layout": "code",
+    "sparks": "1.0",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s02_cover_ascii_341692.mp4",
+   "song": "recess-rewind",
+   "section": "s02",
+   "style": "cover_ascii",
+   "seed": 341692,
+   "window": [
+    17.83,
+    35.57
+   ],
+   "plan": {
+    "window": [
+     17.83,
+     32.52
+    ],
+    "piece": "rally",
+    "band": false,
+    "trial": false,
+    "title": "Night rally",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "rally",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_cover_ascii_294605.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "cover_ascii",
+   "seed": 294605,
+   "window": [
+    67.41,
+    78.87
+   ],
+   "plan": {
+    "window": [
+     67.41,
+     78.87
+    ],
+    "piece": "crossing",
+    "band": false,
+    "trial": false,
+    "title": "Crossing",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "crossing",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.56,
+    "bass": 0.93,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-11",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_cover_ascii_99569.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 99569,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": {
+    "window": [
+     42.02,
+     57.45
+    ],
+    "piece": "station",
+    "band": false,
+    "trial": false,
+    "title": "Platform",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "station",
+    "opener": "print",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -3151,8 +3341,6 @@
    },
    "credit": {
     "persistent": 2.0,
-    "end": 2.0,
-    "both": 2.0,
     "none": 1.0
    }
   },
@@ -3160,6 +3348,7 @@
    "scene": {
     "crossing": 9.0,
     "spill": 7.0,
+    "dragon": 7.0,
     "rally": 8.0,
     "station": 8.0,
     "saturn": 7.0,
@@ -3246,8 +3435,6 @@
    ],
    "credit": [
     "persistent",
-    "end",
-    "both",
     "none"
    ]
   },
@@ -3255,6 +3442,7 @@
    "scene": [
     "crossing",
     "spill",
+    "dragon",
     "rally",
     "station",
     "saturn",
