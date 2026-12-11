@@ -95,7 +95,17 @@
         "kw": "line"
       },
       "cover_at_ms": 10500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "psychedelic_station_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "it never draws the same frame twice\ntunnel visuals · psychedelic art · trippy visuals · music visualizer\n🎧 Evil Close Quarters – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nlink in bio to stream Evil Close Quarters"
       },
@@ -142,12 +152,22 @@
         "kw": "brackets"
       },
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "psychedelic_station_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-15T17:53:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "scattered dust, then one ring a beat\n[mandala] [satisfying] [generative art] [psychedelic art]\n🎧 Notta Problem – @close__quarters #satisfying #mandala #generativeart #psychedelicart #oddlysatisfying\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
