@@ -112,6 +112,7 @@ class Video:
         self.name = K.pick('story', sorted(bank), r)
         self.light = K.pick('light', ['day', 'golden', 'dusk'], r, weights=[3, 2, 1])
         self.voice = K.pick('voice', ['on'], r)                 # 2026-12-02 Dylan: every what.if.town video has the voice-over
+        self.intro = K.pick('intro', ['town', 'none'], r, weights=[1, 2])   # 2026-12-10 trial: a cold-open "in this town…" card, then the premise reveals
         a = audio.load(self.slug, t0, t1); self.n = n = a['n']
         self.kick = audio.hits(a['kicks'], n, 6.0)
         self.beats = [(b, int(round(fr))) for b, fr in a['beats'] if 0 <= fr < n]
@@ -125,7 +126,8 @@ class Video:
         song = json.load(open(os.path.join(song_dir, 'song.json')))
         self.credit = '♪ %s — %s' % (song.get('title', self.slug).lower(), song.get('artist', 'Close Quarters').lower())
         self.f_prem = font('Montserrat-ExtraBold.ttf', 66); self.f_label = font('Montserrat-ExtraBold.ttf', 92)
-        self.f_pay = font('Montserrat-ExtraBold.ttf', 70)
+        self.f_pay = font('Montserrat-ExtraBold.ttf', 70); self.f_intro = font('Montserrat-ExtraBold.ttf', 104)
+        self.intro_end = int(1.0 * FPS) if self.intro == 'town' else 0   # the cold-open card holds ~1 s, then cross-fades to the premise
         sans = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
         self.f_credit = ImageFont.truetype(sans, 30) if os.path.exists(sans) else font('Figtree.ttf', 30)
         self.prem_rows = wrap(self.story['premise'].lower(), self.f_prem, W - 180)
@@ -137,10 +139,11 @@ class Video:
         """The premise read aloud from 0.1 s (over the first steps), the payoff line at the payoff: True, or None."""
         import voice as narr
         self.vdir = tempfile.mkdtemp(prefix='town-voice-')
+        lead = ('in this town… ' + self.story['premise']) if self.intro == 'town' else self.story['premise']   # the voice opens on the cold-open card
         try:
-            wav, dur, _w = narr.speak(self.story['premise'], voice=narr.VOICES['lowpoly_stories'], out_wav=os.path.join(self.vdir, 'premise.wav'))
-            if dur > 4.2:
-                wav, dur, _w = narr.speak(self.story['premise'], voice=narr.VOICES['lowpoly_stories'], speed=min(1.3, dur / 3.8), out_wav=os.path.join(self.vdir, 'premise.wav'))
+            wav, dur, _w = narr.speak(lead, voice=narr.VOICES['lowpoly_stories'], out_wav=os.path.join(self.vdir, 'premise.wav'))
+            if dur > 4.6:
+                wav, dur, _w = narr.speak(lead, voice=narr.VOICES['lowpoly_stories'], speed=min(1.3, dur / 4.1), out_wav=os.path.join(self.vdir, 'premise.wav'))
             pw, pd, _ = narr.speak(self.story.get('say_payoff') or self.story['payoff'], voice=narr.VOICES['lowpoly_stories'], out_wav=os.path.join(self.vdir, 'payoff.wav'))
         except narr.VoiceUnavailable as exc:
             print('no voice tonight: %s' % exc, flush=True); self.voice = K.CHOSEN['voice'] = 'off'; self.cleanup(); return None
@@ -304,20 +307,37 @@ class Video:
         if s != 1.0: layer = layer.resize((max(1, int(layer.width * s)), max(1, int(layer.height * s))), Image.BICUBIC)
         im.alpha_composite(layer, (int(W / 2 - layer.width / 2), int(y - layer.height / 2)))
 
+    def _fade_text(self, im, rows, fnt, y, a, line_h=80):
+        """Draw centered rows onto `im` at opacity a (0..1); the cold open and the premise cross-fade with this."""
+        if a <= 0: return im
+        layer = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
+        yy = y
+        for row in rows:
+            self.text(d, (W / 2, yy), row, fnt, (255, 255, 255)); yy += line_h
+        if a < 1:
+            layer.putalpha(layer.getchannel('A').point(lambda v: int(v * a)))
+        return Image.alpha_composite(im, layer)
+
     def words(self, i, im):
-        im = im.convert('RGBA'); d = ImageDraw.Draw(im)
-        # the premise: whole, at the top, from frame 0 to the end (the cover asks the question; a late viewer still knows it)
-        y = SAFE_TOP + 70
-        for row in self.prem_rows:
-            self.text(d, (W / 2, y), row, self.f_prem, (255, 255, 255)); y += 80
-        cur = [k for k, f in enumerate(self.steps) if f <= i]
-        if i >= self.payoff:
-            self.pill(im, i, self.payoff, self.pay_rows, self.f_pay, (255, 214, 64), fg=(30, 24, 40), y=1270)
-        elif i >= self.payoff - int(HUSH * FPS):
-            pass                                                        # the hush: an empty beat before the payoff
-        elif cur:
-            k = cur[-1]; label = self.st['steps'][k].upper()
-            self.pill(im, i, self.steps[k], wrap(label, self.f_label, W - 260), self.f_label, PILL[self.light], y=1270)
+        im = im.convert('RGBA')
+        # a cold-open "in this town…" card (intro trial, 2026-12-10) cross-fades into the premise; without it the premise
+        # is up whole from frame 0 (the cover asks the question; a late viewer still knows it).
+        if self.intro == 'town' and i < self.intro_end:
+            fade = 1.0 if i <= self.intro_end - 8 else max(0.0, (self.intro_end - i) / 8.0)
+            prem_a = max(0.0, min(1.0, (i - (self.intro_end - 8)) / 8.0))
+            im = self._fade_text(im, self.prem_rows, self.f_prem, SAFE_TOP + 70, prem_a)
+            im = self._fade_text(im, ['in this town…'], self.f_intro, 940, fade, line_h=0)
+        else:
+            im = self._fade_text(im, self.prem_rows, self.f_prem, SAFE_TOP + 70, 1.0)
+        if i >= self.intro_end:                                         # the step/payoff pills wait out the cold open
+            cur = [k for k, f in enumerate(self.steps) if f <= i]
+            if i >= self.payoff:
+                self.pill(im, i, self.payoff, self.pay_rows, self.f_pay, (255, 214, 64), fg=(30, 24, 40), y=1270)
+            elif i >= self.payoff - int(HUSH * FPS):
+                pass                                                    # the hush: an empty beat before the payoff
+            elif cur:
+                k = cur[-1]; label = self.st['steps'][k].upper()
+                self.pill(im, i, self.steps[k], wrap(label, self.f_label, W - 260), self.f_label, PILL[self.light], y=1270)
         d = ImageDraw.Draw(im)
         d.text((W / 2, SAFE_BOTTOM - 24), self.credit, font=self.f_credit, fill=(255, 255, 255), anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0))
         return np.asarray(im.convert('RGB'))

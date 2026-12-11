@@ -277,3 +277,20 @@ we want is musicians, producers and fans: the people most likely to stay for the
    lands with the narrator. Coins clink, the counter's steps go "cha-ching".
 7. Narration: `say_payoff:` spells out what the voice should read ("eight hundred dollars"); the last step line ends
    before the hush.
+
+## 8. "In this town…" cold-open intro (2026-12-10, trial)
+
+Dylan: "what if town should probably try in this town intros." The account is `what.if.town`, so the town itself is
+the brand; "in this town…" is its signature. Rather than show the premise flat from frame 0, `intro: town` opens on a
+big centred **"in this town…"** card over the first second (the low-poly town already moving behind it), then
+cross-fades it out as the premise rises to its usual spot at the top and the step pills start. It's an open loop: the
+card promises the town's rule and the premise pays it off a beat later, which is the kind of 0-3 s hook the conversion
+research (see [[playbooks/conversion-2026-12]]) wants most. The narrator opens on "in this town… " then reads the
+premise, so sound and card land together.
+
+Shipped as an **A/B** (`intro` knob, town 1 : none 2 in `town_video.py`) so we can read it against the no-intro look
+before dialling up — `intro: none` is the old premise-from-frame-0 cover, untouched. The cold open moves the thumbnail
+(frame 0) from the premise to "in this town…"; if the no-intro arm keeps winning on retention we drop the weight back
+to 0, if the intro wins we raise it. Pills and the premise only appear once the card clears (`i >= intro_end`, 1 s), so
+the first second is the card alone. Caption is still the premise (unchanged). Check 3-4 nights of `render-lowpoly_stories-*`
+view/retention before changing the weight.
