@@ -1110,6 +1110,80 @@
       "caption_knobs": {
         "kw": "none"
       }
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-11T08:32:16.523396Z",
+      "item_id": "23faa42d-9e18-4f8f-a596-6bd84cdd811e",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "every outline is just circles turning inside circles. enough of them and you get a coastline\n🎧 Evil Close Quarters – @close__quarters #geography #maps #fourier #mathart #countries",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "every outline is just circles turning inside circles. enough of them and you get a coastline\nfourier series · epicycles · math animation · maps\n🎧 Evil Close Quarters – @close__quarters #geography #maps #fourier #mathart #countries\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.57,
+        "anchor_y": 0.499,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
+      "timestamp": "2026-12-11T08:32:16.523396Z",
+      "item_id": "6bca4885-68ed-443c-8efb-d61456f64f08",
+      "hook": "hook_07.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "two circles make a blob. a hundred and fifty make a country\n🎧 Notta Problem – @close__quarters #geography #maps #fourier #mathart #countries",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "two circles make a blob. a hundred and fifty make a country\nfourier series · epicycles · math animation · maps\n🎧 Notta Problem – @close__quarters #geography #maps #fourier #mathart #countries\n\nlink in bio to stream Notta Problem"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.564,
+        "anchor_y": 0.619,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
     }
   ]
 }

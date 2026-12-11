@@ -1,27 +1,74 @@
 {
-  "generated_at": "2026-12-10T19:53:49.959579Z",
+  "generated_at": "2026-12-11T08:32:16.523396Z",
   "items": [
     {
-      "id": "b9d81e19-9ddc-44f4-b848-ca7b1e7b7885",
-      "scheduled_for": "2026-12-10T18:22:00-05:00",
-      "rendered_at": "2026-12-10T19:53:49.959579Z",
-      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-10/b9d81e19-9ddc-44f4-b848-ca7b1e7b7885.mp4",
-      "caption": "two circles make a blob. a hundred and fifty make a country\n[fourier transform] [drawing with circles] [epicycles] [geography]\n🎧 Notta Problem – @close__quarters #geography #maps #fourier #mathart #countries",
+      "id": "23faa42d-9e18-4f8f-a596-6bd84cdd811e",
+      "scheduled_for": "2026-12-11T12:52:00-05:00",
+      "rendered_at": "2026-12-11T08:32:16.523396Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-11/23faa42d-9e18-4f8f-a596-6bd84cdd811e.mp4",
+      "caption": "every outline is just circles turning inside circles. enough of them and you get a coastline\nfourier series · epicycles · math animation · maps\n🎧 Evil Close Quarters – @close__quarters #geography #maps #fourier #mathart #countries",
       "title": null,
       "parts": {
-        "hook": "hook_06.mp4",
+        "hook": "hook_02.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.668,
-        "anchor_y": 0.556,
+        "anchor_x": 0.57,
+        "anchor_y": 0.499,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {
+        "instagram": "every outline is just circles turning inside circles. enough of them and you get a coastline\nfourier series · epicycles · math animation · maps\n🎧 Evil Close Quarters – @close__quarters #geography #maps #fourier #mathart #countries\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "6bca4885-68ed-443c-8efb-d61456f64f08",
+      "scheduled_for": "2026-12-11T18:22:00-05:00",
+      "rendered_at": "2026-12-11T08:32:16.523396Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-11/6bca4885-68ed-443c-8efb-d61456f64f08.mp4",
+      "caption": "two circles make a blob. a hundred and fifty make a country\nfourier series · epicycles · math animation · maps\n🎧 Notta Problem – @close__quarters #geography #maps #fourier #mathart #countries",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.564,
+        "anchor_y": 0.619,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -35,82 +82,15 @@
       "variants": {},
       "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "line"
       },
       "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "fourier_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-31604db0-1828-4832-a563-e8c3eba7b3e2",
-          "last_error": null,
-          "scheduled_for": "2026-12-10T18:22:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "two circles make a blob. a hundred and fifty make a country\n[fourier transform] [drawing with circles] [epicycles] [geography]\n🎧 Notta Problem – @close__quarters #geography #maps #fourier #mathart #countries\n\nlink in bio to stream Notta Problem"
+        "instagram": "two circles make a blob. a hundred and fifty make a country\nfourier series · epicycles · math animation · maps\n🎧 Notta Problem – @close__quarters #geography #maps #fourier #mathart #countries\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "c6c9dd95-d21b-48e4-8744-017750e84b25",
-      "scheduled_for": "2026-12-11T12:52:00-05:00",
-      "rendered_at": "2026-12-10T19:53:49.959579Z",
-      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-10/c6c9dd95-d21b-48e4-8744-017750e84b25.mp4",
-      "caption": "Fourier said any closed shape is a sum of circles. here is a country to prove it\n🎧 Talk – @close__quarters #geography #maps #fourier #mathart #countries",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.495,
-        "anchor_y": 0.601,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Talk by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "fourier_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-329b7fa4-87cc-4558-abdc-add0b7b7a173",
-          "last_error": null,
-          "scheduled_for": "2026-12-11T12:52:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "Fourier said any closed shape is a sum of circles. here is a country to prove it\n🎧 Talk – @close__quarters #geography #maps #fourier #mathart #countries\n\nstream Talk: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
