@@ -8,8 +8,8 @@
    "what": "groove · swirl · sand",
    "posted": "2026-12-10T17:26:55.752703Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-09/bed3a878-15bf-4455-861c-d3e03bfb180e.mp4",
-   "score": 66.4,
-   "views": 6642,
+   "score": 66.5,
+   "views": 6647,
    "shares": 0,
    "saves": 0
   },
@@ -20,8 +20,8 @@
    "what": "groove · swirl · foam",
    "posted": "2026-12-10T21:52:49.736477Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-09/15aa5ec5-caf2-4b09-8850-89cb0783c4ab.mp4",
-   "score": 56.3,
-   "views": 5630,
+   "score": 56.7,
+   "views": 5668,
    "shares": 0,
    "saves": 0
   },
@@ -48,6 +48,18 @@
    "views": 419,
    "shares": 1,
    "saves": 6
+  },
+  {
+   "handle": "digital.petri.dish",
+   "song": "Notta Problem",
+   "style": "satisfy",
+   "what": "groove · swirl · pink",
+   "posted": "2026-12-11T02:16:47.771326Z",
+   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-10/3bd5035c-2169-4f7f-84fe-c108e33b491a.mp4",
+   "score": 28.9,
+   "views": 2490,
+   "shares": 0,
+   "saves": 1
   },
   {
    "handle": "rotation.illusions",
@@ -81,19 +93,7 @@
    "posted": "2026-12-10T19:37:07.245072Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-09/9f5a61bb-5219-4119-89d5-7c0d229bdc6f.mp4",
    "score": 25.4,
-   "views": 2541,
-   "shares": 0,
-   "saves": 0
-  },
-  {
-   "handle": "digital.petri.dish",
-   "song": "Notta Problem",
-   "style": "satisfy",
-   "what": "groove · swirl · pink",
-   "posted": "2026-12-11T02:16:47.771326Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-10/3bd5035c-2169-4f7f-84fe-c108e33b491a.mp4",
-   "score": 22.8,
-   "views": 2280,
+   "views": 2545,
    "shares": 0,
    "saves": 0
   }
