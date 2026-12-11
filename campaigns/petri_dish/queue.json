@@ -99,18 +99,18 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-12T12:24:00-05:00"
         }
       ],
       "captions": {
         "instagram": "a sisyphus table, simulated\n🎧 Evil Close Quarters – @close__quarters #sandtable #satisfying #oddlysatisfying #zengarden #simulation\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
