@@ -1,16 +1,16 @@
 # Repost by hand
 
-Yesterday's (2026-12-09, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
+Yesterday's (2026-12-10, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
 
 For each one you want: download the video (the link), post it from @close__quarters or @dylancantor23 as a **trial reel**, turn the clip's own sound to 0 and add the song from Instagram's music at the same part, so the reel carries the real track and its audio page. Caption: the song credit and up to 5 hashtags, no asks.
 
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | tiny.code.loops | Notta Problem | 1232 | 7 | 11 | - | tinycode metaballs | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-08/fcce4b76-22c2-4ebd-acdb-eef68a97ebf0.mp4) |
-| 2 | rotation.illusions | Prologue: Before | 5154 | 5 | 1 | - | illusion cloud · chair | [mp4](https://factory.nickbenak.com/v/render-illusions-2026-12-09/397c4cbb-9b1b-4f5b-a322-3de2558a387b.mp4) |
-| 3 | tiny.code.loops | Talk | 1848 | 1 | 12 | - | tinycode seeds | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-08/824d7e37-c5c0-489c-80d3-3776dc8b57a4.mp4) |
-| 4 | tiny.code.loops | Fixation | 1199 | 2 | 10 | - | tinycode sunflower | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-09/f70659c6-e5ee-48a5-991a-74c47cf94b00.mp4) |
-| 5 | tiny.code.loops | Myth of Sisyphus | 935 | 0 | 12 | - | tinycode knot | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-09/2b2eea9b-ba3d-40d2-9bd9-e78128ae21bf.mp4) |
-| 6 | physics.bounce.lab | Won't Be the Same Again | 136 | 4 | 0 | - | fluid heart · speed | [mp4](https://factory.nickbenak.com/v/render-physics_sims-2026-12-08/95bbcdda-5f73-470b-84ee-27416258ed13.mp4) |
-| 7 | digital.petri.dish | Notta Problem | 2540 | 0 | 0 | - | satisfy groove · swirl · black | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-08/24a64431-bbc3-4e78-b491-c986aaf60574.mp4) |
-| 8 | digital.petri.dish | Silver and Gold | 2463 | 0 | 0 | - | satisfy groove · scoop · pink | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-09/7ae8852f-6750-42b0-adf2-10b531ea3250.mp4) |
+| 1 | digital.petri.dish | Notta Problem | 6642 | 0 | 0 | - | satisfy groove · swirl · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-09/bed3a878-15bf-4455-861c-d3e03bfb180e.mp4) |
+| 2 | digital.petri.dish | Won't Be the Same Again | 5630 | 0 | 0 | - | satisfy groove · swirl · foam | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-09/15aa5ec5-caf2-4b09-8850-89cb0783c4ab.mp4) |
+| 3 | ascii.terminal.dreams | Evil Close Quarters | 1604 | 0 | 7 | - | cover_ascii tunnel | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-09/fd745b3f-dac8-45a5-bff6-0129a90f7cb9.mp4) |
+| 4 | tiny.code.loops | Prologue: Before | 419 | 1 | 6 | - | tinycode attractor | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-10/44f4e4bf-f6ef-4e20-9153-e274ca9bbc08.mp4) |
+| 5 | rotation.illusions | Recess (Rewind) | 1817 | 1 | 0 | - | illusion ames | [mp4](https://factory.nickbenak.com/v/render-illusions-2026-12-10/ca2dd576-4538-41de-8560-a3baeb39cc13.mp4) |
+| 6 | digital.petri.dish | Evil Close Quarters | 2541 | 0 | 0 | - | satisfy groove · swirl · foam | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-09/9f5a61bb-5219-4119-89d5-7c0d229bdc6f.mp4) |
+| 7 | digital.petri.dish | Notta Problem | 2280 | 0 | 0 | - | satisfy groove · swirl · pink | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-10/3bd5035c-2169-4f7f-84fe-c108e33b491a.mp4) |
+| 8 | eye.trick.lab | Passage (Waiting) | 1471 | 1 | 0 | - | stare colour · balloons | [mp4](https://factory.nickbenak.com/v/render-stare_lab-2026-12-10/6cb5593b-ca0b-44a4-854a-6bd22b12de80.mp4) |
