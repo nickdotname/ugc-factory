@@ -154,9 +154,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-112a281b-9698-45d6-a532-41ad2df8ec9c",
           "last_error": null,
           "scheduled_for": "2026-12-11T14:10:00-05:00"
         }
@@ -165,7 +165,7 @@
         "instagram": "your brain made a decision here without asking you\noptical illusion · visual illusion · perception · illusions\n🎧 Passage (Waiting) – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Passage (Waiting): link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
