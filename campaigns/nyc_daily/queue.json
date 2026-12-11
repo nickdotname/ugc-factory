@@ -1,4 +1,52 @@
 {
-  "generated_at": "2026-12-10T19:54:44.926227Z",
-  "items": []
+  "generated_at": "2026-12-11T08:32:21.180117Z",
+  "items": [
+    {
+      "id": "f02fdd27-1e58-4abc-87dc-e58d4c0bf82f",
+      "scheduled_for": "2026-12-11T18:15:00-05:00",
+      "rendered_at": "2026-12-11T08:32:21.180117Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-11/f02fdd27-1e58-4abc-87dc-e58d4c0bf82f.mp4",
+      "caption": "new york, cut to the beat\nnew york · nyc · city walk · nyc aesthetic\n🎧 Won't Be the Same Again – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.393,
+        "anchor_y": 0.717,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Won't Be the Same Again, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 2500,
+      "posts": [],
+      "captions": {
+        "instagram": "new york, cut to the beat\nnew york · nyc · city walk · nyc aesthetic\n🎧 Won't Be the Same Again – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nWon't Be the Same Again is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }
