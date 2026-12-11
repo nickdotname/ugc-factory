@@ -42,18 +42,18 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-11T12:55:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the whole program is on screen. this is all of it.\n🎧 Hair of the Dog – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nHair of the Dog is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -260,7 +260,17 @@
         "kw": "line"
       },
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the k in the code is the kick drum\ncode art · generative art · python art · math art\n🎧 Suspended – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nlink in bio to stream Suspended"
       },
@@ -307,7 +317,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 12500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a tiny program and a loud song\n[creative coding] [generative art] [python] [numpy]\n🎧 Myth of Sisyphus – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nstream Myth of Sisyphus: link in bio"
       },
@@ -354,7 +374,17 @@
         "kw": "none"
       },
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "no shaders, no 3D software. just these lines.\n🎧 Subway Maintenance – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nSubway Maintenance is out now. link in bio to stream it"
       },
