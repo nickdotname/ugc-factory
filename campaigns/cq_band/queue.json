@@ -40,9 +40,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-aa8eb146-ac6b-4b69-ae96-eec0ed45c392",
           "last_error": null,
           "scheduled_for": "2026-12-12T09:50:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "the album is called EDUCATION for a reason\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Fixation"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
