@@ -36,12 +36,22 @@
       "first_comment": null,
       "caption_knobs": {},
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nickdotname_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-14T18:00:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "keep up with the verse.\nEvil Close Quarters by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -81,7 +91,17 @@
       "first_comment": "Suspended — off EDUCATION by @close__quarters. save the album in bio so it comes back",
       "caption_knobs": {},
       "cover_at_ms": 13000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nickdotname_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "watch the outlines fill in.\nSuspended by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nSuspended is out now. link in bio to stream it"
       },
