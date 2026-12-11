@@ -327,9 +327,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-4cc1f20f-5df4-4e5f-8a43-dd90805a9eaa",
           "last_error": null,
           "scheduled_for": "2026-12-11T18:07:00-05:00"
         }
@@ -338,7 +338,7 @@
         "instagram": "one dot, a few seconds, and your eyes do the rest\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
