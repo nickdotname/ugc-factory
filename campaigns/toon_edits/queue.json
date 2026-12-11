@@ -42,9 +42,9 @@
         {
           "account": "toon_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e2838013-340d-4dd7-a2b3-0b1ff053b9ea",
           "last_error": null,
           "scheduled_for": "2026-12-11T17:38:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "cartoons used to just do this\nvintage cartoons · rubber hose · classic animation · old cartoons\n🎧 Notta Problem – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
