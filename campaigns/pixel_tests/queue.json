@@ -40,9 +40,9 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-feba4949-56d0-436d-9458-ff2968490668",
           "last_error": null,
           "scheduled_for": "2026-12-11T12:33:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "watch it once. no rewinding\n🎧 Won't Be the Same Again – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Won't Be the Same Again"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
