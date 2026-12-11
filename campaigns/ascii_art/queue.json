@@ -834,18 +834,18 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-11T19:26:00-05:00"
         }
       ],
       "captions": {
         "instagram": "a crossing in the rain from above, in ASCII: ten thousand dots\nthe umbrellas have three bars, the cab has the fourth; the code is underneath\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
