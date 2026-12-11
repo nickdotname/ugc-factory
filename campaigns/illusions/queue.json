@@ -325,9 +325,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-01b7224b-136f-4630-af12-05f527b6f378",
           "last_error": null,
           "scheduled_for": "2026-12-11T19:40:00-05:00"
         }
@@ -336,7 +336,7 @@
         "instagram": "try to see it the other way. now try to stop\n[ames window] [rotating trapezoid] [optical illusion] [perception]\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Epilogue: Dismissal: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
