@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T08:33:37.166396Z",
+  "generated_at": "2026-12-11T21:06:45.747770Z",
   "items": [
     {
       "id": "d2e9d0d0-79a8-4abc-8fd5-efbc79cb4bff",
@@ -282,63 +282,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "150d2a43-f9a2-47ea-a2bb-d3f7e3436dcd",
-      "scheduled_for": "2026-12-11T18:07:00-05:00",
-      "rendered_at": "2026-12-11T08:33:37.166396Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-11/150d2a43-f9a2-47ea-a2bb-d3f7e3436dcd.mp4",
-      "caption": "one dot, a few seconds, and your eyes do the rest\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
-      "title": null,
-      "parts": {
-        "hook": "hook_13.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.319,
-        "anchor_y": 0.325,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-4cc1f20f-5df4-4e5f-8a43-dd90805a9eaa",
-          "last_error": null,
-          "scheduled_for": "2026-12-11T18:07:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "one dot, a few seconds, and your eyes do the rest\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Prologue: Before"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
