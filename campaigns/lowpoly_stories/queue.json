@@ -42,9 +42,9 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-8c143619-1745-42b2-9b71-426fff62a0ed",
           "last_error": null,
           "scheduled_for": "2026-12-12T12:29:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "what if your song stopped at 999 streams\nproducer problems, one little town at a time\n🎧 Notta Problem – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nNotta Problem is out now. link in bio to stream it\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
