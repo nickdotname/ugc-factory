@@ -99,9 +99,9 @@
         {
           "account": "fourier_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-56174503-0dc3-4e83-ab74-d9055a9291cb",
           "last_error": null,
           "scheduled_for": "2026-12-12T12:52:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "two circles make a blob. a hundred and fifty make a country\nfourier series · epicycles · math animation · maps\n🎧 Notta Problem – @close__quarters #geography #maps #fourier #mathart #countries\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
