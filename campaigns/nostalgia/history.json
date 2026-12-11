@@ -1627,6 +1627,41 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-11T08:34:18.151475Z",
+      "item_id": "c1b47438-a4e2-4cd9-9409-2a597387134e",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the door was not here yesterday\n🎧 Notta Problem – @close__quarters #liminalspaces #dreamcore #liminal #nostalgiacore #weirdcore",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "the door was not here yesterday\n🎧 Notta Problem – @close__quarters #liminalspaces #dreamcore #liminal #nostalgiacore #weirdcore\n\nNotta Problem is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.693,
+        "anchor_y": 0.672,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
