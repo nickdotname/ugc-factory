@@ -1618,8 +1618,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-f3938eed-3995-4f77-88b1-013708392e8f",
+      "post_ids": {
+        "cinema_ig": "igo-f3938eed-3995-4f77-88b1-013708392e8f"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
