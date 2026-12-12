@@ -38,12 +38,22 @@
         "kw": "brackets"
       },
       "cover_at_ms": 11000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-12T12:33:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "your ears are allowed to help\n[8bit] [pixel art] [brain test] [pixel animation]\n🎧 Hair of the Dog – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Hair of the Dog"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -85,7 +95,17 @@
         "kw": "none"
       },
       "cover_at_ms": 11500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the music is counting with you\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Evil Close Quarters: link in bio"
       },
