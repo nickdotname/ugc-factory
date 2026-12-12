@@ -268,9 +268,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ddb62f2c-7471-47d5-8587-f363c99e1137",
           "last_error": null,
           "scheduled_for": "2026-12-12T12:50:00-05:00"
         }
@@ -279,7 +279,7 @@
         "instagram": "a subway platform, cut open and built block by block\n🎧 Passage (Waiting) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nPassage (Waiting) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
