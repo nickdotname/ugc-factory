@@ -1,4 +1,91 @@
 {
-  "generated_at": "2026-12-11T21:05:20.782755Z",
-  "items": []
+  "generated_at": "2026-12-12T08:34:20.457914Z",
+  "items": [
+    {
+      "id": "3e5571a7-4ff1-40ed-95e1-c292a6def5f9",
+      "scheduled_for": "2026-12-12T15:23:00-05:00",
+      "rendered_at": "2026-12-12T08:34:20.457914Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_him-2026-12-12/3e5571a7-4ff1-40ed-95e1-c292a6def5f9.mp4",
+      "caption": "bro said \"trust me\" and that's how we ended up here\n🎧 Talk – @close__quarters #skateboarding #skatelife #relatable",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.342,
+        "anchor_y": 0.601,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Talk by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {},
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "2fbbe7fc-ead9-4093-85db-75c8931fdad7",
+      "scheduled_for": "2026-12-12T20:23:00-05:00",
+      "rendered_at": "2026-12-12T08:34:20.457914Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_him-2026-12-12/2fbbe7fc-ead9-4093-85db-75c8931fdad7.mp4",
+      "caption": "i don't get sad i just put on a hoodie and listen to the same album for a week\n🎧 Notta Problem – @close__quarters #skateboarding #humor #relatable",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.279,
+        "anchor_y": 0.35,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }
