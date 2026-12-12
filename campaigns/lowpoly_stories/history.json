@@ -1328,8 +1328,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-6fb519f8-9ee0-4bf9-8bd1-442c5277b08e",
+      "post_ids": {
+        "lowpoly_ig": "igo-6fb519f8-9ee0-4bf9-8bd1-442c5277b08e"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
