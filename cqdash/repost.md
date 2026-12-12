@@ -7,10 +7,10 @@ For each one you want: download the video (the link), post it from @close__quart
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
 | 1 | tiny.code.loops | Prologue: Before | 1503 | 6 | 22 | - | tinycode attractor | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-10/44f4e4bf-f6ef-4e20-9153-e274ca9bbc08.mp4) |
-| 2 | digital.petri.dish | Notta Problem | 6656 | 0 | 0 | - | satisfy groove · swirl · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-09/bed3a878-15bf-4455-861c-d3e03bfb180e.mp4) |
-| 3 | digital.petri.dish | Won't Be the Same Again | 5889 | 0 | 0 | - | satisfy groove · swirl · foam | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-09/15aa5ec5-caf2-4b09-8850-89cb0783c4ab.mp4) |
+| 2 | digital.petri.dish | Notta Problem | 6658 | 0 | 0 | - | satisfy groove · swirl · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-09/bed3a878-15bf-4455-861c-d3e03bfb180e.mp4) |
+| 3 | digital.petri.dish | Won't Be the Same Again | 5895 | 0 | 0 | - | satisfy groove · swirl · foam | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-09/15aa5ec5-caf2-4b09-8850-89cb0783c4ab.mp4) |
 | 4 | ascii.terminal.dreams | Evil Close Quarters | 1747 | 0 | 7 | - | cover_ascii tunnel | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-09/fd745b3f-dac8-45a5-bff6-0129a90f7cb9.mp4) |
-| 5 | physics.bounce.lab | Suspended | 3865 | 0 | 0 | - | physics rings | [mp4](https://factory.nickbenak.com/v/render-physics_sims-2026-12-09/87194eaa-f368-41fa-a505-6b2f7d17d8e6.mp4) |
+| 5 | physics.bounce.lab | Suspended | 4082 | 0 | 0 | - | physics rings | [mp4](https://factory.nickbenak.com/v/render-physics_sims-2026-12-09/87194eaa-f368-41fa-a505-6b2f7d17d8e6.mp4) |
 | 6 | ascii.terminal.dreams | Epilogue: Dismissal | 260 | 1 | 5 | - | cover_ascii starry | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-09/f844db04-1460-40ae-bdf5-25eb50e71351.mp4) |
-| 7 | digital.petri.dish | Notta Problem | 2553 | 0 | 1 | - | satisfy groove · swirl · pink | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-10/3bd5035c-2169-4f7f-84fe-c108e33b491a.mp4) |
+| 7 | digital.petri.dish | Notta Problem | 2557 | 0 | 1 | - | satisfy groove · swirl · pink | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-10/3bd5035c-2169-4f7f-84fe-c108e33b491a.mp4) |
 | 8 | tiny.code.loops | Fixation | 262 | 0 | 6 | - | tinycode rose | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-10/0c5d40c6-6fc3-4019-b6e9-c8b0a480ea4c.mp4) |
