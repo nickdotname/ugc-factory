@@ -213,9 +213,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-abfcaa78-105f-489c-9988-9032abf45f50",
           "last_error": null,
           "scheduled_for": "2026-12-12T12:37:00-05:00"
         }
@@ -224,7 +224,7 @@
         "instagram": "a slow one. it's worth holding still for\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
