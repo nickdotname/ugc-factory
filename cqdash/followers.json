@@ -725,6 +725,11 @@
 "followers": 10,
 "follows": 15,
 "media": 44
+},
+"2026-12-12": {
+"followers": 12,
+"follows": 15,
+"media": 46
 }
 },
 "him_ig": {
@@ -787,6 +792,11 @@
 "followers": 23,
 "follows": 37,
 "media": 43
+},
+"2026-12-12": {
+"followers": 27,
+"follows": 38,
+"media": 45
 }
 },
 "illusions_ig": {
@@ -1924,5 +1934,5 @@
 }
 }
 },
-"updated": "2026-12-12T03:16:08.202686Z"
+"updated": "2026-12-12T04:10:58.684091Z"
 }
