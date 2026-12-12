@@ -40,9 +40,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-4d80158b-0ace-4b9b-a25c-111bb7943f93",
           "last_error": null,
           "scheduled_for": "2026-12-17T16:30:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "grey lanes are muted. listen for them coming in\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
