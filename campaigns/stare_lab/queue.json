@@ -1,63 +1,6 @@
 {
-  "generated_at": "2026-12-11T08:33:37.166396Z",
+  "generated_at": "2026-12-12T08:32:50.848458Z",
   "items": [
-    {
-      "id": "d2e9d0d0-79a8-4abc-8fd5-efbc79cb4bff",
-      "scheduled_for": "2026-12-08T20:52:00-05:00",
-      "rendered_at": "2026-12-08T08:34:34.293354Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-08/d2e9d0d0-79a8-4abc-8fd5-efbc79cb4bff.mp4",
-      "caption": "the codes are read off this video's own pixels\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.381,
-        "anchor_y": 0.336,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Epilogue: Dismissal by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-48539dd0-c9c4-423f-93d1-4ce74336ba8b",
-          "last_error": null,
-          "scheduled_for": "2026-12-11T20:52:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the codes are read off this video's own pixels\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nlink in bio to stream Epilogue: Dismissal"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "44bc8d2f-826d-47f1-9a1a-8c5fa851edc0",
       "scheduled_for": "2026-12-09T15:22:00-05:00",
@@ -287,63 +230,6 @@
       "last_error": null
     },
     {
-      "id": "150d2a43-f9a2-47ea-a2bb-d3f7e3436dcd",
-      "scheduled_for": "2026-12-11T18:07:00-05:00",
-      "rendered_at": "2026-12-11T08:33:37.166396Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-11/150d2a43-f9a2-47ea-a2bb-d3f7e3436dcd.mp4",
-      "caption": "one dot, a few seconds, and your eyes do the rest\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
-      "title": null,
-      "parts": {
-        "hook": "hook_13.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.319,
-        "anchor_y": 0.325,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-4cc1f20f-5df4-4e5f-8a43-dd90805a9eaa",
-          "last_error": null,
-          "scheduled_for": "2026-12-11T18:07:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "one dot, a few seconds, and your eyes do the rest\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Prologue: Before"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "2267f71f-de6a-44dd-afce-60565981d6d0",
       "scheduled_for": "2026-12-11T20:52:00-05:00",
       "rendered_at": "2026-12-11T08:33:37.166396Z",
@@ -450,6 +336,100 @@
       ],
       "captions": {
         "instagram": "the colour around a thing changes the colour you see. not the colour it is\n[bezold effect] [color illusion] [color assimilation] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nEpilogue: Dismissal is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "546a695a-6a25-4ea0-a5f8-0ba63edfe8c5",
+      "scheduled_for": "2026-12-12T15:22:00-05:00",
+      "rendered_at": "2026-12-12T08:32:50.848458Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-12/546a695a-6a25-4ea0-a5f8-0ba63edfe8c5.mp4",
+      "caption": "your eyes get tired of what they're looking at and, for a few seconds, show you the opposite\n[color illusion] [afterimage] [stare at the dot] [optical illusion]\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.621,
+        "anchor_y": 0.525,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Passage (Waiting) by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 10500,
+      "posts": [],
+      "captions": {
+        "instagram": "your eyes get tired of what they're looking at and, for a few seconds, show you the opposite\n[color illusion] [afterimage] [stare at the dot] [optical illusion]\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Passage (Waiting)"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "afba0cb2-e303-43fe-a939-800a5dc68083",
+      "scheduled_for": "2026-12-12T18:07:00-05:00",
+      "rendered_at": "2026-12-12T08:32:50.848458Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-12/afba0cb2-e303-43fe-a939-800a5dc68083.mp4",
+      "caption": "one dot, a few seconds, and your eyes do the rest\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "parts": {
+        "hook": "hook_14.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.303,
+        "anchor_y": 0.552,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Epilogue: Dismissal by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 8500,
+      "posts": [],
+      "captions": {
+        "instagram": "one dot, a few seconds, and your eyes do the rest\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Epilogue: Dismissal: link in bio"
       },
       "titles": {},
       "status": "pending",
