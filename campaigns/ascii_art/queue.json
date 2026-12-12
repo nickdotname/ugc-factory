@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T21:05:10.077411Z",
+  "generated_at": "2026-12-12T08:34:59.018438Z",
   "items": [
     {
       "id": "4617a5a1-297c-4b45-8029-21d4e080fa1b",
@@ -733,6 +733,235 @@
       ],
       "captions": {
         "instagram": "a scene rendered in characters you can type\nascii art · galaxy · generative art · creative coding\n🎧 Recess (Rewind) – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nRecess (Rewind) is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c75dfa6a-96cd-4338-b24f-c3781aeaa6e9",
+      "scheduled_for": "2026-12-12T12:50:00-05:00",
+      "rendered_at": "2026-12-12T08:34:59.018438Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-12/c75dfa6a-96cd-4338-b24f-c3781aeaa6e9.mp4",
+      "caption": "the whole world hops a pixel on every kick\n[basketball] [pixel art] [isometric art] [creative coding]\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.499,
+        "anchor_y": 0.323,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 9000,
+      "posts": [],
+      "captions": {
+        "instagram": "the whole world hops a pixel on every kick\n[basketball] [pixel art] [isometric art] [creative coding]\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Notta Problem"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "949fdd57-ae6d-4aea-b6f3-c011c62b7b48",
+      "scheduled_for": "2026-12-12T15:02:00-05:00",
+      "rendered_at": "2026-12-12T08:34:59.018438Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-12/949fdd57-ae6d-4aea-b6f3-c011c62b7b48.mp4",
+      "caption": "no sprites, no image files. every block is placed by code.\n🎧 Recess (Rewind) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.417,
+        "anchor_y": 0.732,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Recess (Rewind) · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 9500,
+      "posts": [],
+      "captions": {
+        "instagram": "no sprites, no image files. every block is placed by code.\n🎧 Recess (Rewind) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Recess (Rewind): link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "13177991-8d8a-4ce7-92c0-59596e036ffc",
+      "scheduled_for": "2026-12-12T17:14:00-05:00",
+      "rendered_at": "2026-12-12T08:34:59.018438Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-12/13177991-8d8a-4ce7-92c0-59596e036ffc.mp4",
+      "caption": "a dragon curve in ASCII, folding once more every two beats\nthe same line, copied and swung a quarter turn, thirteen times; the code is underneath\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #python #fractal",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.585,
+        "anchor_y": 0.354,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Won't Be the Same Again — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {
+        "instagram": "a dragon curve in ASCII, folding once more every two beats\nthe same line, copied and swung a quarter turn, thirteen times; the code is underneath\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #python #fractal\n\nWon't Be the Same Again is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "8827d7c6-80d8-4916-8daf-2c04048a8bdc",
+      "scheduled_for": "2026-12-12T19:26:00-05:00",
+      "rendered_at": "2026-12-12T08:34:59.018438Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-12/8827d7c6-80d8-4916-8daf-2c04048a8bdc.mp4",
+      "caption": "The Great Wave off Kanagawa (c. 1831), Katsushika Hokusai, in ASCII\nthe foam is the letter w\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_11.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.37,
+        "anchor_y": 0.544,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {
+        "instagram": "The Great Wave off Kanagawa (c. 1831), Katsushika Hokusai, in ASCII\nthe foam is the letter w\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Notta Problem"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "99e8b550-b4b8-4cb1-8263-589584e48718",
+      "scheduled_for": "2026-12-12T21:38:00-05:00",
+      "rendered_at": "2026-12-12T08:34:59.018438Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-12/99e8b550-b4b8-4cb1-8263-589584e48718.mp4",
+      "caption": "a ringed planet in ASCII, shaded from day to night in ten letters\nthe moon goes round once every two bars; the code is underneath\n🎧 Recess (Rewind) – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.538,
+        "anchor_y": 0.74,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Recess (Rewind) · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {},
+      "cover_at_ms": 8500,
+      "posts": [],
+      "captions": {
+        "instagram": "a ringed planet in ASCII, shaded from day to night in ten letters\nthe moon goes round once every two bars; the code is underneath\n🎧 Recess (Rewind) – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Recess (Rewind): link in bio"
       },
       "titles": {},
       "status": "pending",
