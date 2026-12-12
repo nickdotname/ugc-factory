@@ -36,12 +36,22 @@
       "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nostalgia_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-12T18:02:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the water is still warm\n🎧 Notta Problem – @close__quarters #liminalspaces #dreamcore #liminal #nostalgiacore #weirdcore\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
