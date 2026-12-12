@@ -38,12 +38,22 @@
         "kw": "line"
       },
       "cover_at_ms": 1500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "fourier_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-12T18:22:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the circles never see the map. they only know how fast to spin\nfourier series · epicycles · math animation · maps\n🎧 Myth of Sisyphus – @close__quarters #geography #maps #fourier #mathart #countries\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
