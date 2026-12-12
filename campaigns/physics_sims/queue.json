@@ -722,9 +722,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-539e0d80-67f4-4851-8426-745003abdbf8",
           "last_error": null,
           "scheduled_for": "2026-12-12T21:13:00-05:00"
         }
@@ -733,7 +733,7 @@
         "instagram": "it stops at 100%. not a drop over.\n🎧 Subway Maintenance – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nSubway Maintenance is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
