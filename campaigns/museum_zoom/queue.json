@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T08:34:30.282461Z",
+  "generated_at": "2026-12-12T19:52:47.409670Z",
   "items": [
     {
       "id": "c82ece8d-00ea-42e1-8633-de854f92d56f",
@@ -107,63 +107,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "27f7d199-44f5-4467-9575-748e4b1bb9ff",
-      "scheduled_for": "2026-12-12T12:12:00-05:00",
-      "rendered_at": "2026-12-12T08:34:30.282461Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-12/27f7d199-44f5-4467-9575-748e4b1bb9ff.mp4",
-      "caption": "look closer\nart · hidden details · museum collection · art history\n🎧 Myth of Sisyphus – @close__quarters #arthistory #museum #artdetails #oldart #closerlook",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.475,
-        "anchor_y": 0.658,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Myth of Sisyphus by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e5f6f06d-8629-452e-900d-f43b904263a7",
-          "last_error": null,
-          "scheduled_for": "2026-12-12T15:52:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "look closer\nart · hidden details · museum collection · art history\n🎧 Myth of Sisyphus – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nlink in bio to stream Myth of Sisyphus"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
