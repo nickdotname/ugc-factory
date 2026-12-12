@@ -42,9 +42,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b633be91-b61b-4671-b972-586ad9a772fb",
           "last_error": null,
           "scheduled_for": "2026-12-12T12:26:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "every step lands on the beat\nsorting visualized · algorithms · coding · computer science\n🎧 Talk – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
