@@ -1,4 +1,240 @@
 {
-  "generated_at": "2026-12-11T21:05:01.054999Z",
-  "items": []
+  "generated_at": "2026-12-12T08:33:36.038838Z",
+  "items": [
+    {
+      "id": "6bb2935e-c037-4e26-ab59-13e0869cc0a3",
+      "scheduled_for": "2026-12-12T12:35:00-05:00",
+      "rendered_at": "2026-12-12T08:33:36.038838Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-12/6bb2935e-c037-4e26-ab59-13e0869cc0a3.mp4",
+      "caption": "somebody is on every one of these\n🎧 Myth of Sisyphus – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.67,
+        "anchor_y": 0.746,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Myth of Sisyphus. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 10500,
+      "posts": [],
+      "captions": {
+        "instagram": "somebody is on every one of these\n🎧 Myth of Sisyphus – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Myth of Sisyphus: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "6ebdb610-1b77-4a99-839f-ac3f538ce9be",
+      "scheduled_for": "2026-12-12T14:47:00-05:00",
+      "rendered_at": "2026-12-12T08:33:36.038838Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-12/6ebdb610-1b77-4a99-839f-ac3f538ce9be.mp4",
+      "caption": "the bigger the ring, the bigger the quake\n[earthquake data] [seismic activity] [data visualization] [earth]\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #earthquake #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.562,
+        "anchor_y": 0.387,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Epilogue: Dismissal — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 10500,
+      "posts": [],
+      "captions": {
+        "instagram": "the bigger the ring, the bigger the quake\n[earthquake data] [seismic activity] [data visualization] [earth]\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #earthquake #maps\n\nEpilogue: Dismissal is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "b3ef8f12-4c12-42ad-a193-e6e9b80fdb3e",
+      "scheduled_for": "2026-12-12T16:59:00-05:00",
+      "rendered_at": "2026-12-12T08:33:36.038838Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-12/b3ef8f12-4c12-42ad-a193-e6e9b80fdb3e.mp4",
+      "caption": "planes in the air at one moment, flown on along their headings\nair traffic · flight tracker · airplanes · aviation\n🎧 Recess (Rewind) – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.65,
+        "anchor_y": 0.481,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Recess (Rewind) by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {
+        "instagram": "planes in the air at one moment, flown on along their headings\nair traffic · flight tracker · airplanes · aviation\n🎧 Recess (Rewind) – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Recess (Rewind)"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "81cd4813-4173-407d-91bd-94c1b199fe90",
+      "scheduled_for": "2026-12-12T19:11:00-05:00",
+      "rendered_at": "2026-12-12T08:33:36.038838Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-12/81cd4813-4173-407d-91bd-94c1b199fe90.mp4",
+      "caption": "real orbits (CelesTrak), run faster on every kick\nsatellites in orbit · celestrak · orbital mechanics · data visualization\n🎧 Won't Be the Same Again – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.511,
+        "anchor_y": 0.558,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Won't Be the Same Again. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 2500,
+      "posts": [],
+      "captions": {
+        "instagram": "real orbits (CelesTrak), run faster on every kick\nsatellites in orbit · celestrak · orbital mechanics · data visualization\n🎧 Won't Be the Same Again – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Won't Be the Same Again: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "5683a4fe-18b2-40cb-851f-d10e86940ceb",
+      "scheduled_for": "2026-12-12T21:23:00-05:00",
+      "rendered_at": "2026-12-12T08:33:36.038838Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-12/5683a4fe-18b2-40cb-851f-d10e86940ceb.mp4",
+      "caption": "the dots are real flights. sound on.\n[air traffic] [flight tracker] [airplanes] [aviation]\n🎧 Passage (Waiting) – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.411,
+        "anchor_y": 0.328,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Passage (Waiting) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 10500,
+      "posts": [],
+      "captions": {
+        "instagram": "the dots are real flights. sound on.\n[air traffic] [flight tracker] [airplanes] [aviation]\n🎧 Passage (Waiting) – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nPassage (Waiting) is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }
