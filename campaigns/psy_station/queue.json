@@ -1,63 +1,6 @@
 {
-  "generated_at": "2026-12-12T08:33:32.147669Z",
+  "generated_at": "2026-12-12T19:52:58.225689Z",
   "items": [
-    {
-      "id": "cff91152-129b-4fea-8aab-9be8d8dd2400",
-      "scheduled_for": "2026-12-09T17:53:00-05:00",
-      "rendered_at": "2026-12-09T18:04:37.955067Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-09/cff91152-129b-4fea-8aab-9be8d8dd2400.mp4",
-      "caption": "it moves to the beat because the beat is moving it\njulia set · fractal · psychedelic art · music visualizer\n🎧 Evil Close Quarters – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.732,
-        "anchor_y": 0.697,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 7500,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b6e54e3a-d147-46d4-9712-ee5cdd83d57d",
-          "last_error": null,
-          "scheduled_for": "2026-12-16T17:53:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "it moves to the beat because the beat is moving it\njulia set · fractal · psychedelic art · music visualizer\n🎧 Evil Close Quarters – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nstream Evil Close Quarters: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "261e1cec-8bd7-44c6-a743-98b688e07b16",
       "scheduled_for": "2026-12-10T17:53:00-05:00",
@@ -116,58 +59,48 @@
       "last_error": null
     },
     {
-      "id": "5036691f-c3b6-4f72-b1e3-f81aebf28f53",
-      "scheduled_for": "2026-12-11T17:53:00-05:00",
-      "rendered_at": "2026-12-11T21:06:40.175295Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-11/5036691f-c3b6-4f72-b1e3-f81aebf28f53.mp4",
-      "caption": "visuals made from the separate tracks of one song\n[ray tracing] [3d render] [retro cgi] [psychedelic art]\n🎧 Subway Maintenance – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
+      "id": "0ae9c433-0924-4ea1-ad60-60a464a26e7e",
+      "scheduled_for": "2026-12-12T17:53:00-05:00",
+      "rendered_at": "2026-12-12T19:52:58.225689Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-12/0ae9c433-0924-4ea1-ad60-60a464a26e7e.mp4",
+      "caption": "every drum hit moves something in this. watch for it\n🎧 Myth of Sisyphus – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_07.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.425,
-        "anchor_y": 0.426,
+        "anchor_x": 0.362,
+        "anchor_y": 0.654,
         "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "subway_maintenance",
+      "creative": "myth_of_sisyphus",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Subway Maintenance by @close__quarters, from their album EDUCATION",
+      "first_comment": "🎧 Myth of Sisyphus – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "none"
       },
-      "cover_at_ms": 1500,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-3f175757-f971-4fb9-bfcd-70e3003bcbfe",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T17:53:00-05:00"
-        }
-      ],
+      "cover_at_ms": 7000,
+      "posts": [],
       "captions": {
-        "instagram": "visuals made from the separate tracks of one song\n[ray tracing] [3d render] [retro cgi] [psychedelic art]\n🎧 Subway Maintenance – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nSubway Maintenance is out now. link in bio to stream it"
+        "instagram": "every drum hit moves something in this. watch for it\n🎧 Myth of Sisyphus – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nlink in bio to stream Myth of Sisyphus"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
