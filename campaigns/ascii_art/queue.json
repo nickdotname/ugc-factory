@@ -893,9 +893,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-42716b3e-ae66-45d1-b73e-7c29211bff06",
           "last_error": null,
           "scheduled_for": "2026-12-12T17:14:00-05:00"
         }
@@ -904,7 +904,7 @@
         "instagram": "a dragon curve in ASCII, folding once more every two beats\nthe same line, copied and swung a quarter turn, thirteen times; the code is underneath\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #python #fractal\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
