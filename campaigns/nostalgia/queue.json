@@ -40,9 +40,9 @@
         {
           "account": "nostalgia_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-816cdd18-8d69-405e-8c5f-b091b8193412",
           "last_error": null,
           "scheduled_for": "2026-12-12T18:02:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "the water is still warm\n🎧 Notta Problem – @close__quarters #liminalspaces #dreamcore #liminal #nostalgiacore #weirdcore\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
