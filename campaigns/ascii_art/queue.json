@@ -382,9 +382,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-3668f806-ed71-48cc-a29e-8098b8001dd6",
           "last_error": null,
           "scheduled_for": "2026-12-12T15:02:00-05:00"
         }
@@ -393,7 +393,7 @@
         "instagram": "watch the letters move with the kick\nascii art · galaxy · generative art · creative coding\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
