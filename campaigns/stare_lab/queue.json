@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T08:32:50.848458Z",
+  "generated_at": "2026-12-12T19:52:49.834760Z",
   "items": [
     {
       "id": "44bc8d2f-826d-47f1-9a1a-8c5fa851edc0",
@@ -173,63 +173,6 @@
       "last_error": null
     },
     {
-      "id": "afb045af-491e-4b5e-8c45-08d3feac11bf",
-      "scheduled_for": "2026-12-11T15:22:00-05:00",
-      "rendered_at": "2026-12-11T08:33:37.166396Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-11/afb045af-491e-4b5e-8c45-08d3feac11bf.mp4",
-      "caption": "a slow one. it's worth holding still for\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
-      "title": null,
-      "parts": {
-        "hook": "hook_12.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.299,
-        "anchor_y": 0.323,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Epilogue: Dismissal · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-abfcaa78-105f-489c-9988-9032abf45f50",
-          "last_error": null,
-          "scheduled_for": "2026-12-12T12:37:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "a slow one. it's worth holding still for\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nEpilogue: Dismissal is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "2267f71f-de6a-44dd-afce-60565981d6d0",
       "scheduled_for": "2026-12-11T20:52:00-05:00",
       "rendered_at": "2026-12-11T08:33:37.166396Z",
@@ -282,63 +225,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "4dc7e635-f567-439e-abba-253302939461",
-      "scheduled_for": "2026-12-12T12:37:00-05:00",
-      "rendered_at": "2026-12-11T08:33:37.166396Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-11/4dc7e635-f567-439e-abba-253302939461.mp4",
-      "caption": "the colour around a thing changes the colour you see. not the colour it is\n[bezold effect] [color illusion] [color assimilation] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
-      "title": null,
-      "parts": {
-        "hook": "hook_13.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.397,
-        "anchor_y": 0.35,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Epilogue: Dismissal · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-f02aaeb8-27e6-44f1-9538-1499fbbc9c12",
-          "last_error": null,
-          "scheduled_for": "2026-12-12T15:22:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the colour around a thing changes the colour you see. not the colour it is\n[bezold effect] [color illusion] [color assimilation] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nEpilogue: Dismissal is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -401,58 +287,95 @@
       "last_error": null
     },
     {
-      "id": "afba0cb2-e303-43fe-a939-800a5dc68083",
+      "id": "c0de4cbb-0f15-4867-816c-d98fa2547696",
       "scheduled_for": "2026-12-12T18:07:00-05:00",
-      "rendered_at": "2026-12-12T08:32:50.848458Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-12/afba0cb2-e303-43fe-a939-800a5dc68083.mp4",
-      "caption": "one dot, a few seconds, and your eyes do the rest\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "rendered_at": "2026-12-12T19:52:49.834760Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-12/c0de4cbb-0f15-4867-816c-d98fa2547696.mp4",
+      "caption": "the colour around a thing changes the colour you see. not the colour it is\n[confetti illusion] [color illusion] [same color illusion] [optical illusion]\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
       "title": null,
       "parts": {
-        "hook": "hook_14.mp4",
+        "hook": "hook_15.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.303,
-        "anchor_y": 0.552,
+        "anchor_x": 0.34,
+        "anchor_y": 0.638,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Prologue: Before · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {
+        "instagram": "the colour around a thing changes the colour you see. not the colour it is\n[confetti illusion] [color illusion] [same color illusion] [optical illusion]\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nPrologue: Before is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "497a6f12-27f3-41b5-85ac-8717216c40c7",
+      "scheduled_for": "2026-12-12T20:52:00-05:00",
+      "rendered_at": "2026-12-12T19:52:49.834760Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-12/497a6f12-27f3-41b5-85ac-8717216c40c7.mp4",
+      "caption": "the colour around a thing changes the colour you see. not the colour it is\nmunker illusion · color illusion · same color illusion · optical illusion\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "parts": {
+        "hook": "hook_15.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.497,
+        "anchor_y": 0.303,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
       "creative": "epilogue_dismissal",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Epilogue: Dismissal by @close__quarters, from their album EDUCATION",
+      "first_comment": "this one is set to Epilogue: Dismissal by @close__quarters, off EDUCATION",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "line"
       },
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-51310ec1-89b8-4e8a-8daf-e35d27d3c80b",
-          "last_error": null,
-          "scheduled_for": "2026-12-12T18:07:00-05:00"
-        }
-      ],
+      "cover_at_ms": 6500,
+      "posts": [],
       "captions": {
-        "instagram": "one dot, a few seconds, and your eyes do the rest\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Epilogue: Dismissal: link in bio"
+        "instagram": "the colour around a thing changes the colour you see. not the colour it is\nmunker illusion · color illusion · same color illusion · optical illusion\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nlink in bio to stream Epilogue: Dismissal"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
