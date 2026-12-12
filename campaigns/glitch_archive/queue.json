@@ -38,12 +38,22 @@
         "kw": "brackets"
       },
       "cover_at_ms": 2000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "glitch_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-13T18:08:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "real footage, broken on the beat\n[datamosh] [nasa footage] [space] [glitch art]\n🎧 Won't Be the Same Again – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
