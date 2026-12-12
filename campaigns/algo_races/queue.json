@@ -38,12 +38,22 @@
         "kw": "line"
       },
       "cover_at_ms": 2500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-12T12:26:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "every step lands on the beat\nsorting visualized · algorithms · coding · computer science\n🎧 Talk – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -85,7 +95,17 @@
         "kw": "none"
       },
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the gap at the end is the whole lesson\n🎧 Notta Problem – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Notta Problem: link in bio"
       },
