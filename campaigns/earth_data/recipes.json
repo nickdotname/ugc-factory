@@ -2745,6 +2745,169 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_earth_829652.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "earth",
+   "seed": 829652,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "question",
+    "place": "Frankfurt",
+    "opener": "ticker",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_earth_798045.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "earth",
+   "seed": 798045,
+   "window": [
+    181.63,
+    199.18
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "marble",
+    "spin": "fast",
+    "hook": "question",
+    "place": "New York",
+    "opener": "none",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.21,
+    "drums": 0.18,
+    "bass": 0.43,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_earth_535132.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "earth",
+   "seed": 535132,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "marble",
+    "spin": "fast",
+    "hook": "fact",
+    "place": "Los Angeles",
+    "opener": "none",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_earth_337289.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "earth",
+   "seed": 337289,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "quakes",
+    "palette": "marble",
+    "spin": "fast",
+    "hook": "question",
+    "opener": "typed",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_earth_912123.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "earth",
+   "seed": 912123,
+   "window": [
+    165.37,
+    177.37
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "satellites",
+    "palette": "ember",
+    "spin": "slow",
+    "hook": "question",
+    "opener": "typed",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.74,
+    "bass": 0.61,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -2760,13 +2923,11 @@
     "question": 2.0
    },
    "place": {
-    "Paris": 64.0,
-    "Frankfurt": 75.0,
-    "Amsterdam": 64.0,
-    "New York": 110.0,
-    "Chicago": 81.0,
-    "San Francisco": 54.0,
-    "Toronto": 51.0
+    "Frankfurt": 57.0,
+    "New York": 132.0,
+    "Chicago": 110.0,
+    "Dallas": 75.0,
+    "Los Angeles": 73.0
    },
    "credit": {
     "persistent": 2.0,
@@ -2799,13 +2960,11 @@
     "question"
    ],
    "place": [
-    "Paris",
     "Frankfurt",
-    "Amsterdam",
     "New York",
     "Chicago",
-    "San Francisco",
-    "Toronto"
+    "Dallas",
+    "Los Angeles"
    ],
    "opener": [
     "none",

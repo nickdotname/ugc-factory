@@ -1562,6 +1562,44 @@
     "pexels:5834559"
    ],
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_nyc_651918.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "nyc",
+   "seed": 651918,
+   "window": [
+    86.65,
+    105.51
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "meme",
+    "meme": "9",
+    "mood": "snow",
+    "look": "clean",
+    "pace": "beat2",
+    "opener": "none",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.48,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "pexels:19933084",
+    "pexels:29531201",
+    "pexels:32096602"
+   ],
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -1658,7 +1696,6 @@
     "24",
     "26",
     "27",
-    "29",
     "30",
     "32",
     "33",

@@ -1800,6 +1800,76 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_notes_her_769008.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "notes_her",
+   "seed": 769008,
+   "window": [
+    80.65,
+    89.33
+   ],
+   "plan": {
+    "caption": "when the barista spells my name right i take it as a sign from the universe",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h037",
+    "kind": "self",
+    "look": "sorbet",
+    "ink": "black",
+    "face": "round",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.76,
+    "bass": 0.79,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "talk",
+   "file": "talk_s02_notes_her_707434.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "notes_her",
+   "seed": 707434,
+   "window": [
+    53.85,
+    61.72
+   ],
+   "plan": {
+    "caption": "\"we should hang out soon\" is the most beautiful lie two girls can tell each other",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h034",
+    "kind": "self",
+    "look": "rainbow",
+    "ink": "white",
+    "face": "strong",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.85,
+    "bass": 0.78,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -1833,11 +1903,9 @@
    "line": [
     "h001",
     "h009",
-    "h018",
     "h032",
     "h034",
     "h037",
-    "h042",
     "h075"
    ],
    "kind": [

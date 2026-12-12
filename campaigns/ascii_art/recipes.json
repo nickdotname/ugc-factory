@@ -3279,6 +3279,199 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_ascii_562615.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "ascii",
+   "seed": 562615,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": {
+    "looks": {
+     "subway_band": "blue",
+     "subway_stripe": "purple",
+     "pixel_camera": "left",
+     "pixel_zoom": "near"
+    }
+   },
+   "knobs": {
+    "scene": "subway",
+    "pixel_cuts": "bars",
+    "pixel_sky": "night",
+    "pixel_weather": "snow",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_ascii_972350.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "ascii",
+   "seed": 972350,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": {
+    "looks": {
+     "hoops_paint": "green",
+     "hoops_wall": "cream",
+     "pixel_camera": "left",
+     "pixel_zoom": "wide"
+    }
+   },
+   "knobs": {
+    "scene": "hoops",
+    "pixel_cuts": "bars",
+    "pixel_sky": "dusk",
+    "pixel_weather": "snow",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_cover_ascii_175443.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "cover_ascii",
+   "seed": 175443,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "window": [
+     138.54,
+     153.23
+    ],
+    "piece": "saturn",
+    "band": false,
+    "trial": false,
+    "title": "Ringed planet",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "saturn",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_cover_ascii_784186.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 784186,
+   "window": [
+    30.33,
+    44.08
+   ],
+   "plan": {
+    "window": [
+     30.33,
+     44.08
+    ],
+    "piece": "wave",
+    "band": false,
+    "trial": false,
+    "title": "The Great Wave off Kanagawa",
+    "artist": "Katsushika Hokusai",
+    "year": "c. 1831"
+   },
+   "knobs": {
+    "scene": "wave",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.3,
+    "bass": 0.15,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_cover_ascii_196962.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "cover_ascii",
+   "seed": 196962,
+   "window": [
+    165.37,
+    179.08
+   ],
+   "plan": {
+    "window": [
+     165.37,
+     179.08
+    ],
+    "piece": "dragon",
+    "band": false,
+    "trial": false,
+    "title": "Dragon curve",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "dragon",
+    "opener": "print",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.62,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -3341,6 +3534,8 @@
    },
    "credit": {
     "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
     "none": 1.0
    }
   },
@@ -3435,6 +3630,8 @@
    ],
    "credit": [
     "persistent",
+    "end",
+    "both",
     "none"
    ]
   },

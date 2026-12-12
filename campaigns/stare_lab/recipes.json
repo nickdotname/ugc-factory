@@ -1639,6 +1639,129 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_stare_216204.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "stare",
+   "seed": 216204,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "aurora",
+    "hold": "short",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_stare_663073.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "stare",
+   "seed": 663073,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "tulips",
+    "hold": "long",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_hue_385306.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "hue",
+   "seed": 385306,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "munker",
+    "set": "yb_red",
+    "page": "dark",
+    "flip": "false",
+    "shape": "disc",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "prologue",
+   "file": "prologue_s06_hue_111613.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "hue",
+   "seed": 111613,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "confetti",
+    "set": "yb_grey",
+    "page": "dark",
+    "flip": "true",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
   }
  ],
  "odds": {
@@ -1715,9 +1838,9 @@
     "munker"
    ],
    "set": [
-    "cobalt",
-    "crimson",
-    "emerald"
+    "gm_grey",
+    "rc_grey",
+    "yb_grey"
    ],
    "page": [
     "dark",

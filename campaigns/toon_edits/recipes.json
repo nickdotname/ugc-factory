@@ -3704,6 +3704,345 @@
     ]
    ],
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_toon_724378.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "toon",
+   "seed": 724378,
+   "window": [
+    101.28,
+    123.57
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "cut",
+    "stutter": "on",
+    "wash": "bw",
+    "frame": "card",
+    "caption": "words",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.75,
+    "bass": 0.55,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:SwingYouSinners1930Talkartoon"
+   ],
+   "segments": [
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     207.93,
+     209.17
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     91.73,
+     93.27
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     317.93,
+     319.5
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     317.93,
+     319.47
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     317.93,
+     319.47
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     208.33,
+     209.9
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     317.9,
+     319.43
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     91.7,
+     93.27
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     317.9,
+     319.43
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     91.73,
+     93.27
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     94.73,
+     96.3
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     317.93,
+     319.47
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     207.97,
+     209.5
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     208.13,
+     209.7
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     208.17,
+     209.7
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     208.13,
+     209.7
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     91.73,
+     93.27
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     207.93,
+     209.47
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     94.7,
+     96.27
+    ],
+    [
+     "silent:SwingYouSinners1930Talkartoon",
+     207.1,
+     208.33
+    ]
+   ],
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_toon_818117.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "toon",
+   "seed": 818117,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat",
+    "punch": "cut",
+    "stutter": "on",
+    "wash": "pop",
+    "frame": "card",
+    "caption": "hook",
+    "opener": "hit",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:PuddlePranks1930UbIwerks",
+    "silent:jazz-rhythm-1930"
+   ],
+   "segments": [
+    [
+     "silent:jazz-rhythm-1930",
+     98.33,
+     99.47
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     157.57,
+     158.4
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     340.17,
+     341.0
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     251.47,
+     252.3
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     217.17,
+     217.97
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     67.63,
+     68.47
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     340.17,
+     341.0
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     338.3,
+     339.13
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     338.3,
+     339.13
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     340.2,
+     341.03
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     157.53,
+     158.37
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     98.7,
+     99.5
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     340.17,
+     341.0
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     217.33,
+     218.17
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     340.2,
+     341.03
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     340.2,
+     341.03
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     340.17,
+     341.0
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     98.67,
+     99.5
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     67.77,
+     68.57
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     98.63,
+     99.47
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     217.13,
+     217.97
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     340.2,
+     341.03
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     338.3,
+     339.13
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     217.33,
+     218.17
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     157.67,
+     158.5
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     98.67,
+     99.47
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     157.67,
+     158.5
+    ],
+    [
+     "silent:PuddlePranks1930UbIwerks",
+     67.0,
+     67.83
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     217.13,
+     217.97
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     217.33,
+     218.17
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     217.13,
+     217.97
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     217.1,
+     217.97
+    ]
+   ],
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {

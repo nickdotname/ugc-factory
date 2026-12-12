@@ -67,6 +67,11 @@
     "end",
     "both",
     "none"
+   ],
+   "level": [
+    "easy",
+    "extreme",
+    "hard"
    ]
   }
  },
@@ -2847,6 +2852,193 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_illusion_563590.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "illusion",
+   "seed": 563590,
+   "window": [
+    119.57,
+    125.5
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "bike",
+    "palette": "ember",
+    "ask": "dare",
+    "phase": "pct",
+    "level": "easy",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.52,
+    "drums": 0.71,
+    "bass": 0.82,
+    "other": 0.72
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_illusion_850217.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 850217,
+   "window": [
+    44.67,
+    54.96
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "hourglass",
+    "palette": "bone",
+    "ask": "dare",
+    "phase": "secs",
+    "level": "hard",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.38,
+    "bass": 0.82,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_illusion_632433.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 632433,
+   "window": [
+    67.41,
+    81.16
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "knot",
+    "palette": "ember",
+    "ask": "dare",
+    "phase": "secs",
+    "level": "easy",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.51,
+    "drums": 0.5,
+    "bass": 0.76,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "talk",
+   "file": "talk_s04_illusion_515621.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 515621,
+   "window": [
+    77.99,
+    85.86
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "acid",
+    "phase": "pct",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.41,
+    "drums": 0.77,
+    "bass": 0.58,
+    "other": 0.81
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_illusion_643099.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 643099,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "pinna",
+    "phase": "pct",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "prologue",
+   "file": "prologue_s03_illusion_156615.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 156615,
+   "window": [
+    78.37,
+    84.92
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "feet",
+    "phase": "secs",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.61,
+    "bass": 0.71,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
@@ -2947,6 +3139,11 @@
     "end",
     "both",
     "none"
+   ],
+   "level": [
+    "easy",
+    "extreme",
+    "hard"
    ]
   }
  }

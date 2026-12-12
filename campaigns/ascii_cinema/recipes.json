@@ -2368,6 +2368,84 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_cover_160271.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "cover",
+   "seed": 160271,
+   "window": [
+    151.05,
+    161.34
+   ],
+   "plan": {
+    "window": [
+     151.05,
+     161.34
+    ],
+    "piece": "station",
+    "band": false,
+    "trial": false,
+    "title": "Platform",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "station",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.53,
+    "other": 0.27
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_cover_765694.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "cover",
+   "seed": 765694,
+   "window": [
+    143.39,
+    154.85
+   ],
+   "plan": {
+    "window": [
+     143.39,
+     154.85
+    ],
+    "piece": "dragon",
+    "band": false,
+    "trial": false,
+    "title": "Dragon curve",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "dragon",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.71,
+    "bass": 0.71,
+    "other": 0.27
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {

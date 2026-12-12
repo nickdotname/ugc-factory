@@ -1961,6 +1961,115 @@
     "cleveland:130650"
    ],
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_zoom_395704.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "zoom",
+   "seed": 395704,
+   "window": [
+    79.53,
+    88.3
+   ],
+   "plan": null,
+   "knobs": {
+    "work": "aic:16499",
+    "dive": "glide",
+    "mark": "ring",
+    "wall": "gallery",
+    "tour": "one",
+    "build": "tiles",
+    "hook": "age",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.8,
+    "bass": 0.63,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "aic:16499"
+   ],
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "talk",
+   "file": "talk_s06_artplay_153615.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "artplay",
+   "seed": 153615,
+   "window": [
+    122.43,
+    138.17
+   ],
+   "plan": {
+    "play": "puzzle",
+    "hook": "which painting is this?"
+   },
+   "knobs": {
+    "play": "puzzle",
+    "work": "nga:1187",
+    "opener": "sweep",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.9,
+    "bass": 0.73,
+    "other": 0.4
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "nga:1187"
+   ],
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_artplay_613254.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "artplay",
+   "seed": 613254,
+   "window": [
+    45.85,
+    54.74
+   ],
+   "plan": {
+    "play": "swap",
+    "hook": "two paintings trade colours"
+   },
+   "knobs": {
+    "play": "swap",
+    "work": "aic:81557",
+    "opener": "sweep",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.61,
+    "bass": 0.77,
+    "other": 0.69
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "aic:81557",
+    "aic:28560"
+   ],
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {

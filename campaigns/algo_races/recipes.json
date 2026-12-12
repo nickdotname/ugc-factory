@@ -1366,6 +1366,79 @@
    },
    "lyrics_proven": true,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_race_906516.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "race",
+   "seed": 906516,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "paths",
+    "beats": "24",
+    "theme": "chalk",
+    "font": "inter",
+    "grid": "dots",
+    "shake": "0.6",
+    "glow": "1.0",
+    "chip": "pill",
+    "maze": "bfs-dfs-astar",
+    "opener": "punch",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "talk",
+   "file": "talk_s04_race_880072.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "race",
+   "seed": 880072,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "sorts",
+    "beats": "24",
+    "theme": "paper",
+    "font": "montserrat",
+    "grid": "grid",
+    "shake": "1.3",
+    "glow": "0.6",
+    "chip": "tag",
+    "lineup": "slow",
+    "bars_look": "dots",
+    "opener": "punch",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {

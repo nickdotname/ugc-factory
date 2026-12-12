@@ -1278,6 +1278,76 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_notes_college_891591.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "notes_college",
+   "seed": 891591,
+   "window": [
+    125.03,
+    131.91
+   ],
+   "plan": {
+    "caption": "\"just one drink\" at the darty",
+    "kind": "two-beat"
+   },
+   "knobs": {
+    "line": "c015",
+    "kind": "two-beat",
+    "look": "tangerine",
+    "ink": "black",
+    "face": "round",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.8,
+    "bass": 0.31,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "talk",
+   "file": "talk_s04_notes_college_978447.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "notes_college",
+   "seed": 978447,
+   "window": [
+    77.99,
+    83.89
+   ],
+   "plan": {
+    "caption": "tinder in college is just your entire biology lecture with filters",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c012",
+    "kind": "self",
+    "look": "tangerine",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.46,
+    "drums": 0.73,
+    "bass": 0.54,
+    "other": 0.81
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {
@@ -1328,7 +1398,6 @@
     "c046",
     "c051",
     "c054",
-    "c055",
     "c056",
     "c057",
     "c060",

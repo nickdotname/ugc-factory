@@ -1807,6 +1807,76 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_notes_601906.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "notes",
+   "seed": 601906,
+   "window": [
+    64.39,
+    73.07
+   ],
+   "plan": {
+    "caption": "i got ready for the party and the party was me taking pictures in my room",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n081",
+    "kind": "self",
+    "look": "dusk",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.59,
+    "bass": 0.91,
+    "other": 0.45
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "talk",
+   "file": "talk_s02_notes_825776.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "notes",
+   "seed": 825776,
+   "window": [
+    55.45,
+    67.25
+   ],
+   "plan": {
+    "caption": "the library at 2am is a personality test and i'm failing",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n058",
+    "kind": "self",
+    "look": "peach",
+    "ink": "white",
+    "face": "tall",
+    "set": "card",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.85,
+    "bass": 0.79,
+    "other": 0.4
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -1842,9 +1912,7 @@
     "n007",
     "n009",
     "n013",
-    "n015",
     "n016",
-    "n017",
     "n018",
     "n020",
     "n022",

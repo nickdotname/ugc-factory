@@ -1742,6 +1742,39 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_dream_635252.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "dream",
+   "seed": 635252,
+   "window": [
+    85.87,
+    92.75
+   ],
+   "plan": {
+    "scene": "pool",
+    "push": 1.14,
+    "line": "the lights never went off"
+   },
+   "knobs": {
+    "scene": "pool",
+    "words": "line",
+    "opener": "punch",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.29,
+    "bass": 0.32,
+    "other": 0.97
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "menu": {

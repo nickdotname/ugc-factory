@@ -1892,6 +1892,61 @@
     ]
    ],
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_glitch_273627.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "glitch",
+   "seed": 273627,
+   "window": [
+    168.55,
+    180.55
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "transition",
+    "accent": "blocks",
+    "tone": "xray",
+    "pace": "2",
+    "label": "rec",
+    "opener": "typed",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.73,
+    "bass": 0.61,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "commons:File:Earth Views from the International Space Station.webm",
+    "commons:File:Launch of NOAA-M aboard Titan II rocket.webm"
+   ],
+   "segments": [
+    [
+     "commons:File:Launch of NOAA-M aboard Titan II rocket.webm",
+     38.27,
+     41.7
+    ],
+    [
+     "commons:File:Earth Views from the International Space Station.webm",
+     85.5,
+     88.9
+    ],
+    [
+     "commons:File:Launch of NOAA-M aboard Titan II rocket.webm",
+     38.6,
+     44.1
+    ]
+   ],
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -1899,6 +1954,7 @@
    "source": {
     "space": 3.0,
     "rocket": 2.0,
+    "nyc": 2.0,
     "band": 1.0
    },
    "mode": {
@@ -1935,6 +1991,7 @@
    "source": [
     "space",
     "rocket",
+    "nyc",
     "band"
    ],
    "mode": [

@@ -3762,6 +3762,219 @@
    },
    "lyrics_proven": false,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "suspended",
+   "file": "suspended_s04_physics_166672.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "physics",
+   "seed": 166672,
+   "window": [
+    76.37,
+    84.06
+   ],
+   "plan": {
+    "looks": {
+     "rings": 10000,
+     "ring_palette": "rose",
+     "ring_weight": "fine",
+     "spacing": 2.45,
+     "smashes": 3,
+     "zoom_out": 58.6
+    }
+   },
+   "knobs": {
+    "scene": "escape",
+    "hits": "drums",
+    "trail": "long",
+    "eq": "burst",
+    "mode": "zoom",
+    "opener": "typed",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.85,
+    "bass": 0.58,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "full_ride",
+   "file": "full-ride_s04_physics_350443.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "physics",
+   "seed": 350443,
+   "window": [
+    74.57,
+    80.69
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "circle",
+    "hits": "drums",
+    "palette": "neon",
+    "trail": "ribbon",
+    "hook": "ask",
+    "rule": "multiply",
+    "opener": "typed",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.8,
+    "bass": 0.67,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_fluid_314135.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "fluid",
+   "seed": 314135,
+   "window": [
+    23.21,
+    31.26
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a light bulb to the brim?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "bulb",
+    "paint": "neon",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.76,
+    "bass": 0.31,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "full_ride",
+   "file": "full-ride_s01_fluid_508120.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "fluid",
+   "seed": 508120,
+   "window": [
+    10.49,
+    19.66
+   ],
+   "plan": {
+    "hook": "which way does the air spin behind a guitar?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "guitar",
+    "view": "vorticity",
+    "palette": "inferno",
+    "gust": "kick",
+    "scene": "tunnel",
+    "opener": "typed",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.72,
+    "bass": 0.68,
+    "other": 0.65
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_fluid_845927.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "fluid",
+   "seed": 845927,
+   "window": [
+    55.91,
+    64.68
+   ],
+   "plan": {
+    "hook": "which way does the air spin behind headphones?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "headphones",
+    "view": "vorticity",
+    "palette": "inferno",
+    "gust": "kick",
+    "scene": "tunnel",
+    "opener": "punch",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.7,
+    "bass": 0.82,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-12",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_stopit_617628.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "stopit",
+   "seed": 617628,
+   "window": [
+    62.51,
+    73.37
+   ],
+   "plan": null,
+   "knobs": {
+    "thing": "cone",
+    "sky": "noon",
+    "ask": "pause",
+    "opener": "count",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.59,
+    "bass": 0.91,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
