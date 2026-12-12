@@ -152,9 +152,9 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e5f6f06d-8629-452e-900d-f43b904263a7",
           "last_error": null,
           "scheduled_for": "2026-12-12T15:52:00-05:00"
         }
@@ -163,7 +163,7 @@
         "instagram": "look closer\nart · hidden details · museum collection · art history\n🎧 Myth of Sisyphus – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nlink in bio to stream Myth of Sisyphus"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
