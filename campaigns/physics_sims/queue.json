@@ -547,12 +547,22 @@
         "kw": "line"
       },
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-12T16:49:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the wake sheds on the beat. nothing is keyframed.\nfluid dynamics · lattice boltzmann · wind tunnel · vortex shedding\n🎧 Notta Problem – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -708,7 +718,17 @@
         "kw": "none"
       },
       "cover_at_ms": 4500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "it stops at 100%. not a drop over.\n🎧 Subway Maintenance – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nSubway Maintenance is out now. link in bio to stream it"
       },
@@ -755,7 +775,17 @@
         "kw": "none"
       },
       "cover_at_ms": 3000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the colours are the air. the gusts are the song.\n🎧 Myth of Sisyphus – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nlink in bio to stream Myth of Sisyphus"
       },
@@ -802,7 +832,17 @@
         "kw": "none"
       },
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "it goes up on a beat and passes through the outline on a later one\n🎧 Silver and Gold – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nstream Silver and Gold: link in bio"
       },
@@ -849,7 +889,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 4500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the wake sheds on the beat. nothing is keyframed.\n[fluid simulation] [wind tunnel] [airflow] [computational fluid dynamics]\n🎧 Full Ride – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nFull Ride is out now. link in bio to stream it"
       },
