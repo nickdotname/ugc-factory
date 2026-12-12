@@ -1,61 +1,6 @@
 {
-  "generated_at": "2026-12-12T08:32:44.851130Z",
+  "generated_at": "2026-12-12T19:53:15.580614Z",
   "items": [
-    {
-      "id": "96075cc0-f300-4ad4-97e8-6f98bc1b8c8f",
-      "scheduled_for": "2026-12-10T17:19:00-05:00",
-      "rendered_at": "2026-12-10T08:34:42.262428Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-10/96075cc0-f300-4ad4-97e8-6f98bc1b8c8f.mp4",
-      "caption": "the code on top draws the picture below. live.\n🎧 Hair of the Dog – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.701,
-        "anchor_y": 0.542,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "hair_of_the_dog",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Hair of the Dog. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {},
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d696f8e3-d61e-42c7-99d4-7dc09c45ed4b",
-          "last_error": null,
-          "scheduled_for": "2026-12-12T12:55:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the code on top draws the picture below. live.\n🎧 Hair of the Dog – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nlink in bio to stream Hair of the Dog"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "5731439d-3a45-458b-9f73-dd0a1c16ecdc",
       "scheduled_for": "2026-12-11T17:19:00-05:00",
@@ -228,63 +173,6 @@
       "last_error": null
     },
     {
-      "id": "7d8cc6dc-c6a2-4ae2-8952-0aec0a690d6c",
-      "scheduled_for": "2026-12-12T12:55:00-05:00",
-      "rendered_at": "2026-12-12T08:32:44.851130Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-12/7d8cc6dc-c6a2-4ae2-8952-0aec0a690d6c.mp4",
-      "caption": "no shaders, no 3D software. just these lines.\ncreative coding · python · tiny code · generative art\n🎧 Myth of Sisyphus – @close__quarters #generativeart #creativecoding #codeart #tinycode",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.501,
-        "anchor_y": 0.679,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Myth of Sisyphus by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 2000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-79fd1ee3-c6a6-423a-b70e-17b5ce1f1f9e",
-          "last_error": null,
-          "scheduled_for": "2026-12-12T15:07:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "no shaders, no 3D software. just these lines.\ncreative coding · python · tiny code · generative art\n🎧 Myth of Sisyphus – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nMyth of Sisyphus is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "e028ed0e-a02f-4d6a-961e-3837366c51a3",
       "scheduled_for": "2026-12-12T15:07:00-05:00",
       "rendered_at": "2026-12-12T08:32:44.851130Z",
@@ -448,6 +336,53 @@
       ],
       "captions": {
         "instagram": "t is time. k is the kick. that's the whole trick.\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #mathart #python\n\nWon't Be the Same Again is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "d477dd35-1d36-4831-a19a-4da111308f43",
+      "scheduled_for": "2026-12-12T21:43:00-05:00",
+      "rendered_at": "2026-12-12T19:53:15.580614Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-12/d477dd35-1d36-4831-a19a-4da111308f43.mp4",
+      "caption": "short enough to read before the drop\n🎧 Suspended – @close__quarters #creativecoding #generativeart #mathart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.591,
+        "anchor_y": 0.495,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Suspended. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {
+        "instagram": "short enough to read before the drop\n🎧 Suspended – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Suspended"
       },
       "titles": {},
       "status": "pending",
