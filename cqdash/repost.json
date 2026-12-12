@@ -20,8 +20,8 @@
    "what": "groove · scoop · sand",
    "posted": "2026-12-11T17:26:44.195495Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-10/174a8519-7bd7-434d-99ed-b5469a37abc8.mp4",
-   "score": 156.9,
-   "views": 14890,
+   "score": 157.1,
+   "views": 14913,
    "shares": 0,
    "saves": 2
   },
@@ -32,8 +32,8 @@
    "what": "groove · scoop · sand",
    "posted": "2026-12-11T21:51:52.711545Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-10/dac4ec09-b0e3-4eb4-9cbb-12be1aa596bc.mp4",
-   "score": 96.0,
-   "views": 9602,
+   "score": 97.7,
+   "views": 9772,
    "shares": 0,
    "saves": 0
   },
@@ -68,10 +68,22 @@
    "what": "groove · scoop · foam",
    "posted": "2026-12-12T02:16:30.887572Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-11/6804352f-20df-4316-85c5-c1ea0b43f088.mp4",
-   "score": 26.8,
-   "views": 2684,
+   "score": 33.0,
+   "views": 3299,
    "shares": 0,
    "saves": 0
+  },
+  {
+   "handle": "physics.bounce.lab",
+   "song": "Prologue: Before",
+   "style": "physics",
+   "what": "circle · lines",
+   "posted": "2026-12-12T02:17:19.927527Z",
+   "video": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-08/3b14c753-2720-4d68-a570-2218bd0c0551.mp4",
+   "score": 24.5,
+   "views": 2049,
+   "shares": 0,
+   "saves": 1
   },
   {
    "handle": "tiny.code.loops",
@@ -84,18 +96,6 @@
    "views": 423,
    "shares": 0,
    "saves": 5
-  },
-  {
-   "handle": "physics.bounce.lab",
-   "song": "Prologue: Before",
-   "style": "physics",
-   "what": "circle · lines",
-   "posted": "2026-12-12T02:17:19.927527Z",
-   "video": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-08/3b14c753-2720-4d68-a570-2218bd0c0551.mp4",
-   "score": 24.0,
-   "views": 2002,
-   "shares": 0,
-   "saves": 1
   }
  ]
 }
