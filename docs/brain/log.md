@@ -2,6 +2,13 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-12: new **rush** style on physics.bounce.lab (studio/rush_video.py) — a neon Geometry-Dash runner, one flip
+  over a spike/block per kick, the level built from the song's kick frames and the geometry solved so the cube never
+  clips (exact polygon check in tests/test_rush.py). Knobs palette/scene/face, polish look 'rush', captions/rush.txt.
+  Wired at 1/night trial in nightly.yaml; registered in nightly.py VISUAL+SUBJECT and scripts/dash_data.py WHAT. Trial
+  per Dylan ("could we try some geometry dash type visualizer for physics bounce"); [[styles]] §rush. Read a week before
+  dialling up or dropping.
+
 - 2026-12-11: what.if.town **"in this town…" cold-open intro** — `intro` knob (town 1 : none 2, an A/B) in
   `studio/town_video.py`: opens on a centred "in this town…" card for the first second, cross-fades to the premise,
   narrator opens on the same line; pills wait out the card. Trial per Dylan ("should probably try in this town intros");

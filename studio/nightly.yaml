@@ -141,6 +141,10 @@ targets:
     retire: {thing: [car]}     # 2026-12-06 review: car n=3 median 177 against bollard 745
     per_night: 1               # 2 until 2026-11-26
     join: 30
+  - campaign: physics_sims  # 2026-12-12 trial (studio/rush_video.py): a neon Geometry-Dash runner, a flip over a spike on every kick
+    style: rush
+    per_night: 1               # one a night to start; read a week of watch/saves, then dial up or drop
+    join: 30
   - campaign: ascii_art     # the ASCII account: 3D scenes drawn in letters, with their code (scene and look are knobs)
     style: ascii
     # the three weakest scenes (docs/brain/reviews/2026-11-26, science.md); the 6-9 s loop is off here (2026-11-28): the
