@@ -40,18 +40,18 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-12T12:55:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the code on top draws the picture below. live.\n🎧 Hair of the Dog – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nlink in bio to stream Hair of the Dog"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -150,7 +150,17 @@
         "kw": "none"
       },
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "same code every frame. only t changes.\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nlink in bio to stream Won't Be the Same Again"
       },
@@ -197,7 +207,17 @@
         "kw": "line"
       },
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the whole program is on screen. this is all of it.\ncode art · generative art · python art · math art\n🎧 Notta Problem – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Notta Problem: link in bio"
       },
@@ -244,7 +264,17 @@
         "kw": "line"
       },
       "cover_at_ms": 2000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "no shaders, no 3D software. just these lines.\ncreative coding · python · tiny code · generative art\n🎧 Myth of Sisyphus – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
@@ -291,7 +321,17 @@
         "kw": "none"
       },
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a sketch in numpy, set to the album\n🎧 Notta Problem – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nlink in bio to stream Notta Problem"
       },
@@ -338,7 +378,17 @@
         "kw": "line"
       },
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "one loop, sixty thousand points\ncreative coding · python · tiny code · generative art\n🎧 Subway Maintenance – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nstream Subway Maintenance: link in bio"
       },
@@ -385,7 +435,17 @@
         "kw": "none"
       },
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "t is time. k is the kick. that's the whole trick.\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #mathart #python\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
