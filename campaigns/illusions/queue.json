@@ -213,9 +213,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7c8b3301-d46e-48d0-a2bb-16cb5a04293b",
           "last_error": null,
           "scheduled_for": "2026-12-12T17:50:00-05:00"
         }
@@ -224,7 +224,7 @@
         "instagram": "which did you see first?\n[stepping feet illusion] [motion illusion] [optical illusion] [perception]\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
