@@ -270,9 +270,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ca658664-4b57-4f91-9d82-df350be71080",
           "last_error": null,
           "scheduled_for": "2026-12-13T12:37:00-05:00"
         }
@@ -281,7 +281,7 @@
         "instagram": "your eyes get tired of what they're looking at and, for a few seconds, show you the opposite\n[color illusion] [afterimage] [stare at the dot] [optical illusion]\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Passage (Waiting)"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
