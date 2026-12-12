@@ -42,9 +42,9 @@
         {
           "account": "glitch_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-32dfaaff-57ad-4dab-89ce-16bc2c81c8c2",
           "last_error": null,
           "scheduled_for": "2026-12-13T18:08:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "real footage, broken on the beat\n[datamosh] [nasa footage] [space] [glitch art]\n🎧 Won't Be the Same Again – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
