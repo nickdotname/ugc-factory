@@ -270,9 +270,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-aabe8a87-ac46-4571-9932-61012f9384da",
           "last_error": null,
           "scheduled_for": "2026-12-13T19:00:00-05:00"
         }
@@ -281,7 +281,7 @@
         "instagram": "a colony with no brain\nslime mold simulation · emergence · agent based model · generative art\n🎧 Evil Close Quarters – @close__quarters #artificiallife #generativeart #slimemold #simulation #creativecoding\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
