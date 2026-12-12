@@ -99,9 +99,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-1f831b33-a2b9-45ba-90b3-850f0f0072ae",
           "last_error": null,
           "scheduled_for": "2026-12-12T17:35:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "waiting for a train, in ASCII\nthe board over the platform says how many bars are left\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
