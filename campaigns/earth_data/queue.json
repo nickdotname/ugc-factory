@@ -42,9 +42,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9b588bb9-555c-46ac-beb6-5e5a98317425",
           "last_error": null,
           "scheduled_for": "2026-12-12T21:23:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "somebody is on every one of these\n🎧 Myth of Sisyphus – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
