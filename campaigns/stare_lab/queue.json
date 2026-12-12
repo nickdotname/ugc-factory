@@ -156,9 +156,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a9f34e07-c94a-4990-b4d3-e553c8b5d651",
           "last_error": null,
           "scheduled_for": "2026-12-12T20:52:00-05:00"
         }
@@ -167,7 +167,7 @@
         "instagram": "knowing it's the same colour doesn't switch it off\nconfetti illusion · color illusion · same color illusion · optical illusion\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Passage (Waiting): link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
