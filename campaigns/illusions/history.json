@@ -3298,6 +3298,191 @@
       "caption_knobs": {
         "kw": "line"
       }
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-12T08:33:03.434050Z",
+      "item_id": "48739cd8-7b77-4c32-b9c5-8ca0cb5d7be5",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "your eyes are guessing and they are very confident\n🎧 Talk – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "your eyes are guessing and they are very confident\n🎧 Talk – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Talk"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.499,
+        "anchor_y": 0.597,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-12T08:33:03.434050Z",
+      "item_id": "47173e0c-a543-4586-a00b-8d5133739134",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "look at it again. it can flip while you watch\n🎧 Notta Problem – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "look at it again. it can flip while you watch\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Notta Problem – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Notta Problem: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.321,
+        "anchor_y": 0.464,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "4321edd8881a9b22f4ade7604be99899022ac143e29ae9cb27fe955df54575bc",
+      "timestamp": "2026-12-12T08:33:03.434050Z",
+      "item_id": "28245aab-2582-4840-a14d-d38852d55e71",
+      "hook": "hook_10.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "which did you see first?\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "which did you see first?\n[stepping feet illusion] [motion illusion] [optical illusion] [perception]\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nPrologue: Before is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.25,
+        "anchor_y": 0.409,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-12T08:33:03.434050Z",
+      "item_id": "cafff32b-b589-40a3-8ecc-c0d79f705570",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "watch it twice. it will not look the same\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "watch it twice. it will not look the same\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Won't Be the Same Again"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.54,
+        "anchor_y": 0.346,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "fe91b0e15ead7d6c4e7263b7d77c4863e967ff23077f7207a76d051a3dd39ba9",
+      "timestamp": "2026-12-12T08:33:03.434050Z",
+      "item_id": "fa06ece3-4796-4b5d-bc88-292fb37439af",
+      "hook": "hook_09.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "this one takes a second to hit\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "this one takes a second to hit\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Evil Close Quarters: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.591,
+        "anchor_y": 0.652,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
     }
   ]
 }
