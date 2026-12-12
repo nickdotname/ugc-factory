@@ -1,57 +1,47 @@
 {
-  "generated_at": "2026-12-12T08:32:25.492877Z",
+  "generated_at": "2026-12-12T19:51:25.563478Z",
   "items": [
     {
-      "id": "baf93e43-ddb4-4586-bd92-e10c0634aea5",
-      "scheduled_for": "2026-12-11T18:00:00-05:00",
-      "rendered_at": "2026-12-11T08:34:24.648629Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-11/baf93e43-ddb4-4586-bd92-e10c0634aea5.mp4",
-      "caption": "watch the outlines fill in.\nSuspended by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
+      "id": "fc934a4b-7151-4d87-8448-d6f4fb8aa671",
+      "scheduled_for": "2026-12-12T18:00:00-05:00",
+      "rendered_at": "2026-12-12T19:51:25.563478Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-12/fc934a4b-7151-4d87-8448-d6f4fb8aa671.mp4",
+      "caption": "psychedelic hip-hop, printed word by word.\nEvil Close Quarters by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
       "title": null,
       "parts": {
-        "hook": "hook_01.mp4",
+        "hook": "hook_07.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.503,
-        "anchor_y": 0.523,
+        "anchor_x": 0.601,
+        "anchor_y": 0.403,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "suspended",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "Suspended — off EDUCATION by @close__quarters. save the album in bio so it comes back",
+      "first_comment": "this is Evil Close Quarters from EDUCATION. save it so it finds you later 🎧",
       "caption_knobs": {},
-      "cover_at_ms": 13000,
-      "posts": [
-        {
-          "account": "nickdotname_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "6b1d10cdbc9ba00e32590d0f",
-          "last_error": null,
-          "scheduled_for": "2026-12-15T18:00:00-05:00"
-        }
-      ],
+      "cover_at_ms": 7000,
+      "posts": [],
       "captions": {
-        "instagram": "watch the outlines fill in.\nSuspended by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nSuspended is out now. link in bio to stream it"
+        "instagram": "psychedelic hip-hop, printed word by word.\nEvil Close Quarters by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
