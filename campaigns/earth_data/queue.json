@@ -99,18 +99,18 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-13T12:35:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the bigger the ring, the bigger the quake\n[earthquake data] [seismic activity] [data visualization] [earth]\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #earthquake #maps\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
