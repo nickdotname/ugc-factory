@@ -42,9 +42,9 @@
         {
           "account": "psychedelic_station_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b6e54e3a-d147-46d4-9712-ee5cdd83d57d",
           "last_error": null,
           "scheduled_for": "2026-12-16T17:53:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "it moves to the beat because the beat is moving it\njulia set · fractal · psychedelic art · music visualizer\n🎧 Evil Close Quarters – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
