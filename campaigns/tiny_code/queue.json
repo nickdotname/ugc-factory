@@ -40,9 +40,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d696f8e3-d61e-42c7-99d4-7dc09c45ed4b",
           "last_error": null,
           "scheduled_for": "2026-12-12T12:55:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "the code on top draws the picture below. live.\n🎧 Hair of the Dog – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nlink in bio to stream Hair of the Dog"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
