@@ -99,9 +99,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-4509a0e4-be9a-461b-b55c-b2ea393ca6e2",
           "last_error": null,
           "scheduled_for": "2026-12-13T12:24:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "a visual representation of the healing power of time\n[oddly satisfying] [satisfying video] [simulation] [generative art]\n🎧 Subway Maintenance – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nSubway Maintenance is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
