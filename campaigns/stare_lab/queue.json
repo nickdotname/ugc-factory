@@ -441,9 +441,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-51310ec1-89b8-4e8a-8daf-e35d27d3c80b",
           "last_error": null,
           "scheduled_for": "2026-12-12T18:07:00-05:00"
         }
@@ -452,7 +452,7 @@
         "instagram": "one dot, a few seconds, and your eyes do the rest\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Epilogue: Dismissal: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

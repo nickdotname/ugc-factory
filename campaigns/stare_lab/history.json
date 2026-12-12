@@ -2018,8 +2018,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-51310ec1-89b8-4e8a-8daf-e35d27d3c80b",
+      "post_ids": {
+        "eyetrick_ig": "igo-51310ec1-89b8-4e8a-8daf-e35d27d3c80b"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
