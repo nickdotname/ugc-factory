@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T21:06:39.351421Z",
+  "generated_at": "2026-12-12T08:34:57.894448Z",
   "items": [
     {
       "id": "56e53169-66d1-4c3e-8394-41d248a039ca",
@@ -664,6 +664,194 @@
       ],
       "captions": {
         "instagram": "it goes up on a beat and passes through the outline on a later one\nsatisfying animation · low poly · loop · procedural animation\n🎧 Notta Problem – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nlink in bio to stream Notta Problem"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "44a92c34-8e73-4b2b-a738-f12d35bb324a",
+      "scheduled_for": "2026-12-12T12:25:00-05:00",
+      "rendered_at": "2026-12-12T08:34:57.894448Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-12/44a92c34-8e73-4b2b-a738-f12d35bb324a.mp4",
+      "caption": "it stops at 100%. not a drop over.\n🎧 Subway Maintenance – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.381,
+        "anchor_y": 0.728,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Subway Maintenance – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {
+        "instagram": "it stops at 100%. not a drop over.\n🎧 Subway Maintenance – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nSubway Maintenance is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "239f63fc-e2ab-4cd3-b17e-06b7fc1f248e",
+      "scheduled_for": "2026-12-12T14:37:00-05:00",
+      "rendered_at": "2026-12-12T08:34:57.894448Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-12/239f63fc-e2ab-4cd3-b17e-06b7fc1f248e.mp4",
+      "caption": "the colours are the air. the gusts are the song.\n🎧 Myth of Sisyphus – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel",
+      "title": null,
+      "parts": {
+        "hook": "hook_11.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.366,
+        "anchor_y": 0.47,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Myth of Sisyphus by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 3000,
+      "posts": [],
+      "captions": {
+        "instagram": "the colours are the air. the gusts are the song.\n🎧 Myth of Sisyphus – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nlink in bio to stream Myth of Sisyphus"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c2ff52fd-55b6-4622-8bd0-e139f1a252f7",
+      "scheduled_for": "2026-12-12T16:49:00-05:00",
+      "rendered_at": "2026-12-12T08:34:57.894448Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-12/c2ff52fd-55b6-4622-8bd0-e139f1a252f7.mp4",
+      "caption": "it goes up on a beat and passes through the outline on a later one\n🎧 Silver and Gold – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.305,
+        "anchor_y": 0.303,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "silver_and_gold",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Silver and Gold by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 6000,
+      "posts": [],
+      "captions": {
+        "instagram": "it goes up on a beat and passes through the outline on a later one\n🎧 Silver and Gold – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nstream Silver and Gold: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "f8d80269-0864-4ac7-a841-59ee4f9e162c",
+      "scheduled_for": "2026-12-12T19:01:00-05:00",
+      "rendered_at": "2026-12-12T08:34:57.894448Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-12/f8d80269-0864-4ac7-a841-59ee4f9e162c.mp4",
+      "caption": "the wake sheds on the beat. nothing is keyframed.\n[fluid simulation] [wind tunnel] [airflow] [computational fluid dynamics]\n🎧 Full Ride – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.413,
+        "anchor_y": 0.607,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "full_ride",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Full Ride – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {
+        "instagram": "the wake sheds on the beat. nothing is keyframed.\n[fluid simulation] [wind tunnel] [airflow] [computational fluid dynamics]\n🎧 Full Ride – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nFull Ride is out now. link in bio to stream it"
       },
       "titles": {},
       "status": "pending",
