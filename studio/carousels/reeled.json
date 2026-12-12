@@ -1161,5 +1161,33 @@
   ],
   "seed": 432174,
   "collab": []
+ },
+ {
+  "slug": "walkman",
+  "part": 2,
+  "date": "2026-12-12",
+  "post": "igo-5e48b867-f98f-4ce5-b55c-adae9b514643",
+  "account": "nostalgia_ig",
+  "song": "prologue",
+  "window": [
+   88.59,
+   98.55
+  ],
+  "seed": 326220,
+  "collab": []
+ },
+ {
+  "slug": "bloop",
+  "part": 2,
+  "date": "2026-12-12",
+  "post": "igo-2d315274-2ff0-416e-98a5-d64eed0c2c18",
+  "account": "psychedelic_station_ig",
+  "song": "wont-be-the-same-again",
+  "window": [
+   52.66,
+   62.7
+  ],
+  "seed": 109902,
+  "collab": []
  }
 ]
