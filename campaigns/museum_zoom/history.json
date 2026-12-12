@@ -1472,6 +1472,113 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-12T08:34:30.282461Z",
+      "item_id": "27f7d199-44f5-4467-9575-748e4b1bb9ff",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "look closer\n🎧 Myth of Sisyphus – @close__quarters #arthistory #museum #artdetails #oldart #closerlook",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {
+        "instagram": "look closer\nart · hidden details · museum collection · art history\n🎧 Myth of Sisyphus – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nlink in bio to stream Myth of Sisyphus"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.475,
+        "anchor_y": 0.658,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-12T08:34:30.282461Z",
+      "item_id": "ffdee287-3454-4fd7-8ce3-137a20155450",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "how fast did you get it?\n🎧 Evil Close Quarters – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "how fast did you get it?\n🎧 Evil Close Quarters – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nstream Evil Close Quarters: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.364,
+        "anchor_y": 0.66,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-12T08:34:30.282461Z",
+      "item_id": "00d404ce-53cf-464b-8e7c-3e407d3e5657",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "how fast did you get it?\n🎧 Talk – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "how fast did you get it?\n🎧 Talk – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nTalk is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.546,
+        "anchor_y": 0.254,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
