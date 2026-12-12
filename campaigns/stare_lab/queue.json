@@ -327,9 +327,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f02aaeb8-27e6-44f1-9538-1499fbbc9c12",
           "last_error": null,
           "scheduled_for": "2026-12-12T15:22:00-05:00"
         }
@@ -338,7 +338,7 @@
         "instagram": "the colour around a thing changes the colour you see. not the colour it is\n[bezold effect] [color illusion] [color assimilation] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
