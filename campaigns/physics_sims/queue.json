@@ -893,9 +893,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-fdea7454-cec6-472d-b4b4-07d93b8eb0b2",
           "last_error": null,
           "scheduled_for": "2026-12-13T14:37:00-05:00"
         }
@@ -904,7 +904,7 @@
         "instagram": "the wake sheds on the beat. nothing is keyframed.\n[fluid simulation] [wind tunnel] [airflow] [computational fluid dynamics]\n🎧 Full Ride – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nFull Ride is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
