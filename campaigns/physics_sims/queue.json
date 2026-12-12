@@ -551,9 +551,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-bf9e7229-cf7a-4ee0-b37d-9a525ef206c3",
           "last_error": null,
           "scheduled_for": "2026-12-12T16:49:00-05:00"
         }
@@ -562,7 +562,7 @@
         "instagram": "the wake sheds on the beat. nothing is keyframed.\nfluid dynamics · lattice boltzmann · wind tunnel · vortex shedding\n🎧 Notta Problem – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
