@@ -779,9 +779,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-53d16763-5e87-499e-86e9-23fbb04fb9ad",
           "last_error": null,
           "scheduled_for": "2026-12-13T12:25:00-05:00"
         }
@@ -790,7 +790,7 @@
         "instagram": "the colours are the air. the gusts are the song.\n🎧 Myth of Sisyphus – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nlink in bio to stream Myth of Sisyphus"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
