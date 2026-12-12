@@ -384,9 +384,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e596b061-5d04-49d6-b3cf-fb9103e08e71",
           "last_error": null,
           "scheduled_for": "2026-12-12T21:43:00-05:00"
         }
@@ -395,7 +395,7 @@
         "instagram": "short enough to read before the drop\n🎧 Suspended – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Suspended"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
