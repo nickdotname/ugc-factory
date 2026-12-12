@@ -37,6 +37,7 @@ LOOKS = {
     'ascii':    dict(bloom=.45, thr=.35, grain=.015, vig=.3, ca=.8, sat=1.05),      # a terminal's phosphor glow
     'pixel':    dict(bloom=.5, thr=.55, grain=.012, vig=.25, ca=0, sat=1.06, white=.2),      # lamps and moons glow, the code stays sharp
     'psy':      dict(bloom=.3, thr=.65, grain=.0, vig=0, ca=0, sat=1.0),
+    'rush':     dict(bloom=.6, thr=.42, grain=.02, vig=.3, ca=1.0, sat=1.14, white=.2),      # neon runner: let the cube and spikes glow
 }
 
 _cache = {}

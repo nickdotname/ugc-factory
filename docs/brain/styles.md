@@ -183,6 +183,20 @@ A stretch where no throw crosses its line in frame is skipped (exit 3; 2026-11-2
 drawn as a dot in the corner). One a night since 2026-11-26. Captions (captions/stopit.txt, 2026-11-28) name no thing and
 promise no fixed number of beats between the throw and the fit: the caption cannot see the knobs.
 
+## rush
+`studio/rush_video.py`, on physics.bounce.lab (1 a night, trial from 2026-12-12, Dylan: "could we try some geometry dash
+type visualizer for physics bounce"). A neon Geometry-Dash-style auto-runner: a glowing cube sits at a fixed spot while
+the world scrolls past (numpy/OpenCV, no game assets, no footage), and on every beat that carries a kick it does one full
+flip and clears a spike or a block. The level is **built from the song's own kick frames** (beat.load), so the jumps land
+on the music; the obstacle for a flip is placed to arrive under the cube at the top of the arc, where clearance is
+greatest. On a fast song it jumps on a coarser grid (`eff`: the gap doubled until ≥13 frames) so the arc has room, and
+the scroll speed is raised to whatever the clearance geometry needs — so **the cube never clips an obstacle** (asserted by
+exact cube/obstacle polygon intersection over every jump in tests/test_rush.py, 720 jumps clean). A Geometry-Dash progress
+bar fills across the top, the floor edge flashes on the beat and the glow behind the cube pulses on the kick. A stretch
+with no usable beat grid is skipped (exit 3). No comment asks.
+Knobs: palette (synth/acid/sunset/ice), scene (grid/bars/skyline backdrop), face (the cube's eyes). Polish look 'rush'
+(high bloom for the neon). Captions (captions/rush.txt) name no knob.
+
 ## lowpoly (what.if.town)
 **Since 2026-12-06 the page is about making and marketing music** (Dylan: "music marketing and producing with common
 jokes of the two"): `studio/lowpoly/whatif.txt` is a 36-story music-industry bank (streaming pay, "exposure", the car
