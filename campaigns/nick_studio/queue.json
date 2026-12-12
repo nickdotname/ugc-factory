@@ -40,9 +40,9 @@
         {
           "account": "nickdotname_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "6b1d10cdbc9ba00e32590d0f",
           "last_error": null,
           "scheduled_for": "2026-12-15T18:00:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "watch the outlines fill in.\nSuspended by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nSuspended is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
