@@ -1,4 +1,52 @@
 {
-  "generated_at": "2026-12-11T21:05:23.758218Z",
-  "items": []
+  "generated_at": "2026-12-12T08:34:05.068990Z",
+  "items": [
+    {
+      "id": "aff1bdd7-2e64-42e0-b419-b48245edfb3e",
+      "scheduled_for": "2026-12-12T18:15:00-05:00",
+      "rendered_at": "2026-12-12T08:34:05.068990Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-12/aff1bdd7-2e64-42e0-b419-b48245edfb3e.mp4",
+      "caption": "new york keeps its own tempo\n🎧 Won't Be the Same Again – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.55,
+        "anchor_y": 0.542,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Won't Be the Same Again. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 7000,
+      "posts": [],
+      "captions": {
+        "instagram": "new york keeps its own tempo\n🎧 Won't Be the Same Again – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nlink in bio to stream Won't Be the Same Again"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }
