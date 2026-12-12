@@ -1,4 +1,99 @@
 {
-  "generated_at": "2026-12-11T21:04:47.136449Z",
-  "items": []
+  "generated_at": "2026-12-12T08:32:35.025379Z",
+  "items": [
+    {
+      "id": "69553865-1efc-48ba-a0aa-573c5a1dc036",
+      "scheduled_for": "2026-12-12T12:26:00-05:00",
+      "rendered_at": "2026-12-12T08:32:35.025379Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-12/69553865-1efc-48ba-a0aa-573c5a1dc036.mp4",
+      "caption": "every step lands on the beat\nsorting visualized · algorithms · coding · computer science\n🎧 Talk – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.689,
+        "anchor_y": 0.305,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Talk. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 2500,
+      "posts": [],
+      "captions": {
+        "instagram": "every step lands on the beat\nsorting visualized · algorithms · coding · computer science\n🎧 Talk – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nlink in bio to stream Talk"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "714d3ddc-e4cc-42a2-a3f4-a03205e28640",
+      "scheduled_for": "2026-12-12T16:06:00-05:00",
+      "rendered_at": "2026-12-12T08:32:35.025379Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-12/714d3ddc-e4cc-42a2-a3f4-a03205e28640.mp4",
+      "caption": "the gap at the end is the whole lesson\n🎧 Notta Problem – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.695,
+        "anchor_y": 0.683,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Notta Problem, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {
+        "instagram": "the gap at the end is the whole lesson\n🎧 Notta Problem – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Notta Problem: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }
