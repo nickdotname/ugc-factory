@@ -380,12 +380,22 @@
         "kw": "none"
       },
       "cover_at_ms": 10000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-12T21:43:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "short enough to read before the drop\n🎧 Suspended – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Suspended"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
