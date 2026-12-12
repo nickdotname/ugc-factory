@@ -6,7 +6,7 @@ For each one you want: download the video (the link), post it from @close__quart
 
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | glitch.archive.exe | Notta Problem | 1546 | 19 | 0 | - | glitch rocket | [mp4](https://factory.nickbenak.com/v/render-glitch_archive-2026-12-10/ae3cddb2-54a2-404e-b547-07ab6454418c.mp4) |
+| 1 | glitch.archive.exe | Notta Problem | 1548 | 19 | 0 | - | glitch rocket | [mp4](https://factory.nickbenak.com/v/render-glitch_archive-2026-12-10/ae3cddb2-54a2-404e-b547-07ab6454418c.mp4) |
 | 2 | digital.petri.dish | Myth of Sisyphus | 14890 | 0 | 2 | - | satisfy groove · scoop · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-10/174a8519-7bd7-434d-99ed-b5469a37abc8.mp4) |
 | 3 | digital.petri.dish | Won't Be the Same Again | 9602 | 0 | 0 | - | satisfy groove · scoop · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-10/dac4ec09-b0e3-4eb4-9cbb-12be1aa596bc.mp4) |
 | 4 | tiny.code.loops | Suspended | 733 | 2 | 3 | - | tinycode knot | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-11/ce236faf-7638-46e7-a6c4-7b2f1f70a1ce.mp4) |
