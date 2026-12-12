@@ -38,12 +38,22 @@
         "kw": "line"
       },
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "lowpoly_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-13T12:29:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "what if every phone filming your show fell from the sky\nproducer problems, one little town at a time\nwhat if · music producer · music industry · producer memes\n🎧 Won't Be the Same Again – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nstream Won't Be the Same Again: link in bio\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -85,7 +95,17 @@
         "kw": "line"
       },
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "lowpoly_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "what if you grew every time your song got a stream\nevery musician has lived at least one of these\nproducer life · indie artist · music marketing · 3d animation\n🎧 Notta Problem – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nNotta Problem is out now. link in bio to stream it\n\nvoice: ai narration"
       },
