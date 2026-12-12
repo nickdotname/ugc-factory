@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T21:07:04.866398Z",
+  "generated_at": "2026-12-12T08:32:44.851130Z",
   "items": [
     {
       "id": "96075cc0-f300-4ad4-97e8-6f98bc1b8c8f",
@@ -200,6 +200,194 @@
       "posts": [],
       "captions": {
         "instagram": "the whole program is on screen. this is all of it.\ncode art · generative art · python art · math art\n🎧 Notta Problem – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Notta Problem: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7d8cc6dc-c6a2-4ae2-8952-0aec0a690d6c",
+      "scheduled_for": "2026-12-12T12:55:00-05:00",
+      "rendered_at": "2026-12-12T08:32:44.851130Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-12/7d8cc6dc-c6a2-4ae2-8952-0aec0a690d6c.mp4",
+      "caption": "no shaders, no 3D software. just these lines.\ncreative coding · python · tiny code · generative art\n🎧 Myth of Sisyphus – @close__quarters #generativeart #creativecoding #codeart #tinycode",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.501,
+        "anchor_y": 0.679,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Myth of Sisyphus by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 2000,
+      "posts": [],
+      "captions": {
+        "instagram": "no shaders, no 3D software. just these lines.\ncreative coding · python · tiny code · generative art\n🎧 Myth of Sisyphus – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nMyth of Sisyphus is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e028ed0e-a02f-4d6a-961e-3837366c51a3",
+      "scheduled_for": "2026-12-12T15:07:00-05:00",
+      "rendered_at": "2026-12-12T08:32:44.851130Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-12/e028ed0e-a02f-4d6a-961e-3837366c51a3.mp4",
+      "caption": "a sketch in numpy, set to the album\n🎧 Notta Problem – @close__quarters #generativeart #creativecoding #codeart #tinycode",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.358,
+        "anchor_y": 0.664,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 3500,
+      "posts": [],
+      "captions": {
+        "instagram": "a sketch in numpy, set to the album\n🎧 Notta Problem – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nlink in bio to stream Notta Problem"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "3e0b6a90-80ce-4240-8de9-7a222db0532b",
+      "scheduled_for": "2026-12-12T17:19:00-05:00",
+      "rendered_at": "2026-12-12T08:32:44.851130Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-12/3e0b6a90-80ce-4240-8de9-7a222db0532b.mp4",
+      "caption": "one loop, sixty thousand points\ncreative coding · python · tiny code · generative art\n🎧 Subway Maintenance – @close__quarters #generativeart #creativecoding #codeart #tinycode",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.542,
+        "anchor_y": 0.54,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Subway Maintenance by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 3500,
+      "posts": [],
+      "captions": {
+        "instagram": "one loop, sixty thousand points\ncreative coding · python · tiny code · generative art\n🎧 Subway Maintenance – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nstream Subway Maintenance: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7158c206-2e66-43d8-b7bf-16cb3e497d32",
+      "scheduled_for": "2026-12-12T19:31:00-05:00",
+      "rendered_at": "2026-12-12T08:32:44.851130Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-12/7158c206-2e66-43d8-b7bf-16cb3e497d32.mp4",
+      "caption": "t is time. k is the kick. that's the whole trick.\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #mathart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.577,
+        "anchor_y": 0.679,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {
+        "instagram": "t is time. k is the kick. that's the whole trick.\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #mathart #python\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
       "status": "pending",
