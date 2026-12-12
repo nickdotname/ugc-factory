@@ -42,9 +42,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-18db6418-f8d9-4753-8260-f2a298521bfc",
           "last_error": null,
           "scheduled_for": "2026-12-12T21:12:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "one turn at a time, it remembers its shape\noddly satisfying · satisfying video · simulation · generative art\n🎧 Hair of the Dog – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Hair of the Dog: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
