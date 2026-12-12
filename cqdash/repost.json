@@ -44,10 +44,10 @@
    "what": "knot",
    "posted": "2026-12-12T00:32:34.368165Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-11/ce236faf-7638-46e7-a6c4-7b2f1f70a1ce.mp4",
-   "score": 71.6,
-   "views": 1562,
-   "shares": 3,
-   "saves": 8
+   "score": 96.4,
+   "views": 1639,
+   "shares": 4,
+   "saves": 12
   },
   {
    "handle": "tiny.code.loops",
@@ -56,10 +56,10 @@
    "what": "tiles",
    "posted": "2026-12-11T22:21:54.739049Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-10/b190655f-8ff8-489a-8b49-0eb8c1a3ea79.mp4",
-   "score": 61.6,
-   "views": 961,
+   "score": 67.4,
+   "views": 1140,
    "shares": 1,
-   "saves": 11
+   "saves": 12
   },
   {
    "handle": "tiny.code.loops",
@@ -69,9 +69,21 @@
    "posted": "2026-12-11T17:57:32.889131Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-09/92da56ae-0dae-47cc-9de1-776992b02458.mp4",
    "score": 51.6,
-   "views": 759,
+   "views": 765,
    "shares": 1,
    "saves": 9
+  },
+  {
+   "handle": "tiny.code.loops",
+   "song": "Myth of Sisyphus",
+   "style": "tinycode",
+   "what": "sunflower",
+   "posted": "2026-12-12T02:47:00.687613Z",
+   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-11/fff99d3c-1105-4c98-bca3-c0f58313820c.mp4",
+   "score": 42.0,
+   "views": 1004,
+   "shares": 2,
+   "saves": 4
   },
   {
    "handle": "rotation.illusions",
@@ -82,18 +94,6 @@
    "video": "https://factory.nickbenak.com/v/render-illusions-2026-12-10/b4ca01d3-15fa-4d57-a0b3-8a78effd6e4d.mp4",
    "score": 35.4,
    "views": 3543,
-   "shares": 0,
-   "saves": 0
-  },
-  {
-   "handle": "digital.petri.dish",
-   "song": "Talk",
-   "style": "satisfy",
-   "what": "groove · scoop · foam",
-   "posted": "2026-12-12T02:16:30.887572Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-11/6804352f-20df-4316-85c5-c1ea0b43f088.mp4",
-   "score": 33.9,
-   "views": 3385,
    "shares": 0,
    "saves": 0
   }
