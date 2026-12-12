@@ -948,18 +948,18 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-12T19:26:00-05:00"
         }
       ],
       "captions": {
         "instagram": "The Great Wave off Kanagawa (c. 1831), Katsushika Hokusai, in ASCII\nthe foam is the letter w\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
