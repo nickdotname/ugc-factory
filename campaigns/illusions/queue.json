@@ -42,9 +42,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9fc7d80d-a2d2-4550-b976-51d94cb7f049",
           "last_error": null,
           "scheduled_for": "2026-12-13T12:20:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "your brain made a decision here without asking you\n🎧 Silver and Gold – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nSilver and Gold is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
