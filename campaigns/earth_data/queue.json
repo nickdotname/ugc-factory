@@ -99,9 +99,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-52ab4918-08b3-4a72-9483-fb0122063dae",
           "last_error": null,
           "scheduled_for": "2026-12-14T12:35:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "this is what right now looks like\n🎧 Won't Be the Same Again – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
