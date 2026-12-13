@@ -270,9 +270,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-afca163e-f056-4c35-bec5-3270e1674cf6",
           "last_error": null,
           "scheduled_for": "2026-12-13T19:40:00-05:00"
         }
@@ -281,7 +281,7 @@
         "instagram": "sound on. your eyes will argue with you\n[pinna illusion] [rotating rings illusion] [optical illusion] [motion illusion]\n🎧 Silver and Gold – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Silver and Gold: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
