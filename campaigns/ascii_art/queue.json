@@ -40,18 +40,18 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-13T12:50:00-05:00"
         }
       ],
       "captions": {
         "instagram": "thirty frames a second, every one computed\n🎧 Silver and Gold – @close__quarters #creativecoding #generativeart #codeart #python\n\nSilver and Gold is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -777,7 +777,17 @@
         "kw": "none"
       },
       "cover_at_ms": 2500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "no sprites, no image files. every block is placed by code.\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nNotta Problem is out now. link in bio to stream it"
       },
@@ -824,7 +834,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 10000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the snare throws sparks off the tops of things\n[isometric art] [pixel art] [creative coding] [cozy pixel art]\n🎧 Recess (Rewind) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Recess (Rewind)"
       },
@@ -869,7 +889,17 @@
       "first_comment": "music: Notta Problem · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a ball dropped into a page of code, in ASCII\nevery letter it touches falls and piles up; the page is the program that draws it\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Notta Problem: link in bio"
       },
@@ -914,7 +944,17 @@
       "first_comment": "♪ Won't Be the Same Again — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "riding the front car, in ASCII\nabout fifty lines of numpy, running under the picture\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
