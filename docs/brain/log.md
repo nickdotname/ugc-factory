@@ -2,6 +2,11 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-13: new style **marble** on physics.bounce.lab (studio/marble_video.py), from Dylan's thisismy.labs "2048 /
+  guess the animal" inspo. Marbles rain onto a board on the beat and settle into a hidden animal (a coloured silhouette
+  on blue) while a number doubles to 8,192; the animal is named at the end. 10 animals (freshness subject), 3 boards,
+  polish look 'marble'. 1/night trial. Tests check every animal contrasts with every board. [[styles]] §marble.
+
 - 2026-12-13: new cozy cover scene **nighttrain** (studio/coverviz/nighttrain.py) on both ASCII pages, from Dylan's
   terrydjo.arts / shanef3d inspo. A night-train window: a winter town slides past up top, the warm lamp-lit car below
   with a cat on the sill and a steaming cup; all letters, code in the panel. Weight 8; also widens the cover-scene pool
