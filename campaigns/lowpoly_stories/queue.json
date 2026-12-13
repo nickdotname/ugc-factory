@@ -42,9 +42,9 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-08213440-7961-4709-ac4b-5454e7647681",
           "last_error": null,
           "scheduled_for": "2026-12-14T12:29:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "what if your car got bigger every time you checked the mix in it\nproducer problems, one little town at a time\nwhat if · music producer · music industry · producer memes\n🎧 Talk – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nlink in bio to stream Talk\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
