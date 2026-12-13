@@ -270,9 +270,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-49cf639b-7bc1-4ab8-996b-8c0e1b26e1b0",
           "last_error": null,
           "scheduled_for": "2026-12-14T19:11:00-05:00"
         }
@@ -281,7 +281,7 @@
         "instagram": "real flights from open ADS-B data, taken the morning this was made\n🎧 Passage (Waiting) – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Passage (Waiting): link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
