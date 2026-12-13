@@ -42,9 +42,9 @@
         {
           "account": "glitch_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-48330eb0-4788-4deb-8f43-d173bd57614a",
           "last_error": null,
           "scheduled_for": "2026-12-14T18:08:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "the old shot drags across the new one, then lets go\n[datamosh] [nasa footage] [space] [glitch art]\n🎧 Notta Problem – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
