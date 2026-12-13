@@ -69,7 +69,7 @@ PALETTES = {'bone': [(245, 240, 225)], 'acid': [(190, 255, 90), (90, 255, 200)],
 SHAPES = ['mug', 'knot', 'helix', 'cube', 'guitar', 'planet', 'stair', 'chair', 'key', 'hourglass', 'rocket', 'donut',
           'teapot', 'umbrella', 'heart', 'house', 'fish', 'star', 'note', 'bike', 'dancer']
 KINDS = ['cloud', 'shadow', 'cone', 'wheel', 'group', 'stripes', 'necker', 'walker', 'ames', 'axis', 'feet', 'pinna', 'binding', 'motion']
-MOTION_FIGS = ['cat', 'fish', 'bird', 'rabbit', 'heart', 'star']   # the shape hidden in the motion field (kind 'motion')
+MOTION_FIGS = ['cat', 'dog', 'fish', 'bird', 'rabbit', 'heart', 'star']   # the shape hidden in the motion field (kind 'motion')
 # free-draw odds. 2026-12-02 (posts to 12-02 05:00Z): cloud median ~2,390 (n=10), shadow ~1,780 (n=7), ames 1,684 and 2,068
 # (2 of 2), group 2,224 on its first varied figure; cone 0 of 3 (retired). The four 2026-12-02 kinds start as trials at 2.
 # 2026-12-13: motion (a shape hidden in the noise, seen only when it moves — "pause the video and it's gone") a trial at 4.
@@ -158,9 +158,16 @@ def fig_mask(name, cy=None, h=820.0):
     def poly(pts):
         cv2.fillPoly(m, [np.array([[int(cx + x * s), int(cy + y * s)] for x, y in pts], np.int32)], 255)
     if name == 'cat':
-        ell(0, 0.18, 0.46, 0.58); ell(0, -0.46, 0.40, 0.36)                                  # body, head
-        poly([(-0.36, -0.66), (-0.10, -0.78), (-0.18, -0.42)]); poly([(0.36, -0.66), (0.10, -0.78), (0.18, -0.42)])  # ears
-        poly([(0.40, 0.30), (0.82, -0.04), (0.52, 0.52)])                                     # tail
+        ell(0, 0.22, 0.44, 0.54); ell(0, -0.42, 0.34, 0.32)                                  # body (sitting), head
+        poly([(-0.32, -0.66), (-0.04, -0.66), (-0.22, -1.02)]); poly([(0.32, -0.66), (0.04, -0.66), (0.22, -1.02)])  # pointed ears, clear of the head
+        poly([(0.38, 0.34), (0.86, 0.0), (0.52, 0.58)])                                       # tail
+    elif name == 'dog':
+        ell(0.05, 0.02, 0.5, 0.3)                                                             # body (side view)
+        ell(-0.52, -0.12, 0.22, 0.2)                                                          # head, front-left
+        poly([(-0.72, -0.1), (-0.56, -0.02), (-0.56, -0.2)])                                  # snout
+        poly([(-0.46, -0.3), (-0.34, -0.3), (-0.4, -0.02)])                                   # ear
+        poly([(0.5, -0.1), (0.78, -0.42), (0.6, 0.05)])                                       # tail, up
+        for lx in (-0.3, -0.05, 0.3, 0.46): cv2.rectangle(m, (int(cx + (lx - 0.05) * s), int(cy + 0.25 * s)), (int(cx + (lx + 0.06) * s), int(cy + 0.62 * s)), 255, -1)  # legs
     elif name == 'fish':
         ell(-0.06, 0, 0.60, 0.38); poly([(0.46, 0), (0.95, -0.34), (0.95, 0.34)])             # body, tail
     elif name == 'bird':
@@ -568,7 +575,7 @@ class Video:
         each shimmer on their own; during the built-in freeze nothing moves, so the figure is gone."""
         f0, f1 = self.mfreeze
         te = f0 if f0 <= i < f1 else (i - (f1 - f0) if i >= f1 else i)         # time stops during the built-in pause
-        T = 2 * math.pi * te / (0.7 * FPS); A = 9.0
+        T = 2 * math.pi * te / (0.7 * FPS); A = 12.0                           # a clear coherent slide, still < the ~23 px stroke spacing so a still stays noise
         fig = A * math.sin(T) * np.array([math.cos(0.17 * T), math.sin(0.17 * T)], np.float32)   # figure: one shared axis, turning slowly
         gnd = (A * np.sin(T + self.mphase))[:, None] * self.mgdir             # ground: each stroke its own axis and phase
         return np.where(self.mfig[:, None], fig[None, :], gnd)
