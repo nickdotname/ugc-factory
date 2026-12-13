@@ -6,9 +6,9 @@ For each one you want: download the video (the link), post it from @close__quart
 
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | ascii.terminal.dreams | Recess (Rewind) | 855 | 5 | 9 | - | cover_ascii saturn | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-12/99e8b550-b4b8-4cb1-8263-589584e48718.mp4) |
-| 2 | tiny.code.loops | Hair of the Dog | 1331 | 2 | 13 | - | tinycode plasma | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-10/96075cc0-f300-4ad4-97e8-6f98bc1b8c8f.mp4) |
-| 3 | tiny.code.loops | Myth of Sisyphus | 1578 | 2 | 12 | - | tinycode attractor | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-12/7d8cc6dc-c6a2-4ae2-8952-0aec0a690d6c.mp4) |
+| 1 | tiny.code.loops | Myth of Sisyphus | 1763 | 2 | 13 | - | tinycode attractor | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-12/7d8cc6dc-c6a2-4ae2-8952-0aec0a690d6c.mp4) |
+| 2 | ascii.terminal.dreams | Recess (Rewind) | 855 | 5 | 9 | - | cover_ascii saturn | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-12/99e8b550-b4b8-4cb1-8263-589584e48718.mp4) |
+| 3 | tiny.code.loops | Hair of the Dog | 1338 | 2 | 13 | - | tinycode plasma | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-10/96075cc0-f300-4ad4-97e8-6f98bc1b8c8f.mp4) |
 | 4 | eye.trick.lab | Epilogue: Dismissal | 2573 | 0 | 1 | - | stare colour · sunset | [mp4](https://factory.nickbenak.com/v/render-stare_lab-2026-12-11/afb045af-491e-4b5e-8c45-08d3feac11bf.mp4) |
 | 5 | digital.petri.dish | Silver and Gold | 2580 | 0 | 0 | - | satisfy groove · scoop · foam | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-11/09a93902-99a6-42ad-99e3-7e99d19278c8.mp4) |
 | 6 | digital.petri.dish | Myth of Sisyphus | 1962 | 0 | 1 | - | satisfy groove · swirl · black | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-11/8d675802-9d4f-4f27-8225-e878b99c74fb.mp4) |
