@@ -2,6 +2,11 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-13: new cozy cover scene **nighttrain** (studio/coverviz/nighttrain.py) on both ASCII pages, from Dylan's
+  terrydjo.arts / shanef3d inspo. A night-train window: a winter town slides past up top, the warm lamp-lit car below
+  with a cat on the sill and a steaming cup; all letters, code in the panel. Weight 8; also widens the cover-scene pool
+  the dedup fix left tight. [[styles]] cover row, tests/test_cover_art.py.
+
 - 2026-12-13: new illusion kind **motion** on rotation.illusions (studio/illusion_video.py), from Dylan's "pause the video,
   the dog disappears" inspo. A shape hidden in a field of coloured strokes, seen only in motion (figure strokes slide as
   one, the rest shimmer); a still is pure noise, and a built-in freeze makes it vanish on screen. `hidden` knob (cat/fish/
