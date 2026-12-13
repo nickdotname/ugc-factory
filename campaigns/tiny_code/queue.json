@@ -441,9 +441,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9503cbd7-421d-4baa-8a31-cd0abea5e3c0",
           "last_error": null,
           "scheduled_for": "2026-12-13T21:43:00-05:00"
         }
@@ -452,7 +452,7 @@
         "instagram": "a picture you could fit in a tweet\ncode art · generative art · python art · math art\n🎧 Passage (Waiting) – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nPassage (Waiting) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
