@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T19:53:15.580614Z",
+  "generated_at": "2026-12-13T08:34:47.059329Z",
   "items": [
     {
       "id": "5731439d-3a45-458b-9f73-dd0a1c16ecdc",
@@ -344,58 +344,95 @@
       "last_error": null
     },
     {
-      "id": "d477dd35-1d36-4831-a19a-4da111308f43",
-      "scheduled_for": "2026-12-12T21:43:00-05:00",
-      "rendered_at": "2026-12-12T19:53:15.580614Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-12/d477dd35-1d36-4831-a19a-4da111308f43.mp4",
-      "caption": "short enough to read before the drop\n🎧 Suspended – @close__quarters #creativecoding #generativeart #mathart #python",
+      "id": "9fd70201-4983-488d-acf9-1b9ab39598d0",
+      "scheduled_for": "2026-12-13T12:55:00-05:00",
+      "rendered_at": "2026-12-13T08:34:47.059329Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-13/9fd70201-4983-488d-acf9-1b9ab39598d0.mp4",
+      "caption": "change one number and it's a different picture\n🎧 Myth of Sisyphus – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
       "title": null,
       "parts": {
-        "hook": "hook_03.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.591,
-        "anchor_y": 0.495,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.589,
+        "anchor_y": 0.672,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "suspended",
+      "creative": "myth_of_sisyphus",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Suspended. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "🎧 the song is Myth of Sisyphus by @close__quarters, from their album EDUCATION",
       "caption_knobs": {
         "kw": "none"
       },
-      "cover_at_ms": 10000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e596b061-5d04-49d6-b3cf-fb9103e08e71",
-          "last_error": null,
-          "scheduled_for": "2026-12-12T21:43:00-05:00"
-        }
-      ],
+      "cover_at_ms": 6000,
+      "posts": [],
       "captions": {
-        "instagram": "short enough to read before the drop\n🎧 Suspended – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Suspended"
+        "instagram": "change one number and it's a different picture\n🎧 Myth of Sisyphus – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "650f055d-b520-495b-9976-7ad244acae29",
+      "scheduled_for": "2026-12-13T15:07:00-05:00",
+      "rendered_at": "2026-12-13T08:34:47.059329Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-13/650f055d-b520-495b-9976-7ad244acae29.mp4",
+      "caption": "this runs in plain python\n🎧 Subway Maintenance – @close__quarters #generativeart #creativecoding #codeart #tinycode",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.387,
+        "anchor_y": 0.717,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Subway Maintenance by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 2500,
+      "posts": [],
+      "captions": {
+        "instagram": "this runs in plain python\n🎧 Subway Maintenance – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nSubway Maintenance is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
