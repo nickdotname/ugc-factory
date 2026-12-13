@@ -42,9 +42,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-21ed673d-d55a-4207-8dd7-1a8b455d8688",
           "last_error": null,
           "scheduled_for": "2026-12-13T14:10:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "you are not seeing what is on the screen\n[ames window] [rotating trapezoid] [optical illusion] [perception]\n🎧 Suspended – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Suspended"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
