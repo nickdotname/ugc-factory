@@ -40,9 +40,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-86ac5bef-4aed-445a-861f-74686b4292a3",
           "last_error": null,
           "scheduled_for": "2026-12-13T12:50:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "thirty frames a second, every one computed\n🎧 Silver and Gold – @close__quarters #creativecoding #generativeart #codeart #python\n\nSilver and Gold is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
