@@ -38,12 +38,22 @@
         "kw": "none"
       },
       "cover_at_ms": 6500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "fourier_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-13T12:52:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the real border, traced by nothing but spinning circles\n🎧 Prologue: Before – @close__quarters #geography #maps #fourier #mathart #countries\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -85,7 +95,17 @@
         "kw": "line"
       },
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "fourier_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "Fourier said any closed shape is a sum of circles. here is a country to prove it\nfourier series · epicycles · math animation · maps\n🎧 Silver and Gold – @close__quarters #geography #maps #fourier #mathart #countries\n\nlink in bio to stream Silver and Gold"
       },
