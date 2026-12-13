@@ -42,9 +42,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ddf3d6b4-ba6e-4192-aa8c-ca0270fe7716",
           "last_error": null,
           "scheduled_for": "2026-12-13T21:12:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "every pass of the bar fills a little more\n[oddly satisfying] [satisfying video] [simulation] [generative art]\n🎧 Talk – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
