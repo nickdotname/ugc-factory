@@ -2,6 +2,11 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-13: fixed the two ASCII pages posting the **same scene the same day** (Dylan: "the asciis have been posting
+  duplicates"). They share one cover-scene pool and freshened only against themselves — earthrise/rally/dragon/starry
+  each landed on both pages the same day. `SCENE_SIBLINGS` + `sibling_scenes` in studio/nightly.py cross the two accounts'
+  scene-freshness (into both `recent` and `drawn`); the page that runs second avoids the first's same-day picks.
+  [[traps]], tests/test_ascii_scene_dedup.py.
 - 2026-12-11: what.if.town **"in this town…" cold-open intro** — `intro` knob (town 1 : none 2, an A/B) in
   `studio/town_video.py`: opens on a centred "in this town…" card for the first second, cross-fades to the premise,
   narrator opens on the same line; pills wait out the card. Trial per Dylan ("should probably try in this town intros");

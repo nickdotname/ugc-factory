@@ -473,6 +473,29 @@ warm = ("import numpy as np, librosa; y = np.random.default_rng(0).standard_norm
 r = subprocess.run([sys.executable, '-c', warm], capture_output=True, text=True)
 if r.returncode: print('warm-up failed (%s): %s' % (r.returncode, r.stderr.strip()[-300:]), flush=True)
 
+# The two ASCII pages (ascii.terminal.dreams / cover_ascii and ascii.cinema.tty / cover) draw cover scenes from one
+# shared pool and each used to freshen only against its own history, so the same scene (lighthouse, record, station,
+# rally, dragon) landed on both the same day (2026-12-13 review). Scene-freshness now crosses the two accounts: each
+# page's `recent` (what freshen avoids) and `drawn` (what drew_other drops) include the scenes the other showed today
+# and the day before. Targets render in nightly.yaml order, so the page that runs second avoids the first's picks of the
+# same night; back=1 covers the adjacent day both ways.
+SCENE_SIBLINGS = {'ascii_art': ['ascii_cinema'], 'ascii_cinema': ['ascii_art']}
+
+
+def sibling_scenes(camp, today, back=1):
+    """`scene` values a linked page recorded today or within `back` days, so the two ASCII pages never share a scene then."""
+    base = datetime.date.fromisoformat(today)
+    days = {(base - datetime.timedelta(days=d)).isoformat() for d in range(0, back + 1)}
+    out = []
+    for sib in SCENE_SIBLINGS.get(camp, ()):
+        p = os.path.join(REPO, 'campaigns', sib, 'recipes.json')
+        if not os.path.exists(p): continue
+        try: night = json.load(open(p)).get('nightly', [])
+        except Exception: continue
+        out += [(e.get('knobs') or {}).get('scene') for e in night if e.get('date') in days]
+    return [s for s in out if s]
+
+
 def run_target(t):
     """Render one nightly.yaml target's videos and ingest them into their libraries."""
     global failed
@@ -548,6 +571,7 @@ def run_target(t):
             if c not in picked and per_song.get(c[0], 0) < lap: picked.append(c); per_song[c[0]] = per_song.get(c[0], 0) + 1
     jobs, meta, tonight = [], [], []
     tonight_knobs = []                                        # every knob set tonight, for `cap:`
+    sib_scenes = sibling_scenes(camp, today) if SUBJECT.get(style) == 'scene' else []   # scenes a linked ASCII page just showed
     shown = os.path.join(cdir, 'shown.json')                 # footage shown before recipes kept the record (filled once by hand, from the posted videos)
     past_shown = json.load(open(shown)) if os.path.exists(shown) else []
     used_path = _used.write(past_shown + rec.get('nightly', []), os.path.join(tempfile.gettempdir(), 'cq_used_%s.json' % camp))   # footage this account has shown (studio/used.py)
@@ -559,7 +583,7 @@ def run_target(t):
         sub = SUBJECT.get(style)
         past = [(e.get('knobs') or {}).get(sub) for e in rec.get('nightly', []) if e.get('style') == style]
         window = window_of(t, menu, L, sub)                      # never so wide that nothing is left fresh for a whole night
-        recent = (past[-window:] if window else []) + tonight
+        recent = (past[-window:] if window else []) + tonight + sib_scenes
         kn = freshen(style, menu, kn, recent, L, random.Random(seed + 2), first=not tonight)
         if kn is None: continue                                 # nothing fresh left tonight: one video fewer, not a repeat
         if style in BANKED: kn = dict(kn, **{sub: fresh_line(style, recent, random.Random(seed + 3))})
@@ -604,7 +628,7 @@ def run_target(t):
     done = set()
     sub = SUBJECT.get(style)
     w = window_of(t, menu, L, sub) if sub else 0                         # the subjects actually drawn: the window, then tonight's as they are kept
-    drawn = [(e.get('knobs') or {}).get(sub) for e in rec.get('nightly', []) if e.get('style') == style][-w:] if w else []
+    drawn = ([(e.get('knobs') or {}).get(sub) for e in rec.get('nightly', []) if e.get('style') == style][-w:] if w else []) + sib_scenes
     for (cr, slug, sid, cut, how), job, ok in zip(meta, jobs, oks):
         out = job[3]
         if ok is None: continue                                            # skipped by its renderer
