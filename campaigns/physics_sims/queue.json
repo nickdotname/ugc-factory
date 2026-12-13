@@ -1007,9 +1007,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-667d1680-29e3-4258-bef7-9647410f0a5d",
           "last_error": null,
           "scheduled_for": "2026-12-14T16:49:00-05:00"
         }
@@ -1018,7 +1018,7 @@
         "instagram": "every gust in this wind tunnel is a drum hit from the song\nfluid dynamics · lattice boltzmann · wind tunnel · vortex shedding\n🎧 Subway Maintenance – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nlink in bio to stream Subway Maintenance"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
