@@ -99,18 +99,18 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-14T17:59:00-05:00"
         }
       ],
       "captions": {
         "instagram": "what if everything in town needed sample clearance\nevery musician has lived at least one of these\nwhat if · music producer · music industry · producer memes\n🎧 Won't Be the Same Again – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nstream Won't Be the Same Again: link in bio\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
