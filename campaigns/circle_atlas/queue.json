@@ -99,9 +99,9 @@
         {
           "account": "fourier_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c83e96c8-8ae6-4c0b-9ca1-cc3ccf010621",
           "last_error": null,
           "scheduled_for": "2026-12-13T18:22:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "Fourier said any closed shape is a sum of circles. here is a country to prove it\nfourier series · epicycles · math animation · maps\n🎧 Silver and Gold – @close__quarters #geography #maps #fourier #mathart #countries\n\nlink in bio to stream Silver and Gold"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
