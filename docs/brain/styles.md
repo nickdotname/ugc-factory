@@ -183,6 +183,20 @@ A stretch where no throw crosses its line in frame is skipped (exit 3; 2026-11-2
 drawn as a dot in the corner). One a night since 2026-11-26. Captions (captions/stopit.txt, 2026-11-28) name no thing and
 promise no fixed number of beats between the throw and the fit: the caption cannot see the knobs.
 
+## marble
+`studio/marble_video.py`, on physics.bounce.lab (1 a night, trial from 2026-12-13, Dylan sent a @thisismy.labs "2048 /
+guess the animal before 8,192 marbles land" reel as inspo). Marbles rain onto a 36 x 26 board and settle into a hidden
+animal while a big number doubles 2 → 4 → … → 8,192. Each cell has a target colour — a coloured animal **silhouette** on
+a deep-blue board — so as the board fills bottom-up the animal resolves out of the noise. Marbles drop in **waves on the
+beat** (the fill order is bottom-up with jitter, split across the stretch's beats) and stack; a glossy marble is drawn
+per cell (socket shadow, shaded side, a glint). The counter is tied to how full the board is (`2^(1 + floor(frac·13))`,
+capped 8,192); at the end the big number becomes the animal's name ("FOX") and the sub-line flips to "drawn in marbles,
+on the beat". Hook "guess the animal before 8,192". All numpy/OpenCV, no assets; the landed board is kept in a canvas and
+only the falling marbles are redrawn each frame, so it's cheap. Knobs: `animal` (fox, cat, rabbit, owl, duck, fish,
+elephant, bear, penguin, frog — the freshness subject) and `board` (navy / slate / forest). polish look 'marble'. Every
+animal colour is checked to contrast with every board (tests/test_marble.py), so the shape can never vanish into the
+background; penguin is a near-black silhouette for that reason. Captions captions/marble.txt name no knob.
+
 ## lowpoly (what.if.town)
 **Since 2026-12-06 the page is about making and marketing music** (Dylan: "music marketing and producing with common
 jokes of the two"): `studio/lowpoly/whatif.txt` is a 36-story music-industry bank (streaming pay, "exposure", the car
