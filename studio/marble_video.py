@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Marbles rain onto a board to a song and settle into a hidden animal, while a 2048-style number doubles to 8,192.
-"Guess the animal before 8,192." For physics.bounce.lab.
+"""2048 marbles: marbles land on a board in doubling waves (4 -> 8 -> ... -> 8,192) to a song, and the picture of a
+hidden animal resolves coarse-to-fine as the board fills. "Guess the animal before 8,192." For physics.bounce.lab.
 
     python studio/marble_video.py SONG_DIR SEED OUT.mp4          (CQ_WINDOW="t0,t1" picks the stretch of the song)
     python studio/marble_video.py SONG_DIR SEED SHEET.png --frames 0,120,240
 
-Each cell of the board has a target colour — a coloured animal silhouette on deep blue. Marbles drop in waves on the
-beat and stack bottom-up, each taking its cell's colour, so the animal slowly resolves out of the noise. A big number
-up top doubles 2 -> 4 -> ... -> 8,192 as the board fills; the hook asks you to guess before it finishes, and the animal
-is named at the end. Everything is drawn in numpy/OpenCV — no game assets, no footage. The level (which cells, when they
-land) is built from the song's own beats, so the waves land on the music.
+The mechanic is the 2048 doubling, done honestly. The board has exactly 8,192 cells (128 x 64). Marbles land in waves
+whose total marble count DOUBLES on the beat: 4, then 8, then 16 ... up to 8,192 -- each wave drops as many new marbles
+as are already on the board. The big number up top is the real count of marbles that have landed, so it genuinely
+doubles. The cells don't fill bottom-up; they fill in ordered-dither (Bayer) order, so at every count the marbles are an
+even spread across the whole board and the animal resolves from a coarse low-density sketch to the full high-density
+picture, like an image loading. Each cell takes its colour from a coloured animal silhouette on a deep board, so the
+animal appears out of the noise as the density climbs. At 8,192 the board is full and the animal is named. Everything is
+drawn in numpy/OpenCV -- no game assets, no footage. The waves land on the song's own beats.
 Knobs (studio/knobs.py): animal (the hidden shape), board (the colour scheme).
 """
 import json, math, os, random, subprocess, sys
@@ -23,11 +26,13 @@ import knobs as K
 import polish as _polish
 
 W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
-C, R, CELL = 36, 26, 25                       # board: columns, rows, cell px
-BX, BY = (W - C * CELL) // 2, 600             # top-left of the board
-FALL = 11                                     # frames a marble is in the air
+C, R, CELL = 128, 64, 8                        # board: 128 x 64 = 8,192 cells, 8 px each
+BX, BY = (W - C * CELL) // 2, 700              # top-left of the board (1024 x 512, centred, below the header)
+FALL = 9                                       # frames a marble is in the air
+DROP = 64                                      # px a falling marble drops into its cell
+TARGETS = [2 ** e for e in range(2, 14)]       # 4, 8, 16, ... 8,192 -- the doubling totals (last == C*R)
 
-ANIMALS = {                                   # name: (colour, is it light on the board?)
+ANIMALS = {                                    # name: (colour, is it light on the board?)
     'fox': (232, 118, 48), 'cat': (150, 152, 164), 'rabbit': (228, 216, 206), 'owl': (158, 116, 72),
     'duck': (244, 200, 70), 'fish': (72, 192, 202), 'elephant': (150, 156, 168), 'bear': (124, 86, 54),
     'penguin': (14, 16, 24), 'frog': (112, 200, 92),   # penguin reads as a dark silhouette against any board
@@ -45,15 +50,16 @@ def font(name, size):
 
 
 def silhouette(name):
-    """A recognisable animal silhouette as an R x C boolean, drawn on a fine canvas and shrunk so the edge is clean."""
-    s = 16; Wc, Hc = C * s, R * s; m = np.zeros((Hc, Wc), np.uint8)
-    cx, cy = Wc / 2, Hc * 0.52; u = min(Wc, Hc) * 0.46
+    """A recognisable animal silhouette as an R x C boolean, drawn big and shrunk so the edge is clean. The animal is
+    scaled to fill the landscape board (anisotropic), so it is large and readable at 128 x 64."""
+    s = 12; Wc, Hc = C * s, R * s; m = np.zeros((Hc, Wc), np.uint8)
+    cx, cy = Wc / 2, Hc * 0.52; ux, uy = Wc * 0.42, Hc * 0.46       # fill most of the board in each axis
     def ell(dx, dy, ax, ay):
-        cv2.ellipse(m, (int(cx + dx * u), int(cy + dy * u)), (int(ax * u), int(ay * u)), 0, 0, 360, 255, -1)
+        cv2.ellipse(m, (int(cx + dx * ux), int(cy + dy * uy)), (int(ax * ux), int(ay * uy)), 0, 0, 360, 255, -1)
     def box(x0, y0, x1, y1):
-        cv2.rectangle(m, (int(cx + x0 * u), int(cy + y0 * u)), (int(cx + x1 * u), int(cy + y1 * u)), 255, -1)
+        cv2.rectangle(m, (int(cx + x0 * ux), int(cy + y0 * uy)), (int(cx + x1 * ux), int(cy + y1 * uy)), 255, -1)
     def poly(pts):
-        cv2.fillPoly(m, [np.array([[int(cx + x * u), int(cy + y * u)] for x, y in pts], np.int32)], 255)
+        cv2.fillPoly(m, [np.array([[int(cx + x * ux), int(cy + y * uy)] for x, y in pts], np.int32)], 255)
     if name == 'fox':
         ell(0, .2, .5, .42); ell(-.55, -.05, .26, .24)                                  # body, head
         poly([(-.78, -.02), (-.58, .08), (-.58, -.12)])                                 # snout
@@ -97,6 +103,14 @@ def silhouette(name):
     return small > 110
 
 
+def _bayer(side):
+    """A Bayer ordered-dither matrix of the given power-of-two side, values 0 .. side*side-1."""
+    m = np.array([[0.0]])
+    while m.shape[0] < side:
+        m = np.block([[4 * m, 4 * m + 2], [4 * m + 3, 4 * m + 1]])
+    return m
+
+
 class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
@@ -110,20 +124,32 @@ class Video:
         acol = np.array(ANIMALS[self.animal], np.float32)
         self.target = np.where(fig[..., None], acol, np.array(self.bg, np.float32))     # each cell's final colour
 
-        # the fill order: bottom-up (marbles pile), a little jitter, split into beat-waves so they land on the music
-        cells = [(row, cx) for cx in range(C) for row in range(R)]
-        jit = {(row, cx): self.rng.uniform(0, .9) for row, cx in cells}
-        cells.sort(key=lambda rc: ((R - 1 - rc[0]) + jit[rc], rc[1]))      # lower rows first
-        bf = [int(round(f)) for _, f in a['beats'] if 0.08 * n <= f <= 0.84 * n]
-        if len(bf) < 6: bf = list(np.linspace(0.1 * n, 0.84 * n, 24).astype(int))
+        # fill order: ordered-dither (Bayer) so at every count the marbles are an even spread over the whole board and
+        # the picture resolves coarse -> fine (low density -> high density), like a photo loading. NOT bottom-up.
+        bay = _bayer(16)
+        rank = np.tile(bay, (R // 16 + 1, C // 16 + 1))[:R, :C]
+        key = rank + self.rng.random((R, C))                               # jitter: random order within each dither level
+        flat = np.argsort(key, axis=None, kind='stable')                   # cell indices, coarse first
+        self.order = [(int(idx // C), int(idx % C)) for idx in flat]       # (row, col) in fill order
+        self.total = R * C                                                 # 8,192
+
+        # doubling waves land on the song's beats: wave k brings the board up to TARGETS[k] marbles.
+        bf = [int(round(f)) for _, f in a['beats'] if 0.04 * n <= f <= 0.92 * n]
+        if len(bf) < len(TARGETS):
+            bf = list(np.linspace(0.05 * n, 0.9 * n, len(TARGETS)).astype(int))
+        pick = np.linspace(0, len(bf) - 1, len(TARGETS)).round().astype(int)   # spread the waves across the window
+        wave_f = [bf[j] for j in pick]
         self.land = {}                                                     # (row, col) -> frame it settles
-        per = max(1, math.ceil(len(cells) / len(bf)))
-        for j, rc in enumerate(cells):
-            self.land[rc] = bf[min(j // per, len(bf) - 1)]
-        self.total = len(cells)
-        self.order = sorted(self.land, key=lambda rc: self.land[rc])       # for incremental stamping
-        self.ptr = 0
-        self._canvas = None
+        self.by_land = {}                                                  # frame -> [cells] (to animate the fall)
+        prev = 0
+        for k, t in enumerate(TARGETS):
+            f = wave_f[k]
+            for idx in range(prev, t):
+                rc = self.order[idx]; self.land[rc] = f
+                self.by_land.setdefault(f, []).append(rc)
+            prev = t
+        self.ptr = 0; self._canvas = None
+
         song = json.load(open(os.path.join(song_dir, 'song.json')))
         self.credit = '♪ %s — %s' % (song.get('title', self.slug).lower(), song.get('artist', 'Close Quarters').lower())
         self.f_num = font('Montserrat-ExtraBold.ttf', 150); self.f_hook = font('Montserrat-ExtraBold.ttf', 46)
@@ -133,47 +159,51 @@ class Video:
     def _cxy(self, row, cx):
         return BX + cx * CELL + CELL // 2, BY + row * CELL + CELL // 2
 
-    def _marble(self, img, x, y, colr, rad=None):
-        rad = rad or int(CELL * 0.46); c = np.array(colr, np.float32)
-        cv2.circle(img, (x, y + 2), rad, tuple(float(v) for v in c * 0.3), -1, cv2.LINE_AA)   # socket shadow
+    def _marble(self, img, x, y, colr):
+        """A glossy marble, drawn once onto the canvas when it lands."""
+        rad = max(2, int(CELL * 0.46)); c = np.array(colr, np.float32)
+        cv2.circle(img, (x, y + 1), rad, tuple(float(v) for v in c * 0.3), -1, cv2.LINE_AA)   # socket shadow
         cv2.circle(img, (x, y), rad, tuple(float(v) for v in c), -1, cv2.LINE_AA)
-        cv2.circle(img, (x + rad // 3, y + rad // 3), int(rad * 0.7), tuple(float(v) for v in c * 0.6), -1, cv2.LINE_AA)  # shaded side
-        hi = c * 0.35 + 235 * 0.65
-        cv2.circle(img, (x - rad // 3, y - rad // 3), max(2, rad // 4), tuple(float(v) for v in np.clip(hi, 0, 255)), -1, cv2.LINE_AA)  # glint
+        cv2.circle(img, (x + rad // 3, y + rad // 3), max(1, int(rad * 0.7)), tuple(float(v) for v in c * 0.6), -1, cv2.LINE_AA)
+        hi = np.clip(c * 0.35 + 235 * 0.65, 0, 255)
+        cv2.circle(img, (x - rad // 3, y - rad // 3), max(1, rad // 3), tuple(float(v) for v in hi), -1, cv2.LINE_AA)  # glint
+
+    def _drop(self, img, x, y, colr):
+        """A falling marble: a single flat disc (cheap -- thousands may be in the air at once in the big waves)."""
+        rad = max(2, int(CELL * 0.46))
+        cv2.circle(img, (x, y), rad, tuple(float(v) for v in np.array(colr, np.float32)), -1, cv2.LINE_AA)
 
     def _base(self):
         img = np.empty((H, W, 3), np.float32)
         img[:] = np.array((16, 18, 30), np.float32)                        # the room
-        cv2.rectangle(img, (BX - 26, BY - 26), (BX + C * CELL + 26, BY + R * CELL + 40), tuple(float(v) for v in self.frame_col), -1)
-        cv2.rectangle(img, (BX - 12, BY - 12), (BX + C * CELL + 12, BY + R * CELL + 12), tuple(float(v) for v in self.felt), -1)
-        for row in range(R):                                               # empty sockets
-            for cx in range(C):
-                x, y = self._cxy(row, cx)
-                cv2.circle(img, (x, y), int(CELL * 0.42), tuple(float(v) for v in np.array(self.felt) * 0.6), -1, cv2.LINE_AA)
+        cv2.rectangle(img, (BX - 22, BY - 22), (BX + C * CELL + 22, BY + R * CELL + 34), tuple(float(v) for v in self.frame_col), -1)
+        cv2.rectangle(img, (BX - 10, BY - 10), (BX + C * CELL + 10, BY + R * CELL + 10), tuple(float(v) for v in self.felt), -1)
         return img
 
     def frame(self, i):
         if self._canvas is None: self._canvas = self._base()
-        while self.ptr < self.total and self.land[self.order[self.ptr]] <= i:   # stamp newly-landed marbles for good
+        while self.ptr < self.total and self.land[self.order[self.ptr]] <= i:    # stamp newly-landed marbles for good
             row, cx = self.order[self.ptr]; x, y = self._cxy(row, cx)
             self._marble(self._canvas, x, y, self.target[row, cx]); self.ptr += 1
         img = self._canvas.copy()
-        for rc, lf in self.land.items():                                   # the marbles still in the air this frame
-            if lf - FALL <= i < lf:
-                row, cx = rc; x, y = self._cxy(row, cx)
-                u = (i - (lf - FALL)) / FALL; drop = (1 - u * u)            # ease toward the cell
-                yy = int(y - drop * (y - (BY - 90)))
-                self._marble(img, x, yy, self.target[row, cx])
+        for ff in range(i + 1, i + FALL + 1):                              # marbles still in the air this frame
+            for row, cx in self.by_land.get(ff, ()):                       # they land at ff > i
+                x, y = self._cxy(row, cx)
+                u = (FALL - (ff - i)) / FALL; drop = (1 - u * u)           # ease toward the cell
+                self._drop(img, x, int(y - drop * DROP), self.target[row, cx])
         k = float(self.kick[min(i, self.n - 1)])
-        if k > 0.2: img = np.clip(img + 24 * k, 0, 255)                     # a flash on the kick
-        landed = self.ptr; frac = landed / self.total
-        step = min(12, int(frac * 13)); value = 2 ** (step + 1)
+        if k > 0.2: img = np.clip(img + 22 * k, 0, 255)                     # a flash on the kick
+
         im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
-        done = frac >= 0.999
-        big = self.animal.upper() if done else '{:,}'.format(value)
-        d.text((W / 2, 330), big, font=self.f_num, fill=(245, 248, 255), anchor='mm', stroke_width=5, stroke_fill=(12, 14, 24))
-        sub = 'drawn in marbles, on the beat' if done else 'guess the animal before 8,192'
-        d.text((W / 2, 470), sub, font=self.f_hook, fill=(200, 206, 224), anchor='mm', stroke_width=3, stroke_fill=(12, 14, 24))
+        landed = self.ptr; done = landed >= self.total
+        if done:
+            big, sub = self.animal.upper(), 'drawn in marbles, on the beat'
+        elif landed == 0:
+            big, sub = '2048', 'guess the animal'                          # title card before the first wave lands
+        else:
+            big, sub = '{:,}'.format(landed), 'guess the animal before 8,192'
+        d.text((W / 2, 360), big, font=self.f_num, fill=(245, 248, 255), anchor='mm', stroke_width=5, stroke_fill=(12, 14, 24))
+        d.text((W / 2, 500), sub, font=self.f_hook, fill=(200, 206, 224), anchor='mm', stroke_width=3, stroke_fill=(12, 14, 24))
         d.text((W / 2, 1480), self.credit, font=self.f_small, fill=(170, 176, 196), anchor='mm', stroke_width=3, stroke_fill=(10, 10, 20))
         return np.asarray(im)
 
