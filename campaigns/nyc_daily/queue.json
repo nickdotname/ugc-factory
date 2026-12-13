@@ -42,9 +42,9 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-156d2497-4e37-4955-a553-6c9c12b4dae0",
           "last_error": null,
           "scheduled_for": "2026-12-15T18:15:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "rush hour has a rhythm\nnew york · nyc · city walk · nyc aesthetic\n🎧 Notta Problem – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
