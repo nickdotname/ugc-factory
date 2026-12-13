@@ -104,7 +104,8 @@ PRIOR = {'ascii': {'layout': {'code': [0, 3, 0.7], 'clean': [0, 3, 0.35]}},
          # 2026-11-28: cloud and shadow draw a new object every post and won 6 of 6; group and wheel repeated one picture
          # and won only their first post. Starting odds until the renderer's own weights are on file (odds_prior).
          'illusion': {'kind': {'cloud': [0, 3, 0.8], 'shadow': [0, 3, 0.7], 'group': [0, 3, 0.4], 'wheel': [0, 3, 0.3],
-                               'stripes': [0, 3, 0.3], 'necker': [0, 3, 0.3], 'walker': [0, 3, 0.3], 'ames': [0, 3, 0.3]}}}
+                               'stripes': [0, 3, 0.3], 'necker': [0, 3, 0.3], 'walker': [0, 3, 0.3], 'ames': [0, 3, 0.3],
+                               'motion': [0, 3, 0.6]}}}   # 2026-12-13 trial: a shape hidden in the noise, seen only in motion
 sys.path.insert(0, HERE); import hook as _hook
 import mv_lib as _mv               # the band's own posted videos, whole (the mv style only plays where one covers the stretch)
 import used as _used                    # footage an account has already shown: never twice (studio/used.py)
