@@ -551,18 +551,18 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-13T16:49:00-05:00"
         }
       ],
       "captions": {
         "instagram": "it goes up on a beat and passes through the outline on a later one\nsatisfying animation · low poly · loop · procedural animation\n🎧 Notta Problem – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -661,7 +661,17 @@
         "kw": "none"
       },
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "every escape lands on a hit from the song\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Suspended"
       },
@@ -708,7 +718,17 @@
         "kw": "none"
       },
       "cover_at_ms": 2000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "one circle, one ball, every hit of Full Ride\n🎧 Full Ride – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Full Ride: link in bio"
       },
@@ -755,7 +775,17 @@
         "kw": "none"
       },
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the vortices peel off on the beat\n🎧 Myth of Sisyphus – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
@@ -802,7 +832,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the throw lands on a beat. the fit is a frame long.\n[low poly] [3d animation] [satisfying loop] [perfect timing]\n🎧 Subway Maintenance – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nlink in bio to stream Subway Maintenance"
       },
@@ -849,7 +889,17 @@
         "kw": "none"
       },
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "navier-stokes, solved frame by frame, driven by the drums\n🎧 Evil Close Quarters – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nstream Evil Close Quarters: link in bio"
       },
@@ -896,7 +946,17 @@
         "kw": "line"
       },
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "gravity, a circle and Suspended. the bounces are the beat\nescape the rings · bouncing ball · physics simulation · satisfying\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nSuspended is out now. link in bio to stream it"
       },
@@ -943,7 +1003,17 @@
         "kw": "line"
       },
       "cover_at_ms": 10500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "every gust in this wind tunnel is a drum hit from the song\nfluid dynamics · lattice boltzmann · wind tunnel · vortex shedding\n🎧 Subway Maintenance – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nlink in bio to stream Subway Maintenance"
       },
