@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T19:52:49.834760Z",
+  "generated_at": "2026-12-13T08:33:44.071301Z",
   "items": [
     {
       "id": "44bc8d2f-826d-47f1-9a1a-8c5fa851edc0",
@@ -116,63 +116,6 @@
       "last_error": null
     },
     {
-      "id": "62e85e37-5f7d-4c38-a8f4-f1565fe82a9f",
-      "scheduled_for": "2026-12-11T12:37:00-05:00",
-      "rendered_at": "2026-12-10T19:53:44.333978Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-10/62e85e37-5f7d-4c38-a8f4-f1565fe82a9f.mp4",
-      "caption": "knowing it's the same colour doesn't switch it off\nconfetti illusion · color illusion · same color illusion · optical illusion\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.577,
-        "anchor_y": 0.491,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "passage_waiting",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Passage (Waiting) by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-a9f34e07-c94a-4990-b4d3-e553c8b5d651",
-          "last_error": null,
-          "scheduled_for": "2026-12-12T20:52:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "knowing it's the same colour doesn't switch it off\nconfetti illusion · color illusion · same color illusion · optical illusion\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Passage (Waiting): link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "2267f71f-de6a-44dd-afce-60565981d6d0",
       "scheduled_for": "2026-12-11T20:52:00-05:00",
       "rendered_at": "2026-12-11T08:33:37.166396Z",
@@ -225,63 +168,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "546a695a-6a25-4ea0-a5f8-0ba63edfe8c5",
-      "scheduled_for": "2026-12-12T15:22:00-05:00",
-      "rendered_at": "2026-12-12T08:32:50.848458Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-12/546a695a-6a25-4ea0-a5f8-0ba63edfe8c5.mp4",
-      "caption": "your eyes get tired of what they're looking at and, for a few seconds, show you the opposite\n[color illusion] [afterimage] [stare at the dot] [optical illusion]\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
-      "title": null,
-      "parts": {
-        "hook": "hook_10.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.621,
-        "anchor_y": 0.525,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "passage_waiting",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Passage (Waiting) by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 10500,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-ca658664-4b57-4f91-9d82-df350be71080",
-          "last_error": null,
-          "scheduled_for": "2026-12-13T12:37:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "your eyes get tired of what they're looking at and, for a few seconds, show you the opposite\n[color illusion] [afterimage] [stare at the dot] [optical illusion]\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Passage (Waiting)"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -393,6 +279,194 @@
       ],
       "captions": {
         "instagram": "the colour around a thing changes the colour you see. not the colour it is\nmunker illusion · color illusion · same color illusion · optical illusion\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nlink in bio to stream Epilogue: Dismissal"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7d970dbc-9b91-4509-ac07-07bb5f3388ba",
+      "scheduled_for": "2026-12-13T12:37:00-05:00",
+      "rendered_at": "2026-12-13T08:33:44.071301Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-13/7d970dbc-9b91-4509-ac07-07bb5f3388ba.mp4",
+      "caption": "what you see at the end comes from your own eyes, not the screen\ncolor illusion · afterimage · stare at the dot · optical illusion\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "parts": {
+        "hook": "hook_11.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.354,
+        "anchor_y": 0.615,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Passage (Waiting) by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 11000,
+      "posts": [],
+      "captions": {
+        "instagram": "what you see at the end comes from your own eyes, not the screen\ncolor illusion · afterimage · stare at the dot · optical illusion\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Passage (Waiting): link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "18450f2e-805c-4dd9-953e-0f6c06637644",
+      "scheduled_for": "2026-12-13T15:22:00-05:00",
+      "rendered_at": "2026-12-13T08:33:44.071301Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-13/18450f2e-805c-4dd9-953e-0f6c06637644.mp4",
+      "caption": "nothing on the screen changes the way you think it does. your eyes do\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "parts": {
+        "hook": "hook_16.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.63,
+        "anchor_y": 0.254,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Epilogue: Dismissal · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 8500,
+      "posts": [],
+      "captions": {
+        "instagram": "nothing on the screen changes the way you think it does. your eyes do\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nEpilogue: Dismissal is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "455c76e1-0843-431a-b850-001156fcf07e",
+      "scheduled_for": "2026-12-13T18:07:00-05:00",
+      "rendered_at": "2026-12-13T08:33:44.071301Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-13/455c76e1-0843-431a-b850-001156fcf07e.mp4",
+      "caption": "one pixel from each side. same hex code\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "parts": {
+        "hook": "hook_16.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.63,
+        "anchor_y": 0.67,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {
+        "instagram": "one pixel from each side. same hex code\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nlink in bio to stream Prologue: Before"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "eaf32912-c46c-4c8d-ba47-c22ce769a17d",
+      "scheduled_for": "2026-12-13T20:52:00-05:00",
+      "rendered_at": "2026-12-13T08:33:44.071301Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-13/eaf32912-c46c-4c8d-ba47-c22ce769a17d.mp4",
+      "caption": "one pixel from each side. same hex code\n[bezold effect] [color illusion] [color assimilation] [optical illusion]\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "parts": {
+        "hook": "hook_12.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.636,
+        "anchor_y": 0.256,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Passage (Waiting) by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 6500,
+      "posts": [],
+      "captions": {
+        "instagram": "one pixel from each side. same hex code\n[bezold effect] [color illusion] [color assimilation] [optical illusion]\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Passage (Waiting): link in bio"
       },
       "titles": {},
       "status": "pending",
