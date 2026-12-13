@@ -608,18 +608,18 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-13T19:01:00-05:00"
         }
       ],
       "captions": {
         "instagram": "it goes up on a beat and passes through the outline on a later one\n🎧 Silver and Gold – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nstream Silver and Gold: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
