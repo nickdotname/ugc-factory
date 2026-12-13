@@ -38,6 +38,7 @@ LOOKS = {
     'pixel':    dict(bloom=.5, thr=.55, grain=.012, vig=.25, ca=0, sat=1.06, white=.2),      # lamps and moons glow, the code stays sharp
     'psy':      dict(bloom=.3, thr=.65, grain=.0, vig=0, ca=0, sat=1.0),
     'marble':   dict(bloom=.35, thr=.62, grain=.01, vig=.26, ca=.4, sat=1.1, white=.12),      # the marbles' glints bloom, glossy
+    'smoke':    dict(bloom=.45, thr=.5, grain=.015, vig=.3, ca=.3, sat=1.06, white=.12),      # soft, the plume glows, moody night
 }
 
 _cache = {}

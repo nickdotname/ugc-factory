@@ -2,6 +2,12 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-13: new seasonal style **smoke** on physics.bounce.lab (studio/smoke_video.py), from Dylan's quantalgebra
+  "Santa & Navier-Stokes" inspo. A real 2D buoyant smoke sim (stable fluids: advection + Jacobi projection + buoyancy +
+  vorticity) of a blocked chimney flue — smoke builds up under the cap, then on a downbeat the cap blows and it erupts.
+  Snowy roof, a drawn Santa (arms up on the blast), the Boussinesq NS + heat equations shown. palette/snow knobs, polish
+  look 'smoke'. 1/night, **retire after the holidays**. [[styles]] §smoke, tests/test_smoke.py.
+
 - 2026-12-13: new style **marble** on physics.bounce.lab (studio/marble_video.py), from Dylan's thisismy.labs "2048 /
   guess the animal" inspo. Marbles rain onto a board on the beat and settle into a hidden animal (a coloured silhouette
   on blue) while a number doubles to 8,192; the animal is named at the end. 10 animals (freshness subject), 3 boards,
