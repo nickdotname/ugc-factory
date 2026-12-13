@@ -40,9 +40,9 @@
         {
           "account": "nostalgia_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-704fc4e5-20c2-408e-a148-08a9b1296304",
           "last_error": null,
           "scheduled_for": "2026-12-13T18:02:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "a door with no house. the light is on\n🎧 Notta Problem – @close__quarters #liminalspaces #dreamcore #liminal #nostalgiacore #weirdcore\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
