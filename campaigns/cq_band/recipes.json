@@ -19783,6 +19783,69 @@
     ]
    ],
    "clip": "hook_41.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "full_ride",
+   "file": "full-ride_fullride_b1-3_lofi_438085.mp4",
+   "song": "full-ride",
+   "section": "fullride_b1-3",
+   "style": "lofi",
+   "seed": 438085,
+   "window": [
+    31.47,
+    39.11
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     31.47,
+     39.11
+    ],
+    "scenes": [
+     "rainbow",
+     "flat",
+     "pop",
+     "rainbow",
+     "flat",
+     "rainbow"
+    ],
+    "people": [
+     "b"
+    ],
+    "footage": [
+     "fullride_b1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "chrome": "mac",
+    "wall": "stars",
+    "theme": "mono",
+    "pop": "1",
+    "tint": "0.0",
+    "pace": "1",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.69,
+    "bass": 0.67,
+    "other": 0.42
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "fullride_b1"
+   ],
+   "segments": [
+    [
+     "fullride_b1",
+     31.47,
+     39.17
+    ]
+   ],
+   "clip": "hook_25.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",

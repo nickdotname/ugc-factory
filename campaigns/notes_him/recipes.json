@@ -1836,6 +1836,76 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_notes_him_684011.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "notes_him",
+   "seed": 684011,
+   "window": [
+    215.87,
+    221.8
+   ],
+   "plan": {
+    "caption": "bro i'm not lazy i'm in energy saving mode",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "m001",
+    "kind": "friend",
+    "look": "cobalt",
+    "ink": "white",
+    "face": "tall",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.6,
+    "bass": 0.75,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "talk",
+   "file": "talk_s07_notes_him_659954.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "notes_him",
+   "seed": 659954,
+   "window": [
+    151.31,
+    159.18
+   ],
+   "plan": {
+    "caption": "bros will say \"one more try\" and then take nine",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m089",
+    "kind": "self",
+    "look": "reef",
+    "ink": "white",
+    "face": "tall",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.25,
+    "drums": 0.86,
+    "bass": 0.76,
+    "other": 0.49
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
@@ -1854,12 +1924,10 @@
     "m019",
     "m021",
     "m022",
-    "m023",
     "m024",
     "m025",
     "m026",
     "m030",
-    "m031",
     "m033",
     "m034",
     "m036",

@@ -1,12 +1,4 @@
 {
- "2026-12-06": {
-  "cq": 1,
-  "direct": 3,
-  "nostalgia": 1,
-  "other": 4,
-  "psy": 2,
-  "tinycode": 1
- },
  "2026-12-07": {
   "ascii": 2,
   "direct": 15,
@@ -39,7 +31,13 @@
   "physics": 2,
   "tinycode": 3
  },
- "2026-12-12": {},
+ "2026-12-12": {
+  "direct": 5,
+  "other": 1
+ },
+ "2026-12-13": {
+  "date": 1
+ },
  "last": {
   "8bit": {
    "app": "browser",
@@ -63,11 +61,11 @@
   },
   "date": {
    "app": "browser",
-   "at": "2026-12-03T20:53:05.364Z"
+   "at": "2026-12-13T03:43:21.866Z"
   },
   "direct": {
    "app": "browser",
-   "at": "2026-12-11T21:16:25.690Z"
+   "at": "2026-12-12T21:14:52.426Z"
   },
   "earth": {
    "app": "browser",
@@ -103,7 +101,7 @@
   },
   "other": {
    "app": "browser",
-   "at": "2026-12-11T01:49:46.833Z"
+   "at": "2026-12-12T08:59:08.380Z"
   },
   "petri": {
    "app": "browser",
@@ -133,16 +131,15 @@
  "out": {},
  "week": {
   "ascii": 3,
-  "cq": 1,
-  "direct": 42,
+  "date": 1,
+  "direct": 44,
   "earth": 1,
   "illusions": 1,
-  "nostalgia": 2,
-  "other": 61,
+  "nostalgia": 1,
+  "other": 58,
   "petri": 3,
   "physics": 2,
-  "psy": 2,
   "rocket": 1,
-  "tinycode": 7
+  "tinycode": 6
  }
 }

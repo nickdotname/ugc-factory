@@ -1870,6 +1870,76 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "prologue",
+   "file": "prologue_s08_notes_her_63461.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "notes_her",
+   "seed": 63461,
+   "window": [
+    177.75,
+    186.48
+   ],
+   "plan": {
+    "caption": "my mom calling me by my full name from the other room is still the scariest sound i know",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h032",
+    "kind": "self",
+    "look": "rainbow",
+    "ink": "white",
+    "face": "strong",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.66,
+    "bass": 0.57,
+    "other": 0.31
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_notes_her_544200.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "notes_her",
+   "seed": 544200,
+   "window": [
+    173.69,
+    179.62
+   ],
+   "plan": {
+    "caption": "\"we should hang out soon\" is the fifth time we've said it this year. this is me naming a real date",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h075",
+    "kind": "self",
+    "look": "rainbow",
+    "ink": "black",
+    "face": "strong",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 1.0,
+    "drums": 0.61,
+    "bass": 0.65,
+    "other": 0.45
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -1904,8 +1974,6 @@
     "h001",
     "h009",
     "h032",
-    "h034",
-    "h037",
     "h075"
    ],
    "kind": [

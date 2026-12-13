@@ -1762,6 +1762,129 @@
    },
    "lyrics_proven": false,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_stare_747409.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "stare",
+   "seed": 747409,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "autumn",
+    "hold": "short",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_stare_674624.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "stare",
+   "seed": 674624,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "desert",
+    "hold": "long",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "prologue",
+   "file": "prologue_s04_hue_742849.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "hue",
+   "seed": 742849,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "munker",
+    "set": "gm_white",
+    "page": "dark",
+    "flip": "false",
+    "shape": "sphere",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_hue_247990.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "hue",
+   "seed": 247990,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "bezold",
+    "set": "cobalt",
+    "page": "dark",
+    "flip": "false",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
@@ -1838,9 +1961,9 @@
     "munker"
    ],
    "set": [
-    "gm_grey",
-    "rc_grey",
-    "yb_grey"
+    "cobalt",
+    "crimson",
+    "emerald"
    ],
    "page": [
     "dark",

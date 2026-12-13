@@ -1947,6 +1947,57 @@
     ]
    ],
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_glitch_781582.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "glitch",
+   "seed": 781582,
+   "window": [
+    85.87,
+    92.75
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "full",
+    "accent": "none",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "main": "mosh",
+    "opener": "none",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.29,
+    "bass": 0.32,
+    "other": 0.97
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "commons:File:Alaskan Aurora Time Lapse (SVS15077).webm",
+    "nasa:GSFC_20110617_LRO_m10794_Temp"
+   ],
+   "segments": [
+    [
+     "commons:File:Alaskan Aurora Time Lapse (SVS15077).webm",
+     9.73,
+     13.73
+    ],
+    [
+     "nasa:GSFC_20110617_LRO_m10794_Temp",
+     43.83,
+     47.07
+    ]
+   ],
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -1954,7 +2005,6 @@
    "source": {
     "space": 3.0,
     "rocket": 2.0,
-    "nyc": 2.0,
     "band": 1.0
    },
    "mode": {
@@ -1991,7 +2041,6 @@
    "source": [
     "space",
     "rocket",
-    "nyc",
     "band"
    ],
    "mode": [

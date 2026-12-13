@@ -3039,6 +3039,194 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_illusion_861062.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 861062,
+   "window": [
+    21.65,
+    27.58
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "star",
+    "palette": "ember",
+    "ask": "dare",
+    "phase": "pct",
+    "level": "hard",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.67,
+    "bass": 0.79,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_illusion_530165.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "illusion",
+   "seed": 530165,
+   "window": [
+    168.55,
+    175.41
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "dancer",
+    "palette": "ember",
+    "ask": "dare",
+    "phase": "pct",
+    "level": "extreme",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.76,
+    "bass": 0.61,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_illusion_381709.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 381709,
+   "window": [
+    53.11,
+    59.99
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "house",
+    "palette": "acid",
+    "ask": "dare",
+    "phase": "pct",
+    "level": "hard",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.92,
+    "bass": 0.17,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "talk",
+   "file": "talk_s01_illusion_872120.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 872120,
+   "window": [
+    25.85,
+    41.59
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "candy",
+    "phase": "secs",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.93,
+    "bass": 0.73,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_illusion_647846.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 647846,
+   "window": [
+    62.51,
+    71.19
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "pinna",
+    "phase": "pct",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.55,
+    "bass": 0.92,
+    "other": 0.45
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "suspended",
+   "file": "suspended_s02_illusion_971037.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 971037,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "ember",
+    "phase": "secs",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {

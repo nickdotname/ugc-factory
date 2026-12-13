@@ -1877,6 +1877,76 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_notes_152753.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "notes",
+   "seed": 152753,
+   "window": [
+    137.81,
+    146.58
+   ],
+   "plan": {
+    "caption": "i'm not jealous i'm just curious in a way that ruins my day",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n073",
+    "kind": "self",
+    "look": "orchid",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.56,
+    "drums": 0.79,
+    "bass": 0.17,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "prologue",
+   "file": "prologue_s10_notes_196722.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "notes",
+   "seed": 196722,
+   "window": [
+    226.24,
+    243.87
+   ],
+   "plan": {
+    "caption": "i flirt like i'm going to die tomorrow and text back like i died yesterday",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n083",
+    "kind": "self",
+    "look": "berry",
+    "ink": "white",
+    "face": "tall",
+    "set": "card",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.64,
+    "bass": 0.56,
+    "other": 0.89
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -1930,7 +2000,6 @@
     "n052",
     "n055",
     "n057",
-    "n058",
     "n061",
     "n062",
     "n063",
@@ -1941,7 +2010,6 @@
     "n077",
     "n078",
     "n080",
-    "n081",
     "n083",
     "n085",
     "n087",

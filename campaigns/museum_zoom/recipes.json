@@ -2070,6 +2070,114 @@
     "aic:28560"
    ],
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_zoom_788127.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "zoom",
+   "seed": 788127,
+   "window": [
+    59.91,
+    75.11
+   ],
+   "plan": null,
+   "knobs": {
+    "work": "aic:87008",
+    "dive": "glide",
+    "mark": "ring",
+    "wall": "gallery",
+    "tour": "one",
+    "build": "none",
+    "hook": "where",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.59,
+    "bass": 0.9,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "aic:87008"
+   ],
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "prologue",
+   "file": "prologue_s06_artplay_610311.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "artplay",
+   "seed": 610311,
+   "window": [
+    126.49,
+    146.13
+   ],
+   "plan": {
+    "play": "restyle",
+    "hook": "one painting, five ways"
+   },
+   "knobs": {
+    "play": "restyle",
+    "work": "nga:52623",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.66,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "nga:52623"
+   ],
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_artplay_310828.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "artplay",
+   "seed": 310828,
+   "window": [
+    59.25,
+    66.01
+   ],
+   "plan": {
+    "play": "reveal",
+    "hook": "name this painting before it is clear"
+   },
+   "knobs": {
+    "play": "reveal",
+    "work": "nga:46505",
+    "opener": "punch",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.99,
+    "drums": 0.89,
+    "bass": 0.88,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "nga:46505"
+   ],
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {

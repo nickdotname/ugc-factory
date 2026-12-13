@@ -1041,6 +1041,70 @@
    },
    "lyrics_proven": false,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "prologue",
+   "file": "prologue_s03_reveal_109883.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "reveal",
+   "seed": 109883,
+   "window": [
+    73.93,
+    84.84
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Spain",
+    "palette": "blueprint",
+    "ask": "name",
+    "finish": "flood",
+    "opener": "typed",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.63,
+    "bass": 0.72,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_reveal_739562.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "reveal",
+   "seed": 739562,
+   "window": [
+    67.45,
+    73.96
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Turkey",
+    "palette": "blueprint",
+    "ask": "early",
+    "finish": "flood",
+    "opener": "none",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.7,
+    "bass": 0.89,
+    "other": 0.49
+   },
+   "lyrics_proven": true,
+   "clip": "hook_01.mp4"
   }
  ],
  "offers": {

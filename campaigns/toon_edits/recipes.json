@@ -4043,6 +4043,336 @@
     ]
    ],
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_toon_499878.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "toon",
+   "seed": 499878,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "kick",
+    "stutter": "on",
+    "wash": "pop",
+    "frame": "tv",
+    "caption": "hook",
+    "opener": "none",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:FireBugs1930Talkartoon",
+    "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon"
+   ],
+   "segments": [
+    [
+     "silent:FireBugs1930Talkartoon",
+     304.33,
+     306.0
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     154.17,
+     155.43
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     85.73,
+     86.97
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     239.8,
+     241.07
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     192.83,
+     194.1
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     71.27,
+     72.5
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     239.73,
+     241.0
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     237.9,
+     239.17
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     192.83,
+     194.1
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     71.2,
+     72.43
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     192.97,
+     194.23
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     154.17,
+     155.43
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     155.1,
+     156.33
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     192.83,
+     194.1
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     192.83,
+     194.1
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     304.63,
+     305.9
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     237.9,
+     239.13
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     304.7,
+     305.97
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     304.67,
+     305.93
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     71.23,
+     72.47
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     193.0,
+     194.27
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     85.7,
+     86.97
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     304.7,
+     305.97
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     154.17,
+     155.4
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     192.83,
+     194.1
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     303.77,
+     304.73
+    ]
+   ],
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "talk",
+   "file": "talk_s04_toon_201273.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "toon",
+   "seed": 201273,
+   "window": [
+    77.99,
+    89.79
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat",
+    "punch": "kick",
+    "stutter": "on",
+    "wash": "bw",
+    "frame": "full",
+    "caption": "hook",
+    "opener": "punch",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.33,
+    "drums": 0.82,
+    "bass": 0.68,
+    "other": 0.75
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:PlaneCrazy_201511",
+    "silent:silent-winsor-mccay-the-famous-cartoonist-of-the-n-y-herald-and-his-moving-comics-aka-little-nemo"
+   ],
+   "segments": [
+    [
+     "silent:PlaneCrazy_201511",
+     160.33,
+     161.3
+    ],
+    [
+     "silent:silent-winsor-mccay-the-famous-cartoonist-of-the-n-y-herald-and-his-moving-comics-aka-little-nemo",
+     281.27,
+     282.17
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     67.77,
+     68.67
+    ],
+    [
+     "silent:silent-winsor-mccay-the-famous-cartoonist-of-the-n-y-herald-and-his-moving-comics-aka-little-nemo",
+     176.63,
+     177.5
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     241.2,
+     242.1
+    ],
+    [
+     "silent:silent-winsor-mccay-the-famous-cartoonist-of-the-n-y-herald-and-his-moving-comics-aka-little-nemo",
+     77.57,
+     78.47
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     241.17,
+     242.07
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     67.77,
+     68.67
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     158.13,
+     159.0
+    ],
+    [
+     "silent:silent-winsor-mccay-the-famous-cartoonist-of-the-n-y-herald-and-his-moving-comics-aka-little-nemo",
+     176.7,
+     177.6
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     67.73,
+     68.63
+    ],
+    [
+     "silent:silent-winsor-mccay-the-famous-cartoonist-of-the-n-y-herald-and-his-moving-comics-aka-little-nemo",
+     77.53,
+     78.43
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     160.43,
+     161.3
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     241.2,
+     242.1
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     160.37,
+     161.27
+    ],
+    [
+     "silent:silent-winsor-mccay-the-famous-cartoonist-of-the-n-y-herald-and-his-moving-comics-aka-little-nemo",
+     281.23,
+     282.13
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     158.13,
+     159.0
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     241.2,
+     242.1
+    ],
+    [
+     "silent:silent-winsor-mccay-the-famous-cartoonist-of-the-n-y-herald-and-his-moving-comics-aka-little-nemo",
+     176.7,
+     177.6
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     160.33,
+     161.23
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     160.4,
+     161.27
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     67.73,
+     68.63
+    ],
+    [
+     "silent:silent-winsor-mccay-the-famous-cartoonist-of-the-n-y-herald-and-his-moving-comics-aka-little-nemo",
+     281.27,
+     282.17
+    ],
+    [
+     "silent:PlaneCrazy_201511",
+     160.47,
+     161.27
+    ]
+   ],
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {

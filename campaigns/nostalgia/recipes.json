@@ -1775,6 +1775,39 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_dream_748096.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "dream",
+   "seed": 748096,
+   "window": [
+    34.89,
+    46.33
+   ],
+   "plan": {
+    "scene": "doorway",
+    "push": 1.14,
+    "line": ""
+   },
+   "knobs": {
+    "scene": "doorway",
+    "words": "none",
+    "opener": "sweep",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.3,
+    "bass": 0.15,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "menu": {

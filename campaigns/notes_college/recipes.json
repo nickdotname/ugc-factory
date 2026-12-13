@@ -1348,6 +1348,76 @@
    },
    "lyrics_proven": false,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "talk",
+   "file": "talk_s01_notes_college_233832.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "notes_college",
+   "seed": 233832,
+   "window": [
+    38.23,
+    44.13
+   ],
+   "plan": {
+    "caption": "\"come to the pregame\" is how every bad story i have starts",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c036",
+    "kind": "self",
+    "look": "tangerine",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.86,
+    "bass": 0.77,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_notes_college_924448.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "notes_college",
+   "seed": 924448,
+   "window": [
+    213.49,
+    219.42
+   ],
+   "plan": {
+    "caption": "me telling my mom i'm at the library with a man's hoodie on",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c018",
+    "kind": "self",
+    "look": "tangerine",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.57,
+    "bass": 0.75,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -1381,8 +1451,6 @@
   "notes_college": {
    "line": [
     "c011",
-    "c012",
-    "c015",
     "c017",
     "c018",
     "c027",

@@ -3472,6 +3472,201 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_ascii_784630.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "ascii",
+   "seed": 784630,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": {
+    "looks": {
+     "bridge_season": "autumn",
+     "bridge_roof": "green",
+     "pixel_camera": "left",
+     "pixel_zoom": "wide"
+    }
+   },
+   "knobs": {
+    "scene": "bridge",
+    "pixel_cuts": "none",
+    "pixel_sky": "dusk",
+    "pixel_weather": "snow",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_ascii_754858.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "ascii",
+   "seed": 754858,
+   "window": [
+    56.89,
+    67.67
+   ],
+   "plan": {
+    "looks": {
+     "court_surface": "clay",
+     "court_rally": "crosscourt",
+     "court_kit": "3",
+     "court_crowd": "2",
+     "pixel_camera": "left",
+     "pixel_zoom": "near"
+    }
+   },
+   "knobs": {
+    "scene": "court",
+    "pixel_cuts": "bars",
+    "pixel_sky": "night",
+    "pixel_weather": "clear",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.82,
+    "bass": 0.37,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_cover_ascii_965018.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "cover_ascii",
+   "seed": 965018,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": {
+    "window": [
+     156.06,
+     170.75
+    ],
+    "piece": "starry",
+    "band": false,
+    "trial": false,
+    "title": "The Starry Night",
+    "artist": "Vincent van Gogh",
+    "year": "1889"
+   },
+   "knobs": {
+    "scene": "starry",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_cover_ascii_995101.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "cover_ascii",
+   "seed": 995101,
+   "window": [
+    138.69,
+    145.57
+   ],
+   "plan": {
+    "window": [
+     138.69,
+     145.57
+    ],
+    "piece": "spill",
+    "band": false,
+    "trial": false,
+    "title": "Spill",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "spill",
+    "opener": "print",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.6,
+    "bass": 0.98,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-13",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_cover_ascii_524612.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "cover_ascii",
+   "seed": 524612,
+   "window": [
+    130.4,
+    149.97
+   ],
+   "plan": {
+    "window": [
+     130.4,
+     145.83
+    ],
+    "piece": "tunnel",
+    "band": false,
+    "trial": false,
+    "title": "Tunnel",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "tunnel",
+    "opener": "typed",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
