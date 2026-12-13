@@ -292,3 +292,20 @@ The token Actions gives a job (`GITHUB_TOKEN`) gets 1,000 API requests an hour f
   failed, and they fail closed: no face check, no render, nothing posted.
 - Fix: `studio/requirements.txt` pins `opencv-python-headless>=4.8,<4.12` (4.11 runs on numpy 1.26 and 2.x).
   Lift the pin only when facecheck has a cascade-free detector and numpy 2 is held across the whole job.
+
+## The two ASCII pages posted the same scene the same day (2026-12-13)
+
+- Symptom (Dylan): "the asciis have been posting duplicates." ascii.terminal.dreams (campaign ascii_art, style
+  cover_ascii) and ascii.cinema.tty (campaign ascii_cinema, style cover) draw cover scenes from one shared pool
+  (studio/cover_video.py PIECES). The recorded scene knobs showed the same scene on **both pages the same day, every
+  day**: earthrise 12-10, rally 12-11, dragon 12-12, starry 12-13. Each page's own freshness was fine (ascii_art ran 12
+  distinct scenes in 4 days); they just never saw *each other*.
+- Cause: `run_target` built `recent` (what `freshen` avoids) and `drawn` (what `drew_other` drops) from the campaign's
+  **own** history only. Two accounts, one pool, independent freshness → daily collisions.
+- Fix: `SCENE_SIBLINGS` links the two ASCII campaigns, and `sibling_scenes(camp, today, back=1)` returns the scenes a
+  linked page recorded today or the day before. Both `recent` and `drawn` now add those (only when SUBJECT == 'scene').
+  Targets render in nightly.yaml order (ascii_art before ascii_cinema), so the page that runs second avoids the first's
+  same-day picks; back=1 covers the adjacent day both ways. Test: tests/test_ascii_scene_dedup.py.
+- Note: 5 scene-videos a night (cover_ascii 3 + cover 2) from a ~12-scene pool with 2-day cross-memory is tight; when
+  the pool is exhausted freshen falls back to least-recently-used (no repeat-of-today, just the oldest). More cover
+  scenes would give it room — a reason to keep adding them.
