@@ -2003,8 +2003,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-d8875552-80f7-4dfd-8580-eae37a2cd57f",
+      "post_ids": {
+        "her_ig": "igo-d8875552-80f7-4dfd-8580-eae37a2cd57f"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
