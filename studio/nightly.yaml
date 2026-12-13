@@ -145,6 +145,10 @@ targets:
     style: marble
     per_night: 1               # one a night to start; read a week of watch/saves, then dial up or drop
     join: 30
+  - campaign: physics_sims  # 2026-12-13 seasonal (studio/smoke_video.py): Santa & Navier-Stokes, a blocked-flue smoke sim. Retire after the holidays.
+    style: smoke
+    per_night: 1
+    join: 30
   - campaign: ascii_art     # the ASCII account: 3D scenes drawn in letters, with their code (scene and look are knobs)
     style: ascii
     # the three weakest scenes (docs/brain/reviews/2026-11-26, science.md); the 6-9 s loop is off here (2026-11-28): the

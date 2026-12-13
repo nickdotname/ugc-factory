@@ -197,6 +197,22 @@ elephant, bear, penguin, frog — the freshness subject) and `board` (navy / sla
 animal colour is checked to contrast with every board (tests/test_marble.py), so the shape can never vanish into the
 background; penguin is a near-black silhouette for that reason. Captions captions/marble.txt name no knob.
 
+## smoke (seasonal)
+`studio/smoke_video.py`, on physics.bounce.lab (1 a night, seasonal from 2026-12-13, Dylan sent a @quantalgebra "Santa &
+Navier–Stokes smoke simulation — a blocked flue, a build-up, a blast" reel as inspo). A **real 2D buoyant smoke sim** of a
+chimney on a snowy roof: a compact stable-fluids solver (semi-Lagrangian advection via `cv2.remap`, a Jacobi pressure
+projection, buoyancy `-βT` and vorticity confinement) on a 240-wide grid over the sky above the chimney mouth. The flue
+is **capped** (a solid bar), so warm smoke builds up under it — each beat packs more in (the pressure rises) — and on a
+**downbeat ~mid-clip the cap blows off** (a hard upward impulse + a hot dense burst) and the smoke erupts into a plume
+that rises and curls. A noise field carried by the flow breaks the density into **wisps** (not a blob); smoke flows out
+the top/sides (`BORDER_CONSTANT`) so it never fills the sky. The scene is drawn: night sky, moon, snow, a snow-topped
+roof, a brick chimney, and **Santa** (the public-domain figure, drawn from scratch — red suit, white trim, hat, beard)
+who throws his arms up on the blast. The **Boussinesq Navier–Stokes + heat equations** are typeset at the bottom
+(matplotlib mathtext). Subtitle flips "a blocked flue — pressure building" → "the cap blows — the blast". Knobs: palette
+(ash / warm / ember smoke) and snow (calm / blizzard). polish look 'smoke'. **Seasonal — retire after the holidays**
+(nightly.yaml note). Captions captions/smoke.txt. Verified in tests/test_smoke.py (solver stays finite, the plume rises
+after the blast, the blast lands mid-clip, the equations render).
+
 ## lowpoly (what.if.town)
 **Since 2026-12-06 the page is about making and marketing music** (Dylan: "music marketing and producing with common
 jokes of the two"): `studio/lowpoly/whatif.txt` is a 36-story music-industry bank (streaming pay, "exposure", the car
