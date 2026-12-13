@@ -779,9 +779,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e29af791-1561-4e03-96d8-8eb53a860295",
           "last_error": null,
           "scheduled_for": "2026-12-13T21:13:00-05:00"
         }
@@ -790,7 +790,7 @@
         "instagram": "the vortices peel off on the beat\n🎧 Myth of Sisyphus – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
