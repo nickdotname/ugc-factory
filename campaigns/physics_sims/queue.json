@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T19:51:48.762999Z",
+  "generated_at": "2026-12-13T08:32:38.861030Z",
   "items": [
     {
       "id": "56e53169-66d1-4c3e-8394-41d248a039ca",
@@ -711,6 +711,241 @@
       "posts": [],
       "captions": {
         "instagram": "one circle, one ball, every hit of Full Ride\n🎧 Full Ride – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Full Ride: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "792630a7-9909-4033-b28d-bf9ce2e9c035",
+      "scheduled_for": "2026-12-13T12:25:00-05:00",
+      "rendered_at": "2026-12-13T08:32:38.861030Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-13/792630a7-9909-4033-b28d-bf9ce2e9c035.mp4",
+      "caption": "the vortices peel off on the beat\n🎧 Myth of Sisyphus – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel",
+      "title": null,
+      "parts": {
+        "hook": "hook_12.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.483,
+        "anchor_y": 0.705,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Myth of Sisyphus – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {
+        "instagram": "the vortices peel off on the beat\n🎧 Myth of Sisyphus – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nMyth of Sisyphus is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "ae7b32a8-5cab-4694-a607-44498fce2eda",
+      "scheduled_for": "2026-12-13T14:37:00-05:00",
+      "rendered_at": "2026-12-13T08:32:38.861030Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-13/ae7b32a8-5cab-4694-a607-44498fce2eda.mp4",
+      "caption": "the throw lands on a beat. the fit is a frame long.\n[low poly] [3d animation] [satisfying loop] [perfect timing]\n🎧 Subway Maintenance – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.548,
+        "anchor_y": 0.366,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Subway Maintenance by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 9500,
+      "posts": [],
+      "captions": {
+        "instagram": "the throw lands on a beat. the fit is a frame long.\n[low poly] [3d animation] [satisfying loop] [perfect timing]\n🎧 Subway Maintenance – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nlink in bio to stream Subway Maintenance"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "d65c470b-3523-4d1f-8daa-3869bb3740d8",
+      "scheduled_for": "2026-12-13T16:49:00-05:00",
+      "rendered_at": "2026-12-13T08:32:38.861030Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-13/d65c470b-3523-4d1f-8daa-3869bb3740d8.mp4",
+      "caption": "navier-stokes, solved frame by frame, driven by the drums\n🎧 Evil Close Quarters – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel",
+      "title": null,
+      "parts": {
+        "hook": "hook_13.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.328,
+        "anchor_y": 0.334,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Evil Close Quarters by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 3500,
+      "posts": [],
+      "captions": {
+        "instagram": "navier-stokes, solved frame by frame, driven by the drums\n🎧 Evil Close Quarters – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nstream Evil Close Quarters: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c23ad6f3-5bf3-4181-bd9d-2b727d7637c5",
+      "scheduled_for": "2026-12-13T19:01:00-05:00",
+      "rendered_at": "2026-12-13T08:32:38.861030Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-13/c23ad6f3-5bf3-4181-bd9d-2b727d7637c5.mp4",
+      "caption": "gravity, a circle and Suspended. the bounces are the beat\nescape the rings · bouncing ball · physics simulation · satisfying\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "parts": {
+        "hook": "hook_12.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.477,
+        "anchor_y": 0.452,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Suspended – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 5500,
+      "posts": [],
+      "captions": {
+        "instagram": "gravity, a circle and Suspended. the bounces are the beat\nescape the rings · bouncing ball · physics simulation · satisfying\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nSuspended is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "837b8eb9-fd44-42b8-b4d3-4c0a325faa3b",
+      "scheduled_for": "2026-12-13T21:13:00-05:00",
+      "rendered_at": "2026-12-13T08:32:38.861030Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-13/837b8eb9-fd44-42b8-b4d3-4c0a325faa3b.mp4",
+      "caption": "every gust in this wind tunnel is a drum hit from the song\nfluid dynamics · lattice boltzmann · wind tunnel · vortex shedding\n🎧 Subway Maintenance – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.691,
+        "anchor_y": 0.685,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Subway Maintenance by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 10500,
+      "posts": [],
+      "captions": {
+        "instagram": "every gust in this wind tunnel is a drum hit from the song\nfluid dynamics · lattice boltzmann · wind tunnel · vortex shedding\n🎧 Subway Maintenance – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nlink in bio to stream Subway Maintenance"
       },
       "titles": {},
       "status": "pending",
