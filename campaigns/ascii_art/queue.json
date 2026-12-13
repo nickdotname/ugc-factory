@@ -948,9 +948,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-50822a0e-ae94-400a-ac29-1b4ce007ea00",
           "last_error": null,
           "scheduled_for": "2026-12-13T19:26:00-05:00"
         }
@@ -959,7 +959,7 @@
         "instagram": "riding the front car, in ASCII\nabout fifty lines of numpy, running under the picture\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
