@@ -327,9 +327,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-3a02b400-13a1-4fd6-9bcc-4e5fb2698cf6",
           "last_error": null,
           "scheduled_for": "2026-12-13T21:30:00-05:00"
         }
@@ -338,7 +338,7 @@
         "instagram": "your eyes are guessing and they are very confident\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
