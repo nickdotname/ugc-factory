@@ -327,9 +327,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c706e44e-812c-4dd3-90c0-5ef5608fd02c",
           "last_error": null,
           "scheduled_for": "2026-12-13T15:22:00-05:00"
         }
@@ -338,7 +338,7 @@
         "instagram": "what you see at the end comes from your own eyes, not the screen\ncolor illusion · afterimage · stare at the dot · optical illusion\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Passage (Waiting): link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
