@@ -68,11 +68,13 @@ PALETTES = {'bone': [(245, 240, 225)], 'acid': [(190, 255, 90), (90, 255, 200)],
             'ice': [(130, 215, 255), (200, 170, 255)], 'candy': [(255, 110, 200), (120, 220, 255), (255, 225, 90)]}
 SHAPES = ['mug', 'knot', 'helix', 'cube', 'guitar', 'planet', 'stair', 'chair', 'key', 'hourglass', 'rocket', 'donut',
           'teapot', 'umbrella', 'heart', 'house', 'fish', 'star', 'note', 'bike', 'dancer']
-KINDS = ['cloud', 'shadow', 'cone', 'wheel', 'group', 'stripes', 'necker', 'walker', 'ames', 'axis', 'feet', 'pinna', 'binding']
+KINDS = ['cloud', 'shadow', 'cone', 'wheel', 'group', 'stripes', 'necker', 'walker', 'ames', 'axis', 'feet', 'pinna', 'binding', 'motion']
+MOTION_FIGS = ['cat', 'dog', 'fish', 'bird', 'rabbit', 'heart', 'star']   # the shape hidden in the motion field (kind 'motion')
 # free-draw odds. 2026-12-02 (posts to 12-02 05:00Z): cloud median ~2,390 (n=10), shadow ~1,780 (n=7), ames 1,684 and 2,068
 # (2 of 2), group 2,224 on its first varied figure; cone 0 of 3 (retired). The four 2026-12-02 kinds start as trials at 2.
-KIND_WEIGHTS = [6, 5, 0, 1, 2, 1, 1, 1, 2, 2, 2, 2, 2]
-NO_PALETTE = ('feet', 'pinna')            # their colours are the illusion (equiluminant feet, black/white edges on grey)
+# 2026-12-13: motion (a shape hidden in the noise, seen only when it moves — "pause the video and it's gone") a trial at 4.
+KIND_WEIGHTS = [6, 5, 0, 1, 2, 1, 1, 1, 2, 2, 2, 2, 2, 4]
+NO_PALETTE = ('feet', 'pinna', 'motion')  # their colours are the illusion (equiluminant feet, black/white edges on grey; motion's own multicolour strokes)
 # group: dots at A*u_a + B*v_b, a = 1..p, b = 1..q. For each a the q dots are a q-gon, for each b the p dots a p-gon:
 # p q-gons or q p-gons, both true at once. figure: (p, q, what the q-gons are, what the p-gons are)
 FIGURES = {'squares': (3, 4, 'three squares', 'four triangles'), 'pentagons': (3, 5, 'three pentagons', 'five triangles'),
@@ -143,6 +145,48 @@ def silhouette(sx, sy, rad=11, close=21, hole=2500):
             if h[3] >= 0 and cv2.contourArea(c) < 4 * hole: cv2.drawContours(m, [c], -1, 255, -1)
     out[y0:y1, x0:x1] = cv2.resize(m, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
     return out
+
+
+def fig_mask(name, cy=None, h=820.0):
+    """A bold, filled silhouette of `name` as an H x W boolean, centred, for the motion field (kind 'motion'). The field
+    scatters strokes at one density everywhere, so this mask only ever labels which strokes are the hidden figure — it is
+    never drawn, so a held frame shows nothing. Built from a few primitives so each reads at a glance on a phone."""
+    cx = W / 2; cy = CY if cy is None else cy; s = h / 2
+    m = np.zeros((H, W), np.uint8)
+    def ell(dx, dy, ax, ay):
+        cv2.ellipse(m, (int(cx + dx * s), int(cy + dy * s)), (int(ax * s), int(ay * s)), 0, 0, 360, 255, -1)
+    def poly(pts):
+        cv2.fillPoly(m, [np.array([[int(cx + x * s), int(cy + y * s)] for x, y in pts], np.int32)], 255)
+    if name == 'cat':
+        ell(0, 0.22, 0.44, 0.54); ell(0, -0.42, 0.34, 0.32)                                  # body (sitting), head
+        poly([(-0.32, -0.66), (-0.04, -0.66), (-0.22, -1.02)]); poly([(0.32, -0.66), (0.04, -0.66), (0.22, -1.02)])  # pointed ears, clear of the head
+        poly([(0.38, 0.34), (0.86, 0.0), (0.52, 0.58)])                                       # tail
+    elif name == 'dog':
+        ell(0.05, 0.02, 0.5, 0.3)                                                             # body (side view)
+        ell(-0.52, -0.12, 0.22, 0.2)                                                          # head, front-left
+        poly([(-0.72, -0.1), (-0.56, -0.02), (-0.56, -0.2)])                                  # snout
+        poly([(-0.46, -0.3), (-0.34, -0.3), (-0.4, -0.02)])                                   # ear
+        poly([(0.5, -0.1), (0.78, -0.42), (0.6, 0.05)])                                       # tail, up
+        for lx in (-0.3, -0.05, 0.3, 0.46): cv2.rectangle(m, (int(cx + (lx - 0.05) * s), int(cy + 0.25 * s)), (int(cx + (lx + 0.06) * s), int(cy + 0.62 * s)), 255, -1)  # legs
+    elif name == 'fish':
+        ell(-0.06, 0, 0.60, 0.38); poly([(0.46, 0), (0.95, -0.34), (0.95, 0.34)])             # body, tail
+    elif name == 'bird':
+        ell(0.02, 0.08, 0.44, 0.30); ell(-0.34, -0.26, 0.25, 0.25)                            # body, head
+        poly([(-0.58, -0.28), (-0.74, -0.22), (-0.56, -0.16)])                                # beak
+        poly([(0.08, -0.04), (0.5, -0.42), (0.52, 0.12)])                                     # wing/tail
+    elif name == 'rabbit':
+        ell(0, 0.30, 0.38, 0.46); ell(0, -0.26, 0.30, 0.32)                                   # body, head
+        ell(-0.14, -0.70, 0.10, 0.30); ell(0.14, -0.70, 0.10, 0.30)                           # ears
+    elif name == 'heart':
+        ell(-0.28, -0.18, 0.32, 0.32); ell(0.28, -0.18, 0.32, 0.32)
+        poly([(-0.57, -0.02), (0.57, -0.02), (0, 0.72)])
+    elif name == 'star':
+        pts = []
+        for j in range(10):
+            rr = 1.0 if j % 2 == 0 else 0.44; aa = -math.pi / 2 + j * math.pi / 5
+            pts.append((rr * math.cos(aa), rr * math.sin(aa)))
+        poly(pts)
+    return m > 127
 
 
 def cube_edges(e, u):
@@ -337,6 +381,21 @@ class Video:
         ph = [0.42, 0.62, 0.82]                                                # undecided, cued one way, cued the other, undecided again
         self.marks = [min(int(sec * FPS), int(p * n)) for sec, p in zip((5, 8, 11), ph)] if self.phase == 'secs' else [int(p * n) for p in ph]
         self._first = None
+        if self.kind == 'motion':
+            self.level = None                                                  # not a turning shape: no dare overlay / ring
+            self.hidden = K.pick('hidden', MOTION_FIGS, random.Random(seed + 7))
+            rr = np.random.default_rng(seed + 11); N = 2200
+            bx = rr.uniform(30, W - 30, N); by = rr.uniform(300, 1480, N)      # one density everywhere across the safe area
+            self.mb = np.stack([bx, by], 1).astype(np.float32)
+            ang = rr.uniform(0, math.pi, N); self.mo = np.stack([np.cos(ang), np.sin(ang)], 1).astype(np.float32)   # each stroke's fixed tilt
+            self.mlen = rr.uniform(13, 22, N).astype(np.float32)
+            yy = np.clip(by, 0, H - 1).astype(int); xx = np.clip(bx, 0, W - 1).astype(int)
+            self.mfig = fig_mask(self.hidden)[yy, xx]                          # which strokes are the hidden figure (same density as the rest)
+            cols = np.array([(255, 74, 74), (74, 132, 255), (255, 208, 60), (96, 220, 128), (255, 150, 66)], np.float32)
+            self.mcol = cols[rr.integers(0, len(cols), N)]                     # colour is independent of the figure, so a still frame can't give it away
+            self.mphase = rr.uniform(0, 2 * math.pi, N).astype(np.float32)
+            gd = rr.uniform(0, 2 * math.pi, N); self.mgdir = np.stack([np.cos(gd), np.sin(gd)], 1).astype(np.float32)   # each ground stroke's own axis
+            self.mfreeze = (self.marks[0], self.marks[0] + int(0.8 * FPS))     # a built-in pause mid-clip: no motion, so the figure vanishes on screen
         song = json.load(open(os.path.join(song_dir, 'song.json'))); self.title = song.get('title', self.slug)
         self.credit = '♪ %s — %s' % (self.title.lower(), song.get('artist', 'Close Quarters').lower())
         self.f_big, self.f_mid = font(70), font(44)
@@ -354,6 +413,11 @@ class Video:
 
     def says(self, i):
         a, b, c = self.marks
+        if self.kind == 'motion':
+            f0, f1 = self.mfreeze
+            if i < f0: return 'something is moving\nin the noise. can you see it?'
+            if i < f1: return 'frozen — and it\'s gone.'
+            return 'moving again, there it is.\npause the video: the %s vanishes' % self.hidden
         if self.kind == 'cone': return 'this is flat.\ncircles on a disc, turning' if i < a else 'your eyes build a cone\nout of it' if i < c else 'still flat.'
         if self.kind == 'wheel': return 'this wheel only\never speeds up' if i < a else '30 pictures a second\nare fooling you' if i < c else 'it never slowed down.'
         if self.kind == 'group':
@@ -451,6 +515,8 @@ class Video:
             self._pinna(img, i, P)
         elif self.kind == 'binding':
             self._binding(img, i, P)
+        elif self.kind == 'motion':
+            self._motion(img, i, k)
         elif self.kind == 'stripes':
             # Diagonal stripes that are the same in every frame. Discs slide across; inside a disc black and white
             # swap. Nothing striped ever moves, but the stripes seem to slide and ripple.
@@ -479,7 +545,7 @@ class Video:
             if sh > 0:                                                         # opens into the dots over the cue's first 0.35 (was a cut)
                 al = silhouette(sx, sy) * sh
                 img[:] = img * (1 - al[..., None]) + (self.pal[0] * (0.85 + 0.15 * k))[None, None, :] * al[..., None]
-        if self.kind not in ('stripes', 'feet', 'pinna', 'binding'): img = img + cv2.GaussianBlur(img, (0, 0), 9) * 0.35   # no glow where it would change the illusion (feet: luminance; binding: it lights the hidden corners)
+        if self.kind not in ('stripes', 'feet', 'pinna', 'binding', 'motion'): img = img + cv2.GaussianBlur(img, (0, 0), 9) * 0.35   # no glow where it would change the illusion (feet: luminance; binding: it lights the hidden corners; motion: a wide glow would leak the figure's coherent shift into a still frame)
         im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
         if top and self.level and i < self.marks[0]:                           # the dare: three words in tall capitals, and its level
             d.text((W / 2, 300), ASKS['dare'], font=self._tall(132), fill=(255, 255, 255), anchor='mm', stroke_width=4, stroke_fill=(0, 0, 0))
@@ -503,6 +569,32 @@ class Video:
     def _font(self, size):
         if not hasattr(self, '_fonts'): self._fonts = {}
         return self._fonts.setdefault(size, font(size))
+
+    def _motion_off(self, i):
+        """Each stroke's offset from its base at frame i: the figure's strokes share one slowly turning axis, the rest
+        each shimmer on their own; during the built-in freeze nothing moves, so the figure is gone."""
+        f0, f1 = self.mfreeze
+        te = f0 if f0 <= i < f1 else (i - (f1 - f0) if i >= f1 else i)         # time stops during the built-in pause
+        T = 2 * math.pi * te / (0.7 * FPS); A = 12.0                           # a clear coherent slide, still < the ~23 px stroke spacing so a still stays noise
+        fig = A * math.sin(T) * np.array([math.cos(0.17 * T), math.sin(0.17 * T)], np.float32)   # figure: one shared axis, turning slowly
+        gnd = (A * np.sin(T + self.mphase))[:, None] * self.mgdir             # ground: each stroke its own axis and phase
+        return np.where(self.mfig[:, None], fig[None, :], gnd)
+
+    def _motion(self, img, i, k):
+        """A shape hidden in a field of coloured strokes, seen only when it moves (a motion-defined form). Every stroke is
+        the same in a still frame — one density, colours and tilts spread the same inside the figure and out — so a paused
+        frame shows pure noise. Frame to frame, the figure's strokes all slide along one shared, slowly turning axis while
+        the rest shimmer each on its own; the eye reads that patch of common motion as a shape. A built-in freeze mid-clip
+        holds the field still, so the figure vanishes on screen, then it moves again."""
+        off = self._motion_off(i)
+        c = self.mb + off; h = self.mlen[:, None] * self.mo
+        seg = (np.stack([c - h, c + h], 1) * 16).round().astype(np.int32)     # (N, 2, 2), ×16 for the shift
+        bright = 0.82 + 0.3 * float(k)
+        key = self.mcol[:, 0] * 1000 + self.mcol[:, 1]                        # one polylines call per colour (fast; colours are few)
+        for kv in np.unique(key):
+            m = key == kv
+            col = tuple(float(min(255, v * bright)) for v in self.mcol[m][0])
+            cv2.polylines(img, list(seg[m]), False, col, 3, cv2.LINE_AA, 4)
 
     def _axis(self, img, i, k, P):
         """A Lissajous figure (sin(a t + ph), sin(b t)) with its phase ph sliding. Moving x's phase is the same picture as

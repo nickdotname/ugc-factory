@@ -2,6 +2,12 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-13: new illusion kind **motion** on rotation.illusions (studio/illusion_video.py), from Dylan's "pause the video,
+  the dog disappears" inspo. A shape hidden in a field of coloured strokes, seen only in motion (figure strokes slide as
+  one, the rest shimmer); a still is pure noise, and a built-in freeze makes it vanish on screen. `hidden` knob (cat/fish/
+  bird/rabbit/heart/star), trial weight 4. Verified invisible-when-still / coherent-in-motion / blank-when-frozen in
+  tests/test_illusion_motion.py. [[styles]] illusion row.
+
 - 2026-12-13: fixed the two ASCII pages posting the **same scene the same day** (Dylan: "the asciis have been posting
   duplicates"). They share one cover-scene pool and freshened only against themselves — earthrise/rally/dragon/starry
   each landed on both pages the same day. `SCENE_SIBLINGS` + `sibling_scenes` in studio/nightly.py cross the two accounts'
