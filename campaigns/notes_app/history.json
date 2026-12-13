@@ -1968,8 +1968,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-8744f2ca-7a6a-4920-9f80-f1bc6f706a83",
+      "post_ids": {
+        "notes_ig": "igo-8744f2ca-7a6a-4920-9f80-f1bc6f706a83"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
