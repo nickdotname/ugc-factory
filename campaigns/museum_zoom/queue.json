@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T08:32:00.923152Z",
+  "generated_at": "2026-12-13T19:16:25.409859Z",
   "items": [
     {
       "id": "c82ece8d-00ea-42e1-8633-de854f92d56f",
@@ -222,63 +222,6 @@
       "last_error": null
     },
     {
-      "id": "d0bf5ad3-f581-4a03-aece-61ced1f40d67",
-      "scheduled_for": "2026-12-13T12:12:00-05:00",
-      "rendered_at": "2026-12-13T08:32:00.923152Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-13/d0bf5ad3-f581-4a03-aece-61ced1f40d67.mp4",
-      "caption": "museums are better zoomed in\n🎧 Silver and Gold – @close__quarters #arthistory #museum #artdetails #oldart #closerlook",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.364,
-        "anchor_y": 0.681,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "silver_and_gold",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Silver and Gold by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-08f91504-c6c1-4fcb-a3eb-8f98fb41d2df",
-          "last_error": null,
-          "scheduled_for": "2026-12-13T12:12:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "museums are better zoomed in\n🎧 Silver and Gold – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nlink in bio to stream Silver and Gold"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "aa65dfa0-75b7-4fee-8a31-7fa0b89ccd90",
       "scheduled_for": "2026-12-13T15:52:00-05:00",
       "rendered_at": "2026-12-13T08:32:00.923152Z",
@@ -329,61 +272,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "d4b73ea5-2eeb-49c9-9357-cb61fb730742",
-      "scheduled_for": "2026-12-13T19:32:00-05:00",
-      "rendered_at": "2026-12-13T08:32:00.923152Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-13/d4b73ea5-2eeb-49c9-9357-cb61fb730742.mp4",
-      "caption": "old paintings, new tricks\n🎧 Prologue: Before – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.325,
-        "anchor_y": 0.309,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 10500,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-563d8bab-75a6-4d4d-a46b-2f57c0f77663",
-          "last_error": null,
-          "scheduled_for": "2026-12-13T19:32:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "old paintings, new tricks\n🎧 Prologue: Before – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nPrologue: Before is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
