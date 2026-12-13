@@ -2,6 +2,12 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-13 (fix): reworked the **marble** style after Dylan's note "that's not how the marble doubling worked". It
+  was a cosmetic 2^n counter over a bottom-up 36x26 pile. Now the real 2048 mechanic: a 128x64 = 8,192-cell board, the
+  live marble count doubling on the beat (4, 8, 16 ... 8,192), and the animal resolving coarse-to-fine by density
+  (ordered-dither fill), not bottom-up. tests/test_marble.py rewritten to lock the doubling and the even-spread fill.
+  Captions reworded (no more "bottom up"). [[styles]] marble.
+
 - 2026-12-13 (fix): reworked the **motion** illusion kind after Dylan's feedback — the hidden thing was a static shape
   shaking; it is now an **animal galloping** (run_mask: jointed legs cycling, body bobbing), revealed by the strokes
   inside its running pose re-randomising each frame while the rest stay static. Researched the real motion-defined-form

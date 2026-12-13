@@ -185,17 +185,22 @@ promise no fixed number of beats between the throw and the fit: the caption cann
 
 ## marble
 `studio/marble_video.py`, on physics.bounce.lab (1 a night, trial from 2026-12-13, Dylan sent a @thisismy.labs "2048 /
-guess the animal before 8,192 marbles land" reel as inspo). Marbles rain onto a 36 x 26 board and settle into a hidden
-animal while a big number doubles 2 → 4 → … → 8,192. Each cell has a target colour — a coloured animal **silhouette** on
-a deep-blue board — so as the board fills bottom-up the animal resolves out of the noise. Marbles drop in **waves on the
-beat** (the fill order is bottom-up with jitter, split across the stretch's beats) and stack; a glossy marble is drawn
-per cell (socket shadow, shaded side, a glint). The counter is tied to how full the board is (`2^(1 + floor(frac·13))`,
-capped 8,192); at the end the big number becomes the animal's name ("FOX") and the sub-line flips to "drawn in marbles,
-on the beat". Hook "guess the animal before 8,192". All numpy/OpenCV, no assets; the landed board is kept in a canvas and
-only the falling marbles are redrawn each frame, so it's cheap. Knobs: `animal` (fox, cat, rabbit, owl, duck, fish,
-elephant, bear, penguin, frog — the freshness subject) and `board` (navy / slate / forest). polish look 'marble'. Every
-animal colour is checked to contrast with every board (tests/test_marble.py), so the shape can never vanish into the
-background; penguin is a near-black silhouette for that reason. Captions captions/marble.txt name no knob.
+guess the animal before 8,192 marbles land" reel as inspo; **reworked 2026-12-13** after his note "that's not how the
+marble doubling worked"). The real 2048 mechanic, done honestly: the board is exactly **128 x 64 = 8,192 cells**, and the
+live marble count **doubles on the beat** — 4, 8, 16, 32 ... 4,096, 8,192 — each wave dropping as many new marbles as are
+already down. The big number up top is that real count (so it genuinely doubles), and when it reaches 8,192 the board is
+full and the number becomes the animal's name ("FOX"). The cells do **not** fill bottom-up; they fill in **ordered-dither
+(Bayer) order**, so at every count the marbles are an even spread across the whole board and the hidden animal resolves
+**coarse-to-fine, low density to high, like a photo loading** — a sparse sketch at 256, readable by ~1,024, crisp at
+8,192. Each cell takes its colour from a coloured animal silhouette on a deep board, so the animal appears out of the
+noise as the density climbs. Landed marbles are glossy and stamped onto the canvas once; the falling ones (flat discs,
+cheap — the last wave is 4,096 in the air at once) ease into their cells over 9 frames; the kick flashes the board.
+Everything is drawn in numpy/OpenCV — no game assets, no footage; the waves land on the song's own beats. Knobs: `animal`
+(fox, cat, rabbit, owl, duck, fish, elephant, bear, penguin, frog — the freshness subject) and `board` (navy / slate /
+forest). polish look 'marble'. Every animal colour is checked to contrast with every board (tests/test_marble.py), so the
+shape can never vanish into the background; penguin is a near-black silhouette for that reason. tests/test_marble.py also
+locks the doubling (the count hits each power of two) and the even-spread fill (an early prefix covers the whole board,
+top to bottom — a pile never would). Captions captions/marble.txt name no knob.
 
 ## smoke (seasonal)
 `studio/smoke_video.py`, on physics.bounce.lab (1 a night, seasonal from 2026-12-13, Dylan sent a @quantalgebra "Santa &
