@@ -2,14 +2,26 @@
  "day": "2026-12-12",
  "posts": [
   {
+   "handle": "eye.trick.lab",
+   "song": "Epilogue: Dismissal",
+   "style": "stare",
+   "what": "colour · sunset",
+   "posted": "2026-12-12T17:42:27.936565Z",
+   "video": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-11/afb045af-491e-4b5e-8c45-08d3feac11bf.mp4",
+   "score": 96.9,
+   "views": 7691,
+   "shares": 0,
+   "saves": 5
+  },
+  {
    "handle": "tiny.code.loops",
    "song": "Myth of Sisyphus",
    "style": "tinycode",
    "what": "attractor",
    "posted": "2026-12-12T20:11:44.101283Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-12/7d8cc6dc-c6a2-4ae2-8952-0aec0a690d6c.mp4",
-   "score": 87.8,
-   "views": 1984,
+   "score": 87.9,
+   "views": 1992,
    "shares": 2,
    "saves": 13
   },
@@ -33,21 +45,9 @@
    "posted": "2026-12-12T17:57:49.524144Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-10/96075cc0-f300-4ad4-97e8-6f98bc1b8c8f.mp4",
    "score": 81.4,
-   "views": 1341,
+   "views": 1343,
    "shares": 2,
    "saves": 13
-  },
-  {
-   "handle": "eye.trick.lab",
-   "song": "Epilogue: Dismissal",
-   "style": "stare",
-   "what": "colour · sunset",
-   "posted": "2026-12-12T17:42:27.936565Z",
-   "video": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-11/afb045af-491e-4b5e-8c45-08d3feac11bf.mp4",
-   "score": 62.4,
-   "views": 5035,
-   "shares": 0,
-   "saves": 3
   },
   {
    "handle": "digital.petri.dish",
