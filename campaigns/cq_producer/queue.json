@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-13T08:34:28.984274Z",
+  "generated_at": "2026-12-13T19:18:37.201254Z",
   "items": [
     {
-      "id": "aa6a3c37-f578-4025-bd1b-e2cf7b86ed81",
+      "id": "d2cbfdab-f3bf-4e04-8ed6-35258fb6db57",
       "scheduled_for": "2026-12-13T16:30:00-05:00",
-      "rendered_at": "2026-12-13T08:34:28.984274Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-13/aa6a3c37-f578-4025-bd1b-e2cf7b86ed81.mp4",
-      "caption": "same bars, fewer parts\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
+      "rendered_at": "2026-12-13T19:18:37.201254Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-13/d2cbfdab-f3bf-4e04-8ed6-35258fb6db57.mp4",
+      "caption": "the parts you only notice when everything else is muted\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
       "title": null,
       "parts": {
-        "hook": "hook_07.mp4",
+        "hook": "hook_11.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.262,
-        "anchor_y": 0.391,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.501,
+        "anchor_y": 0.479,
+        "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -33,25 +33,15 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this is Evil Close Quarters from EDUCATION (@close__quarters). save it so it finds you again",
+      "first_comment": "Evil Close Quarters – @close__quarters. EDUCATION is out now — save it, link in bio",
       "caption_knobs": {},
-      "cover_at_ms": 12000,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-92be0f11-122b-4f97-baa6-09e3b562ca68",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T16:30:00-05:00"
-        }
-      ],
+      "cover_at_ms": 8500,
+      "posts": [],
       "captions": {
-        "instagram": "same bars, fewer parts\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nstream Evil Close Quarters: link in bio"
+        "instagram": "the parts you only notice when everything else is muted\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
