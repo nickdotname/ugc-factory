@@ -2,6 +2,18 @@
  "day": "2026-12-12",
  "posts": [
   {
+   "handle": "ascii.terminal.dreams",
+   "song": "Recess (Rewind)",
+   "style": "cover_ascii",
+   "what": "saturn",
+   "posted": "2026-12-13T02:41:38.545251Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-12/99e8b550-b4b8-4cb1-8263-589584e48718.mp4",
+   "score": 84.3,
+   "views": 833,
+   "shares": 5,
+   "saves": 9
+  },
+  {
    "handle": "tiny.code.loops",
    "song": "Hair of the Dog",
    "style": "tinycode",
@@ -84,18 +96,6 @@
    "views": 1901,
    "shares": 0,
    "saves": 1
-  },
-  {
-   "handle": "digital.petri.dish",
-   "song": "Evil Close Quarters",
-   "style": "satisfy",
-   "what": "sisyphus · black",
-   "posted": "2026-12-12T17:26:43.276123Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-11/a30ea7be-1109-4655-be09-ddee690c9452.mp4",
-   "score": 22.1,
-   "views": 2209,
-   "shares": 0,
-   "saves": 0
   }
  ]
 }
