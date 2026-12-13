@@ -156,9 +156,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f0a0fc36-bb14-42f5-9496-bcc74fdbbd8f",
           "last_error": null,
           "scheduled_for": "2026-12-14T14:36:00-05:00"
         }
@@ -167,7 +167,7 @@
         "instagram": "one turn at a time, it remembers its shape\nsatisfying · relaxing video · 3d simulation · creative coding\n🎧 Evil Close Quarters – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
