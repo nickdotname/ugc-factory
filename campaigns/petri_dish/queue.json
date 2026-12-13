@@ -99,9 +99,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-5f7255aa-afb3-4534-9c4e-26d4676a9825",
           "last_error": null,
           "scheduled_for": "2026-12-14T12:24:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "a dish that puts itself back together\nsatisfying · relaxing video · 3d simulation · creative coding\n🎧 Subway Maintenance – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Subway Maintenance: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
