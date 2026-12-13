@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T08:33:44.071301Z",
+  "generated_at": "2026-12-13T19:18:32.719488Z",
   "items": [
     {
       "id": "44bc8d2f-826d-47f1-9a1a-8c5fa851edc0",
@@ -282,120 +282,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "7d970dbc-9b91-4509-ac07-07bb5f3388ba",
-      "scheduled_for": "2026-12-13T12:37:00-05:00",
-      "rendered_at": "2026-12-13T08:33:44.071301Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-13/7d970dbc-9b91-4509-ac07-07bb5f3388ba.mp4",
-      "caption": "what you see at the end comes from your own eyes, not the screen\ncolor illusion · afterimage · stare at the dot · optical illusion\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
-      "title": null,
-      "parts": {
-        "hook": "hook_11.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.354,
-        "anchor_y": 0.615,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "passage_waiting",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Passage (Waiting) by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 11000,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c706e44e-812c-4dd3-90c0-5ef5608fd02c",
-          "last_error": null,
-          "scheduled_for": "2026-12-13T15:22:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "what you see at the end comes from your own eyes, not the screen\ncolor illusion · afterimage · stare at the dot · optical illusion\n🎧 Passage (Waiting) – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Passage (Waiting): link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "18450f2e-805c-4dd9-953e-0f6c06637644",
-      "scheduled_for": "2026-12-13T15:22:00-05:00",
-      "rendered_at": "2026-12-13T08:33:44.071301Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-13/18450f2e-805c-4dd9-953e-0f6c06637644.mp4",
-      "caption": "nothing on the screen changes the way you think it does. your eyes do\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
-      "title": null,
-      "parts": {
-        "hook": "hook_16.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.63,
-        "anchor_y": 0.254,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Epilogue: Dismissal · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-7f40e005-5e84-45f9-8ee8-42129df5b18b",
-          "last_error": null,
-          "scheduled_for": "2026-12-13T18:07:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "nothing on the screen changes the way you think it does. your eyes do\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nEpilogue: Dismissal is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
