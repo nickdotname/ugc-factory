@@ -42,9 +42,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6863f326-1847-4eff-9c5b-c961fd829cc5",
           "last_error": null,
           "scheduled_for": "2026-12-13T21:23:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "satellites, sorted by who flies them\n🎧 Talk – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
