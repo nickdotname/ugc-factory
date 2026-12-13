@@ -213,9 +213,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-213c7f75-c678-4e65-9926-db46d1ed6dbc",
           "last_error": null,
           "scheduled_for": "2026-12-14T16:48:00-05:00"
         }
@@ -224,7 +224,7 @@
         "instagram": "no hands at the end. just the turning\n🎧 Hair of the Dog – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Hair of the Dog"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
