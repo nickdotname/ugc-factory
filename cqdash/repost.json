@@ -2,6 +2,18 @@
  "day": "2026-12-12",
  "posts": [
   {
+   "handle": "ascii.terminal.dreams",
+   "song": "Recess (Rewind)",
+   "style": "cover_ascii",
+   "what": "saturn",
+   "posted": "2026-12-13T02:41:38.545251Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-12/99e8b550-b4b8-4cb1-8263-589584e48718.mp4",
+   "score": 121.8,
+   "views": 1378,
+   "shares": 6,
+   "saves": 15
+  },
+  {
    "handle": "eye.trick.lab",
    "song": "Epilogue: Dismissal",
    "style": "stare",
@@ -26,18 +38,6 @@
    "saves": 13
   },
   {
-   "handle": "ascii.terminal.dreams",
-   "song": "Recess (Rewind)",
-   "style": "cover_ascii",
-   "what": "saturn",
-   "posted": "2026-12-13T02:41:38.545251Z",
-   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-12/99e8b550-b4b8-4cb1-8263-589584e48718.mp4",
-   "score": 84.5,
-   "views": 855,
-   "shares": 5,
-   "saves": 9
-  },
-  {
    "handle": "tiny.code.loops",
    "song": "Hair of the Dog",
    "style": "tinycode",
@@ -48,6 +48,18 @@
    "views": 1344,
    "shares": 2,
    "saves": 13
+  },
+  {
+   "handle": "ascii.terminal.dreams",
+   "song": "Evil Close Quarters",
+   "style": "ascii",
+   "what": "galaxy",
+   "posted": "2026-12-12T20:06:47.331119Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-09/3ef2f525-60bc-4987-8caa-bf1b69a41810.mp4",
+   "score": 61.7,
+   "views": 570,
+   "shares": 3,
+   "saves": 8
   },
   {
    "handle": "digital.petri.dish",
@@ -82,18 +94,6 @@
    "video": "https://factory.nickbenak.com/v/render-illusions-2026-12-12/fa06ece3-4796-4b5d-bc88-292fb37439af.mp4",
    "score": 23.6,
    "views": 2355,
-   "shares": 0,
-   "saves": 0
-  },
-  {
-   "handle": "digital.petri.dish",
-   "song": "Hair of the Dog",
-   "style": "satisfy",
-   "what": "groove · scoop · black",
-   "posted": "2026-12-13T02:16:41.931426Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-12/7df628b6-6805-4a40-b16b-ffe35d4563aa.mp4",
-   "score": 23.3,
-   "views": 2326,
    "shares": 0,
    "saves": 0
   }
