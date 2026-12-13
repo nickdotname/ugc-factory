@@ -384,9 +384,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7f40e005-5e84-45f9-8ee8-42129df5b18b",
           "last_error": null,
           "scheduled_for": "2026-12-13T18:07:00-05:00"
         }
@@ -395,7 +395,7 @@
         "instagram": "nothing on the screen changes the way you think it does. your eyes do\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
