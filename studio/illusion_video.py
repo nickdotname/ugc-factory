@@ -69,7 +69,7 @@ PALETTES = {'bone': [(245, 240, 225)], 'acid': [(190, 255, 90), (90, 255, 200)],
 SHAPES = ['mug', 'knot', 'helix', 'cube', 'guitar', 'planet', 'stair', 'chair', 'key', 'hourglass', 'rocket', 'donut',
           'teapot', 'umbrella', 'heart', 'house', 'fish', 'star', 'note', 'bike', 'dancer']
 KINDS = ['cloud', 'shadow', 'cone', 'wheel', 'group', 'stripes', 'necker', 'walker', 'ames', 'axis', 'feet', 'pinna', 'binding', 'motion']
-MOTION_FIGS = ['cat', 'dog', 'fish', 'bird', 'rabbit', 'heart', 'star']   # the shape hidden in the motion field (kind 'motion')
+MOTION_FIGS = ['horse', 'dog', 'deer', 'cat', 'wolf', 'fox']   # the animal that gallops, hidden in the motion field (kind 'motion')
 # free-draw odds. 2026-12-02 (posts to 12-02 05:00Z): cloud median ~2,390 (n=10), shadow ~1,780 (n=7), ames 1,684 and 2,068
 # (2 of 2), group 2,224 on its first varied figure; cone 0 of 3 (retired). The four 2026-12-02 kinds start as trials at 2.
 # 2026-12-13: motion (a shape hidden in the noise, seen only when it moves — "pause the video and it's gone") a trial at 4.
@@ -147,45 +147,69 @@ def silhouette(sx, sy, rad=11, close=21, hole=2500):
     return out
 
 
-def fig_mask(name, cy=None, h=820.0):
-    """A bold, filled silhouette of `name` as an H x W boolean, centred, for the motion field (kind 'motion'). The field
-    scatters strokes at one density everywhere, so this mask only ever labels which strokes are the hidden figure — it is
-    never drawn, so a held frame shows nothing. Built from a few primitives so each reads at a glance on a phone."""
-    cx = W / 2; cy = CY if cy is None else cy; s = h / 2
+def run_mask(name, phase, cx=None, cy=None, scale=1.0):
+    """A galloping animal's silhouette (facing right) at gallop `phase` in [0,1), as an H x W boolean, for the motion kind.
+    The field scatters strokes at one density everywhere and only re-draws the strokes that fall inside this mask, so the
+    animal is never painted — a held frame shows nothing, but the legs cycle and the body bobs, so in motion you see it
+    run. Built from a few primitives (body, neck, head, tail, four jointed legs) with per-animal proportions."""
+    cx = W / 2 if cx is None else cx; cy = H * 0.46 if cy is None else cy
     m = np.zeros((H, W), np.uint8)
-    def ell(dx, dy, ax, ay):
-        cv2.ellipse(m, (int(cx + dx * s), int(cy + dy * s)), (int(ax * s), int(ay * s)), 0, 0, 360, 255, -1)
+    # proportions: body half-length, half-height, leg length, neck length/angle, tail, ears/antlers
+    P = {'horse': (1.0, 1.0, 1.25, 1.35, 'mane', 'tail'),  'dog': (0.9, 0.9, 0.95, 0.9, 'ear', 'up'),
+         'deer':  (0.92, 0.82, 1.35, 1.2, 'antler', 'nub'), 'cat': (0.78, 0.78, 0.9, 0.85, 'ear', 'curl'),
+         'wolf':  (0.95, 0.92, 1.0, 1.0, 'ear', 'bush'),    'fox': (0.85, 0.8, 0.9, 0.85, 'ear', 'bush')}[name]
+    U = 150 * scale; bl, bh = P[0] * 1.5 * U, P[1] * 0.6 * U; leglen = P[2] * 1.15 * U
+    bob = 0.12 * U * math.sin(2 * math.pi * 2 * phase)                        # the body bobs twice a stride
+    by = cy + bob
+
+    def ell(x, y, ax, ay, ang=0):
+        cv2.ellipse(m, (int(x), int(y)), (int(ax), int(ay)), ang, 0, 360, 255, -1)
+
     def poly(pts):
-        cv2.fillPoly(m, [np.array([[int(cx + x * s), int(cy + y * s)] for x, y in pts], np.int32)], 255)
-    if name == 'cat':
-        ell(0, 0.22, 0.44, 0.54); ell(0, -0.42, 0.34, 0.32)                                  # body (sitting), head
-        poly([(-0.32, -0.66), (-0.04, -0.66), (-0.22, -1.02)]); poly([(0.32, -0.66), (0.04, -0.66), (0.22, -1.02)])  # pointed ears, clear of the head
-        poly([(0.38, 0.34), (0.86, 0.0), (0.52, 0.58)])                                       # tail
-    elif name == 'dog':
-        ell(0.05, 0.02, 0.5, 0.3)                                                             # body (side view)
-        ell(-0.52, -0.12, 0.22, 0.2)                                                          # head, front-left
-        poly([(-0.72, -0.1), (-0.56, -0.02), (-0.56, -0.2)])                                  # snout
-        poly([(-0.46, -0.3), (-0.34, -0.3), (-0.4, -0.02)])                                   # ear
-        poly([(0.5, -0.1), (0.78, -0.42), (0.6, 0.05)])                                       # tail, up
-        for lx in (-0.3, -0.05, 0.3, 0.46): cv2.rectangle(m, (int(cx + (lx - 0.05) * s), int(cy + 0.25 * s)), (int(cx + (lx + 0.06) * s), int(cy + 0.62 * s)), 255, -1)  # legs
-    elif name == 'fish':
-        ell(-0.06, 0, 0.60, 0.38); poly([(0.46, 0), (0.95, -0.34), (0.95, 0.34)])             # body, tail
-    elif name == 'bird':
-        ell(0.02, 0.08, 0.44, 0.30); ell(-0.34, -0.26, 0.25, 0.25)                            # body, head
-        poly([(-0.58, -0.28), (-0.74, -0.22), (-0.56, -0.16)])                                # beak
-        poly([(0.08, -0.04), (0.5, -0.42), (0.52, 0.12)])                                     # wing/tail
-    elif name == 'rabbit':
-        ell(0, 0.30, 0.38, 0.46); ell(0, -0.26, 0.30, 0.32)                                   # body, head
-        ell(-0.14, -0.70, 0.10, 0.30); ell(0.14, -0.70, 0.10, 0.30)                           # ears
-    elif name == 'heart':
-        ell(-0.28, -0.18, 0.32, 0.32); ell(0.28, -0.18, 0.32, 0.32)
-        poly([(-0.57, -0.02), (0.57, -0.02), (0, 0.72)])
-    elif name == 'star':
-        pts = []
-        for j in range(10):
-            rr = 1.0 if j % 2 == 0 else 0.44; aa = -math.pi / 2 + j * math.pi / 5
-            pts.append((rr * math.cos(aa), rr * math.sin(aa)))
-        poly(pts)
+        cv2.fillPoly(m, [np.array([[int(px), int(py)] for px, py in pts], np.int32)], 255)
+
+    def line(x0, y0, x1, y1, w):
+        cv2.line(m, (int(x0), int(y0)), (int(x1), int(y1)), 255, int(w), cv2.LINE_AA)
+
+    sh_x, hip_x = cx + bl * 0.55, cx - bl * 0.55                              # shoulder, hip
+    hy = by + bh * 0.55
+    # four legs: a transverse gallop (front pair and back pair out of phase); each leg bends at the knee
+    def leg(hx, ph, w=0.09 * U):
+        sw = 1.15 * math.sin(2 * math.pi * (phase + ph))                     # fore/back swing at the hip
+        lift = max(0.0, math.cos(2 * math.pi * (phase + ph)))                # tuck up when swinging forward
+        kx = hx + leglen * 0.5 * math.sin(sw); ky = hy + leglen * 0.5 * math.cos(sw) - 0.18 * leglen * lift
+        fx = kx + leglen * 0.55 * math.sin(sw * 0.4 + 0.4); fy = ky + leglen * 0.55 * math.cos(sw * 0.4 + 0.4) * (1 - 0.25 * lift)
+        line(hx, hy, kx, ky, w); line(kx, ky, fx, fy, w * 0.78)
+    leg(sh_x + 0.09 * U, 0.00); leg(sh_x - 0.09 * U, 0.52)                    # front pair
+    leg(hip_x + 0.09 * U, 0.46); leg(hip_x - 0.09 * U, 0.98)                  # back pair
+    ell(cx, by, bl, bh)                                                       # body
+    # neck + head, reaching forward-up (the right)
+    nx, ny = cx + bl * 0.75, by - bh * 0.2; hx2, hy2 = nx + 0.5 * U * P[3], ny - 0.9 * U * P[3]
+    poly([(nx, ny + bh * 0.5), (nx + 0.22 * U, ny), (hx2, hy2), (hx2 - 0.28 * U, hy2 + 0.4 * U)])   # neck
+    ell(hx2, hy2, 0.3 * U, 0.22 * U, -28)                                     # head
+    poly([(hx2 + 0.1 * U, hy2 - 0.05 * U), (hx2 + 0.42 * U, hy2 + 0.08 * U), (hx2 + 0.1 * U, hy2 + 0.2 * U)])   # muzzle
+    ear = P[4]
+    if ear == 'antler':                                                      # deer: branched antlers
+        for s_ in (-1, 1):
+            bx, byy = hx2 - 0.1 * U, hy2 - 0.2 * U
+            line(bx, byy, bx + s_ * 0.1 * U, byy - 0.5 * U, 0.05 * U)
+            line(bx + s_ * 0.05 * U, byy - 0.25 * U, bx + s_ * 0.3 * U, byy - 0.4 * U, 0.04 * U)
+    elif ear == 'mane':                                                      # horse: a crest down the neck + a small ear
+        poly([(nx, ny), (hx2 - 0.2 * U, hy2 + 0.1 * U), (hx2 - 0.32 * U, hy2 + 0.25 * U), (nx - 0.1 * U, ny + 0.2 * U)])
+        poly([(hx2 - 0.12 * U, hy2 - 0.18 * U), (hx2, hy2 - 0.46 * U), (hx2 + 0.08 * U, hy2 - 0.18 * U)])
+    else:                                                                    # pointed ear
+        poly([(hx2 - 0.14 * U, hy2 - 0.14 * U), (hx2 - 0.04 * U, hy2 - 0.5 * U), (hx2 + 0.12 * U, hy2 - 0.16 * U)])
+    tail = P[5]; tx, ty = cx - bl * 0.95, by - bh * 0.3; flow = 0.4 * U * math.sin(2 * math.pi * (phase + 0.1))
+    if tail == 'tail':                                                       # horse: a long flowing tail
+        poly([(tx, ty), (tx - 0.9 * U, ty + 0.2 * U + flow), (tx - 0.8 * U, ty + 1.1 * U + flow), (tx, ty + bh)])
+    elif tail == 'bush':                                                     # fox/wolf: a bushy tail, out behind
+        ell(tx - 0.5 * U, ty + 0.3 * U + 0.3 * flow, 0.55 * U, 0.26 * U, 20)
+    elif tail == 'up':                                                       # dog: a tail up
+        poly([(tx, ty), (tx - 0.3 * U, ty - 0.6 * U + 0.2 * flow), (tx - 0.1 * U, ty - 0.6 * U + 0.2 * flow), (tx + 0.1 * U, ty)])
+    elif tail == 'curl':                                                     # cat: a long curved tail
+        line(tx, ty, tx - 0.5 * U, ty - 0.3 * U + 0.2 * flow, 0.09 * U); line(tx - 0.5 * U, ty - 0.3 * U + 0.2 * flow, tx - 0.4 * U, ty - 0.9 * U, 0.08 * U)
+    else:                                                                    # a short nub
+        ell(tx - 0.12 * U, ty + 0.2 * U, 0.16 * U, 0.12 * U)
     return m > 127
 
 
@@ -384,18 +408,16 @@ class Video:
         if self.kind == 'motion':
             self.level = None                                                  # not a turning shape: no dare overlay / ring
             self.hidden = K.pick('hidden', MOTION_FIGS, random.Random(seed + 7))
-            rr = np.random.default_rng(seed + 11); N = 2200
-            bx = rr.uniform(30, W - 30, N); by = rr.uniform(300, 1480, N)      # one density everywhere across the safe area
-            self.mb = np.stack([bx, by], 1).astype(np.float32)
-            ang = rr.uniform(0, math.pi, N); self.mo = np.stack([np.cos(ang), np.sin(ang)], 1).astype(np.float32)   # each stroke's fixed tilt
-            self.mlen = rr.uniform(13, 22, N).astype(np.float32)
-            yy = np.clip(by, 0, H - 1).astype(int); xx = np.clip(bx, 0, W - 1).astype(int)
-            self.mfig = fig_mask(self.hidden)[yy, xx]                          # which strokes are the hidden figure (same density as the rest)
+            rr = np.random.default_rng(seed + 11); N = 3200
+            self.mbx = rr.uniform(20, W - 20, N).astype(np.float32)            # fixed positions: one density everywhere
+            self.mby = rr.uniform(240, 1500, N).astype(np.float32)
+            self.mxi = np.clip(self.mbx, 0, W - 1).astype(np.int32); self.myi = np.clip(self.mby, 0, H - 1).astype(np.int32)
+            self.mlen = rr.uniform(11, 19, N).astype(np.float32)
+            self.mstat = rr.uniform(0, math.pi, N).astype(np.float32)          # each stroke's STATIC tilt (used outside the animal and when frozen)
             cols = np.array([(255, 74, 74), (74, 132, 255), (255, 208, 60), (96, 220, 128), (255, 150, 66)], np.float32)
-            self.mcol = cols[rr.integers(0, len(cols), N)]                     # colour is independent of the figure, so a still frame can't give it away
-            self.mphase = rr.uniform(0, 2 * math.pi, N).astype(np.float32)
-            gd = rr.uniform(0, 2 * math.pi, N); self.mgdir = np.stack([np.cos(gd), np.sin(gd)], 1).astype(np.float32)   # each ground stroke's own axis
-            self.mfreeze = (self.marks[0], self.marks[0] + int(0.8 * FPS))     # a built-in pause mid-clip: no motion, so the figure vanishes on screen
+            self.mcol = cols[rr.integers(0, len(cols), N)]                     # colour fixed per stroke, independent of the animal
+            self.stride = max(8, int(0.6 * FPS))                               # frames in one gallop stride
+            self.mfreeze = (self.marks[0], self.marks[0] + int(1.0 * FPS))     # a built-in freeze mid-clip: the animal stops and vanishes
         song = json.load(open(os.path.join(song_dir, 'song.json'))); self.title = song.get('title', self.slug)
         self.credit = '♪ %s — %s' % (self.title.lower(), song.get('artist', 'Close Quarters').lower())
         self.f_big, self.f_mid = font(70), font(44)
@@ -415,9 +437,9 @@ class Video:
         a, b, c = self.marks
         if self.kind == 'motion':
             f0, f1 = self.mfreeze
-            if i < f0: return 'something is moving\nin the noise. can you see it?'
+            if i < f0: return 'something is running\nin the noise. can you see it?'
             if i < f1: return 'frozen — and it\'s gone.'
-            return 'moving again, there it is.\npause the video: the %s vanishes' % self.hidden
+            return 'it was a %s, running.\npause the video and it vanishes' % self.hidden
         if self.kind == 'cone': return 'this is flat.\ncircles on a disc, turning' if i < a else 'your eyes build a cone\nout of it' if i < c else 'still flat.'
         if self.kind == 'wheel': return 'this wheel only\never speeds up' if i < a else '30 pictures a second\nare fooling you' if i < c else 'it never slowed down.'
         if self.kind == 'group':
@@ -570,27 +592,30 @@ class Video:
         if not hasattr(self, '_fonts'): self._fonts = {}
         return self._fonts.setdefault(size, font(size))
 
-    def _motion_off(self, i):
-        """Each stroke's offset from its base at frame i: the figure's strokes share one slowly turning axis, the rest
-        each shimmer on their own; during the built-in freeze nothing moves, so the figure is gone."""
+    def _run_phase(self, i):
         f0, f1 = self.mfreeze
-        te = f0 if f0 <= i < f1 else (i - (f1 - f0) if i >= f1 else i)         # time stops during the built-in pause
-        T = 2 * math.pi * te / (0.7 * FPS); A = 12.0                           # a clear coherent slide, still < the ~23 px stroke spacing so a still stays noise
-        fig = A * math.sin(T) * np.array([math.cos(0.17 * T), math.sin(0.17 * T)], np.float32)   # figure: one shared axis, turning slowly
-        gnd = (A * np.sin(T + self.mphase))[:, None] * self.mgdir             # ground: each stroke its own axis and phase
-        return np.where(self.mfig[:, None], fig[None, :], gnd)
+        frozen = f0 <= i < f1
+        te = f0 if frozen else (i - (f1 - f0) if i >= f1 else i)               # time stops during the built-in freeze
+        return frozen, (te / self.stride) % 1.0
 
     def _motion(self, img, i, k):
-        """A shape hidden in a field of coloured strokes, seen only when it moves (a motion-defined form). Every stroke is
-        the same in a still frame — one density, colours and tilts spread the same inside the figure and out — so a paused
-        frame shows pure noise. Frame to frame, the figure's strokes all slide along one shared, slowly turning axis while
-        the rest shimmer each on its own; the eye reads that patch of common motion as a shape. A built-in freeze mid-clip
-        holds the field still, so the figure vanishes on screen, then it moves again."""
-        off = self._motion_off(i)
-        c = self.mb + off; h = self.mlen[:, None] * self.mo
-        seg = (np.stack([c - h, c + h], 1) * 16).round().astype(np.int32)     # (N, 2, 2), ×16 for the shift
+        """An animal that gallops, hidden in a field of coloured strokes, seen only because it moves (a motion-defined
+        form). The strokes sit at one density everywhere; the colours and lengths are spread the same inside the animal
+        and out. Each frame the strokes that fall inside the animal's current running pose re-randomise their tilt (the
+        patch 'boils'), while the rest hold still — so the eye reads the boiling, leg-cycling patch as a running animal,
+        but any single frame is uniform noise (both regions are just random tilts). A built-in freeze stops the gallop,
+        and the animal vanishes."""
+        frozen, phase = self._run_phase(i)
+        inside = run_mask(self.hidden, phase)[self.myi, self.mxi]             # the strokes inside the animal this frame
+        if frozen:
+            ang = self.mstat
+        else:                                                                 # inside: fresh random tilt every frame (dynamic noise)
+            dyn = np.random.default_rng((i * 2654435761) & 0xffffffff).uniform(0, math.pi, len(self.mstat)).astype(np.float32)
+            ang = np.where(inside, dyn, self.mstat)
+        dx = np.cos(ang) * self.mlen; dy = np.sin(ang) * self.mlen
+        seg = (np.stack([np.stack([self.mbx - dx, self.mby - dy], 1), np.stack([self.mbx + dx, self.mby + dy], 1)], 1) * 16).round().astype(np.int32)
         bright = 0.82 + 0.3 * float(k)
-        key = self.mcol[:, 0] * 1000 + self.mcol[:, 1]                        # one polylines call per colour (fast; colours are few)
+        key = self.mcol[:, 0] * 1000 + self.mcol[:, 1]                        # one polylines call per colour (few colours)
         for kv in np.unique(key):
             m = key == kv
             col = tuple(float(min(255, v * bright)) for v in self.mcol[m][0])

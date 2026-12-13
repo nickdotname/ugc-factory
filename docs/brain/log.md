@@ -2,6 +2,12 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-13 (fix): reworked the **motion** illusion kind after Dylan's feedback — the hidden thing was a static shape
+  shaking; it is now an **animal galloping** (run_mask: jointed legs cycling, body bobbing), revealed by the strokes
+  inside its running pose re-randomising each frame while the rest stay static. Researched the real motion-defined-form
+  illusions (Michael Bach Hidden Bird, Exploratorium Disappearing Act). `hidden` now horse/dog/deer/cat/wolf/fox.
+  tests/test_illusion_motion.py rewritten (still unsegmentable, pose actually moves, freeze holds). [[styles]] illusion.
+
 - 2026-12-13: new seasonal style **smoke** on physics.bounce.lab (studio/smoke_video.py), from Dylan's quantalgebra
   "Santa & Navier-Stokes" inspo. A real 2D buoyant smoke sim (stable fluids: advection + Jacobi projection + buoyancy +
   vorticity) of a blocked chimney flue — smoke builds up under the cap, then on a downbeat the cap blows and it erupts.
