@@ -99,9 +99,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a1377d31-b1b4-4a08-8748-22b38d04e223",
           "last_error": null,
           "scheduled_for": "2026-12-13T16:00:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "try to see it the other way. now try to stop\n🎧 Talk – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
