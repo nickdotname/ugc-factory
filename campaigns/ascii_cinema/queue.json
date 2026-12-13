@@ -99,9 +99,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7fef1e71-9bf6-4e49-94b1-6369e947ba85",
           "last_error": null,
           "scheduled_for": "2026-12-13T17:35:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "a picture made of letters, and the code that draws it\nascii animation · code art · text art · creative coding\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
