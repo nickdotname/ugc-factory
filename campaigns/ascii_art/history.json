@@ -3833,6 +3833,41 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "4321edd8881a9b22f4ade7604be99899022ac143e29ae9cb27fe955df54575bc",
+      "timestamp": "2026-12-13T19:16:53.474821Z",
+      "item_id": "4d4b775d-119c-4bd0-9e9b-2d03245f9732",
+      "hook": "hook_10.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "The Starry Night (1889), Vincent van Gogh, in ASCII\nredrawn in about sixty lines of numpy, the code is underneath\n🎧 Recess (Rewind) – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "creative": "recess_rewind",
+      "captions": {
+        "instagram": "The Starry Night (1889), Vincent van Gogh, in ASCII\nredrawn in about sixty lines of numpy, the code is underneath\n🎧 Recess (Rewind) – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Recess (Rewind)"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.597,
+        "anchor_y": 0.65,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
