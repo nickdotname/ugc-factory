@@ -74,6 +74,18 @@
    "saves": 9
   },
   {
+   "handle": "ascii.terminal.dreams",
+   "song": "Won't Be the Same Again",
+   "style": "cover_ascii",
+   "what": "station",
+   "posted": "2026-12-11T22:16:44.250020Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-11/83053c94-57db-46ea-9acc-9e80f6cf6df8.mp4",
+   "score": 44.6,
+   "views": 464,
+   "shares": 3,
+   "saves": 4
+  },
+  {
    "handle": "tiny.code.loops",
    "song": "Myth of Sisyphus",
    "style": "tinycode",
@@ -84,18 +96,6 @@
    "views": 1004,
    "shares": 2,
    "saves": 4
-  },
-  {
-   "handle": "rotation.illusions",
-   "song": "Prologue: Before",
-   "style": "illusion",
-   "what": "cloud · key",
-   "posted": "2026-12-11T17:21:43.384592Z",
-   "video": "https://factory.nickbenak.com/v/render-illusions-2026-12-10/b4ca01d3-15fa-4d57-a0b3-8a78effd6e4d.mp4",
-   "score": 35.4,
-   "views": 3543,
-   "shares": 0,
-   "saves": 0
   }
  ]
 }
