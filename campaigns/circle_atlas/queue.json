@@ -42,9 +42,9 @@
         {
           "account": "fourier_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-4a214659-9812-4402-b895-69035229d9ce",
           "last_error": null,
           "scheduled_for": "2026-12-14T12:52:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "every outline is just circles turning inside circles. enough of them and you get a coastline\n[fourier transform] [drawing with circles] [epicycles] [geography]\n🎧 Silver and Gold – @close__quarters #geography #maps #fourier #mathart #countries\n\nstream Silver and Gold: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
