@@ -97,9 +97,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-981a275c-c012-4a24-8b35-ffe6de5bf17b",
           "last_error": null,
           "scheduled_for": "2026-12-14T14:10:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "once you see it you cannot unsee it\n🎧 Hair of the Dog – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Hair of the Dog"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
