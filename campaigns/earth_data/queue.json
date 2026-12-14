@@ -150,9 +150,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-72a2bb37-47c7-4239-b537-ab099bf0beb0",
           "last_error": null,
           "scheduled_for": "2026-12-15T14:47:00-05:00"
         }
@@ -161,7 +161,7 @@
         "instagram": "every time on screen is UTC, and every one is real\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
