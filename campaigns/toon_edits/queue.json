@@ -40,9 +40,9 @@
         {
           "account": "toon_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ffd7c881-7e2d-41b4-b500-cbcc19e97765",
           "last_error": null,
           "scheduled_for": "2026-12-14T17:38:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "public domain and still going hard\n🎧 Evil Close Quarters – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
