@@ -95,9 +95,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f91ca937-665d-4b82-9059-03e9cce536a1",
           "last_error": null,
           "scheduled_for": "2026-12-14T16:06:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "a computer science lecture in 20 seconds, no slides\n🎧 Talk – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
