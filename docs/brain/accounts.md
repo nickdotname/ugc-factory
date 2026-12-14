@@ -33,6 +33,11 @@ Back to [[README]]. Source of truth: `accounts.yaml` (channels) and `campaigns/*
 `clubs` is the Clubs app's own campaign: blocked from every Close Quarters account. `knick_creates_*` are
 Nick's older Buffer channels (not Close Quarters).
 
+**2026-12-14 audit** ([[reviews/2026-12-14]]): digital.petri.dish 6 a day (satisfy 4 + turing 1 + ebru 1; ferro and alife off),
+rotation.illusions 8 (illusion 6 with one `motion` + depth 1 + angle 1), eye.trick.lab 5 (stare 2 + hue 2 + measure 1),
+ascii.terminal.dreams 5 (cover_ascii 4 + ascii 1), physics.bounce.lab 8 (physics 2, fluid 2, stopit 2, marble 1, smoke 1),
+nyc.daily.aesthetic memes only. Ten accounts on their own tokens still have no numbers (operator: generate the tokens again).
+
 **2026-12-06 review** ([[reviews/2026-12-06]]): more posts on the four winning pages (rotation.illusions 6, tiny.code.loops 5,
 digital.petri.dish 5, eye.trick.lab 4: stare 2 + hue 2 by `style_quota`), fewer on the losing ones (close__quarters and
 dylancantor23 1 automated a day, glitch / ascii.cinema / nyc 1, psychedelic.station one fact reel instead of two); nothing

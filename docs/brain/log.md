@@ -2,6 +2,12 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-14 (audit, [[reviews/2026-12-14]]): whole-network review. Found ten accounts with no numbers (their own tokens
+  lack the insights scope; operator must generate them again) and six finished formats posting nowhere. Turing patterns
+  and marbling now on trial on digital.petri.dish, magic-eye and impossible objects on rotation.illusions, measure back
+  on eye.trick.lab; petri ferro and alife off; ascii code scenes 4 of 5; physics stopit 2 / fluid 2 with a style quota;
+  nyc walk off.
+
 - 2026-12-13 (fix): reworked the **marble** style after Dylan's note "that's not how the marble doubling worked". It
   was a cosmetic 2^n counter over a bottom-up 36x26 pile. Now the real 2048 mechanic: a 128x64 = 8,192-cell board, the
   live marble count doubling on the beat (4, 8, 16 ... 8,192), and the animal resolving coarse-to-fine by density
