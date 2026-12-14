@@ -437,9 +437,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d4f4064b-cca8-4eac-8cee-560ff0700cd5",
           "last_error": null,
           "scheduled_for": "2026-12-14T15:07:00-05:00"
         }
@@ -448,7 +448,7 @@
         "instagram": "generative art, one tiny program at a time\n🎧 Epilogue: Dismissal – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nstream Epilogue: Dismissal: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
