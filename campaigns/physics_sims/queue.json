@@ -940,9 +940,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-eba0263d-eee9-4033-8556-48f59ec52bfb",
           "last_error": null,
           "scheduled_for": "2026-12-15T12:25:00-05:00"
         }
@@ -951,7 +951,7 @@
         "instagram": "the hits come straight from the session\n🎧 Evil Close Quarters – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
