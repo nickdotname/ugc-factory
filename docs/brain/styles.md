@@ -277,3 +277,18 @@ Classic (`studio/lowpoly_video.py`, the fallback): a "what if" story told in big
 - **tests8 `test: code`** (8bit.tests, weight 6 beside tap's 8): TYPE THE CODE. A keypad and a code; level 1 four digits, each key lit on its beat; level 2 five digits hidden before you start (the empty slot blinks on the beat, the digit shows after it); level 3 eight digits at two a beat. `KEYS n / 17`, then DID YOU GET IN?
 - **notes `set: poster`** (the four text pages, **weight 0: off**): the same thought cut at its heaviest word (`heavy()`): the words before it small, the word itself in capitals as wide as the column, the rest in small spaced capitals. Still one still card on the page's own gradient. Off until Dylan says so (2026-12-01: these pages stay the plain card).
 
+## planet
+`studio/planet_video.py` + `studio/planet/world.py`, for what.if.town (trial, **paused** in nightly.yaml until Dylan has seen
+the sample; 2026-12-14, after an @miniworldsim reel he sent). 0 to ~3 s: "choose a planet", four worlds in a 2 x 2
+numbered 01-04, turning, a yellow cursor stepping round them on the beat; on the first beat 2.8 s in the cursor stops,
+the other three shrink away and the camera goes to the one picked (0.55 s); then "planet 0N", the world two thirds of
+the width, its landmark facing us as we arrive, two lines about life there coming in on beats, and a closing line for
+the last ~2.6 s ("room for one more."). Creatures (a ball, two eyes, two feet) walk their own great circles, one hop a
+beat, half of them on the even beats and half on the odd. Worlds (`world`, the freshness subject): snow (igloo, a sea
+below a latitude), forest (cabin, trees, lakes), desert (pyramid, cacti), lava (volcano, lava seas), candy (lollipops,
+gumdrops), ocean (lighthouse, palms). Everything is primitives pushed by noise and coloured face by face: no assets.
+Blender draws 360 x 640 with no smoothing on a transparent sky (0.14 s a frame after an 8 s build); the host lights
+each world as a ball (a day and a night side), deepens the colour, lays it over a nebula and twinkling stars, cuts to
+32 levels a channel with an ordered dither and scales up 3x with hard pixels; words are set in the same pixels. Knob
+`sky` (violet, teal, dusk). `plan.caption` is the first line. Under 9 s, or with no `bpy`, exits 3. Captions
+captions/planet.txt. tests/test_planet.py checks the timeline, the lines' fit and (where bpy is) a drawn frame.

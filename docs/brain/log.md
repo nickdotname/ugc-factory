@@ -2,6 +2,12 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-14: new style **planet** for what.if.town (studio/planet_video.py, studio/planet/world.py), after a reel Dylan
+  sent (@miniworldsim): "choose a planet" (four tiny low-poly worlds, a cursor stepping on the beat), then the one
+  picked up close, its creatures hopping on every beat, two lines about life there and a closing line. Blender Workbench
+  at 360 x 640, scaled up 3x with hard pixels; ~2 min a video on two cores. Wired but **paused** until Dylan has seen
+  the sample. [[styles]] planet.
+
 - 2026-12-14: six new programs on tiny.code.loops (`program` julia, voronoi, kaleido, flow, sort, heart), the two kinds
   that win there (dense and moving ~1,500; a process that ends ~1,600). Two of the five a night are new ones until each
   has five posts. `where` joins the names a program may use; complex numbers work as written.
