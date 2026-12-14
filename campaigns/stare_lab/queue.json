@@ -384,9 +384,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ece7e3a0-00e8-4d92-902a-62d80ac8588d",
           "last_error": null,
           "scheduled_for": "2026-12-14T19:13:00-05:00"
         }
@@ -395,7 +395,7 @@
         "instagram": "one pixel from each side. same hex code\n[bezold effect] [color illusion] [color assimilation] [optical illusion]\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Passage (Waiting): link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
