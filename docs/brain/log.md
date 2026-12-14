@@ -5,6 +5,11 @@ Back to [[README]]. Newest first; one line per change worth remembering.
 - 2026-12-14: six new programs on tiny.code.loops (`program` julia, voronoi, kaleido, flow, sort, heart), the two kinds
   that win there (dense and moving ~1,500; a process that ends ~1,600). Two of the five a night are new ones until each
   has five posts. `where` joins the names a program may use; complex numbers work as written.
+- 2026-12-14 (audit, [[reviews/2026-12-14]]): whole-network review. Found ten accounts with no numbers (their own tokens
+  lack the insights scope; operator must generate them again) and six finished formats posting nowhere. Turing patterns
+  and marbling now on trial on digital.petri.dish, magic-eye and impossible objects on rotation.illusions, measure back
+  on eye.trick.lab; petri ferro and alife off; ascii code scenes 4 of 5; physics stopit 2 / fluid 2 with a style quota;
+  nyc walk off.
 
 - 2026-12-14: illusion kind **motion** rebuilt a fourth time, this time from optical flow measured on the reel Dylan sent:
   the ground is one stroke texture sliding at a constant speed, the animal a window of still strokes, and the animal

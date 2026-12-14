@@ -134,12 +134,12 @@ targets:
     # for 3 a night (with 8 it made 2, and was about to make 1).
     # 2026-12-06 review: note (n=3, median 165), title (n=3, 161) and airfoil (n=4, 150) against headphones 633 and mic 414.
     retire: {obstacle: [cylinder, note, title, airfoil], view: [smoke]}
-    per_night: 3               # 4 until 2026-12-02 (a slot to the ring escape), 3 until 2026-11-29, 2 until 2026-11-26
+    per_night: 2               # 2026-12-14 audit: a slot to stopit. 3 until 12-14, 4 until 2026-12-02 (a slot to the ring escape), 3 until 2026-11-29, 2 until 2026-11-26
     join: 30
   - campaign: physics_sims  # "can you stop this?" (studio/stopit_video.py): our own low-poly street, a thing thrown through a red line on a beat
     style: stopit
     retire: {thing: [car]}     # 2026-12-06 review: car n=3 median 177 against bollard 745
-    per_night: 1               # 2 until 2026-11-26
+    per_night: 2               # 2026-12-14 audit: bollard/crate/cone 753-1,211 median (n=7) against fluid 280-633 outside the guitar; 1 until 12-14, 2 until 2026-11-26
     join: 30
   - campaign: physics_sims  # 2026-12-13 trial (studio/marble_video.py): marbles rain into a hidden animal, a 2048 number doubling to 8,192
     style: marble
@@ -159,11 +159,11 @@ targets:
     # 2026-12-06 review: jelly (n=6, median 179) and goldfish (n=4, 170, already retired by learn.py) join them; subway 612,
     # court 549, galaxy 479, bridge 308 carry the account, hoops stays.
     retire: {scene: [aurora, daisies, planet, wild, boulder, jelly, goldfish], cut: [short], palette: [mono]}   # mono: jelly as a grey statue (144)
-    per_night: 2               # 5 until 2026-12-08, 3 until 12-09: three of the five slots go to the fine-grid 3D code scenes below
+    per_night: 1               # 2026-12-14 audit: cover_ascii median 450 (tunnel 1,767, saturn 1,417) against 226-432 for these; 2 until 12-14, 5 until 2026-12-08, 3 until 12-09
     join: 30
   - campaign: ascii_art     # ascii.terminal.dreams, 2026-12-08: lit 3D scenes in 120 x 60 letters with their code (studio/cover_ascii_video.py)
     style: cover_ascii      # the format of the reference pages (docs/brain/research/ascii.md, third pass); campaigns/ascii_art style_quota
-    per_night: 3               # 2 until 2026-12-09 (Dylan: "make sure the normal ascii account is as optimized as possible"): the page is ASCII first
+    per_night: 4               # 2026-12-14 audit: four of the five a day (see ascii above). 3 until 12-14, 2 until 2026-12-09
     join: 16
   - campaign: earth_data    # the real planet on the beat: satellites, airliners, earthquakes (studio/earthdata.py fetches them daily)
     style: earth
@@ -190,7 +190,7 @@ targets:
     join: 30
   - campaign: nyc_daily     # nyc.daily.aesthetic: New York clips as memes and animated facts (studio/nyc_video.py)
     style: nyc
-    retire: {kind: [fact, thennow]}                  # fact 16 views vs meme 116 (2026-11-25); thennow off until its old film looks right (2026-11-27). meme : walk 1 : 1
+    retire: {kind: [fact, thennow, walk]}            # 2026-12-14 audit: walk n=5 median 11 against meme 117 (n=25). fact 16 views vs meme 116 (2026-11-25); thennow off until its old film looks right (2026-11-27). meme : walk 1 : 1
     # 2026-11-28: a Pexels clip the account has shown is spent (studio/used.py); a video uses 2-4 clips, so the 37 usable
     # clips are ~10-12 videos. Two a night until the library grows (footage theme nyc_now, Nick's own clips).
     per_night: 1               # 2026-12-06 review: median 23; 2 until 12-06, 4 until 2026-11-28, 5 until 2026-11-26
@@ -232,7 +232,7 @@ targets:
     retire: {start: [seeds, rain]}                   # only `ring` starts now (docs/brain/reviews/2026-11-26). The warm-up (CQ_WARMUP, 90 steps before
     # 2026-12-02: 22 posts, median 190 views, best 254, ~0 shares; the goal arc (11-29 on) lifted watch (4.4 s) and cut
     # skips (~55%) but not reach. One slot a night keeps it learning beside satisfy (2 : 1); drop it if satisfy wins.
-    per_night: 1               # 2 until 2026-12-02, 5 until 2026-11-26: the arc is being rethought (warm-up off, a frame-0 line) before volume
+    per_night: 0               # 2026-12-14 audit: satisfy won (the 12-02 note: "drop it if satisfy wins"); its two slots go to turing and ebru below. 1 until 12-14, 2 until 2026-12-02, 5 until 2026-11-26
                                # the song) cannot be switched off here: nightly.py has no per-target env; alife_video.py's default is the place.
     join: 30
   - campaign: petri_dish    # satisfying dishes (studio/satisfy_video.py, Dylan 2026-12-02 after an @artvids reel): a comb bar
@@ -241,9 +241,22 @@ targets:
     # three of the four a night, the fourth is the learner's (ferro, sisyphus); alife keeps its one (selection.style_quota
     # in campaigns/petri_dish/config.yaml: satisfy 4, alife 1).
     mix: {scene: {groove: 3}}
-    retire: {cut: [short]}                           # a 6-9 s cut is under one healing arc (the renderer needs 8 s of whole turns)
+    # 2026-12-14 audit (21 days): every groove cell 2,259-12,603 median (scoop/sand 12,603, n=2), sisyphus 2,181-2,265,
+    # ferro 450 (n=3, 58% skipped): ferro is off, so the fourth slot is groove or sisyphus.
+    retire: {cut: [short], scene: [ferro]}           # a 6-9 s cut is under one healing arc (the renderer needs 8 s of whole turns)
     per_night: 4               # 2 from 2026-12-02 to 12-06
     join: 30
+  # 2026-12-14 (Dylan: more formats per account, the way sand garden lifted this one): two finished renderers that were
+  # waiting for accounts of their own (docs/brain/ready-pages.md) go on trial here, one a night each. Both are dishes:
+  # a reaction grown from drops, and ink dropped on a bath and combed. captions/turing.txt, captions/ebru.txt.
+  - campaign: petri_dish    # Turing patterns (Gray-Scott) grown live from drops on the kicks, scratched and regrown (studio/turing_video.py)
+    style: turing
+    per_night: 1
+    join: 24
+  - campaign: petri_dish    # paper marbling by exact equations, drops on the beat, then a comb (studio/ebru_video.py)
+    style: ebru
+    per_night: 1
+    join: 24
   - campaign: eye_tricks     # @eye.trick.lab: replaced 2026-11-26 by stare_lab (its own format, not rotation.illusions')
     style: illusion
     per_night: 0
@@ -260,12 +273,24 @@ targets:
     # first. At least three of the five a night are cloud or shadow (studio/nightly.py mix_for), the rest the learner's.
     # 2026-12-06: cloud 2,336 (n=17) / ames 1,929 (n=6) / shadow 1,500 (n=13): three cloud or shadow and one ames a night,
     # the other two the learner's (where the trial kinds get their posts).
-    mix: {kind: {'cloud|shadow': 3, ames: 1}}
+    # 2026-12-14: one slot a night is `motion` (the "pause the video, the dog disappears" field, rebuilt from the reel's
+    # measured flow) until it has ten posts; then the learner decides.
+    mix: {kind: {'cloud|shadow': 3, ames: 1, motion: 1}}
     # 2026-12-02 (docs/brain/research/rotation-illusions.md): four new kinds as trials (axis, feet, pinna, binding, weight 2
     # each), ames up to 2 (2 of 2 posts over 1,600), shadow drawn crisp, a dancer shape. Nothing new retired: the two
     # flops since 11-29 (cloud·helix 488, shadow·heart 216) are one post each.
     per_night: 6               # 5 until 2026-12-06 (posts_per_day 6)
     join: 30
+  # 2026-12-14: two finished ready-page renderers on trial on the network's best page, one a night each (captions/depth.txt,
+  # captions/angle.txt; campaigns/illusions style_quota). Both are "can you see it?" pictures, the page's own question.
+  - campaign: illusions     # magic-eye pictures of our own shapes, solved by sliding a copy one repeat (studio/depth_video.py)
+    style: depth
+    per_night: 1
+    join: 24
+  - campaign: illusions     # impossible objects built in 3D, turned on the beat to show the gap (studio/angle_video.py)
+    style: angle
+    per_night: 1
+    join: 24
   - campaign: algo_races    # algorithm.races: sorting and pathfinding algorithms racing each other (studio/race_video.py)
     style: race
     per_night: 3               # 5 until 2026-11-26
@@ -344,7 +369,7 @@ targets:
     retire: {set: [sunset, lime, ember, yellowblue, redgreen, pinkteal, bluegold, tealorange, red, blue, green], kind: [contrast]}
   - campaign: stare_lab        # size/straightness illusions, then measured (studio/measure_video.py); captions/measure.txt
     style: measure
-    per_night: 0               # 1 until 2026-11-28: unproven, and the review ranked it below hue; back on once stare and hue have 5 posts each
+    per_night: 1               # 2026-12-14 audit: back on (stare n=23, hue n=17 with numbers; both ~1,500 median). 0 from 2026-11-28 to 12-14
     join: 24
   - campaign: ink_marbling     # marbled.by.math (planned): paper marbling by exact equations (studio/ebru_video.py). Ready page:
     style: ebru                # paused until the Instagram account exists (docs/brain/ready-pages.md); campaign=ink_marbling still renders it
