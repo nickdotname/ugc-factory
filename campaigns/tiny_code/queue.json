@@ -1,63 +1,6 @@
 {
-  "generated_at": "2026-12-14T08:33:55.817010Z",
+  "generated_at": "2026-12-14T21:14:34.448349Z",
   "items": [
-    {
-      "id": "e028ed0e-a02f-4d6a-961e-3837366c51a3",
-      "scheduled_for": "2026-12-12T15:07:00-05:00",
-      "rendered_at": "2026-12-12T08:32:44.851130Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-12/e028ed0e-a02f-4d6a-961e-3837366c51a3.mp4",
-      "caption": "a sketch in numpy, set to the album\n🎧 Notta Problem – @close__quarters #generativeart #creativecoding #codeart #tinycode",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.358,
-        "anchor_y": 0.664,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 3500,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b46f2412-832c-480f-94a9-c47c8b7eb13f",
-          "last_error": null,
-          "scheduled_for": "2026-12-14T12:55:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "a sketch in numpy, set to the album\n🎧 Notta Problem – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nlink in bio to stream Notta Problem"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "3e0b6a90-80ce-4240-8de9-7a222db0532b",
       "scheduled_for": "2026-12-12T17:19:00-05:00",
@@ -399,24 +342,24 @@
       "last_error": null
     },
     {
-      "id": "ea5f0733-a956-44f3-af0f-f88801902740",
-      "scheduled_for": "2026-12-14T15:07:00-05:00",
-      "rendered_at": "2026-12-14T08:33:55.817010Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-14/ea5f0733-a956-44f3-af0f-f88801902740.mp4",
-      "caption": "generative art, one tiny program at a time\n🎧 Epilogue: Dismissal – @close__quarters #creativecoding #mathart #algorithmicart #python",
+      "id": "5685d162-8e49-4854-949b-3e5170aa21e4",
+      "scheduled_for": "2026-12-14T17:19:00-05:00",
+      "rendered_at": "2026-12-14T21:14:34.448349Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-14/5685d162-8e49-4854-949b-3e5170aa21e4.mp4",
+      "caption": "math you can watch\n[code art] [generative art] [python art] [math art]\n🎧 Suspended – @close__quarters #generativeart #creativecoding #codeart #tinycode",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.53,
-        "anchor_y": 0.411,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.425,
+        "anchor_y": 0.334,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -425,85 +368,22 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "epilogue_dismissal",
+      "creative": "suspended",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Epilogue: Dismissal by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 10500,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d4f4064b-cca8-4eac-8cee-560ff0700cd5",
-          "last_error": null,
-          "scheduled_for": "2026-12-14T15:07:00-05:00"
-        }
-      ],
+      "first_comment": "🎧 the song is Suspended by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 4000,
+      "posts": [],
       "captions": {
-        "instagram": "generative art, one tiny program at a time\n🎧 Epilogue: Dismissal – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nstream Epilogue: Dismissal: link in bio"
+        "instagram": "math you can watch\n[code art] [generative art] [python art] [math art]\n🎧 Suspended – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nstream Suspended: link in bio"
       },
       "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "6cffd11c-ed41-416f-9601-af74a5ea6b79",
-      "scheduled_for": "2026-12-14T17:19:00-05:00",
-      "rendered_at": "2026-12-14T08:33:55.817010Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-14/6cffd11c-ed41-416f-9601-af74a5ea6b79.mp4",
-      "caption": "under 300 characters of code\n🎧 Passage (Waiting) – @close__quarters #creativecoding #mathart #algorithmicart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.487,
-        "anchor_y": 0.307,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "passage_waiting",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Passage (Waiting) by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 10500,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-bf0d4f16-905a-4c45-b800-2d39a500d7bb",
-          "last_error": null,
-          "scheduled_for": "2026-12-14T17:19:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "under 300 characters of code\n🎧 Passage (Waiting) – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nPassage (Waiting) is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
