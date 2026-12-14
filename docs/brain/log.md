@@ -8,6 +8,10 @@ Back to [[README]]. Newest first; one line per change worth remembering.
   on eye.trick.lab; petri ferro and alife off; ascii code scenes 4 of 5; physics stopit 2 / fluid 2 with a style quota;
   nyc walk off.
 
+- 2026-12-14: illusion kind **motion** rebuilt a fourth time, this time from optical flow measured on the reel Dylan sent:
+  the ground is one stroke texture sliding at a constant speed, the animal a window of still strokes, and the animal
+  gallops (new rig `studio/gallop.py`; the old one had legs thinner than a stroke). Earlier cuts flickered strokes at
+  random and were wrong. Tests now measure flow on finished frames. [[styles]] illusion, [[traps]].
 - 2026-12-13 (fix): reworked the **marble** style after Dylan's note "that's not how the marble doubling worked". It
   was a cosmetic 2^n counter over a bottom-up 36x26 pile. Now the real 2048 mechanic: a 128x64 = 8,192-cell board, the
   live marble count doubling on the beat (4, 8, 16 ... 8,192), and the animal resolving coarse-to-fine by density

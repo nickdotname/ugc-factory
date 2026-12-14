@@ -316,3 +316,14 @@ The token Actions gives a job (`GITHUB_TOKEN`) gets 1,000 API requests an hour f
 - Note: 5 scene-videos a night (cover_ascii 3 + cover 2) from a ~12-scene pool with 2-day cross-memory is tight; when
   the pool is exhausted freshen falls back to least-recently-used (no repeat-of-today, just the oldest). More cover
   scenes would give it room — a reason to keep adding them.
+
+## Copying a reel from a description of it (2026-12-13/14)
+Three cuts of the motion illusion and two of the marble board were built from what a screenshot seemed to show, each
+shipped, each wrong ("the animals are running, not shaking"; "it doesn't even look like it's moving"). A screenshot holds
+no motion. **Before building a format after someone's reel, get the video and measure it**: `cv2.calcOpticalFlowFarneback`
+between neighbouring frames (how fast, which way, how uniform), a per-pixel spread over a second (what stays still), a
+blown-up crop of two neighbouring frames (what the marks are), the share of black, the colours. Ten minutes; the reel's
+field turned out to slide at a constant 10 px a frame with a still texture inside the dog, which none of the guesses were.
+Then measure the finished video the same way and put those numbers in the test. And look at a contact sheet of any
+figure before it goes into a field: the first animal had legs thinner than the strokes it was meant to be seen through.
+
