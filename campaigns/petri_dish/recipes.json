@@ -2737,6 +2737,215 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_alife_96410.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "alife",
+   "seed": 96410,
+   "window": [
+    23.73,
+    29.66
+   ],
+   "plan": null,
+   "knobs": {
+    "start": "ring",
+    "palette": "bio",
+    "sense": "14",
+    "steps": "1",
+    "line": "cells",
+    "species": "3",
+    "goal": "none",
+    "opener": "typed",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.67,
+    "bass": 0.76,
+    "other": 0.72
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_satisfy_176149.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "satisfy",
+   "seed": 176149,
+   "window": [
+    103.41,
+    118.22
+   ],
+   "plan": {
+    "material": "black",
+    "bar": "comb",
+    "disturb": "scoop",
+    "turn_s": 5.926,
+    "disturb_at": 2.378,
+    "settle": 0.04,
+    "turns": 2.0,
+    "taken": 245683,
+    "poured": 0,
+    "line": "",
+    "s_per_frame": 0.916
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "black",
+    "bar": "comb",
+    "disturb": "scoop",
+    "line": "none",
+    "opener": "sweep",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.63,
+    "bass": 0.78,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "suspended",
+   "file": "suspended_s02_satisfy_134469.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "satisfy",
+   "seed": 134469,
+   "window": [
+    30.71,
+    49.17
+   ],
+   "plan": {
+    "material": "pink",
+    "bar": "comb",
+    "disturb": "scoop",
+    "turn_s": 6.154,
+    "disturb_at": 1.645,
+    "settle": 0.2,
+    "turns": 2.0,
+    "taken": 245320,
+    "poured": 0,
+    "line": "slowly, then all at once",
+    "s_per_frame": 0.894
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "pink",
+    "bar": "comb",
+    "disturb": "scoop",
+    "line": "top",
+    "opener": "punch",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_satisfy_481882.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "satisfy",
+   "seed": 481882,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": {
+    "material": "pink",
+    "bar": "comb",
+    "disturb": "pour",
+    "turn_s": 4.024,
+    "disturb_at": 2.16,
+    "settle": 0.525,
+    "turns": 4.0,
+    "taken": 0,
+    "poured": 149113,
+    "line": "every scratch smooths out eventually",
+    "s_per_frame": 0.83
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "pink",
+    "bar": "comb",
+    "disturb": "pour",
+    "line": "top",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_satisfy_552073.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "satisfy",
+   "seed": 552073,
+   "window": [
+    3.3,
+    25.83
+   ],
+   "plan": {
+    "dish": "blush",
+    "spikes_at": 1.279,
+    "calm_from": 13.0,
+    "lattice": 58.0,
+    "orbit": 116,
+    "line": "liquid that answers to a magnet",
+    "s_per_frame": 0.808
+   },
+   "knobs": {
+    "scene": "ferro",
+    "dish": "blush",
+    "line": "top",
+    "opener": "none",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {

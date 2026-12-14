@@ -1808,6 +1808,39 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_dream_472983.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "dream",
+   "seed": 472983,
+   "window": [
+    140.29,
+    147.17
+   ],
+   "plan": {
+    "scene": "hill",
+    "push": 1.14,
+    "line": ""
+   },
+   "knobs": {
+    "scene": "hill",
+    "words": "none",
+    "opener": "punch",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.62,
+    "bass": 0.97,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "menu": {

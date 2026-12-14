@@ -1,11 +1,4 @@
 {
- "2026-12-07": {
-  "ascii": 2,
-  "direct": 15,
-  "other": 32,
-  "rocket": 1,
-  "tinycode": 1
- },
  "2026-12-08": {
   "direct": 9,
   "earth": 1,
@@ -36,7 +29,15 @@
   "other": 1
  },
  "2026-12-13": {
-  "date": 1
+  "cq": 1,
+  "date": 1,
+  "direct": 3,
+  "lowpoly": 2
+ },
+ "2026-12-14": {
+  "ascii": 1,
+  "direct": 1,
+  "psy": 1
  },
  "last": {
   "8bit": {
@@ -45,7 +46,7 @@
   },
   "ascii": {
    "app": "instagram",
-   "at": "2026-12-10T23:52:02.596Z"
+   "at": "2026-12-14T03:45:00.037Z"
   },
   "cinema": {
    "app": "browser",
@@ -57,7 +58,7 @@
   },
   "cq": {
    "app": "browser",
-   "at": "2026-12-06T01:19:32.321Z"
+   "at": "2026-12-13T23:02:45.461Z"
   },
   "date": {
    "app": "browser",
@@ -65,7 +66,7 @@
   },
   "direct": {
    "app": "browser",
-   "at": "2026-12-12T21:14:52.426Z"
+   "at": "2026-12-14T04:02:54.221Z"
   },
   "earth": {
    "app": "browser",
@@ -89,7 +90,7 @@
   },
   "lowpoly": {
    "app": "browser",
-   "at": "2026-12-03T20:50:02.593Z"
+   "at": "2026-12-13T12:26:41.350Z"
   },
   "nostalgia": {
    "app": "browser",
@@ -113,7 +114,7 @@
   },
   "psy": {
    "app": "browser",
-   "at": "2026-12-06T01:13:46.263Z"
+   "at": "2026-12-14T01:03:12.395Z"
   },
   "rocket": {
    "app": "browser",
@@ -130,16 +131,18 @@
  },
  "out": {},
  "week": {
-  "ascii": 3,
+  "ascii": 2,
+  "cq": 1,
   "date": 1,
-  "direct": 44,
+  "direct": 33,
   "earth": 1,
   "illusions": 1,
+  "lowpoly": 2,
   "nostalgia": 1,
-  "other": 58,
+  "other": 26,
   "petri": 3,
   "physics": 2,
-  "rocket": 1,
-  "tinycode": 6
+  "psy": 1,
+  "tinycode": 5
  }
 }

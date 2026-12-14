@@ -146,7 +146,8 @@
     "saturn",
     "crossing",
     "spill",
-    "dragon"
+    "dragon",
+    "nighttrain"
    ],
    "opener": [
     "none",
@@ -2527,6 +2528,90 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_cover_920639.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "cover",
+   "seed": 920639,
+   "window": [
+    110.27,
+    121.73
+   ],
+   "plan": {
+    "window": [
+     110.27,
+     121.73
+    ],
+    "piece": "blue_marble",
+    "band": false,
+    "trial": false,
+    "title": "The Blue Marble",
+    "artist": "Apollo 17 crew, NASA",
+    "year": "1972",
+    "source": "NASA Image and Video Library",
+    "licence": "Public Domain (NASA)",
+    "page": "https://images.nasa.gov/details/as17-148-22727"
+   },
+   "knobs": {
+    "scene": "blue_marble",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.66,
+    "bass": 0.77,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_cover_331224.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "cover",
+   "seed": 331224,
+   "window": [
+    213.49,
+    225.34
+   ],
+   "plan": {
+    "window": [
+     213.49,
+     225.34
+    ],
+    "piece": "scream",
+    "band": false,
+    "trial": false,
+    "title": "The Scream",
+    "artist": "Edvard Munch",
+    "year": "1893",
+    "source": "Wikimedia Commons",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg"
+   },
+   "knobs": {
+    "scene": "scream",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.63,
+    "bass": 0.78,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -2576,6 +2661,7 @@
     "crossing": 9.0,
     "spill": 7.0,
     "dragon": 7.0,
+    "nighttrain": 8.0,
     "great_wave": 2.0,
     "blue_marble": 2.0,
     "wheat_cypresses": 1.0,
@@ -2660,6 +2746,7 @@
     "crossing",
     "spill",
     "dragon",
+    "nighttrain",
     "great_wave",
     "blue_marble",
     "wheat_cypresses",

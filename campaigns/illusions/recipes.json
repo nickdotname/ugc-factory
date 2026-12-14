@@ -15,7 +15,8 @@
     "axis",
     "feet",
     "pinna",
-    "binding"
+    "binding",
+    "motion"
    ],
    "shape": [
     "mug",
@@ -3227,6 +3228,192 @@
    },
    "lyrics_proven": true,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_illusion_496417.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 496417,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "chair",
+    "palette": "ember",
+    "ask": "dare",
+    "phase": "secs",
+    "level": "hard",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_illusion_390593.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "illusion",
+   "seed": 390593,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "teapot",
+    "palette": "ember",
+    "ask": "which",
+    "phase": "pct",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_illusion_71865.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "illusion",
+   "seed": 71865,
+   "window": [
+    217.23,
+    226.12
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "note",
+    "palette": "acid",
+    "ask": "which",
+    "phase": "secs",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.66,
+    "bass": 0.79,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "talk",
+   "file": "talk_s03-s04_illusion_917042.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "illusion",
+   "seed": 917042,
+   "window": [
+    73.85,
+    81.72
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "bone",
+    "phase": "secs",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.76,
+    "bass": 0.62,
+    "other": 0.5
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_illusion_106910.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 106910,
+   "window": [
+    32.75,
+    47.96
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "feet",
+    "phase": "pct",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.9,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "suspended",
+   "file": "suspended_s01_illusion_29315.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 29315,
+   "window": [
+    7.04,
+    29.53
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "binding",
+    "palette": "ice",
+    "phase": "secs",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.76,
+    "bass": 0.32,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -3244,7 +3431,8 @@
     "axis": 2.0,
     "feet": 2.0,
     "pinna": 2.0,
-    "binding": 2.0
+    "binding": 2.0,
+    "motion": 4.0
    },
    "credit": {
     "persistent": 2.0,
@@ -3275,7 +3463,8 @@
     "axis",
     "feet",
     "pinna",
-    "binding"
+    "binding",
+    "motion"
    ],
    "shape": [
     "mug",
