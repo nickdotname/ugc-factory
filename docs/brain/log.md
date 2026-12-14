@@ -5,6 +5,9 @@ Back to [[README]]. Newest first; one line per change worth remembering.
 - 2026-12-14: six new programs on tiny.code.loops (`program` julia, voronoi, kaleido, flow, sort, heart), the two kinds
   that win there (dense and moving ~1,500; a process that ends ~1,600). Two of the five a night are new ones until each
   has five posts. `where` joins the names a program may use; complex numbers work as written.
+- 2026-12-14: four more sands for digital.petri.dish's satisfying dishes (`material` azure, mint, lilac, clay; the same
+  grain and light as sand). The coloured sands carry the page: a scoop in sand 12,603 median, pink 8,077, foam 3,551,
+  black 2,335 ([[reviews/2026-12-14]]). Odds: sand 4, pink 3, the rest 2, black 1.
 - 2026-12-14 (audit, [[reviews/2026-12-14]]): whole-network review. Found ten accounts with no numbers (their own tokens
   lack the insights scope; operator must generate them again) and six finished formats posting nowhere. Turing patterns
   and marbling now on trial on digital.petri.dish, magic-eye and impossible objects on rotation.illusions, measure back
