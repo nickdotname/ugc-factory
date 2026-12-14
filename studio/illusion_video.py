@@ -61,6 +61,7 @@ sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import beat as audio
 import knobs as K
 import credit as _credit
+import gallop
 
 W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
 CX, CY, S = W / 2, H * 0.47, 480.0
@@ -69,7 +70,12 @@ PALETTES = {'bone': [(245, 240, 225)], 'acid': [(190, 255, 90), (90, 255, 200)],
 SHAPES = ['mug', 'knot', 'helix', 'cube', 'guitar', 'planet', 'stair', 'chair', 'key', 'hourglass', 'rocket', 'donut',
           'teapot', 'umbrella', 'heart', 'house', 'fish', 'star', 'note', 'bike', 'dancer']
 KINDS = ['cloud', 'shadow', 'cone', 'wheel', 'group', 'stripes', 'necker', 'walker', 'ames', 'axis', 'feet', 'pinna', 'binding', 'motion']
-MOTION_FIGS = ['horse', 'dog', 'deer', 'cat', 'wolf', 'fox']   # the animal that gallops, hidden in the motion field (kind 'motion')
+MOTION_FIGS = ['dog', 'horse', 'deer', 'cat', 'wolf', 'fox']   # the animal that gallops, hidden in the motion field (kind 'motion')
+MOTION_FIELD = (430, 1000)        # the field's top row and height (the line sits above it, the credit below)
+MOTION_SPACING = 17               # one stroke per 17 x 17 px cell: about a third of the field stays black
+MOTION_SPEED = 15                 # the ground slides this many px a frame (the reel: 10 at 720 wide)
+MOTION_WIDTH = 6                  # stroke width, px
+MOTION_COLS = [(226, 44, 44), (150, 30, 44), (236, 124, 44), (236, 196, 72), (44, 84, 214), (30, 50, 150), (96, 156, 226), (132, 64, 200)]   # the reel's reds, blues and golds, light and dark
 # free-draw odds. 2026-12-02 (posts to 12-02 05:00Z): cloud median ~2,390 (n=10), shadow ~1,780 (n=7), ames 1,684 and 2,068
 # (2 of 2), group 2,224 on its first varied figure; cone 0 of 3 (retired). The four 2026-12-02 kinds start as trials at 2.
 # 2026-12-13: motion (a shape hidden in the noise, seen only when it moves — "pause the video and it's gone") a trial at 4.
@@ -148,69 +154,8 @@ def silhouette(sx, sy, rad=11, close=21, hole=2500):
 
 
 def run_mask(name, phase, cx=None, cy=None, scale=1.0):
-    """A galloping animal's silhouette (facing right) at gallop `phase` in [0,1), as an H x W boolean, for the motion kind.
-    The field scatters strokes at one density everywhere and only re-draws the strokes that fall inside this mask, so the
-    animal is never painted — a held frame shows nothing, but the legs cycle and the body bobs, so in motion you see it
-    run. Built from a few primitives (body, neck, head, tail, four jointed legs) with per-animal proportions."""
-    cx = W / 2 if cx is None else cx; cy = H * 0.46 if cy is None else cy
-    m = np.zeros((H, W), np.uint8)
-    # proportions: body half-length, half-height, leg length, neck length/angle, tail, ears/antlers
-    P = {'horse': (1.0, 1.0, 1.25, 1.35, 'mane', 'tail'),  'dog': (0.9, 0.9, 0.95, 0.9, 'ear', 'up'),
-         'deer':  (0.92, 0.82, 1.35, 1.2, 'antler', 'nub'), 'cat': (0.78, 0.78, 0.9, 0.85, 'ear', 'curl'),
-         'wolf':  (0.95, 0.92, 1.0, 1.0, 'ear', 'bush'),    'fox': (0.85, 0.8, 0.9, 0.85, 'ear', 'bush')}[name]
-    U = 150 * scale; bl, bh = P[0] * 1.5 * U, P[1] * 0.6 * U; leglen = P[2] * 1.15 * U
-    bob = 0.12 * U * math.sin(2 * math.pi * 2 * phase)                        # the body bobs twice a stride
-    by = cy + bob
-
-    def ell(x, y, ax, ay, ang=0):
-        cv2.ellipse(m, (int(x), int(y)), (int(ax), int(ay)), ang, 0, 360, 255, -1)
-
-    def poly(pts):
-        cv2.fillPoly(m, [np.array([[int(px), int(py)] for px, py in pts], np.int32)], 255)
-
-    def line(x0, y0, x1, y1, w):
-        cv2.line(m, (int(x0), int(y0)), (int(x1), int(y1)), 255, int(w), cv2.LINE_AA)
-
-    sh_x, hip_x = cx + bl * 0.55, cx - bl * 0.55                              # shoulder, hip
-    hy = by + bh * 0.55
-    # four legs: a transverse gallop (front pair and back pair out of phase); each leg bends at the knee
-    def leg(hx, ph, w=0.09 * U):
-        sw = 1.15 * math.sin(2 * math.pi * (phase + ph))                     # fore/back swing at the hip
-        lift = max(0.0, math.cos(2 * math.pi * (phase + ph)))                # tuck up when swinging forward
-        kx = hx + leglen * 0.5 * math.sin(sw); ky = hy + leglen * 0.5 * math.cos(sw) - 0.18 * leglen * lift
-        fx = kx + leglen * 0.55 * math.sin(sw * 0.4 + 0.4); fy = ky + leglen * 0.55 * math.cos(sw * 0.4 + 0.4) * (1 - 0.25 * lift)
-        line(hx, hy, kx, ky, w); line(kx, ky, fx, fy, w * 0.78)
-    leg(sh_x + 0.09 * U, 0.00); leg(sh_x - 0.09 * U, 0.52)                    # front pair
-    leg(hip_x + 0.09 * U, 0.46); leg(hip_x - 0.09 * U, 0.98)                  # back pair
-    ell(cx, by, bl, bh)                                                       # body
-    # neck + head, reaching forward-up (the right)
-    nx, ny = cx + bl * 0.75, by - bh * 0.2; hx2, hy2 = nx + 0.5 * U * P[3], ny - 0.9 * U * P[3]
-    poly([(nx, ny + bh * 0.5), (nx + 0.22 * U, ny), (hx2, hy2), (hx2 - 0.28 * U, hy2 + 0.4 * U)])   # neck
-    ell(hx2, hy2, 0.3 * U, 0.22 * U, -28)                                     # head
-    poly([(hx2 + 0.1 * U, hy2 - 0.05 * U), (hx2 + 0.42 * U, hy2 + 0.08 * U), (hx2 + 0.1 * U, hy2 + 0.2 * U)])   # muzzle
-    ear = P[4]
-    if ear == 'antler':                                                      # deer: branched antlers
-        for s_ in (-1, 1):
-            bx, byy = hx2 - 0.1 * U, hy2 - 0.2 * U
-            line(bx, byy, bx + s_ * 0.1 * U, byy - 0.5 * U, 0.05 * U)
-            line(bx + s_ * 0.05 * U, byy - 0.25 * U, bx + s_ * 0.3 * U, byy - 0.4 * U, 0.04 * U)
-    elif ear == 'mane':                                                      # horse: a crest down the neck + a small ear
-        poly([(nx, ny), (hx2 - 0.2 * U, hy2 + 0.1 * U), (hx2 - 0.32 * U, hy2 + 0.25 * U), (nx - 0.1 * U, ny + 0.2 * U)])
-        poly([(hx2 - 0.12 * U, hy2 - 0.18 * U), (hx2, hy2 - 0.46 * U), (hx2 + 0.08 * U, hy2 - 0.18 * U)])
-    else:                                                                    # pointed ear
-        poly([(hx2 - 0.14 * U, hy2 - 0.14 * U), (hx2 - 0.04 * U, hy2 - 0.5 * U), (hx2 + 0.12 * U, hy2 - 0.16 * U)])
-    tail = P[5]; tx, ty = cx - bl * 0.95, by - bh * 0.3; flow = 0.4 * U * math.sin(2 * math.pi * (phase + 0.1))
-    if tail == 'tail':                                                       # horse: a long flowing tail
-        poly([(tx, ty), (tx - 0.9 * U, ty + 0.2 * U + flow), (tx - 0.8 * U, ty + 1.1 * U + flow), (tx, ty + bh)])
-    elif tail == 'bush':                                                     # fox/wolf: a bushy tail, out behind
-        ell(tx - 0.5 * U, ty + 0.3 * U + 0.3 * flow, 0.55 * U, 0.26 * U, 20)
-    elif tail == 'up':                                                       # dog: a tail up
-        poly([(tx, ty), (tx - 0.3 * U, ty - 0.6 * U + 0.2 * flow), (tx - 0.1 * U, ty - 0.6 * U + 0.2 * flow), (tx + 0.1 * U, ty)])
-    elif tail == 'curl':                                                     # cat: a long curved tail
-        line(tx, ty, tx - 0.5 * U, ty - 0.3 * U + 0.2 * flow, 0.09 * U); line(tx - 0.5 * U, ty - 0.3 * U + 0.2 * flow, tx - 0.4 * U, ty - 0.9 * U, 0.08 * U)
-    else:                                                                    # a short nub
-        ell(tx - 0.12 * U, ty + 0.2 * U, 0.16 * U, 0.12 * U)
-    return m > 127
+    """The running animal of the motion kind as an H x W boolean (the rig is studio/gallop.py)."""
+    return gallop.mask(name, phase, W, H, W / 2 if cx is None else cx, H * 0.5 if cy is None else cy, scale)
 
 
 def cube_edges(e, u):
@@ -408,16 +353,26 @@ class Video:
         if self.kind == 'motion':
             self.level = None                                                  # not a turning shape: no dare overlay / ring
             self.hidden = K.pick('hidden', MOTION_FIGS, random.Random(seed + 7))
-            rr = np.random.default_rng(seed + 11); N = 3200
-            self.mbx = rr.uniform(20, W - 20, N).astype(np.float32)            # fixed positions: one density everywhere
-            self.mby = rr.uniform(240, 1500, N).astype(np.float32)
-            self.mxi = np.clip(self.mbx, 0, W - 1).astype(np.int32); self.myi = np.clip(self.mby, 0, H - 1).astype(np.int32)
-            self.mlen = rr.uniform(11, 19, N).astype(np.float32)
-            self.mstat = rr.uniform(0, math.pi, N).astype(np.float32)          # each stroke's STATIC tilt (used outside the animal and when frozen)
-            cols = np.array([(255, 74, 74), (74, 132, 255), (255, 208, 60), (96, 220, 128), (255, 150, 66)], np.float32)
-            self.mcol = cols[rr.integers(0, len(cols), N)]                     # colour fixed per stroke, independent of the animal
-            self.stride = max(8, int(0.6 * FPS))                               # frames in one gallop stride
-            self.mfreeze = (self.marks[0], self.marks[0] + int(1.0 * FPS))     # a built-in freeze mid-clip: the animal stops and vanishes
+            rr = np.random.default_rng(seed + 11)
+            # two textures of the same coloured strokes. one SLIDES left at a constant speed and fills the field; the
+            # other never moves and is shown only where the running animal is. same strokes, same colours, same density:
+            # a still is one texture. measured on the reel this copies (2026-12-14): ground -10 px a frame at 720 wide,
+            # the animal's texture 0, the animal about 70% of the width, running on the spot.
+            self.fy0, self.fh = MOTION_FIELD; sp = MOTION_SPACING; pad = 60
+            self.mww = int(math.ceil((W + 2 * pad) / sp) * sp); self.mpad = pad
+
+            def strokes(width):
+                gx, gy = (a.ravel() for a in np.meshgrid(np.arange(0, width, sp, dtype=np.float32), np.arange(0, self.fh + sp, sp, dtype=np.float32)))
+                n = gx.size; c = np.stack([gx + rr.uniform(0, sp, n), gy + rr.uniform(-sp / 2, sp / 2, n)], 1).astype(np.float32)
+                ang = rr.uniform(0, math.pi, n); ln = rr.uniform(30, 46, n); bow = rr.uniform(0, 1, n) ** 2 * 5 * rr.choice([-1, 1], n)
+                d = np.stack([np.cos(ang), np.sin(ang)], 1); q = np.stack([-np.sin(ang), np.cos(ang)], 1)
+                off = np.stack([-d * ln[:, None] / 2, q * bow[:, None], d * ln[:, None] / 2], 1).astype(np.float32)   # a bar, or a boomerang
+                return c, off, rr.integers(0, len(MOTION_COLS), n)
+            self.ms_c, self.ms_off, self.ms_col = strokes(W + sp)              # the still texture
+            self.mm_c, self.mm_off, self.mm_col = strokes(self.mww)            # the sliding one (wraps round)
+            self.mv = MOTION_SPEED                                             # px a frame, leftwards: the animal runs right
+            self.stride = max(10, int(round(0.46 * FPS)))                      # frames in one stride of the gallop
+            self.mscale = {'horse': 1.22, 'deer': 1.3, 'wolf': 1.38, 'cat': 1.5, 'fox': 1.5}.get(self.hidden, 1.45)
         song = json.load(open(os.path.join(song_dir, 'song.json'))); self.title = song.get('title', self.slug)
         self.credit = '♪ %s — %s' % (self.title.lower(), song.get('artist', 'Close Quarters').lower())
         self.f_big, self.f_mid = font(70), font(44)
@@ -436,10 +391,9 @@ class Video:
     def says(self, i):
         a, b, c = self.marks
         if self.kind == 'motion':
-            f0, f1 = self.mfreeze
-            if i < f0: return 'something is running\nin the noise. can you see it?'
-            if i < f1: return 'frozen — and it\'s gone.'
-            return 'it was a %s, running.\npause the video and it vanishes' % self.hidden
+            if i < a: return 'something is running here.\ncan you see it?'
+            if i < c: return 'pause the video.\nthe %s disappears' % self.hidden
+            return 'it is only there\nwhile it moves'
         if self.kind == 'cone': return 'this is flat.\ncircles on a disc, turning' if i < a else 'your eyes build a cone\nout of it' if i < c else 'still flat.'
         if self.kind == 'wheel': return 'this wheel only\never speeds up' if i < a else '30 pictures a second\nare fooling you' if i < c else 'it never slowed down.'
         if self.kind == 'group':
@@ -592,34 +546,31 @@ class Video:
         if not hasattr(self, '_fonts'): self._fonts = {}
         return self._fonts.setdefault(size, font(size))
 
-    def _run_phase(self, i):
-        f0, f1 = self.mfreeze
-        frozen = f0 <= i < f1
-        te = f0 if frozen else (i - (f1 - f0) if i >= f1 else i)               # time stops during the built-in freeze
-        return frozen, (te / self.stride) % 1.0
+    def motion_mask(self, i):
+        """The running animal at frame i, as a boolean over the field (fh x W)."""
+        return gallop.mask(self.hidden, (i / self.stride) % 1.0, W, self.fh, W / 2 - 30, self.fh * 0.52, self.mscale)
+
+    def motion_strokes(self, i):
+        """The strokes of frame i: (points n x 3 x 2 in field pixels, colour index n, is-it-the-still-texture n)."""
+        m = self.motion_mask(i)
+        look = lambda c: m[np.clip(c[:, 1], 0, self.fh - 1).astype(np.int32), np.clip(c[:, 0], 0, W - 1).astype(np.int32)]
+        mc = self.mm_c.copy(); mc[:, 0] = (mc[:, 0] - self.mv * i) % self.mww - self.mpad      # the ground has slid
+        keep_s = look(self.ms_c); keep_m = ~look(mc)                           # still strokes inside the animal, sliding ones outside
+        pts = np.concatenate([self.ms_c[keep_s][:, None, :] + self.ms_off[keep_s], mc[keep_m][:, None, :] + self.mm_off[keep_m]])
+        return pts, np.concatenate([self.ms_col[keep_s], self.mm_col[keep_m]]), np.r_[np.ones(int(keep_s.sum()), bool), np.zeros(int(keep_m.sum()), bool)]
 
     def _motion(self, img, i, k):
-        """An animal that gallops, hidden in a field of coloured strokes, seen only because it moves (a motion-defined
-        form). The strokes sit at one density everywhere; the colours and lengths are spread the same inside the animal
-        and out. Each frame the strokes that fall inside the animal's current running pose re-randomise their tilt (the
-        patch 'boils'), while the rest hold still — so the eye reads the boiling, leg-cycling patch as a running animal,
-        but any single frame is uniform noise (both regions are just random tilts). A built-in freeze stops the gallop,
-        and the animal vanishes."""
-        frozen, phase = self._run_phase(i)
-        inside = run_mask(self.hidden, phase)[self.myi, self.mxi]             # the strokes inside the animal this frame
-        if frozen:
-            ang = self.mstat
-        else:                                                                 # inside: fresh random tilt every frame (dynamic noise)
-            dyn = np.random.default_rng((i * 2654435761) & 0xffffffff).uniform(0, math.pi, len(self.mstat)).astype(np.float32)
-            ang = np.where(inside, dyn, self.mstat)
-        dx = np.cos(ang) * self.mlen; dy = np.sin(ang) * self.mlen
-        seg = (np.stack([np.stack([self.mbx - dx, self.mby - dy], 1), np.stack([self.mbx + dx, self.mby + dy], 1)], 1) * 16).round().astype(np.int32)
-        bright = 0.82 + 0.3 * float(k)
-        key = self.mcol[:, 0] * 1000 + self.mcol[:, 1]                        # one polylines call per colour (few colours)
-        for kv in np.unique(key):
-            m = key == kv
-            col = tuple(float(min(255, v * bright)) for v in self.mcol[m][0])
-            cv2.polylines(img, list(seg[m]), False, col, 3, cv2.LINE_AA, 4)
+        """The 'pause the video and the dog disappears' illusion. The field is a texture of coloured strokes sliding
+        left at a constant speed. Where the running animal is, a second texture of the same strokes shows instead, and
+        that one never moves. So in motion there is an animal-shaped window of still strokes galloping on the spot in a
+        moving world; in a still there is only one texture of strokes. Nothing flickers: every stroke either slides
+        smoothly or stays where it is. A stroke belongs to one texture or the other by where its middle is, so no
+        stroke is cut at the animal's edge and no outline is drawn."""
+        pts, col, _ = self.motion_strokes(i)
+        seg = (pts * 16).round().astype(np.int32); field = img[self.fy0:self.fy0 + self.fh]
+        for j, c in enumerate(MOTION_COLS):                                    # one draw per colour, both textures together
+            sel = col == j
+            if sel.any(): cv2.polylines(field, list(seg[sel]), False, tuple(float(v) for v in c), MOTION_WIDTH, cv2.LINE_AA, 4)
 
     def _axis(self, img, i, k, P):
         """A Lissajous figure (sin(a t + ph), sin(b t)) with its phase ph sliding. Moving x's phase is the same picture as

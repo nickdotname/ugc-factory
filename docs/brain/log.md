@@ -2,6 +2,11 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-14: illusion kind **motion** rebuilt a fourth time, this time from optical flow measured on the reel Dylan sent:
+  the ground is one stroke texture sliding at a constant speed, the animal a window of still strokes, and the animal
+  gallops (new rig `studio/gallop.py`; the old one had legs thinner than a stroke). Earlier cuts flickered strokes at
+  random and were wrong. Tests now measure flow on finished frames. [[styles]] illusion, [[traps]].
+
 - 2026-12-13 (fix): reworked the **motion** illusion kind after Dylan's feedback — the hidden thing was a static shape
   shaking; it is now an **animal galloping** (run_mask: jointed legs cycling, body bobbing), revealed by the strokes
   inside its running pose re-randomising each frame while the rest stay static. Researched the real motion-defined-form
