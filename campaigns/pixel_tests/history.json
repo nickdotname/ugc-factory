@@ -1975,6 +1975,76 @@
       "caption_knobs": {
         "kw": "brackets"
       }
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-14T08:32:50.517206Z",
+      "item_id": "58c3588a-2a63-4c6b-8a15-41293a3f289a",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "keep your eyes on it until the end\n🎧 Subway Maintenance – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "title": null,
+      "creative": "subway_maintenance",
+      "captions": {
+        "instagram": "keep your eyes on it until the end\n🎧 Subway Maintenance – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Subway Maintenance: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.619,
+        "anchor_y": 0.709,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "fe91b0e15ead7d6c4e7263b7d77c4863e967ff23077f7207a76d051a3dd39ba9",
+      "timestamp": "2026-12-14T08:32:50.517206Z",
+      "item_id": "50860382-6463-470d-84aa-3bc6a9ca3083",
+      "hook": "hook_09.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a test that keeps time\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "a test that keeps time\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.354,
+        "anchor_y": 0.719,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
