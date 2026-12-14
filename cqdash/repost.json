@@ -44,10 +44,10 @@
    "what": "starry",
    "posted": "2026-12-14T02:41:34.943583Z",
    "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-13/4d4b775d-119c-4bd0-9e9b-2d03245f9732.mp4",
-   "score": 53.1,
-   "views": 914,
+   "score": 58.0,
+   "views": 998,
    "shares": 2,
-   "saves": 7
+   "saves": 8
   },
   {
    "handle": "ascii.terminal.dreams",
@@ -56,8 +56,8 @@
    "what": "spill",
    "posted": "2026-12-13T22:16:52.227687Z",
    "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-13/8fb31384-3c6c-41a6-9c8d-b86426d9e8d8.mp4",
-   "score": 50.3,
-   "views": 2233,
+   "score": 50.4,
+   "views": 2244,
    "shares": 1,
    "saves": 5
   },
@@ -74,6 +74,18 @@
    "saves": 9
   },
   {
+   "handle": "ascii.terminal.dreams",
+   "song": "Won't Be the Same Again",
+   "style": "cover_ascii",
+   "what": "tunnel",
+   "posted": "2026-12-14T00:26:55.664637Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-13/44789dd2-3057-480c-8074-86d5eabf4386.mp4",
+   "score": 43.6,
+   "views": 761,
+   "shares": 2,
+   "saves": 5
+  },
+  {
    "handle": "digital.petri.dish",
    "song": "Evil Close Quarters",
    "style": "satisfy",
@@ -82,18 +94,6 @@
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-12/d6dcf2ad-bb19-4ca6-be58-bca5766c913c.mp4",
    "score": 41.9,
    "views": 4194,
-   "shares": 0,
-   "saves": 0
-  },
-  {
-   "handle": "digital.petri.dish",
-   "song": "Subway Maintenance",
-   "style": "satisfy",
-   "what": "groove · pour · foam",
-   "posted": "2026-12-13T17:26:59.734220Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-12/76068f1f-c033-4f9f-bcd8-48ab386dd12e.mp4",
-   "score": 37.8,
-   "views": 3780,
    "shares": 0,
    "saves": 0
   }
