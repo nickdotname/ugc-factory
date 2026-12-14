@@ -79,3 +79,26 @@ animated in a distinct style. Don't merge formats into existing accounts; make a
   credit (y 1590-1650) inside the safe area.
 - If Instagram answers `follows` / `profile_visits` for Reels on some accounts, the `fans` share (15%) can go up.
 - The band styles (band, producer, lofi, cursor, cutout, mv) have no `credit` knob: they post on the band's own accounts.
+
+## Formats to build next, from the 2026-12-14 audit ([[reviews/2026-12-14]])
+The rule the numbers keep showing: a page jumps when its format asks or resolves something in the first seconds.
+In order of expected return:
+1. **digital.petri.dish**: new disturbances for the sand dish (a stamp pressed in, a crater a beat from dropped balls, a
+   four-tine claw dragged across), and a sand pendulum that draws on the dish. The scoop in sand is the network's best
+   cell (12,603 median); every variant of it has cleared 2,200.
+2. **physics.bounce.lab**: the marble board is the right mechanic but plain. Get the reel it copies and measure it the way
+   the illusion's was ([[traps]]); likely real rolling marbles (a small C or pymunk solver) and a lit board.
+3. **earth.data.live** (flat at ~180 with one post in ten over 1,000): "guess the city" (the flights round an unnamed hub,
+   the name on the last bar), one aircraft's whole day, the night side as a quiz. Its one proven lever is a question on frame 0.
+4. **fourier.reveal**: things and animals as well as countries ("what are the circles drawing?"): the illusion page's 21
+   shapes and the gallop rig's outlines are already in the repo.
+5. **rotation.illusions**, kind motion: real locomotion plates (Muybridge, public domain; an Actions job can fetch them, a
+   cloud session cannot) in place of the rig; a bird, a fish, a word that can only be read while it moves.
+6. **ascii.terminal.dreams / ascii.cinema.tty**: more fly-through code scenes like tunnel (1,767) and saturn (1,417): a
+   canyon, a ring station, a wormhole.
+7. **psychedelic.station** (nothing over 190 in three weeks): the motion after-effect ("stare 15 s, then look at your
+   hand"), and marbling if it works on the dish.
+8. **what.if.town / dylancantor23**: the planet format's interiors (the igloo room, everyone round a fire) and a low-poly
+   Dylan living there; dylancantor23 is the one page allowed to show him.
+9. **The pages with no numbers** cannot be tuned until their tokens carry the insights scope ([[traps]]).
+
