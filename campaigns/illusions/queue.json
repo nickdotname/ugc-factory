@@ -42,9 +42,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-417ffaaa-4936-45eb-9bd9-a2f0b84942a7",
           "last_error": null,
           "scheduled_for": "2026-12-14T12:20:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "the screen shows one thing. the rest is you\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Notta Problem – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
