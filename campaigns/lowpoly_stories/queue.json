@@ -40,9 +40,9 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a1325db5-1305-45e8-b334-4f801400642f",
           "last_error": null,
           "scheduled_for": "2026-12-15T12:29:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "every musician has lived at least one of these\n🎧 Talk – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
