@@ -2,6 +2,42 @@
  "day": "2026-12-13",
  "posts": [
   {
+   "handle": "tiny.code.loops",
+   "song": "Notta Problem",
+   "style": "tinycode",
+   "what": "seeds",
+   "posted": "2026-12-13T22:21:56.747616Z",
+   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-11/5e949817-861b-488e-952e-150cb67c64a9.mp4",
+   "score": 78.7,
+   "views": 1868,
+   "shares": 1,
+   "saves": 13
+  },
+  {
+   "handle": "tiny.code.loops",
+   "song": "Subway Maintenance",
+   "style": "tinycode",
+   "what": "tiles",
+   "posted": "2026-12-13T17:57:33.096112Z",
+   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-11/5731439d-3a45-458b-9f73-dd0a1c16ecdc.mp4",
+   "score": 69.2,
+   "views": 522,
+   "shares": 2,
+   "saves": 12
+  },
+  {
+   "handle": "tiny.code.loops",
+   "song": "Won't Be the Same Again",
+   "style": "tinycode",
+   "what": "metaballs",
+   "posted": "2026-12-13T20:11:54.178845Z",
+   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-11/1bed5edf-668c-4baa-b94e-af8ee86abf7e.mp4",
+   "score": 65.5,
+   "views": 1754,
+   "shares": 0,
+   "saves": 12
+  },
+  {
    "handle": "ascii.terminal.dreams",
    "song": "Notta Problem",
    "style": "cover_ascii",
@@ -12,30 +48,6 @@
    "views": 2169,
    "shares": 1,
    "saves": 5
-  },
-  {
-   "handle": "tiny.code.loops",
-   "song": "Won't Be the Same Again",
-   "style": "tinycode",
-   "what": "metaballs",
-   "posted": "2026-12-13T20:11:54.178845Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-11/1bed5edf-668c-4baa-b94e-af8ee86abf7e.mp4",
-   "score": 48.0,
-   "views": 0,
-   "shares": 0,
-   "saves": 12
-  },
-  {
-   "handle": "tiny.code.loops",
-   "song": "Notta Problem",
-   "style": "tinycode",
-   "what": "seeds",
-   "posted": "2026-12-13T22:21:56.747616Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-11/5e949817-861b-488e-952e-150cb67c64a9.mp4",
-   "score": 48.0,
-   "views": 0,
-   "shares": 0,
-   "saves": 12
   },
   {
    "handle": "digital.petri.dish",
@@ -60,18 +72,6 @@
    "views": 3752,
    "shares": 0,
    "saves": 0
-  },
-  {
-   "handle": "tiny.code.loops",
-   "song": "Subway Maintenance",
-   "style": "tinycode",
-   "what": "tiles",
-   "posted": "2026-12-13T17:57:33.096112Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-11/5731439d-3a45-458b-9f73-dd0a1c16ecdc.mp4",
-   "score": 36.0,
-   "views": 0,
-   "shares": 0,
-   "saves": 9
   },
   {
    "handle": "rotation.illusions",
