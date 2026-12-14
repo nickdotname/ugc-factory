@@ -1,5 +1,6 @@
-"""studio/planet_video.py (@what.if.town, style `planet`): "choose a planet", then one tiny world up close. The timeline
-and the words are checked without Blender; one frame is drawn where Blender's Python module is installed."""
+"""studio/planet_video.py (@what.if.town, style `planet`): "choose a planet", then a six-shot story on the one picked
+(grid, fly, orbit, ground, home, night), drawn by Cycles. The timeline and the words are checked without Blender; two
+pictures are drawn where Blender's Python module is installed."""
 import importlib.util
 import os
 import re
@@ -35,51 +36,48 @@ def PV():
 
 @pytest.fixture(scope="module")
 def vid(PV):
-    return PV.Video(str(REPO / "studio" / "songs" / "notta-problem"), 4, 30.0, 44.0)
+    return PV.Video(str(REPO / "studio" / "songs" / "notta-problem"), 4, 30.0, 45.0)
 
 
-def test_every_world_has_lines_that_fit_and_ask_nothing(PV):
+def test_every_line_fits_the_picture_and_asks_nothing(PV):
     assert set(PV.LINES) == set(PV.WORLDS)
-    for w, lines in PV.LINES.items():
-        assert len(lines) >= 3
-        for s in lines + PV.CLOSING:
-            assert not BAIT.search(s), s
-            assert all(len(row) <= 24 for row in PV.Video.wrap(None, s).split('\n')), s      # fits the picture's 360 pixels
-            assert len(PV.Video.wrap(None, s).split('\n')) <= 2, s
+    for s in [x for v in PV.LINES.values() for x in v] + PV.GROUND + PV.HOMELY + PV.CLOSING:
+        assert not BAIT.search(s), s
+        rows = PV.Video.wrap(s).split('\n')
+        assert len(rows) <= 3 and all(len(row) <= 24 for row in rows), s          # 24 letters of 9 px in a 270 px picture
 
 
-def test_the_timeline_is_grid_then_pick_then_three_lines(PV, vid):
-    assert 2.5 * PV.FPS <= vid.f_pick <= 4.2 * PV.FPS                   # the grid is the first three seconds or so
-    assert vid.f_pick in vid.beats or vid.f_pick == int(3.0 * PV.FPS)   # the pick lands on a beat
-    assert vid.f_hero < vid.f_l1 < vid.f_l2 < vid.f_end < vid.n
-    assert vid.n - vid.f_end >= 2.0 * PV.FPS                            # the closing line has two seconds
-    assert len(vid.cam) == len(vid.spin) == len(vid.hop) == len(vid.others) == vid.n
-    assert vid.others[0] == 1.0 and vid.others[vid.f_hero] == 0.0       # the worlds not picked are gone when we arrive
-    assert vid.cam[0] == list(PV.GRID) and abs(vid.cam[-1][2] - PV.HERO_SCALE) < 1e-6
+def test_six_shots_every_cut_on_a_beat(PV, vid):
+    c = vid.cuts
+    assert list(c) == PV.SHOTS and c['grid'] == 0
+    assert 2.0 * PV.FPS <= c['fly'] <= 3.6 * PV.FPS                               # the grid is the first two to three seconds
+    assert 12 <= c['orbit'] - c['fly'] <= 24                                      # the fly is short
+    for a, b in zip(PV.SHOTS[2:], PV.SHOTS[3:]): assert c[b] - c[a] >= 1.8 * PV.FPS, (a, b)   # every scene has time to be read
+    assert vid.n - c['night'] >= 2.0 * PV.FPS
+    near = lambda f: min(abs(f - b) for b in vid.beats) <= PV.HOLD
+    assert all(near(c[k]) for k in ('fly', 'ground', 'home')), c                  # the cuts land on beats
+    assert [vid.shot(c[k])[0] for k in PV.SHOTS] == PV.SHOTS
 
 
-def test_the_picked_world_is_one_of_the_four_and_the_cursor_lands_on_it(PV, vid):
-    assert vid.worlds[vid.pick] == vid.world and len(set(vid.worlds)) == 4
-    x, y, rad = vid.screen(vid.pick, vid.n - 1)
-    assert abs(x - PV.LW / 2) < 1 and 300 < y < 400 and 100 < rad < 130           # up close: centred, two thirds of the width
-    for k in range(4):
-        x, y, rad = vid.screen(k, 0)
-        assert rad < x < PV.LW - rad and 83 < y - rad and y + rad + 24 < 500      # the grid sits inside Instagram's safe area
+def test_the_plan_blender_gets(PV, vid):
+    frames = list(range(0, vid.n, PV.HOLD)); plan = vid.plan(frames)
+    assert plan['w'] * PV.PX == PV.W and plan['h'] * PV.PX == PV.H
+    assert plan['worlds'][plan['pick']] == vid.world and len(set(plan['worlds'])) == 4
+    assert len(plan['frames']) == vid.n // PV.HOLD                                 # 15 pictures a second
+    assert {f['shot'] for f in plan['frames']} == set(PV.SHOTS)
+    hops = [f for f in plan['frames'] if 0 <= f['hop'] <= 0.25]
+    assert len(hops) >= len(vid.beats) - 2                                         # a hop starts on (nearly) every beat
+    assert all(0 <= f['u'] < 1 and 0 <= f['kick'] <= 1.5 for f in plan['frames'])
+    assert plan['turn'] > 0 and plan['f_orbit'] == vid.cuts['orbit']
 
 
-def test_creatures_hop_on_the_beat(PV, vid):
-    hops = [i for i, (u, _b) in enumerate(vid.hop) if 0 <= u <= 0.2]
-    assert all(any(0 <= i - b <= 3 for b in vid.beats) for i in hops)             # every hop starts on a beat
-    assert len({b for _u, b in vid.hop}) >= len(vid.beats) - 1
-
-
-def test_a_frame_draws_where_blender_is(PV, vid, tmp_path):
+def test_two_pictures_draw_where_blender_is(PV, vid):
     if importlib.util.find_spec('bpy') is None: pytest.skip('no bpy on this host')
     import numpy as np
-    vid.blender([0, vid.n - 1])
-    a, b = vid.frame(0), vid.frame(vid.n - 1)
+    fs = [0, vid.cuts['home'] + 20]
+    vid._sheet = fs; vid.blender(fs); vid.wait()
+    a, b = vid.frame(fs[0]), vid.frame(fs[1])
     assert a.shape == (PV.H, PV.W, 3) and a.dtype == np.uint8
-    assert np.array_equal(a[0:3, 0:3], np.repeat(np.repeat(a[0:1, 0:1], 3, 0), 3, 1))   # hard pixels: every dot is 3 x 3
-    sx, sy, rad = vid.screen(vid.pick, vid.n - 1)
-    disc = b[int(sy * 3) - 60:int(sy * 3) + 60, int(sx * 3) - 60:int(sx * 3) + 60].astype(float)
-    assert disc.std() > 12                                                         # a planet is there, not a flat sky
+    assert np.array_equal(a[0:4, 0:4], np.repeat(np.repeat(a[0:1, 0:1], 4, 0), 4, 1))    # hard pixels: every dot is 4 x 4
+    assert len(vid.meta['0']) == 4 and all(0.05 < x < 0.95 and 0.1 < y < 0.9 for x, y, _r in vid.meta['0'])   # four worlds on the grid
+    assert b[600:1500].std() > 25                                                 # a lit room, not a flat picture

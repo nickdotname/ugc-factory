@@ -1,223 +1,322 @@
-"""Four tiny low-poly planets and the creatures that live on them, drawn by Blender (Workbench, CPU) for
-studio/planet_video.py. Run as its own process:   python studio/planet/world.py PLAN.json OUTDIR
+"""The planet format's pictures, drawn by Blender's Cycles on the CPU for studio/planet_video.py. Run as its own process:
 
-PLAN: {w, h, n, frames (optional list), seed, planets: [{biome, seed}, x4], centres: [[x, z], x4], pick, others: [size of the worlds not
-       picked, per frame], cam: [[cx, cz, scale], per frame],
-       spin: [radians per frame index], hop: [[u (0..1 through the hop, or -1), beat index], per frame]}
-Writes OUTDIR/f%05d.png (RGBA, the sky is left transparent) one frame at a time; the host reads and deletes each.
+    python studio/planet/world.py PLAN.json OUTDIR
 
-Everything is made here from primitives: a planet is an icosphere pushed in and out by noise and coloured face by face
-(height, latitude and a second noise decide which of the biome's colours a face gets), its props are cones, boxes and
-spheres stood on the surface, and a creature is a ball with two eyes and two feet that walks its own great circle,
-one hop a beat. No assets.
+PLAN: {w, h, seed, pick, worlds: [biome x4], frames: [{i, shot, u, hop, beat, kick}]}   (shot: grid, fly, orbit, ground, home, night;
+u: 0..1 through the shot; hop: 0..1 through this beat's hop or -1; beat: beats so far; kick: 0..1)
+Writes OUTDIR/f%05d.png (RGBA; where there is sky it is left transparent) and OUTDIR/meta.json ({i: [[x, y, r] x4]}: where each
+world is on the picture in the grid and fly shots, for the host's numbers and cursor).
+
+Three sets, built once:
+  space   four small worlds in a 2 x 2 (textured, with their landmark, trees or rocks, and sprouts walking great circles);
+  ground  down on the picked world: the landmark close, a campfire, sprouts dancing round it in turn, the other worlds in the sky;
+  home    inside: a round room, a fireplace, a couch, a rug, a cake on the table, sprouts nodding on the beat.
+Lights: a sun and a cool rim light in space, the fire and a low sun on the ground, the fire and a lamp at home; at night the
+sun goes round the back and lanterns come on. All materials are procedural (studio/planet/kit.py).
 """
 import json, math, os, random, sys
 import bpy
-from mathutils import Vector, Matrix, noise
+from bpy_extras.object_utils import world_to_camera_view
+from mathutils import Vector, Matrix
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kit
+from kit import obj, empty, plain, noisy, capped, bricks, planks, Sprout, TAU
 
-TAU = math.tau
-BIOMES = {
-    # ground colours by band (low -> high), sea level (faces under it are flat water), water colour, bumpiness
-    'snow':   dict(cols=[(0.62, 0.72, 0.86), (0.86, 0.92, 0.97), (0.97, 0.98, 1.0)], sea=-0.25, water=(0.07, 0.13, 0.36), amp=0.07, lat=-0.30),
-    'forest': dict(cols=[(0.30, 0.52, 0.22), (0.40, 0.66, 0.26), (0.55, 0.47, 0.25)], sea=-0.18, water=(0.16, 0.42, 0.78), amp=0.09, lat=None),
-    'desert': dict(cols=[(0.86, 0.62, 0.34), (0.94, 0.76, 0.46), (0.78, 0.48, 0.28)], sea=-9, water=(0, 0, 0), amp=0.10, lat=None),
-    'lava':   dict(cols=[(0.20, 0.17, 0.19), (0.30, 0.25, 0.26), (0.42, 0.34, 0.33)], sea=-0.10, water=(1.0, 0.42, 0.06), amp=0.10, lat=None),
-    'candy':  dict(cols=[(0.98, 0.62, 0.78), (0.72, 0.92, 0.84), (1.0, 0.86, 0.52)], sea=-0.22, water=(0.62, 0.40, 0.86), amp=0.06, lat=None),
-    'ocean':  dict(cols=[(0.93, 0.85, 0.60), (0.42, 0.70, 0.30), (0.36, 0.60, 0.26)], sea=0.16, water=(0.10, 0.44, 0.82), amp=0.12, lat=None),
+GROUND = Vector((200.0, 0.0, 0.0)); GR = 6.0          # the ground set: the top of a ball of radius 6
+HOME = Vector((400.0, 0.0, 0.0))
+SKIN = {                                                # each world: its skin, its ground (stops, scale), its walls, its lantern colour
+    'snow':   dict(skin=lambda: capped(([(0.30, (0.56, 0.68, 0.84)), (0.52, (0.80, 0.86, 0.92)), (0.74, (0.90, 0.92, 0.95))], 3.2), [(0.3, (0.03, 0.08, 0.30)), (0.7, (0.06, 0.16, 0.46))], -0.30),
+                   ground=([(0.30, (0.62, 0.72, 0.86)), (0.55, (0.82, 0.87, 0.93)), (0.78, (0.90, 0.92, 0.95))], 0.9), wall=((0.72, 0.82, 0.93), (0.62, 0.74, 0.90), (0.42, 0.52, 0.70)), glow=(1.0, 0.72, 0.30)),
+    'forest': dict(skin=lambda: noisy([(0.30, (0.16, 0.38, 0.12)), (0.50, (0.30, 0.56, 0.18)), (0.72, (0.52, 0.46, 0.22))], scale=3.4, bump=0.7, second=([(0.3, (0.06, 0.26, 0.60)), (0.7, (0.12, 0.42, 0.80))], 1.7, 0.60, 0.15)),
+                   ground=([(0.30, (0.16, 0.38, 0.12)), (0.52, (0.30, 0.56, 0.18)), (0.76, (0.46, 0.44, 0.20))], 1.0), wall=((0.52, 0.34, 0.20), (0.44, 0.28, 0.16), (0.20, 0.12, 0.07)), glow=(1.0, 0.76, 0.34)),
+    'desert': dict(skin=lambda: noisy([(0.28, (0.72, 0.44, 0.22)), (0.50, (0.90, 0.68, 0.38)), (0.74, (0.96, 0.82, 0.54))], scale=2.6, bump=0.9, distortion=1.2),
+                   ground=([(0.28, (0.74, 0.46, 0.24)), (0.52, (0.90, 0.68, 0.38)), (0.76, (0.96, 0.82, 0.54))], 0.8), wall=((0.88, 0.70, 0.44), (0.80, 0.60, 0.36), (0.52, 0.36, 0.20)), glow=(1.0, 0.70, 0.30)),
+    'lava':   dict(skin=lambda: noisy([(0.30, (0.10, 0.09, 0.10)), (0.55, (0.20, 0.17, 0.18)), (0.78, (0.34, 0.28, 0.27))], scale=3.0, bump=1.0, second=([(0.3, (1.0, 0.30, 0.02)), (0.7, (1.0, 0.62, 0.10))], 1.9, 0.60, 0.4, 6.0)),
+                   ground=([(0.30, (0.11, 0.10, 0.11)), (0.55, (0.20, 0.17, 0.18)), (0.80, (0.32, 0.27, 0.26))], 1.0), wall=((0.30, 0.25, 0.25), (0.24, 0.20, 0.21), (0.10, 0.08, 0.09)), glow=(1.0, 0.50, 0.14)),
+    'candy':  dict(skin=lambda: noisy([(0.30, (0.96, 0.52, 0.70)), (0.50, (0.98, 0.84, 0.60)), (0.70, (0.60, 0.88, 0.78))], scale=4.2, bump=0.25, rough=0.45, distortion=2.0),
+                   ground=([(0.30, (0.96, 0.54, 0.72)), (0.52, (0.98, 0.84, 0.60)), (0.74, (0.62, 0.88, 0.80))], 1.3), wall=((0.98, 0.70, 0.80), (0.96, 0.60, 0.74), (0.99, 0.95, 0.90)), glow=(1.0, 0.80, 0.50)),
+    'ocean':  dict(skin=lambda: noisy([(0.34, (0.90, 0.80, 0.52)), (0.52, (0.34, 0.62, 0.24)), (0.74, (0.24, 0.50, 0.20))], scale=3.0, bump=0.7, second=([(0.3, (0.04, 0.26, 0.62)), (0.7, (0.10, 0.44, 0.80))], 1.5, 0.44, 0.12)),
+                   ground=([(0.30, (0.94, 0.84, 0.56)), (0.60, (0.88, 0.76, 0.48)), (0.82, (0.40, 0.62, 0.26))], 1.0), wall=((0.95, 0.95, 0.93), (0.88, 0.90, 0.92), (0.60, 0.64, 0.70)), glow=(1.0, 0.86, 0.50)),
 }
-CAST = [(0.90, 0.16, 0.14), (0.14, 0.32, 0.88), (0.98, 0.62, 0.10), (0.52, 0.18, 0.80), (0.94, 0.20, 0.56), (0.26, 0.74, 0.22), (0.10, 0.74, 0.76), (0.98, 0.86, 0.20)]
 
 
-def colour(me, rgb):
-    """One flat colour on a whole mesh (Workbench draws the mesh's colour attribute)."""
-    ca = me.color_attributes.new(name='Col', type='BYTE_COLOR', domain='CORNER')
-    for d in ca.data: d.color = (rgb[0], rgb[1], rgb[2], 1.0)
+def at_dir(holder, p, rise=1.0, turn=0.0):
+    holder.location = p * rise; holder.rotation_quaternion = p.to_track_quat('Z', 'Y') @ Matrix.Rotation(turn, 4, 'Z').to_quaternion()
 
 
-def prim(kind, rgb, parent, smooth=False, **kw):
-    if kind == 'ico': bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=kw.pop('sub', 2), radius=1)
-    elif kind == 'cone': bpy.ops.mesh.primitive_cone_add(vertices=kw.pop('verts', 7), radius1=1, radius2=kw.pop('top', 0), depth=1)
-    elif kind == 'cyl': bpy.ops.mesh.primitive_cylinder_add(vertices=kw.pop('verts', 8), radius=1, depth=1)
-    else: bpy.ops.mesh.primitive_cube_add(size=1)
-    o = bpy.context.object; colour(o.data, rgb)
-    for p in o.data.polygons: p.use_smooth = smooth
-    o.parent = parent
-    o.scale = kw.get('scale', (1, 1, 1)); o.location = kw.get('loc', (0, 0, 0))
-    if 'rot' in kw: o.rotation_euler = kw['rot']
-    return o
+def ll(lat, lon): return Vector((math.cos(lat) * math.cos(lon), math.cos(lat) * math.sin(lon), math.sin(lat)))
 
 
-def height(p, seed, amp):
-    """How far the ground at direction p (a unit vector) is pushed out, in planet radii."""
-    q = p * 1.7 + Vector((seed * 1.37, seed * 0.61, seed * 2.11))
-    return amp * (noise.noise(q) + 0.5 * noise.noise(q * 2.3))
-
-
-def ground(p, B, seed):
-    h = height(p, seed, B['amp'])
-    return 1.0 + (max(h, B['sea'] * B['amp'] * 1.5) if B['sea'] > -5 else h)
-
-
-def planet(B, seed, parent):
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4, radius=1)
-    o = bpy.context.object; me = o.data; o.parent = parent
-    sea = B['sea'] * B['amp'] * 1.5
-    hs = []
-    for v in me.vertices:
-        p = v.co.normalized(); h = height(p, seed, B['amp']); hs.append(h)
-        v.co = p * (1.0 + (max(h, sea) if B['sea'] > -5 else h))
-    ca = me.color_attributes.new(name='Col', type='BYTE_COLOR', domain='CORNER')
-    r = random.Random(seed * 7 + 1)
-    for poly in me.polygons:
-        poly.use_smooth = False
-        h = sum(hs[i] for i in poly.vertices) / 3; c = poly.center.normalized()
-        if B['sea'] > -5 and h <= sea + 1e-4 or (B['lat'] is not None and c.z < B['lat']):
-            col = B['water']; k = 0.92 + 0.16 * r.random()
-        else:
-            t = (h / (B['amp'] * 1.5) + 1) / 2 + 0.22 * noise.noise(c * 4.1 + Vector((seed, 0, 0)))
-            col = B['cols'][0 if t < 0.42 else 1 if t < 0.62 else 2]; k = 0.90 + 0.2 * r.random()
-        for li in poly.loop_indices: ca.data[li].color = (min(1, col[0] * k), min(1, col[1] * k), min(1, col[2] * k), 1.0)
-    return o
-
-
-def stand(holder, lat, lon, B, seed, sink=0.0, turn=0.0):
-    """Put an empty on the ground at (lat, lon), its Z along the surface normal."""
-    p = Vector((math.cos(lat) * math.cos(lon), math.cos(lat) * math.sin(lon), math.sin(lat)))
-    holder.rotation_mode = 'QUATERNION'
-    holder.rotation_quaternion = p.to_track_quat('Z', 'Y') @ Matrix.Rotation(turn, 4, 'Z').to_quaternion()
-    holder.location = p * (ground(p, B, seed) - sink)
-    return p
-
-
-def empty(parent, coll):
-    e = bpy.data.objects.new('e', None); coll.objects.link(e); e.parent = parent; return e
-
-
-def props(biome, B, seed, root, coll, r):
-    def spot(lat0=-0.5, lat1=1.3, land=True):
-        for _ in range(60):
-            lat = math.asin(r.uniform(math.sin(lat0), math.sin(lat1))); lon = r.uniform(0, TAU)
-            p = Vector((math.cos(lat) * math.cos(lon), math.cos(lat) * math.sin(lon), math.sin(lat)))
-            wet = (B['sea'] > -5 and height(p, seed, B['amp']) <= B['sea'] * B['amp'] * 1.5 + 0.004) or (B['lat'] is not None and p.z < B['lat'] + 0.08)
-            if wet != land: return lat, lon
-        return lat, lon
-    def at(lat, lon, sink=0.0):
-        e = empty(root, coll); stand(e, lat, lon, B, seed, sink, 0.0 if lon == 0.0 else r.uniform(0, TAU)); return e
+def landmark(biome, parent, s=1.0):
+    """Each world's home, standing on z = 0 of `parent`, its door toward -Y. Returns the lanterns (they glow at night)."""
+    B = SKIN[biome]; e = empty(parent); glow = []
+    def lantern(x, y, z, r=0.035):
+        g = obj('ball', plain(B['glow'], emit=0.0, key=('lantern', biome, len(glow), id(parent))), e, loc=(x * s, y * s, z * s), scale=(r * s,) * 3, seg=10, rings=5); glow.append(g)
     if biome == 'snow':
-        e = at(0.92, 0.0, 0.02)                                                     # the igloo, near the pole, and its door
-        prim('ico', (0.95, 0.97, 1.0), e, sub=2, scale=(0.36, 0.36, 0.27))
-        prim('cube', (0.80, 0.86, 0.94), e, scale=(0.15, 0.2, 0.13), loc=(0, -0.33, 0.05)); prim('cube', (0.16, 0.12, 0.10), e, scale=(0.09, 0.03, 0.09), loc=(0, -0.44, 0.045))
-        for _ in range(9):
-            e = at(*spot()); s = r.uniform(0.07, 0.13); prim('ico', (0.97, 0.98, 1.0), e, sub=1, scale=(s, s, s * 0.7))
-        for _ in range(5):
-            e = at(*spot()); s = r.uniform(0.04, 0.06); prim('cone', (0.74, 0.88, 0.98), e, verts=5, scale=(s, s, r.uniform(0.18, 0.3)), loc=(0, 0, 0.1))
+        obj('ball', bricks(B['wall'][0], B['wall'][1], B['wall'][2], scale=9, coords='UV'), e, loc=(0, 0, 0), scale=(0.36 * s, 0.36 * s, 0.30 * s))
+        obj('cyl', bricks(B['wall'][0], B['wall'][1], B['wall'][2], scale=9), e, loc=(0, -0.33 * s, 0.07 * s), scale=(0.13 * s, 0.13 * s, 0.22 * s), rot=(math.pi / 2, 0, 0))
+        obj('cyl', plain((0.05, 0.04, 0.05), rough=0.9), e, loc=(0, -0.445 * s, 0.065 * s), scale=(0.09 * s, 0.09 * s, 0.01 * s), rot=(math.pi / 2, 0, 0))
+        lantern(-0.2, -0.42, 0.05); lantern(0.2, -0.42, 0.05)
     elif biome == 'forest':
-        e = at(0.92, 0.0, 0.0)                                                       # a cabin
-        prim('cube', (0.55, 0.36, 0.20), e, scale=(0.26, 0.22, 0.16), loc=(0, 0, 0.08)); prim('cone', (0.74, 0.22, 0.16), e, verts=4, scale=(0.24, 0.24, 0.14), loc=(0, 0, 0.23), rot=(0, 0, math.pi / 4))
-        for _ in range(26):
-            e = at(*spot()); s = r.uniform(0.06, 0.10); g = r.uniform(0.75, 1.0)
-            prim('cyl', (0.42, 0.28, 0.16), e, verts=5, scale=(s * 0.25, s * 0.25, 0.1), loc=(0, 0, 0.05))
-            prim('cone', (0.14 * g, 0.50 * g, 0.20 * g), e, verts=6, scale=(s, s, s * 2.6), loc=(0, 0, 0.1 + s * 1.3))
-        for _ in range(7):
-            e = at(*spot()); prim('cyl', (0.95, 0.92, 0.84), e, verts=6, scale=(0.018, 0.018, 0.06), loc=(0, 0, 0.03)); prim('ico', (0.88, 0.16, 0.14), e, sub=1, scale=(0.05, 0.05, 0.028), loc=(0, 0, 0.065))
+        obj('box', planks((0.52, 0.34, 0.20), (0.44, 0.28, 0.16), scale=9), e, loc=(0, 0, 0.13 * s), scale=(0.44 * s, 0.34 * s, 0.26 * s), bevel=0.02)
+        obj('cone', plain((0.70, 0.20, 0.16), rough=0.7), e, loc=(0, 0, 0.36 * s), scale=(0.36 * s, 0.30 * s, 0.22 * s), verts=4, rot=(0, 0, math.pi / 4), smooth=False)
+        obj('box', plain((0.24, 0.14, 0.08)), e, loc=(0, -0.172 * s, 0.085 * s), scale=(0.09 * s, 0.01 * s, 0.17 * s), bevel=0.0)
+        obj('box', plain((1.0, 0.80, 0.40), emit=1.5), e, loc=(0.13 * s, -0.172 * s, 0.15 * s), scale=(0.07 * s, 0.01 * s, 0.07 * s), bevel=0.0)
+        obj('box', bricks((0.5, 0.3, 0.26), (0.44, 0.26, 0.22), (0.2, 0.15, 0.14), scale=10), e, loc=(0.12 * s, 0.06 * s, 0.44 * s), scale=(0.07 * s, 0.07 * s, 0.2 * s), bevel=0.0)
+        lantern(-0.12, -0.2, 0.2); lantern(0.26, -0.2, 0.05)
     elif biome == 'desert':
-        e = at(0.92, 0.0, 0.0); prim('cone', (0.88, 0.70, 0.40), e, verts=4, scale=(0.34, 0.34, 0.30), loc=(0, 0, 0.15))   # a pyramid
-        for _ in range(11):
-            e = at(*spot()); h = r.uniform(0.14, 0.24); g = (0.22, 0.56, 0.26)
-            prim('cyl', g, e, verts=6, scale=(0.035, 0.035, h), loc=(0, 0, h / 2))
-            prim('cyl', g, e, verts=6, scale=(0.025, 0.025, h * 0.45), loc=(0.07, 0, h * 0.62)); prim('cyl', g, e, verts=6, scale=(0.025, 0.025, 0.06), loc=(0.045, 0, h * 0.42), rot=(0, math.pi / 2, 0))
-        for _ in range(10):
-            e = at(*spot()); s = r.uniform(0.05, 0.11); prim('ico', (0.62, 0.42, 0.28), e, sub=1, scale=(s, s * 0.8, s * 0.6))
+        obj('cone', bricks(B['wall'][0], B['wall'][1], B['wall'][2], scale=9, coords='Object'), e, loc=(0, 0, 0.21 * s), scale=(0.40 * s, 0.40 * s, 0.42 * s), verts=4, rot=(0, 0, math.pi / 4), smooth=False)
+        obj('box', plain((0.08, 0.06, 0.05)), e, loc=(0, -0.27 * s, 0.06 * s), scale=(0.08 * s, 0.04 * s, 0.12 * s), bevel=0.0)
+        lantern(-0.14, -0.33, 0.04); lantern(0.14, -0.33, 0.04)
     elif biome == 'lava':
-        e = at(0.92, 0.0, 0.0)                                                       # the volcano
-        prim('cone', (0.24, 0.20, 0.21), e, verts=8, top=0.35, scale=(0.42, 0.42, 0.36), loc=(0, 0, 0.18)); prim('cyl', (1.0, 0.50, 0.08), e, verts=8, scale=(0.14, 0.14, 0.02), loc=(0, 0, 0.365))
-        for _ in range(14):
-            e = at(*spot()); s = r.uniform(0.04, 0.07); prim('cone', (0.16, 0.14, 0.16), e, verts=5, scale=(s, s, r.uniform(0.16, 0.34)), loc=(0, 0, 0.1))
-        for _ in range(6):
-            e = at(*spot()); s = r.uniform(0.03, 0.05); prim('ico', (1.0, 0.62, 0.12), e, sub=1, scale=(s, s, s), loc=(0, 0, 0.03))
+        rock = noisy([(0.3, (0.10, 0.09, 0.10)), (0.7, (0.30, 0.25, 0.24))], scale=6, bump=1.2, key='volcano')
+        obj('cone', rock, e, loc=(0, 0, 0.19 * s), scale=(0.46 * s, 0.46 * s, 0.38 * s), verts=20, top=0.34)
+        obj('cyl', plain((1.0, 0.42, 0.04), emit=9.0), e, loc=(0, 0, 0.372 * s), scale=(0.15 * s, 0.15 * s, 0.02 * s))
+        obj('cyl', plain((0.05, 0.04, 0.05)), e, loc=(0, -0.40 * s, 0.07 * s), scale=(0.08 * s, 0.08 * s, 0.02 * s), rot=(math.pi / 2 - 0.5, 0, 0))
+        lantern(-0.2, -0.46, 0.04); lantern(0.2, -0.46, 0.04)
     elif biome == 'candy':
-        for k in range(12):
-            e = at(*spot()); h = r.uniform(0.16, 0.26); c = CAST[k % len(CAST)]
-            prim('cyl', (0.98, 0.98, 0.98), e, verts=6, scale=(0.014, 0.014, h), loc=(0, 0, h / 2)); prim('cyl', c, e, verts=10, scale=(0.09, 0.09, 0.03), loc=(0, 0, h + 0.05), rot=(math.pi / 2, 0, 0))
-        for k in range(12):
-            e = at(*spot()); s = r.uniform(0.06, 0.11); c = CAST[(k + 3) % len(CAST)]; prim('ico', c, e, sub=1, scale=(s, s, s * 0.85), loc=(0, 0, s * 0.3))
-    else:                                                                           # ocean: islands with palms, a lighthouse
-        e = at(0.92, 0.0, 0.0); prim('cyl', (0.96, 0.96, 0.94), e, verts=8, scale=(0.06, 0.06, 0.34), loc=(0, 0, 0.17)); prim('cyl', (0.86, 0.18, 0.16), e, verts=8, scale=(0.064, 0.064, 0.07), loc=(0, 0, 0.2))
-        prim('cone', (0.86, 0.18, 0.16), e, verts=8, scale=(0.08, 0.08, 0.08), loc=(0, 0, 0.42)); prim('ico', (1.0, 0.92, 0.5), e, sub=1, scale=(0.045, 0.045, 0.045), loc=(0, 0, 0.36))
-        for _ in range(14):
-            e = at(*spot()); h = r.uniform(0.16, 0.24)
-            prim('cyl', (0.56, 0.40, 0.22), e, verts=5, scale=(0.018, 0.018, h), loc=(0, 0, h / 2))
-            for k in range(5): prim('cone', (0.18, 0.60, 0.24), e, verts=4, scale=(0.03, 0.1, 0.015), loc=(0.07 * math.cos(k * TAU / 5), 0.07 * math.sin(k * TAU / 5), h), rot=(0, 0, k * TAU / 5 + math.pi / 2))
+        obj('box', plain((0.62, 0.36, 0.18), rough=0.8), e, loc=(0, 0, 0.13 * s), scale=(0.40 * s, 0.32 * s, 0.26 * s), bevel=0.03)
+        obj('cone', plain((0.99, 0.97, 0.95), rough=0.4), e, loc=(0, 0, 0.36 * s), scale=(0.34 * s, 0.29 * s, 0.22 * s), verts=4, rot=(0, 0, math.pi / 4), smooth=False)
+        for k, c in enumerate(kit.CAST[:5]): obj('ball', plain(c, rough=0.3), e, loc=((-0.16 + 0.08 * k) * s, -0.165 * s, 0.25 * s), scale=(0.025 * s,) * 3, seg=8, rings=4)
+        obj('box', plain((0.90, 0.30, 0.40)), e, loc=(0, -0.162 * s, 0.085 * s), scale=(0.09 * s, 0.01 * s, 0.17 * s), bevel=0.0)
+        lantern(-0.24, -0.2, 0.05); lantern(0.24, -0.2, 0.05)
+    else:
+        obj('cone', bricks(B['wall'][0], B['wall'][1], B['wall'][2], scale=8, coords='Object'), e, loc=(0, 0, 0.30 * s), scale=(0.13 * s, 0.13 * s, 0.60 * s), verts=16, top=0.7)
+        obj('cyl', plain((0.80, 0.16, 0.14)), e, loc=(0, 0, 0.30 * s), scale=(0.118 * s, 0.118 * s, 0.10 * s))
+        obj('cyl', plain((0.2, 0.2, 0.22)), e, loc=(0, 0, 0.61 * s), scale=(0.12 * s, 0.12 * s, 0.02 * s))
+        obj('cone', plain((0.80, 0.16, 0.14)), e, loc=(0, 0, 0.76 * s), scale=(0.11 * s, 0.11 * s, 0.10 * s))
+        lantern(0, 0, 0.67, 0.07); lantern(-0.12, -0.14, 0.04)
+    return e, glow
 
 
-class Creature:
-    def __init__(self, root, coll, r, B, seed, col, big):
-        self.B, self.seed = B, seed
-        self.axis = Vector((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1) * 0.6)).normalized()
+def scatter(biome, put, r, n):
+    """The world's smaller things; put(make) stands one somewhere on dry ground."""
+    for k in range(n):
+        if biome == 'snow':
+            if k % 3: put(lambda e: kit.tree(e, r.uniform(0.6, 0.9), r.uniform(0.8, 1.0), True))
+            else: put(lambda e: obj('ball', plain((0.93, 0.95, 0.98), rough=0.7), e, loc=(0, 0, 0.02), scale=(r.uniform(0.07, 0.12),) * 2 + (0.06,)))
+        elif biome == 'forest':
+            if k % 4: put(lambda e: kit.tree(e, r.uniform(0.6, 1.0), r.uniform(0.75, 1.05)))
+            else: put(lambda e: (obj('cyl', plain((0.94, 0.90, 0.82)), e, loc=(0, 0, 0.035), scale=(0.02, 0.02, 0.07), verts=8), obj('ball', plain((0.86, 0.16, 0.14), rough=0.4), e, loc=(0, 0, 0.075), scale=(0.06, 0.06, 0.035))))
+        elif biome == 'desert':
+            if k % 2:
+                def cactus(e):
+                    g = plain((0.20, 0.52, 0.24), rough=0.7); h = r.uniform(0.16, 0.26)
+                    obj('cyl', g, e, loc=(0, 0, h / 2), scale=(0.035, 0.035, h), verts=10); obj('ball', g, e, loc=(0, 0, h), scale=(0.035,) * 3)
+                    obj('cyl', g, e, loc=(0.075, 0, h * 0.62), scale=(0.024, 0.024, h * 0.4), verts=8); obj('cyl', g, e, loc=(0.045, 0, h * 0.44), scale=(0.024, 0.024, 0.07), rot=(0, math.pi / 2, 0), verts=8)
+                put(cactus)
+            else: put(lambda e: obj('ball', noisy([(0.3, (0.5, 0.32, 0.2)), (0.7, (0.7, 0.5, 0.34))], scale=8, bump=1, key='rockd'), e, loc=(0, 0, 0.02), scale=(r.uniform(0.05, 0.1), r.uniform(0.05, 0.09), 0.05), seg=10, rings=5, smooth=False))
+        elif biome == 'lava':
+            if k % 3: put(lambda e: obj('cone', noisy([(0.3, (0.08, 0.07, 0.08)), (0.7, (0.26, 0.22, 0.22))], scale=7, bump=1.2, key='spire'), e, loc=(0, 0, 0.1), scale=(r.uniform(0.04, 0.07),) * 2 + (r.uniform(0.2, 0.36),), verts=6, smooth=False))
+            else: put(lambda e: obj('cone', plain((1.0, 0.55, 0.10), emit=5.0), e, loc=(0, 0, 0.05), scale=(0.03, 0.03, 0.12), verts=5, smooth=False))
+        elif biome == 'candy':
+            c = kit.CAST[k % len(kit.CAST)]
+            if k % 2: put(lambda e: (obj('cyl', plain((0.98, 0.98, 0.98)), e, loc=(0, 0, 0.11), scale=(0.012, 0.012, 0.22), verts=8), obj('cyl', plain(c, rough=0.25), e, loc=(0, 0, 0.26), scale=(0.085, 0.085, 0.03), rot=(math.pi / 2, 0, r.uniform(0, 3)))))
+            else: put(lambda e: obj('ball', plain(c, rough=0.2), e, loc=(0, 0, 0.03), scale=(r.uniform(0.06, 0.1),) * 2 + (0.075,)))
+        else:
+            def palm(e):
+                h = r.uniform(0.2, 0.3); obj('cyl', plain((0.50, 0.36, 0.20)), e, loc=(0, 0, h / 2), scale=(0.02, 0.02, h), verts=8, rot=(0.12, 0, 0))
+                for j in range(6): obj('ball', plain((0.18, 0.58, 0.24), rough=0.6), e, loc=(0.09 * math.cos(j * TAU / 6), 0.09 * math.sin(j * TAU / 6) - 0.03, h - 0.01), scale=(0.11, 0.035, 0.015), rot=(0, 0.35, j * TAU / 6), seg=8, rings=4)
+            put(palm)
+
+
+def dry(biome, p):
+    if biome == 'snow': return p.z > -0.12
+    return True
+
+
+class Walker:
+    """A sprout walking its own great circle on a small world, one hop every other beat."""
+
+    def __init__(self, root, r, col, biome, k):
+        self.axis = Vector((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1) * 0.5)).normalized()
+        if biome == 'snow': self.axis = Vector((r.gauss(0, 0.3), r.gauss(0, 0.3), 1)).normalized()      # keep to the snow, off the sea
         p = Vector((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1))); self.p0 = (p - self.axis * p.dot(self.axis)).normalized()
-        self.th0 = r.uniform(0, TAU); self.step = r.uniform(0.16, 0.26) * r.choice([-1, 1]); self.s = (0.125 if not big else 0.155) * r.uniform(0.92, 1.12)
-        self.even = r.random() < 0.5; self.hop = r.uniform(0.08, 0.14)
-        self.e = empty(root, coll); self.e.rotation_mode = 'QUATERNION'
-        s = self.s
-        self.body = prim('ico', col, self.e, smooth=True, sub=2, scale=(s, s, s * 0.92), loc=(0, 0, s * 0.9))
-        for sx in (-1, 1):
-            prim('ico', (1, 1, 1), self.e, smooth=True, sub=2, scale=(s * 0.36,) * 3, loc=(sx * s * 0.40, s * 0.78, s * 1.22))
-            prim('ico', (0.02, 0.02, 0.03), self.e, smooth=True, sub=1, scale=(s * 0.17,) * 3, loc=(sx * s * 0.44, s * 1.07, s * 1.24))
-            prim('ico', (col[0] * 0.5, col[1] * 0.5, col[2] * 0.5), self.e, smooth=True, sub=1, scale=(s * 0.3, s * 0.42, s * 0.2), loc=(sx * s * 0.45, s * 0.25, s * 0.1))
+        if biome == 'snow': self.p0 = (self.p0 * 0.75 + self.axis * 0.66).normalized()
+        self.th0 = r.uniform(0, TAU); self.step = r.uniform(0.20, 0.30) * r.choice([-1, 1]); self.even = k % 2 == 0
+        self.c = Sprout(col, 0.105 * r.uniform(0.92, 1.12), root, r.randrange(999))
 
-    def pose(self, u, beat):
-        """u: 0..1 through this beat's hop (-1: standing); beat: how many beats have gone by."""
-        moving = u >= 0 and (beat % 2 == 0) == self.even
-        done = (beat + (1 if (beat % 2 == 0) != self.even else 0)) // 2             # this creature's finished hops
-        e = (u * u * (3 - 2 * u)) if moving else 0.0
-        th = self.th0 + self.step * (done + e)
-        p = Matrix.Rotation(th, 3, self.axis) @ self.p0
-        fwd = self.axis.cross(p).normalized() * (1 if self.step > 0 else -1); right = fwd.cross(p).normalized()
-        up = math.sin(math.pi * u) if moving else 0.0
-        land = math.exp(-((u - 1.0) / 0.12) ** 2) if moving else 0.0
-        self.e.location = p * (ground(p, self.B, self.seed) + self.hop * up)
-        self.e.rotation_quaternion = Matrix((right, fwd, p)).transposed().to_quaternion()
-        sq = 1 + 0.20 * up - 0.22 * land
-        self.e.scale = (1 / math.sqrt(sq), 1 / math.sqrt(sq), sq)
+    def pose(self, i, hop, beat):
+        moving = hop >= 0 and (beat % 2 == 0) == self.even
+        done = (beat + (1 if (beat % 2 == 0) != self.even else 0)) // 2
+        u = min(hop, 1.0) if moving else 0.0; e = u * u * (3 - 2 * u)
+        p = Matrix.Rotation(self.th0 + self.step * (done + e), 3, self.axis) @ self.p0
+        proj = self.axis - p * self.axis.dot(p)
+        fwd = (self.axis.cross(p) if proj.length < 1e-4 else self.axis.cross(p)).normalized() * (1 if self.step > 0 else -1); right = fwd.cross(p).normalized()
+        up = math.sin(math.pi * u) if moving else 0.0; land = math.exp(-((hop - 1.0) / 0.12) ** 2) if moving else 0.0
+        self.c.root.location = p * (1.0 + 0.11 * up); self.c.root.rotation_quaternion = Matrix((right, fwd, p)).transposed().to_quaternion()
+        self.c.pose(i, up=up, land=land, look=(0.3, 0.2))
+
+
+def build_world(biome, seed, centre, hero):
+    r = random.Random(seed); B = SKIN[biome]
+    tilt = empty(None, centre); tilt.rotation_mode = 'XYZ'; tilt.rotation_euler = (math.radians(-30), math.radians(r.uniform(-8, 8)), 0)
+    root = empty(tilt); root.rotation_mode = 'XYZ'
+    obj('ball', B['skin'](), root, seg=64, rings=32)
+    h = empty(root); at_dir(h, ll(0.95, 0.0), 0.995, math.pi / 2 + math.pi)       # the landmark near the pole, its door toward longitude 0... facing down the slope
+    lm, glow = landmark(biome, h, 1.0)
+    def put(make):
+        for _ in range(40):
+            p = ll(math.asin(r.uniform(-0.55, 0.97)), r.uniform(0, TAU))
+            if dry(biome, p) and (p - ll(0.95, 0.0)).length > 0.55: break
+        e = empty(root); at_dir(e, p, 0.995, r.uniform(0, TAU)); make(e)
+    scatter(biome, put, r, 16 if hero else 9)
+    cols = r.sample(kit.CAST, 6)
+    cast = [Walker(root, r, cols[k], biome, k) for k in range(6 if hero else 4)]
+    lamp = bpy.data.lights.new('home', 'POINT'); lamp.color = B['glow']; lamp.energy = 0.0; lamp.shadow_soft_size = 0.05
+    lo = bpy.data.objects.new('home', lamp); bpy.context.scene.collection.objects.link(lo); lo.parent = h; lo.location = (0, -0.5, 0.25)
+    return dict(tilt=tilt, root=root, cast=cast, glow=glow, lamp=lamp, centre=Vector(centre), biome=biome)
+
+
+def build_ground(biome, others, seed):
+    """Down on the world: the top of a big ball, the landmark behind a campfire, sprouts in a ring round the fire."""
+    r = random.Random(seed + 77); B = SKIN[biome]
+    base = empty(None, GROUND)
+    g = obj('ball', noisy(B['ground'][0], scale=B['ground'][1], bump=0.6, rough=0.85, key=('ground', biome)), base, loc=(0, 0, -GR), scale=(GR,) * 3, seg=96, rings=48)
+    def on(x, y): return Vector((x, y, math.sqrt(GR * GR - x * x - y * y) - GR))
+    def stand(e, x, y, turn=0.0):
+        p = on(x, y); n = (p + Vector((0, 0, GR))).normalized(); e.location = p; e.rotation_quaternion = n.to_track_quat('Z', 'Y') @ Matrix.Rotation(turn, 4, 'Z').to_quaternion()
+    h = empty(base); stand(h, 0.55, 2.3, 0.0); lm, glow = landmark(biome, h, 2.6)
+    fire = kit.campfire(base, 1.5); fire.location = on(0, 0)
+    def put(make):
+        for _ in range(60):
+            a = r.uniform(0, TAU); d = r.uniform(1.5, 4.6); x, y = d * math.cos(a), d * math.sin(a) + 1.0
+            if (Vector((x, y)) - Vector((0.55, 2.3))).length > 1.6 and not (abs(x) < 1.2 and -3.2 < y < 0.8): break
+        e = empty(base); stand(e, x, y, r.uniform(0, TAU)); e.scale = (2.4,) * 3; make(e)
+    scatter(biome, put, r, 22)
+    cols = r.sample(kit.CAST, 7); ring = []
+    for k in range(6):                                                              # round the fire, all facing it (the near side left open for the camera)
+        a = math.radians(-40 + k * 52); x, y = 0.66 * math.cos(a), 0.66 * math.sin(a)
+        c = Sprout(cols[k], 0.135 * r.uniform(0.9, 1.15), base, r.randrange(999)); p = on(x, y)
+        f = Vector((-x, -y, 0)).normalized(); c.root.rotation_quaternion = Matrix((f.cross(Vector((0, 0, 1))), f, Vector((0, 0, 1)))).transposed().to_quaternion()
+        ring.append((c, p))
+    sky = []
+    for k, (b, (dx, dz, rad)) in enumerate(zip(others, ((-13, 13, 3.2), (11, 16, 2.4), (2, 21, 1.8)))):   # the other worlds, up in the sky
+        s = obj('ball', SKIN[b]['skin'](), base, loc=(dx, 46, dz), scale=(rad,) * 3, seg=48, rings=24); sky.append(s)
+    return dict(base=base, fire=fire, ring=ring, glow=glow, sky=sky)
+
+
+def build_home(biome, seed):
+    """Inside: a round room under a dome, a fireplace, a couch, a rug, a cake; sprouts on the couch and the rug."""
+    r = random.Random(seed + 99); B = SKIN[biome]; base = empty(None, HOME)
+    obj('cyl', planks((0.56, 0.38, 0.22), (0.48, 0.31, 0.18), scale=3.2), base, loc=(0, 0, -0.05), scale=(3.0, 3.0, 0.1), verts=48)
+    dome = obj('ball', bricks(B['wall'][0], B['wall'][1], B['wall'][2], scale=20, coords='UV', bump=0.8), base, loc=(0, 0, 0), scale=(2.9, 2.9, 2.5), seg=64, rings=32)
+    rug = obj('cyl', plain((0.20, 0.30, 0.62), rough=0.95), base, loc=(0, -0.1, 0.012), scale=(1.25, 1.0, 0.02), verts=40)
+    obj('torus', plain((0.86, 0.72, 0.36), rough=0.9), base, loc=(0, -0.1, 0.02), scale=(1.12, 0.9, 0.3), minor=0.02)
+    fp = empty(base, (-0.95, 1.75, 0)); fp.rotation_mode = 'XYZ'; fp.rotation_euler = (0, 0, -0.38)          # the fireplace, back left
+    stone = bricks((0.46, 0.34, 0.30), (0.38, 0.28, 0.25), (0.14, 0.11, 0.10), scale=7, coords='Object')
+    obj('box', stone, fp, loc=(0, 0.1, 0.42), scale=(0.95, 0.42, 0.84), bevel=0.02); obj('box', stone, fp, loc=(0, 0.15, 1.3), scale=(0.5, 0.3, 1.2), bevel=0.02)
+    obj('box', plain((0.02, 0.02, 0.02), rough=1), fp, loc=(0, -0.105, 0.30), scale=(0.56, 0.03, 0.44), bevel=0.0)
+    fire = kit.campfire(fp, 1.5); fire.location = (0, -0.16, 0.06)
+    couch = empty(base, (0.55, 1.15, 0)); couch.rotation_mode = 'XYZ'; couch.rotation_euler = (0, 0, 0.32); red = plain((0.70, 0.16, 0.16), rough=0.9, sheen=0.5)
+    obj('box', red, couch, loc=(0, 0, 0.19), scale=(1.3, 0.62, 0.26), bevel=0.08); obj('box', red, couch, loc=(0, 0.26, 0.48), scale=(1.3, 0.16, 0.5), bevel=0.08)
+    for sx in (-1, 1): obj('box', red, couch, loc=(sx * 0.66, 0, 0.32), scale=(0.16, 0.62, 0.44), bevel=0.07)
+    tb = empty(base, (0, -0.15, 0)); wood = planks((0.34, 0.22, 0.13), (0.28, 0.18, 0.10), scale=8)
+    obj('cyl', wood, tb, loc=(0, 0, 0.2), scale=(0.42, 0.42, 0.04), verts=32); obj('cyl', wood, tb, loc=(0, 0, 0.1), scale=(0.06, 0.06, 0.2), verts=12)
+    obj('cyl', plain((0.98, 0.94, 0.86), rough=0.5), tb, loc=(0, 0, 0.27), scale=(0.2, 0.2, 0.1), verts=32); obj('cyl', plain((0.96, 0.44, 0.56), rough=0.4), tb, loc=(0, 0, 0.325), scale=(0.205, 0.205, 0.02), verts=32)
+    obj('cyl', plain((0.3, 0.6, 0.9)), tb, loc=(0, 0, 0.37), scale=(0.012, 0.012, 0.08), verts=8); obj('cone', plain((1.0, 0.8, 0.3), emit=20.0), tb, loc=(0, 0, 0.43), scale=(0.016, 0.016, 0.05), verts=6)
+    sh = empty(base, (-1.35, 0.55, 0)); sh.rotation_mode = 'XYZ'; sh.rotation_euler = (0, 0, -1.15)               # a bookshelf, right
+    obj('box', wood, sh, loc=(0, 0, 0.6), scale=(0.8, 0.26, 1.2), bevel=0.02)
+    for row in range(3):
+        x = -0.32
+        while x < 0.3:
+            wdt = r.uniform(0.05, 0.09); obj('box', plain(r.choice(kit.CAST), rough=0.6), sh, loc=(x + wdt / 2, -0.11, 0.2 + row * 0.36 + 0.12), scale=(wdt, 0.12, r.uniform(0.2, 0.27)), bevel=0.0); x += wdt + 0.008
+    lp = empty(base, (1.05, 0.35, 0)); obj('cyl', plain((0.2, 0.18, 0.16)), lp, loc=(0, 0, 0.5), scale=(0.02, 0.02, 1.0), verts=8)
+    obj('cone', plain((1.0, 0.84, 0.52), emit=3.0), lp, loc=(0, 0, 1.05), scale=(0.2, 0.2, 0.24), verts=20, top=0.55)
+    ld = bpy.data.lights.new('lamp', 'POINT'); ld.color = (1.0, 0.82, 0.6); ld.energy = 110; ld.shadow_soft_size = 0.15
+    lo = bpy.data.objects.new('lamp', ld); bpy.context.scene.collection.objects.link(lo); lo.parent = lp; lo.location = (0, 0, 0.95)
+    cols = r.sample(kit.CAST, 8); cast = []
+    spots = [((0.28, 0.98, 0.33), 0.0), ((0.82, 1.16, 0.33), 0.0)] + [((0.78 * math.cos(a), -0.15 + 0.62 * math.sin(a), 0.02), None) for a in (math.radians(d) for d in (128, 176, 4, 52))]
+    for k, (p, face) in enumerate(spots):
+        c = Sprout(cols[k], (0.19 if k < 2 else 0.16) * r.uniform(0.92, 1.12), base, r.randrange(999)); c.root.location = p
+        f = Vector((0.31, -0.95, 0)) if face is not None else Vector((-p[0], -0.15 - p[1], 0)).normalized()
+        c.root.rotation_quaternion = Matrix((f.cross(Vector((0, 0, 1))), f, Vector((0, 0, 1)))).transposed().to_quaternion(); cast.append((c, Vector(p), k))
+    return dict(base=base, fire=fire, cast=cast, lamp=ld)
 
 
 def main():
     plan = json.load(open(sys.argv[1])); out = sys.argv[2]
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    sc = bpy.context.scene; coll = sc.collection
-    sc.render.engine = 'BLENDER_WORKBENCH'; sc.render.resolution_x, sc.render.resolution_y = plan['w'], plan['h']; sc.render.resolution_percentage = 100
-    sh = sc.display.shading; sh.light = 'STUDIO'; sh.color_type = 'VERTEX'; sh.show_shadows = False
-    sh.show_cavity = True; sh.cavity_type = 'BOTH'; sh.cavity_ridge_factor = 0.6; sh.cavity_valley_factor = 1.2
-    sh.show_specular_highlight = True; sh.show_object_outline = False
-    sc.display.render_aa = 'OFF'                                                    # hard pixels: the picture is scaled up 3x with no smoothing
+    sc = bpy.context.scene; sc.render.engine = 'CYCLES'
+    cy = sc.cycles; cy.device = 'CPU'; cy.samples = plan.get('samples', 10); cy.use_adaptive_sampling = False; cy.use_denoising = True; cy.max_bounces = 2; cy.caustics_reflective = False; cy.caustics_refractive = False
+    sc.render.threads_mode = 'AUTO'; sc.render.use_persistent_data = True
+    sc.render.resolution_x, sc.render.resolution_y = plan['w'], plan['h']; sc.render.resolution_percentage = 100
     sc.render.film_transparent = True; sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'
     sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
-    cam_d = bpy.data.cameras.new('cam'); cam_d.type = 'ORTHO'; cam = bpy.data.objects.new('cam', cam_d); coll.objects.link(cam); sc.camera = cam
-    cam.rotation_euler = (math.pi / 2, 0, 0)                                        # looks along +Y; X right, Z up
-    roots, casts, tilts = [], [], []
-    r0 = random.Random(plan['seed'])
-    for k, (pl, (x, z)) in enumerate(zip(plan['planets'], plan['centres'])):
-        B = BIOMES[pl['biome']]; r = random.Random(pl['seed'])
-        tilt = empty(None, coll); tilts.append(tilt); tilt.location = (x, 0, z); tilt.rotation_euler = (math.radians(-28), math.radians(r.uniform(-10, 10)), 0)   # the pole leans toward the camera
-        root = empty(tilt, coll); roots.append(root)
-        planet(B, pl['seed'], root); props(pl['biome'], B, pl['seed'], root, coll, r)
-        cols = r.sample(CAST, 6)
-        casts.append([Creature(root, coll, r, B, pl['seed'], cols[j], j == 0) for j in range(6)])
-        for j in range(pl.get('moons', 0)):                                         # little moons, far side to near side
-            m = prim('ico', (0.93, 0.94, 0.96), root, sub=1, scale=(0.12, 0.12, 0.12)); a = r.uniform(0, TAU)
-            m.location = (1.42 * math.cos(a), 1.42 * math.sin(a), r.uniform(-0.5, 0.5))
-    frames = plan.get('frames') or list(range(plan['n']))
-    for i in frames:
-        cx, cz, scale = plan['cam'][i]; cam.location = (cx, -30, cz); cam_d.ortho_scale = scale
-        for k, (root, cast) in enumerate(zip(roots, casts)):
-            g = 1.0 if k == plan['pick'] else plan['others'][i]                     # the worlds not picked shrink away
-            tilts[k].scale = (g, g, g); tilts[k].hide_render = g < 0.02
-            root.rotation_euler = (0, 0, plan['spin'][i])
-            u, beat = plan['hop'][i]
-            for c in cast: c.pose(u, beat)
+    w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; bg = w.node_tree.nodes['Background']
+    sun = bpy.data.lights.new('sun', 'SUN'); sun.angle = 0.12; so = bpy.data.objects.new('sun', sun); sc.collection.objects.link(so)
+    rim = bpy.data.lights.new('rim', 'SUN'); rim.color = (0.62, 0.52, 1.0); ro = bpy.data.objects.new('rim', rim); sc.collection.objects.link(ro); ro.rotation_euler = (math.radians(-60), 0, math.radians(150))
+    cd = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cd); sc.collection.objects.link(cam); sc.camera = cam; cam.rotation_mode = 'QUATERNION'; cd.clip_end = 500
+    def aim(loc, target, lens):
+        cam.location = loc; cam.rotation_quaternion = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y'); cd.lens = lens
+
+    pick = plan['pick']; worlds = plan['worlds']; seed = plan['seed']
+    centres = [(-1.42, 0, 1.5), (1.42, 0, 1.5), (-1.42, 0, -1.5), (1.42, 0, -1.5)]
+    W = [build_world(b, seed * 13 + 7 * k, centres[k], k == pick) for k, b in enumerate(worlds)]
+    G = build_ground(worlds[pick], [b for k, b in enumerate(worlds) if k != pick], seed)
+    Hm = build_home(worlds[pick], seed)
+    hero = W[pick]; hc = hero['centre']
+    grid_cam = (Vector((0, -47, -0.33)), Vector((0, 0, -0.33)), 150.0)
+    orbit_cam = (hc + Vector((0, -11.5, 1.6)), hc + Vector((0, 0, -0.02)), 76.0)
+    sm = lambda u: u * u * (3 - 2 * u)
+    meta = {}
+    for fr in plan['frames']:
+        i, shot, u, hop, beat, kick = fr['i'], fr['shot'], fr['u'], fr['hop'], fr['beat'], fr['kick']
+        space = shot in ('grid', 'fly', 'orbit', 'night')
+        for wd in W:
+            wd['tilt'].hide_render = not space or (shot == 'orbit' and wd is not hero)
+            for ch in wd['tilt'].children_recursive: ch.hide_render = wd['tilt'].hide_render
+        for st, on in ((G['base'], shot == 'ground'), (Hm['base'], shot == 'home')):
+            st.hide_render = not on
+            for ch in st.children_recursive: ch.hide_render = not on
+        if space:
+            night = shot == 'night'
+            sun.energy = 0.55 if night else 3.2; sun.color = (0.45, 0.58, 1.0) if night else (1.0, 0.97, 0.92); rim.energy = 1.0 if night else 1.1
+            so.rotation_euler = (math.radians(58), 0, math.radians(40 if night else -38)); so.hide_render = False; ro.hide_render = False
+            bg.inputs[0].default_value = (0.20, 0.22, 0.42, 1); bg.inputs[1].default_value = 0.12 if night else 0.45
+            spin = -math.pi / 2 + 0.2 + TAU * (i - plan['f_orbit']) / plan['turn']        # the landmark faces us as we arrive, and again at the end
+            for wd in W:
+                wd['root'].rotation_euler = (0, 0, spin)
+                for c in wd['cast']: c.pose(i, hop, beat)
+                for g in wd['glow']: g.active_material.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 30.0 if night else 0.0
+                wd['lamp'].energy = 60.0 if night else 0.0
+            if shot == 'grid': aim(*grid_cam)
+            elif shot == 'fly':
+                e = sm(u); aim(grid_cam[0].lerp(orbit_cam[0], e), grid_cam[1].lerp(orbit_cam[1], e), grid_cam[2] + (orbit_cam[2] - grid_cam[2]) * e)
+            elif shot == 'orbit': aim(orbit_cam[0] + Vector((0.5 * (u - 0.5), 1.0 * u, 0)), orbit_cam[1], orbit_cam[2] + 8 * u)
+            else:
+                e = sm(min(1.0, u / 0.7)); aim(orbit_cam[0].lerp(grid_cam[0], e), orbit_cam[1].lerp(grid_cam[1], e), orbit_cam[2] + (grid_cam[2] - orbit_cam[2]) * e)
+            if shot in ('grid', 'fly', 'night'):
+                bpy.context.view_layer.update(); row = []                 # the camera has just moved: its matrix is stale until this
+                for wd in W:
+                    c = world_to_camera_view(sc, cam, wd['centre']); e2 = world_to_camera_view(sc, cam, wd['centre'] + Vector((1, 0, 0)))
+                    row.append([c.x, 1 - c.y, abs(e2.x - c.x)])
+                meta[str(i)] = row
+        elif shot == 'ground':
+            sun.energy = 0.9; sun.color = (1.0, 0.62, 0.42); so.rotation_euler = (math.radians(78), 0, math.radians(-62)); so.hide_render = False; rim.energy = 0.7; ro.hide_render = False
+            bg.inputs[0].default_value = (0.16, 0.14, 0.34, 1); bg.inputs[1].default_value = 0.6
+            kit.flicker(G['fire'], i, kick)
+            for k, (c, p) in enumerate(G['ring']):                                  # they hop round the fire in turn: a wave going round the ring
+                mine = hop >= 0 and beat % 3 == k % 3
+                uu = min(hop, 1.0) if mine else 0.0; upv = math.sin(math.pi * uu) if mine else 0.0
+                land = math.exp(-((hop - 1.0) / 0.12) ** 2) if mine else 0.0
+                c.root.location = p + Vector((0, 0, 0.22 * upv))
+                c.pose(i, up=upv, land=land, bob=(max(0.0, 1 - 3 * hop) if hop >= 0 and not mine else 0.0), look=(0, -0.2), wave=upv)
+            for g in G['glow']: g.active_material.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 20.0
+            aim(GROUND + Vector((-0.5 + 0.9 * u, -2.7 + 0.3 * u, 0.72 + 0.06 * u)), GROUND + Vector((0.1, 0.45, 0.42)), 31 + 2 * u)
+        else:
+            so.hide_render = True; ro.hide_render = True; bg.inputs[0].default_value = (0.30, 0.22, 0.18, 1); bg.inputs[1].default_value = 0.55
+            kit.flicker(Hm['fire'], i, kick); Hm['lamp'].energy = 110 * (1 + 0.1 * kick)
+            for c, p, k in Hm['cast']:
+                mine = hop >= 0 and k >= 2 and beat % 3 == k % 3                    # the ones on the rug hop in turn; the couch nods
+                uu = min(hop, 1.0) if mine else 0.0; upv = math.sin(math.pi * uu) if mine else 0.0
+                c.root.location = p + Vector((0, 0, 0.16 * upv))
+                c.pose(i, up=upv, land=(math.exp(-((hop - 1.0) / 0.12) ** 2) if mine else 0.0), bob=(max(0.0, 1 - 2.5 * hop) if hop >= 0 and not mine else 0.0), look=(0.0, -0.5 if k >= 2 else -0.3), wave=upv * (k % 2))
+            aim(HOME + Vector((0.15 - 0.25 * u, -2.05 + 0.2 * u, 1.62 - 0.08 * u)), HOME + Vector((0.05, 0.55, 0.32)), 18.5 + 1.5 * u)
         sc.render.filepath = os.path.join(out, 'f%05d.png' % i)
         bpy.ops.render.render(write_still=True)
-        print('frame', i, flush=True)
+        print('frame', i, shot, flush=True)
+    json.dump(meta, open(os.path.join(out, 'meta.json'), 'w'))
 
 
 if __name__ == '__main__':

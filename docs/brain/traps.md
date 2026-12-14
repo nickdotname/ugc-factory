@@ -327,3 +327,12 @@ field turned out to slide at a constant 10 px a frame with a still texture insid
 Then measure the finished video the same way and put those numbers in the test. And look at a contact sheet of any
 figure before it goes into a field: the first animal had legs thinner than the strokes it was meant to be seen through.
 
+## 3D that looks like a programmer made it (2026-12-14)
+Blender's Workbench engine (flat shading, no cast light) with untextured primitives reads as a tech demo however it is
+graded, and one object turning under a caption is not a video. Both failed with Dylan the day they were made (planet's
+first cut; he said the same of what.if.town). What it took: **Cycles** (it runs on the runners' CPUs: ~3 s a picture at
+270 x 480 with 8 samples and the denoiser; EEVEE through software GL is three times slower), **a texture on every
+surface** (procedural shader nodes cost nothing), **a designed character** with eyes that blink and look, and **a shot
+list**: five or six shots of 2 to 3 s, each with something happening in it, cut on beats. Render small and at 15 pictures
+a second and scale up with hard pixels: it is the look, and it is what makes Cycles affordable.
+

@@ -278,17 +278,31 @@ Classic (`studio/lowpoly_video.py`, the fallback): a "what if" story told in big
 - **notes `set: poster`** (the four text pages, **weight 0: off**): the same thought cut at its heaviest word (`heavy()`): the words before it small, the word itself in capitals as wide as the column, the rest in small spaced capitals. Still one still card on the page's own gradient. Off until Dylan says so (2026-12-01: these pages stay the plain card).
 
 ## planet
-`studio/planet_video.py` + `studio/planet/world.py`, for what.if.town (trial, **paused** in nightly.yaml until Dylan has seen
-the sample; 2026-12-14, after an @miniworldsim reel he sent). 0 to ~3 s: "choose a planet", four worlds in a 2 x 2
-numbered 01-04, turning, a yellow cursor stepping round them on the beat; on the first beat 2.8 s in the cursor stops,
-the other three shrink away and the camera goes to the one picked (0.55 s); then "planet 0N", the world two thirds of
-the width, its landmark facing us as we arrive, two lines about life there coming in on beats, and a closing line for
-the last ~2.6 s ("room for one more."). Creatures (a ball, two eyes, two feet) walk their own great circles, one hop a
-beat, half of them on the even beats and half on the odd. Worlds (`world`, the freshness subject): snow (igloo, a sea
-below a latitude), forest (cabin, trees, lakes), desert (pyramid, cacti), lava (volcano, lava seas), candy (lollipops,
-gumdrops), ocean (lighthouse, palms). Everything is primitives pushed by noise and coloured face by face: no assets.
-Blender draws 360 x 640 with no smoothing on a transparent sky (0.14 s a frame after an 8 s build); the host lights
-each world as a ball (a day and a night side), deepens the colour, lays it over a nebula and twinkling stars, cuts to
-32 levels a channel with an ordered dither and scales up 3x with hard pixels; words are set in the same pixels. Knob
-`sky` (violet, teal, dusk). `plan.caption` is the first line. Under 9 s, or with no `bpy`, exits 3. Captions
-captions/planet.txt. tests/test_planet.py checks the timeline, the lines' fit and (where bpy is) a drawn frame.
+`studio/planet_video.py` + `studio/planet/world.py` + `studio/planet/kit.py`, for what.if.town (trial, **paused** in
+nightly.yaml until Dylan passes a sample). After an @miniworldsim reel he sent (2026-12-14). The first cut (Workbench,
+flat-shaded primitives, one planet turning under three lines) he threw out the same day: "not NEARLY on par with the
+videos that go viral", "not enough scenes or things actually going on". Rebuilt on **Cycles** as a six-shot story, every
+cut on a beat:
+| shot | what happens | length |
+|---|---|---|
+| grid | "choose a planet": four worlds in a 2 x 2, numbered, turning, sprouts hopping round them; a yellow cursor steps from world to world on the beat | ~2.4 s |
+| fly | the cursor stops, the camera goes to that world | 0.6 s |
+| orbit | "planet 0N" up close, its home facing us, then a line about the place | ~2.3 s |
+| ground | on the surface at dusk: the home, a campfire, six sprouts hopping round it in turn, the other three worlds in the sky | ~3 s |
+| home | inside a round brick room: fireplace, couch, lamp, a cake with a candle; sprouts nod on the couch and hop on the rug | ~3 s |
+| night | back out at night, every world's lanterns lit, the camera pulling back to all four; the closing line in yellow | ~3 s |
+**The kit** (`kit.py`): every surface is a procedural Cycles material (noise through a colour ramp with the same noise as
+relief; a sea below a wobbling latitude; bricks round a ball by its UVs; planks; lava that glows), every shape a smoothed
+or bevelled primitive. **The sprout** is the cast: a bean taller than wide, a pale belly, big eyes with pupils that look
+and lids that blink every ~3 s, a mouth, feet, hands (one waves on a hop), a two-leaf sprout on its head that whips on
+landings; squash and stretch about the feet. Worlds (`world`, the freshness subject): snow (igloo), forest (cabin),
+desert (pyramid), lava (volcano), candy (gingerbread house), ocean (lighthouse); each has its skin, ground, wall and
+lantern colours in `SKIN` and its small things in `scatter`. Lights: a sun and a violet rim in space, a low orange sun
+and the fire on the ground, the fire and a lamp at home, a dim blue sun and lanterns at night. The fire's light and
+flames flicker and jump on the kick.
+**The picture**: 270 x 480, 8 samples with the denoiser, 2 bounces, 15 pictures a second each held two frames, sky left
+transparent; the host lays it over a nebula and twinkling stars, cuts it to 32 levels a channel with an ordered dither
+and scales it up 4x with hard pixels; words are set in the same pixels (numbers and cursor from the world positions
+Blender writes to meta.json). About 3 to 6 s a picture on two cores (a 15 s video is 225 pictures: ~15 min here,
+about half that on a 4-core runner). `CQ_PLANET_SAMPLES` changes the samples. Under 12.5 s or with no `bpy`: exits 3.
+Knob `sky` (violet, teal, dusk). `plan.caption` is the orbit line. Captions captions/planet.txt.
