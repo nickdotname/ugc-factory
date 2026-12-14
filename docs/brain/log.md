@@ -2,6 +2,10 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-14: four more sands for digital.petri.dish's satisfying dishes (`material` azure, mint, lilac, clay; the same
+  grain and light as sand). The coloured sands carry the page: a scoop in sand 12,603 median, pink 8,077, foam 3,551,
+  black 2,335 ([[reviews/2026-12-14]]). Odds: sand 4, pink 3, the rest 2, black 1.
+
 - 2026-12-14: illusion kind **motion** rebuilt a fourth time, this time from optical flow measured on the reel Dylan sent:
   the ground is one stroke texture sliding at a constant speed, the animal a window of still strokes, and the animal
   gallops (new rig `studio/gallop.py`; the old one had legs thinner than a stroke). Earlier cuts flickered strokes at
