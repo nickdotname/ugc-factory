@@ -42,18 +42,18 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-14T12:55:00-05:00"
         }
       ],
       "captions": {
         "instagram": "a sketch in numpy, set to the album\n🎧 Notta Problem – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -378,7 +378,17 @@
       "first_comment": "track: Full Ride. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "this is what sin and cos look like when they dance\n🎧 Full Ride – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nlink in bio to stream Full Ride"
       },
@@ -423,7 +433,17 @@
       "first_comment": "🎧 the song is Epilogue: Dismissal by @close__quarters, from their album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 10500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "generative art, one tiny program at a time\n🎧 Epilogue: Dismissal – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nstream Epilogue: Dismissal: link in bio"
       },
@@ -468,7 +488,17 @@
       "first_comment": "this one is set to Passage (Waiting) by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 10500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "under 300 characters of code\n🎧 Passage (Waiting) – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nPassage (Waiting) is out now. link in bio to stream it"
       },
@@ -513,7 +543,17 @@
       "first_comment": "track: Myth of Sisyphus. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "t is time. k is the kick. that's the whole trick.\n🎧 Myth of Sisyphus – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Myth of Sisyphus"
       },
