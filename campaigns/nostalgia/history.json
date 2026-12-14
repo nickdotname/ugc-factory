@@ -1738,6 +1738,43 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-14T08:32:13.991745Z",
+      "item_id": "9f9f5819-9433-45b2-9a7a-a002dea00371",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "you're standing in a room you haven't thought about since 1999\n🎧 Notta Problem – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "you're standing in a room you haven't thought about since 1999\n🎧 Notta Problem – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s\n\nNotta Problem is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.532,
+        "anchor_y": 0.393,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-60946707-d89e-4a55-b06d-75e234ca8cf8",
+      "post_ids": {
+        "nostalgia_ig": "igo-60946707-d89e-4a55-b06d-75e234ca8cf8"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

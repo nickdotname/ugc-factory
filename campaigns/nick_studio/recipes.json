@@ -2703,6 +2703,40 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_type_498484.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "type",
+   "seed": 498484,
+   "window": [
+    59.91,
+    72.94
+   ],
+   "plan": null,
+   "knobs": {
+    "layout": "block",
+    "palette": "riso",
+    "font": "anton",
+    "motion": "wipe",
+    "texture": "clean",
+    "echo": "halftone",
+    "flip": "none",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.55,
+    "bass": 0.91,
+    "other": 0.52
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "since": "2026-11-22T20:42:47.589548+00:00",

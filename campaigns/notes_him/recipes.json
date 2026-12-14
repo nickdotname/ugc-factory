@@ -1906,12 +1906,81 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "talk",
+   "file": "talk_s06_notes_him_287572.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "notes_him",
+   "seed": 287572,
+   "window": [
+    117.82,
+    140.08
+   ],
+   "plan": {
+    "caption": "dad energy is knowing exactly where every screwdriver is and nothing else",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m021",
+    "kind": "self",
+    "look": "lagoon",
+    "ink": "white",
+    "face": "tall",
+    "set": "card",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.88,
+    "bass": 0.78,
+    "other": 0.41
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_notes_him_96100.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "notes_him",
+   "seed": 96100,
+   "window": [
+    44.33,
+    56.16
+   ],
+   "plan": {
+    "caption": "i've been \"about to start\" my morning routine since high school",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m018",
+    "kind": "self",
+    "look": "cobalt",
+    "ink": "white",
+    "face": "tall",
+    "set": "card",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.62,
+    "bass": 0.77,
+    "other": 0.66
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "offers": {
   "notes_him": {
    "line": [
-    "m001",
     "m002",
     "m003",
     "m005",
@@ -1955,7 +2024,6 @@
     "m079",
     "m082",
     "m083",
-    "m089",
     "m090",
     "m097",
     "m100",

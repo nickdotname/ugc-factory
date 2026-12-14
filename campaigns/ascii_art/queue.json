@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T19:16:53.474821Z",
+  "generated_at": "2026-12-14T08:35:21.655560Z",
   "items": [
     {
       "id": "69d055ed-0f17-4165-aa8d-c46de688e3da",
@@ -156,18 +156,18 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-157e52c2-9cb4-4e8d-a9db-44c65c466d3f",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-14T12:50:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the snare throws sparks off the tops of things\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -735,51 +735,6 @@
       ],
       "captions": {
         "instagram": "the snare throws sparks off the tops of things\n[isometric art] [pixel art] [creative coding] [cozy pixel art]\n🎧 Recess (Rewind) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Recess (Rewind)"
-      },
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "4d4b775d-119c-4bd0-9e9b-2d03245f9732",
-      "scheduled_for": "2026-12-13T17:14:00-05:00",
-      "rendered_at": "2026-12-13T19:16:53.474821Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-13/4d4b775d-119c-4bd0-9e9b-2d03245f9732.mp4",
-      "caption": "The Starry Night (1889), Vincent van Gogh, in ASCII\nredrawn in about sixty lines of numpy, the code is underneath\n🎧 Recess (Rewind) – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
-      "title": null,
-      "parts": {
-        "hook": "hook_10.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.597,
-        "anchor_y": 0.65,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Recess (Rewind) – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 8500,
-      "posts": [],
-      "captions": {
-        "instagram": "The Starry Night (1889), Vincent van Gogh, in ASCII\nredrawn in about sixty lines of numpy, the code is underneath\n🎧 Recess (Rewind) – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
       "status": "pending",

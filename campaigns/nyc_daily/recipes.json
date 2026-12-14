@@ -1638,6 +1638,44 @@
     "pexels:37258721"
    ],
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_nyc_383140.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "nyc",
+   "seed": 383140,
+   "window": [
+    114.07,
+    120.95
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "walk",
+    "mood": "sunset",
+    "look": "film",
+    "pace": "bar",
+    "hook": "the buildings never get old",
+    "opener": "rec",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.58,
+    "bass": 1.01,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "pexels:12231469",
+    "pexels:28858055",
+    "pexels:37499232"
+   ],
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {

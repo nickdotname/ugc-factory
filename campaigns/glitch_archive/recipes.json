@@ -1998,6 +1998,66 @@
     ]
    ],
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_glitch_569965.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "glitch",
+   "seed": 569965,
+   "window": [
+    151.05,
+    164.76
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "rocket",
+    "mode": "full",
+    "accent": "none",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "main": "mosh",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.8,
+    "bass": 0.5,
+    "other": 0.27
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "rocket:0532799af1e4d41b.mp4"
+   ],
+   "segments": [
+    [
+     "rocket:0532799af1e4d41b.mp4",
+     1.63,
+     3.77
+    ],
+    [
+     "rocket:0532799af1e4d41b.mp4",
+     2.04,
+     5.47
+    ],
+    [
+     "rocket:0532799af1e4d41b.mp4",
+     2.04,
+     5.47
+    ],
+    [
+     "rocket:0532799af1e4d41b.mp4",
+     2.04,
+     7.14
+    ]
+   ],
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {

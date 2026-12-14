@@ -25,6 +25,7 @@ on:
 
 permissions:
   contents: write   # commits queue.json/history.json and creates Releases
+  actions: read     # to see whether tonight's studio run is still going (discover waits for it)
 
 concurrency:
   # SPEC §12 — two renders for one campaign would double-append history, so the
@@ -43,6 +44,22 @@ jobs:
     outputs:
       campaigns: ${{ steps.list.outputs.campaigns }}
     steps:
+      # Studio (06:45 UTC) now often runs past the 08:30 render (12-10 to 08:36, 12-14 to 08:35). Render is
+      # demand-driven, so a campaign whose new videos land a minute after it looked gets nothing that day
+      # (2026-12-14: one page's two new videos were uploaded at 08:34, its render ran 08:31-08:33; docs/brain/traps.md).
+      # So wait for a studio run that is still going, up to an hour, then render whatever is there.
+      - name: Wait for a running studio
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            s=$(gh api "repos/${{ github.repository }}/actions/workflows/studio.yml/runs?per_page=1" --jq '.workflow_runs[0].status' 2>/dev/null || echo unknown)
+            case "$s" in
+              queued|in_progress|waiting|pending|requested) echo "studio is $s; waiting ($i/60)"; sleep 60 ;;
+              *) echo "studio: $s"; exit 0 ;;
+            esac
+          done
+          echo "studio still running after an hour; rendering what is there"
       - uses: actions/checkout@v4
       - id: list
         run: |

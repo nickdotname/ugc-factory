@@ -1963,6 +1963,132 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "talk",
+   "file": "talk_s01_lowpoly_773389.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "lowpoly",
+   "seed": 773389,
+   "window": [
+    32.99,
+    44.79
+   ],
+   "plan": {
+    "caption": "what if every guitar you bought instead of practicing fell from the sky",
+    "story": "guitars",
+    "rule": "rain",
+    "steps": 4,
+    "hush": 0.4,
+    "step_sec": [
+     0.33,
+     2.8,
+     4.77,
+     6.73
+    ],
+    "payoff_sec": 9.17,
+    "engine": "town",
+    "voice_sec": [
+     [
+      0.1,
+      4.45
+     ],
+     [
+      9.22,
+      10.97
+     ],
+     [
+      4.85,
+      5.78
+     ],
+     [
+      6.81,
+      7.89
+     ]
+    ]
+   },
+   "knobs": {
+    "story": "guitars",
+    "light": "golden",
+    "voice": "on",
+    "intro": "town",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.89,
+    "bass": 0.74,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_lowpoly_273814.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "lowpoly",
+   "seed": 273814,
+   "window": [
+    215.87,
+    227.72
+   ],
+   "plan": {
+    "caption": "what if the song got bigger every time the client said \"make it pop\"",
+    "story": "makeitpop",
+    "rule": "grow",
+    "steps": 4,
+    "hush": 0.4,
+    "step_sec": [
+     0.67,
+     2.87,
+     4.73,
+     6.97
+    ],
+    "payoff_sec": 9.17,
+    "engine": "town",
+    "voice_sec": [
+     [
+      0.1,
+      4.29
+     ],
+     [
+      9.22,
+      11.08
+     ],
+     [
+      4.81,
+      6.14
+     ],
+     [
+      7.05,
+      8.51
+     ]
+    ]
+   },
+   "knobs": {
+    "story": "makeitpop",
+    "light": "day",
+    "voice": "on",
+    "intro": "none",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.64,
+    "bass": 0.77,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {

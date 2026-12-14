@@ -1418,6 +1418,76 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_notes_college_533936.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "notes_college",
+   "seed": 533936,
+   "window": [
+    80.87,
+    98.42
+   ],
+   "plan": {
+    "caption": "the dorm bathroom saw things this weekend that i will never speak of",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c044",
+    "kind": "self",
+    "look": "lilac",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.73,
+    "bass": 0.62,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "talk",
+   "file": "talk_s07_notes_college_235717.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "notes_college",
+   "seed": 235717,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "caption": "my financial aid should cover emotional damage from frat basements",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c030",
+    "kind": "self",
+    "look": "tangerine",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -1452,13 +1522,11 @@
    "line": [
     "c011",
     "c017",
-    "c018",
     "c027",
     "c028",
     "c030",
     "c031",
     "c034",
-    "c036",
     "c037",
     "c039",
     "c043",

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T19:16:28.127257Z",
+  "generated_at": "2026-12-14T08:32:23.193696Z",
   "items": [
     {
       "id": "d94b7af9-d6e3-430f-be28-610719973748",
@@ -40,18 +40,18 @@
         {
           "account": "nickdotname_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "6b1fb3bbef7426aff4651cfe",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-17T18:00:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the verse, set in two inks.\nEvil Close Quarters by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

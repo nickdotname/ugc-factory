@@ -19846,6 +19846,64 @@
     ]
    ],
    "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "notta_problem",
+   "file": "notta-problem_notta_a1-0_lofi_718641.mp4",
+   "song": "notta-problem",
+   "section": "notta_a1-0",
+   "style": "lofi",
+   "seed": 718641,
+   "window": [
+    99.69,
+    115.69
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     99.69,
+     115.69
+    ],
+    "scenes": [
+     "flat"
+    ],
+    "people": [
+     "a"
+    ],
+    "footage": [
+     "notta_a1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "chrome": "win95",
+    "wall": "rings",
+    "theme": "purple",
+    "pop": "3",
+    "tint": "0.0",
+    "pace": "2",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.76,
+    "bass": 0.3,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "notta_a1"
+   ],
+   "segments": [
+    [
+     "notta_a1",
+     99.69,
+     115.76
+    ]
+   ],
+   "clip": "hook_30.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",

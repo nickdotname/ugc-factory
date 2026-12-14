@@ -1940,6 +1940,41 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_notes_her_663664.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "notes_her",
+   "seed": 663664,
+   "window": [
+    16.31,
+    23.07
+   ],
+   "plan": {
+    "caption": "i said \"i'm fine\" so convincingly that now i have to actually be fine",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h001",
+    "kind": "self",
+    "look": "rainbow",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.93,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -1972,9 +2007,7 @@
   "notes_her": {
    "line": [
     "h001",
-    "h009",
-    "h032",
-    "h075"
+    "h009"
    ],
    "kind": [
     "song",

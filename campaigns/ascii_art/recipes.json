@@ -98,7 +98,8 @@
     "rally",
     "station",
     "saturn",
-    "dragon"
+    "dragon",
+    "nighttrain"
    ],
    "opener": [
     "none",
@@ -3667,6 +3668,193 @@
    },
    "lyrics_proven": true,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_ascii_38966.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "ascii",
+   "seed": 38966,
+   "window": [
+    125.03,
+    136.49
+   ],
+   "plan": {
+    "looks": {
+     "subway_band": "brown",
+     "subway_stripe": "orange",
+     "pixel_camera": "left",
+     "pixel_zoom": "near"
+    }
+   },
+   "knobs": {
+    "scene": "subway",
+    "pixel_cuts": "none",
+    "pixel_sky": "night",
+    "pixel_weather": "snow",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.85,
+    "bass": 0.23,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_ascii_748215.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "ascii",
+   "seed": 748215,
+   "window": [
+    152.55,
+    164.55
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "galaxy",
+    "ramp": "dense",
+    "palette": "reef",
+    "layout": "code",
+    "sparks": "1.0",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.8,
+    "bass": 0.49,
+    "other": 0.27
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_cover_ascii_270157.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "cover_ascii",
+   "seed": 270157,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": {
+    "window": [
+     64.72,
+     80.15
+    ],
+    "piece": "record",
+    "band": false,
+    "trial": false,
+    "title": "Side A",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "record",
+    "opener": "print",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "talk",
+   "file": "talk_s04_cover_ascii_205833.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "cover_ascii",
+   "seed": 205833,
+   "window": [
+    77.99,
+    85.86
+   ],
+   "plan": {
+    "window": [
+     77.99,
+     85.86
+    ],
+    "piece": "earthrise",
+    "band": false,
+    "trial": false,
+    "title": "Earthrise",
+    "artist": "William Anders, Apollo 8",
+    "year": "1968"
+   },
+   "knobs": {
+    "scene": "earthrise",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.41,
+    "drums": 0.77,
+    "bass": 0.58,
+    "other": 0.81
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-14",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_cover_ascii_873070.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "cover_ascii",
+   "seed": 873070,
+   "window": [
+    217.23,
+    227.94
+   ],
+   "plan": {
+    "window": [
+     217.23,
+     227.94
+    ],
+    "piece": "lighthouse",
+    "band": false,
+    "trial": false,
+    "title": "Lighthouse",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "lighthouse",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.64,
+    "bass": 0.78,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -3729,8 +3917,6 @@
    },
    "credit": {
     "persistent": 2.0,
-    "end": 2.0,
-    "both": 2.0,
     "none": 1.0
    }
   },
@@ -3747,7 +3933,8 @@
     "record": 6.0,
     "starry": 6.0,
     "wave": 4.0,
-    "earthrise": 4.0
+    "earthrise": 4.0,
+    "nighttrain": 8.0
    }
   }
  },
@@ -3825,8 +4012,6 @@
    ],
    "credit": [
     "persistent",
-    "end",
-    "both",
     "none"
    ]
   },
@@ -3843,7 +4028,8 @@
     "record",
     "starry",
     "wave",
-    "earthrise"
+    "earthrise",
+    "nighttrain"
    ],
    "opener": [
     "none",

@@ -30,6 +30,10 @@ Back to [[README]]. The older Clubs-era traps are in `CONTEXT.md` §7 and `HANDO
 
 - **Render before studio = an empty day a day later.** Render is demand-driven; it used to run before the nightly
   studio, so new videos waited a day. Render now runs at 08:30 UTC, after studio (06:45).
+- **Studio running past the 08:30 render = an empty day for whoever finished last.** Studio grew to ~1 h 50 min
+  (12-10 ended 08:36, 12-14 08:35), so the pages it draws last (circle_atlas, stare_lab, notes) were uploaded after
+  their render had looked: 2026-12-14 circle_atlas had nothing to book and @fourier.reveal missed a slot. Render's
+  `discover` job now waits (up to an hour) while the latest studio run is queued or in progress.
 - **Double-booked minutes.** A hand-run render plus already-booked posts produced two posts on one minute; topup
   now also avoids minutes the network already holds (`scheduled_slots`).
 - **One exhausted creative used to fail the whole campaign**, and one too-short clip failed the render; both are
