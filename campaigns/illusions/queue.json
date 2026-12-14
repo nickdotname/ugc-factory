@@ -262,9 +262,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-51be7e00-f106-4d7a-a6c9-7042333f5e16",
           "last_error": null,
           "scheduled_for": "2026-12-14T19:40:00-05:00"
         }
@@ -273,7 +273,7 @@
         "instagram": "watch it twice. it will not look the same\n🎧 Suspended – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Suspended"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
