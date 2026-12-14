@@ -42,9 +42,9 @@
         {
           "account": "psychedelic_station_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e86b14fb-5e73-4f0e-89ea-f62c26cc10a7",
           "last_error": null,
           "scheduled_for": "2026-12-18T17:53:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "it never draws the same frame twice\ntunnel visuals · psychedelic art · trippy visuals · music visualizer\n🎧 Evil Close Quarters – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
