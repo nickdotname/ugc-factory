@@ -317,9 +317,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-126d9cdb-59ff-4165-8074-87daaf19a7f9",
           "last_error": null,
           "scheduled_for": "2026-12-14T21:30:00-05:00"
         }
@@ -328,7 +328,7 @@
         "instagram": "two people watching the same screen can see two different things here\n🎧 Talk – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
