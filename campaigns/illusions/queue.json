@@ -207,9 +207,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-1fd96217-451f-4a82-bba3-afd08d3ff504",
           "last_error": null,
           "scheduled_for": "2026-12-14T17:50:00-05:00"
         }
@@ -218,7 +218,7 @@
         "instagram": "the screen is flat. tell that to your brain\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
