@@ -95,9 +95,9 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-514e0a19-08f0-4f55-85cb-a005e05522ec",
           "last_error": null,
           "scheduled_for": "2026-12-14T19:32:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "how fast did you get it?\n🎧 Evil Close Quarters – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
