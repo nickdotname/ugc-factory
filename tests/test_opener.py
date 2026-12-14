@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.join(REPO, 'studio'))
 TEXT = {'notes', 'notes_her', 'notes_him', 'notes_date', 'notes_college'}
 BAND = {'band', 'producer', 'lofi', 'cursor', 'cutout', 'mv'}          # their first seconds are the faces and hook.py's lines
 LATER = {'ascii', 'illusion', 'stare', 'hue', 'measure', 'lowpoly', 'town'}   # files other work had open on 2026-12-02
+ASKED = {'angle', 'depth', 'turing', 'ebru', 'marble', 'smoke'}         # their question is on frame 0 and the picture is choreographed to the beats: nothing to open with (the ready pages on trial since 2026-12-14; marble and smoke since 12-13)
 NATIVE = {'peek', 'fast'}                                               # drawn by the renderer itself (tinycode)
 
 
@@ -29,7 +30,7 @@ def active_styles():
 
 def test_every_active_picture_style_has_openers_of_its_own(monkeypatch):
     O, _ = fresh(monkeypatch)
-    want = active_styles() - TEXT - BAND - LATER
+    want = active_styles() - TEXT - BAND - LATER - ASKED
     assert want, 'nightly.yaml lists no active picture styles?'
     for s in sorted(want):
         m = O.menu(s)

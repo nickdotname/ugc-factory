@@ -198,9 +198,9 @@ def test_fine_scenes_fill_the_frame_on_a_120_letter_grid(tmp_path):
     im = np.asarray(Image.open(out).convert("RGB")).astype(float)
     assert (im[60:360].max(-1) > 40).mean() > 0.12                                  # letters over most of the art, not a dark frame
     (t,) = _targets("ascii_art", "cover_ascii")
-    assert t["per_night"] == 3
+    assert t["per_night"] == 4
     cfg = yaml.safe_load((REPO / "campaigns" / "ascii_art" / "config.yaml").read_text(encoding="utf-8"))
-    assert cfg["selection"]["style_quota"] == {"ascii": 2, "cover_ascii": 3}
+    assert cfg["selection"]["style_quota"] == {"ascii": 1, "cover_ascii": 4}
     for scene in CA.PIECES:
         assert (REPO / "campaigns" / "ascii_art" / "captions" / f"cover_ascii-{scene}.txt").exists()
 
