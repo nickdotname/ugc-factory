@@ -1,16 +1,16 @@
 # Repost by hand
 
-Yesterday's (2026-12-12, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
+Yesterday's (2026-12-13, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
 
 For each one you want: download the video (the link), post it from @close__quarters or @dylancantor23 as a **trial reel**, turn the clip's own sound to 0 and add the song from Instagram's music at the same part, so the reel carries the real track and its audio page. Caption: the song credit and up to 5 hashtags, no asks.
 
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | ascii.terminal.dreams | Recess (Rewind) | 1378 | 6 | 15 | - | cover_ascii saturn | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-12/99e8b550-b4b8-4cb1-8263-589584e48718.mp4) |
-| 2 | eye.trick.lab | Epilogue: Dismissal | 9138 | 1 | 5 | - | stare colour · sunset | [mp4](https://factory.nickbenak.com/v/render-stare_lab-2026-12-11/afb045af-491e-4b5e-8c45-08d3feac11bf.mp4) |
-| 3 | tiny.code.loops | Myth of Sisyphus | 1999 | 2 | 13 | - | tinycode attractor | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-12/7d8cc6dc-c6a2-4ae2-8952-0aec0a690d6c.mp4) |
-| 4 | tiny.code.loops | Hair of the Dog | 1345 | 2 | 13 | - | tinycode plasma | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-10/96075cc0-f300-4ad4-97e8-6f98bc1b8c8f.mp4) |
-| 5 | ascii.terminal.dreams | Evil Close Quarters | 570 | 3 | 8 | - | ascii galaxy | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-09/3ef2f525-60bc-4987-8caa-bf1b69a41810.mp4) |
-| 6 | digital.petri.dish | Silver and Gold | 2599 | 0 | 0 | - | satisfy groove · scoop · foam | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-11/09a93902-99a6-42ad-99e3-7e99d19278c8.mp4) |
-| 7 | digital.petri.dish | Myth of Sisyphus | 1971 | 0 | 1 | - | satisfy groove · swirl · black | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-11/8d675802-9d4f-4f27-8225-e878b99c74fb.mp4) |
-| 8 | rotation.illusions | Evil Close Quarters | 2357 | 0 | 0 | - | illusion cloud · bike | [mp4](https://factory.nickbenak.com/v/render-illusions-2026-12-12/fa06ece3-4796-4b5d-bc88-292fb37439af.mp4) |
+| 1 | tiny.code.loops | Won't Be the Same Again | 1752 | 0 | 10 | - | tinycode metaballs | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-11/1bed5edf-668c-4baa-b94e-af8ee86abf7e.mp4) |
+| 2 | tiny.code.loops | Notta Problem | 1330 | 1 | 9 | - | tinycode seeds | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-11/5e949817-861b-488e-952e-150cb67c64a9.mp4) |
+| 3 | ascii.terminal.dreams | Notta Problem | 2168 | 1 | 5 | - | cover_ascii spill | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-13/8fb31384-3c6c-41a6-9c8d-b86426d9e8d8.mp4) |
+| 4 | tiny.code.loops | Subway Maintenance | 342 | 1 | 8 | - | tinycode tiles | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-11/5731439d-3a45-458b-9f73-dd0a1c16ecdc.mp4) |
+| 5 | digital.petri.dish | Evil Close Quarters | 4059 | 0 | 0 | - | satisfy groove · scoop · foam | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-12/d6dcf2ad-bb19-4ca6-be58-bca5766c913c.mp4) |
+| 6 | digital.petri.dish | Subway Maintenance | 3747 | 0 | 0 | - | satisfy groove · pour · foam | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-12/76068f1f-c033-4f9f-bcd8-48ab386dd12e.mp4) |
+| 7 | rotation.illusions | Talk | 2614 | 0 | 0 | - | illusion ames | [mp4](https://factory.nickbenak.com/v/render-illusions-2026-12-13/208ee0cb-2e2f-4839-8090-eca0f5a211fb.mp4) |
+| 8 | digital.petri.dish | Myth of Sisyphus | 2345 | 0 | 0 | - | satisfy groove · swirl · black | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-12/a7060b02-7346-4930-b232-ed166221322d.mp4) |
