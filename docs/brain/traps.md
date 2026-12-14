@@ -97,6 +97,9 @@ crying.in.trader.joes) posted fine but every insights call said "(#10) Applicati
 The app had never been given `instagram_business_manage_insights` (Use cases > Instagram API > Permissions and
 features). Added; their tokens had to be generated again to carry it. Those tokens last 60 days:
 `.github/workflows/tokens.yml` refreshes them on the 1st and 15th and writes them back (needs `SECRETS_PAT`).
+**2026-12-14: still no numbers on any of the ten `IG_TOKEN_2..11` accounts.** A refresh keeps a token's old scopes; each
+token has to be generated again in the app dashboard after the permission was added. Check: the metrics job log shows
+`instagram_insights_unavailable ... (#10)` for every post of the account.
 
 ## Back-to-back posts on one account (2026-11-25)
 Reels, carousels and fact reels are queued by separate jobs, so one account sometimes posted twice within minutes.
