@@ -99,9 +99,9 @@
         {
           "account": "fourier_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-561e567e-238f-4bff-b6df-84c4b3be97a5",
           "last_error": null,
           "scheduled_for": "2026-12-14T18:22:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "the same math that compresses your music, drawing a map\n[fourier series] [country outline] [math art] [epicycle drawing]\n🎧 Prologue: Before – @close__quarters #geography #maps #fourier #mathart #countries\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
