@@ -2,6 +2,10 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-14: six new programs on tiny.code.loops (`program` julia, voronoi, kaleido, flow, sort, heart), the two kinds
+  that win there (dense and moving ~1,500; a process that ends ~1,600). Two of the five a night are new ones until each
+  has five posts. `where` joins the names a program may use; complex numbers work as written.
+
 - 2026-12-14: illusion kind **motion** rebuilt a fourth time, this time from optical flow measured on the reel Dylan sent:
   the ground is one stroke texture sliding at a constant speed, the animal a window of still strokes, and the animal
   gallops (new rig `studio/gallop.py`; the old one had legs thinner than a stroke). Earlier cuts flickered strokes at
