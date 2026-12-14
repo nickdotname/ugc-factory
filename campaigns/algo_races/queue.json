@@ -40,9 +40,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-930d1254-8f4f-4bfa-9cca-abf849b36982",
           "last_error": null,
           "scheduled_for": "2026-12-14T12:26:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "your professor drew this on a whiteboard. this moves\n🎧 Myth of Sisyphus – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
