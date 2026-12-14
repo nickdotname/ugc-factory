@@ -2,6 +2,12 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-14 (later): **planet rebuilt on Cycles as a six-shot story** after Dylan threw out the first cut and said the
+  same of what.if.town ("not NEARLY on par with the videos that go viral", "not enough scenes or things actually going
+  on"). Real light and shadow, procedural textures, a designed creature (the sprout), and grid / fly / orbit / ground
+  (campfire) / home (the room) / night (lanterns), every cut on a beat. `studio/planet/kit.py` is the start of a shared
+  3D kit; what.if.town's own renderer is next on it. [[styles]] planet, [[traps]].
+
 - 2026-12-14: new style **planet** for what.if.town (studio/planet_video.py, studio/planet/world.py), after a reel Dylan
   sent (@miniworldsim): "choose a planet" (four tiny low-poly worlds, a cursor stepping on the beat), then the one
   picked up close, its creatures hopping on every beat, two lines about life there and a closing line. Blender Workbench
