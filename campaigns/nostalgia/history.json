@@ -1767,8 +1767,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-60946707-d89e-4a55-b06d-75e234ca8cf8",
+      "post_ids": {
+        "nostalgia_ig": "igo-60946707-d89e-4a55-b06d-75e234ca8cf8"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
