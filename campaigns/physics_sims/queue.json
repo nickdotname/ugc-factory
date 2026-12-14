@@ -775,9 +775,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-67dc0ec3-6b65-4f3d-8298-0505c2ad98c9",
           "last_error": null,
           "scheduled_for": "2026-12-14T19:01:00-05:00"
         }
@@ -786,7 +786,7 @@
         "instagram": "every bounce is a beat. sound on.\n🎧 Silver and Gold – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nSilver and Gold is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
