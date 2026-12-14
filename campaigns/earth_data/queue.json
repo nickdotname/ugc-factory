@@ -260,9 +260,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ab139217-c588-40ac-aa4a-b64a0a560b0d",
           "last_error": null,
           "scheduled_for": "2026-12-15T19:11:00-05:00"
         }
@@ -271,7 +271,7 @@
         "instagram": "public data, set to a song\n🎧 Full Ride – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
