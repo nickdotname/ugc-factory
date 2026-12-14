@@ -154,6 +154,64 @@ a = arm * pi / 2 + 4 * r - t / 3
 a += .4 * sin(i * 7.31) * (1 - r)
 x, y = r * cos(a), .6 * r * sin(a)
 c = arm / 4 + r / 2 + .3 * k""",
+    # 2026-12-14 audit: the page's winners are dense and moving (plasma, metaballs, attractor ~1,500) or a process that
+    # ENDS (seeds, tiles ~1,600); the thin line drawings are the floor (lissajous, orbits, spirograph under 200). Six
+    # more of the two kinds that win: julia, voronoi, kaleido, flow (dense) and sort, heart (they finish).
+    'julia': """g = linspace(-1.4, 1.4, 600)
+z = g + 1j * g[:, None]
+c = .79 * exp(1j * (2 + t / 4))
+F = 0 * z.real
+for _ in range(32):
+    z = where(abs(z)<4, z*z+c, z)
+    F += abs(z) < 4
+C = F / 32 + .05 * t
+F = (F / 32) ** .5 + .3 * k""",
+    'voronoi': """g = linspace(-1, 1, 1000)
+z = g + 1j * g[:, None]
+F, C = 9 + 0 * g, 0
+for j in range(14):
+    a = j * 2.4 + t * (.2 + j / 40)
+    p = sin(a) + 1j * cos(1.7 * a)
+    d = abs(z - .9 * p)
+    C = where(d < F, j / 14, C)
+    F = minimum(F, d)
+F = 1 - F + .3 * k""",
+    'kaleido': """g = linspace(-1, 1, 1000)
+u, v = meshgrid(g, g)
+r = hypot(u, v)
+a = arctan2(v, u) * 4 / pi + t / 5
+a = abs(a % 2 - 1)
+F = sin(14 * r * a + 3 * t)
+F += sin(9 * r - 2 * t) * cos(6 * a)
+C = r + a / 3 + .1 * t
+F = .5 + .4 * F * (.7 + k)""",
+    'flow': """i = arange(N)
+x = sin(i * 12.9898)
+y = sin(i * 78.233)
+for _ in range(24):
+    a = 3*sin(2*x+t/4) + 3*cos(2*y)
+    x = x + .012 * (1 + k) * cos(a)
+    y = y + .012 * (1 + k) * sin(a)
+c = a / 9 + .05 * t""",
+    'sort': """i = arange(N) // 36
+u = sin(i * 12.9) * 4e4 % 40
+v = sin(i * 78.2) * 4e4 % 40
+e = clip(t%7 / 2 - i / 900, 0, 1) ** 2
+X = u + (i % 40 - u) * e
+Y = v + (i // 40 - v) * e
+m = arange(N) % 36
+x = (X + m % 6 / 7) / 20 - 1
+y = 1 - (Y + m // 6 / 7) / 20
+c = i / 1600 + .02 * k""",
+    'heart': """i = arange(N)
+a = i * 2.39996
+e = clip(3 * t - 4 * i / N, 0, 1)
+s = sqrt(i / N) + 2 * (1 - e) ** 2
+s *= 1 + .06 * k
+x = s * sin(a) ** 3
+y = 13 * cos(a) - 5 * cos(2 * a)
+y = s*(y - 2*cos(3*a) - cos(4*a))/17
+c = i / N / 2 + .9 + .03 * t""",
 }
 PALETTES = {                                    # iq's cosine palettes: colour(h) = a + b * cos(2π(c * h + d))
     'neon': ([.5, .5, .5], [.5, .5, .5], [1, 1, 1], [0, .33, .67]),
@@ -161,7 +219,7 @@ PALETTES = {                                    # iq's cosine palettes: colour(h
     'ice': ([.5, .5, .5], [.5, .5, .5], [1, 1, .5], [.8, .9, .3]),
     'acid': ([.5, .5, .5], [.5, .5, .5], [2, 1, 0], [.5, .2, .25]),
 }
-NS = {k: getattr(np, k) for k in ('arange', 'sqrt', 'sin', 'cos', 'exp', 'hypot', 'linspace', 'meshgrid', 'pi', 'round', 'abs', 'tanh', 'arctan2', 'clip', 'minimum')}
+NS = {k: getattr(np, k) for k in ('arange', 'sqrt', 'sin', 'cos', 'exp', 'hypot', 'linspace', 'meshgrid', 'pi', 'round', 'abs', 'tanh', 'arctan2', 'clip', 'minimum', 'where')}
 NS['round'] = round
 NS['range'] = range
 
@@ -170,7 +228,7 @@ class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
         r = random.Random(seed)
-        self.prog = K.pick('program', sorted(PROGRAMS), r, weights=[2 if p in ('tunnel', 'rose', 'metaballs', 'plasma', 'attractor', 'tiles', 'seeds') else 1 for p in sorted(PROGRAMS)])   # the dense, fast ones x2 (review 2026-11-26); the satisfying two x2 (2026-12-02)
+        self.prog = K.pick('program', sorted(PROGRAMS), r, weights=[2 if p in ('tunnel', 'rose', 'metaballs', 'plasma', 'attractor', 'tiles', 'seeds', 'julia', 'voronoi', 'kaleido', 'flow', 'sort', 'heart') else 1 for p in sorted(PROGRAMS)])   # the dense, fast ones x2 (review 2026-11-26); the satisfying two x2 (2026-12-02)
         self.pal = K.pick('palette', sorted(PALETTES), r)
         self.glow = float(K.pick('glow', [0.6, 1.0, 1.5], r))
         self.trail = float(K.pick('trail', [0.0, 0.55, 0.8], r, weights=[1, 2, 1]))

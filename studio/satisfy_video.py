@@ -62,6 +62,12 @@ MATERIALS = {                  # albedo (linear-ish 0..1), grain: height noise i
     'sand':  dict(alb=(0.80, 0.60, 0.39), grain=0.55, foam=0.0, sheen=0.03, spark=0.15, sss=(0.05, 0.025, 0.0), dish=(0.90, 0.89, 0.87)),
     'pink':  dict(alb=(0.96, 0.66, 0.72), grain=0.45, foam=0.25, sheen=0.05, spark=0.05, sss=(0.10, 0.03, 0.04), dish=(0.92, 0.91, 0.90)),
     'black': dict(alb=(0.12, 0.12, 0.125), grain=0.5, foam=0.0, sheen=0.16, spark=1.0, sss=(0.0, 0.0, 0.0), dish=(0.30, 0.30, 0.32)),
+    # 2026-12-14 audit: the coloured sands carry the page (sand 12,603 / pink 8,077 median for a scoop, foam 3,551, black
+    # 2,335), so four more sands, the same grain and light: only the colour is new.
+    'azure': dict(alb=(0.30, 0.56, 0.86), grain=0.5, foam=0.0, sheen=0.04, spark=0.12, sss=(0.01, 0.03, 0.07), dish=(0.91, 0.91, 0.90)),
+    'mint':  dict(alb=(0.56, 0.84, 0.70), grain=0.5, foam=0.0, sheen=0.04, spark=0.10, sss=(0.02, 0.06, 0.04), dish=(0.92, 0.91, 0.90)),
+    'lilac': dict(alb=(0.74, 0.62, 0.90), grain=0.5, foam=0.0, sheen=0.04, spark=0.10, sss=(0.05, 0.03, 0.08), dish=(0.92, 0.91, 0.91)),
+    'clay':  dict(alb=(0.80, 0.42, 0.28), grain=0.55, foam=0.0, sheen=0.03, spark=0.12, sss=(0.07, 0.02, 0.0), dish=(0.90, 0.88, 0.85)),
 }
 DISHES = {'white': (0.90, 0.90, 0.89), 'steel': (0.55, 0.57, 0.60), 'blush': (0.93, 0.80, 0.80)}   # ferro's dish
 BARS = ['comb', 'tines']
@@ -419,7 +425,7 @@ class Groove:
 
     def __init__(self, v, r):
         self.v = v; self.r = r
-        self.mat_name = K.pick('material', sorted(MATERIALS), r, weights=[1, 3, 2, 3])   # black, foam, pink, sand in sorted order (black reads weakest on a phone)
+        self.mat_name = K.pick('material', sorted(MATERIALS), r, weights=[2, 1, 2, 2, 2, 2, 3, 4])   # azure, black, clay, foam, lilac, mint, pink, sand in sorted order (2026-12-14: sand and pink lead, black reads weakest on a phone)
         self.mat = MATERIALS[self.mat_name]
         self.bar = K.pick('bar', BARS, r, weights=[2, 1])
         self.disturb = K.pick('disturb', DISTURB, r, weights=DISTURB_ODDS)
@@ -1021,7 +1027,7 @@ class Sisyphus:
 
     def __init__(self, v, r):
         self.v = v; self.r = r
-        self.mat_name = K.pick('material', sorted(MATERIALS), r, weights=[2, 1, 2, 3])
+        self.mat_name = K.pick('material', sorted(MATERIALS), r, weights=[2, 2, 2, 1, 2, 2, 2, 3])
         self.mat = MATERIALS[self.mat_name]
         self.light = v.light
         spb = v.spb
