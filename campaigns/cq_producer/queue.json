@@ -40,9 +40,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f0fa1d3a-bdab-415d-8f35-13b92dbc2e6d",
           "last_error": null,
           "scheduled_for": "2026-12-20T16:30:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "one track alone sounds nothing like the song\nHair of the Dog – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nlink in bio to stream Hair of the Dog"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
