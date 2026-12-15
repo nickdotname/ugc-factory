@@ -9,8 +9,9 @@ world is on the picture in the grid and fly shots, for the host's numbers and cu
 
 Three sets, built once:
   space   four small worlds in a 2 x 2 (textured, with their landmark, trees or rocks, and sprouts walking great circles);
-  ground  down on the picked world: the landmark close, a campfire, sprouts dancing round it in turn, the other worlds in the sky;
-  home    inside: a round room, a fireplace, a couch, a rug, a cake on the table, sprouts nodding on the beat.
+  ground  down on the picked world: its landmark close, the other worlds in the sky, and what that world does (scenes.py:
+          a snowman and a sled, a campfire, an oasis, marshmallows over lava, gumdrop trampolines, a beach ball);
+  home    inside: a round room in the world's own bricks with its own hearth and its own thing on the table (scenes.py).
 Lights: a sun and a cool rim light in space, the fire and a low sun on the ground, the fire and a lamp at home; at night the
 sun goes round the back and lanterns come on. All materials are procedural (studio/planet/kit.py).
 """
@@ -19,7 +20,7 @@ import bpy
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector, Matrix
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import kit
+import kit, scenes
 from kit import obj, empty, plain, noisy, capped, bricks, planks, Sprout, TAU
 
 GROUND = Vector((200.0, 0.0, 0.0)); GR = 6.0          # the ground set: the top of a ball of radius 6
@@ -177,61 +178,21 @@ def build_ground(biome, others, seed):
     def stand(e, x, y, turn=0.0):
         p = on(x, y); n = (p + Vector((0, 0, GR))).normalized(); e.location = p; e.rotation_quaternion = n.to_track_quat('Z', 'Y') @ Matrix.Rotation(turn, 4, 'Z').to_quaternion()
     h = empty(base); stand(h, 0.55, 2.3, 0.0); lm, glow = landmark(biome, h, 2.6)
-    fire = kit.campfire(base, 1.5); fire.location = on(0, 0)
     def put(make):
         for _ in range(60):
             a = r.uniform(0, TAU); d = r.uniform(1.5, 4.6); x, y = d * math.cos(a), d * math.sin(a) + 1.0
             if (Vector((x, y)) - Vector((0.55, 2.3))).length > 1.6 and not (abs(x) < 1.2 and -3.2 < y < 0.8): break
         e = empty(base); stand(e, x, y, r.uniform(0, TAU)); e.scale = (2.4,) * 3; make(e)
     scatter(biome, put, r, 22)
-    cols = r.sample(kit.CAST, 7); ring = []
-    for k in range(6):                                                              # round the fire, all facing it (the near side left open for the camera)
-        a = math.radians(-40 + k * 52); x, y = 0.66 * math.cos(a), 0.66 * math.sin(a)
-        c = Sprout(cols[k], 0.135 * r.uniform(0.9, 1.15), base, r.randrange(999)); p = on(x, y)
-        f = Vector((-x, -y, 0)).normalized(); c.root.rotation_quaternion = Matrix((f.cross(Vector((0, 0, 1))), f, Vector((0, 0, 1)))).transposed().to_quaternion()
-        ring.append((c, p))
+    act = scenes.SCENARIO[biome](base, on, r, biome)                                # what they are doing here (studio/planet/scenes.py)
     sky = []
     for k, (b, (dx, dz, rad)) in enumerate(zip(others, ((-13, 13, 3.2), (11, 16, 2.4), (2, 21, 1.8)))):   # the other worlds, up in the sky
         s = obj('ball', SKIN[b]['skin'](), base, loc=(dx, 46, dz), scale=(rad,) * 3, seg=48, rings=24); sky.append(s)
-    return dict(base=base, fire=fire, ring=ring, glow=glow, sky=sky)
+    return dict(base=base, act=act, glow=glow, sky=sky)
 
 
 def build_home(biome, seed):
-    """Inside: a round room under a dome, a fireplace, a couch, a rug, a cake; sprouts on the couch and the rug."""
-    r = random.Random(seed + 99); B = SKIN[biome]; base = empty(None, HOME)
-    obj('cyl', planks((0.56, 0.38, 0.22), (0.48, 0.31, 0.18), scale=3.2), base, loc=(0, 0, -0.05), scale=(3.0, 3.0, 0.1), verts=48)
-    dome = obj('ball', bricks(B['wall'][0], B['wall'][1], B['wall'][2], scale=20, coords='UV', bump=0.8), base, loc=(0, 0, 0), scale=(2.9, 2.9, 2.5), seg=64, rings=32)
-    rug = obj('cyl', plain((0.20, 0.30, 0.62), rough=0.95), base, loc=(0, -0.1, 0.012), scale=(1.25, 1.0, 0.02), verts=40)
-    obj('torus', plain((0.86, 0.72, 0.36), rough=0.9), base, loc=(0, -0.1, 0.02), scale=(1.12, 0.9, 0.3), minor=0.02)
-    fp = empty(base, (-0.95, 1.75, 0)); fp.rotation_mode = 'XYZ'; fp.rotation_euler = (0, 0, -0.38)          # the fireplace, back left
-    stone = bricks((0.46, 0.34, 0.30), (0.38, 0.28, 0.25), (0.14, 0.11, 0.10), scale=7, coords='Object')
-    obj('box', stone, fp, loc=(0, 0.1, 0.42), scale=(0.95, 0.42, 0.84), bevel=0.02); obj('box', stone, fp, loc=(0, 0.15, 1.3), scale=(0.5, 0.3, 1.2), bevel=0.02)
-    obj('box', plain((0.02, 0.02, 0.02), rough=1), fp, loc=(0, -0.105, 0.30), scale=(0.56, 0.03, 0.44), bevel=0.0)
-    fire = kit.campfire(fp, 1.5); fire.location = (0, -0.16, 0.06)
-    couch = empty(base, (0.55, 1.15, 0)); couch.rotation_mode = 'XYZ'; couch.rotation_euler = (0, 0, 0.32); red = plain((0.70, 0.16, 0.16), rough=0.9, sheen=0.5)
-    obj('box', red, couch, loc=(0, 0, 0.19), scale=(1.3, 0.62, 0.26), bevel=0.08); obj('box', red, couch, loc=(0, 0.26, 0.48), scale=(1.3, 0.16, 0.5), bevel=0.08)
-    for sx in (-1, 1): obj('box', red, couch, loc=(sx * 0.66, 0, 0.32), scale=(0.16, 0.62, 0.44), bevel=0.07)
-    tb = empty(base, (0, -0.15, 0)); wood = planks((0.34, 0.22, 0.13), (0.28, 0.18, 0.10), scale=8)
-    obj('cyl', wood, tb, loc=(0, 0, 0.2), scale=(0.42, 0.42, 0.04), verts=32); obj('cyl', wood, tb, loc=(0, 0, 0.1), scale=(0.06, 0.06, 0.2), verts=12)
-    obj('cyl', plain((0.98, 0.94, 0.86), rough=0.5), tb, loc=(0, 0, 0.27), scale=(0.2, 0.2, 0.1), verts=32); obj('cyl', plain((0.96, 0.44, 0.56), rough=0.4), tb, loc=(0, 0, 0.325), scale=(0.205, 0.205, 0.02), verts=32)
-    obj('cyl', plain((0.3, 0.6, 0.9)), tb, loc=(0, 0, 0.37), scale=(0.012, 0.012, 0.08), verts=8); obj('cone', plain((1.0, 0.8, 0.3), emit=20.0), tb, loc=(0, 0, 0.43), scale=(0.016, 0.016, 0.05), verts=6)
-    sh = empty(base, (-1.35, 0.55, 0)); sh.rotation_mode = 'XYZ'; sh.rotation_euler = (0, 0, -1.15)               # a bookshelf, right
-    obj('box', wood, sh, loc=(0, 0, 0.6), scale=(0.8, 0.26, 1.2), bevel=0.02)
-    for row in range(3):
-        x = -0.32
-        while x < 0.3:
-            wdt = r.uniform(0.05, 0.09); obj('box', plain(r.choice(kit.CAST), rough=0.6), sh, loc=(x + wdt / 2, -0.11, 0.2 + row * 0.36 + 0.12), scale=(wdt, 0.12, r.uniform(0.2, 0.27)), bevel=0.0); x += wdt + 0.008
-    lp = empty(base, (1.05, 0.35, 0)); obj('cyl', plain((0.2, 0.18, 0.16)), lp, loc=(0, 0, 0.5), scale=(0.02, 0.02, 1.0), verts=8)
-    obj('cone', plain((1.0, 0.84, 0.52), emit=3.0), lp, loc=(0, 0, 1.05), scale=(0.2, 0.2, 0.24), verts=20, top=0.55)
-    ld = bpy.data.lights.new('lamp', 'POINT'); ld.color = (1.0, 0.82, 0.6); ld.energy = 110; ld.shadow_soft_size = 0.15
-    lo = bpy.data.objects.new('lamp', ld); bpy.context.scene.collection.objects.link(lo); lo.parent = lp; lo.location = (0, 0, 0.95)
-    cols = r.sample(kit.CAST, 8); cast = []
-    spots = [((0.28, 0.98, 0.33), 0.0), ((0.82, 1.16, 0.33), 0.0)] + [((0.78 * math.cos(a), -0.15 + 0.62 * math.sin(a), 0.02), None) for a in (math.radians(d) for d in (128, 176, 4, 52))]
-    for k, (p, face) in enumerate(spots):
-        c = Sprout(cols[k], (0.19 if k < 2 else 0.16) * r.uniform(0.92, 1.12), base, r.randrange(999)); c.root.location = p
-        f = Vector((0.31, -0.95, 0)) if face is not None else Vector((-p[0], -0.15 - p[1], 0)).normalized()
-        c.root.rotation_quaternion = Matrix((f.cross(Vector((0, 0, 1))), f, Vector((0, 0, 1)))).transposed().to_quaternion(); cast.append((c, Vector(p), k))
-    return dict(base=base, fire=fire, cast=cast, lamp=ld)
+    return scenes.build_home(biome, empty(None, HOME), SKIN[biome], random.Random(seed + 99))
 
 
 def main():
@@ -293,20 +254,15 @@ def main():
                     row.append([c.x, 1 - c.y, abs(e2.x - c.x)])
                 meta[str(i)] = row
         elif shot == 'ground':
-            sun.energy = 0.9; sun.color = (1.0, 0.62, 0.42); so.rotation_euler = (math.radians(78), 0, math.radians(-62)); so.hide_render = False; rim.energy = 0.7; ro.hide_render = False
-            bg.inputs[0].default_value = (0.16, 0.14, 0.34, 1); bg.inputs[1].default_value = 0.6
-            kit.flicker(G['fire'], i, kick)
-            for k, (c, p) in enumerate(G['ring']):                                  # they hop round the fire in turn: a wave going round the ring
-                mine = hop >= 0 and beat % 3 == k % 3
-                uu = min(hop, 1.0) if mine else 0.0; upv = math.sin(math.pi * uu) if mine else 0.0
-                land = math.exp(-((hop - 1.0) / 0.12) ** 2) if mine else 0.0
-                c.root.location = p + Vector((0, 0, 0.22 * upv))
-                c.pose(i, up=upv, land=land, bob=(max(0.0, 1 - 3 * hop) if hop >= 0 and not mine else 0.0), look=(0, -0.2), wave=upv)
+            L = G['act'].light; sun.energy = L['sun']; sun.color = L['colour']; so.rotation_euler = (math.radians(L['dir'][0]), 0, math.radians(L['dir'][1])); so.hide_render = False; rim.energy = 0.7; ro.hide_render = False
+            bg.inputs[0].default_value = (0.16, 0.14, 0.34, 1) if L['sky'] < 0.8 else (0.50, 0.62, 0.90, 1); bg.inputs[1].default_value = L['sky']
+            G['act'].pose(i, u, hop, beat, kick)
             for g in G['glow']: g.active_material.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 20.0
-            aim(GROUND + Vector((-0.5 + 0.9 * u, -2.7 + 0.3 * u, 0.72 + 0.06 * u)), GROUND + Vector((0.1, 0.45, 0.42)), 31 + 2 * u)
+            aim(GROUND + Vector((-0.45 + 0.8 * u, -2.4 + 0.25 * u, 0.62 + 0.05 * u)), GROUND + Vector((0.1, 0.45, 0.5)), 30 + 2 * u)
         else:
             so.hide_render = True; ro.hide_render = True; bg.inputs[0].default_value = (0.30, 0.22, 0.18, 1); bg.inputs[1].default_value = 0.55
-            kit.flicker(Hm['fire'], i, kick); Hm['lamp'].energy = 110 * (1 + 0.1 * kick)
+            if Hm['fire'] is not None: kit.flicker(Hm['fire'], i, kick)
+            for ld, e0 in Hm['lights']: ld.energy = e0 * (1 + 0.08 * math.sin(i * 1.9 + e0) + 0.25 * kick)
             for c, p, k in Hm['cast']:
                 mine = hop >= 0 and k >= 2 and beat % 3 == k % 3                    # the ones on the rug hop in turn; the couch nods
                 uu = min(hop, 1.0) if mine else 0.0; upv = math.sin(math.pi * uu) if mine else 0.0

@@ -11,8 +11,11 @@ shadows, textures: studio/planet/world.py and kit.py) and six shots, every cut o
           from world to world on the beat and stops on one                                          ~2.4 s
   fly     the camera goes to it                                                                     0.6 s
   orbit   "planet 0N" up close, its home facing us; a line about the place                          ~2.3 s
-  ground  down on the surface at dusk: its home, a campfire, sprouts hopping round it in turn, the other worlds in the sky ~3 s
-  home    inside: the fire, the couch, a cake on the table, sprouts nodding and hopping on the beat ~3 s
+  ground  down on the surface, the other worlds in the sky, and that world's own scenario (studio/planet/scenes.py): snow builds
+          a snowman while a sled runs past, forest hops round a campfire, desert has the oasis, lava toasts marshmallows over
+          a vent, candy bounces on gumdrops, ocean keeps a beach ball in the air                    ~3 s
+  home    inside, that world's own room: its bricks, its hearth, its thing on the table (cake, soup, gold, s'mores, a
+          cupcake, a goldfish); sprouts nod on the couch and hop on the rug                         ~3 s
   night   back out: night, every world's lanterns on, the camera pulls back to all four; the closing line
 Drawn at 270 x 480 (15 pictures a second, each held for two frames), cut to 32 levels a channel with an ordered dither and
 scaled up four times with hard pixels: a late-90s console. The sky (a nebula, twinkling stars) and the words are drawn
@@ -45,8 +48,24 @@ LINES = {                                          # orbit: one line about the p
     'candy':  ['the hills are gumdrops. nobody asks why.', 'it smells like a bakery, permanently.', 'the lollipops grow back by morning.'],
     'ocean':  ['one island each. everyone is a neighbour.', 'the lighthouse is for the fish.', 'the tide comes in on the downbeat.'],
 }
-GROUND = ['every night they hop round the fire.', 'the fire has not gone out in years.', 'everybody gets a turn to jump.', 'you can see the neighbours from here.']
-HOMELY = ['inside, there is always cake.', 'the couch seats two. the rug seats everyone.', 'nobody goes home. this is home.', 'the candle is for whoever arrives next.']
+GROUND = {                                         # ground: what they are doing (studio/planet/scenes.py draws exactly this)
+    'snow':   ['everybody helps with the snowman.', 'the sled only goes downhill. good.', 'the snowman gets a sprout too.'],
+    'forest': ['every night they hop round the fire.', 'the fire has not gone out in years.', 'everybody gets a turn to jump.'],
+    'desert': ['the oasis is open all day.', 'pool rules: there are none.', 'the duck was here first.'],
+    'lava':   ['marshmallows toast in four seconds here.', 'the vent is the kitchen.', 'nobody has ever burnt one. allegedly.'],
+    'candy':  ['the gumdrops are also trampolines.', 'one bounce each. then it is your turn.', 'highest bounce picks dessert.'],
+    'ocean':  ['beach ball: no net, no score.', 'the ball has not touched sand since june.', 'low tide is when the game starts.'],
+}
+HOMELY = {                                         # home: what is on the table
+    'snow':   ['inside, there is always cake.', 'the candle is for whoever arrives next.'],
+    'forest': ['the soup has been on since tuesday.', 'everyone adds one thing to the pot.'],
+    'desert': ['inside the pyramid: a couch, and gold.', 'the gold is decorative. the couch is not.'],
+    'lava':   ["dinner is s'mores. again.", 'the crystals are the night light.'],
+    'candy':  ['the cupcake is taller than they are.', 'nobody has finished the cupcake yet.'],
+    'ocean':  ['the goldfish is a roommate, not dinner.', 'the fish gets the best seat.'],
+}
+DAY = {'desert': ((120, 178, 230), (236, 222, 190)), 'candy': ((178, 150, 232), (255, 214, 226)), 'ocean': ((96, 168, 236), (214, 236, 248))}   # the ground shot's sky: top, horizon
+SPECKS = {'snow': ((255, 255, 255), 1), 'forest': ((255, 236, 120), 0), 'lava': ((255, 150, 40), -1)}     # flakes fall, fireflies drift, embers rise
 CLOSING = ['room for one more.', 'they saved you a spot.', 'move-in day is whenever.', 'the door is open.']
 BAYER = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], np.float32) / 16 - 0.5)
 
@@ -68,7 +87,7 @@ class Video:
         rest = n - f3; f4 = on(f3 + rest * 0.33); f5 = on(f4 + rest * 0.33)
         if n - f5 < 2.0 * FPS: f5 = (n - int(2.4 * FPS)) // HOLD * HOLD
         self.cuts = dict(grid=0, fly=f1, orbit=f2, ground=f3, home=f4, night=f5); self.ends = [f1, f2, f3, f4, f5, n]
-        self.lines = dict(orbit=r.choice(LINES[self.world]), ground=r.choice(GROUND), home=r.choice(HOMELY), night=r.choice(CLOSING))
+        self.lines = dict(orbit=r.choice(LINES[self.world]), ground=r.choice(GROUND[self.world]), home=r.choice(HOMELY[self.world]), night=r.choice(CLOSING))
         self.caption = self.lines['orbit']
         song = json.load(open(os.path.join(song_dir, 'song.json')))
         self.credit = '♪ %s — %s' % (song.get('title', self.slug).lower(), song.get('artist', 'Close Quarters').lower())
@@ -77,6 +96,16 @@ class Video:
         self.f_big = ImageFont.truetype(mono, 21); self.f_mid = ImageFont.truetype(mono, 15); self.f_num = ImageFont.truetype(mono, 13)
         self.f_credit = ImageFont.truetype(mono, 30)
         self._sky = self._make_sky(random.Random(seed + 5)); self._tmp = None; self.meta = {}; self._last = (None, None)
+        rs = random.Random(seed + 9); self.specks = [(rs.random(), rs.random(), rs.uniform(0.5, 1.5), rs.uniform(0, 6.28)) for _ in range(46)]
+        if self.world in DAY:                                                   # a day sky for the worlds whose scenario is in the sun
+            top, hor = (np.array(c, np.float32) for c in DAY[self.world]); t = (np.linspace(0, 1, LH, dtype=np.float32) / 0.62).clip(0, 1)[:, None, None]
+            day = np.broadcast_to(top + (hor - top) * t ** 1.4, (LH, LW, 3)).copy(); rc = np.random.default_rng(seed + 3)
+            for _ in range(5):                                                  # a few clouds, in blocks
+                cx, cy, w = int(rc.integers(10, LW - 10)), int(rc.integers(20, 200)), int(rc.integers(22, 46))
+                for dx, dy, ww in ((0, 0, w), (w // 5, -4, w * 3 // 5), (-w // 6, 3, w * 4 // 5)):
+                    day[max(0, cy + dy):cy + dy + 5, max(0, cx + dx - ww // 2):cx + dx + ww // 2] = 250
+            self._day = day
+        else: self._day = None
 
     def shot(self, i):
         k = next(j for j, e in enumerate(self.ends) if i < e); f0 = 0 if k == 0 else self.ends[k - 1]
@@ -138,7 +167,13 @@ class Video:
         fg, k = self.layer(i); shot, u = self.shot(k); rgb, al = fg[..., :3], fg[..., 3:4] / 255.0
         yy, xx = np.mgrid[0:LH, 0:LW]
         grey = rgb.mean(-1, keepdims=True); rgb = np.clip(grey + (rgb - grey) * 1.12, 0, 255)
-        img = self.sky_at(k, shot == 'night') * (1 - al) + rgb * al
+        sky = self._day if (shot == 'ground' and self._day is not None) else self.sky_at(k, shot == 'night')
+        img = sky * (1 - al) + rgb * al
+        if shot == 'ground' and self.world in SPECKS:                           # flakes, fireflies or embers, in the picture's own pixels
+            col, fall = SPECKS[self.world]
+            for x0, y0, sp, ph in self.specks:
+                x = int((x0 * LW + 9 * math.sin(ph + k * 0.05 * sp)) % LW); y = int((y0 * LH + fall * k * 0.9 * sp + (0 if fall else 6 * math.sin(ph * 2 + k * 0.07))) % LH)
+                if fall or math.sin(ph + k * 0.25) > -0.2: img[y, x] = col
         img = np.clip(np.round(img / 8 + BAYER[yy % 4, xx % 4][..., None]) * 8, 0, 255)                 # 32 levels a channel, ordered dither
         im = Image.fromarray(img.astype(np.uint8)); self.words(im, i, k)
         return im

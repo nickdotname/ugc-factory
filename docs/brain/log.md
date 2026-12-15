@@ -2,6 +2,11 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-15: **planet: a scenario and a room for every world** (Dylan: the one planet "looks great", but each planet needs its
+  own scenes). `studio/planet/scenes.py`: snowman and sled / campfire / oasis / marshmallows over lava / gumdrop
+  trampolines / beach ball on the ground; cake / soup / gold / s'mores / cupcake / goldfish at home; day skies for the
+  three sunny worlds; lines per world. Still paused.
+
 - 2026-12-14 (later): **planet rebuilt on Cycles as a six-shot story** after Dylan threw out the first cut and said the
   same of what.if.town ("not NEARLY on par with the videos that go viral", "not enough scenes or things actually going
   on"). Real light and shadow, procedural textures, a designed creature (the sprout), and grid / fly / orbit / ground

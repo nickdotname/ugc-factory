@@ -41,7 +41,8 @@ def vid(PV):
 
 def test_every_line_fits_the_picture_and_asks_nothing(PV):
     assert set(PV.LINES) == set(PV.WORLDS)
-    for s in [x for v in PV.LINES.values() for x in v] + PV.GROUND + PV.HOMELY + PV.CLOSING:
+    assert set(PV.GROUND) == set(PV.HOMELY) == set(PV.WORLDS)                    # every world has its own scenario and its own room
+    for s in [x for d in (PV.LINES, PV.GROUND, PV.HOMELY) for v in d.values() for x in v] + PV.CLOSING:
         assert not BAIT.search(s), s
         rows = PV.Video.wrap(s).split('\n')
         assert len(rows) <= 3 and all(len(row) <= 24 for row in rows), s          # 24 letters of 9 px in a 270 px picture
@@ -69,6 +70,14 @@ def test_the_plan_blender_gets(PV, vid):
     assert len(hops) >= len(vid.beats) - 2                                         # a hop starts on (nearly) every beat
     assert all(0 <= f['u'] < 1 and 0 <= f['kick'] <= 1.5 for f in plan['frames'])
     assert plan['turn'] > 0 and plan['f_orbit'] == vid.cuts['orbit']
+
+
+def test_every_world_has_a_scenario_and_a_room(PV):
+    src = (REPO / "studio" / "planet" / "scenes.py").read_text()
+    for w in PV.WORLDS:
+        assert re.search(r"'%s': \w+" % w, src.split("SCENARIO = {")[1].split("}")[0]), w      # something happens on its ground
+        assert "'%s':" % w in src.split("ROOM = {")[1], w                                      # and it has a room of its own
+    dishes = set(re.findall(r"dish='(\w+)'", src)); assert len(dishes) == len(PV.WORLDS), dishes  # six different things on six tables
 
 
 def test_two_pictures_draw_where_blender_is(PV, vid):
