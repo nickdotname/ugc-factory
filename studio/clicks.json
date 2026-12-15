@@ -35,8 +35,9 @@
   "psy": 1
  },
  "2026-12-15": {
-  "direct": 2,
-  "earth": 1
+  "direct": 8,
+  "earth": 1,
+  "petri": 1
  },
  "last": {
   "8bit": {
@@ -69,7 +70,7 @@
   },
   "direct": {
    "app": "browser",
-   "at": "2026-12-15T03:00:09.418Z"
+   "at": "2026-12-15T17:13:03.051Z"
   },
   "earth": {
    "app": "browser",
@@ -108,8 +109,8 @@
    "at": "2026-12-14T19:54:24.332Z"
   },
   "petri": {
-   "app": "browser",
-   "at": "2026-12-10T02:50:47.533Z"
+   "app": "instagram",
+   "at": "2026-12-15T11:56:24.903Z"
   },
   "physics": {
    "app": "browser",
@@ -138,12 +139,12 @@
   "cq": 1,
   "date": 1,
   "dc": 1,
-  "direct": 26,
+  "direct": 32,
   "earth": 1,
   "lowpoly": 2,
   "nostalgia": 1,
   "other": 25,
-  "petri": 3,
+  "petri": 4,
   "physics": 2,
   "psy": 1,
   "tinycode": 3

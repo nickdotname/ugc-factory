@@ -51,8 +51,7 @@ def test_facts_are_measured(BV):
 
 
 def test_no_full_quality_stems_no_video(BV, monkeypatch, tmp_path):
-    monkeypatch.setenv('CQ_HIFI', str(tmp_path))
-    if (REPO / "studio" / "hifi" / "talk" / "meta.json").exists(): pytest.skip("stems present")
+    monkeypatch.setenv('CQ_HIFI', str(tmp_path)); monkeypatch.setenv('CQ_HIFI_ONLY', '1')       # none there, and none may be made
     with pytest.raises(SystemExit) as e: BV.Video(str(REPO / "studio" / "songs" / "talk"), 3, 52.0, 80.0)
     assert e.value.code == 3
 
@@ -65,7 +64,7 @@ def vid(BV, tmp_path_factory):
     for stem in ('Drums', 'Bass', 'Vocals', 'Other'):
         y, sr = sf.read(str(REPO / "studio" / "songs" / "talk" / "stems" / (stem + ".ogg")), start=48 * 22050, stop=98 * 22050)
         y = y if y.ndim == 1 else y.mean(1); sf.write(str(d / (stem + ".flac")), np.repeat(np.repeat(y, 2)[:, None], 2, 1), 44100)
-    (d / "meta.json").write_text(json.dumps({"start": 48.0}))
+    (d / "meta.json").write_text(json.dumps({"start": 48.0, "seconds": 50.0}))
     os.environ['CQ_HIFI'] = str(root)
     try: return BV.Video(str(REPO / "studio" / "songs" / "talk"), 3, 52.0, 80.0)
     finally: os.environ.pop('CQ_HIFI', None)
@@ -113,3 +112,18 @@ def test_the_page_is_dark_and_the_words_fit(BV, vid):
     for rows in list(vid.lines.values()) + [[tuple(a.split('\n'))] for a in BV.ASKS.values()]:
         for a, b in rows:
             assert d.textlength(a, font=vid.f_cap) <= BV.W - 2 * BV.MARGIN and d.textlength(b, font=vid.f_cap) <= BV.W - 2 * BV.MARGIN, (a, b)
+
+
+def test_stems_that_do_not_add_up_are_refused(BV):
+    import numpy as np, hifi
+    rng = np.random.default_rng(1); parts = {s: rng.normal(0, 0.1, (4000, 2)) for s in hifi.STEMS}; master = sum(parts.values())
+    g, left = hifi.fit(master, {s: v * 0.5 for s, v in parts.items()})             # the separator normalised them: one gain puts them back
+    assert abs(g - 2.0) < 1e-6 and left < -100
+    g, left = hifi.fit(master, dict(parts, Drums=rng.normal(0, 0.1, (4000, 2))))    # one stem is not the song
+    assert left > hifi.WORST
+
+
+def test_a_stems_folder_must_cover_the_stretch(BV, vid):
+    import hifi
+    assert hifi.covers(vid.hd, vid.t0, vid.t1) and not hifi.covers(vid.hd, 40.0, 60.0) and not hifi.covers(vid.hd, 90.0, 110.0)
+

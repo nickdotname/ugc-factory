@@ -9,10 +9,9 @@ before this was built (docs/brain/styles.md, breakdown): a title and a mode labe
 art, a two-line caption under it, a progress line; the full mix, then the beat alone, then the bass alone, then
 everything back while the crowd goes off. What makes it work is that you HEAR each part alone: the picture only points
 at what the sound is already doing. So this style has one hard rule: the sound is rebuilt from full-quality stems
-(44.1 kHz stereo, see `stems_dir`), and where they are missing there is no video. The repo's own stems (mono 22 kHz)
-are for finding hits, not for listening to. The first sample's were separated from the master with htdemucs_ft
-(audio-separator; the four stems sum back to the master within -33 dB); a job that does every song once and keeps them
-in a release is not built yet (docs/brain/backlog.md), so the style has no nightly target.
+(44.1 kHz stereo), and where they cannot be had there is no video. The repo's own stems (mono 22 kHz) are for finding
+hits, not for listening to. studio/hifi.py separates the stretch a video uses from the master when the video is made
+(htdemucs_ft, ~2 min on two cores) and refuses stems that do not add back up to the master.
 
   bars        mode        sound                       picture (studio/stage2d.py)
   1           FULL MIX    the master                  the whole stage, the crowd nodding
@@ -29,7 +28,8 @@ are out, the "drum" stem is the bleed of the bass and guitar, 10 dB down; docs/b
 
 The lines say only what was measured in this stretch (`facts`): "the kick lands on every beat" is used when it does.
 Knobs (studio/knobs.py): ask (the opening question; the freshness subject), accent (the colour set).
-Exits 3 (no video): no full-quality stems, drums or bass not playing, or no stretch of whole bars that fits.
+Exits 3 (no video): no full-quality stems (no separator, or it failed its check), drums or bass not playing, or no
+stretch of whole bars that fits.
 """
 import json, math, os, random, subprocess, sys
 import numpy as np
@@ -40,6 +40,7 @@ sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import beat as audio
 import knobs as K
 import stage2d
+import hifi
 
 W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
 PX = 3; SW, SH = stage2d.W, stage2d.H                      # the scene: 360 x 270, three times up
@@ -54,14 +55,6 @@ ASKS = {'moving': 'What in this song\nis moving you?', 'apart': 'Take this song 
 STEM = {'DRUMS': 'Drums', 'BASS': 'Bass', 'VOCALS': 'Vocals'}
 LOUD_OWN, LOUD_SONG = 6.0, 14.0                            # dB: under its own loud level, and its loud level under the song's loudest stem
 LIFT = 10.0                                                # dB: the most a part alone is turned up towards the full mix
-
-
-def stems_dir(slug):
-    """Where this song's full-quality stems are: CQ_HIFI/<slug> if set, else studio/hifi/<slug>. Each has
-    Drums/Bass/Vocals/Other.flac (44.1 kHz) and meta.json {start: seconds into the master where the files begin}."""
-    for root in (os.environ.get('CQ_HIFI'), os.path.join(HERE, 'hifi')):
-        if root and os.path.exists(os.path.join(root, slug, 'meta.json')): return os.path.join(root, slug)
-    return None
 
 
 def levels(song_dir):
@@ -111,10 +104,6 @@ class Video:
         self.song_dir = song_dir; self.slug = os.path.basename(os.path.normpath(song_dir)); self.seed = seed
         r = random.Random(seed); song = json.load(open(os.path.join(song_dir, 'song.json'))); self.song = song
         self.ask = K.pick('ask', sorted(ASKS), r); self.accents = ACCENTS[K.pick('accent', sorted(ACCENTS), r)]
-        hd = stems_dir(self.slug)
-        if not hd: print('not rendered: no full-quality stems for %s (this style never solos the 22 kHz ones)' % self.slug); sys.exit(3)
-        self.hd = hd; self.h0 = float(json.load(open(os.path.join(hd, 'meta.json'))).get('start', 0.0))
-        self.hlen = sf.info(os.path.join(hd, 'Drums.flac')).duration
         lv = levels(song_dir); off = float(song.get('stems_start_sec') or 0.0)
         bt = [float(x) for x in song.get('beat_times') or []]
         if len(bt) < 16: print('not rendered: no measured beats'); sys.exit(3)
@@ -131,13 +120,16 @@ class Video:
                 p = [s for s in plan if with_voice or s[0] != 'VOCALS']; nb = sum(n for _m, n in p)
                 if k + 4 * nb >= len(bt): continue
                 b = bt[k + 4 * nb]
-                if a < self.h0 or b > self.h0 + self.hlen - 0.05: continue
                 need = ['Drums', 'Bass'] + (['Vocals'] if with_voice else [])
                 if all(playing(lv, s, a, b, off) >= 0.9 for s in need): pick = (k, p, a, b); break
             if pick: break
         if not pick:
             print('not rendered: drums and bass are not both playing for a whole breakdown from %.1f s (levels judged against each stem\'s own loud level)' % t0); sys.exit(3)
         k0, self.plan, self.t0, self.t1 = pick; self.n = int(round((self.t1 - self.t0) * FPS))
+        # the sound this video is made of: full-quality stems of exactly this stretch (studio/hifi.py); without them, no video
+        self.hd = hifi.ensure(self.slug, self.t0, self.t1)
+        if not self.hd: print('not rendered: no full-quality stems for %s %.1f-%.1f s (this style never solos the 22 kHz ones)' % (self.slug, self.t0, self.t1)); sys.exit(3)
+        self.h0 = float(json.load(open(os.path.join(self.hd, 'meta.json'))).get('start', 0.0))
         fr = lambda sec: int(round((sec - self.t0) * FPS))
         self.sections = []; kb = k0                                             # (mode, first frame, end frame)
         for mode, nb in self.plan:

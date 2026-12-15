@@ -2223,6 +2223,73 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "talk",
+   "file": "talk_s06_lowpoly_68751.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "lowpoly",
+   "seed": 68751,
+   "window": [
+    120.57,
+    136.31
+   ],
+   "plan": {
+    "caption": "what if the town flooded a little with every unanswered demo email",
+    "story": "demos",
+    "rule": "flood",
+    "steps": 4,
+    "hush": 0.4,
+    "step_sec": [
+     0.77,
+     3.73,
+     6.67,
+     9.63
+    ],
+    "payoff_sec": 12.6,
+    "engine": "town",
+    "voice_sec": [
+     [
+      0.1,
+      4.27
+     ],
+     [
+      12.65,
+      15.17
+     ],
+     [
+      4.42,
+      5.49
+     ],
+     [
+      6.75,
+      7.89
+     ],
+     [
+      9.71,
+      10.94
+     ]
+    ]
+   },
+   "knobs": {
+    "story": "demos",
+    "light": "day",
+    "voice": "on",
+    "intro": "none",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.91,
+    "drums": 0.89,
+    "bass": 0.77,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
