@@ -891,18 +891,18 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-15T22:02:30-05:00"
         }
       ],
       "captions": {
         "instagram": "guess the animal before 8,192 marbles land\n🎧 Evil Close Quarters – @close__quarters #satisfying #marbles #2048 #pixelart #oddlysatisfying\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
