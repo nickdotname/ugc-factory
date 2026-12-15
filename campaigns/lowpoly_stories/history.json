@@ -1529,6 +1529,80 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-15T08:32:51.969623Z",
+      "item_id": "784210de-0100-4227-8ad8-6c54af331127",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "what if you bought 100,000 followers\nproducer problems, one little town at a time\n🎧 Myth of Sisyphus – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {
+        "instagram": "what if you bought 100,000 followers\nproducer problems, one little town at a time\nbedroom producer · independent musician · music industry jokes · what if\n🎧 Myth of Sisyphus – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nstream Myth of Sisyphus: link in bio\n\nvoice: ai narration"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.67,
+        "anchor_y": 0.387,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-15T08:32:51.969623Z",
+      "item_id": "b3719be3-28e5-4d79-88ac-50edc093dfac",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "what if a copy of you appeared for every \"one more tweak\"\nmaking music: the low-poly documentary\n🎧 Talk – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "what if a copy of you appeared for every \"one more tweak\"\nmaking music: the low-poly documentary\n[what if] [music producer] [music industry] [producer memes]\n🎧 Talk – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nTalk is out now. link in bio to stream it\n\nvoice: ai narration"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.483,
+        "anchor_y": 0.426,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
     }
   ]
 }
