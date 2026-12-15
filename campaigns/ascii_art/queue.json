@@ -781,9 +781,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e5429279-0641-423f-aa40-307fdb3849b4",
           "last_error": null,
           "scheduled_for": "2026-12-16T14:24:17.142857-05:00"
         }
@@ -792,7 +792,7 @@
         "instagram": "a window seat on a night train, in ASCII\na winter town slides past the glass; the cat dozes, the tea steams\n🎧 Suspended – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nSuspended is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
