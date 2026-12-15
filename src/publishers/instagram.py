@@ -399,6 +399,7 @@ class InstagramPublisher(Publisher):
             "share_to_feed": request.share_to_feed,
             "trial": request.trial,
             "trial_graduation": request.trial_graduation,
+            "trial_optional": bool(request.trial and request.trial_optional),
             "cover_at_ms": request.cover_at_ms,
             "audio_id": request.audio_id,
             "audio_volume": request.audio_volume,
@@ -559,6 +560,18 @@ class InstagramPublisher(Publisher):
                     )
                     item["collaborators_refused"] = item.get("collaborators")
                     item["collaborators"] = None
+                elif item.get("trial") and item.get("trial_optional"):
+                    # A trial-lane reel on an account Instagram has not given
+                    # trial reels to (it is offered account by account, and the
+                    # API does not say to whom): the reel goes out the ordinary
+                    # way, as it would have before the lane. An account that
+                    # posts trials only never sets trial_optional.
+                    self._log.warning(
+                        "instagram_trial_refused_posting_normally",
+                        post_id=item["id"], error=str(exc)[:200],
+                    )
+                    item["trial_refused"] = True
+                    item["trial"] = False
                 elif item.get("audio_id"):
                     # The catalogue track did not take (an account not linked
                     # through a Page, a track not cleared for the API): the

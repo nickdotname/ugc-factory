@@ -63,9 +63,8 @@ targets:
     # (full-quality stems separated for the video's own stretch, studio/hifi.py: the studio job installs the separator in
     # its own virtualenv). Dylan saw the Talk sample: "This one looks very good!". Posts as a trial reel like everything
     # on this account. Songs with no kit or no bass (the instrumentals) are skipped by the renderer itself.
-    # 2026-12-15: two looks (`look`: the line-art stage Dylan approved; `sprouts`, the same show in 3D, studio/planet/gig.py)
-    # and four orders (`order`). The 3D look waits here until he has seen its sample: take `sprouts` off this list then.
-    retire: {look: [sprouts]}
+    # 2026-12-15: two looks (`look`: the line-art stage; `sprouts`, the same show in 3D, studio/planet/gig.py) and four
+    # orders (`order`). Dylan saw both samples ("Yes this is all good"): both looks are in the draw.
     per_night: 1
     join: 20                  # only where the renderer starts looking: it cuts its own 17-26 s of whole bars (its reference runs 27 s and is watched for 24)
   # `sides` (studio/sides_video.py, "pick a side": a crowd split in two by stem) has no target here on purpose: Dylan
@@ -278,10 +277,12 @@ targets:
   # a reaction grown from drops, and ink dropped on a bath and combed. captions/turing.txt, captions/ebru.txt.
   - campaign: petri_dish    # Turing patterns (Gray-Scott) grown live from drops on the kicks, scratched and regrown (studio/turing_video.py)
     style: turing
+    trial: true                # 2026-12-15 (Dylan: trial reels for all the accounts): the trial lane, see nightly.py `lane`
     per_night: 1
     join: 24
   - campaign: petri_dish    # paper marbling by exact equations, drops on the beat, then a comb (studio/ebru_video.py)
     style: ebru
+    trial: true                # 2026-12-15: trial lane
     per_night: 1
     join: 24
   - campaign: eye_tricks     # @eye.trick.lab: replaced 2026-11-26 by stare_lab (its own format, not rotation.illusions')
@@ -314,12 +315,19 @@ targets:
   # captions/angle.txt; campaigns/illusions style_quota). Both are "can you see it?" pictures, the page's own question.
   - campaign: illusions     # magic-eye pictures of our own shapes, solved by sliding a copy one repeat (studio/depth_video.py)
     style: depth
+    trial: true                # 2026-12-15: trial lane
     per_night: 1
     join: 24
   - campaign: illusions     # impossible objects built in 3D, turned on the beat to show the gap (studio/angle_video.py)
     style: angle
+    trial: true                # 2026-12-15: trial lane
     per_night: 1
     join: 24
+  - campaign: illusions     # 2026-12-15: words hidden in moving noise (studio/ghost_video.py), after a reel Dylan sent: readable only while
+    style: ghost            # it plays, plain static in any still; the last hidden word is the song's title. He saw the sample: "Yes this is all good".
+    trial: true             # trial lane
+    per_night: 1
+    join: 16
   - campaign: algo_races    # algorithm.races: sorting and pathfinding algorithms racing each other (studio/race_video.py)
     style: race
     per_night: 3               # 5 until 2026-11-26
@@ -366,6 +374,7 @@ targets:
     retire: {voice: ['off']}       # 2026-12-02 Dylan: every what.if.town video has the voice-over (a night without the narrator books none)
   - campaign: lowpoly_stories     # @what.if.town, 2026-12-14 (after a reel Dylan sent): "choose a planet", then one tiny low-poly world and its
     style: planet                 # creatures up close (studio/planet_video.py, studio/planet/world.py and scenes.py; Cycles at 270 x 480, hard pixels)
+    trial: true                   # 2026-12-15: trial lane (a new format goes to non-followers first; joins the profile if it does well)
     # 2026-12-15: live (Dylan saw the samples: "that one planet looks great", then "I want to start getting these new
     # styles up and live": the illusion, planets). One a night beside the two stories; style_quota {lowpoly: 2, planet: 1}.
     per_night: 1
@@ -404,6 +413,7 @@ targets:
     retire: {set: [sunset, lime, ember, yellowblue, redgreen, pinkteal, bluegold, tealorange, red, blue, green], kind: [contrast]}
   - campaign: stare_lab        # size/straightness illusions, then measured (studio/measure_video.py); captions/measure.txt
     style: measure
+    trial: true                # 2026-12-15: trial lane
     per_night: 1               # 2026-12-14 audit: back on (stare n=23, hue n=17 with numbers; both ~1,500 median). 0 from 2026-11-28 to 12-14
     join: 24
   - campaign: ink_marbling     # marbled.by.math (planned): paper marbling by exact equations (studio/ebru_video.py). Ready page:
