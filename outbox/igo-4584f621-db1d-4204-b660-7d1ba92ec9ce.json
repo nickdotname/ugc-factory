@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Subway Maintenance \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "this runs in plain python\n\ud83c\udfa7 Subway Maintenance \u2013 @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nSubway Maintenance is out now. link in bio to stream it",
+  "channel_id": "17841456251449087",
+  "cover_at_ms": 2500,
+  "created_at": "2026-12-15T21:19:19.036323+00:00",
+  "first_comment": "this one is set to Subway Maintenance by @close__quarters, off EDUCATION",
+  "id": "igo-4584f621-db1d-4204-b660-7d1ba92ec9ce",
+  "scheduled_for": "2026-12-15T20:46:25.714285-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": false,
+  "trial_graduation": null,
+  "trial_optional": false,
+  "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-13/650f055d-b520-495b-9976-7ad244acae29.mp4",
+  "video_volume": null
+}

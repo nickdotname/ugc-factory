@@ -213,9 +213,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-4584f621-db1d-4204-b660-7d1ba92ec9ce",
           "last_error": null,
           "scheduled_for": "2026-12-15T20:46:25.714285-05:00"
         }
@@ -224,7 +224,7 @@
         "instagram": "this runs in plain python\n🎧 Subway Maintenance – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nSubway Maintenance is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
