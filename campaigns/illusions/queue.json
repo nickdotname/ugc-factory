@@ -266,9 +266,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e585e4e6-30c5-4176-ac87-c11302d242f3",
           "last_error": null,
           "scheduled_for": "2026-12-16T17:50:00-05:00"
         }
@@ -277,7 +277,7 @@
         "instagram": "a real solid, no editing tricks. the last beam is cut along the line of sight so it hides its own end\n🎧 Suspended – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d\n\nSuspended is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
