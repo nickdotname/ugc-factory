@@ -148,12 +148,22 @@
         "kw": "none"
       },
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "zoom_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-15T15:52:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the small parts are the best parts\n🎧 Evil Close Quarters – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -193,7 +203,17 @@
       "first_comment": "🎧 Myth of Sisyphus – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "zoom_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "how fast did you get it?\n🎧 Myth of Sisyphus – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nstream Myth of Sisyphus: link in bio"
       },
@@ -240,7 +260,17 @@
         "kw": "none"
       },
       "cover_at_ms": 3000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "zoom_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the details are the whole point\n🎧 Hair of the Dog – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nHair of the Dog is out now. link in bio to stream it"
       },
@@ -285,7 +315,17 @@
       "first_comment": "🎧 the song is Full Ride by @close__quarters, from their album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "zoom_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "old paintings, new tricks\n🎧 Full Ride – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nlink in bio to stream Full Ride"
       },
