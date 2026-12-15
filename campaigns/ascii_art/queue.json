@@ -836,9 +836,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b3ee988c-359c-456c-bb5c-e270f8dcf1ab",
           "last_error": null,
           "scheduled_for": "2026-12-15T19:26:00-05:00"
         }
@@ -847,7 +847,7 @@
         "instagram": "a lighthouse in ASCII, every letter is a ray of light\nthe lamp turns once every two bars; the code is underneath\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
