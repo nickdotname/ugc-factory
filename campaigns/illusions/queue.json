@@ -211,9 +211,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-85bc8787-256b-485f-a05d-ee34b23d6d8a",
           "last_error": null,
           "scheduled_for": "2026-12-16T16:44:00-05:00"
         }
@@ -222,7 +222,7 @@
         "instagram": "no editing trick in the answer: a copy shifted by exactly one repeat cancels everything except the hidden shape\n🎧 Notta Problem – @close__quarters #magiceye #stereogram #opticalillusion #hiddenimage #3dart\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
