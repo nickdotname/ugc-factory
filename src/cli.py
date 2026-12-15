@@ -2196,9 +2196,11 @@ def _push_to_account(
             and account.login is InstagramLogin.FACEBOOK else None
         ) or {}
 
-        # Trial when the account always posts trials, or when this video is built on footage marked trial.
+        # Trial when the account always posts trials, or when this video is marked trial (the trial lane, or footage
+        # marked trial) on an account Instagram has given trial reels to (accounts.yaml trial_lane).
         trial = account.trial_reels or (
             account.provider is Provider.INSTAGRAM
+            and account.trial_lane
             and item.parts.get("hook") in trial_clips.get(item.creative, ())
         )
         try:

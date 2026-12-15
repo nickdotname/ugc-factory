@@ -130,6 +130,10 @@ def test_the_real_trial_lanes():
     # 2026-12-15 (Dylan: "trial reels for all the accounts"): every experimental style on every page starts as a trial
     assert {('illusions', 'depth'), ('illusions', 'angle'), ('illusions', 'ghost'), ('petri_dish', 'turing'), ('petri_dish', 'ebru'),
             ('stare_lab', 'measure'), ('lowpoly_stories', 'planet')} <= set(lanes)
+    # Dylan, 2026-12-15: only physics bounce, ascii terminal and tiny code have trial reels (and the two band accounts,
+    # which post nothing else). A lane marker on any other page changes nothing until its account is given `trial_lane`.
+    assert {a_['name'] for a_ in acc.values() if a_.get('trial_lane')} == {'physics_ig', 'ascii_ig', 'tinycode_ig'}
+    assert ('ascii_art', 'cover_ascii') in lanes and lanes[('ascii_art', 'cover_ascii')]['mix']['scene']['|'.join(lanes[('ascii_art', 'cover_ascii')]['trial']['scene'])] == 2
     band = {a_['name'] for a_ in acc.values() if a_.get('trial_reels')}
     assert band == {'close_quarters_ig', 'dylancantor23_ig'}                # the only accounts where a refused trial is never posted normally
     for (camp, style), t in lanes.items():

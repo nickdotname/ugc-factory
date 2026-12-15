@@ -93,6 +93,10 @@ class AccountConfig(StrictModel):
     login: InstagramLogin = InstagramLogin.INSTAGRAM
     #: Direct Instagram only: publish every post as a trial reel.
     trial_reels: bool = False
+    #: Direct Instagram only: Instagram has given this account trial reels, so the videos the trial lane marks
+    #: (studio/nightly.yaml ``trial:``, the recipe's plan.trial) go out as trials. Off, they post as normal reels.
+    #: Instagram hands the feature out account by account and the API does not report it: the operator says which.
+    trial_lane: bool = False
     trial_graduation: TrialGraduation = TrialGraduation.MANUAL
     #: Which key slot opens this account. Several accounts under one Buffer
     #: login share a slot; a separate login needs its own.
@@ -153,6 +157,8 @@ class AccountConfig(StrictModel):
                 f"account {self.name!r}: provider youtube can only post to "
                 f"the youtube network, not {self.network.value}"
             )
+        if self.trial_lane and self.provider is not Provider.INSTAGRAM:
+            raise ValueError(f"account {self.name!r}: trial_lane needs provider: instagram")
         if self.trial_reels and self.provider is not Provider.INSTAGRAM:
             raise ValueError(
                 f"account {self.name!r}: trial_reels needs provider: instagram "

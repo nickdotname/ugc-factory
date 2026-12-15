@@ -47,7 +47,9 @@ A new style, or a new option of an old one, starts as a **trial reel** on its pa
 it, kept off the profile, and added to the profile by Instagram itself if it does well (`trial_graduation:
 SS_PERFORMANCE`). In `studio/nightly.yaml` a target takes `trial: true` (every video) or `trial: {knob: [options]}`
 (only videos that drew one); `nightly.py lane` writes `plan.trial` into the recipe and the posting core sends those
-as trials. Trial reels report views like any other, so the learner still sees them. When an option has earned its
+as trials **on accounts that have trial reels** (accounts.yaml `trial_lane: true`: physics_ig, ascii_ig, tinycode_ig,
+since 2026-12-15; Instagram hands the feature out page by page and the operator says which). Everywhere else a marked
+video is a normal reel. Trial reels report views like any other, so the learner still sees them. When an option has earned its
 place, take it off the `trial` list. Instagram offers trial reels account by account and the API does not say to whom:
 a lane trial it refuses is posted as a normal reel (`trial_refused` on the outbox item); the two band accounts post
 trials only and never fall back.

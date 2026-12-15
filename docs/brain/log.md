@@ -2,6 +2,11 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-15: **which pages have trial reels is written down** (Dylan: "Only physics bounce, ascii terminal, and tiny code
+  have trial reels. Also close quarters and my account"). accounts.yaml `trial_lane: true` on physics_ig, ascii_ig,
+  tinycode_ig: only there does the lane's mark send a trial; on every other page a marked video posts as a normal
+  reel, as before (the markers stay, so a page starts using them the day it gets `trial_lane`). ascii.terminal.dreams
+  gets its lane: 2 more a night from cover_ascii's unproven scenes, 5 → 7 a day.
 - 2026-12-15: **trial lanes on every page that has something new, `ghost` and the 3D breakdown live** (Dylan: "Yes this is
   all good. Let's get all of this going and trial reels for all the accounts"). `trial: true` on depth, angle and ghost
   (rotation.illusions, now 10 a day), turing and ebru (digital.petri.dish), measure (eye.trick.lab), planet

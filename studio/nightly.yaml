@@ -178,7 +178,13 @@ targets:
     join: 30
   - campaign: ascii_art     # ascii.terminal.dreams, 2026-12-08: lit 3D scenes in 120 x 60 letters with their code (studio/cover_ascii_video.py)
     style: cover_ascii      # the format of the reference pages (docs/brain/research/ascii.md, third pass); campaigns/ascii_art style_quota
-    per_night: 4               # 2026-12-14 audit: four of the five a day (see ascii above). 3 until 12-14, 2 until 2026-12-09
+    # 2026-12-15 (Dylan: this page has trial reels; 2 a day on top): the trial lane. Two more a night, always from the
+    # scenes that have not proven themselves (one post each at 167-186 views, and nighttrain, never posted); any video of
+    # one of them is a trial reel. spill 2,279 / tunnel 1,767 and 907 / saturn 1,430 / starry 1,071 / wave 742 /
+    # station 484 / dragon 416 stay normal posts. Move a scene off the list when a trial of it does numbers.
+    mix: {scene: {'nighttrain|rally|record|lighthouse|earthrise|crossing': 2}}
+    trial: {scene: [nighttrain, rally, record, lighthouse, earthrise, crossing]}
+    per_night: 6               # 2026-12-15: 4 + the trial lane's 2. 4 from the 2026-12-14 audit (3 until 12-14, 2 until 2026-12-09)
     join: 16
   - campaign: earth_data    # the real planet on the beat: satellites, airliners, earthquakes (studio/earthdata.py fetches them daily)
     style: earth
