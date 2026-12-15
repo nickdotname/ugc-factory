@@ -1486,6 +1486,80 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-15T08:34:42.601958Z",
+      "item_id": "22d034b4-b580-4fec-8ca0-bd43c6d16220",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "they drew every frame of this by hand\n🎧 Talk – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "they drew every frame of this by hand\nvintage cartoons · rubber hose · classic animation · old cartoons\n🎧 Talk – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nlink in bio to stream Talk"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.55,
+        "anchor_y": 0.393,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-15T08:34:42.601958Z",
+      "item_id": "37f38a7e-0f2e-41a3-abda-98f78d86aaf2",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "rubber hose era\n🎧 Myth of Sisyphus – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {
+        "instagram": "rubber hose era\n[rubber hose animation] [vintage cartoons] [old cartoons] [public domain cartoons]\n🎧 Myth of Sisyphus – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nstream Myth of Sisyphus: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.391,
+        "anchor_y": 0.709,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
     }
   ]
 }
