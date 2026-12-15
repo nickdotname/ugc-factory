@@ -891,9 +891,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9d9ef003-46bb-475a-82e4-8a09744d5398",
           "last_error": null,
           "scheduled_for": "2026-12-16T15:58:34.285714-05:00"
         }
@@ -902,7 +902,7 @@
         "instagram": "waiting for a train, in ASCII\nthe board over the platform says how many bars are left\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
