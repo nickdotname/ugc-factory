@@ -40,9 +40,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-622ddaf2-f12b-4b0d-8db9-0b5e9949075b",
           "last_error": null,
           "scheduled_for": "2026-12-21T16:30:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "stems on, stems off\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
