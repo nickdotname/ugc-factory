@@ -494,9 +494,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-16f29efa-f72c-4408-992e-bc32dff203c9",
           "last_error": null,
           "scheduled_for": "2026-12-16T12:55:00-05:00"
         }
@@ -505,7 +505,7 @@
         "instagram": "no shaders, no 3D software. just these lines.\ncreative coding · python · tiny code · generative art\n🎧 Won't Be the Same Again – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
