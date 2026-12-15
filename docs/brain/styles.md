@@ -288,9 +288,21 @@ cut on a beat:
 | grid | "choose a planet": four worlds in a 2 x 2, numbered, turning, sprouts hopping round them; a yellow cursor steps from world to world on the beat | ~2.4 s |
 | fly | the cursor stops, the camera goes to that world | 0.6 s |
 | orbit | "planet 0N" up close, its home facing us, then a line about the place | ~2.3 s |
-| ground | on the surface at dusk: the home, a campfire, six sprouts hopping round it in turn, the other three worlds in the sky | ~3 s |
-| home | inside a round brick room: fireplace, couch, lamp, a cake with a candle; sprouts nod on the couch and hop on the rug | ~3 s |
+| ground | on the surface, the other three worlds in the sky, and **that world's own scenario** (below) | ~3 s |
+| home | inside **that world's own room**: its bricks, hearth and table (below); sprouts nod on the couch and hop on the rug | ~3 s |
 | night | back out at night, every world's lanterns lit, the camera pulling back to all four; the closing line in yellow | ~3 s |
+**Every world has its own scenario and room** (`studio/planet/scenes.py`; Dylan, 2026-12-15: "those choose your planets need
+to have scenarios and scenes for each planet"):
+| world | on the ground | at home |
+|---|---|---|
+| snow | a snowman goes up (it gets a sprout of its own), a sled runs past in front, flakes fall; dusk | the igloo: fireplace, a cake with a candle |
+| forest | a campfire at night, they hop round it in turn, fireflies | the cabin: fireplace, soup |
+| desert | the oasis in full sun: a pool, a parasol, a rubber duck | the pyramid: two torches, a heap of gold |
+| lava | marshmallows on sticks round a lava vent in the dark, embers rise | the cave: glowing crystals, a tower of s'mores |
+| candy | gumdrops are trampolines: one big bounce each in turn, the gumdrop gives | the gingerbread house: a cupcake taller than they are |
+| ocean | a beach ball goes round the ring, one pass a beat, the catcher jumps | the lighthouse: a goldfish in a bowl |
+Each scenario is a class with `pose(i, u, hop, beat, kick)` and its own light (three are in the sun and get a day sky and
+block clouds from the host; three are dusk or night). The ground and home lines are per world too and say what is drawn.
 **The kit** (`kit.py`): every surface is a procedural Cycles material (noise through a colour ramp with the same noise as
 relief; a sea below a wobbling latitude; bricks round a ball by its UVs; planks; lava that glows), every shape a smoothed
 or bevelled primitive. **The sprout** is the cast: a bean taller than wide, a pale belly, big eyes with pupils that look
