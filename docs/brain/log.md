@@ -2,6 +2,8 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-15: **`still`** (`studio/still_video.py`, rotation.illusions): the "horses are not moving" reel rebuilt from
+  its measurements as our own carousel; registered, no nightly target until Dylan has seen the sample ([[styles]]).
 - 2026-12-15: **review of the pages that are not working** ([[reviews/2026-12-15]]). The ten blind pages' views were read off
   their Reels grids in Chrome and lined up with our records. rubberhose.radio is off (a third of its reels shown to
   nobody: re-used footage). earth.data.live: satellites 2, quakes 2, flights 1 (was 1, 1, 3). physics.bounce.lab:
