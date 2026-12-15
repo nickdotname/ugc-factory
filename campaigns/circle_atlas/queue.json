@@ -42,9 +42,9 @@
         {
           "account": "fourier_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a700025f-a1c7-4320-92ed-1478e59fc948",
           "last_error": null,
           "scheduled_for": "2026-12-15T12:52:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "two circles make a blob. a hundred and fifty make a country\n[fourier transform] [drawing with circles] [epicycles] [geography]\n🎧 Myth of Sisyphus – @close__quarters #geography #maps #fourier #mathart #countries\n\nlink in bio to stream Myth of Sisyphus"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
