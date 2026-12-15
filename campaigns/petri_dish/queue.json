@@ -213,9 +213,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-3939a84c-9a62-4f25-88f0-c2d03f6ace8c",
           "last_error": null,
           "scheduled_for": "2026-12-15T17:54:00-05:00"
         }
@@ -224,7 +224,7 @@
         "instagram": "a visual representation of the healing power of time\n[satisfying] [relaxing video] [3d simulation] [creative coding]\n🎧 Evil Close Quarters – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
