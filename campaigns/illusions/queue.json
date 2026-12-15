@@ -38,12 +38,22 @@
         "kw": "brackets"
       },
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-16T12:20:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "two people watching the same screen can see two different things here\n[optical illusion] [visual illusion] [perception] [illusions]\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -85,7 +95,17 @@
         "kw": "none"
       },
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "try to see it the other way. now try to stop\n🎧 Notta Problem – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nNotta Problem is out now. link in bio to stream it"
       },
@@ -132,7 +152,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 10000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "you are not seeing what is on the screen\n[optical illusions] [visual perception] [psychology] [illusion]\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Evil Close Quarters"
       },
@@ -177,7 +207,17 @@
       "first_comment": "the sound is Notta Problem, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "no editing trick in the answer: a copy shifted by exactly one repeat cancels everything except the hidden shape\n🎧 Notta Problem – @close__quarters #magiceye #stereogram #opticalillusion #hiddenimage #3dart\n\nstream Notta Problem: link in bio"
       },
@@ -222,7 +262,17 @@
       "first_comment": "song: Suspended by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a real solid, no editing tricks. the last beam is cut along the line of sight so it hides its own end\n🎧 Suspended – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d\n\nSuspended is out now. link in bio to stream it"
       },
