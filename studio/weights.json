@@ -286,7 +286,7 @@
     "style": {
      "producer": [
       61,
-      36.95,
+      36.92,
       0.499
      ],
      "mv": [
@@ -298,12 +298,12 @@
     "opening line": {
      "without": [
       28,
-      14.55,
+      14.54,
       0.462
      ],
      "with": [
       55,
-      34.11,
+      34.09,
       0.512
      ]
     },
@@ -420,7 +420,7 @@
      ],
      "we made a music video in paris": [
       2,
-      1.46,
+      1.45,
       0.611
      ],
      "the song, then the drums alone": [
@@ -462,12 +462,12 @@
      ],
      "share": [
       5,
-      2.62,
+      2.61,
       0.55
      ],
      "comment": [
       7,
-      3.56,
+      3.55,
       0.559
      ],
      "curious": [
@@ -482,14 +482,14 @@
      ],
      "story": [
       21,
-      15.78,
+      15.77,
       0.503
      ]
     },
     "hook style": {
      "flash": [
       15,
-      7.73,
+      7.72,
       0.517
      ],
      "hold": [
@@ -499,31 +499,31 @@
      ],
      "story": [
       21,
-      15.78,
+      15.77,
       0.503
      ]
     },
     "faces": {
      "without": [
       27,
-      16.25,
+      16.24,
       0.46
      ],
      "with": [
       34,
-      20.7,
+      20.68,
       0.529
      ]
     },
     "song": {
      "notta_problem": [
       11,
-      5.5,
+      5.49,
       0.581
      ],
      "talk": [
       7,
-      4.16,
+      4.15,
       0.472
      ],
      "hair_of_the_dog": [
@@ -538,12 +538,12 @@
      ],
      "prologue": [
       10,
-      5.7,
+      5.69,
       0.512
      ],
      "wont_be_the_same_again": [
       17,
-      10.05,
+      10.04,
       0.461
      ],
      "fixation": [
@@ -568,7 +568,7 @@
      ],
      "evil_close_quarters": [
       9,
-      6.91,
+      6.9,
       0.485
      ],
      "subway_maintenance": [
@@ -600,7 +600,7 @@
      ],
      "talk/s02": [
       1,
-      0.46,
+      0.45,
       0.262
      ],
      "full_ride/s01": [
@@ -730,7 +730,7 @@
      ],
      "talk/s05": [
       2,
-      1.29,
+      1.28,
       0.517
      ],
      "wont_be_the_same_again/s01-s02": [
@@ -740,7 +740,7 @@
      ],
      "talk/s06": [
       2,
-      1.42,
+      1.41,
       0.519
      ],
      "hair_of_the_dog/s03": [
@@ -837,12 +837,12 @@
      ],
      "stars": [
       10,
-      5.06,
+      5.05,
       0.498
      ],
      "plasma": [
       13,
-      6.45,
+      6.44,
       0.463
      ],
      "rings": [
@@ -869,17 +869,17 @@
      ],
      "#ffbe6e": [
       23,
-      11.66,
+      11.65,
       0.491
      ],
      "#78ffaa": [
       15,
-      7.66,
+      7.65,
       0.496
      ],
      "#ffc45c": [
       8,
-      5.68,
+      5.67,
       0.56
      ],
      "#96ffb4": [
@@ -896,12 +896,12 @@
     "length": {
      "under 20s": [
       58,
-      36.21,
+      36.18,
       0.518
      ],
      "20-35s": [
       19,
-      9.34,
+      9.33,
       0.431
      ],
      "over 35s": [
@@ -918,7 +918,7 @@
     "caption": {
      "Notta Problem \u2013 Close Quarters": [
       8,
-      3.89,
+      3.88,
       0.55
      ],
      "Talk \u2013 Close Quarters": [
@@ -928,7 +928,7 @@
      ],
      "Hair of the Dog \u2013 Close Quarters": [
       2,
-      0.91,
+      0.9,
       0.499
      ],
      "Full Ride \u2013 Close Quarters": [
@@ -1093,7 +1093,7 @@
      ],
      "Won't Be the Same Again, one part at a time": [
       1,
-      0.58,
+      0.57,
       0.401
      ],
      "the moment it all plays together": [
@@ -1103,7 +1103,7 @@
      ],
      "solo one track. then everything plays": [
       2,
-      1.32,
+      1.31,
       0.374
      ],
      "same bars, fewer parts": [
@@ -1128,7 +1128,7 @@
      ],
      "grey lanes are muted. listen for them coming in": [
       1,
-      0.64,
+      0.63,
       0.662
      ],
      "what one stem of Suspended sounds like by itself": [
@@ -1200,41 +1200,41 @@
     "knob:caption": {
      "inter": [
       23,
-      13.89,
+      13.88,
       0.483
      ],
      "anton": [
       21,
-      12.69,
+      12.68,
       0.504
      ],
      "montserrat": [
       17,
-      10.37,
+      10.36,
       0.512
      ]
     },
     "knob:chroma": {
      "0": [
       17,
-      8.76,
+      8.75,
       0.517
      ],
      "2": [
       21,
-      10.89,
+      10.88,
       0.488
      ]
     },
     "knob:colours": {
      "1": [
       13,
-      8.35,
+      8.34,
       0.487
      ],
      "0": [
       27,
-      15.53,
+      15.52,
       0.526
      ],
      "2": [
@@ -1246,12 +1246,12 @@
     "knob:cut": {
      "tight": [
       49,
-      31.95,
+      31.92,
       0.522
      ],
      "full": [
       20,
-      10.38,
+      10.37,
       0.42
      ]
     },
@@ -1263,7 +1263,7 @@
      ],
      "Drums": [
       12,
-      9.0,
+      8.99,
       0.537
      ]
     },
@@ -1319,7 +1319,7 @@
      ],
      "we made a music video in paris": [
       2,
-      1.46,
+      1.45,
       0.611
      ]
     },
@@ -1331,7 +1331,7 @@
      ],
      "mixer": [
       17,
-      8.76,
+      8.75,
       0.506
      ]
     },
@@ -1348,19 +1348,19 @@
      ],
      "0.35": [
       8,
-      4.22,
+      4.21,
       0.47
      ]
     },
     "knob:punch": {
      "0.015": [
       30,
-      18.13,
+      18.12,
       0.507
      ],
      "0.03": [
       31,
-      18.82,
+      18.8,
       0.491
      ],
      "0": [
@@ -1382,19 +1382,19 @@
      ],
      "false": [
       16,
-      8.28,
+      8.27,
       0.512
      ]
     },
     "knob:story": {
      "build": [
       14,
-      10.92,
+      10.91,
       0.511
      ],
      "strip": [
       9,
-      6.38,
+      6.37,
       0.471
      ]
     },
@@ -1421,7 +1421,7 @@
      ],
      "stars": [
       7,
-      3.7,
+      3.69,
       0.504
      ],
      "bars": [
@@ -1825,22 +1825,22 @@
     "style": {
      "band": [
       37,
-      19.08,
+      19.07,
       0.481
      ],
      "lofi": [
       26,
-      18.08,
+      18.07,
       0.533
      ],
      "cursor": [
       19,
-      11.71,
+      11.7,
       0.513
      ],
      "cutout": [
       18,
-      11.54,
+      11.53,
       0.531
      ],
      "mv": [
@@ -1850,19 +1850,19 @@
      ],
      "cover_band": [
       2,
-      1.73,
+      1.72,
       0.447
      ]
     },
     "opening line": {
      "without": [
       80,
-      49.91,
+      49.87,
       0.501
      ],
      "with": [
       34,
-      17.98,
+      17.97,
       0.509
      ]
     },
@@ -1874,12 +1874,12 @@
      ],
      "read along": [
       3,
-      1.64,
+      1.63,
       0.393
      ],
      "send this to the friend who'd get it": [
       2,
-      0.96,
+      0.95,
       0.623
      ],
      "be honest: skip or replay?": [
@@ -1954,7 +1954,7 @@
      ],
      "lyrics on screen. sound on": [
       1,
-      0.58,
+      0.57,
       0.302
      ],
      "wait for the last line. thoughts?": [
@@ -1986,7 +1986,7 @@
      ],
      "curious": [
       3,
-      1.62,
+      1.61,
       0.329
      ],
      "none": [
@@ -2023,36 +2023,36 @@
     "hook style": {
      "flash": [
       22,
-      11.51,
+      11.5,
       0.499
      ],
      "hold": [
       8,
-      3.99,
+      3.98,
       0.521
      ]
     },
     "faces": {
      "without": [
       17,
-      8.69,
+      8.68,
       0.445
      ],
      "with": [
       20,
-      10.39,
+      10.38,
       0.511
      ]
     },
     "song": {
      "prologue": [
       8,
-      3.89,
+      3.88,
       0.423
      ],
      "wont_be_the_same_again": [
       23,
-      13.6,
+      13.59,
       0.508
      ],
      "hair_of_the_dog": [
@@ -2062,7 +2062,7 @@
      ],
      "fixation": [
       18,
-      10.99,
+      10.98,
       0.55
      ],
      "myth_of_sisyphus": [
@@ -2082,7 +2082,7 @@
      ],
      "full_ride": [
       12,
-      7.65,
+      7.64,
       0.513
      ],
      "silver_and_gold": [
@@ -2179,7 +2179,7 @@
      ],
      "wont_be_the_same_again/s01-s02": [
       2,
-      0.96,
+      0.95,
       0.623
      ],
      "fixation/s02": [
@@ -2204,12 +2204,12 @@
      ],
      "talk/s05-s06": [
       2,
-      1.08,
+      1.07,
       0.511
      ],
      "full_ride/s01": [
       4,
-      2.4,
+      2.39,
       0.505
      ],
      "silver_and_gold/s01": [
@@ -2344,7 +2344,7 @@
      ],
      "full_ride/fullride_b1-4": [
       2,
-      1.54,
+      1.53,
       0.462
      ],
      "notta_problem/notta_a1-0": [
@@ -2354,7 +2354,7 @@
      ],
      "evil_close_quarters/s03": [
       1,
-      0.58,
+      0.57,
       0.302
      ],
      "full_ride/fullride_b1-5": [
@@ -2384,7 +2384,7 @@
      ],
      "evil_close_quarters/s09": [
       2,
-      1.4,
+      1.39,
       0.597
      ],
      "wont_be_the_same_again/wbtsa_b1-4": [
@@ -2496,12 +2496,12 @@
      ],
      "clouds": [
       4,
-      2.15,
+      2.14,
       0.496
      ],
      "bars": [
       4,
-      2.02,
+      2.01,
       0.445
      ],
      "hills": [
@@ -2518,22 +2518,22 @@
     "length": {
      "over 35s": [
       8,
-      3.93,
+      3.92,
       0.342
      ],
      "under 20s": [
       77,
-      46.26,
+      46.23,
       0.545
      ],
      "20-35s": [
       24,
-      13.54,
+      13.53,
       0.421
      ],
      "under 10s": [
       5,
-      4.17,
+      4.16,
       0.462
      ]
     },
@@ -2565,7 +2565,7 @@
      ],
      "your family computer in 2001 if it had taste": [
       7,
-      3.63,
+      3.62,
       0.454
      ],
      "lesson 13 of 15. class is in session.": [
@@ -2600,7 +2600,7 @@
      ],
      "pov: it's 2am and this comes on shuffle": [
       4,
-      2.54,
+      2.53,
       0.535
      ],
      "be honest \ud83d\udc47 skip or replay?": [
@@ -2675,7 +2675,7 @@
      ],
      "nobody's talking about this album yet. be early.": [
       1,
-      0.51,
+      0.5,
       0.65
      ],
      "lyrics on the screen. volume up.": [
@@ -2710,7 +2710,7 @@
      ],
      "every word, typed out": [
       2,
-      1.28,
+      1.27,
       0.46
      ],
      "a band from new york making noise": [
@@ -2730,7 +2730,7 @@
      ],
      "made on a desktop that never got updated": [
       2,
-      1.27,
+      1.26,
       0.553
      ],
      "loud on the bus, quiet in your head": [
@@ -2750,7 +2750,7 @@
      ],
      "first listen? wait for the chorus": [
       3,
-      2.1,
+      2.09,
       0.517
      ],
      "read it like a note passed in class": [
@@ -2760,7 +2760,7 @@
      ],
      "lyrics first, questions later": [
       2,
-      1.31,
+      1.3,
       0.408
      ],
      "the line at the end is the one": [
@@ -2775,17 +2775,17 @@
      ],
      "the start menu of your feelings": [
       2,
-      1.32,
+      1.31,
       0.517
      ],
      "the whole album sounds like this": [
       2,
-      1.29,
+      1.28,
       0.563
      ],
      "class is in. the lyrics are on screen.": [
       2,
-      1.41,
+      1.4,
       0.574
      ],
      "lesson 8 of 15. class is in session.": [
@@ -2810,14 +2810,14 @@
      ],
      "ASCII cover art for Notta Problem \u2014 Close Quarters": [
       2,
-      1.73,
+      1.72,
       0.447
      ]
     },
     "knob:bg": {
      "city": [
       2,
-      1.17,
+      1.16,
       0.499
      ],
      "archive": [
@@ -2844,12 +2844,12 @@
     "knob:caption": {
      "montserrat": [
       16,
-      8.55,
+      8.54,
       0.533
      ],
      "inter": [
       12,
-      5.95,
+      5.94,
       0.461
      ],
      "anton": [
@@ -2861,7 +2861,7 @@
     "knob:chroma": {
      "0": [
       13,
-      6.69,
+      6.68,
       0.525
      ],
      "2": [
@@ -2878,7 +2878,7 @@
     "knob:chrome": {
      "win95": [
       28,
-      17.65,
+      17.63,
       0.482
      ],
      "xp": [
@@ -2888,7 +2888,7 @@
      ],
      "mac": [
       19,
-      11.16,
+      11.15,
       0.504
      ]
     },
@@ -2905,36 +2905,36 @@
      ],
      "busy": [
       4,
-      2.38,
+      2.37,
       0.5
      ]
     },
     "knob:cut": {
      "tight": [
       58,
-      34.89,
+      34.87,
       0.549
      ],
      "full": [
       41,
-      24.3,
+      24.29,
       0.464
      ],
      "short": [
       5,
-      4.17,
+      4.16,
       0.462
      ]
     },
     "knob:drift": {
      "1.6": [
       10,
-      6.36,
+      6.35,
       0.52
      ],
      "1.0": [
       5,
-      2.8,
+      2.79,
       0.527
      ],
      "0.6": [
@@ -3021,7 +3021,7 @@
     "knob:outline": {
      "0": [
       8,
-      5.09,
+      5.08,
       0.523
      ],
      "8": [
@@ -3031,7 +3031,7 @@
      ],
      "14": [
       4,
-      2.69,
+      2.68,
       0.577
      ]
     },
@@ -3043,7 +3043,7 @@
      ],
      "1": [
       16,
-      11.75,
+      11.74,
       0.55
      ]
     },
@@ -3060,7 +3060,7 @@
      ],
      "candy": [
       3,
-      1.82,
+      1.81,
       0.58
      ],
      "acid": [
@@ -3077,24 +3077,24 @@
      ],
      "0.6": [
       15,
-      7.83,
+      7.82,
       0.471
      ],
      "0.35": [
       15,
-      7.78,
+      7.77,
       0.491
      ]
     },
     "knob:pop": {
      "0": [
       9,
-      5.64,
+      5.63,
       0.49
      ],
      "3": [
       13,
-      9.57,
+      9.56,
       0.561
      ],
      "1": [
@@ -3111,12 +3111,12 @@
      ],
      "0.02": [
       9,
-      4.67,
+      4.66,
       0.488
      ],
      "0.035": [
       14,
-      7.35,
+      7.34,
       0.509
      ],
      "1": [
@@ -3138,7 +3138,7 @@
      ],
      "false": [
       16,
-      8.38,
+      8.37,
       0.527
      ]
     },
@@ -3204,12 +3204,12 @@
      ],
      "blue": [
       4,
-      2.01,
+      2.0,
       0.348
      ],
      "teal": [
       12,
-      7.4,
+      7.39,
       0.525
      ],
      "purple": [
@@ -3224,7 +3224,7 @@
      ],
      "wine": [
       9,
-      6.0,
+      5.99,
       0.513
      ],
      "mono": [
@@ -3241,19 +3241,19 @@
      ],
      "0.4": [
       13,
-      9.05,
+      9.04,
       0.478
      ]
     },
     "knob:tone": {
      "duo": [
       9,
-      5.52,
+      5.51,
       0.581
      ],
      "soft": [
       6,
-      4.21,
+      4.2,
       0.494
      ]
     },
@@ -3277,7 +3277,7 @@
     "knob:wall": {
      "clouds": [
       4,
-      2.15,
+      2.14,
       0.496
      ],
      "stars": [
@@ -3287,12 +3287,12 @@
      ],
      "bars": [
       4,
-      2.02,
+      2.01,
       0.445
      ],
      "plasma": [
       8,
-      4.24,
+      4.23,
       0.566
      ],
      "hills": [
@@ -3319,7 +3319,7 @@
     "knob:words": {
      "big": [
       10,
-      6.43,
+      6.42,
       0.559
      ],
      "none": [
@@ -3341,7 +3341,7 @@
     "knob:world": {
      "stairs": [
       3,
-      1.61,
+      1.6,
       0.447
      ],
      "cube": [
@@ -3587,7 +3587,7 @@
     "knob:density": {
      "0.75": 0.96,
      "0.6": 0.96,
-     "0.45": 1.04
+     "0.45": 1.03
     },
     "knob:feedback": {
      "true": 1.01,
@@ -3712,24 +3712,24 @@
     "style": {
      "psy": [
       62,
-      33.62,
+      33.59,
       0.497
      ],
      "collage": [
       12,
-      6.12,
+      6.11,
       0.463
      ]
     },
     "opening line": {
      "without": [
       52,
-      27.43,
+      27.42,
       0.488
      ],
      "with": [
       22,
-      12.3,
+      12.29,
       0.499
      ]
     },
@@ -3751,7 +3751,7 @@
      ],
      "watch the centre": [
       3,
-      1.94,
+      1.93,
       0.427
      ],
      "headphones on": [
@@ -3798,7 +3798,7 @@
      ],
      "talk": [
       5,
-      2.7,
+      2.69,
       0.427
      ],
      "suspended": [
@@ -3860,7 +3860,7 @@
      ],
      "wont_be_the_same_again/s05": [
       1,
-      0.46,
+      0.45,
       0.556
      ],
      "fixation/s03": [
@@ -3880,7 +3880,7 @@
      ],
      "hair_of_the_dog/s01": [
       2,
-      1.07,
+      1.06,
       0.614
      ],
      "prologue/s05": [
@@ -4025,7 +4025,7 @@
      ],
      "wont_be_the_same_again/s03": [
       1,
-      0.51,
+      0.5,
       0.454
      ],
      "full_ride/s01": [
@@ -4172,7 +4172,7 @@
     "look": {
      "kaleido": [
       14,
-      6.81,
+      6.8,
       0.523
      ],
      "cells": [
@@ -4217,7 +4217,7 @@
      ],
      "spiral": [
       4,
-      2.1,
+      2.09,
       0.538
      ],
      "warp": [
@@ -4244,12 +4244,12 @@
     "lyrics": {
      "word": [
       18,
-      9.78,
+      9.77,
       0.456
      ],
      "line": [
       11,
-      5.18,
+      5.17,
       0.584
      ]
     },
@@ -4261,12 +4261,12 @@
      ],
      "candy": [
       10,
-      4.66,
+      4.65,
       0.556
      ],
      "lava": [
       10,
-      5.24,
+      5.23,
       0.516
      ],
      "acid": [
@@ -4276,7 +4276,7 @@
      ],
      "ice": [
       10,
-      6.79,
+      6.78,
       0.434
      ],
      "neon": [
@@ -4313,7 +4313,7 @@
     "length": {
      "20-35s": [
       24,
-      12.41,
+      12.4,
       0.48
      ],
      "over 35s": [
@@ -4323,12 +4323,12 @@
      ],
      "under 20s": [
       33,
-      18.31,
+      18.29,
       0.477
      ],
      "under 10s": [
       13,
-      7.06,
+      7.05,
       0.573
      ]
     },
@@ -4345,7 +4345,7 @@
      ],
      "turn it up and stare at the middle": [
       1,
-      0.46,
+      0.45,
       0.556
      ],
      "sound on. the picture is listening": [
@@ -4395,7 +4395,7 @@
      ],
      "this is your sign to put your headphones on": [
       2,
-      0.98,
+      0.97,
       0.457
      ],
      "Silver and Gold \u2013 Close Quarters": [
@@ -4410,7 +4410,7 @@
      ],
      "Evil Close Quarters \u2013 Close Quarters": [
       3,
-      1.5,
+      1.49,
       0.523
      ],
      "Subway Maintenance \u2013 Close Quarters": [
@@ -4445,7 +4445,7 @@
      ],
      "the colours follow the bass": [
       1,
-      0.51,
+      0.5,
       0.454
      ],
      "stare at the centre for ten seconds": [
@@ -4510,7 +4510,7 @@
      ],
      "no camera. no AI. just code, one song and a lot of colour": [
       2,
-      1.45,
+      1.44,
       0.413
      ],
      "drawn by the song's own drum track": [
@@ -4587,12 +4587,12 @@
     "knob:contour": {
      "true": [
       20,
-      12.09,
+      12.08,
       0.463
      ],
      "false": [
       22,
-      11.77,
+      11.76,
       0.498
      ]
     },
@@ -4606,17 +4606,17 @@
     "knob:cut": {
      "short": [
       18,
-      10.28,
+      10.27,
       0.517
      ],
      "full": [
       16,
-      8.92,
+      8.91,
       0.42
      ],
      "tight": [
       22,
-      12.35,
+      12.34,
       0.491
      ]
     },
@@ -4628,7 +4628,7 @@
      ],
      "0.6": [
       4,
-      2.1,
+      2.09,
       0.411
      ],
      "0.45": [
@@ -4640,12 +4640,12 @@
     "knob:feedback": {
      "true": [
       25,
-      13.5,
+      13.49,
       0.512
      ],
      "false": [
       17,
-      10.36,
+      10.35,
       0.44
      ]
     },
@@ -4677,7 +4677,7 @@
      ],
      "spiral": [
       4,
-      2.1,
+      2.09,
       0.538
      ],
      "warp": [
@@ -4702,7 +4702,7 @@
      ],
      "marble": [
       3,
-      1.56,
+      1.55,
       0.477
      ],
      "mandala": [
@@ -4724,31 +4724,31 @@
      ],
      "Poppins-Bold.ttf": [
       15,
-      8.62,
+      8.61,
       0.474
      ],
      "DejaVuSerif-Bold.ttf": [
       12,
-      6.05,
+      6.04,
       0.516
      ]
     },
     "knob:grain": {
      "true": [
       24,
-      13.37,
+      13.36,
       0.496
      ],
      "false": [
       20,
-      12.06,
+      12.05,
       0.47
      ]
     },
     "knob:ground": {
      "field": [
       6,
-      3.02,
+      3.01,
       0.508
      ],
      "void": [
@@ -4787,19 +4787,19 @@
      ],
      "none": [
       15,
-      8.07,
+      8.06,
       0.497
      ]
     },
     "knob:mirror": {
      "true": [
       27,
-      15.72,
+      15.71,
       0.458
      ],
      "false": [
       15,
-      8.14,
+      8.13,
       0.525
      ]
     },
@@ -4821,7 +4821,7 @@
      ],
      "cube": [
       7,
-      3.76,
+      3.75,
       0.518
      ],
      "poly": [
@@ -4855,7 +4855,7 @@
      ],
      "ice": [
       10,
-      6.79,
+      6.78,
       0.434
      ],
      "neon": [
@@ -4907,7 +4907,7 @@
     "knob:palette": {
      "ice": [
       5,
-      2.5,
+      2.49,
       0.457
      ],
      "temple": [
@@ -4929,12 +4929,12 @@
     "knob:poster": {
      "false": [
       20,
-      11.52,
+      11.51,
       0.487
      ],
      "true": [
       22,
-      12.34,
+      12.33,
       0.475
      ]
     },
@@ -4953,12 +4953,12 @@
     "knob:ring": {
      "false": [
       23,
-      12.99,
+      12.98,
       0.481
      ],
      "true": [
       19,
-      10.87,
+      10.86,
       0.48
      ]
     },
@@ -5014,12 +5014,12 @@
     "knob:strobe": {
      "false": [
       26,
-      15.53,
+      15.52,
       0.468
      ],
      "true": [
       16,
-      8.33,
+      8.32,
       0.504
      ]
     },
@@ -5036,12 +5036,12 @@
      ],
      "8": [
       11,
-      7.25,
+      7.24,
       0.46
      ],
      "4": [
       6,
-      3.1,
+      3.09,
       0.458
      ],
      "12": [
@@ -5058,12 +5058,12 @@
     "knob:word_y": {
      "0.72": [
       18,
-      10.77,
+      10.76,
       0.484
      ],
      "0.5": [
       24,
-      13.09,
+      13.08,
       0.478
      ]
     }
@@ -5251,7 +5251,7 @@
     "style": {
      "liminal": [
       39,
-      20.3,
+      20.28,
       0.496
      ],
      "dream": [
@@ -5263,19 +5263,19 @@
     "opening line": {
      "with": [
       24,
-      12.54,
+      12.53,
       0.526
      ],
      "without": [
       20,
-      12.18,
+      12.17,
       0.478
      ]
     },
     "hook": {
      "3am. the music is still on": [
       6,
-      2.97,
+      2.96,
       0.521
      ],
      "have you seen this place?": [
@@ -5322,7 +5322,7 @@
     "song": {
      "prologue": [
       6,
-      3.16,
+      3.15,
       0.556
      ],
      "suspended": [
@@ -5357,7 +5357,7 @@
      ],
      "evil_close_quarters": [
       1,
-      0.51,
+      0.5,
       0.519
      ],
      "recess_rewind": [
@@ -5382,7 +5382,7 @@
      ],
      "notta_problem": [
       5,
-      4.13,
+      4.12,
       0.533
      ]
     },
@@ -5399,7 +5399,7 @@
      ],
      "wont_be_the_same_again/s05-s06": [
       2,
-      1.07,
+      1.06,
       0.35
      ],
      "prologue/s06": [
@@ -5449,7 +5449,7 @@
      ],
      "evil_close_quarters/s02-s03": [
       1,
-      0.51,
+      0.5,
       0.519
      ],
      "myth_of_sisyphus/s08": [
@@ -5596,7 +5596,7 @@
      ],
      "under 10s": [
       16,
-      9.51,
+      9.5,
       0.581
      ],
      "20-35s": [
@@ -5653,7 +5653,7 @@
      ],
      "Evil Close Quarters \u2013 Close Quarters": [
       1,
-      0.51,
+      0.5,
       0.519
      ],
      "Recess (Rewind) \u2013 Close Quarters": [
@@ -5812,7 +5812,7 @@
      ],
      "REC \u25cf": [
       9,
-      4.95,
+      4.94,
       0.49
      ]
     },
@@ -5831,19 +5831,19 @@
     "knob:pace": {
      "walk": [
       19,
-      10.11,
+      10.1,
       0.481
      ],
      "slow": [
       8,
-      4.2,
+      4.19,
       0.482
      ]
     },
     "knob:place": {
      "backrooms": [
       6,
-      3.24,
+      3.23,
       0.468
      ],
      "school": [
@@ -5912,24 +5912,24 @@
      ],
      "none": [
       14,
-      7.49,
+      7.48,
       0.499
      ]
     },
     "knob:tape": {
      "worn": [
       8,
-      4.25,
+      4.24,
       0.573
      ],
      "chewed": [
       8,
-      4.33,
+      4.32,
       0.433
      ],
      "clean": [
       11,
-      5.74,
+      5.73,
       0.45
      ]
     },
@@ -5958,7 +5958,7 @@
     "knob:words": {
      "none": [
       4,
-      3.51,
+      3.5,
       0.54
      ],
      "line": [
@@ -6124,14 +6124,14 @@
     "style": {
      "type": [
       28,
-      17.94,
+      17.93,
       0.504
      ]
     },
     "opening line": {
      "without": [
       28,
-      17.94,
+      17.93,
       0.504
      ]
     },
@@ -6148,7 +6148,7 @@
      ],
      "full_ride": [
       2,
-      1.04,
+      1.03,
       0.409
      ],
      "silver_and_gold": [
@@ -6178,7 +6178,7 @@
      ],
      "talk": [
       3,
-      1.79,
+      1.78,
       0.484
      ],
      "evil_close_quarters": [
@@ -6337,7 +6337,7 @@
     "length": {
      "under 20s": [
       20,
-      12.83,
+      12.82,
       0.505
      ],
      "20-35s": [
@@ -6429,7 +6429,7 @@
      ],
      "this is how the verse reads.": [
       2,
-      1.53,
+      1.52,
       0.475
      ],
      "sound off, you can still read it. sound on is better.": [
@@ -6527,7 +6527,7 @@
      ],
      "figtree": [
       5,
-      4.02,
+      4.01,
       0.503
      ],
      "fraunces": [
@@ -6571,12 +6571,12 @@
      ],
      "pop": [
       8,
-      5.13,
+      5.12,
       0.476
      ],
      "shake": [
       8,
-      4.5,
+      4.49,
       0.538
      ],
      "block": [
@@ -6677,7 +6677,7 @@
      ],
      "riso": [
       5,
-      3.96,
+      3.95,
       0.481
      ],
      "clean": [
@@ -6871,14 +6871,14 @@
     "style": {
      "glitch": [
       38,
-      23.63,
+      23.61,
       0.511
      ]
     },
     "opening line": {
      "without": [
       38,
-      23.63,
+      23.61,
       0.511
      ]
     },
@@ -7087,7 +7087,7 @@
      ],
      "silver_and_gold/s03": [
       1,
-      0.7,
+      0.69,
       0.516
      ],
      "notta_problem/s03": [
@@ -7154,7 +7154,7 @@
      ],
      "under 20s": [
       21,
-      12.96,
+      12.95,
       0.483
      ],
      "under 10s": [
@@ -7266,12 +7266,12 @@
      ],
      "nothing here is generated. the glitch is the edit": [
       2,
-      1.59,
+      1.58,
       0.518
      ],
      "the old shot drags across the new one, then lets go": [
       1,
-      0.7,
+      0.69,
       0.516
      ],
      "what a broken keyframe looks like, on the beat": [
@@ -7313,7 +7313,7 @@
     "knob:accent": {
      "blocks": [
       21,
-      13.97,
+      13.96,
       0.559
      ],
      "none": [
@@ -7323,7 +7323,7 @@
      ],
      "rgb": [
       7,
-      3.57,
+      3.56,
       0.382
      ]
     },
@@ -7357,7 +7357,7 @@
      ],
      "short": [
       10,
-      6.34,
+      6.33,
       0.603
      ]
     },
@@ -7374,14 +7374,14 @@
      ],
      "brackets": [
       6,
-      4.77,
+      4.76,
       0.524
      ]
     },
     "knob:label": {
      "none": [
       32,
-      20.17,
+      20.16,
       0.515
      ],
      "rec": [
@@ -7398,7 +7398,7 @@
      ],
      "slit": [
       3,
-      1.46,
+      1.45,
       0.407
      ],
      "points": [
@@ -7420,7 +7420,7 @@
     "knob:mode": {
      "transition": [
       12,
-      8.8,
+      8.79,
       0.577
      ],
      "bed": [
@@ -7452,7 +7452,7 @@
      ],
      "none": [
       5,
-      4.06,
+      4.05,
       0.554
      ],
      "typed": [
@@ -7464,12 +7464,12 @@
     "knob:pace": {
      "2": [
       18,
-      11.01,
+      11.0,
       0.521
      ],
      "1": [
       20,
-      12.62,
+      12.61,
       0.503
      ]
     },
@@ -7533,7 +7533,7 @@
      ],
      "natural": [
       20,
-      13.73,
+      13.72,
       0.55
      ],
      "duotone": [
@@ -7679,14 +7679,14 @@
     "style": {
      "rocket": [
       29,
-      15.41,
+      15.4,
       0.497
      ]
     },
     "opening line": {
      "without": [
       22,
-      11.78,
+      11.77,
       0.502
      ],
      "with": [
@@ -7713,7 +7713,7 @@
      ],
      "tag your duo": [
       1,
-      0.51,
+      0.5,
       0.28
      ],
      "bronze players could do this": [
@@ -7735,7 +7735,7 @@
      ],
      "debate": [
       3,
-      1.54,
+      1.53,
       0.566
      ],
      "share": [
@@ -7774,7 +7774,7 @@
      ],
      "suspended": [
       6,
-      3.24,
+      3.23,
       0.587
      ],
      "hair_of_the_dog": [
@@ -7784,7 +7784,7 @@
      ],
      "talk": [
       2,
-      1.02,
+      1.01,
       0.472
      ],
      "full_ride": [
@@ -7804,7 +7804,7 @@
      ],
      "recess_rewind": [
       2,
-      1.04,
+      1.03,
       0.492
      ],
      "fixation": [
@@ -7901,7 +7901,7 @@
      ],
      "myth_of_sisyphus/s05": [
       1,
-      0.51,
+      0.5,
       0.28
      ],
      "recess_rewind/s09": [
@@ -7978,7 +7978,7 @@
      ],
      "under 20s": [
       12,
-      6.4,
+      6.39,
       0.444
      ],
      "over 35s": [
@@ -8045,7 +8045,7 @@
      ],
      "the bounce read on this": [
       1,
-      0.51,
+      0.5,
       0.28
      ],
      "ceiling shot, but make it Recess (Rewind)": [
@@ -8117,7 +8117,7 @@
      ],
      "full": [
       11,
-      5.8,
+      5.79,
       0.453
      ],
      "tight": [
@@ -8129,7 +8129,7 @@
     "knob:format": {
      "asis": [
       13,
-      6.73,
+      6.72,
       0.57
      ],
      "montage": [
@@ -8167,7 +8167,7 @@
     "knob:ramp": {
      "slowmo": [
       11,
-      5.83,
+      5.82,
       0.535
      ],
      "none": [
@@ -8180,9 +8180,9 @@
    "retired": {}
   },
   "physics_sims": {
-   "posts": 104,
-   "waiting": 3,
-   "typical_views": 169.5,
+   "posts": 105,
+   "waiting": 2,
+   "typical_views": 168.0,
    "weights": {
     "style": {
      "physics": 1.06,
@@ -8199,7 +8199,7 @@
      "where does the air go fastest around a microphone?": 1.02,
      "which way does the air spin behind a heart?": 0.98,
      "where does the air go fastest around a seagull?": 1.06,
-     "where does the air go fastest around a lightning bolt?": 0.98,
+     "where does the air go fastest around a lightning bolt?": 0.99,
      "where does the air go fastest around a guitar?": 1.0,
      "which way does the air spin behind a paper plane?": 1.01,
      "which way does the air spin behind a rocket?": 1.0,
@@ -8217,7 +8217,8 @@
      "which way does the air spin behind headphones?": 0.92,
      "where does the air go fastest around a heart?": 1.0,
      "how many bars of paint to fill a guitar to the brim?": 1.03,
-     "which way does the air spin behind a guitar?": 1.02
+     "which way does the air spin behind a guitar?": 1.02,
+     "where does the air go fastest around a rocket?": 0.96
     },
     "hook style": {
      "hold": 0.97
@@ -8225,14 +8226,14 @@
     "song": {
      "fixation": 1.02,
      "prologue": 1.1,
-     "talk": 0.94,
+     "talk": 0.95,
      "suspended": 1.07,
      "full_ride": 1.01,
      "hair_of_the_dog": 0.96,
      "silver_and_gold": 0.98,
      "wont_be_the_same_again": 0.96,
      "notta_problem": 0.98,
-     "subway_maintenance": 1.03,
+     "subway_maintenance": 1.0,
      "evil_close_quarters": 0.97,
      "myth_of_sisyphus": 1.0
     },
@@ -8260,7 +8261,7 @@
      "prologue/s06": 1.0,
      "prologue/s03": 1.05,
      "suspended/s05": 1.0,
-     "wont_be_the_same_again/s07": 0.98,
+     "wont_be_the_same_again/s07": 0.99,
      "notta_problem/s03": 0.99,
      "prologue/s07": 1.01,
      "wont_be_the_same_again/s04": 1.0,
@@ -8272,29 +8273,29 @@
      "evil_close_quarters/s09": 1.01,
      "evil_close_quarters/s04": 1.0,
      "full_ride/s02": 0.98,
-     "subway_maintenance/s02": 1.0,
+     "subway_maintenance/s02": 0.96,
      "myth_of_sisyphus/s04": 1.02,
      "notta_problem/s05": 1.03,
      "evil_close_quarters/s07": 0.99,
-     "myth_of_sisyphus/s05": 1.03,
+     "myth_of_sisyphus/s05": 1.04,
      "wont_be_the_same_again/s05": 1.0,
      "full_ride/s01": 1.03,
      "myth_of_sisyphus/s03": 0.96,
      "subway_maintenance/s01": 1.05,
      "notta_problem/s01": 1.01,
-     "evil_close_quarters/s02": 0.99,
+     "evil_close_quarters/s02": 1.0,
      "evil_close_quarters/s03": 1.0,
      "talk/s03-s04": 0.95,
      "wont_be_the_same_again/s03": 1.0,
      "myth_of_sisyphus/s02": 0.97,
      "subway_maintenance/s03": 1.0,
-     "notta_problem/s06": 0.98,
+     "notta_problem/s06": 0.99,
      "myth_of_sisyphus/s08": 0.96,
      "evil_close_quarters/s06": 0.98,
      "evil_close_quarters/s05": 1.0,
      "talk/s07": 1.03,
      "evil_close_quarters/s08": 0.98,
-     "notta_problem/s02": 0.97,
+     "notta_problem/s02": 0.98,
      "myth_of_sisyphus/s06": 1.05,
      "wont_be_the_same_again/s01": 1.0,
      "talk/s05": 0.97,
@@ -8304,14 +8305,14 @@
      "notta_problem/s04": 0.99
     },
     "length": {
-     "under 10s": 1.05,
+     "under 10s": 1.06,
      "20-35s": 0.93,
      "under 20s": 0.95,
      "over 35s": 0.95
     },
     "caption": {
      "this is weirdly satisfying with sound": 1.03,
-     "count the bounces": 0.97,
+     "count the bounces": 0.98,
      "every bounce is a beat. sound on.": 0.96,
      "wait for the drop": 0.95,
      "loop it. it lines up every time.": 1.0,
@@ -8339,7 +8340,7 @@
      "the wake is computed, not animated": 0.98,
      "an object in a wind tunnel. the gusts come from the drums.": 0.94,
      "navier-stokes, solved frame by frame, driven by the drums": 1.0,
-     "the vortices peel off on the beat": 0.98,
+     "the vortices peel off on the beat": 0.99,
      "the wake sheds on the beat. nothing is keyframed.": 1.04,
      "every collision is a note from the session, to the millisecond": 1.02,
      "air, an obstacle and a drum track": 1.0,
@@ -8372,7 +8373,8 @@
      "nothing here was nudged by hand. the song decides where it lands": 1.04,
      "headphones help: listen to the song open up as the rings go": 1.0,
      "the colours are the air. the gusts are the song.": 0.96,
-     "gravity, a circle and Suspended. the bounces are the beat": 1.04
+     "gravity, a circle and Suspended. the bounces are the beat": 1.04,
+     "every gust in this wind tunnel is a drum hit from the song": 0.96
     },
     "knob:ask": {
      "pause": 1.0,
@@ -8380,13 +8382,13 @@
      "timing": 0.96
     },
     "knob:credit": {
-     "persistent": 1.04,
+     "persistent": 1.01,
      "both": 0.94,
      "none": 0.99,
      "end": 1.01
     },
     "knob:cut": {
-     "tight": 0.98,
+     "tight": 0.97,
      "short": 1.05,
      "full": 0.89
     },
@@ -8412,16 +8414,16 @@
      "ask": 1.1
     },
     "knob:kw": {
-     "none": 1.01,
-     "brackets": 1.01,
-     "line": 0.96
+     "none": 1.02,
+     "brackets": 1.02,
+     "line": 0.95
     },
     "knob:mode": {
      "classic": 0.97,
      "zoom": 1.0
     },
     "knob:obstacle": {
-     "airfoil": 0.99,
+     "airfoil": 1.0,
      "plane": 0.96,
      "headphones": 0.97,
      "cylinder": 0.99,
@@ -8433,30 +8435,30 @@
      "heart": 0.98,
      "gull": 1.06,
      "bolt": 0.97,
-     "rocket": 1.0
+     "rocket": 0.96
     },
     "knob:opener": {
-     "punch": 1.01,
+     "punch": 1.0,
      "none": 0.96,
      "typed": 1.0,
      "count": 0.99
     },
     "knob:paint": {
      "ocean": 0.98,
-     "neon": 1.01,
+     "neon": 1.02,
      "candy": 1.02,
      "sunset": 1.02
     },
     "knob:palette": {
      "ice": 1.01,
-     "rainbow": 1.03,
+     "rainbow": 1.04,
      "mono": 0.96,
      "neon": 1.14,
      "sunset": 1.01,
      "turbo": 1.0,
      "inferno": 0.96,
      "plasma": 0.97,
-     "magma": 1.01
+     "magma": 0.99
     },
     "knob:rule": {
      "grow": 1.05,
@@ -8469,7 +8471,7 @@
      "square": 0.97,
      "pendulum": 0.96,
      "escape": 0.97,
-     "tunnel": 0.95,
+     "tunnel": 0.94,
      "pour": 1.01
     },
     "knob:sky": {
@@ -8495,7 +8497,7 @@
      "guitar": 1.03
     },
     "knob:view": {
-     "speed": 1.0,
+     "speed": 0.99,
      "vorticity": 0.96,
      "smoke": 0.98
     }
@@ -8504,258 +8506,263 @@
     "style": {
      "physics": [
       30,
-      18.51,
-      0.555
+      18.49,
+      0.557
      ],
      "fluid": [
-      57,
-      41.06,
-      0.485
+      58,
+      42.0,
+      0.483
      ],
      "stopit": [
       17,
-      12.36,
-      0.458
+      12.35,
+      0.46
      ]
     },
     "opening line": {
      "without": [
       59,
-      37.4,
-      0.517
+      37.37,
+      0.518
      ],
      "with": [
-      45,
-      34.52,
-      0.479
+      46,
+      35.47,
+      0.476
      ]
     },
     "hook": {
      "which way does the air spin behind the word \"subway maintenance\"?": [
       1,
       0.61,
-      0.47
+      0.473
      ],
      "where does the air go fastest around a music note?": [
       2,
       1.29,
-      0.455
+      0.456
      ],
      "where does the air go fastest around a microphone?": [
       1,
       0.61,
-      0.601
+      0.602
      ],
      "which way does the air spin behind a heart?": [
       3,
       2.28,
-      0.457
+      0.459
      ],
      "where does the air go fastest around a seagull?": [
       4,
       3.02,
-      0.603
+      0.604
      ],
      "where does the air go fastest around a lightning bolt?": [
       2,
-      1.51,
-      0.451
+      1.5,
+      0.454
      ],
      "where does the air go fastest around a guitar?": [
       3,
       2.18,
-      0.502
+      0.505
      ],
      "which way does the air spin behind a paper plane?": [
       1,
       0.67,
-      0.586
+      0.589
      ],
      "which way does the air spin behind a rocket?": [
       1,
       0.63,
-      0.482
+      0.484
      ],
      "where does the air go fastest around a wing tilted 14\u00b0?": [
       1,
       0.65,
-      0.471
+      0.473
      ],
      "where does the air go fastest around the word \"myth of sisyphus\"?": [
       1,
       0.66,
-      0.393
+      0.396
      ],
      "where does the air go fastest around headphones?": [
       1,
       0.66,
-      0.614
+      0.615
      ],
      "which way does the air spin behind a cassette?": [
       2,
       1.62,
-      0.388
+      0.39
      ],
      "which way does the air spin behind a lightning bolt?": [
       1,
       0.7,
-      0.378
+      0.381
      ],
      "which way does the air spin behind a microphone?": [
       3,
       2.45,
-      0.424
+      0.426
      ],
      "where does the air go fastest around a paper plane?": [
       2,
       1.63,
-      0.332
+      0.334
      ],
      "how many bars of paint to fill a lab flask to the brim?": [
       3,
       2.42,
-      0.489
+      0.491
      ],
      "which way does the air spin behind a wing tilted 16\u00b0?": [
       1,
       0.74,
-      0.518
+      0.52
      ],
      "how many bars of paint to fill a bottle to the brim?": [
       3,
       2.45,
-      0.373
+      0.375
      ],
      "how many bars of paint to fill a light bulb to the brim?": [
       3,
       2.52,
-      0.628
+      0.63
      ],
      "which way does the air spin behind headphones?": [
       2,
       1.74,
-      0.277
+      0.279
      ],
      "where does the air go fastest around a heart?": [
       1,
       0.82,
-      0.502
+      0.504
      ],
      "how many bars of paint to fill a guitar to the brim?": [
       2,
       1.71,
-      0.586
+      0.587
      ],
      "which way does the air spin behind a guitar?": [
       1,
       0.94,
-      0.57
+      0.572
+     ],
+     "where does the air go fastest around a rocket?": [
+      1,
+      0.97,
+      0.307
      ]
     },
     "hook style": {
      "hold": [
-      45,
-      34.52,
-      0.479
+      46,
+      35.47,
+      0.476
      ]
     },
     "song": {
      "fixation": [
       5,
       2.98,
-      0.529
+      0.53
      ],
      "prologue": [
       13,
       8.02,
-      0.613
+      0.615
      ],
      "talk": [
       8,
-      5.44,
-      0.421
+      5.43,
+      0.422
      ],
      "suspended": [
       8,
       5.26,
-      0.594
+      0.595
      ],
      "full_ride": [
       5,
-      3.15,
-      0.517
+      3.14,
+      0.519
      ],
      "hair_of_the_dog": [
       3,
       1.51,
-      0.371
+      0.372
      ],
      "silver_and_gold": [
       4,
       2.61,
-      0.452
+      0.455
      ],
      "wont_be_the_same_again": [
       14,
-      10.33,
-      0.455
+      10.32,
+      0.457
      ],
      "notta_problem": [
       14,
-      10.76,
-      0.474
+      10.75,
+      0.477
      ],
      "subway_maintenance": [
-      6,
-      4.33,
-      0.542
+      7,
+      5.3,
+      0.5
      ],
      "evil_close_quarters": [
       12,
-      8.61,
-      0.463
+      8.6,
+      0.465
      ],
      "myth_of_sisyphus": [
       12,
       8.92,
-      0.497
+      0.499
      ]
     },
     "section": {
      "fixation/s03": [
       2,
       1.19,
-      0.565
+      0.567
      ],
      "prologue/s04": [
       2,
       1.17,
-      0.714
+      0.715
      ],
      "talk/s02": [
       1,
       0.47,
-      0.385
+      0.387
      ],
      "suspended/s01": [
       2,
       1.34,
-      0.628
+      0.629
      ],
      "full_ride/s03": [
       1,
       0.49,
-      0.31
+      0.313
      ],
      "hair_of_the_dog/s03": [
       1,
       0.49,
-      0.309
+      0.311
      ],
      "prologue/s09": [
       1,
       0.5,
-      0.683
+      0.684
      ],
      "hair_of_the_dog/s01": [
       1,
@@ -8764,43 +8771,43 @@
      ],
      "talk/s06": [
       1,
-      0.51,
-      0.273
+      0.5,
+      0.272
      ],
      "prologue/s10": [
       2,
       1.4,
-      0.615
+      0.616
      ],
      "hair_of_the_dog/s02": [
       1,
       0.52,
-      0.425
+      0.428
      ],
      "silver_and_gold/s02": [
       2,
       1.47,
-      0.486
+      0.488
      ],
      "fixation/s02": [
       1,
       0.53,
-      0.547
+      0.549
      ],
      "talk/s04": [
       1,
       0.54,
-      0.456
+      0.459
      ],
      "prologue/s08": [
       2,
       1.27,
-      0.601
+      0.603
      ],
      "suspended/s03": [
       2,
       1.29,
-      0.659
+      0.66
      ],
      "full_ride/s04": [
       1,
@@ -8810,197 +8817,197 @@
      "fixation/s01": [
       2,
       1.25,
-      0.486
+      0.488
      ],
      "prologue/s05": [
       1,
-      0.51,
-      0.526
+      0.5,
+      0.529
      ],
      "suspended/s04": [
       1,
       0.53,
-      0.395
+      0.397
      ],
      "prologue/s06": [
       1,
       0.53,
-      0.475
+      0.478
      ],
      "prologue/s03": [
       2,
       1.31,
-      0.677
+      0.679
      ],
      "suspended/s05": [
       1,
       0.55,
-      0.478
+      0.481
      ],
      "wont_be_the_same_again/s07": [
       2,
       1.4,
-      0.448
+      0.451
      ],
      "notta_problem/s03": [
       2,
-      1.38,
-      0.461
+      1.37,
+      0.464
      ],
      "prologue/s07": [
       2,
-      1.33,
-      0.533
+      1.32,
+      0.534
      ],
      "wont_be_the_same_again/s04": [
       2,
       1.39,
-      0.502
+      0.505
      ],
      "silver_and_gold/s01": [
       1,
       0.57,
-      0.4
+      0.403
      ],
      "subway_maintenance/s04": [
       1,
       0.57,
-      0.445
+      0.448
      ],
      "suspended/s06": [
       2,
       1.54,
-      0.62
+      0.621
      ],
      "silver_and_gold/s03": [
       1,
       0.58,
-      0.418
+      0.422
      ],
      "wont_be_the_same_again/s02": [
       2,
       1.44,
-      0.355
+      0.357
      ],
      "evil_close_quarters/s09": [
       2,
-      1.56,
-      0.53
+      1.55,
+      0.532
      ],
      "evil_close_quarters/s04": [
       1,
       0.59,
-      0.467
+      0.469
      ],
      "full_ride/s02": [
       1,
       0.59,
-      0.339
+      0.341
      ],
      "subway_maintenance/s02": [
-      1,
-      0.61,
-      0.47
+      2,
+      1.58,
+      0.371
      ],
      "myth_of_sisyphus/s04": [
       2,
       1.44,
-      0.572
+      0.574
      ],
      "notta_problem/s05": [
       2,
       1.41,
-      0.582
+      0.583
      ],
      "evil_close_quarters/s07": [
       1,
       0.61,
-      0.428
+      0.431
      ],
      "myth_of_sisyphus/s05": [
       2,
       1.38,
-      0.613
+      0.615
      ],
      "wont_be_the_same_again/s05": [
       2,
       1.42,
-      0.505
+      0.507
      ],
      "full_ride/s01": [
       2,
       1.57,
-      0.594
+      0.596
      ],
      "myth_of_sisyphus/s03": [
       2,
       1.57,
-      0.376
+      0.378
      ],
      "subway_maintenance/s01": [
       2,
       1.59,
-      0.638
+      0.639
      ],
      "notta_problem/s01": [
       2,
       1.46,
-      0.535
+      0.537
      ],
      "evil_close_quarters/s02": [
       2,
       1.55,
-      0.484
+      0.486
      ],
      "evil_close_quarters/s03": [
       1,
       0.65,
-      0.471
+      0.473
      ],
      "talk/s03-s04": [
       2,
       1.53,
-      0.348
+      0.349
      ],
      "wont_be_the_same_again/s03": [
       2,
-      1.54,
-      0.492
+      1.53,
+      0.494
      ],
      "myth_of_sisyphus/s02": [
       2,
       1.6,
-      0.398
+      0.401
      ],
      "subway_maintenance/s03": [
       2,
       1.56,
-      0.507
+      0.508
      ],
      "notta_problem/s06": [
       2,
-      1.62,
-      0.455
+      1.61,
+      0.458
      ],
      "myth_of_sisyphus/s08": [
       2,
       1.48,
-      0.386
+      0.387
      ],
      "evil_close_quarters/s06": [
       1,
       0.68,
-      0.369
+      0.37
      ],
      "evil_close_quarters/s05": [
       1,
-      0.7,
-      0.484
+      0.69,
+      0.485
      ],
      "talk/s07": [
       2,
       1.59,
-      0.582
+      0.583
      ],
      "evil_close_quarters/s08": [
       1,
@@ -9009,8 +9016,8 @@
      ],
      "notta_problem/s02": [
       2,
-      1.59,
-      0.422
+      1.58,
+      0.424
      ],
      "myth_of_sisyphus/s06": [
       2,
@@ -9020,49 +9027,49 @@
      "wont_be_the_same_again/s01": [
       2,
       1.54,
-      0.497
+      0.5
      ],
      "talk/s05": [
       1,
       0.8,
-      0.331
+      0.333
      ],
      "evil_close_quarters/s10": [
       2,
       1.57,
-      0.461
+      0.463
      ],
      "notta_problem/s07": [
       2,
-      1.63,
-      0.402
+      1.62,
+      0.405
      ],
      "wont_be_the_same_again/s06": [
       2,
       1.6,
-      0.385
+      0.387
      ],
      "notta_problem/s04": [
       2,
       1.68,
-      0.481
+      0.484
      ]
     },
     "length": {
      "under 10s": [
       58,
-      40.42,
-      0.542
+      40.4,
+      0.544
      ],
      "20-35s": [
       11,
       7.15,
-      0.406
+      0.408
      ],
      "under 20s": [
-      34,
-      23.54,
-      0.459
+      35,
+      24.5,
+      0.456
      ],
      "over 35s": [
       1,
@@ -9074,47 +9081,47 @@
      "this is weirdly satisfying with sound": [
       4,
       2.01,
-      0.569
+      0.571
      ],
      "count the bounces": [
       4,
       2.54,
-      0.445
+      0.447
      ],
      "every bounce is a beat. sound on.": [
       4,
       2.12,
-      0.406
+      0.408
      ],
      "wait for the drop": [
       2,
       0.99,
-      0.29
+      0.291
      ],
      "loop it. it lines up every time.": [
       2,
       1.02,
-      0.518
+      0.521
      ],
      "does it escape? watch to the end": [
       1,
       0.52,
-      0.425
+      0.428
      ],
      "Silver and Gold \u2013 Close Quarters": [
       1,
       0.52,
-      0.514
+      0.515
      ],
      "the physics are real. the timing is the song.": [
       1,
       0.5,
-      0.581
+      0.583
      ],
      "sound on, trust me": [
       2,
       1.38,
-      0.628
+      0.629
      ],
      "every bounce lands on a drum hit": [
       1,
@@ -9128,43 +9135,43 @@
      ],
      "a ball, a wall and a kick drum": [
       1,
-      0.51,
-      0.526
+      0.5,
+      0.529
      ],
      "watch where it settles": [
       1,
       0.53,
-      0.395
+      0.397
      ],
      "air flowing past a shape, gusting on every kick": [
       1,
       0.53,
-      0.475
+      0.478
      ],
      "the last bounce is the best one": [
       2,
       1.33,
-      0.596
+      0.598
      ],
      "one ball, one song, zero luck": [
       1,
       0.55,
-      0.478
+      0.481
      ],
      "computed frame by frame": [
       1,
       0.55,
-      0.373
+      0.375
      ],
      "every collision is in the song": [
       1,
       0.55,
-      0.47
+      0.472
      ],
      "the simulation runs. the beat decides.": [
       2,
       1.35,
-      0.504
+      0.505
      ],
      "which ring breaks first?": [
       1,
@@ -9174,132 +9181,132 @@
      "oddly satisfying, on purpose": [
       1,
       0.57,
-      0.4
+      0.403
      ],
      "a wind tunnel that hears the bass": [
       1,
       0.57,
-      0.445
+      0.448
      ],
      "physics doing what physics does": [
       1,
       0.57,
-      0.556
+      0.557
      ],
      "it's all collisions": [
       2,
       1.46,
-      0.441
+      0.444
      ],
      "the hits come straight from the session": [
       1,
       0.59,
-      0.38
+      0.383
      ],
      "it fits the line once. for one frame.": [
       1,
       0.59,
-      0.339
+      0.341
      ],
      "the wake is computed, not animated": [
       3,
       1.97,
-      0.444
+      0.447
      ],
      "an object in a wind tunnel. the gusts come from the drums.": [
       5,
       3.6,
-      0.394
+      0.396
      ],
      "navier-stokes, solved frame by frame, driven by the drums": [
       2,
       1.58,
-      0.512
+      0.514
      ],
      "the vortices peel off on the beat": [
       3,
       2.48,
-      0.467
+      0.468
      ],
      "the wake sheds on the beat. nothing is keyframed.": [
       4,
       3.2,
-      0.566
+      0.567
      ],
      "every collision is a note from the session, to the millisecond": [
       1,
       0.63,
-      0.63
+      0.631
      ],
      "air, an obstacle and a drum track": [
       1,
-      0.64,
-      0.473
+      0.63,
+      0.476
      ],
      "a lattice boltzmann wind tunnel, gusting with the drums": [
       4,
-      2.85,
-      0.544
+      2.84,
+      0.546
      ],
      "a wind tunnel set to Notta Problem": [
       1,
       0.63,
-      0.482
+      0.484
      ],
      "it goes up on a beat and passes through the outline on a later one": [
       3,
       2.52,
-      0.516
+      0.519
      ],
      "slow at first, then rings by the dozen on every beat": [
       1,
       0.65,
-      0.49
+      0.491
      ],
      "a reflex game cut to the song: the throw is a beat, the fit is a later one": [
       2,
       1.35,
-      0.358
+      0.359
      ],
      "the ball plays the song": [
       2,
       1.53,
-      0.475
+      0.478
      ],
      "up on one beat, through the line on a later one": [
       1,
       0.68,
-      0.559
+      0.561
      ],
      "the air speeds up on every hit. the swirls behind it are computed.": [
       2,
       1.38,
-      0.374
+      0.375
      ],
      "every bounce is a hit from the song. no hand-timing": [
       2,
       1.38,
-      0.692
+      0.693
      ],
      "a wind tunnel set to Won't Be the Same Again": [
       1,
       0.72,
-      0.492
+      0.495
      ],
      "the gaps turn at their own speeds. the ball still finds each one on the beat": [
       1,
       0.8,
-      0.331
+      0.333
      ],
      "the ball falls under gravity and still lands on every drum hit": [
       1,
       0.77,
-      0.703
+      0.704
      ],
      "the counter is counted from the simulation, one ring at a time": [
       1,
       0.72,
-      0.492
+      0.493
      ],
      "every cell falls, slides or spreads. that's the whole rule.": [
       1,
@@ -9309,22 +9316,22 @@
      "solved backwards from the drums: each wall it reaches is a hit you hear": [
       2,
       1.68,
-      0.706
+      0.707
      ],
      "what the air does behind a shape, gust by gust": [
       2,
       1.57,
-      0.509
+      0.511
      ],
      "a new colour every bar, until it's exactly full": [
       2,
       1.66,
-      0.43
+      0.431
      ],
      "it tumbles through the red line exactly once": [
       1,
       0.77,
-      0.591
+      0.592
      ],
      "a street made of boxes, something in the air, one red outline": [
       1,
@@ -9334,69 +9341,74 @@
      "it stops at 100%. not a drop over.": [
       2,
       1.69,
-      0.549
+      0.551
      ],
      "exactly as much paint as it holds. watch the last drop.": [
       1,
       0.78,
-      0.614
+      0.616
      ],
      "the throw lands on a beat. the fit is a frame long.": [
       1,
       0.85,
-      0.497
+      0.5
      ],
      "layer by layer, one bar a colour": [
       1,
       0.83,
-      0.589
+      0.591
      ],
      "nothing here is footage: the street, the thing and the line are drawn": [
       1,
-      0.86,
-      0.27
+      0.85,
+      0.271
      ],
      "filled to the brim. not one cell spilled.": [
       1,
       0.83,
-      0.576
+      0.578
      ],
      "poured on the kick, stacked by the bar": [
       2,
       1.7,
-      0.348
+      0.35
      ],
      "nothing here was nudged by hand. the song decides where it lands": [
       1,
       0.86,
-      0.676
+      0.677
      ],
      "headphones help: listen to the song open up as the rings go": [
       1,
       0.91,
-      0.48
+      0.483
      ],
      "the colours are the air. the gusts are the song.": [
       1,
-      0.94,
-      0.309
+      0.93,
+      0.312
      ],
      "gravity, a circle and Suspended. the bounces are the beat": [
       1,
       0.97,
-      0.658
+      0.659
+     ],
+     "every gust in this wind tunnel is a drum hit from the song": [
+      1,
+      0.97,
+      0.307
      ]
     },
     "knob:ask": {
      "pause": [
       9,
-      6.54,
-      0.503
+      6.53,
+      0.505
      ],
      "stop": [
       5,
       3.74,
-      0.418
+      0.42
      ],
      "timing": [
       3,
@@ -9406,450 +9418,450 @@
     },
     "knob:credit": {
      "persistent": [
-      6,
-      5.33,
-      0.554
+      7,
+      6.3,
+      0.518
      ],
      "both": [
       10,
-      8.76,
-      0.425
+      8.75,
+      0.428
      ],
      "none": [
       3,
       2.73,
-      0.484
+      0.485
      ],
      "end": [
       7,
       6.35,
-      0.514
+      0.515
      ]
     },
     "knob:cut": {
      "tight": [
-      32,
-      22.07,
-      0.478
+      33,
+      23.02,
+      0.473
      ],
      "short": [
       57,
-      39.95,
-      0.541
+      39.93,
+      0.542
      ],
      "full": [
       15,
-      9.9,
-      0.372
+      9.89,
+      0.373
      ]
     },
     "knob:eq": {
      "burst": [
       3,
       2.36,
-      0.432
+      0.434
      ],
      "progress": [
       1,
       0.72,
-      0.492
+      0.493
      ]
     },
     "knob:gust": {
      "kick": [
       21,
-      15.11,
-      0.467
+      15.1,
+      0.469
      ],
      "drums": [
-      25,
-      16.84,
-      0.485
+      26,
+      17.8,
+      0.477
      ]
     },
     "knob:hits": {
      "drums": [
       12,
-      7.41,
-      0.533
+      7.4,
+      0.535
      ],
      "melody": [
       6,
       4.07,
-      0.667
+      0.668
      ],
      "kick": [
       11,
       6.54,
-      0.528
+      0.53
      ],
      "bass": [
       1,
       0.49,
-      0.309
+      0.311
      ]
     },
     "knob:hook": {
      "none": [
       17,
-      9.81,
-      0.569
+      9.8,
+      0.57
      ],
      "hits": [
       5,
       2.48,
-      0.538
+      0.54
      ],
      "song": [
       4,
       2.24,
-      0.544
+      0.546
      ],
      "gust": [
       4,
       2.16,
-      0.523
+      0.525
      ],
      "ask": [
       3,
       2.46,
-      0.705
+      0.706
      ]
     },
     "knob:kw": {
      "none": [
       26,
-      19.85,
-      0.512
+      19.84,
+      0.514
      ],
      "brackets": [
       14,
-      11.26,
-      0.515
+      11.25,
+      0.517
      ],
      "line": [
-      14,
-      11.53,
-      0.462
+      15,
+      12.49,
+      0.452
      ]
     },
     "knob:mode": {
      "classic": [
       3,
       2.36,
-      0.432
+      0.434
      ],
      "zoom": [
       1,
       0.72,
-      0.492
+      0.493
      ]
     },
     "knob:obstacle": {
      "airfoil": [
       5,
       3.02,
-      0.49
+      0.492
      ],
      "plane": [
       5,
       3.38,
-      0.427
+      0.43
      ],
      "headphones": [
       5,
-      3.49,
-      0.446
+      3.48,
+      0.448
      ],
      "cylinder": [
       1,
       0.53,
-      0.395
+      0.397
      ],
      "title": [
       3,
       1.8,
-      0.492
+      0.495
      ],
      "note": [
       3,
       1.84,
-      0.462
+      0.464
      ],
      "cassette": [
       3,
       2.17,
-      0.384
+      0.386
      ],
      "guitar": [
       5,
       3.69,
-      0.548
+      0.55
      ],
      "mic": [
       4,
       3.06,
-      0.459
+      0.461
      ],
      "heart": [
       4,
       3.1,
-      0.469
+      0.471
      ],
      "gull": [
       4,
       3.02,
-      0.603
+      0.604
      ],
      "bolt": [
       3,
       2.21,
-      0.428
+      0.431
      ],
      "rocket": [
-      1,
-      0.63,
-      0.482
+      2,
+      1.61,
+      0.377
      ]
     },
     "knob:opener": {
      "punch": [
-      21,
-      17.4,
-      0.514
+      22,
+      18.36,
+      0.504
      ],
      "none": [
       9,
       7.48,
-      0.448
+      0.449
      ],
      "typed": [
       16,
-      13.02,
-      0.496
+      13.01,
+      0.498
      ],
      "count": [
       3,
       2.6,
-      0.476
+      0.479
      ]
     },
     "knob:paint": {
      "ocean": [
       4,
       3.25,
-      0.463
+      0.464
      ],
      "neon": [
       5,
-      4.15,
-      0.523
+      4.14,
+      0.525
      ],
      "candy": [
       1,
       0.83,
-      0.589
+      0.591
      ],
      "sunset": [
       1,
       0.88,
-      0.595
+      0.597
      ]
     },
     "knob:palette": {
      "ice": [
       4,
       2.08,
-      0.528
+      0.531
      ],
      "rainbow": [
       4,
       2.45,
-      0.575
+      0.576
      ],
      "mono": [
       4,
       1.96,
-      0.398
+      0.4
      ],
      "neon": [
       10,
-      6.82,
-      0.661
+      6.81,
+      0.662
      ],
      "sunset": [
       4,
       2.11,
-      0.522
+      0.524
      ],
      "turbo": [
       11,
       7.46,
-      0.503
+      0.505
      ],
      "inferno": [
       20,
-      14.56,
-      0.457
+      14.55,
+      0.459
      ],
      "plasma": [
       5,
       3.37,
-      0.44
+      0.442
      ],
      "magma": [
-      10,
-      6.56,
-      0.507
+      11,
+      7.53,
+      0.483
      ]
     },
     "knob:rule": {
      "grow": [
       2,
       1.2,
-      0.676
+      0.677
      ],
      "lines": [
       3,
       1.95,
-      0.646
+      0.647
      ],
      "multiply": [
       2,
       1.43,
-      0.637
+      0.638
      ]
     },
     "knob:scene": {
      "circle": [
       10,
       5.92,
-      0.622
+      0.623
      ],
      "rings": [
       9,
       5.86,
-      0.638
+      0.639
      ],
      "square": [
       4,
       2.08,
-      0.432
+      0.434
      ],
      "pendulum": [
       3,
-      1.56,
-      0.371
+      1.55,
+      0.373
      ],
      "escape": [
       4,
-      3.09,
-      0.446
+      3.08,
+      0.448
      ],
      "tunnel": [
-      20,
-      16.46,
-      0.448
+      21,
+      17.43,
+      0.441
      ],
      "pour": [
       11,
-      9.11,
-      0.515
+      9.1,
+      0.516
      ]
     },
     "knob:sky": {
      "noon": [
       10,
-      7.23,
-      0.426
+      7.22,
+      0.429
      ],
      "golden": [
       5,
       3.69,
-      0.531
+      0.533
      ],
      "overcast": [
       2,
       1.44,
-      0.433
+      0.435
      ]
     },
     "knob:thing": {
      "car": [
       3,
       1.84,
-      0.387
+      0.388
      ],
      "cone": [
       5,
-      3.78,
-      0.465
+      3.77,
+      0.467
      ],
      "crate": [
       5,
-      3.8,
-      0.468
+      3.79,
+      0.47
      ],
      "bollard": [
       4,
       2.94,
-      0.483
+      0.485
      ]
     },
     "knob:trail": {
      "ribbon": [
       18,
-      11.59,
-      0.592
+      11.58,
+      0.594
      ],
      "long": [
       6,
       3.01,
-      0.468
+      0.47
      ],
      "short": [
       6,
-      3.91,
-      0.512
+      3.9,
+      0.514
      ]
     },
     "knob:vessel": {
      "flask": [
       3,
       2.42,
-      0.489
+      0.491
      ],
      "bottle": [
       3,
       2.45,
-      0.373
+      0.375
      ],
      "bulb": [
       3,
       2.52,
-      0.628
+      0.63
      ],
      "guitar": [
       2,
       1.71,
-      0.586
+      0.587
      ]
     },
     "knob:view": {
      "speed": [
-      21,
-      14.64,
-      0.499
+      22,
+      15.6,
+      0.489
      ],
      "vorticity": [
       24,
-      16.76,
-      0.46
+      16.75,
+      0.462
      ],
      "smoke": [
       1,
       0.55,
-      0.373
+      0.375
      ]
     }
    },
@@ -10145,19 +10157,19 @@
     "style": {
      "ascii": [
       73,
-      47.16,
+      47.12,
       0.489
      ],
      "cover_ascii": [
       14,
-      12.55,
+      12.54,
       0.546
      ]
     },
     "opening line": {
      "without": [
       87,
-      59.7,
+      59.66,
       0.501
      ]
     },
@@ -10204,7 +10216,7 @@
      ],
      "wont_be_the_same_again": [
       9,
-      6.95,
+      6.94,
       0.459
      ],
      "silver_and_gold": [
@@ -10214,17 +10226,17 @@
      ],
      "epilogue_dismissal": [
       6,
-      4.62,
+      4.61,
       0.467
      ],
      "passage_waiting": [
       5,
-      3.34,
+      3.33,
       0.371
      ],
      "recess_rewind": [
       7,
-      5.64,
+      5.63,
       0.455
      ],
      "hair_of_the_dog": [
@@ -10234,7 +10246,7 @@
      ],
      "notta_problem": [
       11,
-      8.77,
+      8.76,
       0.566
      ]
     },
@@ -10326,7 +10338,7 @@
      ],
      "wont_be_the_same_again/s07": [
       2,
-      1.43,
+      1.42,
       0.551
      ],
      "fixation/s02": [
@@ -10386,7 +10398,7 @@
      ],
      "myth_of_sisyphus/s03": [
       1,
-      0.6,
+      0.59,
       0.445
      ],
      "suspended/s02": [
@@ -10441,7 +10453,7 @@
      ],
      "prologue/s06": [
       1,
-      0.66,
+      0.65,
       0.369
      ],
      "hair_of_the_dog/s03": [
@@ -10456,7 +10468,7 @@
      ],
      "myth_of_sisyphus/s06": [
       1,
-      0.68,
+      0.67,
       0.729
      ],
      "talk/s03-s04": [
@@ -10491,7 +10503,7 @@
      ],
      "notta_problem/s04": [
       1,
-      0.75,
+      0.74,
       0.649
      ],
      "wont_be_the_same_again/s03": [
@@ -10648,12 +10660,12 @@
      ],
      "under 10s": [
       6,
-      3.51,
+      3.5,
       0.573
      ],
      "under 20s": [
       63,
-      44.38,
+      44.35,
       0.516
      ],
      "over 35s": [
@@ -10785,7 +10797,7 @@
      ],
      "the brighter the spot, the denser the letter": [
       1,
-      0.6,
+      0.59,
       0.445
      ],
      "the kick drum moves the light source": [
@@ -10805,7 +10817,7 @@
      ],
      "lean in and it's letters. lean back and it's a picture.": [
       3,
-      1.99,
+      1.98,
       0.304
      ],
      "draw distance: one character": [
@@ -10815,7 +10827,7 @@
      ],
      "every shot is struck on a kick or a snare": [
       3,
-      2.37,
+      2.36,
       0.517
      ],
      "every bounce of the ball is a hit from the song": [
@@ -10835,7 +10847,7 @@
      ],
      "computer graphics before graphics cards, but louder": [
       1,
-      0.66,
+      0.65,
       0.369
      ],
      "the drums move everything you see": [
@@ -10845,7 +10857,7 @@
      ],
      "one rider off or on, every beat the doors are open": [
       2,
-      1.5,
+      1.49,
       0.527
      ],
      "a tennis rally played by the drums": [
@@ -11006,46 +11018,46 @@
     "knob:cut": {
      "full": [
       33,
-      22.15,
+      22.13,
       0.438
      ],
      "short": [
       8,
-      4.96,
+      4.95,
       0.559
      ],
      "tight": [
       46,
-      32.6,
+      32.58,
       0.535
      ]
     },
     "knob:kw": {
      "none": [
       15,
-      11.48,
+      11.47,
       0.508
      ],
      "line": [
       8,
-      6.04,
+      6.03,
       0.462
      ],
      "brackets": [
       10,
-      7.39,
+      7.38,
       0.471
      ]
     },
     "knob:layout": {
      "clean": [
       14,
-      8.08,
+      8.07,
       0.375
      ],
      "code": [
       23,
-      13.41,
+      13.4,
       0.484
      ]
     },
@@ -11125,24 +11137,24 @@
     "knob:pixel_cuts": {
      "bars": [
       19,
-      13.59,
+      13.58,
       0.517
      ],
      "none": [
       17,
-      12.08,
+      12.07,
       0.538
      ]
     },
     "knob:pixel_sky": {
      "night": [
       10,
-      6.9,
+      6.89,
       0.56
      ],
      "dawn": [
       14,
-      10.06,
+      10.05,
       0.496
      ],
      "dusk": [
@@ -11159,34 +11171,34 @@
      ],
      "snow": [
       14,
-      10.5,
+      10.49,
       0.584
      ],
      "rain": [
       6,
-      3.96,
+      3.95,
       0.478
      ]
     },
     "knob:ramp": {
      "classic": [
       10,
-      5.78,
+      5.77,
       0.449
      ],
      "dense": [
       7,
-      4.06,
+      4.05,
       0.406
      ],
      "blocks": [
       11,
-      5.96,
+      5.95,
       0.472
      ],
      "texture": [
       9,
-      5.7,
+      5.69,
       0.435
      ]
     },
@@ -11208,7 +11220,7 @@
      ],
      "court": [
       10,
-      6.95,
+      6.94,
       0.54
      ],
      "bridge": [
@@ -11228,7 +11240,7 @@
      ],
      "aurora": [
       3,
-      1.51,
+      1.5,
       0.446
      ],
      "daisies": [
@@ -11238,7 +11250,7 @@
      ],
      "goldfish": [
       4,
-      2.45,
+      2.44,
       0.311
      ],
      "subway": [
@@ -11330,7 +11342,7 @@
      ],
      "0.5": [
       12,
-      6.76,
+      6.75,
       0.434
      ]
     },
@@ -11354,9 +11366,9 @@
    }
   },
   "earth_data": {
-   "posts": 94,
-   "waiting": 3,
-   "typical_views": 179.5,
+   "posts": 95,
+   "waiting": 2,
+   "typical_views": 179.0,
    "weights": {
     "style": {
      "earth": 1.0
@@ -11371,7 +11383,7 @@
      "talk": 1.0,
      "full_ride": 1.06,
      "suspended": 0.96,
-     "recess_rewind": 1.01,
+     "recess_rewind": 1.0,
      "passage_waiting": 0.98,
      "epilogue_dismissal": 0.95,
      "notta_problem": 1.0,
@@ -11417,7 +11429,7 @@
      "evil_close_quarters/s09": 1.01,
      "epilogue_dismissal/s04": 0.97,
      "suspended/s05": 1.01,
-     "talk/s01": 0.98,
+     "talk/s01": 0.99,
      "fixation/s03": 1.0,
      "evil_close_quarters/s04": 1.01,
      "epilogue_dismissal/s05": 0.98,
@@ -11470,7 +11482,8 @@
      "myth_of_sisyphus/s08": 0.98,
      "epilogue_dismissal/s08": 0.96,
      "recess_rewind/s03": 0.97,
-     "passage_waiting/s03": 1.02
+     "passage_waiting/s03": 1.02,
+     "recess_rewind/s01": 0.98
     },
     "length": {
      "under 20s": 0.97,
@@ -11512,7 +11525,7 @@
      "a new snapshot every morning, from the same open sources": 1.01,
      "real data, taken the morning this was made": 1.0,
      "somebody is on every one of these": 1.0,
-     "most of these dots are Starlink": 0.99,
+     "most of these dots are Starlink": 1.0,
      "the bigger the ring, the bigger the quake": 1.0,
      "the dots are real flights. sound on.": 1.01,
      "the date on screen is the real one": 0.94,
@@ -11528,39 +11541,39 @@
      "the planet's shakes, timed to the kicks. the dates are real.": 1.01,
      "earthquake data you can listen to": 1.0,
      "earth, from far enough away to see all of it": 1.0,
-     "the count on screen is every plane tracked there": 0.98
+     "the count on screen is every plane tracked there": 0.97
     },
     "knob:credit": {
      "none": 0.97,
      "persistent": 0.99,
      "both": 0.99,
-     "end": 1.0
+     "end": 0.99
     },
     "knob:cut": {
      "tight": 0.99,
      "full": 0.94,
-     "short": 1.03
+     "short": 1.02
     },
     "knob:hook": {
-     "question": 1.01,
+     "question": 1.0,
      "fact": 0.99
     },
     "knob:kw": {
      "none": 1.0,
-     "brackets": 0.97,
-     "line": 1.01
+     "brackets": 0.98,
+     "line": 1.0
     },
     "knob:opener": {
      "typed": 1.02,
      "ticker": 0.94,
-     "none": 1.03
+     "none": 1.02
     },
     "knob:palette": {
      "paper": 1.01,
      "blueprint": 0.98,
      "night": 0.94,
      "ember": 1.02,
-     "marble": 0.99
+     "marble": 0.98
     },
     "knob:place": {
      "Istanbul": 1.06,
@@ -11579,7 +11592,7 @@
      "London": 0.95,
      "Bangkok": 1.02,
      "Dubai": 1.01,
-     "Paris": 1.02,
+     "Paris": 1.0,
      "Hong Kong": 1.01,
      "Miami": 0.99,
      "San Francisco": 0.98
@@ -11587,7 +11600,7 @@
     "knob:scene": {
      "satellites": 1.02,
      "quakes": 1.02,
-     "flights": 0.98
+     "flights": 0.97
     },
     "knob:spin": {
      "fast": 1.0,
@@ -11597,15 +11610,15 @@
    "stats": {
     "style": {
      "earth": [
-      94,
-      66.14,
+      95,
+      67.07,
       0.499
      ]
     },
     "opening line": {
      "without": [
-      94,
-      66.14,
+      95,
+      67.07,
       0.499
      ]
     },
@@ -11613,22 +11626,22 @@
      "prologue": [
       9,
       5.21,
-      0.566
+      0.567
      ],
      "myth_of_sisyphus": [
       7,
-      5.3,
-      0.494
+      5.29,
+      0.495
      ],
      "wont_be_the_same_again": [
       9,
-      7.17,
-      0.474
+      7.16,
+      0.475
      ],
      "talk": [
       8,
       4.97,
-      0.506
+      0.507
      ],
      "full_ride": [
       4,
@@ -11638,69 +11651,69 @@
      "suspended": [
       6,
       3.72,
-      0.429
+      0.43
      ],
      "recess_rewind": [
-      8,
-      6.35,
-      0.509
+      9,
+      7.32,
+      0.497
      ],
      "passage_waiting": [
       4,
       2.87,
-      0.453
+      0.454
      ],
      "epilogue_dismissal": [
       8,
       5.45,
-      0.424
+      0.425
      ],
      "notta_problem": [
       8,
-      6.48,
-      0.497
+      6.47,
+      0.498
      ],
      "fixation": [
       3,
       1.88,
-      0.493
+      0.495
      ],
      "silver_and_gold": [
       3,
       2.09,
-      0.497
+      0.498
      ],
      "subway_maintenance": [
       4,
       2.77,
-      0.528
+      0.529
      ],
      "evil_close_quarters": [
       10,
-      7.59,
+      7.58,
       0.533
      ],
      "hair_of_the_dog": [
       3,
       2.17,
-      0.476
+      0.478
      ]
     },
     "section": {
      "prologue/s02": [
       1,
       0.47,
-      0.66
+      0.662
      ],
      "myth_of_sisyphus/s05": [
       2,
       0.95,
-      0.39
+      0.391
      ],
      "wont_be_the_same_again/s01": [
       2,
       1.45,
-      0.369
+      0.37
      ],
      "talk/s02": [
       1,
@@ -11710,7 +11723,7 @@
      "prologue/s07": [
       1,
       0.49,
-      0.665
+      0.667
      ],
      "full_ride/s01": [
       1,
@@ -11725,52 +11738,52 @@
      "recess_rewind/s05": [
       1,
       0.5,
-      0.448
+      0.451
      ],
      "talk/s04": [
       2,
       1.45,
-      0.547
+      0.548
      ],
      "passage_waiting/s02": [
       1,
       0.52,
-      0.36
+      0.363
      ],
      "prologue/s08": [
       1,
       0.52,
-      0.398
+      0.401
      ],
      "wont_be_the_same_again/s03": [
       1,
       0.52,
-      0.434
+      0.437
      ],
      "epilogue_dismissal/s03": [
       1,
       0.5,
-      0.439
+      0.44
      ],
      "notta_problem/s03": [
       2,
       1.47,
-      0.502
+      0.503
      ],
      "talk/s05": [
       1,
       0.51,
-      0.453
+      0.454
      ],
      "full_ride/s02": [
       1,
       0.52,
-      0.606
+      0.607
      ],
      "passage_waiting/s01": [
       1,
       0.51,
-      0.4
+      0.402
      ],
      "prologue/s05": [
       1,
@@ -11805,7 +11818,7 @@
      "prologue/s04": [
       1,
       0.59,
-      0.491
+      0.492
      ],
      "fixation/s02": [
       1,
@@ -11815,12 +11828,12 @@
      "suspended/s03": [
       1,
       0.6,
-      0.432
+      0.434
      ],
      "silver_and_gold/s01": [
       1,
       0.61,
-      0.476
+      0.477
      ],
      "epilogue_dismissal/s01": [
       1,
@@ -11830,27 +11843,27 @@
      "subway_maintenance/s03": [
       1,
       0.61,
-      0.483
+      0.484
      ],
      "suspended/s06": [
       1,
       0.61,
-      0.33
+      0.329
      ],
      "talk/s03-s04": [
       1,
       0.62,
-      0.371
+      0.374
      ],
      "fixation/s01": [
       1,
       0.63,
-      0.337
+      0.339
      ],
      "evil_close_quarters/s09": [
       1,
       0.63,
-      0.587
+      0.586
      ],
      "epilogue_dismissal/s04": [
       1,
@@ -11865,22 +11878,22 @@
      "talk/s01": [
       1,
       0.65,
-      0.404
+      0.406
      ],
      "fixation/s03": [
       1,
       0.65,
-      0.491
+      0.492
      ],
      "evil_close_quarters/s04": [
       1,
       0.65,
-      0.556
+      0.559
      ],
      "epilogue_dismissal/s05": [
       1,
       0.66,
-      0.377
+      0.376
      ],
      "prologue/s03": [
       1,
@@ -11890,42 +11903,42 @@
      "talk/s07": [
       1,
       0.67,
-      0.398
+      0.401
      ],
      "evil_close_quarters/s07": [
       1,
       0.67,
-      0.581
+      0.58
      ],
      "suspended/s01": [
       1,
       0.68,
-      0.318
+      0.32
      ],
      "hair_of_the_dog/s03": [
       1,
       0.68,
-      0.516
+      0.518
      ],
      "subway_maintenance/s04": [
       1,
-      0.7,
-      0.613
+      0.69,
+      0.614
      ],
      "prologue/s09": [
       1,
       0.7,
-      0.599
+      0.6
      ],
      "suspended/s04": [
       1,
       0.7,
-      0.324
+      0.326
      ],
      "subway_maintenance/s02": [
       1,
       0.72,
-      0.357
+      0.359
      ],
      "hair_of_the_dog/s01": [
       1,
@@ -11939,8 +11952,8 @@
      ],
      "evil_close_quarters/s02": [
       1,
-      0.73,
-      0.624
+      0.72,
+      0.623
      ],
      "silver_and_gold/s02": [
       1,
@@ -11950,27 +11963,27 @@
      "subway_maintenance/s01": [
       1,
       0.74,
-      0.651
+      0.65
      ],
      "recess_rewind/s06": [
       1,
-      0.75,
+      0.74,
       0.663
      ],
      "notta_problem/s05": [
       1,
       0.75,
-      0.631
+      0.632
      ],
      "epilogue_dismissal/s02": [
       1,
       0.75,
-      0.423
+      0.424
      ],
      "silver_and_gold/s03": [
       1,
       0.75,
-      0.434
+      0.435
      ],
      "evil_close_quarters/s01": [
       1,
@@ -11980,17 +11993,17 @@
      "recess_rewind/s04": [
       1,
       0.77,
-      0.612
+      0.613
      ],
      "hair_of_the_dog/s02": [
       1,
       0.77,
-      0.42
+      0.423
      ],
      "evil_close_quarters/s05": [
       1,
       0.77,
-      0.488
+      0.49
      ],
      "epilogue_dismissal/s06": [
       1,
@@ -12005,17 +12018,17 @@
      "wont_be_the_same_again/s02": [
       1,
       0.8,
-      0.386
+      0.388
      ],
      "evil_close_quarters/s06": [
       1,
       0.8,
-      0.518
+      0.52
      ],
      "recess_rewind/s07": [
       1,
       0.8,
-      0.614
+      0.615
      ],
      "myth_of_sisyphus/s04": [
       1,
@@ -12025,7 +12038,7 @@
      "notta_problem/s02": [
       1,
       0.82,
-      0.302
+      0.305
      ],
      "wont_be_the_same_again/s07": [
       2,
@@ -12034,8 +12047,8 @@
      ],
      "evil_close_quarters/s10": [
       1,
-      0.83,
-      0.504
+      0.82,
+      0.505
      ],
      "myth_of_sisyphus/s02": [
       1,
@@ -12045,12 +12058,12 @@
      "wont_be_the_same_again/s06": [
       1,
       0.85,
-      0.462
+      0.463
      ],
      "recess_rewind/s10": [
       1,
       0.85,
-      0.458
+      0.459
      ],
      "evil_close_quarters/s08": [
       1,
@@ -12059,33 +12072,33 @@
      ],
      "notta_problem/s04": [
       1,
-      0.86,
-      0.48
+      0.85,
+      0.481
      ],
      "recess_rewind/s09": [
       1,
       0.86,
-      0.651
+      0.653
      ],
      "wont_be_the_same_again/s04": [
       1,
       0.88,
-      0.348
+      0.351
      ],
      "notta_problem/s01": [
       1,
       0.88,
-      0.603
+      0.604
      ],
      "evil_close_quarters/s03": [
       1,
       0.88,
-      0.329
+      0.331
      ],
      "myth_of_sisyphus/s03": [
       1,
       0.88,
-      0.487
+      0.488
      ],
      "recess_rewind/s02": [
       1,
@@ -12094,28 +12107,28 @@
      ],
      "passage_waiting/s06": [
       1,
-      0.91,
-      0.397
+      0.9,
+      0.398
      ],
      "wont_be_the_same_again/s05": [
       1,
       0.91,
-      0.455
+      0.456
      ],
      "myth_of_sisyphus/s06": [
       1,
       0.91,
-      0.655
+      0.656
      ],
      "notta_problem/s07": [
       1,
       0.91,
-      0.425
+      0.426
      ],
      "myth_of_sisyphus/s08": [
       1,
       0.92,
-      0.388
+      0.39
      ],
      "epilogue_dismissal/s08": [
       1,
@@ -12125,28 +12138,33 @@
      "recess_rewind/s03": [
       1,
       0.94,
-      0.354
+      0.353
      ],
      "passage_waiting/s03": [
       1,
       0.94,
-      0.585
+      0.586
+     ],
+     "recess_rewind/s01": [
+      1,
+      0.97,
+      0.41
      ]
     },
     "length": {
      "under 20s": [
-      53,
-      37.62,
+      54,
+      38.57,
       0.475
      ],
      "20-35s": [
       6,
       3.01,
-      0.372
+      0.374
      ],
      "under 10s": [
       35,
-      25.51,
+      25.49,
       0.55
      ]
     },
@@ -12154,7 +12172,7 @@
      "the planet, on the beat": [
       3,
       1.41,
-      0.594
+      0.595
      ],
      "how many did you guess?": [
       1,
@@ -12163,58 +12181,58 @@
      ],
      "every dot is real. sound on.": [
       6,
-      3.54,
-      0.503
+      3.53,
+      0.505
      ],
      "save this for the next time someone says the sky is empty": [
       1,
       0.49,
-      0.665
+      0.667
      ],
      "this is what right now looks like": [
       5,
       3.78,
-      0.572
+      0.573
      ],
      "Recess (Rewind) \u2013 Close Quarters": [
       1,
       0.5,
-      0.448
+      0.451
      ],
      "Passage (Waiting) \u2013 Close Quarters": [
       1,
       0.52,
-      0.36
+      0.363
      ],
      "watch it twice: once for the data, once for the song": [
       1,
       0.52,
-      0.398
+      0.401
      ],
      "real data, taken this morning": [
       1,
       0.5,
-      0.439
+      0.44
      ],
      "nothing here is made up except the soundtrack": [
       2,
       1.36,
-      0.555
+      0.556
      ],
      "the earth doesn't stop. neither does the beat.": [
       1,
       0.51,
-      0.453
+      0.454
      ],
      "the planet doesn't stop, so neither does this": [
       1,
       0.52,
-      0.606
+      0.607
      ],
      "this many things are orbiting us. right now.": [
       1,
       0.51,
-      0.4
+      0.402
      ],
      "public data, set to a song": [
       1,
@@ -12244,12 +12262,12 @@
      "what is up there, what is flying, what is shaking": [
       2,
       1.47,
-      0.525
+      0.526
      ],
      "planes in the air at this exact moment": [
       1,
       0.59,
-      0.491
+      0.492
      ],
      "a day on earth, on the beat": [
       1,
@@ -12259,17 +12277,17 @@
      "nothing in this video is made up": [
       1,
       0.6,
-      0.432
+      0.434
      ],
      "earthquakes of magnitude 2.5 and up, placed where they happened": [
       1,
       0.61,
-      0.476
+      0.477
      ],
      "real flights from open ADS-B data, taken the morning this was made": [
       4,
       2.75,
-      0.473
+      0.474
      ],
      "planes in the air at one moment, flown on along their headings": [
       5,
@@ -12279,17 +12297,17 @@
      "the sky's traffic, flown on for twenty minutes, set to a song": [
       3,
       2.19,
-      0.49
+      0.491
      ],
      "every dot is an airliner that was in the air when this was taken": [
       3,
       2.36,
-      0.371
+      0.373
      ],
      "this many things are orbiting us": [
       1,
       0.63,
-      0.587
+      0.586
      ],
      "air traffic, drawn from open data": [
       1,
@@ -12298,18 +12316,18 @@
      ],
      "the ground moves more often than you think": [
       3,
-      2.38,
-      0.57
+      2.37,
+      0.571
      ],
      "the numbers on screen were counted, not guessed": [
       1,
       0.65,
-      0.491
+      0.492
      ],
      "a new snapshot every morning, from the same open sources": [
       1,
       0.65,
-      0.556
+      0.559
      ],
      "real data, taken the morning this was made": [
       2,
@@ -12319,12 +12337,12 @@
      "somebody is on every one of these": [
       4,
       3.16,
-      0.493
+      0.494
      ],
      "most of these dots are Starlink": [
       2,
       1.53,
-      0.484
+      0.486
      ],
      "the bigger the ring, the bigger the quake": [
       3,
@@ -12333,13 +12351,13 @@
      ],
      "the dots are real flights. sound on.": [
       4,
-      3.17,
-      0.515
+      3.16,
+      0.516
      ],
      "the date on screen is the real one": [
       2,
-      1.61,
-      0.33
+      1.6,
+      0.331
      ],
      "satellites, sorted by who flies them": [
       2,
@@ -12349,12 +12367,12 @@
      "everything up there, counted": [
       2,
       1.65,
-      0.517
+      0.518
      ],
      "real orbits (CelesTrak), run faster on every kick": [
       2,
       1.69,
-      0.575
+      0.576
      ],
      "the busiest skies on the planet, on the beat": [
       3,
@@ -12374,17 +12392,17 @@
      "the sun on the globe is where the sun really was": [
       1,
       0.8,
-      0.386
+      0.388
      ],
      "open data, drawn to a song": [
       1,
       0.8,
-      0.518
+      0.52
      ],
      "maps, but they move": [
       1,
       0.8,
-      0.614
+      0.615
      ],
      "the planet's shakes, timed to the kicks. the dates are real.": [
       1,
@@ -12399,124 +12417,124 @@
      "earth, from far enough away to see all of it": [
       1,
       0.88,
-      0.487
+      0.488
      ],
      "the count on screen is every plane tracked there": [
-      1,
-      0.91,
-      0.425
+      2,
+      1.89,
+      0.418
      ]
     },
     "knob:credit": {
      "none": [
       2,
       1.62,
-      0.421
+      0.422
      ],
      "persistent": [
       9,
       7.84,
-      0.485
+      0.486
      ],
      "both": [
       9,
       8.18,
-      0.489
+      0.49
      ],
      "end": [
-      7,
-      6.33,
-      0.494
+      8,
+      7.29,
+      0.484
      ]
     },
     "knob:cut": {
      "tight": [
       42,
-      29.52,
-      0.487
+      29.5,
+      0.489
      ],
      "full": [
       7,
-      3.52,
-      0.384
+      3.51,
+      0.386
      ],
      "short": [
-      45,
-      33.1,
-      0.522
+      46,
+      34.05,
+      0.519
      ]
     },
     "knob:hook": {
      "question": [
-      53,
-      37.48,
-      0.505
+      54,
+      38.43,
+      0.503
      ],
      "fact": [
       41,
-      28.66,
-      0.492
+      28.64,
+      0.493
      ]
     },
     "knob:kw": {
      "none": [
       19,
-      14.98,
-      0.502
+      14.97,
+      0.503
      ],
      "brackets": [
       15,
-      11.78,
-      0.473
+      11.77,
+      0.474
      ],
      "line": [
-      14,
-      11.24,
-      0.513
+      15,
+      12.21,
+      0.505
      ]
     },
     "knob:opener": {
      "typed": [
       20,
-      15.83,
+      15.82,
       0.518
      ],
      "ticker": [
       10,
       8.51,
-      0.426
+      0.427
      ],
      "none": [
-      22,
-      18.15,
-      0.525
+      23,
+      19.11,
+      0.521
      ]
     },
     "knob:palette": {
      "paper": [
       71,
-      50.75,
-      0.508
+      50.72,
+      0.509
      ],
      "blueprint": [
       2,
       0.95,
-      0.39
+      0.391
      ],
      "night": [
       5,
-      2.9,
-      0.371
+      2.89,
+      0.372
      ],
      "ember": [
       7,
       3.95,
-      0.533
+      0.534
      ],
      "marble": [
-      9,
-      7.59,
-      0.483
+      10,
+      8.56,
+      0.476
      ]
     },
     "knob:place": {
@@ -12532,68 +12550,68 @@
      ],
      "Toronto": [
       2,
-      1.51,
+      1.5,
       0.658
      ],
      "Atlanta": [
       2,
       1.45,
-      0.461
+      0.462
      ],
      "New York": [
       3,
       2.3,
-      0.4
+      0.402
      ],
      "Amsterdam": [
       3,
       2.27,
-      0.414
+      0.415
      ],
      "Dallas": [
       2,
       1.44,
-      0.447
+      0.449
      ],
      "Los Angeles": [
       3,
       2.39,
-      0.423
+      0.425
      ],
      "Chicago": [
       5,
       3.99,
-      0.438
+      0.439
      ],
      "Madrid": [
       2,
       1.5,
-      0.437
+      0.438
      ],
      "Denver": [
       4,
-      2.84,
-      0.465
+      2.83,
+      0.466
      ],
      "Beijing": [
       1,
       0.67,
-      0.581
+      0.58
      ],
      "Frankfurt": [
       3,
       2.31,
-      0.417
+      0.418
      ],
      "London": [
       2,
-      1.58,
-      0.338
+      1.57,
+      0.34
      ],
      "Bangkok": [
       1,
-      0.73,
-      0.624
+      0.72,
+      0.623
      ],
      "Dubai": [
       1,
@@ -12601,53 +12619,53 @@
       0.58
      ],
      "Paris": [
-      1,
-      0.75,
-      0.631
+      2,
+      1.72,
+      0.506
      ],
      "Hong Kong": [
       2,
       1.54,
-      0.523
+      0.525
      ],
      "Miami": [
       2,
       1.76,
-      0.466
+      0.467
      ],
      "San Francisco": [
       1,
       0.91,
-      0.425
+      0.426
      ]
     },
     "knob:scene": {
      "satellites": [
       20,
-      13.66,
-      0.523
+      13.65,
+      0.524
      ],
      "quakes": [
       25,
-      16.54,
-      0.522
+      16.53,
+      0.523
      ],
      "flights": [
-      49,
-      35.94,
-      0.48
+      50,
+      36.89,
+      0.479
      ]
     },
     "knob:spin": {
      "fast": [
       49,
-      32.69,
-      0.496
+      32.67,
+      0.497
      ],
      "slow": [
-      45,
-      33.45,
-      0.502
+      46,
+      34.4,
+      0.5
      ]
     }
    },
@@ -12770,14 +12788,14 @@
     "style": {
      "retro": [
       18,
-      9.3,
+      9.29,
       0.501
      ]
     },
     "opening line": {
      "without": [
       18,
-      9.3,
+      9.29,
       0.501
      ]
     },
@@ -12804,7 +12822,7 @@
      ],
      "subway_maintenance": [
       3,
-      1.61,
+      1.6,
       0.622
      ],
      "evil_close_quarters": [
@@ -12866,7 +12884,7 @@
      ],
      "hair_of_the_dog/s02": [
       1,
-      0.51,
+      0.5,
       0.347
      ],
      "passage_waiting/s06": [
@@ -12943,7 +12961,7 @@
      ],
      "under 20s": [
       11,
-      5.81,
+      5.8,
       0.502
      ]
     },
@@ -13088,7 +13106,7 @@
      ],
      "1": [
       7,
-      3.64,
+      3.63,
       0.481
      ]
     },
@@ -13147,7 +13165,7 @@
      ],
      "town": [
       1,
-      0.51,
+      0.5,
       0.347
      ],
      "mixed": [
@@ -13229,7 +13247,7 @@
      "prologue/s06": 0.99,
      "talk/s07": 1.01,
      "notta_problem/s02": 1.03,
-     "suspended/s01": 1.04,
+     "suspended/s01": 1.03,
      "full_ride/s01": 1.0,
      "notta_problem/s03-s04": 1.01,
      "myth_of_sisyphus/s02": 1.0,
@@ -13253,7 +13271,7 @@
      "Prologue: Before \u2013 Close Quarters": 0.99,
      "Talk \u2013 Close Quarters": 1.01,
      "Notta Problem \u2013 Close Quarters": 1.04,
-     "Suspended \u2013 Close Quarters": 1.04,
+     "Suspended \u2013 Close Quarters": 1.03,
      "Full Ride \u2013 Close Quarters": 1.0,
      "Myth of Sisyphus \u2013 Close Quarters": 0.98,
      "Fixation \u2013 Close Quarters": 0.99,
@@ -13293,7 +13311,7 @@
     },
     "knob:pace": {
      "1": 1.01,
-     "beat2": 1.04,
+     "beat2": 1.03,
      "2": 0.97,
      "bar": 0.99
     },
@@ -13325,14 +13343,14 @@
     "style": {
      "vintage": [
       17,
-      8.68,
+      8.67,
       0.498
      ]
     },
     "opening line": {
      "without": [
       17,
-      8.68,
+      8.67,
       0.498
      ]
     },
@@ -13427,7 +13445,7 @@
      "myth_of_sisyphus/s02": [
       1,
       0.52,
-      0.487
+      0.488
      ],
      "fixation/s02": [
       1,
@@ -13493,7 +13511,7 @@
      ],
      "under 20s": [
       9,
-      4.61,
+      4.6,
       0.521
      ]
     },
@@ -13599,7 +13617,7 @@
      ],
      "1": [
       11,
-      5.67,
+      5.66,
       0.515
      ]
     },
@@ -13664,12 +13682,12 @@
      ],
      "2": [
       5,
-      2.54,
+      2.53,
       0.437
      ],
      "bar": [
       3,
-      1.63,
+      1.62,
       0.482
      ]
     },
@@ -13690,7 +13708,7 @@
     "knob:source": {
      "silent": [
       17,
-      8.68,
+      8.67,
       0.498
      ]
     },
@@ -13722,7 +13740,7 @@
      ],
      "sepia": [
       3,
-      1.51,
+      1.5,
       0.521
      ]
     },
@@ -13956,14 +13974,14 @@
     "style": {
      "nyc": [
       41,
-      25.12,
+      25.1,
       0.511
      ]
     },
     "opening line": {
      "without": [
       41,
-      25.12,
+      25.1,
       0.511
      ]
     },
@@ -13980,7 +13998,7 @@
      ],
      "evil_close_quarters": [
       7,
-      4.33,
+      4.32,
       0.525
      ],
      "recess_rewind": [
@@ -13990,7 +14008,7 @@
      ],
      "epilogue_dismissal": [
       4,
-      2.25,
+      2.24,
       0.455
      ],
      "suspended": [
@@ -14000,7 +14018,7 @@
      ],
      "wont_be_the_same_again": [
       6,
-      4.15,
+      4.14,
       0.53
      ],
      "myth_of_sisyphus": [
@@ -14015,7 +14033,7 @@
      ],
      "notta_problem": [
       4,
-      3.09,
+      3.08,
       0.592
      ],
      "full_ride": [
@@ -14032,7 +14050,7 @@
      ],
      "talk/s05": [
       1,
-      0.49,
+      0.48,
       0.496
      ],
      "evil_close_quarters/s04": [
@@ -14177,7 +14195,7 @@
      ],
      "prologue/s07": [
       1,
-      0.7,
+      0.69,
       0.552
      ],
      "full_ride/s01": [
@@ -14239,7 +14257,7 @@
      ],
      "under 20s": [
       22,
-      12.86,
+      12.85,
       0.485
      ],
      "20-35s": [
@@ -14415,17 +14433,17 @@
     "knob:cut": {
      "short": [
       15,
-      9.77,
+      9.76,
       0.561
      ],
      "tight": [
       15,
-      8.87,
+      8.86,
       0.494
      ],
      "full": [
       11,
-      6.49,
+      6.48,
       0.457
      ]
     },
@@ -14501,7 +14519,7 @@
     "knob:kind": {
      "meme": [
       26,
-      16.18,
+      16.17,
       0.56
      ],
      "fact": [
@@ -14528,7 +14546,7 @@
      ],
      "line": [
       6,
-      4.7,
+      4.69,
       0.556
      ],
      "brackets": [
@@ -14602,12 +14620,12 @@
     "knob:look": {
      "night": [
       5,
-      2.57,
+      2.56,
       0.486
      ],
      "film": [
       13,
-      7.91,
+      7.9,
       0.552
      ],
      "natural": [
@@ -14617,12 +14635,12 @@
      ],
      "warm": [
       4,
-      2.05,
+      2.04,
       0.345
      ],
      "clean": [
       8,
-      5.57,
+      5.56,
       0.543
      ],
      "cine": [
@@ -14649,7 +14667,7 @@
      ],
      "19": [
       1,
-      0.7,
+      0.69,
       0.552
      ],
      "3": [
@@ -14701,7 +14719,7 @@
      ],
      "snow": [
       17,
-      12.32,
+      12.31,
       0.538
      ],
      "sunset": [
@@ -14959,14 +14977,14 @@
     "style": {
      "tinycode": [
       64,
-      46.26,
+      46.23,
       0.519
      ]
     },
     "opening line": {
      "without": [
       64,
-      46.26,
+      46.23,
       0.519
      ]
     },
@@ -14983,7 +15001,7 @@
      ],
      "evil_close_quarters": [
       10,
-      6.07,
+      6.06,
       0.503
      ],
      "subway_maintenance": [
@@ -14993,7 +15011,7 @@
      ],
      "prologue": [
       9,
-      5.98,
+      5.97,
       0.571
      ],
      "suspended": [
@@ -15013,7 +15031,7 @@
      ],
      "wont_be_the_same_again": [
       6,
-      4.74,
+      4.73,
       0.547
      ],
      "notta_problem": [
@@ -15023,7 +15041,7 @@
      ],
      "talk": [
       7,
-      5.1,
+      5.09,
       0.597
      ],
      "hair_of_the_dog": [
@@ -15033,7 +15051,7 @@
      ],
      "myth_of_sisyphus": [
       4,
-      3.42,
+      3.41,
       0.478
      ],
      "fixation": [
@@ -15230,7 +15248,7 @@
      ],
      "prologue/s09": [
       1,
-      0.78,
+      0.77,
       0.599
      ],
      "talk/s04": [
@@ -15275,7 +15293,7 @@
      ],
      "myth_of_sisyphus/s02": [
       1,
-      0.83,
+      0.82,
       0.44
      ],
      "fixation/s02": [
@@ -15372,7 +15390,7 @@
     "length": {
      "under 20s": [
       28,
-      18.84,
+      18.83,
       0.438
      ],
      "20-35s": [
@@ -15382,7 +15400,7 @@
      ],
      "under 10s": [
       24,
-      18.36,
+      18.34,
       0.632
      ]
     },
@@ -15394,7 +15412,7 @@
      ],
      "the whole program is on screen. this is all of it.": [
       4,
-      2.94,
+      2.93,
       0.603
      ],
      "no shaders, no 3D software. just these lines.": [
@@ -15409,12 +15427,12 @@
      ],
      "the k in the code is the kick drum": [
       4,
-      2.94,
+      2.93,
       0.501
      ],
      "short enough to read before the drop": [
       3,
-      2.15,
+      2.14,
       0.425
      ],
      "every frame is this program, run again": [
@@ -15469,7 +15487,7 @@
      ],
      "a picture you could fit in a tweet": [
       3,
-      2.29,
+      2.28,
       0.434
      ],
      "generative art, one tiny program at a time": [
@@ -15516,7 +15534,7 @@
      ],
      "both": [
       8,
-      6.78,
+      6.77,
       0.536
      ],
      "none": [
@@ -15533,24 +15551,24 @@
     "knob:cut": {
      "tight": [
       21,
-      13.48,
+      13.47,
       0.45
      ],
      "full": [
       16,
-      11.97,
+      11.96,
       0.459
      ],
      "short": [
       27,
-      20.81,
+      20.8,
       0.597
      ]
     },
     "knob:glow": {
      "1.0": [
       45,
-      34.71,
+      34.69,
       0.564
      ],
      "0.6": [
@@ -15560,7 +15578,7 @@
      ],
      "1.5": [
       10,
-      6.13,
+      6.12,
       0.379
      ]
     },
@@ -15577,14 +15595,14 @@
      ],
      "line": [
       10,
-      8.23,
+      8.22,
       0.566
      ]
     },
     "knob:opener": {
      "none": [
       15,
-      12.41,
+      12.4,
       0.547
      ],
      "peek": [
@@ -15601,7 +15619,7 @@
     "knob:palette": {
      "neon": [
       47,
-      35.83,
+      35.81,
       0.558
      ],
      "acid": [
@@ -15611,7 +15629,7 @@
      ],
      "sunset": [
       7,
-      4.85,
+      4.84,
       0.456
      ],
      "ice": [
@@ -15623,7 +15641,7 @@
     "knob:program": {
      "tunnel": [
       4,
-      2.07,
+      2.06,
       0.359
      ],
      "attractor": [
@@ -15653,7 +15671,7 @@
      ],
      "sunflower": [
       6,
-      4.61,
+      4.6,
       0.478
      ],
      "galaxy": [
@@ -15663,7 +15681,7 @@
      ],
      "metaballs": [
       7,
-      5.28,
+      5.27,
       0.552
      ],
      "rose": [
@@ -15700,17 +15718,17 @@
     "knob:trail": {
      "0.55": [
       18,
-      12.27,
+      12.26,
       0.521
      ],
      "0.8": [
       27,
-      19.78,
+      19.77,
       0.542
      ],
      "0.0": [
       19,
-      14.21,
+      14.2,
       0.484
      ]
     }
@@ -15943,26 +15961,26 @@
     "style": {
      "cinema": [
       37,
-      22.78,
+      22.77,
       0.466
      ],
      "cover": [
       10,
-      8.94,
+      8.93,
       0.616
      ]
     },
     "opening line": {
      "without": [
       47,
-      31.72,
+      31.7,
       0.508
      ]
     },
     "song": {
      "recess_rewind": [
       8,
-      4.68,
+      4.67,
       0.473
      ],
      "prologue": [
@@ -15977,12 +15995,12 @@
      ],
      "epilogue_dismissal": [
       2,
-      1.0,
+      0.99,
       0.433
      ],
      "wont_be_the_same_again": [
       7,
-      5.39,
+      5.38,
       0.617
      ],
      "silver_and_gold": [
@@ -16119,7 +16137,7 @@
      ],
      "prologue/s09": [
       1,
-      0.6,
+      0.59,
       0.562
      ],
      "recess_rewind/s01": [
@@ -16134,7 +16152,7 @@
      ],
      "fixation/s03": [
       1,
-      0.62,
+      0.61,
       0.44
      ],
      "full_ride/s04": [
@@ -16234,7 +16252,7 @@
      ],
      "notta_problem/s04": [
       1,
-      0.88,
+      0.87,
       0.525
      ],
      "wont_be_the_same_again/s04": [
@@ -16254,7 +16272,7 @@
      ],
      "notta_problem/s06": [
       1,
-      0.94,
+      0.93,
       0.554
      ],
      "talk/s04": [
@@ -16271,12 +16289,12 @@
     "length": {
      "under 20s": [
       28,
-      18.91,
+      18.9,
       0.496
      ],
      "under 10s": [
       16,
-      10.63,
+      10.62,
       0.556
      ],
      "20-35s": [
@@ -16378,7 +16396,7 @@
      ],
      "film played back in a terminal, cut to the beat": [
       1,
-      0.6,
+      0.59,
       0.562
      ],
      "zoom in until the movie turns into punctuation": [
@@ -16393,7 +16411,7 @@
      ],
      "from arm's length it's a movie. up close it's text": [
       1,
-      0.62,
+      0.61,
       0.44
      ],
      "public-domain footage, re-cut to the drums, drawn in type": [
@@ -16433,7 +16451,7 @@
      ],
      "archive footage, new monospace": [
       2,
-      1.56,
+      1.55,
       0.593
      ],
      "the brightest thing on screen gets the heaviest letters": [
@@ -16468,7 +16486,7 @@
      ],
      "a record turning in ASCII, 33 turns a minute": [
       1,
-      0.88,
+      0.87,
       0.525
      ],
      "tennis under floodlights, in ASCII": [
@@ -16488,7 +16506,7 @@
      ],
      "The Starry Night (1889), Vincent van Gogh, in ASCII": [
       1,
-      0.94,
+      0.93,
       0.554
      ],
      "a picture made of letters, and the code that draws it": [
@@ -16510,7 +16528,7 @@
      ],
      "18": [
       4,
-      2.04,
+      2.03,
       0.437
      ],
      "small": [
@@ -16534,7 +16552,7 @@
     "knob:crt": {
      "on": [
       28,
-      18.13,
+      18.12,
       0.478
      ],
      "off": [
@@ -16546,12 +16564,12 @@
     "knob:cut": {
      "tight": [
       16,
-      10.94,
+      10.93,
       0.534
      ],
      "short": [
       20,
-      13.33,
+      13.32,
       0.527
      ],
      "full": [
@@ -16598,7 +16616,7 @@
      ],
      "the_lost_world_1925": [
       1,
-      0.62,
+      0.61,
       0.44
      ],
      "the_freshman_1925": [
@@ -16662,7 +16680,7 @@
     "knob:kw": {
      "brackets": [
       9,
-      6.72,
+      6.71,
       0.514
      ],
      "none": [
@@ -16684,7 +16702,7 @@
      ],
      "phosphor": [
       13,
-      8.21,
+      8.2,
       0.495
      ],
      "amber": [
@@ -16706,34 +16724,34 @@
     "knob:opener": {
      "print": [
       7,
-      5.5,
+      5.49,
       0.478
      ],
      "none": [
       7,
-      5.84,
+      5.83,
       0.566
      ],
      "typed": [
       8,
-      6.55,
+      6.54,
       0.553
      ]
     },
     "knob:ramp": {
      "classic": [
       6,
-      3.03,
+      3.02,
       0.542
      ],
      "dots": [
       3,
-      1.53,
+      1.52,
       0.552
      ],
      "blocks": [
       3,
-      1.49,
+      1.48,
       0.4
      ]
     },
@@ -16750,12 +16768,12 @@
      ],
      "launch": [
       6,
-      3.76,
+      3.75,
       0.432
      ],
      "machine": [
       6,
-      4.6,
+      4.59,
       0.411
      ],
      "orbit": [
@@ -16777,7 +16795,7 @@
      ],
      "record": [
       1,
-      0.88,
+      0.87,
       0.525
      ],
      "rally": [
@@ -16797,7 +16815,7 @@
      ],
      "starry": [
       1,
-      0.94,
+      0.93,
       0.554
      ],
      "awa": [
@@ -16852,9 +16870,9 @@
    "retired": {}
   },
   "petri_dish": {
-   "posts": 67,
-   "waiting": 2,
-   "typical_views": 1379.0,
+   "posts": 68,
+   "waiting": 1,
+   "typical_views": 1289.5,
    "weights": {
     "style": {
      "alife": 0.92,
@@ -16947,7 +16965,8 @@
      "evil_close_quarters/s06": 0.98,
      "talk/s06": 1.02,
      "subway_maintenance/s04": 1.06,
-     "evil_close_quarters/s07": 1.02
+     "evil_close_quarters/s07": 1.02,
+     "hair_of_the_dog/s03": 1.0
     },
     "length": {
      "under 10s": 1.01,
@@ -16986,20 +17005,20 @@
      "the comb never hurries": 1.03,
      "one ball, one line, one flower": 0.99,
      "a colony with no brain": 0.96,
-     "a dish that puts itself back together": 1.08,
+     "a dish that puts itself back together": 1.09,
      "no hands at the end. just the turning": 1.02,
      "ferrofluid over a magnet, simulated": 0.98,
      "simulated grain by grain. nothing here is real except the music": 1.03
     },
     "knob:bar": {
-     "comb": 1.12,
+     "comb": 1.11,
      "tines": 1.08
     },
     "knob:credit": {
      "both": 0.99,
      "persistent": 1.06,
      "end": 1.02,
-     "none": 1.09
+     "none": 1.08
     },
     "knob:cut": {
      "short": 1.0,
@@ -17034,7 +17053,7 @@
      "foam": 1.1,
      "sand": 1.08,
      "pink": 1.06,
-     "black": 1.05
+     "black": 1.04
     },
     "knob:meals": {
      "4": 0.93,
@@ -17081,19 +17100,19 @@
     "style": {
      "alife": [
       32,
-      20.15,
-      0.425
+      20.14,
+      0.424
      ],
      "satisfy": [
-      35,
-      29.38,
-      0.573
+      36,
+      30.33,
+      0.572
      ]
     },
     "opening line": {
      "without": [
-      67,
-      49.53,
+      68,
+      50.47,
       0.513
      ]
     },
@@ -17101,62 +17120,62 @@
      "fixation": [
       3,
       1.7,
-      0.474
+      0.473
      ],
      "talk": [
       7,
       4.46,
-      0.482
+      0.483
      ],
      "suspended": [
       2,
       1.01,
-      0.333
+      0.332
      ],
      "epilogue_dismissal": [
       2,
       1.02,
-      0.37
+      0.369
      ],
      "wont_be_the_same_again": [
       7,
       5.17,
-      0.489
+      0.49
      ],
      "full_ride": [
       4,
       2.33,
-      0.419
+      0.417
      ],
      "passage_waiting": [
       5,
       3.41,
-      0.414
+      0.413
      ],
      "prologue": [
       8,
       5.59,
-      0.567
+      0.568
      ],
      "recess_rewind": [
       5,
-      3.71,
+      3.7,
       0.555
      ],
      "notta_problem": [
       7,
-      5.84,
+      5.83,
       0.528
      ],
      "evil_close_quarters": [
       6,
-      5.41,
+      5.4,
       0.55
      ],
      "myth_of_sisyphus": [
       5,
       4.44,
-      0.531
+      0.532
      ],
      "silver_and_gold": [
       3,
@@ -17164,46 +17183,46 @@
       0.561
      ],
      "hair_of_the_dog": [
-      1,
-      0.92,
-      0.536
+      2,
+      1.89,
+      0.518
      ],
      "subway_maintenance": [
       2,
       1.9,
-      0.638
+      0.639
      ]
     },
     "section": {
      "fixation/s01": [
       1,
       0.49,
-      0.548
+      0.546
      ],
      "talk/s04": [
       1,
       0.49,
-      0.401
+      0.399
      ],
      "suspended/s04": [
       1,
       0.49,
-      0.45
+      0.448
      ],
      "epilogue_dismissal/s01": [
       1,
       0.5,
-      0.298
+      0.297
      ],
      "wont_be_the_same_again/s07": [
       1,
       0.5,
-      0.279
+      0.278
      ],
      "full_ride/s01": [
       1,
       0.5,
-      0.398
+      0.396
      ],
      "talk/s03-s04": [
       1,
@@ -17213,7 +17232,7 @@
      "passage_waiting/s04": [
       1,
       0.5,
-      0.472
+      0.471
      ],
      "prologue/s08": [
       1,
@@ -17228,17 +17247,17 @@
      "talk/s01": [
       1,
       0.52,
-      0.404
+      0.403
      ],
      "epilogue_dismissal/s07": [
       1,
       0.52,
-      0.439
+      0.438
      ],
      "suspended/s01": [
       1,
       0.52,
-      0.223
+      0.224
      ],
      "talk/s02": [
       1,
@@ -17248,17 +17267,17 @@
      "talk/s05": [
       1,
       0.57,
-      0.563
+      0.564
      ],
      "full_ride/s02": [
       1,
       0.59,
-      0.395
+      0.393
      ],
      "fixation/s03": [
       1,
       0.59,
-      0.352
+      0.351
      ],
      "full_ride/s04": [
       1,
@@ -17273,22 +17292,22 @@
      "full_ride/s03": [
       1,
       0.63,
-      0.349
+      0.348
      ],
      "prologue/s05": [
       1,
       0.63,
-      0.53
+      0.529
      ],
      "recess_rewind/s05": [
       1,
       0.65,
-      0.438
+      0.436
      ],
      "passage_waiting/s06": [
       1,
       0.67,
-      0.492
+      0.489
      ],
      "prologue/s03": [
       1,
@@ -17297,28 +17316,28 @@
      ],
      "prologue/s04": [
       1,
-      0.7,
-      0.602
+      0.69,
+      0.604
      ],
      "passage_waiting/s01": [
       1,
       0.7,
-      0.361
+      0.359
      ],
      "prologue/s06": [
       1,
       0.72,
-      0.706
+      0.707
      ],
      "recess_rewind/s09": [
       1,
       0.72,
-      0.666
+      0.668
      ],
      "passage_waiting/s05": [
       1,
       0.74,
-      0.314
+      0.313
      ],
      "prologue/s09": [
       1,
@@ -17328,37 +17347,37 @@
      "recess_rewind/s02": [
       1,
       0.77,
-      0.465
+      0.463
      ],
      "prologue/s02": [
       1,
       0.77,
-      0.634
+      0.636
      ],
      "recess_rewind/s06": [
       1,
       0.77,
-      0.577
+      0.575
      ],
      "notta_problem/s04": [
       1,
       0.77,
-      0.639
+      0.641
      ],
      "wont_be_the_same_again/s05": [
       1,
       0.78,
-      0.583
+      0.585
      ],
      "recess_rewind/s08": [
       1,
       0.79,
-      0.615
+      0.618
      ],
      "passage_waiting/s02": [
       1,
       0.8,
-      0.453
+      0.451
      ],
      "notta_problem/s03": [
       1,
@@ -17368,27 +17387,27 @@
      "evil_close_quarters/s10": [
       1,
       0.8,
-      0.486
+      0.484
      ],
      "myth_of_sisyphus/s04": [
       1,
       0.8,
-      0.67
+      0.671
      ],
      "wont_be_the_same_again/s06": [
       1,
       0.82,
-      0.639
+      0.641
      ],
      "notta_problem/s02": [
       1,
       0.82,
-      0.588
+      0.59
      ],
      "wont_be_the_same_again/s01": [
       1,
       0.82,
-      0.339
+      0.337
      ],
      "prologue/s10": [
       1,
@@ -17398,47 +17417,47 @@
      "silver_and_gold/s02": [
       1,
       0.83,
-      0.621
+      0.623
      ],
      "notta_problem/s01": [
       1,
       0.85,
-      0.481
+      0.479
      ],
      "evil_close_quarters/s02": [
       1,
       0.85,
-      0.685
+      0.686
      ],
      "wont_be_the_same_again/s04": [
       1,
       0.85,
-      0.549
+      0.552
      ],
      "notta_problem/s05": [
       1,
-      0.86,
-      0.361
+      0.85,
+      0.359
      ],
      "notta_problem/s06": [
       1,
       0.86,
-      0.614
+      0.617
      ],
      "myth_of_sisyphus/s06": [
       1,
       0.88,
-      0.585
+      0.584
      ],
      "silver_and_gold/s03": [
       1,
       0.88,
-      0.414
+      0.413
      ],
      "wont_be_the_same_again/s03": [
       1,
       0.88,
-      0.605
+      0.604
      ],
      "notta_problem/s07": [
       1,
@@ -17448,11 +17467,11 @@
      "talk/s07": [
       1,
       0.89,
-      0.646
+      0.647
      ],
      "evil_close_quarters/s04": [
       1,
-      0.91,
+      0.9,
       0.554
      ],
      "myth_of_sisyphus/s05": [
@@ -17463,106 +17482,111 @@
      "silver_and_gold/s01": [
       1,
       0.91,
-      0.647
+      0.649
      ],
      "myth_of_sisyphus/s02": [
       1,
       0.91,
-      0.372
+      0.37
      ],
      "hair_of_the_dog/s02": [
       1,
       0.92,
-      0.536
+      0.537
      ],
      "subway_maintenance/s02": [
       1,
-      0.94,
-      0.508
+      0.93,
+      0.505
      ],
      "evil_close_quarters/s09": [
       1,
       0.94,
-      0.588
+      0.59
      ],
      "myth_of_sisyphus/s03": [
       1,
       0.94,
-      0.545
+      0.549
      ],
      "evil_close_quarters/s06": [
       1,
       0.94,
-      0.414
+      0.413
      ],
      "talk/s06": [
       1,
       0.95,
-      0.605
+      0.606
      ],
      "subway_maintenance/s04": [
       1,
       0.97,
-      0.765
+      0.768
      ],
      "evil_close_quarters/s07": [
       1,
       0.97,
-      0.575
+      0.576
+     ],
+     "hair_of_the_dog/s03": [
+      1,
+      0.97,
+      0.499
      ]
     },
     "length": {
      "under 10s": [
       11,
-      6.87,
+      6.86,
       0.514
      ],
      "under 20s": [
-      47,
-      35.11,
+      48,
+      36.06,
       0.525
      ],
      "20-35s": [
       9,
       7.55,
-      0.457
+      0.456
      ]
     },
     "caption": {
      "140,000 simulated slime-mould cells. three rules. no plan. nobody drew these lines. sound on.": [
       1,
       0.49,
-      0.548
+      0.546
      ],
      "it starts as noise. each cell smells left, ahead and right, turns, steps, leaves a trail. this is what comes out.": [
       1,
       0.49,
-      0.401
+      0.399
      ],
      "a ring of digital slime mould, finding its own shortcuts.": [
       1,
       0.49,
-      0.45
+      0.448
      ],
      "140,000 agents. three rules. no plan": [
       1,
       0.5,
-      0.298
+      0.297
      ],
      "each dot only smells what is in front of it": [
       2,
       1.13,
-      0.318
+      0.317
      ],
      "a slime mould, simulated": [
       1,
       0.5,
-      0.398
+      0.396
      ],
      "nobody drew this. it grew": [
       3,
       2.02,
-      0.399
+      0.398
      ],
      "no leader. still a network": [
       2,
@@ -17582,7 +17606,7 @@
      "grown, not drawn": [
       1,
       0.52,
-      0.404
+      0.403
      ],
      "every vein here built itself": [
       2,
@@ -17592,7 +17616,7 @@
      "the snare drops new ones in": [
       1,
       0.52,
-      0.223
+      0.224
      ],
      "life, sort of, in a grid": [
       3,
@@ -17602,27 +17626,27 @@
      "a petri dish made of maths": [
       1,
       0.57,
-      0.563
+      0.564
      ],
      "1,200,000 agents. three rules. no plan": [
       2,
       1.39,
-      0.46
+      0.459
      ],
      "it looks alive. it is arithmetic": [
       1,
       0.59,
-      0.352
+      0.351
      ],
      "they follow each other's trails": [
       1,
       0.65,
-      0.438
+      0.436
      ],
      "the kick makes them run": [
       2,
       1.53,
-      0.418
+      0.416
      ],
      "this is what three rules do": [
       1,
@@ -17632,22 +17656,22 @@
      "scooped, swirled or poured: the dish always comes back": [
       3,
       2.41,
-      0.607
+      0.609
      ],
      "calm, then not, then calm again": [
       1,
       0.7,
-      0.361
+      0.359
      ],
      "a visual representation of the healing power of time": [
       6,
-      4.86,
-      0.608
+      4.85,
+      0.609
      ],
      "a liquid that answers to a magnet, made in code": [
       1,
       0.74,
-      0.314
+      0.313
      ],
      "the bass lets them see further": [
       1,
@@ -17662,59 +17686,59 @@
      "every pass of the bar fills a little more": [
       4,
       3.47,
-      0.594
+      0.593
      ],
      "one turn at a time, it remembers its shape": [
       7,
       6.01,
-      0.587
+      0.588
      ],
      "the comb never hurries": [
       4,
-      3.34,
+      3.33,
       0.551
      ],
      "one ball, one line, one flower": [
       1,
       0.8,
-      0.453
+      0.451
      ],
      "a colony with no brain": [
       2,
       1.77,
-      0.379
+      0.378
      ],
      "a dish that puts itself back together": [
       3,
       2.76,
-      0.665
+      0.668
      ],
      "no hands at the end. just the turning": [
-      1,
-      0.86,
-      0.614
+      2,
+      1.83,
+      0.555
      ],
      "ferrofluid over a magnet, simulated": [
       1,
       0.88,
-      0.414
+      0.413
      ],
      "simulated grain by grain. nothing here is real except the music": [
       1,
       0.89,
-      0.646
+      0.647
      ]
     },
     "knob:bar": {
      "comb": [
-      20,
-      16.69,
-      0.605
+      21,
+      17.65,
+      0.6
      ],
      "tines": [
       9,
       7.9,
-      0.593
+      0.594
      ]
     },
     "knob:credit": {
@@ -17725,92 +17749,92 @@
      ],
      "persistent": [
       12,
-      10.55,
-      0.56
+      10.54,
+      0.561
      ],
      "end": [
       7,
-      6.11,
+      6.1,
       0.531
      ],
      "none": [
-      4,
-      3.7,
-      0.64
+      5,
+      4.67,
+      0.612
      ]
     },
     "knob:cut": {
      "short": [
       12,
-      7.58,
-      0.504
+      7.57,
+      0.503
      ],
      "tight": [
-      35,
-      26.61,
-      0.553
+      36,
+      27.56,
+      0.551
      ],
      "full": [
       20,
-      15.34,
-      0.449
+      15.33,
+      0.448
      ]
     },
     "knob:dish": {
      "steel": [
       3,
       2.32,
-      0.366
+      0.365
      ]
     },
     "knob:disturb": {
      "pour": [
-      4,
-      3.2,
-      0.553
+      5,
+      4.17,
+      0.54
      ],
      "scoop": [
       12,
       10.39,
-      0.63
+      0.631
      ],
      "swirl": [
       13,
-      10.99,
-      0.588
+      10.98,
+      0.589
      ]
     },
     "knob:goal": {
      "food": [
       8,
       5.9,
-      0.421
+      0.42
      ],
      "race": [
       4,
-      2.57,
-      0.453
+      2.56,
+      0.451
      ],
      "none": [
       5,
-      4.0,
+      3.99,
       0.495
      ]
     },
     "knob:kw": {
      "line": [
       20,
-      16.53,
-      0.534
+      16.52,
+      0.535
      ],
      "none": [
-      10,
-      7.73,
-      0.596
+      11,
+      8.69,
+      0.585
      ],
      "brackets": [
       17,
-      14.52,
+      14.51,
       0.527
      ]
     },
@@ -17821,9 +17845,9 @@
       0.492
      ],
      "top": [
-      19,
-      15.65,
-      0.577
+      20,
+      16.61,
+      0.573
      ],
      "none": [
       16,
@@ -17839,8 +17863,8 @@
     "knob:material": {
      "foam": [
       15,
-      12.24,
-      0.598
+      12.23,
+      0.599
      ],
      "sand": [
       7,
@@ -17850,24 +17874,24 @@
      "pink": [
       3,
       2.46,
-      0.624
+      0.627
      ],
      "black": [
-      7,
-      6.41,
-      0.558
+      8,
+      7.38,
+      0.551
      ]
     },
     "knob:meals": {
      "4": [
       4,
       3.18,
-      0.364
+      0.363
      ],
      "3": [
       1,
       0.59,
-      0.352
+      0.351
      ],
      "5": [
       3,
@@ -17887,31 +17911,31 @@
       0.524
      ],
      "sweep": [
-      12,
-      10.64,
-      0.584
+      13,
+      11.61,
+      0.578
      ],
      "typed": [
       3,
-      2.66,
+      2.65,
       0.399
      ]
     },
     "knob:palette": {
      "violet": [
       9,
-      5.71,
-      0.473
+      5.7,
+      0.472
      ],
      "gold": [
       10,
-      5.85,
-      0.416
+      5.84,
+      0.415
      ],
      "bio": [
       9,
-      5.75,
-      0.405
+      5.74,
+      0.404
      ],
      "ember": [
       4,
@@ -17921,19 +17945,19 @@
     },
     "knob:scene": {
      "groove": [
-      29,
-      24.59,
-      0.601
+      30,
+      25.54,
+      0.598
      ],
      "ferro": [
       3,
       2.32,
-      0.366
+      0.365
      ],
      "sisyphus": [
       3,
       2.47,
-      0.494
+      0.493
      ]
     },
     "knob:sense": {
@@ -17944,13 +17968,13 @@
      ],
      "14": [
       8,
-      4.88,
-      0.438
+      4.87,
+      0.437
      ],
      "6": [
       7,
       4.01,
-      0.387
+      0.386
      ]
     },
     "knob:species": {
@@ -17968,7 +17992,7 @@
     "knob:start": {
      "seeds": [
       7,
-      3.62,
+      3.61,
       0.375
      ],
      "rain": [
@@ -17986,7 +18010,7 @@
      "1": [
       17,
       10.96,
-      0.42
+      0.419
      ],
      "2": [
       11,
@@ -18239,14 +18263,14 @@
     "style": {
      "illusion": [
       98,
-      71.21,
+      71.16,
       0.503
      ]
     },
     "opening line": {
      "without": [
       98,
-      71.21,
+      71.16,
       0.503
      ]
     },
@@ -18258,17 +18282,17 @@
      ],
      "suspended": [
       7,
-      4.35,
+      4.34,
       0.537
      ],
      "recess_rewind": [
       8,
-      5.49,
+      5.48,
       0.529
      ],
      "notta_problem": [
       8,
-      5.41,
+      5.4,
       0.515
      ],
      "prologue": [
@@ -18278,7 +18302,7 @@
      ],
      "wont_be_the_same_again": [
       10,
-      8.07,
+      8.06,
       0.504
      ],
      "passage_waiting": [
@@ -18288,7 +18312,7 @@
      ],
      "myth_of_sisyphus": [
       6,
-      4.29,
+      4.28,
       0.467
      ],
      "talk": [
@@ -18308,7 +18332,7 @@
      ],
      "fixation": [
       2,
-      1.34,
+      1.33,
       0.556
      ],
      "subway_maintenance": [
@@ -18323,7 +18347,7 @@
      ],
      "full_ride": [
       4,
-      2.87,
+      2.86,
       0.487
      ]
     },
@@ -18475,7 +18499,7 @@
      ],
      "notta_problem/s04": [
       1,
-      0.64,
+      0.63,
       0.6
      ],
      "talk/s02": [
@@ -18520,12 +18544,12 @@
      ],
      "full_ride/s03": [
       1,
-      0.7,
+      0.69,
       0.394
      ],
      "hair_of_the_dog/s02": [
       2,
-      1.65,
+      1.64,
       0.541
      ],
      "silver_and_gold/s02": [
@@ -18615,7 +18639,7 @@
      ],
      "wont_be_the_same_again/s01": [
       2,
-      1.69,
+      1.68,
       0.415
      ],
      "myth_of_sisyphus/s03": [
@@ -18625,7 +18649,7 @@
      ],
      "evil_close_quarters/s03": [
       1,
-      0.78,
+      0.77,
       0.631
      ],
      "subway_maintenance/s01": [
@@ -18640,7 +18664,7 @@
      ],
      "subway_maintenance/s04": [
       1,
-      0.8,
+      0.79,
       0.486
      ],
      "evil_close_quarters/s10": [
@@ -18725,7 +18749,7 @@
      ],
      "evil_close_quarters/s05": [
       1,
-      0.91,
+      0.9,
       0.426
      ],
      "passage_waiting/s06": [
@@ -18762,17 +18786,17 @@
     "length": {
      "under 20s": [
       48,
-      34.73,
+      34.71,
       0.46
      ],
      "20-35s": [
       10,
-      6.79,
+      6.78,
       0.477
      ],
      "under 10s": [
       40,
-      29.69,
+      29.67,
       0.56
      ]
     },
@@ -18794,7 +18818,7 @@
      ],
      "your eyes are guessing and they are very confident": [
       7,
-      5.2,
+      5.19,
       0.519
      ],
      "no tricks in the edit. the trick is in your head": [
@@ -18814,7 +18838,7 @@
      ],
      "it is doing exactly one thing. count how many you see": [
       6,
-      4.16,
+      4.15,
       0.487
      ],
      "look away, look back": [
@@ -18824,7 +18848,7 @@
      ],
      "you are not seeing what is on the screen": [
       7,
-      5.13,
+      5.12,
       0.559
      ],
      "your brain made a decision here without asking you": [
@@ -18849,12 +18873,12 @@
      ],
      "nothing here changes. you do": [
       5,
-      3.81,
+      3.8,
       0.478
      ],
      "the screen is flat. tell that to your brain": [
       4,
-      2.94,
+      2.93,
       0.526
      ],
      "which did you see first?": [
@@ -18906,7 +18930,7 @@
     "knob:ask": {
      "flip": [
       18,
-      12.39,
+      12.38,
       0.474
      ],
      "sure": [
@@ -18916,29 +18940,29 @@
      ],
      "which": [
       33,
-      22.03,
+      22.01,
       0.498
      ],
      "dare": [
       6,
-      5.6,
+      5.59,
       0.55
      ]
     },
     "knob:credit": {
      "none": [
       7,
-      6.19,
+      6.18,
       0.542
      ],
      "persistent": [
       13,
-      11.39,
+      11.38,
       0.531
      ],
      "end": [
       7,
-      6.01,
+      6.0,
       0.56
      ],
      "both": [
@@ -18950,17 +18974,17 @@
     "knob:cut": {
      "full": [
       28,
-      19.65,
+      19.64,
       0.479
      ],
      "tight": [
       20,
-      13.87,
+      13.86,
       0.44
      ],
      "short": [
       50,
-      37.68,
+      37.66,
       0.538
      ]
     },
@@ -18979,12 +19003,12 @@
     "knob:kind": {
      "cloud": [
       36,
-      26.55,
+      26.53,
       0.508
      ],
      "shadow": [
       21,
-      15.16,
+      15.15,
       0.476
      ],
      "wheel": [
@@ -19004,12 +19028,12 @@
      ],
      "ames": [
       15,
-      11.69,
+      11.68,
       0.546
      ],
      "walker": [
       7,
-      5.42,
+      5.41,
       0.619
      ],
      "pinna": [
@@ -19036,12 +19060,12 @@
      ],
      "brackets": [
       23,
-      18.71,
+      18.69,
       0.531
      ],
      "none": [
       17,
-      13.79,
+      13.78,
       0.498
      ]
     },
@@ -19070,34 +19094,34 @@
      ],
      "candy": [
       19,
-      13.13,
+      13.12,
       0.504
      ],
      "ice": [
       17,
-      11.31,
+      11.3,
       0.458
      ],
      "acid": [
       22,
-      16.75,
+      16.74,
       0.523
      ],
      "ember": [
       22,
-      17.3,
+      17.28,
       0.546
      ]
     },
     "knob:phase": {
      "pct": [
       49,
-      37.6,
+      37.58,
       0.517
      ],
      "secs": [
       32,
-      24.86,
+      24.85,
       0.494
      ]
     },
@@ -19119,7 +19143,7 @@
      ],
      "chair": [
       4,
-      2.57,
+      2.56,
       0.571
      ],
      "key": [
@@ -19144,7 +19168,7 @@
      ],
      "helix": [
       3,
-      2.0,
+      1.99,
       0.286
      ],
      "cube": [
@@ -19174,7 +19198,7 @@
      ],
      "house": [
       4,
-      3.21,
+      3.2,
       0.504
      ],
      "heart": [
@@ -19402,14 +19426,14 @@
     "style": {
      "reveal": [
       34,
-      25.14,
+      25.12,
       0.493
      ]
     },
     "opening line": {
      "without": [
       34,
-      25.14,
+      25.12,
       0.493
      ]
     },
@@ -19421,7 +19445,7 @@
      ],
      "wont_be_the_same_again": [
       7,
-      5.19,
+      5.18,
       0.447
      ],
      "recess_rewind": [
@@ -19431,12 +19455,12 @@
      ],
      "prologue": [
       6,
-      4.24,
+      4.23,
       0.547
      ],
      "notta_problem": [
       7,
-      5.33,
+      5.32,
       0.437
      ],
      "talk": [
@@ -19640,12 +19664,12 @@
      ],
      "under 20s": [
       16,
-      10.98,
+      10.97,
       0.492
      ],
      "under 10s": [
       12,
-      9.46,
+      9.45,
       0.561
      ]
     },
@@ -19667,7 +19691,7 @@
      ],
      "Fourier said any closed shape is a sum of circles. here is a country to prove it": [
       7,
-      5.46,
+      5.45,
       0.525
      ],
      "the circles never see the map. they only know how fast to spin": [
@@ -19677,14 +19701,14 @@
      ],
      "two circles make a blob. a hundred and fifty make a country": [
       6,
-      4.45,
+      4.44,
       0.429
      ]
     },
     "knob:ask": {
      "early": [
       15,
-      11.4,
+      11.39,
       0.512
      ],
      "when": [
@@ -19694,7 +19718,7 @@
      ],
      "name": [
       12,
-      8.85,
+      8.84,
       0.48
      ]
     },
@@ -19840,7 +19864,7 @@
     "knob:cut": {
      "full": [
       10,
-      7.38,
+      7.37,
       0.395
      ],
      "tight": [
@@ -19850,7 +19874,7 @@
      ],
      "short": [
       13,
-      10.03,
+      10.02,
       0.563
      ]
     },
@@ -19862,14 +19886,14 @@
      ],
      "fade": [
       6,
-      4.82,
+      4.81,
       0.438
      ]
     },
     "knob:kw": {
      "none": [
       9,
-      6.9,
+      6.89,
       0.499
      ],
      "brackets": [
@@ -19886,7 +19910,7 @@
     "knob:opener": {
      "punch": [
       6,
-      5.16,
+      5.15,
       0.41
      ],
      "typed": [
@@ -19913,7 +19937,7 @@
      ],
      "night": [
       12,
-      8.88,
+      8.87,
       0.495
      ],
      "paper": [
@@ -19930,19 +19954,19 @@
    }
   },
   "stare_lab": {
-   "posts": 50,
-   "waiting": 2,
-   "typical_views": 1410.5,
+   "posts": 51,
+   "waiting": 1,
+   "typical_views": 1441.0,
    "weights": {
     "style": {
      "stare": 0.95,
-     "hue": 1.11
+     "hue": 1.1
     },
     "opening line": {
      "without": 1.0
     },
     "song": {
-     "prologue": 1.02,
+     "prologue": 1.01,
      "passage_waiting": 1.01,
      "silver_and_gold": 0.94,
      "suspended": 0.9,
@@ -19959,7 +19983,7 @@
      "epilogue_dismissal/s01": 1.0,
      "passage_waiting/s03": 1.04,
      "myth_of_sisyphus/s06": 0.99,
-     "prologue/s06": 1.0,
+     "prologue/s06": 0.99,
      "passage_waiting/s02": 1.04,
      "passage_waiting/s06": 0.98,
      "myth_of_sisyphus/s05": 0.98,
@@ -19977,7 +20001,7 @@
      "suspended/s03": 0.97,
      "epilogue_dismissal/s03": 1.06,
      "suspended/s01": 0.96,
-     "epilogue_dismissal/s07": 1.08,
+     "epilogue_dismissal/s07": 1.09,
      "prologue/s04": 0.99,
      "prologue/s08": 0.98,
      "silver_and_gold/s02": 0.95,
@@ -19989,7 +20013,7 @@
     },
     "length": {
      "under 20s": 1.09,
-     "20-35s": 0.87,
+     "20-35s": 0.88,
      "over 35s": 0.96
     },
     "caption": {
@@ -20000,7 +20024,7 @@
      "your eyes get tired of what they're looking at and, for a few seconds, show you the opposite": 0.96,
      "cells in your eyes get used to what they see, and for a moment everything leans the other way": 1.02,
      "stare long enough and your eyes start filling in what isn't there": 0.94,
-     "the colour around a thing changes the colour you see. not the colour it is": 1.08,
+     "the colour around a thing changes the colour you see. not the colour it is": 1.07,
      "one dot, a few seconds, and your eyes do the rest": 0.96,
      "a slow one. it's worth holding still for": 1.01,
      "knowing it's the same colour doesn't switch it off": 1.0,
@@ -20011,7 +20035,7 @@
     },
     "knob:credit": {
      "persistent": 0.94,
-     "none": 0.99,
+     "none": 1.0,
      "both": 1.07,
      "end": 1.0
     },
@@ -20025,7 +20049,7 @@
     },
     "knob:flip": {
      "false": 1.09,
-     "true": 1.08
+     "true": 1.07
     },
     "knob:hold": {
      "long": 0.92,
@@ -20035,7 +20059,7 @@
      "colour": 0.95,
      "chaser": 1.02,
      "spiral": 0.93,
-     "confetti": 1.05,
+     "confetti": 1.04,
      "bezold": 1.01,
      "munker": 1.14
     },
@@ -20045,7 +20069,7 @@
      "line": 1.05
     },
     "knob:page": {
-     "dark": 1.07,
+     "dark": 1.06,
      "light": 1.1
     },
     "knob:scene": {
@@ -20054,17 +20078,17 @@
      "aurora": 0.95,
      "balloons": 0.97,
      "sunset": 1.03,
-     "tulips": 0.92,
+     "tulips": 0.93,
      "desert": 0.92
     },
     "knob:set": {
      "redgreen": 1.02,
      "emerald": 1.01,
      "ob_yellow": 1.06,
-     "gm_grey": 1.0,
+     "gm_grey": 1.01,
      "cobalt": 0.97,
      "gm_white": 1.06,
-     "yb_grey": 1.03,
+     "yb_grey": 1.01,
      "rc_pink": 1.08,
      "rc_grey": 1.02,
      "crimson": 1.03
@@ -20081,32 +20105,32 @@
     "style": {
      "stare": [
       36,
-      26.42,
-      0.454
+      26.4,
+      0.455
      ],
      "hue": [
-      14,
-      11.06,
-      0.613
+      15,
+      12.03,
+      0.601
      ]
     },
     "opening line": {
      "without": [
-      50,
-      37.48,
+      51,
+      38.43,
       0.501
      ]
     },
     "song": {
      "prologue": [
-      12,
-      9.1,
-      0.519
+      13,
+      10.07,
+      0.512
      ],
      "passage_waiting": [
       10,
-      7.59,
-      0.513
+      7.58,
+      0.515
      ],
      "silver_and_gold": [
       2,
@@ -20116,44 +20140,44 @@
      "suspended": [
       6,
       4.29,
-      0.332
+      0.333
      ],
      "myth_of_sisyphus": [
       6,
-      4.18,
-      0.384
+      4.17,
+      0.385
      ],
      "epilogue_dismissal": [
       14,
-      10.97,
-      0.617
+      10.96,
+      0.619
      ]
     },
     "section": {
      "prologue/s10": [
       1,
       0.54,
-      0.613
+      0.614
      ],
      "passage_waiting/s05": [
       2,
       1.41,
-      0.628
+      0.629
      ],
      "silver_and_gold/s01": [
       1,
       0.57,
-      0.33
+      0.328
      ],
      "suspended/s05": [
       1,
       0.59,
-      0.424
+      0.427
      ],
      "prologue/s05": [
       1,
       0.59,
-      0.305
+      0.309
      ],
      "myth_of_sisyphus/s04": [
       2,
@@ -20163,67 +20187,67 @@
      "epilogue_dismissal/s01": [
       1,
       0.61,
-      0.467
+      0.468
      ],
      "passage_waiting/s03": [
       2,
       1.53,
-      0.617
+      0.62
      ],
      "myth_of_sisyphus/s06": [
       1,
       0.62,
-      0.422
+      0.425
      ],
      "prologue/s06": [
-      1,
-      0.65,
-      0.488
+      2,
+      1.62,
+      0.461
      ],
      "passage_waiting/s02": [
       2,
       1.48,
-      0.634
+      0.637
      ],
      "passage_waiting/s06": [
       1,
       0.64,
-      0.379
+      0.381
      ],
      "myth_of_sisyphus/s05": [
       1,
       0.63,
-      0.372
+      0.37
      ],
      "myth_of_sisyphus/s02": [
       1,
       0.65,
-      0.433
+      0.434
      ],
      "passage_waiting/s04": [
       2,
       1.59,
-      0.416
+      0.417
      ],
      "suspended/s02": [
       1,
       0.67,
-      0.399
+      0.401
      ],
      "epilogue_dismissal/s02": [
       2,
-      1.59,
-      0.584
+      1.58,
+      0.586
      ],
      "epilogue_dismissal/s05": [
       1,
       0.68,
-      0.687
+      0.688
      ],
      "epilogue_dismissal/s06": [
       2,
       1.6,
-      0.754
+      0.755
      ],
      "suspended/s06": [
       1,
@@ -20233,32 +20257,32 @@
      "epilogue_dismissal/s08": [
       2,
       1.61,
-      0.492
+      0.493
      ],
      "prologue/s02": [
       1,
       0.72,
-      0.321
+      0.32
      ],
      "epilogue_dismissal/s04": [
       2,
       1.67,
-      0.506
+      0.507
      ],
      "prologue/s07": [
       2,
       1.71,
-      0.729
+      0.73
      ],
      "suspended/s03": [
       1,
       0.75,
-      0.354
+      0.352
      ],
      "epilogue_dismissal/s03": [
       2,
       1.58,
-      0.662
+      0.663
      ],
      "suspended/s01": [
       1,
@@ -20268,17 +20292,17 @@
      "epilogue_dismissal/s07": [
       2,
       1.63,
-      0.737
+      0.74
      ],
      "prologue/s04": [
       1,
       0.77,
-      0.424
+      0.426
      ],
      "prologue/s08": [
       2,
       1.62,
-      0.441
+      0.442
      ],
      "silver_and_gold/s02": [
       1,
@@ -20288,22 +20312,22 @@
      "prologue/s09": [
       1,
       0.79,
-      0.548
+      0.549
      ],
      "prologue/s03": [
       2,
       1.7,
-      0.549
+      0.55
      ],
      "suspended/s04": [
       1,
       0.8,
-      0.3
+      0.304
      ],
      "myth_of_sisyphus/s03": [
       1,
       0.83,
-      0.338
+      0.341
      ],
      "passage_waiting/s01": [
       1,
@@ -20314,13 +20338,13 @@
     "length": {
      "under 20s": [
       33,
-      25.32,
-      0.572
+      25.3,
+      0.573
      ],
      "20-35s": [
-      16,
-      11.44,
-      0.36
+      17,
+      12.41,
+      0.368
      ],
      "over 35s": [
       1,
@@ -20331,113 +20355,113 @@
     "caption": {
      "the trick only works if your eyes don't move. blink and it starts over": [
       3,
-      2.12,
+      2.11,
       0.487
      ],
      "hold your eyes still long enough and the picture changes without changing": [
       4,
       2.84,
-      0.537
+      0.538
      ],
      "what you see at the end comes from your own eyes, not the screen": [
       4,
       2.96,
-      0.341
+      0.342
      ],
      "nothing on the screen changes the way you think it does. your eyes do": [
       4,
-      3.07,
-      0.449
+      3.06,
+      0.448
      ],
      "your eyes get tired of what they're looking at and, for a few seconds, show you the opposite": [
       4,
       2.9,
-      0.416
+      0.418
      ],
      "cells in your eyes get used to what they see, and for a moment everything leans the other way": [
       4,
-      2.75,
+      2.74,
       0.548
      ],
      "stare long enough and your eyes start filling in what isn't there": [
       4,
       2.94,
-      0.383
+      0.384
      ],
      "the colour around a thing changes the colour you see. not the colour it is": [
-      4,
-      2.97,
-      0.655
+      5,
+      3.95,
+      0.605
      ],
      "one dot, a few seconds, and your eyes do the rest": [
       4,
       3.13,
-      0.425
+      0.426
      ],
      "a slow one. it's worth holding still for": [
       4,
       2.99,
-      0.52
+      0.521
      ],
      "knowing it's the same colour doesn't switch it off": [
       3,
       2.24,
-      0.505
+      0.507
      ],
      "everything here is drawn in code. the strange part happens in you": [
       1,
       0.73,
-      0.464
+      0.467
      ],
      "the codes are read off this video's own pixels": [
       4,
       3.3,
-      0.537
+      0.539
      ],
      "your eyes judge colour by its neighbours": [
       1,
       0.75,
-      0.833
+      0.835
      ],
      "take the surroundings away and only one colour is left": [
       2,
       1.8,
-      0.724
+      0.726
      ]
     },
     "knob:credit": {
      "persistent": [
       5,
-      4.27,
-      0.405
+      4.26,
+      0.407
      ],
      "none": [
       2,
       1.82,
-      0.484
+      0.488
      ],
      "both": [
       5,
       4.52,
-      0.605
+      0.606
      ],
      "end": [
-      5,
-      4.45,
-      0.505
+      6,
+      5.42,
+      0.495
      ]
     },
     "knob:cut": {
      "full": [
-      50,
-      37.48,
+      51,
+      38.43,
       0.501
      ]
     },
     "knob:disc": {
      "teal": [
       5,
-      3.18,
+      3.17,
       0.458
      ],
      "lilac": [
@@ -20448,38 +20472,38 @@
      "gold": [
       1,
       0.74,
-      0.654
+      0.653
      ]
     },
     "knob:flip": {
      "false": [
       8,
       6.28,
-      0.609
+      0.611
      ],
      "true": [
-      6,
-      4.78,
-      0.618
+      7,
+      5.75,
+      0.59
      ]
     },
     "knob:hold": {
      "long": [
       17,
-      12.23,
-      0.411
+      12.22,
+      0.413
      ],
      "short": [
       14,
-      10.81,
-      0.463
+      10.8,
+      0.464
      ]
     },
     "knob:kind": {
      "colour": [
       24,
-      18.46,
-      0.45
+      18.45,
+      0.452
      ],
      "chaser": [
       7,
@@ -20489,57 +20513,57 @@
      "spiral": [
       5,
       3.41,
-      0.367
+      0.368
      ],
      "confetti": [
-      5,
-      3.85,
-      0.584
+      6,
+      4.82,
+      0.558
      ],
      "bezold": [
       4,
       3.11,
-      0.517
+      0.518
      ],
      "munker": [
       5,
       4.1,
-      0.712
+      0.714
      ]
     },
     "knob:kw": {
      "none": [
       13,
       10.25,
-      0.466
+      0.467
      ],
      "brackets": [
-      14,
-      11.37,
-      0.491
+      15,
+      12.34,
+      0.488
      ],
      "line": [
       11,
-      8.66,
-      0.552
+      8.65,
+      0.554
      ]
     },
     "knob:page": {
      "dark": [
-      8,
-      6.29,
-      0.591
+      9,
+      7.26,
+      0.573
      ],
      "light": [
       6,
-      4.78,
-      0.641
+      4.77,
+      0.643
      ]
     },
     "knob:scene": {
      "beach": [
       5,
-      3.51,
+      3.5,
       0.471
      ],
      "autumn": [
@@ -20550,22 +20574,22 @@
      "aurora": [
       4,
       3.01,
-      0.4
+      0.402
      ],
      "balloons": [
       4,
       2.87,
-      0.438
+      0.439
      ],
      "sunset": [
       5,
-      3.73,
-      0.543
+      3.72,
+      0.545
      ],
      "tulips": [
       4,
       3.15,
-      0.354
+      0.355
      ],
      "desert": [
       5,
@@ -20577,7 +20601,7 @@
      "redgreen": [
       1,
       0.61,
-      0.648
+      0.65
      ],
      "emerald": [
       2,
@@ -20586,50 +20610,50 @@
      ],
      "ob_yellow": [
       2,
-      1.57,
-      0.67
+      1.56,
+      0.672
      ],
      "gm_grey": [
       2,
       1.55,
-      0.513
+      0.517
      ],
      "cobalt": [
       1,
       0.75,
-      0.354
+      0.352
      ],
      "gm_white": [
       1,
       0.75,
-      0.833
+      0.835
      ],
      "yb_grey": [
-      1,
-      0.77,
-      0.662
+      2,
+      1.75,
+      0.541
      ],
      "rc_pink": [
       2,
       1.79,
-      0.699
+      0.701
      ],
      "rc_grey": [
       1,
       0.92,
-      0.596
+      0.6
      ],
      "crimson": [
       1,
       0.91,
-      0.631
+      0.634
      ]
     },
     "knob:shape": {
      "sphere": [
       5,
       4.1,
-      0.712
+      0.714
      ]
     },
     "knob:spin": {
@@ -20641,7 +20665,7 @@
      "in": [
       7,
       4.43,
-      0.456
+      0.457
      ]
     }
    },

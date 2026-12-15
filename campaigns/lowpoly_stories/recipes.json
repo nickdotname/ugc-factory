@@ -117,6 +117,21 @@
     "town",
     "none"
    ]
+  },
+  "planet": {
+   "world": [
+    "snow",
+    "forest",
+    "desert",
+    "lava",
+    "candy",
+    "ocean"
+   ],
+   "sky": [
+    "dusk",
+    "teal",
+    "violet"
+   ]
   }
  },
  "nightly": [
@@ -2290,6 +2305,99 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_lowpoly_29932.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "lowpoly",
+   "seed": 29932,
+   "window": [
+    62.51,
+    73.37
+   ],
+   "plan": {
+    "caption": "what if the label's tower grew with every part of your 360 deal",
+    "story": "deal",
+    "rule": "grow",
+    "steps": 4,
+    "hush": 0.4,
+    "step_sec": [
+     0.83,
+     2.43,
+     4.1,
+     6.27
+    ],
+    "payoff_sec": 7.9,
+    "engine": "town",
+    "voice_sec": [
+     [
+      0.1,
+      4.49
+     ],
+     [
+      7.95,
+      9.76
+     ],
+     [
+      4.64,
+      5.77
+     ],
+     [
+      6.35,
+      7.38
+     ]
+    ]
+   },
+   "knobs": {
+    "story": "deal",
+    "light": "golden",
+    "voice": "on",
+    "intro": "none",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.59,
+    "bass": 0.91,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_planet_64638.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "planet",
+   "seed": 64638,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": {
+    "caption": "the lollipops grow back by morning."
+   },
+   "knobs": {
+    "world": "candy",
+    "sky": "violet",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -2384,6 +2492,21 @@
    "intro": [
     "town",
     "none"
+   ]
+  },
+  "planet": {
+   "world": [
+    "snow",
+    "forest",
+    "desert",
+    "lava",
+    "candy",
+    "ocean"
+   ],
+   "sky": [
+    "dusk",
+    "teal",
+    "violet"
    ]
   }
  }
