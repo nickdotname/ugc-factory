@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T21:14:34.448349Z",
+  "generated_at": "2026-12-15T08:34:53.542798Z",
   "items": [
     {
       "id": "3e0b6a90-80ce-4240-8de9-7a222db0532b",
@@ -436,6 +436,100 @@
       ],
       "captions": {
         "instagram": "t is time. k is the kick. that's the whole trick.\n🎧 Myth of Sisyphus – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Myth of Sisyphus"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "715db4ea-7320-405a-af6d-fb25ce06304f",
+      "scheduled_for": "2026-12-15T12:55:00-05:00",
+      "rendered_at": "2026-12-15T08:34:53.542798Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/715db4ea-7320-405a-af6d-fb25ce06304f.mp4",
+      "caption": "pause on the code. it's short enough to copy.\n[code art] [generative art] [python art] [math art]\n🎧 Passage (Waiting) – @close__quarters #creativecoding #generativeart #mathart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.575,
+        "anchor_y": 0.297,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Passage (Waiting) by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 6500,
+      "posts": [],
+      "captions": {
+        "instagram": "pause on the code. it's short enough to copy.\n[code art] [generative art] [python art] [math art]\n🎧 Passage (Waiting) – @close__quarters #creativecoding #generativeart #mathart #python\n\nPassage (Waiting) is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e8665570-2105-4b6b-921a-5edf54771314",
+      "scheduled_for": "2026-12-15T15:07:00-05:00",
+      "rendered_at": "2026-12-15T08:34:53.542798Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/e8665570-2105-4b6b-921a-5edf54771314.mp4",
+      "caption": "made of trigonometry and a kick drum\n🎧 Recess (Rewind) – @close__quarters #creativecoding #generativeart #mathart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.456,
+        "anchor_y": 0.656,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Recess (Rewind). band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 10500,
+      "posts": [],
+      "captions": {
+        "instagram": "made of trigonometry and a kick drum\n🎧 Recess (Rewind) – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
       "status": "pending",
