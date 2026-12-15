@@ -384,9 +384,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-3f4c1739-d15a-41ff-ad35-03168e0eae8e",
           "last_error": null,
           "scheduled_for": "2026-12-15T20:35:00-05:00"
         }
@@ -395,7 +395,7 @@
         "instagram": "sound on. your eyes will argue with you\n[optical illusion] [visual illusion] [perception] [illusions]\n🎧 Suspended – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nSuspended is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
