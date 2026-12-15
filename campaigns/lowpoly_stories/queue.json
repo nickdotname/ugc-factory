@@ -99,9 +99,9 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c164eecd-150b-4271-a1aa-afe4fe64f464",
           "last_error": null,
           "scheduled_for": "2026-12-15T19:49:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "what if the town flooded a little with every unanswered demo email\nmaking music: the low-poly documentary\n[bedroom producer] [independent musician] [music industry jokes] [what if]\n🎧 Talk – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nstream Talk: link in bio\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
