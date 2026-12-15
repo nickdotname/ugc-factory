@@ -99,9 +99,9 @@
         {
           "account": "toon_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-8ac5dd50-093e-45d1-aac5-44ed5c5054d4",
           "last_error": null,
           "scheduled_for": "2026-12-16T12:08:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "rubber hose era\n[rubber hose animation] [vintage cartoons] [old cartoons] [public domain cartoons]\n🎧 Myth of Sisyphus – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
