@@ -152,7 +152,72 @@
     "4",
     "5",
     "6",
-    "7"
+    "7",
+    "8"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  },
+  "ghost": {
+   "script": [
+    "ghost",
+    "moves",
+    "read",
+    "secret"
+   ],
+   "tone": [
+    "bone",
+    "mint",
+    "paper",
+    "rose"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  },
+  "still": {
+   "cast": [
+    "cats",
+    "horses",
+    "hounds",
+    "mixed",
+    "woods"
+   ],
+   "tone": [
+    "candy",
+    "fair",
+    "mono",
+    "moss"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  },
+  "lift": {
+   "palette": [
+    "mint",
+    "night",
+    "paper",
+    "rose",
+    "stone"
+   ],
+   "floor": [
+    "checker",
+    "grid"
+   ],
+   "way": [
+    "right",
+    "left"
    ],
    "credit": [
     "persistent",
@@ -4033,6 +4098,205 @@
    },
    "lyrics_proven": true,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_illusion_407836.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 407836,
+   "window": [
+    65.57,
+    71.5
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "motion",
+    "phase": "pct",
+    "hidden": "fox",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.9,
+    "bass": 0.67,
+    "other": 0.7
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_depth_560014.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "depth",
+   "seed": 560014,
+   "window": [
+    77.14,
+    100.13
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "shape": "bolt",
+    "kind": "round",
+    "texture": "reef",
+    "repeat": "120",
+    "pulse": "off",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.57,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "talk",
+   "file": "talk_s02_angle_2416.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "angle",
+   "seed": 2416,
+   "window": [
+    45.76,
+    68.23
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "cubes",
+    "orient": "c",
+    "palette": "clay",
+    "turn": "left",
+    "size": "6",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.87,
+    "bass": 0.77,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_ghost_14879.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "ghost",
+   "seed": 14879,
+   "window": [
+    162.4,
+    184.87
+   ],
+   "plan": {
+    "caption": "words you can only read while it plays. pause and they are gone",
+    "words": [
+     "THIS IS / NOT HERE",
+     "PAUSE / AND SEE",
+     "TOLD / YOU",
+     "EVIL CLOSE / QUARTERS"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "script": "ghost",
+    "tone": "paper",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.66,
+    "bass": 0.72,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_still_79052.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "still",
+   "seed": 79052,
+   "window": [
+    47.62,
+    67.11
+   ],
+   "plan": {
+    "caption": "nothing in this video moves. only the colours change"
+   },
+   "knobs": {
+    "cast": "cats",
+    "tone": "candy",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "talk",
+   "file": "talk_s05_lift_423776.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "lift",
+   "seed": 423776,
+   "window": [
+    102.3,
+    117.04
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "stone",
+    "floor": "checker",
+    "way": "right",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.85,
+    "bass": 0.77,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
@@ -4075,6 +4339,30 @@
    }
   },
   "angle": {
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
+   }
+  },
+  "ghost": {
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
+   }
+  },
+  "still": {
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
+   }
+  },
+  "lift": {
    "credit": {
     "persistent": 2.0,
     "end": 2.0,
@@ -4232,10 +4520,73 @@
     "right"
    ],
    "size": [
-    "4",
     "5",
     "6",
-    "7"
+    "8"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  },
+  "ghost": {
+   "script": [
+    "ghost",
+    "moves",
+    "read",
+    "secret"
+   ],
+   "tone": [
+    "bone",
+    "mint",
+    "paper",
+    "rose"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  },
+  "still": {
+   "cast": [
+    "cats",
+    "horses",
+    "hounds",
+    "mixed",
+    "woods"
+   ],
+   "tone": [
+    "candy",
+    "fair",
+    "mono",
+    "moss"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  },
+  "lift": {
+   "palette": [
+    "mint",
+    "night",
+    "paper",
+    "rose",
+    "stone"
+   ],
+   "floor": [
+    "checker",
+    "grid"
+   ],
+   "way": [
+    "right",
+    "left"
    ],
    "credit": [
     "persistent",
