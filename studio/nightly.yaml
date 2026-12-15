@@ -58,11 +58,10 @@ targets:
     style: cover_band
     per_night: 1               # 2026-12-07 (Dylan): an extra style beside lofi; campaigns/cq_band style_quota {lofi: 1, cover_band: 1}
     join: 16
-  - campaign: cq_band       # close__quarters, 2026-12-15 (after a friend's reel that passed a million views as a trial reel): "pick a
-    style: sides              # side": a crowd split in two, each half jumps only on its own stem's hits (studio/sides_video.py, studio/planet/concert.py)
-    paused: true              # until Dylan has seen the sample (a new format goes live only after its sample is looked at)
-    per_night: 1
-    join: 15
+  # `sides` (studio/sides_video.py, "pick a side": a crowd split in two by stem) has no target here on purpose: Dylan
+  # turned the first sample down on 2026-12-15 (the "drums" side was bleed in a stretch with no drums, and the picture
+  # is far from the reference). A paused target is still made when studio.yml is dispatched for its campaign, so the
+  # target comes back only with a sample he has approved.
   - campaign: cq_producer   # dylancantor23: the same music-video clips (band footage is allowed here), as trial reels
     style: mv
     per_night: 0               # 1 from 2026-11-28 to 12-06; dylancantor23 is 1 a day now (producer), this stock stays bookable
@@ -287,11 +286,13 @@ targets:
     # the other two the learner's (where the trial kinds get their posts).
     # 2026-12-14: one slot a night is `motion` (the "pause the video, the dog disappears" field, rebuilt from the reel's
     # measured flow) until it has ten posts; then the learner decides.
-    mix: {kind: {'cloud|shadow': 3, ames: 1, motion: 1}}
+    # 2026-12-15 (Dylan: the motion illusion is trending, make it the priority): three a night, made first so a short
+    # night still has them; cloud/shadow and ames keep their slots, and the page goes from 8 to 9 a day.
+    mix: {kind: {motion: 3, 'cloud|shadow': 3, ames: 1}}
     # 2026-12-02 (docs/brain/research/rotation-illusions.md): four new kinds as trials (axis, feet, pinna, binding, weight 2
     # each), ames up to 2 (2 of 2 posts over 1,600), shadow drawn crisp, a dancer shape. Nothing new retired: the two
     # flops since 11-29 (cloud·helix 488, shadow·heart 216) are one post each.
-    per_night: 6               # 5 until 2026-12-06 (posts_per_day 6)
+    per_night: 7               # 2026-12-15: 6 + two more motion. 6 from 2026-12-06 (5 before)
     join: 30
   # 2026-12-14: two finished ready-page renderers on trial on the network's best page, one a night each (captions/depth.txt,
   # captions/angle.txt; campaigns/illusions style_quota). Both are "can you see it?" pictures, the page's own question.
@@ -348,8 +349,9 @@ targets:
     join: 12
     retire: {voice: ['off']}       # 2026-12-02 Dylan: every what.if.town video has the voice-over (a night without the narrator books none)
   - campaign: lowpoly_stories     # @what.if.town, 2026-12-14 (after a reel Dylan sent): "choose a planet", then one tiny low-poly world and its
-    style: planet                 # creatures up close (studio/planet_video.py, studio/planet/world.py; Blender Workbench at 360 x 640, hard pixels)
-    paused: true                  # until Dylan has seen the sample (a new format goes live only after its sample is looked at)
+    style: planet                 # creatures up close (studio/planet_video.py, studio/planet/world.py and scenes.py; Cycles at 270 x 480, hard pixels)
+    # 2026-12-15: live (Dylan saw the samples: "that one planet looks great", then "I want to start getting these new
+    # styles up and live": the illusion, planets). One a night beside the two stories; style_quota {lowpoly: 2, planet: 1}.
     per_night: 1
     join: 15
   - campaign: notes_college     # @dining.hall.philosopher

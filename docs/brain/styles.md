@@ -277,7 +277,7 @@ Classic (`studio/lowpoly_video.py`, the fallback): a "what if" story told in big
 - **tests8 `test: code`** (8bit.tests, weight 6 beside tap's 8): TYPE THE CODE. A keypad and a code; level 1 four digits, each key lit on its beat; level 2 five digits hidden before you start (the empty slot blinks on the beat, the digit shows after it); level 3 eight digits at two a beat. `KEYS n / 17`, then DID YOU GET IN?
 - **notes `set: poster`** (the four text pages, **weight 0: off**): the same thought cut at its heaviest word (`heavy()`): the words before it small, the word itself in capitals as wide as the column, the rest in small spaced capitals. Still one still card on the page's own gradient. Off until Dylan says so (2026-12-01: these pages stay the plain card).
 
-## planet
+## planet (live on what.if.town since 2026-12-15, 1 a night)
 `studio/planet_video.py` + `studio/planet/world.py` + `studio/planet/kit.py`, for what.if.town (trial, **paused** in
 nightly.yaml until Dylan passes a sample). After an @miniworldsim reel he sent (2026-12-14). The first cut (Workbench,
 flat-shaded primitives, one planet turning under three lines) he threw out the same day: "not NEARLY on par with the
@@ -319,7 +319,7 @@ Blender writes to meta.json). About 3 to 6 s a picture on two cores (a 15 s vide
 about half that on a 4-core runner). `CQ_PLANET_SAMPLES` changes the samples. Under 12.5 s or with no `bpy`: exits 3.
 Knob `sky` (violet, teal, dusk). `plan.caption` is the orbit line. Captions captions/planet.txt.
 
-## sides (close__quarters; paused until Dylan has seen the sample)
+## sides (close__quarters; turned down 2026-12-15, no nightly target, being rebuilt)
 `studio/sides_video.py` + `studio/planet/concert.py` (Cycles, the planet kit). "Pick a side": a show seen from behind the two
 players, a crowd of sprouts on a rake split down the middle, one side per stem. After a friend's reel (2026-12-15) whose
 trial reel passed a million views: a crowd in two colours, each half moving to one part of the track.

@@ -34,7 +34,7 @@ Back to [[README]]. Source of truth: `accounts.yaml` (channels) and `campaigns/*
 Nick's older Buffer channels (not Close Quarters).
 
 **2026-12-14 audit** ([[reviews/2026-12-14]]): digital.petri.dish 6 a day (satisfy 4 + turing 1 + ebru 1; ferro and alife off),
-rotation.illusions 8 (illusion 6 with one `motion` + depth 1 + angle 1), eye.trick.lab 5 (stare 2 + hue 2 + measure 1),
+rotation.illusions 9 since 2026-12-15 (illusion 7 with three `motion` + depth 1 + angle 1; 8 with one motion on 12-14), eye.trick.lab 5 (stare 2 + hue 2 + measure 1),
 ascii.terminal.dreams 5 (cover_ascii 4 + ascii 1), physics.bounce.lab 8 (physics 2, fluid 2, stopit 2, marble 1, smoke 1),
 nyc.daily.aesthetic memes only. Ten accounts on their own tokens still have no numbers (operator: generate the tokens again).
 
@@ -67,7 +67,7 @@ Each campaign's `brand/profile.jpg` is the account picture; the dashboard shows 
 - @rubberhose.radio: toon_edits (toon), IG_TOKEN_7
 - @zoom.into.art: museum_zoom (zoom), IG_TOKEN_8
 - @situationship.notes: notes_date (notes_date), IG_TOKEN_9
-- @what.if.town: lowpoly_stories (lowpoly), IG_TOKEN_11. Niche since 2026-12-06: music-industry "what if" stories (making and
+- @what.if.town: lowpoly_stories (lowpoly 2 a day + planet 1 a day since 2026-12-15), IG_TOKEN_11. Niche since 2026-12-06: music-industry "what if" stories (making and
   marketing music: streaming pay, mixes, gear, labels, the algorithm) for musicians, producers and fans; tags
   #producerlife #musicproducer #indieartist #musicindustry #whatif
 - @dining.hall.philosopher: notes_college (notes_college), IG_TOKEN_10

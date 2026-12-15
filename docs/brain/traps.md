@@ -345,3 +345,12 @@ the first (same concurrency group), then 26 of its jobs failed to rebase their p
 (render is demand-driven, top-up holds a video once per account), but the same drift at 06:45 would run studio twice.
 Fix: the clock skips a job whose workflow already has a run created in the last 10 minutes (also covers a dispatch
 that answered 500 but did start its run).
+- **A separated stem is never silent.** Where an instrument is not playing, its stem still holds the bleed of the others,
+  10 dB or so under its real level, and an onset picker finds "hits" in it. Judge a stem as playing only against its
+  own level across the song (Fixation's drums: -29 dB of bleed against -20 dB of kit), never against an absolute floor;
+  where the song has its Ableton project (`beat.project`), take the notes from there. The first `sides` sample put
+  "DRUMS" over a stretch with no drums (2026-12-15).
+- **`paused: true` on a nightly target does not stop a dispatched run.** `studio.yml` with `campaign=<c>` makes that
+  campaign's paused targets too (it is how a ready page gets its first fill). A style that has been turned down has no
+  target at all.
+
