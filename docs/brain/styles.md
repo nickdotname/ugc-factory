@@ -383,6 +383,18 @@ measured first ([[traps]]: measure a reel before copying it).
   vocals-drums-bass; 3 : 2 : 1 : 1). The lines follow it ("Start with the bass." / "Now only the drums.").
 - Knobs `ask` (the opening question; the freshness subject) and `accent` (ember, mint, coral).
 
+## still (rotation.illusions; built 2026-12-15, no nightly target until Dylan has seen the sample)
+`studio/still_video.py`. A carousel on mid grey where nothing moves: four of our gallop animals, each frozen in one
+stride on its pole, a striped canopy, a floor under each row. Each shape is a body with a thin rim at its back and at
+its front; the three swing between a light and a dark colour, the back rim a quarter of a period before the body and
+the front rim a quarter after. The eye's motion detectors report travel towards the later band, so the top row "runs"
+right, the bottom row left, and the canopy "turns". Neighbours are half a cycle apart. One cycle a beat (9-16.5 frames).
+At 40% a fine line appears at each nose and tail (it is never crossed); at 70% "only the colours change."
+- Measured against the reel Dylan sent (`traps.md`: measure the reference first): the reel's horse drifts 0.99 px a
+  frame by a gradient motion estimate at 720 wide; ours 0.8-0.9, the canopy 1.07, floors ±0.95; no pixel outside the
+  drawn shapes changes. `tests/test_still.py` keeps both halves true.
+- Knobs: `cast` (horses, hounds, woods, mixed, cats; the subject), `tone` (fair, candy, moss, mono).
+
 ## ghost (rotation.illusions; live 2026-12-15, 1 a night, on the trial lane)
 `studio/ghost_video.py`. Words hidden in moving noise: readable only while the video plays, plain static in any still.
 After a reel Dylan sent (2026-12-15, "a font that AI can't read"), measured first.

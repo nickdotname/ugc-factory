@@ -81,13 +81,7 @@ animated in a distinct style. Don't merge formats into existing accounts; make a
 - The band styles (band, producer, lofi, cursor, cutout, mv) have no `credit` knob: they post on the band's own accounts.
 
 ## From the 2026-12-15 review ([[reviews/2026-12-15]])
-- **"The horses are not moving at all"** (a reel Dylan sent, 2026-12-15; rotation.illusions). Measured: nothing moves
-  (each horse's outline stays inside one pixel for the whole video); each shape's fill swings between a light and a
-  dark colour with a period of ~12 frames (2.5 a second) on mid grey (128), and a thin rim on one side and the other
-  swing a quarter-period apart from it and from each other (fill 132 / 118 / 99 / 90, one rim 102 / 92 / 87 / 97, the
-  other 78 / 91 / 117 / 109): the eye reads the phase order as travel. Build it as a kind of its own: our gallop
-  animals standing still on grey, "nothing here is moving", then the proof (a ruler line that the shape never
-  crosses; pause and step). The finished video must measure the same way: zero displacement, flow that says motion.
+- ~~"The horses are not moving at all"~~: built 2026-12-15 as `still` ([[styles]]); waiting for Dylan's look before it gets a target.
 - **rubberhose.radio** needs pictures of its own: a rubber-hose character animated in code to the song (bouncing knees
   on the beat, pie eyes, a loop per bar). Until then it is off.
 - **The notes pages** need a text format with a reason to read to the end, tried on one page first.
