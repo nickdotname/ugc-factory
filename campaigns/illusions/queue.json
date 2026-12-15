@@ -270,9 +270,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a4bc9138-9b77-4a07-b840-410507966781",
           "last_error": null,
           "scheduled_for": "2026-12-15T17:50:00-05:00"
         }
@@ -281,7 +281,7 @@
         "instagram": "no tricks in the edit. the trick is in your head\names window · rotating trapezoid · optical illusion · perception\n🎧 Talk – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
