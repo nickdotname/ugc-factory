@@ -1,120 +1,6 @@
 {
-  "generated_at": "2026-12-15T08:34:53.542798Z",
+  "generated_at": "2026-12-15T22:28:13.298409Z",
   "items": [
-    {
-      "id": "3e0b6a90-80ce-4240-8de9-7a222db0532b",
-      "scheduled_for": "2026-12-12T17:19:00-05:00",
-      "rendered_at": "2026-12-12T08:32:44.851130Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-12/3e0b6a90-80ce-4240-8de9-7a222db0532b.mp4",
-      "caption": "one loop, sixty thousand points\ncreative coding · python · tiny code · generative art\n🎧 Subway Maintenance – @close__quarters #generativeart #creativecoding #codeart #tinycode",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.542,
-        "anchor_y": 0.54,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "subway_maintenance",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Subway Maintenance by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 3500,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-411b9504-4656-4871-bda1-3fb28c8bb527",
-          "last_error": null,
-          "scheduled_for": "2026-12-15T12:55:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "one loop, sixty thousand points\ncreative coding · python · tiny code · generative art\n🎧 Subway Maintenance – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nstream Subway Maintenance: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "7158c206-2e66-43d8-b7bf-16cb3e497d32",
-      "scheduled_for": "2026-12-12T19:31:00-05:00",
-      "rendered_at": "2026-12-12T08:32:44.851130Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-12/7158c206-2e66-43d8-b7bf-16cb3e497d32.mp4",
-      "caption": "t is time. k is the kick. that's the whole trick.\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #mathart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.577,
-        "anchor_y": 0.679,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c5a08f53-5001-438c-af32-2121c5373f68",
-          "last_error": null,
-          "scheduled_for": "2026-12-15T15:07:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "t is time. k is the kick. that's the whole trick.\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #mathart #python\n\nWon't Be the Same Again is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "9fd70201-4983-488d-acf9-1b9ab39598d0",
       "scheduled_for": "2026-12-13T12:55:00-05:00",
@@ -168,120 +54,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "650f055d-b520-495b-9976-7ad244acae29",
-      "scheduled_for": "2026-12-13T15:07:00-05:00",
-      "rendered_at": "2026-12-13T08:34:47.059329Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-13/650f055d-b520-495b-9976-7ad244acae29.mp4",
-      "caption": "this runs in plain python\n🎧 Subway Maintenance – @close__quarters #generativeart #creativecoding #codeart #tinycode",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.387,
-        "anchor_y": 0.717,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "subway_maintenance",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Subway Maintenance by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 2500,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-4584f621-db1d-4204-b660-7d1ba92ec9ce",
-          "last_error": null,
-          "scheduled_for": "2026-12-15T20:46:25.714285-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "this runs in plain python\n🎧 Subway Maintenance – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nSubway Maintenance is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "d73b7407-eb1a-46c6-b55d-53e7c2d862a8",
-      "scheduled_for": "2026-12-13T19:31:00-05:00",
-      "rendered_at": "2026-12-13T19:18:18.214571Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-13/d73b7407-eb1a-46c6-b55d-53e7c2d862a8.mp4",
-      "caption": "under 300 characters of code\ncreative coding · generative art · python · numpy\n🎧 Suspended – @close__quarters #creativecoding #mathart #algorithmicart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.556,
-        "anchor_y": 0.366,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "suspended",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Suspended by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 13500,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-7056b984-5a23-4c21-829d-2e1914f1abd7",
-          "last_error": null,
-          "scheduled_for": "2026-12-15T17:19:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "under 300 characters of code\ncreative coding · generative art · python · numpy\n🎧 Suspended – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nstream Suspended: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -511,11 +283,246 @@
       "last_error": null
     },
     {
-      "id": "e8665570-2105-4b6b-921a-5edf54771314",
-      "scheduled_for": "2026-12-15T15:07:00-05:00",
-      "rendered_at": "2026-12-15T08:34:53.542798Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/e8665570-2105-4b6b-921a-5edf54771314.mp4",
-      "caption": "made of trigonometry and a kick drum\n🎧 Recess (Rewind) – @close__quarters #creativecoding #generativeart #mathart #python",
+      "id": "8c5b2977-aa2c-4da8-a6c8-9fac572d6cf8",
+      "scheduled_for": "2026-12-15T19:12:08.571428-05:00",
+      "rendered_at": "2026-12-15T22:28:13.298409Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/8c5b2977-aa2c-4da8-a6c8-9fac572d6cf8.mp4",
+      "caption": "change one number and it's a different picture\n[code art] [generative art] [python art] [math art]\n🎧 Suspended – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.503,
+        "anchor_y": 0.399,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Suspended by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 3500,
+      "posts": [],
+      "captions": {
+        "instagram": "change one number and it's a different picture\n[code art] [generative art] [python art] [math art]\n🎧 Suspended – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Suspended: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "61654385-6673-45bc-a25b-b2e810f2ef27",
+      "scheduled_for": "2026-12-15T20:46:25.714285-05:00",
+      "rendered_at": "2026-12-15T22:28:13.298409Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/61654385-6673-45bc-a25b-b2e810f2ef27.mp4",
+      "caption": "nothing hand-drawn. nothing keyframed.\n[creative coding] [generative art] [python] [numpy]\n🎧 Recess (Rewind) – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.552,
+        "anchor_y": 0.556,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Recess (Rewind) by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {
+        "instagram": "nothing hand-drawn. nothing keyframed.\n[creative coding] [generative art] [python] [numpy]\n🎧 Recess (Rewind) – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nRecess (Rewind) is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "aa7b340d-e24e-4b92-a3c1-731723d90c03",
+      "scheduled_for": "2026-12-15T22:20:42.857142-05:00",
+      "rendered_at": "2026-12-15T22:28:13.298409Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/aa7b340d-e24e-4b92-a3c1-731723d90c03.mp4",
+      "caption": "under 300 characters of code\ncode art · generative art · python art · math art\n🎧 Epilogue: Dismissal – @close__quarters #creativecoding #mathart #algorithmicart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.374,
+        "anchor_y": 0.313,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Epilogue: Dismissal. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {
+        "instagram": "under 300 characters of code\ncode art · generative art · python art · math art\n🎧 Epilogue: Dismissal – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nlink in bio to stream Epilogue: Dismissal"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "9595c2fc-f64f-47e4-b4cc-f44121f56485",
+      "scheduled_for": "2026-12-16T12:55:00-05:00",
+      "rendered_at": "2026-12-15T22:28:13.298409Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/9595c2fc-f64f-47e4-b4cc-f44121f56485.mp4",
+      "caption": "no shaders, no 3D software. just these lines.\ncreative coding · python · tiny code · generative art\n🎧 Won't Be the Same Again – @close__quarters #generativeart #creativecoding #codeart #tinycode",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.477,
+        "anchor_y": 0.401,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Won't Be the Same Again by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 6000,
+      "posts": [],
+      "captions": {
+        "instagram": "no shaders, no 3D software. just these lines.\ncreative coding · python · tiny code · generative art\n🎧 Won't Be the Same Again – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nstream Won't Be the Same Again: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e6f36f06-80ff-4982-8cfc-b75866cba8f4",
+      "scheduled_for": "2026-12-16T14:29:17.142857-05:00",
+      "rendered_at": "2026-12-15T22:28:13.298409Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/e6f36f06-80ff-4982-8cfc-b75866cba8f4.mp4",
+      "caption": "every frame is this program, run again\ncreative coding · generative art · python · numpy\n🎧 Passage (Waiting) – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.381,
+        "anchor_y": 0.426,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Passage (Waiting) by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 9500,
+      "posts": [],
+      "captions": {
+        "instagram": "every frame is this program, run again\ncreative coding · generative art · python · numpy\n🎧 Passage (Waiting) – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nPassage (Waiting) is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e007671e-12ac-4f36-9463-20249e68f439",
+      "scheduled_for": "2026-12-16T16:03:34.285714-05:00",
+      "rendered_at": "2026-12-15T22:28:13.298409Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/e007671e-12ac-4f36-9463-20249e68f439.mp4",
+      "caption": "the kick pushes a number. the number moves everything.\n🎧 Epilogue: Dismissal – @close__quarters #creativecoding #generativeart #mathart #python",
       "title": null,
       "parts": {
         "hook": "hook_03.mp4",
@@ -525,10 +532,57 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.456,
-        "anchor_y": 0.656,
+        "anchor_x": 0.644,
+        "anchor_y": 0.683,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Epilogue: Dismissal. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {
+        "instagram": "the kick pushes a number. the number moves everything.\n🎧 Epilogue: Dismissal – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Epilogue: Dismissal"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "f21d9435-80b4-4148-9e52-bffe33c214f3",
+      "scheduled_for": "2026-12-16T17:37:51.428571-05:00",
+      "rendered_at": "2026-12-15T22:28:13.298409Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/f21d9435-80b4-4148-9e52-bffe33c214f3.mp4",
+      "caption": "pause on the code. it's short enough to copy.\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #mathart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.621,
+        "anchor_y": 0.621,
         "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -537,32 +591,22 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "recess_rewind",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Recess (Rewind). band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "🎧 the song is Won't Be the Same Again by @close__quarters, from their album EDUCATION",
       "caption_knobs": {
         "kw": "none"
       },
-      "cover_at_ms": 10500,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-0aa5afeb-6250-491b-ad12-ec2a8882dfae",
-          "last_error": null,
-          "scheduled_for": "2026-12-15T19:31:00-05:00"
-        }
-      ],
+      "cover_at_ms": 4000,
+      "posts": [],
       "captions": {
-        "instagram": "made of trigonometry and a kick drum\n🎧 Recess (Rewind) – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Recess (Rewind)"
+        "instagram": "pause on the code. it's short enough to copy.\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #mathart #python\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
