@@ -441,9 +441,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-007f1b20-e5fa-4ebd-8c1a-232e678d65bc",
           "last_error": null,
           "scheduled_for": "2026-12-15T15:02:00-05:00"
         }
@@ -452,7 +452,7 @@
         "instagram": "a scene rendered in characters you can type\nascii art · galaxy · generative art · creative coding\n🎧 Recess (Rewind) – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nRecess (Rewind) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
