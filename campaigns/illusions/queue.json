@@ -213,9 +213,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-aa24336e-c995-4e4a-9d15-ce52b1af79fb",
           "last_error": null,
           "scheduled_for": "2026-12-15T16:27:30-05:00"
         }
@@ -224,7 +224,7 @@
         "instagram": "it is doing exactly one thing. count how many you see\n🎧 Notta Problem – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

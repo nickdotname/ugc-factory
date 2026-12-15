@@ -4099,8 +4099,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-aa24336e-c995-4e4a-9d15-ce52b1af79fb",
+      "post_ids": {
+        "illusions_ig": "igo-aa24336e-c995-4e4a-9d15-ce52b1af79fb"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
