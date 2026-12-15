@@ -99,9 +99,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-8aad3625-0303-4abc-8c63-c239c7e1982c",
           "last_error": null,
           "scheduled_for": "2026-12-16T12:35:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "the sky above the sky\nsatellites in orbit · celestrak · orbital mechanics · data visualization\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
