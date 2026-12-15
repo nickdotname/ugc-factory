@@ -2833,8 +2833,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-6355b01f-d8aa-4642-bf5d-ed02faa6ff0c",
+      "post_ids": {
+        "petri_ig": "igo-6355b01f-d8aa-4642-bf5d-ed02faa6ff0c"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},

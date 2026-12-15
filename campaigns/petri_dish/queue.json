@@ -156,9 +156,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6355b01f-d8aa-4642-bf5d-ed02faa6ff0c",
           "last_error": null,
           "scheduled_for": "2026-12-15T16:04:00-05:00"
         }
@@ -167,7 +167,7 @@
         "instagram": "simulated grain by grain. nothing here is real except the music\n🎧 Evil Close Quarters – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
