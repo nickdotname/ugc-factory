@@ -213,18 +213,18 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-15T12:50:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the train pulls in and stops on a bar line\n🎧 Passage (Waiting) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nPassage (Waiting) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -722,7 +722,17 @@
         "kw": "line"
       },
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the brighter the spot, the heavier the letter\nascii art · galaxy · generative art · creative coding\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nstream Won't Be the Same Again: link in bio"
       },
@@ -767,7 +777,17 @@
       "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 4500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "Earthrise (1968), Apollo 8, in ASCII\nredrawn in about forty lines of numpy, the code is underneath\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nTalk is out now. link in bio to stream it"
       },
@@ -812,7 +832,17 @@
       "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a lighthouse in ASCII, every letter is a ray of light\nthe lamp turns once every two bars; the code is underneath\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Evil Close Quarters"
       },
@@ -857,7 +887,17 @@
       "first_comment": "music: Won't Be the Same Again · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 8500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "side A, in ASCII\nabout fifty lines of numpy, running under the picture\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Won't Be the Same Again: link in bio"
       },
@@ -904,7 +944,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 6500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a subway platform, cut open and built block by block\n[subway] [pixel art] [isometric art] [creative coding]\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nNotta Problem is out now. link in bio to stream it"
       },
@@ -949,7 +999,17 @@
       "first_comment": "🎧 Subway Maintenance – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "umbrellas from above in ASCII, one character at a time\na ripple opens under every step; about a hundred lines of numpy\n🎧 Subway Maintenance – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Subway Maintenance"
       },
