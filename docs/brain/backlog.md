@@ -81,7 +81,7 @@ animated in a distinct style. Don't merge formats into existing accounts; make a
 - The band styles (band, producer, lofi, cursor, cutout, mv) have no `credit` knob: they post on the band's own accounts.
 
 ## From the 2026-12-15 review ([[reviews/2026-12-15]])
-- ~~"The horses are not moving at all"~~: built 2026-12-15 as `still` ([[styles]]); waiting for Dylan's look before it gets a target.
+- ~~"The horses are not moving at all"~~: built 2026-12-15 as `still` ([[styles]]); live the same day.
 - **rubberhose.radio** needs pictures of its own: a rubber-hose character animated in code to the song (bouncing knees
   on the beat, pie eyes, a loop per bar). Until then it is off.
 - **The notes pages** need a text format with a reason to read to the end, tried on one page first.

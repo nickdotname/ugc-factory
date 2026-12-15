@@ -341,6 +341,14 @@ targets:
     trial: true             # trial lane
     per_night: 1
     join: 16
+  - campaign: illusions     # 2026-12-15: a carousel where nothing moves (studio/still_video.py), after a reel Dylan sent ("The horses are not
+    style: still            # moving at all"): bodies and rims change light a quarter-period apart. He saw the sample: "They're all good".
+    per_night: 1
+    join: 16
+  - campaign: illusions     # 2026-12-15: one ball, one path, two shadows (studio/lift_video.py), after a reel Dylan sent ("The only thing
+    style: lift             # that ever changes is the shadow"): it rolls away, then floats up. He saw the sample.
+    per_night: 1
+    join: 16
   - campaign: algo_races    # algorithm.races: sorting and pathfinding algorithms racing each other (studio/race_video.py)
     style: race
     # 2026-12-15 review (docs/brain/reviews/2026-12-15.md), numbers read off the profile (its token cannot read them, so the
@@ -360,6 +368,10 @@ targets:
     mix: {test: {'pause|tap': 2}}
     per_night: 3               # 5 until 2026-11-26
     join: 30
+  - campaign: pixel_tests   # 2026-12-15: one in the grid breaks the beat's rule (studio/oddone_video.py), after screenshots Dylan sent
+    style: oddone           # (@looppuzzle, @mglitchlab). The answer is never shown and the video loops without a seam (his call); no
+    per_night: 2            # "comment the square" line (no engagement bait). He saw the sample.
+    join: 16
   - campaign: notes_app     # moth.ate.my.notes: one thought on a gradient (studio/text_video.py); short, so nothing is joined
     style: notes
     per_night: 2               # 5 until 2026-11-26: every notes page at 2 while its numbers are still blind
