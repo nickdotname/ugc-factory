@@ -383,6 +383,18 @@ measured first ([[traps]]: measure a reel before copying it).
   vocals-drums-bass; 3 : 2 : 1 : 1). The lines follow it ("Start with the bass." / "Now only the drums.").
 - Knobs `ask` (the opening question; the freshness subject) and `accent` (ember, mint, coral).
 
+## lift (rotation.illusions; built 2026-12-15, no nightly target until Dylan has seen the sample)
+`studio/lift_video.py`. One ball, one straight path on the screen, two shadows (Kersten's ball-in-a-box). When the shadow
+stays under the ball it rolls away along the floor; when the shadow keeps to one level line it floats up into the air.
+The reading swaps each time the ball is back at its start, where the two shadows agree, so nothing jumps. The ball is
+one sprite of one size, placed by the phase of the cycle alone: its pixels are identical in both readings. A floor in
+perspective (drawn once), a plain sky. There and back every four beats. After one roll and one float the path is drawn
+as a dotted line ("same ball. same path. every time."), then "only the shadow changes."
+- From the reel Dylan sent, measured first: ball radius 28 px at 720 wide and constant, path (135, 853) to (552, 568),
+  cosine-eased, 75 frames there and back; shadow 87 x 32 px, ~55 of 255 darker; horizon 37% down. Ours is that at 1080.
+- Knobs: `palette` (stone, night, mint, rose, paper; the subject), `floor` (checker, grid), `way` (left, right).
+- A 360-wide contact sheet shows chevrons on the grid floor: that is the sheet's own downscaling, not the video.
+
 ## still (rotation.illusions; built 2026-12-15, no nightly target until Dylan has seen the sample)
 `studio/still_video.py`. A carousel on mid grey where nothing moves: four of our gallop animals, each frozen in one
 stride on its pole, a striped canopy, a floor under each row. Each shape is a body with a thin rim at its back and at

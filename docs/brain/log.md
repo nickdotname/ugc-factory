@@ -2,6 +2,8 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-15: **`lift`** (`studio/lift_video.py`, rotation.illusions): the "only the shadow changes" reel rebuilt from
+  its measurements (one ball, one path, two shadows); registered, no nightly target until Dylan has seen the sample.
 - 2026-12-15: **`still`** (`studio/still_video.py`, rotation.illusions): the "horses are not moving" reel rebuilt from
   its measurements as our own carousel; registered, no nightly target until Dylan has seen the sample ([[styles]]).
 - 2026-12-15: **review of the pages that are not working** ([[reviews/2026-12-15]]). The ten blind pages' views were read off
