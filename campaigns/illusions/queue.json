@@ -439,9 +439,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-5f3e5294-d25e-4662-9255-3c4a6e4d02e0",
           "last_error": null,
           "scheduled_for": "2026-12-15T21:57:30-05:00"
         }
@@ -450,7 +450,7 @@
         "instagram": "relax your eyes and look through the screen. when the two dots turn into three, it stands out of the page\n🎧 Notta Problem – @close__quarters #magiceye #stereogram #opticalillusion #hiddenimage #3dart\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
