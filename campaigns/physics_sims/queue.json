@@ -722,18 +722,18 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-15T20:40:00-05:00"
         }
       ],
       "captions": {
         "instagram": "navier-stokes, solved frame by frame, driven by the drums\n[fluid dynamics] [lattice boltzmann] [wind tunnel] [vortex shedding]\n🎧 Full Ride – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nstream Full Ride: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
