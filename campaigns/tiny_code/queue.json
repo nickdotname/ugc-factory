@@ -551,9 +551,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-0aa5afeb-6250-491b-ad12-ec2a8882dfae",
           "last_error": null,
           "scheduled_for": "2026-12-15T19:31:00-05:00"
         }
@@ -562,7 +562,7 @@
         "instagram": "made of trigonometry and a kick drum\n🎧 Recess (Rewind) – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
