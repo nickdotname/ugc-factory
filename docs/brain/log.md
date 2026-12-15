@@ -2,6 +2,9 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-15: **planet is never cut short.** Its first run on the server drew the 6-9 s loop ("8.7 s is too short for six
+  shots") and made nothing; `planet` joins nightly.py `WHOLE`. A new style that needs its whole stretch goes in `WHOLE`
+  (or `STORY`) the day it gets a target.
 <<<<<<< HEAD
 - 2026-12-15: **the motion illusion is the priority, and planet is live** (Dylan: "I want to start getting these new styles up
   and live... the illusion is a priority bc it's right now trending"). rotation.illusions: motion 3 a night (1 before),
