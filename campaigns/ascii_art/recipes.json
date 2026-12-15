@@ -3855,6 +3855,200 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_ascii_872803.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "ascii",
+   "seed": 872803,
+   "window": [
+    116.89,
+    127.18
+   ],
+   "plan": {
+    "looks": {
+     "hoops_paint": "teal",
+     "hoops_wall": "brick",
+     "pixel_camera": "right",
+     "pixel_zoom": "wide"
+    }
+   },
+   "knobs": {
+    "scene": "hoops",
+    "pixel_cuts": "bars",
+    "pixel_sky": "night",
+    "pixel_weather": "clear",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.79,
+    "bass": 0.55,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_cover_ascii_157925.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "cover_ascii",
+   "seed": 157925,
+   "window": [
+    86.65,
+    95.22
+   ],
+   "plan": {
+    "window": [
+     86.65,
+     95.22
+    ],
+    "piece": "rally",
+    "band": false,
+    "trial": false,
+    "title": "Night rally",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "rally",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "talk",
+   "file": "talk_s01_cover_ascii_626821.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 626821,
+   "window": [
+    32.99,
+    44.79
+   ],
+   "plan": {
+    "window": [
+     32.99,
+     44.79
+    ],
+    "piece": "station",
+    "band": false,
+    "trial": false,
+    "title": "Platform",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "station",
+    "opener": "print",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.89,
+    "bass": 0.74,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "suspended",
+   "file": "suspended_s02_cover_ascii_929901.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "cover_ascii",
+   "seed": 929901,
+   "window": [
+    29.17,
+    36.86
+   ],
+   "plan": {
+    "window": [
+     29.17,
+     36.86
+    ],
+    "piece": "nighttrain",
+    "band": false,
+    "trial": false,
+    "title": "Night Train",
+    "artist": "Close Quarters",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "nighttrain",
+    "opener": "print",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.9,
+    "bass": 0.46,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_cover_ascii_509552.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "cover_ascii",
+   "seed": 509552,
+   "window": [
+    70.09,
+    80.15
+   ],
+   "plan": {
+    "window": [
+     70.09,
+     80.15
+    ],
+    "piece": "crossing",
+    "band": false,
+    "trial": false,
+    "title": "Crossing",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "crossing",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.79,
+    "bass": 0.27,
+    "other": 0.54
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -3917,6 +4111,8 @@
    },
    "credit": {
     "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
     "none": 1.0
    }
   },
@@ -4012,6 +4208,8 @@
    ],
    "credit": [
     "persistent",
+    "end",
+    "both",
     "none"
    ]
   },

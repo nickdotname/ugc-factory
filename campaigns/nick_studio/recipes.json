@@ -2737,6 +2737,40 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_type_90775.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "type",
+   "seed": 90775,
+   "window": [
+    30.35,
+    47.25
+   ],
+   "plan": null,
+   "knobs": {
+    "layout": "slam",
+    "palette": "riso",
+    "font": "anton",
+    "motion": "pop",
+    "texture": "clean",
+    "echo": "none",
+    "flip": "none",
+    "opener": "punch",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.91,
+    "bass": 0.89,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "since": "2026-11-22T20:42:47.589548+00:00",

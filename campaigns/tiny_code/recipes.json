@@ -17,7 +17,13 @@
     "sunflower",
     "tunnel",
     "seeds",
-    "tiles"
+    "tiles",
+    "flow",
+    "heart",
+    "julia",
+    "kaleido",
+    "sort",
+    "voronoi"
    ],
    "palette": [
     "acid",
@@ -2351,14 +2357,178 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "suspended",
+   "file": "suspended_s06_tinycode_722929.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "tinycode",
+   "seed": 722929,
+   "window": [
+    108.45,
+    114.6
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "plasma",
+    "palette": "neon",
+    "glow": "0.6",
+    "trail": "0.55",
+    "opener": "peek",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.73,
+    "bass": 0.45,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_tinycode_652780.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "tinycode",
+   "seed": 652780,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "seeds",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.55",
+    "opener": "fast",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_tinycode_822135.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "tinycode",
+   "seed": 822135,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "metaballs",
+    "palette": "ice",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "fast",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s02_tinycode_424831.mp4",
+   "song": "recess-rewind",
+   "section": "s02",
+   "style": "tinycode",
+   "seed": 424831,
+   "window": [
+    17.83,
+    35.57
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "sunflower",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.55",
+    "opener": "fast",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_tinycode_500174.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "tinycode",
+   "seed": 500174,
+   "window": [
+    46.35,
+    56.64
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "knot",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.0",
+    "opener": "peek",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
   "tinycode": {
    "program": {
     "attractor": 2.0,
+    "flow": 2.0,
     "galaxy": 1.0,
+    "heart": 2.0,
     "interference": 1.0,
+    "julia": 2.0,
+    "kaleido": 2.0,
     "knot": 1.0,
     "lissajous": 1.0,
     "metaballs": 2.0,
@@ -2367,10 +2537,12 @@
     "ridges": 1.0,
     "rose": 2.0,
     "seeds": 2.0,
+    "sort": 2.0,
     "spirograph": 1.0,
     "sunflower": 1.0,
     "tiles": 2.0,
-    "tunnel": 2.0
+    "tunnel": 2.0,
+    "voronoi": 2.0
    },
    "trail": {
     "0.0": 1.0,
@@ -2389,8 +2561,12 @@
   "tinycode": {
    "program": [
     "attractor",
+    "flow",
     "galaxy",
+    "heart",
     "interference",
+    "julia",
+    "kaleido",
     "knot",
     "lissajous",
     "metaballs",
@@ -2399,10 +2575,12 @@
     "ridges",
     "rose",
     "seeds",
+    "sort",
     "spirograph",
     "sunflower",
     "tiles",
-    "tunnel"
+    "tunnel",
+    "voronoi"
    ],
    "palette": [
     "acid",

@@ -2287,6 +2287,114 @@
     "nga:46576"
    ],
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_zoom_647013.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "zoom",
+   "seed": 647013,
+   "window": [
+    19.37,
+    25.83
+   ],
+   "plan": null,
+   "knobs": {
+    "work": "aic:83932",
+    "dive": "snap",
+    "mark": "none",
+    "wall": "gallery",
+    "tour": "two",
+    "build": "none",
+    "hook": "where",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.9,
+    "bass": 0.91,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "aic:83932"
+   ],
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "full_ride",
+   "file": "full-ride_s03_artplay_18775.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "artplay",
+   "seed": 18775,
+   "window": [
+    58.83,
+    68.0
+   ],
+   "plan": {
+    "play": "reveal",
+    "hook": "how early can you name it?"
+   },
+   "knobs": {
+    "play": "reveal",
+    "work": "nga:46577",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.75,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "nga:46577"
+   ],
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_artplay_198135.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "artplay",
+   "seed": 198135,
+   "window": [
+    137.81,
+    144.83
+   ],
+   "plan": {
+    "play": "restyle",
+    "hook": "one painting, five ways"
+   },
+   "knobs": {
+    "play": "restyle",
+    "work": "cleveland:135836",
+    "opener": "punch",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.8,
+    "bass": 0.2,
+    "other": 0.49
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "cleveland:135836"
+   ],
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -2599,9 +2707,7 @@
     "two"
    ],
    "hook": [
-    "where",
-    "who",
-    "age"
+    "where"
    ],
    "build": [
     "none",

@@ -1488,6 +1488,76 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "talk",
+   "file": "talk_s06_notes_college_65457.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "notes_college",
+   "seed": 65457,
+   "window": [
+    118.11,
+    124.01
+   ],
+   "plan": {
+    "caption": "college is just paying $50k to make out with people from your hometown's rival school",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c011",
+    "kind": "self",
+    "look": "sky",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.99,
+    "drums": 0.82,
+    "bass": 0.85,
+    "other": 0.4
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_notes_college_816965.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "notes_college",
+   "seed": 816965,
+   "window": [
+    45.85,
+    56.16
+   ],
+   "plan": {
+    "caption": "the dining hall omelet guy knows more about my love life than my mom",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c051",
+    "kind": "self",
+    "look": "lilac",
+    "ink": "white",
+    "face": "strong",
+    "set": "card",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.61,
+    "bass": 0.79,
+    "other": 0.67
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -1524,13 +1594,11 @@
     "c017",
     "c027",
     "c028",
-    "c030",
     "c031",
     "c034",
     "c037",
     "c039",
     "c043",
-    "c044",
     "c046",
     "c051",
     "c054",

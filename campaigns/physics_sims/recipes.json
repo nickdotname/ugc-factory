@@ -4444,6 +4444,229 @@
    },
    "lyrics_proven": true,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_physics_809184.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "physics",
+   "seed": 809184,
+   "window": [
+    26.09,
+    34.54
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "rings",
+    "hits": "kick",
+    "palette": "mono",
+    "trail": "ribbon",
+    "hook": "none",
+    "opener": "typed",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.91,
+    "bass": 0.93,
+    "other": 0.19
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "full_ride",
+   "file": "full-ride_s03_fluid_204330.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "fluid",
+   "seed": 204330,
+   "window": [
+    56.17,
+    63.81
+   ],
+   "plan": {
+    "hook": "which way does the air spin behind a lightning bolt?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "bolt",
+    "view": "vorticity",
+    "palette": "turbo",
+    "gust": "kick",
+    "scene": "tunnel",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.7,
+    "bass": 0.87,
+    "other": 0.54
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_fluid_47505.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "fluid",
+   "seed": 47505,
+   "window": [
+    39.07,
+    45.58
+   ],
+   "plan": {
+    "hook": "where does the air go fastest around a paper plane?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "obstacle": "plane",
+    "view": "speed",
+    "palette": "magma",
+    "gust": "kick",
+    "scene": "tunnel",
+    "opener": "typed",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.64,
+    "bass": 0.54,
+    "other": 0.82
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "full_ride",
+   "file": "full-ride_s02_stopit_264247.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "stopit",
+   "seed": 264247,
+   "window": [
+    35.25,
+    41.37
+   ],
+   "plan": null,
+   "knobs": {
+    "thing": "cone",
+    "sky": "golden",
+    "ask": "pause",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.68,
+    "bass": 0.61,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_stopit_322965.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "stopit",
+   "seed": 322965,
+   "window": [
+    59.71,
+    77.49
+   ],
+   "plan": null,
+   "knobs": {
+    "thing": "bollard",
+    "sky": "golden",
+    "ask": "timing",
+    "opener": "none",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.87,
+    "bass": 0.64,
+    "other": 0.65
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_marble_645823.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "marble",
+   "seed": 645823,
+   "window": [
+    88.75,
+    94.68
+   ],
+   "plan": null,
+   "knobs": {
+    "animal": "duck",
+    "board": "slate",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.69,
+    "bass": 0.67,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_smoke_360437.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "smoke",
+   "seed": 360437,
+   "window": [
+    103.41,
+    109.34
+   ],
+   "plan": null,
+   "knobs": {
+    "palette": "warm",
+    "snow": "calm",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.59,
+    "bass": 0.86,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
   }
  ],
  "odds": {

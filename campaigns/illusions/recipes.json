@@ -73,6 +73,92 @@
     "easy",
     "extreme",
     "hard"
+   ],
+   "hidden": [
+    "dog",
+    "horse",
+    "deer",
+    "cat",
+    "wolf",
+    "fox"
+   ]
+  },
+  "depth": {
+   "shape": [
+    "heart",
+    "star",
+    "moon",
+    "bolt",
+    "notes",
+    "ring",
+    "fish",
+    "house",
+    "7",
+    "3",
+    "8",
+    "5"
+   ],
+   "kind": [
+    "flat",
+    "round"
+   ],
+   "texture": [
+    "confetti",
+    "ember",
+    "mono",
+    "moss",
+    "reef"
+   ],
+   "repeat": [
+    "112",
+    "120",
+    "128"
+   ],
+   "pulse": [
+    "off",
+    "on"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  },
+  "angle": {
+   "kind": [
+    "triangle",
+    "cubes"
+   ],
+   "orient": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f"
+   ],
+   "palette": [
+    "clay",
+    "mint",
+    "sand",
+    "slate"
+   ],
+   "turn": [
+    "left",
+    "right"
+   ],
+   "size": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  },
@@ -3414,6 +3500,257 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_illusion_129965.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 129965,
+   "window": [
+    65.01,
+    73.58
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "mug",
+    "palette": "bone",
+    "ask": "flip",
+    "phase": "secs",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.64,
+    "bass": 0.64,
+    "other": 0.51
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_illusion_325187.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 325187,
+   "window": [
+    31.99,
+    38.87
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "fish",
+    "palette": "ice",
+    "ask": "sure",
+    "phase": "pct",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.3,
+    "bass": 0.14,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_illusion_657793.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 657793,
+   "window": [
+    45.85,
+    54.74
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "donut",
+    "palette": "ice",
+    "ask": "dare",
+    "phase": "pct",
+    "level": "hard",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.61,
+    "bass": 0.77,
+    "other": 0.69
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "talk",
+   "file": "talk_s07_illusion_573617.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "illusion",
+   "seed": 573617,
+   "window": [
+    141.65,
+    149.52
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "ice",
+    "phase": "secs",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.27,
+    "drums": 0.82,
+    "bass": 0.58,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "fixation",
+   "file": "fixation_s02_illusion_556480.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 556480,
+   "window": [
+    94.33,
+    102.32
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "motion",
+    "phase": "pct",
+    "hidden": "deer",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.93,
+    "drums": 0.89,
+    "bass": 0.69,
+    "other": 0.51
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "suspended",
+   "file": "suspended_s05_illusion_212871.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "illusion",
+   "seed": 212871,
+   "window": [
+    95.89,
+    108.2
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "motion",
+    "phase": "pct",
+    "hidden": "cat",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.54,
+    "bass": 0.24,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_depth_316125.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "depth",
+   "seed": 316125,
+   "window": [
+    101.28,
+    123.57
+   ],
+   "plan": null,
+   "knobs": {
+    "shape": "7",
+    "kind": "flat",
+    "texture": "confetti",
+    "repeat": "120",
+    "pulse": "off",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.75,
+    "bass": 0.55,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_angle_639917.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "angle",
+   "seed": 639917,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "triangle",
+    "orient": "c",
+    "palette": "clay",
+    "turn": "right",
+    "size": "6",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
@@ -3445,6 +3782,22 @@
     "flip": 1.0,
     "sure": 1.0,
     "which": 1.0
+   }
+  },
+  "depth": {
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
+   }
+  },
+  "angle": {
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    }
   }
  },
@@ -3521,6 +3874,92 @@
     "easy",
     "extreme",
     "hard"
+   ],
+   "hidden": [
+    "dog",
+    "horse",
+    "deer",
+    "cat",
+    "wolf",
+    "fox"
+   ]
+  },
+  "depth": {
+   "shape": [
+    "heart",
+    "star",
+    "moon",
+    "bolt",
+    "notes",
+    "ring",
+    "fish",
+    "house",
+    "7",
+    "3",
+    "8",
+    "5"
+   ],
+   "kind": [
+    "flat",
+    "round"
+   ],
+   "texture": [
+    "confetti",
+    "ember",
+    "mono",
+    "moss",
+    "reef"
+   ],
+   "repeat": [
+    "112",
+    "120",
+    "128"
+   ],
+   "pulse": [
+    "off",
+    "on"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  },
+  "angle": {
+   "kind": [
+    "triangle",
+    "cubes"
+   ],
+   "orient": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f"
+   ],
+   "palette": [
+    "clay",
+    "mint",
+    "sand",
+    "slate"
+   ],
+   "turn": [
+    "left",
+    "right"
+   ],
+   "size": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  }

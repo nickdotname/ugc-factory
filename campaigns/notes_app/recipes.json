@@ -2017,6 +2017,76 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_notes_182703.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "notes",
+   "seed": 182703,
+   "window": [
+    21.65,
+    33.5
+   ],
+   "plan": {
+    "caption": "if you got this with no caption, it's about us and i'm not elaborating",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n090",
+    "kind": "self",
+    "look": "peach",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.67,
+    "bass": 0.78,
+    "other": 0.72
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_notes_671530.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "notes",
+   "seed": 671530,
+   "window": [
+    55.91,
+    64.68
+   ],
+   "plan": {
+    "caption": "i rehearsed the whole conversation. you just said \"hey\" and i forgot all of it",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n089",
+    "kind": "self",
+    "look": "orchid",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.7,
+    "bass": 0.82,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -2055,7 +2125,6 @@
     "n016",
     "n018",
     "n020",
-    "n022",
     "n023",
     "n025",
     "n028",
@@ -2075,7 +2144,6 @@
     "n063",
     "n067",
     "n072",
-    "n076",
     "n077",
     "n078",
     "n080",

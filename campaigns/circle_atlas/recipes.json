@@ -1169,6 +1169,70 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "prologue",
+   "file": "prologue_s04_reveal_717065.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "reveal",
+   "seed": 717065,
+   "window": [
+    87.15,
+    98.06
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Madagascar",
+    "palette": "paper",
+    "ask": "early",
+    "finish": "fade",
+    "opener": "none",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.64,
+    "bass": 0.8,
+    "other": 0.21
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_reveal_94947.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "reveal",
+   "seed": 94947,
+   "window": [
+    132.51,
+    148.3
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Brazil",
+    "palette": "blueprint",
+    "ask": "name",
+    "finish": "flood",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.55,
+    "drums": 0.83,
+    "bass": 0.16,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "offers": {

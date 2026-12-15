@@ -1841,6 +1841,39 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_dream_401571.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "dream",
+   "seed": 401571,
+   "window": [
+    115.79,
+    122.67
+   ],
+   "plan": {
+    "scene": "pool",
+    "push": 1.14,
+    "line": "the pool from the dream you keep having"
+   },
+   "knobs": {
+    "scene": "pool",
+    "words": "line",
+    "opener": "punch",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.58,
+    "bass": 0.99,
+    "other": 0.32
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
   }
  ],
  "menu": {

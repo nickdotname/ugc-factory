@@ -19904,6 +19904,73 @@
     ]
    ],
    "clip": "hook_30.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "fixation",
+   "file": "fixation_fixation_a1-2_lofi_522296.mp4",
+   "song": "fixation",
+   "section": "fixation_a1-2",
+   "style": "lofi",
+   "seed": 522296,
+   "window": [
+    88.77,
+    96.76
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     88.77,
+     96.76
+    ],
+    "scenes": [
+     "pop",
+     "split",
+     "rainbow"
+    ],
+    "people": [
+     "a"
+    ],
+    "footage": [
+     "fixation_a1",
+     "fixation_b1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "chrome": "mac",
+    "wall": "grad",
+    "theme": "wine",
+    "pop": "3",
+    "tint": "0.4",
+    "pace": "2",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.98,
+    "drums": 0.97,
+    "bass": 0.51,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "fixation_a1",
+    "fixation_b1"
+   ],
+   "segments": [
+    [
+     "fixation_a1",
+     88.77,
+     96.8
+    ],
+    [
+     "fixation_b1",
+     92.27,
+     95.2
+    ]
+   ],
+   "clip": "hook_27.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",

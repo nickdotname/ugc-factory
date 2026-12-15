@@ -2058,6 +2058,57 @@
     ]
    ],
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_glitch_912575.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "glitch",
+   "seed": 912575,
+   "window": [
+    135.61,
+    142.47
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "full",
+    "accent": "none",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "main": "mosh",
+    "opener": "none",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.64,
+    "bass": 0.78,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "nasa:Olympics on the International Space Station",
+    "svs:5677"
+   ],
+   "segments": [
+    [
+     "svs:5677",
+     22.6,
+     24.73
+    ],
+    [
+     "nasa:Olympics on the International Space Station",
+     56.4,
+     61.53
+    ]
+   ],
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {

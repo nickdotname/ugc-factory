@@ -63,7 +63,11 @@
     "black",
     "foam",
     "pink",
-    "sand"
+    "sand",
+    "azure",
+    "clay",
+    "lilac",
+    "mint"
    ],
    "bar": [
     "comb",
@@ -87,6 +91,56 @@
     "blush",
     "steel",
     "white"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  },
+  "turing": {
+   "pattern": [
+    "coral",
+    "holes",
+    "maze",
+    "spots"
+   ],
+   "palette": [
+    "chalk",
+    "moss",
+    "neon",
+    "ochre",
+    "reef"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  },
+  "ebru": {
+   "pattern": [
+    "stone",
+    "gelgit",
+    "nonpareil",
+    "tulip",
+    "stir",
+    "wave"
+   ],
+   "palette": [
+    "candy",
+    "classic",
+    "forest",
+    "indigo",
+    "ocean",
+    "sunset"
+   ],
+   "bath": [
+    "cream",
+    "ink",
+    "stone"
    ],
    "credit": [
     "persistent",
@@ -2946,6 +3000,245 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_satisfy_383693.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "satisfy",
+   "seed": 383693,
+   "window": [
+    168.97,
+    183.78
+   ],
+   "plan": {
+    "material": "black",
+    "bar": "comb",
+    "disturb": "scoop",
+    "turn_s": 5.926,
+    "disturb_at": 1.263,
+    "settle": 0.2,
+    "turns": 2.0,
+    "taken": 244394,
+    "poured": 0,
+    "line": "give it a few turns",
+    "s_per_frame": 0.578
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "black",
+    "bar": "comb",
+    "disturb": "scoop",
+    "line": "top",
+    "opener": "sweep",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.96,
+    "drums": 0.66,
+    "bass": 0.68,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_satisfy_770991.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "satisfy",
+   "seed": 770991,
+   "window": [
+    23.21,
+    35.28
+   ],
+   "plan": {
+    "material": "pink",
+    "bar": "comb",
+    "disturb": "scoop",
+    "turn_s": 4.024,
+    "disturb_at": 1.267,
+    "settle": 0.04,
+    "turns": 2.0,
+    "taken": 244204,
+    "poured": 0,
+    "line": "it always finds its way back",
+    "s_per_frame": 0.652
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "pink",
+    "bar": "comb",
+    "disturb": "scoop",
+    "line": "top",
+    "opener": "sweep",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.73,
+    "bass": 0.34,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "suspended",
+   "file": "suspended_s05_satisfy_215742.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "satisfy",
+   "seed": 215742,
+   "window": [
+    97.03,
+    107.8
+   ],
+   "plan": {
+    "material": "pink",
+    "bar": "tines",
+    "disturb": "swirl",
+    "turn_s": 6.154,
+    "disturb_at": 1.094,
+    "settle": 0.04,
+    "turns": 1.5,
+    "taken": 0,
+    "poured": 0,
+    "line": "every scratch smooths out eventually",
+    "s_per_frame": 0.628
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "pink",
+    "bar": "tines",
+    "disturb": "swirl",
+    "line": "top",
+    "opener": "sweep",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.57,
+    "bass": 0.24,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_satisfy_179380.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "satisfy",
+   "seed": 179380,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "swirl",
+    "turn_s": 5.34,
+    "disturb_at": 1.46,
+    "settle": 0.342,
+    "turns": 3.0,
+    "taken": 0,
+    "poured": 0,
+    "line": "",
+    "s_per_frame": 0.479
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "swirl",
+    "line": "none",
+    "opener": "sweep",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "suspended",
+   "file": "suspended_s03_turing_909817.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "turing",
+   "seed": 909817,
+   "window": [
+    50.1,
+    73.09
+   ],
+   "plan": null,
+   "knobs": {
+    "pattern": "coral",
+    "palette": "reef",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.66,
+    "bass": 0.3,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_ebru_344082.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "ebru",
+   "seed": 344082,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": null,
+   "knobs": {
+    "pattern": "nonpareil",
+    "palette": "candy",
+    "bath": "cream",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -2973,10 +3266,14 @@
     "sisyphus": 2.0
    },
    "material": {
+    "azure": 2.0,
     "black": 1.0,
-    "foam": 3.0,
-    "pink": 2.0,
-    "sand": 3.0
+    "clay": 2.0,
+    "foam": 2.0,
+    "lilac": 2.0,
+    "mint": 2.0,
+    "pink": 3.0,
+    "sand": 4.0
    },
    "bar": {
     "comb": 2.0,
@@ -2991,6 +3288,22 @@
     "top": 2.0,
     "none": 1.0
    },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
+   }
+  },
+  "turing": {
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
+   }
+  },
+  "ebru": {
    "credit": {
     "persistent": 2.0,
     "end": 2.0,
@@ -3059,8 +3372,12 @@
     "sisyphus"
    ],
    "material": [
+    "azure",
     "black",
+    "clay",
     "foam",
+    "lilac",
+    "mint",
     "pink",
     "sand"
    ],
@@ -3086,6 +3403,56 @@
     "blush",
     "steel",
     "white"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  },
+  "turing": {
+   "pattern": [
+    "coral",
+    "holes",
+    "maze",
+    "spots"
+   ],
+   "palette": [
+    "chalk",
+    "moss",
+    "neon",
+    "ochre",
+    "reef"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  },
+  "ebru": {
+   "pattern": [
+    "stone",
+    "gelgit",
+    "nonpareil",
+    "tulip",
+    "stir",
+    "wave"
+   ],
+   "palette": [
+    "candy",
+    "classic",
+    "forest",
+    "indigo",
+    "ocean",
+    "sunset"
+   ],
+   "bath": [
+    "cream",
+    "ink",
+    "stone"
    ],
    "credit": [
     "persistent",

@@ -4663,6 +4663,211 @@
     ]
    ],
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_toon_860996.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "toon",
+   "seed": 860996,
+   "window": [
+    87.05,
+    95.82
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat",
+    "punch": "cut",
+    "stutter": "on",
+    "wash": "cream",
+    "frame": "card",
+    "caption": "hook",
+    "opener": "hit",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 1.11,
+    "drums": 0.65,
+    "bass": 0.65,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:DieAbenteuerDesPrinzenAchmedVOSELotteReiniger1926",
+    "silent:FireBugs1930Talkartoon"
+   ],
+   "segments": [
+    [
+     "silent:FireBugs1930Talkartoon",
+     308.2,
+     309.5
+    ],
+    [
+     "silent:DieAbenteuerDesPrinzenAchmedVOSELotteReiniger1926",
+     3285.77,
+     3286.57
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     196.37,
+     197.23
+    ],
+    [
+     "silent:DieAbenteuerDesPrinzenAchmedVOSELotteReiniger1926",
+     1639.03,
+     1639.87
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     88.63,
+     89.47
+    ],
+    [
+     "silent:DieAbenteuerDesPrinzenAchmedVOSELotteReiniger1926",
+     708.03,
+     708.9
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     196.47,
+     197.3
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     196.43,
+     197.27
+    ],
+    [
+     "silent:DieAbenteuerDesPrinzenAchmedVOSELotteReiniger1926",
+     3285.83,
+     3286.7
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     303.0,
+     303.83
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     305.83,
+     306.67
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     305.83,
+     306.67
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     303.13,
+     303.97
+    ],
+    [
+     "silent:DieAbenteuerDesPrinzenAchmedVOSELotteReiniger1926",
+     711.23,
+     712.07
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     196.37,
+     197.23
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     196.4,
+     197.23
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     196.43,
+     197.3
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     303.0,
+     303.8
+    ],
+    [
+     "silent:FireBugs1930Talkartoon",
+     303.17,
+     303.97
+    ]
+   ],
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "talk",
+   "file": "talk_s07_toon_915395.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "toon",
+   "seed": 915395,
+   "window": [
+    139.77,
+    145.67
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "cut",
+    "stutter": "on",
+    "wash": "pop",
+    "frame": "card",
+    "caption": "hook",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.48,
+    "drums": 0.76,
+    "bass": 0.53,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:TheMuseum1930TobyThePupSoundCartoon",
+    "silent:jazz-rhythm-1930"
+   ],
+   "segments": [
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     220.97,
+     222.63
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     220.03,
+     221.4
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     58.47,
+     59.87
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     95.9,
+     97.27
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     220.97,
+     222.37
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     334.97,
+     336.07
+    ]
+   ],
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {

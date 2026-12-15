@@ -3234,6 +3234,169 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_earth_84159.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "earth",
+   "seed": 84159,
+   "window": [
+    117.17,
+    123.57
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "ember",
+    "spin": "fast",
+    "hook": "fact",
+    "place": "Toronto",
+    "opener": "typed",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.6,
+    "bass": 0.98,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_earth_136400.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "earth",
+   "seed": 136400,
+   "window": [
+    133.41,
+    145.41
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "fact",
+    "place": "Dubai",
+    "opener": "typed",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.67,
+    "bass": 0.72,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "talk",
+   "file": "talk_s01_earth_360911.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "earth",
+   "seed": 360911,
+   "window": [
+    36.51,
+    42.41
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "question",
+    "place": "Dallas",
+    "opener": "typed",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.88,
+    "bass": 0.75,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_earth_894257.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "earth",
+   "seed": 894257,
+   "window": [
+    47.51,
+    53.44
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "quakes",
+    "palette": "ember",
+    "spin": "slow",
+    "hook": "question",
+    "opener": "typed",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.59,
+    "bass": 0.79,
+    "other": 0.67
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "prologue",
+   "file": "prologue_s03_earth_694669.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "earth",
+   "seed": 694669,
+   "window": [
+    76.79,
+    83.34
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "satellites",
+    "palette": "ember",
+    "spin": "slow",
+    "hook": "question",
+    "opener": "none",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.64,
+    "bass": 0.7,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
@@ -3249,10 +3412,10 @@
     "question": 2.0
    },
    "place": {
-    "London": 91.0,
-    "Dubai": 64.0,
-    "Atlanta": 82.0,
-    "Miami": 64.0
+    "Dubai": 47.0,
+    "Dallas": 85.0,
+    "Toronto": 56.0,
+    "Tokyo": 57.0
    },
    "credit": {
     "persistent": 2.0,
@@ -3285,10 +3448,10 @@
     "question"
    ],
    "place": [
-    "London",
     "Dubai",
-    "Atlanta",
-    "Miami"
+    "Dallas",
+    "Toronto",
+    "Tokyo"
    ],
    "opener": [
     "none",

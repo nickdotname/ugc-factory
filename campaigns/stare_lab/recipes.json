@@ -78,6 +78,32 @@
     "both",
     "none"
    ]
+  },
+  "measure": {
+   "kind": [
+    "cafewall",
+    "ebbinghaus",
+    "grey",
+    "hering",
+    "jastrow",
+    "mullerlyer",
+    "ponzo"
+   ],
+   "palette": [
+    "paper",
+    "chalk",
+    "blueprint"
+   ],
+   "flip": [
+    "true",
+    "false"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
   }
  },
  "nightly": [
@@ -2008,6 +2034,158 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "prologue",
+   "file": "prologue_s05_stare_921389.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "stare",
+   "seed": 921389,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "sunset",
+    "hold": "short",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_stare_150289.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "stare",
+   "seed": 150289,
+   "window": [
+    28.0,
+    51.13
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "aurora",
+    "hold": "long",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.55,
+    "bass": 0.48,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_hue_297185.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "hue",
+   "seed": 297185,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "confetti",
+    "set": "gm_grey",
+    "page": "dark",
+    "flip": "false",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "suspended",
+   "file": "suspended_s05_hue_122267.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "hue",
+   "seed": 122267,
+   "window": [
+    93.56,
+    108.81
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "bezold",
+    "set": "crimson",
+    "page": "light",
+    "flip": "false",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.51,
+    "bass": 0.23,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_measure_55989.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "measure",
+   "seed": 55989,
+   "window": [
+    149.34,
+    172.11
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "grey",
+    "palette": "chalk",
+    "flip": "false",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.66,
+    "bass": 0.32,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -2033,6 +2211,18 @@
    }
   },
   "stare": {
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
+   }
+  },
+  "measure": {
+   "flip": {
+    "true": 0.5,
+    "false": 0.5
+   },
    "credit": {
     "persistent": 2.0,
     "end": 2.0,
@@ -2084,10 +2274,9 @@
     "munker"
    ],
    "set": [
-    "gm_white",
-    "ob_yellow",
-    "rc_pink",
-    "yb_red"
+    "cobalt",
+    "crimson",
+    "emerald"
    ],
    "page": [
     "dark",
@@ -2100,6 +2289,32 @@
    "shape": [
     "sphere",
     "disc"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  },
+  "measure": {
+   "kind": [
+    "cafewall",
+    "ebbinghaus",
+    "grey",
+    "hering",
+    "jastrow",
+    "mullerlyer",
+    "ponzo"
+   ],
+   "palette": [
+    "paper",
+    "chalk",
+    "blueprint"
+   ],
+   "flip": [
+    "true",
+    "false"
    ],
    "credit": [
     "persistent",

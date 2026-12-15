@@ -7772,6 +7772,60 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "talk",
+   "file": "talk_s06_psy_881079.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "psy",
+   "seed": 881079,
+   "window": [
+    118.11,
+    124.01
+   ],
+   "plan": {
+    "field": "pour",
+    "sym": 6,
+    "pal": "candy",
+    "feedback": false,
+    "spin": -0.030178246402568793,
+    "warp": 0.7099740723951117,
+    "mirror": false,
+    "grain": true,
+    "strobe": false,
+    "lyrics": null,
+    "ring": false,
+    "motif": null,
+    "contour": false,
+    "poster": false,
+    "font": "Poppins-Bold.ttf",
+    "word_y": 0.5,
+    "scale": 4.1180563079571275,
+    "second": null,
+    "flip_at": 0.6064275975620212,
+    "speed": 0.6,
+    "hook": "this song is drawing this"
+   },
+   "knobs": {
+    "field": "pour",
+    "sym": "6",
+    "pal": "candy",
+    "grain": "true",
+    "opener": "sweep",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.99,
+    "drums": 0.82,
+    "bass": 0.85,
+    "other": 0.4
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",

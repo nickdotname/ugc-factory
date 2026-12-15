@@ -2612,6 +2612,87 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_cover_570613.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "cover",
+   "seed": 570613,
+   "window": [
+    31.99,
+    43.45
+   ],
+   "plan": {
+    "window": [
+     31.99,
+     43.45
+    ],
+    "piece": "saturn",
+    "band": false,
+    "trial": false,
+    "title": "Ringed planet",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "saturn",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.3,
+    "bass": 0.15,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "talk",
+   "file": "talk_s01_cover_580552.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "cover",
+   "seed": 580552,
+   "window": [
+    25.85,
+    39.62
+   ],
+   "plan": {
+    "window": [
+     25.85,
+     39.62
+    ],
+    "piece": "education",
+    "band": true,
+    "trial": false,
+    "title": "EDUCATION",
+    "artist": "Close Quarters",
+    "year": "2026",
+    "source": "Close Quarters (own artwork, via Spotify)",
+    "licence": "Own work (Close Quarters)",
+    "page": "https://open.spotify.com/album/79He5pOQsqaCvkb3B4il9Z"
+   },
+   "knobs": {
+    "scene": "education",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.93,
+    "bass": 0.72,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {

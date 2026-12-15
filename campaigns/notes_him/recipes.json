@@ -1976,6 +1976,76 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_notes_him_635813.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "notes_him",
+   "seed": 635813,
+   "window": [
+    50.6,
+    75.35
+   ],
+   "plan": {
+    "caption": "my knees sound like bubble wrap and i'm 20",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m074",
+    "kind": "self",
+    "look": "cobalt",
+    "ink": "white",
+    "face": "tall",
+    "set": "card",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.55,
+    "bass": 0.84,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "suspended",
+   "file": "suspended_s02_notes_him_189935.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "notes_him",
+   "seed": 189935,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": {
+    "caption": "\"we should get food sometime\" is how men say \"i love you\"",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m017",
+    "kind": "self",
+    "look": "reef",
+    "ink": "white",
+    "face": "strong",
+    "set": "card",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "offers": {
@@ -1989,9 +2059,7 @@
     "m014",
     "m015",
     "m017",
-    "m018",
     "m019",
-    "m021",
     "m022",
     "m024",
     "m025",

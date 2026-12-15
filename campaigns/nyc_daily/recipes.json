@@ -1676,6 +1676,44 @@
     "pexels:37499232"
    ],
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_nyc_7580.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "nyc",
+   "seed": 7580,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "meme",
+    "meme": "23",
+    "mood": "snow",
+    "look": "clean",
+    "pace": "beat2",
+    "opener": "rec",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "pexels:28962718",
+    "pexels:35985450",
+    "pexels:5873412"
+   ],
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -1754,9 +1792,9 @@
     "0",
     "1",
     "2",
+    "5",
     "7",
     "8",
-    "9",
     "11",
     "12",
     "13",
