@@ -665,9 +665,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2cb936ee-9f1e-4fb8-813c-67c9bde20d37",
           "last_error": null,
           "scheduled_for": "2026-12-15T16:32:30-05:00"
         }
@@ -676,7 +676,7 @@
         "instagram": "the throw lands on a beat. the fit is a frame long.\n[low poly] [3d animation] [satisfying loop] [perfect timing]\n🎧 Subway Maintenance – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nlink in bio to stream Subway Maintenance"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
