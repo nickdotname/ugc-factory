@@ -127,6 +127,11 @@ def test_the_real_trial_lanes():
     acc = {a['name']: a for a in yaml.safe_load((REPO / "accounts.yaml").read_text(encoding="utf-8"))['accounts']}
     lanes = {(t['campaign'], t['style']): t for t in cfg['targets'] if t.get('trial')}
     assert {('tiny_code', 'tinycode'), ('physics_sims', 'marble'), ('physics_sims', 'smoke')} <= set(lanes)
+    # 2026-12-15 (Dylan: "trial reels for all the accounts"): every experimental style on every page starts as a trial
+    assert {('illusions', 'depth'), ('illusions', 'angle'), ('illusions', 'ghost'), ('petri_dish', 'turing'), ('petri_dish', 'ebru'),
+            ('stare_lab', 'measure'), ('lowpoly_stories', 'planet')} <= set(lanes)
+    band = {a_['name'] for a_ in acc.values() if a_.get('trial_reels')}
+    assert band == {'close_quarters_ig', 'dylancantor23_ig'}                # the only accounts where a refused trial is never posted normally
     for (camp, style), t in lanes.items():
         conf = yaml.safe_load((REPO / "campaigns" / camp / "config.yaml").read_text(encoding="utf-8"))
         for name in conf['accounts']['names']:                 # a trial reel needs the direct Instagram route, and joins the profile on its numbers

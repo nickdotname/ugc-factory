@@ -34,7 +34,7 @@ Back to [[README]]. Source of truth: `accounts.yaml` (channels) and `campaigns/*
 Nick's older Buffer channels (not Close Quarters).
 
 **2026-12-14 audit** ([[reviews/2026-12-14]]): digital.petri.dish 6 a day (satisfy 4 + turing 1 + ebru 1; ferro and alife off),
-rotation.illusions 9 since 2026-12-15 (illusion 7 with three `motion` + depth 1 + angle 1; 8 with one motion on 12-14), eye.trick.lab 5 (stare 2 + hue 2 + measure 1),
+rotation.illusions 10 since 2026-12-15 (illusion 7 with three `motion` + depth 1 + angle 1 + ghost 1; the last three are trial reels; 8 with one motion on 12-14), eye.trick.lab 5 (stare 2 + hue 2 + measure 1),
 ascii.terminal.dreams 5 (cover_ascii 4 + ascii 1), physics.bounce.lab 8 (physics 2, fluid 2, stopit 2, marble 1, smoke 1),
 nyc.daily.aesthetic memes only. Ten accounts on their own tokens still have no numbers (operator: generate the tokens again).
 

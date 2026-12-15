@@ -2218,6 +2218,7 @@ def _push_to_account(
                 post_type=account.post_type,
                 trial=trial,
                 trial_graduation=account.trial_graduation.value if trial else None,
+                trial_optional=bool(trial and not account.trial_reels),
                 cover_at_ms=_cover_ms(config, item, variant),
             )
             try:

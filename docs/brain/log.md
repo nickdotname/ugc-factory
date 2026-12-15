@@ -2,6 +2,13 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-15: **trial lanes on every page that has something new, `ghost` and the 3D breakdown live** (Dylan: "Yes this is
+  all good. Let's get all of this going and trial reels for all the accounts"). `trial: true` on depth, angle and ghost
+  (rotation.illusions, now 10 a day), turing and ebru (digital.petri.dish), measure (eye.trick.lab), planet
+  (what.if.town), beside marble, smoke and tiny code's new programs. Instagram gives trial reels account by account and
+  the API does not say to whom, so a lane trial it refuses goes out as a normal reel (`trial_optional`,
+  src/publishers/instagram.py); on the two trials-only band accounts a refused trial is never posted normally.
+  eyetrick_ig and lowpoly_ig got `trial_graduation: SS_PERFORMANCE`. The breakdown's `sprouts` look is in the draw.
 - 2026-12-15: **`ghost`: words hidden in moving noise, for rotation.illusions** (a reel Dylan sent: "a good style for
   rotation illusions"). `studio/ghost_video.py`, built from the reel's measured motion (ground down, letters' grain up,
   letters still); the last hidden word is the song's title. Sample sent; no nightly target until he has seen it.

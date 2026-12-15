@@ -65,6 +65,11 @@ class PublishRequest(BaseModel):
     #: or ``SS_PERFORMANCE`` (Instagram, if it does well).
     trial: bool = False
     trial_graduation: str | None = None
+    #: A trial reel that may go out as a normal reel instead: one the trial lane made (studio/nightly.yaml ``trial:``)
+    #: on an account that otherwise posts normal reels. Instagram offers trial reels account by account and the API
+    #: does not say to whom, so a refusal sends the reel the ordinary way. Never set for an account that posts trials
+    #: only (accounts.yaml ``trial_reels``): there a refused trial stays unposted.
+    trial_optional: bool = False
     #: Instagram only: where in the video its cover frame is, in milliseconds
     #: (Instagram's ``thumb_offset``). None leaves it to Instagram: frame 0.
     cover_at_ms: int | None = Field(default=None, ge=0)

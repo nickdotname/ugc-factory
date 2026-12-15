@@ -337,6 +337,34 @@ def test_a_refused_sound_name_does_not_cost_the_post(tmp_path):
     assert changed[0]["audio_name"] is None
 
 
+def _refuses_trials(session: FakeSession) -> FakeSession:
+    def create(call):
+        if "trial_params" in call.kwargs["data"]:
+            return FakeResponse(400, {"error": {"message": "(#10) This account cannot publish trial reels", "code": 10}})
+        return FakeResponse(200, {"id": "cont-1"})
+    session.route("POST", f"/{CHANNEL}/media", create)
+    session.route("POST", f"/{CHANNEL}/media_publish", FakeResponse(200, {"id": "media-9"}))
+    return session
+
+
+def test_a_refused_trial_from_the_lane_goes_out_as_a_normal_reel(tmp_path):
+    """2026-12-15: the trial lane on every account. Instagram offers trial reels account by account and does not say to
+    whom; an experiment on a page without them is posted the ordinary way, with its sound still attached."""
+    publisher, _ = make(tmp_path, _refuses_trials(happy(FakeSession())))
+    publisher.create_post(request(trial=True, trial_graduation="SS_PERFORMANCE", trial_optional=True, audio_name="Talk – Close Quarters"))
+    changed = publisher.publish_due()
+    assert [i["status"] for i in changed] == [PUBLISHED]
+    assert changed[0]["trial"] is False and changed[0]["trial_refused"] is True and changed[0]["audio_name"] == "Talk – Close Quarters"
+
+
+def test_a_refused_trial_on_a_trials_only_account_is_not_posted_normally(tmp_path):
+    """dylancantor23 and close__quarters post trial reels only (Dylan, 2026-11-29): no fallback there, ever."""
+    publisher, _ = make(tmp_path, _refuses_trials(happy(FakeSession())))
+    publisher.create_post(request(trial=True, trial_graduation="SS_PERFORMANCE"))
+    changed = publisher.publish_due()
+    assert all(i["status"] != PUBLISHED for i in changed) and all(i.get("trial") is True for i in changed)
+
+
 def test_a_carousel_is_measured_without_the_reel_only_figures(tmp_path):
     session = happy(FakeSession())
 

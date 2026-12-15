@@ -41,3 +41,14 @@ which knob values are winning ([[dashboard]]).
 
 Open PR #75 adds **fresh subjects**: a video's subject knob (math topic, psy field, vintage tint, nyc kind...)
 never repeats the account's most recent ones, so a winner can't be posted four times running.
+
+## The trial lane (2026-12-15)
+A new style, or a new option of an old one, starts as a **trial reel** on its page: shown to people who do not follow
+it, kept off the profile, and added to the profile by Instagram itself if it does well (`trial_graduation:
+SS_PERFORMANCE`). In `studio/nightly.yaml` a target takes `trial: true` (every video) or `trial: {knob: [options]}`
+(only videos that drew one); `nightly.py lane` writes `plan.trial` into the recipe and the posting core sends those
+as trials. Trial reels report views like any other, so the learner still sees them. When an option has earned its
+place, take it off the `trial` list. Instagram offers trial reels account by account and the API does not say to whom:
+a lane trial it refuses is posted as a normal reel (`trial_refused` on the outbox item); the two band accounts post
+trials only and never fall back.
+

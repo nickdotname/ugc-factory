@@ -383,7 +383,7 @@ measured first ([[traps]]: measure a reel before copying it).
   vocals-drums-bass; 3 : 2 : 1 : 1). The lines follow it ("Start with the bass." / "Now only the drums.").
 - Knobs `ask` (the opening question; the freshness subject) and `accent` (ember, mint, coral).
 
-## ghost (rotation.illusions; sample with Dylan, no nightly target yet)
+## ghost (rotation.illusions; live 2026-12-15, 1 a night, on the trial lane)
 `studio/ghost_video.py`. Words hidden in moving noise: readable only while the video plays, plain static in any still.
 After a reel Dylan sent (2026-12-15, "a font that AI can't read"), measured first.
 - **The reel** (720 wide, ~22 pictures a second): grain of about 2 px; the whole field slides down 2.4 px a picture and
