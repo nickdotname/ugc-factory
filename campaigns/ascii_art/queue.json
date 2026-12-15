@@ -781,9 +781,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a02cd0de-a3bc-4364-b3fe-aefc87a02d03",
           "last_error": null,
           "scheduled_for": "2026-12-15T17:14:00-05:00"
         }
@@ -792,7 +792,7 @@
         "instagram": "Earthrise (1968), Apollo 8, in ASCII\nredrawn in about forty lines of numpy, the code is underneath\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
