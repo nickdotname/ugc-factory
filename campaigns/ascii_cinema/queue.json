@@ -42,9 +42,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-4352162a-6af3-44c7-af70-80d90cf26278",
           "last_error": null,
           "scheduled_for": "2026-12-15T12:05:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "a planet and its ring, in ASCII\nthe ring goes dark where the planet stands in the sun's way\nascii art · creative coding · generative art · python art\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

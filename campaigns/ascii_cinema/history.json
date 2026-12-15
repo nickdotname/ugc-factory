@@ -1887,8 +1887,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-4352162a-6af3-44c7-af70-80d90cf26278",
+      "post_ids": {
+        "cinema_ig": "igo-4352162a-6af3-44c7-af70-80d90cf26278"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
