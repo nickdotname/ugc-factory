@@ -3,7 +3,8 @@
 Back to [[README]]. Newest first; one line per change worth remembering.
 
 - 2026-12-15: **`oddone`** (`studio/oddone_video.py`, 8bit.tests): one arrow / clock / bar in a grid breaks the beat's
-  rule, answer boxed at the end (never asked for in comments); registered, no target until Dylan has seen the sample.
+  rule; the answer is never shown and the video loops without a seam (Dylan: watch again), with no comment-ask line;
+  registered, no target until Dylan has seen the sample.
 - 2026-12-15: **`lift`** (`studio/lift_video.py`, rotation.illusions): the "only the shadow changes" reel rebuilt from
   its measurements (one ball, one path, two shadows); registered, no nightly target until Dylan has seen the sample.
 - 2026-12-15: **`still`** (`studio/still_video.py`, rotation.illusions): the "horses are not moving" reel rebuilt from

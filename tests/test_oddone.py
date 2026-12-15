@@ -1,5 +1,5 @@
 """studio/oddone_video.py (@8bit.tests, style `oddone`): a grid moving to the beat with exactly one cell that breaks the
-rule, and the answer shown in the video (we never ask for it in the comments)."""
+rule. The answer is never shown (the video loops, to be watched again) and never asked for in so many words."""
 import re
 import sys
 from pathlib import Path
@@ -41,21 +41,24 @@ def test_exactly_one_breaks_the_rule(OV):
         r, c = v.odd; assert 0 < r < OV.ROWS - 1 and 0 < c < OV.COLS - 1                     # never on the rim
 
 
-def test_the_answer_is_shown_not_asked_for(OV):
+def test_the_answer_is_never_shown_and_never_asked_for(OV):
     import numpy as np
-    v = make(OV, kind='arrows', palette='neon')
-    assert 0.6 * v.n < v.f_rev < 0.85 * v.n and abs(((v.f_rev - v.first) / v.spb) - round((v.f_rev - v.first) / v.spb)) < 0.05     # on a beat
-    before, after = v.small(v.f_rev - 1), v.small(v.f_rev + 40)
-    r, c = v.odd; x, y = OV.GX + c * OV.CELL, OV.GY + r * OV.CELL
-    assert (after[y, x:x + OV.CELL] == v.ink).all() and not (before[y, x:x + OV.CELL] == v.ink).all()      # the box
-    other = (r + 1, c); ox, oy = OV.GX + other[1] * OV.CELL, OV.GY + other[0] * OV.CELL
-    lit = lambda im: np.abs(im[oy:oy + OV.CELL, ox:ox + OV.CELL].astype(int) - np.array(v.bg)).sum(2).max()
-    assert lit(after) < 0.5 * lit(before)                                                    # the rest dim
+    for kind in OV.KINDS:
+        v = make(OV, kind=kind, palette='neon')
+        # the video is whole four-beat bars, so the picture after the last frame is the first frame: a seamless loop
+        assert abs(v.n / (4 * v.spb) - round(v.n / (4 * v.spb))) < 0.02 and v.n >= 8 * OV.FPS
+        a, b = v.small(0), v.small(v.n); y0, y1 = OV.GY, OV.GY + OV.ROWS * OV.CELL
+        assert (a[y0:y1] != b[y0:y1]).mean() < 0.004
+        # nothing marks the odd cell: same header all the way through, no box on its border, its colours those of a cell
+        r, c = v.odd; x, y = OV.GX + c * OV.CELL, OV.GY + r * OV.CELL
+        for i in (0, v.n // 2, v.n - 1):
+            f = v.small(i); assert (f[:150] == a[:150]).all()
+            assert not (f[y, x:x + OV.CELL] == v.ink).all()
+            assert {tuple(p) for p in f[y:y + OV.CELL, x:x + OV.CELL].reshape(-1, 3).tolist()} <= {tuple(v.bg), tuple(v.col[r][c]), tuple(v.dim)}
     assert OV.name_of(3, 3) == 'D4' and OV.name_of(0, 0) == 'A1'
     for lines in OV.CLAIM.values():
         for line in lines: assert not BAIT.search(line) and (len(line) * 6 - 1) * 3 <= OV.LW
-    assert not BAIT.search(OV.SUB) and (len(OV.SUB) * 6 - 1) * 2 <= OV.LW
-    assert not BAIT.search(v.caption)
+    assert not BAIT.search(OV.SUB) and (len(OV.SUB) * 6 - 1) * 2 <= OV.LW and not BAIT.search(v.caption)
     assert v.frame(5).shape == (OV.H, OV.W, 3)
 
 

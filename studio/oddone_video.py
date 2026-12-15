@@ -7,17 +7,19 @@
 
 After screenshots Dylan sent (2026-12-15): @looppuzzle ("one arrow is spinning the wrong way", "one clock is running
 backwards": a lettered and numbered grid, 8 x 8 to 10 x 10, on paper) and @mglitchlab ("spot the cheater": 8 x 10
-figures in neon on navy). Both ask for the square in the comments; we never ask for comments (CLAUDE.md), so ours shows
-the answer in the video: the last quarter boxes the odd one and names its square.
+figures in neon on navy). Like them, ours never shows the answer (Dylan, 2026-12-15: "don't answer at the end, we want
+them to rewatch and comment"): the video is cut to a whole number of four-beat bars so the grid ends exactly as it
+began and loops without a seam, and the answer is kept in the recipe's plan (`answer`), never drawn. Unlike them it
+carries no "comment the square" line: asking for comments is engagement bait (CLAUDE.md). The puzzle is the invitation.
 
 Every cell moves on the song's beat, so the odd one is odd against the music:
   arrows   every arrow makes a quarter turn a beat; one turns the other way
   clocks   every hand goes round clockwise, a quarter a beat; one runs backwards
   bars     every bar jumps on the beat; one jumps half a beat late
 Drawn small (360 x 640) and shown at three times the size, in our 5 x 7 pixel font, like the rest of the page.
-  0 s      the claim ("ONE ARROW SPINS THE WRONG WAY") and "THE ANSWER IS AT THE END"
-  ~72%     on a beat: the rest dim, a box around the odd one, "IT WAS D4"
-tests/test_oddone.py checks that exactly one cell differs from the rule and that the answer named is that cell.
+  whole video   the claim ("ONE ARROW SPINS THE WRONG WAY") and "FIND IT BEFORE IT LOOPS"
+tests/test_oddone.py checks that exactly one cell differs from the rule, that no frame gives it away, and that the last
+frame leads back into the first.
 Knobs (studio/knobs.py): kind (the subject), field (how the starting angles are laid out), palette.
 Exits 3 (no video) under 8 s.
 """
@@ -42,7 +44,7 @@ PALETTES = {'neon': ((10, 14, 34), [(90, 220, 255), (255, 90, 140), (120, 255, 1
             'arcade': ((18, 8, 30), [(255, 80, 200), (80, 240, 255), (255, 240, 100)]),
             'forest': ((8, 24, 20), [(150, 240, 170), (240, 230, 150), (120, 200, 255)])}
 CLAIM = {'arrows': ('ONE ARROW SPINS', 'THE WRONG WAY'), 'clocks': ('ONE CLOCK RUNS', 'BACKWARDS'), 'bars': ('ONE OF THESE IS', 'OFF THE BEAT')}
-SUB = 'THE ANSWER IS AT THE END'
+SUB = 'FIND IT BEFORE IT LOOPS'
 TURN = 0.6                                        # the part of a beat a quarter turn takes: it lands, then waits
 
 
@@ -74,7 +76,7 @@ class Video:
         while self.spb < 12: self.spb *= 2                                       # a move every 0.4 s at the fastest
         self.first = float(a['beats'][0][1]) if a['beats'] else 0.0
         self.title = song.get('title', self.slug); self.credit = '%s - %s' % (self.title, song.get('artist', 'Close Quarters'))
-        k = round((0.72 * n - self.first) / self.spb); self.f_rev = int(round(self.first + k * self.spb))     # the reveal lands on a beat
+        bars = int(n // (4 * self.spb)); self.n = n = int(round(bars * 4 * self.spb)); self.t1 = t0 + n / FPS      # whole bars: every arrow is back where it began, so the loop has no seam
         rr = random.Random(seed + 11)
         self.odd = (rr.randrange(1, ROWS - 1), rr.randrange(1, COLS - 1))        # never on the rim, where the eye starts
         self.bg, cols = PALETTES[self.palette]
@@ -84,7 +86,7 @@ class Video:
              'swirl': lambda r_, c_: math.degrees(math.atan2(r_ - cy, c_ - cx)) + 90, 'scatter': lambda r_, c_: rr.randrange(8) * 45.0}[self.field]
         self.start = [[f(r_, c_) for c_ in range(COLS)] for r_ in range(ROWS)]
         self.ink = (40, 36, 34) if sum(self.bg) > 380 else (236, 236, 244); self.dim = tuple(int(b + (i - b) * 0.45) for b, i in zip(self.bg, self.ink))
-        self.caption = '%s %s. the answer is at the end' % tuple(x.lower() for x in CLAIM[self.kind])
+        self.caption = '%s %s' % tuple(x.lower() for x in CLAIM[self.kind])
 
     # the rule every cell follows, and the one that breaks it
     def beat(self, i):
@@ -123,21 +125,13 @@ class Video:
 
     def small(self, i):
         c = np.empty((LH, LW, 3), np.uint8); c[:] = self.bg
-        shown = i >= self.f_rev; orow, ocol = self.odd
         l1, l2 = CLAIM[self.kind]
-        if shown: l1, l2 = 'IT WAS ' + name_of(orow, ocol), 'DID YOU GET IT?'
-        text(c, l1, LW // 2, 64, 3, self.ink); text(c, l2, LW // 2, 94, 3, self.ink if not shown else self.dim)
-        if not shown: text(c, SUB, LW // 2, 126, 2, self.dim)
+        text(c, l1, LW // 2, 64, 3, self.ink); text(c, l2, LW // 2, 94, 3, self.ink); text(c, SUB, LW // 2, 126, 2, self.dim)
         for q in range(COLS): text(c, 'ABCDEFGHIJ'[q], GX + q * CELL + CELL // 2, GY - 16, 1, self.dim)
         for r in range(ROWS): text(c, str(r + 1), GX - 12, GY + r * CELL + CELL // 2 - 3, 1, self.dim, 'r')
         for r in range(ROWS):
             for q in range(COLS):
-                colour = self.col[r][q]
-                if shown and (r, q) != self.odd: colour = tuple(int(b + (v - b) * 0.3) for b, v in zip(self.bg, colour))
-                self.cell(c, r, q, i, colour)
-        if shown and ((i - self.f_rev) // 5) % 2 == 0 or i >= self.f_rev + 30:  # the box blinks in for a second, then stays
-            if shown:
-                x, y = GX + ocol * CELL, GY + orow * CELL; cv2.rectangle(c, (x, y), (x + CELL - 1, y + CELL - 1), self.ink, 1, cv2.LINE_8)
+                self.cell(c, r, q, i, self.col[r][q])                    # the odd one is drawn exactly like the rest: nothing marks it, ever
         u = (i + 1) / self.n; c[566:568, 100:260] = self.dim; c[566:568, 100:100 + int(160 * u)] = self.ink
         text(c, self.credit, LW // 2, 590, 1, self.dim)
         return c
@@ -152,7 +146,7 @@ class Video:
             ims = [Image.fromarray(self.frame(min(f, self.n - 1))).resize((540, 960), Image.NEAREST) for f in fs]
             sheet = Image.new('RGB', (540 * len(ims), 960))
             for j, im in enumerate(ims): sheet.paste(im, (540 * j, 0))
-            sheet.save(out); print('sheet', out, K.record()['knobs'], self.n, 'frames', 'beat %.1f frames; odd one %s, shown at' % (self.spb, name_of(*self.odd)), self.f_rev); return
+            sheet.save(out); print('sheet', out, K.record()['knobs'], self.n, 'frames', 'beat %.1f frames; odd one %s (never drawn)' % (self.spb, name_of(*self.odd))); return
         tmp = out[:-4] + '.part.mp4'
         p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
                               '-c:v', 'libx264', '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-crf', os.environ.get('CQ_CRF', '18'),

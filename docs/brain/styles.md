@@ -387,9 +387,12 @@ measured first ([[traps]]: measure a reel before copying it).
 `studio/oddone_video.py`. A lettered and numbered grid (8 x 10) of little things all moving on the song's beat, and one
 that breaks the rule: `arrows` (a quarter turn a beat; one turns the other way), `clocks` (one runs backwards), `bars`
 (they jump on the beat; one jumps half a beat late). Drawn at 360 x 640 in our pixel font and shown at three times the
-size. At ~72%, on a beat, the rest dim, the odd one is boxed and its square is named ("IT WAS D4").
-- After screenshots Dylan sent (@looppuzzle, @mglitchlab). Those ask for the square in the comments; **we never do**
-  (CLAUDE.md: no engagement bait), so the answer is in the video. Do not add a "comment the square" line.
+size. "FIND IT BEFORE IT LOOPS".
+- **The answer is never shown** (Dylan, 2026-12-15: people should watch again and talk about it). The video is cut to
+  whole four-beat bars, so the grid ends exactly as it began and the loop has no seam. The answer is in the recipe's
+  `plan.answer` for us, never drawn.
+- After screenshots Dylan sent (@looppuzzle, @mglitchlab). Those add "comment the square"; **ours has no such line**
+  (CLAUDE.md: no engagement bait). Changing that is the operators' call, not a renderer tweak.
 - Knobs: `kind` (the subject), `field` (wave, swirl, rows, scatter: the starting angles), `palette`.
 - Going live: the campaign has one `captions.txt`; check how a second style's captions are picked before adding a target.
 
