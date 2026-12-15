@@ -99,18 +99,18 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-16T17:59:00-05:00"
         }
       ],
       "captions": {
         "instagram": "what if a copy of you appeared for every \"one more tweak\"\nmaking music: the low-poly documentary\n[what if] [music producer] [music industry] [producer memes]\n🎧 Talk – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nTalk is out now. link in bio to stream it\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
