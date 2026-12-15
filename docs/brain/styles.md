@@ -383,6 +383,16 @@ measured first ([[traps]]: measure a reel before copying it).
   vocals-drums-bass; 3 : 2 : 1 : 1). The lines follow it ("Start with the bass." / "Now only the drums.").
 - Knobs `ask` (the opening question; the freshness subject) and `accent` (ember, mint, coral).
 
+## oddone (8bit.tests; built 2026-12-15, no nightly target until Dylan has seen the sample)
+`studio/oddone_video.py`. A lettered and numbered grid (8 x 10) of little things all moving on the song's beat, and one
+that breaks the rule: `arrows` (a quarter turn a beat; one turns the other way), `clocks` (one runs backwards), `bars`
+(they jump on the beat; one jumps half a beat late). Drawn at 360 x 640 in our pixel font and shown at three times the
+size. At ~72%, on a beat, the rest dim, the odd one is boxed and its square is named ("IT WAS D4").
+- After screenshots Dylan sent (@looppuzzle, @mglitchlab). Those ask for the square in the comments; **we never do**
+  (CLAUDE.md: no engagement bait), so the answer is in the video. Do not add a "comment the square" line.
+- Knobs: `kind` (the subject), `field` (wave, swirl, rows, scatter: the starting angles), `palette`.
+- Going live: the campaign has one `captions.txt`; check how a second style's captions are picked before adding a target.
+
 ## lift (rotation.illusions; built 2026-12-15, no nightly target until Dylan has seen the sample)
 `studio/lift_video.py`. One ball, one straight path on the screen, two shadows (Kersten's ball-in-a-box). When the shadow
 stays under the ball it rolls away along the floor; when the shadow keeps to one level line it floats up into the air.

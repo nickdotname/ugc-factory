@@ -124,4 +124,9 @@ In order of expected return:
 8. **what.if.town / dylancantor23**: the planet format's interiors (the igloo room, everyone round a fire) and a low-poly
    Dylan living there; dylancantor23 is the one page allowed to show him.
 9. **The pages with no numbers** cannot be tuned until their tokens carry the insights scope ([[traps]]).
-
+- **Picture sort race** (algorithm.races; screenshots Dylan sent 2026-12-15 of @verycoolmango "CAN BOGO SORT WIN?", 70k
+  likes): a public-domain painting cut into 65,536 pixels and shuffled; two panels, each a different sort putting it
+  back (quick sort against bogo sort, with a shuffle counter and a line of commentary that changes). We only have
+  stills: get the reel itself and measure its pacing before building (`traps.md`). Paintings: the museum_zoom library.
+  It would be a new `topic` for `race_video.py`; sorts as bars sit at 213 a post against paths' 1,431, so a sort
+  needs this kind of picture to earn its place.
