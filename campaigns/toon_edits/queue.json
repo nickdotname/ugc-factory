@@ -42,9 +42,9 @@
         {
           "account": "toon_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-194b8271-a3af-4508-a8c4-0b66f8e758cf",
           "last_error": null,
           "scheduled_for": "2026-12-15T17:38:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "they drew every frame of this by hand\nvintage cartoons · rubber hose · classic animation · old cartoons\n🎧 Talk – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
