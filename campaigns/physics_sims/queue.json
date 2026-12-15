@@ -665,9 +665,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-62960ba8-df8b-418e-93da-190e53443d95",
           "last_error": null,
           "scheduled_for": "2026-12-15T19:17:30-05:00"
         }
@@ -676,7 +676,7 @@
         "instagram": "an object in a wind tunnel. the gusts come from the drums.\n🎧 Silver and Gold – @close__quarters #fluiddynamics #aerodynamics #simulation #physics #windtunnel\n\nlink in bio to stream Silver and Gold"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
