@@ -2,6 +2,7 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+<<<<<<< HEAD
 - 2026-12-15: **the motion illusion is the priority, and planet is live** (Dylan: "I want to start getting these new styles up
   and live... the illusion is a priority bc it's right now trending"). rotation.illusions: motion 3 a night (1 before),
   made first; the page 8 → 9 a day (illusion 7, depth 1, angle 1). what.if.town: planet un-paused, 1 a night; the page
@@ -11,6 +12,12 @@ Back to [[README]]. Newest first; one line per change worth remembering.
   drum stem sits at -29 dB from 0:30 to 0:55 and -20 dB where the kit plays (1:05-1:55); the -38 dB gate let the bleed
   through and its "hits" were the bass and guitar. Its nightly target is removed (a paused target is still made when
   studio.yml is dispatched for its campaign). Being rebuilt against the reference; see [[traps]].
+=======
+- 2026-12-15: **the two ASCII pages no longer share scenes** (Dylan: "ascii terminal and cinema are posting the same stuff").
+  ascii.cinema.tty's `cover` drew 27 scenes, 13 of them the code-drawn 3D scenes ascii.terminal.dreams posts from the same
+  renderer (rally, dragon, station, starry and saturn went out on both within days). Those 13 are retired on cinema
+  (`retire`, which also stops its stocked clips); cinema is the pictures: paintings, prints, NASA photographs.
+>>>>>>> origin/main
 - 2026-12-15: **`sides`, a new format for close__quarters (paused until Dylan has seen the sample)**, after a friend's reel
   that passed a million views as a trial reel ("pick a side, only move when it lights up"). `studio/sides_video.py` +
   `studio/planet/concert.py`: a crowd of sprouts split in two, each half lit by and jumping on the hits of its own stem,

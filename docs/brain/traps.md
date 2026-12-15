@@ -353,4 +353,7 @@ that answered 500 but did start its run).
 - **`paused: true` on a nightly target does not stop a dispatched run.** `studio.yml` with `campaign=<c>` makes that
   campaign's paused targets too (it is how a ready page gets its first fill). A style that has been turned down has no
   target at all.
+- **Two pages, one pool.** When a format is copied to a second page (`cover` → `cover_ascii`, 2026-12-08), split the
+  subjects at the same time. ascii.cinema.tty and ascii.terminal.dreams drew the same 13 scenes for a week: near-copies
+  on two linked accounts, which is what Instagram's originality ranking demotes, and two pages fishing one audience.
 

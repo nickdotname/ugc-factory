@@ -235,6 +235,12 @@ targets:
     # Band pieces (the EDUCATION cover, the dance cut-outs, the Paris video; heavily processed, face-checked) at most 1 in
     # every 4 of the page's videos (Dylan, 2026-12-07; CLAUDE.md): nightly sends CQ_EXCLUDE when the last 3 had one.
     cap: {scene: {options: [education, dance, paris], every: 4}}
+    # 2026-12-15 (Dylan: "ascii terminal and cinema are posting the same stuff"): they were. Thirteen of this page's 27
+    # scenes were the code-drawn 3D scenes @ascii.terminal.dreams posts four times a night from the same renderer
+    # (studio/cover_ascii_video.py): the same train, dragon and Saturn on two linked pages a day apart. Those are
+    # terminal's alone now; this page is the pictures (paintings, prints, NASA photographs, the capped band pieces).
+    # `retire` also stops the clips already made from being booked. tests/test_cover_art.py keeps the two pools apart.
+    retire: {scene: [crossing, spill, dragon, rally, station, saturn, lighthouse, tunnel, record, starry, wave, earthrise, nighttrain]}
     # 2026-12-08: Dylan saw the samples and said yes; the band pieces are on, capped as above.
     per_night: 2               # 1 until 2026-12-08: the new format gets two a day to learn from (campaigns/ascii_cinema/config.yaml)
     join: 16                   # 10-15 s pieces, like the reference (cover_video.py clamps to whole bars under 15.5 s)
