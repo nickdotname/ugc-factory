@@ -1770,6 +1770,78 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-15T08:32:54.370821Z",
+      "item_id": "1c4eafc7-649d-4624-93b7-7788d8331971",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the details are the whole point\n🎧 Hair of the Dog – @close__quarters #arthistory #museum #artdetails #oldart #closerlook",
+      "title": null,
+      "creative": "hair_of_the_dog",
+      "captions": {
+        "instagram": "the details are the whole point\n🎧 Hair of the Dog – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nHair of the Dog is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.332,
+        "anchor_y": 0.652,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-15T08:32:54.370821Z",
+      "item_id": "aee46e4d-f0ba-474d-8dd4-98e7f6192a47",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "old paintings, new tricks\n🎧 Full Ride – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
+      "title": null,
+      "creative": "full_ride",
+      "captions": {
+        "instagram": "old paintings, new tricks\n🎧 Full Ride – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nlink in bio to stream Full Ride"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.326,
+        "anchor_y": 0.589,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
