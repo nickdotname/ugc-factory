@@ -383,3 +383,18 @@ measured first ([[traps]]: measure a reel before copying it).
   vocals-drums-bass; 3 : 2 : 1 : 1). The lines follow it ("Start with the bass." / "Now only the drums.").
 - Knobs `ask` (the opening question; the freshness subject) and `accent` (ember, mint, coral).
 
+## ghost (rotation.illusions; sample with Dylan, no nightly target yet)
+`studio/ghost_video.py`. Words hidden in moving noise: readable only while the video plays, plain static in any still.
+After a reel Dylan sent (2026-12-15, "a font that AI can't read"), measured first.
+- **The reel** (720 wide, ~22 pictures a second): grain of about 2 px; the whole field slides down 2.4 px a picture and
+  right 0.5; the grain inside the letters slides up about 1.3; the letters themselves stay put; a single frame is
+  uniform.
+- **Ours** (1080 wide, 30 a second): 3 px cells on a 360-wide grid, every move a whole cell (never blurred); ground down
+  3 px a frame, letters' grain up 1.5, both right 0.6. Coin-flip cells, not clumps: clumped grain leaves a seam on the
+  letters' outline in every still (neighbours differed 51% of the time there against 37% elsewhere).
+- Four screens of words on beats: a question, the dare to pause, "gone", then **the song's title**. Scripts (knob
+  `script`, the subject): read, moves, secret, ghost. `tone`: the two greys' tint.
+- Measured on the encoded sample: a still's letters differ from its ground by under 1 of 255; the ground follows its
+  move 0.98 and the letters theirs 0.99, and still 0.94 / 0.95 after a 720p re-encode at 1.8 Mbit/s.
+- It gets more bits than other styles (CRF 20, up to 14 Mbit/s): a starved encoder smears grain.
+

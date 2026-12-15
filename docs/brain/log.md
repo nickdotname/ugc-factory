@@ -2,6 +2,9 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-15: **`ghost`: words hidden in moving noise, for rotation.illusions** (a reel Dylan sent: "a good style for
+  rotation illusions"). `studio/ghost_video.py`, built from the reel's measured motion (ground down, letters' grain up,
+  letters still); the last hidden word is the song's title. Sample sent; no nightly target until he has seen it.
 - 2026-12-15: **breakdown: a 3D look and four orders** (Dylan: "let's make sure the style gets varied a lot"; he liked the
   sprout crowd of the first stem video, "it just wasn't the right sound"). Knob `look`: `stage` (line art) or `sprouts`
   (`studio/planet/gig.py`, the same sections, sound and lines in 3D). Knob `order`: which part is heard alone first;
