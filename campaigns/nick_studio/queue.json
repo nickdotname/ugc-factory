@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T21:15:03.184692Z",
+  "generated_at": "2026-12-15T08:34:23.633118Z",
   "items": [
     {
       "id": "995b1150-8306-4c53-9041-750b0c355640",
@@ -39,6 +39,51 @@
       "posts": [],
       "captions": {
         "instagram": "one song from EDUCATION, word by word.\nHair of the Dog by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nHair of the Dog is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "d71c1982-4241-4346-b98f-d7cf0492913a",
+      "scheduled_for": "2026-12-15T18:00:00-05:00",
+      "rendered_at": "2026-12-15T08:34:23.633118Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-15/d71c1982-4241-4346-b98f-d7cf0492913a.mp4",
+      "caption": "one line at a time, inked on the vocal.\nSilver and Gold by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.421,
+        "anchor_y": 0.281,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "silver_and_gold",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "Silver and Gold — off EDUCATION by @close__quarters. save the album in bio so it comes back",
+      "caption_knobs": {},
+      "cover_at_ms": 6500,
+      "posts": [],
+      "captions": {
+        "instagram": "one line at a time, inked on the vocal.\nSilver and Gold by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nlink in bio to stream Silver and Gold"
       },
       "titles": {},
       "status": "pending",
