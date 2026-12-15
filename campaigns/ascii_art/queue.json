@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T08:33:03.900392Z",
+  "generated_at": "2026-12-15T22:30:22.632261Z",
   "items": [
     {
       "id": "69d055ed-0f17-4165-aa8d-c46de688e3da",
@@ -173,63 +173,6 @@
       "last_error": null
     },
     {
-      "id": "631b2dd0-065b-4a2c-8093-5d88f4c91d58",
-      "scheduled_for": "2026-12-10T12:50:00-05:00",
-      "rendered_at": "2026-12-09T08:32:37.173620Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-09/631b2dd0-065b-4a2c-8093-5d88f4c91d58.mp4",
-      "caption": "the train pulls in and stops on a bar line\n🎧 Passage (Waiting) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.344,
-        "anchor_y": 0.674,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "passage_waiting",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Passage (Waiting) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-caac0cfa-ee95-474c-abb2-4de31019ab2b",
-          "last_error": null,
-          "scheduled_for": "2026-12-15T12:50:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the train pulls in and stops on a bar line\n🎧 Passage (Waiting) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nPassage (Waiting) is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "06a22a0b-bec5-4e5a-9b25-cc57dbd20cc4",
       "scheduled_for": "2026-12-10T17:14:00-05:00",
       "rendered_at": "2026-12-10T19:54:15.687310Z",
@@ -396,63 +339,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "fecfd52f-2e01-4327-b4a4-b3d597759aa8",
-      "scheduled_for": "2026-12-11T15:02:00-05:00",
-      "rendered_at": "2026-12-11T08:32:41.399656Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-11/fecfd52f-2e01-4327-b4a4-b3d597759aa8.mp4",
-      "caption": "a scene rendered in characters you can type\nascii art · galaxy · generative art · creative coding\n🎧 Recess (Rewind) – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.444,
-        "anchor_y": 0.721,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Recess (Rewind) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 9500,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-007f1b20-e5fa-4ebd-8c1a-232e678d65bc",
-          "last_error": null,
-          "scheduled_for": "2026-12-15T15:02:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "a scene rendered in characters you can type\nascii art · galaxy · generative art · creative coding\n🎧 Recess (Rewind) – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nRecess (Rewind) is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -743,171 +629,6 @@
       "last_error": null
     },
     {
-      "id": "c436aea6-8d07-4d44-9e5a-b79b7363c9a6",
-      "scheduled_for": "2026-12-14T19:26:00-05:00",
-      "rendered_at": "2026-12-14T21:14:34.545716Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-14/c436aea6-8d07-4d44-9e5a-b79b7363c9a6.mp4",
-      "caption": "Earthrise (1968), Apollo 8, in ASCII\nredrawn in about forty lines of numpy, the code is underneath\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.303,
-        "anchor_y": 0.526,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-a02cd0de-a3bc-4364-b3fe-aefc87a02d03",
-          "last_error": null,
-          "scheduled_for": "2026-12-15T17:14:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "Earthrise (1968), Apollo 8, in ASCII\nredrawn in about forty lines of numpy, the code is underneath\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nTalk is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "063c7695-4ead-43d0-8de1-00fd1dfdbf25",
-      "scheduled_for": "2026-12-14T21:38:00-05:00",
-      "rendered_at": "2026-12-14T21:14:34.545716Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-14/063c7695-4ead-43d0-8de1-00fd1dfdbf25.mp4",
-      "caption": "a lighthouse in ASCII, every letter is a ray of light\nthe lamp turns once every two bars; the code is underneath\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
-      "title": null,
-      "parts": {
-        "hook": "hook_11.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.744,
-        "anchor_y": 0.607,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b3ee988c-359c-456c-bb5c-e270f8dcf1ab",
-          "last_error": null,
-          "scheduled_for": "2026-12-15T19:26:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "a lighthouse in ASCII, every letter is a ray of light\nthe lamp turns once every two bars; the code is underneath\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Evil Close Quarters"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "d767bc61-05e5-452b-8c4a-c936535de438",
-      "scheduled_for": "2026-12-15T12:50:00-05:00",
-      "rendered_at": "2026-12-14T21:14:34.545716Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-14/d767bc61-05e5-452b-8c4a-c936535de438.mp4",
-      "caption": "side A, in ASCII\nabout fifty lines of numpy, running under the picture\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
-      "title": null,
-      "parts": {
-        "hook": "hook_12.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.579,
-        "anchor_y": 0.707,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Won't Be the Same Again · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {},
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-cac12f9b-1270-44d2-80ad-7a2a68a3d345",
-          "last_error": null,
-          "scheduled_for": "2026-12-15T21:38:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "side A, in ASCII\nabout fifty lines of numpy, running under the picture\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Won't Be the Same Again: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "b9bf381e-586a-4f04-9493-2ad77aed61f1",
       "scheduled_for": "2026-12-15T15:02:00-05:00",
       "rendered_at": "2026-12-15T08:33:03.900392Z",
@@ -965,22 +686,204 @@
       "last_error": null
     },
     {
-      "id": "fd130f4a-aaea-4aa1-aa60-1a208d4a172e",
-      "scheduled_for": "2026-12-15T17:14:00-05:00",
-      "rendered_at": "2026-12-15T08:33:03.900392Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-15/fd130f4a-aaea-4aa1-aa60-1a208d4a172e.mp4",
-      "caption": "umbrellas from above in ASCII, one character at a time\na ripple opens under every step; about a hundred lines of numpy\n🎧 Subway Maintenance – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "id": "2ace1ea0-7954-4b05-92e1-9cb29579f083",
+      "scheduled_for": "2026-12-15T19:07:08.571428-05:00",
+      "rendered_at": "2026-12-15T22:30:22.632261Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-15/2ace1ea0-7954-4b05-92e1-9cb29579f083.mp4",
+      "caption": "the voxel count is real: that's how many blocks this is\n🎧 Suspended – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
       "title": null,
       "parts": {
-        "hook": "hook_05.mp4",
+        "hook": "hook_08.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.472,
-        "anchor_y": 0.558,
+        "anchor_x": 0.464,
+        "anchor_y": 0.452,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Suspended · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {
+        "instagram": "the voxel count is real: that's how many blocks this is\n🎧 Suspended – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Suspended: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "b13b0fff-25a5-4f59-ba94-8635b84ae139",
+      "scheduled_for": "2026-12-15T20:41:25.714285-05:00",
+      "rendered_at": "2026-12-15T22:30:22.632261Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-15/b13b0fff-25a5-4f59-ba94-8635b84ae139.mp4",
+      "caption": "a window seat on a night train, in ASCII\na winter town slides past the glass; the cat dozes, the tea steams\n🎧 Suspended – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.325,
+        "anchor_y": 0.505,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Suspended — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {
+        "instagram": "a window seat on a night train, in ASCII\na winter town slides past the glass; the cat dozes, the tea steams\n🎧 Suspended – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nSuspended is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "14ad6dcf-b8f4-4d38-850b-22d705edf60d",
+      "scheduled_for": "2026-12-15T22:15:42.857142-05:00",
+      "rendered_at": "2026-12-15T22:30:22.632261Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-15/14ad6dcf-b8f4-4d38-850b-22d705edf60d.mp4",
+      "caption": "Earthrise (1968), Apollo 8, in ASCII\nredrawn in about forty lines of numpy, the code is underneath\n🎧 Myth of Sisyphus – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.693,
+        "anchor_y": 0.662,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Myth of Sisyphus – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 5500,
+      "posts": [],
+      "captions": {
+        "instagram": "Earthrise (1968), Apollo 8, in ASCII\nredrawn in about forty lines of numpy, the code is underneath\n🎧 Myth of Sisyphus – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Myth of Sisyphus"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e6638a2c-5672-4307-a879-01c00191b273",
+      "scheduled_for": "2026-12-16T12:50:00-05:00",
+      "rendered_at": "2026-12-15T22:30:22.632261Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-15/e6638a2c-5672-4307-a879-01c00191b273.mp4",
+      "caption": "waiting for a train, in ASCII\nthe board over the platform says how many bars are left\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.562,
+        "anchor_y": 0.342,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Talk · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {},
+      "cover_at_ms": 7000,
+      "posts": [],
+      "captions": {
+        "instagram": "waiting for a train, in ASCII\nthe board over the platform says how many bars are left\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Talk: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "f4ae426f-7b08-4650-8d47-a32b6e4b5892",
+      "scheduled_for": "2026-12-16T14:24:17.142857-05:00",
+      "rendered_at": "2026-12-15T22:30:22.632261Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-15/f4ae426f-7b08-4650-8d47-a32b6e4b5892.mp4",
+      "caption": "tennis under floodlights, in ASCII\nthe ball is the only yellow thing in 7,200 letters\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_14.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.666,
+        "anchor_y": 0.448,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -991,30 +894,65 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "subway_maintenance",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Subway Maintenance – @close__quarters (EDUCATION, out now)",
+      "first_comment": "♪ Won't Be the Same Again — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-43d14684-a40c-4ed4-a4c6-eb5bfd725ddd",
-          "last_error": null,
-          "scheduled_for": "2026-12-16T12:50:00-05:00"
-        }
-      ],
+      "cover_at_ms": 4500,
+      "posts": [],
       "captions": {
-        "instagram": "umbrellas from above in ASCII, one character at a time\na ripple opens under every step; about a hundred lines of numpy\n🎧 Subway Maintenance – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Subway Maintenance"
+        "instagram": "tennis under floodlights, in ASCII\nthe ball is the only yellow thing in 7,200 letters\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "f568e120-83d3-49c8-9b0d-15a20bca4979",
+      "scheduled_for": "2026-12-16T15:58:34.285714-05:00",
+      "rendered_at": "2026-12-15T22:30:22.632261Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-15/f568e120-83d3-49c8-9b0d-15a20bca4979.mp4",
+      "caption": "a lighthouse at night, in ASCII\nabout sixty lines of numpy, running under the picture\n🎧 Suspended – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.481,
+        "anchor_y": 0.432,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Suspended – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 3000,
+      "posts": [],
+      "captions": {
+        "instagram": "a lighthouse at night, in ASCII\nabout sixty lines of numpy, running under the picture\n🎧 Suspended – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Suspended"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
