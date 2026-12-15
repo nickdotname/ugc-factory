@@ -99,9 +99,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7f91a9fe-e3d3-437a-942b-be7c4275f24a",
           "last_error": null,
           "scheduled_for": "2026-12-15T17:35:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "ASCII cover art for Talk — Close Quarters\nevery frame typed by the Python underneath\nascii cover art · album cover · ascii art · creative coding\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
