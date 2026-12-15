@@ -62,6 +62,8 @@ def test_facts_are_measured(BV):
                 assert len(a) <= 34 and len(b) <= 44 and not BAIT.search(a + ' ' + b)
     assert BV.lines_for(dict(four=False, between=False, with_kick=0.0), [])['DRUMS'][0][0] != 'The kick lands on every beat.'
     assert 'stays put' not in BV.lines_for(dict(four=False, between=False, with_kick=0.0), [])['BASS'][0][1]      # said only of a kick that is on every beat
+    L = BV.lines_for(dict(four=True, between=True, with_kick=0.0), ['BASS', 'DRUMS', 'VOCALS'])                      # the lines follow the order the parts are heard
+    assert L['BASS'][0][0] == 'Start with the bass.' and L['DRUMS'][0][0] == 'Now only the drums.' and L['VOCALS'][0][0] == 'Then the voice, alone.'
 
 
 def test_no_full_quality_stems_no_video(BV, monkeypatch, tmp_path):
@@ -79,9 +81,9 @@ def vid(BV, tmp_path_factory):
         y, sr = sf.read(str(REPO / "studio" / "songs" / "talk" / "stems" / (stem + ".ogg")), start=48 * 22050, stop=98 * 22050)
         y = y if y.ndim == 1 else y.mean(1); sf.write(str(d / (stem + ".flac")), np.repeat(np.repeat(y, 2)[:, None], 2, 1), 44100)
     (d / "meta.json").write_text(json.dumps({"start": 48.0, "seconds": 50.0}))
-    os.environ['CQ_HIFI'] = str(root)
+    os.environ['CQ_HIFI'] = str(root); BV.K.FORCED.update(order='drums-bass-vocals', look='stage')
     try: return BV.Video(str(REPO / "studio" / "songs" / "talk"), 3, 52.0, 80.0)
-    finally: os.environ.pop('CQ_HIFI', None)
+    finally: os.environ.pop('CQ_HIFI', None); BV.K.FORCED.pop('order', None); BV.K.FORCED.pop('look', None)
 
 
 def test_every_cut_is_on_a_bar_line_and_the_order_is_the_story(BV, vid):
@@ -159,4 +161,20 @@ def test_the_band_page_makes_one_a_night_and_it_is_never_cut(BV):
         assert "{name} – Close Quarters" in d.body and not BAIT.search(d.body) and "?" not in d.body and len(re.findall(r"(?<![\w#])#\w+", d.body)) <= 5
     wf = (REPO / ".github" / "workflows" / "studio.yml").read_text(encoding="utf-8")
     assert 'python -m venv "$HOME/.sep"' in wf and 'CQ_SEPARATOR=' in wf            # the separator never shares the renderers' packages
+
+
+def test_the_other_orders_and_the_3d_look_use_the_same_cut(BV, vid, tmp_path_factory):
+    hd = os.path.dirname(vid.hd); os.environ['CQ_HIFI'] = hd
+    try:
+        for order in BV.ORDERS:
+            BV.K.FORCED.update(order=order, look='stage'); v = BV.Video(str(REPO / "studio" / "songs" / "talk"), 3, 52.0, 80.0)
+            assert [m for m, _a, _b in v.sections][1:-1] == [x.upper() for x in order.split('-')] and v.lines[v.parts[0]][0][0].startswith('Start with')
+        BV.K.FORCED.update(order='drums-bass-vocals', look='stage'); v = BV.Video(str(REPO / "studio" / "songs" / "talk"), 3, 52.0, 80.0)
+    finally:
+        os.environ.pop('CQ_HIFI', None); BV.K.FORCED.pop('order', None); BV.K.FORCED.pop('look', None)
+    plan = v.plan3d([0, v.sections[1][1] + 40, v.sections[2][1] + 60, v.n - 20])
+    assert (plan['w'], plan['h']) == (270, 480) and all(set(f) == {'i', 'accent', 'light', 'hop', 'sway', 'up', 'bass', 'drum', 'voice', 'cam'} for f in plan['frames'])
+    drums, bass = plan['frames'][1], plan['frames'][2]
+    assert drums['bass'] == 0 and drums['voice'] == 0 and abs(drums['cam'][0]) < 1e-6 and drums['cam'][1] > 0.9     # only the drums play, the camera is on the kit
+    assert bass['drum'] == 0 and bass['hop'][0] < 0 and bass['cam'][0] == BV.STAND['BASS']                           # nobody jumps to a bass alone
 

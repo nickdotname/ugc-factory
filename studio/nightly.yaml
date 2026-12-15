@@ -63,6 +63,9 @@ targets:
     # (full-quality stems separated for the video's own stretch, studio/hifi.py: the studio job installs the separator in
     # its own virtualenv). Dylan saw the Talk sample: "This one looks very good!". Posts as a trial reel like everything
     # on this account. Songs with no kit or no bass (the instrumentals) are skipped by the renderer itself.
+    # 2026-12-15: two looks (`look`: the line-art stage Dylan approved; `sprouts`, the same show in 3D, studio/planet/gig.py)
+    # and four orders (`order`). The 3D look waits here until he has seen its sample: take `sprouts` off this list then.
+    retire: {look: [sprouts]}
     per_night: 1
     join: 20                  # only where the renderer starts looking: it cuts its own 17-26 s of whole bars (its reference runs 27 s and is watched for 24)
   # `sides` (studio/sides_video.py, "pick a side": a crowd split in two by stem) has no target here on purpose: Dylan
