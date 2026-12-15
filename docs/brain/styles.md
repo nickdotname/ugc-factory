@@ -341,3 +341,28 @@ trial reel passed a million views: a crowd in two colours, each half moving to o
 - ~2 s a picture at 270 x 480, 15 pictures a second: about 8 minutes a video on two cores. Exits 3 without bpy, under
   11 s, or where no two stems take turns.
 
+## breakdown (close__quarters; sample with Dylan, no nightly target yet)
+`studio/breakdown_video.py` + `studio/stage2d.py`. A song taken apart in front of a crowd: the full mix, the drums alone,
+the bass alone, the voice alone, everything back. Built after `sides` was turned down, this time from the reference
+measured first ([[traps]]: measure a reel before copying it).
+- **The reference** (a friend's reel, a house producer, 31 s, 720 x 1280): 81% of the frame under 40 of 255, the scene's
+  mean 26; a title top left (artist tiny and spaced above it), a rule, a mode label with a dot (FULL MIX / BEAT /
+  BASS) in the mode's colour; the scene letterboxed between 22% and 65% of the height in pixel line art (a DJ from
+  behind, a crowd to the horizon, a truss, fans of beams, a label on a leader line pointing at what is sounding); a
+  two-row caption (white, then the mode's colour); a progress line at 78%. Sound: full mix 0-2.3 s, drums alone to
+  9 s, bass alone to 16 s (5-10 kHz falls to -60 dB), full mix to 27 s, an end card. The crowd moves by under a pixel
+  at 360 wide, with a period of one beat; the motion you notice is the camera, which moves when the mode changes.
+- **Ours**: the band from behind (bass, drums, a mic and guitar), the same page. Bars: 1 full, 3 drums, 3 bass, 2 voice
+  (only where it plays), 3 full; every cut on a bar line. The camera goes to the player whose part is alone, a tag
+  draws in, the crowd answers that part only: a dip on each kick, a sway that flips on each bass note, hands going up
+  under the voice, a jump on the kick when everything is back.
+- **The sound is the point.** A solo is the full-quality stem itself (44.1 kHz stereo, lifted at most 10 dB towards the
+  full mix), never the repo's 22 kHz stems; no full-quality stems, no video. The first sample's came from htdemucs_ft
+  on the master (26 s takes ~2 min on two cores; the four stems sum back to the master within -33 dB).
+- **The analysis** (what `sides` got wrong): a part counts as playing only within 6 dB of its own loud level in the
+  song, and only if that level is within 14 dB of the song's loudest stem; hits come from the Ableton project where
+  the song has one. The lines say what was measured (`facts`): Talk's kick is on every beat and its hats between.
+- Measured on the Talk sample: 72% of the frame under 40; crowd flow per frame at 360 wide: drums 0.19 px vertical,
+  bass 0.29 px sideways, the last full mix 0.44 px vertical (the reference: 0.07-0.5).
+- Knobs: `ask` (the opening question), `accent` (ember, mint, coral). 22 s to render a 24 s video on two cores.
+

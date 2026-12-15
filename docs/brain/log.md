@@ -2,6 +2,11 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-15: **`breakdown`: the stem format rebuilt from the measured reference** (after `sides` was turned down). A song taken
+  apart one part at a time, the sound rebuilt from full-quality stems so each part is really heard alone, on a page and
+  in pixel line art measured from the friend's reel (`studio/breakdown_video.py`, `studio/stage2d.py`). A part is
+  soloed only where it is truly playing (against its own level in the song); hits from the Ableton project. Sample on
+  Talk sent to Dylan; no nightly target until he approves and the full-quality stems job exists. See [[styles]].
 <<<<<<< HEAD
 - 2026-12-15: **the motion illusion is the priority, and planet is live** (Dylan: "I want to start getting these new styles up
   and live... the illusion is a priority bc it's right now trending"). rotation.illusions: motion 3 a night (1 before),
