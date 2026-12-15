@@ -2,6 +2,18 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-15: **`sides`, a new format for close__quarters (paused until Dylan has seen the sample)**, after a friend's reel
+  that passed a million views as a trial reel ("pick a side, only move when it lights up"). `studio/sides_video.py` +
+  `studio/planet/concert.py`: a crowd of sprouts split in two, each half lit by and jumping on the hits of its own stem,
+  a tally per side, everybody on the beat at the end. The first cut's two halves lit together (overhead area lights);
+  one spotlight per half fixed it. See [[styles]].
+- 2026-12-15: **the trial lane** (Dylan: ascii.terminal.dreams, physics.bounce.lab and tiny.code.loops now have trial reels,
+  and "this all sounds great" to 2 a day of experiments on top). `studio/nightly.yaml` targets take `trial: true` (every
+  video of the target) or `trial: {knob: [options]}` (only those that drew one); nightly.py `lane` writes the recipe's
+  plan.trial, which the posting core already reads (`_trial_clips`). tiny.code.loops: 5 → 7 a day, the two extra always
+  from the six new programs, and any video of a new program is a trial. physics.bounce.lab: marble and smoke are trials
+  (still 8 a day). ascii.terminal.dreams: nothing experimental exists yet, so its lane opens with its next new look.
+  Trial reels do report views (118 of the band's 121 have figures), so the learner still sees them.
 - 2026-12-15: **planet: a scenario and a room for every world** (Dylan: the one planet "looks great", but each planet needs its
   own scenes). `studio/planet/scenes.py`: snowman and sled / campfire / oasis / marshmallows over lava / gumdrop
   trampolines / beach ball on the ground; cake / soup / gold / s'mores / cupcake / goldfish at home; day skies for the

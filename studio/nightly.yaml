@@ -58,6 +58,11 @@ targets:
     style: cover_band
     per_night: 1               # 2026-12-07 (Dylan): an extra style beside lofi; campaigns/cq_band style_quota {lofi: 1, cover_band: 1}
     join: 16
+  - campaign: cq_band       # close__quarters, 2026-12-15 (after a friend's reel that passed a million views as a trial reel): "pick a
+    style: sides              # side": a crowd split in two, each half jumps only on its own stem's hits (studio/sides_video.py, studio/planet/concert.py)
+    paused: true              # until Dylan has seen the sample (a new format goes live only after its sample is looked at)
+    per_night: 1
+    join: 15
   - campaign: cq_producer   # dylancantor23: the same music-video clips (band footage is allowed here), as trial reels
     style: mv
     per_night: 0               # 1 from 2026-11-28 to 12-06; dylancantor23 is 1 a day now (producer), this stock stays bookable
@@ -143,10 +148,12 @@ targets:
     join: 30
   - campaign: physics_sims  # 2026-12-13 trial (studio/marble_video.py): marbles rain into a hidden animal, a 2048 number doubling to 8,192
     style: marble
+    trial: true                # 2026-12-15: the page's trial lane (nightly.py `lane`): an experiment goes to non-followers first
     per_night: 1               # one a night to start; read a week of watch/saves, then dial up or drop
     join: 30
   - campaign: physics_sims  # 2026-12-13 seasonal (studio/smoke_video.py): Santa & Navier-Stokes, a blocked-flue smoke sim. Retire after the holidays.
     style: smoke
+    trial: true                # 2026-12-15: trial lane, like marble
     per_night: 1
     join: 30
   - campaign: ascii_art     # the ASCII account: 3D scenes drawn in letters, with their code (scene and look are knobs)
@@ -207,10 +214,15 @@ targets:
     # sort, heart). Two of the five a night stay the proven winners (3 until 12-14); the other three are the learner's,
     # which tries what it has no numbers for first. (A mix group can only name programs already on recipes.json's menu,
     # and the menu learns the new ones from their first render.)
-    mix: {program: {'seeds|plasma|tiles|metaballs': 2}}
-    # nightly.py window_of now caps the no-repeat window at live programs - per_night (8 live - 5 = 3), so 5 a night
+    # 2026-12-15 (Dylan: the page now has trial reels): the trial lane. Two more a night, always from the six new
+    # programs, and every video that draws one of them goes out as a trial reel (shown to non-followers, joins the
+    # profile by itself if it does well: nightly.py `lane`). Take a program off the `trial` list once its numbers say
+    # it belongs with the winners; put the next new ones on it.
+    mix: {program: {'seeds|plasma|tiles|metaballs': 2, 'julia|voronoi|kaleido|flow|sort|heart': 2}}
+    trial: {program: [julia, voronoi, kaleido, flow, sort, heart]}
+    # nightly.py window_of now caps the no-repeat window at live programs - per_night, so several a night
     # no longer collapses to one (the reason this was 2).
-    per_night: 5               # 2026-12-06 review (account median ~1,480): 2 until 12-06, 3 until 2026-11-28, 5 until 2026-11-26
+    per_night: 7               # 2026-12-15: 5 + the trial lane's 2. 5 from 2026-12-06 (account median ~1,480): 2 until 12-06, 3 until 2026-11-28, 5 until 2026-11-26
     join: 30
   - campaign: ascii_cinema  # ascii.cinema.tty until 2026-12-07: bright public-domain footage as coloured ASCII in a terminal (studio/cinema_video.py)
     style: cinema
