@@ -90,3 +90,11 @@ def test_two_pictures_draw_where_blender_is(PV, vid):
     assert np.array_equal(a[0:4, 0:4], np.repeat(np.repeat(a[0:1, 0:1], 4, 0), 4, 1))    # hard pixels: every dot is 4 x 4
     assert len(vid.meta['0']) == 4 and all(0.05 < x < 0.95 and 0.1 < y < 0.9 for x, y, _r in vid.meta['0'])   # four worlds on the grid
     assert b[600:1500].std() > 25                                                 # a lit room, not a flat picture
+
+
+def test_nightly_never_cuts_a_planet_short():
+    """2026-12-15: its first night on the server drew the 6-9 s loop ("8.7 s is too short for six shots") and made nothing."""
+    src = (REPO / "studio" / "nightly.py").read_text(encoding="utf-8")
+    whole = re.search(r"^WHOLE = \{([^}]*)\}", src, re.M).group(1)
+    assert "'planet'" in whole
+
