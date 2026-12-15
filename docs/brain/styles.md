@@ -383,6 +383,19 @@ measured first ([[traps]]: measure a reel before copying it).
   vocals-drums-bass; 3 : 2 : 1 : 1). The lines follow it ("Start with the bass." / "Now only the drums.").
 - Knobs `ask` (the opening question; the freshness subject) and `accent` (ember, mint, coral).
 
+## oddone (8bit.tests; built 2026-12-15, no nightly target until Dylan has seen the sample)
+`studio/oddone_video.py`. A lettered and numbered grid (8 x 10) of little things all moving on the song's beat, and one
+that breaks the rule: `arrows` (a quarter turn a beat; one turns the other way), `clocks` (one runs backwards), `bars`
+(they jump on the beat; one jumps half a beat late). Drawn at 360 x 640 in our pixel font and shown at three times the
+size. "FIND IT BEFORE IT LOOPS".
+- **The answer is never shown** (Dylan, 2026-12-15: people should watch again and talk about it). The video is cut to
+  whole four-beat bars, so the grid ends exactly as it began and the loop has no seam. The answer is in the recipe's
+  `plan.answer` for us, never drawn.
+- After screenshots Dylan sent (@looppuzzle, @mglitchlab). Those add "comment the square"; **ours has no such line**
+  (CLAUDE.md: no engagement bait). Changing that is the operators' call, not a renderer tweak.
+- Knobs: `kind` (the subject), `field` (wave, swirl, rows, scatter: the starting angles), `palette`.
+- Going live: the campaign has one `captions.txt`; check how a second style's captions are picked before adding a target.
+
 ## lift (rotation.illusions; built 2026-12-15, no nightly target until Dylan has seen the sample)
 `studio/lift_video.py`. One ball, one straight path on the screen, two shadows (Kersten's ball-in-a-box). When the shadow
 stays under the ball it rolls away along the floor; when the shadow keeps to one level line it floats up into the air.
