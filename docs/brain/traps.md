@@ -336,3 +336,12 @@ surface** (procedural shader nodes cost nothing), **a designed character** with 
 list**: five or six shots of 2 to 3 s, each with something happening in it, cut on beats. Render small and at 15 pictures
 a second and scale up with hard pixels: it is the look, and it is what makes Cycles affordable.
 
+
+## GitHub's backup cron started the 08:30 render twice (2026-12-15)
+publish.yml is the clock: only a run in the first 5 minutes of a quarter-hour starts that slot's job, and GitHub's
+backup runs (cron :08, :23, :38, :53) were assumed to land outside those windows. On 12-15 the :23 backup started at
+08:31, inside the 08:30 slot, so render.yml was dispatched at 08:30 and again at 08:31. The second run queued behind
+the first (same concurrency group), then 26 of its jobs failed to rebase their push; nothing was double-booked
+(render is demand-driven, top-up holds a video once per account), but the same drift at 06:45 would run studio twice.
+Fix: the clock skips a job whose workflow already has a run created in the last 10 minutes (also covers a dispatch
+that answered 500 but did start its run).
