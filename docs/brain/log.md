@@ -2,6 +2,8 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-15: **`still`, `lift` and `oddone` live** (Dylan on the three samples: "They're all good"). rotation.illusions 12 a
+  day (+ still 1, lift 1); 8bit.tests 5 a day (tests 3 + oddone 2, its own caption bank). First ones post 12-16.
 - 2026-12-15: **`oddone`** (`studio/oddone_video.py`, 8bit.tests): one arrow / clock / bar in a grid breaks the beat's
   rule; the answer is never shown and the video loops without a seam (Dylan: watch again), with no comment-ask line;
   registered, no target until Dylan has seen the sample.
