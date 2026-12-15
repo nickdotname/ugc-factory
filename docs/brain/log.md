@@ -2,6 +2,9 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-15: **`ghost`: words hidden in moving noise, for rotation.illusions** (a reel Dylan sent: "a good style for
+  rotation illusions"). `studio/ghost_video.py`, built from the reel's measured motion (ground down, letters' grain up,
+  letters still); the last hidden word is the song's title. Sample sent; no nightly target until he has seen it.
 - 2026-12-15: **`breakdown` is live on close__quarters** (Dylan on the Talk sample: "This one looks very good!"). One a night,
   the page 2 → 3 a day (`style_quota {lofi: 1, cover_band: 1, breakdown: 1}`). `studio/hifi.py` separates each video's
   own stretch into full-quality stems when it is made (nothing stored); the studio job gets the separator in its own
