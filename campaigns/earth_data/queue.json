@@ -213,9 +213,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-bcd926f1-7bc0-4779-9637-ee7310d9c9d5",
           "last_error": null,
           "scheduled_for": "2026-12-16T16:59:00-05:00"
         }
@@ -224,7 +224,7 @@
         "instagram": "air traffic, drawn from open data\n🎧 Talk – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
