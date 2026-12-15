@@ -42,9 +42,9 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-8966c183-9ad2-4be6-8835-a702c1293e28",
           "last_error": null,
           "scheduled_for": "2026-12-15T12:33:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "it gets faster when the drums do\n🎧 Hair of the Dog – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Hair of the Dog"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
