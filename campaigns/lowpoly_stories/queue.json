@@ -38,12 +38,22 @@
         "kw": "line"
       },
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "lowpoly_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-15T16:09:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "what if the label's tower grew with every part of your 360 deal\nproducer problems, one little town at a time\nbedroom producer · independent musician · music industry jokes · what if\n🎧 Silver and Gold – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nlink in bio to stream Silver and Gold\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -85,7 +95,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "lowpoly_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "what if the town flooded a little with every unanswered demo email\nmaking music: the low-poly documentary\n[bedroom producer] [independent musician] [music industry jokes] [what if]\n🎧 Talk – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nstream Talk: link in bio\n\nvoice: ai narration"
       },
@@ -130,7 +150,17 @@
       "first_comment": "song: Silver and Gold by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {},
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "lowpoly_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "four tiny planets. the cursor picks one\n🎧 Silver and Gold – @close__quarters #lowpoly #tinyplanet #retrogames #cozy #3dart\n\nSilver and Gold is out now. link in bio to stream it"
       },
