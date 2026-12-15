@@ -38,12 +38,22 @@
         "kw": "brackets"
       },
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-15T12:24:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "simulated grain by grain. nothing here is real except the music\n[satisfying] [relaxing video] [3d simulation] [creative coding]\n🎧 Suspended – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nSuspended is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -85,7 +95,17 @@
         "kw": "line"
       },
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "scooped, swirled or poured: the dish always comes back\noddly satisfying · satisfying video · simulation · generative art\n🎧 Subway Maintenance – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Subway Maintenance"
       },
@@ -132,7 +152,17 @@
         "kw": "none"
       },
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "simulated grain by grain. nothing here is real except the music\n🎧 Evil Close Quarters – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Evil Close Quarters: link in bio"
       },
@@ -179,7 +209,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a visual representation of the healing power of time\n[satisfying] [relaxing video] [3d simulation] [creative coding]\n🎧 Evil Close Quarters – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
@@ -226,7 +266,17 @@
         "kw": "line"
       },
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "scooped, swirled or poured: the dish always comes back\nsatisfying · relaxing video · 3d simulation · creative coding\n🎧 Recess (Rewind) – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Recess (Rewind)"
       },
@@ -273,7 +323,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 4500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the comb never hurries\n[satisfying] [relaxing video] [3d simulation] [creative coding]\n🎧 Subway Maintenance – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Subway Maintenance: link in bio"
       },
