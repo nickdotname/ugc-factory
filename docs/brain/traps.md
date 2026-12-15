@@ -345,3 +345,7 @@ the first (same concurrency group), then 26 of its jobs failed to rebase their p
 (render is demand-driven, top-up holds a video once per account), but the same drift at 06:45 would run studio twice.
 Fix: the clock skips a job whose workflow already has a run created in the last 10 minutes (also covers a dispatch
 that answered 500 but did start its run).
+- **Two pages, one pool.** When a format is copied to a second page (`cover` → `cover_ascii`, 2026-12-08), split the
+  subjects at the same time. ascii.cinema.tty and ascii.terminal.dreams drew the same 13 scenes for a week: near-copies
+  on two linked accounts, which is what Instagram's originality ranking demotes, and two pages fishing one audience.
+

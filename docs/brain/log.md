@@ -2,6 +2,10 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-15: **the two ASCII pages no longer share scenes** (Dylan: "ascii terminal and cinema are posting the same stuff").
+  ascii.cinema.tty's `cover` drew 27 scenes, 13 of them the code-drawn 3D scenes ascii.terminal.dreams posts from the same
+  renderer (rally, dragon, station, starry and saturn went out on both within days). Those 13 are retired on cinema
+  (`retire`, which also stops its stocked clips); cinema is the pictures: paintings, prints, NASA photographs.
 - 2026-12-15: **`sides`, a new format for close__quarters (paused until Dylan has seen the sample)**, after a friend's reel
   that passed a million views as a trial reel ("pick a side, only move when it lights up"). `studio/sides_video.py` +
   `studio/planet/concert.py`: a crowd of sprouts split in two, each half lit by and jumping on the hits of its own stem,
