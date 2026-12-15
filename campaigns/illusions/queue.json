@@ -156,9 +156,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d71c7993-1e5a-4687-bdd7-a150336a184e",
           "last_error": null,
           "scheduled_for": "2026-12-16T14:46:40-05:00"
         }
@@ -167,7 +167,7 @@
         "instagram": "you are not seeing what is on the screen\n[optical illusions] [visual perception] [psychology] [illusion]\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
