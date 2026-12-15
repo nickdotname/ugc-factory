@@ -213,9 +213,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-caac0cfa-ee95-474c-abb2-4de31019ab2b",
           "last_error": null,
           "scheduled_for": "2026-12-15T12:50:00-05:00"
         }
@@ -224,7 +224,7 @@
         "instagram": "the train pulls in and stops on a bar line\n🎧 Passage (Waiting) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nPassage (Waiting) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
