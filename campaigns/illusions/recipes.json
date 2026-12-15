@@ -3751,6 +3751,288 @@
    },
    "lyrics_proven": false,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_illusion_810943.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "illusion",
+   "seed": 810943,
+   "window": [
+    125.03,
+    136.49
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "motion",
+    "phase": "secs",
+    "hidden": "deer",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "set",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.85,
+    "bass": 0.23,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_illusion_33383.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 33383,
+   "window": [
+    86.65,
+    93.51
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "motion",
+    "phase": "secs",
+    "hidden": "cat",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "set",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.51,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_illusion_331799.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "illusion",
+   "seed": 331799,
+   "window": [
+    119.28,
+    141.91
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "motion",
+    "phase": "secs",
+    "hidden": "deer",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "set",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.76,
+    "bass": 0.77,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_depth_846876.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "depth",
+   "seed": 846876,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": null,
+   "knobs": {
+    "shape": "8",
+    "kind": "round",
+    "texture": "ember",
+    "repeat": "128",
+    "pulse": "on",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "set",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_depth_223765.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "depth",
+   "seed": 223765,
+   "window": [
+    130.4,
+    149.97
+   ],
+   "plan": null,
+   "knobs": {
+    "shape": "fish",
+    "kind": "round",
+    "texture": "moss",
+    "repeat": "120",
+    "pulse": "off",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "set",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_depth_633635.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "depth",
+   "seed": 633635,
+   "window": [
+    11.6,
+    34.43
+   ],
+   "plan": null,
+   "knobs": {
+    "shape": "moon",
+    "kind": "round",
+    "texture": "reef",
+    "repeat": "128",
+    "pulse": "off",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "set",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.67,
+    "bass": 0.78,
+    "other": 0.69
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_angle_50666.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "angle",
+   "seed": 50666,
+   "window": [
+    184.5,
+    206.47
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "triangle",
+    "orient": "b",
+    "palette": "slate",
+    "turn": "right",
+    "size": "6",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "set",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.66,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "talk",
+   "file": "talk_s06_angle_56231.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "angle",
+   "seed": 56231,
+   "window": [
+    117.82,
+    140.08
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "triangle",
+    "orient": "d",
+    "palette": "mint",
+    "turn": "left",
+    "size": "4",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "set",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.88,
+    "bass": 0.78,
+    "other": 0.41
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "suspended",
+   "file": "suspended_s04_angle_672067.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "angle",
+   "seed": 672067,
+   "window": [
+    72.44,
+    94.21
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "triangle",
+    "orient": "e",
+    "palette": "mint",
+    "turn": "left",
+    "size": "6",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "set",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.67,
+    "bass": 0.49,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
