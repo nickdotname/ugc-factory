@@ -270,9 +270,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e74312b1-22cb-4212-8177-82bccafc4433",
           "last_error": null,
           "scheduled_for": "2026-12-15T19:44:00-05:00"
         }
@@ -281,7 +281,7 @@
         "instagram": "scooped, swirled or poured: the dish always comes back\nsatisfying · relaxing video · 3d simulation · creative coding\n🎧 Recess (Rewind) – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
