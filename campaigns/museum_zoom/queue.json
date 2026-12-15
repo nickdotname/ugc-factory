@@ -264,9 +264,9 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d7c2794c-3b1e-484f-93df-ba4c852b078f",
           "last_error": null,
           "scheduled_for": "2026-12-15T19:32:00-05:00"
         }
@@ -275,7 +275,7 @@
         "instagram": "the details are the whole point\n🎧 Hair of the Dog – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nHair of the Dog is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
