@@ -99,9 +99,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-4466528c-b897-483d-a08d-d44e4661ba9d",
           "last_error": null,
           "scheduled_for": "2026-12-15T13:42:30-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "your brain made a decision here without asking you\n🎧 Fixation – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Fixation"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
