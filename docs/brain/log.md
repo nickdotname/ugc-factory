@@ -2,10 +2,18 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-15: **`breakdown` is live on close__quarters** (Dylan on the Talk sample: "This one looks very good!"). One a night,
+  the page 2 → 3 a day (`style_quota {lofi: 1, cover_band: 1, breakdown: 1}`). `studio/hifi.py` separates each video's
+  own stretch into full-quality stems when it is made (nothing stored); the studio job gets the separator in its own
+  virtualenv. The playing rule now judges each part where it is heard alone and searches the whole song.
+- 2026-12-15: **`breakdown`: the stem format rebuilt from the measured reference** (after `sides` was turned down). A song taken
+  apart one part at a time, the sound rebuilt from full-quality stems so each part is really heard alone, on a page and
+  in pixel line art measured from the friend's reel (`studio/breakdown_video.py`, `studio/stage2d.py`). A part is
+  soloed only where it is truly playing (against its own level in the song); hits from the Ableton project. Sample on
+  Talk sent to Dylan; no nightly target until he approves and the full-quality stems job exists. See [[styles]].
 - 2026-12-15: **planet is never cut short.** Its first run on the server drew the 6-9 s loop ("8.7 s is too short for six
   shots") and made nothing; `planet` joins nightly.py `WHOLE`. A new style that needs its whole stretch goes in `WHOLE`
   (or `STORY`) the day it gets a target.
-<<<<<<< HEAD
 - 2026-12-15: **the motion illusion is the priority, and planet is live** (Dylan: "I want to start getting these new styles up
   and live... the illusion is a priority bc it's right now trending"). rotation.illusions: motion 3 a night (1 before),
   made first; the page 8 → 9 a day (illusion 7, depth 1, angle 1). what.if.town: planet un-paused, 1 a night; the page
@@ -15,12 +23,10 @@ Back to [[README]]. Newest first; one line per change worth remembering.
   drum stem sits at -29 dB from 0:30 to 0:55 and -20 dB where the kit plays (1:05-1:55); the -38 dB gate let the bleed
   through and its "hits" were the bass and guitar. Its nightly target is removed (a paused target is still made when
   studio.yml is dispatched for its campaign). Being rebuilt against the reference; see [[traps]].
-=======
 - 2026-12-15: **the two ASCII pages no longer share scenes** (Dylan: "ascii terminal and cinema are posting the same stuff").
   ascii.cinema.tty's `cover` drew 27 scenes, 13 of them the code-drawn 3D scenes ascii.terminal.dreams posts from the same
   renderer (rally, dragon, station, starry and saturn went out on both within days). Those 13 are retired on cinema
   (`retire`, which also stops its stocked clips); cinema is the pictures: paintings, prints, NASA photographs.
->>>>>>> origin/main
 - 2026-12-15: **`sides`, a new format for close__quarters (paused until Dylan has seen the sample)**, after a friend's reel
   that passed a million views as a trial reel ("pick a side, only move when it lights up"). `studio/sides_video.py` +
   `studio/planet/concert.py`: a crowd of sprouts split in two, each half lit by and jumping on the hits of its own stem,

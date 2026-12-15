@@ -341,3 +341,35 @@ trial reel passed a million views: a crowd in two colours, each half moving to o
 - ~2 s a picture at 270 x 480, 15 pictures a second: about 8 minutes a video on two cores. Exits 3 without bpy, under
   11 s, or where no two stems take turns.
 
+## breakdown (close__quarters; live 2026-12-15, 1 a night, a trial reel like everything on that page)
+`studio/breakdown_video.py` + `studio/stage2d.py`. A song taken apart in front of a crowd: the full mix, the drums alone,
+the bass alone, the voice alone, everything back. Built after `sides` was turned down, this time from the reference
+measured first ([[traps]]: measure a reel before copying it).
+- **The reference** (a friend's reel, a house producer, 31 s, 720 x 1280): 81% of the frame under 40 of 255, the scene's
+  mean 26; a title top left (artist tiny and spaced above it), a rule, a mode label with a dot (FULL MIX / BEAT /
+  BASS) in the mode's colour; the scene letterboxed between 22% and 65% of the height in pixel line art (a DJ from
+  behind, a crowd to the horizon, a truss, fans of beams, a label on a leader line pointing at what is sounding); a
+  two-row caption (white, then the mode's colour); a progress line at 78%. Sound: full mix 0-2.3 s, drums alone to
+  9 s, bass alone to 16 s (5-10 kHz falls to -60 dB), full mix to 27 s, an end card. The crowd moves by under a pixel
+  at 360 wide, with a period of one beat; the motion you notice is the camera, which moves when the mode changes.
+- **Ours**: the band from behind (bass, drums, a mic and guitar), the same page. Bars: 1 full, 3 drums, 3 bass, 2 voice
+  (only where it plays), 3 full; every cut on a bar line. The camera goes to the player whose part is alone, a tag
+  draws in, the crowd answers that part only: a dip on each kick, a sway that flips on each bass note, hands going up
+  under the voice, a jump on the kick when everything is back.
+- **The sound is the point.** A solo is the full-quality stem itself (44.1 kHz stereo, lifted at most 10 dB towards the
+  full mix), never the repo's 22 kHz stems; no full-quality stems, no video. `studio/hifi.py` separates the stretch a
+  video uses (plus a second either side) from master.ogg with htdemucs_ft when the video is made: ~2 min on two cores.
+  Nothing is stored (the repo is public). The stems are scaled as one to fit the master and refused if what is left
+  over is above -18 dB (measured: -24 to -33). In the studio job the separator has its own virtualenv
+  (`CQ_SEPARATOR`, `CQ_SEP_MODELS`, weights cached); if it cannot be installed the style makes nothing that night.
+- **The analysis** (what `sides` got wrong): a part counts as playing in a stretch only if the stretch is within 5 dB of
+  the part's own loud level in the song, four seconds in five are within 9 dB of it, and that loud level is within
+  10 dB of the song's loudest stem (`playing`); each part is judged where it is heard alone (`fits`), and the renderer
+  takes the stretch nearest nightly's window where the whole cut fits. Ten songs have one; the three instrumentals,
+  Notta Problem and Subway Maintenance do not and are skipped. Hits come from the Ableton project where the song has
+  one, else from the full-quality stems. The lines say what was measured (`facts`): Talk's kick is on every beat and
+  its hats between, so it says so; Won't Be the Same Again's is not, so it does not.
+- Measured on the Talk sample: 72% of the frame under 40; crowd flow per frame at 360 wide: drums 0.19 px vertical,
+  bass 0.29 px sideways, the last full mix 0.44 px vertical (the reference: 0.07-0.5).
+- Knobs: `ask` (the opening question), `accent` (ember, mint, coral). 22 s to render a 24 s video on two cores.
+
