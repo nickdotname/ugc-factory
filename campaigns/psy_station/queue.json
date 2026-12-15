@@ -209,12 +209,22 @@
         "kw": "none"
       },
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "psychedelic_station_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-20T17:53:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "nothing here was filmed. a few lines of maths drew it from one song\n🎧 Subway Maintenance – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nstream Subway Maintenance: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
