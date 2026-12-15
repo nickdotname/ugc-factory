@@ -25,16 +25,29 @@ def BV():
 def test_a_stem_plays_only_against_its_own_loud_level(BV):
     import numpy as np
     loud = np.full(60, -20.0); bleed = np.r_[np.full(30, -30.0), np.full(30, -20.0)]
-    lv = {'Drums': (bleed, -20.0), 'Bass': (loud, -20.0), 'Vocals': (loud, -20.0), 'Other': (np.full(60, -36.0), -36.0)}
-    assert BV.playing(lv, 'Drums', 0, 30) == 0.0 and BV.playing(lv, 'Drums', 30, 60) == 1.0     # 10 dB under itself: bleed, not drums
-    assert BV.playing(lv, 'Other', 0, 60) == 0.0                                                # a part the song never really has
-    assert BV.playing(lv, 'Bass', 0, 60) == 1.0
+    lv = {'Drums': (bleed, -20.0), 'Bass': (loud, -20.0), 'Vocals': (loud, -20.0), 'Other': (np.full(60, -32.0), -32.0)}
+    assert not BV.playing(lv, 'Drums', 0, 30) and BV.playing(lv, 'Drums', 30, 60)       # 10 dB under itself: bleed, not drums
+    assert not BV.playing(lv, 'Other', 0, 60)                                           # a part the song never really has
+    assert BV.playing(lv, 'Bass', 0, 60)
+    rests = np.full(20, -20.0); rests[::6] = -34.0                                      # a part that breathes is still playing
+    assert BV.playing(dict(lv, Bass=(rests, -20.0)), 'Bass', 0, 20)
+    gone = np.full(20, -20.0); gone[8:] = -34.0                                         # one that leaves half way is not
+    assert not BV.playing(dict(lv, Bass=(gone, -20.0)), 'Bass', 0, 20)
+    sec = [('FULL', 30, 34), ('DRUMS', 34, 40), ('BASS', 40, 46), ('FULL', 46, 52)]
+    assert BV.fits(lv, sec) and not BV.fits(lv, [(m, a - 30, b - 30) for m, a, b in sec])
 
 
 def test_fixations_drums_are_out_where_the_first_sample_called_them_drums(BV):
     lv = BV.levels(str(REPO / "studio" / "songs" / "fixation"))
-    assert BV.playing(lv, 'Drums', 40, 55) < 0.3            # the stretch of the turned-down `sides` sample: a few loud seconds of bleed, far from the 0.9 a solo needs
-    assert BV.playing(lv, 'Drums', 70, 110) > 0.9           # where the kit is in
+    assert not BV.playing(lv, 'Drums', 40, 55)              # the stretch of the turned-down `sides` sample: bleed
+    assert BV.playing(lv, 'Drums', 70, 110)                 # where the kit is in
+
+
+def test_songs_with_no_kit_or_no_bass_never_get_a_breakdown(BV):
+    import numpy as np
+    for slug in ('epilogue-dismissal', 'passage-waiting', 'recess-rewind'):             # the instrumentals: their "drums" are bleed all the way through
+        lv = BV.levels(str(REPO / "studio" / "songs" / slug)); n = len(lv['Drums'][0])
+        assert not any(BV.playing(lv, 'Drums', t, t + 6) and BV.playing(lv, 'Bass', t, t + 6) for t in range(0, n - 6, 2)), slug
 
 
 def test_facts_are_measured(BV):
@@ -48,6 +61,7 @@ def test_facts_are_measured(BV):
             for a, b in rows:
                 assert len(a) <= 34 and len(b) <= 44 and not BAIT.search(a + ' ' + b)
     assert BV.lines_for(dict(four=False, between=False, with_kick=0.0), [])['DRUMS'][0][0] != 'The kick lands on every beat.'
+    assert 'stays put' not in BV.lines_for(dict(four=False, between=False, with_kick=0.0), [])['BASS'][0][1]      # said only of a kick that is on every beat
 
 
 def test_no_full_quality_stems_no_video(BV, monkeypatch, tmp_path):
@@ -126,4 +140,23 @@ def test_stems_that_do_not_add_up_are_refused(BV):
 def test_a_stems_folder_must_cover_the_stretch(BV, vid):
     import hifi
     assert hifi.covers(vid.hd, vid.t0, vid.t1) and not hifi.covers(vid.hd, 40.0, 60.0) and not hifi.covers(vid.hd, 90.0, 110.0)
+
+
+def test_the_band_page_makes_one_a_night_and_it_is_never_cut(BV):
+    import yaml
+    from src.descriptions import load_bank
+    from src.platforms import Service
+    cfg = yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))
+    (t,) = [t for t in cfg['targets'] if t['campaign'] == 'cq_band' and t['style'] == 'breakdown']
+    assert t['per_night'] == 1 and not t.get('paused')
+    conf = yaml.safe_load((REPO / "campaigns" / "cq_band" / "config.yaml").read_text(encoding="utf-8"))
+    assert conf['selection']['style_quota']['breakdown'] == 1 and conf['posting']['posts_per_day'] == sum(conf['selection']['style_quota'].values())
+    src = (REPO / "studio" / "nightly.py").read_text(encoding="utf-8")
+    assert "'breakdown'" in re.search(r"^WHOLE = \{([^}]*)\}", src, re.M).group(1) and "VISUAL['breakdown'] = 'breakdown_video.py'" in src
+    path = REPO / "campaigns" / "cq_band" / "captions" / "breakdown.txt"
+    bank = load_bank(path.read_text(encoding="utf-8"), Service.INSTAGRAM, source=str(path)); assert len(bank) >= 8
+    for d in bank:
+        assert "{name} – Close Quarters" in d.body and not BAIT.search(d.body) and "?" not in d.body and len(re.findall(r"(?<![\w#])#\w+", d.body)) <= 5
+    wf = (REPO / ".github" / "workflows" / "studio.yml").read_text(encoding="utf-8")
+    assert 'python -m venv "$HOME/.sep"' in wf and 'CQ_SEPARATOR=' in wf            # the separator never shares the renderers' packages
 

@@ -58,6 +58,13 @@ targets:
     style: cover_band
     per_night: 1               # 2026-12-07 (Dylan): an extra style beside lofi; campaigns/cq_band style_quota {lofi: 1, cover_band: 1}
     join: 16
+  - campaign: cq_band       # close__quarters, 2026-12-15: the breakdown (studio/breakdown_video.py). The song taken apart in front of a
+    style: breakdown          # crowd: full mix, drums alone, bass alone, the voice alone, everything back; each part really heard alone
+    # (full-quality stems separated for the video's own stretch, studio/hifi.py: the studio job installs the separator in
+    # its own virtualenv). Dylan saw the Talk sample: "This one looks very good!". Posts as a trial reel like everything
+    # on this account. Songs with no kit or no bass (the instrumentals) are skipped by the renderer itself.
+    per_night: 1
+    join: 20                  # only where the renderer starts looking: it cuts its own 17-26 s of whole bars (its reference runs 27 s and is watched for 24)
   # `sides` (studio/sides_video.py, "pick a side": a crowd split in two by stem) has no target here on purpose: Dylan
   # turned the first sample down on 2026-12-15 (the "drums" side was bleed in a stretch with no drums, and the picture
   # is far from the reference). A paused target is still made when studio.yml is dispatched for its campaign, so the

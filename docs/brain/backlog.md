@@ -81,10 +81,10 @@ animated in a distinct style. Don't merge formats into existing accounts; make a
 - The band styles (band, producer, lofi, cursor, cutout, mv) have no `credit` knob: they post on the band's own accounts.
 
 ## Stem formats for close__quarters (2026-12-15, after a friend's reel)
-- `breakdown` is built and its sample is with Dylan ([[styles]]). To go nightly it needs **full-quality stems for every
-  song**: an Actions job that runs htdemucs_ft (audio-separator) on each master once and keeps Drums/Bass/Vocals/Other
-  as FLAC in a release, and a `pull` the renderer calls (like `studio/footage.py pull`). Dylan's own bounces from the
-  Ableton projects would be better still where he has them.
+- `breakdown` is live ([[styles]]). Dylan (2026-12-15): vary it a lot, and he liked the 3D sprout crowd of the first
+  `sides` cut ("it just wasn't the right sound"). So: a `look` knob (the line-art stage; the sprout concert in Cycles,
+  `studio/planet/concert.py`, driven by the same sections and sound), more line-ups and camera moves, other orders
+  (bass first), other questions. Dylan's own bounces from the Ableton projects would beat any separation.
 - **pick a side** (the one that went viral for his friend; we only have a screenshot): the same page and crowd, split in
   two colours, each half answering one stem, with the sound panning or soloing so the sides are heard. `sides_video.py`
   (the 3D sprout cut Dylan turned down) is the wrong picture; redo it on `stage2d` once `breakdown` is approved.

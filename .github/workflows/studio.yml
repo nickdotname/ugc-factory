@@ -98,6 +98,32 @@ jobs:
         if: steps.kokoro.outputs.version != ''
         run: python -c "import sys; sys.path.insert(0, 'studio'); import voice; voice.warm(voice.VOICES['lowpoly_stories']); print('narrator ready')" || echo "::warning::the narrator's model could not be fetched; tonight's stories are silent"
 
+      # The stem separator for the breakdown style (studio/hifi.py, studio/breakdown_video.py): audio-separator with
+      # htdemucs_ft, which cuts the stretch a video uses into full-quality drums / bass / vocals / other. It lives in its
+      # OWN virtualenv: its dependencies (torch, its own numpy and librosa pins) must never reach the renderers'. A failure
+      # here only means no breakdown tonight: the renderer says "no separator" and makes nothing.
+      - name: Install the stem separator
+        id: separator
+        continue-on-error: true
+        run: |
+          if grep -q "style: breakdown" studio/nightly.yaml; then
+            python -m venv "$HOME/.sep"
+            "$HOME/.sep/bin/pip" install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+            "$HOME/.sep/bin/pip" install -q "audio-separator[cpu]"
+            "$HOME/.sep/bin/audio-separator" --version
+            echo "CQ_SEPARATOR=$HOME/.sep/bin/audio-separator" >> "$GITHUB_ENV"
+            echo "CQ_SEP_MODELS=$HOME/.sep-models" >> "$GITHUB_ENV"
+            mkdir -p "$HOME/.sep-models"; echo "on=1" >> "$GITHUB_OUTPUT"
+          else echo "no breakdown tonight"; fi
+
+      # The model's weights (four files, ~320 MB), kept between runs.
+      - name: Cache the separator's model
+        if: steps.separator.outputs.on == '1'
+        uses: actions/cache@v4
+        with:
+          path: ~/.sep-models
+          key: sep-htdemucs_ft-v1
+
       # Remotion (remotion/, studio/remotion.py) draws the text pages' `engine: remotion` half of the A/B. Only on runs
       # that render a text page (a notes style in nightly.yaml, or a --only of a notes_* campaign);
       # without it text_video.py draws everything with PIL and records no engine knob. Never stops the run.

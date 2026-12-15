@@ -22,9 +22,10 @@ hits, not for listening to. studio/hifi.py separates the stretch a video uses fr
 Every cut is on a bar line. Nothing is lit or moved that is not in the part being heard: the hits come from the song's
 Ableton project where it has one (studio/mathviz/beat.py `project`), else from the full-quality stems.
 
-A part is soloed only if it is really playing: its level across the stretch within 6 dB of its own loud level in the
-song AND that loud level within 14 dB of the song's loudest stem (a separated stem is never silent: where the drums
-are out, the "drum" stem is the bleed of the bass and guitar, 10 dB down; docs/brain/traps.md).
+A part is soloed only where it is really playing (`playing`): the stretch within 5 dB of the part's own loud level in
+the song, four seconds in five within 9 dB of it, and that loud level within 10 dB of the song's loudest stem (a
+separated stem is never silent: where the drums are out, the "drum" stem is the bleed of the bass and guitar, 10 dB
+down; docs/brain/traps.md). The stretch is the one nearest the window nightly gave where the whole cut fits.
 
 The lines say only what was measured in this stretch (`facts`): "the kick lands on every beat" is used when it does.
 Knobs (studio/knobs.py): ask (the opening question; the freshness subject), accent (the colour set).
@@ -53,7 +54,7 @@ ACCENTS = {'ember': dict(DRUMS=(255, 186, 92), BASS=(96, 222, 230), VOCALS=(255,
 WHITE = (240, 242, 250)
 ASKS = {'moving': 'What in this song\nis moving you?', 'apart': 'Take this song apart.\nWhat is doing the work?', 'nod': 'Why does this one\nmake you nod?'}
 STEM = {'DRUMS': 'Drums', 'BASS': 'Bass', 'VOCALS': 'Vocals'}
-LOUD_OWN, LOUD_SONG = 6.0, 14.0                            # dB: under its own loud level, and its loud level under the song's loudest stem
+LOUD_OWN, LOUD_SEC, SHARE, LOUD_SONG = 5.0, 9.0, 0.8, 10.0  # dB under its own loud level (the stretch; a second), the share of seconds, and its loud level under the song's loudest stem
 LIFT = 10.0                                                # dB: the most a part alone is turned up towards the full mix
 
 
@@ -69,11 +70,24 @@ def levels(song_dir):
 
 
 def playing(lv, stem, t0, t1, off=0.0):
-    """Share of the seconds of [t0, t1) in which the stem is really playing (see the module's note on bleed)."""
+    """Whether the stem is really playing in [t0, t1) (see the module's note on bleed): the song has the part at all (its
+    loud level within LOUD_SONG of the loudest stem's), the stretch as a whole is within LOUD_OWN of that loud level, and
+    at least SHARE of its seconds are within LOUD_SEC of it (a part may breathe; it may not be absent)."""
     v, loud = lv[stem]; top = max(l for _v, l in lv.values())
-    if loud < top - LOUD_SONG: return 0.0
-    a, b = int(max(0, t0 - off)), int(min(len(v), math.ceil(t1 - off)))
-    return float(np.mean(v[a:b] >= loud - LOUD_OWN)) if b > a else 0.0
+    if loud < top - LOUD_SONG: return False
+    a, b = int(max(0, math.floor(t0 - off))), int(min(len(v), math.ceil(t1 - off)))
+    if b <= a: return False
+    seg = v[a:b]; whole = 10 * math.log10(float(np.mean(10 ** (seg / 10))) + 1e-12)
+    return whole >= loud - LOUD_OWN and float(np.mean(seg >= loud - LOUD_SEC)) >= SHARE
+
+
+def fits(lv, sections, off=0.0):
+    """Whether a breakdown can be cut on these sections [(mode, t0, t1)]: each part is playing where it is heard alone,
+    and the drums and the bass are both in where the full mix plays (so "everything back" is true)."""
+    for mode, a, b in sections:
+        need = ('Drums', 'Bass') if mode == 'FULL' else (STEM[mode],)
+        if not all(playing(lv, s, a, b, off) for s in need): return False
+    return True
 
 
 def facts(kicks, hats, bass, beats):
@@ -91,7 +105,8 @@ def lines_for(f, parts):
     L = {}
     L['DRUMS'] = [('The kick lands on every beat.', 'Your foot is already on it.') if f['four'] else ('Start with the drums.', 'Kick and snare set the pace.'),
                   ('The hats sit between the kicks.', 'They keep you moving in the gaps.') if f['between'] else ('Nothing else is playing.', 'You are still nodding.')]
-    L['BASS'] = [('Now only the bass.', 'It lands with the kick: that is the weight.') if f['with_kick'] >= 0.6 else ('Now only the bass.', 'It moves while the kick stays put.'),
+    L['BASS'] = [('Now only the bass.', 'It lands with the kick: that is the weight.') if f['with_kick'] >= 0.6 else
+                 ('Now only the bass.', 'It moves while the kick stays put.') if f['four'] else ('Now only the bass.', 'This was under everything.'),
                  ('This is the part', 'you feel more than hear.')]
     L['VOCALS'] = [('Then the voice,', 'with nothing under it.')]
     L['FULL'] = [('All of it back at once.', 'Watch the room.'), ('Drums for your head.', 'Bass for everything else.')]
@@ -110,21 +125,21 @@ class Video:
         bar = float(np.median(np.diff(bt))) * 4; self.bar = bar
         near = lambda sec, lo, hi: int(min(hi, max(lo, round(sec / bar))))
         plan = [('FULL', near(2.2, 1, 2)), ('DRUMS', near(5.9, 2, 4)), ('BASS', near(5.9, 2, 4)), ('VOCALS', near(3.9, 2, 3)), ('FULL', near(5.9, 2, 4))]
-        # the first downbeat at or after t0 from which every part to be soloed is really playing, inside the full-quality stems
+        # the downbeat nearest t0 (at or after it first) from which a whole breakdown fits: every part playing where it is heard
+        def lay(k, p):
+            out, kb = [], k
+            for mode, nb in p: out.append((mode, bt[kb], bt[kb + 4 * nb])); kb += 4 * nb
+            return out
+        starts = sorted(range(0, len(bt) - 4, 4), key=lambda k: (bt[k] < t0 - 0.05, abs(bt[k] - t0)))
         pick = None
-        for k in range(0, len(bt) - 4, 4):
-            a = bt[k]
-            if a < t0 - 0.05: continue
-            if a > max(t1, t0 + 40): break
+        for k in starts:
             for with_voice in (True, False):
-                p = [s for s in plan if with_voice or s[0] != 'VOCALS']; nb = sum(n for _m, n in p)
+                p = [x for x in plan if with_voice or x[0] != 'VOCALS']; nb = sum(n for _m, n in p)
                 if k + 4 * nb >= len(bt): continue
-                b = bt[k + 4 * nb]
-                need = ['Drums', 'Bass'] + (['Vocals'] if with_voice else [])
-                if all(playing(lv, s, a, b, off) >= 0.9 for s in need): pick = (k, p, a, b); break
+                if fits(lv, lay(k, p), off): pick = (k, p, bt[k], bt[k + 4 * nb]); break
             if pick: break
         if not pick:
-            print('not rendered: drums and bass are not both playing for a whole breakdown from %.1f s (levels judged against each stem\'s own loud level)' % t0); sys.exit(3)
+            print('not rendered: nowhere in %s are the drums and the bass both playing for a whole breakdown (each judged against its own loud level)' % self.slug); sys.exit(3)
         k0, self.plan, self.t0, self.t1 = pick; self.n = int(round((self.t1 - self.t0) * FPS))
         # the sound this video is made of: full-quality stems of exactly this stretch (studio/hifi.py); without them, no video
         self.hd = hifi.ensure(self.slug, self.t0, self.t1)

@@ -13,7 +13,7 @@ The separator lives in its own virtualenv in the studio job (its dependencies mu
 command is `CQ_SEPARATOR` (default: `audio-separator` on the PATH), its model folder `CQ_SEP_MODELS`.
 
 Checked before anything is used: the four stems must add back up to the stretch of the master. They are scaled as one
-to fit it (the separator normalises peaks), and if what is left over is louder than -25 dB under the master the
+to fit it (the separator normalises peaks), and if what is left over is louder than -18 dB under the master the
 separation is refused (`window` returns None): a video is not built on stems that are not the song.
 """
 import json, math, os, shutil, subprocess, sys, tempfile
@@ -25,7 +25,7 @@ STEMS = ('Drums', 'Bass', 'Vocals', 'Other')
 MODEL = 'htdemucs_ft.yaml'
 SR = 44100
 PAD = 1.0                    # seconds separated either side of what was asked for (the model's edges are its weakest part)
-WORST = -25.0                # dB: the most the stems' sum may differ from the master
+WORST = -18.0               # dB under the master: the most the stems' sum may differ from it (htdemucs_ft is four models, one a stem: -23 to -33 dB measured; a wrong file or a shifted one is above -10)
 
 
 def separator():
