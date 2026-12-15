@@ -2517,6 +2517,138 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_tinycode_778408.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "tinycode",
+   "seed": 778408,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "tiles",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.55",
+    "opener": "fast",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_tinycode_496013.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "tinycode",
+   "seed": 496013,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "seeds",
+    "palette": "sunset",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "peek",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_tinycode_527495.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "tinycode",
+   "seed": 527495,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "heart",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_tinycode_521276.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "tinycode",
+   "seed": 521276,
+   "window": [
+    168.55,
+    177.12
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "kaleido",
+    "palette": "neon",
+    "glow": "0.6",
+    "trail": "0.8",
+    "opener": "peek",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.76,
+    "bass": 0.61,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {

@@ -38,7 +38,8 @@
   "direct": 8,
   "earth": 1,
   "petri": 1,
-  "physics": 1
+  "physics": 1,
+  "tinycode": 1
  },
  "last": {
   "8bit": {
@@ -127,7 +128,7 @@
   },
   "tinycode": {
    "app": "instagram",
-   "at": "2026-12-11T23:25:13.226Z"
+   "at": "2026-12-15T20:54:46.087Z"
   },
   "toon": {
    "app": "browser",
@@ -148,6 +149,6 @@
   "petri": 4,
   "physics": 3,
   "psy": 1,
-  "tinycode": 3
+  "tinycode": 4
  }
 }
