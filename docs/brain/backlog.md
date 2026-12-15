@@ -80,6 +80,15 @@ animated in a distinct style. Don't merge formats into existing accounts; make a
 - If Instagram answers `follows` / `profile_visits` for Reels on some accounts, the `fans` share (15%) can go up.
 - The band styles (band, producer, lofi, cursor, cutout, mv) have no `credit` knob: they post on the band's own accounts.
 
+## Stem formats for close__quarters (2026-12-15, after a friend's reel)
+- `sides` is built (paused; [[styles]]). Next of the same family, both needing **full-quality stems** (ours are mono
+  22 kHz: ask Dylan for drums / bass / guitars / vocals bounces per song, or separate the masters at full quality in
+  an Actions job):
+  - **the breakdown**: "why does this beat make you move?" The full mix, then the drums alone, then the bass alone,
+    then everything back in while the crowd goes off; the sound really solos each stem.
+  - **build the song**: the crowd starts still; each stem that enters wakes one more block of it.
+- ascii.terminal.dreams has a trial lane with nothing in it: its next new look (more fly-through scenes) goes there.
+
 ## Formats to build next, from the 2026-12-14 audit ([[reviews/2026-12-14]])
 The rule the numbers keep showing: a page jumps when its format asks or resolves something in the first seconds.
 In order of expected return:

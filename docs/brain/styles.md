@@ -318,3 +318,26 @@ and scales it up 4x with hard pixels; words are set in the same pixels (numbers 
 Blender writes to meta.json). About 3 to 6 s a picture on two cores (a 15 s video is 225 pictures: ~15 min here,
 about half that on a 4-core runner). `CQ_PLANET_SAMPLES` changes the samples. Under 12.5 s or with no `bpy`: exits 3.
 Knob `sky` (violet, teal, dusk). `plan.caption` is the orbit line. Captions captions/planet.txt.
+
+## sides (close__quarters; paused until Dylan has seen the sample)
+`studio/sides_video.py` + `studio/planet/concert.py` (Cycles, the planet kit). "Pick a side": a show seen from behind the two
+players, a crowd of sprouts on a rake split down the middle, one side per stem. After a friend's reel (2026-12-15) whose
+trial reel passed a million views: a crowd in two colours, each half moving to one part of the track.
+- **The lights are the song.** Each side's wall and spotlight flash on the hits found in that stem
+  (`studio/songs/<slug>/stems`, hats left out of the drums), and that half of the crowd jumps on them; nothing is
+  invented (tests/test_sides.py checks every jump is a hit in its own stem). A scoreboard over each half: the stem's
+  name, a tally of its jumps, a level meter.
+- **Timeline:** "pick a side." → the rule (~2 s) → "which side is working harder?" (~5.5 s; the tally is the reason to
+  stay) → the last 3 s "everybody.": both sides on every beat, confetti.
+- **Knobs:** `pair` (the subject: drums|bass, drums|vocals, drums|melody, bass|vocals, bass|melody, vocals|melody; only
+  pairs where both stems play in the stretch and mostly hit apart are on the menu, `apart` >= 0.4; pairs with the drums
+  are twice as likely), `palette` (ember, candy, royal, siren). Which stem gets the left is a coin.
+- **Light:** one spotlight per half from its own outer corner and a wall that is black when off. Measured on the frames:
+  the lit half of the crowd is about twice as bright as the dark one. With area lights overhead the two halves'
+  brightness moved together (correlation 0.75 on the first cut) and the game could not be read.
+- **Sound:** the master. Our stems are mono 22 kHz (good for finding hits, not for listening), so the cut that solos a
+  stem ("why does this beat make you move": full → drums only → bass only → everything back) waits for full-quality
+  stems; see [[backlog]].
+- ~2 s a picture at 270 x 480, 15 pictures a second: about 8 minutes a video on two cores. Exits 3 without bpy, under
+  11 s, or where no two stems take turns.
+
