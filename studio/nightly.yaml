@@ -15,6 +15,8 @@ targets:
     # 2026-11-29 review: windows under 12 s n=9 median 119 views (completion 0.34) against 36-58 for 12-35 s; the
     # build/strip stories should land in 10-14 s, so no whole-stretch cut and nothing joined past 14 s.
     retire: {cut: [full]}
+    # 2026-12-15 review (docs/brain/reviews/2026-12-15.md): with no pictures 118 median (n=9), with them 14-25 (n=17).
+    mix: {pictures: {'0.0': 1}}
     per_night: 1               # 2026-12-06 review: dylancantor23 median 38 (trial reels); ~1 automated a day, Dylan adds filmed posts. 3 until 12-06, 8 until 2026-11-25: 8 a day from 3 visuals, median ~40; extra posts split the same audience
     join: 14                # glue neighbouring sections into videos up to this many seconds (45 until 2026-11-29)
   # close__quarters, 2026-11-24: the band's own dance footage is what has worked (two hand-posted dance videos: 169 and
@@ -78,7 +80,7 @@ targets:
     join: 20
   - campaign: psy_station   # psychedelic.station: audio-reactive visuals
     style: psy
-    retire: {field: [marble, spiral, warp, oil], strobe: ['true']}     # fields: 15-29 views vs tunnel 109, moire 79 (2026-11-25); strobe off 2026-11-26 (review: lock the winning look; the string 'true' is what the menu holds)
+    retire: {field: [marble, spiral, warp, oil], strobe: ['true'], sym: ['8', '4', '3'], cut: [short, full], grain: ['true']}   # 2026-12-15 review: 5-, 6- and 12-fold ~110 against 8-fold 40 (n=8); tight 103, short 64, full 31; grain 53 against 89     # fields: 15-29 views vs tunnel 109, moire 79 (2026-11-25); strobe off 2026-11-26 (review: lock the winning look; the string 'true' is what the menu holds)
     per_night: 1               # 2 until 2026-11-27, 4 until 2026-11-25 (8 before): its fact reels beat the visualisers 3-4x; they carry the account now
     join: 40
   # psy_station collage (studio/collage_video.py) dropped 2026-11-24: median 13 views over 3 posts, flat and samey.
@@ -136,8 +138,10 @@ targets:
     retire: {scene: [square, pendulum]}              # docs/brain/reviews/2026-11-26: circle and rings stay
     # 2026-12-02: the ring escape (PR #217/#218, Dylan's pick) came up once in a week at 1 a night across 3 scenes, so
     # one slot a night is now always the escape (its eq and mode knobs still learn) and the other is circle or rings.
-    mix: {scene: {escape: 1, 'circle|rings': 1}}
-    per_night: 2               # 1 until 2026-12-02, 3 until 2026-11-26 (4 before)
+    # 2026-12-15 review (docs/brain/reviews/2026-12-15.md): rings 3,225 median (n=4) and circle 1,793 (n=3) against the escape's 197 (n=3):
+    # two of three a night are rings or circle, the third is the learner's (the escape stays available to it).
+    mix: {scene: {'circle|rings': 2}}
+    per_night: 3               # 2026-12-15 review: the page's best style (median 1,810 against 166 for the page). 2 from 2026-12-02
     join: 30
   - campaign: physics_sims  # wind-tunnel fluid sims (studio/fluid_video.py): the song title, a guitar or a wing in real Navier-Stokes flow
     style: fluid
@@ -146,7 +150,7 @@ targets:
     # fluid_video.py added five shapes the same night: 12 live obstacles is what nightly's 3-night fresh-subject rule needs
     # for 3 a night (with 8 it made 2, and was about to make 1).
     # 2026-12-06 review: note (n=3, median 165), title (n=3, 161) and airfoil (n=4, 150) against headphones 633 and mic 414.
-    retire: {obstacle: [cylinder, note, title, airfoil], view: [smoke]}
+    retire: {obstacle: [cylinder, note, title, airfoil], view: [smoke], scene: [tunnel]}   # 2026-12-15 review: the pour 1,255 median (n=13), the wind tunnel 151 (n=21): pours only
     per_night: 2               # 2026-12-14 audit: a slot to stopit. 3 until 12-14, 4 until 2026-12-02 (a slot to the ring escape), 3 until 2026-11-29, 2 until 2026-11-26
     join: 30
   - campaign: physics_sims  # "can you stop this?" (studio/stopit_video.py): our own low-poly street, a thing thrown through a red line on a beat
@@ -190,8 +194,11 @@ targets:
     style: earth
     # 2026-11-29 review: flights is the only scene with a tail (median 167, max 1,113, n=5), quakes the most posts and
     # the least (144, n=10); short 170 / tight 155 / full 132. Flights 3, quakes 1, satellites 1 a night, no full cut.
-    mix: {scene: {flights: 3, quakes: 1, satellites: 1}}
-    retire: {cut: [full]}
+    # 2026-12-15 review (docs/brain/reviews/2026-12-15.md): satellites 493 median (4 of its last 7 over 890) and quakes 282 (5 of 14 over 750)
+    # against flights 167 (n=36, 3 of the last 14 over 600): two, two and one a night (was flights 3, quakes 1, satellites 1).
+    # Satellites did 493 turning slowly and 161 fast, and the others do not care: slow only.
+    mix: {scene: {satellites: 2, quakes: 2, flights: 1}}
+    retire: {cut: [full], spin: [fast]}
     per_night: 5
     join: 30
   - campaign: retro_arcade  # retro.vibes.arcade: PS2-era game levels made on Kaggle (studio/retro_gen.py), cut on the bar
@@ -336,11 +343,21 @@ targets:
     join: 16
   - campaign: algo_races    # algorithm.races: sorting and pathfinding algorithms racing each other (studio/race_video.py)
     style: race
+    # 2026-12-15 review (docs/brain/reviews/2026-12-15.md), numbers read off the profile (its token cannot read them, so the
+    # learner is blind here and the choice is made by hand): pathfinding 1,431 median (n=18) against sorting 213 (n=22);
+    # since 12-07 only paths passed 1,500. Two of three a night are paths. chalk and mono never carried a post (paths in
+    # chalk 160), and no video with the typed opener has passed 250 since 12-07.
+    mix: {topic: {paths: 2}}
+    retire: {theme: [chalk, mono], opener: [typed]}
     per_night: 3               # 5 until 2026-11-26
     join: 30
   - campaign: pixel_tests   # 8bit.tests: play-along pixel tests built from the song's hits (studio/tests8_video.py); rebuilt 2026-11-24
     style: tests8
-    retire: {test: [flashes, read]}                  # the pre-rebuild tests: still on recipes.json's menu, so nightly could force them; the renderer has five
+    retire: {test: [flashes, read, beat, cups, code]}                  # the pre-rebuild tests: still on recipes.json's menu, so nightly could force them; the renderer has five
+    # 2026-12-15 review (docs/brain/reviews/2026-12-15.md), numbers read off the profile (blind learner): the page sits at 135 a post
+    # with six posts in 49 over 1,100; four of the six were `pause` or `tap` (pause 242 median, the only test above the
+    # floor). Two of three a night are those; beat (116), cups (133) and code leave.
+    mix: {test: {'pause|tap': 2}}
     per_night: 3               # 5 until 2026-11-26
     join: 30
   - campaign: notes_app     # moth.ate.my.notes: one thought on a gradient (studio/text_video.py); short, so nothing is joined
@@ -357,7 +374,9 @@ targets:
     style: toon
     retire: {frame: [fit], caption: [none]}          # 2026-11-28: fit is a third of the screen blur; caption none left frame 0 blank (a cream flash)
     # 2026-12-08: frame `card` (the whole 4:3 drawing on paper, the word under it) leads the renderer's odds: `full` showed 42% of the drawing
-    per_night: 2
+    per_night: 0               # 2026-12-15 review: OFF. 14 of its 39 reels have 1-13 views (the rest ~120): Instagram is matching the cartoons to
+                               # existing footage and not showing them, and an account with ten such posts in 30 days loses recommendations
+                               # altogether until it stops. The page needs pictures of its own (docs/brain/backlog.md). 2 a night until then.
     join: 12
   - campaign: museum_zoom     # @zoom.into.art
     style: zoom

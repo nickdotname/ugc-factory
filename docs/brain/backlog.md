@@ -80,6 +80,22 @@ animated in a distinct style. Don't merge formats into existing accounts; make a
 - If Instagram answers `follows` / `profile_visits` for Reels on some accounts, the `fans` share (15%) can go up.
 - The band styles (band, producer, lofi, cursor, cutout, mv) have no `credit` knob: they post on the band's own accounts.
 
+## From the 2026-12-15 review ([[reviews/2026-12-15]])
+- **"The horses are not moving at all"** (a reel Dylan sent, 2026-12-15; rotation.illusions). Measured: nothing moves
+  (each horse's outline stays inside one pixel for the whole video); each shape's fill swings between a light and a
+  dark colour with a period of ~12 frames (2.5 a second) on mid grey (128), and a thin rim on one side and the other
+  swing a quarter-period apart from it and from each other (fill 132 / 118 / 99 / 90, one rim 102 / 92 / 87 / 97, the
+  other 78 / 91 / 117 / 109): the eye reads the phase order as travel. Build it as a kind of its own: our gallop
+  animals standing still on grey, "nothing here is moving", then the proof (a ruler line that the shape never
+  crosses; pause and step). The finished video must measure the same way: zero displacement, flow that says motion.
+- **rubberhose.radio** needs pictures of its own: a rubber-hose character animated in code to the song (bouncing knees
+  on the beat, pie eyes, a loop per bar). Until then it is off.
+- **The notes pages** need a text format with a reason to read to the end, tried on one page first.
+- **zoom.into.art**: "find the detail" (the painting, a countdown, then the zoom to what you missed).
+- **earth.data.live**: more satellites and quakes scenes; it converts views to followers better than any page.
+- Reading the blind pages' views off their profiles is a manual job; it stops being needed when the ten tokens are
+  generated again.
+
 ## Stem formats for close__quarters (2026-12-15, after a friend's reel)
 - `breakdown` is live ([[styles]]). Dylan (2026-12-15): vary it a lot, and he liked the 3D sprout crowd of the first
   `sides` cut ("it just wasn't the right sound"). So: a `look` knob (the line-art stage; the sprout concert in Cycles,
