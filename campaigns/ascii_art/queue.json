@@ -1003,9 +1003,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-43d14684-a40c-4ed4-a4c6-eb5bfd725ddd",
           "last_error": null,
           "scheduled_for": "2026-12-16T12:50:00-05:00"
         }
@@ -1014,7 +1014,7 @@
         "instagram": "umbrellas from above in ASCII, one character at a time\na ripple opens under every step; about a hundred lines of numpy\n🎧 Subway Maintenance – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Subway Maintenance"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
