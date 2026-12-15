@@ -2,6 +2,9 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-15: **plan for the pages that ran dry** ([[reviews/2026-12-15-stalled-pages]]): every stalled page depends on
+  finite or re-used footage; each keeps its niche and gets generated content (rubber-hose cartoons in code, text
+  threads, drawn start screens, "now free to use" for 1 January, drawn Rocket League replays).
 - 2026-12-15: **`still`, `lift` and `oddone` live** (Dylan on the three samples: "They're all good"). rotation.illusions 12 a
   day (+ still 1, lift 1); 8bit.tests 5 a day (tests 3 + oddone 2, its own caption bank). First ones post 12-16.
 - 2026-12-15: **`oddone`** (`studio/oddone_video.py`, 8bit.tests): one arrow / clock / bar in a grid breaks the beat's
