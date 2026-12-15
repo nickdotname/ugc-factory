@@ -266,12 +266,22 @@
         "kw": "brackets"
       },
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-15T12:37:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "cells in your eyes get used to what they see, and for a moment everything leans the other way\n[color illusion] [afterimage] [stare at the dot] [optical illusion]\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -313,7 +323,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 12500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "everything here is drawn in code. the strange part happens in you\n[color illusion] [afterimage] [stare at the dot] [optical illusion]\n🎧 Silver and Gold – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Silver and Gold"
       },
@@ -360,7 +380,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 4500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "take the surroundings away and only one colour is left\n[confetti illusion] [color illusion] [same color illusion] [optical illusion]\n🎧 Myth of Sisyphus – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Myth of Sisyphus: link in bio"
       },
@@ -407,7 +437,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the codes are read off this video's own pixels\n[bezold effect] [color illusion] [color assimilation] [optical illusion]\n🎧 Suspended – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nSuspended is out now. link in bio to stream it"
       },
@@ -454,7 +494,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "measured off this video's own frame. same number both times\n[brightness illusion] [simultaneous contrast] [same gray illusion] [optical illusion]\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #perception #brain #geometry\n\nlink in bio to stream Myth of Sisyphus"
       },
