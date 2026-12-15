@@ -371,5 +371,15 @@ measured first ([[traps]]: measure a reel before copying it).
   its hats between, so it says so; Won't Be the Same Again's is not, so it does not.
 - Measured on the Talk sample: 72% of the frame under 40; crowd flow per frame at 360 wide: drums 0.19 px vertical,
   bass 0.29 px sideways, the last full mix 0.44 px vertical (the reference: 0.07-0.5).
-- Knobs: `ask` (the opening question), `accent` (ember, mint, coral). 22 s to render a 24 s video on two cores.
+- **Two looks, one sound and one script** (knob `look`; Dylan, 2026-12-15: "let's make sure the style gets varied a
+  lot", and he liked the 3D crowd of the first stem video: "it just wasn't the right sound"):
+  - `stage`: the page above, the show in pixel line art. 22 s to render a 24 s video on two cores.
+  - `sprouts`: the same show in 3D, full frame (`studio/planet/gig.py`, Cycles at 270 x 480, 15 pictures a second, hard
+    pixels; the words drawn sharp over it). A band of three sprouts from behind, a crowd of sprouts on a rake, a wall of
+    light and two spotlights in the colour of the part being heard, flashing with it; a jump on each kick, a lean
+    that flips on each bass note, hands up under the voice; when everything is back the room goes through every part's
+    colour, one a kick. ~2-3 s a picture: 12-18 minutes a video on two cores. Without Blender the look is `stage`.
+- Knob `order`: which part is heard alone first (drums-bass-vocals, bass-drums-vocals, drums-vocals-bass,
+  vocals-drums-bass; 3 : 2 : 1 : 1). The lines follow it ("Start with the bass." / "Now only the drums.").
+- Knobs `ask` (the opening question; the freshness subject) and `accent` (ember, mint, coral).
 
