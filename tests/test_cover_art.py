@@ -62,7 +62,7 @@ def test_nightly_yaml_caps_band_pieces_on_both_niche_pages():
     (band,) = _targets("cq_band", "cover_band")
     assert band["per_night"] >= 1
     # 2026-12-08: Dylan saw the samples and said yes: on, under the cap
-    assert not band.get("paused") and not cover.get("retire") and "band" not in glitch["retire"]["source"]
+    assert not band.get("paused") and not (set((cover.get("retire") or {}).get("scene", ())) & CV.BAND) and "band" not in glitch["retire"]["source"]
 
 
 def test_knobs_exclude_redraws_from_the_rest():
@@ -287,3 +287,22 @@ def test_the_dragon_doubles_on_the_even_beats_and_never_crosses_itself():
     assert len(arm) == 2 ** 9 + 1 and len(seg) == 2 ** 9 and np.allclose(np.abs(np.diff(arm)), 1)
     ch, col = D.draw(n - 1)
     assert (ch == "\u25cf").sum() > 1500 and len({tuple(c) for c in (col[ch == "\u25cf"] // 64).astype(int)}) >= 6   # a rainbow, not one colour
+
+
+def test_the_two_ascii_pages_never_draw_the_same_scene():
+    """2026-12-15 (Dylan): ascii.terminal.dreams and ascii.cinema.tty were posting the same scenes from the same renderer.
+    Every scene terminal's cover_ascii draws is retired on cinema's cover target, and cinema still has pictures left."""
+    import os, re, yaml
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    src = open(os.path.join(root, 'studio', 'cover_ascii_video.py'), encoding='utf-8').read()
+    terminal = set(re.findall(r"'(\w+)'", re.search(r"PIECES = \{k: CV\.PIECES\[k\] for k in \(([^)]*)\)", src).group(1)))
+    assert len(terminal) >= 10
+    cfg = yaml.safe_load(open(os.path.join(root, 'studio', 'nightly.yaml'), encoding='utf-8'))
+    cinema = next(t for t in cfg['targets'] if t['campaign'] == 'ascii_cinema' and t['style'] == 'cover')
+    assert terminal <= set(cinema['retire']['scene'])
+    cover = open(os.path.join(root, 'studio', 'cover_video.py'), encoding='utf-8').read()
+    body = cover[cover.index('PIECES = {'):]; body = body[:body.index('\n}')]
+    every = set(re.findall(r"^\s*'(\w+)':|, '(\w+)': \(", body, re.M)) ; every = {a or b for a, b in every}
+    left = every - set(cinema['retire']['scene'])
+    assert terminal <= every and len(left - {'education', 'dance', 'paris'}) >= 8, sorted(left)
+
