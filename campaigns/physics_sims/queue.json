@@ -437,9 +437,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-723ad535-3199-40f6-ab7d-479fbf9c456d",
           "last_error": null,
           "scheduled_for": "2026-12-15T15:10:00-05:00"
         }
@@ -448,7 +448,7 @@
         "instagram": "nothing here is animated by hand\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Suspended: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
