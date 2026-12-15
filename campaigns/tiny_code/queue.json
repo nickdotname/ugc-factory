@@ -665,9 +665,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-af8069c6-3089-425e-9600-d6172ce3a6ae",
           "last_error": null,
           "scheduled_for": "2026-12-16T17:37:51.428571-05:00"
         }
@@ -676,7 +676,7 @@
         "instagram": "pause on the code. it's short enough to copy.\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #mathart #python\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
