@@ -2,6 +2,10 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-15: **breakdown: a 3D look and four orders** (Dylan: "let's make sure the style gets varied a lot"; he liked the
+  sprout crowd of the first stem video, "it just wasn't the right sound"). Knob `look`: `stage` (line art) or `sprouts`
+  (`studio/planet/gig.py`, the same sections, sound and lines in 3D). Knob `order`: which part is heard alone first;
+  the lines follow it. The planet's first video from the server (Blender 4.x there, 5.3 here) came out right.
 - 2026-12-15: **`breakdown` is live on close__quarters** (Dylan on the Talk sample: "This one looks very good!"). One a night,
   the page 2 → 3 a day (`style_quota {lofi: 1, cover_band: 1, breakdown: 1}`). `studio/hifi.py` separates each video's
   own stretch into full-quality stems when it is made (nothing stored); the studio job gets the separator in its own

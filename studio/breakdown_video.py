@@ -28,11 +28,15 @@ separated stem is never silent: where the drums are out, the "drum" stem is the 
 down; docs/brain/traps.md). The stretch is the one nearest the window nightly gave where the whole cut fits.
 
 The lines say only what was measured in this stretch (`facts`): "the kick lands on every beat" is used when it does.
-Knobs (studio/knobs.py): ask (the opening question; the freshness subject), accent (the colour set).
+Two looks (knob `look`), one sound and one script: `stage`, the page above with the show in pixel line art; `sprouts`,
+the same show in 3D (studio/planet/gig.py, Cycles: a band and a crowd of sprouts, full frame, hard pixels, the words
+drawn sharp over it), which is what Dylan liked about the first stem video ("it just wasn't the right sound").
+Knobs (studio/knobs.py): ask (the opening question; the freshness subject), accent (the colour set), look, order (which
+part is heard alone first: the table above is `drums-bass-vocals`; the lines follow the order).
 Exits 3 (no video): no full-quality stems (no separator, or it failed its check), drums or bass not playing, or no
 stretch of whole bars that fits.
 """
-import json, math, os, random, subprocess, sys
+import importlib.util, json, math, os, random, shutil, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
@@ -55,6 +59,12 @@ WHITE = (240, 242, 250)
 ASKS = {'moving': 'What in this song\nis moving you?', 'apart': 'Take this song apart.\nWhat is doing the work?', 'nod': 'Why does this one\nmake you nod?'}
 STEM = {'DRUMS': 'Drums', 'BASS': 'Bass', 'VOCALS': 'Vocals'}
 LOUD_OWN, LOUD_SEC, SHARE, LOUD_SONG = 5.0, 9.0, 0.8, 10.0  # dB under its own loud level (the stretch; a second), the share of seconds, and its loud level under the song's loudest stem
+LOOKS = ['stage', 'sprouts']
+ORDERS = ['drums-bass-vocals', 'bass-drums-vocals', 'drums-vocals-bass', 'vocals-drums-bass']       # the order the parts are heard alone
+LW, LH, HOLD = 270, 480, 2                                  # the sprouts look: drawn at 270 x 480, 15 pictures a second, four times up
+CROWD = [(0.95, 0.5, 0.2), (0.2, 0.6, 0.95), (0.95, 0.8, 0.25), (0.4, 0.85, 0.55), (0.75, 0.45, 0.95)]
+STAND = {'BASS': -1.25, 'DRUMS': 0.0, 'VOCALS': 1.25}       # where each player stands in the 3D show (gig.py PLAYERS)
+BAYER = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], np.float32) / 16 - 0.5)
 LIFT = 10.0                                                # dB: the most a part alone is turned up towards the full mix
 
 
@@ -101,14 +111,15 @@ def facts(kicks, hats, bass, beats):
 
 
 def lines_for(f, parts):
-    """The captions, two rows each (white, then the part's colour), by what was measured."""
+    """The captions, two rows each (white, then the part's colour), in the order the parts are heard, by what was measured."""
+    name = {'DRUMS': 'drums', 'BASS': 'bass', 'VOCALS': 'voice'}
+    lead = lambda part: ('Start with the %s.', 'Now only the %s.', 'Then the %s, alone.')[min(2, parts.index(part))] % name[part] if part in parts else ''
     L = {}
-    L['DRUMS'] = [('The kick lands on every beat.', 'Your foot is already on it.') if f['four'] else ('Start with the drums.', 'Kick and snare set the pace.'),
+    L['DRUMS'] = [(lead('DRUMS'), 'The kick lands on every beat.' if f['four'] else 'Kick and snare set the pace.'),
                   ('The hats sit between the kicks.', 'They keep you moving in the gaps.') if f['between'] else ('Nothing else is playing.', 'You are still nodding.')]
-    L['BASS'] = [('Now only the bass.', 'It lands with the kick: that is the weight.') if f['with_kick'] >= 0.6 else
-                 ('Now only the bass.', 'It moves while the kick stays put.') if f['four'] else ('Now only the bass.', 'This was under everything.'),
+    L['BASS'] = [(lead('BASS'), 'It lands with the kick: that is the weight.' if f['with_kick'] >= 0.6 else 'It moves while the kick stays put.' if f['four'] else 'This was under everything.'),
                  ('This is the part', 'you feel more than hear.')]
-    L['VOCALS'] = [('Then the voice,', 'with nothing under it.')]
+    L['VOCALS'] = [(lead('VOCALS'), 'Nothing under it.')]
     L['FULL'] = [('All of it back at once.', 'Watch the room.'), ('Drums for your head.', 'Bass for everything else.')]
     return L
 
@@ -119,12 +130,16 @@ class Video:
         self.song_dir = song_dir; self.slug = os.path.basename(os.path.normpath(song_dir)); self.seed = seed
         r = random.Random(seed); song = json.load(open(os.path.join(song_dir, 'song.json'))); self.song = song
         self.ask = K.pick('ask', sorted(ASKS), r); self.accents = ACCENTS[K.pick('accent', sorted(ACCENTS), r)]
+        can3d = importlib.util.find_spec('bpy') is not None                    # no Blender on this host: the line-art stage only
+        self.look = K.pick('look', LOOKS if can3d else ['stage'], r)
+        self.order = K.pick('order', ORDERS, r, weights=[3, 2, 1, 1])
         lv = levels(song_dir); off = float(song.get('stems_start_sec') or 0.0)
         bt = [float(x) for x in song.get('beat_times') or []]
         if len(bt) < 16: print('not rendered: no measured beats'); sys.exit(3)
         bar = float(np.median(np.diff(bt))) * 4; self.bar = bar
         near = lambda sec, lo, hi: int(min(hi, max(lo, round(sec / bar))))
-        plan = [('FULL', near(2.2, 1, 2)), ('DRUMS', near(5.9, 2, 4)), ('BASS', near(5.9, 2, 4)), ('VOCALS', near(3.9, 2, 3)), ('FULL', near(5.9, 2, 4))]
+        bars = dict(DRUMS=near(5.9, 2, 4), BASS=near(5.9, 2, 4), VOCALS=near(3.9, 2, 3))
+        plan = [('FULL', near(2.2, 1, 2))] + [(m.upper(), bars[m.upper()]) for m in self.order.split('-')] + [('FULL', near(5.9, 2, 4))]
         # the downbeat nearest t0 (at or after it first) from which a whole breakdown fits: every part playing where it is heard
         def lay(k, p):
             out, kb = [], k
@@ -140,7 +155,7 @@ class Video:
             if pick: break
         if not pick:
             print('not rendered: nowhere in %s are the drums and the bass both playing for a whole breakdown (each judged against its own loud level)' % self.slug); sys.exit(3)
-        k0, self.plan, self.t0, self.t1 = pick; self.n = int(round((self.t1 - self.t0) * FPS))
+        k0, self.plan, self.t0, self.t1 = pick; self.n = int(round((self.t1 - self.t0) * FPS)) // HOLD * HOLD
         # the sound this video is made of: full-quality stems of exactly this stretch (studio/hifi.py); without them, no video
         self.hd = hifi.ensure(self.slug, self.t0, self.t1)
         if not self.hd: print('not rendered: no full-quality stems for %s %.1f-%.1f s (this style never solos the 22 kHz ones)' % (self.slug, self.t0, self.t1)); sys.exit(3)
@@ -164,6 +179,7 @@ class Video:
         if len(bass) < 4:
             b = hs('Bass'); t, st = audio.onsets(b, SR, min_gap=0.15, sens=0.5); bass = [(float(a), float(min(1, s))) for a, s in zip(t, st) if a < dur]
         self.hits = dict(kick=kicks, snare=snares, hats=hats, bass=bass)
+        self.kick_frames = sorted(int(round(t * FPS)) for t, _s in kicks)
         self.facts = facts(kicks, hats, bass, [(x - self.t0) for x in bt if self.t0 - 0.01 <= x < self.t1])
         self.lines = lines_for(self.facts, self.parts)
         env = lambda hs_, d: self._env([(t, s) for t, s in hs_], d)
@@ -187,6 +203,7 @@ class Video:
             return f
         self.f_title = font(92, 900); self.f_small = font(24, 700); self.f_mode = font(31, 800); self.f_cap = font(52, 700)
         self.stage = stage2d.Stage(seed, ImageFont.truetype(mono, 9)); self._caps = {}; self._head = {}
+        self.f_title3 = font(74, 900); self.f_cap3 = font(50, 800); self._tmp = None; self._last = (None, None); self._sheet = None
 
     # ---- sound
     def read(self, name, a=None, b=None):
@@ -246,7 +263,7 @@ class Video:
         kick, drum, bass, voice = (float(e[i]) for e in (self.e_kick, self.e_drum, self.e_bass, self.e_voice))
         if mode == 'DRUMS': return dict(accent=self.accents['DRUMS'], bob=1.4 * kick, drum=drum, kick=kick, tag=('DRUMS', min(1.0, max(0.0, (i - a) / FPS - 0.45) / 0.4)))
         if mode == 'BASS': return dict(accent=self.accents['BASS'], sway=float(self.sway[i]), bass=bass, beams=0.25 + 0.75 * bass, fan=0.4 * t, tag=('BASS', min(1.0, max(0.0, (i - a) / FPS - 0.45) / 0.4)))
-        if mode == 'VOCALS': return dict(accent=self.accents['VOCALS'], voice=voice, up=0.22 * u, bob=0.5 * voice, tag=('VOCALS', min(1.0, max(0.0, (i - a) / FPS - 0.45) / 0.4)))
+        if mode == 'VOCALS': return dict(accent=self.accents['VOCALS'], voice=voice, up=0.22 * u, bob=0.5 * voice, sway=1.2 * (voice - 0.4), tag=('VOCALS', min(1.0, max(0.0, (i - a) / FPS - 0.45) / 0.4)))
         if k == 0: return dict(accent=WHITE, bob=0.9 * kick, drum=drum, kick=kick, bass=bass, voice=voice, beams=0.2, fan=0.3 * t)
         rise = min(1.0, (i - a) / (0.8 * FPS))
         return dict(accent=WHITE, jump=kick, bob=0.6 * drum, up=0.62 * rise, sway=0.5 * float(self.sway[i]), drum=drum, kick=kick, bass=bass, voice=voice, beams=0.45 + 0.55 * max(kick, bass), fan=1.6 * t)
@@ -274,7 +291,55 @@ class Video:
         self._head[mode] = im
         return im
 
+    # ---- the sprouts look: the same states, sent to Blender
+    def plan3d(self, frames):
+        out = []
+        for i in frames:
+            k, mode, a, b = self.mode_at(i); st = self.state(i); z, x, _y = self.cam_at(i)
+            last = [f for f in self.kick_frames if f <= i]; hop = [-1.0, 0.0]
+            if last and mode in ('DRUMS', 'FULL'):
+                u = (i - last[-1]) / (0.3 * FPS)
+                if u <= 1.15: hop = [u, 1.0 if (mode == 'DRUMS' or k) else 0.45]
+            light = {'DRUMS': st.get('kick', 0.0), 'BASS': st.get('bass', 0.0), 'VOCALS': 0.25 + 0.6 * st.get('voice', 0.0)}.get(mode, 0.18 + 0.4 * st.get('kick', 0.0))
+            acc = st['accent']
+            if mode == 'FULL' and k:                                            # everything back: the room goes through every part's colour, one a kick
+                acc = self.accents[self.parts[len(last) % len(self.parts)]]; light = 0.35 + 0.65 * st.get('kick', 0.0)
+            px = 0.0 if mode == 'FULL' else STAND[mode]; px0 = 0.0 if (k == 0 or self.sections[k - 1][0] == 'FULL') else STAND[self.sections[k - 1][0]]
+            u = min(1.0, (i - a) / (0.55 * FPS)); u = u * u * (3 - 2 * u)
+            out.append(dict(i=i, accent=[c / 255.0 for c in acc], light=float(min(1.0, light)), hop=hop, sway=float(st.get('sway', 0.0)), up=float(st.get('up', 0.0)),
+                            bass=float(st.get('bass', 0.0)), drum=float(max(st.get('drum', 0.0), st.get('kick', 0.0))), voice=float(st.get('voice', 0.0)),
+                            cam=[px0 + (px - px0) * u, float(min(1.0, max(0.0, (z - 1.0) / 0.25)))]))
+        return dict(w=LW, h=LH, seed=self.seed, samples=int(os.environ.get('CQ_GIG_SAMPLES', '8')), crowd=[list(c) for c in CROWD], frames=out)
+
+    def blender(self, frames):
+        self._tmp = tempfile.mkdtemp(prefix='gig_'); json.dump(self.plan3d(frames), open(os.path.join(self._tmp, 'plan.json'), 'w'))
+        log = open(os.path.join(self._tmp, 'blender.log'), 'w')
+        p = subprocess.run([sys.executable, os.path.join(HERE, 'planet', 'gig.py'), os.path.join(self._tmp, 'plan.json'), self._tmp], stdout=log, stderr=subprocess.STDOUT)
+        if p.returncode: print(open(os.path.join(self._tmp, 'blender.log')).read()[-1500:]); sys.exit('breakdown: Blender failed')
+
+    def frame3d(self, i):
+        k, mode, a, b = self.mode_at(i); j = i if self._sheet is not None else i // HOLD * HOLD
+        if self._last[0] != j:
+            rgb = np.asarray(Image.open(os.path.join(self._tmp, 'f%05d.png' % j)).convert('RGB'), np.float32)
+            grey = rgb.mean(-1, keepdims=True); rgb = np.clip(grey + (rgb - grey) * 1.15, 0, 255); yy, xx = np.mgrid[0:LH, 0:LW]
+            rgb = np.clip(np.round(rgb / 8 + BAYER[yy % 4, xx % 4][..., None]) * 8, 0, 255).astype(np.uint8)            # 32 levels a channel, ordered dither
+            self._last = (j, Image.fromarray(rgb).resize((W, H), Image.NEAREST))
+        im = self._last[1].copy(); d = ImageDraw.Draw(im); edge = (6, 6, 12)
+        col = WHITE if mode == 'FULL' else self.accents[mode]; x = MARGIN
+        for ch in self.artist.upper():
+            d.text((x, 150), ch, font=self.f_small, fill=(170, 176, 200), stroke_width=3, stroke_fill=edge); x += d.textlength(ch, font=self.f_small) + 9
+        title = self.title.upper(); f = self.f_title3
+        while d.textlength(title, font=f) > W - 2 * MARGIN and f.size > 44:
+            f = ImageFont.truetype(f.path, f.size - 4); f.set_variation_by_axes([900])
+        d.text((MARGIN - 3, 184), title, font=f, fill=WHITE, stroke_width=5, stroke_fill=edge)
+        d.ellipse((MARGIN + 2, 294, MARGIN + 14, 306), fill=col, outline=edge); d.text((MARGIN + 30, 281), 'FULL MIX' if mode == 'FULL' else mode, font=self.f_mode, fill=col, stroke_width=4, stroke_fill=edge)
+        (row1, row2), _c = self.caption_at(i)
+        d.text((W / 2, 372), row1, font=self.f_cap3, fill=WHITE, anchor='ma', stroke_width=6, stroke_fill=edge); d.text((W / 2, 436), row2, font=self.f_cap3, fill=col, anchor='ma', stroke_width=6, stroke_fill=edge)
+        d.line((MARGIN, 1512, W - MARGIN - 120, 1512), fill=edge, width=7); d.line((MARGIN, 1512, MARGIN + (W - 2 * MARGIN - 120) * (i + 1) / self.n, 1512), fill=col, width=3)
+        return np.asarray(im)
+
     def frame(self, i):
+        if self.look == 'sprouts': return self.frame3d(i)
         k, mode, a, b = self.mode_at(i)
         im = self.head(mode).copy(); d = ImageDraw.Draw(im)
         sc = self.stage.draw(self.cam_at(i), i / FPS, self.state(i))
@@ -288,11 +353,14 @@ class Video:
     def render(self, out):
         if '--frames' in sys.argv:
             fs = [min(int(x), self.n - 1) for x in sys.argv[sys.argv.index('--frames') + 1].split(',')]
+            if self.look == 'sprouts': self._sheet = fs; self.blender(sorted(set(fs)))
             ims = [Image.fromarray(self.frame(f)).resize((360, 640), Image.LANCZOS) for f in fs]
             sheet = Image.new('RGB', (360 * len(ims), 640))
             for j, im in enumerate(ims): sheet.paste(im, (360 * j, 0))
             sheet.save(out)
+            if self._tmp: shutil.rmtree(self._tmp, ignore_errors=True)
             print('sheet', out, K.record()['knobs'], self.n, 'frames', '%.1f-%.1f s' % (self.t0, self.t1), self.sections, 'hits from', self.source, {k: len(v) for k, v in self.hits.items()}, self.facts); return
+        if self.look == 'sprouts': self.blender(list(range(0, self.n, HOLD)))
         tmp = out[:-4] + '.part.mp4'
         p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
                               '-c:v', 'libx264', '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-crf', os.environ.get('CQ_CRF', '18'),
@@ -301,6 +369,7 @@ class Video:
             p.stdin.write(self.frame(i).tobytes())
             if i % 120 == 0: print(i, '/', self.n, flush=True)
         p.stdin.close(); p.wait()
+        if self._tmp: shutil.rmtree(self._tmp, ignore_errors=True)
         wav = out[:-4] + '.wav'; self.sound(wav)
         r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out])
         os.remove(tmp); os.remove(wav)
