@@ -2,6 +2,12 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-15: **review of the pages that are not working** ([[reviews/2026-12-15]]). The ten blind pages' views were read off
+  their Reels grids in Chrome and lined up with our records. rubberhose.radio is off (a third of its reels shown to
+  nobody: re-used footage). earth.data.live: satellites 2, quakes 2, flights 1 (was 1, 1, 3). physics.bounce.lab:
+  physics 3 a night with rings and circle, fluid pours only, 9 a day. algorithm.races: paths. 8bit.tests: pause and
+  tap. psychedelic.station: 5/6/12-fold, tight cut. dylancantor23: pictures off. The floor for a page under 1,000
+  followers is ~134 a reel: the notes pages, zoom.into.art and the look-only pages sit on it and need new formats.
 - 2026-12-15: **which pages have trial reels is written down** (Dylan: "Only physics bounce, ascii terminal, and tiny code
   have trial reels. Also close quarters and my account"). accounts.yaml `trial_lane: true` on physics_ig, ascii_ig,
   tinycode_ig: only there does the lane's mark send a trial; on every other page a marked video posts as a normal
