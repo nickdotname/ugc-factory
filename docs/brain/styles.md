@@ -383,7 +383,7 @@ measured first ([[traps]]: measure a reel before copying it).
   vocals-drums-bass; 3 : 2 : 1 : 1). The lines follow it ("Start with the bass." / "Now only the drums.").
 - Knobs `ask` (the opening question; the freshness subject) and `accent` (ember, mint, coral).
 
-## oddone (8bit.tests; built 2026-12-15, no nightly target until Dylan has seen the sample)
+## oddone (8bit.tests; live 2026-12-15, 2 a night; Dylan saw the sample)
 `studio/oddone_video.py`. A lettered and numbered grid (8 x 10) of little things all moving on the song's beat, and one
 that breaks the rule: `arrows` (a quarter turn a beat; one turns the other way), `clocks` (one runs backwards), `bars`
 (they jump on the beat; one jumps half a beat late). Drawn at 360 x 640 in our pixel font and shown at three times the
@@ -394,9 +394,9 @@ size. "FIND IT BEFORE IT LOOPS".
 - After screenshots Dylan sent (@looppuzzle, @mglitchlab). Those add "comment the square"; **ours has no such line**
   (CLAUDE.md: no engagement bait). Changing that is the operators' call, not a renderer tweak.
 - Knobs: `kind` (the subject), `field` (wave, swirl, rows, scatter: the starting angles), `palette`.
-- Going live: the campaign has one `captions.txt`; check how a second style's captions are picked before adding a target.
+- Captions: `campaigns/pixel_tests/captions/oddone.txt` (a style bank beats the campaign's `captions.txt`, which the tests keep).
 
-## lift (rotation.illusions; built 2026-12-15, no nightly target until Dylan has seen the sample)
+## lift (rotation.illusions; live 2026-12-15, 1 a night; Dylan saw the sample)
 `studio/lift_video.py`. One ball, one straight path on the screen, two shadows (Kersten's ball-in-a-box). When the shadow
 stays under the ball it rolls away along the floor; when the shadow keeps to one level line it floats up into the air.
 The reading swaps each time the ball is back at its start, where the two shadows agree, so nothing jumps. The ball is
@@ -408,7 +408,7 @@ as a dotted line ("same ball. same path. every time."), then "only the shadow ch
 - Knobs: `palette` (stone, night, mint, rose, paper; the subject), `floor` (checker, grid), `way` (left, right).
 - A 360-wide contact sheet shows chevrons on the grid floor: that is the sheet's own downscaling, not the video.
 
-## still (rotation.illusions; built 2026-12-15, no nightly target until Dylan has seen the sample)
+## still (rotation.illusions; live 2026-12-15, 1 a night; Dylan saw the sample)
 `studio/still_video.py`. A carousel on mid grey where nothing moves: four of our gallop animals, each frozen in one
 stride on its pole, a striped canopy, a floor under each row. Each shape is a body with a thin rim at its back and at
 its front; the three swing between a light and a dark colour, the back rim a quarter of a period before the body and

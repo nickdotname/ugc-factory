@@ -69,9 +69,10 @@ The plan for each stalled page is the same move: keep the niche, replace the foo
    (boxcars / rrrocket, subtr-actor) give every car and ball position. One folder would give hundreds of goals, and we
    draw them ourselves (top-down trails, a low-poly arena in our renderer, any camera). Needs: does he play on PC, and
    is the Demos folder reachable. Console replays cannot be exported.
-2. **Bots** in RocketSim (an open simulator of the game's physics, with Python bindings) playing each other, drawn by
-   us. To check before building: whether it needs arena data dumped from a game install (if so it cannot live in a
-   public repo or run in Actions as is).
+2. **Bots** in RocketSim (an open, MIT-licensed simulator of the game's physics, with Python bindings) playing each
+   other, drawn by us. Its README makes dumping the arenas' collision meshes from a game install a setup step
+   (checked 2026-12-15, a stored copy of the page): those files are the game's, so they cannot sit in this public repo.
+   Workable only with the meshes kept private (a secret-gated release), or with a plain box arena of our own.
 3. **New recordings** from Dylan, as before. Epic's fan content policy allows videos of the game; our own rule is the
    limit ("no game footage we didn't record").
 - The page's own numbers were weak when it had footage (143 a post, 49% skipped), so new clips alone are not the
