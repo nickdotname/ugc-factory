@@ -99,9 +99,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c37cb864-9f1f-4dc6-9743-d74b47b3f4ba",
           "last_error": null,
           "scheduled_for": "2026-12-15T16:06:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "it's not luck. it's the algorithm\nmaze algorithm · pathfinding visualization · computer science · algorithms\n🎧 Talk – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
