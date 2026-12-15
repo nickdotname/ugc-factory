@@ -79,3 +79,16 @@ def test_a_clip_can_be_muted_for_one_song_only() -> None:
     r = ClipRoster(disabled=("suspended/hook_06.mp4", "hook_99.mp4"))
     assert not r.is_enabled("hook_06.mp4", "suspended") and r.is_enabled("hook_06.mp4", "talk")
     assert not r.is_enabled("hook_99.mp4", "talk") and r.is_enabled("hook_06.mp4")
+
+
+def test_a_marked_video_is_a_trial_only_on_an_account_that_has_trial_reels() -> None:
+    """Dylan, 2026-12-15: only three niche pages have trial reels. The lane's mark (plan.trial) sends a trial where the
+    account says so (accounts.yaml trial_lane) and an ordinary reel everywhere else."""
+    import inspect
+    src = inspect.getsource(cli)
+    assert "and account.trial_lane" in src and "trial_optional=bool(trial and not account.trial_reels)" in src
+    from src.accounts import AccountConfig
+    import pytest
+    with pytest.raises(ValueError, match="trial_lane"):
+        AccountConfig(name="x", network="instagram", provider="buffer", api_key_secret="BUFFER_API_KEY", channel_id="1", trial_lane=True)
+
