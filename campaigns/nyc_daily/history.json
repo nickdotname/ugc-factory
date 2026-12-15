@@ -1723,8 +1723,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-41f909ff-82d9-405c-8e66-bef009e5bda4",
+      "post_ids": {
+        "nyc_ig": "igo-41f909ff-82d9-405c-8e66-bef009e5bda4"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
