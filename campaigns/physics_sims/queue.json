@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T21:14:09.662047Z",
+  "generated_at": "2026-12-14T08:32:40.959210Z",
   "items": [
     {
       "id": "56e53169-66d1-4c3e-8394-41d248a039ca",
@@ -42,9 +42,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-1771cc52-e6ab-4d83-9dbd-b3cd227be465",
           "last_error": null,
           "scheduled_for": "2026-12-15T13:47:30-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "each ring breaks where the ball goes through its gap\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -737,22 +737,22 @@
       "last_error": null
     },
     {
-      "id": "ff218e35-25ee-441b-8b17-444e9d8c30ea",
-      "scheduled_for": "2026-12-14T16:32:30-05:00",
-      "rendered_at": "2026-12-14T21:14:09.662047Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-14/ff218e35-25ee-441b-8b17-444e9d8c30ea.mp4",
-      "caption": "the counter is counted from the simulation, one ring at a time\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "id": "61a8e0bb-801b-47c6-b8aa-8689007ea4c5",
+      "scheduled_for": "2026-12-14T14:37:00-05:00",
+      "rendered_at": "2026-12-14T08:32:40.959210Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-14/61a8e0bb-801b-47c6-b8aa-8689007ea4c5.mp4",
+      "caption": "every bounce is a beat. sound on.\n🎧 Silver and Gold – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
       "title": null,
       "parts": {
-        "hook": "hook_12.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.632,
-        "anchor_y": 0.423,
+        "anchor_x": 0.734,
+        "anchor_y": 0.556,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -763,22 +763,30 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "talk",
+      "creative": "silver_and_gold",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Talk by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 3000,
-      "posts": [],
+      "first_comment": "🎧 Silver and Gold – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 9000,
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-67dc0ec3-6b65-4f3d-8298-0505c2ad98c9",
+          "last_error": null,
+          "scheduled_for": "2026-12-14T19:01:00-05:00"
+        }
+      ],
       "captions": {
-        "instagram": "the counter is counted from the simulation, one ring at a time\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Talk"
+        "instagram": "every bounce is a beat. sound on.\n🎧 Silver and Gold – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nSilver and Gold is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -839,11 +847,66 @@
       "last_error": null
     },
     {
-      "id": "c874d675-dca3-4c58-bd6f-233a0095b165",
-      "scheduled_for": "2026-12-14T17:55:00-05:00",
-      "rendered_at": "2026-12-14T21:14:09.662047Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-14/c874d675-dca3-4c58-bd6f-233a0095b165.mp4",
-      "caption": "the throw lands on a beat. the fit is a frame long.\nlow poly · 3d animation · satisfying loop · perfect timing\n🎧 Talk – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "id": "136aa1f3-4a6b-4d8c-a67d-d9d5874fd1ad",
+      "scheduled_for": "2026-12-14T19:01:00-05:00",
+      "rendered_at": "2026-12-14T08:32:40.959210Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-14/136aa1f3-4a6b-4d8c-a67d-d9d5874fd1ad.mp4",
+      "caption": "oddly satisfying, on purpose\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "parts": {
+        "hook": "hook_13.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.666,
+        "anchor_y": 0.25,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Talk by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 7000,
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-baa9d143-e4b6-404b-aadc-3442f59e4d1f",
+          "last_error": null,
+          "scheduled_for": "2026-12-14T21:13:00-05:00"
+        }
+      ],
+      "captions": {
+        "instagram": "oddly satisfying, on purpose\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Talk: link in bio"
+      },
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "ae7f68e2-d40b-479d-8a88-2277e83de55c",
+      "scheduled_for": "2026-12-14T21:13:00-05:00",
+      "rendered_at": "2026-12-14T08:32:40.959210Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-14/ae7f68e2-d40b-479d-8a88-2277e83de55c.mp4",
+      "caption": "the hits come straight from the session\n🎧 Evil Close Quarters – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
       "title": null,
       "parts": {
         "hook": "hook_14.mp4",
@@ -853,34 +916,42 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.589,
-        "anchor_y": 0.356,
+        "anchor_x": 0.517,
+        "anchor_y": 0.374,
         "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "talk",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Talk by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 7000,
-      "posts": [],
+      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 4000,
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-eba0263d-eee9-4033-8556-48f59ec52bfb",
+          "last_error": null,
+          "scheduled_for": "2026-12-15T12:25:00-05:00"
+        }
+      ],
       "captions": {
-        "instagram": "the throw lands on a beat. the fit is a frame long.\nlow poly · 3d animation · satisfying loop · perfect timing\n🎧 Talk – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nstream Talk: link in bio"
+        "instagram": "the hits come straight from the session\n🎧 Evil Close Quarters – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
