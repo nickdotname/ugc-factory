@@ -2794,8 +2794,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-bfdc3907-b05e-4830-9a27-44f7aff7f0c5",
+      "post_ids": {
+        "petri_ig": "igo-bfdc3907-b05e-4830-9a27-44f7aff7f0c5"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
