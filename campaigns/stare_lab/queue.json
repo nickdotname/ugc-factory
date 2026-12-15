@@ -498,9 +498,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ac6585b2-5536-41b2-83d6-fb6a8900b359",
           "last_error": null,
           "scheduled_for": "2026-12-15T21:25:00-05:00"
         }
@@ -509,7 +509,7 @@
         "instagram": "measured off this video's own frame. same number both times\n[brightness illusion] [simultaneous contrast] [same gray illusion] [optical illusion]\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #perception #brain #geometry\n\nlink in bio to stream Myth of Sisyphus"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
