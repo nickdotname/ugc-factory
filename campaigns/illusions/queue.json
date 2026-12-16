@@ -38,12 +38,22 @@
         "kw": "none"
       },
       "cover_at_ms": 1500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-17T17:24:36.923076-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the screen shows one thing. the rest is you\n🎧 Full Ride – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -85,7 +95,17 @@
         "kw": "line"
       },
       "cover_at_ms": 1500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "two people watching the same screen can see two different things here\nspinning illusion · bistable illusion · ambiguous rotation · optical illusion\n🎧 Suspended – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Suspended: link in bio"
       },
@@ -185,7 +205,17 @@
       "first_comment": "song: Full Ride by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {},
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "pick a half before it starts switching\n🎧 Full Ride – @close__quarters #opticalillusion #illusion #rhythm #brainteaser #creativecoding\n\nFull Ride is out now. link in bio to stream it"
       },
@@ -232,7 +262,17 @@
         "kw": "none"
       },
       "cover_at_ms": 2000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "no tricks in the edit. the trick is in your head\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
@@ -279,7 +319,17 @@
         "kw": "line"
       },
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "look at it again. it can flip while you watch\noptical illusions · visual perception · psychology · illusion\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Prologue: Before"
       },
@@ -326,7 +376,17 @@
         "kw": "line"
       },
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "try to see it the other way. now try to stop\noptical illusion · visual illusion · perception · illusions\n🎧 Fixation – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Fixation: link in bio"
       },
@@ -373,7 +433,17 @@
         "kw": "line"
       },
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "is it doing what you think it is doing?\noptical illusions · visual perception · psychology · illusion\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
@@ -420,7 +490,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 1500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "it is doing exactly one thing. count how many you see\n[ames window] [rotating trapezoid] [optical illusion] [perception]\n🎧 Hair of the Dog – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Hair of the Dog"
       },
@@ -465,7 +545,17 @@
       "first_comment": "the sound is Won't Be the Same Again, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a real solid, no editing tricks. the last beam is cut along the line of sight so it hides its own end\n🎧 Won't Be the Same Again – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d\n\nstream Won't Be the Same Again: link in bio"
       },
@@ -510,7 +600,17 @@
       "first_comment": "song: Evil Close Quarters by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the grain inside the letters drifts up, everything else drifts down. that is all it is\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
@@ -555,7 +655,17 @@
       "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 6500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "nothing in this video moves. only the colours change\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser\n\nlink in bio to stream Prologue: Before"
       },
@@ -600,7 +710,17 @@
       "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "your eyes ask the shadow where the ball is. the shadow is lying half the time\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #depthperception #creativecoding #brainteaser\n\nstream Prologue: Before: link in bio"
       },
