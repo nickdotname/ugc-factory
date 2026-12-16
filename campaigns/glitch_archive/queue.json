@@ -36,12 +36,22 @@
       "first_comment": "the sound is Won't Be the Same Again, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 3000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "glitch_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-17T18:08:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "real footage, torn on the snare\n🎧 Won't Be the Same Again – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
