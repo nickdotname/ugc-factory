@@ -275,8 +275,11 @@ targets:
     # scenes that have not proven themselves (one post each at 167-186 views, and nighttrain, never posted); any video of
     # one of them is a trial reel. spill 2,279 / tunnel 1,767 and 907 / saturn 1,430 / starry 1,071 / wave 742 /
     # station 484 / dragon 416 stay normal posts. Move a scene off the list when a trial of it does numbers.
-    mix: {scene: {'nighttrain|rally|record|lighthouse|earthrise|crossing': 2}}
-    trial: {scene: [nighttrain, rally, record, lighthouse, earthrise, crossing]}
+    # 2026-12-16 (Dylan on the night train: not high quality enough; "crossing and all those were actually strong, it's just
+    # occasionally some aren't"): nighttrain retired, the rest stay in the lane while the ASCII engine is improved.
+    mix: {scene: {'rally|record|lighthouse|earthrise|crossing': 2}}
+    trial: {scene: [rally, record, lighthouse, earthrise, crossing]}
+    retire: {scene: [nighttrain]}
     per_night: 6               # 2026-12-15: 4 + the trial lane's 2. 4 from the 2026-12-14 audit (3 until 12-14, 2 until 2026-12-09)
     join: 16
   - campaign: earth_data    # the real planet on the beat: satellites, airliners, earthquakes (studio/earthdata.py fetches them daily)
@@ -395,7 +398,8 @@ targets:
     style: illusion
     # 2026-12-06 review: wheel (n=3, median 474) and group (n=7, 314) retired beside cone (n=3, 209); walker (n=1) and the
     # new axis/feet/pinna/binding stay on trial.
-    retire: {kind: [cone, wheel, group]}             # cone: 0 of 3 posts got a batch. The renderer's free-draw weights (2026-11-28, watched): cloud 6 / shadow 5 /
+    retire: {kind: [cone, wheel, group, motion]}   # motion: 2026-12-16, Dylan on the profile grid ("pause the video, the deer disappears" at 0-214 against 1,800-2,000 for ames/stereogram/spin): "I don't think this new format is working, let's go back"
+                # cone: 0 of 3 posts got a batch. The renderer's free-draw weights (2026-11-28, watched): cloud 6 / shadow 5 /
                                                      # group 2 / wheel 1 / stripes, necker, walker, ames 1 each. Every cloud and shadow post (a new object each time) got
                                                      # a batch; group and wheel won only their first post (the same picture every time), so they now vary per video.
                                                      # 20 shapes since 2026-11-28: with 12, the 15-video fresh-shape window left one video a night (11-26..28).
@@ -407,11 +411,11 @@ targets:
     # measured flow) until it has ten posts; then the learner decides.
     # 2026-12-15 (Dylan: the motion illusion is trending, make it the priority): three a night, made first so a short
     # night still has them; cloud/shadow and ames keep their slots, and the page goes from 8 to 9 a day.
-    mix: {kind: {motion: 3, 'cloud|shadow': 3, ames: 1}}
+    mix: {kind: {'cloud|shadow': 3, ames: 1}}
     # 2026-12-02 (docs/brain/research/rotation-illusions.md): four new kinds as trials (axis, feet, pinna, binding, weight 2
     # each), ames up to 2 (2 of 2 posts over 1,600), shadow drawn crisp, a dancer shape. Nothing new retired: the two
     # flops since 11-29 (cloud·helix 488, shadow·heart 216) are one post each.
-    per_night: 7               # 2026-12-15: 6 + two more motion. 6 from 2026-12-06 (5 before)
+    per_night: 5               # 2026-12-16: motion retired (7 with three motion on 12-15). 6 from 2026-12-06 (5 before)
     join: 30
   # 2026-12-14: two finished ready-page renderers on trial on the network's best page, one a night each (captions/depth.txt,
   # captions/angle.txt; campaigns/illusions style_quota). Both are "can you see it?" pictures, the page's own question.

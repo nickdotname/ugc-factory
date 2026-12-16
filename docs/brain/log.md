@@ -2,6 +2,10 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: **rotation.illusions: `motion` retired** ("pause the video, the deer disappears": 0-214 views against
+  1,800-2,000 for ames, the stereogram and the spin; Dylan: "let's go back"); the booked ones withdrawn, 5 illusions a
+  night again. **ascii.terminal.dreams: `nighttrain` retired** (Dylan: not high quality enough); the other lane scenes stay
+  while the ASCII engine is raised to the top accounts' standard.
 - 2026-12-16: **pick a side: people in the jam skins, three Blender jam scenes, the Loose Change.** The seven drawn jam
   skins now have players and friends (figures in `sideskins/rehearsal.py`, imported by the others: keep that file).
   New 3D skins `foamroom` (dylancantor23), `garage` and `rooftop` (close__quarters and the Loose Change) built by
