@@ -893,9 +893,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d464eac0-254e-40ed-ae6b-9927393ca210",
           "last_error": null,
           "scheduled_for": "2026-12-16T22:27:30-05:00"
         }
@@ -904,7 +904,7 @@
         "instagram": "only move when your side is lit. the sound decides who goes\n🎧 Suspended – @close__quarters #asciiart #creativecoding #generativeart #python #rhythm\n\nstream Suspended: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
