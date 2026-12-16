@@ -158,6 +158,45 @@ targets:
     join: 20
     retire: {look: [sprouts]}
     mix: {order: {drums-bass-vocals: 1}}
+  # 2026-12-16: new formats from Dylan's references and the breakout search; he saw every sample ("All looks good").
+  # Each is an experiment (studio/EXPERIMENTS.md compares it with the page's other styles), a trial where the page has a lane.
+  - campaign: physics_sims     # studio/strings_video.py: a ball through a string field, its weight doubling on the beat
+    style: strings
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 26
+  - campaign: tiny_code     # studio/bauhaus_video.py: okazzsp-style motion graphics with the program shown
+    style: bauhaus
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 26
+  - campaign: nostalgia     # studio/defrag_video.py: a 90s defrag window sorting a drive into a rainbow
+    style: defrag
+    experiment: true
+    per_night: 1
+    join: 20
+  - campaign: psy_station     # studio/harmo_video.py: a harmonograph drawn by damped pendulums on the beat
+    style: harmo
+    experiment: true
+    per_night: 1
+    join: 20
+  - campaign: earth_data     # studio/track_video.py: one day of the ISS ground track, a lap a beat
+    style: track
+    experiment: true
+    per_night: 1
+    join: 20
+  - campaign: circle_atlas     # studio/morph_video.py: the same 60 Fourier circles morphing country to country
+    style: morph
+    experiment: true
+    per_night: 1
+    join: 20
+  - campaign: retro_arcade     # studio/brick_video.py: a pixel brick breaker, one brick a beat
+    style: brick
+    experiment: true
+    per_night: 1
+    join: 20
   - campaign: cq_producer   # dylancantor23: the same music-video clips (band footage is allowed here), as trial reels
     style: mv
     per_night: 0               # 1 from 2026-11-28 to 12-06; dylancantor23 is 1 a day now (producer), this stock stays bookable

@@ -504,6 +504,46 @@ After a reel Dylan sent (2026-12-15, "a font that AI can't read"), measured firs
 - It gets more bits than other styles (CRF 20, up to 14 Mbit/s): a starved encoder smears grain.
 
 
+## Five "sand garden" formats for the quiet pages (built 2026-12-16, no targets until Dylan has seen the samples)
+Dylan: "fourier, earth data live, retro vibes arcade, nostalgia hub, and psychedelic could all experiment with more
+formats that could potentially be their new format (the same way digital petri dish started to perform way better with
+the sand videos)". Each keeps the page's niche and look, and is one continuous process readable on frame 0, with a
+payoff at the end and a seam-free loop (the last 9 frames fade into frame 0, or the clock lands exactly on it). Why each:
+[[reviews/2026-12-16-page-formats]]. All in WHOLE (cut to their own beats), in tests/test_opener.py ASKED, each with a
+`tests/test_<style>.py` and a caption bank `captions/<style>.txt`.
+- **defrag** (`studio/defrag_video.py`, nostalgia.hub.vhs): our own 90s-style window "Defragmenting Drive C" (no product
+  name or logo) over a teal desktop; a made-up drive of 1,036 cells, files broken into runs of 1-5 and shuffled; the
+  walk goes from the first cell and fetches each wrong cell's right block from further on (a swap, both blocks fly with a
+  lift and a shadow, a white flash on landing), the walk's head a red frame. Moves are spread by the beat grid, many at
+  the start of each beat. Percent and the segmented bar are counted from the grid. Ends on "Defragmentation is
+  complete." with an OK box over the free space, then fades into frame 0. Knobs `look` rainbow (a colour a file: the
+  finished drive is a spectrum) 2 : classic (blue / dark blue / white) 1, `files` few/many, `words` line 2 : none 1
+  (a mood line at y 280). ~0.05 s a frame.
+- **harmo** (`studio/harmo_video.py`, psychedelic.station): a harmonograph. Two rotary (gimbal) pendulums, x and y each
+  the sum of two damped sines; the main one swings `SWINGS` = 3 times a beat, the second at `ratio` (1:2, 1:3, 1:1)
+  detuned 1.4-2.4 turns over the video so the figure precesses; damping takes it to 15% when the pen rests (1.4 s before
+  the end). Thin additive neon lines with a quarter-size glow, ink stepping hue each beat (`palette` acid, neon, sunset,
+  ice), the pen flaring on kicks. 2:3, 3:4 and 3:5 were tried and dropped: tangles, not figures. ~0.13 s a frame.
+- **track** (`studio/track_video.py`, earth.data.live): one day of the ISS on a turning globe (orthographic, north pole
+  tilted 24 degrees toward us, Natural Earth 1:110m land on a 4096 x 2048 texture). A circular orbit at 51.6 degrees,
+  92.9 min a lap, the Earth turning once a sidereal day, the plane drifting -5 degrees a day: 15.5 laps, each equator
+  crossing ~23.6 degrees west of the last. A lap is a whole number of beats, so each northward crossing is on a beat;
+  the track is painted onto the texture (a colour a lap with `ink` rainbow, one colour with single), the orbit ring
+  stays fixed in space, the station a glowing dot on it with a line to the ground. Clock "HH h MM min", "lap N of 15.5",
+  then "24 hours / 15.5 laps / every lap between 51.6 N and 51.6 S". `palette` night 2 : blueprint 1 : paper 1. Works
+  offline (no TLE needed). ~0.24 s a frame.
+- **morph** (`studio/morph_video.py`, fourier.reveal): the same 60 Fourier circles (k = -30..30) draw a country for two
+  turns of the pen (a turn = two beats), then over two more turns its coefficients slide (smoothstep) to the next
+  country's, start points aligned to the previous outline; 2-4 countries from reveal's EASY list, the last morphing back
+  into the first so frame n is frame 0 (exact loop). Frame 0 is one turn into the first hold: the outline drawn and named.
+  Top: "the same 60 circles / draw every country", "only their sizes change". Knobs `country` (the first; the subject)
+  and `palette` (reveal's). ~0.17 s a frame.
+- **brick** (`studio/brick_video.py`, retro.vibes.arcade, paused page): a pixel brick breaker at 270 x 480 shown at 4x
+  with scanlines, our own 5x7 font. Scripted: the ball leaves the paddle on every beat, breaks the next brick half a beat
+  later, is back on the paddle on the next beat; the wall comes down row by row from the bottom (`order` sweep / zigzag /
+  scatter inside a row), bricks burst into falling pixels, the screen jumps a pixel on kicks, score 100 a brick; behind
+  the wall is the song's title, glimpsed through the seams; STAGE CLEAR on the last brick. 2-6 rows of 7 (one brick a
+  beat, so ~3 rows on a 15 s stretch at 120 bpm). `palette` arcade 2 : neon 1 : pocket 1. ~0.02 s a frame.
 ## strings (physics.bounce.lab; built 2026-12-16, no nightly target until Dylan has seen the sample)
 `studio/strings_video.py`, from Dylan's reference reel (a dark page, a counter doubling 2, 4 ... 8,192 at the top, a
 glowing ball tearing down through a tall box of thin horizontal lines that bend into V fans, snap and hang from the
