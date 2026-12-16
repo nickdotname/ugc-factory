@@ -714,9 +714,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-48d3923d-3282-4bda-9aa7-f894b3ae1923",
           "last_error": null,
           "scheduled_for": "2026-12-16T20:46:25.714285-05:00"
         }
@@ -725,7 +725,7 @@
         "instagram": "the whole program is on screen. this is all of it.\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
