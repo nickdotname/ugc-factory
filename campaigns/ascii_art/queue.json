@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T15:31:28.379372Z",
+  "generated_at": "2026-12-16T19:20:40.470541Z",
   "items": [
     {
       "id": "0e2a6731-675b-4d4b-8584-18103a843036",
@@ -845,6 +845,51 @@
       "last_error": null
     },
     {
+      "id": "36716712-7b0c-489b-9b90-c7a780f372a5",
+      "scheduled_for": "2026-12-16T15:35:00-05:00",
+      "rendered_at": "2026-12-16T19:20:40.470541Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-16/36716712-7b0c-489b-9b90-c7a780f372a5.mp4",
+      "caption": "only move when your side is lit. the sound decides who goes\n🎧 Suspended – @close__quarters #asciiart #creativecoding #generativeart #python #rhythm",
+      "title": null,
+      "parts": {
+        "hook": "hook_11.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.713,
+        "anchor_y": 0.574,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Suspended · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {},
+      "cover_at_ms": 7500,
+      "posts": [],
+      "captions": {
+        "instagram": "only move when your side is lit. the sound decides who goes\n🎧 Suspended – @close__quarters #asciiart #creativecoding #generativeart #python #rhythm\n\nstream Suspended: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
       "id": "f568e120-83d3-49c8-9b0d-15a20bca4979",
       "scheduled_for": "2026-12-16T15:58:34.285714-05:00",
       "rendered_at": "2026-12-15T22:30:22.632261Z",
@@ -900,6 +945,53 @@
       "last_error": null
     },
     {
+      "id": "21c19da0-eaef-4bc6-95c6-e8aeb16b671c",
+      "scheduled_for": "2026-12-16T16:57:30-05:00",
+      "rendered_at": "2026-12-16T19:20:40.470541Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-16/21c19da0-eaef-4bc6-95c6-e8aeb16b671c.mp4",
+      "caption": "the whole world hops a pixel on every kick\n[basketball] [pixel art] [isometric art] [creative coding]\n🎧 Subway Maintenance – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.675,
+        "anchor_y": 0.544,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Subway Maintenance — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 7000,
+      "posts": [],
+      "captions": {
+        "instagram": "the whole world hops a pixel on every kick\n[basketball] [pixel art] [isometric art] [creative coding]\n🎧 Subway Maintenance – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nSubway Maintenance is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
       "id": "77b661c8-4c04-47ee-91f8-4f71a80e30d2",
       "scheduled_for": "2026-12-16T17:32:51.428571-05:00",
       "rendered_at": "2026-12-16T15:31:28.379372Z",
@@ -937,6 +1029,51 @@
       "posts": [],
       "captions": {
         "instagram": "The Great Wave off Kanagawa (c. 1831), Katsushika Hokusai, in ASCII\nredrawn in about sixty lines of numpy, the code is underneath\n🎧 Silver and Gold – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Silver and Gold: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "1660b528-8cbb-444d-b485-292437bf46fb",
+      "scheduled_for": "2026-12-16T18:20:00-05:00",
+      "rendered_at": "2026-12-16T19:20:40.470541Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-16/1660b528-8cbb-444d-b485-292437bf46fb.mp4",
+      "caption": "rain on a crossing at night, in ASCII\nevery dot is a character; the signal on the wet road turns on the bar\n🎧 Full Ride – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.377,
+        "anchor_y": 0.63,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "full_ride",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Full Ride – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 7500,
+      "posts": [],
+      "captions": {
+        "instagram": "rain on a crossing at night, in ASCII\nevery dot is a character; the signal on the wet road turns on the bar\n🎧 Full Ride – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
       "status": "pending",
