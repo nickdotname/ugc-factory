@@ -3239,6 +3239,249 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_satisfy_317588.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "satisfy",
+   "seed": 317588,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "material": "pink",
+    "bar": "tines",
+    "disturb": "pour",
+    "turn_s": 5.34,
+    "disturb_at": 1.635,
+    "settle": 0.447,
+    "turns": 3.0,
+    "taken": 0,
+    "poured": 150000,
+    "line": "",
+    "s_per_frame": 0.864
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "pink",
+    "bar": "tines",
+    "disturb": "pour",
+    "line": "none",
+    "opener": "punch",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_satisfy_175596.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "satisfy",
+   "seed": 175596,
+   "window": [
+    181.63,
+    197.42
+   ],
+   "plan": {
+    "material": "black",
+    "bar": "tines",
+    "disturb": "pour",
+    "turn_s": 3.51,
+    "disturb_at": 1.127,
+    "settle": 0.525,
+    "turns": 4.0,
+    "taken": 0,
+    "poured": 150000,
+    "line": "",
+    "s_per_frame": 0.935
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "black",
+    "bar": "tines",
+    "disturb": "pour",
+    "line": "none",
+    "opener": "none",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.21,
+    "drums": 0.19,
+    "bass": 0.47,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_satisfy_269594.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "satisfy",
+   "seed": 269594,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "material": "mint",
+    "bar": "tines",
+    "disturb": "scoop",
+    "turn_s": 3.529,
+    "disturb_at": 1.222,
+    "settle": 0.525,
+    "turns": 4.0,
+    "taken": 275217,
+    "poured": 0,
+    "line": "give it a few turns",
+    "s_per_frame": 0.913
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "mint",
+    "bar": "tines",
+    "disturb": "scoop",
+    "line": "top",
+    "opener": "none",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_satisfy_540466.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "satisfy",
+   "seed": 540466,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "material": "pink",
+    "bar": "tines",
+    "disturb": "scoop",
+    "turn_s": 3.32,
+    "disturb_at": 1.268,
+    "settle": 0.525,
+    "turns": 4.0,
+    "taken": 274935,
+    "poured": 0,
+    "line": "",
+    "s_per_frame": 0.92
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "pink",
+    "bar": "tines",
+    "disturb": "scoop",
+    "line": "none",
+    "opener": "sweep",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_turing_931166.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "turing",
+   "seed": 931166,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "pattern": "maze",
+    "palette": "ochre",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_ebru_508151.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "ebru",
+   "seed": 508151,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "pattern": "gelgit",
+    "palette": "ocean",
+    "bath": "cream",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {

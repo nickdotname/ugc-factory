@@ -21969,6 +21969,116 @@
    },
    "lyrics_proven": true,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_producer_839398.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "producer",
+   "seed": 839398,
+   "window": [
+    46.35,
+    58.35
+   ],
+   "plan": {
+    "story": "strip",
+    "first": "Drums",
+    "steps": [
+     [
+      46.35,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "FULL MIX"
+     ],
+     [
+      49.779,
+      [
+       "Drums"
+      ],
+      "DRUMS ONLY"
+     ],
+     [
+      53.207,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "ALL BACK IN"
+     ]
+    ],
+    "drop": 53.207,
+    "line": "full mix. then just the drums",
+    "pal": [
+     [
+      255,
+      196,
+      92
+     ],
+     [
+      255,
+      92,
+      120
+     ],
+     [
+      110,
+      170,
+      255
+     ],
+     [
+      90,
+      225,
+      170
+     ]
+    ],
+    "bg": [
+     12,
+     13,
+     17
+    ],
+    "punch": 0.03,
+    "caption": "montserrat",
+    "segs": [
+     [
+      46.35,
+      [
+       null,
+       110
+      ],
+      0,
+      []
+     ]
+    ],
+    "hook": "full mix. then just the drums",
+    "hook_angle": "story",
+    "hook_mode": "story",
+    "faces": true,
+    "face_block": 7
+   },
+   "knobs": {
+    "story": "strip",
+    "colours": "0",
+    "first": "Drums",
+    "punch": "0.03",
+    "caption": "montserrat",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.39,
+    "bass": 0.84,
+    "other": 0.66
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",

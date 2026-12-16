@@ -1714,6 +1714,43 @@
     "pexels:5873412"
    ],
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "talk",
+   "file": "talk_s04_nyc_673865.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "nyc",
+   "seed": 673865,
+   "window": [
+    77.99,
+    91.76
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "meme",
+    "meme": "17",
+    "mood": "snow",
+    "look": "film",
+    "pace": "bar",
+    "opener": "punch",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.32,
+    "drums": 0.82,
+    "bass": 0.68,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "pexels:12264480",
+    "pexels:37567335"
+   ],
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -1806,7 +1843,6 @@
     "20",
     "21",
     "22",
-    "23",
     "24",
     "26",
     "27",

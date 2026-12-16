@@ -2693,6 +2693,90 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_cover_73721.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "cover",
+   "seed": 73721,
+   "window": [
+    41.11,
+    55.92
+   ],
+   "plan": {
+    "window": [
+     41.11,
+     55.92
+    ],
+    "piece": "wheat_cypresses",
+    "band": false,
+    "trial": false,
+    "title": "Wheat Field with Cypresses",
+    "artist": "Vincent van Gogh",
+    "year": "1889",
+    "source": "Wikimedia Commons",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Wheat-Field-with-Cypresses-(1889)-Vincent-van-Gogh-Met.jpg"
+   },
+   "knobs": {
+    "scene": "wheat_cypresses",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.63,
+    "bass": 0.75,
+    "other": 0.67
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "talk",
+   "file": "talk_s06_cover_552104.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "cover",
+   "seed": 552104,
+   "window": [
+    117.82,
+    140.08
+   ],
+   "plan": {
+    "window": [
+     117.82,
+     131.59
+    ],
+    "piece": "great_wave",
+    "band": false,
+    "trial": false,
+    "title": "The Great Wave off Kanagawa",
+    "artist": "Katsushika Hokusai",
+    "year": "c. 1831",
+    "source": "Wikimedia Commons",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg"
+   },
+   "knobs": {
+    "scene": "great_wave",
+    "opener": "print",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.88,
+    "bass": 0.78,
+    "other": 0.41
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {

@@ -2087,6 +2087,76 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_notes_272446.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "notes",
+   "seed": 272446,
+   "window": [
+    70.09,
+    78.14
+   ],
+   "plan": {
+    "caption": "i don't have a type i have a pattern and it's getting embarrassing",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n005",
+    "kind": "self",
+    "look": "orchid",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.77,
+    "bass": 0.28,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_notes_49454.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "notes",
+   "seed": 49454,
+   "window": [
+    168.97,
+    183.78
+   ],
+   "plan": {
+    "caption": "i pay tuition to teach myself from a video at 2x speed",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n057",
+    "kind": "self",
+    "look": "dusk",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.96,
+    "drums": 0.66,
+    "bass": 0.68,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -2150,8 +2220,6 @@
     "n085",
     "n087",
     "n088",
-    "n089",
-    "n090",
     "n092",
     "n093",
     "n094",
