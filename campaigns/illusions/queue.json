@@ -97,9 +97,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e6c94e41-8678-46b8-8758-8c98b0bce8ea",
           "last_error": null,
           "scheduled_for": "2026-12-16T21:30:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "relax your eyes and look through the screen. when the two dots turn into three, it stands out of the page\n🎧 Evil Close Quarters – @close__quarters #magiceye #stereogram #opticalillusion #hiddenimage #3dart\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
