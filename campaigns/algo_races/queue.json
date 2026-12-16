@@ -1,4 +1,170 @@
 {
-  "generated_at": "2026-12-16T00:33:04.127784Z",
-  "items": []
+  "generated_at": "2026-12-16T08:45:05.335296Z",
+  "items": [
+    {
+      "id": "3f971142-17d5-41f7-a6f0-81f7e56ad78b",
+      "scheduled_for": "2026-12-16T12:26:00-05:00",
+      "rendered_at": "2026-12-16T08:45:05.335296Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-16/3f971142-17d5-41f7-a6f0-81f7e56ad78b.mp4",
+      "caption": "algorithms, but it's a race\n🎧 Fixation – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "parts": {
+        "hook": "hook_01.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.446,
+        "anchor_y": 0.411,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "fixation",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Fixation by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 7000,
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-eec27f43-c8d2-405b-9bfb-a33793739c76",
+          "last_error": null,
+          "scheduled_for": "2026-12-16T12:26:00-05:00"
+        }
+      ],
+      "captions": {
+        "instagram": "algorithms, but it's a race\n🎧 Fixation – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nFixation is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "51b4252b-01fe-4881-8585-2ec648f237d8",
+      "scheduled_for": "2026-12-16T16:06:00-05:00",
+      "rendered_at": "2026-12-16T08:45:05.335296Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-16/51b4252b-01fe-4881-8585-2ec648f237d8.mp4",
+      "caption": "this is why your code is slow\n🎧 Talk – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.625,
+        "anchor_y": 0.719,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Talk. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 7000,
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-26fab8a5-aad4-4e7f-8db5-8db262bd3caf",
+          "last_error": null,
+          "scheduled_for": "2026-12-16T16:06:00-05:00"
+        }
+      ],
+      "captions": {
+        "instagram": "this is why your code is slow\n🎧 Talk – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nlink in bio to stream Talk"
+      },
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "eb0280cf-533a-4926-bf35-a40e6d2842d4",
+      "scheduled_for": "2026-12-16T19:46:00-05:00",
+      "rendered_at": "2026-12-16T08:45:05.335296Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-16/eb0280cf-533a-4926-bf35-a40e6d2842d4.mp4",
+      "caption": "nobody told the last one it was a race\n🎧 Prologue: Before – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.415,
+        "anchor_y": 0.332,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 7500,
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {
+        "instagram": "nobody told the last one it was a race\n🎧 Prologue: Before – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Prologue: Before: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }

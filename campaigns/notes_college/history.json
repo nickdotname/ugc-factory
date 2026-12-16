@@ -1520,6 +1520,76 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-16T08:46:52.743558Z",
+      "item_id": "b9fbde2f-bf1b-4439-baa2-3779c83602fd",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "🎧 Silver and Gold – @close__quarters #college #collegelife #relatable",
+      "title": null,
+      "creative": "silver_and_gold",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.679,
+        "anchor_y": 0.681,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-d04d371c-db56-47ff-a663-dbbacb48d8cd",
+      "post_ids": {
+        "college_ig": "igo-d04d371c-db56-47ff-a663-dbbacb48d8cd"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-16T08:46:52.743558Z",
+      "item_id": "94107b0c-f439-40f0-a22f-d482109227ea",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "🎧 Talk – @close__quarters #collegelife #dormlife #relatable #college",
+      "title": null,
+      "creative": "talk",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.423,
+        "anchor_y": 0.742,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-0e1e70af-eb74-4637-97d5-511b2bd70fcc",
+      "post_ids": {
+        "college_ig": "igo-0e1e70af-eb74-4637-97d5-511b2bd70fcc"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

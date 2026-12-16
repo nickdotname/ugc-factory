@@ -1660,6 +1660,115 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "talk",
+   "file": "talk_s06_race_557930.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "race",
+   "seed": 557930,
+   "window": [
+    117.82,
+    140.08
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "paths",
+    "beats": "24",
+    "theme": "midnight",
+    "font": "poppins",
+    "grid": "dots",
+    "shake": "1.3",
+    "glow": "0.6",
+    "chip": "tag",
+    "maze": "dfs-greedy-astar",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.88,
+    "bass": 0.78,
+    "other": 0.41
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "prologue",
+   "file": "prologue_s08_race_464937.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "race",
+   "seed": 464937,
+   "window": [
+    168.4,
+    190.47
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "paths",
+    "beats": "24",
+    "theme": "synth",
+    "font": "montserrat",
+    "grid": "dots",
+    "shake": "0.6",
+    "glow": "0.6",
+    "chip": "pill",
+    "maze": "dijkstra-greedy-astar",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.68,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "fixation",
+   "file": "fixation_s01_race_68553.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "race",
+   "seed": 68553,
+   "window": [
+    12.08,
+    41.81
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "sorts",
+    "beats": "24",
+    "theme": "paper",
+    "font": "poppins",
+    "grid": "dots",
+    "shake": "1.3",
+    "glow": "1.0",
+    "chip": "pill",
+    "lineup": "classic",
+    "bars_look": "dots",
+    "opener": "punch",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.27,
+    "drums": 0.14,
+    "bass": 0.31,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {

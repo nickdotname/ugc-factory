@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T00:35:31.728401Z",
+  "generated_at": "2026-12-16T08:45:19.704000Z",
   "items": [
     {
       "id": "f625e11b-ad3e-45a5-9f2a-80cb8afc7d99",
@@ -40,18 +40,18 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-4d5d37c4-9adb-4a1b-a6fc-b201c2d4f07a",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-16T09:50:00-05:00"
         }
       ],
       "captions": {
         "instagram": "for walking home with your headphones on\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nFixation is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -531,7 +531,17 @@
       "first_comment": "Notta Problem, from EDUCATION. save the album (linked in our bio) so it comes back around",
       "caption_knobs": {},
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "close_quarters_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "windows 98 had feelings too\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Notta Problem: link in bio"
       },
@@ -576,12 +586,22 @@
       "first_comment": "EDUCATION is out now — Full Ride is one of 15. save it, link in bio",
       "caption_knobs": {},
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "close_quarters_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-f63da5fa-f652-4bcc-853b-0e7e0711498d",
+          "last_error": null,
+          "scheduled_for": "2026-12-16T14:30:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the whole album sounds like this\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nFull Ride is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

@@ -1,4 +1,115 @@
 {
-  "generated_at": "2026-12-16T00:35:28.349045Z",
-  "items": []
+  "generated_at": "2026-12-16T08:44:55.780338Z",
+  "items": [
+    {
+      "id": "fb61ec0a-2072-4b60-b8e5-db5210174ea1",
+      "scheduled_for": "2026-12-16T12:05:00-05:00",
+      "rendered_at": "2026-12-16T08:44:55.780338Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-16/fb61ec0a-2072-4b60-b8e5-db5210174ea1.mp4",
+      "caption": "a projector made of letters\n🎧 Evil Close Quarters – @close__quarters #asciiart #textmode #terminal #publicdomain #film",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.432,
+        "anchor_y": 0.303,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Evil Close Quarters by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {},
+      "cover_at_ms": 8500,
+      "posts": [
+        {
+          "account": "cinema_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-c0b3d79a-9cd0-4c95-b186-fea8bcf12fe5",
+          "last_error": null,
+          "scheduled_for": "2026-12-16T12:05:00-05:00"
+        }
+      ],
+      "captions": {
+        "instagram": "a projector made of letters\n🎧 Evil Close Quarters – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nlink in bio to stream Evil Close Quarters"
+      },
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "2539cc14-1fed-41b0-a391-a4b92ab75eb0",
+      "scheduled_for": "2026-12-16T17:35:00-05:00",
+      "rendered_at": "2026-12-16T08:44:55.780338Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-16/2539cc14-1fed-41b0-a391-a4b92ab75eb0.mp4",
+      "caption": "zoom in until the footage turns into punctuation\n🎧 Talk – @close__quarters #asciiart #textmode #terminal #publicdomain #film",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.397,
+        "anchor_y": 0.387,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Talk – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 6500,
+      "posts": [
+        {
+          "account": "cinema_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-5f9ea7dc-a47e-4d3b-8b9b-4f90e1d8b589",
+          "last_error": null,
+          "scheduled_for": "2026-12-16T17:35:00-05:00"
+        }
+      ],
+      "captions": {
+        "instagram": "zoom in until the footage turns into punctuation\n🎧 Talk – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nstream Talk: link in bio"
+      },
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }

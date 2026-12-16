@@ -1,9 +1,4 @@
 {
- "2026-12-09": {
-  "direct": 1,
-  "other": 1,
-  "petri": 2
- },
  "2026-12-10": {
   "ascii": 1,
   "direct": 8,
@@ -41,6 +36,9 @@
   "physics": 1,
   "tinycode": 1
  },
+ "2026-12-16": {
+  "direct": 1
+ },
  "last": {
   "8bit": {
    "app": "browser",
@@ -72,7 +70,7 @@
   },
   "direct": {
    "app": "browser",
-   "at": "2026-12-15T17:13:03.051Z"
+   "at": "2026-12-16T03:01:49.718Z"
   },
   "earth": {
    "app": "browser",
@@ -145,8 +143,8 @@
   "earth": 1,
   "lowpoly": 2,
   "nostalgia": 1,
-  "other": 25,
-  "petri": 4,
+  "other": 24,
+  "petri": 2,
   "physics": 3,
   "psy": 1,
   "tinycode": 4

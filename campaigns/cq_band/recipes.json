@@ -19971,6 +19971,78 @@
     ]
    ],
    "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_wbtsa_a2-0_lofi_252100.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "wbtsa_a2-0",
+   "style": "lofi",
+   "seed": 252100,
+   "window": [
+    136.79,
+    147.08
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     136.79,
+     147.08
+    ],
+    "scenes": [
+     "split",
+     "rainbow",
+     "flat",
+     "rainbow",
+     "flat",
+     "pop",
+     "flat"
+    ],
+    "people": [
+     "a",
+     "b"
+    ],
+    "footage": [
+     "wbtsa_a2",
+     "wbtsa_b1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "chrome": "win95",
+    "wall": "plasma",
+    "theme": "teal",
+    "pop": "1",
+    "tint": "0.0",
+    "pace": "1",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.62,
+    "bass": 0.72,
+    "other": 0.4
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "wbtsa_a2",
+    "wbtsa_b1"
+   ],
+   "segments": [
+    [
+     "wbtsa_a2",
+     136.79,
+     147.12
+    ],
+    [
+     "wbtsa_b1",
+     136.79,
+     137.42
+    ]
+   ],
+   "clip": "hook_42.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",

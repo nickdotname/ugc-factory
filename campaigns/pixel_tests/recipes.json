@@ -1798,6 +1798,134 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_tests8_774288.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "tests8",
+   "seed": 774288,
+   "window": [
+    77.14,
+    100.13
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "pause",
+    "world": "city",
+    "crt": "false",
+    "opener": "punch",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.57,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "full_ride",
+   "file": "full-ride_s01_tests8_110025.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "tests8",
+   "seed": 110025,
+   "window": [
+    7.58,
+    29.27
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "memory",
+    "world": "city",
+    "crt": "true",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.67,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "talk",
+   "file": "talk_s01_oddone_240261.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "oddone",
+   "seed": 240261,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "caption": "one clock runs backwards",
+    "answer": "E2"
+   },
+   "knobs": {
+    "kind": "clocks",
+    "field": "rows",
+    "palette": "paper",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "suspended",
+   "file": "suspended_s01_oddone_742695.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "oddone",
+   "seed": 742695,
+   "window": [
+    7.04,
+    29.53
+   ],
+   "plan": {
+    "caption": "one of these is off the beat",
+    "answer": "E6"
+   },
+   "knobs": {
+    "kind": "bars",
+    "field": "swirl",
+    "palette": "arcade",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.76,
+    "bass": 0.32,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {

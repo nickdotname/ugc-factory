@@ -4105,6 +4105,191 @@
       "caption_knobs": {
         "kw": "none"
       }
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-16T08:45:44.185735Z",
+      "item_id": "917e3a82-6996-410d-bda4-bddd3703064e",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "maps, but they move\n🎧 Full Ride – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "full_ride",
+      "captions": {
+        "instagram": "maps, but they move\n🎧 Full Ride – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Full Ride"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.54,
+        "anchor_y": 0.354,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-1389bcab-78ab-44f2-9969-074e5ace3503",
+      "post_ids": {
+        "earth_ig": "igo-1389bcab-78ab-44f2-9969-074e5ace3503"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "4321edd8881a9b22f4ade7604be99899022ac143e29ae9cb27fe955df54575bc",
+      "timestamp": "2026-12-16T08:45:44.185735Z",
+      "item_id": "7c0cb411-8917-45e1-a68e-f2326ddca974",
+      "hook": "hook_10.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "one snapshot of the planet, set to music\n🎧 Talk – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "one snapshot of the planet, set to music\n🎧 Talk – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Talk: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.548,
+        "anchor_y": 0.452,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-f51cadc8-f7da-402a-84f5-e17084ba1841",
+      "post_ids": {
+        "earth_ig": "igo-f51cadc8-f7da-402a-84f5-e17084ba1841"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
+      "timestamp": "2026-12-16T08:45:44.185735Z",
+      "item_id": "ab9008cf-c0de-4e13-a94a-398b5d01db65",
+      "hook": "hook_07.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "open data, drawn to a song\n🎧 Myth of Sisyphus – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {
+        "instagram": "open data, drawn to a song\n🎧 Myth of Sisyphus – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nMyth of Sisyphus is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.558,
+        "anchor_y": 0.625,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-89037f43-672f-4164-8608-e6db43c48ba7",
+      "post_ids": {
+        "earth_ig": "igo-89037f43-672f-4164-8608-e6db43c48ba7"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "d565a8161d572a1641684aaeaaf5e24dea574a6b4ee1cfd96368afc81244b276",
+      "timestamp": "2026-12-16T08:45:44.185735Z",
+      "item_id": "c248124e-2988-47a3-acf2-0442f04aa01a",
+      "hook": "hook_12.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "data you can listen to\n🎧 Won't Be the Same Again – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "data you can listen to\n🎧 Won't Be the Same Again – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Won't Be the Same Again"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.542,
+        "anchor_y": 0.436,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-3120a7c5-4249-448d-8565-faa9071e89a2",
+      "post_ids": {
+        "earth_ig": "igo-3120a7c5-4249-448d-8565-faa9071e89a2"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "c544e8ea1087abf53ce2403c69e0828cd6aee90b4b63cf389ef1016b1ce3ddce",
+      "timestamp": "2026-12-16T08:45:44.185735Z",
+      "item_id": "37fd07dd-0843-4be0-9ef8-a74eb8dabec8",
+      "hook": "hook_11.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the sun on the globe is where the sun really was\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "the sun on the globe is where the sun really was\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Notta Problem: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.721,
+        "anchor_y": 0.683,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-2f035a04-c250-4692-be7e-1a425861c34c",
+      "post_ids": {
+        "earth_ig": "igo-2f035a04-c250-4692-be7e-1a425861c34c"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

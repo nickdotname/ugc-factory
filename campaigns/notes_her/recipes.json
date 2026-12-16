@@ -2010,6 +2010,76 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "suspended",
+   "file": "suspended_s05_notes_her_273802.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "notes_her",
+   "seed": 273802,
+   "window": [
+    98.79,
+    104.94
+   ],
+   "plan": {
+    "caption": "the way i'll get ready for 2 hours to sit in a car and say \"i'm tired\"",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h004",
+    "kind": "self",
+    "look": "rainbow",
+    "ink": "white",
+    "face": "strong",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.57,
+    "bass": 0.26,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_notes_her_251997.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "notes_her",
+   "seed": 251997,
+   "window": [
+    104.55,
+    113.44
+   ],
+   "plan": {
+    "caption": "i'll be in my bag one minute and in my bed eating cereal for dinner the next",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h033",
+    "kind": "self",
+    "look": "rainbow",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.62,
+    "bass": 0.78,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -2041,7 +2111,30 @@
  "offers": {
   "notes_her": {
    "line": [
-    "h009"
+    "h029",
+    "h013",
+    "h006",
+    "h033",
+    "h043",
+    "h005",
+    "h023",
+    "h004",
+    "h022",
+    "h031",
+    "h015",
+    "h041",
+    "h016",
+    "h012",
+    "h021",
+    "h027",
+    "h025",
+    "h014",
+    "h036",
+    "h010",
+    "h079",
+    "h017",
+    "h073",
+    "h003"
    ],
    "kind": [
     "song",

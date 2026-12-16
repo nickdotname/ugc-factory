@@ -4205,6 +4205,272 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_ascii_637507.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "ascii",
+   "seed": 637507,
+   "window": [
+    159.99,
+    170.52
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "galaxy",
+    "ramp": "dense",
+    "palette": "sunset",
+    "layout": "code",
+    "sparks": "0.5",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.61,
+    "bass": 0.32,
+    "other": 0.49
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_cover_ascii_986789.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "cover_ascii",
+   "seed": 986789,
+   "window": [
+    102.67,
+    118.77
+   ],
+   "plan": {
+    "window": [
+     102.67,
+     116.75
+    ],
+    "piece": "record",
+    "band": false,
+    "trial": true,
+    "title": "Side A",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "record",
+    "opener": "print",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.47,
+    "bass": 0.47,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_cover_ascii_885575.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "cover_ascii",
+   "seed": 885575,
+   "window": [
+    40.83,
+    47.85
+   ],
+   "plan": {
+    "window": [
+     40.83,
+     47.85
+    ],
+    "piece": "nighttrain",
+    "band": false,
+    "trial": true,
+    "title": "Night Train",
+    "artist": "Close Quarters",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "nighttrain",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.8,
+    "bass": 0.79,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "suspended",
+   "file": "suspended_s04_cover_ascii_771292.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "cover_ascii",
+   "seed": 771292,
+   "window": [
+    76.37,
+    85.6
+   ],
+   "plan": {
+    "window": [
+     76.37,
+     85.6
+    ],
+    "piece": "dragon",
+    "band": false,
+    "trial": false,
+    "title": "Dragon curve",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "dragon",
+    "opener": "print",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.83,
+    "bass": 0.57,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_cover_ascii_700132.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "cover_ascii",
+   "seed": 700132,
+   "window": [
+    76.11,
+    89.14
+   ],
+   "plan": {
+    "window": [
+     76.11,
+     89.14
+    ],
+    "piece": "wave",
+    "band": false,
+    "trial": false,
+    "title": "The Great Wave off Kanagawa",
+    "artist": "Katsushika Hokusai",
+    "year": "c. 1831"
+   },
+   "knobs": {
+    "scene": "wave",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.7,
+    "bass": 0.82,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "talk",
+   "file": "talk_s07_cover_ascii_397899.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "cover_ascii",
+   "seed": 397899,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "window": [
+     139.48,
+     153.25
+    ],
+    "piece": "starry",
+    "band": false,
+    "trial": false,
+    "title": "The Starry Night",
+    "artist": "Vincent van Gogh",
+    "year": "1889"
+   },
+   "knobs": {
+    "scene": "starry",
+    "opener": "typed",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_cover_ascii_163397.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "cover_ascii",
+   "seed": 163397,
+   "window": [
+    44.33,
+    56.16
+   ],
+   "plan": {
+    "window": [
+     44.33,
+     56.16
+    ],
+    "piece": "spill",
+    "band": false,
+    "trial": false,
+    "title": "Spill",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "spill",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.62,
+    "bass": 0.77,
+    "other": 0.66
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
@@ -4267,8 +4533,6 @@
    },
    "credit": {
     "persistent": 2.0,
-    "end": 2.0,
-    "both": 2.0,
     "none": 1.0
    }
   },
@@ -4364,8 +4628,6 @@
    ],
    "credit": [
     "persistent",
-    "end",
-    "both",
     "none"
    ]
   },

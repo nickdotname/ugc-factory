@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T00:33:54.366058Z",
+  "generated_at": "2026-12-16T08:45:00.519659Z",
   "items": [
     {
       "id": "b4edff3a-8a19-45ee-8e76-20a44de79acf",
@@ -38,12 +38,22 @@
         "kw": "none"
       },
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-18770570-d36d-4f6a-9169-8d3ada7e533a",
+          "last_error": null,
+          "scheduled_for": "2026-12-16T19:40:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "sound on. your eyes will argue with you\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -83,12 +93,22 @@
       "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-e6c94e41-8678-46b8-8758-8c98b0bce8ea",
+          "last_error": null,
+          "scheduled_for": "2026-12-16T21:30:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "relax your eyes and look through the screen. when the two dots turn into three, it stands out of the page\n🎧 Evil Close Quarters – @close__quarters #magiceye #stereogram #opticalillusion #hiddenimage #3dart\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -128,12 +148,22 @@
       "first_comment": "song: Evil Close Quarters by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {},
       "cover_at_ms": 8500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-a0e74905-ddce-4f37-bfca-7918a0694887",
+          "last_error": null,
+          "scheduled_for": "2026-12-17T12:20:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "from one angle the two ends line up, so your eye joins them. turn the camera and they are far apart\n🎧 Evil Close Quarters – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -173,12 +203,22 @@
       "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-c63fa723-1071-44d5-918b-7ea637ec3c62",
+          "last_error": null,
+          "scheduled_for": "2026-12-17T14:10:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "four hidden lines. the last one is the name of the song\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -218,12 +258,22 @@
       "first_comment": "the sound is Hair of the Dog, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-af591662-1aa2-4cbc-b97a-6e68ba989ebb",
+          "last_error": null,
+          "scheduled_for": "2026-12-17T16:00:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "pause anywhere. every animal is exactly where it started\n🎧 Hair of the Dog – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser\n\nstream Hair of the Dog: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -263,7 +313,17 @@
       "first_comment": "song: Talk by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {},
       "cover_at_ms": 8500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the ball does the same thing every time. only the shadow changes\n🎧 Talk – @close__quarters #opticalillusion #illusion #depthperception #creativecoding #brainteaser\n\nTalk is out now. link in bio to stream it"
       },

@@ -2395,6 +2395,115 @@
     "cleveland:135836"
    ],
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "talk",
+   "file": "talk_s05_zoom_868716.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "zoom",
+   "seed": 868716,
+   "window": [
+    106.57,
+    114.44
+   ],
+   "plan": null,
+   "knobs": {
+    "work": "cleveland:393219",
+    "dive": "snap",
+    "mark": "ring",
+    "wall": "gallery",
+    "tour": "one",
+    "build": "none",
+    "hook": "who",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.85,
+    "bass": 0.77,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "cleveland:393219"
+   ],
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "fixation",
+   "file": "fixation_s03_artplay_185493.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "artplay",
+   "seed": 185493,
+   "window": [
+    102.19,
+    114.17
+   ],
+   "plan": {
+    "play": "swap",
+    "hook": "they swap palettes on the drop"
+   },
+   "knobs": {
+    "play": "swap",
+    "work": "cleveland:106962",
+    "opener": "punch",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.82,
+    "bass": 0.76,
+    "other": 0.57
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "cleveland:106962",
+    "cleveland:171296"
+   ],
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "prologue",
+   "file": "prologue_s03_artplay_470753.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "artplay",
+   "seed": 470753,
+   "window": [
+    69.69,
+    84.96
+   ],
+   "plan": {
+    "play": "puzzle",
+    "hook": "which painting is this?"
+   },
+   "knobs": {
+    "play": "puzzle",
+    "work": "nga:46656",
+    "opener": "punch",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.59,
+    "bass": 0.75,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "nga:46656"
+   ],
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -2707,7 +2816,9 @@
     "two"
    ],
    "hook": [
-    "where"
+    "where",
+    "who",
+    "age"
    ],
    "build": [
     "none",

@@ -3397,6 +3397,167 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_earth_210064.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "earth",
+   "seed": 210064,
+   "window": [
+    123.59,
+    132.76
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "satellites",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "question",
+    "opener": "typed",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.76,
+    "bass": 0.41,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_earth_665347.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "earth",
+   "seed": 665347,
+   "window": [
+    100.23,
+    107.09
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "satellites",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "fact",
+    "opener": "typed",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.83,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "talk",
+   "file": "talk_s03-s04_earth_171896.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "earth",
+   "seed": 171896,
+   "window": [
+    67.89,
+    73.79
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "quakes",
+    "palette": "ember",
+    "spin": "slow",
+    "hook": "question",
+    "opener": "none",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.85,
+    "bass": 0.82,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "full_ride",
+   "file": "full-ride_s04_earth_905377.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "earth",
+   "seed": 905377,
+   "window": [
+    74.57,
+    83.74
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "quakes",
+    "palette": "ember",
+    "spin": "slow",
+    "hook": "fact",
+    "opener": "typed",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.75,
+    "bass": 0.66,
+    "other": 0.69
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_earth_555700.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "earth",
+   "seed": 555700,
+   "window": [
+    80.87,
+    93.15
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "night",
+    "spin": "slow",
+    "hook": "question",
+    "place": "Tokyo",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.72,
+    "bass": 0.64,
+    "other": 0.5
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -3412,10 +3573,12 @@
     "question": 2.0
    },
    "place": {
-    "Dubai": 47.0,
-    "Dallas": 85.0,
-    "Toronto": 56.0,
-    "Tokyo": 57.0
+    "New York": 90.0,
+    "Los Angeles": 74.0,
+    "Tokyo": 66.0,
+    "Beijing": 36.0,
+    "Hong Kong": 43.0,
+    "Bangkok": 37.0
    },
    "credit": {
     "persistent": 2.0,
@@ -3448,10 +3611,12 @@
     "question"
    ],
    "place": [
-    "Dubai",
-    "Dallas",
-    "Toronto",
-    "Tokyo"
+    "New York",
+    "Los Angeles",
+    "Tokyo",
+    "Beijing",
+    "Hong Kong",
+    "Bangkok"
    ],
    "opener": [
     "none",
