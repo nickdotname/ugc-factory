@@ -3430,8 +3430,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-b91a7bc1-f573-4c68-b585-e7b3d8693130",
+      "post_ids": {
+        "tinycode_ig": "igo-b91a7bc1-f573-4c68-b585-e7b3d8693130"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
