@@ -7895,6 +7895,147 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_sides_835639.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "sides",
+   "seed": 835639,
+   "window": [
+    46.35,
+    65.21
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again: pick a side.",
+    "window": [
+     63.64,
+     91.07
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      51
+     ],
+     [
+      "left",
+      51,
+      206
+     ],
+     [
+      "right",
+      206,
+      360
+     ],
+     [
+      "swap2",
+      360,
+      463
+     ],
+     [
+      "swap1",
+      463,
+      514
+     ],
+     [
+      "count",
+      514,
+      566
+     ],
+     [
+      "all",
+      566,
+      822
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": 1.8,
+     "bass": 5.1
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "psy",
+    "palette": "neon",
+    "egg": "right",
+    "script": "go",
+    "game": "parts",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.41,
+    "bass": 0.81,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "prologue",
+   "file": "prologue_s02_psy_708232.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "psy",
+   "seed": 708232,
+   "window": [
+    27.33,
+    42.6
+   ],
+   "plan": {
+    "field": "portal",
+    "sym": 5,
+    "pal": "vapor",
+    "feedback": false,
+    "spin": -0.10872469767030715,
+    "warp": 1.131556364378052,
+    "mirror": false,
+    "grain": false,
+    "strobe": false,
+    "lyrics": null,
+    "ring": false,
+    "motif": null,
+    "contour": false,
+    "poster": false,
+    "font": "Poppins-Bold.ttf",
+    "word_y": 0.72,
+    "scale": 3.5383542995195136,
+    "second": null,
+    "flip_at": 0.5447387829445225,
+    "speed": 0.6,
+    "subject": "walker",
+    "hook": ""
+   },
+   "knobs": {
+    "field": "portal",
+    "sym": "5",
+    "pal": "vapor",
+    "grain": "false",
+    "subject": "walker",
+    "opener": "sweep",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.32,
+    "other": 0.25
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -8040,6 +8181,51 @@
     "0.6",
     "0.75"
    ]
+  },
+  "sides": {
+   "skin": [
+    "balls",
+    "bars",
+    "cinema",
+    "daw",
+    "dish",
+    "dots",
+    "earth",
+    "foamroom",
+    "fretboard",
+    "garage",
+    "glitch",
+    "jam",
+    "looper",
+    "pads",
+    "pixels",
+    "psy",
+    "rehearsal",
+    "rooftop",
+    "skyline",
+    "tape",
+    "terminal",
+    "tinycode",
+    "vhs",
+    "sprouts"
+   ],
+   "palette": [
+    "acid",
+    "neon",
+    "sunset"
+   ],
+   "egg": [
+    "right",
+    "left"
+   ],
+   "script": [
+    "choose",
+    "go"
+   ],
+   "game": [
+    "parts",
+    "filter"
+   ]
   }
  },
  "odds": {
@@ -8085,6 +8271,12 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   }
+  },
+  "sides": {
+   "game": {
+    "parts": 3.0,
+    "filter": 1.0
    }
   }
  },
@@ -8208,6 +8400,51 @@
    "subject": [
     "walker",
     "none"
+   ]
+  },
+  "sides": {
+   "skin": [
+    "balls",
+    "bars",
+    "cinema",
+    "daw",
+    "dish",
+    "dots",
+    "earth",
+    "foamroom",
+    "fretboard",
+    "garage",
+    "glitch",
+    "jam",
+    "looper",
+    "pads",
+    "pixels",
+    "psy",
+    "rehearsal",
+    "rooftop",
+    "skyline",
+    "tape",
+    "terminal",
+    "tinycode",
+    "vhs",
+    "sprouts"
+   ],
+   "palette": [
+    "acid",
+    "neon",
+    "sunset"
+   ],
+   "egg": [
+    "right",
+    "left"
+   ],
+   "script": [
+    "choose",
+    "go"
+   ],
+   "game": [
+    "parts",
+    "filter"
    ]
   }
  }

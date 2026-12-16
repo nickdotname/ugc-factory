@@ -3138,7 +3138,7 @@ No posts with numbers yet.
 **knob:scene**
 - flights: weight 1.64 — 54 posts, 162 views, 4.5s watched, 1 shares+saves per 1,000 views
 - quakes: weight 1.61 — 26 posts, 169 views, 5.5s watched, 2 shares+saves per 1,000 views
-- satellites: weight 1.58 — 20 posts, 182 views, 6.2s watched, 1 shares+saves per 1,000 views
+- satellites: weight 1.57 — 20 posts, 182 views, 6.2s watched, 1 shares+saves per 1,000 views
 
 **knob:spin**
 - slow: weight 1.68 — 51 posts, 184 views, 5.4s watched, 1 shares+saves per 1,000 views
@@ -7272,7 +7272,7 @@ No posts with numbers yet.
 **knob:scene**
 - flights: weight 1.64 — 54 posts, 162 views, 4.5s watched, 1 shares+saves per 1,000 views
 - quakes: weight 1.61 — 26 posts, 169 views, 5.5s watched, 2 shares+saves per 1,000 views
-- satellites: weight 1.58 — 20 posts, 182 views, 6.2s watched, 1 shares+saves per 1,000 views
+- satellites: weight 1.57 — 20 posts, 182 views, 6.2s watched, 1 shares+saves per 1,000 views
 
 **knob:spin**
 - slow: weight 1.68 — 51 posts, 184 views, 5.4s watched, 1 shares+saves per 1,000 views
