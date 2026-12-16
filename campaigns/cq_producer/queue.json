@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-16T08:45:12.796935Z",
+  "generated_at": "2026-12-16T15:30:29.833148Z",
   "items": [
     {
-      "id": "01179479-a3fb-4113-b53f-712a8493dcec",
+      "id": "e4fe6453-e578-48b3-8118-12d7fb4c1ebe",
       "scheduled_for": "2026-12-16T16:30:00-05:00",
-      "rendered_at": "2026-12-16T00:35:09.567721Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-16/01179479-a3fb-4113-b53f-712a8493dcec.mp4",
-      "caption": "muting my own song to show what's in it\nHair of the Dog – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
+      "rendered_at": "2026-12-16T15:30:29.833148Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-16/e4fe6453-e578-48b3-8118-12d7fb4c1ebe.mp4",
+      "caption": "Hair of the Dog with parts muted, then all of it\nHair of the Dog – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
       "title": null,
       "parts": {
-        "hook": "hook_05.mp4",
+        "hook": "hook_07.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.426,
-        "anchor_y": 0.677,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.277,
+        "anchor_y": 0.701,
+        "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -26,32 +26,22 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
       "creative": "hair_of_the_dog",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "Hair of the Dog – @close__quarters. EDUCATION is out now — save it, link in bio",
+      "first_comment": "🎧 Hair of the Dog by @close__quarters, off EDUCATION — save the full album in bio so it comes back",
       "caption_knobs": {},
-      "cover_at_ms": 9500,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-11bea779-340c-448f-be8d-9437fbcd7f2d",
-          "last_error": null,
-          "scheduled_for": "2026-12-22T16:30:00-05:00"
-        }
-      ],
+      "cover_at_ms": 2500,
+      "posts": [],
       "captions": {
-        "instagram": "muting my own song to show what's in it\nHair of the Dog – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nHair of the Dog is out now. link in bio to stream it"
+        "instagram": "Hair of the Dog with parts muted, then all of it\nHair of the Dog – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nlink in bio to stream Hair of the Dog"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
