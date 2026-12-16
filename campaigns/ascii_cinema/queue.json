@@ -95,9 +95,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-5f9ea7dc-a47e-4d3b-8b9b-4f90e1d8b589",
           "last_error": null,
           "scheduled_for": "2026-12-16T17:35:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "zoom in until the footage turns into punctuation\n🎧 Talk – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
