@@ -1,6 +1,98 @@
 {
-  "generated_at": "2026-12-16T15:29:52.265533Z",
+  "generated_at": "2026-12-16T19:00:20.347091Z",
   "items": [
+    {
+      "id": "93cbf868-6fd2-4531-ae05-5f3adbe86b6c",
+      "scheduled_for": "2026-12-16T15:11:00-05:00",
+      "rendered_at": "2026-12-16T19:00:20.347091Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-16/93cbf868-6fd2-4531-ae05-5f3adbe86b6c.mp4",
+      "caption": "how computers actually decide things\nmaze algorithm · pathfinding visualization · computer science · algorithms\n🎧 Evil Close Quarters – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.528,
+        "anchor_y": 0.319,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Evil Close Quarters by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 9500,
+      "posts": [],
+      "captions": {
+        "instagram": "how computers actually decide things\nmaze algorithm · pathfinding visualization · computer science · algorithms\n🎧 Evil Close Quarters – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "040feb6c-9a20-4057-8797-fe3cc2297f9b",
+      "scheduled_for": "2026-12-16T17:56:00-05:00",
+      "rendered_at": "2026-12-16T19:00:20.347091Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-16/040feb6c-9a20-4057-8797-fe3cc2297f9b.mp4",
+      "caption": "nothing here lights up at random. it is all the song\n🎧 Talk – @close__quarters #algorithms #computerscience #coding #visualization #rhythm",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.381,
+        "anchor_y": 0.525,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Talk. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 7000,
+      "posts": [],
+      "captions": {
+        "instagram": "nothing here lights up at random. it is all the song\n🎧 Talk – @close__quarters #algorithms #computerscience #coding #visualization #rhythm\n\nlink in bio to stream Talk"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
     {
       "id": "eb0280cf-533a-4926-bf35-a40e6d2842d4",
       "scheduled_for": "2026-12-16T19:46:00-05:00",
