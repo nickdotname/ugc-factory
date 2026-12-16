@@ -36,12 +36,22 @@
       "first_comment": "Hair of the Dog – @close__quarters. EDUCATION is out now — save it, link in bio",
       "caption_knobs": {},
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-22T16:30:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "muting my own song to show what's in it\nHair of the Dog – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nHair of the Dog is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
