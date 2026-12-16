@@ -99,9 +99,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-edbfe1a5-8f49-47cf-912c-107b56486443",
           "last_error": null,
           "scheduled_for": "2026-12-16T18:41:08.571428-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "the comb never hurries\n🎧 Passage (Waiting) – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Passage (Waiting)"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
