@@ -234,6 +234,7 @@ targets:
     join: 30
   - campaign: physics_sims  # wind-tunnel fluid sims (studio/fluid_video.py): the song title, a guitar or a wing in real Navier-Stokes flow
     style: fluid
+    trial: true                # 2026-12-16 (Dylan: "trial reels are incredibly important to our network"): every post of this style goes to non-followers first
     # 2026-11-28: every fluid post over 600 views was a known shape (guitar 1,369, plane 1,280, headphones 632; the wing in
     # speed 623); the cylinder (138, 3.5 s watch) and the smoke view (131, 3.2 s, the account's shortest watch) were the floor.
     # fluid_video.py added five shapes the same night: 12 live obstacles is what nightly's 3-night fresh-subject rule needs
@@ -244,6 +245,7 @@ targets:
     join: 30
   - campaign: physics_sims  # "can you stop this?" (studio/stopit_video.py): our own low-poly street, a thing thrown through a red line on a beat
     style: stopit
+    trial: true                # 2026-12-16 (Dylan: "trial reels are incredibly important to our network"): every post of this style goes to non-followers first
     retire: {thing: [car]}     # 2026-12-06 review: car n=3 median 177 against bollard 745
     per_night: 2               # 2026-12-14 audit: bollard/crate/cone 753-1,211 median (n=7) against fluid 280-633 outside the guitar; 1 until 12-14, 2 until 2026-11-26
     join: 30
@@ -259,6 +261,7 @@ targets:
     join: 30
   - campaign: ascii_art     # the ASCII account: 3D scenes drawn in letters, with their code (scene and look are knobs)
     style: ascii
+    trial: true                # 2026-12-16 (Dylan: "trial reels are incredibly important to our network")
     # the three weakest scenes (docs/brain/reviews/2026-11-26, science.md); the 6-9 s loop is off here (2026-11-28): the
     # 10-20 s builds hold every big post (court 14 s, galaxy 18 s, bridge 15 s, subway 11 s) and the short cuts were the
     # floor (bridge 6.9 s 171 views and 0 saves against the same world at 15 s, 560 and 8; aurora 6 s, daisies 9 s ~150, 0 saves)

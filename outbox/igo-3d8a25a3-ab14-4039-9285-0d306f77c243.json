@@ -12,7 +12,7 @@
   "scheduled_for": "2026-12-16T17:32:51.428571-05:00",
   "share_to_feed": true,
   "status": "queued",
-  "trial": false,
+  "trial": true,
   "trial_graduation": null,
   "trial_optional": false,
   "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-15/f4ae426f-7b08-4650-8d47-a32b6e4b5892.mp4",

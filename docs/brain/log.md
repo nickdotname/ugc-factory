@@ -2,6 +2,9 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: **more trial reels** (Dylan: "trial reels are incredibly important to our network"): physics.bounce.lab's
+  fluid and stopit and ascii.terminal.dreams' `ascii` go out as trials too (physics: 7 of 10 a day are trials, the proven
+  `physics` stays normal; ascii: 4 of 8). Four already-booked posts of those styles were switched to trials in outbox/.
 - 2026-12-16: **planet visits all four worlds** (Dylan: "show all the planets, not just the one"): grid, then each world in
   turn (fly, orbit, its ground scenario, its room; the picked one first), then night; ~25 s (`join: 26`). world.py builds
   every world's ground and home 60 units apart and takes `w`/`from` per frame. Render ~3 s a picture, ~19 min a video.
