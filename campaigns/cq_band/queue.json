@@ -590,9 +590,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-fc9265f4-94d0-459c-8caa-3abcb25d88dd",
           "last_error": null,
           "scheduled_for": "2026-12-17T12:50:00-05:00"
         }
@@ -601,7 +601,7 @@
         "instagram": "the freeze is where you find out who was listening\nFull Ride – Close Quarters · EDUCATION out now #newmusic #indiemusic #psychedelichiphop #jam #rhythm\n\nstream Full Ride: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
