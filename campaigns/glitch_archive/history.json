@@ -1799,6 +1799,41 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-16T19:19:08.477693Z",
+      "item_id": "189724d3-1f84-49a2-a3d6-92e25edc356d",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "watch the freeze twice. one of them keeps going\n🎧 Talk – @close__quarters #glitchart #datamosh #glitch #experimentalvideo #rhythm",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "watch the freeze twice. one of them keeps going\n🎧 Talk – @close__quarters #glitchart #datamosh #glitch #experimentalvideo #rhythm\n\nlink in bio to stream Talk"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.266,
+        "anchor_y": 0.374,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
