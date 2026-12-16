@@ -724,7 +724,7 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
@@ -735,7 +735,7 @@
         "instagram": "Earthrise (1968), Apollo 8, in ASCII\nredrawn in about forty lines of numpy, the code is underneath\n🎧 Myth of Sisyphus – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Myth of Sisyphus"
       },
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
