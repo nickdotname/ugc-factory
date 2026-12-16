@@ -1,32 +1,32 @@
 {
-  "generated_at": "2026-12-15T08:35:26.523774Z",
+  "generated_at": "2026-12-16T00:33:47.888654Z",
   "items": [
     {
-      "id": "ab00e895-fd0a-4fef-8f3b-2f2fcad35f13",
-      "scheduled_for": "2026-12-14T17:54:00-05:00",
-      "rendered_at": "2026-12-14T21:12:54.484229Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-14/ab00e895-fd0a-4fef-8f3b-2f2fcad35f13.mp4",
-      "caption": "simulated grain by grain. nothing here is real except the music\n[satisfying] [relaxing video] [3d simulation] [creative coding]\n🎧 Suspended – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "id": "fc812607-e733-4f3d-a93a-84867decf247",
+      "scheduled_for": "2026-12-15T19:44:00-05:00",
+      "rendered_at": "2026-12-16T00:33:47.888654Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-16/fc812607-e733-4f3d-a93a-84867decf247.mp4",
+      "caption": "scooped, swirled or poured: the dish always comes back\nsatisfying · relaxing video · 3d simulation · creative coding\n🎧 Suspended – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.583,
-        "anchor_y": 0.468,
+        "anchor_x": 0.466,
+        "anchor_y": 0.638,
         "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
       "creative": "suspended",
       "overlay": null,
@@ -35,206 +35,25 @@
       "variants": {},
       "first_comment": "music: Suspended · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-ee634768-3c9d-415d-8f67-0120ca77e87f",
-          "last_error": null,
-          "scheduled_for": "2026-12-15T12:24:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "simulated grain by grain. nothing here is real except the music\n[satisfying] [relaxing video] [3d simulation] [creative coding]\n🎧 Suspended – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nSuspended is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "0187d689-a0b7-4d8c-bd01-a8c95ff2e51d",
-      "scheduled_for": "2026-12-14T19:44:00-05:00",
-      "rendered_at": "2026-12-14T21:12:54.484229Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-14/0187d689-a0b7-4d8c-bd01-a8c95ff2e51d.mp4",
-      "caption": "scooped, swirled or poured: the dish always comes back\noddly satisfying · satisfying video · simulation · generative art\n🎧 Subway Maintenance – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.354,
-        "anchor_y": 0.381,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "subway_maintenance",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Subway Maintenance by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
         "kw": "line"
       },
-      "cover_at_ms": 9500,
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-bfdc3907-b05e-4830-9a27-44f7aff7f0c5",
-          "last_error": null,
-          "scheduled_for": "2026-12-15T14:14:00-05:00"
-        }
-      ],
+      "cover_at_ms": 5000,
+      "posts": [],
       "captions": {
-        "instagram": "scooped, swirled or poured: the dish always comes back\noddly satisfying · satisfying video · simulation · generative art\n🎧 Subway Maintenance – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Subway Maintenance"
+        "instagram": "scooped, swirled or poured: the dish always comes back\nsatisfying · relaxing video · 3d simulation · creative coding\n🎧 Suspended – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nSuspended is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "11176165-90bc-4218-8ee1-20f1c98bfd46",
-      "scheduled_for": "2026-12-14T21:34:00-05:00",
-      "rendered_at": "2026-12-14T21:12:54.484229Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-14/11176165-90bc-4218-8ee1-20f1c98bfd46.mp4",
-      "caption": "simulated grain by grain. nothing here is real except the music\n🎧 Evil Close Quarters – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.591,
-        "anchor_y": 0.434,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Evil Close Quarters by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-6355b01f-d8aa-4642-bf5d-ed02faa6ff0c",
-          "last_error": null,
-          "scheduled_for": "2026-12-15T16:04:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "simulated grain by grain. nothing here is real except the music\n🎧 Evil Close Quarters – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Evil Close Quarters: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "4e42a8a8-096f-44f5-8d39-7aac779e6cfb",
-      "scheduled_for": "2026-12-15T12:24:00-05:00",
-      "rendered_at": "2026-12-15T08:35:26.523774Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-15/4e42a8a8-096f-44f5-8d39-7aac779e6cfb.mp4",
-      "caption": "a visual representation of the healing power of time\n[satisfying] [relaxing video] [3d simulation] [creative coding]\n🎧 Evil Close Quarters – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_10.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.319,
-        "anchor_y": 0.403,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Evil Close Quarters · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-3939a84c-9a62-4f25-88f0-c2d03f6ace8c",
-          "last_error": null,
-          "scheduled_for": "2026-12-15T17:54:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "a visual representation of the healing power of time\n[satisfying] [relaxing video] [3d simulation] [creative coding]\n🎧 Evil Close Quarters – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nEvil Close Quarters is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "7505608e-12fd-400b-a8b4-b003df08966e",
-      "scheduled_for": "2026-12-15T14:14:00-05:00",
-      "rendered_at": "2026-12-15T08:35:26.523774Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-15/7505608e-12fd-400b-a8b4-b003df08966e.mp4",
-      "caption": "scooped, swirled or poured: the dish always comes back\nsatisfying · relaxing video · 3d simulation · creative coding\n🎧 Recess (Rewind) – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "id": "3ae210d6-4cb5-4767-b8df-5332df2c4c12",
+      "scheduled_for": "2026-12-15T21:34:00-05:00",
+      "rendered_at": "2026-12-16T00:33:47.888654Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-16/3ae210d6-4cb5-4767-b8df-5332df2c4c12.mp4",
+      "caption": "A feeds in everywhere, B eats it to make more B. B spreads half as fast as A, and that difference is the whole pattern\n🎧 Suspended – @close__quarters #turingpattern #reactiondiffusion #generativeart #simulation #mathart",
       "title": null,
       "parts": {
         "hook": "hook_06.mp4",
@@ -244,66 +63,9 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.352,
-        "anchor_y": 0.285,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Recess (Rewind) by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 9500,
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e74312b1-22cb-4212-8177-82bccafc4433",
-          "last_error": null,
-          "scheduled_for": "2026-12-15T19:44:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "scooped, swirled or poured: the dish always comes back\nsatisfying · relaxing video · 3d simulation · creative coding\n🎧 Recess (Rewind) – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Recess (Rewind)"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "f7077519-ab04-4ede-b097-e6fbf757f825",
-      "scheduled_for": "2026-12-15T16:04:00-05:00",
-      "rendered_at": "2026-12-15T08:35:26.523774Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-15/f7077519-ab04-4ede-b097-e6fbf757f825.mp4",
-      "caption": "the comb never hurries\n[satisfying] [relaxing video] [3d simulation] [creative coding]\n🎧 Subway Maintenance – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.297,
-        "anchor_y": 0.258,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.313,
+        "anchor_y": 0.481,
+        "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
@@ -311,34 +73,67 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "subway_maintenance",
+      "creative": "suspended",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Subway Maintenance by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "petri_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-9095be25-edb7-4bc5-ac52-699f88f303bb",
-          "last_error": null,
-          "scheduled_for": "2026-12-15T21:34:00-05:00"
-        }
-      ],
+      "first_comment": "🎧 the song is Suspended by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 8000,
+      "posts": [],
       "captions": {
-        "instagram": "the comb never hurries\n[satisfying] [relaxing video] [3d simulation] [creative coding]\n🎧 Subway Maintenance – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Subway Maintenance: link in bio"
+        "instagram": "A feeds in everywhere, B eats it to make more B. B spreads half as fast as A, and that difference is the whole pattern\n🎧 Suspended – @close__quarters #turingpattern #reactiondiffusion #generativeart #simulation #mathart\n\nlink in bio to stream Suspended"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "ae1c6be8-f7b6-4bff-88a9-50127c64e9b3",
+      "scheduled_for": "2026-12-16T12:24:00-05:00",
+      "rendered_at": "2026-12-16T00:33:47.888654Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-16/ae1c6be8-f7b6-4bff-88a9-50127c64e9b3.mp4",
+      "caption": "no ink gets mixed in marbling. it only gets pushed, pulled and folded\n🎧 Recess (Rewind) – @close__quarters #marbling #ebru #papermarbling #satisfying #generativeart",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.381,
+        "anchor_y": 0.389,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Recess (Rewind) by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 9000,
+      "posts": [],
+      "captions": {
+        "instagram": "no ink gets mixed in marbling. it only gets pushed, pulled and folded\n🎧 Recess (Rewind) – @close__quarters #marbling #ebru #papermarbling #satisfying #generativeart\n\nstream Recess (Rewind): link in bio"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
