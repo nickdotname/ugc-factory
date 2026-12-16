@@ -42,9 +42,9 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2e7f5890-b55b-49bf-a2b0-bb7e3d8f79ca",
           "last_error": null,
           "scheduled_for": "2026-12-16T19:49:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "what if it rained stems every time someone said \"send me the stems\"\nthe music industry, explained by a very small town\n[bedroom producer] [independent musician] [music industry jokes] [what if]\n🎧 Prologue: Before – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nlink in bio to stream Prologue: Before\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
