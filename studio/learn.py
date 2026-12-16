@@ -47,7 +47,7 @@ with the real numbers beside it, goes to studio/LEARNED.md.
 
 This never fails the nightly job: anything unreadable is skipped and reported.
 """
-import datetime, json, os, statistics, sys
+import glob, datetime, json, os, statistics, sys
 from zoneinfo import ZoneInfo
 
 import yaml
@@ -142,7 +142,19 @@ def ranks(values):
     return [(order.index(v) + (order.count(v) - 1) / 2) / (n - 1) for v in values]
 
 
-def learn(camp, zone, now):
+def trial_ids():
+    """Instagram media ids of the posts that went out as trial reels (outbox/igo-*.json `trial`). A trial is shown only to
+    people who do not follow the page, so it nearly always reaches fewer: it is ranked against other trials, never against
+    the page's normal reels (2026-12-16: trial options were being scored as losers and retired)."""
+    out = set()
+    for f in glob.glob(os.path.join(REPO, 'outbox', 'igo-*.json')):
+        try: d = json.load(open(f))
+        except (OSError, ValueError): continue
+        if d.get('trial') in (True, 'True', 'true') and d.get('media_id'): out.add(str(d['media_id']))
+    return out
+
+
+def learn(camp, zone, now, trials=None):
     cdir = os.path.join(REPO, 'campaigns', camp)
     posts = load(os.path.join(cdir, 'posts.json'), {}).get('posts') or {}
     if isinstance(posts, list):                              # older caches were a list
@@ -155,6 +167,7 @@ def learn(camp, zone, now):
     since = rec.get('since') if rec.get('archive') else None
     since = datetime.datetime.fromisoformat(str(since).replace('Z', '+00:00')) if since else None
     rows, young = [], 0
+    trials = trial_ids() if trials is None else trials
     for h in load(os.path.join(cdir, 'history.json'), {}).get('entries') or []:
         ids = set((h.get('post_ids') or {}).values()) | {h.get('buffer_post_id')}
         for pid in sorted(i for i in ids if i and i in posts):
@@ -200,6 +213,7 @@ def learn(camp, zone, now):
                 if val not in (None, ''):
                     opts['knob:' + name] = val
             n['age'] = (now - when).total_seconds() / 86400
+            n['trial'] = str(pid) in trials
             rows.append((n, {k: str(v) for k, v in opts.items() if v not in (None, '')}))
     if not rows:
         return dict(posts=0, waiting=young, weights={}), ['%d posts are too new to count yet.' % young if young else 'No posts with numbers yet.', '']
@@ -207,9 +221,10 @@ def learn(camp, zone, now):
     # one score per post: its rank on each measure, mixed
     score = [0.0] * len(rows)
     for key, share in MIX_FOR.get(camp, MIX):
-        have = [(i, r[0][key]) for i, r in enumerate(rows) if r[0].get(key) is not None]
-        for (i, _), rk in zip(have, ranks([v for _, v in have])):
-            score[i] += share * rk
+        for group in (False, True):                              # trials ranked among trials, normal reels among normal reels
+            have = [(i, r[0][key]) for i, r in enumerate(rows) if r[0].get(key) is not None and bool(r[0].get('trial')) == group]
+            for (i, _), rk in zip(have, ranks([v for _, v in have])):
+                score[i] += share * rk
         for i in set(range(len(rows))) - {i for i, _ in have}:
             score[i] += share * 0.5                          # no figure for this measure: neither good nor bad
     med = lambda xs: statistics.median(xs) if xs else 0

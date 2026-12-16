@@ -22,3 +22,16 @@ def test_the_real_lanes_are_read():
     lanes = cli._trial_lanes('physics_sims')
     assert lanes.get('marble') is True and lanes.get('smoke') is True
     assert isinstance(cli._trial_lanes('ascii_art').get('cover_ascii'), dict)
+
+
+def test_the_learner_ranks_trials_among_trials():
+    import sys
+    sys.path.insert(0, 'studio')
+    import learn
+    # two trials reach little, two normal reels reach a lot: inside each group the better one must rank top
+    rows = [({'views': v, 'trial': t}, {}) for v, t in ((50, True), (90, True), (900, False), (2000, False))]
+    score = [0.0] * 4
+    for group in (False, True):
+        have = [(i, r[0]['views']) for i, r in enumerate(rows) if r[0]['trial'] == group]
+        for (i, _), rk in zip(have, learn.ranks([v for _, v in have])): score[i] += rk
+    assert score[1] == score[3] and score[0] == score[2]
