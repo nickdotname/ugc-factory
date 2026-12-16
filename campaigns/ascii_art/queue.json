@@ -834,7 +834,17 @@
         "kw": "none"
       },
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a terminal with a little too much imagination\n🎧 Myth of Sisyphus – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nlink in bio to stream Myth of Sisyphus"
       },
@@ -879,12 +889,22 @@
       "first_comment": "music: Suspended · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-16T22:27:30-05:00"
+        }
+      ],
       "captions": {
         "instagram": "only move when your side is lit. the sound decides who goes\n🎧 Suspended – @close__quarters #asciiart #creativecoding #generativeart #python #rhythm\n\nstream Suspended: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -981,7 +1001,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the whole world hops a pixel on every kick\n[basketball] [pixel art] [isometric art] [creative coding]\n🎧 Subway Maintenance – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nSubway Maintenance is out now. link in bio to stream it"
       },
@@ -1026,7 +1056,17 @@
       "first_comment": "music: Silver and Gold · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "The Great Wave off Kanagawa (c. 1831), Katsushika Hokusai, in ASCII\nredrawn in about sixty lines of numpy, the code is underneath\n🎧 Silver and Gold – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Silver and Gold: link in bio"
       },
@@ -1071,7 +1111,17 @@
       "first_comment": "🎧 Full Ride – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "rain on a crossing at night, in ASCII\nevery dot is a character; the signal on the wet road turns on the bar\n🎧 Full Ride – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Full Ride"
       },
@@ -1116,7 +1166,17 @@
       "first_comment": "♪ Subway Maintenance — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a record turning in ASCII, 33 turns a minute\nthe light stays put while the grooves go round; the code is underneath\n🎧 Subway Maintenance – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nSubway Maintenance is out now. link in bio to stream it"
       },
@@ -1161,7 +1221,17 @@
       "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a ball dropped into a page of code, in ASCII\nevery letter it touches falls and piles up; the page is the program that draws it\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Evil Close Quarters"
       },
@@ -1206,7 +1276,17 @@
       "first_comment": "music: Talk · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "The Starry Night (1889), Vincent van Gogh, in ASCII\nevery brush stroke is a slash that follows the wind\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Talk: link in bio"
       },
@@ -1251,7 +1331,17 @@
       "first_comment": "♪ Suspended — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a fractal that folds on the beat, in ASCII\nthe hue changes along the line so you can see where each copy went\n🎧 Suspended – @close__quarters #asciiart #creativecoding #generativeart #python #fractal\n\nSuspended is out now. link in bio to stream it"
       },
@@ -1296,7 +1386,17 @@
       "first_comment": "🎧 Myth of Sisyphus – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a whole night-train window drawn in ASCII\nthe town drifts by, the lamp keeps the car warm, about fifty lines of numpy\n🎧 Myth of Sisyphus – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Myth of Sisyphus"
       },
