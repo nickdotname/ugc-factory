@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Talk \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "The Starry Night (1889), Vincent van Gogh, in ASCII\nevery brush stroke is a slash that follows the wind\n\ud83c\udfa7 Talk \u2013 @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Talk: link in bio",
+  "channel_id": "17841452655545194",
+  "cover_at_ms": 8000,
+  "created_at": "2026-12-16T19:27:15.785870+00:00",
+  "first_comment": "music: Talk \u00b7 @close__quarters \u00b7 EDUCATION (2026)",
+  "id": "igo-030ca249-496e-44b7-8c8b-3ee39cc0ab5a",
+  "scheduled_for": "2026-12-17T15:35:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": false,
+  "trial_graduation": null,
+  "trial_optional": false,
+  "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-16/c41cce28-9528-4a3c-b6b2-9b16c446cc55.mp4",
+  "video_volume": null
+}
