@@ -1060,9 +1060,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-64f1fcf9-080e-4d6f-a249-49e141121195",
           "last_error": null,
           "scheduled_for": "2026-12-17T12:50:00-05:00"
         }
@@ -1071,7 +1071,7 @@
         "instagram": "The Great Wave off Kanagawa (c. 1831), Katsushika Hokusai, in ASCII\nredrawn in about sixty lines of numpy, the code is underneath\n🎧 Silver and Gold – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Silver and Gold: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
