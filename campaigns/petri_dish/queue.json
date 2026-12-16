@@ -156,18 +156,18 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-16T20:15:25.714285-05:00"
         }
       ],
       "captions": {
         "instagram": "the comb never hurries\n[satisfying] [relaxing video] [3d simulation] [creative coding]\n🎧 Myth of Sisyphus – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
