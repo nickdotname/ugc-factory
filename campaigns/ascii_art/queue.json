@@ -1,63 +1,6 @@
 {
-  "generated_at": "2026-12-16T08:46:35.380701Z",
+  "generated_at": "2026-12-16T15:31:28.379372Z",
   "items": [
-    {
-      "id": "69d055ed-0f17-4165-aa8d-c46de688e3da",
-      "scheduled_for": "2026-12-08T12:50:00-05:00",
-      "rendered_at": "2026-12-07T08:32:45.601698Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-07/69d055ed-0f17-4165-aa8d-c46de688e3da.mp4",
-      "caption": "the whole world hops a pixel on every kick\n🎧 Hair of the Dog – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.634,
-        "anchor_y": 0.505,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "hair_of_the_dog",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Hair of the Dog — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": null,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-9fbef035-4633-44c9-bc5c-0c4fb4c965a0",
-          "last_error": null,
-          "scheduled_for": "2026-12-16T19:07:08.571428-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the whole world hops a pixel on every kick\n🎧 Hair of the Dog – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nHair of the Dog is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "0e2a6731-675b-4d4b-8584-18103a843036",
       "scheduled_for": "2026-12-09T12:50:00-05:00",
@@ -111,63 +54,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "6d8e0659-c813-433d-b4bb-9745d3be61aa",
-      "scheduled_for": "2026-12-09T21:38:00-05:00",
-      "rendered_at": "2026-12-09T08:32:37.173620Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-09/6d8e0659-c813-433d-b4bb-9745d3be61aa.mp4",
-      "caption": "the rally counter is counting the drums\n[pixel art] [isometric pixel art] [tennis court] [generative art]\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.574,
-        "anchor_y": 0.356,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Epilogue: Dismissal · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 10000,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-2371fdd2-79b6-4e36-b66e-11ced99d3161",
-          "last_error": null,
-          "scheduled_for": "2026-12-16T20:41:25.714285-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the rally counter is counting the drums\n[pixel art] [isometric pixel art] [tennis court] [generative art]\n🎧 Epilogue: Dismissal – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Epilogue: Dismissal: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -912,6 +798,53 @@
       "last_error": null
     },
     {
+      "id": "0d93804b-4b31-4943-9384-52abe24fc44c",
+      "scheduled_for": "2026-12-16T14:24:17.142857-05:00",
+      "rendered_at": "2026-12-16T15:31:28.379372Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-16/0d93804b-4b31-4943-9384-52abe24fc44c.mp4",
+      "caption": "a terminal with a little too much imagination\n🎧 Myth of Sisyphus – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.525,
+        "anchor_y": 0.67,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Myth of Sisyphus – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 6000,
+      "posts": [],
+      "captions": {
+        "instagram": "a terminal with a little too much imagination\n🎧 Myth of Sisyphus – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nlink in bio to stream Myth of Sisyphus"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
       "id": "f568e120-83d3-49c8-9b0d-15a20bca4979",
       "scheduled_for": "2026-12-16T15:58:34.285714-05:00",
       "rendered_at": "2026-12-15T22:30:22.632261Z",
@@ -959,6 +892,276 @@
       ],
       "captions": {
         "instagram": "a lighthouse at night, in ASCII\nabout sixty lines of numpy, running under the picture\n🎧 Suspended – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Suspended"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "77b661c8-4c04-47ee-91f8-4f71a80e30d2",
+      "scheduled_for": "2026-12-16T17:32:51.428571-05:00",
+      "rendered_at": "2026-12-16T15:31:28.379372Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-16/77b661c8-4c04-47ee-91f8-4f71a80e30d2.mp4",
+      "caption": "The Great Wave off Kanagawa (c. 1831), Katsushika Hokusai, in ASCII\nredrawn in about sixty lines of numpy, the code is underneath\n🎧 Silver and Gold – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.66,
+        "anchor_y": 0.507,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "silver_and_gold",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Silver and Gold · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {},
+      "cover_at_ms": 7500,
+      "posts": [],
+      "captions": {
+        "instagram": "The Great Wave off Kanagawa (c. 1831), Katsushika Hokusai, in ASCII\nredrawn in about sixty lines of numpy, the code is underneath\n🎧 Silver and Gold – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Silver and Gold: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "385b54b7-d8c6-4905-afe0-473e1e06eb68",
+      "scheduled_for": "2026-12-16T19:07:08.571428-05:00",
+      "rendered_at": "2026-12-16T15:31:28.379372Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-16/385b54b7-d8c6-4905-afe0-473e1e06eb68.mp4",
+      "caption": "a record turning in ASCII, 33 turns a minute\nthe light stays put while the grooves go round; the code is underneath\n🎧 Subway Maintenance – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.479,
+        "anchor_y": 0.393,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Subway Maintenance — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {
+        "instagram": "a record turning in ASCII, 33 turns a minute\nthe light stays put while the grooves go round; the code is underneath\n🎧 Subway Maintenance – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nSubway Maintenance is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e28762fd-eabf-4694-acc5-8af5e5113f75",
+      "scheduled_for": "2026-12-16T20:41:25.714285-05:00",
+      "rendered_at": "2026-12-16T15:31:28.379372Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-16/e28762fd-eabf-4694-acc5-8af5e5113f75.mp4",
+      "caption": "a ball dropped into a page of code, in ASCII\nevery letter it touches falls and piles up; the page is the program that draws it\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_12.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.252,
+        "anchor_y": 0.275,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 7000,
+      "posts": [],
+      "captions": {
+        "instagram": "a ball dropped into a page of code, in ASCII\nevery letter it touches falls and piles up; the page is the program that draws it\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Evil Close Quarters"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c41cce28-9528-4a3c-b6b2-9b16c446cc55",
+      "scheduled_for": "2026-12-16T22:15:42.857142-05:00",
+      "rendered_at": "2026-12-16T15:31:28.379372Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-16/c41cce28-9528-4a3c-b6b2-9b16c446cc55.mp4",
+      "caption": "The Starry Night (1889), Vincent van Gogh, in ASCII\nevery brush stroke is a slash that follows the wind\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_11.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.56,
+        "anchor_y": 0.291,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Talk · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {},
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {
+        "instagram": "The Starry Night (1889), Vincent van Gogh, in ASCII\nevery brush stroke is a slash that follows the wind\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Talk: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "05f39d1d-9c1e-412a-94d4-74bc165e1c3d",
+      "scheduled_for": "2026-12-17T12:50:00-05:00",
+      "rendered_at": "2026-12-16T15:31:28.379372Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-16/05f39d1d-9c1e-412a-94d4-74bc165e1c3d.mp4",
+      "caption": "a fractal that folds on the beat, in ASCII\nthe hue changes along the line so you can see where each copy went\n🎧 Suspended – @close__quarters #asciiart #creativecoding #generativeart #python #fractal",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.566,
+        "anchor_y": 0.374,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Suspended — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 5500,
+      "posts": [],
+      "captions": {
+        "instagram": "a fractal that folds on the beat, in ASCII\nthe hue changes along the line so you can see where each copy went\n🎧 Suspended – @close__quarters #asciiart #creativecoding #generativeart #python #fractal\n\nSuspended is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "16def034-096a-44d8-b427-04ebd2c74d2a",
+      "scheduled_for": "2026-12-17T14:24:17.142857-05:00",
+      "rendered_at": "2026-12-16T15:31:28.379372Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-16/16def034-096a-44d8-b427-04ebd2c74d2a.mp4",
+      "caption": "a whole night-train window drawn in ASCII\nthe town drifts by, the lamp keeps the car warm, about fifty lines of numpy\n🎧 Myth of Sisyphus – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.617,
+        "anchor_y": 0.621,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Myth of Sisyphus – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {
+        "instagram": "a whole night-train window drawn in ASCII\nthe town drifts by, the lamp keeps the car warm, about fifty lines of numpy\n🎧 Myth of Sisyphus – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Myth of Sisyphus"
       },
       "titles": {},
       "status": "pending",
