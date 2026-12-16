@@ -48,6 +48,7 @@ INK_W = {'white': 3, 'black': 1}
 FACE_W = {'round': 3, 'tall': 1}
 FACES = {'round': ('Figtree.ttf', 800, 96, 1.18), 'tall': ('BarlowCondensed-Medium.ttf', None, 122, 1.10),
          'strong': ('Montserrat-ExtraBold.ttf', None, 104, 1.16)}   # file, weight, size, line pitch
+BLOCK_SQUEEZE, BLOCK_PITCH = 0.675, 0.95       # the block setting: how narrow the face is drawn, and the row pitch in font sizes (1.31 ascenders)
 GAP = 0.55                              # the space between setup and payoff, in rows
 # Gradients as a few soft blobs of colour: (x, y, colour), x and y in 0..1 of the frame. Drawn once per card.
 LOOKS = {
@@ -204,7 +205,11 @@ class Video:
         # 'poster' (2026-12-10, after a reference Dylan sent: a small line, one huge word, a spaced line): the same thought
         # set with one word carrying the frame. Its own dice, so the other knobs come out as they did; 'card' is the old setting.
         # OFF (weight 0) until Dylan says so: on 2026-12-01 he asked for these pages to stay the plain card ("no extra bs").
-        self.set = K.pick('set', ['card', 'poster'], random.Random(seed * 31 + 7), weights=[1, 0])
+        # 'block' (2026-12-16, after a picture Dylan sent: "let's experiment w this font style for the notes accounts"): the
+        # thought as one block of narrow grotesque, every row pulled out to both edges, a little soft, on a flat colour.
+        # OFF (weight 0) until he has seen the samples.
+        self.set = K.pick('set', ['card', 'poster', 'block'], random.Random(seed * 31 + 7), weights=[1, 0, 0])
+        if self.set == 'block': self.paper = K.pick('paper', ['white', 'black', 'tint'], random.Random(seed * 37 + 3), weights=[2, 1, 2])
         self.written = '\n' in self.text.strip('\n') or ' / ' in self.text   # a pause the writer put in: the payoff goes under a gap
         self.t1 = min(t1, t0 + MAX_SEC['one' if self.tail is None else 'two'])
         self.n = int(round((self.t1 - t0) * FPS))
@@ -254,6 +259,7 @@ class Video:
     def draw_card(self):
         """The one picture every frame of the video is."""
         if self.card is not None: return self.card
+        if self.set == 'block': self.card = self.block_card(); return self.card
         g = self.gradient()
         layer = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
         shadow = Image.new('L', (W, H), 0); ds = ImageDraw.Draw(shadow)
@@ -279,6 +285,62 @@ class Video:
         lay = np.asarray(layer).astype(np.float32); a = lay[..., 3:4] / 255.0
         self.card = np.clip(g * (1 - a) + lay[..., :3] * a, 0, 255).astype(np.uint8)
         return self.card
+
+    def block_rows(self):
+        """(font, size, rows): the thought, lower case as written, broken into rows of whole words at the largest size that
+        fits the column and the band. Measured in the font's own widths; the block is narrowed afterwards (BLOCK_SQUEEZE),
+        so the column is that much wider here."""
+        words = self.text.replace(' / ', ' ').split(); wide = (SAFE_X[1] - SAFE_X[0]) / BLOCK_SQUEEZE; band = SAFE_Y[1] - SAFE_Y[0]
+        best = None
+        for size in range(330, 76, -6):
+            f = ImageFont.truetype(os.path.join(REPO, 'fonts', 'LiberationSans-Regular.ttf'), size)
+            if max(f.getlength(w) for w in words) > wide: continue
+            rows, cur = [], []
+            for w in words:
+                if cur and f.getlength(' '.join(cur + [w])) > wide: rows.append(cur); cur = [w]
+                else: cur.append(w)
+            rows.append(cur)
+            if len(rows) > 8 or (len(rows) - 1) * size * BLOCK_PITCH + size * 0.95 > band: continue
+            lone = sum(1 for r in rows if len(r) == 1)                         # a row of one word cannot be pulled out to both edges
+            score = size - 90 * lone - (60 if len(rows) == 1 and len(words) > 2 else 0)
+            if best is None or score > best[0]: best = (score, f, size, rows)
+        return best[1:]
+
+    def block_card(self):
+        """The block setting: narrow grotesque (Liberation Sans, metric-compatible with Arial, squeezed to BLOCK_SQUEEZE of
+        its width), each row of two words or more justified to both edges of the column by the spaces between words,
+        tight rows, softened by drawing it small and blowing it up, on one flat colour. Measured off the picture Dylan
+        sent (900 px wide): a word is 1.6 ascender-heights wide where the plain face gives 2.38 (so 0.675), rows are 1.31
+        ascender-heights apart, an edge goes from ink to paper over ~5 px at an ascender of 133 px, margins 3%."""
+        f, size, rows = self.block_rows(); wide = int(round((SAFE_X[1] - SAFE_X[0]) / BLOCK_SQUEEZE))
+        pitch = size * BLOCK_PITCH; asc = size * 0.725; hgt = int((len(rows) - 1) * pitch + size * 0.95) + 8
+        im = Image.new('L', (wide, hgt), 0); d = ImageDraw.Draw(im)
+        for k, row in enumerate(rows):
+            base = 4 + asc + k * pitch; ws = [f.getlength(w) for w in row]
+            gap = (wide - sum(ws)) / (len(row) - 1) if len(row) > 1 else 0
+            x0 = 0.0
+            for attempt in (0, 1):                                              # set the row, see where its ink really starts and ends, set it again so the ink meets both edges
+                rowim = Image.new('L', (wide + 80, int(size * 1.3)), 0); dr = ImageDraw.Draw(rowim); x = x0 + 40
+                for w, wl in zip(row, ws): dr.text((x, size), w, font=f, fill=255, anchor='ls'); x += wl + gap
+                if attempt: break
+                cols = np.where(np.asarray(rowim).max(0) > 60)[0]; left, right = cols[0] - 40, cols[-1] - 40
+                x0 = -float(left)
+                if len(row) > 1: gap += (left + (wide - 1 - right)) / (len(row) - 1)
+            im.paste(rowim.crop((40, 0, 40 + wide, int(size * 1.3))), (0, int(round(base - size))), rowim.crop((40, 0, 40 + wide, int(size * 1.3))))
+        col = SAFE_X[1] - SAFE_X[0]
+        a = cv2.resize(np.asarray(im), (col, hgt), interpolation=cv2.INTER_AREA)                  # narrowed
+        q = max(2.0, asc * BLOCK_SQUEEZE / 40.0)                                               # softened: small, then big again
+        small = cv2.resize(a, (max(1, int(col / q)), max(1, int(hgt / q))), interpolation=cv2.INTER_AREA)
+        a = cv2.resize(small, (col, hgt), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 255.0
+        if self.paper == 'tint':
+            cols = np.array([c for _, _, c in LOOKS[self.look]], np.float32); paper = cols.mean(0)
+        else: paper = np.array((250, 250, 248) if self.paper == 'white' else (14, 14, 16), np.float32)
+        ink = np.array((12, 12, 14) if paper.mean() > 120 else (246, 246, 244), np.float32)
+        card = np.empty((H, W, 3), np.float32); card[:] = paper
+        y0 = int((SAFE_Y[0] + SAFE_Y[1]) / 2 - hgt / 2); x0 = SAFE_X[0]
+        card[y0:y0 + hgt, x0:x0 + col] = paper * (1 - a[..., None]) + ink * a[..., None]
+        self.block_box = (x0, y0, col, hgt, rows)
+        return np.clip(card, 0, 255).astype(np.uint8)
 
     def poster(self):
         """The rows of the poster setting: [(text, font, tracking px, row height)]. The thought is cut at its heaviest word

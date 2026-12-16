@@ -2,6 +2,9 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: **`block` setting for the notes pages** (`text_video.py`, knob `set`; a type experiment after a picture
+  Dylan sent): narrow grotesque (Liberation Sans squeezed to 0.675), every row justified to both edges, soft, on one
+  flat colour (`paper`: white, black, the page's tint). Weight 0 until he has seen the samples.
 - 2026-12-16: **magic-eye pictures no longer tear** (`depth_video.py`; Dylan: the "7" post did not work): sloped
   sides and blended copies instead of cliffs; kinds renamed `mesa`/`dome`, old `flat`/`round` retired ([[traps]]).
 - 2026-12-15: **plan for the pages that ran dry** ([[reviews/2026-12-15-stalled-pages]]): every stalled page depends on
