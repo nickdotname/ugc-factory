@@ -400,3 +400,8 @@ Write captions as something a person would say out loud to the viewer; let the l
 The concurrency group is `studio-<campaign>` (the nightly is `studio-nightly`). Two dispatches for different pages now
 run at once; a dispatch for a page while the nightly is running for every page can make that page's videos twice.
 Dispatch per page outside the nightly's hours (06:45-09:00 UTC).
+
+## A trial lane must be read when a clip is booked, not only when it is made (2026-12-16)
+`nightly.py lane` stamps plan.trial at render time; stock rendered before a target got `trial:` had no stamp and was
+booked as normal reels (physics.bounce.lab marble and smoke, ascii.terminal.dreams cover_ascii scenes). `_trial_clips`
+now also asks nightly.yaml. Trials reach only non-followers, so judge them against trials, never against the page's reels.

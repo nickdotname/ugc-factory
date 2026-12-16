@@ -2871,12 +2871,34 @@ def _cover_ms(config: CampaignConfig, item: QueueItem, variant: Variant | None) 
 def _trial_clips(config: CampaignConfig) -> dict[str, set[str]]:
     """creative -> clips built on footage marked `trial` in studio/lofi/index.json (the recipe's plan.trial): new band
     footage is tried on non-followers first, while the band account itself posts normal reels."""
+    lanes = _trial_lanes(config.slug)
     out: dict[str, set[str]] = {}
     for entry in _recipes(config):
         raw = entry.get("plan")
         plan: dict[str, Any] = raw if isinstance(raw, dict) else {}
-        if plan.get("trial") and entry.get("creative") and entry.get("clip"):
+        rawk = entry.get("knobs")
+        knobs: dict[str, Any] = rawk if isinstance(rawk, dict) else {}
+        want = lanes.get(str(entry.get("style") or ""))
+        laned = want is True or (isinstance(want, dict) and any(str(knobs.get(k)) in {str(o) for o in v} for k, v in want.items()))
+        if (plan.get("trial") or laned) and entry.get("creative") and entry.get("clip"):
             out.setdefault(str(entry["creative"]), set()).add(str(entry["clip"]))
+    return out
+
+
+def _trial_lanes(campaign: str) -> dict[str, Any]:
+    """style -> the nightly target's `trial:` (true, or {knob: [options]}) for this campaign. Read when a clip is booked,
+    not only when it is rendered: on 2026-12-16 clips rendered before their target got a lane (marble, smoke, the
+    cover_ascii scenes) went out as normal reels, because only the recipe's plan.trial was read."""
+    try:
+        import yaml
+        cfg = yaml.safe_load((REPO_ROOT / "studio" / "nightly.yaml").read_text(encoding="utf-8")) or {}
+    except (OSError, ValueError, ImportError):
+        return {}
+    out: dict[str, Any] = {}
+    for t in cfg.get("targets") or []:
+        if t.get("campaign") == campaign and t.get("trial") and t.get("style"):
+            prev = out.get(t["style"])
+            out[t["style"]] = True if (prev is True or t["trial"] is True) else {**(prev or {}), **t["trial"]}
     return out
 
 
