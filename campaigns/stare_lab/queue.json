@@ -380,7 +380,17 @@
         "kw": "line"
       },
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "knowing it's the same colour doesn't switch it off\nconfetti illusion · color illusion · same color illusion · optical illusion\n🎧 Silver and Gold – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Silver and Gold: link in bio"
       },
@@ -427,12 +437,22 @@
         "kw": "none"
       },
       "cover_at_ms": 8500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-16T12:37:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "a slow one. it's worth holding still for\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -474,7 +494,17 @@
         "kw": "line"
       },
       "cover_at_ms": 8500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the trick only works if your eyes don't move. blink and it starts over\nnegative afterimage · color afterimage · afterimage illusion · optical illusion\n🎧 Myth of Sisyphus – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Myth of Sisyphus"
       },
@@ -521,7 +551,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "your eyes judge colour by its neighbours\n[munker illusion] [color illusion] [same color illusion] [optical illusion]\n🎧 Suspended – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Suspended: link in bio"
       },
@@ -568,7 +608,17 @@
         "kw": "line"
       },
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "one pixel from each side. same hex code\nconfetti illusion · color illusion · same color illusion · optical illusion\n🎧 Myth of Sisyphus – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
@@ -615,7 +665,17 @@
         "kw": "none"
       },
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "eyetrick_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "knowing the answer doesn't switch it off. it still looks wrong\n🎧 Suspended – @close__quarters #opticalillusion #illusion #perception #brain #geometry\n\nlink in bio to stream Suspended"
       },
