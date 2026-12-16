@@ -99,9 +99,9 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-289d1011-d48a-444e-9f23-f4947a240f00",
           "last_error": null,
           "scheduled_for": "2026-12-17T12:29:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "what if every snippet you posted added a floor to your house\nproducer problems, one little town at a time\n🎧 Silver and Gold – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nstream Silver and Gold: link in bio\n\nvoice: ai narration"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
