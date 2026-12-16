@@ -1403,6 +1403,41 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-16T20:29:59.244727Z",
+      "item_id": "82ebc7ac-5759-412b-911d-952eea1dd5fd",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the words print the moment they're sung.\nSubway Maintenance by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
+      "title": null,
+      "creative": "subway_maintenance",
+      "captions": {
+        "instagram": "the words print the moment they're sung.\nSubway Maintenance by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nSubway Maintenance is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.732,
+        "anchor_y": 0.719,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

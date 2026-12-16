@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T15:29:56.671801Z",
+  "generated_at": "2026-12-16T20:29:59.244727Z",
   "items": [
     {
       "id": "b922b7ab-2b38-42dd-a584-71e8fd798d1f",
@@ -49,6 +49,51 @@
       ],
       "captions": {
         "instagram": "a lyric sheet that prints itself.\nHair of the Dog by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nstream Hair of the Dog: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "82ebc7ac-5759-412b-911d-952eea1dd5fd",
+      "scheduled_for": "2026-12-17T12:30:00-05:00",
+      "rendered_at": "2026-12-16T20:29:59.244727Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-16/82ebc7ac-5759-412b-911d-952eea1dd5fd.mp4",
+      "caption": "the words print the moment they're sung.\nSubway Maintenance by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.732,
+        "anchor_y": 0.719,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "Subway Maintenance — off EDUCATION by @close__quarters. save the album in bio so it comes back",
+      "caption_knobs": {},
+      "cover_at_ms": 6000,
+      "posts": [],
+      "captions": {
+        "instagram": "the words print the moment they're sung.\nSubway Maintenance by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nSubway Maintenance is out now. link in bio to stream it"
       },
       "titles": {},
       "status": "pending",
