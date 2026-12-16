@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T08:33:22.148534Z",
+  "generated_at": "2026-12-16T00:35:31.255155Z",
   "items": [
     {
       "id": "0ae9c433-0924-4ea1-ad60-60a464a26e7e",
@@ -168,63 +168,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "694f8ff6-1895-4f44-ad53-16ba38ab2297",
-      "scheduled_for": "2026-12-15T17:53:00-05:00",
-      "rendered_at": "2026-12-14T21:12:29.897280Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-14/694f8ff6-1895-4f44-ad53-16ba38ab2297.mp4",
-      "caption": "nothing here was filmed. a few lines of maths drew it from one song\n🎧 Subway Maintenance – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.291,
-        "anchor_y": 0.538,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "subway_maintenance",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Subway Maintenance. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-f68e41b2-8d34-4ca9-9d93-17bc11fd95a8",
-          "last_error": null,
-          "scheduled_for": "2026-12-20T17:53:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "nothing here was filmed. a few lines of maths drew it from one song\n🎧 Subway Maintenance – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nstream Subway Maintenance: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
