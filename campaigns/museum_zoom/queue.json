@@ -372,9 +372,9 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9878b675-bf03-4b5d-9c34-43aafb25ddcc",
           "last_error": null,
           "scheduled_for": "2026-12-16T19:32:00-05:00"
         }
@@ -383,7 +383,7 @@
         "instagram": "someone made this by hand, every line of it\nart · hidden details · museum collection · art history\n🎧 Talk – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
