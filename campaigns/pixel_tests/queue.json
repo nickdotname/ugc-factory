@@ -154,18 +154,18 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-16T19:53:00-05:00"
         }
       ],
       "captions": {
         "instagram": "left gets one part of the song, right gets another. then they trade\n🎧 Talk – @close__quarters #pixelart #8bit #braintest #rhythmgame #puzzle\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
