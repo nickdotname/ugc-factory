@@ -1115,7 +1115,7 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
@@ -1126,7 +1126,7 @@
         "instagram": "rain on a crossing at night, in ASCII\nevery dot is a character; the signal on the wet road turns on the bar\n🎧 Full Ride – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
