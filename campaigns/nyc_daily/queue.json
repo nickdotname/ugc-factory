@@ -40,9 +40,9 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2b71f939-9c02-4c70-998b-224abbc5959f",
           "last_error": null,
           "scheduled_for": "2026-12-18T18:15:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "every block here has its own soundtrack\n🎧 Talk – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
