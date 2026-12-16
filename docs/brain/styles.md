@@ -277,6 +277,58 @@ Classic (`studio/lowpoly_video.py`, the fallback): a "what if" story told in big
 - **tests8 `test: code`** (8bit.tests, weight 6 beside tap's 8): TYPE THE CODE. A keypad and a code; level 1 four digits, each key lit on its beat; level 2 five digits hidden before you start (the empty slot blinks on the beat, the digit shows after it); level 3 eight digits at two a beat. `KEYS n / 17`, then DID YOU GET IN?
 - **notes `set: poster`** (the four text pages, **weight 0: off**): the same thought cut at its heaviest word (`heavy()`): the words before it small, the word itself in capitals as wide as the column, the rest in small spaced capitals. Still one still card on the page's own gradient. Off until Dylan says so (2026-12-01: these pages stay the plain card).
 
+## escalate (what.if.town, and `set: band` for close__quarters; built 2026-12-16, no target until Dylan has seen the samples)
+`studio/escalate_video.py` + `studio/planet/escalate.py`. After a reel Dylan sent as "the good standard of how much going
+on and quality for @what.if.town" ("What if you were 1 trillion times heavier?", 48.4 s, 47K likes), measured frame by
+frame: a stylised person on a bench in a busy low-poly New York street; the question in a big serif over the lower
+middle at 0 s; from ~2 s a HUD mid-left (small spaced capitals saying what is measured, a huge serif counter climbing
+all the time, the target under it); one italic serif sentence at the bottom per stage, each a real comparison and a
+bigger physical reaction of the world; a new stage every 5-8 s; the camera never still; a fade to white.
+- **Ours**: one question, a counter on a log scale through 5-7 stages, each stage cut on a bar line with its own set
+  piece and a one-sentence caption. The counter is exactly the stage's number at its cut and climbs log-linearly
+  between cuts; a story that grows "every bar" (`per_bar`) is exactly x factor at every bar line.
+- **Stories** (`STORIES`, knob `story`, the freshness subject): `streams` (1 billion streams in a day; PAID OUT at
+  $0.004 a stream; ends "$4 million. Most of it goes to whoever owns the master."), `speaker` (10 billion times louder:
+  94 dB + 10 log10(power) up to 194 dB, the loudest sound air can carry), `loud` (twice as loud every bar: +10 dB a bar
+  from 100 dB to 190 and on towards 194, white-out), `tempo` (10 times faster every bar: computed from the song's own
+  tempo: hits blur into a hum at ~20 a second, the kick becomes a named note, past 20 kHz nobody can hear it),
+  `crowd` (every listener on your street: Bowery Ballroom 575, Terminal 5 3,000, the Garden ~20,000, MetLife 82,500,
+  Times Square on New Year's Eve ~1 million). The sources of every figure are in a comment over `STORIES`;
+  tests/test_escalate.py checks the dB, dollar and note arithmetic.
+- **Set pieces** (cumulative; studio/planet/escalate.py): nod, dance, spin, ears, still, crowd (people walk in and fill
+  the plaza and the street), phones (lit screens), cash (banknotes fall and lie), windows (dusk, every kit window lit and
+  pulsing on the kick), confetti, stop (traffic stops), alarm (parked cars jump on the kick, lights flash), shatter
+  (shop glass bursts into shards that land), blown (people thrown back from the speaker, trees lean, leaves fly), shock
+  (a glowing ring off the speaker every beat, camera shake), flash (host: white-out with the counter still on, in ink).
+- **The street**: built once per video (~2 s; every primitive is one shared mesh made with bmesh, no bpy.ops: thousands
+  of dressed sprouts would otherwise take minutes): a two-way avenue with lane lines, crosswalks and two cross streets,
+  brick sidewalks and kerbs, the CC0 Kenney commercial buildings (each tinted brick, sandstone, cream or sage by its
+  object random, windows masked out so they can glow), skyscrapers behind, shop fronts with glass, awnings and signs,
+  autumn trees, lamp posts, Kenney traffic lights, hydrants, benches, a plaza with planters, a food cart, a kiosk, a
+  bike rack and pigeons; 16 cars in four lanes (cabs first) and six parked; 34 pedestrians (kit.Sprout dressed by
+  gig.outfit). The hero is a sprout in a red hoodie and a beanie on a bench beside a PA cabinet whose cones pump on the
+  kick; `set: band` puts the band (BAND colours, instruments, their fits, as in gig.py) on a riser there instead.
+- **Shots** (each stage its own move, never still): open (high over the plaza coming down to the hero, under the
+  question), hero, wide, street (down the avenue, long lens), shops, crane, top, low, pull (the payoff).
+- **Type**: Fraunces (OFL; `fonts/Fraunces-Italic.ttf` added with the same `OFL-Fraunces.txt`): the question at opsz 144
+  weight 520, 96 px; the label and target in spaced capitals at opsz 9; the counter at opsz 144 weight 380, up to
+  188 px, shrunk to 920 px wide; the caption italic 56 px in two balanced rows at y ~1350; soft drop shadow; the credit
+  (title · artist) small at y 1500.
+- **Sound**: the song (beat.audio_clip) with studio/lowpoly/sfx.py's whoosh into each stage, a thud under the physical
+  ones (alarm, shatter, blown, shock, stop, cash) and a boom on the payoff; the song ducks 4 dB round them.
+- **Picture**: Cycles 360 x 640, 5 samples + OpenImageDenoise, 2 bounces, no light tree, persistent data, depth of
+  field on the hero, scaled up with Lanczos and an unsharp mask, a light grade (knob `grade`: day, gold) and a vignette.
+  15 pictures a second, each held two frames. Measured on two cores (2026-12-16, Talk): 3.9 s a picture for the
+  streams sample (3,700 objects with its crowd and cash; 265 pictures), 4.65 s for the band sample (with its crowd of
+  50; 307 pictures), 3.5 s without a crowd; the 3 s target is not met. Both samples took 47 minutes together. Same
+  frame twice costs ~4.4 s against ~6-8 s when everything moves at 4,400 objects: the per-frame sync of moving objects
+  is a large share. `CQ_ESC_SAMPLES` sets samples (4 saves ~20%).
+- `set: band` is only drawn when forced (weight 0), because the band's own characters belong only on @close__quarters
+  and @dylancantor23 (CLAUDE.md). Captions: campaigns/lowpoly_stories/captions/escalate.txt and
+  campaigns/cq_band/captions/escalate.txt. Registered in nightly (VISUAL, SUBJECT `story`, WHOLE), the dashboard's WHAT
+  and test_opener's ASKED (the question is frame 0). Samples on talk: streams (what.if.town) and loud (band).
+- Not yet as rich as the reference: see the honest list in log.md's entry for this day.
+
 ## planet (live on what.if.town since 2026-12-15, 1 a night)
 `studio/planet_video.py` + `studio/planet/world.py` + `studio/planet/kit.py`, for what.if.town (trial, **paused** in
 nightly.yaml until Dylan passes a sample). After an @miniworldsim reel he sent (2026-12-14). The first cut (Workbench,
