@@ -1907,6 +1907,166 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_sides_866523.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "sides",
+   "seed": 866523,
+   "window": [
+    114.39,
+    121.25
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again: pick a side.",
+    "window": [
+     115.07,
+     142.49
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      51
+     ],
+     [
+      "left",
+      51,
+      206
+     ],
+     [
+      "right",
+      206,
+      360
+     ],
+     [
+      "swap2",
+      360,
+      463
+     ],
+     [
+      "swap1",
+      463,
+      514
+     ],
+     [
+      "count",
+      514,
+      566
+     ],
+     [
+      "all",
+      566,
+      822
+     ]
+    ],
+    "sides": [
+     "lows",
+     "highs"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "lows": -1.5,
+     "highs": 2.7
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "vhs",
+    "palette": "rink",
+    "egg": "right",
+    "script": "choose",
+    "game": "filter",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.51,
+    "drums": 0.8,
+    "bass": 0.56,
+    "other": 0.33
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02-s03_liminal_239254.mp4",
+   "song": "notta-problem",
+   "section": "s02-s03",
+   "style": "liminal",
+   "seed": 239254,
+   "window": [
+    63.19,
+    81.52
+   ],
+   "plan": {
+    "place": "rink",
+    "laps": 4,
+    "year": 2002,
+    "pace": "walk",
+    "tint": "neutral",
+    "tape": "worn",
+    "label": "REC \u25cf",
+    "stamp": "none",
+    "hook": "you're lacing your skates on the carpet. the lights go out",
+    "lyrics": null
+   },
+   "knobs": {
+    "place": "rink",
+    "pace": "walk",
+    "tint": "neutral",
+    "tape": "worn",
+    "label": "REC \u25cf",
+    "stamp": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.52,
+    "drums": 0.53,
+    "bass": 0.76,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_dream_355602.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "dream",
+   "seed": 355602,
+   "window": [
+    133.41,
+    140.27
+   ],
+   "plan": {
+    "scene": "hill",
+    "push": 1.14,
+    "line": ""
+   },
+   "knobs": {
+    "scene": "hill",
+    "words": "none",
+    "opener": "punch",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.7,
+    "bass": 0.74,
+    "other": 0.37
+   },
+   "lyrics_proven": true
   }
  ],
  "menu": {
@@ -1963,6 +2123,48 @@
     "sweep",
     "punch"
    ]
+  },
+  "sides": {
+   "skin": [
+    "balls",
+    "bars",
+    "cinema",
+    "daw",
+    "dish",
+    "dots",
+    "earth",
+    "fretboard",
+    "glitch",
+    "jam",
+    "looper",
+    "pads",
+    "pixels",
+    "psy",
+    "rehearsal",
+    "skyline",
+    "tape",
+    "terminal",
+    "tinycode",
+    "vhs",
+    "sprouts"
+   ],
+   "palette": [
+    "dusk",
+    "playplace",
+    "rink"
+   ],
+   "egg": [
+    "right",
+    "left"
+   ],
+   "script": [
+    "choose",
+    "go"
+   ],
+   "game": [
+    "parts",
+    "filter"
+   ]
   }
  },
  "offers": {
@@ -1981,6 +2183,89 @@
     "sweep",
     "punch"
    ]
+  },
+  "sides": {
+   "skin": [
+    "balls",
+    "bars",
+    "cinema",
+    "daw",
+    "dish",
+    "dots",
+    "earth",
+    "fretboard",
+    "glitch",
+    "jam",
+    "looper",
+    "pads",
+    "pixels",
+    "psy",
+    "rehearsal",
+    "skyline",
+    "tape",
+    "terminal",
+    "tinycode",
+    "vhs",
+    "sprouts"
+   ],
+   "palette": [
+    "dusk",
+    "playplace",
+    "rink"
+   ],
+   "egg": [
+    "right",
+    "left"
+   ],
+   "script": [
+    "choose",
+    "go"
+   ],
+   "game": [
+    "parts",
+    "filter"
+   ]
+  },
+  "liminal": {
+   "place": [
+    "playplace",
+    "rink",
+    "lab",
+    "mall",
+    "backrooms"
+   ],
+   "pace": [
+    "slow",
+    "walk"
+   ],
+   "tint": [
+    "neutral",
+    "warm",
+    "cold",
+    "green"
+   ],
+   "tape": [
+    "clean",
+    "worn",
+    "chewed"
+   ],
+   "label": [
+    "PLAY \u25b6",
+    "REC \u25cf",
+    "none"
+   ],
+   "stamp": [
+    "date",
+    "none"
+   ]
+  }
+ },
+ "odds": {
+  "sides": {
+   "game": {
+    "parts": 3.0,
+    "filter": 1.0
+   }
   }
  }
 }
