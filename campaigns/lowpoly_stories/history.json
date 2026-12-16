@@ -1722,6 +1722,115 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-16T15:32:58.550229Z",
+      "item_id": "629135d3-8ec0-4cec-8755-7e389ad6c8f6",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "what if it rained stems every time someone said \"send me the stems\"\nthe music industry, explained by a very small town\n🎧 Prologue: Before – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "what if it rained stems every time someone said \"send me the stems\"\nthe music industry, explained by a very small town\n[bedroom producer] [independent musician] [music industry jokes] [what if]\n🎧 Prologue: Before – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nlink in bio to stream Prologue: Before\n\nvoice: ai narration"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.66,
+        "anchor_y": 0.75,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-16T15:32:58.550229Z",
+      "item_id": "8f7ce5f8-6b09-42d6-b5c0-c923664c2018",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "what if every snippet you posted added a floor to your house\nproducer problems, one little town at a time\n🎧 Silver and Gold – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif",
+      "title": null,
+      "creative": "silver_and_gold",
+      "captions": {
+        "instagram": "what if every snippet you posted added a floor to your house\nproducer problems, one little town at a time\n🎧 Silver and Gold – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nstream Silver and Gold: link in bio\n\nvoice: ai narration"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.346,
+        "anchor_y": 0.597,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-16T15:32:58.550229Z",
+      "item_id": "622cc8ea-68a0-459e-a64a-7779ea370b92",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "which one would you move to?\n🎧 Myth of Sisyphus – @close__quarters #lowpoly #tinyplanet #retrogames #cozy #3dart",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {
+        "instagram": "which one would you move to?\n🎧 Myth of Sisyphus – @close__quarters #lowpoly #tinyplanet #retrogames #cozy #3dart\n\nMyth of Sisyphus is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.26,
+        "anchor_y": 0.505,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
