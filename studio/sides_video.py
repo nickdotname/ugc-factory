@@ -51,6 +51,9 @@ SKINS = SK.load()                                  # the drawn skins, one file e
 THEMES = {name: m.THEME for name, m in SKINS.items()}     # each account's own page: type, paper, ink, palettes
 THEMES['sprouts'] = dict(font='Figtree.ttf', wt=900, cap='Figtree.ttf', cwt=700, bg=(5, 5, 9), ink=(240, 242, 250), dim=(132, 140, 168), rule=(44, 48, 66), case=None, px=1,
                          palettes={'ember': ((255, 150, 60), (70, 205, 240)), 'candy': ((255, 96, 150), (90, 230, 150)), 'royal': ((255, 206, 70), (150, 110, 255)), 'siren': ((255, 84, 70), (80, 140, 255))})
+GAMES = ['parts', 'filter']                        # what the two halves are: two parts of the song, or its low end and its top end (a filter)
+PLAYED = {'sprouts', 'daw', 'fretboard', 'pads', 'rehearsal', 'tape', 'jam', 'looper'}   # skins that draw real instruments: the parts game only
+CUT = {'filter': (220.0, 1800.0)}                  # Hz: the lows are the song under the first, the highs over the second
 # The wording: {L} {R} the two parts, {side} the half the one who never stops is in. Two rows a caption; a str is one row.
 SCRIPTS = {
     'go': dict(open=('Pick a side.', 'Only dance when yours is lit.'), left1=('Left side, go.', 'You get the {L}.'), left2=('Right side, not yet.', 'Stay still.'),
@@ -185,7 +188,8 @@ class Video:
         self.th = THEMES[self.skin_name]; self.cols = self.th['palettes'][K.pick('palette', sorted(self.th['palettes']), r)]
         self.egg_side = K.pick('egg', ['right', 'left'], r); self.script = dict(SCRIPTS[K.pick('script', sorted(SCRIPTS), r)])
         if self.skin_name in SKINS: self.script.update(getattr(SKINS[self.skin_name], 'SAYS', {}))      # a skin may say some rows its own way (its members are not always people)
-        self.names = ('drums', 'bass')
+        self.game = K.pick('game', GAMES if self.skin_name not in PLAYED else ['parts'], r, weights=[3, 1] if self.skin_name not in PLAYED else None)
+        self.names = ('drums', 'bass') if self.game == 'parts' else ('lows', 'highs')
         lv = BV.levels(song_dir); off = float(song.get('stems_start_sec') or 0.0); bt = [float(x) for x in song.get('beat_times') or []]
         if len(bt) < 16: print('not rendered: no measured beats'); sys.exit(3)
         pick = stretch(bt, lv, off, t0)
@@ -210,14 +214,15 @@ class Video:
         # the hits: from the Ableton project where the song has one, else found in the full-quality stems
         dur = self.t1 - self.t0; P = audio.project(self.slug, self.t0, self.t1); self.source = 'project' if P and len(P['kick']) >= 4 else 'stems'
         hs = lambda name: self.read(name).mean(1)
-        if self.source == 'project': kicks, snares, bass = P['kick'], P['snare'], P['bass']
+        if self.source == 'project': kicks, snares, bass = P['kick'], P['snare'], P['bass']; hats = P.get('hats') or []
         else:
             d = hs('Drums'); t, s_ = audio.onsets(d, SR, min_gap=0.08, sens=0.5); kinds = audio.drum_kinds(d, SR, t)
             sel = lambda kind: [(float(a), float(min(1, s))) for a, s, kd in zip(t, s_, kinds) if kd == kind and a < dur]
-            kicks, snares, bass = sel('kick'), sel('snare'), []
+            kicks, snares, bass, hats = sel('kick'), sel('snare'), [], sel('hat')
         if len(bass) < 4:
             b = hs('Bass'); t, s_ = audio.onsets(b, SR, min_gap=0.15, sens=0.5); bass = [(float(a), float(min(1, s))) for a, s in zip(t, s_) if a < dur]
-        self.hits = dict(L=sorted(list(kicks) + list(snares)), R=sorted(bass), K=sorted(kicks))
+        if self.game == 'parts': self.hits = dict(L=sorted(list(kicks) + list(snares)), R=sorted(bass), K=sorted(kicks))
+        else: self.hits = dict(L=sorted(list(kicks) + list(bass)), R=sorted(list(snares) + list(hats)), K=sorted(kicks))       # the lows: kick and bass; the highs: snare and hats
         env = lambda hits, decay: BV.Video._env(self, hits, decay)
         self.eL = env(self.hits['L'], 4.5); self.eR = env(self.hits['R'], 7.0); self.eK = env(self.hits['K'], 4.5)
         # the hops: a side hops on its own part's hits while it is the one heard; in the last section everyone hops on the
@@ -259,14 +264,19 @@ class Video:
             assert sr == SR; m = m.astype(np.float32)
             if m.shape[1] == 1: m = np.repeat(m, 2, 1)
             n = len(m); fit = lambda y: np.pad(y, ((0, max(0, n - len(y))), (0, 0)))[:n]
-            D = fit(self.read('Drums')); Bs = fit(self.read('Bass')); Bs = Bs + BV.overtones(Bs); rest = fit(self.read('Vocals')) + fit(self.read('Other'))
+            if self.game == 'parts':
+                D = fit(self.read('Drums')); Bs = fit(self.read('Bass')); Bs = Bs + BV.overtones(Bs); rest = fit(self.read('Vocals')) + fit(self.read('Other'))
+            else:                                                                   # the master through a filter: the lows, the highs, and in the freeze a thin middle
+                import scipy.signal as sg
+                lo, hi = CUT['filter']; band = lambda kind, f: sg.sosfiltfilt(sg.butter(6, f, btype=kind, fs=SR, output='sos'), m, axis=0).astype(np.float32)
+                D = band('lowpass', lo); Bs = band('highpass', hi); rest = 0.6 * band('bandpass', [700.0, 1400.0])
             w = self.weights(n); full = float(np.sqrt(np.mean(m ** 2)) + 1e-9); self.gains = {}
             def lifted(y, alone, name):
                 sel = alone > 0.5; lvl = float(np.sqrt(np.mean(y[sel] ** 2)) + 1e-9); peak = float(np.abs(y[sel]).max()) + 1e-9
                 g = min(10 ** (LIFT / 20), full * 10 ** (-3 / 20) / lvl, 10 ** (4 / 20) * 0.89 / peak); self.gains[name] = 20 * math.log10(g); y = y * g
                 T = 0.62; over = np.abs(y) > T
                 return np.where(over, np.sign(y) * (T + (0.89 - T) * np.tanh((np.abs(y) - T) / (0.89 - T))), y).astype(np.float32)
-            Dl = lifted(D, w[1], 'drums'); Bl = lifted(Bs, w[2], 'bass')
+            Dl = lifted(D, w[1], self.names[0]); Bl = lifted(Bs, w[2], self.names[1])
             mix = m * w[0][:, None] + Dl * w[1][:, None] + Bl * w[2][:, None] + rest * w[3][:, None]
             end = int(0.25 * SR); mix[-end:] *= np.linspace(1, 0, end)[:, None] ** 0.7
             self._mix = np.clip(mix, -1, 1); self._w = w

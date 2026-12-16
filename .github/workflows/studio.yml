@@ -24,7 +24,10 @@ permissions:
   contents: write   # uploads to the clip libraries and records what was made
 
 concurrency:
-  group: studio
+  # One run per campaign at a time, and runs for different campaigns side by side (2026-12-16, Dylan: "render these
+  # off our computer so we can do more at a time"): each dispatch with a campaign gets its own runner. The nightly
+  # (no campaign) is its own group. Each run commits only its own campaign's recipes; the stats files are rewritten whole.
+  group: studio-${{ inputs.campaign || 'nightly' }}
   cancel-in-progress: false
 
 jobs:
@@ -106,7 +109,7 @@ jobs:
         id: separator
         continue-on-error: true
         run: |
-          if grep -q "style: breakdown" studio/nightly.yaml; then
+          if grep -qE "style: (breakdown|sides)" studio/nightly.yaml; then
             python -m venv "$HOME/.sep"
             "$HOME/.sep/bin/pip" install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
             "$HOME/.sep/bin/pip" install -q "audio-separator[cpu]"

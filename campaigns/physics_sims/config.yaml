@@ -55,7 +55,7 @@ accounts:
   names: [physics_ig]
 
 posting:
-  posts_per_day: 9            # 2026-12-15 review: + 1 physics (rings and circle are the page's best). 8 from the 2026-12-14 audit: the night makes physics 2 + fluid 2 + stopit 2 + marble 1 + smoke 1 (5 slots left three unposted a night)
+  posts_per_day: 10 # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-15 review: + 1 physics (rings and circle are the page's best). 8 from the 2026-12-14 audit: the night makes physics 2 + fluid 2 + stopit 2 + marble 1 + smoke 1 (5 slots left three unposted a night)
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 10
@@ -154,7 +154,7 @@ funnel:
   end_card_sec: 2.0
 
 selection:
-  style_quota: {physics: 3, fluid: 2, stopit: 2, marble: 1, smoke: 1}   # 2026-12-14: a style gets its slots and no more
+  style_quota: {sides: 1, physics: 3, fluid: 2, stopit: 2, marble: 1, smoke: 1}   # 2026-12-14: a style gets its slots and no more
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0

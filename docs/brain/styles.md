@@ -319,7 +319,7 @@ Blender writes to meta.json). About 3 to 6 s a picture on two cores (a 15 s vide
 about half that on a 4-core runner). `CQ_PLANET_SAMPLES` changes the samples. Under 12.5 s or with no `bpy`: exits 3.
 Knob `sky` (violet, teal, dusk). `plan.caption` is the orbit line. Captions captions/planet.txt.
 
-## sides ("pick a side"; rebuilt 2026-12-16; no nightly target until Dylan has seen each page's sample)
+## sides ("pick a side"; rebuilt and live on 15 pages 2026-12-16)
 `studio/sides_video.py` + one picture a page in `studio/sideskins/`. A game played with the song: two halves; each is
 lit and moves only while its own part (left the drums, right the bass) is the one being heard; the parts trade faster
 and faster; everything freezes for a 3-2-1; everything goes; and one member, white, never stopped. The first cut
@@ -343,33 +343,36 @@ and faster; everything freezes for a 3-2-1; everything goes; and one member, whi
   (`THEME`: type, paper, ink, palettes) so that two accounts' videos do not share a template:
   - `balls` (physics_sims): Two boxes of balls at rest.
   - `bars` (algo_races): The page's race, four sorting algorithms on the same shuffled numbers, two lanes a side.
-  - `cinema` (ascii_cinema): A night sky set in letters the way the page sets its pictures: 77 x 31 cells of 14 x 26, a colour a letter, a soft glow, the
-page's HUD line on top.
+  - `cinema` (ascii_cinema): A night sky set in letters the way the page sets its pictures: 77 x 31 cells of 14 x 26, a colour a letter, a soft glow, the page's HUD line on top.
   - `daw` (cq_producer): The producer's session, split in two: a DRUMS track and a BASS track, each a header (name, M, S, meter), its clip under the playhead and a bank of met.
   - `dish` (petri_dish): One dish, two colonies.
-  - `dots` (illusions): two crowds of the page's own dot shapes, each on its ring of dots, drawn flat (every dot one size, no
-perspective, so which way they turn is up to you.
-  - `earth` (earth_data): The planet as two globes, the western half and the eastern half, the land from the
-account's own map (Natural Earth).
-  - `glitch` (glitch_archive): two walls of big blocks, each a broken frame drawn here in code (no footage: colour noise, a few
-plain shapes, pixel-sorted drips), put together the w.
+  - `dots` (illusions): two crowds of the page's own dot shapes, each on its ring of dots, drawn flat (every dot one size, no perspective, so which way they turn is up to you.
+  - `earth` (earth_data): The planet as two globes, the western half and the eastern half, the land from the account's own map (Natural Earth).
+  - `fretboard` (cq_producer): The player's view, close up: a practice pad and a hi-hat on the left (sticks coming in from your hands), a bass neck on the right (a fingertip on a fr.
+  - `glitch` (glitch_archive): two walls of big blocks, each a broken frame drawn here in code (no footage: colour noise, a few plain shapes, pixel-sorted drips), put together the w.
+  - `jam` (cq_band): A garage jam seen from the ceiling: a drummer and a bassist facing each other across a round rug, each in a pool of light, three friends on a couch by.
+  - `looper` (cq_band): Pedals on a rug, seen from above and cabled up: a beat pedal on the left for the drums, an octave pedal on the right for the bass.
+  - `pads` (cq_band): The beat being made on a desk, seen from above: a pad controller on the left whose pads light on the drums' hits, a little bass synth on the right who.
   - `pixels` (pixel_tests): Rows of pixel people, 180 x 135 scaled six times with hard edges: arms up and four pixels off the ground on a hit.
   - `psy` (psy_station): one full-frame kaleidoscope cut down the middle.
-  - `skyline` (nyc_daily): An avenue at night, looked up from the middle of the road: the West Side on the left, the
-East Side on the right, a full moon over the far end.
+  - `rehearsal` (cq_band): The band's rehearsal room seen from the front, one bulb a half: a drum kit on the left, a bass on its stand and an amp on the right.
+  - `skyline` (nyc_daily): An avenue at night, looked up from the middle of the road: the West Side on the left, the East Side on the right, a full moon over the far end.
+  - `tape` (cq_producer): A 1970s multitrack room: a reel-to-reel machine above a desk with two channel strips, DRUMS on the left and BASS on the right.
   - `terminal` (ascii_art): A crowd typed out: three lines a person, arms up when it jumps (one line up).
-  - `tinycode` (tiny_code): Two tiny programs side by side, each in its own editor over its own square, as on the page: six lines of numpy and the
-sunflower head they draw.
-  - `vhs` (nostalgia): A room nobody is in, on a tape: two racks of old television sets either side of a doorway.
-A rack plays only on its part: its tube lights come on, its.
+  - `tinycode` (tiny_code): Two tiny programs side by side, each in its own editor over its own square, as on the page: six lines of numpy and the sunflower head they draw.
+  - `vhs` (nostalgia): A room nobody is in, on a tape: two racks of old television sets either side of a doorway. A rack plays only on its part: its tube lights come on, its.
   A new skin: copy one, keep to the rules in `studio/sideskins/__init__.py`; `tests/test_sides.py` holds every skin in
   the folder to them (a dark half does not change by a pixel, a lit one moves, the freeze is still but for the white one).
-- **Knobs:** `skin`, `palette` (the skin's own), `egg` (which half the white one is in), `script` (the subject).
+- **Knobs:** `skin` (nightly gives each page only its own: `sides_skins`), `palette` (the skin's own), `egg` (which half
+  the white one is in), `script` (the subject), `game`: `parts` (drums against bass) or `filter` (the master through a
+  low-pass under 220 Hz against a high-pass over 1.8 kHz, a thin 0.7-1.4 kHz band in the freeze; the hits are kick and
+  bass against snare and hats). Skins that draw real instruments (`PLAYED`) play `parts` only.
 - Measured on the Talk sample (the `balls` skin): both -11.1 dB, drums alone -13.3, bass alone -14.5, the freeze
   -17.1 (nothing under 200 Hz), everybody -10.8. The drawn skins render in about a minute; the 3D one ~5 s a picture.
-- **Not live.** A page gets a nightly target (`set: {skin: ...}`) when Dylan has seen its sample. Running the same script
-  on every page at once would make the network read as one template: stagger pages, one skin a page, different songs,
-  and prefer a different game a page on this engine (see [[backlog]]).
+- **Live 2026-12-16 on 15 pages**, one a night each, a trial reel where the page has a lane, +1 to each page's
+  posts_per_day (Dylan saw all the samples: "These all look great ... I want the accounts to start posting these formats
+  today"). The jamming skins (Dylan: "more like jamming or the music creation process") are on the band's two pages.
+  Every page runs the same game script: watch for the network reading as one template; the next games are in [[backlog]].
 
 ## breakdown (close__quarters; live 2026-12-15, 1 a night, a trial reel like everything on that page)
 `studio/breakdown_video.py` + `studio/stage2d.py`. A song taken apart in front of a crowd: the full mix, the drums alone,

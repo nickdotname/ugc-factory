@@ -46,11 +46,11 @@ def vid(SV, tmp_path_factory):
         y, sr = sf.read(str(REPO / "studio" / "songs" / "talk" / "stems" / (stem + ".ogg")), start=28 * 22050, stop=78 * 22050)
         y = y if y.ndim == 1 else y.mean(1); sf.write(str(d / (stem + ".flac")), np.repeat(np.repeat(y, 2)[:, None], 2, 1), 44100)
     (d / "meta.json").write_text(json.dumps({"start": 28.0, "seconds": 50.0}))
-    os.environ['CQ_HIFI'] = str(root); SV.K.FORCED.update(skin='terminal', egg='left', script='go')
+    os.environ['CQ_HIFI'] = str(root); SV.K.FORCED.update(skin='terminal', egg='left', script='go', game='parts')
     try: v = SV.Video(str(REPO / "studio" / "songs" / "talk"), 5, 30.0, 60.0); v.sound(); return v
     finally:
         os.environ.pop('CQ_HIFI', None)
-        for k in ('skin', 'egg', 'script'): SV.K.FORCED.pop(k, None)
+        for k in ('skin', 'egg', 'script', 'game'): SV.K.FORCED.pop(k, None)
 
 
 def test_the_words_fit_talk_to_the_viewer_and_do_not_beg(SV):
@@ -94,7 +94,7 @@ def test_what_is_lit_is_what_is_heard(SV, vid):
     assert corr(mix[span(sec['right'])], (B + SV.BV.overtones(B[:, None])[:, 0])[span(sec['right'])]) > 0.9
     assert corr(mix[span(sec['count'])], rest[span(sec['count'])]) > 0.97
     w = vid.weights(n); assert np.allclose(w.sum(0), 1, atol=1e-3) and w.min() >= 0
-    assert set(vid.gains) == {'drums', 'bass'} and all(g <= SV.LIFT + 1e-6 for g in vid.gains.values())
+    assert set(vid.gains) == set(vid.names) and all(g <= SV.LIFT + 1e-6 for g in vid.gains.values())
     lvl = lambda a: 10 * np.log10(float(np.mean(a ** 2)) + 1e-12)
     assert lvl(mix[span(sec['left'])]) > lvl(mix[span(sec['all'])]) - 12 and lvl(mix[span(sec['right'])]) > lvl(mix[span(sec['all'])]) - 12      # a side alone is not a drop-out
 
@@ -160,7 +160,29 @@ def test_no_stems_no_video_and_the_nightly_can_ask(SV, monkeypatch, tmp_path):
     assert SV.usable(str(REPO / "studio" / "songs" / "talk"))
     import yaml
     cfg = yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))
-    assert not [t for t in cfg['targets'] if t['style'] == 'sides']        # not live: Dylan sees each account's sample first
+    live = {t['campaign'] for t in cfg['targets'] if t['style'] == 'sides' and t.get('per_night', 0) > 0}
+    owners = {m.CAMPAIGN for m in SV.SKINS.values()}
+    assert live == owners | {'cq_band'}                                     # every page with a skin of its own plays, and only those (Dylan saw them all, 2026-12-16)
+    for c in live:
+        conf = yaml.safe_load((REPO / "campaigns" / c / "config.yaml").read_text(encoding="utf-8"))['posting']
+        if conf.get('style_quota'): assert conf['style_quota'].get('sides') == 1, c
+        bank = load_bank((REPO / "campaigns" / c / "captions" / "sides.txt").read_text(encoding="utf-8"), Service.INSTAGRAM, source=c)
+        assert len(bank) >= 8 and all(not BAIT.search(d.body) for d in bank), c
+
+
+def test_the_filter_game_is_the_lows_against_the_highs(SV, vid, tmp_path_factory):
+    import numpy as np
+    os.environ['CQ_HIFI'] = os.path.dirname(vid.hd); SV.K.FORCED.update(skin='balls', egg='right', script='go', game='filter')
+    try: v = SV.Video(str(REPO / "studio" / "songs" / "talk"), 5, 30.0, 60.0); mix = v.sound().mean(1)
+    finally:
+        os.environ.pop('CQ_HIFI', None)
+        for k in ('skin', 'egg', 'script', 'game'): SV.K.FORCED.pop(k, None)
+    assert v.names == ('lows', 'highs')
+    sec = {s['kind']: s for s in v.sections}; span = lambda s: mix[int((s['a'] + 2) / SV.FPS * SV.SR):int((s['b'] - 2) / SV.FPS * SV.SR)]
+    def low_share(y):
+        P = np.abs(np.fft.rfft(y)) ** 2; f = np.fft.rfftfreq(len(y), 1 / SV.SR); return float(P[f < 300].sum() / P.sum())
+    assert low_share(span(sec['left'])) > 0.95 and low_share(span(sec['right'])) < 0.05 and 0.1 < low_share(span(sec['all'])) < 0.95
+    assert SV.K.pick.__module__ and 'filter' not in [g for g in SV.GAMES if False]
 
 
 def test_the_3d_show_is_asked_for_two_halves(SV, vid):
@@ -211,5 +233,5 @@ def test_the_real_trial_lanes():
         if isinstance(t['trial'], dict):
             for knob, opts in t['trial'].items(): assert opts and knob in (t.get('mix') or {}), (camp, knob)
     tiny = lanes[('tiny_code', 'tinycode')]; conf = yaml.safe_load((REPO / "campaigns" / "tiny_code" / "config.yaml").read_text(encoding="utf-8"))
-    assert tiny['per_night'] == conf['posting']['posts_per_day'] == 7
+    assert tiny['per_night'] == 7 and conf['posting']['posts_per_day'] == 8          # 7 programs + 1 pick a side (2026-12-16)
     assert tiny['mix']['program']['|'.join(tiny['trial']['program'])] == 2

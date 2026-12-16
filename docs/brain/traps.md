@@ -396,3 +396,7 @@ Dylan and Mackey both called the text AI. The reference speaks to the viewer in 
 about what the sound does to people ("... so you never stop moving"), and gives orders in the game ("Left side, go.").
 Write captions as something a person would say out loud to the viewer; let the label name the part.
 
+## studio.yml runs side by side per campaign (2026-12-16)
+The concurrency group is `studio-<campaign>` (the nightly is `studio-nightly`). Two dispatches for different pages now
+run at once; a dispatch for a page while the nightly is running for every page can make that page's videos twice.
+Dispatch per page outside the nightly's hours (06:45-09:00 UTC).

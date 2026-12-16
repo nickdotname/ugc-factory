@@ -2,6 +2,10 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: **`sides` live on 15 pages** (one a night each, +1 posts_per_day, trial lane where there is one), six jamming
+  skins for the band's pages (rehearsal, jam, looper, pads on close__quarters; fretboard, tape, daw on dylancantor23),
+  a second game (`game: filter`, lows against highs). studio.yml's concurrency is now per campaign, so runs dispatched for
+  different pages render side by side on their own runners.
 - 2026-12-16: **`sides` ("pick a side") rebuilt as a game engine with a picture a page** from the reel it comes from,
   measured frame by frame: the sound switches (drums alone, bass alone, two beats each, every beat, a freeze, everyone),
   a half is lit only while it is heard, one white member never stops. `studio/sides_video.py`, skins in

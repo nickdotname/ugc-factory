@@ -73,11 +73,85 @@ targets:
     per_night: 1
     retire: {look: [sprouts]}
     join: 20                  # only where the renderer starts looking: it cuts its own 17-26 s of whole bars (its reference runs 27 s and is watched for 24)
-  # `sides` (studio/sides_video.py, "pick a side": a game played with the song; one picture a page, studio/sideskins/)
-  # has no target here on purpose. The first cut was turned down on 2026-12-15; it was rebuilt on 2026-12-16 from the
-  # reel it comes from (the sound switches: drums alone, bass alone, trading, a freeze, everyone). A page gets a
-  # target (`set: {skin: <its own>}`) only when Dylan has seen that page's sample: a paused target is still made when
-  # studio.yml is dispatched for its campaign.
+  # `sides` (studio/sides_video.py): "pick a side", a game played with the song, one picture a page (studio/sideskins/,
+  # nightly.py `sides_skins`: a page only ever draws in its own skins). Rebuilt 2026-12-16 from the reel it comes from;
+  # Dylan saw every page's sample ("These all look great ... I want the accounts to start posting these formats today").
+  # One a night a page, a trial reel where the page has a trial lane. `game`: drums against bass, or lows against highs.
+  - campaign: physics_sims
+    style: sides
+    per_night: 1
+    join: 20
+    trial: true
+  - campaign: algo_races
+    style: sides
+    per_night: 1
+    join: 20
+    trial: true
+  - campaign: ascii_cinema
+    style: sides
+    per_night: 1
+    join: 20
+    trial: true
+  - campaign: cq_producer
+    style: sides
+    per_night: 1
+    join: 20
+    trial: true
+  - campaign: petri_dish
+    style: sides
+    per_night: 1
+    join: 20
+    trial: true
+  - campaign: illusions
+    style: sides
+    per_night: 1
+    join: 20
+    trial: true
+  - campaign: earth_data
+    style: sides
+    per_night: 1
+    join: 20
+    trial: true
+  - campaign: glitch_archive
+    style: sides
+    per_night: 1
+    join: 20
+    trial: true
+  - campaign: cq_band
+    style: sides
+    per_night: 1
+    join: 20
+    trial: true
+  - campaign: pixel_tests
+    style: sides
+    per_night: 1
+    join: 20
+    trial: true
+  - campaign: psy_station
+    style: sides
+    per_night: 1
+    join: 20
+    trial: true
+  - campaign: nyc_daily
+    style: sides
+    per_night: 1
+    join: 20
+    trial: true
+  - campaign: ascii_art
+    style: sides
+    per_night: 1
+    join: 20
+    trial: true
+  - campaign: tiny_code
+    style: sides
+    per_night: 1
+    join: 20
+    trial: true
+  - campaign: nostalgia
+    style: sides
+    per_night: 1
+    join: 20
+    trial: true
   - campaign: cq_producer   # dylancantor23: the same music-video clips (band footage is allowed here), as trial reels
     style: mv
     per_night: 0               # 1 from 2026-11-28 to 12-06; dylancantor23 is 1 a day now (producer), this stock stays bookable
