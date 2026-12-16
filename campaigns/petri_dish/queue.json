@@ -38,12 +38,22 @@
         "kw": "line"
       },
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-16T12:24:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "scooped, swirled or poured: the dish always comes back\nsatisfying · relaxing video · 3d simulation · creative coding\n🎧 Suspended – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nSuspended is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -83,7 +93,17 @@
       "first_comment": "🎧 the song is Suspended by @close__quarters, from their album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "A feeds in everywhere, B eats it to make more B. B spreads half as fast as A, and that difference is the whole pattern\n🎧 Suspended – @close__quarters #turingpattern #reactiondiffusion #generativeart #simulation #mathart\n\nlink in bio to stream Suspended"
       },
@@ -128,7 +148,17 @@
       "first_comment": "this one is set to Recess (Rewind) by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "no ink gets mixed in marbling. it only gets pushed, pulled and folded\n🎧 Recess (Rewind) – @close__quarters #marbling #ebru #papermarbling #satisfying #generativeart\n\nstream Recess (Rewind): link in bio"
       },
