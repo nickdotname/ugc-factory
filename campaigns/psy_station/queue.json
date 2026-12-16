@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T00:35:31.255155Z",
+  "generated_at": "2026-12-16T08:47:33.426287Z",
   "items": [
     {
       "id": "0ae9c433-0924-4ea1-ad60-60a464a26e7e",
@@ -165,6 +165,51 @@
       ],
       "captions": {
         "instagram": "turn the sound up and see if your eyes can find the beat\n🎧 Notta Problem – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nNotta Problem is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c2a45dce-05b8-4695-aa5a-1c7dac15f6c0",
+      "scheduled_for": "2026-12-16T17:53:00-05:00",
+      "rendered_at": "2026-12-16T08:47:33.426287Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-16/c2a45dce-05b8-4695-aa5a-1c7dac15f6c0.mp4",
+      "caption": "1960s light shows did this with oil, water and a projector. this one is maths\n🎧 Talk – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.713,
+        "anchor_y": 0.401,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Talk by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 5500,
+      "posts": [],
+      "captions": {
+        "instagram": "1960s light shows did this with oil, water and a projector. this one is maths\n🎧 Talk – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
       "status": "pending",

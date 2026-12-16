@@ -1558,6 +1558,76 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_notes_college_579600.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "notes_college",
+   "seed": 579600,
+   "window": [
+    80.65,
+    87.16
+   ],
+   "plan": {
+    "caption": "woke up with a sharpie mustache and a 2.1 gpa",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c031",
+    "kind": "self",
+    "look": "mint",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "talk",
+   "file": "talk_s02_notes_college_536017.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "notes_college",
+   "seed": 536017,
+   "window": [
+    53.85,
+    67.62
+   ],
+   "plan": {
+    "caption": "you've been \"at the library\" since 4. the library closed at 2. i can see your location. hi",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c054",
+    "kind": "self",
+    "look": "tangerine",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.91,
+    "drums": 0.85,
+    "bass": 0.79,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -1590,7 +1660,6 @@
  "offers": {
   "notes_college": {
    "line": [
-    "c011",
     "c017",
     "c027",
     "c028",
@@ -1600,7 +1669,6 @@
     "c039",
     "c043",
     "c046",
-    "c051",
     "c054",
     "c056",
     "c057",

@@ -2186,6 +2186,161 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_stare_785539.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "stare",
+   "seed": 785539,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "autumn",
+    "hold": "short",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "prologue",
+   "file": "prologue_s02_stare_373790.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "stare",
+   "seed": 373790,
+   "window": [
+    27.04,
+    58.37
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "tulips",
+    "hold": "short",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.46,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_hue_389913.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "hue",
+   "seed": 389913,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "confetti",
+    "set": "yb_grey",
+    "page": "light",
+    "flip": "true",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "suspended",
+   "file": "suspended_s02_hue_69211.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "hue",
+   "seed": 69211,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "munker",
+    "set": "yb_red",
+    "page": "light",
+    "flip": "false",
+    "shape": "sphere",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "suspended",
+   "file": "suspended_s03_measure_100121.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "measure",
+   "seed": 100121,
+   "window": [
+    50.1,
+    73.09
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "ebbinghaus",
+    "palette": "paper",
+    "flip": "true",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.66,
+    "bass": 0.3,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -2274,9 +2429,10 @@
     "munker"
    ],
    "set": [
-    "cobalt",
-    "crimson",
-    "emerald"
+    "gm_white",
+    "ob_yellow",
+    "rc_pink",
+    "yb_red"
    ],
    "page": [
     "dark",

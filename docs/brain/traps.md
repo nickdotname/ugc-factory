@@ -365,3 +365,14 @@ it, so the solo sounded like the song had stopped. The overtones a bass has abov
 the guitars. `breakdown_video.overtones` makes them again from the bass stem alone (its low end through a soft curve,
 160 Hz-1.2 kHz, at 0.7 of the low end's energy). Lesson: check a solo where it will be played; a stem can be right and
 inaudible. The true fix is the real bass track bounced from the song's project, if Dylan exports stems.
+## A magic-eye picture with cliff edges tears (2026-12-16)
+The "7" posted on rotation.illusions had a band of torn slivers across the picture, exactly as tall as the 7: you could
+see where it was without crossing your eyes, and the band made the picture harder to fuse. Cause: `depth_video.py`
+copied each pixel from `P - D*z` to its left with `z` a cliff (the `flat` kind; `round` was a square-root dome, just as
+steep at its rim). At the shape's left edge the row skipped D px, at its right edge it repeated D px, and both seams
+then repeat every P px to the right edge. Fix: the height map's sides never change the repeat by more than 0.4 px per
+px (`SLOPE`), the copy blends between two pixels on a slope, and the page off the shape stays exactly flat so the
+reveal still cancels to zero. The kinds are now `mesa` and `dome`; `flat` and `round` are retired in nightly.yaml so
+stock made the old way is not booked. `tests/test_depth.py` recovers the hidden depth from the finished picture and
+checks no column is torn. Lesson: look at the full-size picture, not only the 360-wide sheet, and test the artefact
+the viewer sees, not only the reveal.
