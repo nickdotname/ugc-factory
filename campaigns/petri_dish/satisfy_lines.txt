@@ -13,3 +13,16 @@ ferro: liquid that answers to a magnet
 sisyphus: one ball, one line, one flower
 sisyphus: drawn one beat at a time
 sisyphus: the same path, every time
+# studio/sandart_video.py and studio/soapfilm_video.py (2026-12-16 experiments) read the same file, by their scene.
+rake: one comb, four strokes, every stripe bent the same way
+rake: coloured sand, combed on the beat
+rake: stripes in, herringbone out
+pendulum: a swinging funnel of coloured sand
+pendulum: every kick leaves a bead in the line
+pendulum: the swing dies down and the figure fills in
+chladni: the sand settles where the plate stands still
+chladni: a new figure every bar
+chladni: sand on a vibrating plate
+film: the colours are the film's thickness
+film: a soap film thinning in real time
+film: a few hundred nanometres of soap

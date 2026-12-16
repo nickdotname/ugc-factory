@@ -65,6 +65,8 @@ LOOK = {
     'fluid':    dict(line=True, size=30, cy=1466),
     'illusion': dict(line=True, size=30, cy=1474),                      # the wheel's '214 turns a minute' ends ~y 1440
     'satisfy':  dict(line=True, size=30, cy=1476),
+    'sandart':  dict(line=True, size=30, cy=1476),                      # under chladni's note line (y 1418)
+    'soapfilm': dict(line=True, size=30, cy=1476),
     'reveal':   dict(line=True, size=30, cy=1470),
     'hue':      dict(line=True, size=28, cy=1480),
     'stare':    dict(line=True, size=28, cy=1482),
