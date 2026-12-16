@@ -36,12 +36,22 @@
       "first_comment": "track: Won't Be the Same Again. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 14500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nostalgia_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-17T12:32:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "left gets one part of the song, right gets another. then they trade\n🎧 Won't Be the Same Again – @close__quarters #liminalspaces #vhs #nostalgiacore #dreamcore #rhythm\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
