@@ -1,11 +1,14 @@
 """`pads` (campaign cq_band): The beat being made on a desk, seen from above: a pad controller on the left whose pads
 light on the drums' hits, a little bass synth on the right whose keys go down and whose knobs turn on the bass's notes.
-A part not heard is its machine switched off. The one who never stops: the sequencer's step light, walking every beat."""
+Two hands finger-drum the pads, one plays the keys and one rides a knob; a friend leans over the desk nodding, another
+films it on a phone, and the coffee ripples on the hits. A part not heard is its machine switched off and the hands and
+people on that side are still. The one who never stops: the sequencer's step light, walking every beat."""
 import math, os, random
 import numpy as np
 import cv2
 from PIL import Image, ImageDraw, ImageFont
 from sideskins import PW, PH, REPO, height, at, shade, confetti
+from sideskins.rehearsal import Look, topdown, push, smooth, _v, unit, rot, P
 
 CAMPAIGN = 'cq_band'
 # A bedroom-studio desk at night: condensed labels like the print on gear, mono captions in capitals, near-black paper;
@@ -72,6 +75,8 @@ class Skin:
         self.f_lab = ImageFont.truetype(os.path.join(REPO, 'fonts', 'DejaVuSansMono-Bold.ttf'), 15)
         # the step row: eight LEDs on each device; on the egg's side it is the sequencer, on the other a level meter
         self.leds = [[(96 + 50 * k, 278) for k in range(8)], [(88 + 50 * k, 288) for k in range(8)]]
+        self.skin = r.choice([(232, 186, 146), (204, 148, 104), (150, 98, 66), (110, 72, 52)]); self.sleeve = r.choice([(46, 48, 58), (120, 50, 60), (60, 90, 120), (70, 100, 80)])
+        self.friends = (Look(r, style=r.choice(['curly', 'bun', 'beanie'])), Look(r, style='cap'))
         self.clock = Clock(); self.static = [self._desk(s) for s in (0, 1)]; self.off = [None, None]
         y = np.arange(PH, dtype=np.float32)[:, None]; x = np.arange(HW, dtype=np.float32)[None, :]
         m = 0.42 + 0.7 * np.exp(-((x - HW / 2) ** 2 + (y - 300) ** 2) / (2 * 340.0 ** 2))
@@ -172,17 +177,75 @@ class Skin:
     def side(self, s, i, st):
         if not st['on'][s]:
             if self.off[s] is None:
-                d = self.static[s].copy(); (self._pads if s == 0 else self._synth)(d, i, st, False)
+                d = self.static[s].copy(); (self._pads if s == 0 else self._synth)(d, i, st, False); self._people(d, s, i, st, False)
                 g = cv2.cvtColor(d, cv2.COLOR_RGB2GRAY); g = cv2.convertScaleAbs(g, alpha=0.42, beta=6)
                 self.off[s] = np.dstack([g, g, cv2.add(g, 4)])
             return self.off[s]
-        d = self.static[s].copy(); glow = (self._pads if s == 0 else self._synth)(d, i, st, True); fl = float(st['flash'][s])
+        d = self.static[s].copy(); glow = (self._pads if s == 0 else self._synth)(d, i, st, True); fl = float(st['flash'][s]); self._people(d, s, i, st, True)
         c = self.cols[s]
         for k, (x, y) in enumerate(self.leds[s]):                                       # the other side's row: a level meter
             if s != self.eside and k < int(round(8 * min(1.0, float(st['level'][s]) * 1.2))): cv2.circle(d, (x, y), 7, c, -1, cv2.LINE_AA)
         d = cv2.multiply(d, self.light, scale=1 / 255.0); d = cv2.add(d, cv2.convertScaleAbs(self.tint[s], alpha=0.8 + 1.2 * fl))
         g = cv2.resize(cv2.GaussianBlur(glow, (0, 0), 4), (HW, PH)); d = cv2.add(d, cv2.convertScaleAbs(g, alpha=0.9))
-        return d
+        return push(d, 0.02 * fl, (HW // 2, 430))
+
+    # ---- the people
+    def pad_xy(self, q):
+        x0, y0 = self.PAD0; return _v((x0 + (q % 4) * (self.PADS + self.PADG) + self.PADS / 2, y0 + (q // 4) * (self.PADS + self.PADG) + self.PADS / 2))
+
+    def key_xy(self, semi):
+        x0, x1, y0, y1 = self.KEYS; w = (x1 - x0) / 14; o, r = divmod(max(0, semi), 12); WHITE = [0, 2, 4, 5, 7, 9, 11]
+        if r in WHITE: return _v((x0 + (o * 7 + WHITE.index(r) + 0.5) * w, y1 - 46))
+        return _v((x0 + (o * 7 + WHITE.index(r - 1) + 1) * w, y0 + (y1 - y0) * 0.42))
+
+    def hand(self, d, base, tip, lift=0.0, curl=1.0):
+        """A hand from above coming in from the bottom of the desk: the index finger on `tip`, higher (bigger, its shadow
+        further off) as `lift` goes to 1."""
+        base = _v(base); tip = _v(tip); v = unit(tip - base); n = _v((-v[1], v[0])); k = 1.0 + 0.16 * lift; skin = self.skin
+        tip = tip + v * 6 * lift; palm = tip - v * 62 * k; wrist = tip - v * 100 * k; off = _v((10, 16)) * (1 + 2.2 * lift); a = math.degrees(math.atan2(v[1], v[0]))
+        cv2.line(d, P(base + off), P(wrist + off), (10, 8, 8), int(54 * k), cv2.LINE_AA); cv2.ellipse(d, P(palm + off), (int(38 * k), int(32 * k)), a, 0, 360, (10, 8, 8), -1, cv2.LINE_AA)
+        cv2.line(d, P(base), P(wrist), self.sleeve, int(56 * k), cv2.LINE_AA); cv2.line(d, P(wrist - v * 8), P(wrist + v * 18), shade(skin, 0.86), int(40 * k), cv2.LINE_AA)
+        fingers = ((-22, 34 * curl), (-7, None), (8, 40 * curl), (22, 32 * curl))
+        for dx, L in fingers:
+            root = palm + n * dx * k + v * 18 * k; end = tip if L is None else root + v * L * k
+            cv2.line(d, P(root), P(end), shade(skin, 0.82), int(15 * k), cv2.LINE_AA); cv2.line(d, P(root), P(end - v * 2), skin, int(12 * k), cv2.LINE_AA)
+        cv2.ellipse(d, P(palm), (int(36 * k), int(31 * k)), a, 0, 360, shade(skin, 0.85), -1, cv2.LINE_AA)
+        cv2.ellipse(d, P(palm - n * 2 - v * 2), (int(32 * k), int(27 * k)), a, 0, 360, skin, -1, cv2.LINE_AA)
+        th = palm + n * 34 * k - v * 6 * k; cv2.line(d, P(th), P(th + v * 26 * k + n * 6 * k), skin, int(14 * k), cv2.LINE_AA)
+        cv2.circle(d, P(tip - v * 3), int(4 * k), shade(skin, 1.15), -1, cv2.LINE_AA)
+
+    def _people(self, d, s, i, st, live):
+        c = self.cols[s]; key = 'LR'[s]; h = height(at(st, key, i, 1)) if live else 0.0; u = at(st, key, i) if live else -1.0
+        hit = (1 - u) if 0 <= u <= 1 else 0.0
+        if s == 0:
+            cup = _v((462, 74)); cv2.circle(d, P(cup + _v((5, 7))), 30, (20, 14, 12), -1, cv2.LINE_AA); cv2.circle(d, P(cup), 30, (214, 206, 190), -1, cv2.LINE_AA)
+            cv2.ellipse(d, P(cup + _v((32, 4))), (12, 8), 0, -90, 90, (214, 206, 190), 5, cv2.LINE_AA); cv2.circle(d, P(cup), 23, (70, 42, 26), -1, cv2.LINE_AA)
+            if hit > 0:
+                for q in (0.0, 0.45):
+                    p = min(1.0, (1 - hit) + q); cv2.circle(d, P(cup), int(4 + 17 * p), (140, 100, 70), 1, cv2.LINE_AA)
+            f = self.friends[0]; c0 = _v((140, 40)); topdown(d, f, c0, math.pi / 2 - 0.15, 34, hands=(c0 + _v((-40, 72)), c0 + _v((44, 70))), nod=h)
+            last = {0: (13, 9.0), 1: (14, 9.0)}                                         # two hands, the left two columns and the right two
+            if live:
+                for k, age in self.clock.recent('L', i, 6):
+                    if k < 0: continue
+                    q = self.pat[k % 8]; side = 0 if q % 4 < 2 else 1
+                    if last[side][1] >= 9.0: last[side] = (q, age / 9.0)
+            for side, base in ((0, (40, 880)), (1, (470, 890))):
+                q, age = last[side]; lift = 0.55 if not live else smooth(age * 1.5)
+                self.hand(d, base, self.pad_xy(q) + _v((0, 10)), lift)
+        else:
+            f = self.friends[1]; c0 = _v((404, 34)); ph = c0 + _v((-6 + 6 * h, 74))
+            topdown(d, f, c0, math.pi / 2 + 0.1, 32, hands=(ph + _v((22, -4)), ph + _v((-22, -4))), nod=0.4 * h)
+            box = [ph + _v((-26, -16)), ph + _v((26, 16))]
+            cv2.rectangle(d, P(box[0] + _v((5, 7))), P(box[1] + _v((5, 7))), (12, 10, 10), -1); cv2.rectangle(d, P(box[0]), P(box[1]), (24, 24, 28), -1)
+            cv2.rectangle(d, P(box[0] + _v((4, 4))), P(box[1] - _v((4, 4))), shade(c, 0.55 + 0.5 * hit) if live else (52, 54, 60), -1)
+            if live: cv2.circle(d, P(ph + _v((16, -8))), 3, (240, 70, 60), -1, cv2.LINE_AA)
+            rec = self.clock.recent('R', i, 1) if live else []
+            note = self.line[rec[0][0] % 8] if rec and rec[0][0] >= 0 else 0
+            lift = 0.55 if not live else (smooth((1 - hit) * 1.5) if hit else 1.0)
+            self.hand(d, (170, 900), self.key_xy(note), lift)
+            turn = 0.5 * hit if live else 0.0; kn = _v((438, 380))
+            self.hand(d, (600, 870), kn + rot(_v((-6, 22)), turn), 0.25 if live else 0.4, curl=0.7)
 
     def step(self, i):
         b = self.clock.beat(i); return int(math.floor(b)) % 8, b - math.floor(b)

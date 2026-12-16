@@ -1,11 +1,13 @@
 """`looper` (campaign cq_band): Pedals on a rug, seen from above and cabled up: a beat pedal on the left for the drums, an
 octave pedal on the right for the bass. A pedal whose part is heard lights its LEDs, swings its VU needle and sends a
-glow down its cables; a pedal not heard is switched off. The one who never stops: the looper's record light."""
+glow down its cables; the player's sneaker stomps it on the hits and a friend sat on the rug nods and claps along. A
+pedal not heard is switched off and everyone by it is still. The one who never stops: the looper's record light."""
 import math, os, random
 import numpy as np
 import cv2
 from PIL import Image, ImageDraw, ImageFont
 from sideskins import PW, PH, REPO, height, at, shade, confetti
+from sideskins.rehearsal import Look, topdown, push, smooth, _v, unit, P
 
 CAMPAIGN = 'cq_band'
 # A living-room jam: a round sans in lower case like hand-labelled tape on a pedalboard, plum-black paper; the palettes
@@ -78,6 +80,8 @@ class Skin:
             c3 = bez([(ft[0], 690), (ft[0] - 60, 700), (40 if s == 0 else 500, 760), (20 if s == 0 else 520, PH + 10)])
             self.paths.append(np.concatenate([c1, c2, c3]))
         self.inlet = [bez([(183, -10), (190, 40), (160, 60), (183, 104)]), bez([(357, -10), (350, 40), (380, 60), (357, 104)])]
+        r = random.Random(seed * 13 + 1); self.shoe = r.choice([((214, 70, 60), (236, 232, 222)), ((60, 70, 140), (230, 226, 214)), ((40, 40, 44), (226, 226, 220))])
+        self.jeans = r.choice([(54, 74, 112), (44, 48, 60), (92, 80, 64)]); self.friends = (Look(r, phones=False), Look(r))
         self.clock = Clock(); rug = self._rug(); self.static = [self._board(rug[:, s * HW:(s + 1) * HW].copy(), s) for s in (0, 1)]; self.off = [None, None]
         y = np.arange(PH, dtype=np.float32)[:, None]; x = np.arange(HW, dtype=np.float32)[None, :]
         m = 0.36 + 0.75 * np.exp(-((x - HW / 2) ** 2 + (y - 360) ** 2) / (2 * 330.0 ** 2))
@@ -182,7 +186,37 @@ class Skin:
                 x, y = path[min(n - 1, int(p * (n - 1)))]; w = 1 - q / 8
                 cv2.circle(d, (int(x), int(y)), int(4 + 4 * w), shade(c, 0.7 + 0.6 * w), -1, cv2.LINE_AA); cv2.circle(glow, (int(x) // 4, int(y) // 4), 4, shade(c, w), -1)
             if hit > 0.6: cv2.polylines(d, [self.inlet[s].astype(np.int32)], False, shade(c, 0.9), 3, cv2.LINE_AA)
+        h = height(at(st, key, i, 1)) if live else 0.0
+        cup = (424, 120) if s == 0 else (116, 120)                                       # a glass of water on the rug
+        cv2.circle(d, (cup[0] + 4, cup[1] + 6), 20, (14, 10, 12), -1, cv2.LINE_AA); cv2.circle(d, cup, 20, (170, 182, 196), -1, cv2.LINE_AA)
+        cv2.circle(d, cup, 16, (96, 130, 160), -1, cv2.LINE_AA)
+        if hit > 0:
+            for q in (0.0, 0.45):
+                p = min(1.0, (1 - hit) + q); cv2.circle(d, cup, int(3 + 12 * p), (214, 232, 244), 1, cv2.LINE_AA)
+        fx = (54, 0) if s == 0 else (486, 0); ang = 1.15 if s == 0 else 1.99            # a friend on the rug, by the board
+        f = _v((math.cos(ang), math.sin(ang))); n = _v((-f[1], f[0])); c0 = _v((fx[0], 54)); gap = 22 - 15 * hit if live else 24
+        topdown(d, self.friends[s], c0, ang, 26, hands=(c0 + f * 50 + n * gap, c0 + f * 58 - n * gap), nod=h)
+        self._foot(d, s, live, u, k)
         return glow
+
+    def _foot(self, d, s, live, u, k):
+        """The player's sneaker on the small pedal: down on the switch on a hit, lifting off until the next."""
+        sw = _v(((self.small[s][0] + self.small[s][2]) // 2, self.small[s][3] - 52)); base = _v((548, PH + 30) if s == 0 else (-8, PH + 30))
+        lift = 0.0 if not live or k < 0 else (1.0 if not (0 <= u <= 1) else smooth(u * 1.6))
+        if not live: lift = 0.35
+        v = unit(sw - base); toe = sw + v * 34 - _v((0, 40 * lift)) + v * (-10 * lift); sc = 1.0 + 0.16 * lift
+        heel = toe - v * 92 * sc; nn = _v((-v[1], v[0]))
+        off = _v((8, 10)) * (1 + 2.5 * lift)
+        cv2.line(d, P(base + off), P(heel + off), (12, 8, 10), int(56 * sc), cv2.LINE_AA)
+        cv2.ellipse(d, P((toe + heel) / 2 + off), (int(52 * sc), int(22 * sc)), math.degrees(math.atan2(v[1], v[0])), 0, 360, (12, 8, 10), -1, cv2.LINE_AA)
+        cv2.line(d, P(base), P(heel + v * 6), shade(self.jeans, 0.8), int(58 * sc), cv2.LINE_AA)
+        cv2.line(d, P(base), P(heel + v * 6), self.jeans, int(46 * sc), cv2.LINE_AA)
+        body, trim = self.shoe; a = math.degrees(math.atan2(v[1], v[0]))
+        cv2.ellipse(d, P((toe + heel) / 2), (int(54 * sc), int(24 * sc)), a, 0, 360, trim, -1, cv2.LINE_AA)
+        cv2.ellipse(d, P((toe + heel) / 2 - v * 4), (int(46 * sc), int(19 * sc)), a, 0, 360, body, -1, cv2.LINE_AA)
+        cv2.ellipse(d, P(toe - v * 14), (int(16 * sc), int(17 * sc)), a, 0, 360, trim, -1, cv2.LINE_AA)
+        for q in range(4):
+            m = heel + v * (40 + 10 * q) * sc; cv2.line(d, P(m + nn * 9 * sc), P(m - nn * 9 * sc), trim, 2, cv2.LINE_AA)
 
     def side(self, s, i, st):
         if not st['on'][s]:
@@ -193,7 +227,8 @@ class Skin:
             return self.off[s]
         d = self.static[s].copy(); glow = self._live(d, s, i, st, True); fl = float(st['flash'][s])
         d = cv2.multiply(d, self.light, scale=1 / 255.0); d = cv2.add(d, cv2.convertScaleAbs(self.tint[s], alpha=0.7 + 1.2 * fl))
-        g = cv2.resize(cv2.GaussianBlur(glow, (0, 0), 3), (HW, PH)); return cv2.add(d, cv2.convertScaleAbs(g, alpha=1.1))
+        g = cv2.resize(cv2.GaussianBlur(glow, (0, 0), 3), (HW, PH)); d = cv2.add(d, cv2.convertScaleAbs(g, alpha=1.1))
+        return push(d, 0.02 * fl, (HW // 2, 420))
 
     def head(self, i):
         """The record light: a quarter of the ring a beat, from the top, clockwise."""

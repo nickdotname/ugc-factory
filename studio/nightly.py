@@ -377,11 +377,12 @@ def sides_skins(campaign):
     also has `sprouts` (the 3D show) where Blender is installed."""
     try:
         import sideskins
-        own = sorted(n for n, m in sideskins.load().items() if getattr(m, 'CAMPAIGN', None) == campaign)
+        import importlib.util
+        can3d = importlib.util.find_spec('bpy') is not None
+        own = sorted(n for n, m in sideskins.load().items() if campaign in (getattr(m, 'CAMPAIGNS', None) or (getattr(m, 'CAMPAIGN', None),)) and (can3d or not getattr(m, 'THREE_D', False)))
     except Exception as e:
         print('   sides: the skins could not be loaded (%s)' % e); return []
-    import importlib.util
-    if campaign == 'cq_band' and importlib.util.find_spec('bpy') is not None: own.append('sprouts')
+    if campaign in ('cq_band', 'nick_studio') and importlib.util.find_spec('bpy') is not None: own.append('sprouts')    # the 3D show: the band's page and, since 2026-12-16 (Dylan), the Loose Change
     return own
 
 
