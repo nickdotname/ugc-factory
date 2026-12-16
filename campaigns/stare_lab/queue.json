@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T08:33:23.918858Z",
+  "generated_at": "2026-12-16T00:35:46.716926Z",
   "items": [
     {
       "id": "6aa7481f-28e2-4ed4-80f1-7fb2e93e201e",
@@ -230,120 +230,6 @@
       "last_error": null
     },
     {
-      "id": "5b15456a-9c65-482d-99de-2decbb09ef1a",
-      "scheduled_for": "2026-12-15T12:37:00-05:00",
-      "rendered_at": "2026-12-15T08:33:23.918858Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-15/5b15456a-9c65-482d-99de-2decbb09ef1a.mp4",
-      "caption": "cells in your eyes get used to what they see, and for a moment everything leans the other way\n[color illusion] [afterimage] [stare at the dot] [optical illusion]\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
-      "title": null,
-      "parts": {
-        "hook": "hook_17.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.568,
-        "anchor_y": 0.317,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Prologue: Before · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-8a213321-ff83-4667-8d7b-4588e19d09ab",
-          "last_error": null,
-          "scheduled_for": "2026-12-15T12:37:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "cells in your eyes get used to what they see, and for a moment everything leans the other way\n[color illusion] [afterimage] [stare at the dot] [optical illusion]\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nPrologue: Before is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "59093c1f-240c-43bc-ae42-b586ad3ca8c6",
-      "scheduled_for": "2026-12-15T14:49:00-05:00",
-      "rendered_at": "2026-12-15T08:33:23.918858Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-15/59093c1f-240c-43bc-ae42-b586ad3ca8c6.mp4",
-      "caption": "everything here is drawn in code. the strange part happens in you\n[color illusion] [afterimage] [stare at the dot] [optical illusion]\n🎧 Silver and Gold – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.37,
-        "anchor_y": 0.391,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "silver_and_gold",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Silver and Gold by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 12500,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c1f24938-7651-42d7-944f-816898fd1b60",
-          "last_error": null,
-          "scheduled_for": "2026-12-15T14:49:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "everything here is drawn in code. the strange part happens in you\n[color illusion] [afterimage] [stare at the dot] [optical illusion]\n🎧 Silver and Gold – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Silver and Gold"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "dbdcad0a-3be5-4b7f-a6a3-92c033f1a302",
       "scheduled_for": "2026-12-15T17:01:00-05:00",
       "rendered_at": "2026-12-15T08:33:23.918858Z",
@@ -458,22 +344,22 @@
       "last_error": null
     },
     {
-      "id": "f52707a4-2ad4-47d0-b8ab-840bb1f738a6",
+      "id": "4ef0a053-18e6-4741-b567-0ffc883f0889",
       "scheduled_for": "2026-12-15T21:25:00-05:00",
-      "rendered_at": "2026-12-15T08:33:23.918858Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-15/f52707a4-2ad4-47d0-b8ab-840bb1f738a6.mp4",
-      "caption": "measured off this video's own frame. same number both times\n[brightness illusion] [simultaneous contrast] [same gray illusion] [optical illusion]\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #perception #brain #geometry",
+      "rendered_at": "2026-12-16T00:35:46.716926Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-16/4ef0a053-18e6-4741-b567-0ffc883f0889.mp4",
+      "caption": "knowing it's the same colour doesn't switch it off\nconfetti illusion · color illusion · same color illusion · optical illusion\n🎧 Silver and Gold – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
       "title": null,
       "parts": {
-        "hook": "hook_09.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.313,
-        "anchor_y": 0.489,
+        "anchor_x": 0.434,
+        "anchor_y": 0.56,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -482,34 +368,24 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "myth_of_sisyphus",
+      "creative": "silver_and_gold",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Myth of Sisyphus by @close__quarters, off EDUCATION",
+      "first_comment": "🎧 the song is Silver and Gold by @close__quarters, from their album EDUCATION",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "line"
       },
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-ac6585b2-5536-41b2-83d6-fb6a8900b359",
-          "last_error": null,
-          "scheduled_for": "2026-12-15T21:25:00-05:00"
-        }
-      ],
+      "cover_at_ms": 5500,
+      "posts": [],
       "captions": {
-        "instagram": "measured off this video's own frame. same number both times\n[brightness illusion] [simultaneous contrast] [same gray illusion] [optical illusion]\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #perception #brain #geometry\n\nlink in bio to stream Myth of Sisyphus"
+        "instagram": "knowing it's the same colour doesn't switch it off\nconfetti illusion · color illusion · same color illusion · optical illusion\n🎧 Silver and Gold – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Silver and Gold: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
