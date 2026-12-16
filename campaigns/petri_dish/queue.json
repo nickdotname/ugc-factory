@@ -323,9 +323,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-0ea17a19-6736-4aab-a0ab-22f0c2f87423",
           "last_error": null,
           "scheduled_for": "2026-12-17T13:58:17.142857-05:00"
         }
@@ -334,7 +334,7 @@
         "instagram": "paper marbling, worked out with math instead of a tray of water. every drop lands on a beat\n🎧 Recess (Rewind) – @close__quarters #marbling #ebru #papermarbling #satisfying #generativeart\n\nstream Recess (Rewind): link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
