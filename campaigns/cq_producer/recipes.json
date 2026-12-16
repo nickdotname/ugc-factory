@@ -22079,6 +22079,252 @@
    },
    "lyrics_proven": true,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "full_ride",
+   "file": "full-ride_s04_producer_341863.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "producer",
+   "seed": 341863,
+   "window": [
+    83.35,
+    94.05
+   ],
+   "plan": {
+    "story": "strip",
+    "first": "Vocals",
+    "steps": [
+     [
+      83.35,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "FULL MIX"
+     ],
+     [
+      86.407,
+      [
+       "Vocals"
+      ],
+      "VOCAL ONLY"
+     ],
+     [
+      89.465,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "ALL BACK IN"
+     ]
+    ],
+    "drop": 89.465,
+    "line": "the song, then the vocal alone",
+    "pal": [
+     [
+      255,
+      196,
+      92
+     ],
+     [
+      255,
+      92,
+      120
+     ],
+     [
+      110,
+      170,
+      255
+     ],
+     [
+      90,
+      225,
+      170
+     ]
+    ],
+    "bg": [
+     12,
+     13,
+     17
+    ],
+    "punch": 0.03,
+    "caption": "anton",
+    "segs": [
+     [
+      83.35,
+      [
+       null,
+       110
+      ],
+      0,
+      []
+     ]
+    ],
+    "hook": "the song, then the vocal alone",
+    "hook_angle": "story",
+    "hook_mode": "story",
+    "faces": true,
+    "face_block": 7
+   },
+   "knobs": {
+    "story": "strip",
+    "colours": "0",
+    "first": "Vocals",
+    "punch": "0.03",
+    "caption": "anton",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.71,
+    "bass": 0.67,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_sides_255345.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "sides",
+   "seed": 255345,
+   "window": [
+    108.95,
+    115.81
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again: pick a side.",
+    "window": [
+     109.92,
+     137.35
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      51
+     ],
+     [
+      "left",
+      51,
+      206
+     ],
+     [
+      "right",
+      206,
+      360
+     ],
+     [
+      "swap2",
+      360,
+      463
+     ],
+     [
+      "swap1",
+      463,
+      514
+     ],
+     [
+      "count",
+      514,
+      566
+     ],
+     [
+      "all",
+      566,
+      822
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": -1.8,
+     "bass": 5.6
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "daw",
+    "palette": "coral",
+    "egg": "right",
+    "script": "go",
+    "game": "parts",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.56,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_mv_752622.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "mv",
+   "seed": 752622,
+   "window": [
+    165.37,
+    179.08
+   ],
+   "plan": {
+    "hook": "lyrics on screen. sound on",
+    "window": [
+     189.62,
+     203.33
+    ],
+    "footage": [
+     "montage"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "frame": "square",
+    "words": "word",
+    "grade": "none",
+    "punch": "0",
+    "hook": "lyrics on screen. sound on",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.62,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "mv:montage"
+   ],
+   "segments": [
+    [
+     "mv:montage",
+     189.62,
+     203.33
+    ]
+   ],
+   "clip": "hook_17.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
@@ -22158,6 +22404,47 @@
     "we made a music video in paris",
     "none"
    ]
+  },
+  "sides": {
+   "skin": [
+    "balls",
+    "bars",
+    "cinema",
+    "daw",
+    "dish",
+    "dots",
+    "earth",
+    "fretboard",
+    "glitch",
+    "jam",
+    "looper",
+    "pads",
+    "pixels",
+    "psy",
+    "rehearsal",
+    "skyline",
+    "tape",
+    "terminal",
+    "tinycode",
+    "vhs",
+    "sprouts"
+   ],
+   "palette": [
+    "coral",
+    "ember",
+    "gold"
+   ],
+   "egg": [
+    "right",
+    "left"
+   ],
+   "script": [
+    "choose",
+    "go"
+   ],
+   "game": [
+    "parts"
+   ]
   }
  },
  "odds": {
@@ -22223,6 +22510,47 @@
     "day 14 of playing music in paris",
     "we made a music video in paris",
     "none"
+   ]
+  },
+  "sides": {
+   "skin": [
+    "balls",
+    "bars",
+    "cinema",
+    "daw",
+    "dish",
+    "dots",
+    "earth",
+    "fretboard",
+    "glitch",
+    "jam",
+    "looper",
+    "pads",
+    "pixels",
+    "psy",
+    "rehearsal",
+    "skyline",
+    "tape",
+    "terminal",
+    "tinycode",
+    "vhs",
+    "sprouts"
+   ],
+   "palette": [
+    "coral",
+    "ember",
+    "gold"
+   ],
+   "egg": [
+    "right",
+    "left"
+   ],
+   "script": [
+    "choose",
+    "go"
+   ],
+   "game": [
+    "parts"
    ]
   }
  }
