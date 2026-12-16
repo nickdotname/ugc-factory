@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T19:30:08.511582Z",
+  "generated_at": "2026-12-16T15:31:41.301874Z",
   "items": [
     {
       "id": "9e27968e-c409-4d2d-a810-5e878390c5bc",
@@ -42,9 +42,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-72bbe30b-7ebd-475c-9599-59fb55bd72dd",
           "last_error": null,
           "scheduled_for": "2026-12-16T17:06:51.428571-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "the comb never hurries\n[satisfying] [relaxing video] [3d simulation] [creative coding]\n🎧 Epilogue: Dismissal – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -108,51 +108,6 @@
       ],
       "captions": {
         "instagram": "the comb never hurries\n🎧 Passage (Waiting) – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Passage (Waiting)"
-      },
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "e20dab9c-ac09-400d-b36b-1aa032d66b5f",
-      "scheduled_for": "2026-12-16T15:32:34.285714-05:00",
-      "rendered_at": "2026-12-16T19:30:08.511582Z",
-      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-16/e20dab9c-ac09-400d-b36b-1aa032d66b5f.mp4",
-      "caption": "pick a half before it starts switching\n🎧 Won't Be the Same Again – @close__quarters #artificiallife #generativeart #satisfying #creativecoding #rhythm",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.332,
-        "anchor_y": 0.67,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Won't Be the Same Again · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {},
-      "cover_at_ms": 5500,
-      "posts": [],
-      "captions": {
-        "instagram": "pick a half before it starts switching\n🎧 Won't Be the Same Again – @close__quarters #artificiallife #generativeart #satisfying #creativecoding #rhythm\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
       "status": "pending",
