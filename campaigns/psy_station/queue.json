@@ -323,9 +323,9 @@
         {
           "account": "psychedelic_station_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9327b131-6703-4148-a145-595b4000abd0",
           "last_error": null,
           "scheduled_for": "2026-12-18T12:23:00-05:00"
         }
@@ -334,7 +334,7 @@
         "instagram": "the colours change on every drum hit\n[psychedelic art] [trippy visuals] [audio visualizer] [visual art]\n🎧 Prologue: Before – @close__quarters #psychedelicart #trippy #visuals #opart #generativeart\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
