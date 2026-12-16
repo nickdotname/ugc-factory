@@ -3065,8 +3065,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-f2cfc345-964b-4d86-ab33-8ae93cbe258f",
+      "post_ids": {
+        "petri_ig": "igo-f2cfc345-964b-4d86-ab33-8ae93cbe258f"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
