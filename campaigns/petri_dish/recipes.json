@@ -148,6 +148,47 @@
     "both",
     "none"
    ]
+  },
+  "sides": {
+   "skin": [
+    "balls",
+    "bars",
+    "cinema",
+    "daw",
+    "dish",
+    "dots",
+    "earth",
+    "fretboard",
+    "glitch",
+    "jam",
+    "looper",
+    "pads",
+    "pixels",
+    "psy",
+    "rehearsal",
+    "skyline",
+    "tape",
+    "terminal",
+    "tinycode",
+    "vhs",
+    "sprouts"
+   ],
+   "palette": [
+    "agar",
+    "lab"
+   ],
+   "egg": [
+    "right",
+    "left"
+   ],
+   "script": [
+    "choose",
+    "go"
+   ],
+   "game": [
+    "parts",
+    "filter"
+   ]
   }
  },
  "nightly": [
@@ -3482,6 +3523,227 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_sides_313182.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "sides",
+   "seed": 313182,
+   "window": [
+    46.35,
+    61.78
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again: pick a side.",
+    "window": [
+     63.64,
+     91.07
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      51
+     ],
+     [
+      "left",
+      51,
+      206
+     ],
+     [
+      "right",
+      206,
+      360
+     ],
+     [
+      "swap2",
+      360,
+      463
+     ],
+     [
+      "swap1",
+      463,
+      514
+     ],
+     [
+      "count",
+      514,
+      566
+     ],
+     [
+      "all",
+      566,
+      822
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": 1.7,
+     "bass": 5.1
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "dish",
+    "palette": "lab",
+    "egg": "right",
+    "script": "choose",
+    "game": "parts",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.41,
+    "bass": 0.84,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_alife_238020.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "alife",
+   "seed": 238020,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": null,
+   "knobs": {
+    "palette": "gold",
+    "steps": "2",
+    "goal": "food",
+    "meals": "5",
+    "opener": "typed",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_satisfy_109405.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "satisfy",
+   "seed": 109405,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "material": "pink",
+    "bar": "comb",
+    "disturb": "pour",
+    "turn_s": 3.529,
+    "disturb_at": 1.326,
+    "settle": 0.525,
+    "turns": 4.0,
+    "taken": 0,
+    "poured": 150000,
+    "line": "",
+    "s_per_frame": 0.316
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "pink",
+    "bar": "comb",
+    "disturb": "pour",
+    "line": "none",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_turing_147652.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "turing",
+   "seed": 147652,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "pattern": "holes",
+    "palette": "reef",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_ebru_343232.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "ebru",
+   "seed": 343232,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "pattern": "stone",
+    "palette": "forest",
+    "bath": "stone",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false
   }
  ],
  "odds": {
@@ -3552,6 +3814,12 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   }
+  },
+  "sides": {
+   "game": {
+    "parts": 3.0,
+    "filter": 1.0
    }
   }
  },
@@ -3702,6 +3970,47 @@
     "end",
     "both",
     "none"
+   ]
+  },
+  "sides": {
+   "skin": [
+    "balls",
+    "bars",
+    "cinema",
+    "daw",
+    "dish",
+    "dots",
+    "earth",
+    "fretboard",
+    "glitch",
+    "jam",
+    "looper",
+    "pads",
+    "pixels",
+    "psy",
+    "rehearsal",
+    "skyline",
+    "tape",
+    "terminal",
+    "tinycode",
+    "vhs",
+    "sprouts"
+   ],
+   "palette": [
+    "agar",
+    "lab"
+   ],
+   "egg": [
+    "right",
+    "left"
+   ],
+   "script": [
+    "choose",
+    "go"
+   ],
+   "game": [
+    "parts",
+    "filter"
    ]
   }
  }
