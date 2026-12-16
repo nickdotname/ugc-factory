@@ -1,11 +1,14 @@
 """`tape` (campaign cq_producer): A 1970s multitrack room: a reel-to-reel machine above a desk with two channel strips,
 DRUMS on the left and BASS on the right. A channel that is heard has its fader up, its ON lamp lit, its VU needle swinging
-and its reel turning; a channel that is not is grey: fader down, lamp off, needle at rest, reel still."""
+and its reel turning, the engineer's hand riding its fader, and through the control-room glass its player plays (the
+drummer at a small kit on the left, the bassist on the right); a channel that is not is grey: fader down, lamp off,
+needle at rest, reel still, the hand and the player at rest."""
 import math, os, random
 import numpy as np
 import cv2
 from PIL import Image, ImageDraw, ImageFont
 from sideskins import PW, PH, REPO, height, at, shade, confetti
+from sideskins.rehearsal import Look, Figure, push, smooth, _v, unit, rot, P as PT, stick
 
 CAMPAIGN = 'cq_producer'
 # A 70s studio page: a soft heavy serif title on brown-black, cream ink, console-label captions; palettes from 70s gear.
@@ -37,7 +40,7 @@ class Skin:
     the tape path between them, still. The desk: two strips, each a backlit VU meter, knobs, an ON lamp, a long fader and
     a strip of masking tape with the part's name. The one who never stops: the tape counter in its half, white digits
     rolling one number on every beat."""
-    REEL = ((270, 212), (810, 212)); RR = 150; PACK = (128, 92); DESK = 452
+    REEL = ((300, 320), (780, 320)); RR = 98; PACK = (84, 60); DESK = 452; WIN = (14, 200)
 
     def __init__(self, seed, cols, egg_side):
         self.cols = cols; self.seed = seed; self.side_e = 1 if egg_side == 'right' else 0; r = random.Random(seed)
@@ -50,35 +53,45 @@ class Skin:
             im = Image.new('L', (28, 42), 0); ImageDraw.Draw(im).text((14, 21), str(d), font=f, fill=255, anchor='mm'); self.digits.append(np.asarray(im).astype(np.float32) / 255)
         self.cnt = (70, 376) if self.side_e == 0 else (PW - 70 - 4 * 30, 376)
         self.names = None; self._st = None
+        r2 = random.Random(seed * 17 + 2); self.drummer = Figure(Look(r2, style=r2.choice(['beanie', 'curly', 'short']), long=False), 17); self.bassist = Figure(Look(r2, style=r2.choice(['long', 'bun', 'cap'])), 16)
+        self.skin = r2.choice([(232, 186, 146), (204, 148, 104), (150, 98, 66), (110, 72, 52)]); self.sleeve = r2.choice([(46, 48, 58), (120, 64, 44), (60, 90, 120)])
 
     def _build(self, names):
         self.names = names
-        on = self._scene(True); off = self._scene(False)
+        on = self._scene(True); off = self._scene(False); self.bare = on.copy()
         self.pools = (pool(270, 330, 430, self.cols[0]), pool(810, 330, 430, self.cols[1]))
         self.lit = cv2.add(on, cv2.addWeighted(self.pools[0], 0.26, self.pools[1], 0.26, 0))
         for side in (0, 1): self._reel(off, side, self.reel0[side])
         for side in (0, 1): self._needle(off, side, -50)
+        for side in (0, 1): self._players(off, side, 0, None, False); self._fader(off, side, 772, False)
         self.dark = dim(off)
 
     # ---- the still parts, in both states (on: fader up, lamp lit, meter backlit)
     def _scene(self, on):
         img = np.zeros((PH, PW, 3), np.uint8); img[:] = (22, 18, 14)
         # the machine: brushed metal face between walnut cheeks
-        r = np.random.RandomState(self.seed); y0, y1 = 14, 432
+        r = np.random.RandomState(self.seed); y0, y1 = 214, 432
         tex = (150 + 14 * r.randn(y1 - y0, 1)).clip(110, 190).astype(np.float32) * np.linspace(1.05, 0.82, y1 - y0, dtype=np.float32)[:, None]
         face = np.repeat(np.repeat(tex[:, :, None], PW - 2 * 56, 1), 3, 2) * np.array((1.0, 1.0, 1.04), np.float32)
         img[y0:y1, 56:PW - 56] = face.clip(0, 255).astype(np.uint8)
         for x0 in (22, PW - 56):
             img[y0:y1, x0:x0 + 34] = (92, 52, 28); cv2.rectangle(img, (x0, y0), (x0 + 33, y1 - 1), (60, 32, 16), 2)
             for k in range(5): cv2.line(img, (x0 + 6 + 6 * k, y0 + 4), (x0 + 4 + 6 * k, y1 - 4), (108, 64, 36), 1)
+        # the control-room window onto the live room (its players are drawn each frame)
+        a, b = self.WIN; cv2.rectangle(img, (10, a - 4), (PW - 10, b + 8), (34, 26, 20), -1)
+        for side in (0, 1):
+            x0 = side * PW // 2 + 26; x1 = side * PW // 2 + PW // 2 - 26
+            room = np.linspace(1.0, 0.7, b - a, dtype=np.float32)[:, None, None] * np.array((62, 54, 50), np.float32)
+            img[a:b, x0:x1] = room.astype(np.uint8); cv2.rectangle(img, (x0, b - 40), (x1, b), (52, 40, 34), -1)
+            for k in range(x0, x1, 46): cv2.line(img, (k, a), (k, b - 40), (56, 48, 46), 1)
         # heads block and the tape path
         cv2.rectangle(img, (432, 330), (648, 414), (38, 38, 42), -1); cv2.rectangle(img, (432, 330), (648, 414), (20, 20, 22), 2)
         for k, hx in enumerate((480, 540, 600)):
             cv2.rectangle(img, (hx - 20, 352), (hx + 20, 384), (170, 170, 178), -1); cv2.line(img, (hx, 352), (hx, 384), (60, 60, 66), 2)
         for gx in (408, 672): cv2.circle(img, (gx, 368), 16, (196, 196, 204), -1, cv2.LINE_AA); cv2.circle(img, (gx, 368), 5, (60, 60, 66), -1, cv2.LINE_AA)
         tape = (84, 50, 30)
-        cv2.line(img, (self.REEL[0][0] + 90, self.REEL[0][1] + 92), (400, 383), tape, 5, cv2.LINE_AA)
-        cv2.line(img, (self.REEL[1][0] - 66, self.REEL[1][1] + 66), (680, 383), tape, 5, cv2.LINE_AA)
+        cv2.line(img, (self.REEL[0][0] + 60, self.REEL[0][1] + 62), (400, 383), tape, 5, cv2.LINE_AA)
+        cv2.line(img, (self.REEL[1][0] - 60, self.REEL[1][1] + 62), (680, 383), tape, 5, cv2.LINE_AA)
         cv2.line(img, (400, 384), (680, 384), tape, 5, cv2.LINE_AA)
         # the desk
         cv2.rectangle(img, (0, self.DESK - 8), (PW, PH), (30, 26, 22), -1)
@@ -124,6 +137,7 @@ class Skin:
         # the fader: its slot, its scale, its cap (up when on, down when not)
         fx = x0 + 470; cv2.rectangle(img, (fx - 5, 488), (fx + 5, 790), (12, 12, 14), -1)
         for k in range(7): cv2.line(img, (fx - 26, 500 + 44 * k), (fx - 14, 500 + 44 * k), (170, 174, 180), 2)
+        return
         fy = 522 if on else 772
         cv2.rectangle(img, (fx - 30, fy - 20 + 4), (fx + 30, fy + 20 + 4), (12, 12, 14), -1)
         cv2.rectangle(img, (fx - 30, fy - 20), (fx + 30, fy + 20), (46, 46, 50), -1); cv2.rectangle(img, (fx - 30, fy - 20), (fx + 30, fy - 12), (90, 90, 96), -1)
@@ -151,6 +165,56 @@ class Skin:
         x0 = side * PW // 2; cv2.rectangle(img, (x0 + 36, 612), (x0 + 304, 636), (16, 14, 12), -1)
         cv2.ellipse(img, (pv[0], 622), (40, 18), 0, 180, 360, (40, 38, 36), -1, cv2.LINE_AA)
 
+    def _fader(self, img, side, fy, live, lv=0.0):
+        """The fader's cap at fy, and the engineer's hand on it, coming up from the bottom of the desk."""
+        fx = side * PW // 2 + 470; fy = int(fy)
+        cv2.rectangle(img, (fx - 30, fy - 20 + 4), (fx + 30, fy + 20 + 4), (12, 12, 14), -1)
+        cv2.rectangle(img, (fx - 30, fy - 20), (fx + 30, fy + 20), (46, 46, 50), -1); cv2.rectangle(img, (fx - 30, fy - 20), (fx + 30, fy - 12), (90, 90, 96), -1)
+        cv2.line(img, (fx - 30, fy), (fx + 30, fy), (250, 250, 250), 3)
+        sk = self.skin; base = _v((fx + (50 if side else -20), PH + 70)); tip = _v((fx - 4, fy + 4)); v = unit(tip - base); n = _v((-v[1], v[0]))
+        palm = tip - v * 48; wrist = tip - v * 86; a = math.degrees(math.atan2(v[1], v[0]))
+        cv2.line(img, PT(base + _v((10, 14))), PT(wrist + _v((10, 14))), (10, 8, 8), 52, cv2.LINE_AA); cv2.line(img, PT(base), PT(wrist), self.sleeve, 50, cv2.LINE_AA)
+        cv2.line(img, PT(wrist - v * 6), PT(wrist + v * 14), shade(sk, 0.86), 36, cv2.LINE_AA)
+        for k, dx in enumerate((-18, -6, 6, 18)):
+            root = palm + n * dx + v * 14; end = root + v * (30 - 4 * abs(k - 1.5)) - n * dx * 0.2
+            cv2.line(img, PT(root), PT(end), shade(sk, 0.8), 13, cv2.LINE_AA); cv2.line(img, PT(root), PT(end - v * 2), sk, 10, cv2.LINE_AA)
+        cv2.ellipse(img, PT(palm), (32, 27), a, 0, 360, shade(sk, 0.85), -1, cv2.LINE_AA); cv2.ellipse(img, PT(palm - n * 2), (28, 23), a, 0, 360, sk, -1, cv2.LINE_AA)
+        th = palm - n * 28; cv2.line(img, PT(th), PT(th + v * 22 + n * 4), sk, 12, cv2.LINE_AA)
+
+    def _players(self, img, side, i, st, live):
+        """Through the glass: the drummer at a small kit (a stick down on each drum hit) or the bassist (the fretting hand
+        moving, the body bobbing on each note); their light is the channel's colour."""
+        a, b = self.WIN; x0 = side * PW // 2; c = self.cols[side]; key = 'LR'[side]
+        u = at(st, key, i) if live else -1.0; hit = (1 - u) if 0 <= u <= 1 else 0.0; h = height(at(st, key, i, 1)) if live else 0.0
+        if live:
+            win = img[a:b, x0 + 26:x0 + PW // 2 - 26]; win[:] = cv2.add(win, cv2.convertScaleAbs(np.full_like(win, 1) * np.array(c, np.uint8), alpha=0.16 + 0.14 * hit))
+        if side == 0:
+            D = self.drummer; D.pose((x0 + 270, b - 40 + 3 * h), nod=0.8 * h, seated=True); D.body(img, legs=False)
+            cx = x0 + 270
+            cv2.circle(img, (cx, b - 26), 30, shade(c, 0.6), -1, cv2.LINE_AA); cv2.circle(img, (cx, b - 26), 24, (220, 212, 196) if not hit else (246, 240, 226), -1, cv2.LINE_AA)
+            for dx in (-46, 46): cv2.ellipse(img, (cx + dx, b - 58), (20, 6), 0, 0, 360, (200, 196, 186), -1, cv2.LINE_AA); cv2.rectangle(img, (cx + dx - 20, b - 58), (cx + dx + 20, b - 38), shade(c, 0.6), -1)
+            for dx, cy in ((-92, b - 100), (90, b - 96)): cv2.ellipse(img, (cx + dx, cy), (36, 6), 0, 0, 360, (200, 160, 80), -1, cv2.LINE_AA); cv2.line(img, (cx + dx, cy), (cx + dx, b - 30), (130, 130, 136), 2)
+            S = self.SL if self._st else []; k = int(np.searchsorted(S, i, 'right')) - 1 if live and len(S) else -1
+            for arm in (0, 1):
+                tgt = _v((cx + (-46, 46)[arm], b - 58)) if (k % 2 == arm) else _v((cx + (-92, 90)[arm], b - 98))
+                lift = 0.0 if not live else (1.0 if not (0 <= u <= 1) else smooth(u * 1.4))
+                if not live: tgt = _v((cx + (-40, 40)[arm], b - 56))
+                hand = tgt + _v(((-14, 14)[arm], -10 - 18 * lift)); e, hh = D.arm(img, arm, hand, bend=(1, -1)[arm])
+                stick(img, hh, hh + rot(unit(tgt - hh), (1, -1)[arm] * -0.9 * lift) * 34, 0.6)
+        else:
+            B = self.bassist; cx = x0 + 250
+            cv2.rectangle(img, (x0 + 380, a + 60), (x0 + 470, b - 4), (30, 30, 32), -1); cv2.circle(img, (x0 + 425, b - 50), 28, (60, 60, 64), -1, cv2.LINE_AA)
+            if live and hit: cv2.circle(img, (x0 + 425, b - 50), int(30 + 22 * (1 - hit)), shade(c, 0.6 + 0.6 * hit), 2, cv2.LINE_AA)
+            B.pose((cx, b - 56 + 3 * h), lean=-0.05 + 0.05 * h, nod=0.8 * h, feet=[(cx - 16, b - 2), (cx + 16, b - 2)]); B.body(img, legs=True)
+            bc = _v((cx - 8, b - 46)); d = unit(_v((1.0, -0.55))); nn = _v((-d[1], d[0]))
+            cv2.ellipse(img, PT(bc), (24, 17), math.degrees(math.atan2(d[1], d[0])), 0, 360, shade(c, 0.85), -1, cv2.LINE_AA)
+            cv2.line(img, PT(bc + d * 10), PT(bc + d * 96), (90, 60, 40), 6, cv2.LINE_AA); cv2.line(img, PT(bc + d * 96), PT(bc + d * 110), (40, 30, 28), 8, cv2.LINE_AA)
+            S = self.SR if self._st else []; k = int(np.searchsorted(S, i, 'right')) - 1 if live and len(S) else -1
+            fret = (0.45, 0.7, 0.55, 0.85)[k % 4] if k >= 0 else 0.6
+            B.arm(img, 1, bc + d * (30 + 66 * fret) + nn * 4, bend=-1); B.arm(img, 0, bc + d * -4 + nn * (2 - 6 * hit), bend=1)
+        cv2.rectangle(img, (x0 + 26, b - 4), (x0 + PW // 2 - 26, b + 8), (34, 26, 20), -1)
+        for k in range(3): cv2.line(img, (x0 + 60 + 120 * k, a + 6), (x0 + 120 + 120 * k, b - 10), (120, 120, 130), 1, cv2.LINE_AA)   # glare on the glass
+
     def _counter(self, img, i, st):
         """Four white wheels; the last rolls one number on every beat (and carries)."""
         if self._st is None:
@@ -173,6 +237,9 @@ class Skin:
 
     def draw(self, i, st):
         if self.names is None: self._build(tuple(st['names']))
+        if self._st is None:
+            sts = lambda a: (lambda a, prev: np.where((a >= 0) & ((prev < 0) | (a < prev)))[0])(np.asarray(a, np.float32), np.concatenate([[-1.0], np.asarray(a, np.float32)[:-1]]))
+            self.SL, self.SR, self.SE = (sts(st['u'][k]) for k in ('L', 'R', 'E')); self._st = True
         img = self.lit.copy()
         for side in (0, 1):
             sl = slice(0, PW // 2) if side == 0 else slice(PW // 2, PW)
@@ -180,11 +247,14 @@ class Skin:
             fl = float(st['flash'][side]); u = at(st, 'LR'[side], i)
             if fl > 0.02: img[:, sl] = cv2.addWeighted(img[:, sl], 1.0, self.pools[side][:, sl], 0.45 * fl, 0)
             self._reel(img, side, self.reel0[side] + 150 * st['t'] + 26 * height(u))
+            self._players(img, side, i, st, True)
+            self._fader(img, side, 548 - 42 * min(1.0, float(st['level'][side])) - 10 * (1 - u if 0 <= u <= 1 else 0), True)
             hit = (1.0 - u) ** 1.15 if 0.0 <= u <= 1.0 else 0.0
             v = min(1.08, max(0.62 * float(st['level'][side]), 0.95 * hit, 0.8 * fl))
             self._needle(img, side, -50 + 96 * v + 1.5 * math.sin(i * 1.7))
             if fl > 0.05:
                 x0 = side * PW // 2; cv2.rectangle(img, (x0 + 356, 704), (x0 + 414, 738), tuple(int(c + (255 - c) * 0.5 * fl) for c in self.cols[side]), -1)
+            if fl > 0.02: img[:, sl] = push(np.ascontiguousarray(img[:, sl]), 0.015 * fl, (270, 400))
         self._counter(img, i, st)
         confetti(img, st, self.cols, self.seed)
         return img

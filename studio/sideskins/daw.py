@@ -1,9 +1,14 @@
-"""`daw` (campaign cq_producer): The producer's session, split in two: a DRUMS track and a BASS track, each a header (name, M, S, meter), its clip under the playhead and a bank of meters. A muted track is grey and stopped."""
+"""`daw` (campaign cq_producer): The producer's session on a monitor in a home studio at night, split in two: a DRUMS track
+and a BASS track, each a header (name, M, S, meter), its clip under the playhead and a bank of meters. In front of it,
+seen from behind, two producers play the parts in: one finger-drums a pad controller, one plays the bass on a little
+keyboard; a friend nods along on the left, one films the screen on a phone on the right, and the desk speakers pump.
+A muted track is grey and stopped, and its side of the room is grey and still."""
 import math, os, random
 import numpy as np
 import cv2
 from PIL import Image, ImageDraw, ImageFont
 from sideskins import PW, PH, REPO, height, at, shade, confetti
+from sideskins.rehearsal import Look, Figure, Clock, push, smooth, grey, _v, unit, rot, P
 
 CAMPAIGN = 'cq_producer'
 # The page of the producer videos (studio/lyric_video.py story_frame): near-black, the track names in a heavy sans, and
@@ -22,8 +27,9 @@ class Skin:
     (a spike where each of its hits is, the playhead crossing it as it sounds), its meters jump on its hits and ride its
     level, S is lit when it is alone. A muted track is grey with a lit M, its playhead back at the start, its meters down.
     One meter is white and jumps on every beat, muted or not."""
-    BG = (12, 13, 17); X = ((12, 528), (552, 1068)); HEAD = (14, 104); CLIP = (140, 420); BRIDGE = (436, 798)
-    NCOL, NSEG, SEG, PITCH = 11, 15, 16, 22
+    BG = (12, 13, 17); X = ((12, 528), (552, 1068)); HEAD = (14, 104); CLIP = (140, 420); BRIDGE = (436, 662)
+    NCOL, NSEG, SEG, PITCH = 11, 9, 16, 22
+    SCR = (110, 20, 970); UIH = 670               # the screen: x0, y0, x1 in the panel; the rows of the session shown on it
     PANEL, SLOT, GREY, WAVE_ON, WAVE_OFF, CLIP_OFF = (30, 32, 40), (52, 55, 64), (110, 114, 124), (18, 19, 24), (44, 46, 54), (64, 67, 76)
 
     def __init__(self, seed, cols, egg_side):
@@ -121,7 +127,7 @@ class Skin:
         """The y of the top of a meter with n segments lit."""
         return self.BRIDGE[1] - 14 - (max(1, n) - 1) * self.PITCH - self.SEG
 
-    def draw(self, i, st):
+    def _ui(self, i, st):
         self._time(st); img = self.base.copy(); j = min(max(i, 0), len(self.pos) - 1); bar = int(self.pos[j] // 4); frac = (self.pos[j] % 4.0) / 4.0
         for side in (0, 1):
             x0, x1 = self.X[side]; w = x1 - x0; on = st['on'][side]; fl = float(st['flash'][side]) if on else 0.0; name = st['names'][side].upper()
@@ -142,8 +148,108 @@ class Skin:
                     if s < n: c = (250, 250, 250) if m['egg'] else shade(col, 0.66 + 0.34 * s / (self.NSEG - 1) + 0.12 * fl)
                     else: c = (70, 72, 80) if (s == 0 and not on) else lo
                     cv2.rectangle(img, (m['x'], yb - s * self.PITCH - self.SEG), (m['x'] + m['w'], yb - s * self.PITCH), c, -1)
+        return img
+
+    # ---- the room around the screen
+    def scr(self, x, y):
+        k = (self.SCR[2] - self.SCR[0]) / PW; return (self.SCR[0] + x * k, self.SCR[1] + y * k)
+
+    def _room_build(self):
+        r = random.Random(self.seed * 19 + 4); self.clock = Clock()
+        self.prod = [Figure(Look(r, back=True, long=r.random() < 0.5, phones=True), 40), Figure(Look(r, back=True, long=True, style=r.choice(['bun', 'cap', 'curly', 'long'])), 40)]
+        self.friend = [Figure(Look(r, back=True, style=r.choice(['curly', 'beanie', 'short'])), 33), Figure(Look(r, back=True, style='cap', long=False), 33)]
+        d = np.zeros((PH, PW, 3), np.uint8); d[:] = (26, 24, 32)
+        for x in range(0, PW, 60): cv2.line(d, (x, 0), (x, 560), (30, 28, 36), 2)
+        x0, y0, x1 = self.SCR; y1 = y0 + int(self.UIH * (x1 - x0) / PW)
+        cv2.rectangle(d, (x0 - 14, y0 - 12), (x1 + 14, y1 + 16), (8, 8, 10), -1); cv2.rectangle(d, (x0 - 14, y0 - 12), (x1 + 14, y1 + 16), (40, 40, 46), 2)
+        cv2.rectangle(d, (510, y1 + 16), (570, 580), (20, 20, 24), -1)
+        cv2.rectangle(d, (0, 572), (PW, PH), (58, 42, 34), -1); cv2.rectangle(d, (0, 566), (PW, 580), (86, 62, 46), -1)
+        for x, sgn in ((8, 1), (PW - 100, -1)):                                            # the desk speakers
+            cv2.rectangle(d, (x, 330), (x + 92, 566), (14, 14, 16), -1); cv2.rectangle(d, (x + 4, 334), (x + 88, 562), (34, 34, 38), -1)
+            cv2.circle(d, (x + 46, 390), 16, (12, 12, 14), -1, cv2.LINE_AA); cv2.circle(d, (x + 46, 486), 38, (12, 12, 14), -1, cv2.LINE_AA)
+        cv2.rectangle(d, (126, 628), (434, 706), (16, 16, 18), -1); cv2.rectangle(d, (132, 632), (428, 700), (34, 34, 40), -1)   # pad controller
+        cv2.rectangle(d, (650, 608), (1000, 686), (16, 16, 18), -1); cv2.rectangle(d, (654, 612), (996, 682), (40, 40, 46), -1)   # keyboard
+        self.y1 = y1; self.roomimg = [d[:, :PW // 2].copy(), d[:, PW // 2:].copy()]; self.off = [None, None]
+        y = np.arange(PH, dtype=np.float32)[:, None]; x = np.arange(PW // 2, dtype=np.float32)[None, :]
+        m = np.exp(-((y - 300) ** 2) / (2 * 330.0 ** 2)) * 0.5
+        self.tint = [(m[:, :, None] * np.ones_like(x)[:, :, None] * np.array(c, np.float32) * 0.22).astype(np.uint8) for c in self.cols]
+
+    def _pads(self, d, live, k, hit):
+        c = self.cols[0]
+        for q in range(8):
+            px, py = 142 + (q % 4) * 74, 640 + (q // 4) * 30; on = live and hit > 0 and q == self.padpat[k % 8]
+            col = shade(c, 0.6 + 0.6 * hit) if on else (shade(c, 0.32) if live else (70, 70, 76))
+            cv2.rectangle(d, (px, py), (px + 52, py + 24), col, -1)
+            if on: cv2.rectangle(d, (px - 3, py - 3), (px + 55, py + 27), shade(c, 1.3), 2)
+
+    def _keys(self, d, live, note, hit):
+        c = self.cols[1]; x0, x1, y0, y1 = 112, 458, 616, 680; w = (x1 - x0) / 14; WHITE = [0, 2, 4, 5, 7, 9, 11]
+        for k in range(14):
+            semi = 12 * (k // 7) + WHITE[k % 7]; dn = live and hit > 0 and semi == note
+            cv2.rectangle(d, (int(x0 + k * w) + 1, y0), (int(x0 + (k + 1) * w) - 1, y1), shade(c, 0.8 + 0.4 * hit) if dn else (220, 220, 216), -1)
+        for k in range(14):
+            if k % 7 in (2, 6): continue
+            semi = 12 * (k // 7) + WHITE[k % 7] + 1; dn = live and hit > 0 and semi == note
+            xa = int(x0 + (k + 1) * w - w * 0.3); cv2.rectangle(d, (xa, y0), (int(xa + w * 0.6), y0 + 38), shade(c, 0.9) if dn else (24, 24, 26), -1)
+
+    def key_x(self, semi):
+        x0, w = 112, (458 - 112) / 14; WHITE = [0, 2, 4, 5, 7, 9, 11]; o, r = divmod(semi, 12)
+        return x0 + (o * 7 + WHITE.index(r if r in WHITE else r - 1) + (0.5 if r in WHITE else 1.0)) * w, (668 if r in WHITE else 640)
+
+    def _people(self, d, s, i, st, live):
+        key = 'LR'[s]; k = self.clock.hit(key, i) if live else -1; u = at(st, key, i) if live else -1.0
+        hit = (1 - u) if (k >= 0 and 0 <= u <= 1) else 0.0; h = height(at(st, key, i, 1)) if live else 0.0
+        sp = (54, 486) if s == 0 else (PW // 2 - 54, 486)                                  # the speaker cone pumps
+        cv2.circle(d, sp, int(32 + 4 * hit), (44, 44, 50), -1, cv2.LINE_AA); cv2.circle(d, sp, int(12 + 5 * hit), shade((90, 90, 98), 1 + 0.8 * hit), -1, cv2.LINE_AA)
+        if hit: cv2.circle(d, sp, int(40 + 40 * (1 - hit)), shade(self.cols[s], hit), 2, cv2.LINE_AA)
+        F = self.friend[s]
+        if s == 0:
+            self._pads(d, live, max(k, 0), hit)
+            F.pose((44, 872 + 4 * h), lean=0.06 * h, nod=1.0 * h, tilt=0.3 * h); F.body(d, legs=False)
+            for a in (0, 1): F.arm(d, a, F.J['hp'][a] + _v(((-1, 1)[a] * 6, 8)))
+            pad = self.padpat[max(k, 0) % 8] if live else 1; last = {0: (pad if pad % 4 < 2 else 0, 9.0), 1: (pad if pad % 4 >= 2 else 3, 9.0)}
+            if live:
+                for q in range(k, max(-1, k - 6), -1):
+                    pq = self.padpat[q % 8]; side = 0 if pq % 4 < 2 else 1
+                    if last[side][1] >= 9.0: last[side] = (pq, self.clock.since('L', i, q) / 9.0)
+            Pd = self.prod[0]; Pd.pose((282, 878 + 4 * h), nod=0.9 * h); Pd.body(d, legs=False)
+            for a in (0, 1):
+                q, age = last[a]; lift = 0.6 if not live else smooth(age * 1.5)
+                Pd.arm(d, a, _v((168 + (q % 4) * 74, 656 + (q // 4) * 30 - 30 * lift)), bend=(-1, 1)[a])
+        else:
+            rec = self.clock.hit('R', i); note = self.line[max(rec, 0) % 8] if live else 0
+            self._keys(d, live, note, hit)
+            Pd = self.prod[1]; Pd.pose((300, 884 + 4 * h), lean=-0.04 * h, nod=0.9 * h); Pd.body(d, legs=False)
+            kx, ky = self.key_x(note); lift = 0.6 if not live else (smooth((1 - hit) * 1.4) if hit else 1.0)
+            Pd.arm(d, 0, _v((kx, ky - 26 * lift)), bend=-1); Pd.arm(d, 1, _v((430, 660)), bend=1)
+            F.pose((506, 876 + 3 * h), lean=-0.05 * h, nod=0.4 * h); F.body(d, legs=False)
+            ph = _v((476 + 3 * h, 470)); F.arm(d, 0, ph + _v((-10, 26)), bend=-1); F.arm(d, 1, ph + _v((12, 26)), bend=1)
+            cv2.rectangle(d, P(ph + _v((-20, -34))), P(ph + _v((20, 34))), (18, 18, 22), -1)
+            cv2.rectangle(d, P(ph + _v((-16, -30))), P(ph + _v((16, 30))), shade(self.cols[1], 0.35 + 0.4 * hit) if live else (50, 52, 58), -1)
+            if live:
+                for q in range(5): cv2.rectangle(d, P(ph + _v((-12 + 5 * q, 22 - 8 - 22 * ((q * 37 + max(rec, 0)) % 5) / 5 * (0.4 + hit)))), P(ph + _v((-9 + 5 * q, 22))), shade(self.cols[1], 1.2), -1)
+
+    def draw(self, i, st):
+        if not hasattr(self, 'roomimg'):
+            self._room_build(); r = random.Random(self.seed * 29)
+            self.padpat = [r.choice([4, 5, 0, 1, 6, 2, 3, 7]) for _ in range(8)]; self.line = [r.choice([0, 0, 7, 5, 3, 12, 10]) for _ in range(8)]
+        self.clock.need(st); ui = self._ui(i, st); x0, y0, x1 = self.SCR
+        scr = cv2.resize(ui[:self.UIH], (x1 - x0, self.y1 - y0), interpolation=cv2.INTER_AREA)
+        img = np.empty((PH, PW, 3), np.uint8); HW = PW // 2
+        for s in (0, 1):
+            live = bool(st['on'][s]); fl = float(st['flash'][s]) if live else 0.0
+            if live or self.off[s] is None:
+                d = self.roomimg[s].copy(); self._people(d, s, i, st, live)
+                if not live: d = grey(d, 0.4, 6, 5); self.off[s] = d
+                else: d = cv2.add(d, cv2.convertScaleAbs(self.tint[s], alpha=1.0 + 1.4 * fl))
+            else: d = self.off[s].copy()
+            a, b = (x0, HW) if s == 0 else (HW, x1)
+            d[y0:self.y1, a - s * HW:b - s * HW] = scr[:, a - x0:b - x0]
+            if live: d = push(d, 0.016 * fl, (HW // 2, 400))
+            img[:, s * HW:(s + 1) * HW] = d
         confetti(img, st, self.cols, self.seed)
         return img
 
     def egg(self, i, st):
-        return (int(self.e['x'] + self.e['w'] / 2), int(self.top(self.e, self.lit(self.e, i, st))))
+        x, y = int(self.e['x'] + self.e['w'] / 2), int(self.top(self.e, self.lit(self.e, i, st))); x, y = self.scr(x, y)
+        return (int(x), int(y))

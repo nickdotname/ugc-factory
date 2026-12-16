@@ -52,7 +52,7 @@ THEMES = {name: m.THEME for name, m in SKINS.items()}     # each account's own p
 THEMES['sprouts'] = dict(font='Figtree.ttf', wt=900, cap='Figtree.ttf', cwt=700, bg=(5, 5, 9), ink=(240, 242, 250), dim=(132, 140, 168), rule=(44, 48, 66), case=None, px=1,
                          palettes={'ember': ((255, 150, 60), (70, 205, 240)), 'candy': ((255, 96, 150), (90, 230, 150)), 'royal': ((255, 206, 70), (150, 110, 255)), 'siren': ((255, 84, 70), (80, 140, 255))})
 GAMES = ['parts', 'filter']                        # what the two halves are: two parts of the song, or its low end and its top end (a filter)
-PLAYED = {'sprouts', 'daw', 'fretboard', 'pads', 'rehearsal', 'tape', 'jam', 'looper'}   # skins that draw real instruments: the parts game only
+PLAYED = {'sprouts', 'daw', 'fretboard', 'pads', 'rehearsal', 'tape', 'jam', 'looper', 'foamroom', 'garage', 'rooftop'}   # skins that draw real instruments: the parts game only
 CUT = {'filter': (220.0, 1800.0)}                  # Hz: the lows are the song under the first, the highs over the second
 # The wording: {L} {R} the two parts, {side} the half the one who never stops is in. Two rows a caption; a str is one row.
 SCRIPTS = {
@@ -184,7 +184,7 @@ class Video:
         self.song_dir = song_dir; self.slug = os.path.basename(os.path.normpath(song_dir)); self.seed = seed
         r = random.Random(seed); song = json.load(open(os.path.join(song_dir, 'song.json'))); self.song = song
         can3d = importlib.util.find_spec('bpy') is not None                    # no Blender on this host: the drawn skins only
-        self.skin_name = K.pick('skin', sorted(SKINS) + (['sprouts'] if can3d else []), r)
+        self.skin_name = K.pick('skin', sorted(n for n in SKINS if can3d or not getattr(SKINS[n], 'THREE_D', False)) + (['sprouts'] if can3d else []), r)   # 3D skins (studio/planet/jam3d.py) need Blender
         self.th = THEMES[self.skin_name]; self.cols = self.th['palettes'][K.pick('palette', sorted(self.th['palettes']), r)]
         self.egg_side = K.pick('egg', ['right', 'left'], r); self.script = dict(SCRIPTS[K.pick('script', sorted(SCRIPTS), r)])
         if self.skin_name in SKINS: self.script.update(getattr(SKINS[self.skin_name], 'SAYS', {}))      # a skin may say some rows its own way (its members are not always people)
@@ -388,7 +388,7 @@ class Video:
             if self.skin_name == 'sprouts': self.skin.prepare(sorted(set(fs)))
             sheet = Image.new('RGB', (tw * len(fs), th_))
             for j, f in enumerate(fs): sheet.paste(Image.fromarray(self.frame(f)).resize((tw, th_), Image.LANCZOS), (tw * j, 0))
-            sheet.save(out)
+            sheet.save(out); getattr(self.skin, 'done', lambda: None)()
             if self.skin_name == 'sprouts': self.skin.done()
             print('sheet', out, K.record()['knobs'], self.n, 'frames', '%.1f-%.1f s' % (self.t0, self.t1), [(s['kind'], s['a'], s['b']) for s in self.sections], 'hits from', self.source, {k: len(v) for k, v in self.hits.items()}, self.gains); return
         if self.skin_name == 'sprouts': self.skin.prepare(list(range(0, self.n, Sprouts.HOLD)))
@@ -399,7 +399,7 @@ class Video:
         for i in range(self.n):
             p.stdin.write(self.frame(i).tobytes())
             if i % 120 == 0: print(i, '/', self.n, flush=True)
-        p.stdin.close(); p.wait()
+        p.stdin.close(); p.wait(); getattr(self.skin, 'done', lambda: None)()       # a 3D skin's Blender worker stops here
         if self.skin_name == 'sprouts': self.skin.done()
         wav = out[:-4] + '.wav'; self.sound(wav)
         r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out])

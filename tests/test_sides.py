@@ -119,7 +119,9 @@ def test_every_skin_keeps_a_dark_half_still_and_a_lit_half_alive(SV, vid):
     one is still; the white one is where the skin says, in its own half."""
     import numpy as np
     sec = {s['kind']: s for s in vid.sections}; cols = ((255, 150, 60), (70, 205, 240))
+    can3d = importlib.util.find_spec('bpy') is not None
     for name, mod in SV.SKINS.items():
+        if getattr(mod, 'THREE_D', False) and not can3d: continue        # the Blender skins are drawn only where Blender is
         th = mod.THEME; assert {'font', 'cap', 'bg', 'ink', 'dim', 'rule', 'case', 'px', 'palettes'} <= set(th) and len(th['palettes']) >= 2, name
         for f in (th['font'], th['cap']): assert (REPO / "fonts" / f).exists(), (name, f)
         assert (REPO / "campaigns" / mod.CAMPAIGN).is_dir(), (name, mod.CAMPAIGN)
@@ -135,7 +137,10 @@ def test_every_skin_keeps_a_dark_half_still_and_a_lit_half_alive(SV, vid):
         assert any((f[:, :SV.PW // 2] != frozen[0][:, :SV.PW // 2]).any() for f in frozen[1:]), name + ': the one who never stops stopped'
         x, y = skin.egg(a, vid.state(a)); assert 0 <= x < SV.PW // 2 and 0 <= y < SV.PH, name
         x, y = mod.Skin(5, cols, 'right').egg(a, vid.state(a)); assert SV.PW // 2 < x < SV.PW, name
-        assert (np.asarray(mod.Skin(5, cols, 'left').draw(a, vid.state(a))) == frames[0]).all(), name + ': not the same picture for the same seed'
+        again = np.asarray(mod.Skin(5, cols, 'left').draw(a, vid.state(a))).astype(int)
+        diff = np.abs(again - frames[0])
+        if getattr(mod, 'THREE_D', False): assert diff.mean() < 0.3 and np.percentile(diff, 99.5) <= 3, name + ': not the same picture for the same seed'   # Cycles across two workers: render noise, a few levels on a few pixels
+        else: assert diff.max() == 0, name + ': not the same picture for the same seed'
 
 
 def test_the_page_is_the_reference_page(SV, vid):
@@ -161,7 +166,7 @@ def test_no_stems_no_video_and_the_nightly_can_ask(SV, monkeypatch, tmp_path):
     import yaml
     cfg = yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))
     live = {t['campaign'] for t in cfg['targets'] if t['style'] == 'sides' and t.get('per_night', 0) > 0}
-    owners = {m.CAMPAIGN for m in SV.SKINS.values()}
+    owners = {c for m in SV.SKINS.values() for c in (getattr(m, 'CAMPAIGNS', None) or (m.CAMPAIGN,))}
     assert live == owners | {'cq_band'}                                     # every page with a skin of its own plays, and only those (Dylan saw them all, 2026-12-16)
     for c in live:
         conf = yaml.safe_load((REPO / "campaigns" / c / "config.yaml").read_text(encoding="utf-8"))['posting']

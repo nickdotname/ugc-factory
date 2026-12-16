@@ -2,6 +2,11 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: **pick a side: people in the jam skins, three Blender jam scenes, the Loose Change.** The seven drawn jam
+  skins now have players and friends (figures in `sideskins/rehearsal.py`, imported by the others: keep that file).
+  New 3D skins `foamroom` (dylancantor23), `garage` and `rooftop` (close__quarters and the Loose Change) built by
+  `studio/planet/jam3d.py`: one Blender worker a video, Cycles 2 spp + denoise, only the halves that change are
+  re-rendered (~1.9 s a picture on 2 cores). The Loose Change gets one a day (`sprouts`, `garage`, `rooftop`).
 - 2026-12-16: **trial-reel review** ([[reviews/2026-12-16-trials]]): the learner now ranks trials only against trials;
   close__quarters and dylancantor23 post from noon (the 9 am trials did 63 views against 108-117); dylancantor23 gets
   the breakdown, drums first (its drum-first clips do 3x its voice-first ones), 3 posts a day.

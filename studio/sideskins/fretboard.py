@@ -1,10 +1,14 @@
 """`fretboard` (campaign cq_producer): The player's view, close up: a practice pad and a hi-hat on the left (sticks
 coming in from your hands), a bass neck on the right (a fingertip on a fret, the plucked string drawn as a wave). A part
-that is not heard is the instrument at rest under a dim light: sticks laid on the pad, strings straight."""
+that is not heard is the instrument at rest under a dim light: sticks laid on the pad, strings straight. Your own hands
+are in it (fists on the sticks, a fretting hand and a plucking hand on the bass) and, out of focus behind, friends on a
+couch on the left and a friend filming and one listening on the right, moving with their side's part and still when it
+is not heard."""
 import math, os, random
 import numpy as np
 import cv2
 from sideskins import PW, PH, REPO, height, at, shade, confetti
+from sideskins.rehearsal import Look, Figure, push, smooth, motes, _v, unit, rot, P
 
 CAMPAIGN = 'cq_producer'
 # A gig-poster page: tall condensed title, warm black paper, cream ink; each palette is two stage gels.
@@ -41,6 +45,7 @@ class Skin:
     note being played (a new note on every bass hit) and that string vibrating as a wave down to the pickups.
     The one who never stops: a white metronome standing in its half, its arm crossing over on every beat."""
     HAT = (175, 218); PAD = (330, 522); NECK = 810; HAT_HIT = (246, 236); PAD_HIT = (372, 508)
+    ROI = ((300, 0, 540, 420), (544, 0, 1080, 600))
     G1, G2 = (-40, 870), (570, 880)
 
     def __init__(self, seed, cols, egg_side):
@@ -49,12 +54,16 @@ class Skin:
         r.shuffle(shapes[2:]); self.riff = [(min(3, root_s + ds), min(10, f0 + df)) for ds, df in shapes]
         self.metro = (468, 352) if self.side_e == 0 else (992, 352)
         self._st = None
-        base = self._room()
-        self._static(base)
-        rest = base.copy(); self._sticks(rest, None); self._hat(rest, 0.0, 0.0); self._strings(rest, None)
-        self.dark = dim(rest)
+        self.skin = r.choice([(234, 190, 150), (206, 150, 106), (156, 102, 70), (112, 74, 54)]); self.sleeve = r.choice([(40, 42, 52), (110, 44, 52), (52, 78, 110), (64, 90, 70)])
+        self.crowd = [[Figure(Look(r, long=False), 24), Figure(Look(r), 24)], [Figure(Look(r, style='cap'), 22), Figure(Look(r), 22)]]
+        base = self._room(); room = base.copy()
+        self._static(base); self.fg = [(np.abs(base.astype(np.int16) - room).max(-1) > 0)[y0:y1, x0:x1] for (x0, y0, x1, y1) in self.ROI]
         self.pools = (pool(280, 470, 380, cols[0]), pool(810, 430, 380, cols[1]))
+        rest = base.copy(); self._sticks(rest, None); self._hat(rest, 0.0, 0.0); self._strings(rest, None); self._bass_hands(rest, None, 0)
+        for side in (0, 1): self._crowd(rest, room, side, 0, None, False)
+        self.dark = dim(rest)
         self.lit = cv2.add(base, cv2.addWeighted(self.pools[0], 0.34, self.pools[1], 0.34, 0))
+        self.room = room
         self.half = (slice(0, PW // 2), slice(PW // 2, PW))
 
     # ---- the still parts
@@ -132,7 +141,20 @@ class Skin:
         for (g, hit, lift, sc) in ((self.G1, self.HAT_HIT, lifts[0], (150, 110, 44)), (self.G2, self.PAD_HIT, lifts[1], shade(self.cols[0], 0.3))):
             t = (hit[0] + 10 * lift, hit[1] - 150 * lift)
             sh = int(30 * (1 - 0.5 * lift)); cv2.ellipse(img, hit, (sh, max(4, sh // 3)), 0, 0, 360, sc, -1, cv2.LINE_AA)
-            self._stick(img, g, t, 1.0 + 0.25 * lift)
+            self._stick(img, g, t, 1.0 + 0.25 * lift); self._fist(img, g, t, 1.0 + 0.25 * lift)
+
+    def _fist(self, img, g, t, k):
+        """Your hand round the stick, a forearm going off the bottom of the picture."""
+        g = _v(g); t = _v(t); v = unit(t - g); n = _v((-v[1], v[0])); c = g + (t - g) * 0.27
+        cv2.line(img, P(c - v * 20), P(c - v * 400), (12, 8, 8), int(78 * k), cv2.LINE_AA)
+        cv2.line(img, P(c - v * 30), P(c - v * 400), self.sleeve, int(70 * k), cv2.LINE_AA)
+        cv2.line(img, P(c - v * 34), P(c - v * 56), shade(self.skin, 0.85), int(54 * k), cv2.LINE_AA)
+        cv2.ellipse(img, P(c), (int(44 * k), int(36 * k)), math.degrees(math.atan2(v[1], v[0])), 0, 360, shade(self.skin, 0.78), -1, cv2.LINE_AA)
+        cv2.ellipse(img, P(c - n * 3), (int(40 * k), int(32 * k)), math.degrees(math.atan2(v[1], v[0])), 0, 360, self.skin, -1, cv2.LINE_AA)
+        for q in range(4):
+            kn = c + n * 24 * k + v * (-24 + 15 * q) * k; cv2.circle(img, P(kn), int(10 * k), shade(self.skin, 1.08), -1, cv2.LINE_AA)
+            cv2.circle(img, P(kn + n * 3), int(10 * k), shade(self.skin, 0.8), 1, cv2.LINE_AA)
+        th = c - n * 20 * k + v * 10 * k; cv2.line(img, P(th - v * 18 * k), P(th + v * 14 * k), shade(self.skin, 0.95), int(16 * k), cv2.LINE_AA)
 
     def _hat(self, img, tilt, bounce):
         hx, hy = self.HAT; c = (hx, int(hy - bounce))
@@ -166,6 +188,59 @@ class Skin:
             cv2.circle(img, (int(xf), int(yf) + 4), r, (16, 10, 8), -1, cv2.LINE_AA)
             cv2.circle(img, (int(xf), int(yf)), r, play[3], -1, cv2.LINE_AA); cv2.circle(img, (int(xf), int(yf)), r, (250, 246, 240), 3, cv2.LINE_AA)
             cv2.circle(img, (int(xf) - r // 3, int(yf) - r // 3), max(3, r // 4), tuple(int(c + (255 - c) * 0.6) for c in play[3]), -1, cv2.LINE_AA)
+
+    def _bass_hands(self, img, play, i):
+        """The fretting hand round the neck (index finger on the note, the others on the next frets) and the plucking hand
+        by the pickups (its fingers pull the string on the note). play None: both resting."""
+        sk = self.skin; s, f, ring = (play[0], play[1], play[2]) if play else (1, 5, 0.0)
+        yf = self.fret_y(f) - 0.3 * (self.fret_y(f) - self.fret_y(f - 1)); xf = self.string_x(s, yf); xl = self.NECK - self.hw(yf)
+        palm = _v((xl - 40, yf + 34)); arm_end = _v((610, yf + 330))
+        cv2.line(img, P(palm), P(arm_end), (12, 8, 8), 84, cv2.LINE_AA); cv2.line(img, P(palm + _v((-10, 30))), P(arm_end), self.sleeve, 74, cv2.LINE_AA)
+        cv2.ellipse(img, P(palm), (46, 40), 30, 0, 360, shade(sk, 0.8), -1, cv2.LINE_AA); cv2.ellipse(img, P(palm - _v((3, 3))), (42, 36), 30, 0, 360, sk, -1, cv2.LINE_AA)
+        for q in range(3, -1, -1):                                                     # pinky first, the index on top
+            yq = self.fret_y(f + q) - 0.3 * (self.fret_y(f + q) - self.fret_y(f + q - 1)) if q else yf
+            sq = s if q == 0 else min(3, s + (q % 2)); tip = _v((self.string_x(sq, yq), yq)) if play else _v((self.string_x(1 + q % 2, yq) - 6, yq))
+            root = palm + _v((24, -22 + 15 * q)); kn = _v((xl + 4, (root[1] + tip[1]) / 2 - 10))          # over the edge of the neck, then down on the string
+            for a, b in ((root, kn), (kn, tip)):
+                cv2.line(img, P(a), P(b), shade(sk, 0.74), 25 - 2 * (q == 3), cv2.LINE_AA); cv2.line(img, P(a - _v((1, 2))), P(b - _v((1, 2))), sk, 19 - 2 * (q == 3), cv2.LINE_AA)
+            cv2.circle(img, P(kn - _v((1, 3))), 8, shade(sk, 1.1), -1, cv2.LINE_AA)
+            cv2.circle(img, P(tip), 11, shade(sk, 1.06), -1, cv2.LINE_AA)
+        cv2.circle(img, P(_v((xf, yf)) + _v((-2, -2))), 6, shade(sk, 1.25), -1, cv2.LINE_AA)
+        yp = 742; xp = self.string_x(s, yp); pull = 16 * ring * (1 if play else 0)   # the plucking hand
+        ph = _v((xp + 92 - pull, 786))
+        cv2.line(img, P(ph), P(_v((1120, 930))), (12, 8, 8), 86, cv2.LINE_AA); cv2.line(img, P(ph + _v((20, 10))), P(_v((1120, 930))), self.sleeve, 76, cv2.LINE_AA)
+        cv2.ellipse(img, P(ph), (56, 34), -20, 0, 360, shade(sk, 0.8), -1, cv2.LINE_AA); cv2.ellipse(img, P(ph - _v((2, 3))), (52, 30), -20, 0, 360, sk, -1, cv2.LINE_AA)
+        for q, (dx, dy) in enumerate(((-4, 0), (14, 10))):
+            tip = _v((xp - pull * (1 - q * 0.4) + dx, yp + dy))
+            cv2.line(img, P(ph + _v((-20 + 10 * q, -14))), P(tip), shade(sk, 0.78), 24, cv2.LINE_AA); cv2.line(img, P(ph + _v((-20 + 10 * q, -16))), P(tip - _v((1, 2))), sk, 19, cv2.LINE_AA)
+        th = ph + _v((-40, -26)); cv2.line(img, P(th + _v((26, 10))), P(_v((self.string_x(0, 740) - 10, 742))), sk, 20, cv2.LINE_AA)
+
+    def _crowd(self, img, room, side, i, st, live):
+        """Friends behind, out of focus: on the left two on a couch, on the right one filming and one listening. Drawn on
+        the bare room, blurred, and put back only where no instrument is in front."""
+        x0, y0, x1, y1 = self.ROI[side]; bg = room[y0:y1, x0:x1].copy(); key = 'LR'[side]
+        h = height(at(st, key, i, 1)) if live else 0.0; u = at(st, key, i) if live else -1.0; hit = (1 - u) if 0 <= u <= 1 else 0.0
+        sw = 0.0
+        if live:
+            S = self.SL if side == 0 else self.SR; k = int(np.searchsorted(S, i, 'right')) - 1
+            if k >= 0: sw = (1 if k % 2 else -1) * (-1 + 2 * smooth(u * 2.2) if 0 <= u <= 1 else 1.0)
+        if side == 0:
+            cv2.rectangle(bg, (40, 250), (240, 330), (70, 50, 44), -1); cv2.rectangle(bg, (40, 210), (240, 262), (84, 60, 50), -1)
+            for q, F in enumerate(self.crowd[0]):
+                F.pose((92 + 92 * q + 4 * sw, 296 + 3 * h), lean=0.1 * sw * (1 if q else -1), nod=h, seated=True); F.body(bg)
+                for a in (0, 1):
+                    if q == 1 and live: F.arm(bg, a, F.J['sh'][a] + _v(((-1, 1)[a] * 18, -36 - 12 * h)), bend=(-1, 1)[a])
+                    else: F.arm(bg, a, F.J['hp'][a] + _v(((-1, 1)[a] * 10, 10)))
+        else:
+            F, G = self.crowd[1]
+            F.pose((72 + 4 * sw, 330 + 3 * h), lean=0.05 * sw, nod=0.4 * h); F.body(bg)
+            ph = F.J['head'] + _v((0, 34)); F.arm(bg, 0, ph + _v((-8, 6)), bend=1); F.arm(bg, 1, ph + _v((8, 6)), bend=-1)
+            cv2.rectangle(bg, P(ph + _v((-12, -16))), P(ph + _v((12, 14))), (22, 22, 26), -1)
+            G.pose((462 - 5 * sw, 330 + 4 * h), lean=-0.08 * sw, nod=h, tilt=0.4 * sw); G.body(bg)
+            for a in (0, 1): G.arm(bg, a, G.J['hp'][a] + _v(((-1, 1)[a] * 8, 6 - 10 * h)))
+        bg = cv2.GaussianBlur(bg, (0, 0), 3.2)
+        if live and side < 2: bg = cv2.add(bg, cv2.convertScaleAbs(self.pools[side][y0:y1, x0:x1], alpha=0.34))
+        roi = img[y0:y1, x0:x1]; fg = self.fg[side][:, :, None]; img[y0:y1, x0:x1] = np.where(fg, roi, (bg * 0.8).astype(np.uint8))
 
     def _metronome(self, img, ang):
         cx, by = self.metro
@@ -202,6 +277,7 @@ class Skin:
             sl = self.half[side]
             if not st['on'][side]: img[:, sl] = self.dark[:, sl]; continue
             fl = float(st['flash'][side])
+            self._crowd(img, self.room, side, i, st, True)
             if fl > 0.02: img[:, sl] = cv2.addWeighted(img[:, sl], 1.0, self.pools[side][:, sl], 0.5 * fl, 0)
             if side == 0:
                 k, s = self.last(self.SL, i); kp = k if k % 2 == 0 else k - 1; kh = k if k % 2 else k - 1
@@ -219,6 +295,9 @@ class Skin:
                 k, s = self.last(self.SR, i); sn, fr = self.riff[max(0, k) % len(self.riff)]; age = (i - s) / HOPF
                 ring = max(math.exp(-(i - s) / 16.0) if k >= 0 else 0.0, 0.3 * float(st['level'][1]))
                 self._strings(img, (sn, fr, ring, shade(self.cols[1], 0.9 + 0.3 * fl), age if k >= 0 else 1.0), i)
+                self._bass_hands(img, (sn, fr, ring), i)
+            motes(img, self.seed * 3 + side, float(st['t']), (540 * side + 60, 40, 540 * side + 480, 700), shade(self.cols[side], 0.7), 22)
+            if fl > 0.02: img[:, sl] = push(np.ascontiguousarray(img[:, sl]), 0.02 * fl, (270, 430))
         tip = self._metronome(img, self.angle(i, st))
         confetti(img, st, self.cols, self.seed)
         return img
