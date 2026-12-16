@@ -150,9 +150,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-89037f43-672f-4164-8608-e6db43c48ba7",
           "last_error": null,
           "scheduled_for": "2026-12-17T14:47:00-05:00"
         }
@@ -161,7 +161,7 @@
         "instagram": "open data, drawn to a song\n🎧 Myth of Sisyphus – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
