@@ -179,6 +179,48 @@
     "calm",
     "blizzard"
    ]
+  },
+  "sides": {
+   "skin": [
+    "balls",
+    "bars",
+    "cinema",
+    "daw",
+    "dish",
+    "dots",
+    "earth",
+    "fretboard",
+    "glitch",
+    "jam",
+    "looper",
+    "pads",
+    "pixels",
+    "psy",
+    "rehearsal",
+    "skyline",
+    "tape",
+    "terminal",
+    "tinycode",
+    "vhs",
+    "sprouts"
+   ],
+   "palette": [
+    "candy",
+    "royal",
+    "siren"
+   ],
+   "egg": [
+    "right",
+    "left"
+   ],
+   "script": [
+    "choose",
+    "go"
+   ],
+   "game": [
+    "parts",
+    "filter"
+   ]
   }
  },
  "nightly": [
@@ -4966,6 +5008,215 @@
    },
    "lyrics_proven": true,
    "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_sides_578151.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "sides",
+   "seed": 578151,
+   "window": [
+    114.39,
+    129.82
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again: pick a side.",
+    "window": [
+     115.07,
+     142.49
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      51
+     ],
+     [
+      "left",
+      51,
+      206
+     ],
+     [
+      "right",
+      206,
+      360
+     ],
+     [
+      "swap2",
+      360,
+      463
+     ],
+     [
+      "swap1",
+      463,
+      514
+     ],
+     [
+      "count",
+      514,
+      566
+     ],
+     [
+      "all",
+      566,
+      822
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "left",
+    "hits": "stems",
+    "lift_db": {
+     "drums": -1.2,
+     "bass": 4.0
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "balls",
+    "palette": "siren",
+    "egg": "left",
+    "script": "choose",
+    "game": "parts",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "prologue",
+   "file": "prologue_s03_physics_244150.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "physics",
+   "seed": 244150,
+   "window": [
+    78.37,
+    84.92
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "rings",
+    "hits": "kick",
+    "palette": "ice",
+    "trail": "ribbon",
+    "hook": "song",
+    "opener": "none",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.61,
+    "bass": 0.71,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_fluid_578330.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "fluid",
+   "seed": 578330,
+   "window": [
+    123.59,
+    132.76
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a guitar to the brim?",
+    "hook_mode": "hold"
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "guitar",
+    "paint": "neon",
+    "opener": "punch",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.76,
+    "bass": 0.41,
+    "other": 0.31
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_marble_338446.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "marble",
+   "seed": 338446,
+   "window": [
+    83.11,
+    94.57
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "animal": "bear",
+    "board": "slate",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.27,
+    "bass": 0.29,
+    "other": 0.95
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_smoke_403190.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "smoke",
+   "seed": 403190,
+   "window": [
+    53.11,
+    64.57
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "palette": "ash",
+    "snow": "calm",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.9,
+    "bass": 0.17,
+    "other": 0.32
+   },
+   "lyrics_proven": false
   }
  ],
  "odds": {
@@ -5077,6 +5328,12 @@
    "snow": {
     "calm": 2.0,
     "blizzard": 1.0
+   }
+  },
+  "sides": {
+   "game": {
+    "parts": 3.0,
+    "filter": 1.0
    }
   }
  },
@@ -5250,6 +5507,48 @@
    "snow": [
     "calm",
     "blizzard"
+   ]
+  },
+  "sides": {
+   "skin": [
+    "balls",
+    "bars",
+    "cinema",
+    "daw",
+    "dish",
+    "dots",
+    "earth",
+    "fretboard",
+    "glitch",
+    "jam",
+    "looper",
+    "pads",
+    "pixels",
+    "psy",
+    "rehearsal",
+    "skyline",
+    "tape",
+    "terminal",
+    "tinycode",
+    "vhs",
+    "sprouts"
+   ],
+   "palette": [
+    "candy",
+    "royal",
+    "siren"
+   ],
+   "egg": [
+    "right",
+    "left"
+   ],
+   "script": [
+    "choose",
+    "go"
+   ],
+   "game": [
+    "parts",
+    "filter"
    ]
   }
  }
