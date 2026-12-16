@@ -20639,6 +20639,577 @@
     "other": 0.32
    },
    "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_band_766378.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "band",
+   "seed": 766378,
+   "window": [
+    25.8,
+    48.27
+   ],
+   "plan": {
+    "wall": "plasma",
+    "acc": [
+     193,
+     91,
+     141
+    ],
+    "theme": "pink",
+    "bg": [
+     160,
+     60,
+     110
+    ],
+    "segs": [
+     [
+      26.15,
+      "face+paint",
+      0,
+      [
+       "pip",
+       "pipwave"
+      ]
+     ],
+     [
+      27.63,
+      "face+wave",
+      1,
+      [
+       "track",
+       "pip",
+       "pipwave"
+      ]
+     ],
+     [
+      29.23,
+      "face+cmd",
+      2,
+      [
+       "track",
+       "trail"
+      ]
+     ],
+     [
+      30.41,
+      "face+pic|/home/runner/work/ugc-factory/ugc-factory/studio/photos/546bd122060ae166.jpg|lowres",
+      3,
+      [
+       "pip",
+       "stamp"
+      ]
+     ],
+     [
+      31.35,
+      "cmd",
+      4,
+      [
+       "trail",
+       "track",
+       "invert",
+       "pipwave"
+      ]
+     ],
+     [
+      32.81,
+      "face+player",
+      5,
+      [
+       "trail",
+       "track",
+       "pip",
+       "pipwave"
+      ]
+     ],
+     [
+      33.79,
+      "face+notepad",
+      6,
+      [
+       "invert",
+       "pip",
+       "pipwave"
+      ]
+     ],
+     [
+      35.83,
+      "pic|/home/runner/work/ugc-factory/ugc-factory/studio/photos/95a9749b795c6507.jpg|crt",
+      7,
+      [
+       "pipwave",
+       "stamp"
+      ]
+     ],
+     [
+      37.33,
+      "face+paint",
+      8,
+      [
+       "trail",
+       "track",
+       "invert",
+       "pipwave",
+       "stamp"
+      ]
+     ],
+     [
+      38.03,
+      "wave",
+      8,
+      [
+       "pipwave",
+       "stamp"
+      ]
+     ],
+     [
+      39.87,
+      "face+paint",
+      9,
+      [
+       "trail",
+       "track"
+      ]
+     ],
+     [
+      41.29,
+      "face+wave",
+      10,
+      [
+       "trail",
+       "invert",
+       "stamp"
+      ]
+     ],
+     [
+      43.31,
+      "face+pic|/home/runner/work/ugc-factory/ugc-factory/studio/photos/815cfaa0ba8bcfa6.jpg|lowres",
+      11,
+      [
+       "trail",
+       "invert",
+       "pipwave"
+      ]
+     ],
+     [
+      44.55,
+      "face+paint",
+      12,
+      [
+       "trail",
+       "track"
+      ]
+     ],
+     [
+      46.43,
+      "face+player",
+      13,
+      [
+       "track",
+       "invert",
+       "pip"
+      ]
+     ],
+     [
+      47.97,
+      "face+pic|/home/runner/work/ugc-factory/ugc-factory/studio/photos/0c2d851f720b8e0b.jpg|gif",
+      14,
+      [
+       "track",
+       "invert"
+      ]
+     ]
+    ],
+    "punch": 0.02,
+    "scan": false,
+    "chroma": 2,
+    "chrome": "mac",
+    "caption": "inter",
+    "hook": "an album about college, in 15 lessons",
+    "hook_angle": "statement",
+    "hook_mode": "flash",
+    "faces": true,
+    "face_block": 7
+   },
+   "knobs": {
+    "theme": "pink",
+    "pictures": "0.6",
+    "wall": "plasma",
+    "punch": "0.02",
+    "scan": "false",
+    "chroma": "2",
+    "chrome": "mac",
+    "caption": "inter",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.91,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "fixation",
+   "file": "fixation_fixation_a1-1_lofi_487200.mp4",
+   "song": "fixation",
+   "section": "fixation_a1-1",
+   "style": "lofi",
+   "seed": 487200,
+   "window": [
+    78.54,
+    94.54
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     78.54,
+     94.54
+    ],
+    "scenes": [
+     "rainbow",
+     "pop",
+     "flat",
+     "rainbow",
+     "split"
+    ],
+    "people": [
+     "a",
+     "b"
+    ],
+    "footage": [
+     "fixation_a1",
+     "fixation_b1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "chrome": "win95",
+    "wall": "plasma",
+    "theme": "wine",
+    "pop": "1",
+    "tint": "0.4",
+    "pace": "2",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.98,
+    "drums": 0.89,
+    "bass": 0.53,
+    "other": 0.43
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "fixation_a1",
+    "fixation_b1"
+   ],
+   "segments": [
+    [
+     "fixation_a1",
+     78.54,
+     94.61
+    ],
+    [
+     "fixation_b1",
+     92.27,
+     94.61
+    ]
+   ],
+   "clip": "hook_28.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_cursor_114829.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "cursor",
+   "seed": 114829,
+   "window": [
+    55.58,
+    77.49
+   ],
+   "plan": {
+    "hook": "",
+    "worlds": [
+     "cube",
+     "cube",
+     "cube",
+     "cube",
+     "cube",
+     "cube",
+     "cube",
+     "cube"
+    ]
+   },
+   "knobs": {
+    "world": "cube",
+    "glow": "purple",
+    "cursor": "arrows",
+    "drift": "0.6",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "notta_problem",
+   "file": "notta-problem_notta_a1-3_cutout_206629.mp4",
+   "song": "notta-problem",
+   "section": "notta_a1-3",
+   "style": "cutout",
+   "seed": 206629,
+   "window": [
+    123.69,
+    139.69
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     123.69,
+     139.69
+    ],
+    "scenes": [
+     "echo",
+     "echo",
+     "echo",
+     "big",
+     "echo",
+     "echo",
+     "echo",
+     "echo"
+    ],
+    "people": [
+     "a"
+    ],
+    "footage": [
+     "notta_a1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "stage": "echo",
+    "palette": "acid",
+    "trip": "melt",
+    "outline": "14",
+    "words": "none",
+    "bg": "color",
+    "tone": "soft",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.8,
+    "bass": 0.37,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "notta_a1"
+   ],
+   "segments": [
+    [
+     "notta_a1",
+     123.24,
+     139.76
+    ]
+   ],
+   "clip": "hook_32.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_mv_728596.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "mv",
+   "seed": 728596,
+   "window": [
+    165.08,
+    182.04
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     192.83,
+     209.79
+    ],
+    "footage": [
+     "montage"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "frame": "square",
+    "words": "line",
+    "grade": "mono",
+    "punch": "1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "mv:montage"
+   ],
+   "segments": [
+    [
+     "mv:montage",
+     192.83,
+     209.79
+    ]
+   ],
+   "clip": "hook_45.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "talk",
+   "file": "talk_s04_breakdown_8630.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "breakdown",
+   "seed": 8630,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": {
+    "caption": "Talk, one part at a time.",
+    "window": [
+     80.04,
+     99.71
+    ],
+    "parts": [
+     "BASS",
+     "DRUMS"
+    ],
+    "hits": "project",
+    "lift_db": {
+     "BASS": 7.1,
+     "DRUMS": -1.1
+    }
+   },
+   "knobs": {
+    "ask": "apart",
+    "accent": "ember",
+    "look": "stage",
+    "order": "bass-drums-vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_sides_700461.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "sides",
+   "seed": 700461,
+   "window": [
+    213.49,
+    225.34
+   ],
+   "plan": {
+    "caption": "Evil Close Quarters: pick a side.",
+    "window": [
+     48.75,
+     73.94
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      89
+     ],
+     [
+      "left",
+      89,
+      222
+     ],
+     [
+      "right",
+      222,
+      356
+     ],
+     [
+      "swap2",
+      356,
+      444
+     ],
+     [
+      "swap1",
+      444,
+      489
+     ],
+     [
+      "count",
+      489,
+      533
+     ],
+     [
+      "all",
+      533,
+      756
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": 3.5,
+     "bass": -2.0
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "jam",
+    "palette": "bubblegum",
+    "egg": "right",
+    "script": "go",
+    "game": "parts",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.63,
+    "bass": 0.78,
+    "other": 0.57
+   },
+   "lyrics_proven": false
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -20857,6 +21428,47 @@
     "bass-drums-vocals",
     "drums-vocals-bass",
     "vocals-drums-bass"
+   ]
+  },
+  "sides": {
+   "skin": [
+    "balls",
+    "bars",
+    "cinema",
+    "daw",
+    "dish",
+    "dots",
+    "earth",
+    "fretboard",
+    "glitch",
+    "jam",
+    "looper",
+    "pads",
+    "pixels",
+    "psy",
+    "rehearsal",
+    "skyline",
+    "tape",
+    "terminal",
+    "tinycode",
+    "vhs",
+    "sprouts"
+   ],
+   "palette": [
+    "bubblegum",
+    "garage",
+    "sunset"
+   ],
+   "egg": [
+    "right",
+    "left"
+   ],
+   "script": [
+    "choose",
+    "go"
+   ],
+   "game": [
+    "parts"
    ]
   }
  },
@@ -21158,6 +21770,47 @@
     "bass-drums-vocals",
     "drums-vocals-bass",
     "vocals-drums-bass"
+   ]
+  },
+  "sides": {
+   "skin": [
+    "balls",
+    "bars",
+    "cinema",
+    "daw",
+    "dish",
+    "dots",
+    "earth",
+    "fretboard",
+    "glitch",
+    "jam",
+    "looper",
+    "pads",
+    "pixels",
+    "psy",
+    "rehearsal",
+    "skyline",
+    "tape",
+    "terminal",
+    "tinycode",
+    "vhs",
+    "sprouts"
+   ],
+   "palette": [
+    "bubblegum",
+    "garage",
+    "sunset"
+   ],
+   "egg": [
+    "right",
+    "left"
+   ],
+   "script": [
+    "choose",
+    "go"
+   ],
+   "game": [
+    "parts"
    ]
   }
  }
