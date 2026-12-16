@@ -380,7 +380,7 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
@@ -391,7 +391,7 @@
         "instagram": "try to see it the other way. now try to stop\noptical illusion · visual illusion · perception · illusions\n🎧 Fixation – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Fixation: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
