@@ -36,12 +36,22 @@
       "first_comment": "song: Talk by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "glitch_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-17T12:38:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "watch the freeze twice. one of them keeps going\n🎧 Talk – @close__quarters #glitchart #datamosh #glitch #experimentalvideo #rhythm\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
