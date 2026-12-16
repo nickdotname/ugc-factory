@@ -40,9 +40,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-19400761-4804-4cec-a916-7e64cc8dda1e",
           "last_error": null,
           "scheduled_for": "2026-12-16T19:50:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "Full Ride with parts muted, then all of it\nFull Ride – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nstream Full Ride: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
