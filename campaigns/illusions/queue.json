@@ -494,9 +494,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-339e0983-1ffa-4636-9bf1-d3aee0727841",
           "last_error": null,
           "scheduled_for": "2026-12-16T22:20:00-05:00"
         }
@@ -505,7 +505,7 @@
         "instagram": "it is doing exactly one thing. count how many you see\n[ames window] [rotating trapezoid] [optical illusion] [perception]\n🎧 Hair of the Dog – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Hair of the Dog"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
