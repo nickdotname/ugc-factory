@@ -40,9 +40,9 @@
         {
           "account": "fourier_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-5d654cec-839c-4ced-a890-3795960ee99c",
           "last_error": null,
           "scheduled_for": "2026-12-16T12:52:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "two circles make a blob. a hundred and fifty make a country\n🎧 Fixation – @close__quarters #geography #maps #fourier #mathart #countries\n\nFixation is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
