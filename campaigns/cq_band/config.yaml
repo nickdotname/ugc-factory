@@ -57,7 +57,7 @@ accounts:
 posting:
   posts_per_day: 4 # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-15: + the breakdown (lofi 1, cover_band 1, breakdown 1). 2026-12-08 (Dylan, after the samples): + 1 ASCII cover-art trial reel a day (cover_band). 1 from the 2026-12-06 review: every style ~110 views; one automated post a day (Dylan adds filmed posts). 4 until 12-06: lofi 1 + cutout 1 + cursor 1 + mv 1 a day (2026-11-28 review; mv posts as trial reels); 3 from 11-26, 8 before
   cover_at_sec: 0          # the grid cover: frame 0 is a face by design (docs/brain/styles.md, band styles); the auto pick (src/cover.py) is for the niche pages
-  start_hour: 9
+  start_hour: 12           # 9 until 2026-12-16: the 9 am slot's trials got a median 63 views against 108-117 later (n=11; docs/brain/reviews/2026-12-16-trials.md)
   end_hour: 23
   max_buffer_queue: 10
   max_backlog_days: 1

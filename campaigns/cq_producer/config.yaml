@@ -62,8 +62,8 @@ accounts:
   names: [dylancantor23_ig]
 
 posting:
-  posts_per_day: 2 # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").              # 2026-12-06 review (median 38): ~1 automated a day, Dylan adds filmed posts. 3 until 12-06; 8 until 2026-11-25 (see studio/nightly.yaml)
-  start_hour: 9
+  posts_per_day: 3 # 2026-12-16: + 1 breakdown (the song taken apart; the page's drum-first producer clips do 3x its vocal-first ones). # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").              # 2026-12-06 review (median 38): ~1 automated a day, Dylan adds filmed posts. 3 until 12-06; 8 until 2026-11-25 (see studio/nightly.yaml)
+  start_hour: 12           # 9 until 2026-12-16 (as on close__quarters: the morning slot is the page's weakest)
   end_hour: 23
   max_buffer_queue: 10
   max_backlog_days: 1
