@@ -95,9 +95,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f51cadc8-f7da-402a-84f5-e17084ba1841",
           "last_error": null,
           "scheduled_for": "2026-12-17T12:35:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "one snapshot of the planet, set to music\n🎧 Talk – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
