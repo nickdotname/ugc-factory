@@ -95,9 +95,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-26fab8a5-aad4-4e7f-8db5-8db262bd3caf",
           "last_error": null,
           "scheduled_for": "2026-12-16T16:06:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "this is why your code is slow\n🎧 Talk – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
