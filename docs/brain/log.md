@@ -2,6 +2,8 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: **magic-eye pictures no longer tear** (`depth_video.py`; Dylan: the "7" post did not work): sloped
+  sides and blended copies instead of cliffs; kinds renamed `mesa`/`dome`, old `flat`/`round` retired ([[traps]]).
 - 2026-12-15: **plan for the pages that ran dry** ([[reviews/2026-12-15-stalled-pages]]): every stalled page depends on
   finite or re-used footage; each keeps its niche and gets generated content (rubber-hose cartoons in code, text
   threads, drawn start screens, "now free to use" for 1 January, drawn Rocket League replays).
