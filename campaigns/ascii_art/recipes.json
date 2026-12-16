@@ -106,6 +106,47 @@
     "print",
     "typed"
    ]
+  },
+  "sides": {
+   "skin": [
+    "balls",
+    "bars",
+    "cinema",
+    "daw",
+    "dish",
+    "dots",
+    "earth",
+    "fretboard",
+    "glitch",
+    "jam",
+    "looper",
+    "pads",
+    "pixels",
+    "psy",
+    "rehearsal",
+    "skyline",
+    "tape",
+    "terminal",
+    "tinycode",
+    "vhs",
+    "sprouts"
+   ],
+   "palette": [
+    "phosphor",
+    "tube"
+   ],
+   "egg": [
+    "right",
+    "left"
+   ],
+   "script": [
+    "choose",
+    "go"
+   ],
+   "game": [
+    "parts",
+    "filter"
+   ]
   }
  },
  "nightly": [
@@ -4471,6 +4512,168 @@
    },
    "lyrics_proven": true,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "suspended",
+   "file": "suspended_s01_sides_431610.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "sides",
+   "seed": 431610,
+   "window": [
+    20.95,
+    27.1
+   ],
+   "plan": {
+    "caption": "Suspended: pick a side.",
+    "window": [
+     107.74,
+     132.36
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      46
+     ],
+     [
+      "left",
+      46,
+      185
+     ],
+     [
+      "right",
+      185,
+      323
+     ],
+     [
+      "swap2",
+      323,
+      415
+     ],
+     [
+      "swap1",
+      415,
+      462
+     ],
+     [
+      "count",
+      462,
+      508
+     ],
+     [
+      "all",
+      508,
+      738
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "left",
+    "hits": "project",
+    "lift_db": {
+     "drums": -0.5,
+     "bass": 9.4
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "terminal",
+    "palette": "phosphor",
+    "egg": "left",
+    "script": "go",
+    "game": "parts",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.85,
+    "bass": 0.51,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_ascii_262097.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "ascii",
+   "seed": 262097,
+   "window": [
+    52.71,
+    64.78
+   ],
+   "plan": {
+    "looks": {
+     "hoops_paint": "blue",
+     "hoops_wall": "brick",
+     "pixel_camera": "right",
+     "pixel_zoom": "wide"
+    }
+   },
+   "knobs": {
+    "scene": "hoops",
+    "pixel_cuts": "none",
+    "pixel_sky": "night",
+    "pixel_weather": "snow",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.52,
+    "bass": 0.23,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "full_ride",
+   "file": "full-ride_s01_cover_ascii_731752.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 731752,
+   "window": [
+    7.58,
+    29.27
+   ],
+   "plan": {
+    "window": [
+     7.58,
+     22.87
+    ],
+    "piece": "crossing",
+    "band": false,
+    "trial": true,
+    "title": "Crossing",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "crossing",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.67,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -4533,6 +4736,8 @@
    },
    "credit": {
     "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
     "none": 1.0
    }
   },
@@ -4551,6 +4756,12 @@
     "wave": 4.0,
     "earthrise": 4.0,
     "nighttrain": 8.0
+   }
+  },
+  "sides": {
+   "game": {
+    "parts": 3.0,
+    "filter": 1.0
    }
   }
  },
@@ -4628,6 +4839,8 @@
    ],
    "credit": [
     "persistent",
+    "end",
+    "both",
     "none"
    ]
   },
@@ -4651,6 +4864,47 @@
     "none",
     "print",
     "typed"
+   ]
+  },
+  "sides": {
+   "skin": [
+    "balls",
+    "bars",
+    "cinema",
+    "daw",
+    "dish",
+    "dots",
+    "earth",
+    "fretboard",
+    "glitch",
+    "jam",
+    "looper",
+    "pads",
+    "pixels",
+    "psy",
+    "rehearsal",
+    "skyline",
+    "tape",
+    "terminal",
+    "tinycode",
+    "vhs",
+    "sprouts"
+   ],
+   "palette": [
+    "phosphor",
+    "tube"
+   ],
+   "egg": [
+    "right",
+    "left"
+   ],
+   "script": [
+    "choose",
+    "go"
+   ],
+   "game": [
+    "parts",
+    "filter"
    ]
   }
  }
