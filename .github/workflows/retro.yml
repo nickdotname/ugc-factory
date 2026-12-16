@@ -77,4 +77,4 @@ jobs:
           git add studio/retro/index.json 2>/dev/null || exit 0
           git diff --cached --quiet && exit 0
           git commit -q -m "retro library: new clips [skip ci]"
-          for i in 1 2 3 4 5; do git pull -q --rebase -X theirs origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && break; git rebase --abort 2>/dev/null; sleep 5; done
+          for i in 1 2 3 4 5; do git pull -q --rebase -X theirs origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && break; git rebase --abort 2>/dev/null || true; sleep 5; done

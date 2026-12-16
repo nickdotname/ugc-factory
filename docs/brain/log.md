@@ -2,6 +2,13 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: **trial-reel review** ([[reviews/2026-12-16-trials]]): the learner now ranks trials only against trials;
+  close__quarters and dylancantor23 post from noon (the 9 am trials did 63 views against 108-117); dylancantor23 gets
+  the breakdown, drums first (its drum-first clips do 3x its voice-first ones), 3 posts a day.
+- 2026-12-16: **trial lanes now apply to old stock**: physics.bounce.lab's marble and smoke and three cover_ascii scenes
+  on ascii.terminal.dreams went out as normal reels, because a clip was booked as a trial only if its recipe carried
+  plan.trial (set at render, so stock made before the lane had none). `src/cli.py _trial_clips` now also reads the
+  target's `trial:` from nightly.yaml when it books. Still open: studio/learn.py scores trials against normal reels.
 - 2026-12-16: **`sides` live on 15 pages** (one a night each, +1 posts_per_day, trial lane where there is one), six jamming
   skins for the band's pages (rehearsal, jam, looper, pads on close__quarters; fretboard, tape, daw on dylancantor23),
   a second game (`game: filter`, lows against highs). studio.yml's concurrency is now per campaign, so runs dispatched for

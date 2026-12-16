@@ -152,6 +152,12 @@ targets:
     per_night: 1
     join: 20
     trial: true
+  - campaign: cq_producer   # dylancantor23, 2026-12-16 (review of the trial reels): the breakdown here too. The page's producer
+    style: breakdown          # clips that start on the drums do 63 views against 20 for the voice first, so drums lead.
+    per_night: 1
+    join: 20
+    retire: {look: [sprouts]}
+    mix: {order: {drums-bass-vocals: 1}}
   - campaign: cq_producer   # dylancantor23: the same music-video clips (band footage is allowed here), as trial reels
     style: mv
     per_night: 0               # 1 from 2026-11-28 to 12-06; dylancantor23 is 1 a day now (producer), this stock stays bookable
