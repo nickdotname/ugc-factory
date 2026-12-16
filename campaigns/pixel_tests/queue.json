@@ -209,9 +209,9 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9131f17b-88f3-4294-a83a-4553c5e10852",
           "last_error": null,
           "scheduled_for": "2026-12-16T21:43:00-05:00"
         }
@@ -220,7 +220,7 @@
         "instagram": "sound on. the drums tell you which one is wrong\n🎧 Suspended – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference\n\nSuspended is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
