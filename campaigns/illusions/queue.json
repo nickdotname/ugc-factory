@@ -152,18 +152,18 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-17T12:20:00-05:00"
         }
       ],
       "captions": {
         "instagram": "from one angle the two ends line up, so your eye joins them. turn the camera and they are far apart\n🎧 Evil Close Quarters – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
