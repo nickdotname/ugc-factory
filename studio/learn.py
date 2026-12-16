@@ -269,7 +269,69 @@ def learn(camp, zone, now, trials=None):
     if retired:
         text.append('**retired** (no longer chosen: %d posts clearly below typical, or %d posts under the campaign\'s 25th percentile, %.2f)' % (MIN_RETIRE, MIN_RETIRE_LOW, q25))
         text += ['- %s: %s' % (d, ', '.join(o)) for d, o in sorted(retired.items())] + ['']
-    return dict(posts=len(rows), waiting=young, typical_views=med([r[0]['views'] for r in rows]), weights=weights, stats=stats, retired=retired), text
+    return dict(posts=len(rows), waiting=young, typical_views=med([r[0]['views'] for r in rows]), weights=weights, stats=stats, retired=retired,
+                styles=style_table(rows, score, born(rec, now))), text
+
+
+def born(rec, now):
+    """style -> days since the page first made it (recipes.json), the age an experiment is judged by."""
+    out = {}
+    for e in (rec.get('nightly') or []):
+        try: d = datetime.date.fromisoformat(str(e.get('date'))[:10])
+        except ValueError: continue
+        st = e.get('style')
+        if st: out[st] = min(out.get(st, d), d)
+    return {st: (now.date() - d).days for st, d in out.items()}
+
+
+def style_table(rows, score, age_of=None):
+    """style -> {'trial'|'normal': {n, views (median), sends (per 1,000 reached, mean), done (median completion), score
+    (mean), first (age in days of its oldest post)}}: what the experiment board compares (EXPERIMENTS.md)."""
+    med = lambda xs: statistics.median(xs) if xs else None
+    out = {}
+    for (n, opts), sc in zip(rows, score):
+        st = opts.get('style')
+        if not st: continue
+        g = out.setdefault(st, {}).setdefault('trial' if n.get('trial') else 'normal', dict(v=[], s=[], d=[], sc=[], age=[]))
+        g['v'].append(n['views']); g['s'].append(1000 * (n.get('sends') or 0.0)); g['sc'].append(sc); g['age'].append(n.get('age', 0))
+        if n.get('done') is not None: g['d'].append(n['done'])
+    age_of = age_of or {}
+    return {st: {lane: dict(n=len(g['v']), views=med(g['v']), sends=round(sum(g['s']) / len(g['s']), 2), done=med(g['d']), score=round(sum(g['sc']) / len(g['sc']), 3),
+                            first=age_of.get(st, round(max(g['age']), 1)))
+                 for lane, g in lanes.items()} for st, lanes in out.items()}
+
+
+EXP_MIN, EXP_WIN, EXP_LOSE = 5, 1.3, 0.6      # posts before a verdict; median views against the page's established styles, same lane
+
+
+def experiments(cfg, campaigns):
+    """The experiment board (2026-12-16, Dylan: "make the experimenting with formats very smart and test well"). Every
+    style on a page against the page's other styles in the same lane (trials against trials: a trial reaches only
+    non-followers), median views. After EXP_MIN posts a style is `winning` at EXP_WIN x the others' median or better,
+    `losing` at EXP_LOSE x or worse, else `level`; under EXP_MIN it is `running`. Styles the page started within 21 days
+    (or a target marked `experiment: true`) are flagged `new`. Sends per 1,000 are shown but too sparse to decide on.
+    Nothing is changed by this: the verdicts are for the operator and the daily review."""
+    marked = {(t['campaign'], t['style']) for t in cfg['targets'] if t.get('experiment')}
+    rows, board = [], {}
+    for camp, res in sorted(campaigns.items()):
+        styles = res.get('styles') or {}
+        for st, lanes in sorted(styles.items()):
+            for lane, a in sorted(lanes.items()):
+                others = [l2[lane] for s2, l2 in styles.items() if s2 != st and l2.get(lane) and l2[lane]['n'] >= 2]
+                bv = statistics.median([b['views'] for b in others]) if others else None
+                ratio = (a['views'] / bv) if (bv and a['views'] is not None) else None
+                if a['n'] < EXP_MIN or ratio is None: verdict = 'running'
+                elif ratio >= EXP_WIN: verdict = 'winning'
+                elif ratio <= EXP_LOSE: verdict = 'losing'
+                else: verdict = 'level'
+                new = (camp, st) in marked or (a.get('first') is not None and a['first'] <= 21)
+                board.setdefault(camp, {})['%s/%s' % (st, lane)] = dict(a, base_views=bv, ratio=None if ratio is None else round(ratio, 2), verdict=verdict, new=new)
+                rows.append('| %s | %s%s | %s | %d | %s | %s | %s | %s | **%s** |' % (camp, st, ' (new)' if new else '', lane, a['n'], a['views'], bv, '-' if ratio is None else '%.2fx' % ratio, a['sends'], verdict))
+    text = ['# Experiments', '', 'Updated by studio/learn.py. Each style against the page\'s other styles in the same lane (median views; trials',
+            'against trials). A verdict needs %d posts: winning is %.1fx the others or better, losing %.1fx or worse. (new) = started within' % (EXP_MIN, EXP_WIN, EXP_LOSE),
+            '21 days or marked `experiment: true` in nightly.yaml.', '',
+            '| page | style | lane | posts | median views | others | ratio | sends/1k | verdict |', '|---|---|---|---|---|---|---|---|---|'] + (rows or ['| none yet | | | | | | | | |'])
+    return board, text
 
 
 LINK_NAMES = {'cq': 'close__quarters', 'dc': 'dylancantor23', 'psy': 'psychedelic.station', 'nostalgia': 'nostalgia.hub.vhs',
@@ -323,6 +385,9 @@ def main():
         note = ['Ranked on %s.' % ', '.join('%s (%d%%)' % (NAMES[k], round(v * 100)) for k, v in mix), ''] if mix else []
         lines += ['## %s' % camp, ''] + note + text
     lines += clicks(now)
+    board, etext = experiments(cfg, out['campaigns'])
+    json.dump(dict(updated=out['updated'], board=board), open(os.path.join(HERE, 'experiments.json'), 'w'), indent=1)
+    open(os.path.join(HERE, 'EXPERIMENTS.md'), 'w').write('\n'.join(etext) + '\n')
     json.dump(out, open(os.path.join(HERE, 'weights.json'), 'w'), indent=1)
     open(os.path.join(HERE, 'LEARNED.md'), 'w').write('\n'.join(lines) + '\n')
     print('\n'.join(lines))

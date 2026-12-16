@@ -505,3 +505,104 @@ After a reel Dylan sent (2026-12-15, "a font that AI can't read"), measured firs
   move 0.98 and the letters theirs 0.99, and still 0.94 / 0.95 after a 720p re-encode at 1.8 Mbit/s.
 - It gets more bits than other styles (CRF 20, up to 14 Mbit/s): a starved encoder smears grain.
 
+
+## Five "sand garden" formats for the quiet pages (built 2026-12-16, no targets until Dylan has seen the samples)
+Dylan: "fourier, earth data live, retro vibes arcade, nostalgia hub, and psychedelic could all experiment with more
+formats that could potentially be their new format (the same way digital petri dish started to perform way better with
+the sand videos)". Each keeps the page's niche and look, and is one continuous process readable on frame 0, with a
+payoff at the end and a seam-free loop (the last 9 frames fade into frame 0, or the clock lands exactly on it). Why each:
+[[reviews/2026-12-16-page-formats]]. All in WHOLE (cut to their own beats), in tests/test_opener.py ASKED, each with a
+`tests/test_<style>.py` and a caption bank `captions/<style>.txt`.
+- **defrag** (`studio/defrag_video.py`, nostalgia.hub.vhs): our own 90s-style window "Defragmenting Drive C" (no product
+  name or logo) over a teal desktop; a made-up drive of 1,036 cells, files broken into runs of 1-5 and shuffled; the
+  walk goes from the first cell and fetches each wrong cell's right block from further on (a swap, both blocks fly with a
+  lift and a shadow, a white flash on landing), the walk's head a red frame. Moves are spread by the beat grid, many at
+  the start of each beat. Percent and the segmented bar are counted from the grid. Ends on "Defragmentation is
+  complete." with an OK box over the free space, then fades into frame 0. Knobs `look` rainbow (a colour a file: the
+  finished drive is a spectrum) 2 : classic (blue / dark blue / white) 1, `files` few/many, `words` line 2 : none 1
+  (a mood line at y 280). ~0.05 s a frame.
+- **harmo** (`studio/harmo_video.py`, psychedelic.station): a harmonograph. Two rotary (gimbal) pendulums, x and y each
+  the sum of two damped sines; the main one swings `SWINGS` = 3 times a beat, the second at `ratio` (1:2, 1:3, 1:1)
+  detuned 1.4-2.4 turns over the video so the figure precesses; damping takes it to 15% when the pen rests (1.4 s before
+  the end). Thin additive neon lines with a quarter-size glow, ink stepping hue each beat (`palette` acid, neon, sunset,
+  ice), the pen flaring on kicks. 2:3, 3:4 and 3:5 were tried and dropped: tangles, not figures. ~0.13 s a frame.
+- **track** (`studio/track_video.py`, earth.data.live): one day of the ISS on a turning globe (orthographic, north pole
+  tilted 24 degrees toward us, Natural Earth 1:110m land on a 4096 x 2048 texture). A circular orbit at 51.6 degrees,
+  92.9 min a lap, the Earth turning once a sidereal day, the plane drifting -5 degrees a day: 15.5 laps, each equator
+  crossing ~23.6 degrees west of the last. A lap is a whole number of beats, so each northward crossing is on a beat;
+  the track is painted onto the texture (a colour a lap with `ink` rainbow, one colour with single), the orbit ring
+  stays fixed in space, the station a glowing dot on it with a line to the ground. Clock "HH h MM min", "lap N of 15.5",
+  then "24 hours / 15.5 laps / every lap between 51.6 N and 51.6 S". `palette` night 2 : blueprint 1 : paper 1. Works
+  offline (no TLE needed). ~0.24 s a frame.
+- **morph** (`studio/morph_video.py`, fourier.reveal): the same 60 Fourier circles (k = -30..30) draw a country for two
+  turns of the pen (a turn = two beats), then over two more turns its coefficients slide (smoothstep) to the next
+  country's, start points aligned to the previous outline; 2-4 countries from reveal's EASY list, the last morphing back
+  into the first so frame n is frame 0 (exact loop). Frame 0 is one turn into the first hold: the outline drawn and named.
+  Top: "the same 60 circles / draw every country", "only their sizes change". Knobs `country` (the first; the subject)
+  and `palette` (reveal's). ~0.17 s a frame.
+- **brick** (`studio/brick_video.py`, retro.vibes.arcade, paused page): a pixel brick breaker at 270 x 480 shown at 4x
+  with scanlines, our own 5x7 font. Scripted: the ball leaves the paddle on every beat, breaks the next brick half a beat
+  later, is back on the paddle on the next beat; the wall comes down row by row from the bottom (`order` sweep / zigzag /
+  scatter inside a row), bricks burst into falling pixels, the screen jumps a pixel on kicks, score 100 a brick; behind
+  the wall is the song's title, glimpsed through the seams; STAGE CLEAR on the last brick. 2-6 rows of 7 (one brick a
+  beat, so ~3 rows on a 15 s stretch at 120 bpm). `palette` arcade 2 : neon 1 : pocket 1. ~0.02 s a frame.
+## strings (physics.bounce.lab; built 2026-12-16, no nightly target until Dylan has seen the sample)
+`studio/strings_video.py`, from Dylan's reference reel (a dark page, a counter doubling 2, 4 ... 8,192 at the top, a
+glowing ball tearing down through a tall box of thin horizontal lines that bend into V fans, snap and hang from the
+walls as curtains, the camera following it down). What is simulated: a column 720 px wide of horizontal strings 7 px
+apart, each a chain of 97 point masses pinned to both walls (explicit mass-spring, tension only, damping along each
+spring, 40 substeps a frame). Every point the ball touches is pushed out of it and the ball takes the reaction
+(momentum exchanged), so strings slow it and their tension holds it. A string snaps where the ball is once its length
+passes its break strain; the halves keep the stretch they were given (they were drawn out), fall under gravity with a
+little bending stiffness and air drag, swing and hang from the walls. Untouched strings are not simulated (one row
+profile, broadcast); halves that stop moving are frozen and still drawn.
+- **The doubling.** The number is the ball's weight; it doubles on the song's beats, 1, 1, 2, 2, 2, 4, 4, 4, 8 ...
+  beats apart (each doubling of 2+ beats on a beat divisible by its gap: half bars, bars, two bars; none in the last
+  0.7 s), so the falls get longer like the reference. The column is made of **layers**, each twice as stiff and heavy
+  as the one above: the sim runs in units of the current weight, each string carrying rho = 2^(layer - stage), and a
+  layer the ball outweighs also breaks sooner (break strain 0.985 + 0.345 rho; the layer under the ball holds 2.5x
+  its weight). So at weight 2^k the ball rests in a V fan on layer k; when it doubles that fan gives way and the ball
+  tears through to the next layer. Choreography on top of the physics: the doublings' beats, each layer's thickness
+  (sized so the ball falls ~60% of the time to the next doubling, at the ~1,100 px/s it tears through a weaker layer,
+  measured on the sim: `FALL_V`), and a pluck on every beat (break strains dip 12% for that frame) so snaps bunch on
+  the hits.
+- Drawing: every string is a 1 px line splatted additively into a float buffer (samples every 0.6 px, bilinear), a
+  quarter-size glow, then a soft tone map; the stack below the ball is its own row profile over a faint tint of its
+  layer's colour; the ball is a crisp antialiased core, a halo and a beaded 0.3 s comet; the colour runs down the
+  layers (cyan -> blue -> violet on `abyss`). The number sits in a dark disc at y 300 and pops on each doubling;
+  credit at y 1470. polish look `strings`.
+- Knobs: `palette` (abyss 3, ember, mint 2, ice; the subject), `ask` (deep "how deep does it go?" 2, weight "its
+  weight doubles on the beat", none), `start` (where the ball comes in). The .json's `plan` holds the land frame,
+  doubling frames, counts, layer sizes and the number of snaps. Captions captions/strings.txt name no knob.
+- talk 23-38 s: lands at 0.47 s, 8 doublings to 256, ~1,100 snaps, ~8,000 px of fall; 450 frames in ~4 min on 2 cores.
+- Measured against the reference (frame differences at 270x480, first 15 s): reference motion 8.5 / lit 13% (720p, its
+  compression noise included), ours 6.4 / 15% (talk 23-38, abyss). Gaps: its curtains form thick ribbon sheets that arc away from the
+  walls (ours relax to near-vertical bundles along the walls within a second); its count reaches 8,192 over 64 s
+  (ours ~256 in 15 s); it reads as a camera on a long fall more often (our ball rests in a fan for part of each gap).
+
+## bauhaus (tiny.code.loops; built 2026-12-16, no nightly target until Dylan has seen the sample)
+`studio/bauhaus_video.py`, from Dylan's @okazzsp screenshots (flat Bauhaus/Swiss generative motion graphics; their
+reels do 1-4K views, the grid of rotating grey cylinders with coloured ends 381K). On tiny.code.loops because the page
+is "a short program and what it draws": the picture fills the frame and a translucent editor over it (y 262-~600)
+holds the program, 4-5 lines, the first `from bauhaus import *`; that program is exec'd every frame, so what is shown
+is what runs. It types itself in over 0.6 s; the `e` token lights on every beat; status and credit sit on a plate at
+y 1420-1500. In scope: `b` (beats since the bar line before the clip, from the song's measured grid), `e` (b with each
+beat eased: hold, quick move, hold, so everything moves ON the beat), `k` (kick), `PAL` and the helpers. Shapes are
+cv2 polygons/circles at 1/16 px with antialiasing (crisp at 1080x1920, no new dependency); polish look `bauhaus`
+(barely any glow, fine grain).
+- Looks (`look` knob, the subject; cylinders 4, the rest 1): **cylinders** (the hero) a checkerboard of grey
+  cylinders, each a real orthographic 3D cylinder seen from 26 degrees up: body shaded per pixel from its exact surface
+  normal (in orthographic view the normal depends only on the offset across the projected axis), the end facing you a
+  flat disc (the other end a different colour, so a full turn shows both); every beat a quarter turn about the
+  vertical, neighbours a quarter turn apart so half show their side while the rest face you; a perfect 4-beat loop.
+  Why it works: a strong 3D read from flat shading, one continuous rhythmic motion everywhere at once, a loop with no
+  seam. **blocks** an isometric field of square columns rising and falling in a ripple from the middle. **dots** a
+  Swiss dot grid; rings of colour and size run out from the centre a ring a beat. **pack** ~400 packed circles pop in
+  (overshoot) from the middle outwards, 24 a beat, until the frame is full. **tiles** Bauhaus tiles (quarter circle,
+  half, diamond, ring, triangle, two halves) each turning a quarter on the beat in a diagonal wave, clipped to the
+  tile. **routes** thick round-capped lines walking a dotted 9x16 grid, a cell a beat. **symbols** outline o, square,
+  x, +, diamond in neon on black, changing in a wave from the middle.
+- `palette`: bauhaus (cream paper), swiss, okazz (white), neon (black). cylinders and symbols are always on black
+  (near-black colours are dropped there). Captions captions/bauhaus.txt (the page's footer and tags).
+- tests/test_bauhaus.py: the programs are short and are the code run; every look draws; cylinders repeat exactly
+  every 4 beats and move between beats, not on them; frames are deterministic.

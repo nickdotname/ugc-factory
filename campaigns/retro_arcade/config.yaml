@@ -62,7 +62,7 @@ accounts:
   names: [retro_ig]
 
 posting:
-  posts_per_day: 2          # 4 until 2026-11-25 (median 16 views)
+  posts_per_day: 1 # 2026-12-16: back with `brick` only (our own drawing; the AI clips stay off). Was 2:          # 4 until 2026-11-25 (median 16 views)
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 10
@@ -73,7 +73,7 @@ posting:
   fan_out: true
   # Both switches are ON so nothing can post until you have looked at a
   # sample. To go live: paused -> false, then dry_run -> false.
-  paused: true                 # PAUSED docs/brain/reviews/2026-11-26: 48 near-still AI clips are not a PS2 feed (median 16 views); Kaggle budget moves to ascii subject clips
+  paused: false # 2026-12-16: back with brick (Dylan saw the sample). Was paused:                 # PAUSED docs/brain/reviews/2026-11-26: 48 near-still AI clips are not a PS2 feed (median 16 views); Kaggle budget moves to ascii subject clips
   dry_run: false
 
 video:
@@ -170,6 +170,7 @@ selection:
   performance_statistic: mean
   # false = post ONLY what lineup.yaml spells out.
   auto_fill: true
+  style_quota: {brick: 1}      # 2026-12-16: the whole day is brick; the old AI clips are never booked again
 
 # Legacy single-channel binding. Fan-out posts through accounts.yaml; this
 # only decides which network's limits captions are checked against first.
