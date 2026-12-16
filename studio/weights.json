@@ -4388,7 +4388,7 @@
      ],
      "20-35s": [
       11,
-      6.91,
+      6.92,
       0.833
      ],
      "under 20s": [
@@ -7489,7 +7489,7 @@
      ],
      "none": [
       17,
-      14.23,
+      14.24,
       0.99
      ],
      "rules": [
@@ -12195,7 +12195,7 @@
      ],
      "stare at the centre for 15 seconds. then look at your hand.": [
       3,
-      1.31,
+      1.32,
       0.935
      ],
      "how far did you make it before you looked away?": [
@@ -12695,7 +12695,7 @@
     "knob:pal": {
      "lava": [
       6,
-      3.3,
+      3.31,
       0.939
      ],
      "ice": [
@@ -21366,7 +21366,7 @@
     "knob:kind": {
      "colour": [
       26,
-      19.77,
+      19.78,
       0.875
      ],
      "chaser": [

@@ -21210,6 +21210,474 @@
     "other": 0.57
    },
    "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_band_233130.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "band",
+   "seed": 233130,
+   "window": [
+    25.72,
+    46.33
+   ],
+   "plan": {
+    "wall": "tiles",
+    "acc": [
+     161,
+     86,
+     45
+    ],
+    "theme": "black",
+    "bg": [
+     20,
+     20,
+     24
+    ],
+    "segs": [
+     [
+      26.07,
+      "face+paint",
+      0,
+      [
+       "invert",
+       "pip"
+      ]
+     ],
+     [
+      29.01,
+      "face+arr",
+      0,
+      [
+       "trail",
+       "track"
+      ]
+     ],
+     [
+      30.39,
+      "paint",
+      1,
+      [
+       "invert",
+       "pip"
+      ]
+     ],
+     [
+      32.05,
+      "arr",
+      2,
+      [
+       "trail",
+       "track",
+       "invert"
+      ]
+     ],
+     [
+      33.03,
+      "face+wave",
+      2,
+      [
+       "invert",
+       "pip"
+      ]
+     ],
+     [
+      34.95,
+      "face+arr",
+      3,
+      [
+       "track",
+       "stamp"
+      ]
+     ],
+     [
+      36.27,
+      "face+player",
+      4,
+      [
+       "trail",
+       "invert"
+      ]
+     ],
+     [
+      38.37,
+      "messages",
+      5,
+      [
+       "pipwave",
+       "stamp"
+      ]
+     ],
+     [
+      41.21,
+      "face+wave",
+      6,
+      [
+       "trail",
+       "track",
+       "invert"
+      ]
+     ],
+     [
+      42.59,
+      "face+paint",
+      7,
+      [
+       "invert",
+       "stamp"
+      ]
+     ],
+     [
+      44.45,
+      "face+wave",
+      8,
+      [
+       "invert",
+       "pipwave"
+      ]
+     ]
+    ],
+    "punch": 0.035,
+    "scan": true,
+    "chroma": 0,
+    "chrome": "win95",
+    "caption": "inter",
+    "hook": "rock and rap in one song. on purpose.",
+    "hook_angle": "statement",
+    "hook_mode": "flash",
+    "faces": true,
+    "face_block": 6
+   },
+   "knobs": {
+    "theme": "black",
+    "pictures": "0.6",
+    "wall": "tiles",
+    "punch": "0.035",
+    "scan": "true",
+    "chroma": "0",
+    "chrome": "win95",
+    "caption": "inter",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.31,
+    "bass": 0.15,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_33.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_wbtsa_b1-0_lofi_409924.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "wbtsa_b1-0",
+   "style": "lofi",
+   "seed": 409924,
+   "window": [
+    85.55,
+    95.84
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     85.55,
+     95.84
+    ],
+    "scenes": [
+     "pop",
+     "flat",
+     "rainbow",
+     "flat",
+     "pop",
+     "flat"
+    ],
+    "people": [
+     "b"
+    ],
+    "footage": [
+     "wbtsa_b1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "chrome": "mac",
+    "wall": "rings",
+    "theme": "teal",
+    "pop": "3",
+    "tint": "0.4",
+    "pace": "1",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.51,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "wbtsa_b1"
+   ],
+   "segments": [
+    [
+     "wbtsa_b1",
+     85.55,
+     95.88
+    ]
+   ],
+   "clip": "hook_46.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "prologue",
+   "file": "prologue_s09_cursor_238745.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "cursor",
+   "seed": 238745,
+   "window": [
+    191.79,
+    202.7
+   ],
+   "plan": {
+    "hook": "",
+    "worlds": [
+     "cube",
+     "stairs",
+     "cube"
+    ]
+   },
+   "knobs": {
+    "world": "mix",
+    "glow": "green",
+    "cursor": "arrows",
+    "drift": "1.0",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.71,
+    "bass": 0.62,
+    "other": 0.26
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "fixation",
+   "file": "fixation_s02_cutout_131859.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "cutout",
+   "seed": 131859,
+   "window": [
+    80.59,
+    92.57
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     80.59,
+     92.57
+    ],
+    "scenes": [
+     "big",
+     "big",
+     "grid",
+     "grid",
+     "grid",
+     "grid",
+     "grid"
+    ],
+    "people": [
+     "a",
+     "b"
+    ],
+    "footage": [
+     "fixation_a1",
+     "fixation_b1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "stage": "grid",
+    "palette": "candy",
+    "trip": "glitch",
+    "outline": "14",
+    "words": "big",
+    "bg": "space",
+    "tone": "duo",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.99,
+    "drums": 0.89,
+    "bass": 0.51,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "fixation_a1",
+    "fixation_b1"
+   ],
+   "segments": [
+    [
+     "fixation_a1",
+     80.59,
+     92.49
+    ],
+    [
+     "fixation_b1",
+     92.27,
+     92.62
+    ]
+   ],
+   "clip": "hook_29.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_mv_308288.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "mv",
+   "seed": 308288,
+   "window": [
+    135.61,
+    149.32
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     29.35,
+     43.06
+    ],
+    "footage": [
+     "montage"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "frame": "fit",
+    "words": "line",
+    "grade": "warm",
+    "punch": "1",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.69,
+    "bass": 0.67,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "mv:montage"
+   ],
+   "segments": [
+    [
+     "mv:montage",
+     29.35,
+     43.06
+    ]
+   ],
+   "clip": "hook_47.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "full_ride",
+   "file": "full-ride_s02_sides_949548.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "sides",
+   "seed": 949548,
+   "window": [
+    33.59,
+    44.29
+   ],
+   "plan": {
+    "caption": "Full Ride: pick a side.",
+    "window": [
+     34.06,
+     60.05
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      92
+     ],
+     [
+      "left",
+      92,
+      229
+     ],
+     [
+      "right",
+      229,
+      367
+     ],
+     [
+      "swap2",
+      367,
+      459
+     ],
+     [
+      "swap1",
+      459,
+      504
+     ],
+     [
+      "count",
+      504,
+      550
+     ],
+     [
+      "all",
+      550,
+      780
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "left",
+    "hits": "project",
+    "lift_db": {
+     "drums": 3.6,
+     "bass": 0.2
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "jam",
+    "palette": "garage",
+    "egg": "left",
+    "script": "choose",
+    "game": "parts",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.7,
+    "bass": 0.68,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_28.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -21452,7 +21920,10 @@
     "terminal",
     "tinycode",
     "vhs",
-    "sprouts"
+    "sprouts",
+    "foamroom",
+    "garage",
+    "rooftop"
    ],
    "palette": [
     "bubblegum",
@@ -21781,7 +22252,9 @@
     "dish",
     "dots",
     "earth",
+    "foamroom",
     "fretboard",
+    "garage",
     "glitch",
     "jam",
     "looper",
@@ -21789,6 +22262,7 @@
     "pixels",
     "psy",
     "rehearsal",
+    "rooftop",
     "skyline",
     "tape",
     "terminal",
