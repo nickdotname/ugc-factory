@@ -40,9 +40,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-1389bcab-78ab-44f2-9969-074e5ace3503",
           "last_error": null,
           "scheduled_for": "2026-12-16T21:23:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "maps, but they move\n🎧 Full Ride – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
