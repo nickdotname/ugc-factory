@@ -40,18 +40,18 @@
         {
           "account": "nickdotname_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-19T18:00:00-05:00"
         }
       ],
       "captions": {
         "instagram": "one line at a time, inked on the vocal.\nSilver and Gold by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nlink in bio to stream Silver and Gold"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -91,7 +91,17 @@
       "first_comment": "this is Hair of the Dog from EDUCATION. save it so it finds you later 🎧",
       "caption_knobs": {},
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nickdotname_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a lyric sheet that prints itself.\nHair of the Dog by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nstream Hair of the Dog: link in bio"
       },
