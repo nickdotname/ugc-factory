@@ -1119,9 +1119,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-96de4df1-387e-4c3c-950b-e8ae111b37c4",
           "last_error": null,
           "scheduled_for": "2026-12-16T20:58:20-05:00"
         }
@@ -1130,7 +1130,7 @@
         "instagram": "the picture sharpens as the marbles get denser\n🎧 Notta Problem – @close__quarters #satisfying #marbles #2048 #pixelart #oddlysatisfying\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
