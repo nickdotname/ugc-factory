@@ -506,6 +506,7 @@ targets:
     retire: {reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no beat reveal, no Remotion page)
   - campaign: lowpoly_stories     # @what.if.town
     style: lowpoly
+    trial_share: 0.5          # 2026-12-16: what.if.town has trial reels (200 followers); half the stories go to non-followers first
     per_night: 2
     join: 12
     retire: {voice: ['off']}       # 2026-12-02 Dylan: every what.if.town video has the voice-over (a night without the narrator books none)
