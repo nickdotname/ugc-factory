@@ -60,6 +60,47 @@
     "both",
     "none"
    ]
+  },
+  "sides": {
+   "skin": [
+    "balls",
+    "bars",
+    "cinema",
+    "daw",
+    "dish",
+    "dots",
+    "earth",
+    "fretboard",
+    "glitch",
+    "jam",
+    "looper",
+    "pads",
+    "pixels",
+    "psy",
+    "rehearsal",
+    "skyline",
+    "tape",
+    "terminal",
+    "tinycode",
+    "vhs",
+    "sprouts"
+   ],
+   "palette": [
+    "arcade",
+    "cab"
+   ],
+   "egg": [
+    "right",
+    "left"
+   ],
+   "script": [
+    "choose",
+    "go"
+   ],
+   "game": [
+    "parts",
+    "filter"
+   ]
   }
  },
  "nightly": [
@@ -1926,6 +1967,124 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "talk",
+   "file": "talk_s07_sides_968587.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "sides",
+   "seed": 968587,
+   "window": [
+    151.31,
+    157.21
+   ],
+   "plan": {
+    "caption": "Talk: pick a side.",
+    "window": [
+     148.89,
+     174.47
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      59
+     ],
+     [
+      "left",
+      59,
+      177
+     ],
+     [
+      "right",
+      177,
+      295
+     ],
+     [
+      "swap2",
+      295,
+      413
+     ],
+     [
+      "swap1",
+      413,
+      472
+     ],
+     [
+      "count",
+      472,
+      531
+     ],
+     [
+      "all",
+      531,
+      766
+     ]
+    ],
+    "sides": [
+     "lows",
+     "highs"
+    ],
+    "egg": "left",
+    "hits": "project",
+    "lift_db": {
+     "lows": -1.7,
+     "highs": 6.8
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "pixels",
+    "palette": "arcade",
+    "egg": "left",
+    "script": "go",
+    "game": "filter",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.24,
+    "drums": 0.82,
+    "bass": 0.72,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "talk",
+   "file": "talk_s06_oddone_548361.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "oddone",
+   "seed": 548361,
+   "window": [
+    117.82,
+    140.08
+   ],
+   "plan": {
+    "caption": "one clock runs backwards",
+    "answer": "G5"
+   },
+   "knobs": {
+    "kind": "clocks",
+    "field": "rows",
+    "palette": "forest",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.88,
+    "bass": 0.78,
+    "other": 0.41
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -1953,6 +2112,12 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   }
+  },
+  "sides": {
+   "game": {
+    "parts": 3.0,
+    "filter": 1.0
    }
   }
  },
@@ -2008,6 +2173,47 @@
     "end",
     "both",
     "none"
+   ]
+  },
+  "sides": {
+   "skin": [
+    "balls",
+    "bars",
+    "cinema",
+    "daw",
+    "dish",
+    "dots",
+    "earth",
+    "fretboard",
+    "glitch",
+    "jam",
+    "looper",
+    "pads",
+    "pixels",
+    "psy",
+    "rehearsal",
+    "skyline",
+    "tape",
+    "terminal",
+    "tinycode",
+    "vhs",
+    "sprouts"
+   ],
+   "palette": [
+    "arcade",
+    "cab"
+   ],
+   "egg": [
+    "right",
+    "left"
+   ],
+   "script": [
+    "choose",
+    "go"
+   ],
+   "game": [
+    "parts",
+    "filter"
    ]
   }
  }

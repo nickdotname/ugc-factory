@@ -37,7 +37,9 @@
   "tinycode": 1
  },
  "2026-12-16": {
-  "direct": 1
+  "direct": 1,
+  "notes": 1,
+  "other": 1
  },
  "last": {
   "8bit": {
@@ -102,11 +104,11 @@
   },
   "notes": {
    "app": "browser",
-   "at": "2026-12-03T20:15:34.753Z"
+   "at": "2026-12-16T13:30:22.810Z"
   },
   "other": {
    "app": "browser",
-   "at": "2026-12-14T19:54:24.332Z"
+   "at": "2026-12-16T15:38:41.894Z"
   },
   "petri": {
    "app": "instagram",
@@ -143,7 +145,8 @@
   "earth": 1,
   "lowpoly": 2,
   "nostalgia": 1,
-  "other": 24,
+  "notes": 1,
+  "other": 25,
   "petri": 2,
   "physics": 3,
   "psy": 1,
