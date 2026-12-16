@@ -1,4 +1,95 @@
 {
-  "generated_at": "2026-12-16T15:39:37.741312Z",
-  "items": []
+  "generated_at": "2026-12-16T19:04:10.838658Z",
+  "items": [
+    {
+      "id": "a5128194-6a0a-47be-bc64-8c3274f48eb8",
+      "scheduled_for": "2026-12-16T18:15:00-05:00",
+      "rendered_at": "2026-12-16T19:04:10.838658Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-16/a5128194-6a0a-47be-bc64-8c3274f48eb8.mp4",
+      "caption": "new york, as the light changes\n🎧 Talk – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.703,
+        "anchor_y": 0.552,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Talk, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 9000,
+      "posts": [],
+      "captions": {
+        "instagram": "new york, as the light changes\n🎧 Talk – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nTalk is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "21aa5545-8a09-441c-b99b-42a1a0808a87",
+      "scheduled_for": "2026-12-17T12:45:00-05:00",
+      "rendered_at": "2026-12-16T19:04:10.838658Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-16/21aa5545-8a09-441c-b99b-42a1a0808a87.mp4",
+      "caption": "only move when your side is lit. the sound decides who goes\n🎧 Evil Close Quarters – @close__quarters #nyc #newyork #nycaesthetic #nightcity #rhythm",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.566,
+        "anchor_y": 0.391,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 15000,
+      "posts": [],
+      "captions": {
+        "instagram": "only move when your side is lit. the sound decides who goes\n🎧 Evil Close Quarters – @close__quarters #nyc #newyork #nycaesthetic #nightcity #rhythm\n\nlink in bio to stream Evil Close Quarters"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }

@@ -1770,6 +1770,76 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-16T19:04:10.838658Z",
+      "item_id": "a5128194-6a0a-47be-bc64-8c3274f48eb8",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "new york, as the light changes\n🎧 Talk – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "new york, as the light changes\n🎧 Talk – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nTalk is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.703,
+        "anchor_y": 0.552,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-16T19:04:10.838658Z",
+      "item_id": "21aa5545-8a09-441c-b99b-42a1a0808a87",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "only move when your side is lit. the sound decides who goes\n🎧 Evil Close Quarters – @close__quarters #nyc #newyork #nycaesthetic #nightcity #rhythm",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "only move when your side is lit. the sound decides who goes\n🎧 Evil Close Quarters – @close__quarters #nyc #newyork #nycaesthetic #nightcity #rhythm\n\nlink in bio to stream Evil Close Quarters"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.566,
+        "anchor_y": 0.391,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
