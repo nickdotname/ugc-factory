@@ -100,7 +100,9 @@
    ],
    "kind": [
     "flat",
-    "round"
+    "round",
+    "mesa",
+    "dome"
    ],
    "texture": [
     "confetti",
@@ -224,6 +226,48 @@
     "end",
     "both",
     "none"
+   ]
+  },
+  "sides": {
+   "skin": [
+    "balls",
+    "bars",
+    "cinema",
+    "daw",
+    "dish",
+    "dots",
+    "earth",
+    "fretboard",
+    "glitch",
+    "jam",
+    "looper",
+    "pads",
+    "pixels",
+    "psy",
+    "rehearsal",
+    "skyline",
+    "tape",
+    "terminal",
+    "tinycode",
+    "vhs",
+    "sprouts"
+   ],
+   "palette": [
+    "acid",
+    "candy",
+    "ember"
+   ],
+   "egg": [
+    "right",
+    "left"
+   ],
+   "script": [
+    "choose",
+    "go"
+   ],
+   "game": [
+    "parts",
+    "filter"
    ]
   }
  },
@@ -4685,6 +4729,287 @@
    },
    "lyrics_proven": true,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "full_ride",
+   "file": "full-ride_s02_sides_642221.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "sides",
+   "seed": 642221,
+   "window": [
+    28.72,
+    51.91
+   ],
+   "plan": {
+    "caption": "Full Ride: pick a side.",
+    "window": [
+     29.48,
+     55.46
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      92
+     ],
+     [
+      "left",
+      92,
+      229
+     ],
+     [
+      "right",
+      229,
+      367
+     ],
+     [
+      "swap2",
+      367,
+      459
+     ],
+     [
+      "swap1",
+      459,
+      504
+     ],
+     [
+      "count",
+      504,
+      550
+     ],
+     [
+      "all",
+      550,
+      780
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "project",
+    "lift_db": {
+     "drums": 4.0,
+     "bass": -1.9
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "dots",
+    "palette": "candy",
+    "egg": "right",
+    "script": "go",
+    "game": "parts",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.67,
+    "bass": 0.66,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_illusion_474133.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 474133,
+   "window": [
+    40.83,
+    47.85
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "motion",
+    "phase": "secs",
+    "hidden": "cat",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.8,
+    "bass": 0.79,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "full_ride",
+   "file": "full-ride_s04_depth_551259.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "depth",
+   "seed": 551259,
+   "window": [
+    73.1,
+    95.63
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "shape": "8",
+    "kind": "dome",
+    "texture": "confetti",
+    "repeat": "128",
+    "pulse": "off",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.74,
+    "bass": 0.68,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_angle_275583.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "angle",
+   "seed": 275583,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "cubes",
+    "orient": "f",
+    "palette": "clay",
+    "turn": "left",
+    "size": "5",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "prologue",
+   "file": "prologue_s05_ghost_600304.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "ghost",
+   "seed": 600304,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": {
+    "caption": "words you can only read while it plays. pause and they are gone",
+    "words": [
+     "THERE IS / A WORD",
+     "IN THE / NOISE",
+     "PAUSE / IT",
+     "PROLOGUE / BEFORE"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "script": "secret",
+    "tone": "mint",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "prologue",
+   "file": "prologue_s06_still_145301.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "still",
+   "seed": 145301,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "caption": "nothing in this video moves. only the colours change"
+   },
+   "knobs": {
+    "cast": "horses",
+    "tone": "mono",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_lift_62445.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "lift",
+   "seed": 62445,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "paper",
+    "floor": "grid",
+    "way": "left",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false
   }
  ],
  "odds": {
@@ -4756,6 +5081,12 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   }
+  },
+  "sides": {
+   "game": {
+    "parts": 3.0,
+    "filter": 1.0
    }
   }
  },
@@ -4858,8 +5189,8 @@
     "5"
    ],
    "kind": [
-    "flat",
-    "round"
+    "mesa",
+    "dome"
    ],
    "texture": [
     "confetti",
@@ -4908,10 +5239,9 @@
     "right"
    ],
    "size": [
-    "4",
     "5",
     "6",
-    "7"
+    "8"
    ],
    "credit": [
     "persistent",
@@ -4982,6 +5312,48 @@
     "end",
     "both",
     "none"
+   ]
+  },
+  "sides": {
+   "skin": [
+    "balls",
+    "bars",
+    "cinema",
+    "daw",
+    "dish",
+    "dots",
+    "earth",
+    "fretboard",
+    "glitch",
+    "jam",
+    "looper",
+    "pads",
+    "pixels",
+    "psy",
+    "rehearsal",
+    "skyline",
+    "tape",
+    "terminal",
+    "tinycode",
+    "vhs",
+    "sprouts"
+   ],
+   "palette": [
+    "acid",
+    "candy",
+    "ember"
+   ],
+   "egg": [
+    "right",
+    "left"
+   ],
+   "script": [
+    "choose",
+    "go"
+   ],
+   "game": [
+    "parts",
+    "filter"
    ]
   }
  }
