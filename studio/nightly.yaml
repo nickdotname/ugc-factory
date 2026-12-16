@@ -277,9 +277,9 @@ targets:
     # station 484 / dragon 416 stay normal posts. Move a scene off the list when a trial of it does numbers.
     # 2026-12-16 (Dylan on the night train: not high quality enough; "crossing and all those were actually strong, it's just
     # occasionally some aren't"): nighttrain retired, the rest stay in the lane while the ASCII engine is improved.
-    mix: {scene: {'rally|record|lighthouse|earthrise|crossing': 2}}
-    trial: {scene: [rally, record, lighthouse, earthrise, crossing]}
-    retire: {scene: [nighttrain]}
+    # nighttrain back 2026-12-16 evening, rebuilt on the new ASCII engine (studio/coverviz/shade.py); Dylan saw it: "Yes all of this is good".
+    mix: {scene: {'nighttrain|rally|record|lighthouse|earthrise|crossing': 2}}
+    trial: {scene: [nighttrain, rally, record, lighthouse, earthrise, crossing]}
     per_night: 6               # 2026-12-15: 4 + the trial lane's 2. 4 from the 2026-12-14 audit (3 until 12-14, 2 until 2026-12-09)
     join: 16
   - campaign: earth_data    # the real planet on the beat: satellites, airliners, earthquakes (studio/earthdata.py fetches them daily)
