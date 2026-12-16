@@ -152,18 +152,18 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-16T16:04:00-05:00"
         }
       ],
       "captions": {
         "instagram": "no ink gets mixed in marbling. it only gets pushed, pulled and folded\n🎧 Recess (Rewind) – @close__quarters #marbling #ebru #papermarbling #satisfying #generativeart\n\nstream Recess (Rewind): link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
