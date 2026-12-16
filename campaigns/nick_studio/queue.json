@@ -1,61 +1,6 @@
 {
-  "generated_at": "2026-12-16T08:46:29.763252Z",
+  "generated_at": "2026-12-16T15:29:56.671801Z",
   "items": [
-    {
-      "id": "d71c1982-4241-4346-b98f-d7cf0492913a",
-      "scheduled_for": "2026-12-15T18:00:00-05:00",
-      "rendered_at": "2026-12-15T08:34:23.633118Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-15/d71c1982-4241-4346-b98f-d7cf0492913a.mp4",
-      "caption": "one line at a time, inked on the vocal.\nSilver and Gold by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.421,
-        "anchor_y": 0.281,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "silver_and_gold",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "Silver and Gold — off EDUCATION by @close__quarters. save the album in bio so it comes back",
-      "caption_knobs": {},
-      "cover_at_ms": 6500,
-      "posts": [
-        {
-          "account": "nickdotname_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "6b2257153f3ab67121333f2a",
-          "last_error": null,
-          "scheduled_for": "2026-12-19T18:00:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "one line at a time, inked on the vocal.\nSilver and Gold by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nlink in bio to stream Silver and Gold"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "b922b7ab-2b38-42dd-a584-71e8fd798d1f",
       "scheduled_for": "2026-12-16T18:00:00-05:00",
