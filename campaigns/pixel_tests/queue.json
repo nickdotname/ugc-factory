@@ -36,12 +36,22 @@
       "first_comment": "this one is set to Talk by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-16T12:33:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "one of these breaks the rule. find it before it loops\n🎧 Talk – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
