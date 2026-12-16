@@ -669,9 +669,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ae59c6b0-6151-470c-93a3-a84e75f6a89c",
           "last_error": null,
           "scheduled_for": "2026-12-16T21:25:00-05:00"
         }
@@ -680,7 +680,7 @@
         "instagram": "knowing the answer doesn't switch it off. it still looks wrong\n🎧 Suspended – @close__quarters #opticalillusion #illusion #perception #brain #geometry\n\nlink in bio to stream Suspended"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
