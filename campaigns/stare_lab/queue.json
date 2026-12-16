@@ -555,9 +555,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-5369d887-3f43-4684-bb56-c5cc00e25cab",
           "last_error": null,
           "scheduled_for": "2026-12-16T17:01:00-05:00"
         }
@@ -566,7 +566,7 @@
         "instagram": "your eyes judge colour by its neighbours\n[munker illusion] [color illusion] [same color illusion] [optical illusion]\n🎧 Suspended – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Suspended: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
