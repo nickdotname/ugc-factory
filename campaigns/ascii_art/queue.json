@@ -42,9 +42,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9fbef035-4633-44c9-bc5c-0c4fb4c965a0",
           "last_error": null,
           "scheduled_for": "2026-12-16T19:07:08.571428-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "the whole world hops a pixel on every kick\n🎧 Hair of the Dog – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nHair of the Dog is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
