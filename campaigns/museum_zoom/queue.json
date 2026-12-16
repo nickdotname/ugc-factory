@@ -95,9 +95,9 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7a866da7-45fe-460e-a264-21efa51b3691",
           "last_error": null,
           "scheduled_for": "2026-12-17T15:52:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "how fast did you get it?\n🎧 Hair of the Dog – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nstream Hair of the Dog: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
