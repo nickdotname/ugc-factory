@@ -169,10 +169,10 @@ def build_world(biome, seed, centre, hero):
     return dict(tilt=tilt, root=root, cast=cast, glow=glow, lamp=lamp, centre=Vector(centre), biome=biome)
 
 
-def build_ground(biome, others, seed):
+def build_ground(biome, others, seed, at=None):
     """Down on the world: the top of a big ball, the landmark behind a campfire, sprouts in a ring round the fire."""
     r = random.Random(seed + 77); B = SKIN[biome]
-    base = empty(None, GROUND)
+    at = GROUND if at is None else at; base = empty(None, at)
     g = obj('ball', noisy(B['ground'][0], scale=B['ground'][1], bump=0.6, rough=0.85, key=('ground', biome)), base, loc=(0, 0, -GR), scale=(GR,) * 3, seg=96, rings=48)
     def on(x, y): return Vector((x, y, math.sqrt(GR * GR - x * x - y * y) - GR))
     def stand(e, x, y, turn=0.0):
@@ -191,8 +191,8 @@ def build_ground(biome, others, seed):
     return dict(base=base, act=act, glow=glow, sky=sky)
 
 
-def build_home(biome, seed):
-    return scenes.build_home(biome, empty(None, HOME), SKIN[biome], random.Random(seed + 99))
+def build_home(biome, seed, at=None):
+    return scenes.build_home(biome, empty(None, HOME if at is None else at), SKIN[biome], random.Random(seed + 99))
 
 
 def main():
@@ -214,22 +214,29 @@ def main():
     pick = plan['pick']; worlds = plan['worlds']; seed = plan['seed']
     centres = [(-1.42, 0, 1.5), (1.42, 0, 1.5), (-1.42, 0, -1.5), (1.42, 0, -1.5)]
     W = [build_world(b, seed * 13 + 7 * k, centres[k], k == pick) for k, b in enumerate(worlds)]
-    G = build_ground(worlds[pick], [b for k, b in enumerate(worlds) if k != pick], seed)
-    Hm = build_home(worlds[pick], seed)
-    hero = W[pick]; hc = hero['centre']
+    # every world its own ground and home, 60 units apart (2026-12-16, Dylan: "show all the planets, not just the one");
+    # a plan without `w` on its frames is the old one-world story: only the picked world's sets are built
+    every = any('w' in fr for fr in plan['frames'])
+    shown = sorted({fr.get('w', pick) for fr in plan['frames']}) if every else [pick]
+    off = lambda k: Vector((0, 60.0 * k, 0))
+    G = {k: build_ground(worlds[k], [b for j, b in enumerate(worlds) if j != k], seed + 31 * k, GROUND + off(k)) for k in shown}
+    Hm = {k: build_home(worlds[k], seed + 31 * k, HOME + off(k)) for k in shown}
     grid_cam = (Vector((0, -47, -0.33)), Vector((0, 0, -0.33)), 150.0)
-    orbit_cam = (hc + Vector((0, -11.5, 1.6)), hc + Vector((0, 0, -0.02)), 76.0)
+    ocam = lambda wd: (wd['centre'] + Vector((0, -11.5, 1.6)), wd['centre'] + Vector((0, 0, -0.02)), 76.0)
     sm = lambda u: u * u * (3 - 2 * u)
     meta = {}
     for fr in plan['frames']:
         i, shot, u, hop, beat, kick = fr['i'], fr['shot'], fr['u'], fr['hop'], fr['beat'], fr['kick']
+        w = fr.get('w', pick); hero = W[w]; orbit_cam = ocam(hero); g0 = GROUND + off(w); h0 = HOME + off(w)
+        from_cam = ocam(W[fr['from']]) if fr.get('from') is not None else grid_cam            # where a fly starts: the grid, or the last world
         space = shot in ('grid', 'fly', 'orbit', 'night')
         for wd in W:
             wd['tilt'].hide_render = not space or (shot == 'orbit' and wd is not hero)
             for ch in wd['tilt'].children_recursive: ch.hide_render = wd['tilt'].hide_render
-        for st, on in ((G['base'], shot == 'ground'), (Hm['base'], shot == 'home')):
-            st.hide_render = not on
-            for ch in st.children_recursive: ch.hide_render = not on
+        for k in G:
+            for st, on in ((G[k]['base'], shot == 'ground' and k == w), (Hm[k]['base'], shot == 'home' and k == w)):
+                st.hide_render = not on
+                for ch in st.children_recursive: ch.hide_render = not on
         if space:
             night = shot == 'night'
             sun.energy = 0.55 if night else 3.2; sun.color = (0.45, 0.58, 1.0) if night else (1.0, 0.97, 0.92); rim.energy = 1.0 if night else 1.1
@@ -243,7 +250,7 @@ def main():
                 wd['lamp'].energy = 60.0 if night else 0.0
             if shot == 'grid': aim(*grid_cam)
             elif shot == 'fly':
-                e = sm(u); aim(grid_cam[0].lerp(orbit_cam[0], e), grid_cam[1].lerp(orbit_cam[1], e), grid_cam[2] + (orbit_cam[2] - grid_cam[2]) * e)
+                e = sm(u); aim(from_cam[0].lerp(orbit_cam[0], e), from_cam[1].lerp(orbit_cam[1], e), from_cam[2] + (orbit_cam[2] - from_cam[2]) * e)
             elif shot == 'orbit': aim(orbit_cam[0] + Vector((0.5 * (u - 0.5), 1.0 * u, 0)), orbit_cam[1], orbit_cam[2] + 8 * u)
             else:
                 e = sm(min(1.0, u / 0.7)); aim(orbit_cam[0].lerp(grid_cam[0], e), orbit_cam[1].lerp(grid_cam[1], e), orbit_cam[2] + (grid_cam[2] - orbit_cam[2]) * e)
@@ -254,21 +261,23 @@ def main():
                     row.append([c.x, 1 - c.y, abs(e2.x - c.x)])
                 meta[str(i)] = row
         elif shot == 'ground':
-            L = G['act'].light; sun.energy = L['sun']; sun.color = L['colour']; so.rotation_euler = (math.radians(L['dir'][0]), 0, math.radians(L['dir'][1])); so.hide_render = False; rim.energy = 0.7; ro.hide_render = False
+            Gw = G[w]; L = Gw['act'].light; sun.energy = L['sun']; sun.color = L['colour']; so.rotation_euler = (math.radians(L['dir'][0]), 0, math.radians(L['dir'][1])); so.hide_render = False; rim.energy = 0.7; ro.hide_render = False
             bg.inputs[0].default_value = (0.16, 0.14, 0.34, 1) if L['sky'] < 0.8 else (0.50, 0.62, 0.90, 1); bg.inputs[1].default_value = L['sky']
-            G['act'].pose(i, u, hop, beat, kick)
-            for g in G['glow']: g.active_material.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 20.0
-            aim(GROUND + Vector((-0.45 + 0.8 * u, -2.4 + 0.25 * u, 0.62 + 0.05 * u)), GROUND + Vector((0.1, 0.45, 0.5)), 30 + 2 * u)
+            Gw['act'].pose(i, u, hop, beat, kick)
+            for g in Gw['glow']: g.active_material.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 20.0
+            aim(g0 + Vector((-0.45 + 0.8 * u, -2.4 + 0.25 * u, 0.62 + 0.05 * u)), g0 + Vector((0.1, 0.45, 0.5)), 30 + 2 * u)
         else:
             so.hide_render = True; ro.hide_render = True; bg.inputs[0].default_value = (0.30, 0.22, 0.18, 1); bg.inputs[1].default_value = 0.55
-            if Hm['fire'] is not None: kit.flicker(Hm['fire'], i, kick)
-            for ld, e0 in Hm['lights']: ld.energy = e0 * (1 + 0.08 * math.sin(i * 1.9 + e0) + 0.25 * kick)
-            for c, p, k in Hm['cast']:
+            Hw = Hm[w]
+            if Hw['fire'] is not None: kit.flicker(Hw['fire'], i, kick)
+            for ld, e0 in Hw['lights']: ld.energy = e0 * (1 + 0.08 * math.sin(i * 1.9 + e0) + 0.25 * kick)
+            for ld, e0 in [x for k2, H2 in Hm.items() if k2 != w for x in H2['lights']]: ld.energy = 0.0      # the other homes' lamps are off
+            for c, p, k in Hw['cast']:
                 mine = hop >= 0 and k >= 2 and beat % 3 == k % 3                    # the ones on the rug hop in turn; the couch nods
                 uu = min(hop, 1.0) if mine else 0.0; upv = math.sin(math.pi * uu) if mine else 0.0
                 c.root.location = p + Vector((0, 0, 0.16 * upv))
                 c.pose(i, up=upv, land=(math.exp(-((hop - 1.0) / 0.12) ** 2) if mine else 0.0), bob=(max(0.0, 1 - 2.5 * hop) if hop >= 0 and not mine else 0.0), look=(0.0, -0.5 if k >= 2 else -0.3), wave=upv * (k % 2))
-            aim(HOME + Vector((0.15 - 0.25 * u, -2.05 + 0.2 * u, 1.62 - 0.08 * u)), HOME + Vector((0.05, 0.55, 0.32)), 18.5 + 1.5 * u)
+            aim(h0 + Vector((0.15 - 0.25 * u, -2.05 + 0.2 * u, 1.62 - 0.08 * u)), h0 + Vector((0.05, 0.55, 0.32)), 18.5 + 1.5 * u)
         sc.render.filepath = os.path.join(out, 'f%05d.png' % i)
         bpy.ops.render.render(write_still=True)
         print('frame', i, shot, flush=True)

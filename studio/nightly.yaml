@@ -509,7 +509,7 @@ targets:
     # 2026-12-15: live (Dylan saw the samples: "that one planet looks great", then "I want to start getting these new
     # styles up and live": the illusion, planets). One a night beside the two stories; style_quota {lowpoly: 2, planet: 1}.
     per_night: 1
-    join: 15
+    join: 26                      # 15 until 2026-12-16: the story now visits all four worlds (~24 s)
   - campaign: notes_college     # @dining.hall.philosopher
     style: notes_college
     per_night: 2

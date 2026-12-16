@@ -278,6 +278,9 @@ Classic (`studio/lowpoly_video.py`, the fallback): a "what if" story told in big
 - **notes `set: poster`** (the four text pages, **weight 0: off**): the same thought cut at its heaviest word (`heavy()`): the words before it small, the word itself in capitals as wide as the column, the rest in small spaced capitals. Still one still card on the page's own gradient. Off until Dylan says so (2026-12-01: these pages stay the plain card).
 
 ## planet (live on what.if.town since 2026-12-15, 1 a night)
+**Since 2026-12-16 the story visits all four worlds** (Dylan: "show all the planets, not just the one"): grid ~2.6 s, then
+for each world fly 0.5 / orbit ~1.2 / ground ~2.1 / home ~1.3 s, the picked world first, then night with all four; every cut on
+a beat; ~25 s. The table below is one world's visit.
 `studio/planet_video.py` + `studio/planet/world.py` + `studio/planet/kit.py`, for what.if.town (trial, **paused** in
 nightly.yaml until Dylan passes a sample). After an @miniworldsim reel he sent (2026-12-14). The first cut (Workbench,
 flat-shaded primitives, one planet turning under three lines) he threw out the same day: "not NEARLY on par with the

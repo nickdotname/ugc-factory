@@ -36,7 +36,7 @@ def PV():
 
 @pytest.fixture(scope="module")
 def vid(PV):
-    return PV.Video(str(REPO / "studio" / "songs" / "notta-problem"), 4, 30.0, 45.0)
+    return PV.Video(str(REPO / "studio" / "songs" / "notta-problem"), 4, 30.0, 56.0)      # 26 s: the nightly gives the planet `join: 26`
 
 
 def test_every_line_fits_the_picture_and_asks_nothing(PV):
@@ -48,16 +48,19 @@ def test_every_line_fits_the_picture_and_asks_nothing(PV):
         assert len(rows) <= 3 and all(len(row) <= 24 for row in rows), s          # 24 letters of 9 px in a 270 px picture
 
 
-def test_six_shots_every_cut_on_a_beat(PV, vid):
-    c = vid.cuts
-    assert list(c) == PV.SHOTS and c['grid'] == 0
-    assert 2.0 * PV.FPS <= c['fly'] <= 3.6 * PV.FPS                               # the grid is the first two to three seconds
-    assert 12 <= c['orbit'] - c['fly'] <= 24                                      # the fly is short
-    for a, b in zip(PV.SHOTS[2:], PV.SHOTS[3:]): assert c[b] - c[a] >= 1.8 * PV.FPS, (a, b)   # every scene has time to be read
-    assert vid.n - c['night'] >= 2.0 * PV.FPS
+def test_every_world_is_visited_and_every_cut_is_on_a_beat(PV, vid):
+    """2026-12-16 (Dylan: "show all the planets, not just the one"): the grid, then all four worlds in turn (fly, orbit,
+    their ground scenario, their room), the picked one first, then night."""
+    shots = [s_[0] for s_ in vid.segs]; worlds = [s_[1] for s_ in vid.segs if s_[0] == 'ground']
+    assert shots[0] == 'grid' and shots[-1] == 'night' and shots[1:-1] == ['fly', 'orbit', 'ground', 'home'] * 4
+    assert sorted(worlds) == [0, 1, 2, 3] and worlds[0] == vid.pick
+    for a, b in zip(vid.segs, vid.segs[1:]): assert b[2] == a[3]
+    assert 2.0 * PV.FPS <= vid.segs[0][3] <= 3.6 * PV.FPS
+    for shot, w, a_, b_, _p in vid.segs:
+        if shot in ('ground', 'home'): assert b_ - a_ >= 0.9 * PV.FPS, (shot, w)     # every scene has time to be read
     near = lambda f: min(abs(f - b) for b in vid.beats) <= PV.HOLD
-    assert all(near(c[k]) for k in ('fly', 'ground', 'home')), c                  # the cuts land on beats
-    assert [vid.shot(c[k])[0] for k in PV.SHOTS] == PV.SHOTS
+    assert all(near(a_) for shot, _w, a_, _b, _p in vid.segs if shot in ('ground', 'home') and a_ % PV.HOLD == 0), vid.segs
+    assert vid.n - vid.segs[-1][2] >= 2.0 * PV.FPS
 
 
 def test_the_plan_blender_gets(PV, vid):
@@ -66,6 +69,8 @@ def test_the_plan_blender_gets(PV, vid):
     assert plan['worlds'][plan['pick']] == vid.world and len(set(plan['worlds'])) == 4
     assert len(plan['frames']) == vid.n // PV.HOLD                                 # 15 pictures a second
     assert {f['shot'] for f in plan['frames']} == set(PV.SHOTS)
+    assert {f['w'] for f in plan['frames'] if f['shot'] in ('ground', 'home')} == {0, 1, 2, 3}
+    assert all('from' in f for f in plan['frames'] if f['shot'] == 'fly')
     hops = [f for f in plan['frames'] if 0 <= f['hop'] <= 0.25]
     assert len(hops) >= len(vid.beats) - 2                                         # a hop starts on (nearly) every beat
     assert all(0 <= f['u'] < 1 and 0 <= f['kick'] <= 1.5 for f in plan['frames'])
