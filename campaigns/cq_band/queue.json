@@ -645,9 +645,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-5c9eabbc-c8af-42de-802b-b8d7867b3f3c",
           "last_error": null,
           "scheduled_for": "2026-12-17T09:50:00-05:00"
         }
@@ -656,7 +656,7 @@
         "instagram": "Won't Be the Same Again, taken apart: the drums alone, then the bass, then the voice, then all of it back\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #indiemusic #psychedelichiphop #musicproduction #stems\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
