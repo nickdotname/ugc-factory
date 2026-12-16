@@ -99,9 +99,9 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9d2793cc-a552-459f-a84c-5b86bd80ba3e",
           "last_error": null,
           "scheduled_for": "2026-12-16T18:03:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "watch it once. no rewinding\nreaction time test · pixel art · 8 bit · timing test\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
