@@ -722,9 +722,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-cec011dc-d015-43da-a380-e16c77633c70",
           "last_error": null,
           "scheduled_for": "2026-12-16T13:38:20-05:00"
         }
@@ -733,7 +733,7 @@
         "instagram": "up on one beat, through the line on a later one\n[low poly] [3d animation] [satisfying loop] [perfect timing]\n🎧 Full Ride – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
