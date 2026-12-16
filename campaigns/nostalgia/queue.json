@@ -40,9 +40,9 @@
         {
           "account": "nostalgia_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-0a17c3fe-58dc-4163-a180-3d5ab5f9f99d",
           "last_error": null,
           "scheduled_for": "2026-12-17T12:32:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "left gets one part of the song, right gets another. then they trade\n🎧 Won't Be the Same Again – @close__quarters #liminalspaces #vhs #nostalgiacore #dreamcore #rhythm\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
