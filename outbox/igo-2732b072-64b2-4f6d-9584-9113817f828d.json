@@ -12,7 +12,7 @@
   "scheduled_for": "2026-12-16T19:45:00-05:00",
   "share_to_feed": true,
   "status": "queued",
-  "trial": false,
+  "trial": true,
   "trial_graduation": null,
   "trial_optional": false,
   "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-16/05572f3e-4271-4ede-959e-4c712e512ea6.mp4",
