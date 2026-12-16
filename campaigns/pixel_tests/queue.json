@@ -38,12 +38,22 @@
         "kw": "none"
       },
       "cover_at_ms": 12500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-16T16:13:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the drummer set this test\n🎧 Full Ride – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -85,7 +95,17 @@
         "kw": "line"
       },
       "cover_at_ms": 10000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "watch it once. no rewinding\nreaction time test · pixel art · 8 bit · timing test\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Evil Close Quarters: link in bio"
       },
@@ -130,7 +150,17 @@
       "first_comment": "🎧 Talk – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "left gets one part of the song, right gets another. then they trade\n🎧 Talk – @close__quarters #pixelart #8bit #braintest #rhythmgame #puzzle\n\nstream Talk: link in bio"
       },
@@ -175,7 +205,17 @@
       "first_comment": "this one is set to Suspended by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "sound on. the drums tell you which one is wrong\n🎧 Suspended – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference\n\nSuspended is out now. link in bio to stream it"
       },
@@ -220,7 +260,17 @@
       "first_comment": "song: Talk by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "it loops with no seam. so does the hunt\n🎧 Talk – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference\n\nlink in bio to stream Talk"
       },
