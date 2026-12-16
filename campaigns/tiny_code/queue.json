@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T22:28:13.298409Z",
+  "generated_at": "2026-12-16T00:33:17.653961Z",
   "items": [
     {
       "id": "9fd70201-4983-488d-acf9-1b9ab39598d0",
@@ -340,63 +340,6 @@
       "last_error": null
     },
     {
-      "id": "61654385-6673-45bc-a25b-b2e810f2ef27",
-      "scheduled_for": "2026-12-15T20:46:25.714285-05:00",
-      "rendered_at": "2026-12-15T22:28:13.298409Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/61654385-6673-45bc-a25b-b2e810f2ef27.mp4",
-      "caption": "nothing hand-drawn. nothing keyframed.\n[creative coding] [generative art] [python] [numpy]\n🎧 Recess (Rewind) – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.552,
-        "anchor_y": 0.556,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Recess (Rewind) by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 10000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-db4e2dd6-5653-4e65-b73f-2e8f2ac07f9a",
-          "last_error": null,
-          "scheduled_for": "2026-12-15T22:20:42.857142-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "nothing hand-drawn. nothing keyframed.\n[creative coding] [generative art] [python] [numpy]\n🎧 Recess (Rewind) – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nRecess (Rewind) is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "aa7b340d-e24e-4b92-a3c1-731723d90c03",
       "scheduled_for": "2026-12-15T22:20:42.857142-05:00",
       "rendered_at": "2026-12-15T22:28:13.298409Z",
@@ -449,63 +392,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "9595c2fc-f64f-47e4-b4cc-f44121f56485",
-      "scheduled_for": "2026-12-16T12:55:00-05:00",
-      "rendered_at": "2026-12-15T22:28:13.298409Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/9595c2fc-f64f-47e4-b4cc-f44121f56485.mp4",
-      "caption": "no shaders, no 3D software. just these lines.\ncreative coding · python · tiny code · generative art\n🎧 Won't Be the Same Again – @close__quarters #generativeart #creativecoding #codeart #tinycode",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.477,
-        "anchor_y": 0.401,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Won't Be the Same Again by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-16f29efa-f72c-4408-992e-bc32dff203c9",
-          "last_error": null,
-          "scheduled_for": "2026-12-16T12:55:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "no shaders, no 3D software. just these lines.\ncreative coding · python · tiny code · generative art\n🎧 Won't Be the Same Again – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nstream Won't Be the Same Again: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -620,63 +506,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "f21d9435-80b4-4148-9e52-bffe33c214f3",
-      "scheduled_for": "2026-12-16T17:37:51.428571-05:00",
-      "rendered_at": "2026-12-15T22:28:13.298409Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/f21d9435-80b4-4148-9e52-bffe33c214f3.mp4",
-      "caption": "pause on the code. it's short enough to copy.\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #mathart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.621,
-        "anchor_y": 0.621,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Won't Be the Same Again by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-af8069c6-3089-425e-9600-d6172ce3a6ae",
-          "last_error": null,
-          "scheduled_for": "2026-12-16T17:37:51.428571-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "pause on the code. it's short enough to copy.\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #mathart #python\n\nstream Won't Be the Same Again: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
