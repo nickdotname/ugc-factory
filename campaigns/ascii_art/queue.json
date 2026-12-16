@@ -42,18 +42,18 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-16T19:07:08.571428-05:00"
         }
       ],
       "captions": {
         "instagram": "the whole world hops a pixel on every kick\n🎧 Hair of the Dog – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nHair of the Dog is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -779,7 +779,17 @@
         "kw": "line"
       },
       "cover_at_ms": 15000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the voxel count is real: that's how many blocks this is\ntennis · pixel art · isometric art · creative coding\n🎧 Talk – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Talk: link in bio"
       },
@@ -881,7 +891,17 @@
         "kw": "line"
       },
       "cover_at_ms": 2500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the voxel count is real: that's how many blocks this is\npixel art · isometric pixel art · basketball court · generative art\n🎧 Won't Be the Same Again – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
