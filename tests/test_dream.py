@@ -16,7 +16,7 @@ def test_dream_is_wired_for_one_video_a_day():
     (old,) = [x for x in plan["targets"] if x["campaign"] == "nostalgia" and x["style"] == "liminal"]
     assert old["per_night"] == 0                                             # the old tapes stay unbooked now auto_fill is on again
     cfg = yaml.safe_load((REPO / "campaigns" / "nostalgia" / "config.yaml").read_text(encoding="utf-8"))
-    assert cfg["selection"]["auto_fill"] is True and cfg["posting"]["posts_per_day"] == 2      # dream 1 + pick a side 1 (2026-12-16)
+    assert cfg["selection"]["auto_fill"] is True and cfg["posting"]["posts_per_day"] == 3      # dream 1 + pick a side 1 + defrag 1 (2026-12-16)
     src = (STUDIO / "nightly.py").read_text(encoding="utf-8")
     assert "VISUAL['dream'] = 'dream_video.py'" in src and "'dream': 'scene'" in src
 
