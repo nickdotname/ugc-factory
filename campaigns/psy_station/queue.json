@@ -323,18 +323,18 @@
         {
           "account": "psychedelic_station_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-18T12:23:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the colours change on every drum hit\n[psychedelic art] [trippy visuals] [audio visualizer] [visual art]\n🎧 Prologue: Before – @close__quarters #psychedelicart #trippy #visuals #opart #generativeart\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
