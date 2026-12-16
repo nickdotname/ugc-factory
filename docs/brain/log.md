@@ -2,6 +2,12 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: **ASCII engine, sixth pass** (Dylan: "other ascii accounts are way more high quality than ours"):
+  `studio/coverviz/shade.py` turns a lit render into letters (fill ramp measured in the page's font, shape-matched
+  letters on edges, `| / - \\` outlines from depth and normal jumps, colour per letter from the render, steady letters)
+  and `studio/coverviz/sdf.py` is a small numpy ray-marcher (soft shadows, AO). lighthouse, earthrise, rally and
+  nighttrain are rebuilt on them (~0.35-0.4 s a frame); crossing and record keep their look; the winners are untouched;
+  nighttrain stays retired until Dylan has seen the new one. Known: `_` draws blank in page.py's glyph cache.
 - 2026-12-16: **rotation.illusions: `motion` retired** ("pause the video, the deer disappears": 0-214 views against
   1,800-2,000 for ames, the stereogram and the spin; Dylan: "let's go back"); the booked ones withdrawn, 5 illusions a
   night again. **ascii.terminal.dreams: `nighttrain` retired** (Dylan: not high quality enough); the other lane scenes stay

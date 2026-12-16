@@ -1,5 +1,11 @@
-"""Hero scene: a lighthouse turning its lamp over a night sea, one turn every two bars. Our own picture, drawn in 3D by
-the code below (studio/coverviz/space.py casts a ray through every letter). The panel shows the code under the rule."""
+"""Hero scene: a lighthouse on a rock in a night sea, its lamp turning once every two bars, the moon low behind it.
+Our own picture: a real 3D world (studio/coverviz/sdf.py: distance functions, sphere tracing, soft shadows, occlusion)
+lit by the code below and set in type by studio/coverviz/shade.py. The panel shows the code under the rule.
+
+Rebuilt 2026-12-16 (Dylan: the hand-painted scenes are "not nearly as high quality enough"): the old version painted
+flat regions (a ':' sea, a '#' rock); this one is lit geometry, so the tower is round, the rock has creases, the sea
+catches the moon and the beam, and the letters follow the light.
+"""
 FILE = 'lighthouse.py'
 TITLE, ARTIST, YEAR = 'Lighthouse', '', ''
 PALETTE = dict(accent=(255, 176, 84), hud=(196, 214, 232))
@@ -7,84 +13,104 @@ CELL = (9, 16); GRID = (60, 120)
 # ---
 # a lighthouse, one turn of the lamp every two bars
 import numpy as np
-from ink import blank, mix, paint, ramp, lit
-from space import camera, ground, post, ball, lines, beam
+from sdf import camera, march, normal, shadow, occlusion, scatter
+from sdf import column, sphere, smin, which, unit
+from space import beam
+from shade import letters
 
-DEEP, SEA, FOAM = (36, 74, 190), (60, 190, 255), (215, 248, 255)
-GOLD, LAMP = (255, 176, 78), (255, 250, 232)
-RED, WHITE, ROCK = (232, 62, 50), (238, 234, 224), (86, 100, 132)
-AT = (2.3, 7.0)                           # the tower (x, z)
-TOP = np.array([2.3, 5.0, 7.0])           # the lamp
+MOON = unit((-.7, .55, -.45))             # high, over the left shoulder
+DISC = unit((-.5, .32, 1))                # where it shows in the sky
+COOL, WARM = np.float32([.5, .68, 1]), np.float32([1, .62, .26])
+NIGHT = np.float32([.006, .014, .05])
+RED, WHITE = np.float32([.85, .14, .1]), np.float32([.95, .92, .86])
+STONE = np.float32([.36, .37, .44])
+AT, TOP = (1.8, 9.0), np.float32([1.8, 6.1, 9.0])
 
 
 def setup(s):
     global S, eye, rays, stars
     S = s
-    eye, rays = camera(s.R, s.C, (0, 3.1, -2.5), (1.0, 1.5, 7), 64)
-    stars = np.random.default_rng(s.seed).random((s.R, s.C))
+    eye, rays = camera(s.R, s.C, (-1.2, 2.2, 2.4), (1.6, 3.7, 9), 64)
+    stars = np.random.default_rng(s.seed).random(rays.shape[:2])
 
 
-def swell(x, z, t, big):
-    a = .17 * np.sin(.8 * z + .45 * x - 1.3 * t)
-    b = .09 * np.sin(1.6 * z - 1.2 * x + 1.9 * t)
-    c = .04 * np.sin(3.3 * x + 2.1 * z - 2.7 * t)
-    return (1 + big) * (a + b + c)
+def sea(p):
+    x, z, t = p[:, 0], p[:, 2], S.t
+    h = .12 * np.sin(.7 * z + .4 * x - 1.2 * t)
+    h += .06 * np.sin(1.7 * z - 1.1 * x + 1.9 * t)
+    h += .025 * np.sin(3.9 * x + 2.6 * z - 3.1 * t)
+    return (p[:, 1] - h * S.swell) * .7
+
+
+def rock(p):
+    r = sphere(p, (AT[0], -1.6, AT[1]), 2.6)
+    r = smin(r, sphere(p, (AT[0] - 2.1, -.9, AT[1] - .6), 1.4), .6)
+    r = smin(r, sphere(p, (AT[0] + 1.8, -1, AT[1] + .5), 1.5), .6)
+    x, y, z = p[:, 0], p[:, 1], p[:, 2]
+    return r + .09 * np.sin(5 * x) * np.sin(4 * y + 3 * z)
+
+
+def tower(p):
+    y = p[:, 1]
+    body = column(p, AT, .66 - .05 * y, .5, 5.6) * .9
+    deck = column(p, AT, .9, 5.55, 5.68)
+    room = column(p, AT, .42, 5.68, 6.5)
+    cap = np.maximum(sphere(p, (AT[0], 6.5, AT[1]), .5), 6.5 - y)
+    return np.minimum(np.minimum(body, deck), np.minimum(room, cap))
+
+
+def world(p):
+    return np.minimum(sea(p), np.minimum(rock(p), tower(p)))
 
 
 def draw(i):
-    t = i / S.fps
+    S.t = t = i / S.fps
     kick = S.pulse[i]
-    turn = 2 * np.pi * (S.beat[i] / 8)       # one turn = two bars
-    aim = np.array([np.sin(turn), -.1, -np.cos(turn)])
-    ch, col = blank(S.R, S.C)
-    sea = lambda x, z: swell(x, z, t, .7 * kick)
-    far = ground(eye, rays, sea)
-    water = np.isfinite(far)
-    p = eye + rays * np.where(water, far, 0)[..., None]
-    x, z = p[..., 0], p[..., 2]
-    # the sky: stars, and the lamp's two arms through the air
-    twinkle = stars > .982 - .004 * np.sin(6 * t + 90 * stars)
-    star = np.where(stars > .995, '+', '.')
-    paint(ch, col, twinkle & ~water, star, mix(DEEP, FOAM, stars ** 6))
-    a1, _ = beam(eye, rays, TOP, aim, .09)
-    a2, _ = beam(eye, rays, TOP, -aim, .09)
-    air = np.maximum(a1, a2) * (.8 + .2 * kick)
-    glow = mix(DEEP, GOLD, air ** .45)
-    paint(ch, col, air > .05, ramp(air, ' .:;=+*#'), glow)
-    # the water: lines that ride the swell, gold where the lamp lands
-    # lines that run to the tower, pushed about by the swell
-    lane = 3.1 * (x * .97 - z * .24) + 4.2 * sea(x, z)
-    ink, letter, crowd = lines(lane)
-    lift = np.clip(.5 + 2.6 * sea(x, z), 0, 1)
-    tone = lit(mix(DEEP, SEA, .3 + .7 * lift), .2 + .8 * ink)
-    tone = lit(tone, .45 + .55 * np.exp(-far / 30))
-    dx, dz = x - TOP[0], z - TOP[2]
-    dist = np.hypot(dx, dz) + 1e-6
-    side = np.abs(dx * aim[0] + dz * aim[2]) / dist
-    lamp = np.clip((side - .93) / .07, 0, 1) ** 1.5
-    lamp *= np.clip(1.5 - dist / 16, 0, 1) * (.8 + .2 * kick)
-    tone = mix(tone, lit(GOLD, .45 + .55 * ink), lamp)
-    tone = mix(tone, FOAM, np.clip(lamp - .6, 0, 1) * 2 * ink)
-    paint(ch, col, water, np.where(crowd > .7, ':', letter), tone)
-    crest = water & (ink > .8) & (lift > .9)
-    paint(ch, col, crest, '~', mix(tone, FOAM, .6))
-    # the rock, the tower in red and white bands, the lamp room
-    hit, n = ball(eye, rays, (AT[0], -.9, AT[1]), 1.9)
-    rock = hit < far
-    paint(ch, col, rock, ramp(.2 + .6 * n[..., 1], '.:=+#%'), ROCK)
-    slim = lambda y: .62 - .055 * y
-    hit, n = post(eye, rays, *AT, slim, .7, 4.6)
-    tower = hit < np.inf
-    y = eye[1] + rays[..., 1] * np.where(tower, hit, 0)
-    sun = np.clip(.3 + .7 * (-.75 * n[..., 0] - .65 * n[..., 2]), .1, 1)
-    band = np.floor(y / .78) % 2 == 0
-    coat = lit(mix(RED, WHITE, band), .35 + .65 * sun)
-    paint(ch, col, tower, ramp(sun, ':=+*#%@'), coat)
-    hit, n = post(eye, rays, *AT, .5, 4.5, 4.62)
-    paint(ch, col, hit < np.inf, '=', ROCK)
-    hit, n = post(eye, rays, *AT, .34, 4.62, 5.3)
-    glow = min(1, .65 + .35 * abs(np.cos(turn)) + .3 * kick)
-    paint(ch, col, hit < np.inf, '@', np.array(LAMP) * glow)
-    hit, n = ball(eye, rays, (AT[0], 5.38, AT[1]), .42)
-    paint(ch, col, (hit < np.inf) & (n[..., 1] > 0), '^', RED)
-    return ch, col
+    S.swell = 1 + .8 * kick
+    turn = 2 * np.pi * S.beat[i] / 8          # one turn = two bars
+    aim = unit((np.sin(turn), -.06, -np.cos(turn)))
+    far, p, on = march(world, eye, rays, 80)
+    n = normal(world, p)
+    part = which(sea(p), rock(p), tower(p))
+    # what each thing is made of: water, stone, red and white bands
+    band = (np.floor(p[:, 1] / .8) % 2 == 0)[:, None]
+    coat = np.where(band, RED, WHITE)
+    stuff = np.select([part[:, None] == 0, part[:, None] == 1],
+                      [NIGHT, STONE], coat)
+    # moonlight with soft shadows; the lamp as a warm point light
+    moon = np.clip(n @ MOON, 0, 1) * shadow(world, p, n, MOON)
+    ao = occlusion(world, p, n)
+    to = TOP - p
+    dist = np.linalg.norm(to, axis=-1)
+    near = np.clip((n * to).sum(-1) / dist, 0, 1) / (1 + dist ** 2 / 6)
+    sky = (.5 + .5 * n[:, 1]) * ao
+    rgb = stuff * COOL * (1.4 * moon + .35 * sky)[:, None]
+    rgb += stuff * WARM * (3 * near * ao)[:, None]
+    # the sea is a mirror: the moon and the lamp shine off it
+    look = rays[on]
+    off = look - 2 * (look * n).sum(-1)[:, None] * n
+    glint = np.clip(off @ DISC, 0, 1) ** 30 * 3
+    hot = np.clip(off @ unit(TOP - eye), 0, 1) ** 150 * 4
+    shine = (1 + (look * n).sum(-1)) ** 4    # grazing: mirrors the sky
+    wet = (part == 0)[:, None]
+    rgb += wet * (COOL * (glint + .12 * shine)[:, None]
+                  + WARM * hot[:, None])
+    room = (part == 2) & (p[:, 1] > 5.68) & (p[:, 1] < 6.5)
+    rgb[room] = WARM * (1.6 + kick) + .4
+    fog = np.exp(-far[on] / 40)[:, None]
+    img = scatter(on, rgb * fog + NIGHT * (1 - fog), far.shape)
+    # the sky: the moon and its halo, stars, the beam in the air
+    sky = ~on
+    halo = np.clip(rays @ DISC, 0, 1)
+    glow = halo ** 2000 * 4 + halo ** 40 * .35
+    up = np.clip(rays[..., 1], 0, 1)
+    img[sky] = NIGHT * (2 - 1.5 * up[sky])[:, None]
+    img[sky] += COOL * glow[sky][:, None]
+    twinkle = stars > .9975 - .001 * np.sin(3 * t + 40 * stars)
+    img[sky & twinkle] += .8 * COOL
+    a1, s1 = beam(eye, rays, TOP, aim, .06, 40)
+    a2, s2 = beam(eye, rays, TOP, -aim, .06, 40)
+    air = a1 * (s1 < far) + a2 * (s2 < far)
+    img += WARM * (air * (.8 + .4 * kick))[..., None]
+    flat = np.where(wet, np.float32([0, 1, 0]), n)  # waves: no outline
+    return letters(img, far, scatter(on, flat, far.shape))

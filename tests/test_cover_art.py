@@ -200,7 +200,7 @@ def test_fine_scenes_fill_the_frame_on_a_120_letter_grid(tmp_path):
     (t,) = _targets("ascii_art", "cover_ascii")
     assert t["per_night"] == 6                                   # 4 + the trial lane's 2 (2026-12-15)
     cfg = yaml.safe_load((REPO / "campaigns" / "ascii_art" / "config.yaml").read_text(encoding="utf-8"))
-    assert cfg["selection"]["style_quota"] == {"ascii": 1, "cover_ascii": 6}
+    assert cfg["selection"]["style_quota"] == {"sides": 1, "ascii": 1, "cover_ascii": 6}    # + pick a side (2026-12-16)
     for scene in CA.PIECES:
         assert (REPO / "campaigns" / "ascii_art" / "captions" / f"cover_ascii-{scene}.txt").exists()
 
@@ -221,7 +221,8 @@ def test_the_rally_is_hit_on_the_beat_and_the_moon_crosses_the_planet():
     assert R.flight(40.0)[2] * R.flight(41.0)[2] < 0                            # and at the other end a beat on
     ch, col = R.draw(100)
     yellow = (col[..., 0] > 200) & (col[..., 1] > 230) & (col[..., 2] < 120)
-    assert 1 <= yellow.sum() <= 40 and (ch == "#").sum() > 300                  # one small yellow thing, and the court's lines
+    lines = col.min(-1) > 170                                                   # 2026-12-16: lit white paint, not '#' fills
+    assert 1 <= yellow.sum() <= 40 and lines.sum() > 300                       # one small yellow thing, and the court's lines
     M = importlib.import_module("saturn"); M.setup(s)
     import space
     far, _ = space.ball(M.eye, M.rays, (0, 0, 0), M.BIG)

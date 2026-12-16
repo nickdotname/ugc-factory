@@ -1,11 +1,11 @@
 """Hero scene: a tennis court at night under four floodlights, seen from behind the baseline; the ball is hit on every
-beat of the song. Our own picture, drawn in 3D by the code below (studio/coverviz/space.py). The panel shows the code
-under the rule.
+beat of the song. Our own picture: a real 3D world (studio/coverviz/sdf.py) lit by the code below and set in type by
+studio/coverviz/shade.py.
 
-Built 2026-12-09. The page's best-watched posts were the pixel tennis court and the subway (a thing that happens on
-the beat, 479 and 554 views against 214 typical), and they were not ASCII; the reference page's are ASCII and are 3D.
-This is that subject drawn the reference's way: the court's own lines run to the vanishing point, the surface is
-strokes that lie on it, and the one bright thing to follow is the ball.
+Built 2026-12-09; rebuilt 2026-12-16 (Dylan: the hand-built scenes are "not nearly as high quality enough"). The
+court, the net, the players and the ball are solids now, lit from the masts with soft shadows (the ball's shadow runs
+under it across the court), the court's lines and its blue and green are lit paint, the far end fades into the night.
+The one bright yellow thing to follow is still the ball.
 """
 FILE = 'rally.py'
 TITLE, ARTIST, YEAR = 'Night rally', '', ''
@@ -14,24 +14,25 @@ CELL = (9, 16); GRID = (60, 120)
 # ---
 # a night rally: the ball is hit on every beat
 import numpy as np
-from ink import blank, mix, paint, lit
-from space import camera, lines, ball, post, spot, stroke
+from sdf import camera, march, normal, shadow, occlusion, scatter
+from sdf import box, capsule, column, sphere, which, unit, lazy
+from shade import letters
 
-HARD, GRASS, CHALK = (60, 128, 255), (30, 150, 110), (250, 252, 255)
-LAMP, FUZZ, SKIN = (255, 232, 180), (226, 255, 70), (255, 200, 160)
+HARD, GRASS = np.float32([.05, .13, .5]), np.float32([.03, .17, .1])
+CHALK, FUZZ = np.float32([1, 1, 1]), np.float32([.9, 1, .1])
+RED, CYAN = np.float32([1, .2, .15]), np.float32([.2, .85, 1])
+SKIN, LAMP = np.float32([1, .7, .55]), np.float32([1, .92, .75])
 LONG, ONE, TWO, BOX = 11.89, 4.11, 5.49, 6.40      # a court, metres
 MASTS = [(-7.6, 9), (7.6, 9), (-7.6, -4), (7.6, -4)]
-RED, CYAN = (255, 104, 92), (110, 230, 255)
-SPARK = ((-1, -1), (-1, 1), (1, -1), (1, 1), (0, 2), (0, -2))
+KEY = unit((.12, 1, .22))                 # the masts' light, together
 
 
 def setup(s):
-    global S, eye, rays, stars, aim, step
+    global S, eye, rays, aim, step
     S = s
     bpm = 60 * (s.beat[-1] - s.beat[0]) / s.dur
     step = 2 if bpm > 104 else 1        # a fast song: every other beat
-    eye, rays = camera(s.R, s.C, (0, 12.5, -25.8), (0, 0, -2.6), 39)
-    stars = np.random.default_rng(s.seed).random((s.R, s.C))
+    eye, rays = camera(s.R, s.C, (0, 11, -25.5), (0, 0, -1.5), 41)
     aim = np.random.default_rng(s.seed + 1).uniform(-3.2, 3.2, 999)
 
 
@@ -55,92 +56,86 @@ def stand(b, mine):
     return aim[k] + (aim[k + 2] - aim[k]) * u
 
 
-def player(ch, col, x, z, face, swing, kit):
-    hit, n = post(eye, rays, x, z, .24, 0, 1.4)
-    sun = np.clip(.6 - .4 * n[..., 0], .3, 1)
-    paint(ch, col, hit < np.inf, '#', lit(kit, sun))
-    hit, n = ball(eye, rays, (x, 1.68, z), .24)
-    paint(ch, col, hit < np.inf, '@', SKIN)
+def player(p, x, z, swing):
+    return lazy(p, sphere(p, (x, 1, z), 2.3),
+                lambda q: figure(q, x, z, swing))
+
+
+def figure(p, x, z, swing):
+    body = capsule(p, (x, .45, z), (x, 1.35, z), .26)
+    head = sphere(p, (x, 1.72, z), .19)
     a = -1.9 + 3.0 * swing
-    grip = np.array([x + .3, 1.25, z])
-    head = grip + 1.1 * np.array([.5 * np.cos(a), np.sin(a), face * .3])
-    stroke(ch, col, grip, head, CHALK, 2)
-    r, c = spot(head)
-    if 0 <= r < S.R and 0 <= c < S.C - 1:
-        ch[r, c:c + 2] = 'O'
-        col[r, c:c + 2] = CHALK
+    grip = (x + .35, 1.2, z)
+    tip = (x + .35 + .9 * np.cos(a), 1.2 + .9 * np.sin(a), z)
+    arm = capsule(p, (x + .2, 1.3, z), grip, .07)
+    bat = capsule(p, grip, tip, .09)
+    legs = capsule(p, (x, 0, z), (x, .5, z), .2)
+    return np.minimum(np.minimum(body, head),
+                      np.minimum(np.minimum(arm, bat), legs))
+
+
+def parts(p):
+    ground = p[:, 1]
+    net = box(p, (0, .5, 0), (6.4, .5, .02))
+    masts = np.minimum.reduce([column(p, m, .14, 0, 5)
+                               for m in MASTS])
+    near, far_ = S.near, S.far
+    people = np.minimum(player(p, *near), player(p, *far_))
+    ball = sphere(p, S.ball, .27)
+    return ground, np.minimum(net, masts), people, ball
+
+
+def world(p):
+    return np.minimum.reduce(parts(p))
 
 
 def draw(i):
     b = S.beat[i] / step
     kick = S.pulse[i]
-    ch, col = blank(S.R, S.C)
-    paint(ch, col, stars > .992, '.', lit(CHALK, stars ** 30))
-    # the ground: strokes that run up the court, four pools of light
-    down = rays[..., 1] < -1e-3
-    far = np.where(down, -eye[1] / np.minimum(rays[..., 1], -1e-3), 1e9)
-    p = eye + rays * far[..., None]
-    x, z = p[..., 0], p[..., 2]
-    grain, letter, crowd = lines(x / .68)
-    glow = sum(1 / (1 + ((x - a) ** 2 + (z - c) ** 2) / 90)
-               for a, c in MASTS)
-    glow = np.clip(.42 + .55 * glow * (.9 + .3 * kick), 0, 1)
-    inside = (np.abs(x) < TWO) & (np.abs(z) < LONG)
-    apron = (np.abs(x) < 10.5) & (np.abs(z) < 19.5)
-    tone = mix(lit(GRASS, .55), HARD, inside)
-    tone = lit(tone, glow * (.45 + .55 * grain))
-    letter = np.where(crowd > .8, ':', letter)
-    paint(ch, col, down & apron, letter, tone)
-    # the lines, a little wider far away so they never break
-    w = .05 + .0035 * far
-    ax, az = np.abs(x), np.abs(z)
-    chalk = (np.abs(ax - TWO) < w) | (np.abs(ax - ONE) < w)
-    chalk |= (np.abs(az - LONG) < 1.7 * w) & (ax < TWO)
-    chalk |= (np.abs(az - BOX) < 2.2 * w) & (ax < ONE)
-    chalk |= (ax < w) & (az < BOX)
-    chalk &= inside | (np.abs(az - LONG) < 1.7 * w) & (ax < TWO + w)
-    paint(ch, col, down & chalk, '#', lit(CHALK, .35 + .65 * glow))
-    # the masts and their lamps
-    for a, c in MASTS:
-        hit, n = post(eye, rays, a, c, .13, 0, 4.4)
-        paint(ch, col, hit < far, '|', lit(CHALK, .3))
-        r, k = spot((a, 4.7, c))
-        if 1 <= r < S.R and 3 <= k < S.C - 3:
-            ch[r - 1:r + 1, k - 3:k + 4] = '@'
-            col[r - 1:r + 1, k - 3:k + 4] = lit(LAMP, .7 + .3 * kick)
-    at = flight(b)
+    S.ball = flight(b)
     swing = np.clip((b % 1) / (.16 / step), 0, 1)
     back = int(np.floor(b)) % 2 == 1
-    arm = swing if back else 1
-    player(ch, col, stand(b, 1), LONG + .7, -1, arm, CYAN)
-    # the net: a mesh you can see through, a white tape on top
-    reach = -eye[2] / rays[..., 2]
-    q = eye + rays * reach[..., None]
-    high = q[..., 1]
-    net = (np.abs(q[..., 0]) < 6.2) & (high > 0) & (high < .99)
-    mesh = net & ((np.indices(ch.shape).sum(0) % 2) == 0)
-    paint(ch, col, mesh, 'x', lit(CHALK, .42))
-    paint(ch, col, net & (high > .72), '=', lit(CHALK, .95))
-    # the ball: its shadow on the court, a short tail, then itself
-    r, c = spot((at[0], 0, at[2]))
-    if 0 <= r < S.R and 1 <= c < S.C - 1:
-        col[r, c - 1:c + 2] *= .25
-    for j in range(5, 0, -1):
-        r, c = spot(flight(b - .028 * j / step))
-        if 0 <= r < S.R and 0 <= c < S.C:
-            ch[r, c] = '.' if j > 2 else 'o'
-            col[r, c] = np.array(FUZZ) * (1 - .15 * j)
-    hit, n = ball(eye, rays, at, .27)
-    paint(ch, col, hit < np.inf, '@', FUZZ)
-    r, c = spot(at)
-    if 0 <= r < S.R and 0 <= c < S.C:
-        ch[r, c] = '@'
-        col[r, c] = FUZZ
-        if b % 1 < .1 / step:               # the hit: a spark
-            for dr, dc in SPARK:
-                if 0 <= r + dr < S.R and 0 <= c + dc < S.C:
-                    ch[r + dr, c + dc] = '*'
-                    col[r + dr, c + dc] = CHALK
-    arm = 1 if back else swing
-    player(ch, col, stand(b, 0), -LONG - .7, 1, arm, RED)
-    return ch, col
+    S.near = (stand(b, 0), -LONG - .7, 1 if back else swing)
+    S.far = (stand(b, 1), LONG + .7, swing if back else 1)
+    far, p, on = march(world, eye, rays, 80)
+    n = normal(world, p)
+    part = which(*parts(p))
+    x, z = p[:, 0], p[:, 2]
+    ax, az = np.abs(x), np.abs(z)
+    # the paint: blue inside the lines, green outside, white lines
+    w = .06 + .004 * far[on]
+    chalk = (np.abs(ax - TWO) < w) | (np.abs(ax - ONE) < w)
+    chalk |= (np.abs(az - LONG) < 1.6 * w) & (ax < TWO + w)
+    chalk |= (np.abs(az - BOX) < 2 * w) & (ax < ONE)
+    chalk |= (ax < w) & (az < BOX)
+    inside = (ax < TWO) & (az < LONG)
+    court = np.where(inside[:, None], HARD, GRASS)
+    court = np.where((chalk & (az < LONG + w))[:, None], CHALK, court)
+    tape = (part == 1) & (p[:, 1] > .92)
+    mesh = (np.sin(40 * x) * np.sin(40 * p[:, 1]) > .3)
+    kit = np.where((z > 0)[:, None], CYAN, RED)
+    kit = np.where((p[:, 1] > 1.52)[:, None], SKIN, kit)
+    is_ = [part[:, None] == k for k in range(3)]
+    stuff = np.select(is_, [court, CHALK * .5, kit], FUZZ)
+    stuff[(part == 1) & ~tape & ~mesh & (az < .1)] = CHALK * .08
+    stuff[tape] = CHALK
+    # light from the masts: soft shadows, and a pool round each
+    key = np.clip(n @ KEY, 0, 1) * shadow(world, p, n, KEY, 14, 8)
+    pool = sum(1 / (1 + ((x - a) ** 2 + (z - c) ** 2) / 60)
+               for a, c in MASTS)
+    ao = occlusion(world, p, n, .5)
+    light = (.55 * key + .2 * ao) * (.5 + .7 * pool) * (.9 + .2 * kick)
+    rgb = stuff * LAMP * light[:, None]
+    rgb[part == 3] = FUZZ * (1.2 + .6 * kick)   # the ball glows
+    fade = np.exp(-np.maximum(far[on] - 20, 0) / 25)[:, None]
+    img = scatter(on, rgb * fade, far.shape)
+    # the lamps on the masts, burning in the night air
+    for a, c in MASTS:
+        to = unit(np.float32([a, 5.2, c]) - eye)
+        k = np.clip(rays @ to, 0, 1)
+        img += LAMP * (k ** 20000 * 3 + k ** 900 * .25)[..., None]
+    # the hit: a flash on the racket as the beat lands
+    flash = np.clip(1 - (b % 1) / (.12 / step), 0, 1)
+    k = np.clip(rays @ unit(S.ball - eye), 0, 1)
+    img += CHALK * (flash * k ** 6000 * 1.5)[..., None]
+    return letters(img, far, scatter(on, n, far.shape))
