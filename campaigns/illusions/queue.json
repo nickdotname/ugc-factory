@@ -1,234 +1,12 @@
 {
-  "generated_at": "2026-12-16T08:45:00.519659Z",
+  "generated_at": "2026-12-16T15:30:37.250826Z",
   "items": [
     {
-      "id": "b4edff3a-8a19-45ee-8e76-20a44de79acf",
-      "scheduled_for": "2026-12-15T20:35:00-05:00",
-      "rendered_at": "2026-12-16T00:33:54.366058Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/b4edff3a-8a19-45ee-8e76-20a44de79acf.mp4",
-      "caption": "sound on. your eyes will argue with you\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_16.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.55,
-        "anchor_y": 0.589,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 3500,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-18770570-d36d-4f6a-9169-8d3ada7e533a",
-          "last_error": null,
-          "scheduled_for": "2026-12-16T19:40:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "sound on. your eyes will argue with you\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Evil Close Quarters"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "374f6642-8d07-429d-ac2f-c9245002b831",
-      "scheduled_for": "2026-12-15T21:30:00-05:00",
-      "rendered_at": "2026-12-16T00:33:54.366058Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/374f6642-8d07-429d-ac2f-c9245002b831.mp4",
-      "caption": "relax your eyes and look through the screen. when the two dots turn into three, it stands out of the page\n🎧 Evil Close Quarters – @close__quarters #magiceye #stereogram #opticalillusion #hiddenimage #3dart",
-      "title": null,
-      "parts": {
-        "hook": "hook_14.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.405,
-        "anchor_y": 0.589,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 5500,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e6c94e41-8678-46b8-8758-8c98b0bce8ea",
-          "last_error": null,
-          "scheduled_for": "2026-12-16T21:30:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "relax your eyes and look through the screen. when the two dots turn into three, it stands out of the page\n🎧 Evil Close Quarters – @close__quarters #magiceye #stereogram #opticalillusion #hiddenimage #3dart\n\nstream Evil Close Quarters: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "f3c09940-07ac-424c-b3af-591f3b2e5a28",
-      "scheduled_for": "2026-12-15T22:25:00-05:00",
-      "rendered_at": "2026-12-16T00:33:54.366058Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/f3c09940-07ac-424c-b3af-591f3b2e5a28.mp4",
-      "caption": "from one angle the two ends line up, so your eye joins them. turn the camera and they are far apart\n🎧 Evil Close Quarters – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d",
-      "title": null,
-      "parts": {
-        "hook": "hook_15.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.583,
-        "anchor_y": 0.456,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Evil Close Quarters by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {},
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-a0e74905-ddce-4f37-bfca-7918a0694887",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T12:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "from one angle the two ends line up, so your eye joins them. turn the camera and they are far apart\n🎧 Evil Close Quarters – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d\n\nEvil Close Quarters is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "013968fe-cb6d-400d-b137-8b306a7ea831",
+      "id": "345ba912-121e-4918-8d9d-d37db799751b",
       "scheduled_for": "2026-12-16T12:20:00-05:00",
-      "rendered_at": "2026-12-16T00:33:54.366058Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/013968fe-cb6d-400d-b137-8b306a7ea831.mp4",
-      "caption": "four hidden lines. the last one is the name of the song\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_18.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.277,
-        "anchor_y": 0.36,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c63fa723-1071-44d5-918b-7ea637ec3c62",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T14:10:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "four hidden lines. the last one is the name of the song\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser\n\nlink in bio to stream Evil Close Quarters"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "845eebc5-3ef4-426a-b8ce-665958283503",
-      "scheduled_for": "2026-12-16T13:15:00-05:00",
-      "rendered_at": "2026-12-16T00:33:54.366058Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/845eebc5-3ef4-426a-b8ce-665958283503.mp4",
-      "caption": "pause anywhere. every animal is exactly where it started\n🎧 Hair of the Dog – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser",
+      "rendered_at": "2026-12-16T15:30:37.250826Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/345ba912-121e-4918-8d9d-d37db799751b.mp4",
+      "caption": "the screen shows one thing. the rest is you\n🎧 Full Ride – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
       "title": null,
       "parts": {
         "hook": "hook_05.mp4",
@@ -238,42 +16,81 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.444,
-        "anchor_y": 0.375,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.485,
+        "anchor_y": 0.475,
+        "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "hair_of_the_dog",
+      "creative": "full_ride",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "the sound is Hair of the Dog, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 7500,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-af591662-1aa2-4cbc-b97a-6e68ba989ebb",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T16:00:00-05:00"
-        }
-      ],
+      "first_comment": "♪ Full Ride — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 1500,
+      "posts": [],
       "captions": {
-        "instagram": "pause anywhere. every animal is exactly where it started\n🎧 Hair of the Dog – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser\n\nstream Hair of the Dog: link in bio"
+        "instagram": "the screen shows one thing. the rest is you\n🎧 Full Ride – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "b0a7c0e3-976a-476e-acdd-0bf6da9b2b34",
+      "scheduled_for": "2026-12-16T13:15:00-05:00",
+      "rendered_at": "2026-12-16T15:30:37.250826Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/b0a7c0e3-976a-476e-acdd-0bf6da9b2b34.mp4",
+      "caption": "two people watching the same screen can see two different things here\nspinning illusion · bistable illusion · ambiguous rotation · optical illusion\n🎧 Suspended – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_11.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.379,
+        "anchor_y": 0.672,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Suspended, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 1500,
+      "posts": [],
+      "captions": {
+        "instagram": "two people watching the same screen can see two different things here\nspinning illusion · bistable illusion · ambiguous rotation · optical illusion\n🎧 Suspended – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Suspended: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -326,6 +143,421 @@
       ],
       "captions": {
         "instagram": "the ball does the same thing every time. only the shadow changes\n🎧 Talk – @close__quarters #opticalillusion #illusion #depthperception #creativecoding #brainteaser\n\nTalk is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "06d38052-5050-49e0-a828-3dd64a2489fb",
+      "scheduled_for": "2026-12-16T15:05:00-05:00",
+      "rendered_at": "2026-12-16T15:30:37.250826Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/06d38052-5050-49e0-a828-3dd64a2489fb.mp4",
+      "caption": "no tricks in the edit. the trick is in your head\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.401,
+        "anchor_y": 0.711,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Myth of Sisyphus by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 2000,
+      "posts": [],
+      "captions": {
+        "instagram": "no tricks in the edit. the trick is in your head\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nMyth of Sisyphus is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e3f91dff-62fd-4e62-9bde-781d48ce05c7",
+      "scheduled_for": "2026-12-16T16:00:00-05:00",
+      "rendered_at": "2026-12-16T15:30:37.250826Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/e3f91dff-62fd-4e62-9bde-781d48ce05c7.mp4",
+      "caption": "look at it again. it can flip while you watch\noptical illusions · visual perception · psychology · illusion\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_11.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.417,
+        "anchor_y": 0.574,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 7500,
+      "posts": [],
+      "captions": {
+        "instagram": "look at it again. it can flip while you watch\noptical illusions · visual perception · psychology · illusion\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Prologue: Before"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7b2d867e-980d-4154-8261-eea74921ec12",
+      "scheduled_for": "2026-12-16T16:55:00-05:00",
+      "rendered_at": "2026-12-16T15:30:37.250826Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/7b2d867e-980d-4154-8261-eea74921ec12.mp4",
+      "caption": "try to see it the other way. now try to stop\noptical illusion · visual illusion · perception · illusions\n🎧 Fixation – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.652,
+        "anchor_y": 0.481,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "fixation",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Fixation, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 7000,
+      "posts": [],
+      "captions": {
+        "instagram": "try to see it the other way. now try to stop\noptical illusion · visual illusion · perception · illusions\n🎧 Fixation – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Fixation: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e81cebe7-65ec-4b13-a532-c17543b089fa",
+      "scheduled_for": "2026-12-16T17:50:00-05:00",
+      "rendered_at": "2026-12-16T15:30:37.250826Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/e81cebe7-65ec-4b13-a532-c17543b089fa.mp4",
+      "caption": "is it doing what you think it is doing?\noptical illusions · visual perception · psychology · illusion\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_19.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.472,
+        "anchor_y": 0.666,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Evil Close Quarters by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 3500,
+      "posts": [],
+      "captions": {
+        "instagram": "is it doing what you think it is doing?\noptical illusions · visual perception · psychology · illusion\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "0f15577b-d77f-480f-a9a6-657ca8d88686",
+      "scheduled_for": "2026-12-16T18:45:00-05:00",
+      "rendered_at": "2026-12-16T15:30:37.250826Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/0f15577b-d77f-480f-a9a6-657ca8d88686.mp4",
+      "caption": "it is doing exactly one thing. count how many you see\n[ames window] [rotating trapezoid] [optical illusion] [perception]\n🎧 Hair of the Dog – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.34,
+        "anchor_y": 0.587,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "hair_of_the_dog",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Hair of the Dog — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 1500,
+      "posts": [],
+      "captions": {
+        "instagram": "it is doing exactly one thing. count how many you see\n[ames window] [rotating trapezoid] [optical illusion] [perception]\n🎧 Hair of the Dog – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Hair of the Dog"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "1e8e4862-94da-4aef-ae84-86bf6e15e79b",
+      "scheduled_for": "2026-12-16T19:40:00-05:00",
+      "rendered_at": "2026-12-16T15:30:37.250826Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/1e8e4862-94da-4aef-ae84-86bf6e15e79b.mp4",
+      "caption": "a real solid, no editing tricks. the last beam is cut along the line of sight so it hides its own end\n🎧 Won't Be the Same Again – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d",
+      "title": null,
+      "parts": {
+        "hook": "hook_12.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.75,
+        "anchor_y": 0.475,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Won't Be the Same Again, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 7500,
+      "posts": [],
+      "captions": {
+        "instagram": "a real solid, no editing tricks. the last beam is cut along the line of sight so it hides its own end\n🎧 Won't Be the Same Again – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d\n\nstream Won't Be the Same Again: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e478056a-f5e2-4c25-90ce-6a7f5ada6a9e",
+      "scheduled_for": "2026-12-16T20:35:00-05:00",
+      "rendered_at": "2026-12-16T15:30:37.250826Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/e478056a-f5e2-4c25-90ce-6a7f5ada6a9e.mp4",
+      "caption": "the grain inside the letters drifts up, everything else drifts down. that is all it is\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_20.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.462,
+        "anchor_y": 0.423,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Evil Close Quarters by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {},
+      "cover_at_ms": 9000,
+      "posts": [],
+      "captions": {
+        "instagram": "the grain inside the letters drifts up, everything else drifts down. that is all it is\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "bb6fe479-961b-4806-83bd-dbf73adfa6cf",
+      "scheduled_for": "2026-12-16T21:30:00-05:00",
+      "rendered_at": "2026-12-16T15:30:37.250826Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/bb6fe479-961b-4806-83bd-dbf73adfa6cf.mp4",
+      "caption": "nothing in this video moves. only the colours change\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_13.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.652,
+        "anchor_y": 0.332,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 6500,
+      "posts": [],
+      "captions": {
+        "instagram": "nothing in this video moves. only the colours change\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser\n\nlink in bio to stream Prologue: Before"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "13c6b9d4-f143-4d40-8302-fe052d1477c6",
+      "scheduled_for": "2026-12-16T22:25:00-05:00",
+      "rendered_at": "2026-12-16T15:30:37.250826Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/13c6b9d4-f143-4d40-8302-fe052d1477c6.mp4",
+      "caption": "your eyes ask the shadow where the ball is. the shadow is lying half the time\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #depthperception #creativecoding #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_14.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.526,
+        "anchor_y": 0.63,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 9000,
+      "posts": [],
+      "captions": {
+        "instagram": "your eyes ask the shadow where the ball is. the shadow is lying half the time\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #depthperception #creativecoding #brainteaser\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
       "status": "pending",
