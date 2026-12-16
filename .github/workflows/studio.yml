@@ -30,7 +30,7 @@ concurrency:
 jobs:
   studio:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 210   # 170 until 2026-12-16: the night ran 117 min before the breakdown (stems + up to ~40 min of 3D) was in it
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
