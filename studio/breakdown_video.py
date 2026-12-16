@@ -61,10 +61,12 @@ STEM = {'DRUMS': 'Drums', 'BASS': 'Bass', 'VOCALS': 'Vocals'}
 LOUD_OWN, LOUD_SEC, SHARE, LOUD_SONG = 5.0, 9.0, 0.8, 10.0  # dB under its own loud level (the stretch; a second), the share of seconds, and its loud level under the song's loudest stem
 LOOKS = ['stage', 'sprouts']
 ORDERS = ['drums-bass-vocals', 'bass-drums-vocals', 'drums-vocals-bass', 'vocals-drums-bass']       # the order the parts are heard alone
-LW, LH, HOLD = 270, 480, 2                                  # the sprouts look: drawn at 270 x 480, 15 pictures a second, four times up
+LW, LH, HOLD = 540, 960, 2                                  # the sprouts look: drawn at 540 x 960 (270 x 480 until 2026-12-16: too soft), 15 pictures a second, twice up
 CROWD = [(0.95, 0.5, 0.2), (0.2, 0.6, 0.95), (0.95, 0.8, 0.25), (0.4, 0.85, 0.55), (0.75, 0.45, 0.95)]
 STAND = {'BASS': -1.25, 'DRUMS': 0.0, 'VOCALS': 1.25}       # where each player stands in the 3D show (gig.py PLAYERS)
 BAYER = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], np.float32) / 16 - 0.5)
+OVER = 0.7                                                  # the bass alone: how much overtone is added, as a share of its low end's energy (see overtones)
+BARS = 14                                                   # the wall of light in the sprouts look: a spectrum of what is being heard
 LIFT = 10.0                                                # dB: the most a part alone is turned up towards the full mix
 
 
@@ -124,6 +126,49 @@ def lines_for(f, parts):
     return L
 
 
+def overtones(y):
+    """What a phone can play of a bass. Measured on Talk (2026-12-16, after "fix the bass part"): the separated bass is
+    right (htdemucs_ft is the best bass model we can run, and the stems add back up to the master) but 70% of its energy
+    is under 160 Hz and 92% under 320 Hz, its strongest notes at 40 and 82 Hz. A phone speaker gives almost nothing
+    there, so the bass alone sounded like the song had dropped out. The overtones a real bass has above that went to the
+    `Other` stem with the guitars and cannot be had back. So they are made again from the stem itself: its low end (under
+    180 Hz) through a soft curve (odd and even harmonics), kept between 160 Hz and 1.2 kHz, at OVER of the low end's
+    energy. Nothing from any other part goes in."""
+    from scipy import signal as sg
+    low = sg.sosfiltfilt(sg.butter(4, 180, btype='low', fs=SR, output='sos'), y, axis=0)
+    x = low / (np.percentile(np.abs(low), 99.5) + 1e-9); t = np.tanh(2.5 * x)
+    h = sg.sosfiltfilt(sg.butter(4, [160, 1200], btype='band', fs=SR, output='sos'), t + 0.6 * np.abs(t), axis=0)
+    return (h * math.sqrt(OVER * float(np.mean(low ** 2)) / (float(np.mean(h ** 2)) + 1e-12))).astype(np.float32)
+
+
+def stretch(bt, lv, off, t0, order):
+    """(first beat index, plan, start s, end s) of the breakdown nearest t0 (at or after it first) in which every part is
+    playing where it is heard alone, starting on a downbeat; with the voice if it fits, without if not. None: nowhere."""
+    bar = float(np.median(np.diff(bt))) * 4
+    near = lambda sec, lo, hi: int(min(hi, max(lo, round(sec / bar))))
+    bars = dict(DRUMS=near(5.9, 2, 4), BASS=near(5.9, 2, 4), VOCALS=near(3.9, 2, 3))
+    plan = [('FULL', near(2.2, 1, 2))] + [(m.upper(), bars[m.upper()]) for m in order.split('-')] + [('FULL', near(5.9, 2, 4))]
+    def lay(k, p):
+        out, kb = [], k
+        for mode, nb in p: out.append((mode, bt[kb], bt[kb + 4 * nb])); kb += 4 * nb
+        return out
+    for k in sorted(range(0, len(bt) - 4, 4), key=lambda k: (bt[k] < t0 - 0.05, abs(bt[k] - t0))):
+        for with_voice in (True, False):
+            p = [x for x in plan if with_voice or x[0] != 'VOCALS']; nb = sum(n for _m, n in p)
+            if k + 4 * nb >= len(bt): continue
+            if fits(lv, lay(k, p), off): return (k, p, bt[k], bt[k + 4 * nb])
+    return None
+
+
+def usable(song_dir):
+    """Can this song be broken down at all, whichever order the dice give? studio/nightly.py asks before it offers the
+    song: on 2026-12-16 it offered Notta Problem, the renderer said no (exit 3) and the band's page got no breakdown."""
+    song = json.load(open(os.path.join(song_dir, 'song.json'))); bt = [float(x) for x in song.get('beat_times') or []]
+    if len(bt) < 16: return False
+    lv = levels(song_dir); off = float(song.get('stems_start_sec') or 0.0)
+    return all(stretch(bt, lv, off, 0.0, order) is not None for order in ORDERS)
+
+
 class Video:
     def __init__(self, song_dir, seed, t0, t1):
         import soundfile as sf
@@ -136,23 +181,8 @@ class Video:
         lv = levels(song_dir); off = float(song.get('stems_start_sec') or 0.0)
         bt = [float(x) for x in song.get('beat_times') or []]
         if len(bt) < 16: print('not rendered: no measured beats'); sys.exit(3)
-        bar = float(np.median(np.diff(bt))) * 4; self.bar = bar
-        near = lambda sec, lo, hi: int(min(hi, max(lo, round(sec / bar))))
-        bars = dict(DRUMS=near(5.9, 2, 4), BASS=near(5.9, 2, 4), VOCALS=near(3.9, 2, 3))
-        plan = [('FULL', near(2.2, 1, 2))] + [(m.upper(), bars[m.upper()]) for m in self.order.split('-')] + [('FULL', near(5.9, 2, 4))]
-        # the downbeat nearest t0 (at or after it first) from which a whole breakdown fits: every part playing where it is heard
-        def lay(k, p):
-            out, kb = [], k
-            for mode, nb in p: out.append((mode, bt[kb], bt[kb + 4 * nb])); kb += 4 * nb
-            return out
-        starts = sorted(range(0, len(bt) - 4, 4), key=lambda k: (bt[k] < t0 - 0.05, abs(bt[k] - t0)))
-        pick = None
-        for k in starts:
-            for with_voice in (True, False):
-                p = [x for x in plan if with_voice or x[0] != 'VOCALS']; nb = sum(n for _m, n in p)
-                if k + 4 * nb >= len(bt): continue
-                if fits(lv, lay(k, p), off): pick = (k, p, bt[k], bt[k + 4 * nb]); break
-            if pick: break
+        self.bar = float(np.median(np.diff(bt))) * 4
+        pick = stretch(bt, lv, off, t0, self.order)
         if not pick:
             print('not rendered: nowhere in %s are the drums and the bass both playing for a whole breakdown (each judged against its own loud level)' % self.slug); sys.exit(3)
         k0, self.plan, self.t0, self.t1 = pick; self.n = int(round((self.t1 - self.t0) * FPS)) // HOLD * HOLD
@@ -203,7 +233,7 @@ class Video:
             return f
         self.f_title = font(92, 900); self.f_small = font(24, 700); self.f_mode = font(31, 800); self.f_cap = font(52, 700)
         self.stage = stage2d.Stage(seed, ImageFont.truetype(mono, 9)); self._caps = {}; self._head = {}
-        self.f_title3 = font(74, 900); self.f_cap3 = font(50, 800); self._tmp = None; self._last = (None, None); self._sheet = None
+        self.f_title3 = font(74, 900); self.f_cap3 = font(50, 800); self._tmp = None; self._last = (None, None); self._sheet = None; self._bars = None; self._over = {}; self.font = font
 
     # ---- sound
     def read(self, name, a=None, b=None):
@@ -233,14 +263,35 @@ class Video:
             a, b = int(fa / FPS * SR), min(n, int(fb / FPS * SR))
             if mode == 'FULL': src = m[a:b]
             else:
-                y = self.read(STEM[mode])[a:b]; lvl = float(np.sqrt(np.mean(y ** 2)) + 1e-9)
-                g = min(10 ** (LIFT / 20), full * 10 ** (-3 / 20) / lvl, 0.89 / (float(np.abs(y).max()) + 1e-9)); self.gains[mode] = 20 * math.log10(g); src = y * g
+                y = self.read(STEM[mode])[a:b]
+                if mode == 'BASS': y = y + overtones(y)
+                lvl = float(np.sqrt(np.mean(y ** 2)) + 1e-9)
+                # up towards the full mix, and past its own rare peaks by at most 4 dB: those are rounded off (a bass alone has
+                # peaks 16 dB over its level on Talk; held to them it sat 6 dB under the song and sounded like a drop-out)
+                g = min(10 ** (LIFT / 20), full * 10 ** (-3 / 20) / lvl, 10 ** (4 / 20) * 0.89 / (float(np.abs(y).max()) + 1e-9)); self.gains[mode] = 20 * math.log10(g); src = y * g
+                T = 0.62; over = np.abs(src) > T
+                if over.any(): src = np.where(over, np.sign(src) * (T + (0.89 - T) * np.tanh((np.abs(src) - T) / (0.89 - T))), src).astype(np.float32)
             src = src[:b - a].copy(); k = min(ramp, len(src) // 2)
             src[:k] *= np.linspace(0, 1, k)[:, None]; src[-k:] *= np.linspace(1, 0, k)[:, None]
             mix[a:a + len(src)] += src
         end = int(0.25 * SR); mix[-end:] *= np.linspace(1, 0, end)[:, None] ** 0.7
-        sf.write(out, np.clip(mix, -1, 1), SR, subtype='PCM_16')
+        if out: sf.write(out, np.clip(mix, -1, 1), SR, subtype='PCM_16')
         return mix
+
+    def spectrum(self):
+        """(frames, BARS) 0..1: the sound of the clip as it will be heard, in BARS bands from 40 Hz to 12 kHz, each against its
+        own loud level in this clip: quick up, slow down. In a solo only that part's bands move."""
+        if self._bars is not None: return self._bars
+        mono = self.sound(None).mean(1); nfft = 4096; win = np.hanning(nfft); freqs = np.fft.rfftfreq(nfft, 1 / SR); edges = np.geomspace(40, 12000, BARS + 1)
+        idx = [np.where((freqs >= edges[k]) & (freqs < edges[k + 1]))[0] for k in range(BARS)]; pad = np.concatenate([np.zeros(nfft), mono, np.zeros(nfft)])
+        E = np.zeros((self.n, BARS), np.float32)
+        for i in range(self.n):
+            c = int((i + 0.5) / FPS * SR) + nfft; P = np.abs(np.fft.rfft(pad[c - nfft // 2:c + nfft // 2] * win)) ** 2
+            E[i] = [10 * math.log10(float(P[ix].mean()) + 1e-12) for ix in idx]
+        v = np.clip((E - (np.percentile(E, 95, axis=0) - 26)) / 26, 0, 1)
+        for i in range(1, self.n): v[i] = np.maximum(v[i], v[i - 1] * 0.86)
+        self._bars = v
+        return v
 
     # ---- picture
     def mode_at(self, i):
@@ -293,7 +344,7 @@ class Video:
 
     # ---- the sprouts look: the same states, sent to Blender
     def plan3d(self, frames):
-        out = []
+        out = []; bars = self.spectrum()
         for i in frames:
             k, mode, a, b = self.mode_at(i); st = self.state(i); z, x, _y = self.cam_at(i)
             last = [f for f in self.kick_frames if f <= i]; hop = [-1.0, 0.0]
@@ -308,7 +359,9 @@ class Video:
             u = min(1.0, (i - a) / (0.55 * FPS)); u = u * u * (3 - 2 * u)
             out.append(dict(i=i, accent=[c / 255.0 for c in acc], light=float(min(1.0, light)), hop=hop, sway=float(st.get('sway', 0.0)), up=float(st.get('up', 0.0)),
                             bass=float(st.get('bass', 0.0)), drum=float(max(st.get('drum', 0.0), st.get('kick', 0.0))), voice=float(st.get('voice', 0.0)),
-                            cam=[px0 + (px - px0) * u, float(min(1.0, max(0.0, (z - 1.0) / 0.25)))]))
+                            cam=[px0 + (px - px0) * u + 0.05 * math.sin(i / 37.0),                 # a slow drift, and a push in through each part
+                                 float(min(1.0, max(0.0, (z - 1.0) / 0.25))) + (0.24 * (i - a) / max(1, b - a) if mode != 'FULL' else 0.10 * st.get('kick', 0.0) if k else 0.0)],
+                            bars=[float(x) for x in bars[i]], confetti=float((i - a) / FPS) if (mode == 'FULL' and k) else -1.0))
         return dict(w=LW, h=LH, seed=self.seed, samples=int(os.environ.get('CQ_GIG_SAMPLES', '8')), crowd=[list(c) for c in CROWD], frames=out)
 
     def blender(self, frames):
@@ -317,25 +370,68 @@ class Video:
         p = subprocess.run([sys.executable, os.path.join(HERE, 'planet', 'gig.py'), os.path.join(self._tmp, 'plan.json'), self._tmp], stdout=log, stderr=subprocess.STDOUT)
         if p.returncode: print(open(os.path.join(self._tmp, 'blender.log')).read()[-1500:]); sys.exit('breakdown: Blender failed')
 
+    def words(self, k, j):
+        """The words over the 3D picture for section k, caption j: (rgba layer, shadow) of the top block, drawn once.
+        Since 2026-12-16 (Mackey: "better font/layout, something that'll hook people immediately"): the opening question
+        is the biggest thing on screen, in Anton capitals; in a solo the part's name is, in its colour; the lines sit
+        under it in Figtree; the title is a small label. Soft shadow, no outlines."""
+        if (k, j) in self._over: return self._over[(k, j)]
+        from PIL import ImageFilter
+        mode = self.sections[k][0]; col = WHITE if mode == 'FULL' else self.accents[mode]
+        im = Image.new('RGBA', (W, 760), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = MARGIN
+        anton = lambda size: ImageFont.truetype(os.path.join(REPO, 'fonts', 'Anton-Regular.ttf'), size)
+        for ch in ('%s  ·  %s' % (self.artist, self.title)).upper():
+            d.text((x, 208), ch, font=self.f_small, fill=(196, 202, 226, 255)); x += d.textlength(ch, font=self.f_small) + 7
+        y = 258
+        if k == 0:                                                              # the hook: the question, as big as the width allows
+            rows = [r.upper() for r in ASKS[self.ask].split('\n')]; size = 150
+            while max(d.textlength(r, font=anton(size)) for r in rows) > W - 2 * MARGIN - 40 and size > 70: size -= 4
+            f = anton(size)
+            for n_, r in enumerate(rows):
+                t_, b_ = f.getbbox(r)[1], f.getbbox(r)[3]                       # set by the ink: the capitals' top at y, the next row a fixed gap under their feet
+                d.text((MARGIN - 4, y - t_), r, font=f, fill=(WHITE if n_ == 0 else self.accents[self.parts[0]]) + (255,)); y += (b_ - t_) + 22
+        else:
+            head = 'FULL MIX' if mode == 'FULL' else mode; size = 188; f = anton(size)
+            tag = 'EVERYTHING BACK' if mode == 'FULL' else 'NOW ONLY THE'
+            xx = MARGIN
+            for ch in tag:
+                d.text((xx, y), ch, font=self.font(30, 800), fill=(236, 238, 248, 255)); xx += d.textlength(ch, font=self.font(30, 800)) + 6
+            y += 50; t_, b_ = f.getbbox(head)[1], f.getbbox(head)[3]
+            d.text((MARGIN - 6, y - t_), head, font=f, fill=col + (255,)); y += (b_ - t_) + 30
+            row1, row2 = self.lines[mode][j]; fc = self.font(46, 800)
+            d.text((MARGIN, y), row1, font=fc, fill=WHITE + (255,)); d.text((MARGIN, y + 58), row2, font=fc, fill=tuple(int(c * 0.55 + 255 * 0.45) for c in col) + (255,))
+        a = np.asarray(im)[..., 3]; sh = np.asarray(Image.fromarray(a).filter(ImageFilter.GaussianBlur(9))).astype(np.float32) / 255.0
+        self._over[(k, j)] = (np.asarray(im).astype(np.float32), np.roll(sh, 5, 0))
+        return self._over[(k, j)]
+
     def frame3d(self, i):
+        import cv2
         k, mode, a, b = self.mode_at(i); j = i if self._sheet is not None else i // HOLD * HOLD
         if self._last[0] != j:
-            rgb = np.asarray(Image.open(os.path.join(self._tmp, 'f%05d.png' % j)).convert('RGB'), np.float32)
-            grey = rgb.mean(-1, keepdims=True); rgb = np.clip(grey + (rgb - grey) * 1.15, 0, 255); yy, xx = np.mgrid[0:LH, 0:LW]
-            rgb = np.clip(np.round(rgb / 8 + BAYER[yy % 4, xx % 4][..., None]) * 8, 0, 255).astype(np.uint8)            # 32 levels a channel, ordered dither
-            self._last = (j, Image.fromarray(rgb).resize((W, H), Image.NEAREST))
-        im = self._last[1].copy(); d = ImageDraw.Draw(im); edge = (6, 6, 12)
-        col = WHITE if mode == 'FULL' else self.accents[mode]; x = MARGIN
-        for ch in self.artist.upper():
-            d.text((x, 150), ch, font=self.f_small, fill=(170, 176, 200), stroke_width=3, stroke_fill=edge); x += d.textlength(ch, font=self.f_small) + 9
-        title = self.title.upper(); f = self.f_title3
-        while d.textlength(title, font=f) > W - 2 * MARGIN and f.size > 44:
-            f = ImageFont.truetype(f.path, f.size - 4); f.set_variation_by_axes([900])
-        d.text((MARGIN - 3, 184), title, font=f, fill=WHITE, stroke_width=5, stroke_fill=edge)
-        d.ellipse((MARGIN + 2, 294, MARGIN + 14, 306), fill=col, outline=edge); d.text((MARGIN + 30, 281), 'FULL MIX' if mode == 'FULL' else mode, font=self.f_mode, fill=col, stroke_width=4, stroke_fill=edge)
-        (row1, row2), _c = self.caption_at(i)
-        d.text((W / 2, 372), row1, font=self.f_cap3, fill=WHITE, anchor='ma', stroke_width=6, stroke_fill=edge); d.text((W / 2, 436), row2, font=self.f_cap3, fill=col, anchor='ma', stroke_width=6, stroke_fill=edge)
-        d.line((MARGIN, 1512, W - MARGIN - 120, 1512), fill=edge, width=7); d.line((MARGIN, 1512, MARGIN + (W - 2 * MARGIN - 120) * (i + 1) / self.n, 1512), fill=col, width=3)
+            rgb = cv2.imread(os.path.join(self._tmp, 'f%05d.png' % j))[..., ::-1]
+            big = cv2.resize(rgb, (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32)
+            glow = cv2.GaussianBlur(cv2.resize(np.clip(rgb.astype(np.float32) - 150, 0, None), (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 9)   # the lights bloom
+            big = big + 0.75 * cv2.resize(glow, (W, H), interpolation=cv2.INTER_LINEAR)
+            grey = big.mean(-1, keepdims=True); big = grey + (big - grey) * 1.12
+            big[:700] *= np.linspace(0.62, 1.0, 700, dtype=np.float32)[:, None, None]                              # the sky darker towards the top, under the words
+            self._last = (j, np.clip(big, 0, 255))
+        img = self._last[1].copy()
+        rows = self.lines[mode] if k else [None]; jj = 0 if k == 0 else min(len(rows) - 1, int((i - a) / max(1, b - a) * len(rows)))
+        lay, sh = self.words(k, jj)
+        since = i - a if (k == 0 or jj == 0) else i - (a + int(math.ceil(jj * (b - a) / len(rows))))            # frames since these words came on
+        u = min(1.0, max(0.0, (since + 1) / 7.0)); u = 1 - (1 - u) ** 3; off = int(round((1 - u) * 46))
+        if k == 0 and i < 3: u, off = 1.0, 0                                    # the hook is whole on the very first frame (the cover)
+        top = img[:760]; al = np.roll(lay[..., 3:4], off, 0) / 255.0 * u; shd = np.roll(sh, off, 0)[..., None] * u
+        top *= (1 - 0.6 * shd); top[:] = top * (1 - al) + np.roll(lay[..., :3], off, 0) * al
+        # the parts, as a strip: where we are in the song being taken apart
+        x0, x1, y = MARGIN, W - MARGIN - 110, 1500; total = self.sections[-1][2]; f = self.font(22, 800)
+        im = Image.fromarray(img.astype(np.uint8)); d = ImageDraw.Draw(im)
+        for kk, (md, fa, fb) in enumerate(self.sections):
+            xa = x0 + (x1 - x0) * fa / total + (4 if kk else 0); xb = x0 + (x1 - x0) * fb / total - 4
+            c = WHITE if md == 'FULL' else self.accents[md]
+            d.rounded_rectangle((xa, y, xb, y + 12), 6, fill=(18, 18, 26)); d.rounded_rectangle((xa + 1, y + 1, xb - 1, y + 11), 5, fill=tuple(int(v * 0.28) for v in c))
+            if i >= fa: d.rounded_rectangle((xa + 1, y + 1, max(xa + 8, min(xb - 1, xa + (xb - xa) * (i + 1 - fa) / (fb - fa))), y + 11), 5, fill=c)
+            d.text((xa + 2, y - 30), 'FULL' if md == 'FULL' else md, font=f, fill=c if fa <= i < fb else (150, 154, 172), stroke_width=2, stroke_fill=(10, 10, 16))
         return np.asarray(im)
 
     def frame(self, i):

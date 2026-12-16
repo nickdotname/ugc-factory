@@ -383,6 +383,23 @@ measured first ([[traps]]: measure a reel before copying it).
   vocals-drums-bass; 3 : 2 : 1 : 1). The lines follow it ("Start with the bass." / "Now only the drums.").
 - Knobs `ask` (the opening question; the freshness subject) and `accent` (ember, mint, coral).
 
+## breakdown, the `sprouts` look, second version (2026-12-16)
+`studio/planet/gig.py` + `breakdown_video.py` (`words`, `frame3d`, `spectrum`, `overtones`). After Mackey's and Dylan's
+notes on the Talk sample:
+- **Dressed**: `gig.outfit` gives every sprout a pick of tee (with or without a stripe), beanie, cap, bucket hat,
+  headphones, shades, scarf, glow stick; the band has its own fits. Clothes hang off the part that squashes, so they jump.
+- **A room**: PA stacks, a truss of six lamps with visible beams (additive cones, they take turns unless the hit is
+  big), monitor wedges, a shiny stage, confetti from the moment everything is back.
+- **The wall is a spectrum**: 14 bars, 40 Hz-12 kHz, of the sound as heard, each against its own loud level in the clip;
+  in the bass solo only the left bars stand.
+- **Sharper**: 540 x 960 (was 270 x 480, posterised), cubic up to 1080, bloom on the lights, the camera aimed higher so
+  the top third is sky for the words, a slow push in through each part.
+- **Words**: the opening question in Anton capitals as wide as the frame (the hook, whole on frame 0); in a solo "NOW
+  ONLY THE" and the part's name huge in its colour, the two lines under it in Figtree, soft shadow, no outlines; a
+  strip of the parts along the bottom, filling.
+- **Bass**: overtones made from the stem itself so a phone can play it ([[traps]]). Every solo now sits 3 dB under the full mix:
+  a part is turned up past its own rare peaks by at most 4 dB and those are rounded off (the bass was 6 dB under).
+- Cost: ~6.5 s a picture on two cores, 354 pictures for a 24 s video (~40 min); `CQ_GIG_SAMPLES` still sets samples.
 ## notes pages: the `block` setting (built 2026-12-16, weight 0 until Dylan has seen the samples)
 `studio/text_video.py`, knob `set` = `block` (beside `card`, the plain gradient card, and `poster`, off). The thought as
 one block: Liberation Sans (Arial's metrics, OFL, in `fonts/`) drawn at 0.675 of its width, rows 1.31 ascenders apart,

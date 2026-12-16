@@ -357,6 +357,14 @@ that answered 500 but did start its run).
   subjects at the same time. ascii.cinema.tty and ascii.terminal.dreams drew the same 13 scenes for a week: near-copies
   on two linked accounts, which is what Instagram's originality ranking demotes, and two pages fishing one audience.
 
+## A bass on its own is silent on a phone (2026-12-16)
+"Fix the bass part ... better splitting" on the Talk breakdown. The split was not the fault: htdemucs_ft is the best bass
+model the separator offers (12.0 SDR; the others 9.9-12.2) and the stems added back up to the master. Measured, the
+bass stem was 70% under 160 Hz and 92% under 320 Hz, strongest at 40 and 82 Hz: a phone speaker plays almost none of
+it, so the solo sounded like the song had stopped. The overtones a bass has above that had gone to the `Other` stem with
+the guitars. `breakdown_video.overtones` makes them again from the bass stem alone (its low end through a soft curve,
+160 Hz-1.2 kHz, at 0.7 of the low end's energy). Lesson: check a solo where it will be played; a stem can be right and
+inaudible. The true fix is the real bass track bounced from the song's project, if Dylan exports stems.
 ## A magic-eye picture with cliff edges tears (2026-12-16)
 The "7" posted on rotation.illusions had a band of torn slivers across the picture, exactly as tall as the 7: you could
 see where it was without crossing your eyes, and the band made the picture harder to fuse. Cause: `depth_video.py`

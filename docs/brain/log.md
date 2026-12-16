@@ -2,6 +2,12 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: **no breakdown was made on its first night**: nightly offered Notta Problem, the renderer declined it
+  (exit 3) and nothing else was tried. Nightly now asks the breakdown's own test (`usable`) before offering a song.
+- 2026-12-16: **breakdown's 3D look rebuilt** after Mackey and Dylan on the Talk sample ("too plain, they need outfits",
+  "fix the bass part", "better font/layout, something that'll hook people immediately"): everyone dressed, a real room
+  (PA, truss, beams, confetti), the wall is a live spectrum, 540 x 960 with bloom, the question and the part's name in
+  big Anton capitals, a strip of the parts; the bass alone carries overtones made from itself ([[styles]], [[traps]]).
 - 2026-12-16: **`block` setting for the notes pages** (`text_video.py`, knob `set`; a type experiment after a picture
   Dylan sent): narrow grotesque (Liberation Sans squeezed to 0.675), every row justified to both edges, soft, on one
   flat colour (`paper`: white, black, the page's tint). Weight 0 until he has seen the samples.

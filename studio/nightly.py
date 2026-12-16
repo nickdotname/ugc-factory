@@ -362,6 +362,16 @@ def choose(style, menu, learned, seed, frozen=None, odds=None):
         env['CQ_HOOK'] = 'none'
     return kn, env, 'learned'
 
+def breakdown_ok(sd):
+    """The breakdown's own test of a song (studio/breakdown_video.py `usable`), asked before the song is offered: the
+    renderer exits 3 on a song it cannot take apart and the night's one breakdown is then lost (2026-12-16)."""
+    try:
+        import breakdown_video
+        return breakdown_video.usable(sd)
+    except Exception as e:
+        print('   breakdown check failed (%s): offering the song anyway' % e); return True
+
+
 def suits(style, lv):
     """Whether a stretch has what a style shows. A drumless spoken intro makes an empty stems view and a still visualiser,
     and it is where a caption about the drums would be a lie."""
@@ -543,6 +553,7 @@ def run_target(t):
         song = json.load(open(os.path.join(sd, 'song.json')))
         if not any(os.path.exists(os.path.join(sd, 'master' + e)) for e in ('.wav', '.flac', '.ogg')): continue
         if style in NEEDS_PROJECT and not os.path.exists(os.path.join(sd, 'project_hits.json')): continue
+        if style == 'breakdown' and not breakdown_ok(sd): print('   skip %s for breakdown: no stretch where the drums and the bass both play alone' % slug); continue
         lv = levels(sd)
         sure = stretches(song, t.get('join', 0), sync=_sync.sections_ok(sd)); every = dict(sure)     # lyrics only where they measure as in sync
         if style in VISUAL:                               # the visualiser can use any stretch: where the lyric timing is not proven it simply shows no lyrics
