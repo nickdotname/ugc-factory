@@ -769,9 +769,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-1d1be6f5-30db-46ab-a598-5f705f103fb7",
           "last_error": null,
           "scheduled_for": "2026-12-16T22:20:42.857142-05:00"
         }
@@ -780,7 +780,7 @@
         "instagram": "under 300 characters of code\n🎧 Recess (Rewind) – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
