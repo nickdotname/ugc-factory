@@ -40,9 +40,9 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6ef3c847-87d6-444a-8f08-937600683ced",
           "last_error": null,
           "scheduled_for": "2026-12-17T12:45:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "new york, as the light changes\n🎧 Talk – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
