@@ -61,6 +61,8 @@ jobs:
           done
           echo "studio still running after an hour; rendering what is there"
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - id: list
         run: |
           slugs=$(find campaigns -mindepth 1 -maxdepth 1 -type d \
@@ -78,7 +80,13 @@ jobs:
         # SPEC §15 — adding a campaign is one line here.
         campaign: ${{ fromJson(needs.discover.outputs.campaigns) }}
     steps:
+      # The branch tip, not the commit render was dispatched at: discover may have waited up to an hour for studio,
+      # and studio's new clips are only bookable with the recipes.json it pushes (their style, for style_quota).
+      # 2026-12-16: render dispatched 08:31, studio pushed 08:42, the jobs checked out the 08:12 commit and dropped
+      # every new clip as a repeat on nine campaigns (one page booked nothing). docs/brain/traps.md.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v5
         with:

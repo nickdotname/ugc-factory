@@ -34,6 +34,11 @@ Back to [[README]]. The older Clubs-era traps are in `CONTEXT.md` §7 and `HANDO
   (12-10 ended 08:36, 12-14 08:35), so the pages it draws last (circle_atlas, stare_lab, notes) were uploaded after
   their render had looked: 2026-12-14 circle_atlas had nothing to book and @fourier.reveal missed a slot. Render's
   `discover` job now waits (up to an hour) while the latest studio run is queued or in progress.
+  **The wait alone did not help (2026-12-16):** a dispatched run's jobs check out the commit it was dispatched at, so
+  render (dispatched 08:31, after waiting until 08:43) read the 08:12 `recipes.json`, without the clips studio pushed at
+  08:42. A clip with no recipe has no style, so `style_quota` fell back to old clips and render dropped them all as
+  repeats (`repeat_dropped ... kept: 0`) on nine campaigns; stare_lab booked nothing and @eye.trick.lab went quiet.
+  Render's checkouts now take the branch tip (`ref: ${{ github.ref_name }}`).
 - **Double-booked minutes.** A hand-run render plus already-booked posts produced two posts on one minute; topup
   now also avoids minutes the network already holds (`scheduled_slots`).
 - **One exhausted creative used to fail the whole campaign**, and one too-short clip failed the render; both are
