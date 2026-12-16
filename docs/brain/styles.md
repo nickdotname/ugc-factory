@@ -529,9 +529,9 @@ profile, broadcast); halves that stop moving are frozen and still drawn.
 - Knobs: `palette` (abyss 3, ember, mint 2, ice; the subject), `ask` (deep "how deep does it go?" 2, weight "its
   weight doubles on the beat", none), `start` (where the ball comes in). The .json's `plan` holds the land frame,
   doubling frames, counts, layer sizes and the number of snaps. Captions captions/strings.txt name no knob.
-- talk 23-38 s: lands at 0.47 s, 8 doublings to 256, ~650 snaps, ~8,000 px of fall; ~0.4-0.5 s a frame on 2 cores.
-- Measured against the reference (frame differences at 270x480, first 15 s): reference motion 8.5 / lit 13%, ours
-  ~6-7 / 16% before the comet and camera changes. Gaps: its curtains form thick ribbon sheets that arc away from the
+- talk 23-38 s: lands at 0.47 s, 8 doublings to 256, ~1,100 snaps, ~8,000 px of fall; 450 frames in ~4 min on 2 cores.
+- Measured against the reference (frame differences at 270x480, first 15 s): reference motion 8.5 / lit 13% (720p, its
+  compression noise included), ours 6.4 / 15% (talk 23-38, abyss). Gaps: its curtains form thick ribbon sheets that arc away from the
   walls (ours relax to near-vertical bundles along the walls within a second); its count reaches 8,192 over 64 s
   (ours ~256 in 15 s); it reads as a camera on a long fall more often (our ball rests in a fan for part of each gap).
 
