@@ -40,9 +40,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6c2eb9f4-fa11-4b76-ad93-ba5af6c65ba7",
           "last_error": null,
           "scheduled_for": "2026-12-16T19:25:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "one half at a time, then every beat, then a freeze\n🎧 Evil Close Quarters – @close__quarters #asciiart #textart #creativecoding #generativeart #rhythm\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
