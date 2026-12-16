@@ -400,6 +400,13 @@ notes on the Talk sample:
 - **Bass**: overtones made from the stem itself so a phone can play it ([[traps]]). Every solo now sits 3 dB under the full mix:
   a part is turned up past its own rare peaks by at most 4 dB and those are rounded off (the bass was 6 dB under).
 - Cost: ~6.5 s a picture on two cores, 354 pictures for a 24 s video (~40 min); `CQ_GIG_SAMPLES` still sets samples.
+## notes pages: the `block` setting (built 2026-12-16, weight 0 until Dylan has seen the samples)
+`studio/text_video.py`, knob `set` = `block` (beside `card`, the plain gradient card, and `poster`, off). The thought as
+one block: Liberation Sans (Arial's metrics, OFL, in `fonts/`) drawn at 0.675 of its width, rows 1.31 ascenders apart,
+every row of two or more words pulled out to both edges by the gaps between words (the ink itself meets the edge),
+softened by drawing it small and blowing it up, on one flat colour (`paper`: white, black, or the page's own tint).
+Numbers measured off the picture Dylan sent. Our own words, our own colours; no lime green. To turn it on, give `block`
+a weight in the `set` pick (one line) and watch `set` in the dashboard.
 
 ## oddone (8bit.tests; live 2026-12-15, 2 a night; Dylan saw the sample)
 `studio/oddone_video.py`. A lettered and numbered grid (8 x 10) of little things all moving on the song's beat, and one

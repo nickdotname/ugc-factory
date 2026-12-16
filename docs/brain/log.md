@@ -8,6 +8,9 @@ Back to [[README]]. Newest first; one line per change worth remembering.
   "fix the bass part", "better font/layout, something that'll hook people immediately"): everyone dressed, a real room
   (PA, truss, beams, confetti), the wall is a live spectrum, 540 x 960 with bloom, the question and the part's name in
   big Anton capitals, a strip of the parts; the bass alone carries overtones made from itself ([[styles]], [[traps]]).
+- 2026-12-16: **`block` setting for the notes pages** (`text_video.py`, knob `set`; a type experiment after a picture
+  Dylan sent): narrow grotesque (Liberation Sans squeezed to 0.675), every row justified to both edges, soft, on one
+  flat colour (`paper`: white, black, the page's tint). Weight 0 until he has seen the samples.
 - 2026-12-16: **magic-eye pictures no longer tear** (`depth_video.py`; Dylan: the "7" post did not work): sloped
   sides and blended copies instead of cliffs; kinds renamed `mesa`/`dome`, old `flat`/`round` retired ([[traps]]).
 - 2026-12-15: **plan for the pages that ran dry** ([[reviews/2026-12-15-stalled-pages]]): every stalled page depends on
