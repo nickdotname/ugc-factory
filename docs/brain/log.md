@@ -2,6 +2,7 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: **digital.petri.dish: sandart rake and soapfilm live** (Dylan: "those look good"), one a night each as experiments; pendulum and chladni stay retired until they read better on a phone.
 - 2026-12-16: **what.if.town has trial reels** (200 followers): `trial_lane` on lowpoly_ig; the planet target was already a lane, half of the lowpoly stories go out as trials (`trial_share: 0.5`).
 - 2026-12-16: **`trial_share`** on a nightly target (nightly.py `lane`): that share of a proven style's videos also go out as
   trials, to reach non-followers (Dylan). physics 0.34, cover_ascii 0.25, tinycode 0.25. And the last stereogram made the

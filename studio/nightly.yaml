@@ -402,14 +402,13 @@ targets:
   # Both go out as trial reels (non-followers first), one a night; studio/learn.py compares styles, LEARNED.md the knobs.
   - campaign: petri_dish    # coloured sand (studio/sandart_video.py): stripes combed into chevrons, a sand pendulum, a Chladni plate
     style: sandart
-    paused: true
+    retire: {scene: [pendulum, chladni]}   # 2026-12-16: Dylan approved rake (and soapfilm); pendulum and chladni read too small on a phone, kept off until improved
     trial: true
     experiment: true
     per_night: 1
     join: 24
   - campaign: petri_dish    # a soap film's real thin-film colours, swirled on the beat, then it pops (studio/soapfilm_video.py)
     style: soapfilm
-    paused: true
     trial: true
     experiment: true
     per_night: 1

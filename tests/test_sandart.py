@@ -133,7 +133,7 @@ def test_lines_and_captions_are_neutral():
         assert kw.get(k), k
 
 
-def test_wired_as_paused_trial_experiments():
+def test_wired_as_live_experiments():
     src = open(os.path.join(REPO, 'studio', 'nightly.py')).read()
     assert "VISUAL['sandart'] = 'sandart_video.py'" in src and "VISUAL['soapfilm'] = 'soapfilm_video.py'" in src
     cfg = yaml.safe_load(open(os.path.join(REPO, 'studio', 'nightly.yaml')))
@@ -141,8 +141,12 @@ def test_wired_as_paused_trial_experiments():
         mine = [t for t in cfg['targets'] if t.get('style') == style]
         assert len(mine) == 1, style
         t = mine[0]
-        assert t['campaign'] == 'petri_dish' and t['paused'] is True and t['trial'] is True and t['experiment'] is True
+        assert t['campaign'] == 'petri_dish' and not t.get('paused') and t['trial'] is True and t['experiment'] is True      # live 2026-12-16 (Dylan saw the samples)
         assert t['per_night'] == 1
+    sand = next(t for t in cfg['targets'] if t.get('style') == 'sandart')
+    assert set(sand['retire']['scene']) == {'pendulum', 'chladni'}                     # rake only until the other two read on a phone
+    q = yaml.safe_load(open(os.path.join(REPO, 'campaigns', 'petri_dish', 'config.yaml')))['selection']['style_quota']
+    assert q['sandart'] == 1 and q['soapfilm'] == 1
     import opener
     for style in ('sandart', 'soapfilm'):
         assert opener.menu(style)[0] == 'none' and len(opener.menu(style)) >= 3
