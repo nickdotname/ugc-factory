@@ -2,6 +2,8 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: **no breakdown was made on its first night**: nightly offered Notta Problem, the renderer declined it
+  (exit 3) and nothing else was tried. Nightly now asks the breakdown's own test (`usable`) before offering a song.
 - 2026-12-16: **breakdown's 3D look rebuilt** after Mackey and Dylan on the Talk sample ("too plain, they need outfits",
   "fix the bass part", "better font/layout, something that'll hook people immediately"): everyone dressed, a real room
   (PA, truss, beams, confetti), the wall is a live spectrum, 540 x 960 with bloom, the question and the part's name in

@@ -141,6 +141,34 @@ def overtones(y):
     return (h * math.sqrt(OVER * float(np.mean(low ** 2)) / (float(np.mean(h ** 2)) + 1e-12))).astype(np.float32)
 
 
+def stretch(bt, lv, off, t0, order):
+    """(first beat index, plan, start s, end s) of the breakdown nearest t0 (at or after it first) in which every part is
+    playing where it is heard alone, starting on a downbeat; with the voice if it fits, without if not. None: nowhere."""
+    bar = float(np.median(np.diff(bt))) * 4
+    near = lambda sec, lo, hi: int(min(hi, max(lo, round(sec / bar))))
+    bars = dict(DRUMS=near(5.9, 2, 4), BASS=near(5.9, 2, 4), VOCALS=near(3.9, 2, 3))
+    plan = [('FULL', near(2.2, 1, 2))] + [(m.upper(), bars[m.upper()]) for m in order.split('-')] + [('FULL', near(5.9, 2, 4))]
+    def lay(k, p):
+        out, kb = [], k
+        for mode, nb in p: out.append((mode, bt[kb], bt[kb + 4 * nb])); kb += 4 * nb
+        return out
+    for k in sorted(range(0, len(bt) - 4, 4), key=lambda k: (bt[k] < t0 - 0.05, abs(bt[k] - t0))):
+        for with_voice in (True, False):
+            p = [x for x in plan if with_voice or x[0] != 'VOCALS']; nb = sum(n for _m, n in p)
+            if k + 4 * nb >= len(bt): continue
+            if fits(lv, lay(k, p), off): return (k, p, bt[k], bt[k + 4 * nb])
+    return None
+
+
+def usable(song_dir):
+    """Can this song be broken down at all, whichever order the dice give? studio/nightly.py asks before it offers the
+    song: on 2026-12-16 it offered Notta Problem, the renderer said no (exit 3) and the band's page got no breakdown."""
+    song = json.load(open(os.path.join(song_dir, 'song.json'))); bt = [float(x) for x in song.get('beat_times') or []]
+    if len(bt) < 16: return False
+    lv = levels(song_dir); off = float(song.get('stems_start_sec') or 0.0)
+    return all(stretch(bt, lv, off, 0.0, order) is not None for order in ORDERS)
+
+
 class Video:
     def __init__(self, song_dir, seed, t0, t1):
         import soundfile as sf
@@ -153,23 +181,8 @@ class Video:
         lv = levels(song_dir); off = float(song.get('stems_start_sec') or 0.0)
         bt = [float(x) for x in song.get('beat_times') or []]
         if len(bt) < 16: print('not rendered: no measured beats'); sys.exit(3)
-        bar = float(np.median(np.diff(bt))) * 4; self.bar = bar
-        near = lambda sec, lo, hi: int(min(hi, max(lo, round(sec / bar))))
-        bars = dict(DRUMS=near(5.9, 2, 4), BASS=near(5.9, 2, 4), VOCALS=near(3.9, 2, 3))
-        plan = [('FULL', near(2.2, 1, 2))] + [(m.upper(), bars[m.upper()]) for m in self.order.split('-')] + [('FULL', near(5.9, 2, 4))]
-        # the downbeat nearest t0 (at or after it first) from which a whole breakdown fits: every part playing where it is heard
-        def lay(k, p):
-            out, kb = [], k
-            for mode, nb in p: out.append((mode, bt[kb], bt[kb + 4 * nb])); kb += 4 * nb
-            return out
-        starts = sorted(range(0, len(bt) - 4, 4), key=lambda k: (bt[k] < t0 - 0.05, abs(bt[k] - t0)))
-        pick = None
-        for k in starts:
-            for with_voice in (True, False):
-                p = [x for x in plan if with_voice or x[0] != 'VOCALS']; nb = sum(n for _m, n in p)
-                if k + 4 * nb >= len(bt): continue
-                if fits(lv, lay(k, p), off): pick = (k, p, bt[k], bt[k + 4 * nb]); break
-            if pick: break
+        self.bar = float(np.median(np.diff(bt))) * 4
+        pick = stretch(bt, lv, off, t0, self.order)
         if not pick:
             print('not rendered: nowhere in %s are the drums and the bass both playing for a whole breakdown (each judged against its own loud level)' % self.slug); sys.exit(3)
         k0, self.plan, self.t0, self.t1 = pick; self.n = int(round((self.t1 - self.t0) * FPS)) // HOLD * HOLD

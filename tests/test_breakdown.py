@@ -196,3 +196,12 @@ def test_the_other_orders_and_the_3d_look_use_the_same_cut(BV, vid, tmp_path_fac
     assert bass['drum'] == 0 and bass['hop'][0] < 0 and abs(bass['cam'][0] - BV.STAND['BASS']) < 0.06                # nobody jumps to a bass alone
     assert sum(bass['bars'][:5]) > 2 * sum(bass['bars'][-5:])                                                        # and the wall shows what is heard: low notes, on the left
 
+
+def test_nightly_only_offers_songs_the_breakdown_can_take_apart(BV):
+    """2026-12-16: nightly offered Notta Problem, the renderer exited 3 and the band's page got no breakdown that night."""
+    songs = REPO / "studio" / "songs"
+    ok = {p.name for p in songs.iterdir() if (p / "song.json").exists() and BV.usable(str(p))}
+    assert 'talk' in ok and 'notta-problem' not in ok and len(ok) >= 6
+    sys.path.insert(0, str(REPO / "studio"))
+    src = (REPO / "studio" / "nightly.py").read_text()
+    assert "if style == 'breakdown' and not breakdown_ok(sd)" in src
