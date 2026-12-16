@@ -1335,9 +1335,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-aff4deae-b894-401b-a389-6cf678fb0b00",
           "last_error": null,
           "scheduled_for": "2026-12-17T16:57:30-05:00"
         }
@@ -1346,7 +1346,7 @@
         "instagram": "a fractal that folds on the beat, in ASCII\nthe hue changes along the line so you can see where each copy went\n🎧 Suspended – @close__quarters #asciiart #creativecoding #generativeart #python #fractal\n\nSuspended is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
