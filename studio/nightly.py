@@ -138,7 +138,7 @@ VISUAL['depth'] = 'depth_video.py'    # hidden.in.dots (planned): magic-eye pict
 VISUAL['turing'] = 'turing_video.py'  # two.chemicals (planned): Turing patterns (Gray-Scott) grown live from drops on the kicks, then scratched and regrown
 VISUAL['angle'] = 'angle_video.py'    # one.angle.only (planned): impossible objects built in 3D, turned on the beat to show the gap
 VISUAL['planet'] = 'planet_video.py'  # what.if.town (live since 2026-12-15, 1 a night): choose a planet, then one tiny world and its creatures up close
-VISUAL['sides'] = 'sides_video.py'    # close__quarters (no target: Dylan turned the first sample down, 2026-12-15; being rebuilt): a crowd split in two, each half jumps only on its own stem's hits
+VISUAL['sides'] = 'sides_video.py'    # no target yet (rebuilt 2026-12-16; each page's sample goes to Dylan first): pick a side, a game played with the song, one skin a page (studio/sideskins/)
 VISUAL['breakdown'] = 'breakdown_video.py'   # close__quarters (2026-12-15, Dylan: "this one looks very good"): the song taken apart, each part heard alone (full-quality stems separated per video, studio/hifi.py)
 VISUAL['ghost'] = 'ghost_video.py'    # rotation.illusions (2026-12-15): words hidden in moving noise, readable only while it plays; the last one is the song's title
 VISUAL['still'] = 'still_video.py'    # rotation.illusions (2026-12-15): a carousel where nothing moves; rims and bodies change light a quarter-period apart (no target until Dylan has seen the sample)
@@ -196,7 +196,7 @@ def thompson(options, stats, r, retired=()):
 # one the account showed in its last REPEAT_NIGHTS nights (see freshen).
 SUBJECT = {'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
            'retro': 'theme', 'cursor': 'world', 'fluid': 'obstacle', 'growth': 'look',
-           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'marble': 'animal', 'planet': 'world', 'sides': 'pair', 'breakdown': 'ask', 'ghost': 'script', 'still': 'cast', 'lift': 'palette', 'oddone': 'kind', 'smoke': 'palette', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern', 'cover': 'scene', 'cover_band': 'scene', 'cover_ascii': 'scene', 'dream': 'scene', 'artplay': 'play'}
+           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'marble': 'animal', 'planet': 'world', 'sides': 'script', 'breakdown': 'ask', 'ghost': 'script', 'still': 'cast', 'lift': 'palette', 'oddone': 'kind', 'smoke': 'palette', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern', 'cover': 'scene', 'cover_band': 'scene', 'cover_ascii': 'scene', 'dream': 'scene', 'artplay': 'play'}
 REPEAT_NIGHTS = 3                                     # a subject is not shown again on an account for this many nights
 # glitch is not in SUBJECT (2026-12-09): its subject was `source`, and with nyc offering no clips and band capped to 1 in 4,
 # the only source fresh after a space night was rocket, whose clips glitch.archive had shown in full: four nights skipped
@@ -372,12 +372,34 @@ def breakdown_ok(sd):
         print('   breakdown check failed (%s): offering the song anyway' % e); return True
 
 
+def sides_skins(campaign):
+    """The pick-a-side skins that belong to a page: studio/sideskins/<name>.py whose CAMPAIGN is it; the band's page
+    also has `sprouts` (the 3D show) where Blender is installed."""
+    try:
+        import sideskins
+        own = sorted(n for n, m in sideskins.load().items() if getattr(m, 'CAMPAIGN', None) == campaign)
+    except Exception as e:
+        print('   sides: the skins could not be loaded (%s)' % e); return []
+    import importlib.util
+    if campaign == 'cq_band' and importlib.util.find_spec('bpy') is not None: own.append('sprouts')
+    return own
+
+
+def sides_ok(sd):
+    """The game's own test of a song (studio/sides_video.py `usable`): the drums and the bass both play for a whole game."""
+    try:
+        import sides_video
+        return sides_video.usable(sd)
+    except Exception as e:
+        print('   sides: could not test %s (%s)' % (sd, e)); return False
+
+
 def suits(style, lv):
     """Whether a stretch has what a style shows. A drumless spoken intro makes an empty stems view and a still visualiser,
     and it is where a caption about the drums would be a lie."""
     on = {k for k, v in lv.items() if v >= PLAYS}
     if not lv: return True
-    if style == 'breakdown': return {'drums', 'bass'} <= on        # it plays each alone: both must be in (the renderer checks again, harder)
+    if style in ('breakdown', 'sides'): return {'drums', 'bass'} <= on        # it plays each alone: both must be in (the renderer checks again, harder)
     if style in VISUAL: return bool(on & {'drums', 'bass'})
     if style == 'producer': return len(on) >= 3
     return 'vocals' in on
@@ -553,6 +575,7 @@ def run_target(t):
         song = json.load(open(os.path.join(sd, 'song.json')))
         if not any(os.path.exists(os.path.join(sd, 'master' + e)) for e in ('.wav', '.flac', '.ogg')): continue
         if style in NEEDS_PROJECT and not os.path.exists(os.path.join(sd, 'project_hits.json')): continue
+        if style == 'sides' and not sides_ok(sd): print('   skip %s for sides: no stretch where the drums and the bass both play for a whole game' % slug); continue
         if style == 'breakdown' and not breakdown_ok(sd): print('   skip %s for breakdown: no stretch where the drums and the bass both play alone' % slug); continue
         lv = levels(sd)
         sure = stretches(song, t.get('join', 0), sync=_sync.sections_ok(sd)); every = dict(sure)     # lyrics only where they measure as in sync
@@ -620,6 +643,10 @@ def run_target(t):
         if kn is None: continue                                 # nothing fresh left tonight: one video fewer, not a repeat
         if style in BANKED: kn = dict(kn, **{sub: fresh_line(style, recent, random.Random(seed + 3))})
         kn = dict(kn, **mix_for(t.get('mix'), len(jobs), L, random.Random(seed + 4), sub, recent, tonight))   # the night's fixed share of a knob (nightly.yaml `mix:`)
+        if style == 'sides':                                     # pick a side: each page only ever draws in its own skins (studio/sideskins/ CAMPAIGN)
+            own = sides_skins(t['campaign'])
+            if not own: continue
+            if kn.get('skin') not in own: kn = dict(kn, skin=random.Random(seed + 6).choice(own))
         if SET: kn, how = dict(kn, **SET), 'set'                  # a run asked for a particular look (a new format to see now)
         if t.get('cap'):                                         # at most 1 in N of a kind (band pieces on a niche page)
             off = capped(t['cap'], [e.get('knobs') or {} for e in rec.get('nightly', [])], tonight_knobs)

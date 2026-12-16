@@ -103,16 +103,20 @@ def main():
     sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = (0.02, 0.02, 0.05, 1); bg.inputs[1].default_value = 0.5
     r = random.Random(plan['seed']); cols = [tuple(c) for c in plan['crowd']]
+    split = plan.get('split')              # pick a side: {'left': rgb, 'right': rgb, 'egg': 'left'|'right'}: two halves, each lit and moving only on its own part, and one who never stops
     dark = plain((0.07, 0.07, 0.10), rough=0.5)
     obj('cyl', dark, None, loc=(0, 4, -0.03), scale=(9, 9, 0.06), verts=48)
     for j in range(1, 7): obj('box', dark, None, loc=(0, -0.35 + 0.78 * j + 2.6, 0.1 * j), scale=(8.5, 6.0, 0.2 * j), bevel=0.0)   # the rake
-    wall = plain((1, 1, 1), emit=1.0, key=('gigwall',)); bs = wall.node_tree.nodes['Principled BSDF']
-    bs.inputs['Base Color'].default_value = (0.012, 0.012, 0.016, 1)               # black when it is off: only its own light shows
+    walls = []
+    for wk in range(2):                                                             # the wall's two halves: one light, or one a side
+        wm = plain((1, 1, 1), emit=1.0, key=('gigwall', wk)); wb = wm.node_tree.nodes['Principled BSDF']
+        wb.inputs['Base Color'].default_value = (0.012, 0.012, 0.016, 1)           # black when it is off: only its own light shows
+        walls.append((wm, wb))
     bars = []
     for sx in (-1, 1):
-        for j in range(7): bars.append(obj('box', wall, None, loc=(sx * (0.36 + 0.66 * j), 6.4, (1.8 if plan['h'] > plan['w'] else 2.2) + 0.28 * math.sin(j * 1.3 + sx)), scale=(0.5, 0.12, 3.5 if plan['h'] > plan['w'] else 4.3), bevel=0.0))
+        for j in range(7): bars.append(obj('box', walls[0 if sx < 0 else 1][0], None, loc=(sx * (0.36 + 0.66 * j), 6.4, (1.8 if plan['h'] > plan['w'] else 2.2) + 0.28 * math.sin(j * 1.3 + sx)), scale=(0.5, 0.12, 3.5 if plan['h'] > plan['w'] else 4.3), bevel=0.0))
     bars.sort(key=lambda o: o.location.x); bars = [(o, o.location.z - o.scale.z / 2, o.scale.z) for o in bars]      # (bar, its foot, its full height), left to right
-    lamps = [spot((1, 1, 1), (sx * 3.4, -1.2, 6.2), (sx * 1.8, 2.3, 0.5), 52.0) for sx in (-1, 1)]
+    lamps = [spot((1, 1, 1), (sx * 3.4, -1.2, 6.2), (sx * (2.3 if split else 1.8), 2.3, 0.5), 40.0 if split else 52.0) for sx in (-1, 1)]
     back = area((0.75, 0.80, 1.0), None, (0, -4.4, 3.4), 2.0); back.energy = 30
     bo = [o for o in bpy.data.objects if o.data is back][0]; bo.rotation_euler = (math.radians(52), 0, 0)
     obj('box', plain((0.05, 0.05, 0.07), rough=0.16, spec=0.6), None, loc=(0, -2.3, 0.27), scale=(6.4, 2.6, 0.54), bevel=0.02)       # the stage: shiny, it picks up the room
@@ -142,19 +146,32 @@ def main():
             o = obj('box', plain(cr.choice(NEON), rough=0.4, emit=0.6), None, loc=(0, 0, 40), scale=(0.07, 0.11, 0.004), bevel=0.0)
             conf.append((o, cr.uniform(-3.4, 3.4), cr.uniform(-1.0, 5.2), cr.uniform(0.0, 2.2), cr.uniform(0.7, 1.3), cr.random() * 6.3))
     players, keys = [], []
-    for k, (stem, x) in enumerate(PLAYERS):
-        e = empty(None, (x, -1.95, 0.54)); c = Sprout(BAND[k], 0.23, e, 40 + k); face(c.root, (0, 1)); c.root.location = (0, 0, 0.16 if stem == 'Drums' else 0)
+    cast = [('Drums', -1.25), ('Bass', 1.25)] if split else PLAYERS                  # a side each, or the three across
+    for stem, x in cast:
+        k = [n for n, _x in PLAYERS].index(stem); e = empty(None, (x, -1.95, 0.54)); c = Sprout(BAND[k], 0.23, e, 40 + k); face(c.root, (0, 1)); c.root.location = (0, 0, 0.16 if stem == 'Drums' else 0)
         if stem == 'Drums': obj('cyl', plain((0.05, 0.05, 0.06)), e, loc=(0, 0, 0.08), scale=(0.16, 0.16, 0.16), verts=16)
-        instrument(stem, e, 0.23, BAND[k]); players.append(c)
+        instrument(stem, e, 0.23, BAND[k]); players.append((c, {'Bass': 'bass', 'Drums': 'drum', 'Vocals': 'voice'}[stem]))
         outfit(c, random.Random(plan['seed'] + 70 + k), {'Bass': ['beanie', 'scarf'], 'Drums': ['phones', 'tee'], 'Vocals': ['bucket', 'tee']}[stem])
         keys.append(spot((1.0, 0.96, 0.9), (x * 1.1, -4.6, 4.2), (x, -1.9, 0.9), 22.0))    # its own light, up when it plays
-    crowd = []
+    crowd = []; egg = None; where = {}
     for j in range(7):
         for i in range(8):
             x = (-2.45 + 0.7 * i + r.uniform(-0.1, 0.1)) * (1 + 0.07 * j)
             y = -0.35 + 0.78 * j + r.uniform(-0.12, 0.12)
-            c = Sprout(near(r.choice(cols), r), r.uniform(0.19, 0.25), None, r.randrange(9999)); face(c.root, (-x * 0.15, -1)); c.root.rotation_mode = 'XYZ'
-            outfit(c, random.Random(r.randrange(99999)))
+            if split and abs(x) < 0.32: x = 0.32 * (1 if i >= 4 else -1)                                  # an aisle down the middle: you can see whose side is whose
+            is_egg = bool(split) and j == 3 and i == (6 if split['egg'] == 'right' else 1)
+            tint = near(r.choice(cols), r) if not split else near(tuple(0.35 + 0.65 * v for v in split['left' if x < 0 else 'right']), r)
+            c = Sprout((0.96, 0.96, 0.96) if is_egg else tint, r.uniform(0.19, 0.25) if not is_egg else 0.25, None, r.randrange(9999)); face(c.root, (-x * 0.15, -1)); c.root.rotation_mode = 'XYZ'
+            orng = random.Random(r.randrange(99999))
+            if is_egg:                                                             # the one who never stops: white, glowing, plain
+                glow = plain((1, 1, 1), emit=1.1, key=('gigegg',))
+                for ob in [c.root] + list(c.root.children_recursive):
+                    m0 = getattr(ob, 'active_material', None)
+                    if ob.type == 'MESH' and m0 and m0.node_tree:
+                        bc = m0.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value if 'Principled BSDF' in m0.node_tree.nodes else (1, 1, 1, 1)
+                        if sum(bc[:3]) / 3 > 0.2: ob.active_material = glow
+                egg = len(crowd)
+            else: outfit(c, orng)
             crowd.append((c, Vector((x, y, 0.2 * j)), 0.03 * j + r.uniform(0, 0.03), r.uniform(0.75, 1.25), r.random(), c.root.rotation_euler.copy()))
     cd = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cd); sc.collection.objects.link(cam); sc.camera = cam; cam.rotation_mode = 'QUATERNION'
     def aim(loc, target, lens): cam.location = loc; cam.rotation_quaternion = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y'); cd.lens = lens
@@ -163,12 +180,15 @@ def main():
     t_ = time.time()
     for fr in plan['frames']:
         i = fr['i']; light = fr['light']; m_ = max(fr['accent']); acc = tuple((c / m_) ** 1.8 for c in fr['accent']); pu, ps = fr['hop']; sway = fr['sway']; up = fr['up']     # the colour, deepened: a pale light reads as white once it is bright
-        bs.inputs['Emission Color'].default_value = (*acc, 1); bs.inputs['Emission Strength'].default_value = 0.012 + 1.5 * light
-        for l in lamps: l.color = acc; l.energy = 60 + 5200 * light
+        deep = lambda col: tuple((c_ / max(col)) ** 1.8 for c_ in col)
+        side = [(deep(split['left']), fr['L']), (deep(split['right']), fr['R'])] if split else [(acc, light), (acc, light)]     # (colour, light) of the left half and the right
+        for (wm, wb), (col_, lv_) in zip(walls, side): wb.inputs['Emission Color'].default_value = (*col_, 1); wb.inputs['Emission Strength'].default_value = 0.012 + 1.5 * lv_
+        for l, (col_, lv_) in zip(lamps, side): l.color = col_; l.energy = (20 if split else 60) + 5200 * lv_
         for k, (hb, em) in enumerate(zip(heads, beams)):
-            on = light * (1.0 if (k + i // 8) % 2 == 0 or light > 0.7 else 0.45)       # the lamps take turns unless the hit is big
-            hb.inputs['Emission Color'].default_value = (*acc, 1); hb.inputs['Emission Strength'].default_value = 0.3 + 14 * on
-            em.inputs['Color'].default_value = (*acc, 1); em.inputs['Strength'].default_value = 0.012 + 0.26 * on
+            col_, lv_ = side[0 if k < 3 else 1]
+            on = lv_ * (1.0 if split or (k + i // 8) % 2 == 0 or lv_ > 0.7 else 0.45)       # the lamps take turns unless the hit is big
+            hb.inputs['Emission Color'].default_value = (*col_, 1); hb.inputs['Emission Strength'].default_value = 0.3 + 14 * on
+            em.inputs['Color'].default_value = (*col_, 1); em.inputs['Strength'].default_value = 0.012 + 0.26 * on
         if fr.get('bars'):
             for (o, foot, full), v in zip(bars, fr['bars']):
                 hgt = full * (0.16 + 0.84 * v); o.scale.z = hgt; o.location.z = foot + hgt / 2
@@ -178,10 +198,13 @@ def main():
             t = tc - delay; z = 4.6 - 1.15 * speed * t
             if z < 0.3: z = 0.3 if cy > 2.4 else 0.56
             o.location = (cx + 0.25 * math.sin(2.1 * t + ph), cy + 0.2 * math.sin(1.3 * t + ph * 2), z); o.rotation_euler = (3.1 * t + ph, 2.3 * t, ph)
-        for k, key in enumerate(('bass', 'drum', 'voice')):
+        for k, (pl, key) in enumerate(players):
             a = fr[key]; keys[k].energy = 25 + 260 * a
-            players[k].pose(i, bob=a, look=(0, 0.3), wave=0.6 * a if key == 'voice' else 0.0)
-        for c, p, lag, gain, pr, rot in crowd:
+            pl.pose(i, bob=a, look=(0, 0.3), wave=0.6 * a if key == 'voice' else 0.0)
+        for n_, (c, p, lag, gain, pr, rot) in enumerate(crowd):
+            if split:                                                           # each half has its own jump; the one who never stops has theirs
+                pu, ps = fr['hopE'] if n_ == egg else fr['hopL'] if p.x < 0 else fr['hopR']; up = 1.0 if n_ == egg else fr.get('upL' if p.x < 0 else 'upR', 0.0)
+                if n_ == egg: lag = 0.0
             uu = pu - lag / 0.3 if pu >= 0 else -1.0; arms = pr < up
             lean = sway * (0.75 + 0.5 * gain)
             c.root.rotation_euler = (rot[0], rot[1] + 0.2 * lean, rot[2])                                   # the lean of the bass
@@ -193,10 +216,15 @@ def main():
                 c.root.location = base; c.pose(i, bob=0.35 * abs(lean), look=(0.3 * lean, 0.2), wave=1.0 if arms else 0.0)
         x, zoom = fr['cam']
         if tall: aim(Vector((x * 0.5, -4.0 + 0.45 * zoom, 1.9 - 0.1 * zoom)), Vector((x * 0.75, 2.0 - 0.6 * zoom, 1.88 - 0.1 * zoom)), 21 + 3 * zoom)      # aimed a little high: the top third of the frame is sky, for the words
-        else: aim(Vector((x * 0.55, -4.6 + 1.0 * zoom, 1.55 - 0.1 * zoom)), Vector((x * 0.8, 2.0 - 1.0 * zoom, 1.0)), 17 + 5 * zoom)
+        else: aim(Vector((x * 0.5, -4.4 + 0.7 * zoom, 2.0 - 0.1 * zoom)), Vector((x * 0.75, 2.3 - 0.8 * zoom, 1.15)), 32 + 5 * zoom)      # the panel (4:3): over the band's shoulders, the room filling the width
+        if egg is not None:                                                     # where the one who never stops is in the picture (0..1 from the left, from the top), for the arrow
+            from bpy_extras.object_utils import world_to_camera_view
+            bpy.context.view_layer.update(); co = world_to_camera_view(sc, cam, crowd[egg][0].root.matrix_world.translation + Vector((0, 0, 0.62)))
+            where[i] = [float(co.x), float(1 - co.y)]
         sc.render.filepath = os.path.join(out, 'f%05d.png' % i)
         bpy.ops.render.render(write_still=True)
         print('frame', i, '%.1f s' % (time.time() - t_), flush=True); t_ = time.time()
+    if where: json.dump(where, open(os.path.join(out, 'egg.json'), 'w'))
 
 
 if __name__ == '__main__':

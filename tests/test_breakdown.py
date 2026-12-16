@@ -60,10 +60,16 @@ def test_facts_are_measured(BV):
         for rows in BV.lines_for(ff, ['DRUMS', 'BASS', 'VOCALS']).values():
             for a, b in rows:
                 assert len(a) <= 34 and len(b) <= 44 and not BAIT.search(a + ' ' + b)
-    assert BV.lines_for(dict(four=False, between=False, with_kick=0.0), [])['DRUMS'][0][0] != 'The kick lands on every beat.'
-    assert 'stays put' not in BV.lines_for(dict(four=False, between=False, with_kick=0.0), [])['BASS'][0][1]      # said only of a kick that is on every beat
-    L = BV.lines_for(dict(four=True, between=True, with_kick=0.0), ['BASS', 'DRUMS', 'VOCALS'])                      # the lines follow the order the parts are heard
-    assert L['BASS'][0][0] == 'Start with the bass.' and L['DRUMS'][0][0] == 'Now only the drums.' and L['VOCALS'][0][0] == 'Then the voice, alone.'
+    quiet = BV.lines_for(dict(four=False, between=False, with_kick=0.0), [])
+    assert 'every beat' not in ' '.join(quiet['DRUMS'][0]) and 'hats' not in ' '.join(quiet['DRUMS'][1])          # said only where it was measured
+    assert 'around the kick' not in ' '.join(quiet['BASS'][1]) and 'with the kick' not in ' '.join(quiet['BASS'][1])
+    # the reference's voice (2026-12-16, after "the text is still very AI"): a caption is a sentence said to the viewer, not
+    # a label: no row announces the part (the label over the picture does that), and none is a clipped fragment
+    for ff in (dict(four=True, between=True, with_kick=0.0), dict(four=False, between=False, with_kick=0.9)):
+        for rows in BV.lines_for(ff, ['DRUMS', 'BASS', 'VOCALS']).values():
+            for a, b in rows:
+                assert not re.match(r"(Start with|Now only|Then the)\b", a) and len((a + ' ' + b).split()) >= 7, (a, b)
+    for ask in BV.ASKS.values(): assert ask.endswith('?') and ask.count('\n') == 1
 
 
 def test_no_full_quality_stems_no_video(BV, monkeypatch, tmp_path):
@@ -183,12 +189,12 @@ def test_the_other_orders_and_the_3d_look_use_the_same_cut(BV, vid, tmp_path_fac
     try:
         for order in BV.ORDERS:
             BV.K.FORCED.update(order=order, look='stage'); v = BV.Video(str(REPO / "studio" / "songs" / "talk"), 3, 52.0, 80.0)
-            assert [m for m, _a, _b in v.sections][1:-1] == [x.upper() for x in order.split('-')] and v.lines[v.parts[0]][0][0].startswith('Start with')
+            assert [m for m, _a, _b in v.sections][1:-1] == [x.upper() for x in order.split('-')]
         BV.K.FORCED.update(order='drums-bass-vocals', look='stage'); v = BV.Video(str(REPO / "studio" / "songs" / "talk"), 3, 52.0, 80.0)
     finally:
         os.environ.pop('CQ_HIFI', None); BV.K.FORCED.pop('order', None); BV.K.FORCED.pop('look', None)
     plan = v.plan3d([0, v.sections[1][1] + 40, v.sections[2][1] + 60, v.n - 20])
-    assert (plan['w'], plan['h']) == (540, 960) and all(set(f) == {'i', 'accent', 'light', 'hop', 'sway', 'up', 'bass', 'drum', 'voice', 'cam', 'bars', 'confetti'} for f in plan['frames'])
+    assert (plan['w'], plan['h']) == (720, 540) and all(set(f) == {'i', 'accent', 'light', 'hop', 'sway', 'up', 'bass', 'drum', 'voice', 'cam', 'bars', 'confetti'} for f in plan['frames'])
     assert all(len(f['bars']) == BV.BARS and 0 <= min(f['bars']) and max(f['bars']) <= 1 for f in plan['frames'])
     assert [f['confetti'] >= 0 for f in plan['frames']] == [False, False, False, True]              # confetti only when everything is back
     drums, bass = plan['frames'][1], plan['frames'][2]

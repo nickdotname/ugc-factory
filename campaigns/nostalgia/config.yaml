@@ -68,7 +68,7 @@ accounts:
   names: [nostalgia_ig]
 
 posting:
-  posts_per_day: 1            # 2026-12-08: one `dream` video a day (studio/nightly.yaml). The old tapes: none since 2026-11-29. Fact reels (2 a day, factreel.yml) go on beside it
+  posts_per_day: 2 # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-08: one `dream` video a day (studio/nightly.yaml). The old tapes: none since 2026-11-29. Fact reels (2 a day, factreel.yml) go on beside it
   # 2026-11-28: the old tapes are dead (0 test batches in 9 since 11-26, median 5 views); the fact reels about a thing
   # (a toy, a shop, a game) are not (6 of 6 batches, 223-255 views). The one tape a day is a last test of the new tape
   # (second-person line, the lights die in second 1), none of which has posted yet: if its first 5 get no batch

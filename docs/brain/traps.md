@@ -381,3 +381,22 @@ reveal still cancels to zero. The kinds are now `mesa` and `dome`; `flat` and `r
 stock made the old way is not booked. `tests/test_depth.py` recovers the hidden depth from the finished picture and
 checks no column is torn. Lesson: look at the full-size picture, not only the 360-wide sheet, and test the artefact
 the viewer sees, not only the reveal.
+
+
+## A booked Instagram post is cancelled in `outbox/`, not with queue.yml (2026-12-16)
+`queue.yml` withdraws what is still in `campaigns/<c>/queue.json`. Once topup has handed a video to the Instagram
+publisher its queue item is gone (it is in history.json) and the held post is `outbox/igo-<id>.json`: `queue.yml` then
+answers "no queued video has an id starting ...". To pull it, set that file's `"status"` to `"cancelled"` in a PR (what
+`InstagramPublisher.delete_post` does), and retire the knob value on the nightly target so the same stock clip is not
+booked again.
+
+## A clipped fragment a row reads as machine-written (2026-12-16)
+The breakdown's first captions were pairs of clipped fragments ("Now only the bass." / "This was under everything.");
+Dylan and Mackey both called the text AI. The reference speaks to the viewer in whole sentences broken over two rows,
+about what the sound does to people ("... so you never stop moving"), and gives orders in the game ("Left side, go.").
+Write captions as something a person would say out loud to the viewer; let the label name the part.
+
+## studio.yml runs side by side per campaign (2026-12-16)
+The concurrency group is `studio-<campaign>` (the nightly is `studio-nightly`). Two dispatches for different pages now
+run at once; a dispatch for a page while the nightly is running for every page can make that page's videos twice.
+Dispatch per page outside the nightly's hours (06:45-09:00 UTC).

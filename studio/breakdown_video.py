@@ -28,9 +28,11 @@ separated stem is never silent: where the drums are out, the "drum" stem is the 
 down; docs/brain/traps.md). The stretch is the one nearest the window nightly gave where the whole cut fits.
 
 The lines say only what was measured in this stretch (`facts`): "the kick lands on every beat" is used when it does.
-Two looks (knob `look`), one sound and one script: `stage`, the page above with the show in pixel line art; `sprouts`,
-the same show in 3D (studio/planet/gig.py, Cycles: a band and a crowd of sprouts, full frame, hard pixels, the words
-drawn sharp over it), which is what Dylan liked about the first stem video ("it just wasn't the right sound").
+Two looks (knob `look`), one sound, one script and one page: `stage`, the show in pixel line art; `gig`, the same show
+in 3D (studio/planet/gig.py, Cycles: a band and a crowd of sprouts in outfits, 720 x 540, fitted to the page's panel
+like the line art). Until 2026-12-16 the 3D look (`sprouts`) filled the frame with its own big condensed type over it;
+Dylan: "the text is still very AI, base it off of Mackey's text style and format more", so both looks now share the
+reference's page and its voice (lines_for).
 Knobs (studio/knobs.py): ask (the opening question; the freshness subject), accent (the colour set), look, order (which
 part is heard alone first: the table above is `drums-bass-vocals`; the lines follow the order).
 Exits 3 (no video): no full-quality stems (no separator, or it failed its check), drums or bass not playing, or no
@@ -56,17 +58,17 @@ ACCENTS = {'ember': dict(DRUMS=(255, 186, 92), BASS=(96, 222, 230), VOCALS=(255,
            'mint':  dict(DRUMS=(132, 232, 196), BASS=(176, 160, 255), VOCALS=(255, 206, 120)),
            'coral': dict(DRUMS=(255, 140, 122), BASS=(120, 190, 255), VOCALS=(214, 240, 140))}
 WHITE = (240, 242, 250)
-ASKS = {'moving': 'What in this song\nis moving you?', 'apart': 'Take this song apart.\nWhat is doing the work?', 'nod': 'Why does this one\nmake you nod?'}
+ASKS = {'moving': 'Why does this song\nget your head going?', 'apart': 'Which part of this song\nis your body following?', 'nod': 'What are you actually\nnodding to right now?'}
 STEM = {'DRUMS': 'Drums', 'BASS': 'Bass', 'VOCALS': 'Vocals'}
 LOUD_OWN, LOUD_SEC, SHARE, LOUD_SONG = 5.0, 9.0, 0.8, 10.0  # dB under its own loud level (the stretch; a second), the share of seconds, and its loud level under the song's loudest stem
-LOOKS = ['stage', 'sprouts']
+LOOKS = ['stage', 'gig']                                    # `gig` was `sprouts` until 2026-12-16, when its picture moved into the page's panel (clips made before carry the old name and are retired)
 ORDERS = ['drums-bass-vocals', 'bass-drums-vocals', 'drums-vocals-bass', 'vocals-drums-bass']       # the order the parts are heard alone
-LW, LH, HOLD = 540, 960, 2                                  # the sprouts look: drawn at 540 x 960 (270 x 480 until 2026-12-16: too soft), 15 pictures a second, twice up
+LW, LH, HOLD = 720, 540, 2                                  # the gig look: drawn at 720 x 540 for the page's panel, 15 pictures a second, each held twice
 CROWD = [(0.95, 0.5, 0.2), (0.2, 0.6, 0.95), (0.95, 0.8, 0.25), (0.4, 0.85, 0.55), (0.75, 0.45, 0.95)]
 STAND = {'BASS': -1.25, 'DRUMS': 0.0, 'VOCALS': 1.25}       # where each player stands in the 3D show (gig.py PLAYERS)
 BAYER = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], np.float32) / 16 - 0.5)
 OVER = 0.7                                                  # the bass alone: how much overtone is added, as a share of its low end's energy (see overtones)
-BARS = 14                                                   # the wall of light in the sprouts look: a spectrum of what is being heard
+BARS = 14                                                   # the wall of light in the gig look: a spectrum of what is being heard
 LIFT = 10.0                                                # dB: the most a part alone is turned up towards the full mix
 
 
@@ -113,16 +115,17 @@ def facts(kicks, hats, bass, beats):
 
 
 def lines_for(f, parts):
-    """The captions, two rows each (white, then the part's colour), in the order the parts are heard, by what was measured."""
-    name = {'DRUMS': 'drums', 'BASS': 'bass', 'VOCALS': 'voice'}
-    lead = lambda part: ('Start with the %s.', 'Now only the %s.', 'Then the %s, alone.')[min(2, parts.index(part))] % name[part] if part in parts else ''
+    """The captions, two rows each (white, then the part's colour), by what was measured. Since 2026-12-16 each caption is
+    one spoken sentence over two rows, said to the viewer about what the part does to a room (the reference's voice; the
+    first set, two clipped fragments a caption, read as machine-written). The label over the picture names the part, so
+    the lines never announce it."""
     L = {}
-    L['DRUMS'] = [(lead('DRUMS'), 'The kick lands on every beat.' if f['four'] else 'Kick and snare set the pace.'),
-                  ('The hats sit between the kicks.', 'They keep you moving in the gaps.') if f['between'] else ('Nothing else is playing.', 'You are still nodding.')]
-    L['BASS'] = [(lead('BASS'), 'It lands with the kick: that is the weight.' if f['with_kick'] >= 0.6 else 'It moves while the kick stays put.' if f['four'] else 'This was under everything.'),
-                 ('This is the part', 'you feel more than hear.')]
-    L['VOCALS'] = [(lead('VOCALS'), 'Nothing under it.')]
-    L['FULL'] = [('All of it back at once.', 'Watch the room.'), ('Drums for your head.', 'Bass for everything else.')]
+    L['DRUMS'] = [('The kick lands on every beat', 'so the whole room steps together.') if f['four'] else ('Kick, then snare, over and over.', 'That is what your head is on.'),
+                  ('The hats fill in the gaps', 'so you never stop moving.') if f['between'] else ('Only the drums are playing', 'and the room is still going.')]
+    L['BASS'] = [('Here is the bass', 'with nothing on top of it.'),
+                 ('It hits with the kick.', 'That is the thump in your chest.') if f['with_kick'] >= 0.6 else ('It moves around the kick', 'and the whole room leans with it.') if f['four'] else ('That low end is the reason', 'this groove feels heavy.')]
+    L['VOCALS'] = [('Now just the voice', 'with the band taken away.')]
+    L['FULL'] = [('Put it all back together', 'and look what the room does.'), ('Same song you started with.', 'Now you know what moves you.')]
     return L
 
 
@@ -233,7 +236,7 @@ class Video:
             return f
         self.f_title = font(92, 900); self.f_small = font(24, 700); self.f_mode = font(31, 800); self.f_cap = font(52, 700)
         self.stage = stage2d.Stage(seed, ImageFont.truetype(mono, 9)); self._caps = {}; self._head = {}
-        self.f_title3 = font(74, 900); self.f_cap3 = font(50, 800); self._tmp = None; self._last = (None, None); self._sheet = None; self._bars = None; self._over = {}; self.font = font
+        self._tmp = None; self._last = (None, None); self._sheet = None; self._bars = None; self._over = {}; self.font = font
 
     # ---- sound
     def read(self, name, a=None, b=None):
@@ -331,10 +334,9 @@ class Video:
         im = Image.new('RGB', (W, H), PAGE); d = ImageDraw.Draw(im); x = MARGIN
         for ch in self.artist.upper():                                          # the name, small and spaced out
             d.text((x, 150), ch, font=self.f_small, fill=(132, 140, 168)); x += d.textlength(ch, font=self.f_small) + 9
-        title = self.title.upper(); f = self.f_title
-        while d.textlength(title, font=f) > W - 2 * MARGIN and f.size > 50:
-            f = ImageFont.truetype(f.path, f.size - 4); f.set_variation_by_axes([900])
-        d.text((MARGIN - 4, 188), title, font=f, fill=WHITE)
+        title = self.title.upper(); f = self.font(124, 900)                    # as wide as the page allows: a short title is big
+        while d.textlength(title, font=f) > W - 2 * MARGIN and f.size > 50: f = self.font(f.size - 4, 900)
+        d.text((MARGIN - 4, 294), title, font=f, fill=WHITE, anchor='ls')
         d.line((MARGIN, 318, W - MARGIN, 318), fill=(44, 48, 66), width=2)
         col = WHITE if mode == 'FULL' else self.accents[mode]; label = 'FULL MIX' if mode == 'FULL' else mode
         d.ellipse((MARGIN + 2, 354, MARGIN + 14, 366), fill=col); d.text((MARGIN + 30, 341), label, font=self.f_mode, fill=col)
@@ -342,7 +344,7 @@ class Video:
         self._head[mode] = im
         return im
 
-    # ---- the sprouts look: the same states, sent to Blender
+    # ---- the gig look: the same states, sent to Blender
     def plan3d(self, frames):
         out = []; bars = self.spectrum()
         for i in frames:
@@ -370,76 +372,26 @@ class Video:
         p = subprocess.run([sys.executable, os.path.join(HERE, 'planet', 'gig.py'), os.path.join(self._tmp, 'plan.json'), self._tmp], stdout=log, stderr=subprocess.STDOUT)
         if p.returncode: print(open(os.path.join(self._tmp, 'blender.log')).read()[-1500:]); sys.exit('breakdown: Blender failed')
 
-    def words(self, k, j):
-        """The words over the 3D picture for section k, caption j: (rgba layer, shadow) of the top block, drawn once.
-        Since 2026-12-16 (Mackey: "better font/layout, something that'll hook people immediately"): the opening question
-        is the biggest thing on screen, in Anton capitals; in a solo the part's name is, in its colour; the lines sit
-        under it in Figtree; the title is a small label. Soft shadow, no outlines."""
-        if (k, j) in self._over: return self._over[(k, j)]
-        from PIL import ImageFilter
-        mode = self.sections[k][0]; col = WHITE if mode == 'FULL' else self.accents[mode]
-        im = Image.new('RGBA', (W, 760), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = MARGIN
-        anton = lambda size: ImageFont.truetype(os.path.join(REPO, 'fonts', 'Anton-Regular.ttf'), size)
-        for ch in ('%s  ·  %s' % (self.artist, self.title)).upper():
-            d.text((x, 208), ch, font=self.f_small, fill=(196, 202, 226, 255)); x += d.textlength(ch, font=self.f_small) + 7
-        y = 258
-        if k == 0:                                                              # the hook: the question, as big as the width allows
-            rows = [r.upper() for r in ASKS[self.ask].split('\n')]; size = 150
-            while max(d.textlength(r, font=anton(size)) for r in rows) > W - 2 * MARGIN - 40 and size > 70: size -= 4
-            f = anton(size)
-            for n_, r in enumerate(rows):
-                t_, b_ = f.getbbox(r)[1], f.getbbox(r)[3]                       # set by the ink: the capitals' top at y, the next row a fixed gap under their feet
-                d.text((MARGIN - 4, y - t_), r, font=f, fill=(WHITE if n_ == 0 else self.accents[self.parts[0]]) + (255,)); y += (b_ - t_) + 22
-        else:
-            head = 'FULL MIX' if mode == 'FULL' else mode; size = 188; f = anton(size)
-            tag = 'EVERYTHING BACK' if mode == 'FULL' else 'NOW ONLY THE'
-            xx = MARGIN
-            for ch in tag:
-                d.text((xx, y), ch, font=self.font(30, 800), fill=(236, 238, 248, 255)); xx += d.textlength(ch, font=self.font(30, 800)) + 6
-            y += 50; t_, b_ = f.getbbox(head)[1], f.getbbox(head)[3]
-            d.text((MARGIN - 6, y - t_), head, font=f, fill=col + (255,)); y += (b_ - t_) + 30
-            row1, row2 = self.lines[mode][j]; fc = self.font(46, 800)
-            d.text((MARGIN, y), row1, font=fc, fill=WHITE + (255,)); d.text((MARGIN, y + 58), row2, font=fc, fill=tuple(int(c * 0.55 + 255 * 0.45) for c in col) + (255,))
-        a = np.asarray(im)[..., 3]; sh = np.asarray(Image.fromarray(a).filter(ImageFilter.GaussianBlur(9))).astype(np.float32) / 255.0
-        self._over[(k, j)] = (np.asarray(im).astype(np.float32), np.roll(sh, 5, 0))
-        return self._over[(k, j)]
-
     def frame3d(self, i):
+        """The 3D show for the page's panel (1080 x 810): the picture Blender drew, scaled up, its lights blooming. The words
+        are the page's (since 2026-12-16; until then they were set over a full-height picture in big condensed capitals,
+        which Dylan turned down: "the text is still very AI")."""
         import cv2
-        k, mode, a, b = self.mode_at(i); j = i if self._sheet is not None else i // HOLD * HOLD
+        j = i if self._sheet is not None else i // HOLD * HOLD
         if self._last[0] != j:
-            rgb = cv2.imread(os.path.join(self._tmp, 'f%05d.png' % j))[..., ::-1]
-            big = cv2.resize(rgb, (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32)
-            glow = cv2.GaussianBlur(cv2.resize(np.clip(rgb.astype(np.float32) - 150, 0, None), (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 9)   # the lights bloom
-            big = big + 0.75 * cv2.resize(glow, (W, H), interpolation=cv2.INTER_LINEAR)
-            grey = big.mean(-1, keepdims=True); big = grey + (big - grey) * 1.12
-            big[:700] *= np.linspace(0.62, 1.0, 700, dtype=np.float32)[:, None, None]                              # the sky darker towards the top, under the words
-            self._last = (j, np.clip(big, 0, 255))
-        img = self._last[1].copy()
-        rows = self.lines[mode] if k else [None]; jj = 0 if k == 0 else min(len(rows) - 1, int((i - a) / max(1, b - a) * len(rows)))
-        lay, sh = self.words(k, jj)
-        since = i - a if (k == 0 or jj == 0) else i - (a + int(math.ceil(jj * (b - a) / len(rows))))            # frames since these words came on
-        u = min(1.0, max(0.0, (since + 1) / 7.0)); u = 1 - (1 - u) ** 3; off = int(round((1 - u) * 46))
-        if k == 0 and i < 3: u, off = 1.0, 0                                    # the hook is whole on the very first frame (the cover)
-        top = img[:760]; al = np.roll(lay[..., 3:4], off, 0) / 255.0 * u; shd = np.roll(sh, off, 0)[..., None] * u
-        top *= (1 - 0.6 * shd); top[:] = top * (1 - al) + np.roll(lay[..., :3], off, 0) * al
-        # the parts, as a strip: where we are in the song being taken apart
-        x0, x1, y = MARGIN, W - MARGIN - 110, 1500; total = self.sections[-1][2]; f = self.font(22, 800)
-        im = Image.fromarray(img.astype(np.uint8)); d = ImageDraw.Draw(im)
-        for kk, (md, fa, fb) in enumerate(self.sections):
-            xa = x0 + (x1 - x0) * fa / total + (4 if kk else 0); xb = x0 + (x1 - x0) * fb / total - 4
-            c = WHITE if md == 'FULL' else self.accents[md]
-            d.rounded_rectangle((xa, y, xb, y + 12), 6, fill=(18, 18, 26)); d.rounded_rectangle((xa + 1, y + 1, xb - 1, y + 11), 5, fill=tuple(int(v * 0.28) for v in c))
-            if i >= fa: d.rounded_rectangle((xa + 1, y + 1, max(xa + 8, min(xb - 1, xa + (xb - xa) * (i + 1 - fa) / (fb - fa))), y + 11), 5, fill=c)
-            d.text((xa + 2, y - 30), 'FULL' if md == 'FULL' else md, font=f, fill=c if fa <= i < fb else (150, 154, 172), stroke_width=2, stroke_fill=(10, 10, 16))
-        return np.asarray(im)
+            rgb = np.ascontiguousarray(cv2.imread(os.path.join(self._tmp, 'f%05d.png' % j))[..., ::-1])
+            big = cv2.resize(rgb, (SW * PX, SH * PX), interpolation=cv2.INTER_CUBIC)
+            glow = cv2.GaussianBlur(cv2.resize(cv2.subtract(rgb, np.full_like(rgb, 150)), (SW * PX // 4, SH * PX // 4), interpolation=cv2.INTER_AREA), (0, 0), 7)
+            self._last = (j, cv2.addWeighted(big, 1.0, cv2.resize(glow, (SW * PX, SH * PX)), 0.8, 0))
+        return self._last[1]
 
     def frame(self, i):
-        if self.look == 'sprouts': return self.frame3d(i)
         k, mode, a, b = self.mode_at(i)
         im = self.head(mode).copy(); d = ImageDraw.Draw(im)
-        sc = self.stage.draw(self.cam_at(i), i / FPS, self.state(i))
-        im.paste(Image.fromarray(sc).resize((SW * PX, SH * PX), Image.NEAREST), (0, SCENE_Y))
+        if self.look == 'gig': im.paste(Image.fromarray(self.frame3d(i)), (0, SCENE_Y))
+        else:
+            sc = self.stage.draw(self.cam_at(i), i / FPS, self.state(i))
+            im.paste(Image.fromarray(sc).resize((SW * PX, SH * PX), Image.NEAREST), (0, SCENE_Y))
         (row1, row2), col = self.caption_at(i); y = SCENE_Y + SH * PX + 62
         d.text((W / 2, y), row1, font=self.f_cap, fill=WHITE, anchor='ma'); d.text((W / 2, y + 68), row2, font=self.f_cap, fill=col, anchor='ma')
         x1 = MARGIN + (W - 2 * MARGIN - 120) * (i + 1) / self.n
@@ -449,14 +401,14 @@ class Video:
     def render(self, out):
         if '--frames' in sys.argv:
             fs = [min(int(x), self.n - 1) for x in sys.argv[sys.argv.index('--frames') + 1].split(',')]
-            if self.look == 'sprouts': self._sheet = fs; self.blender(sorted(set(fs)))
+            if self.look == 'gig': self._sheet = fs; self.blender(sorted(set(fs)))
             ims = [Image.fromarray(self.frame(f)).resize((360, 640), Image.LANCZOS) for f in fs]
             sheet = Image.new('RGB', (360 * len(ims), 640))
             for j, im in enumerate(ims): sheet.paste(im, (360 * j, 0))
             sheet.save(out)
             if self._tmp: shutil.rmtree(self._tmp, ignore_errors=True)
             print('sheet', out, K.record()['knobs'], self.n, 'frames', '%.1f-%.1f s' % (self.t0, self.t1), self.sections, 'hits from', self.source, {k: len(v) for k, v in self.hits.items()}, self.facts); return
-        if self.look == 'sprouts': self.blender(list(range(0, self.n, HOLD)))
+        if self.look == 'gig': self.blender(list(range(0, self.n, HOLD)))
         tmp = out[:-4] + '.part.mp4'
         p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
                               '-c:v', 'libx264', '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-crf', os.environ.get('CQ_CRF', '18'),

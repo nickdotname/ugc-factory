@@ -319,27 +319,60 @@ Blender writes to meta.json). About 3 to 6 s a picture on two cores (a 15 s vide
 about half that on a 4-core runner). `CQ_PLANET_SAMPLES` changes the samples. Under 12.5 s or with no `bpy`: exits 3.
 Knob `sky` (violet, teal, dusk). `plan.caption` is the orbit line. Captions captions/planet.txt.
 
-## sides (close__quarters; turned down 2026-12-15, no nightly target, being rebuilt)
-`studio/sides_video.py` + `studio/planet/concert.py` (Cycles, the planet kit). "Pick a side": a show seen from behind the two
-players, a crowd of sprouts on a rake split down the middle, one side per stem. After a friend's reel (2026-12-15) whose
-trial reel passed a million views: a crowd in two colours, each half moving to one part of the track.
-- **The lights are the song.** Each side's wall and spotlight flash on the hits found in that stem
-  (`studio/songs/<slug>/stems`, hats left out of the drums), and that half of the crowd jumps on them; nothing is
-  invented (tests/test_sides.py checks every jump is a hit in its own stem). A scoreboard over each half: the stem's
-  name, a tally of its jumps, a level meter.
-- **Timeline:** "pick a side." → the rule (~2 s) → "which side is working harder?" (~5.5 s; the tally is the reason to
-  stay) → the last 3 s "everybody.": both sides on every beat, confetti.
-- **Knobs:** `pair` (the subject: drums|bass, drums|vocals, drums|melody, bass|vocals, bass|melody, vocals|melody; only
-  pairs where both stems play in the stretch and mostly hit apart are on the menu, `apart` >= 0.4; pairs with the drums
-  are twice as likely), `palette` (ember, candy, royal, siren). Which stem gets the left is a coin.
-- **Light:** one spotlight per half from its own outer corner and a wall that is black when off. Measured on the frames:
-  the lit half of the crowd is about twice as bright as the dark one. With area lights overhead the two halves'
-  brightness moved together (correlation 0.75 on the first cut) and the game could not be read.
-- **Sound:** the master. Our stems are mono 22 kHz (good for finding hits, not for listening), so the cut that solos a
-  stem ("why does this beat make you move": full → drums only → bass only → everything back) waits for full-quality
-  stems; see [[backlog]].
-- ~2 s a picture at 270 x 480, 15 pictures a second: about 8 minutes a video on two cores. Exits 3 without bpy, under
-  11 s, or where no two stems take turns.
+## sides ("pick a side"; rebuilt and live on 15 pages 2026-12-16)
+`studio/sides_video.py` + one picture a page in `studio/sideskins/`. A game played with the song: two halves; each is
+lit and moves only while its own part (left the drums, right the bass) is the one being heard; the parts trade faster
+and faster; everything freezes for a 3-2-1; everything goes; and one member, white, never stopped. The first cut
+(2026-12-15: a 3D crowd over the master, lights flashing on stems) was turned down: "it just wasn't the right sound".
+- **The reference, measured** (a friend's reel, 27.7 s, 114 K likes, 12.8 K shares; frame by frame in Chrome): the
+  page of `breakdown` with a row DRUMS + waveform (left) / waveform + BASS (right), each grey when its part is out; a
+  rave from behind the DJ, the crowd in two colours, a half lit only when its part plays. 0.3 s "pick a side, only move
+  when it lights up" (both) -> 2.2 s left only, the drums -> 6.9 s right only, the bass -> 11.5 s switch every two
+  beats, the caption's second row is LEFT / RIGHT in that side's colour -> 14.5 s every beat -> 16.6 s both dark, a
+  big 3 2 1, "nobody move" -> 19 s everybody, confetti -> 21.8 s an arrow at the one guy who never stopped ->
+  25.4 s "did you catch him during the countdown?". The top comments are all about that guy: he is why it is watched twice.
+- **Ours**: the same order in bars of the song (1 both, 2 left, 2 right, 2 trading by two beats, 1 by the beat, 1 freeze,
+  4 everybody; 13 bars, 25.6 s on Talk), every switch on a beat. **The sound is the game**: the master where both
+  play, the full-quality drums stem alone, the bass stem alone with its overtones (as in `breakdown`), the voice and
+  the rest in the freeze, 12 ms ramps. A side hops on its own part's hits and only while it is heard; the moment it
+  goes dark it is on the ground. The white one hops on every beat from first frame to last. Our own sentences
+  (`SCRIPTS`: `go`, `choose`), short commands to the viewer; a skin may reword rows (`SAYS`).
+- **One game, many hands** (`skin`): `sprouts` is the band's page, the 3D show of `breakdown` split in two
+  (`studio/planet/gig.py` `split`: a wall and three lamps a side, the crowd tinted by side with an aisle, one glowing
+  white sprout; 720 x 540 in the panel, needs Blender). The drawn skins are one file each, with their own page
+  (`THEME`: type, paper, ink, palettes) so that two accounts' videos do not share a template:
+  - `balls` (physics_sims): Two boxes of balls at rest.
+  - `bars` (algo_races): The page's race, four sorting algorithms on the same shuffled numbers, two lanes a side.
+  - `cinema` (ascii_cinema): A night sky set in letters the way the page sets its pictures: 77 x 31 cells of 14 x 26, a colour a letter, a soft glow, the page's HUD line on top.
+  - `daw` (cq_producer): The producer's session, split in two: a DRUMS track and a BASS track, each a header (name, M, S, meter), its clip under the playhead and a bank of met.
+  - `dish` (petri_dish): One dish, two colonies.
+  - `dots` (illusions): two crowds of the page's own dot shapes, each on its ring of dots, drawn flat (every dot one size, no perspective, so which way they turn is up to you.
+  - `earth` (earth_data): The planet as two globes, the western half and the eastern half, the land from the account's own map (Natural Earth).
+  - `fretboard` (cq_producer): The player's view, close up: a practice pad and a hi-hat on the left (sticks coming in from your hands), a bass neck on the right (a fingertip on a fr.
+  - `glitch` (glitch_archive): two walls of big blocks, each a broken frame drawn here in code (no footage: colour noise, a few plain shapes, pixel-sorted drips), put together the w.
+  - `jam` (cq_band): A garage jam seen from the ceiling: a drummer and a bassist facing each other across a round rug, each in a pool of light, three friends on a couch by.
+  - `looper` (cq_band): Pedals on a rug, seen from above and cabled up: a beat pedal on the left for the drums, an octave pedal on the right for the bass.
+  - `pads` (cq_band): The beat being made on a desk, seen from above: a pad controller on the left whose pads light on the drums' hits, a little bass synth on the right who.
+  - `pixels` (pixel_tests): Rows of pixel people, 180 x 135 scaled six times with hard edges: arms up and four pixels off the ground on a hit.
+  - `psy` (psy_station): one full-frame kaleidoscope cut down the middle.
+  - `rehearsal` (cq_band): The band's rehearsal room seen from the front, one bulb a half: a drum kit on the left, a bass on its stand and an amp on the right.
+  - `skyline` (nyc_daily): An avenue at night, looked up from the middle of the road: the West Side on the left, the East Side on the right, a full moon over the far end.
+  - `tape` (cq_producer): A 1970s multitrack room: a reel-to-reel machine above a desk with two channel strips, DRUMS on the left and BASS on the right.
+  - `terminal` (ascii_art): A crowd typed out: three lines a person, arms up when it jumps (one line up).
+  - `tinycode` (tiny_code): Two tiny programs side by side, each in its own editor over its own square, as on the page: six lines of numpy and the sunflower head they draw.
+  - `vhs` (nostalgia): A room nobody is in, on a tape: two racks of old television sets either side of a doorway. A rack plays only on its part: its tube lights come on, its.
+  A new skin: copy one, keep to the rules in `studio/sideskins/__init__.py`; `tests/test_sides.py` holds every skin in
+  the folder to them (a dark half does not change by a pixel, a lit one moves, the freeze is still but for the white one).
+- **Knobs:** `skin` (nightly gives each page only its own: `sides_skins`), `palette` (the skin's own), `egg` (which half
+  the white one is in), `script` (the subject), `game`: `parts` (drums against bass) or `filter` (the master through a
+  low-pass under 220 Hz against a high-pass over 1.8 kHz, a thin 0.7-1.4 kHz band in the freeze; the hits are kick and
+  bass against snare and hats). Skins that draw real instruments (`PLAYED`) play `parts` only.
+- Measured on the Talk sample (the `balls` skin): both -11.1 dB, drums alone -13.3, bass alone -14.5, the freeze
+  -17.1 (nothing under 200 Hz), everybody -10.8. The drawn skins render in about a minute; the 3D one ~5 s a picture.
+- **Live 2026-12-16 on 15 pages**, one a night each, a trial reel where the page has a lane, +1 to each page's
+  posts_per_day (Dylan saw all the samples: "These all look great ... I want the accounts to start posting these formats
+  today"). The jamming skins (Dylan: "more like jamming or the music creation process") are on the band's two pages.
+  Every page runs the same game script: watch for the network reading as one template; the next games are in [[backlog]].
 
 ## breakdown (close__quarters; live 2026-12-15, 1 a night, a trial reel like everything on that page)
 `studio/breakdown_video.py` + `studio/stage2d.py`. A song taken apart in front of a crowd: the full mix, the drums alone,
@@ -352,6 +385,13 @@ measured first ([[traps]]: measure a reel before copying it).
   two-row caption (white, then the mode's colour); a progress line at 78%. Sound: full mix 0-2.3 s, drums alone to
   9 s, bass alone to 16 s (5-10 kHz falls to -60 dB), full mix to 27 s, an end card. The crowd moves by under a pixel
   at 360 wide, with a period of one beat; the motion you notice is the camera, which moves when the mode changes.
+- **The page and the voice are the reference's, for both looks** (2026-12-16, Dylan on the 3D sample: "the text is still
+  very AI, base it off of Mackey's text style and format more"). The 3D look (`look: gig`, was `sprouts`) used to fill
+  the frame under big condensed capitals ("NOW ONLY THE / BASS"); it now sits in the panel like the line art (720 x 540,
+  the camera over the band's shoulders). The captions were two clipped fragments a card ("Now only the bass." / "This
+  was under everything."); each is now one sentence said to the viewer over two rows, about what the part does to a
+  room ("The hats fill in the gaps / so you never stop moving."), still only what was measured. The label over the
+  picture names the part, so no line announces it. Title as wide as the page allows (Talk: 124 px).
 - **Ours**: the band from behind (bass, drums, a mic and guitar), the same page. Bars: 1 full, 3 drums, 3 bass, 2 voice
   (only where it plays), 3 full; every cut on a bar line. The camera goes to the player whose part is alone, a tag
   draws in, the crowd answers that part only: a dip on each kick, a sway that flips on each bass note, hands going up

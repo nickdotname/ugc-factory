@@ -95,9 +95,13 @@ animated in a distinct style. Don't merge formats into existing accounts; make a
   `sides` cut ("it just wasn't the right sound"). So: a `look` knob (the line-art stage; the sprout concert in Cycles,
   `studio/planet/concert.py`, driven by the same sections and sound), more line-ups and camera moves, other orders
   (bass first), other questions. Dylan's own bounces from the Ableton projects would beat any separation.
-- **pick a side** (the one that went viral for his friend; we only have a screenshot): the same page and crowd, split in
-  two colours, each half answering one stem, with the sound panning or soloing so the sides are heard. `sides_video.py`
-  (the 3D sprout cut Dylan turned down) is the wrong picture; redo it on `stage2d` once `breakdown` is approved.
+- **pick a side** is rebuilt ([[styles]] `sides`): one engine, a picture a page. Next on the same engine, so that pages
+  do not all run one script (Dylan, 2026-12-16: "variations of this type of content ... as many as possible without
+  being suspicious"): **freeze** (one crowd, moves only while the drums play; the drums drop out without warning; the
+  one who moved is pointed out), **which half is the bass** (two unlabelled halves, the answer in the last bar),
+  **count the switches** (the parts trade at uneven lengths; the count is the caption's last row), **find the one on
+  the wrong side** (one member of the left half moves with the right's part). Each is a new section plan and script
+  over the same sound and skins. Also: `pair` (drums against the voice), a third script, per-skin scripts.
 - **build the song**: the crowd starts still; each stem that enters wakes one more block of it.
 - ascii.terminal.dreams has a trial lane with nothing in it: its next new look (more fly-through scenes) goes there.
 - **marble** (physics.bounce.lab): Dylan, 2026-12-15: "not on par... the reference was WAY better". The file sent as its

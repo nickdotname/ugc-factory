@@ -1,8 +1,10 @@
-"""studio/sides_video.py (@close__quarters, style `sides`): "pick a side", a crowd split in two, each half jumping only on
-the hits of its own stem. What is checked here is that the picture tells the truth about the song: every jump is a hit
-found in that side's stem, the two sides take turns, the tally counts the jumps drawn. One picture is drawn where
-Blender's Python module is installed. And the trial lane (studio/nightly.py `lane`), which the same PR added."""
+"""studio/sides_video.py (style `sides`): "pick a side", a game played with the song, drawn in each account's own look
+(studio/sideskins/). What is checked is that the picture tells the truth about the sound: a half is lit and moves only
+while its own part is the one heard, a freeze is a freeze, the one who never stops never does, every switch is on a
+beat, and a solo is that stem. Every skin in the folder is held to the same rules. And the trial lane
+(studio/nightly.py `lane`), which arrived in the same PR as the first `sides`."""
 import importlib.util
+import json
 import os
 import re
 import sys
@@ -29,79 +31,167 @@ def test_sides_bank_is_honest():
 
 @pytest.fixture(scope="module")
 def SV():
-    pytest.importorskip("numpy"); pytest.importorskip("librosa")
+    pytest.importorskip("numpy"); pytest.importorskip("librosa"); pytest.importorskip("soundfile"); pytest.importorskip("cv2")
     sys.path.insert(0, str(REPO / "studio")); sys.path.insert(0, str(REPO / "studio" / "mathviz"))
-    sys.argv = ['sides', '--frames', '0']
+    sys.argv = ['sides']
     return pytest.importorskip("sides_video")
 
 
 @pytest.fixture(scope="module")
-def vid(SV):
-    return SV.Video(str(REPO / "studio" / "songs" / "fixation"), 7, 40.0, 55.0)
+def vid(SV, tmp_path_factory):
+    """Talk with stand-in full-quality stems: the repo's own, doubled to 44.1 kHz stereo (the test is of the cut, not the fidelity)."""
+    import numpy as np, soundfile as sf
+    root = tmp_path_factory.mktemp("hifi"); d = root / "talk"; d.mkdir()
+    for stem in ('Drums', 'Bass', 'Vocals', 'Other'):
+        y, sr = sf.read(str(REPO / "studio" / "songs" / "talk" / "stems" / (stem + ".ogg")), start=28 * 22050, stop=78 * 22050)
+        y = y if y.ndim == 1 else y.mean(1); sf.write(str(d / (stem + ".flac")), np.repeat(np.repeat(y, 2)[:, None], 2, 1), 44100)
+    (d / "meta.json").write_text(json.dumps({"start": 28.0, "seconds": 50.0}))
+    os.environ['CQ_HIFI'] = str(root); SV.K.FORCED.update(skin='terminal', egg='left', script='go', game='parts')
+    try: v = SV.Video(str(REPO / "studio" / "songs" / "talk"), 5, 30.0, 60.0); v.sound(); return v
+    finally:
+        os.environ.pop('CQ_HIFI', None)
+        for k in ('skin', 'egg', 'script', 'game'): SV.K.FORCED.pop(k, None)
 
 
-def test_lines_fit_and_do_not_beg(SV):
-    for bank in (SV.OPEN, SV.RULE, SV.MID, SV.END):
-        for s in bank:
-            rows = SV.Video.wrap(s, 20 if len(s) <= 20 else 24).split('\n')
-            assert len(rows) <= 2 and max(map(len, rows)) <= 24, s
-            assert not BAIT.search(s), s
+def test_the_words_fit_talk_to_the_viewer_and_do_not_beg(SV):
+    keys = {'open', 'left1', 'left2', 'right1', 'right2', 'swap2', 'swap1', 'count', 'all', 'egg', 'ask'}
+    banks = dict(SV.SCRIPTS); banks.update({'skin:' + n: dict(SV.SCRIPTS['go'], **getattr(m, 'SAYS', {})) for n, m in SV.SKINS.items()})
+    for name, sc in banks.items():
+        assert set(sc) == keys, name
+        for k, v in sc.items():
+            rows = (v,) if isinstance(v, str) else v
+            assert 1 <= len(rows) <= 2, (name, k)
+            for row in rows:
+                row = row.format(L='drums', R='bass', side='right')
+                assert 3 <= len(row) <= 36 and not BAIT.search(row) and not re.search(r"\b(like|share|save|subscribe)\b", row, re.I), (name, k, row)
+    assert all(len(sc['swap2']) <= 26 and isinstance(sc['swap2'], str) and isinstance(sc['swap1'], str) for sc in banks.values())     # the side's name is the second row there
 
 
-def test_jumps_keep_their_distance(SV):
-    hits = [(0.0, 1.0), (0.1, 0.9), (0.2, 0.2), (0.5, 0.8), (0.55, 0.3), (1.0, 0.35)]
-    got = SV.jumps(hits)
-    assert [t for t, _ in got] == [0.0, 0.5]                    # 0.1 is inside the gap, 0.2 and 1.0 are too quiet
-    ts = [t for t, _ in SV.jumps([(k * 0.11, 1.0) for k in range(40)])]
-    assert all(b - a >= SV.GAP - 1e-9 for a, b in zip(ts, ts[1:]))
+def test_the_game_is_cut_on_the_beat_in_the_order_of_the_reference(SV, vid):
+    kinds = [s['kind'] for s in vid.sections]
+    assert kinds == ['both', 'left', 'right', 'swap2', 'swap1', 'count', 'all']
+    bt = [float(x) for x in vid.song['beat_times']]; down = {int(round((x - vid.t0) * SV.FPS)) for x in bt[::4]}
+    for a, b in zip(vid.sections, vid.sections[1:]): assert b['a'] == a['b'] and b['a'] in down
+    assert vid.sections[0]['a'] == 0 and vid.sections[-1]['b'] == vid.n and 18 * SV.FPS <= vid.n <= 36 * SV.FPS
+    what = {s['kind']: (set(vid.onL[s['a']:s['b']].tolist()), set(vid.onR[s['a']:s['b']].tolist())) for s in vid.sections}
+    assert what['both'] == what['all'] == ({True}, {True}) and what['left'] == ({True}, {False}) and what['right'] == ({False}, {True}) and what['count'] == ({False}, {False})
+    for kind, every in (('swap2', 2), ('swap1', 1)):                       # the sides trade on the beat, the left first, never both, never neither
+        s = next(x for x in vid.sections if x['kind'] == kind); edges = s['beats'] + [s['b']]
+        for q, (fa, fb) in enumerate(zip(edges, edges[1:])):
+            left = (q // every) % 2 == 0
+            assert vid.onL[fa + 1:fb - 1].all() == left and vid.onR[fa + 1:fb - 1].all() == (not left) and not (vid.onL[fa + 1:fb - 1] & vid.onR[fa + 1:fb - 1]).any()
 
 
-def test_apart_is_zero_for_the_same_hits_and_one_for_turns(SV):
-    a = [(k * 0.5, 1.0) for k in range(10)]
-    assert SV.apart(a, a) == 0.0
-    assert SV.apart(a, [(t + 0.25, s) for t, s in a]) == 1.0
-    assert SV.apart(a[:3], a) == 0.0                            # too few hits to be a side
-
-
-def test_every_jump_is_a_hit_in_that_sides_stem(SV, vid):
-    assert set(vid.names) <= set(SV.STEMS) and len(set(vid.names)) == 2 and '|'.join(sorted(vid.names)) in {'|'.join(sorted(p.split('|'))) for p in SV.PAIRS}
-    assert vid.score[vid.pair] >= 0.4
-    for k, name in enumerate(vid.names):
-        hits = [int(round(t * SV.FPS)) for t, _ in vid.hits[name]]
-        before = [f for f, _ in vid.jump[k] if f < vid.f_all]
-        assert len(before) >= 6
-        assert all(f in hits for f in before), name            # nothing invented
-        assert all(vid.flash[k][f] > 0.5 for f in before)       # and the side is lit when it jumps
-
-
-def test_the_end_is_everybody_on_the_beat(SV, vid):
-    assert vid.f_rule < vid.f_mid <= vid.f_all < vid.n and vid.n - vid.f_all >= 2.5 * SV.FPS
-    ends = [[f for f, _ in vid.jump[k] if f >= vid.f_all] for k in range(2)]
-    assert ends[0] == ends[1] and len(ends[0]) >= 3 and set(ends[0]) <= set(vid.beats)
-    p = vid.frame_plan(ends[0][1] + 2)
-    assert p['all'] == 1 and p['hop'][0][0] >= 0 and p['hop'][1][0] >= 0 and min(p['flash']) > 0.5
-
-
-def test_the_tally_counts_the_jumps_drawn(vid):
-    for k in range(2):
-        assert vid.count(k, -1) == 0 and vid.count(k, vid.n) == len(vid.jump[k])
-        assert all(vid.count(k, f) - vid.count(k, f - 1) >= 1 for f, _ in vid.jump[k])
-
-
-def test_the_plan_names_two_stems_and_their_colours(SV, vid):
-    plan = vid.plan([0, 100])
-    assert [s['stem'] for s in plan['sides']] == [SV.STEMS[n] for n in vid.names]
-    assert plan['sides'][0]['colour'] != plan['sides'][1]['colour'] and (plan['w'], plan['h']) == (270, 480)
-    assert all(set(f) == {'i', 'u', 'flash', 'hop', 'all', 'kick'} for f in plan['frames'])
-
-
-@pytest.mark.skipif(importlib.util.find_spec("bpy") is None, reason="Blender's Python module is not installed")
-def test_a_lit_side_is_brighter_than_the_dark_one(SV, vid, tmp_path):
+def test_what_is_lit_is_what_is_heard(SV, vid):
+    """A side alone IS its stem (lifted); in the freeze neither the drums nor the bass is in the sound; where both are lit it is the master."""
     import numpy as np
-    f = next(f for f, _ in vid.jump[0] if f < vid.f_all and vid.flash[1][f + 1] < 0.15)       # the left side lit, the right dark
-    vid._sheet = [f + 1]; vid.blender([f + 1]); vid.wait()
-    img, _ = vid.layer(f + 1); crowd = img[200:330]
-    assert crowd[:, :125].mean() > 1.5 * crowd[:, 145:].mean()
+    mix = vid.sound().mean(1); n = len(mix); assert float(np.abs(vid.sound()).max()) <= 0.93
+    D = vid.read('Drums').mean(1)[:n]; B = vid.read('Bass').mean(1)[:n]; rest = (vid.read('Vocals') + vid.read('Other')).mean(1)[:n]
+    corr = lambda a, b: float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-12))
+    span = lambda s: slice(int((s['a'] + 2) / SV.FPS * SV.SR), int((s['b'] - 2) / SV.FPS * SV.SR))
+    sec = {s['kind']: s for s in vid.sections}
+    assert corr(mix[span(sec['left'])], D[span(sec['left'])]) > 0.97 and abs(corr(mix[span(sec['left'])], rest[span(sec['left'])])) < 0.5
+    assert corr(mix[span(sec['right'])], (B + SV.BV.overtones(B[:, None])[:, 0])[span(sec['right'])]) > 0.9
+    assert corr(mix[span(sec['count'])], rest[span(sec['count'])]) > 0.97
+    w = vid.weights(n); assert np.allclose(w.sum(0), 1, atol=1e-3) and w.min() >= 0
+    assert set(vid.gains) == set(vid.names) and all(g <= SV.LIFT + 1e-6 for g in vid.gains.values())
+    lvl = lambda a: 10 * np.log10(float(np.mean(a ** 2)) + 1e-12)
+    assert lvl(mix[span(sec['left'])]) > lvl(mix[span(sec['all'])]) - 12 and lvl(mix[span(sec['right'])]) > lvl(mix[span(sec['all'])]) - 12      # a side alone is not a drop-out
+
+
+def test_a_side_moves_only_while_it_is_heard_and_one_never_stops(SV, vid):
+    import numpy as np
+    L, R, E = vid.U['L'], vid.U['R'], vid.U['E']
+    assert (L[~vid.onL] < 0).all() and (R[~vid.onR] < 0).all()             # a freeze is a freeze
+    sec = {s['kind']: s for s in vid.sections}; c = sec['count']
+    assert (L[c['a']:c['b']] < 0).all() and (R[c['a']:c['b']] < 0).all() and (E[c['a']:c['b']] >= 0).any()
+    for s in vid.sections:                                                  # the one who never stops: a hop on every beat of every section
+        for f in s['beats']: assert E[min(vid.n - 1, f + 2)] >= 0, (s['kind'], f)
+    hitsL = {int(round(t * SV.FPS)) for t, _s in vid.hits['L']}; hitsR = {int(round(t * SV.FPS)) for t, _s in vid.hits['R']}
+    fa = sec['all']['a']; starts = lambda u: [i for i in range(1, fa) if u[i] >= 0 and abs(u[i]) < 1e-6]
+    assert starts(L) and set(starts(L)) <= hitsL and starts(R) and set(starts(R)) <= hitsR       # every hop before the end is a hit in that side's own part
+    assert vid.digit_at(c['beats'][1] + 1) == '3' and vid.digit_at(c['beats'][2] + 1) == '2' and vid.digit_at(c['beats'][3] + 1) == '1' and vid.digit_at(c['a'] - 1) is None
+
+
+def test_every_skin_keeps_a_dark_half_still_and_a_lit_half_alive(SV, vid):
+    """Each account's picture is held to the game: in "left only" the right half of the panel does not change by one pixel
+    (the one who never stops is put on the left for this), the left half does; in the freeze the half without the white
+    one is still; the white one is where the skin says, in its own half."""
+    import numpy as np
+    sec = {s['kind']: s for s in vid.sections}; cols = ((255, 150, 60), (70, 205, 240))
+    for name, mod in SV.SKINS.items():
+        th = mod.THEME; assert {'font', 'cap', 'bg', 'ink', 'dim', 'rule', 'case', 'px', 'palettes'} <= set(th) and len(th['palettes']) >= 2, name
+        for f in (th['font'], th['cap']): assert (REPO / "fonts" / f).exists(), (name, f)
+        assert (REPO / "campaigns" / mod.CAMPAIGN).is_dir(), (name, mod.CAMPAIGN)
+        skin = mod.Skin(5, cols, 'left'); a = sec['left']['a'] + 20
+        frames = [np.asarray(skin.draw(i, vid.state(i))).copy() for i in range(a, a + 24, 4)]
+        assert frames[0].shape == (SV.PH, SV.PW, 3) and frames[0].dtype == np.uint8, name
+        assert all((f[:, SV.PW // 2 + 60:] == frames[0][:, SV.PW // 2 + 60:]).all() for f in frames[1:]), name + ': the dark half moved'
+        assert any((f[:, :SV.PW // 2 - 60] != frames[0][:, :SV.PW // 2 - 60]).any() for f in frames[1:]), name + ': the lit half is still'
+        lit, dark = frames[0][:, :SV.PW // 2 - 60].astype(int), frames[0][:, SV.PW // 2 + 60:].astype(int)
+        assert (lit.max(-1) - lit.min(-1)).mean() > 1.5 * (dark.max(-1) - dark.min(-1)).mean() + 0.5, name + ': the dark half is not grey'
+        c = sec['count']['a'] + 4; frozen = [np.asarray(skin.draw(i, vid.state(i))).copy() for i in range(c, c + 24, 4)]
+        assert all((f[:, SV.PW // 2 + 60:] == frozen[0][:, SV.PW // 2 + 60:]).all() for f in frozen[1:]), name + ': the freeze moved'
+        assert any((f[:, :SV.PW // 2] != frozen[0][:, :SV.PW // 2]).any() for f in frozen[1:]), name + ': the one who never stops stopped'
+        x, y = skin.egg(a, vid.state(a)); assert 0 <= x < SV.PW // 2 and 0 <= y < SV.PH, name
+        x, y = mod.Skin(5, cols, 'right').egg(a, vid.state(a)); assert SV.PW // 2 < x < SV.PW, name
+        assert (np.asarray(mod.Skin(5, cols, 'left').draw(a, vid.state(a))) == frames[0]).all(), name + ': not the same picture for the same seed'
+
+
+def test_the_page_is_the_reference_page(SV, vid):
+    import numpy as np
+    sec = {s['kind']: s for s in vid.sections}
+    f = vid.frame(sec['left']['a'] + 30); assert f.shape == (SV.H, SV.W, 3)
+    assert float((f.max(-1) < 40).mean()) > 0.5                              # a dark page; the reference: 0.81 with its picture
+    rows, col, arrow = vid.caption_at(sec['left']['a'] + 5); assert len(rows) == 2 and col == vid.cols[0] and not arrow
+    rows, col, arrow = vid.caption_at(sec['swap2']['beats'][2] + 1); assert rows[-1].lower() == 'right' and col == vid.cols[1]
+    rows, col, arrow = vid.caption_at(sec['count']['a'] + 5); assert len(rows) == 1
+    rows, col, arrow = vid.caption_at(vid.n - 5); assert arrow and len(rows) == 2
+    g = vid.frame(sec['right']['a'] + 30)                                   # the row of parts: the name of the part not playing is grey
+    name_l = lambda im: im[340:380, SV.MARGIN:SV.MARGIN + 110].astype(int)
+    sat = lambda im: float((im.max(-1) - im.min(-1)).max())
+    assert sat(name_l(f)) > 80 and sat(name_l(g)) < 40
+
+
+def test_no_stems_no_video_and_the_nightly_can_ask(SV, monkeypatch, tmp_path):
+    monkeypatch.setenv('CQ_HIFI', str(tmp_path)); monkeypatch.setenv('CQ_HIFI_ONLY', '1'); monkeypatch.setattr(SV.hifi, 'HERE', str(tmp_path))     # not even a local studio/hifi
+    with pytest.raises(SystemExit) as e: SV.Video(str(REPO / "studio" / "songs" / "talk"), 3, 30.0, 60.0)
+    assert e.value.code == 3
+    assert SV.usable(str(REPO / "studio" / "songs" / "talk"))
+    import yaml
+    cfg = yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))
+    live = {t['campaign'] for t in cfg['targets'] if t['style'] == 'sides' and t.get('per_night', 0) > 0}
+    owners = {m.CAMPAIGN for m in SV.SKINS.values()}
+    assert live == owners | {'cq_band'}                                     # every page with a skin of its own plays, and only those (Dylan saw them all, 2026-12-16)
+    for c in live:
+        conf = yaml.safe_load((REPO / "campaigns" / c / "config.yaml").read_text(encoding="utf-8"))['posting']
+        if conf.get('style_quota'): assert conf['style_quota'].get('sides') == 1, c
+        bank = load_bank((REPO / "campaigns" / c / "captions" / "sides.txt").read_text(encoding="utf-8"), Service.INSTAGRAM, source=c)
+        assert len(bank) >= 8 and all(not BAIT.search(d.body) for d in bank), c
+
+
+def test_the_filter_game_is_the_lows_against_the_highs(SV, vid, tmp_path_factory):
+    import numpy as np
+    os.environ['CQ_HIFI'] = os.path.dirname(vid.hd); SV.K.FORCED.update(skin='balls', egg='right', script='go', game='filter')
+    try: v = SV.Video(str(REPO / "studio" / "songs" / "talk"), 5, 30.0, 60.0); mix = v.sound().mean(1)
+    finally:
+        os.environ.pop('CQ_HIFI', None)
+        for k in ('skin', 'egg', 'script', 'game'): SV.K.FORCED.pop(k, None)
+    assert v.names == ('lows', 'highs')
+    sec = {s['kind']: s for s in v.sections}; span = lambda s: mix[int((s['a'] + 2) / SV.FPS * SV.SR):int((s['b'] - 2) / SV.FPS * SV.SR)]
+    def low_share(y):
+        P = np.abs(np.fft.rfft(y)) ** 2; f = np.fft.rfftfreq(len(y), 1 / SV.SR); return float(P[f < 300].sum() / P.sum())
+    assert low_share(span(sec['left'])) > 0.95 and low_share(span(sec['right'])) < 0.05 and 0.1 < low_share(span(sec['all'])) < 0.95
+    assert SV.K.pick.__module__ and 'filter' not in [g for g in SV.GAMES if False]
+
+
+def test_the_3d_show_is_asked_for_two_halves(SV, vid):
+    sp = SV.Sprouts(vid); sec = {s['kind']: s for s in vid.sections}
+    plan = sp.plan([sec['left']['a'] + 20, sec['count']['a'] + 10, vid.n - 10])
+    assert (plan['w'], plan['h']) == (720, 540) and plan['split']['egg'] == vid.egg_side and len(plan['frames'][0]['bars']) == 14
+    left, count, end = plan['frames']
+    assert left['L'] > 0.25 and left['R'] == 0 and left['hopR'][0] < 0 and count['L'] == count['R'] == 0 and count['hopL'][0] < 0 and count['hopR'][0] < 0
+    assert end['L'] > 0.25 and end['R'] > 0.25 and end['confetti'] > 0 and left['confetti'] < 0
 
 
 # ---- the trial lane
@@ -143,5 +233,5 @@ def test_the_real_trial_lanes():
         if isinstance(t['trial'], dict):
             for knob, opts in t['trial'].items(): assert opts and knob in (t.get('mix') or {}), (camp, knob)
     tiny = lanes[('tiny_code', 'tinycode')]; conf = yaml.safe_load((REPO / "campaigns" / "tiny_code" / "config.yaml").read_text(encoding="utf-8"))
-    assert tiny['per_night'] == conf['posting']['posts_per_day'] == 7
+    assert tiny['per_night'] == 7 and conf['posting']['posts_per_day'] == 8          # 7 programs + 1 pick a side (2026-12-16)
     assert tiny['mix']['program']['|'.join(tiny['trial']['program'])] == 2

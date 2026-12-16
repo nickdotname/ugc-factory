@@ -20536,6 +20536,109 @@
    },
    "lyrics_proven": false,
    "clip": "hook_44.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "notta_problem",
+   "file": "notta-problem_notta_a1-1_lofi_597604.mp4",
+   "song": "notta-problem",
+   "section": "notta_a1-1",
+   "style": "lofi",
+   "seed": 597604,
+   "window": [
+    111.87,
+    123.33
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     111.87,
+     123.33
+    ],
+    "scenes": [
+     "rainbow"
+    ],
+    "people": [
+     "a"
+    ],
+    "footage": [
+     "notta_a1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "chrome": "mac",
+    "wall": "tiles",
+    "theme": "purple",
+    "pop": "3",
+    "tint": "0.4",
+    "pace": "1",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.65,
+    "bass": 0.85,
+    "other": 0.35
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "notta_a1"
+   ],
+   "segments": [
+    [
+     "notta_a1",
+     111.87,
+     123.37
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_breakdown_324173.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "breakdown",
+   "seed": 324173,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again, one part at a time.",
+    "window": [
+     109.92,
+     130.49
+    ],
+    "parts": [
+     "DRUMS",
+     "BASS",
+     "VOCALS"
+    ],
+    "hits": "stems",
+    "lift_db": {
+     "DRUMS": -1.9,
+     "BASS": 5.6,
+     "VOCALS": 4.8
+    }
+   },
+   "knobs": {
+    "ask": "nod",
+    "accent": "coral",
+    "look": "stage",
+    "order": "drums-bass-vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -20746,7 +20849,8 @@
    ],
    "look": [
     "stage",
-    "sprouts"
+    "sprouts",
+    "gig"
    ],
    "order": [
     "drums-bass-vocals",
@@ -21047,7 +21151,7 @@
    ],
    "look": [
     "stage",
-    "sprouts"
+    "gig"
    ],
    "order": [
     "drums-bass-vocals",
