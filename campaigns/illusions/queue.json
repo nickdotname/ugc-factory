@@ -209,9 +209,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c65d4f42-fb08-442d-8db5-e4b83bf56064",
           "last_error": null,
           "scheduled_for": "2026-12-16T20:20:00-05:00"
         }
@@ -220,7 +220,7 @@
         "instagram": "pick a half before it starts switching\n🎧 Full Ride – @close__quarters #opticalillusion #illusion #rhythm #brainteaser #creativecoding\n\nFull Ride is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
