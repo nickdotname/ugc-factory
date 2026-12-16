@@ -97,9 +97,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-cc105446-51ea-4abf-add8-01b3b2dfcdd4",
           "last_error": null,
           "scheduled_for": "2026-12-16T14:14:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "A feeds in everywhere, B eats it to make more B. B spreads half as fast as A, and that difference is the whole pattern\n🎧 Suspended – @close__quarters #turingpattern #reactiondiffusion #generativeart #simulation #mathart\n\nlink in bio to stream Suspended"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
