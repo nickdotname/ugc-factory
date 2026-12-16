@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Choose a planet: a six-shot story on a tiny world, to a song (@what.if.town, style `planet`).
+"""Four tiny planets: every world visited in turn, to a song (@what.if.town, style `planet`). Since 2026-12-16 (Dylan:
+"show all the planets, not just the one") the story visits all four worlds (fly, orbit, ground, home each); the notes below
+describe the shots, which now repeat per world.
 
     python studio/planet_video.py SONG_DIR SEED OUT.mp4          (CQ_WINDOW="t0,t1" picks the stretch of the song)
     python studio/planet_video.py SONG_DIR SEED SHEET.png --frames 0,90,200
@@ -78,17 +80,30 @@ class Video:
         self.sky = K.pick('sky', sorted(SKIES), r)
         others = [w for w in WORLDS if w != self.world]; r.shuffle(others)
         self.pick = r.randrange(4); self.worlds = others[:3]; self.worlds.insert(self.pick, self.world)
-        a = audio.load(self.slug, t0, t1); self.n = n = min(a['n'], int(15.5 * FPS)) // HOLD * HOLD; self.spb = a['spb']
-        if n < 12.5 * FPS: print('not rendered: %.1f s is too short for six shots' % (n / FPS)); sys.exit(3)
+        a = audio.load(self.slug, t0, t1); self.n = n = min(a['n'], int(25.0 * FPS)) // HOLD * HOLD; self.spb = a['spb']
+        if n < 16 * FPS: print('not rendered: %.1f s is too short to visit four worlds' % (n / FPS)); sys.exit(3)
         self.beats = sorted({int(round(f)) for _b, f in a['beats'] if 0 <= f < n}) or list(range(0, n, max(1, int(a['spb'] * FPS))))
         self.step = max(6, int(round(a['spb'] * FPS))); self.kick = audio.hits(a['kicks'], n, 6.0)
         on = lambda f: min((b for b in self.beats if b >= f), default=int(f)) // HOLD * HOLD          # the first beat at or after f
-        f1 = on(2.4 * FPS); f2 = f1 + int(0.6 * FPS) // HOLD * HOLD; f3 = on(f2 + 2.2 * FPS)
-        rest = n - f3; f4 = on(f3 + rest * 0.33); f5 = on(f4 + rest * 0.33)
-        if n - f5 < 2.0 * FPS: f5 = (n - int(2.4 * FPS)) // HOLD * HOLD
-        self.cuts = dict(grid=0, fly=f1, orbit=f2, ground=f3, home=f4, night=f5); self.ends = [f1, f2, f3, f4, f5, n]
-        self.lines = dict(orbit=r.choice(LINES[self.world]), ground=r.choice(GROUND[self.world]), home=r.choice(HOMELY[self.world]), night=r.choice(CLOSING))
-        self.caption = self.lines['orbit']
+        # Since 2026-12-16 (Dylan: "show all the planets, not just the one"): the grid, then every world in turn (fly, orbit,
+        # its ground scenario, its room), the picked one first, then night with all four. Per visit 0.5 + 1.0 + 2.0 + 1.4 s,
+        # scaled to the stretch; every cut on a beat.
+        self.tour = [self.pick] + [q for q in ORDER[ORDER.index(self.pick) + 1:] + ORDER[:ORDER.index(self.pick)]]
+        grid_end = on(2.4 * FPS); night = max(int(2.2 * FPS), int(0.09 * n)); per = (n - night - grid_end) / 4.0; unit = per / (4.9 * FPS)          # per: frames a world; unit: that over the 4.9 s plan
+        segs = [('grid', None, 0, grid_end, None)]; f = grid_end; prev = None
+        for v, w in enumerate(self.tour):
+            a_ = f; b_ = a_ + int(0.5 * unit * FPS) // HOLD * HOLD                  # fly
+            c_ = on(b_ + 1.0 * unit * FPS); d_ = on(c_ + 2.0 * unit * FPS); e_ = min(on(grid_end + per * (v + 1) - 0.25 * self.step), n - int(2.0 * FPS) // HOLD * HOLD)      # the next world starts on a beat
+            if d_ >= e_ - int(1.0 * FPS): d_ = (c_ + (e_ - c_) * 3 // 5) // HOLD * HOLD
+            segs += [('fly', w, a_, b_, prev), ('orbit', w, b_, c_, None), ('ground', w, c_, d_, None), ('home', w, d_, e_, None)]
+            f = e_; prev = w
+        segs.append(('night', None, f, n, None))
+        self.segs = [x for x in segs if x[3] > x[2]]; self.ends = [x[3] for x in self.segs]
+        self.cuts = {}
+        for shot, w, a_, b_, _p in self.segs: self.cuts.setdefault(shot, a_)
+        self.lines = {w: dict(orbit=r.choice(LINES[self.worlds[w]]), ground=r.choice(GROUND[self.worlds[w]]), home=r.choice(HOMELY[self.worlds[w]])) for w in range(4)}
+        self.closing = r.choice(CLOSING)
+        self.caption = self.lines[self.pick]['orbit']
         song = json.load(open(os.path.join(song_dir, 'song.json')))
         self.credit = '♪ %s — %s' % (song.get('title', self.slug).lower(), song.get('artist', 'Close Quarters').lower())
         mono = os.path.join(REPO, 'fonts', 'DejaVuSansMono-Bold.ttf')
@@ -97,25 +112,29 @@ class Video:
         self.f_credit = ImageFont.truetype(mono, 30)
         self._sky = self._make_sky(random.Random(seed + 5)); self._tmp = None; self.meta = {}; self._last = (None, None)
         rs = random.Random(seed + 9); self.specks = [(rs.random(), rs.random(), rs.uniform(0.5, 1.5), rs.uniform(0, 6.28)) for _ in range(46)]
-        if self.world in DAY:                                                   # a day sky for the worlds whose scenario is in the sun
-            top, hor = (np.array(c, np.float32) for c in DAY[self.world]); t = (np.linspace(0, 1, LH, dtype=np.float32) / 0.62).clip(0, 1)[:, None, None]
+        self._days = {}
+        for w in set(self.worlds) & set(DAY):                                   # a day sky for the worlds whose scenario is in the sun
+            top, hor = (np.array(c, np.float32) for c in DAY[w]); t = (np.linspace(0, 1, LH, dtype=np.float32) / 0.62).clip(0, 1)[:, None, None]
             day = np.broadcast_to(top + (hor - top) * t ** 1.4, (LH, LW, 3)).copy(); rc = np.random.default_rng(seed + 3)
             for _ in range(5):                                                  # a few clouds, in blocks
-                cx, cy, w = int(rc.integers(10, LW - 10)), int(rc.integers(20, 200)), int(rc.integers(22, 46))
-                for dx, dy, ww in ((0, 0, w), (w // 5, -4, w * 3 // 5), (-w // 6, 3, w * 4 // 5)):
+                cx, cy, ww_ = int(rc.integers(10, LW - 10)), int(rc.integers(20, 200)), int(rc.integers(22, 46))
+                for dx, dy, ww in ((0, 0, ww_), (ww_ // 5, -4, ww_ * 3 // 5), (-ww_ // 6, 3, ww_ * 4 // 5)):
                     day[max(0, cy + dy):cy + dy + 5, max(0, cx + dx - ww // 2):cx + dx + ww // 2] = 250
-            self._day = day
-        else: self._day = None
+            self._days[w] = day
+
+    def seg(self, i):
+        return next((x for x in self.segs if x[2] <= i < x[3]), self.segs[-1])
 
     def shot(self, i):
-        k = next(j for j, e in enumerate(self.ends) if i < e); f0 = 0 if k == 0 else self.ends[k - 1]
-        return SHOTS[k], (i - f0) / max(1, self.ends[k] - f0)
+        shot, w, a_, b_, _p = self.seg(i)
+        return shot, min(0.999, (i - a_) / max(1, b_ - a_))
 
     def frame_plan(self, i):
         shot, u = self.shot(i)
         j = max([k for k, f in enumerate(self.beats) if f <= i], default=-1)
         hop = (i - self.beats[j]) / (0.62 * self.step) if j >= 0 else -1.0
-        return dict(i=i, shot=shot, u=u, hop=hop if hop <= 1.15 else -1.0, beat=max(j, 0), kick=float(self.kick[i]))
+        _s, w, _a, _b, prev = self.seg(i)
+        return dict(i=i, shot=shot, u=u, hop=hop if hop <= 1.15 else -1.0, beat=max(j, 0), kick=float(self.kick[i]), w=self.pick if w is None else w, **({'from': prev} if shot == 'fly' else {}))
 
     def plan(self, frames):
         return dict(w=LW, h=LH, seed=self.seed, pick=self.pick, worlds=self.worlds, samples=int(os.environ.get('CQ_PLANET_SAMPLES', '8')),
@@ -167,10 +186,11 @@ class Video:
         fg, k = self.layer(i); shot, u = self.shot(k); rgb, al = fg[..., :3], fg[..., 3:4] / 255.0
         yy, xx = np.mgrid[0:LH, 0:LW]
         grey = rgb.mean(-1, keepdims=True); rgb = np.clip(grey + (rgb - grey) * 1.12, 0, 255)
-        sky = self._day if (shot == 'ground' and self._day is not None) else self.sky_at(k, shot == 'night')
+        here = self.worlds[self.seg(k)[1]] if self.seg(k)[1] is not None else None
+        sky = self._days[here] if (shot == 'ground' and here in self._days) else self.sky_at(k, shot == 'night')
         img = sky * (1 - al) + rgb * al
-        if shot == 'ground' and self.world in SPECKS:                           # flakes, fireflies or embers, in the picture's own pixels
-            col, fall = SPECKS[self.world]
+        if shot == 'ground' and here in SPECKS:                           # flakes, fireflies or embers, in the picture's own pixels
+            col, fall = SPECKS[here]
             for x0, y0, sp, ph in self.specks:
                 x = int((x0 * LW + 9 * math.sin(ph + k * 0.05 * sp)) % LW); y = int((y0 * LH + fall * k * 0.9 * sp + (0 if fall else 6 * math.sin(ph * 2 + k * 0.07))) % LH)
                 if fall or math.sin(ph + k * 0.25) > -0.2: img[y, x] = col
@@ -195,29 +215,29 @@ class Video:
         return '\n'.join(out + [cur])
 
     def words(self, im, i, k):
-        shot, u = self.shot(i); d = ImageDraw.Draw(im); top = 74
+        shot, u = self.shot(i); _s, w, a_, b_, _p = self.seg(i); d = ImageDraw.Draw(im); top = 74
         if shot in ('grid', 'fly'):
-            if shot == 'grid': self.text(im, (LW / 2, top), 'choose a planet', self.f_big)
+            if shot == 'grid': self.text(im, (LW / 2, top), 'four tiny planets', self.f_big)
             row = self.meta.get(str(k))
             if row:
-                j = max([q for q, f in enumerate(self.beats) if f <= i], default=0); jp = max([q for q, f in enumerate(self.beats) if f <= self.cuts['fly']], default=0)
-                cur = self.pick if shot == 'fly' else ORDER[(ORDER.index(self.pick) + (j - jp)) % 4]
+                j = max([q for q, f in enumerate(self.beats) if f <= i], default=0)
+                cur = w if shot == 'fly' else ORDER[j % 4]
                 for q, (x, y, rad) in enumerate(row):
                     sx, sy, rr = x * LW, y * LH, rad * LW
-                    if shot == 'fly' and q != self.pick: continue
-                    on = q == cur and (shot == 'grid' or (i // 3) % 2 == 0)
-                    if shot == 'grid' or u < 0.5: self.text(im, (sx, sy + rr + 15), '%02d' % (q + 1), self.f_num, fill=(255, 226, 92) if on else (255, 255, 255))
-                    if on and (shot == 'grid' or u < 0.5):                      # the cursor: four corner marks
+                    if shot == 'fly' and q != w: continue
+                    hit = q == cur and (shot == 'grid' or (i // 3) % 2 == 0)
+                    if shot == 'grid' or u < 0.5: self.text(im, (sx, sy + rr + 15), '%02d' % (q + 1), self.f_num, fill=(255, 226, 92) if hit else (255, 255, 255))
+                    if hit and (shot == 'grid' or u < 0.5):                     # the cursor: four corner marks
                         g = int(rr + 8)
                         for ax, ay in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
                             x0, y0 = int(sx + ax * g), int(sy + ay * g)
                             d.line((x0, y0, x0 - ax * 7, y0), fill=(255, 226, 92), width=1); d.line((x0, y0, x0, y0 - ay * 7), fill=(255, 226, 92), width=1)
         elif shot == 'orbit':
-            if i - self.cuts['orbit'] < 0.9 * FPS: self.text(im, (LW / 2, top), 'planet %02d' % (self.pick + 1), self.f_big)
-            else: self.text(im, (LW / 2, top + 2), self.wrap(self.lines['orbit']), self.f_mid)
+            if i - a_ < 0.5 * (b_ - a_): self.text(im, (LW / 2, top), 'planet %02d' % (w + 1), self.f_big)
+            else: self.text(im, (LW / 2, top + 2), self.wrap(self.lines[w]['orbit']), self.f_mid)
         elif shot == 'night':
-            if u > 0.25: self.text(im, (LW / 2, top), self.wrap(self.lines['night'], 20), self.f_big if len(self.lines['night']) <= 19 else self.f_mid, fill=(255, 226, 92))
-        else: self.text(im, (LW / 2, top + 2), self.wrap(self.lines[shot]), self.f_mid)
+            if u > 0.25: self.text(im, (LW / 2, top), self.wrap(self.closing, 20), self.f_big if len(self.closing) <= 19 else self.f_mid, fill=(255, 226, 92))
+        else: self.text(im, (LW / 2, top + 2), self.wrap(self.lines[w][shot]), self.f_mid)
 
     def frame(self, i):
         big = self.low(i).resize((W, H), Image.NEAREST)
@@ -233,7 +253,7 @@ class Video:
             sheet = Image.new('RGB', (360 * len(ims), 640))
             for j, im in enumerate(ims): sheet.paste(im, (360 * j, 0))
             sheet.save(out); shutil.rmtree(self._tmp, ignore_errors=True)
-            print('sheet', out, K.record()['knobs'], self.n, 'frames; pick', self.pick + 1, self.worlds, 'cuts', self.cuts); return
+            print('sheet', out, K.record()['knobs'], self.n, 'frames; tour', [self.worlds[w] for w in self.tour], 'segs', [(x[0], x[1], x[2]) for x in self.segs]); return
         self.blender(list(range(0, self.n, HOLD))); self.wait()
         tmp = out[:-4] + '.part.mp4'
         p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',

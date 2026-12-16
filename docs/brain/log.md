@@ -2,6 +2,9 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: **planet visits all four worlds** (Dylan: "show all the planets, not just the one"): grid, then each world in
+  turn (fly, orbit, its ground scenario, its room; the picked one first), then night; ~25 s (`join: 26`). world.py builds
+  every world's ground and home 60 units apart and takes `w`/`from` per frame. Render ~3 s a picture, ~19 min a video.
 - 2026-12-16: **ASCII engine, sixth pass** (Dylan: "other ascii accounts are way more high quality than ours"):
   `studio/coverviz/shade.py` turns a lit render into letters (fill ramp measured in the page's font, shape-matched
   letters on edges, `| / - \\` outlines from depth and normal jumps, colour per letter from the render, steady letters)
