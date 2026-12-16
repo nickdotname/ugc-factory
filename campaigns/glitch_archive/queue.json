@@ -40,9 +40,9 @@
         {
           "account": "glitch_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-67fefede-a636-4d89-8a29-60afabfc5b4e",
           "last_error": null,
           "scheduled_for": "2026-12-17T12:38:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "watch the freeze twice. one of them keeps going\n🎧 Talk – @close__quarters #glitchart #datamosh #glitch #experimentalvideo #rhythm\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
