@@ -604,9 +604,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-11047de2-3d33-4e86-99a8-7e4c232c717b",
           "last_error": null,
           "scheduled_for": "2026-12-16T16:03:34.285714-05:00"
         }
@@ -615,7 +615,7 @@
         "instagram": "a tiny program and a loud song\n🎧 Evil Close Quarters – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
