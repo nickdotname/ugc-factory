@@ -49,8 +49,11 @@ class Skin:
             rows = self.UP if h > 0.12 else self.STAND; up = 1 if h > 0.5 else 0
             for k, s in enumerate(rows): put(p['col'], p['line'] - up + k, s, c)
         a = np.asarray(im).astype(np.float32)
-        glow = cv2.GaussianBlur(cv2.resize(a, (PW // 4, PH // 4), interpolation=cv2.INTER_AREA), (0, 0), 5)
-        a = (a + 0.7 * cv2.resize(glow, (PW, PH))) * self.scan
+        h = PW // 2; glow = np.zeros_like(a)                                    # each half glows on its own: a lit half's light never reaches the dark one
+        for x0, x1 in ((0, h), (h, PW)):
+            g = cv2.GaussianBlur(cv2.resize(a[:, x0:x1], ((x1 - x0) // 4, PH // 4), interpolation=cv2.INTER_AREA), (0, 0), 5)
+            glow[:, x0:x1] = cv2.resize(g, (x1 - x0, PH))
+        a = (a + 0.7 * glow) * self.scan
         out = np.clip(a, 0, 255).astype(np.uint8); confetti(out, st, self.cols, self.seed, size=5)
         return out
 

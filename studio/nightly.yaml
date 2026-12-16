@@ -65,14 +65,19 @@ targets:
     # (full-quality stems separated for the video's own stretch, studio/hifi.py: the studio job installs the separator in
     # its own virtualenv). Dylan saw the Talk sample: "This one looks very good!". Posts as a trial reel like everything
     # on this account. Songs with no kit or no bass (the instrumentals) are skipped by the renderer itself.
-    # 2026-12-15: two looks (`look`: the line-art stage; `sprouts`, the same show in 3D, studio/planet/gig.py) and four
+    # 2026-12-15: two looks (`look`: the line-art stage; the same show in 3D, studio/planet/gig.py) and four
     # orders (`order`). Dylan saw both samples ("Yes this is all good"): both looks are in the draw.
+    # 2026-12-16 (Dylan: "the text is still very AI, base it off of Mackey's text style and format more"): the 3D look sits
+    # in the page's panel like the line art (`look: gig`; it was `sprouts`, full frame under big condensed type) and the
+    # captions are rewritten. Clips made as `sprouts` carry the old type: retired, and the one booked was cancelled.
     per_night: 1
+    retire: {look: [sprouts]}
     join: 20                  # only where the renderer starts looking: it cuts its own 17-26 s of whole bars (its reference runs 27 s and is watched for 24)
-  # `sides` (studio/sides_video.py, "pick a side": a crowd split in two by stem) has no target here on purpose: Dylan
-  # turned the first sample down on 2026-12-15 (the "drums" side was bleed in a stretch with no drums, and the picture
-  # is far from the reference). A paused target is still made when studio.yml is dispatched for its campaign, so the
-  # target comes back only with a sample he has approved.
+  # `sides` (studio/sides_video.py, "pick a side": a game played with the song; one picture a page, studio/sideskins/)
+  # has no target here on purpose. The first cut was turned down on 2026-12-15; it was rebuilt on 2026-12-16 from the
+  # reel it comes from (the sound switches: drums alone, bass alone, trading, a freeze, everyone). A page gets a
+  # target (`set: {skin: <its own>}`) only when Dylan has seen that page's sample: a paused target is still made when
+  # studio.yml is dispatched for its campaign.
   - campaign: cq_producer   # dylancantor23: the same music-video clips (band footage is allowed here), as trial reels
     style: mv
     per_night: 0               # 1 from 2026-11-28 to 12-06; dylancantor23 is 1 a day now (producer), this stock stays bookable

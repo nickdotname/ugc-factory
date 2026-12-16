@@ -2,6 +2,15 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: **`sides` ("pick a side") rebuilt as a game engine with a picture a page** from the reel it comes from,
+  measured frame by frame: the sound switches (drums alone, bass alone, two beats each, every beat, a freeze, everyone),
+  a half is lit only while it is heard, one white member never stops. `studio/sides_video.py`, skins in
+  `studio/sideskins/` (`balls`, `bars`, `cinema`, `daw`, `dish`, `dots`, `earth`, `glitch`, `pixels`, `psy`, `skyline`, `terminal`, `tinycode`, `vhs`; `sprouts` = the 3D show split in two, `gig.py` `split`). Not live: each page's
+  sample goes to Dylan first. Samples sent: Talk as `balls` and `terminal`.
+- 2026-12-16: **breakdown's text redone in the reference's page and voice** (Dylan: "the text is still very AI. Base it
+  off of Mackey's text style and format more"): the 3D look moved into the page's panel (`look: gig`, was `sprouts`),
+  captions rewritten as sentences to the viewer, title as wide as the page allows. The one clip booked with the old
+  type (Won't Be the Same Again, 12-17 9:50) was cancelled in the outbox and `sprouts` clips are retired.
 - 2026-12-16: **no breakdown was made on its first night**: nightly offered Notta Problem, the renderer declined it
   (exit 3) and nothing else was tried. Nightly now asks the breakdown's own test (`usable`) before offering a song.
 - 2026-12-16: **breakdown's 3D look rebuilt** after Mackey and Dylan on the Talk sample ("too plain, they need outfits",
