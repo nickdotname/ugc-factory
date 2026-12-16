@@ -207,18 +207,18 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-17T14:10:00-05:00"
         }
       ],
       "captions": {
         "instagram": "four hidden lines. the last one is the name of the song\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
