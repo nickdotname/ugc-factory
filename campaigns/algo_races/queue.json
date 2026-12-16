@@ -97,9 +97,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e39e803b-06cc-4673-9bcc-7b77c79c5425",
           "last_error": null,
           "scheduled_for": "2026-12-16T17:56:00-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "nothing here lights up at random. it is all the song\n🎧 Talk – @close__quarters #algorithms #computerscience #coding #visualization #rhythm\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
