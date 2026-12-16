@@ -154,9 +154,9 @@
         {
           "account": "lowpoly_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-8b162060-7237-45c9-92f8-273bad9918ad",
           "last_error": null,
           "scheduled_for": "2026-12-17T16:09:00-05:00"
         }
@@ -165,7 +165,7 @@
         "instagram": "which one would you move to?\n🎧 Myth of Sisyphus – @close__quarters #lowpoly #tinyplanet #retrogames #cozy #3dart\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
