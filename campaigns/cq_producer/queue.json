@@ -150,9 +150,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-581185d8-2508-4fa8-8c5b-68dad871d993",
           "last_error": null,
           "scheduled_for": "2026-12-17T19:50:00-05:00"
         }
@@ -161,7 +161,7 @@
         "instagram": "nothing here lights up at random. it is all the song\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
