@@ -59,6 +59,48 @@
     "both",
     "none"
    ]
+  },
+  "sides": {
+   "skin": [
+    "balls",
+    "bars",
+    "cinema",
+    "daw",
+    "dish",
+    "dots",
+    "earth",
+    "fretboard",
+    "glitch",
+    "jam",
+    "looper",
+    "pads",
+    "pixels",
+    "psy",
+    "rehearsal",
+    "skyline",
+    "tape",
+    "terminal",
+    "tinycode",
+    "vhs",
+    "sprouts"
+   ],
+   "palette": [
+    "drift",
+    "night",
+    "thermal"
+   ],
+   "egg": [
+    "right",
+    "left"
+   ],
+   "script": [
+    "choose",
+    "go"
+   ],
+   "game": [
+    "parts",
+    "filter"
+   ]
   }
  },
  "nightly": [
@@ -2160,6 +2202,91 @@
     ]
    ],
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "talk",
+   "file": "talk_s01_sides_293755.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "sides",
+   "seed": 293755,
+   "window": [
+    32.99,
+    44.79
+   ],
+   "plan": {
+    "caption": "Talk: pick a side.",
+    "window": [
+     34.79,
+     60.37
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      59
+     ],
+     [
+      "left",
+      59,
+      177
+     ],
+     [
+      "right",
+      177,
+      295
+     ],
+     [
+      "swap2",
+      295,
+      413
+     ],
+     [
+      "swap1",
+      413,
+      472
+     ],
+     [
+      "count",
+      472,
+      531
+     ],
+     [
+      "all",
+      531,
+      766
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "left",
+    "hits": "project",
+    "lift_db": {
+     "drums": -0.4,
+     "bass": 7.3
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "glitch",
+    "palette": "night",
+    "egg": "left",
+    "script": "choose",
+    "game": "parts",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.89,
+    "bass": 0.74,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -2196,6 +2323,12 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   }
+  },
+  "sides": {
+   "game": {
+    "parts": 3.0,
+    "filter": 1.0
    }
   }
  },
@@ -2250,6 +2383,48 @@
     "end",
     "both",
     "none"
+   ]
+  },
+  "sides": {
+   "skin": [
+    "balls",
+    "bars",
+    "cinema",
+    "daw",
+    "dish",
+    "dots",
+    "earth",
+    "fretboard",
+    "glitch",
+    "jam",
+    "looper",
+    "pads",
+    "pixels",
+    "psy",
+    "rehearsal",
+    "skyline",
+    "tape",
+    "terminal",
+    "tinycode",
+    "vhs",
+    "sprouts"
+   ],
+   "palette": [
+    "drift",
+    "night",
+    "thermal"
+   ],
+   "egg": [
+    "right",
+    "left"
+   ],
+   "script": [
+    "choose",
+    "go"
+   ],
+   "game": [
+    "parts",
+    "filter"
    ]
   }
  }
