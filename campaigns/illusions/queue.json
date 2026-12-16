@@ -154,9 +154,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e477e100-b2a5-4153-b464-9212cba85f69",
           "last_error": null,
           "scheduled_for": "2026-12-16T19:20:00-05:00"
         }
@@ -165,7 +165,7 @@
         "instagram": "the ball does the same thing every time. only the shadow changes\n🎧 Talk – @close__quarters #opticalillusion #illusion #depthperception #creativecoding #brainteaser\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
