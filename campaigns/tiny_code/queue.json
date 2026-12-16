@@ -431,12 +431,22 @@
       "first_comment": "this one is set to Talk by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 10000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-16T14:29:17.142857-05:00"
+        }
+      ],
       "captions": {
         "instagram": "a few lines of numpy, running to the beat\n🎧 Talk – @close__quarters #creativecoding #generativeart #mathart #python\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -590,7 +600,17 @@
       "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a tiny program and a loud song\n🎧 Evil Close Quarters – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nlink in bio to stream Evil Close Quarters"
       },
@@ -635,7 +655,17 @@
       "first_comment": "🎧 the song is Notta Problem by @close__quarters, from their album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "one loop, sixty thousand points\n🎧 Notta Problem – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nstream Notta Problem: link in bio"
       },
@@ -680,7 +710,17 @@
       "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 2000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the whole program is on screen. this is all of it.\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
@@ -725,7 +765,17 @@
       "first_comment": "track: Recess (Rewind). band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "under 300 characters of code\n🎧 Recess (Rewind) – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nlink in bio to stream Recess (Rewind)"
       },
@@ -770,7 +820,17 @@
       "first_comment": "🎧 the song is Passage (Waiting) by @close__quarters, from their album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 6500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the whole program is on screen. this is all of it.\n🎧 Passage (Waiting) – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Passage (Waiting): link in bio"
       },
@@ -815,7 +875,17 @@
       "first_comment": "this one is set to Epilogue: Dismissal by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 10000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "short enough to read before the drop\n🎧 Epilogue: Dismissal – @close__quarters #creativecoding #generativeart #mathart #python\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
