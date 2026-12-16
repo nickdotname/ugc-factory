@@ -8,8 +8,8 @@
    "what": "groove · scoop · pink",
    "posted": "2026-12-15T17:27:59.896864Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-14/ab00e895-fd0a-4fef-8f3b-2f2fcad35f13.mp4",
-   "score": 131.9,
-   "views": 11985,
+   "score": 134.9,
+   "views": 12289,
    "shares": 0,
    "saves": 3
   },
@@ -20,8 +20,8 @@
    "what": "groove · swirl · foam",
    "posted": "2026-12-16T00:46:44.985816Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-15/7505608e-12fd-400b-a8b4-b003df08966e.mp4",
-   "score": 62.6,
-   "views": 5459,
+   "score": 67.7,
+   "views": 5974,
    "shares": 0,
    "saves": 2
   },
@@ -44,8 +44,8 @@
    "what": "groove · scoop · black",
    "posted": "2026-12-15T22:57:53.508186Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-15/4e42a8a8-096f-44f5-8d39-7aac779e6cfb.mp4",
-   "score": 31.4,
-   "views": 3136,
+   "score": 32.0,
+   "views": 3197,
    "shares": 0,
    "saves": 0
   },
@@ -74,6 +74,18 @@
    "saves": 6
   },
   {
+   "handle": "digital.petri.dish",
+   "song": "Subway Maintenance",
+   "style": "satisfy",
+   "what": "groove · scoop · pink",
+   "posted": "2026-12-16T02:36:59.809275Z",
+   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-15/f7077519-ab04-4ede-b097-e6fbf757f825.mp4",
+   "score": 29.8,
+   "views": 2976,
+   "shares": 0,
+   "saves": 0
+  },
+  {
    "handle": "tiny.code.loops",
    "song": "Subway Maintenance",
    "style": "tinycode",
@@ -84,18 +96,6 @@
    "views": 549,
    "shares": 1,
    "saves": 4
-  },
-  {
-   "handle": "digital.petri.dish",
-   "song": "Subway Maintenance",
-   "style": "satisfy",
-   "what": "groove · scoop · pink",
-   "posted": "2026-12-16T02:36:59.809275Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-15/f7077519-ab04-4ede-b097-e6fbf757f825.mp4",
-   "score": 28.2,
-   "views": 2825,
-   "shares": 0,
-   "saves": 0
   }
  ]
 }
