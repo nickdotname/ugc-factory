@@ -590,9 +590,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f63da5fa-f652-4bcc-853b-0e7e0711498d",
           "last_error": null,
           "scheduled_for": "2026-12-16T14:30:00-05:00"
         }
@@ -601,7 +601,7 @@
         "instagram": "the whole album sounds like this\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nFull Ride is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
