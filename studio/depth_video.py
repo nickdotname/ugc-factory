@@ -9,14 +9,16 @@ An autostereogram: a strip of texture P pixels wide (periodic, so it has no seam
 that wherever the hidden shape is, each pixel copies the one P - D*z to its left instead of P (z = the shape's height,
 0..1). Look through the screen (the two dots become three) and the shape stands out of the page. Shapes are our own,
 drawn in code: heart, star, moon, bolt, notes, ring, fish, house, digits.
-  flat   the shape is one raised plane      round   the shape is a dome (height from its distance transform)
+  mesa   a raised plateau with bevelled sides      dome   a dome over the stroke's middle
+(Until 2026-12-16 these were `flat` and `round`, with cliff edges that tore the picture; the old names are retired in
+studio/nightly.yaml so no clip made that way is posted again.)
 The question holds ~6 s with a filling bar (and the guide dots). Then on the beat a copy of the picture slides exactly
 one repeat (P px) to the right: everything that repeats now lies on itself, so the difference between the two copies is
 exactly zero there, and only the hidden shape is left (it is the one place that does not repeat at P). The page goes dark
 except the shape, the answer is named, then the picture comes back ('now look again.'). The proof is real: the reveal is
 |picture - picture shifted by P|, nothing else. No polish pass (grain would break the cancellation).
 Choreographed in beats; a stretch too short exits 3. The last 9 frames fade into frame 0.
-Knobs (studio/knobs.py): shape (the nightly subject), kind (flat, round), texture (confetti, reef, ember, moss, mono),
+Knobs (studio/knobs.py): shape (the nightly subject), kind (mesa, dome), texture (confetti, reef, ember, moss, mono),
 repeat (P: 112, 120, 128), pulse (the shape's height breathes on the kicks: off 2:1 on).
 """
 import json, math, os, random, subprocess, sys
@@ -105,15 +107,27 @@ def shape_mask(name, cx, cy, s):
     return (np.asarray(im) > 127).astype(np.float32)
 
 
-def height(mask, kind):
-    if kind == 'flat':
-        return cv2.GaussianBlur(mask, (0, 0), 1.2)
+SLOPE = 0.4      # px of repeat-change per px across: the most the picture's period may change from one column to the next
+
+
+def height(mask, kind, D):
+    """The shape's height, 0..1, with sides no steeper than SLOPE (in px of shift per px). A cliff would make the row
+    skip D px at the shape's left edge and repeat D px at its right, and both seams would then echo every repeat to the
+    right edge: torn slivers in a band as tall as the shape, giving it away (the 7 posted 2026-12-16; traps.md).
+      mesa    a plateau with bevelled sides (a ridge where the stroke is narrower than two bevels)
+      dome    a dome over the stroke's middle"""
     dist = cv2.distanceTransform((mask > 0.5).astype(np.uint8), cv2.DIST_L2, 5)
-    R = max(1.0, float(dist.max()))
-    return np.sqrt(np.clip(dist / R, 0, 1)).astype(np.float32)
+    bevel = D / SLOPE
+    if kind == 'mesa':
+        z = np.clip(dist / bevel, 0, 1)
+    else:
+        R = max(float(dist.max()), bevel * math.pi / 2)                       # a sine dome's steepest side is pi/(2R)
+        z = np.sin(np.clip(dist / R, 0, 1) * math.pi / 2)
+    z = cv2.GaussianBlur(z.astype(np.float32), (0, 0), 2.0)                   # round the bevel's corners
+    z[z < 0.02] = 0                                                           # the page itself stays exactly flat: whole-pixel copies, so it cancels
+    return z
 
 
-# ---------------------------------------------------------------- the picture
 def texture(colours, P, rng):
     """A HS x P strip, periodic left to right (no seam where it repeats): two layers of FFT noise mapped to colours."""
     def noise(scale):
@@ -131,13 +145,18 @@ def texture(colours, P, rng):
 
 
 def stereogram(z, tex, P, D):
-    """Each pixel copies the one sep = P - D*z to its left; the first P columns are the strip itself."""
-    sep = P - np.round(D * z).astype(np.int32)
-    out = np.empty((HS, W, 3), np.uint8); out[:, :P] = tex
+    """Each pixel copies the point sep = P - D*z to its left; the first P columns are the strip itself. On a slope sep is
+    not a whole number, so the copy is taken between two pixels (a blend): the texture stretches or squeezes smoothly
+    there. On the flat page and on a plateau sep is whole and the copy is exact, which is what makes the reveal cancel."""
+    sep = P - D * z.astype(np.float32)
+    whole = np.abs(sep - np.round(sep)) < 1e-3
+    out = np.empty((HS, W, 3), np.float32); out[:, :P] = tex
     rows = np.arange(HS)
     for x in range(P, W):
-        out[:, x] = out[rows, x - sep[:, x]]
-    return out
+        p = x - sep[:, x]; p0 = np.floor(p).astype(np.int32); f = (p - p0)[:, None]
+        w = whole[:, x]; p0[w] = x - np.round(sep[w, x]).astype(np.int32); f[w] = 0
+        out[:, x] = out[rows, p0] * (1 - f) + out[rows, np.minimum(p0 + 1, x - 1)] * f
+    return np.clip(np.round(out), 0, 255).astype(np.uint8)
 
 
 def shifted(S, off):
@@ -154,7 +173,7 @@ class Video:
         t1 = min(t1, t0 + MAX_LEN)
         r = random.Random(seed)
         self.shape = K.pick('shape', SHAPES, r)
-        self.kind = K.pick('kind', ['flat', 'round'], r)
+        self.kind = K.pick('kind', ['mesa', 'dome'], r)
         self.tex_name = K.pick('texture', sorted(TEXTURES), r)
         self.P = K.pick('repeat', [112, 120, 128], r)
         self.pulse = K.pick('pulse', ['off', 'off', 'on'], r) == 'on'
@@ -165,7 +184,7 @@ class Video:
         self.answer = ('the number %s.' % self.shape) if digit else ANSWER[self.shape]
         rng = np.random.default_rng(seed)
         self.tex = texture(self.cols, self.P, rng)
-        self.z = height(shape_mask(self.shape, W // 2 + 30, HS // 2, 560), self.kind)
+        self.z = height(shape_mask(self.shape, W // 2 + 30, HS // 2, 560), self.kind, self.D)
         self.S = stereogram(self.z, self.tex, self.P, self.D)
         a = audio.load(self.slug, t0, t1); n = a['n']
         song = json.load(open(os.path.join(song_dir, 'song.json'))); self.title = song.get('title', self.slug)
@@ -201,7 +220,7 @@ class Video:
     def picture(self, i):
         if not self.pulse or i >= self.t_slide[0]: return self.S
         k = float(self.kick[min(i, len(self.kick) - 1)])
-        return stereogram(self.z * (0.82 + 0.18 * k), self.tex, self.P, self.D)
+        return stereogram(self.z, self.tex, self.P, int(round(self.D * (0.82 + 0.18 * k))))      # a whole number of px, so the plateau still copies exactly
 
     def draw(self, i, top=True):
         band = np.array(self.cols[5], np.float32)
