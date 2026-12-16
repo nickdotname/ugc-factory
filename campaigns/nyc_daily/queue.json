@@ -95,9 +95,9 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6f7428e6-6d66-44a9-a3af-7014378d34be",
           "last_error": null,
           "scheduled_for": "2026-12-18T12:45:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "only move when your side is lit. the sound decides who goes\n🎧 Evil Close Quarters – @close__quarters #nyc #newyork #nycaesthetic #nightcity #rhythm\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
