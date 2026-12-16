@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T15:32:40.669899Z",
+  "generated_at": "2026-12-16T19:11:14.090194Z",
   "items": [
     {
       "id": "0ae9c433-0924-4ea1-ad60-60a464a26e7e",
@@ -210,6 +210,98 @@
       "posts": [],
       "captions": {
         "instagram": "1960s light shows did this with oil, water and a projector. this one is maths\n🎧 Talk – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nTalk is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7ccba717-4d7b-48fa-ab72-a386e498df93",
+      "scheduled_for": "2026-12-17T12:23:00-05:00",
+      "rendered_at": "2026-12-16T19:11:14.090194Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-16/7ccba717-4d7b-48fa-ab72-a386e498df93.mp4",
+      "caption": "a psychedelic visualiser that follows the song, not a timer\n🎧 Won't Be the Same Again – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.325,
+        "anchor_y": 0.303,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Won't Be the Same Again – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 13000,
+      "posts": [],
+      "captions": {
+        "instagram": "a psychedelic visualiser that follows the song, not a timer\n🎧 Won't Be the Same Again – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nlink in bio to stream Won't Be the Same Again"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "592398ef-9c83-41a4-81ca-deb3e875e1bf",
+      "scheduled_for": "2026-12-17T17:53:00-05:00",
+      "rendered_at": "2026-12-16T19:11:14.090194Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-16/592398ef-9c83-41a4-81ca-deb3e875e1bf.mp4",
+      "caption": "the colours change on every drum hit\n[psychedelic art] [trippy visuals] [audio visualizer] [visual art]\n🎧 Prologue: Before – @close__quarters #psychedelicart #trippy #visuals #opart #generativeart",
+      "title": null,
+      "parts": {
+        "hook": "hook_11.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.572,
+        "anchor_y": 0.364,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 5500,
+      "posts": [],
+      "captions": {
+        "instagram": "the colours change on every drum hit\n[psychedelic art] [trippy visuals] [audio visualizer] [visual art]\n🎧 Prologue: Before – @close__quarters #psychedelicart #trippy #visuals #opart #generativeart\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
       "status": "pending",

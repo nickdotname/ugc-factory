@@ -3797,6 +3797,78 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "fe91b0e15ead7d6c4e7263b7d77c4863e967ff23077f7207a76d051a3dd39ba9",
+      "timestamp": "2026-12-16T19:11:14.090194Z",
+      "item_id": "7ccba717-4d7b-48fa-ab72-a386e498df93",
+      "hook": "hook_09.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a psychedelic visualiser that follows the song, not a timer\n🎧 Won't Be the Same Again – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "a psychedelic visualiser that follows the song, not a timer\n🎧 Won't Be the Same Again – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nlink in bio to stream Won't Be the Same Again"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.325,
+        "anchor_y": 0.303,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "c544e8ea1087abf53ce2403c69e0828cd6aee90b4b63cf389ef1016b1ce3ddce",
+      "timestamp": "2026-12-16T19:11:14.090194Z",
+      "item_id": "592398ef-9c83-41a4-81ca-deb3e875e1bf",
+      "hook": "hook_11.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the colours change on every drum hit\n🎧 Prologue: Before – @close__quarters #psychedelicart #trippy #visuals #opart #generativeart",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "the colours change on every drum hit\n[psychedelic art] [trippy visuals] [audio visualizer] [visual art]\n🎧 Prologue: Before – @close__quarters #psychedelicart #trippy #visuals #opart #generativeart\n\nstream Prologue: Before: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.572,
+        "anchor_y": 0.364,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
     }
   ]
 }
