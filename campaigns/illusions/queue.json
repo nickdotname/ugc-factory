@@ -266,9 +266,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-0f0e1577-8634-4850-a885-d26530c0d930",
           "last_error": null,
           "scheduled_for": "2026-12-16T21:20:00-05:00"
         }
@@ -277,7 +277,7 @@
         "instagram": "no tricks in the edit. the trick is in your head\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
