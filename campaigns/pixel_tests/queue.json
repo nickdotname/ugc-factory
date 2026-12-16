@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T15:30:59.482137Z",
+  "generated_at": "2026-12-16T19:17:25.198525Z",
   "items": [
     {
       "id": "fc2a01d5-06bc-4dc7-8797-b46b17e87a66",
@@ -88,6 +88,51 @@
       "posts": [],
       "captions": {
         "instagram": "watch it once. no rewinding\nreaction time test · pixel art · 8 bit · timing test\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Evil Close Quarters: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "3cfd4d72-2386-4497-b7ce-ca73ce10d215",
+      "scheduled_for": "2026-12-16T16:13:00-05:00",
+      "rendered_at": "2026-12-16T19:17:25.198525Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-16/3cfd4d72-2386-4497-b7ce-ca73ce10d215.mp4",
+      "caption": "left gets one part of the song, right gets another. then they trade\n🎧 Talk – @close__quarters #pixelart #8bit #braintest #rhythmgame #puzzle",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.432,
+        "anchor_y": 0.266,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Talk – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 6000,
+      "posts": [],
+      "captions": {
+        "instagram": "left gets one part of the song, right gets another. then they trade\n🎧 Talk – @close__quarters #pixelart #8bit #braintest #rhythmgame #puzzle\n\nstream Talk: link in bio"
       },
       "titles": {},
       "status": "pending",
