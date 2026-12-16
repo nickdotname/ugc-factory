@@ -20043,6 +20043,499 @@
     ]
    ],
    "clip": "hook_42.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_band_124930.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "band",
+   "seed": 124930,
+   "window": [
+    101.85,
+    116.66
+   ],
+   "plan": {
+    "wall": "grad",
+    "acc": [
+     159,
+     165,
+     79
+    ],
+    "theme": "orange",
+    "bg": [
+     200,
+     110,
+     40
+    ],
+    "segs": [
+     [
+      100.55,
+      "face+notepad",
+      0,
+      [
+       "track",
+       "pip"
+      ]
+     ],
+     [
+      101.91,
+      "face+arr",
+      1,
+      [
+       "track",
+       "pip",
+       "stamp"
+      ]
+     ],
+     [
+      103.47,
+      "face+paint",
+      2,
+      [
+       "stamp",
+       "pipwave"
+      ]
+     ],
+     [
+      104.61,
+      "face+player",
+      3,
+      [
+       "track",
+       "invert",
+       "pipwave"
+      ]
+     ],
+     [
+      106.99,
+      "cmd",
+      4,
+      [
+       "track",
+       "pipwave",
+       "stamp"
+      ]
+     ],
+     [
+      108.09,
+      "face+notepad",
+      5,
+      [
+       "trail",
+       "stamp"
+      ]
+     ],
+     [
+      109.21,
+      "face+paint",
+      6,
+      [
+       "track",
+       "invert",
+       "pip"
+      ]
+     ],
+     [
+      110.01,
+      "face+wave",
+      7,
+      [
+       "invert",
+       "pip"
+      ]
+     ],
+     [
+      111.15,
+      "cmd",
+      8,
+      [
+       "invert",
+       "stamp"
+      ]
+     ],
+     [
+      112.27,
+      "face+arr",
+      9,
+      [
+       "track",
+       "invert",
+       "pipwave"
+      ]
+     ],
+     [
+      113.01,
+      "face+wave",
+      10,
+      [
+       "stamp",
+       "invert"
+      ]
+     ],
+     [
+      113.71,
+      "paint",
+      11,
+      [
+       "invert",
+       "pip",
+       "pipwave",
+       "stamp"
+      ]
+     ],
+     [
+      114.83,
+      "wave",
+      12,
+      [
+       "invert",
+       "pip"
+      ]
+     ],
+     [
+      115.97,
+      "face+paint",
+      13,
+      [
+       "invert",
+       "pipwave"
+      ]
+     ]
+    ],
+    "punch": 0.05,
+    "scan": false,
+    "chroma": 0,
+    "chrome": "xp",
+    "caption": "inter",
+    "hook": "too weird for the radio",
+    "hook_angle": "statement",
+    "hook_mode": "flash",
+    "faces": true,
+    "face_block": 6
+   },
+   "knobs": {
+    "theme": "orange",
+    "pictures": "0.6",
+    "wall": "grad",
+    "punch": "0.05",
+    "scan": "false",
+    "chroma": "0",
+    "chrome": "xp",
+    "caption": "inter",
+    "cut": "tight"
+   },
+   "chosen": "set",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.62,
+    "bass": 0.78,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "full_ride",
+   "file": "full-ride_fullride_b1-1_lofi_421566.mp4",
+   "song": "full-ride",
+   "section": "fullride_b1-1",
+   "style": "lofi",
+   "seed": 421566,
+   "window": [
+    21.69,
+    27.81
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     21.69,
+     27.81
+    ],
+    "scenes": [
+     "rainbow",
+     "flat",
+     "rainbow",
+     "flat"
+    ],
+    "people": [
+     "b"
+    ],
+    "footage": [
+     "fullride_b1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "chrome": "win95",
+    "wall": "plasma",
+    "theme": "mono",
+    "pop": "3",
+    "tint": "0.0",
+    "pace": "1",
+    "cut": "short"
+   },
+   "chosen": "set",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.66,
+    "bass": 0.71,
+    "other": 0.37
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "fullride_b1"
+   ],
+   "segments": [
+    [
+     "fullride_b1",
+     21.69,
+     27.86
+    ]
+   ],
+   "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_cursor_540749.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "cursor",
+   "seed": 540749,
+   "window": [
+    162.4,
+    184.87
+   ],
+   "plan": {
+    "hook": "",
+    "worlds": [
+     "corridor"
+    ]
+   },
+   "knobs": {
+    "world": "corridor",
+    "glow": "green",
+    "cursor": "busy",
+    "drift": "0.6",
+    "cut": "full"
+   },
+   "chosen": "set",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.66,
+    "bass": 0.72,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "full_ride",
+   "file": "full-ride_fullride_b1-6_cutout_156421.mp4",
+   "song": "full-ride",
+   "section": "fullride_b1-6",
+   "style": "cutout",
+   "seed": 156421,
+   "window": [
+    53.25,
+    65.48
+   ],
+   "plan": {
+    "hook": "the band, dancing to the band",
+    "window": [
+     53.25,
+     65.48
+    ],
+    "scenes": [
+     "echo",
+     "echo",
+     "echo",
+     "echo",
+     "echo",
+     "echo",
+     "echo",
+     "echo"
+    ],
+    "people": [
+     "b"
+    ],
+    "footage": [
+     "fullride_b1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "stage": "echo",
+    "palette": "mono",
+    "trip": "none",
+    "outline": "14",
+    "bg": "space",
+    "tone": "duo",
+    "hook": "the band, dancing to the band",
+    "cut": "tight"
+   },
+   "chosen": "set",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.72,
+    "bass": 0.81,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "fullride_b1"
+   ],
+   "segments": [
+    [
+     "fullride_b1",
+     52.8,
+     65.52
+    ]
+   ],
+   "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_mv_548698.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "mv",
+   "seed": 548698,
+   "window": [
+    42.31,
+    56.02
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     15.6,
+     29.31
+    ],
+    "footage": [
+     "montage"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "frame": "fit",
+    "words": "line",
+    "grade": "mono",
+    "punch": "0",
+    "cut": "tight"
+   },
+   "chosen": "set",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.38,
+    "bass": 0.86,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "mv:montage"
+   ],
+   "segments": [
+    [
+     "mv:montage",
+     15.6,
+     29.31
+    ]
+   ],
+   "clip": "hook_43.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_cover_band_589749.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "cover_band",
+   "seed": 589749,
+   "window": [
+    85.87,
+    97.33
+   ],
+   "plan": {
+    "window": [
+     85.87,
+     97.33
+    ],
+    "piece": "education",
+    "band": true,
+    "trial": true,
+    "title": "EDUCATION",
+    "artist": "Close Quarters",
+    "year": "2026",
+    "source": "Close Quarters (own artwork, via Spotify)",
+    "licence": "Own work (Close Quarters)",
+    "page": "https://open.spotify.com/album/79He5pOQsqaCvkb3B4il9Z"
+   },
+   "knobs": {
+    "scene": "education",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "set",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.27,
+    "bass": 0.33,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_31.mp4"
+  },
+  {
+   "date": "2026-12-16",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_breakdown_527312.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "breakdown",
+   "seed": 527312,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again, one part at a time.",
+    "window": [
+     156.21,
+     176.78
+    ],
+    "parts": [
+     "DRUMS",
+     "BASS",
+     "VOCALS"
+    ],
+    "hits": "stems",
+    "lift_db": {
+     "DRUMS": -0.9,
+     "BASS": 6.0,
+     "VOCALS": 6.1
+    }
+   },
+   "knobs": {
+    "ask": "moving",
+    "accent": "ember",
+    "look": "sprouts",
+    "order": "drums-bass-vocals",
+    "cut": "full"
+   },
+   "chosen": "set",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_44.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -20239,6 +20732,28 @@
     "print",
     "typed"
    ]
+  },
+  "breakdown": {
+   "ask": [
+    "apart",
+    "moving",
+    "nod"
+   ],
+   "accent": [
+    "coral",
+    "ember",
+    "mint"
+   ],
+   "look": [
+    "stage",
+    "sprouts"
+   ],
+   "order": [
+    "drums-bass-vocals",
+    "bass-drums-vocals",
+    "drums-vocals-bass",
+    "vocals-drums-bass"
+   ]
   }
  },
  "odds": {
@@ -20308,6 +20823,20 @@
     "dance": 3.0,
     "education": 2.0,
     "paris": 1.0
+   }
+  },
+  "band": {
+   "scan": {
+    "true": 0.7,
+    "false": 0.30000000000000004
+   }
+  },
+  "breakdown": {
+   "order": {
+    "drums-bass-vocals": 3.0,
+    "bass-drums-vocals": 2.0,
+    "drums-vocals-bass": 1.0,
+    "vocals-drums-bass": 1.0
    }
   }
  },
@@ -20452,6 +20981,79 @@
     "none",
     "print",
     "typed"
+   ]
+  },
+  "band": {
+   "theme": [
+    "teal",
+    "blue",
+    "purple",
+    "black",
+    "green",
+    "pink",
+    "orange",
+    "silver"
+   ],
+   "pictures": [
+    "0.35",
+    "0.6",
+    "0.85"
+   ],
+   "wall": [
+    "plasma",
+    "tiles",
+    "rings",
+    "grad",
+    "stars",
+    "clouds",
+    "hills",
+    "bars"
+   ],
+   "punch": [
+    "0.02",
+    "0.035",
+    "0.05"
+   ],
+   "scan": [
+    "true",
+    "false"
+   ],
+   "chroma": [
+    "0",
+    "2",
+    "4"
+   ],
+   "chrome": [
+    "win95",
+    "xp",
+    "mac"
+   ],
+   "caption": [
+    "inter",
+    "anton",
+    "montserrat"
+   ]
+  },
+  "breakdown": {
+   "ask": [
+    "apart",
+    "moving",
+    "nod"
+   ],
+   "accent": [
+    "coral",
+    "ember",
+    "mint"
+   ],
+   "look": [
+    "stage",
+    "sprouts"
+   ],
+   "order": [
+    "drums-bass-vocals",
+    "bass-drums-vocals",
+    "drums-vocals-bass",
+    "vocals-drums-bass"
    ]
   }
  }
