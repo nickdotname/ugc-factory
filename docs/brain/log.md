@@ -2,6 +2,9 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: **`trial_share`** on a nightly target (nightly.py `lane`): that share of a proven style's videos also go out as
+  trials, to reach non-followers (Dylan). physics 0.34, cover_ascii 0.25, tinycode 0.25. And the last stereogram made the
+  old torn way (`round`, booked before the fix) was cancelled.
 - 2026-12-16: **more trial reels** (Dylan: "trial reels are incredibly important to our network"): physics.bounce.lab's
   fluid and stopit and ascii.terminal.dreams' `ascii` go out as trials too (physics: 7 of 10 a day are trials, the proven
   `physics` stays normal; ascii: 4 of 8). Four already-booked posts of those styles were switched to trials in outbox/.

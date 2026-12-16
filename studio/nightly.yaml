@@ -224,6 +224,7 @@ targets:
   # and 0 of 18 old ball posts passed 223.
   - campaign: physics_sims  # satisfying physics sims: every collision lands on a hit from the song
     style: physics
+    trial_share: 0.34          # 2026-12-16 (Dylan): some of the proven posts go to non-followers as trials too
     retire: {scene: [square, pendulum]}              # docs/brain/reviews/2026-11-26: circle and rings stay
     # 2026-12-02: the ring escape (PR #217/#218, Dylan's pick) came up once in a week at 1 a night across 3 scenes, so
     # one slot a night is now always the escape (its eq and mode knobs still learn) and the other is circle or rings.
@@ -274,6 +275,7 @@ targets:
     join: 30
   - campaign: ascii_art     # ascii.terminal.dreams, 2026-12-08: lit 3D scenes in 120 x 60 letters with their code (studio/cover_ascii_video.py)
     style: cover_ascii      # the format of the reference pages (docs/brain/research/ascii.md, third pass); campaigns/ascii_art style_quota
+    trial_share: 0.25          # 2026-12-16 (Dylan): some of the proven posts go to non-followers as trials too
     # 2026-12-15 (Dylan: this page has trial reels; 2 a day on top): the trial lane. Two more a night, always from the
     # scenes that have not proven themselves (one post each at 167-186 views, and nighttrain, never posted); any video of
     # one of them is a trial reel. spill 2,279 / tunnel 1,767 and 907 / saturn 1,430 / starry 1,071 / wave 742 /
@@ -320,6 +322,7 @@ targets:
     join: 30
   - campaign: tiny_code     # tiny.code.loops: a few lines of numpy shown in an editor, and what they draw (studio/tinycode_video.py)
     style: tinycode
+    trial_share: 0.25          # 2026-12-16 (Dylan): some of the proven posts go to non-followers as trials too
     # the thin programs (docs/brain/reviews/2026-11-26, science.md); 2026-12-06 review (docs/brain/reviews/2026-12-06.md):
     # interference (n=3, median 229), tunnel (n=4, 189) and spirograph (n=3, 155) against seeds 2,295 / plasma 2,126 /
     # tiles 1,775 / metaballs 1,490. knot and sunflower (n=2) stay in the learner's hands.

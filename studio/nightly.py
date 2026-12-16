@@ -288,8 +288,15 @@ def lane(t, plan, kn):
     `{knob: [options]}` only the ones that drew one of those options. A trial reel is shown to people who do not follow
     the account and joins the profile by itself if it does well (accounts.yaml trial_graduation), so an experiment
     costs the page nothing. The mark is the recipe's plan.trial, which src/cli.py `_trial_clips` reads when it posts."""
-    want = t.get('trial')
+    want = t.get('trial'); share = t.get('trial_share')
     hit = want is True or (isinstance(want, dict) and any((kn or {}).get(k) in v for k, v in want.items()))
+    # `trial_share: 0.3` on a proven style: about that share of its videos go out as trials too, to reach people who do not
+    # follow the page yet (2026-12-16, Dylan: "occasionally do some of our successful formats ... in front of more people
+    # who aren't following yet"). Chosen by the video's own knobs and plan, so it is stable for a video.
+    if not hit and share:
+        import hashlib
+        h = int(hashlib.md5(json.dumps([kn or {}, (plan or {}).get('caption')], sort_keys=True, default=str).encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
+        hit = h < float(share)
     return dict(plan or {}, trial=True) if hit else plan
 
 
