@@ -103,10 +103,25 @@ def test_a_solo_is_that_stem_and_nothing_else(BV, vid, tmp_path):
         if mode == 'FULL': continue
         a, b = int(fa / BV.FPS * BV.SR) + 2000, int(fb / BV.FPS * BV.SR) - 2000; got = mix[a:b].mean(1)
         for name in ('Drums', 'Bass', 'Vocals'):
-            c = corr(got, vid.read(name)[a:b].mean(1))
+            stem = vid.read(name)[int(fa / BV.FPS * BV.SR):int(fb / BV.FPS * BV.SR)]
+            if name == 'Bass' and mode == 'BASS': stem = stem + BV.overtones(stem)      # the bass alone carries overtones made from itself (a phone cannot play 40 Hz)
+            c = corr(got, stem[2000:len(stem) - 2000].mean(1)[:len(got)])
             if name == BV.STEM[mode]: assert c > 0.99, (mode, name, c)
             else: assert abs(c) < 0.5, (mode, name, c)
         assert vid.gains[mode] <= BV.LIFT + 1e-6
+
+
+def test_the_bass_alone_can_be_heard_on_a_phone(BV, vid):
+    """2026-12-16 ("fix the bass part"): Talk's bass stem is 92% under 320 Hz. The overtones are made from the stem alone."""
+    import numpy as np
+    from scipy import signal as sg
+    y = vid.read('Bass'); o = BV.overtones(y)
+    hi = lambda x: float(np.mean(sg.sosfilt(sg.butter(4, 160, btype='high', fs=BV.SR, output='sos'), x, axis=0) ** 2))
+    before, after = hi(y) / float(np.mean(y ** 2)), hi(y + o) / float(np.mean((y + o) ** 2))
+    assert after > before + 0.1 and after > 0.25, (before, after)                   # a real share of it is now where a phone speaker works
+    lo = sg.sosfilt(sg.butter(4, 120, btype='low', fs=BV.SR, output='sos'), o, axis=0)
+    assert float(np.mean(lo ** 2)) < 0.05 * float(np.mean(o ** 2))                  # and nothing is added down low, where the bass already is
+    assert float(np.abs(BV.overtones(np.zeros_like(y))).max()) < 1e-6               # silence in, silence out: it comes from the stem only
 
 
 def test_the_picture_follows_only_the_part_being_heard(BV, vid):
@@ -173,8 +188,11 @@ def test_the_other_orders_and_the_3d_look_use_the_same_cut(BV, vid, tmp_path_fac
     finally:
         os.environ.pop('CQ_HIFI', None); BV.K.FORCED.pop('order', None); BV.K.FORCED.pop('look', None)
     plan = v.plan3d([0, v.sections[1][1] + 40, v.sections[2][1] + 60, v.n - 20])
-    assert (plan['w'], plan['h']) == (270, 480) and all(set(f) == {'i', 'accent', 'light', 'hop', 'sway', 'up', 'bass', 'drum', 'voice', 'cam'} for f in plan['frames'])
+    assert (plan['w'], plan['h']) == (540, 960) and all(set(f) == {'i', 'accent', 'light', 'hop', 'sway', 'up', 'bass', 'drum', 'voice', 'cam', 'bars', 'confetti'} for f in plan['frames'])
+    assert all(len(f['bars']) == BV.BARS and 0 <= min(f['bars']) and max(f['bars']) <= 1 for f in plan['frames'])
+    assert [f['confetti'] >= 0 for f in plan['frames']] == [False, False, False, True]              # confetti only when everything is back
     drums, bass = plan['frames'][1], plan['frames'][2]
-    assert drums['bass'] == 0 and drums['voice'] == 0 and abs(drums['cam'][0]) < 1e-6 and drums['cam'][1] > 0.9     # only the drums play, the camera is on the kit
-    assert bass['drum'] == 0 and bass['hop'][0] < 0 and bass['cam'][0] == BV.STAND['BASS']                           # nobody jumps to a bass alone
+    assert drums['bass'] == 0 and drums['voice'] == 0 and abs(drums['cam'][0]) < 0.06 and drums['cam'][1] > 0.9     # only the drums play, the camera is on the kit (a slow drift aside)
+    assert bass['drum'] == 0 and bass['hop'][0] < 0 and abs(bass['cam'][0] - BV.STAND['BASS']) < 0.06                # nobody jumps to a bass alone
+    assert sum(bass['bars'][:5]) > 2 * sum(bass['bars'][-5:])                                                        # and the wall shows what is heard: low notes, on the left
 
