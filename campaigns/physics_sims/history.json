@@ -5106,6 +5106,335 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-16T15:31:44.993652Z",
+      "item_id": "35198a6a-ecd0-4f4b-ba5b-4c669d527444",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "every collision is a note from the session, to the millisecond\n🎧 Hair of the Dog – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "creative": "hair_of_the_dog",
+      "captions": {
+        "instagram": "every collision is a note from the session, to the millisecond\n🎧 Hair of the Dog – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Hair of the Dog"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.268,
+        "anchor_y": 0.325,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "6b27cbc55b5bae082e1e1c003ce0f157db5f3cf09884f323059a9b4ac285ffcd",
+      "timestamp": "2026-12-16T15:31:44.993652Z",
+      "item_id": "f2158cf3-4203-4cf5-accb-5531b80330ef",
+      "hook": "hook_19.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "watch the last bounce\n🎧 Prologue: Before – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "watch the last bounce\n[ball in a circle] [bouncing ball] [physics simulation] [satisfying physics]\n🎧 Prologue: Before – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Prologue: Before: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.426,
+        "anchor_y": 0.679,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "5b729c43aa10886906271dee4c9c6a7e420746d2eecfd2202c5514d032345754",
+      "timestamp": "2026-12-16T15:31:44.993652Z",
+      "item_id": "2ee73cf1-d158-4697-8688-a8c663ae5874",
+      "hook": "hook_15.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the song opens up as the rings break. by the last ring you hear all of it\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "the song opens up as the rings break. by the last ring you hear all of it\n[ring escape] [ball escape] [bouncing ball] [physics simulation]\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nTalk is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.697,
+        "anchor_y": 0.656,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "6b27cbc55b5bae082e1e1c003ce0f157db5f3cf09884f323059a9b4ac285ffcd",
+      "timestamp": "2026-12-16T15:31:44.993652Z",
+      "item_id": "1a580ea4-d5d9-420f-bc99-ab754efc0776",
+      "hook": "hook_19.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "filled to the brim. not one cell spilled.\n🎧 Evil Close Quarters – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "filled to the brim. not one cell spilled.\n🎧 Evil Close Quarters – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nlink in bio to stream Evil Close Quarters"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.697,
+        "anchor_y": 0.452,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "e26456cada776f4d71f6c697672d7f0a232d65af5938b57dd4e915527376f5f5",
+      "timestamp": "2026-12-16T15:31:44.993652Z",
+      "item_id": "87e804b3-2cb9-420e-aa58-aa6553e530ce",
+      "hook": "hook_16.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a new colour every bar, until it's exactly full\n🎧 Won't Be the Same Again – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "a new colour every bar, until it's exactly full\n[paint pour] [satisfying] [cellular automaton] [simulation]\n🎧 Won't Be the Same Again – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nstream Won't Be the Same Again: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.495,
+        "anchor_y": 0.619,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "5b729c43aa10886906271dee4c9c6a7e420746d2eecfd2202c5514d032345754",
+      "timestamp": "2026-12-16T15:31:44.993652Z",
+      "item_id": "381a7dca-5dc2-448e-9ae8-a5bb98ffc487",
+      "hook": "hook_15.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a reflex game cut to the song: the throw is a beat, the fit is a later one\n🎧 Notta Problem – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "a reflex game cut to the song: the throw is a beat, the fit is a later one\n🎧 Notta Problem – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nNotta Problem is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.309,
+        "anchor_y": 0.558,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "b8a115bf0eccb1f976ee66b9b1c73d5215d6e1820a5f356c5a39501de34feb43",
+      "timestamp": "2026-12-16T15:31:44.993652Z",
+      "item_id": "05572f3e-4271-4ede-959e-4c712e512ea6",
+      "hook": "hook_20.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "it tumbles through the red line exactly once\n🎧 Evil Close Quarters – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "it tumbles through the red line exactly once\n[low poly] [3d animation] [satisfying loop] [perfect timing]\n🎧 Evil Close Quarters – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nlink in bio to stream Evil Close Quarters"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.593,
+        "anchor_y": 0.53,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "e26456cada776f4d71f6c697672d7f0a232d65af5938b57dd4e915527376f5f5",
+      "timestamp": "2026-12-16T15:31:44.993652Z",
+      "item_id": "368cf498-a19e-4a6b-b6d2-664f52bc1106",
+      "hook": "hook_16.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the picture sharpens as the marbles get denser\n🎧 Notta Problem – @close__quarters #satisfying #marbles #2048 #pixelart #oddlysatisfying",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "the picture sharpens as the marbles get denser\n🎧 Notta Problem – @close__quarters #satisfying #marbles #2048 #pixelart #oddlysatisfying\n\nstream Notta Problem: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.713,
+        "anchor_y": 0.464,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "5b729c43aa10886906271dee4c9c6a7e420746d2eecfd2202c5514d032345754",
+      "timestamp": "2026-12-16T15:31:44.993652Z",
+      "item_id": "d6089233-3ca5-4885-8033-e0a5288eafc5",
+      "hook": "hook_15.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a blocked chimney, a build-up, a blast — simulated\n🎧 Evil Close Quarters – @close__quarters #navierstokes #fluidsimulation #physics #christmas #simulation",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "a blocked chimney, a build-up, a blast — simulated\n🎧 Evil Close Quarters – @close__quarters #navierstokes #fluidsimulation #physics #christmas #simulation\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.695,
+        "anchor_y": 0.326,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

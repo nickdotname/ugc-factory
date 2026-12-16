@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T08:45:38.970923Z",
+  "generated_at": "2026-12-16T15:31:44.993652Z",
   "items": [
     {
       "id": "e8860eaf-a55d-4dd7-8f86-aeb4dda90a8a",
@@ -682,22 +682,210 @@
       "last_error": null
     },
     {
-      "id": "64488bbb-f41a-419e-9166-b29f51b0d7bc",
-      "scheduled_for": "2026-12-15T17:55:00-05:00",
-      "rendered_at": "2026-12-15T08:32:46.677663Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-15/64488bbb-f41a-419e-9166-b29f51b0d7bc.mp4",
-      "caption": "up on one beat, through the line on a later one\n[low poly] [3d animation] [satisfying loop] [perfect timing]\n🎧 Full Ride – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "id": "35198a6a-ecd0-4f4b-ba5b-4c669d527444",
+      "scheduled_for": "2026-12-16T12:25:00-05:00",
+      "rendered_at": "2026-12-16T15:31:44.993652Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-16/35198a6a-ecd0-4f4b-ba5b-4c669d527444.mp4",
+      "caption": "every collision is a note from the session, to the millisecond\n🎧 Hair of the Dog – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
       "title": null,
       "parts": {
-        "hook": "hook_08.mp4",
+        "hook": "hook_06.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.252,
-        "anchor_y": 0.683,
+        "anchor_x": 0.268,
+        "anchor_y": 0.325,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "hair_of_the_dog",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Hair of the Dog by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 3000,
+      "posts": [],
+      "captions": {
+        "instagram": "every collision is a note from the session, to the millisecond\n🎧 Hair of the Dog – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Hair of the Dog"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "f2158cf3-4203-4cf5-accb-5531b80330ef",
+      "scheduled_for": "2026-12-16T13:38:20-05:00",
+      "rendered_at": "2026-12-16T15:31:44.993652Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-16/f2158cf3-4203-4cf5-accb-5531b80330ef.mp4",
+      "caption": "watch the last bounce\n[ball in a circle] [bouncing ball] [physics simulation] [satisfying physics]\n🎧 Prologue: Before – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "parts": {
+        "hook": "hook_19.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.426,
+        "anchor_y": 0.679,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 3000,
+      "posts": [],
+      "captions": {
+        "instagram": "watch the last bounce\n[ball in a circle] [bouncing ball] [physics simulation] [satisfying physics]\n🎧 Prologue: Before – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Prologue: Before: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "2ee73cf1-d158-4697-8688-a8c663ae5874",
+      "scheduled_for": "2026-12-16T14:51:40-05:00",
+      "rendered_at": "2026-12-16T15:31:44.993652Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-16/2ee73cf1-d158-4697-8688-a8c663ae5874.mp4",
+      "caption": "the song opens up as the rings break. by the last ring you hear all of it\n[ring escape] [ball escape] [bouncing ball] [physics simulation]\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "parts": {
+        "hook": "hook_15.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.697,
+        "anchor_y": 0.656,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Talk – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 2000,
+      "posts": [],
+      "captions": {
+        "instagram": "the song opens up as the rings break. by the last ring you hear all of it\n[ring escape] [ball escape] [bouncing ball] [physics simulation]\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nTalk is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "1a580ea4-d5d9-420f-bc99-ab754efc0776",
+      "scheduled_for": "2026-12-16T16:05:00-05:00",
+      "rendered_at": "2026-12-16T15:31:44.993652Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-16/1a580ea4-d5d9-420f-bc99-ab754efc0776.mp4",
+      "caption": "filled to the brim. not one cell spilled.\n🎧 Evil Close Quarters – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
+      "title": null,
+      "parts": {
+        "hook": "hook_19.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.697,
+        "anchor_y": 0.452,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Evil Close Quarters by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 5500,
+      "posts": [],
+      "captions": {
+        "instagram": "filled to the brim. not one cell spilled.\n🎧 Evil Close Quarters – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nlink in bio to stream Evil Close Quarters"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "87e804b3-2cb9-420e-aa58-aa6553e530ce",
+      "scheduled_for": "2026-12-16T17:18:20-05:00",
+      "rendered_at": "2026-12-16T15:31:44.993652Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-16/87e804b3-2cb9-420e-aa58-aa6553e530ce.mp4",
+      "caption": "a new colour every bar, until it's exactly full\n[paint pour] [satisfying] [cellular automaton] [simulation]\n🎧 Won't Be the Same Again – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
+      "title": null,
+      "parts": {
+        "hook": "hook_16.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.495,
+        "anchor_y": 0.619,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -708,32 +896,206 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "full_ride",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Full Ride by @close__quarters. the full album EDUCATION is linked in our bio",
+      "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
       "caption_knobs": {
         "kw": "brackets"
       },
-      "cover_at_ms": 2000,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-cec011dc-d015-43da-a380-e16c77633c70",
-          "last_error": null,
-          "scheduled_for": "2026-12-16T13:38:20-05:00"
-        }
-      ],
+      "cover_at_ms": 4000,
+      "posts": [],
       "captions": {
-        "instagram": "up on one beat, through the line on a later one\n[low poly] [3d animation] [satisfying loop] [perfect timing]\n🎧 Full Ride – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nlink in bio to stream Full Ride"
+        "instagram": "a new colour every bar, until it's exactly full\n[paint pour] [satisfying] [cellular automaton] [simulation]\n🎧 Won't Be the Same Again – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "381a7dca-5dc2-448e-9ae8-a5bb98ffc487",
+      "scheduled_for": "2026-12-16T18:31:40-05:00",
+      "rendered_at": "2026-12-16T15:31:44.993652Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-16/381a7dca-5dc2-448e-9ae8-a5bb98ffc487.mp4",
+      "caption": "a reflex game cut to the song: the throw is a beat, the fit is a later one\n🎧 Notta Problem – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "parts": {
+        "hook": "hook_15.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.309,
+        "anchor_y": 0.558,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 6500,
+      "posts": [],
+      "captions": {
+        "instagram": "a reflex game cut to the song: the throw is a beat, the fit is a later one\n🎧 Notta Problem – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nNotta Problem is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "05572f3e-4271-4ede-959e-4c712e512ea6",
+      "scheduled_for": "2026-12-16T19:45:00-05:00",
+      "rendered_at": "2026-12-16T15:31:44.993652Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-16/05572f3e-4271-4ede-959e-4c712e512ea6.mp4",
+      "caption": "it tumbles through the red line exactly once\n[low poly] [3d animation] [satisfying loop] [perfect timing]\n🎧 Evil Close Quarters – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "parts": {
+        "hook": "hook_20.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.593,
+        "anchor_y": 0.53,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Evil Close Quarters by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 6500,
+      "posts": [],
+      "captions": {
+        "instagram": "it tumbles through the red line exactly once\n[low poly] [3d animation] [satisfying loop] [perfect timing]\n🎧 Evil Close Quarters – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nlink in bio to stream Evil Close Quarters"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "368cf498-a19e-4a6b-b6d2-664f52bc1106",
+      "scheduled_for": "2026-12-16T20:58:20-05:00",
+      "rendered_at": "2026-12-16T15:31:44.993652Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-16/368cf498-a19e-4a6b-b6d2-664f52bc1106.mp4",
+      "caption": "the picture sharpens as the marbles get denser\n🎧 Notta Problem – @close__quarters #satisfying #marbles #2048 #pixelart #oddlysatisfying",
+      "title": null,
+      "parts": {
+        "hook": "hook_16.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.713,
+        "anchor_y": 0.464,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Notta Problem by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 6500,
+      "posts": [],
+      "captions": {
+        "instagram": "the picture sharpens as the marbles get denser\n🎧 Notta Problem – @close__quarters #satisfying #marbles #2048 #pixelart #oddlysatisfying\n\nstream Notta Problem: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "d6089233-3ca5-4885-8033-e0a5288eafc5",
+      "scheduled_for": "2026-12-16T22:11:40-05:00",
+      "rendered_at": "2026-12-16T15:31:44.993652Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-16/d6089233-3ca5-4885-8033-e0a5288eafc5.mp4",
+      "caption": "a blocked chimney, a build-up, a blast — simulated\n🎧 Evil Close Quarters – @close__quarters #navierstokes #fluidsimulation #physics #christmas #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_15.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.695,
+        "anchor_y": 0.326,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 12500,
+      "posts": [],
+      "captions": {
+        "instagram": "a blocked chimney, a build-up, a blast — simulated\n🎧 Evil Close Quarters – @close__quarters #navierstokes #fluidsimulation #physics #christmas #simulation\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
