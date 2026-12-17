@@ -2980,7 +2980,9 @@ def _retired_clips(config: CampaignConfig) -> dict[str, dict[str, str]]:
     psychedelic.station's retired spiral and dropped collage clips queued through 12-04, nostalgia's school and
     hotel tapes, physics' square, tiny.code's ridges). A clip is retired when its recipe's style has no target for
     this campaign (psy_station's collage), when every target of its style is `per_night: 0` (dropped; a paused
-    target, or `keep_stock: true`, keeps its stock), or when a target's `retire:` lists the recipe's value of a knob.
+    target, or `keep_stock: true`, keeps its stock), when a target's `retire:` lists the recipe's value of a knob, or
+    when a target's `require:` names a knob the recipe does not have (clips made before a renderer started recording it:
+    nycfeel's pre-engine montages, 2026-12-17, carry no `format`).
     Clips with no recipe (hand-made, lineup) are never touched, and nor is a campaign with no nightly target."""
     targets = _nightly_targets(config.slug)
     if not targets:
@@ -3003,6 +3005,10 @@ def _retired_clips(config: CampaignConfig) -> dict[str, dict[str, str]]:
             raw = entry.get("knobs")
             knobs: dict[str, Any] = raw if isinstance(raw, dict) else {}
             for t in mine:
+                missing = [k for k in (t.get("require") or ()) if k not in knobs]
+                if missing:
+                    why = f"{style} clip has no {missing[0]} knob (made before studio/nightly.yaml `require:`)"
+                    break
                 for knob, options in (t.get("retire") or {}).items():
                     if knob in knobs and _knob_value(knobs[knob]) in {_knob_value(o) for o in options or ()}:
                         why = f"{style} {knob}={_knob_value(knobs[knob])} is retired in studio/nightly.yaml"

@@ -399,6 +399,10 @@ targets:
     # well at all"). LIVE 2026-12-16 after the fifth pass (Dylan: "they're ready to go but make sure to vary these"): every
     # video draws its own lead scene (the subject, freshened over 3 nights), borough, time, scenes, cameras and line.
     # The page's only style; config selection.style_quota {nycfeel: 2}. Two a night (~10 min of Cycles each on a runner).
+    # 2026-12-17 pass 7 (docs/brain/reviews/2026-12-17-nycfeel-engine.md): formats, real neighbourhoods, events. The new
+    # formats stay off until Dylan approves the samples: LIVE in studio/nycfeel_video.py is the one line to change.
+    # Clips from before this engine carry no `format` knob and are never booked (src/cli.py _retired_clips `require:`).
+    require: [format]
     experiment: true
     per_night: 2
     join: 20                # only where it starts looking: it cuts its own ~20 s of whole bars

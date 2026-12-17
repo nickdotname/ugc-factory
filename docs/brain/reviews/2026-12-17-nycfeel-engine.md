@@ -1,0 +1,97 @@
+# nycfeel engine, 2026-12-17 (pass 7: formats, real neighbourhoods, no repeats)
+
+Back to [[../styles]] and [[2026-12-16-nycfeel]] (passes 1-6, the look checklist that still holds).
+
+Dylan on the pass 5/6 variants: "Bruh is Greenpoint even the Bronx tho? And these variants are very similar. I feel
+like this whole thing needs to be improved so the long term can remain strong." Greenpoint was fixed in pass 6, but
+he is right about the rest: every post was the same template (4-6 short shots, the same HUD, the same yellow "how X
+must feel..." line, the camera at the same distance). At 2 posts a day a viewer sees the pattern inside a week.
+
+## 1. Formats within the format (knob `format`)
+
+Each is its own structure, so two posts in a row look different. All keep the approved look (textured PS2 city,
+MakeHuman peds, coronas, haze, our own HUD), and every cut still lands on a bar.
+
+| format | structure | camera | HUD | caption |
+|---|---|---|---|---|
+| `montage` | today's 4-6 places cut on bars (kept, rarer) | mixed | full | "how X must feel..." |
+| `oneplace` | ONE corner of one neighbourhood held for the whole video; time-lapse dissolves dusk -> night -> rain (or -> snow); people come and go (each stretch is a later moment of the same street) | locked, one slow push over the whole video | clock spins between stretches | about that place ("greenpoint, 7pm to 2am") |
+| `seasons` | the same corner in four months, hard cuts on bars, big month label (JULY heat / OCTOBER Halloween / DECEMBER lights / FEBRUARY snow); cast dressed for each | the same camera every time | minimal | "one corner in bushwick, four times" |
+| `route` | one continuous take, no cuts: walking from the subway to the bodega to the stoop, the cab up the avenue, the bridge | follow cam | minimal + waypoint distance | "the walk home from the J" |
+| `mission` | title card (our own type, "CHOPPED CHEESE RUN"), objective line, 2-3 gameplay shots of one small story, an end card ("RUN COMPLETE +$6.50") | game cams | full | "mission: ..." |
+| `cutscene` | 2-3 angles of one scene with the same people (same layout), letterboxed, subtitles between 2-3 characters (missed the last train, the bodega at 2am, neighbours on the stoop) | two-shot, reverse, wide | none (letterbox) | none; the subtitles are the text |
+| `pov` | first person: a slice or a coffee in hand walking the block, waiting on the platform, out the train window | eye height, head bob | none | "pov: ..." |
+| `map` | starts on a full-screen map of the neighbourhood (streets, a route line, the name), zooms and dives from 70 m down to the street, then walks it | top-down -> follow | full | the place name alone |
+
+The cut-off: `montage` weight 1, every other format 2 (so montage is ~1 in 15 once live).
+
+## 2. Neighbourhood identity (`HOOD`, studio/nycfeel_places.py, no Blender)
+
+A table of ~34 real neighbourhoods, each with its borough, building kinds (brownstone rows in Bed-Stuy and Crown
+Heights, 6-storey prewar walk-ups on the Grand Concourse and in Washington Heights, tenements with fire escapes on the
+LES, low rowhouses with awnings in Astoria, Ridgewood and New Dorp, towers in Midtown and LIC), the avenues and side
+streets that are really there, the subway lines that really serve it (with real station names, and the el's line
+where there is one: the 7 over Roosevelt Av, the N/W over 31 St, the J/M/Z over Broadway, the 4 over Jerome Av, the
+6 over Westchester Av, the 1 over Broadway in Inwood/Kingsbridge, the B/Q over Brighton Beach Av), its shops, and the
+language on its signs (Spanish in Bushwick, Washington Heights, Corona and Mott Haven; Polish in Greenpoint and
+Ridgewood; Russian in Brighton Beach; Greek in Astoria; Caribbean shops in Flatbush and Crown Heights). Scenes are
+drawn from the neighbourhood (`HOOD[h]['scenes']`): no boardwalk in Bushwick, no el in Park Slope.
+tests/test_nycfeel_places.py checks every street, line and station against its borough (no G in Manhattan, no 7 in
+Brooklyn, nothing but the SIR on Staten Island), and that a line named on a station sign serves that borough.
+
+## 3. Variety axes (each a knob)
+
+- `event`: none, firstsnow, heatwave (open hydrant, tees), blackout (no street lamps or rooms, flashlights and
+  headlights), rushhour (wet dusk, crowds), empty (4am, almost nobody), halloween (orange stoop lights), xmas (strung
+  bulbs on the fire escapes), nye (fireworks over the roofs, the clock at 23:59). Each sets the light, the crowd, the
+  decorations and the cast's clothes (`season`: winter coats and puffers, summer tees).
+- `hud`: full, minimal (clock and area only), none, letterbox (cutscene). Fixed by format, recorded so it is learned.
+- `caption`: the family of the line: `feel` ("how X must feel..."), `pov`, `year` ("nyc in 2002"), `train`
+  ("the 7 at 1am"), `mission`, `place` (the name alone, "bed-stuy, brooklyn"), `time` ("greenpoint, 4:12am").
+  Not every family is drawn the same way: the trend's yellow pixel font for `feel`, a small white HUD-style tag for
+  `place`/`time`, a lower-third caption for `pov`.
+
+## 4. Anti-repetition
+
+- nightly's subject (`SUBJECT`) becomes `format`: no format twice in a row on the page (freshen keeps it off the last
+  ~5 posts while there are 7 formats).
+- The renderer records `footage: ["nycfeel|DATE|format|hood|event"]` (the existing studio/used.py record, as spot
+  does for its works); nightly hands it back through CQ_USED. A video's menu of neighbourhoods leaves out the ones the
+  page showed in the last 6 days, and the format+neighbourhood+event combination is never repeated inside 14 days.
+- Coverage: `python studio/nycfeel_video.py --coverage` counts formats, neighbourhoods, boroughs and events posted
+  (from campaigns/nyc_daily/recipes.json) and lists the neighbourhoods never shown; studio/EXPERIMENTS.md says how to
+  read it. Every axis is a knob (format, hood, event, hud, caption, plus the old time/borough), so the experiment
+  board scores them.
+
+## 5. Retiring the old clips
+
+Clips made before this engine carry no `format` knob. nightly.yaml gets `require: [format]` on the nycfeel target and
+src/cli.py `_retired_clips` treats a recipe without a required knob as retired (the same path as `retire:`: never
+booked, and `_cancel_retired` cancels any queued post of one). All six nycfeel clips in recipes.json today are from
+before pass 6 (rendered 02:58 and ~04:00 UTC on 12-17; pass 6 merged 04:17). Any montage rendered between pass 6 and
+this merge is retired too: the same montage, and the next night replaces it.
+
+## Go-live
+
+`LIVE` in studio/nycfeel_video.py lists the formats nightly may draw. It stays `['montage']` (today's behaviour: the
+montage, its lead freshened by the renderer itself) until Dylan approves the samples; going live is that one line.
+
+## What was built and how it looked (2026-12-17)
+
+All eight formats are in studio/nycfeel_video.py; the Blender side (layouts, camera time, POV, dive, dissolves,
+events, neighbourhood streets) is in studio/planet/nycgta.py. Samples (1080x1920, real song audio, ~16-20 s), rendered
+on two cores in 80-200 s each: mission (Bushwick: the last train, and Greenpoint in the first snow: the chopped cheese
+run), cutscene (Bed-Stuy, a stoop), oneplace (Bed-Stuy, a block party from 7pm to midnight, dissolving into rain),
+pov (Jackson Heights, a slice in hand, then the 7's window), map (Astoria at Christmas, the map diving to the street),
+seasons (Greenpoint, one corner in April, July, October and December), route (Jackson Heights in a blackout, one take
+behind a cab).
+
+The coordinator's first look (mission and cutscene both in the same bodega) led to these changes: every bodega is now
+its own (walls, floor, light, its name in the neighbourhood's language, a counter sign such as HERO SANDWICHES / ATM or
+CAFE CON LECHE, a cat or none, a coffee machine, plexiglass at night in the Bronx and upper Manhattan, a different
+clerk); the counter's garbled poster words are gone; the shelves are painted cans, bottles, chip bags and cereal boxes;
+the mission's clock runs straight through; the end card sits on a blurred, dimmed frame. The samples were moved off the
+bodega (the last train, the stoop), and the bodega that remains is a different shop.
+
+Still weak: Christmas bulbs read small at 360 x 640; the street blades show mirrored text from behind; a passer-by
+sometimes walks close in front of the follow camera; signal heads stay lit (their glow goes) in a blackout.

@@ -231,14 +231,17 @@ POSTERS = ['COLD BEER', 'HOT FOOD', 'ATM', 'LOTTO', 'WE DELIVER', 'OPEN 24 HRS',
 
 def text_fit(d, box, text, fill, fname='Anton-Regular.ttf', maxpx=40, shadow=None):
     x0, y0, x1, y1 = box; px = maxpx
+    sw = 0
+    if fname in ('Anton-Regular.ttf', 'BarlowCondensed-Medium.ttf') and any(ord(c) > 0x24F for c in text):
+        fname = 'LiberationSans-Regular.ttf'; sw = 1        # Cyrillic and Greek signs (Brighton Beach, Astoria): Anton has none; set bold by a stroke
     while px > 6:
         f = font(px, fname); bb = d.textbbox((0, 0), text, font=f)
         if bb[2] - bb[0] <= (x1 - x0) * 0.92 and bb[3] - bb[1] <= (y1 - y0) * 0.8: break
         px -= 1
     f = font(px, fname); bb = d.textbbox((0, 0), text, font=f)
     x = x0 + ((x1 - x0) - (bb[2] - bb[0])) // 2 - bb[0]; y = y0 + ((y1 - y0) - (bb[3] - bb[1])) // 2 - bb[1]
-    if shadow: d.text((x + 1, y + 1), text, font=f, fill=shadow)
-    d.text((x, y), text, font=f, fill=fill)
+    if shadow: d.text((x + 1, y + 1), text, font=f, fill=shadow, stroke_width=sw, stroke_fill=shadow)
+    d.text((x, y), text, font=f, fill=fill, stroke_width=sw, stroke_fill=fill)
 
 
 def storefront(name, seed, night=True, gate=None, w=256, h=128):
@@ -794,24 +797,49 @@ def grass(seed, w=128, h=128):
     return rgba(np.clip(a, 0, 1))
 
 
-def shelves(seed, w=128, h=128, fridge=False):
-    """A shop's shelves full of goods, or a fridge door of drinks (lit)."""
+def shelves(seed, w=192, h=128, fridge=False):
+    """A shop's shelves full of goods, or a fridge door of drinks (lit): cans with a band and a rim, bottles with
+    necks and caps, chip bags with crimped tops and a round logo, cereal boxes with a panel, small boxes; a price strip
+    under each shelf. Painted at PS2 size, so they read as things, not bricks."""
     r = random.Random(seed); rs = np.random.RandomState(seed)
     im = Image.new('RGB', (w, h), (210, 210, 206) if not fridge else (200, 220, 230)); d = ImageDraw.Draw(im)
-    for y in range(0, h, 21):
-        d.rectangle((0, y + 18, w, y + 21), fill=(120, 120, 124))
-        x = 0
-        while x < w:
-            cw_ = r.randint(4, 9) if not fridge else 6
-            c = r.choice([(220, 40, 40), (40, 120, 220), (250, 210, 40), (40, 170, 80), (240, 240, 240), (230, 120, 40), (120, 40, 120), (30, 30, 30)])
-            top = y + r.randint(2, 8) if not fridge else y + 4
-            d.rectangle((x, top, x + cw_ - 1, y + 17), fill=c)
-            if fridge: d.rectangle((x + 1, top - 2, x + cw_ - 2, top), fill=(220, 220, 220))
-            x += cw_ + 1
+    cols = [(220, 40, 40), (40, 120, 220), (250, 210, 40), (40, 170, 80), (240, 240, 240), (230, 120, 40), (120, 40, 120), (30, 30, 30), (200, 60, 140), (90, 200, 220)]
+    rh = 32
+    for y in range(0, h, rh):
+        base = y + rh - 5
+        d.rectangle((0, base, w, base + 2), fill=(120, 120, 124)); d.rectangle((0, base + 2, w, base + 4), fill=(236, 236, 230))   # shelf lip and price strip
+        for px_ in range(4, w, 11): d.rectangle((px_, base + 2, px_ + 4, base + 3), fill=(40, 40, 40))
+        x = 1; kind = r.choice(['can', 'bottle', 'bag', 'box', 'cereal'] if not fridge else ['can', 'bottle', 'bottle', 'can'])
+        run = 0
+        while x < w - 4:
+            if run <= 0: kind = r.choice(['can', 'bottle', 'bag', 'box', 'cereal'] if not fridge else ['can', 'bottle', 'bottle', 'can']); c = r.choice(cols); c2 = r.choice(cols); run = r.randint(2, 5)
+            run -= 1
+            if kind == 'can':
+                cw_, ch_ = 6, 11; top = base - ch_
+                d.rectangle((x, top, x + cw_ - 1, base - 1), fill=c); d.rectangle((x, top + 4, x + cw_ - 1, top + 6), fill=c2)
+                d.rectangle((x + 1, top - 1, x + cw_ - 2, top), fill=(200, 200, 204))
+            elif kind == 'bottle':
+                cw_, ch_ = 5, 18; top = base - ch_
+                d.rectangle((x, top + 6, x + cw_ - 1, base - 1), fill=c); d.rectangle((x + 1, top + 2, x + cw_ - 2, top + 6), fill=c)
+                d.rectangle((x + 1, top, x + cw_ - 2, top + 1), fill=c2); d.rectangle((x, top + 10, x + cw_ - 1, top + 13), fill=(240, 240, 236))
+            elif kind == 'bag':
+                cw_, ch_ = 11, 17; top = base - ch_
+                d.polygon([(x, top + 3), (x + cw_ - 1, top + 3), (x + cw_ - 2, base - 1), (x + 1, base - 1)], fill=c)
+                for k in range(0, cw_, 2): d.point((x + k, top + 2), fill=c)
+                d.ellipse((x + 2, top + 6, x + cw_ - 3, top + 11), fill=c2); d.line((x + 3, top + 13, x + cw_ - 4, top + 13), fill=(255, 255, 255))
+            elif kind == 'cereal':
+                cw_, ch_ = 9, 24; top = base - ch_
+                d.rectangle((x, top, x + cw_ - 1, base - 1), fill=c); d.rectangle((x + 1, top + 3, x + cw_ - 2, top + 6), fill=(250, 250, 246))
+                d.ellipse((x + 2, top + 10, x + cw_ - 3, top + 17), fill=c2)
+            else:
+                cw_, ch_ = 8, 9; top = base - ch_
+                d.rectangle((x, top, x + cw_ - 1, base - 1), fill=c); d.rectangle((x, top + 3, x + cw_ - 1, top + 4), fill=c2)
+            d.line((x + cw_ - 1, top, x + cw_ - 1, base - 1), fill=tuple(int(v * 0.6) for v in c))   # the shaded side
+            x += cw_ + (1 if not fridge else 2)
     if fridge:
         for x in (0, w // 2 - 2, w - 4): d.rectangle((x, 0, x + 4, h), fill=(150, 150, 154))
     a = np.asarray(im, np.float32) / 255
-    return rgba(grime(rs, a.copy(), 0.15, 16), np.full((h, w), 0.85 if fridge else 0.0, np.float32))
+    return rgba(grime(rs, a.copy(), 0.12, 16), np.full((h, w), 0.85 if fridge else 0.0, np.float32))
 
 
 def fruit(seed, w=128, h=64):
