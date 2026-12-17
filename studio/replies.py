@@ -182,14 +182,36 @@ def ai_prompt(account, caption, comment, title, song):
 
 
 def ai_reply(account, caption, comment, title, comment_id, key):
-    """A model-written answer, or None (the model passed, or the answer broke a rule)."""
+    """A model-written answer, or None (the model passed, or the answer broke a rule). Tries the Responses API and then
+    Chat Completions, down a list of cheap models (2026-12-17: the first live run got 404 from chat/completions for
+    gpt-5-mini), and remembers the first that answers for the rest of the run."""
     import requests
     song = wants_song(comment_id)
-    r = requests.post('https://api.openai.com/v1/chat/completions', timeout=40,
-                      headers={'Authorization': 'Bearer ' + key},
-                      json={'model': AI_MODEL, 'messages': [{'role': 'user', 'content': ai_prompt(account, caption, comment, title, song)}]})
-    r.raise_for_status()
-    return clean_ai(r.json()['choices'][0]['message']['content'], song)
+    prompt = ai_prompt(account, caption, comment, title, song)
+    h = {'Authorization': 'Bearer ' + key}
+    tries = [_WORKS[0]] if _WORKS else [(api, m) for m in AI_MODELS for api in ('responses', 'chat')]
+    last = None
+    for api, model in tries:
+        if api == 'responses':
+            r = requests.post('https://api.openai.com/v1/responses', timeout=60, headers=h, json={'model': model, 'input': prompt})
+        else:
+            r = requests.post('https://api.openai.com/v1/chat/completions', timeout=60, headers=h,
+                              json={'model': model, 'messages': [{'role': 'user', 'content': prompt}]})
+        if r.status_code in (400, 404):
+            last = '%s %s: %s' % (api, model, r.text[:160]); continue
+        r.raise_for_status(); j = r.json()
+        if api == 'responses':
+            text = j.get('output_text') or ''.join(c.get('text', '') for o in j.get('output', []) if o.get('type') == 'message'
+                                                   for c in o.get('content', []) if c.get('type') in ('output_text', 'text'))
+        else:
+            text = j['choices'][0]['message']['content']
+        if not _WORKS: _WORKS.append((api, model)); print('model replies via %s %s' % (api, model))
+        return clean_ai(text, song)
+    raise RuntimeError('no model answered (%s)' % last)
+
+
+_WORKS = []
+AI_MODELS = [AI_MODEL, 'gpt-5-nano', 'gpt-4.1-mini', 'gpt-4o-mini']
 
 
 def clean_ai(text, song=False):
