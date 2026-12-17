@@ -76,7 +76,7 @@ NEEDS_PROJECT = {'physics'}
 SHOWS_FOOTAGE = {'glitch', 'cinema', 'nyc', 'toon', 'zoom', 'artplay', 'rocket', 'retro', 'lofi', 'mv'}             # styles whose hits come from the song's Ableton project (project_hits.json)
 VISUAL['collage'] = 'collage_video.py'
 STORY = {'lowpoly'}   # a premise, 3-5 steps and a payoff need 10-20 s: never the 6-9 s loop (2026-12-01: 2 of 4 posted stories were cut before their payoff)
-WHOLE = {'sandart', 'soapfilm', 'math', 'race', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'defrag', 'harmo', 'track', 'morph', 'brick'}      # styles choreographed to a fixed number of beats: never cut shorter
+WHOLE = {'sandart', 'soapfilm', 'math', 'race', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'defrag', 'harmo', 'track', 'morph', 'brick', 'listen'}      # styles choreographed to a fixed number of beats: never cut shorter
 EXPLORE = 0.1         # share of videos whose look is left entirely to chance (0.2 until 2026-11-26: with retirement now automatic, less re-testing of known losers)
 # Cosmetic knobs held at one value so the posts go to what can be learned at 2-5 posts a night: subject x cut x hook.
 # Set 2026-11-26 for two weeks (the review found 1,565 option weights all within 0.87-1.13: a dozen knobs varying at once
@@ -164,6 +164,7 @@ VISUAL['harmo'] = 'harmo_video.py'    # psychedelic.station: a harmonograph (two
 VISUAL['track'] = 'track_video.py'    # earth.data.live: one day of the ISS, its ground track weaving round a turning Earth, a lap a beat
 VISUAL['morph'] = 'morph_video.py'    # fourier.reveal: the same 60 Fourier circles morph one country into the next, a seamless loop
 VISUAL['brick'] = 'brick_video.py'    # retro.vibes.arcade (paused page): a pixel brick breaker, one brick a beat, the song's title behind the wall
+VISUAL['listen'] = 'listen_video.py'  # retro.vibes.arcade (2026-12-16, paused target until Dylan has seen the sample): the song on every retro device, PS2 sets in Blender, the audio processed per device
 
 def lofi_cover(slug, win):
     """How much of a stretch the band's dance footage covers (0..1)."""
@@ -208,7 +209,7 @@ def thompson(options, stats, r, retired=()):
 # one the account showed in its last REPEAT_NIGHTS nights (see freshen).
 SUBJECT = {'harmo': 'ratio', 'morph': 'country', 'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
            'retro': 'theme', 'cursor': 'world', 'fluid': 'obstacle', 'growth': 'look',
-           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'marble': 'animal', 'planet': 'world', 'sides': 'script', 'breakdown': 'ask', 'ghost': 'script', 'still': 'cast', 'lift': 'palette', 'oddone': 'kind', 'smoke': 'palette', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern', 'cover': 'scene', 'cover_band': 'scene', 'cover_ascii': 'scene', 'dream': 'scene', 'artplay': 'play', 'strings': 'palette', 'bauhaus': 'look', 'sandart': 'scene'}
+           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'marble': 'animal', 'planet': 'world', 'sides': 'script', 'breakdown': 'ask', 'ghost': 'script', 'still': 'cast', 'lift': 'palette', 'oddone': 'kind', 'smoke': 'palette', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern', 'cover': 'scene', 'cover_band': 'scene', 'cover_ascii': 'scene', 'dream': 'scene', 'artplay': 'play', 'strings': 'palette', 'bauhaus': 'look', 'sandart': 'scene', 'listen': 'first'}
 REPEAT_NIGHTS = 3                                     # a subject is not shown again on an account for this many nights
 # glitch is not in SUBJECT (2026-12-09): its subject was `source`, and with nyc offering no clips and band capped to 1 in 4,
 # the only source fresh after a space night was rocket, whose clips glitch.archive had shown in full: four nights skipped

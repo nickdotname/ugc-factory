@@ -2,6 +2,12 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: retro.vibes.arcade `listen` (Dylan: "listening on different retro ways: vinyl, boombox, etc and different
+  EQing"): `studio/listen_video.py` + `studio/listen/` (six PS2-style Blender sets, per-device audio in fx.py) +
+  `studio/ps2look.py` (reusable PS2 post). Second pass after Dylan's "old GTA, not flat low-poly" note: muddy photo-like
+  textures, chamfered detailed models, 432x768 soft upscale, haze, star coronas. Target paused until he sees the
+  sample; checklist in [[reviews/2026-12-16-retro-listen]].
+
 - 2026-12-16: comment replies with a model (Dylan): `studio/replies.py` now also answers some non-song comments with a
   short gpt-5-mini reply in the page's voice (needs the `OPENAI_API_KEY` secret; without it only song questions are
   answered). ~60% of comments are considered, the model may SKIP, 3/hour and 12/day per account, never within 8 min,

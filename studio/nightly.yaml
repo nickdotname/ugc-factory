@@ -197,6 +197,12 @@ targets:
     experiment: true
     per_night: 1
     join: 20
+  - campaign: retro_arcade     # studio/listen_video.py: the song on every retro device (PS2 sets in Blender, the audio processed per device)
+    style: listen
+    paused: true               # 2026-12-16: built; Dylan sees the sample first (docs/brain/reviews/2026-12-16-retro-listen.md)
+    experiment: true
+    per_night: 1
+    join: 26                   # four to six devices of two bars each; under four the renderer exits 3
   - campaign: cq_producer   # dylancantor23: the same music-video clips (band footage is allowed here), as trial reels
     style: mv
     per_night: 0               # 1 from 2026-11-28 to 12-06; dylancantor23 is 1 a day now (producer), this stock stays bookable
