@@ -277,6 +277,23 @@ Classic (`studio/lowpoly_video.py`, the fallback): a "what if" story told in big
 - **tests8 `test: code`** (8bit.tests, weight 6 beside tap's 8): TYPE THE CODE. A keypad and a code; level 1 four digits, each key lit on its beat; level 2 five digits hidden before you start (the empty slot blinks on the beat, the digit shows after it); level 3 eight digits at two a beat. `KEYS n / 17`, then DID YOU GET IN?
 - **notes `set: poster`** (the four text pages, **weight 0: off**): the same thought cut at its heaviest word (`heavy()`): the words before it small, the word itself in capitals as wide as the column, the rest in small spaced capitals. Still one still card on the page's own gradient. Off until Dylan says so (2026-12-01: these pages stay the plain card).
 
+## nycfeel (nyc.daily.aesthetic's only style since 2026-12-16, 2 a night)
+
+`studio/nycfeel_video.py`, Blender scenes in `studio/planet/nyc.py` (Cycles, 6 samples at 324 x 576, denoised, upscaled with
+Lanczos; each picture held 2 frames). After the "How Kraków must feel like..." reels Dylan sent (@alex_animate): a montage of
+4-6 low-poly New York postcards cut on whole bars (~20 s), the same couple (fixed looks, seen from behind or in profile) in
+every scene, crowds, traffic, trains and boats moving, one big yellow pixel-font line in the upper third (two rows when long).
+It replaced the clip memes (`nyc`, median 23 views) on Dylan's word: "completely replace the current daily nyc".
+
+- 13 scenes: bridge promenade, brownstone stoop, rooftop + water tower, boardwalk wheel, park bow bridge, the lit square,
+  slice counter, bodega + cat, under the el, ferry past the statue, subway car, platform with a train coming in, block party.
+- Knobs: `borough` (the subject: brooklyn, manhattan, queens, bronx, staten, subway, mixed) picks the pool of scenes,
+  `time` (sunset, night, snow, fall) lights it, `line` is the overlay for that borough and time. Each seed draws other
+  crowds, cars and a different subset/order of the pool.
+- No words or logos in the world (screens are colour fields), no real people, no band.
+- Contact sheet: `CQ_WINDOW=23,38 CQ_KNOBS='{"borough":"mixed","time":"night"}' python studio/nycfeel_video.py studio/songs/talk 5 /tmp/s.png --frames 20,140,250`.
+- Runs on bpy 4.x in Actions (the AgX look is set by either of its names) and 5.x locally.
+
 ## escalate (what.if.town, and `set: band` for close__quarters; built 2026-12-16, no target until Dylan has seen the samples)
 `studio/escalate_video.py` + `studio/planet/escalate.py`. After a reel Dylan sent as "the good standard of how much going
 on and quality for @what.if.town" ("What if you were 1 trillion times heavier?", 48.4 s, 47K likes), measured frame by

@@ -2,6 +2,7 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: **nycfeel replaces the nyc.daily.aesthetic format** (Dylan: the old one "is not doing well at all"): low-poly 3D "how new york must feel like..." montages, 13 Blender scenes x 4 times x 7 boroughs (`studio/nycfeel_video.py`, `studio/planet/nyc.py`). nightly.yaml: nycfeel 2 a night; the `nyc` and `sides` targets for nyc_daily paused; config style_quota {nycfeel: 2}. See [[styles]].
 - 2026-12-16: **ASCII engine, sixth pass** (Dylan: "other ascii accounts are way more high quality than ours"):
   `studio/coverviz/shade.py` turns a lit render into letters (fill ramp measured in the page's font, shape-matched
   letters on edges, `| / - \\` outlines from depth and normal jumps, colour per letter from the render, steady letters)
