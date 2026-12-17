@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T20:40:09.706614Z",
+  "generated_at": "2026-12-17T21:15:58.396095Z",
   "items": [
     {
       "id": "a0e8aa35-37b9-49ab-a71d-860da421d2d9",
@@ -57,61 +57,6 @@
       "last_error": null
     },
     {
-      "id": "91f48ba3-18f2-4d40-bf8c-bd1fd53ab113",
-      "scheduled_for": "2026-12-17T12:20:00-05:00",
-      "rendered_at": "2026-12-17T11:05:42.080839Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-17/91f48ba3-18f2-4d40-bf8c-bd1fd53ab113.mp4",
-      "caption": "one half at a time, then every beat, then a freeze\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #rhythm #brainteaser #creativecoding",
-      "title": null,
-      "parts": {
-        "hook": "hook_16.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.55,
-        "anchor_y": 0.458,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Won't Be the Same Again by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {},
-      "cover_at_ms": 14000,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-7922a8dd-c142-41e0-a8d1-8760dd3753f9",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T14:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "one half at a time, then every beat, then a freeze\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #rhythm #brainteaser #creativecoding\n\nWon't Be the Same Again is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "7bffa2ea-526a-4140-b398-544b8c837bc5",
       "scheduled_for": "2026-12-17T13:20:00-05:00",
       "rendered_at": "2026-12-17T11:05:42.080839Z",
@@ -164,63 +109,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "2057eb28-67fd-4c52-9ff8-e9f44b7c681e",
-      "scheduled_for": "2026-12-17T14:20:00-05:00",
-      "rendered_at": "2026-12-17T11:05:42.080839Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-17/2057eb28-67fd-4c52-9ff8-e9f44b7c681e.mp4",
-      "caption": "your brain made a decision here without asking you\n[ames window] [rotating trapezoid] [optical illusion] [perception]\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_11.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.383,
-        "anchor_y": 0.309,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Recess (Rewind), by @close__quarters. album: EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 9500,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-064873c1-e73f-43a5-9309-4c2f6d772b0d",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T15:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "your brain made a decision here without asking you\n[ames window] [rotating trapezoid] [optical illusion] [perception]\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Recess (Rewind): link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
