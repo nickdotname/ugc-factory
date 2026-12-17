@@ -732,11 +732,11 @@ def build_rooftop(r, T):
     obj('cone', plain((0.2, 0.17, 0.15), rough=0.7), None, loc=wt + V(0, 0, 10.2), scale=(2.6, 2.6, 1.8), verts=20)
     # string lights from the water tower's legs to a pole by the parapet
     bulbs = glow_mat((1.0, 0.75, 0.42), 14.0, key='string', lamp=True); wire = plain((0.05, 0.05, 0.05), rough=0.5)
-    for a, b in ((wt + V(1.5, 1.5, 3.8), V(6, 7.5, 3.2)), (wt + V(1.5, -1.5, 3.8), V(8, -2, 3.0)), (V(8, -2, 3.0), V(6, 7.5, 3.2))):
+    for a, b in ((wt + V(1.5, 1.5, 3.8), V(-11, 7.5, 3.2)), (V(8, -2, 3.0), V(6, 7.5, 3.2))):   # none over the camera: a bulb 2 m from the lens is a white hexagon
         a = Vector(a); b = Vector(b)
         for k in range(18):
             u = k / 17; p = a.lerp(b, u) - V(0, 0, 0.9 * math.sin(math.pi * u)); obj('ball', bulbs, None, loc=p, scale=(0.07,) * 3, seg=6, rings=3)
-    for p in (V(6, 7.5, 0), V(8, -2, 0)): obj('cyl', wire, None, loc=p + V(0, 0, 1.6), scale=(0.05, 0.05, 3.2), verts=6)
+    for p in (V(6, 7.5, 0), V(8, -2, 0), V(-11, 7.5, 0)): obj('cyl', wire, None, loc=p + V(0, 0, 1.6), scale=(0.05, 0.05, 3.2), verts=6)
     point((1.0, 0.72, 0.42), 220, (2, 3, 3.5), soft=1.5)
     # furniture: a bench, crates, plants, a cooler
     wood2 = planks((0.6, 0.42, 0.25), (0.52, 0.36, 0.2), scale=3)
@@ -772,7 +772,7 @@ def build_rooftop(r, T):
         her.spine.rotation_euler.y = 0.18; her.head.rotation_euler.y = 0.25
         for k, f in enumerate(friends): f.stand(t, k, arms=((0.6, 0.1), (0.1, 0.1)), head=(0.4 * math.sin(t * 0.7 + k), 0))
         for f in friends: f.el[0].rotation_euler.x = 1.7
-    shots = {'roof': dict(frm0=V(0.5, 3.6, 1.8), frm1=V(0.8, 5.2, 1.7), tgt0=V(0.0, 60, 3), tgt1=V(1.0, 60, 2.5), lens=26, focus='him', fstop=2.0)}
+    shots = {'roof': dict(frm0=V(0.5, 3.6, 1.8), frm1=V(0.8, 5.2, 1.7), tgt0=V(0.0, 60, 3), tgt1=V(1.0, 60, 2.5), lens=26, focus='him', fstop=2.4)}
     return dict(shots=shots, tick=tick, couple=(her, him), sun_az=150)
 
 
