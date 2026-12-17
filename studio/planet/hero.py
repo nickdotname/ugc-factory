@@ -177,9 +177,9 @@ def person(c, name='hero', subdiv=1):
         t = _tex_node(nt, skin_im, b)
         # alpha says skin (1) or cloth (0): skin is smoother and lets light in, cloth is matte with weave and folds
         L_ = nt.links.new
-        rough = nt.nodes.new('ShaderNodeMapRange'); rough.inputs['To Min'].default_value = 0.88; rough.inputs['To Max'].default_value = 0.5
+        rough = nt.nodes.new('ShaderNodeMapRange'); rough.inputs['To Min'].default_value = 0.88; rough.inputs['To Max'].default_value = 0.56
         L_(t.outputs['Alpha'], rough.inputs['Value']); L_(rough.outputs['Result'], b.inputs['Roughness'])
-        ssw = nt.nodes.new('ShaderNodeMath'); ssw.operation = 'MULTIPLY'; ssw.inputs[1].default_value = 0.12
+        ssw = nt.nodes.new('ShaderNodeMath'); ssw.operation = 'MULTIPLY'; ssw.inputs[1].default_value = 0.22
         L_(t.outputs['Alpha'], ssw.inputs[0])
         for k_, v_ in (('Subsurface Radius', (0.8, 0.35, 0.25)), ('Subsurface Scale', 0.008)):
             try: b.inputs[k_].default_value = v_
@@ -203,8 +203,8 @@ def person(c, name='hero', subdiv=1):
         L_(mixh.outputs['Result'], bump.inputs['Height']); L_(bump.outputs['Normal'], b.inputs['Normal'])
     eye_im = _img(name + '_eye', iris(c))
     def eye_setup(m, nt, b):
-        _tex_node(nt, eye_im, b); b.inputs['Roughness'].default_value = 0.05
-        try: b.inputs['Coat Weight'].default_value = 1.0
+        _tex_node(nt, eye_im, b); b.inputs['Roughness'].default_value = 0.35       # the wet look is the coat's: sharp catchlights
+        try: b.inputs['Coat Weight'].default_value = 1.0; b.inputs['Coat Roughness'].default_value = 0.0; b.inputs['Coat IOR'].default_value = 1.38
         except KeyError: pass
     def lash_setup(m, nt, b):
         b.inputs['Base Color'].default_value = (0.02, 0.015, 0.012, 1); b.inputs['Roughness'].default_value = 0.6
@@ -286,9 +286,16 @@ def detail(img, c, P, N, Bt, cov, L):
     base_ *= (0.88 + 0.12 * np.clip(N[..., 2] * 0.5 + 0.6, 0, 1))[..., None]
     if c.get('hair') not in ('bald', None):
         line = ez + 0.05
-        scalp = (z > line + 0.012 * np.clip((y - L['eyeL'][1] + 0.06) / 0.06, 0, 1)) | ((y < L['eyeL'][1] - 0.075) & (z > ez - 0.04))
+        ey = L['eyeL'][1]
+        scalp = (z > line + 0.012 * np.clip((y - ey + 0.06) / 0.06, 0, 1)) | ((y < ey - 0.075) & (z > ez - 0.04))
+        ear = np.zeros_like(scalp)
+        for sx in (-1, 1):
+            ear |= ((x - sx * 0.075) ** 2 + (y - (ey - 0.085)) ** 2 + (z - (ez - 0.012)) ** 2) < 0.03 ** 2
+        temple = (np.abs(x) > 0.058) & (z > ez - 0.03) & (y < ey - 0.03) & ~ear
+        scalp = scalp | temple
         hcol = np.array(c['hairc'], np.float32) / 255
-        fade = 0.55 * sm(z - line + 0.002, 0.025)[..., None]
+        fade = (0.55 * sm(z - line + 0.002, 0.025) + 0.82 * temple * sm(ey - 0.03 - y, 0.012) * sm(z - ez + 0.03, 0.012))[..., None]
+        fade = np.clip(fade, 0, 0.88) * (0.85 + 0.15 * rs.rand(*z.shape))[..., None]
         base_ = np.where((head & scalp)[..., None], base_ * (1 - fade) + hcol * fade, base_)
     img = np.where(head[..., None], base_, img)
     for sx in (-1, 1):                                                         # brows: arched, thicker inside, strokes
@@ -305,10 +312,14 @@ def detail(img, c, P, N, Bt, cov, L):
         tone = np.array((0.62, 0.34, 0.32) if not c['male'] else (0.56, 0.38, 0.34), np.float32)
         img[lip] = img[lip] * 0.6 + tone * img[lip].mean(-1, keepdims=True) * 1.25 * 0.4
     img[head & front & (np.abs(z - mz) < 0.0007) & (np.abs(x) < 0.022)] *= 0.72
-    cheek = head & front & (np.abs(np.abs(x) - 0.038) < 0.016) & (np.abs(z - (ez - 0.032)) < 0.014)
-    img[cheek] *= np.array([1.02, 0.99, 0.985], np.float32)
+    img = face_life(img, c, x, y, z, N, head, front, ex, ez, mz, L, rs)
     # the collar: a clean line round the neck (the crowd painter decides it texel by bone, which is ragged this close)
-    if c.get('top') in ('tee', 'hoodie', 'tank', 'vest'):
+    if c.get('dressed'):                                                       # a garment goes over it: the trunk and arms are skin
+        under = ~np.isin(Bt, [PB.BONES.index(b_) for b_ in ('head', 'hand.L', 'hand.R', 'thigh.L', 'thigh.R', 'shin.L', 'shin.R', 'foot.L', 'foot.R')])
+        under &= z > L['waist'] - 0.12
+        sk3 = sk * (0.93 + 0.05 * PB.noise(rs, H, W, max(2, TEX // 64)))[..., None] * (0.9 + 0.1 * np.clip(N[..., 2] * 0.5 + 0.6, 0, 1))[..., None]
+        img = np.where(under[..., None], sk3, img)
+    elif c.get('top') in ('tee', 'hoodie', 'tank', 'vest'):
         nb = L['neckbase']; tc = np.array(c['topc'], np.float32) / 255
         neckish = (Bt == PB.BONES.index('neck')) | (Bt == PB.BONES.index('chest')) | (Bt == PB.BONES.index('head'))
         cz = nb + 0.012 - 0.012 * np.clip(ny, 0, 1) + 0.01 * np.clip(-ny, 0, 1)
@@ -325,6 +336,52 @@ def detail(img, c, P, N, Bt, cov, L):
         img = img * (1 - 0.14 * k) + np.array([0.22, 0.21, 0.22], np.float32) * 0.14 * k
         img *= (1 - 0.06 * k * (rs.rand(H, W) > 0.5)[..., None])
     return np.clip(img, 0, 1)
+
+
+def face_life(img, c, x, y, z, N, head, front, ex, ez, mz, L, rs):
+    """What makes a painted face read as skin, not plastic: blotchy tone, warmth on the nose, cheeks, ears and chin,
+    darker creases (nose to mouth corners, under the eyes, the lids' folds, a forehead line with age), lips shaded
+    (upper darker, lower fuller with a soft light, corners in shadow), a lash line, and a little asymmetry."""
+    H_, W_ = img.shape[:2]; age = c.get('age', 30); dark = np.mean(PB.SK[c['skin']]) < 150
+    asy = 0.0015 * (rs.rand() - 0.5)                                           # one side's features a hair higher
+    zz = z + asy * np.sign(x)
+    blot = PB.noise(rs, H_, W_, max(2, TEX // 40)) - 0.5; fine = PB.noise(rs, H_, W_, max(1, TEX // 220)) - 0.5
+    img = img * (1 + (0.07 * blot + 0.035 * fine)[..., None] * head[..., None])
+    g = lambda cx, cz, sx_, sz_: np.exp(-(((x - cx) / sx_) ** 2 + ((zz - cz) / sz_) ** 2))
+    red = 0.9 * g(0, ez - 0.045, 0.012, 0.012) + 0.7 * (g(0.042, ez - 0.03, 0.02, 0.016) + g(-0.042, ez - 0.03, 0.02, 0.016)) + 0.4 * g(0, L['chin'] + 0.004, 0.018, 0.01)
+    red += 0.8 * (np.abs(x) > 0.07) * (zz < ez + 0.01) * (zz > ez - 0.06) * (y < L['eyeL'][1] - 0.06)      # the ears
+    k_red = 0.06 if dark else 0.11
+    img = img * (1 + np.array([0.6, -0.35, -0.4], np.float32) * k_red * np.clip(red, 0, 1)[..., None] * head[..., None])
+    crease = np.zeros_like(x)
+    for sx in (-1, 1):
+        # nose wing to the mouth's corner
+        t = np.clip((ez - 0.04 - zz) / 0.035, 0, 1); cx = sx * (0.019 + 0.012 * t)
+        crease += np.exp(-((x - cx) / 0.0028) ** 2) * (t > 0) * (t < 1) * (0.5 + 0.5 * min(1, age / 50))
+        # the lid fold and the lash line
+        dx = x - sx * ex; d = (dx / 0.016) ** 2
+        crease += 1.2 * np.exp(-((zz - (ez + 0.0085 - 0.004 * d)) / 0.0016) ** 2) * (d < 1)
+        img_lash = np.exp(-((zz - (ez + 0.0045 - 0.003 * d)) / 0.0009) ** 2) * (d < 1.1)
+        crease += 2.2 * img_lash
+        crease += 0.7 * np.exp(-((zz - (ez - 0.011 - 0.003 * d)) / 0.003) ** 2) * (d < 1) * (0.3 + min(1, age / 45))    # under the eye
+        if age > 45: crease += 0.6 * np.exp(-((np.abs(dx) - 0.022) / 0.002) ** 2) * (np.abs(zz - ez) < 0.008)       # crow's feet
+    if age > 40: crease += 0.5 * np.exp(-((zz - (ez + 0.048)) / 0.0015) ** 2) * (np.abs(x) < 0.03) + 0.4 * np.exp(-((zz - (ez + 0.058)) / 0.0015) ** 2) * (np.abs(x) < 0.025)
+    img = img * (1 - 0.16 * np.clip(crease, 0, 1.6)[..., None] * (head & front)[..., None])
+    # lips: the upper lip darker and the lower fuller, a soft light along the lower, the corners in shadow
+    lipw = 0.024; ax_ = np.abs(x) / lipw
+    bow = 0.0016 * np.exp(-((np.abs(x) - 0.005) / 0.004) ** 2)
+    up = (zz > mz) & (zz < mz + 0.0065 + bow - 0.004 * ax_ ** 2) & (ax_ < 1)
+    lo = (zz <= mz) & (zz > mz - 0.0085 + 0.006 * ax_ ** 2) & (ax_ < 1)
+    tone = np.array((0.66, 0.36, 0.36) if not c['male'] else (0.6, 0.4, 0.37), np.float32)
+    for sel_, k_ in ((up & head & front, 0.78), (lo & head & front, 0.95)):
+        img[sel_] = img[sel_] * 0.45 + tone * img[sel_].mean(-1, keepdims=True) * 1.6 * 0.55 * k_
+    hl = lo & head & front & (np.abs(zz - (mz - 0.0045)) < 0.0015) & (ax_ < 0.5); img[hl] *= 1.08
+    corner = np.exp(-(((np.abs(x) - lipw) / 0.003) ** 2 + ((zz - mz) / 0.003) ** 2))
+    img = img * (1 - 0.25 * corner[..., None] * (head & front)[..., None])
+    img[head & front & (np.abs(zz - mz) < 0.0009) & (ax_ < 0.95)] *= 0.62
+    # a few moles and freckles, the odd darker speck
+    sp = (rs.rand(H_, W_) > 0.9993) & head & front
+    img[sp] *= 0.72
+    return img
 
 
 def hair_shell(c, name, P, VT, F, rig):
@@ -505,7 +562,7 @@ def _smooth(P, faces, sel, it=4, k=0.5):
     return Q
 
 
-def cloth_mat(name, rgb, rough=0.86, fold=0.25, pattern=None):
+def cloth_mat(name, rgb, rough=0.86, fold=0.25, pattern=None, sag=0.0, sag_scale=1.0, rib=False):
     col = tuple((v / 255) ** 2.2 for v in rgb)
     def setup(m, nt, b):
         L_ = nt.links.new
@@ -519,17 +576,31 @@ def cloth_mat(name, rgb, rough=0.86, fold=0.25, pattern=None):
         weave = nt.nodes.new('ShaderNodeTexWave'); weave.inputs['Scale'].default_value = 900.0
         add = nt.nodes.new('ShaderNodeMath'); add.operation = 'MULTIPLY_ADD'; add.inputs[1].default_value = 0.04
         L_(weave.outputs['Fac'], add.inputs[0]); L_(folds.outputs['Fac'], add.inputs[2])
+        # folds: soft horizontal sag bands (gravity), wobbling and broken by a noise, deeper where the noise says so
+        fw = nt.nodes.new('ShaderNodeTexWave'); fw.wave_type = 'BANDS'; fw.bands_direction = 'Z'; fw.wave_profile = 'SIN'
+        fw.inputs['Scale'].default_value = 7.0 * sag_scale; fw.inputs['Distortion'].default_value = 9.0; fw.inputs['Detail'].default_value = 1.5; fw.inputs['Detail Scale'].default_value = 1.2
+        L_(tc_.outputs['Object'], fw.inputs['Vector'])
+        msk = nt.nodes.new('ShaderNodeTexNoise'); msk.inputs['Scale'].default_value = 4.0; L_(tc_.outputs['Object'], msk.inputs['Vector'])
+        mr2 = nt.nodes.new('ShaderNodeMapRange'); mr2.inputs['From Min'].default_value = 0.42; mr2.inputs['From Max'].default_value = 0.62; L_(msk.outputs['Fac'], mr2.inputs['Value'])
+        sagm = nt.nodes.new('ShaderNodeMath'); sagm.operation = 'MULTIPLY'; L_(fw.outputs['Fac'], sagm.inputs[0]); L_(mr2.outputs['Result'], sagm.inputs[1])
+        sagk = nt.nodes.new('ShaderNodeMath'); sagk.operation = 'MULTIPLY_ADD'; sagk.inputs[1].default_value = sag * 1.4; L_(sagm.outputs[0], sagk.inputs[0]); L_(add.outputs[0], sagk.inputs[2])
         bump = nt.nodes.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = fold; bump.inputs['Distance'].default_value = 0.02
-        L_(add.outputs[0], bump.inputs['Height']); L_(bump.outputs['Normal'], b.inputs['Normal'])
+        L_(sagk.outputs[0], bump.inputs['Height']); L_(bump.outputs['Normal'], b.inputs['Normal'])
         # the folds darken a little in their valleys (a cheap occlusion)
         cr = nt.nodes.new('ShaderNodeMapRange'); cr.inputs['From Min'].default_value = 0.3; cr.inputs['From Max'].default_value = 0.7
-        cr.inputs['To Min'].default_value = 0.82; cr.inputs['To Max'].default_value = 1.05; L_(folds.outputs['Fac'], cr.inputs['Value'])
+        cr.inputs['To Min'].default_value = 0.8; cr.inputs['To Max'].default_value = 1.06; cr.inputs['From Min'].default_value = 0.2; cr.inputs['From Max'].default_value = 1.0 + 0.8 * sag
+        L_(sagk.outputs[0], cr.inputs['Value'])
         mul = nt.nodes.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 1.0
         mul.inputs[6].default_value = (*col, 1)
         if pattern == 'check':
             ck = nt.nodes.new('ShaderNodeTexChecker'); ck.inputs['Scale'].default_value = 60.0
             ck.inputs['Color1'].default_value = (*col, 1); ck.inputs['Color2'].default_value = (*(v * 0.55 for v in col), 1)
             L_(tc_.outputs['Object'], ck.inputs['Vector']); L_(ck.outputs['Color'], mul.inputs[6])
+        if rib:
+            rw = nt.nodes.new('ShaderNodeTexWave'); rw.wave_type = 'BANDS'; rw.bands_direction = 'X'; rw.inputs['Scale'].default_value = 260.0
+            rgeo = nt.nodes.new('ShaderNodeNewGeometry'); L_(rgeo.outputs['Position'], rw.inputs['Vector'])
+            rb_ = nt.nodes.new('ShaderNodeBump'); rb_.inputs['Strength'].default_value = 0.6; rb_.inputs['Distance'].default_value = 0.004
+            L_(rw.outputs['Fac'], rb_.inputs['Height']); L_(rb_.outputs['Normal'], b.inputs['Normal'])
         cc = nt.nodes.new('ShaderNodeCombineColor'); [L_(cr.outputs['Result'], cc.inputs[j]) for j in range(3)]
         L_(cc.outputs[0], mul.inputs[7]); L_(mul.outputs[2], b.inputs['Base Color'])
     return _mat(name, setup)
@@ -570,7 +641,8 @@ def garment(h, kind='shirt', rgb=(150, 170, 200), sleeve='short', tuck=False, pa
     me.from_pydata([tuple(Q[v]) for v in sel], [], [tuple(loc[v] for v in vs) for vs in faces])
     for p in me.polygons: p.use_smooth = True
     ob = bpy.data.objects.new(c['name'] + '_' + kind, me); bpy.context.scene.collection.objects.link(ob)
-    me.materials.append(cloth_mat(c['name'] + '_cloth', rgb, fold=0.55 if kind != 'tee' else 0.4, pattern=pattern))
+    me.materials.append(cloth_mat(c['name'] + '_cloth', rgb, fold=0.55 if kind != 'tee' else 0.4, pattern=pattern,
+                                  sag={'hoodie': 0.9, 'shirt': 0.45, 'tee': 0.35}[kind], sag_scale={'hoodie': 1.0, 'shirt': 1.4, 'tee': 1.6}[kind]))
     # weights: the body's own, vertex for vertex
     wmap = {}
     for bn, lst in B['w'].items():
@@ -583,7 +655,7 @@ def garment(h, kind='shirt', rgb=(150, 170, 200), sleeve='short', tuck=False, pa
     sd = ob.modifiers.new('sub', 'SUBSURF'); sd.levels = 1; sd.render_levels = 1
     so = ob.modifiers.new('sol', 'SOLIDIFY'); so.thickness = 0.003; so.offset = -1
     # hide the body where the cloth covers it (no skin poking through when it bends)
-    hide_body(h, set(map(tuple, faces)))
+    hide_body(h, set(tuple(vs) for vs in faces if max(P[v][2] for v in vs) < L['neckbase'] - 0.045))
     # the details, as geometry (a little proud of the cloth), weighted to the chest
     det = MBuild(); nb = L['neckbase']; front_y = max(Q[v][1] for v in sel if abs(Q[v][0]) < 0.02 and abs(Q[v][2] - (nb - 0.1)) < 0.03) if sel else 0.1
     ring = [Q[v] for v in sel if abs(Q[v][2] - nb) < 0.012]
@@ -625,31 +697,60 @@ def garment(h, kind='shirt', rgb=(150, 170, 200), sleeve='short', tuck=False, pa
             pt = lambda a, r, z: (cx + r * math.sin(a), cy + r * math.cos(a), z)
             det.quad(pt(a0, r0, nb - 0.006), pt(a1, r0, nb - 0.006), pt(a1, r0 + 0.003, nb + 0.012), pt(a0, r0 + 0.003, nb + 0.012), 'rib')
     elif kind == 'hoodie':
-        for k in range(24):                                                    # the hood, down on the back
-            a0 = math.radians(60 + 240 * k / 24); a1 = math.radians(60 + 240 * (k + 1) / 24); r0 = rad + 0.02
-            pt = lambda a, r, z: (cx + r * math.sin(a), cy + r * math.cos(a), z)
-            back = lambda a: max(0.0, -math.cos(a))
-            det.quad(pt(a0, r0, nb), pt(a1, r0, nb), pt(a1, r0 + 0.03 + 0.05 * back(a1), nb + 0.02 - 0.08 * back(a1)), pt(a0, r0 + 0.03 + 0.05 * back(a0), nb + 0.02 - 0.08 * back(a0)))
+        # the hood, down: a thick rolled edge round the neck (front ends meeting low at the chest), the hood's bulk
+        # lying folded on the upper back
+        pt = lambda a, r, z: np.array((cx + r * math.sin(a), cy + r * math.cos(a), z))
+        roll = []
+        for k in range(25):
+            a = math.radians(-150 + 300 * k / 24); fr = abs(math.cos(a / 2)) ** 3           # 1 at the front, 0 at the back
+            roll.append(pt(a, rad + 0.028 - 0.012 * fr, nb + 0.012 - 0.035 * fr))
+        det.tube(roll, 0.017, '')
+        for k in range(12):
+            a0 = math.radians(120 + 120 * k / 12); a1 = math.radians(120 + 120 * (k + 1) / 12)
+            for j in range(4):
+                r0_, r1_ = rad + 0.04 + 0.012 * j, rad + 0.04 + 0.012 * (j + 1)
+                det.quad(pt(a0, r0_, nb + 0.01 - 0.045 * j), pt(a1, r0_, nb + 0.01 - 0.045 * j), pt(a1, r1_, nb + 0.01 - 0.045 * (j + 1)), pt(a0, r1_, nb + 0.01 - 0.045 * (j + 1)))
         pz = L['waist'] + 0.02
         yy = max([Q[v][1] for v in sel if abs(Q[v][0]) < 0.03 and abs(Q[v][2] - pz) < 0.03] or [front_y]) + 0.003
         det.quad((-0.1, yy, pz - 0.06), (0.1, yy, pz - 0.06), (0.08, yy, pz + 0.07), (-0.08, yy, pz + 0.07), 'pocket')
-        for sx in (-1, 1):
-            det.cord((sx * 0.035, front_y + 0.01, nb - 0.01), (sx * 0.04, front_y + 0.015, nb - 0.17))
-    # the sleeve ends: a turned-up band round each opening
-    if sleeve == 'short':
-        from collections import Counter
-        ec = Counter(tuple(sorted((a_, b_))) for vs in faces for a_, b_ in zip(vs, vs[1:] + vs[:1]))
-        for (a_, b_), n_ in ec.items():
-            if n_ != 1 or not (arm_[a_] and arm_[b_]): continue
+        for sx in (-1, 1):                                                     # drawstrings: round cords hanging from the hood's eyelets, metal tips
+            a_ = np.array((sx * 0.032, front_y + 0.012, nb - 0.004)); b_ = np.array((sx * (0.038 + 0.006 * sx * 0), front_y + 0.022, nb - 0.2 - 0.02 * (sx > 0)))
+            det.tube([a_ + (b_ - a_) * u + np.array((0.004 * math.sin(u * 3 + sx), 0.006 * math.sin(u * math.pi), 0)) for u in np.linspace(0, 1, 9)], 0.0026, 'cord')
+            det.tube([b_ + np.array((0, 0.0, 0.003)), b_ - np.array((0, 0, 0.022))], 0.0032, 'tip')
+            det.disc((sx * 0.032, front_y + 0.009, nb - 0.004), 0.0045, 'tip')
+    # the openings: a turned-up band on short sleeves; on long sleeves a ribbed cuff gathered at the wrist; a ribbed hem
+    from collections import Counter
+    ec = Counter(tuple(sorted((a_, b_))) for vs in faces for a_, b_ in zip(vs, vs[1:] + vs[:1]))
+    for (a_, b_), n_ in ec.items():
+        if n_ != 1: continue
+        if arm_[a_] and arm_[b_]:
             s_ = 'L' if P[a_][0] < 0 else 'R'; up = np.array(sh[s_]) - (Q[a_] + Q[b_]) / 2; up /= np.linalg.norm(up) + 1e-9
+            if sleeve == 'short':
+                na, nb_ = N[a_] * 0.004, N[b_] * 0.004
+                det.quad(Q[a_] + na, Q[b_] + nb_, Q[b_] + nb_ + up * 0.02, Q[a_] + na + up * 0.02, 'pocket')
+            elif sleeve == 'long':
+                # the cuff: from just inside the sleeve's end, drawn in towards the wrist bone
+                w_ = np.array(wr[s_]); pa, pb_ = Q[a_] + N[a_] * 0.003, Q[b_] + N[b_] * 0.003
+                ia = w_ + (pa - w_) * 0.8 - up * 0.045; ib = w_ + (pb_ - w_) * 0.8 - up * 0.045
+                det.quad(pa + up * 0.01, pb_ + up * 0.01, ib, ia, 'rib')
+        elif trunk[a_] and trunk[b_] and P[a_][2] < hem + 0.05 and P[b_][2] < hem + 0.05:
             na, nb_ = N[a_] * 0.004, N[b_] * 0.004
-            det.quad(Q[a_] + na, Q[b_] + nb_, Q[b_] + nb_ + up * 0.02, Q[a_] + na + up * 0.02, 'pocket')
+            det.quad(Q[a_] + na - (0, 0, 0.004), Q[b_] + nb_ - (0, 0, 0.004), Q[b_] + nb_ * 0.6 + (0, 0, 0.055), Q[a_] + na * 0.6 + (0, 0, 0.055), 'rib')
+    # seams: where the sleeve meets the body (a thin raised line), and down each side
+    if kind in () :
+        for (a_, b_), n_ in ec.items():
+            if n_ != 2: continue
+            if (trunk[a_] and arm_[b_]) or (arm_[a_] and trunk[b_]):
+                na, nb_ = N[a_] * 0.0035, N[b_] * 0.0035; t_ = np.cross(Q[b_] - Q[a_], N[a_]); t_ = t_ / (np.linalg.norm(t_) + 1e-9) * 0.0016
+                det.quad(Q[a_] + na - t_, Q[b_] + nb_ - t_, Q[b_] + nb_ + t_, Q[a_] + na + t_, 'seam')
     if det.v:
         dob = det.obj(c['name'] + '_detail', {'': cloth_mat(c['name'] + '_det', rgb, fold=0.15, pattern=pattern),
                                                'pocket': cloth_mat(c['name'] + '_pk', tuple(int(v * 0.93) for v in rgb), fold=0.2, pattern=pattern),
-                                               'rib': cloth_mat(c['name'] + '_rib', tuple(int(v * 0.9) for v in rgb), fold=0.4),
+                                               'rib': cloth_mat(c['name'] + '_rib', tuple(int(v * 0.9) for v in rgb), fold=0.1, rib=True),
                                                'button': _mat(c['name'] + '_btn', lambda m, nt, b: (b.inputs['Base Color'].__setattr__('default_value', (0.85, 0.83, 0.78, 1)), b.inputs['Roughness'].__setattr__('default_value', 0.25))),
-                                               'cord': _mat(c['name'] + '_cord', lambda m, nt, b: b.inputs['Base Color'].__setattr__('default_value', (0.85, 0.85, 0.82, 1)))})
+                                               'cord': _mat(c['name'] + '_cord', lambda m, nt, b: b.inputs['Base Color'].__setattr__('default_value', (0.8, 0.8, 0.77, 1))),
+                                               'tip': _mat(c['name'] + '_tip', lambda m, nt, b: (b.inputs['Base Color'].__setattr__('default_value', (0.7, 0.68, 0.62, 1)), b.inputs['Metallic'].__setattr__('default_value', 0.9), b.inputs['Roughness'].__setattr__('default_value', 0.35))),
+                                               'seam': cloth_mat(c['name'] + '_seam', tuple(int(v * 0.8) for v in rgb), fold=0.1)})
         # each trim vertex takes the weights of the nearest cloth vertex (cuffs follow the arms, the collar the neck)
         from mathutils import kdtree
         kd = kdtree.KDTree(len(sel))
@@ -715,6 +816,18 @@ class MBuild:
         for t0 in np.linspace(0, 1, 5)[:-1]:
             p0 = a + (b - a) * t0; p1 = a + (b - a) * (t0 + 0.25)
             self.quad(p0 + (-r, 0, 0), p0 + (r, 0, 0), p1 + (r, 0, 0), p1 + (-r, 0, 0), slot)
+
+    def tube(self, pts, r=0.003, slot='cord', n=6):
+        pts = [np.array(p_, float) for p_ in pts]; k0 = len(self.v)
+        for i, p_ in enumerate(pts):
+            d = pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]; d /= np.linalg.norm(d) + 1e-9
+            u = np.cross(d, (1, 0, 0) if abs(d[0]) < 0.9 else (0, 1, 0)); u /= np.linalg.norm(u); w = np.cross(d, u)
+            for j in range(n):
+                a = 2 * math.pi * j / n; self.v.append(tuple(p_ + r * (math.cos(a) * u + math.sin(a) * w)))
+        for i in range(len(pts) - 1):
+            for j in range(n):
+                a = k0 + i * n + j; b = k0 + i * n + (j + 1) % n; self.f.append((a, b, b + n, a + n)); self.m.append(slot)
+        self.f.append(tuple(k0 + (len(pts) - 1) * n + j for j in range(n))); self.m.append(slot)
 
     def obj(self, name, mats):
         me = bpy.data.meshes.new(name); me.from_pydata(self.v, [], self.f)

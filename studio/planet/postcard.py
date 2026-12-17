@@ -187,10 +187,10 @@ def glasses(h, rim=(0.06, 0.05, 0.045)):
     lb.inputs['Roughness'].default_value = 0.0; lb.inputs['Alpha'].default_value = 0.05
     objs = []
     for e in (eL, eR):
-        cen = e + Vector((0, 0.028, 0.002))
+        cen = e + Vector((0, 0.022, -0.002))
         v, f = [], []
         for k in range(24):
-            a = 2 * math.pi * k / 24; r = 0.024 * (1 + 0.12 * math.cos(4 * a) ** 2)
+            a = 2 * math.pi * k / 24; r = 0.0205 * (1 + 0.06 * math.cos(2 * a))
             v.append((cen.x + r * math.cos(a), cen.y, cen.z + 0.82 * r * math.sin(a)))
         me = bpy.data.meshes.new('lens'); me.from_pydata([tuple(cen)] + v, [], [(0, 1 + k, 1 + (k + 1) % 24) for k in range(24)]); me.materials.append(lm)
         o = bpy.data.objects.new('lens', me); bpy.context.scene.collection.objects.link(o); objs.append(o)
@@ -203,7 +203,7 @@ def glasses(h, rim=(0.06, 0.05, 0.045)):
         if o.rotation_mode == 'QUATERNION':                                    # bake each rod's own transform into its vertices
             o.data.transform(o.matrix_basis); o.matrix_basis.identity()
         vg = o.vertex_groups.new(name='head'); vg.add(list(range(len(o.data.vertices))), 1.0, 'REPLACE')
-        md = o.modifiers.new('arm', 'ARMATURE'); md.object = h.rig
+        md = o.modifiers.new('arm', 'ARMATURE'); md.object = h.rig; o.parent = h.rig; o.matrix_parent_inverse.identity()
     return objs
 
 
@@ -360,40 +360,82 @@ def coffee(fr=0):
     return h
 
 
-def cap(h, rgb=(24, 40, 90), brim_turn=0.0):
-    """A fitted cap: a six-panel dome on the head, a curved brim, a button on top; rides the head bone."""
+def cap_tex(rgb, n=256):
+    """The fitted's crown: six panels with stitched seams running up to the button, a band of stitching round the
+    bottom, the cloth's twill; u runs round the head, v up the crown."""
+    from PIL import Image, ImageDraw
+    c = tuple(int(v) for v in rgb); im = Image.new('RGB', (n, n), c); d = ImageDraw.Draw(im)
+    dk = tuple(int(v * 0.62) for v in c); lt = tuple(min(255, int(v * 1.12 + 6)) for v in c)
+    for k in range(6):
+        x = int((k + 0.5) * n / 6); d.line([(x, 0), (x, n)], fill=dk, width=3)
+        for yy in range(0, n, 6): d.point([(x - 4, yy), (x + 4, yy + 3)], fill=lt)
+    for yy in (int(n * 0.06), int(n * 0.1)): d.line([(0, n - yy), (n, n - yy)], fill=dk, width=1)
+    a = np.asarray(im, np.float32) / 255
+    a *= (0.94 + 0.06 * np.sin(np.add.outer(np.arange(n), np.arange(n)) * 1.7))[..., None]       # twill
+    return np.clip(a, 0, 1)
+
+
+def cap(h, rgb=(24, 40, 90), brim_turn=0.0, sticker=True):
+    """A fitted cap: a six-panel crown on the head (seams, a button, stitching), a curved brim with the grey-green
+    undervisor and the round gold sticker left on (no words, no logo); rides the head bone. The hair stays under it
+    at the sides and the back."""
     L = h.L; e = (Vector(L['eyeL']) + Vector(L['eyeR'])) / 2
-    cen = e + Vector((0, -0.045, 0.05)); m = mat('cap', color=tuple((v / 255) ** 2.2 for v in rgb), rough=0.92)
+    cen = e + Vector((0, -0.05, 0.032)); lin = tuple((v / 255) ** 2.2 for v in rgb)
+    m = mat('cap', tex=cap_tex(rgb), rough=0.92)
     try: m.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = 0.15
     except KeyError: pass
-    v, f = [], []
-    R = 0.086; n, rings = 24, 7
+    v, f, uv = [], [], []
+    R = 0.094; n, rings = 30, 9
     for j in range(rings + 1):
         t = j / rings * math.pi / 2
-        for k in range(n):
+        for k in range(n + 1):
             a = 2 * math.pi * k / n
-            v.append((cen.x + R * math.cos(t) * math.cos(a) * 0.92, cen.y + R * math.cos(t) * math.sin(a) * 1.1, cen.z + R * 0.85 * math.sin(t)))
+            v.append((cen.x + R * math.cos(t) * math.cos(a) * 0.9, cen.y + R * math.cos(t) * math.sin(a) * 1.08 + 0.008 * math.sin(t), cen.z + R * 0.8 * math.sin(t) - 0.03 * (1 - math.sin(t)) * max(0.0, -math.sin(a))))
+            uv.append((k / n, j / rings))
     for j in range(rings):
-        for k in range(n): f.append((j * n + k, j * n + (k + 1) % n, (j + 1) * n + (k + 1) % n, (j + 1) * n + k))
+        for k in range(n): f.append((j * (n + 1) + k, j * (n + 1) + k + 1, (j + 1) * (n + 1) + k + 1, (j + 1) * (n + 1) + k))
     me = bpy.data.meshes.new('cap'); me.from_pydata(v, [], f); me.materials.append(m)
+    uvl = me.uv_layers.new(); uvl.data.foreach_set('uv', np.array([uv[i_] for p_ in f for i_ in p_], np.float32).ravel())
     for p_ in me.polygons: p_.use_smooth = True
     dome = bpy.data.objects.new('cap', me); bpy.context.scene.collection.objects.link(dome)
+    dome.modifiers.new('s', 'SOLIDIFY').thickness = 0.003
+    top = Vector((cen.x, cen.y + 0.008, cen.z + R * 0.8))
+    btn = cylinder((top.x, top.y, top.z - 0.004), 0.007, 0.007, mat('capbtn', color=lin, rough=0.9), r2=0.004, n=12, name='capbtn')
     bv, bf = [], []
-    for k in range(13):                                                        # the brim: a curved half-moon out front
-        a = math.radians(48 + 84 * k / 12) + brim_turn
-        for rr, zz in ((R * 1.0, 0.0), (R * 1.0 + 0.075, -0.014 - 0.008 * math.sin(math.radians(48 + 84 * k / 12)))):
-            bv.append((cen.x + rr * math.cos(a) * 0.92, cen.y + rr * math.sin(a) * 1.1, cen.z + zz))
-    for k in range(12): bf.append((2 * k, 2 * k + 2, 2 * k + 3, 2 * k + 1))
-    me2 = bpy.data.meshes.new('brim'); me2.from_pydata(bv, [], bf); me2.materials.append(m)
+    for k in range(17):                                                        # the brim: a curved half-moon out front, its edge bent down
+        a = math.radians(42 + 96 * k / 16) + brim_turn; s_ = math.sin(math.radians(42 + 96 * k / 16))
+        for rr, zz in ((R * 0.98, 0.0), (R + 0.04, -0.008 - 0.004 * s_), (R + 0.078, -0.018 - 0.012 * s_ - 0.01 * (1 - s_))):
+            bv.append((cen.x + rr * math.cos(a) * 0.93, cen.y + rr * math.sin(a) * 1.1, cen.z + zz))
+    for k in range(16):
+        for r_ in range(2): bf.append((3 * k + r_, 3 * k + 3 + r_, 3 * k + 4 + r_, 3 * k + 1 + r_))
+    me2 = bpy.data.meshes.new('brim'); me2.from_pydata(bv, [], bf); me2.materials.append(mat('capbrim', color=lin, rough=0.9))
+    for p_ in me2.polygons: p_.use_smooth = True
     brim = bpy.data.objects.new('brim', me2); bpy.context.scene.collection.objects.link(brim)
-    s_ = brim.modifiers.new('s', 'SOLIDIFY'); s_.thickness = 0.004
-    out = [dome, brim]
+    s_ = brim.modifiers.new('s', 'SOLIDIFY'); s_.thickness = 0.005; s_.offset = 1.0
+    under = [(x_, y_, z_ - 0.0004) for x_, y_, z_ in bv]
+    me3 = bpy.data.meshes.new('undervisor'); me3.from_pydata(under, [], [tuple(reversed(f_)) for f_ in bf]); me3.materials.append(mat('undervisor', color=(0.12, 0.17, 0.12), rough=0.95))
+    uvz = bpy.data.objects.new('undervisor', me3); bpy.context.scene.collection.objects.link(uvz)
+    out = [dome, brim, btn, uvz]
+    if sticker:                                                                # the sticker, left on, on the brim's top right
+        a = math.radians(70) + brim_turn; rr = R + 0.045; sc_ = Vector((cen.x + rr * math.cos(a) * 0.93, cen.y + rr * math.sin(a) * 1.1, cen.z - 0.006))
+        st = cylinder((0, 0, 0), 0.011, 0.0012, mat('sticker', color=(0.72, 0.52, 0.16), rough=0.25, metal=0.85), n=20, name='sticker')
+        st.rotation_euler = (math.radians(-14), 0, 0); st.location = sc_; out.append(st)
+    tip_back = Matrix.Translation(cen) @ Matrix.Rotation(math.radians(-9), 4, 'X') @ Matrix.Translation(-cen)   # worn a little back: the face shows
     for o in out:
+        o.data.transform(tip_back @ o.matrix_basis); o.matrix_basis.identity()
         vg = o.vertex_groups.new(name='head'); vg.add(list(range(len(o.data.vertices))), 1.0, 'REPLACE')
-        md = o.modifiers.new('arm', 'ARMATURE'); md.object = h.rig
-    if h.hair: h.hair.hide_render = True                                       # the cap sits where the hair would show
-    for o in bpy.data.objects:
-        if o.name.startswith(h.c['name'] + '_cards'): o.hide_render = True
+        md = o.modifiers.new('arm', 'ARMATURE'); md.object = h.rig; o.parent = h.rig; o.matrix_parent_inverse.identity()
+    # the hair: cut away under the crown (it would poke through), kept below the band at the sides and the back
+    inside = lambda p_: (((p_.x - cen.x) / (R * 0.93 + 0.004)) ** 2 + ((p_.y - cen.y) / (R * 1.1 + 0.004)) ** 2 + ((p_.z - cen.z) / (R * 0.9 + 0.004)) ** 2 < 1.0 and p_.z > cen.z - 0.004)
+    for o in list(bpy.data.objects):
+        if o.name.startswith(h.c['name'] + '_cards') or (h.hair is not None and o == h.hair):
+            import bmesh
+            bm = bmesh.new(); bm.from_mesh(o.data)
+            if o.name.startswith(h.c['name'] + '_cards'):
+                kill = [f_ for f_ in bm.faces if any(inside(v_.co) or v_.co.z > cen.z + 0.002 for v_ in f_.verts)]
+            else:
+                kill = [f_ for f_ in bm.faces if all(v_.co.z > cen.z + 0.006 for v_ in f_.verts)]
+            bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(o.data); bm.free()
     return out
 
 
