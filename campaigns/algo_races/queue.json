@@ -268,9 +268,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-be114f11-c841-42a2-9a0b-4656751cf1d4",
           "last_error": null,
           "scheduled_for": "2026-12-17T19:02:00-05:00"
         }
@@ -279,7 +279,7 @@
         "instagram": "big O, but you can hear it\nsorting visualized · algorithms · coding · computer science\n🎧 Suspended – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nlink in bio to stream Suspended"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
