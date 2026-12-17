@@ -2,6 +2,10 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-17: a model reply the rules reject (judging a guess, code, asks) now becomes a plain thanks + the song line
+  instead of leaving the comment unanswered (Dylan: "there are other comments to reply to still"). Only the model's
+  SKIP (spam, hate, bots) leaves one unanswered.
+
 - 2026-12-17: reply song line reads "🎧 the song is Talk by @close__quarters" (Dylan: just the name isn't clear enough).
 
 - 2026-12-17: replies answer far more (Dylan: "why only 10"): every comment goes to the model (was 60%), 12/hour and
