@@ -696,3 +696,52 @@ film's liveliest clip (index `motion`), never one the page has shown (CQ_USED; t
   vignette, gate weave with a jolt on the kick, a 3-frame splice flash on each cut. Loops into frame 0.
 - `CQ_FOOTAGE_NOPULL=1` reads only studio/footage/cache. Captions captions/years.txt; keywords `years`.
   tests/test_years.py.
+
+## listen (retro.vibes.arcade; live 2026-12-16, 1 a night, experiment; Dylan: "That one's great!")
+
+"talk by close quarters on every retro device": the song cut on bars, every two bars (one for slow songs) a new device
+in its own PS2-era 3D set, and the audio of that stretch **really processed** to sound like that device. Review and
+the PS2 checklist every frame is held to: [[reviews/2026-12-16-retro-listen]] (old GTA / Tony Hawk / Bully, not flat
+low-poly: Dylan rejected that look twice).
+
+- Files: `studio/listen_video.py` (plan on bars, audio, HUD and words, encode), `studio/listen/render.py` (Blender,
+  streaming one PNG a frame, deleted as read), `studio/listen/rooms.py` (the sets), `studio/listen/ps2kit.py` (meshes
+  with chamfers, baked vertex light, fog node group, additive star coronas, blob shadows), `studio/listen/textures.py`
+  (muddy photo-like procedural textures; `python studio/listen/textures.py /tmp/tex.png` draws them all),
+  `studio/listen/fx.py` (the devices' sound), `studio/ps2look.py` (bloom, 35% trails, warm San Andreas haze, ordered
+  dither, smooth upscale: reusable by nyc.daily.aesthetic).
+- Sets: `vinyl` (bedroom at night: turntable with dust cover, tonearm, amp with VU needles, speakers pumping, shelves of
+  single records and tapes, rain on the window, cat, steaming mug, string lights), `boombox` (brownstone stoop in orange
+  smog: cones with grille bars, EQ display, tuning dial, traffic, manhole steam, pigeons), `walkman` (night bus:
+  moquette seats, straps swinging, city sliding past, tape case with J-card), `car` (tape deck in the dash at night,
+  wipers, rain, street lights rushing, gear stick, vents, door speakers), `jukebox` (diner: bubble tubes cycling,
+  records turning, neon, stools, booths, fan), `handheld` (bedroom floor: the console's screen redrawn every frame as a
+  4-green EQ, CRT, cartridges, comics, cube).
+- Sound (`fx.DEVICES`): filters (drawn in the HUD as the device's frequency response with the live spectrum) plus
+  character: drive, wow/flutter, crackle and pops, hiss, bit/sample-rate crush, mono, a room, AM fading, a Discman skip,
+  and an intro sound (needle drop, play click, radio tuning). Levels are matched in K-weighted loudness (LUFS-style,
+  `fx.loud`) so the cut is the change, not volume; 30 ms crossfades. 2026-12-16, Dylan on the sample: "very close but
+  the EQing needs to be stronger": vinyl 40 Hz-10 kHz, loud crackle, slow wow; car +10 dB under 120 Hz, cut above
+  6 kHz, rain and road audible; jukebox mono 150 Hz-6 kHz, mid bump, short room; Walkman 120 Hz-9 kHz, audible wow and
+  flutter, hiss; boombox mono 200 Hz-5 kHz, pushed mids, hard clipping, slapback; handheld 400 Hz-4 kHz, 4-bit/8 kHz,
+  buzz. He also asked for smaller text: the title block is ~60% of its first size, the device line ~65%.
+  Also defined, no set yet: radio, discman, tv, phone, gramophone, now (the master untouched).
+- Render: Cycles, one sample a pixel, near-zero box filter, emission-only materials (texture x baked vertex light,
+  fogged by camera distance): ~0.3 s a frame at 432x768 on 2 cores, a 24 s video in ~2.5 min here. Needs bpy
+  (studio.yml installs it when nightly.yaml has `style: lowpoly` or `style: listen`).
+- Knobs: `mode` (tour / decades: oldest device to newest), `first` (the cover's device; SUBJECT for freshness),
+  `bars` (2 / 1 a device), `count` (4 / 5 / 6 devices), `light` (night / golden: warm ambient and a low sun / snow:
+  cool ambient, pale fog outdoors, flakes falling where each set says, no rain), `grade` (sa: San Andreas warm haze /
+  vc: Vice City magenta night / cold: blue), `title` (every: "ON EVERY RETRO DEVICE" / year: "BUT IT'S 1987" (a year
+  drawn per video) / speakers: "THROUGH EVERY SPEAKER YOU GREW UP WITH"), `hud` (eq / none), plus `credit`. Exits 3
+  when fewer than four devices fit the window (join 26).
+- Variation (Dylan, 2026-12-16: "let's make sure we vary them too"): each device also draws its place per video
+  (`PLACES` in listen_video.py, written to the video's .json as `places`): vinyl bedroom or **record store** (bins,
+  sleeves up the wall, RECORDS neon, strip lights), boombox stoop or **basketball court** (chain-link fence, hoop, the
+  boombox on a bench), Walkman night bus or **park bench** (lamps, trees, bushes, pigeons), car rain or **sunset**
+  (dry, a low sun in orange haze). Not built yet (asked for): jukebox in a bowling alley, handheld in a car's back
+  seat. Camera: one of three orbits per device, drawn per section. Song windows vary across the album as nightly does.
+- Sheets: `CQ_WINDOW=23,49 python studio/listen_video.py studio/songs/talk 5 /tmp/sheet.png --frames 40,160,290`
+  (`--full` also saves each frame); `CQ_KNOBS='{"first":"boombox","mode":"decades"}'`.
+- Tests: tests/test_listen.py (devices' spectra, sections on downbeats, decades order, frame size and safe area,
+  captions clean, one real frame of every set when bpy is present).

@@ -2,9 +2,21 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: `listen` is live on retro.vibes.arcade (Dylan: "That one's great! Let's make sure we vary them too"):
+  target unpaused (experiment, 1 a night), the page posts 2 a day (style_quota brick 1, listen 1). Variation knobs:
+  count, light (night/golden/snow), grade (sa/vc/cold), title wording; alternate places per device (record store,
+  basketball court, park bench, sunset highway). Earlier the same day: stronger per-device EQ, LUFS-matched cuts,
+  smaller text.
+
 - 2026-12-17: first nightly run of the new formats: duel and hose were skipped ("too short": nightly cut 7-9 s
   windows) and years crashed (numpy seed > 2**32 from nightly's large seeds). duel/hose/spot/years joined WHOLE; every
   RandomState in years/hose/spot/pi now takes its seed mod 2**32.
+
+- 2026-12-16: retro.vibes.arcade `listen` (Dylan: "listening on different retro ways: vinyl, boombox, etc and different
+  EQing"): `studio/listen_video.py` + `studio/listen/` (six PS2-style Blender sets, per-device audio in fx.py) +
+  `studio/ps2look.py` (reusable PS2 post). Second pass after Dylan's "old GTA, not flat low-poly" note: muddy photo-like
+  textures, chamfered detailed models, 432x768 soft upscale, haze, star coronas. Target paused until he sees the
+  sample; checklist in [[reviews/2026-12-16-retro-listen]].
 
 - 2026-12-16: duel (earth.data.live), race2 (algorithm.races), hose (rubberhose.radio), spot (zoom.into.art) and years
   (vintage.media.archive, which is unpaused with years only) went live as experiments after Dylan saw the samples
