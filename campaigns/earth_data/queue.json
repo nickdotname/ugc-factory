@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-16T19:02:29.875507Z",
+  "generated_at": "2026-12-17T01:57:41.701431Z",
   "items": [
     {
-      "id": "71c3b6f3-d920-4a0d-b1f0-81676c8a2763",
-      "scheduled_for": "2026-12-16T14:25:00-05:00",
-      "rendered_at": "2026-12-16T19:02:29.875507Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-16/71c3b6f3-d920-4a0d-b1f0-81676c8a2763.mp4",
-      "caption": "this many things are orbiting us\nsatellites in orbit · celestrak · orbital mechanics · data visualization\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "id": "175b81dc-ccd1-4d8a-979e-a343faef7775",
+      "scheduled_for": "2026-12-16T22:12:30-05:00",
+      "rendered_at": "2026-12-17T01:57:41.701431Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-17/175b81dc-ccd1-4d8a-979e-a343faef7775.mp4",
+      "caption": "the sky above the sky\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps",
       "title": null,
       "parts": {
-        "hook": "hook_12.mp4",
+        "hook": "hook_16.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.456,
-        "anchor_y": 0.579,
+        "anchor_x": 0.709,
+        "anchor_y": 0.411,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -28,42 +28,77 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "notta_problem",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {
-        "kw": "line"
+        "kw": "none"
       },
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c98df6d4-bb7f-4cc7-832b-b409485ee941",
-          "last_error": null,
-          "scheduled_for": "2026-12-16T18:05:00-05:00"
-        }
-      ],
+      "cover_at_ms": 4000,
+      "posts": [],
       "captions": {
-        "instagram": "this many things are orbiting us\nsatellites in orbit · celestrak · orbital mechanics · data visualization\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nNotta Problem is out now. link in bio to stream it"
+        "instagram": "the sky above the sky\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "226d1153-2eae-45d5-84e4-c10db092f3e2",
-      "scheduled_for": "2026-12-16T16:15:00-05:00",
-      "rendered_at": "2026-12-16T19:02:29.875507Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-16/226d1153-2eae-45d5-84e4-c10db092f3e2.mp4",
-      "caption": "one half at a time, then every beat, then a freeze\n🎧 Won't Be the Same Again – @close__quarters #dataviz #earth #space #maps #rhythm",
+      "id": "c42ee42a-e377-4684-a7f2-d55e922103b4",
+      "scheduled_for": "2026-12-17T12:35:00-05:00",
+      "rendered_at": "2026-12-17T01:57:41.701431Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-17/c42ee42a-e377-4684-a7f2-d55e922103b4.mp4",
+      "caption": "the freeze is where you find out who was listening\n🎧 Won't Be the Same Again – @close__quarters #dataviz #earth #space #maps #rhythm",
+      "title": null,
+      "parts": {
+        "hook": "hook_14.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.299,
+        "anchor_y": 0.603,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Won't Be the Same Again — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {
+        "instagram": "the freeze is where you find out who was listening\n🎧 Won't Be the Same Again – @close__quarters #dataviz #earth #space #maps #rhythm\n\nWon't Be the Same Again is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "09f8c9ec-8621-4a5d-b4c6-ea3a901a52b4",
+      "scheduled_for": "2026-12-17T13:57:30-05:00",
+      "rendered_at": "2026-12-17T01:57:41.701431Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-17/09f8c9ec-8621-4a5d-b4c6-ea3a901a52b4.mp4",
+      "caption": "each lap crosses the equator about 23 degrees further west\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps",
       "title": null,
       "parts": {
         "hook": "hook_13.mp4",
@@ -73,8 +108,145 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.55,
-        "anchor_y": 0.726,
+        "anchor_x": 0.495,
+        "anchor_y": 0.613,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Notta Problem by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {},
+      "cover_at_ms": 6500,
+      "posts": [],
+      "captions": {
+        "instagram": "each lap crosses the equator about 23 degrees further west\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Notta Problem"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "05cc7e02-e0b9-4d2d-a6d9-b77772740360",
+      "scheduled_for": "2026-12-17T15:20:00-05:00",
+      "rendered_at": "2026-12-17T01:57:41.701431Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-17/05cc7e02-e0b9-4d2d-a6d9-b77772740360.mp4",
+      "caption": "pick a half before it starts switching\n🎧 Evil Close Quarters – @close__quarters #dataviz #earth #space #maps #rhythm",
+      "title": null,
+      "parts": {
+        "hook": "hook_13.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.272,
+        "anchor_y": 0.705,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 14000,
+      "posts": [],
+      "captions": {
+        "instagram": "pick a half before it starts switching\n🎧 Evil Close Quarters – @close__quarters #dataviz #earth #space #maps #rhythm\n\nstream Evil Close Quarters: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "a6a7d737-ae04-4da4-be51-6ff44280a84d",
+      "scheduled_for": "2026-12-17T16:42:30-05:00",
+      "rendered_at": "2026-12-17T01:57:41.701431Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-17/a6a7d737-ae04-4da4-be51-6ff44280a84d.mp4",
+      "caption": "every active satellite, where it was when this was made\nsatellites · satellite tracking · orbits · space\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_14.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.605,
+        "anchor_y": 0.674,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 6500,
+      "posts": [],
+      "captions": {
+        "instagram": "every active satellite, where it was when this was made\nsatellites · satellite tracking · orbits · space\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nNotta Problem is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "0cb8f8b1-e87b-49f0-8bbf-c30308bec9fb",
+      "scheduled_for": "2026-12-17T18:05:00-05:00",
+      "rendered_at": "2026-12-17T01:57:41.701431Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-17/0cb8f8b1-e87b-49f0-8bbf-c30308bec9fb.mp4",
+      "caption": "the map, one state on every beat\n[us map] [states] [map of the united states] [data visualization]\n🎧 Evil Close Quarters – @close__quarters #dataviz #maps #usa #mapping #datavisualization",
+      "title": null,
+      "parts": {
+        "hook": "hook_15.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.25,
+        "anchor_y": 0.558,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -85,30 +257,67 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "wont_be_the_same_again",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Won't Be the Same Again by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {},
+      "first_comment": "song: Evil Close Quarters by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
       "cover_at_ms": 12500,
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-7c9425c0-1045-4e76-baa4-22f4fcc146dc",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T18:05:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "one half at a time, then every beat, then a freeze\n🎧 Won't Be the Same Again – @close__quarters #dataviz #earth #space #maps #rhythm\n\nlink in bio to stream Won't Be the Same Again"
+        "instagram": "the map, one state on every beat\n[us map] [states] [map of the united states] [data visualization]\n🎧 Evil Close Quarters – @close__quarters #dataviz #maps #usa #mapping #datavisualization\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "949aaabc-1fb2-496e-aa31-25fbdd243cfc",
+      "scheduled_for": "2026-12-17T19:27:30-05:00",
+      "rendered_at": "2026-12-17T01:57:41.701431Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-17/949aaabc-1fb2-496e-aa31-25fbdd243cfc.mp4",
+      "caption": "one day of the space station, every lap\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_14.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.46,
+        "anchor_y": 0.287,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {
+        "instagram": "one day of the space station, every lap\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Evil Close Quarters: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

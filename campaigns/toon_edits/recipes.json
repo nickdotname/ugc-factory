@@ -41,6 +41,27 @@
     "both",
     "none"
    ]
+  },
+  "hose": {
+   "tint": [
+    "sepia",
+    "mono",
+    "twostrip"
+   ],
+   "stage": [
+    "hills",
+    "theatre"
+   ],
+   "lead": [
+    "drum",
+    "horn"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
   }
  },
  "nightly": [
@@ -4937,6 +4958,154 @@
     ]
    ],
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "talk",
+   "file": "talk_s02_hose_125802.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "hose",
+   "seed": 125802,
+   "window": [
+    45.76,
+    68.23
+   ],
+   "plan": {
+    "seconds": 18.0
+   },
+   "knobs": {
+    "tint": "sepia",
+    "stage": "hills",
+    "lead": "drum",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.87,
+    "bass": 0.77,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_toon_301709.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "toon",
+   "seed": 301709,
+   "window": [
+    30.35,
+    37.11
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat",
+    "punch": "kick",
+    "stutter": "on",
+    "wash": "ink",
+    "frame": "tv",
+    "caption": "hook",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.91,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:6215_Bobby_Bumps_Starts_for_School_01_21_57_20",
+    "silent:DieAbenteuerDesPrinzenAchmedVOSELotteReiniger1926",
+    "silent:oabobby-bumps-startsfor-school"
+   ],
+   "segments": [
+    [
+     "silent:oabobby-bumps-startsfor-school",
+     200.03,
+     201.27
+    ],
+    [
+     "silent:DieAbenteuerDesPrinzenAchmedVOSELotteReiniger1926",
+     705.87,
+     706.7
+    ],
+    [
+     "silent:oabobby-bumps-startsfor-school",
+     127.0,
+     127.83
+    ],
+    [
+     "silent:DieAbenteuerDesPrinzenAchmedVOSELotteReiniger1926",
+     3279.13,
+     3279.93
+    ],
+    [
+     "silent:6215_Bobby_Bumps_Starts_for_School_01_21_57_20",
+     298.77,
+     299.6
+    ],
+    [
+     "silent:DieAbenteuerDesPrinzenAchmedVOSELotteReiniger1926",
+     1647.83,
+     1648.67
+    ],
+    [
+     "silent:6215_Bobby_Bumps_Starts_for_School_01_21_57_20",
+     189.73,
+     190.57
+    ],
+    [
+     "silent:oabobby-bumps-startsfor-school",
+     126.97,
+     127.77
+    ],
+    [
+     "silent:oabobby-bumps-startsfor-school",
+     200.1,
+     200.93
+    ],
+    [
+     "silent:oabobby-bumps-startsfor-school",
+     200.13,
+     200.97
+    ],
+    [
+     "silent:6215_Bobby_Bumps_Starts_for_School_01_21_57_20",
+     298.87,
+     299.67
+    ],
+    [
+     "silent:oabobby-bumps-startsfor-school",
+     127.0,
+     127.83
+    ],
+    [
+     "silent:oabobby-bumps-startsfor-school",
+     126.97,
+     127.8
+    ],
+    [
+     "silent:DieAbenteuerDesPrinzenAchmedVOSELotteReiniger1926",
+     3279.13,
+     3279.93
+    ],
+    [
+     "silent:oabobby-bumps-startsfor-school",
+     199.6,
+     200.43
+    ]
+   ],
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -4962,10 +5131,18 @@
     "card": 4.0
    },
    "caption": {
-    "words": 0.0,
+    "words": 4.0,
     "hook": 3.0,
     "none": 0.0
    },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
+   }
+  },
+  "hose": {
    "credit": {
     "persistent": 2.0,
     "end": 2.0,
@@ -5009,6 +5186,27 @@
     "none",
     "hit",
     "punch"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  },
+  "hose": {
+   "tint": [
+    "sepia",
+    "mono",
+    "twostrip"
+   ],
+   "stage": [
+    "hills",
+    "theatre"
+   ],
+   "lead": [
+    "drum",
+    "horn"
    ],
    "credit": [
     "persistent",

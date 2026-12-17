@@ -1,515 +1,6 @@
 {
-  "generated_at": "2026-12-16T19:09:06.193511Z",
+  "generated_at": "2026-12-17T01:58:59.621945Z",
   "items": [
-    {
-      "id": "345ba912-121e-4918-8d9d-d37db799751b",
-      "scheduled_for": "2026-12-16T12:20:00-05:00",
-      "rendered_at": "2026-12-16T15:30:37.250826Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/345ba912-121e-4918-8d9d-d37db799751b.mp4",
-      "caption": "the screen shows one thing. the rest is you\n🎧 Full Ride – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.485,
-        "anchor_y": 0.475,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "full_ride",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Full Ride — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 1500,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-305ec28a-1092-4717-a13c-ed1ab1ba4a1a",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T17:24:36.923076-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the screen shows one thing. the rest is you\n🎧 Full Ride – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Full Ride"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "b0a7c0e3-976a-476e-acdd-0bf6da9b2b34",
-      "scheduled_for": "2026-12-16T13:15:00-05:00",
-      "rendered_at": "2026-12-16T15:30:37.250826Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/b0a7c0e3-976a-476e-acdd-0bf6da9b2b34.mp4",
-      "caption": "two people watching the same screen can see two different things here\nspinning illusion · bistable illusion · ambiguous rotation · optical illusion\n🎧 Suspended – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_11.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.379,
-        "anchor_y": 0.672,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "suspended",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Suspended, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 1500,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-360e470c-780e-4013-8f6f-f7f73d0a53c2",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T19:06:09.230768-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "two people watching the same screen can see two different things here\nspinning illusion · bistable illusion · ambiguous rotation · optical illusion\n🎧 Suspended – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Suspended: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "c195270c-3140-4dbd-ab87-4a40713412b4",
-      "scheduled_for": "2026-12-16T14:10:00-05:00",
-      "rendered_at": "2026-12-16T00:33:54.366058Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/c195270c-3140-4dbd-ab87-4a40713412b4.mp4",
-      "caption": "the ball does the same thing every time. only the shadow changes\n🎧 Talk – @close__quarters #opticalillusion #illusion #depthperception #creativecoding #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_14.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.462,
-        "anchor_y": 0.352,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Talk by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {},
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e477e100-b2a5-4153-b464-9212cba85f69",
-          "last_error": null,
-          "scheduled_for": "2026-12-16T19:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the ball does the same thing every time. only the shadow changes\n🎧 Talk – @close__quarters #opticalillusion #illusion #depthperception #creativecoding #brainteaser\n\nTalk is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "9c64e250-7eff-4444-88bb-9d30101562c3",
-      "scheduled_for": "2026-12-16T14:52:18.461538-05:00",
-      "rendered_at": "2026-12-16T19:09:06.193511Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/9c64e250-7eff-4444-88bb-9d30101562c3.mp4",
-      "caption": "pick a half before it starts switching\n🎧 Full Ride – @close__quarters #opticalillusion #illusion #rhythm #brainteaser #creativecoding",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.479,
-        "anchor_y": 0.403,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "full_ride",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Full Ride by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {},
-      "cover_at_ms": 9500,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c65d4f42-fb08-442d-8db5-e4b83bf56064",
-          "last_error": null,
-          "scheduled_for": "2026-12-16T20:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "pick a half before it starts switching\n🎧 Full Ride – @close__quarters #opticalillusion #illusion #rhythm #brainteaser #creativecoding\n\nFull Ride is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "06d38052-5050-49e0-a828-3dd64a2489fb",
-      "scheduled_for": "2026-12-16T15:05:00-05:00",
-      "rendered_at": "2026-12-16T15:30:37.250826Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/06d38052-5050-49e0-a828-3dd64a2489fb.mp4",
-      "caption": "no tricks in the edit. the trick is in your head\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.401,
-        "anchor_y": 0.711,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Myth of Sisyphus by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 2000,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-0f0e1577-8634-4850-a885-d26530c0d930",
-          "last_error": null,
-          "scheduled_for": "2026-12-16T21:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "no tricks in the edit. the trick is in your head\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nMyth of Sisyphus is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "e3f91dff-62fd-4e62-9bde-781d48ce05c7",
-      "scheduled_for": "2026-12-16T16:00:00-05:00",
-      "rendered_at": "2026-12-16T15:30:37.250826Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/e3f91dff-62fd-4e62-9bde-781d48ce05c7.mp4",
-      "caption": "look at it again. it can flip while you watch\noptical illusions · visual perception · psychology · illusion\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_11.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.417,
-        "anchor_y": 0.574,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 7500,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": null,
-          "scheduled_for": null
-        }
-      ],
-      "captions": {
-        "instagram": "look at it again. it can flip while you watch\noptical illusions · visual perception · psychology · illusion\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Prologue: Before"
-      },
-      "titles": {},
-      "status": "cancelled",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "7b2d867e-980d-4154-8261-eea74921ec12",
-      "scheduled_for": "2026-12-16T16:55:00-05:00",
-      "rendered_at": "2026-12-16T15:30:37.250826Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/7b2d867e-980d-4154-8261-eea74921ec12.mp4",
-      "caption": "try to see it the other way. now try to stop\noptical illusion · visual illusion · perception · illusions\n🎧 Fixation – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.652,
-        "anchor_y": 0.481,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "fixation",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Fixation, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": null,
-          "scheduled_for": null
-        }
-      ],
-      "captions": {
-        "instagram": "try to see it the other way. now try to stop\noptical illusion · visual illusion · perception · illusions\n🎧 Fixation – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Fixation: link in bio"
-      },
-      "titles": {},
-      "status": "cancelled",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "e81cebe7-65ec-4b13-a532-c17543b089fa",
-      "scheduled_for": "2026-12-16T17:50:00-05:00",
-      "rendered_at": "2026-12-16T15:30:37.250826Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/e81cebe7-65ec-4b13-a532-c17543b089fa.mp4",
-      "caption": "is it doing what you think it is doing?\noptical illusions · visual perception · psychology · illusion\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_19.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.472,
-        "anchor_y": 0.666,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Evil Close Quarters by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 3500,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": null,
-          "scheduled_for": null
-        }
-      ],
-      "captions": {
-        "instagram": "is it doing what you think it is doing?\noptical illusions · visual perception · psychology · illusion\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nEvil Close Quarters is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "cancelled",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "0f15577b-d77f-480f-a9a6-657ca8d88686",
-      "scheduled_for": "2026-12-16T18:45:00-05:00",
-      "rendered_at": "2026-12-16T15:30:37.250826Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/0f15577b-d77f-480f-a9a6-657ca8d88686.mp4",
-      "caption": "it is doing exactly one thing. count how many you see\n[ames window] [rotating trapezoid] [optical illusion] [perception]\n🎧 Hair of the Dog – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.34,
-        "anchor_y": 0.587,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "hair_of_the_dog",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Hair of the Dog — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 1500,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-339e0983-1ffa-4636-9bf1-d3aee0727841",
-          "last_error": null,
-          "scheduled_for": "2026-12-16T22:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "it is doing exactly one thing. count how many you see\n[ames window] [rotating trapezoid] [optical illusion] [perception]\n🎧 Hair of the Dog – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Hair of the Dog"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "1e8e4862-94da-4aef-ae84-86bf6e15e79b",
       "scheduled_for": "2026-12-16T19:40:00-05:00",
@@ -613,6 +104,51 @@
       ],
       "captions": {
         "instagram": "the grain inside the letters drifts up, everything else drifts down. that is all it is\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "a0e8aa35-37b9-49ab-a71d-860da421d2d9",
+      "scheduled_for": "2026-12-16T21:20:00-05:00",
+      "rendered_at": "2026-12-17T01:58:59.621945Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-17/a0e8aa35-37b9-49ab-a71d-860da421d2d9.mp4",
+      "caption": "the pattern repeats every few centimetres, except where the shape is. that one difference is what your eyes turn into depth\n🎧 Full Ride – @close__quarters #magiceye #stereogram #opticalillusion #hiddenimage #3dart",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.27,
+        "anchor_y": 0.542,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "full_ride",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Full Ride — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 5500,
+      "posts": [],
+      "captions": {
+        "instagram": "the pattern repeats every few centimetres, except where the shape is. that one difference is what your eyes turn into depth\n🎧 Full Ride – @close__quarters #magiceye #stereogram #opticalillusion #hiddenimage #3dart\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
       "status": "pending",

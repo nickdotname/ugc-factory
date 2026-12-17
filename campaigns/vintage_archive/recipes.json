@@ -55,6 +55,23 @@
     "fine",
     "brush"
    ]
+  },
+  "years": {
+   "tint": [
+    "sepia",
+    "silver",
+    "cyan"
+   ],
+   "gate": [
+    "strip",
+    "card"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
   }
  },
  "nightly": [
@@ -735,6 +752,149 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "talk",
+   "file": "talk_s04_years_914336.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "years",
+   "seed": 914336,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": {
+    "years": [
+     1905,
+     1916,
+     1917,
+     1920,
+     1921,
+     1923,
+     1924,
+     1925,
+     1926,
+     1928,
+     1929
+    ],
+    "seconds": 17.2
+   },
+   "knobs": {
+    "tint": "silver",
+    "gate": "strip",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "loc:2006641958",
+    "silent:the-rink-1916_202304",
+    "silent:TheAdventurer1917",
+    "silent:6411_Girl_Who_Found_Herself_The_01_27_40_14",
+    "silent:silent-never-weaken",
+    "silent:ptp_rhythmus-21-aka-film_hans-richter_mkv_x264_702x480_193327",
+    "silent:BalletMcanique",
+    "silent:my-movie_202208",
+    "silent:man-ray-emak-bakia-1927",
+    "silent:steamboat_bill_ipod",
+    "silent:Californ1929"
+   ],
+   "segments": [
+    [
+     "loc:2006641958",
+     552.15,
+     553.51
+    ],
+    [
+     "silent:the-rink-1916_202304",
+     1243.03,
+     1245.0
+    ],
+    [
+     "silent:TheAdventurer1917",
+     253.65,
+     254.61
+    ],
+    [
+     "silent:6411_Girl_Who_Found_Herself_The_01_27_40_14",
+     621.95,
+     623.91
+    ],
+    [
+     "silent:silent-never-weaken",
+     317.16,
+     318.16
+    ],
+    [
+     "silent:ptp_rhythmus-21-aka-film_hans-richter_mkv_x264_702x480_193327",
+     134.11,
+     136.08
+    ],
+    [
+     "silent:BalletMcanique",
+     127.75,
+     128.71
+    ],
+    [
+     "silent:my-movie_202208",
+     2220.84,
+     2222.81
+    ],
+    [
+     "silent:man-ray-emak-bakia-1927",
+     175.65,
+     176.65
+    ],
+    [
+     "silent:steamboat_bill_ipod",
+     747.26,
+     749.22
+    ],
+    [
+     "silent:Californ1929",
+     147.79,
+     149.85
+    ]
+   ],
+   "clip": "hook_02.mp4"
   }
- ]
+ ],
+ "offers": {
+  "years": {
+   "tint": [
+    "sepia",
+    "silver",
+    "cyan"
+   ],
+   "gate": [
+    "strip",
+    "card"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  }
+ },
+ "odds": {
+  "years": {
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
+   }
+  }
+ }
 }

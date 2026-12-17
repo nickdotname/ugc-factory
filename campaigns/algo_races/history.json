@@ -1858,6 +1858,119 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-17T01:56:55.873225Z",
+      "item_id": "823318af-f86e-4f83-af5d-d6170513b096",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the gap at the end is the whole lesson\n🎧 Full Ride – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "creative": "full_ride",
+      "captions": {
+        "instagram": "the gap at the end is the whole lesson\n🎧 Full Ride – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Full Ride: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.581,
+        "anchor_y": 0.497,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-17T01:56:55.873225Z",
+      "item_id": "6c8c2da6-2c27-4176-aa24-eb33b73a4e3f",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "left gets one part of the song, right gets another. then they trade\n🎧 Evil Close Quarters – @close__quarters #algorithms #computerscience #coding #visualization #rhythm",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "left gets one part of the song, right gets another. then they trade\n🎧 Evil Close Quarters – @close__quarters #algorithms #computerscience #coding #visualization #rhythm\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.311,
+        "anchor_y": 0.672,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-7267df72-135f-4894-8a52-49e185cf718c",
+      "post_ids": {
+        "races_ig": "igo-7267df72-135f-4894-8a52-49e185cf718c"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-17T01:56:55.873225Z",
+      "item_id": "0d4c3bf0-d998-4a2d-aa9f-954b1b30db93",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "same clock, same number of steps. very different answers\n🎧 Prologue: Before – @close__quarters #algorithms #math #computerscience #coding #programming",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "same clock, same number of steps. very different answers\n[digits of pi] [pi approximation] [infinite series] [math]\n🎧 Prologue: Before – @close__quarters #algorithms #math #computerscience #coding #programming\n\nlink in bio to stream Prologue: Before"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.515,
+        "anchor_y": 0.366,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-b4e97c97-6f14-41d7-9f4a-aa110fb7670d",
+      "post_ids": {
+        "races_ig": "igo-b4e97c97-6f14-41d7-9f4a-aa110fb7670d"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
     }
   ]
 }

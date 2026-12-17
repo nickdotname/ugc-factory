@@ -14,7 +14,7 @@ Back to [[README]]. Source of truth: `accounts.yaml` (channels) and `campaigns/*
 | @ascii.terminal.dreams | ascii_ig | ascii_art | **cover_ascii 3** (lit 3D scenes in 120 x 60 letters with their code, studio/cover_ascii_video.py; 2 since 2026-12-08, 3 since 12-09) + ascii 2 (the pixel worlds and the galaxy) | 5 | 12–23 |
 | @physics.bounce.lab | physics_ig | physics_sims | physics (needs the song's Ableton hits), + marble trial | 5 (nightly: fluid 4, stopit 1, physics 1 since 2026-11-29; + marble 1 trial, + smoke 1 seasonal from 2026-12-13; both post as trial reels since 2026-12-15) | 12–23 |
 | @earth.data.live | earth_ig | earth_data | earth (captions by scene: captions/earth-<scene>.txt) | 5 (flights 3, quakes 1, satellites 1; short or tight cuts) | 12–23 |
-| @retro.vibes.arcade | retro_ig | retro_arcade | retro (Kaggle-made PS2 clips) | **paused** 2026-11-27 (review) | — |
+| @retro.vibes.arcade | retro_ig | retro_arcade | brick (pixel brick breaker) + **listen** (the song on every retro device, PS2 3D, since 2026-12-16); the Kaggle PS2 clips stay off | **2** since 2026-12-16 (style_quota brick 1, listen 1) | 12-23 |
 | @rocket.league.lit | rocket_ig | rocket_league | rocket (our own clips) | 3 | 12–23 |
 | @vintage.media.archive | vintage_ig | vintage_archive | vintage (pre-1931 films as old prints) | **paused** 2026-11-27 (review; originality notice) | — |
 | @nyc.daily.aesthetic ("Daily NYC Memes & Culture") | nyc_ig | nyc_daily | nyc (city walk, memes, then/now, facts) | **1** since 2026-12-06 (2 before) | 12–23 |

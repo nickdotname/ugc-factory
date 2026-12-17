@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T19:14:06.623774Z",
+  "generated_at": "2026-12-17T01:59:27.703849Z",
   "items": [
     {
       "id": "9fd70201-4983-488d-acf9-1b9ab39598d0",
@@ -449,61 +449,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "0741846a-8404-4187-aa65-2ad6dc2f3b47",
-      "scheduled_for": "2026-12-16T15:40:00-05:00",
-      "rendered_at": "2026-12-16T19:14:06.623774Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-16/0741846a-8404-4187-aa65-2ad6dc2f3b47.mp4",
-      "caption": "only move when your side is lit. the sound decides who goes\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
-      "title": null,
-      "parts": {
-        "hook": "hook_11.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.579,
-        "anchor_y": 0.266,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Won't Be the Same Again. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {},
-      "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b91a7bc1-f573-4c68-b585-e7b3d8693130",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T12:55:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "only move when your side is lit. the sound decides who goes\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nlink in bio to stream Won't Be the Same Again"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
