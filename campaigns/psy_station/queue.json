@@ -91,12 +91,22 @@
       "first_comment": "🎧 the song is Won't Be the Same Again by @close__quarters, from their album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 11000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "psychedelic_station_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-17T16:03:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "left gets one part of the song, right gets another. then they trade\n🎧 Won't Be the Same Again – @close__quarters #psychedelicart #mandala #satisfying #generativeart #audiovisual\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -136,7 +146,17 @@
       "first_comment": "🎧 Prologue: Before – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "psychedelic_station_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "watch it twice. the second time you'll see the drums\n🎧 Prologue: Before – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nlink in bio to stream Prologue: Before"
       },
