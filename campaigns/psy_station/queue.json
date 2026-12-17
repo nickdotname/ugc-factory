@@ -152,9 +152,9 @@
         {
           "account": "psychedelic_station_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-06632739-5bda-4000-b9bb-67a6804cc4e3",
           "last_error": null,
           "scheduled_for": "2026-12-19T12:23:00-05:00"
         }
@@ -163,7 +163,7 @@
         "instagram": "the pen stops when the pendulums do\n🎧 Recess (Rewind) – @close__quarters #psychedelicart #trippy #visuals #opart #generativeart\n\nRecess (Rewind) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
