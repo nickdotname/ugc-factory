@@ -437,18 +437,18 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-18T13:37:20-05:00"
         }
       ],
       "captions": {
         "instagram": "scratch a hole in it and the same rule fills it back in. nothing remembers the old pattern\n🎧 Notta Problem – @close__quarters #turingpattern #reactiondiffusion #generativeart #simulation #mathart\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
