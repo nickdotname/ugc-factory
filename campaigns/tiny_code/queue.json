@@ -154,9 +154,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-976dde27-345e-430d-84f7-8c97e0de8fe4",
           "last_error": null,
           "scheduled_for": "2026-12-17T14:08:20-05:00"
         }
@@ -165,7 +165,7 @@
         "instagram": "math you can watch\n[code art] [generative art] [python art] [math art]\n🎧 Suspended – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nstream Suspended: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
