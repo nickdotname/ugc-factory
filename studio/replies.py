@@ -73,7 +73,7 @@ BAND = {'close_quarters_ig'}            # the band's own account doesn't tag its
 PER_RUN, PER_HOUR, PER_DAY = 3, 6, 30   # replies per account
 AI_SHARE = 0.6                          # share of other comments the model is even asked about (the rest stay unanswered)
 AI_PER_HOUR, AI_PER_DAY = 3, 12         # model-written replies per account (also count against PER_HOUR / PER_DAY)
-AI_SONG_SHARE = 1 / 3                   # model replies that also name the song
+AI_SONG_SHARE = 1.0                     # 2026-12-17 (Dylan): every reply answers AND names the song; the credit is added by code, not the model
 AI_MIN_AGE = dt.timedelta(minutes=8)    # don't answer within minutes: an instant answer reads as a bot
 AI_MODEL = 'gpt-5-mini'
 MAX_AGE = dt.timedelta(days=3)          # older comments are passed over
@@ -168,17 +168,23 @@ def asked(comment_id):
 
 
 def ai_prompt(account, caption, comment, title, song):
-    band = account in BAND or account == 'dylancantor23_ig'
-    credit = ('' if not song else
-              (' Also, naturally, mention the song%s is on our album EDUCATION, out now.' % (' (%s)' % title if title else '')) if band else
-              (' Also, naturally, mention the song is %s by @close__quarters.' % (title or 'from the album EDUCATION')))
+    """The model writes only the answer; song_credit() adds the song's name after it, so the name is always right."""
     return ('You write one Instagram comment reply as %s. The post caption: "%s". A viewer commented: "%s".\n'
-            'Reply in under 15 words, lowercase and casual like a real person, acknowledging what they actually said '
-            '(answer a question if you can, agree, joke lightly). At most one emoji. Never ask them to follow, like, '
-            'comment, share, save or tag anyone, never use hashtags or links, never say you are an AI.%s\n'
+            'Reply in under 14 words, lowercase and casual like a real person, answering or acknowledging what they actually '
+            'said (answer a question if you can, agree, joke lightly). Plain text only: no code, no code blocks, no ascii art, '
+            'no markdown, no quotes. At most one emoji. Do not mention the song or the music. If they guessed an answer to a '
+            'quiz or test, do not say whether it is right or wrong (you do not know); react to the guess instead. Never ask '
+            'them to follow, like, comment, share, save or tag anyone, never use hashtags or links, never say you are an AI.\n'
             'If the comment is spam, a bot, hateful, an argument, sexual, about self-harm, or there is nothing good to '
             'say, answer exactly SKIP.' % (VOICE.get(account, 'a page posting short videos'), str(caption or '')[:300],
-                                         str(comment or '')[:400], credit))
+                                         str(comment or '')[:400]))
+
+
+def song_credit(account, title):
+    """What follows every model reply: the song, so each answer also tells them what they are hearing."""
+    band = account in BAND or account == 'dylancantor23_ig'
+    if band: return ('🎧 %s, on EDUCATION' % title) if title else '🎧 from EDUCATION, out now'
+    return ('🎧 %s by @close__quarters' % title) if title else '🎧 @close__quarters'
 
 
 def ai_reply(account, caption, comment, title, comment_id, key):
@@ -206,7 +212,8 @@ def ai_reply(account, caption, comment, title, comment_id, key):
         else:
             text = j['choices'][0]['message']['content']
         if not _WORKS: _WORKS.append((api, model)); print('model replies via %s %s' % (api, model))
-        return clean_ai(text, song)
+        a = clean_ai(text, False)
+        return (a + ' ' + song_credit(account, title)) if a else None
     raise RuntimeError('no model answered (%s)' % last)
 
 
@@ -215,8 +222,9 @@ AI_MODELS = [AI_MODEL, 'gpt-5-nano', 'gpt-4.1-mini', 'gpt-4o-mini']
 
 
 def clean_ai(text, song=False):
-    t = ' '.join(str(text or '').strip().strip('"').split())
-    if not t or t.upper().startswith('SKIP') or len(t) > 160 or '#' in t or 'http' in t.lower(): return None
+    t = ' '.join(str(text or '').strip().strip('"').strip("'").split())
+    if not t or t.upper().startswith('SKIP') or len(t) > 140 or '#' in t or 'http' in t.lower(): return None
+    if '`' in t or any(c in t for c in '╔╗╚╝║═│─┌┐└┘') or 'print(' in t: return None    # 2026-12-17: ascii boxes and code blocks
     body = t.replace('@close__quarters', '')
     if _bait.search(body) or ('@' in body): return None      # no asks, and the only @ allowed is the band's
     if '@close__quarters' in t and not song: return None

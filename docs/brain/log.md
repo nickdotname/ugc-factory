@@ -2,6 +2,11 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-17: first 10 model replies went out (via responses gpt-4.1-mini). Fixed after reading them: every reply now
+  ends with the song added by code ("🎧 Talk by @close__quarters"; Dylan: "responding with an answer and the song name"),
+  the model no longer mentions music itself, never says a quiz guess is right or wrong (8bit.tests), and code blocks /
+  ascii boxes are rejected (ascii and tiny.code pages had answered in ``` boxes).
+
 - 2026-12-17: the brat look (text_video.py set `block`) is ON for the notes pages, 2 of every 3 cards (Dylan: "I haven't
   seen any of the new brat style font... I want to start seeing all the new stuff"); new paper `lime` (brat green, black ink).
 
