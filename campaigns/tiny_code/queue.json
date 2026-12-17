@@ -663,9 +663,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-01f1533e-8712-486b-8df5-6d62871461ad",
           "last_error": null,
           "scheduled_for": "2026-12-17T19:01:40-05:00"
         }
@@ -674,7 +674,7 @@
         "instagram": "this runs in plain python\ncreative coding · generative art · python · numpy\n🎧 Passage (Waiting) – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nPassage (Waiting) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
