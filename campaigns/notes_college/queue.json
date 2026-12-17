@@ -36,10 +36,20 @@
       "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "college_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-76a673bf-4905-4bb4-b261-d26438a05328",
+          "last_error": null,
+          "scheduled_for": "2026-12-18T12:22:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

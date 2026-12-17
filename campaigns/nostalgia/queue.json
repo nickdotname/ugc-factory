@@ -36,12 +36,22 @@
       "first_comment": "music: Talk · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 10000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nostalgia_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-48de328d-b4f4-4d13-83e8-f658db1957a5",
+          "last_error": null,
+          "scheduled_for": "2026-12-17T18:02:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "a door with no house. the light is on\n🎧 Talk – @close__quarters #liminalspaces #dreamcore #liminal #nostalgiacore #weirdcore\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -81,12 +91,22 @@
       "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nostalgia_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-56cbdd7d-7b8c-4e5f-8a32-58d5ec2b4bcd",
+          "last_error": null,
+          "scheduled_for": "2026-12-17T20:47:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the family computer, after dinner, 2003\n🎧 Prologue: Before – @close__quarters #liminalspaces #dreamcore #liminal #nostalgiacore #weirdcore\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -126,12 +146,22 @@
       "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 13000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nostalgia_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-8afb8c3d-b149-4b11-81bb-fcf5e7a2ad2e",
+          "last_error": null,
+          "scheduled_for": "2026-12-18T12:32:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "pick a half before it starts switching\n🎧 Prologue: Before – @close__quarters #liminalspaces #vhs #nostalgiacore #dreamcore #rhythm\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

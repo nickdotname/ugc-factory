@@ -103,7 +103,7 @@ def test_run_answers_questions_only_within_caps(tmp_path, monkeypatch):
 def test_hourly_cap(tmp_path, monkeypatch):
     now = dt.datetime(2026, 11, 23, 16, 0, tzinfo=dt.timezone.utc)
     ts = (now - dt.timedelta(minutes=5)).isoformat()
-    fake = FakeGraph([{"id": "c%d" % i, "text": "song?", "username": "u%d" % i, "timestamp": ts} for i in range(20)], now)
+    fake = FakeGraph([{"id": "c%d" % i, "text": "song?", "username": "u%d" % i, "timestamp": ts} for i in range(40)], now)
     monkeypatch.setattr(R, "graph", fake)
     monkeypatch.setattr(R, "STATE", str(tmp_path / "state.json"))
     monkeypatch.setattr(R, "song_titles", lambda: {})
