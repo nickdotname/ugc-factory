@@ -36,12 +36,22 @@
       "first_comment": "🎧 Evil Close Quarters by @close__quarters, off EDUCATION — save the full album in bio so it comes back",
       "caption_knobs": {},
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-a837500a-7f95-4325-b83f-8a16782a3da0",
+          "last_error": null,
+          "scheduled_for": "2026-12-18T12:30:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "solo one track. then everything plays\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -81,12 +91,22 @@
       "first_comment": "this is Won't Be the Same Again from EDUCATION (@close__quarters). save it so it finds you again",
       "caption_knobs": {},
       "cover_at_ms": 2500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-0a5821b9-b5be-4f83-8382-c3a9b4654b57",
+          "last_error": null,
+          "scheduled_for": "2026-12-18T19:50:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the session, opened up\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -126,7 +146,17 @@
       "first_comment": "Notta Problem – @close__quarters. EDUCATION is out now — save it, link in bio",
       "caption_knobs": {},
       "cover_at_ms": 6500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "how Notta Problem sounds from the inside\nNotta Problem – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nNotta Problem is out now. link in bio to stream it"
       },
