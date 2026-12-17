@@ -81,6 +81,7 @@ def test_run_answers_questions_only_within_caps(tmp_path, monkeypatch):
     monkeypatch.setattr(R, "graph", fake)
     monkeypatch.setattr(R, "STATE", str(tmp_path / "state.json"))
     monkeypatch.setattr(R, "song_titles", lambda: {"m1": "Talk"})
+    monkeypatch.setattr(R, "PER_RUN", 3); monkeypatch.setattr(R, "MAX_AGE", dt.timedelta(days=3))   # the caps this test was written for
     monkeypatch.setenv("IG_TOKEN", "x")
 
     assert R.run(now=now) == R.PER_RUN

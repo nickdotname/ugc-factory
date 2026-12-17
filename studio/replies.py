@@ -70,13 +70,13 @@ TOKENS = {'races_ig': 'IG_TOKEN_2', 'tests8_ig': 'IG_TOKEN_3', 'notes_ig': 'IG_T
 OURS = {u for _, u in ACCOUNTS.values()} | {'the.loose.change'}
 BAND = {'close_quarters_ig'}            # the band's own account doesn't tag itself
 
-PER_RUN, PER_HOUR, PER_DAY = 3, 6, 30   # replies per account
-AI_SHARE = 0.6                          # share of other comments the model is even asked about (the rest stay unanswered)
-AI_PER_HOUR, AI_PER_DAY = 3, 12         # model-written replies per account (also count against PER_HOUR / PER_DAY)
+PER_RUN, PER_HOUR, PER_DAY = 6, 15, 80  # replies per account (2026-12-17, Dylan: "why only 10, there's more comments"; was 3, 6, 30)
+AI_SHARE = 1.0                          # every comment goes to the model (it still SKIPs spam, hate, bots); was 0.6
+AI_PER_HOUR, AI_PER_DAY = 12, 70        # model-written replies per account (was 3, 12) (also count against PER_HOUR / PER_DAY)
 AI_SONG_SHARE = 1.0                     # 2026-12-17 (Dylan): every reply answers AND names the song; the credit is added by code, not the model
 AI_MIN_AGE = dt.timedelta(minutes=8)    # don't answer within minutes: an instant answer reads as a bot
 AI_MODEL = 'gpt-5-mini'
-MAX_AGE = dt.timedelta(days=3)          # older comments are passed over
+MAX_AGE = dt.timedelta(days=7)          # older comments are passed over (was 3)
 POST_AGE = dt.timedelta(days=14)        # posts older than this aren't read
 
 # ---------------------------------------------------------------- what counts as a song question
@@ -292,7 +292,9 @@ def run(dry=False, now=None):
     if not shared: print('no IG_TOKEN; nothing to do'); return 0
     now = now or dt.datetime.now(dt.timezone.utc)
     key = os.environ.get('OPENAI_API_KEY'); ai_sent = 0
-    s = load_state(); prune(s, now); titles = song_titles(); sent_total = 0; live = set(); pages = page_tokens()
+    s = load_state()
+    if s.get('v', 1) < 2: s['done'] = {}; s['seen'] = {}; s['v'] = 2   # 2026-12-17: one second look at what was passed over before the model key worked
+    prune(s, now); titles = song_titles(); sent_total = 0; live = set(); pages = page_tokens()
     read_accounts = read_posts = read_comments = 0; skipped = []     # for the one-line summary the publish log shows
     shared_dead = False                                              # the shared IG_TOKEN was refused this run
     for account, (uid, handle) in ACCOUNTS.items():
