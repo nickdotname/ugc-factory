@@ -211,6 +211,12 @@ targets:
     paused: true
     per_night: 1
     join: 20
+  - campaign: vintage_archive     # studio/years_video.py: pre-1931 film, one year a cut, our own frame and type (the page is paused too)
+    style: years
+    experiment: true
+    paused: true
+    per_night: 1
+    join: 18
   - campaign: earth_data     # studio/duel_video.py: "does your state have more X or Y?", a US map filling in on the beats
     style: duel
     experiment: true

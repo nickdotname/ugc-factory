@@ -678,3 +678,18 @@ change must move its patch by >= 13/255 on average or another is tried; patches 
   (Fraunces) and "artist, date · museum".
 - `CQ_ART_NOPULL=1` reads only what is in studio/art/cache (a cloud session cannot pull the whole library).
   Captions captions/spot.txt; keywords `spot`. tests/test_spot.py.
+
+## years (vintage.media.archive; built 2026-12-16, target paused: the page itself is paused)
+`studio/years_video.py`: the answer to the 2026-11-27 originality notice. Not an old print reposted but a sequence of
+ours cut from many: the footage library's theme `silent` (films published 1905-1930), one film per year, in year
+order, a cut every 2 beats (4 when the beat is under 0.42 s); with more cuts than years each year holds longer. Each
+film's liveliest clip (index `motion`), never one the page has shown (CQ_USED; the json's `segments`).
+- Frame: a projector gate (`gate` strip: black stock with sprocket holes; card: a cream museum mat), the picture
+  4:3 at 920 x 690 (y 612), cropped to fill. Over it a year counter (Anton, y 330-556) whose changed digits roll up
+  on each cut, clipped to its band; a header "FILM, ONE YEAR A CUT · 1905–1929"; under it a museum label with the
+  film's title (Fraunces; a trailing year stripped) and "Internet Archive / Library of Congress · public domain
+  (year)": all from footage/index.json. Credit at y 1500.
+- Grade in code: grey, an S curve, `tint` (sepia, silver, cyan like tinted stock), flicker, grain, dust, scratches,
+  vignette, gate weave with a jolt on the kick, a 3-frame splice flash on each cut. Loops into frame 0.
+- `CQ_FOOTAGE_NOPULL=1` reads only studio/footage/cache. Captions captions/years.txt; keywords `years`.
+  tests/test_years.py.

@@ -166,6 +166,7 @@ VISUAL['brick'] = 'brick_video.py'    # retro.vibes.arcade (paused page): a pixe
 VISUAL['race2'] = 'race2_video.py'  # algorithm.races: two newer races, pi (4 ways to 3.14159) and primes (trial division vs the sieve)
 VISUAL['hose'] = 'hose_video.py'    # rubberhose.radio: our own 1930s rubber-hose band (a drum and a horn player), drawn in code, on the beat
 VISUAL['spot'] = 'spot_video.py'    # zoom.into.art: spot the difference in a public-domain painting (changes made in code, circled on the beats)
+VISUAL['years'] = 'years_video.py'  # vintage.media.archive: pre-1931 film, one year a cut in year order, in our own gate with a rolling year counter and museum labels
 VISUAL['duel'] = 'duel_video.py'    # earth.data.live: "does your state have more X or Y?" (or the most of one thing), a US map filling in on the beats (data: studio/data/duel/)
 
 def lofi_cover(slug, win):
