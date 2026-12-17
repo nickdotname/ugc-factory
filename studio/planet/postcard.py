@@ -1,0 +1,298 @@
+"""Postcard moments for nycfeel (2026-12-17, after the reference reels Dylan sent: "how hong kong must feel like...",
+"how California must feel like...", the "3ddamien" story): each shot a slice of New York life in a medium or close
+shot, people filling the frame, lit like a late-PS2 / early-PS3 remaster (Cycles: soft warm key, bounce light, depth of
+field, haze), no HUD.
+
+    python studio/planet/postcard.py MOMENT OUT.png [frame]      (one still, for checking)
+
+People are studio/planet/hero.py; props here are simple solids with our textures (studio/planet/ps2tex.py), all lit
+with Principled materials.
+"""
+import math, os, random, sys
+import numpy as np
+import bpy
+from mathutils import Vector
+
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import hero as HR
+import ps2tex as TX
+
+W, H = int(os.environ.get('CQ_PC_W', '720')), int(os.environ.get('CQ_PC_H', '1280'))
+
+
+# ------------------------------------------------------------------------------------------------ render setup
+def setup(samples=40):
+    sc = bpy.context.scene; sc.render.engine = 'CYCLES'; cy = sc.cycles
+    cy.device = 'CPU'; cy.samples = samples; cy.use_denoising = True; cy.use_adaptive_sampling = True
+    cy.max_bounces = 4; cy.diffuse_bounces = 3; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
+    cy.caustics_reflective = False; cy.caustics_refractive = False; cy.blur_glossy = 1.0
+    sc.render.resolution_x, sc.render.resolution_y = W, H; sc.render.resolution_percentage = 100
+    sc.view_settings.view_transform = 'AgX' if 'AgX' in [v.identifier for v in sc.view_settings.bl_rna.properties['view_transform'].enum_items] else 'Filmic'
+    try: sc.view_settings.look = 'AgX - Medium High Contrast' if sc.view_settings.view_transform == 'AgX' else 'Medium High Contrast'
+    except TypeError: pass
+    sc.render.image_settings.file_format = 'PNG'
+    return sc
+
+
+def world(top=(0.35, 0.3, 0.26), strength=0.5):
+    w = bpy.data.worlds.new('w'); w.use_nodes = True; bg = w.node_tree.nodes['Background']
+    bg.inputs[0].default_value = (*top, 1); bg.inputs[1].default_value = strength; bpy.context.scene.world = w
+
+
+def area(loc, look, power, col=(1, 1, 1), size=1.0, shape='SQUARE', size_y=None):
+    ld = bpy.data.lights.new('a', 'AREA'); ld.energy = power; ld.color = col; ld.size = size; ld.shape = shape
+    if size_y: ld.shape = 'RECTANGLE'; ld.size_y = size_y
+    o = bpy.data.objects.new('a', ld); bpy.context.scene.collection.objects.link(o); o.location = loc
+    o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = (Vector(look) - Vector(loc)).to_track_quat('-Z', 'Y'); return o
+
+
+def point(loc, power, col=(1, 0.9, 0.7), radius=0.05):
+    ld = bpy.data.lights.new('p', 'POINT'); ld.energy = power; ld.color = col; ld.shadow_soft_size = radius
+    o = bpy.data.objects.new('p', ld); bpy.context.scene.collection.objects.link(o); o.location = loc; return o
+
+
+def camera(loc, look, lens=50, focus=None, fstop=2.8):
+    cd = bpy.data.cameras.new('c'); cam = bpy.data.objects.new('c', cd); bpy.context.scene.collection.objects.link(cam); bpy.context.scene.camera = cam
+    cd.lens = lens; cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 24.0
+    cam.location = loc; cam.rotation_mode = 'QUATERNION'; cam.rotation_quaternion = (Vector(look) - Vector(loc)).to_track_quat('-Z', 'Y')
+    if focus is not None:
+        cd.dof.use_dof = True; cd.dof.focus_distance = (Vector(focus) - Vector(loc)).length; cd.dof.aperture_fstop = fstop
+    return cam
+
+
+# ------------------------------------------------------------------------------------------------ materials and solids
+_M = {}
+
+
+def img_of(key, arr):
+    if key in _M: return _M[key]
+    a = np.asarray(arr, np.float32)
+    h, w = a.shape[:2]; im = bpy.data.images.new(str(key), w, h, alpha=True)
+    rgba = np.ones((h, w, 4), np.float32); rgba[..., :min(4, a.shape[2])] = a[..., :min(4, a.shape[2])]
+    rgba[..., :3] = np.clip(rgba[..., :3], 0, 1) ** 2.2                     # sRGB paint into a linear float image
+    im.pixels.foreach_set(rgba[::-1].ravel()); im.pack(); _M[key] = im; return im
+
+
+def mat(key, color=None, tex=None, rough=0.6, metal=0.0, emit=None, emit_k=0.0, tile=None):
+    """A Principled material: a colour or one of ps2tex's textures (sampled smooth), optionally glowing."""
+    m = bpy.data.materials.new(str(key)); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal
+    if color is not None: b.inputs['Base Color'].default_value = (*color, 1)
+    if tex is not None:
+        t = nt.nodes.new('ShaderNodeTexImage'); t.image = img_of(key, tex); t.interpolation = 'Cubic'
+        nt.links.new(t.outputs['Color'], b.inputs['Base Color'])
+        if emit_k:
+            nt.links.new(t.outputs['Color'], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = emit_k
+    elif emit is not None:
+        b.inputs['Emission Color'].default_value = (*emit, 1); b.inputs['Emission Strength'].default_value = emit_k
+    return m
+
+
+def box(lo, hi, m, uv_scale=1.0, name='box'):
+    """An axis-aligned box with each face UV-mapped 0..1 (scaled)."""
+    (x0, y0, z0), (x1, y1, z1) = lo, hi
+    v = [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0), (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
+    f = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+    me = bpy.data.meshes.new(name); me.from_pydata(v, [], f)
+    uvl = me.uv_layers.new(); uvl.data.foreach_set('uv', np.array([(0, 0), (1, 0), (1, 1), (0, 1)] * 6, np.float32).ravel() * uv_scale)
+    me.materials.append(m); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); return o
+
+
+def quad(p0, p1, p2, p3, m, uv=((0, 0), (1, 0), (1, 1), (0, 1)), name='q'):
+    me = bpy.data.meshes.new(name); me.from_pydata([p0, p1, p2, p3], [], [(0, 1, 2, 3)])
+    uvl = me.uv_layers.new(); uvl.data.foreach_set('uv', np.array(uv, np.float32).ravel())
+    me.materials.append(m); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); return o
+
+
+def cylinder(c, r, h, m, n=24, r2=None, name='cyl'):
+    bm_v, bm_f = [], []
+    r2 = r if r2 is None else r2
+    for k in range(n):
+        a = 2 * math.pi * k / n
+        bm_v.append((c[0] + r * math.cos(a), c[1] + r * math.sin(a), c[2])); bm_v.append((c[0] + r2 * math.cos(a), c[1] + r2 * math.sin(a), c[2] + h))
+    for k in range(n):
+        a, b, cc, d = 2 * k, 2 * ((k + 1) % n), 2 * ((k + 1) % n) + 1, 2 * k + 1; bm_f.append((a, b, cc, d))
+    bm_f.append(tuple(2 * k for k in range(n))[::-1]); bm_f.append(tuple(2 * k + 1 for k in range(n)))
+    me = bpy.data.meshes.new(name); me.from_pydata(bm_v, [], bm_f)
+    uv = []
+    for f in bm_f:
+        for i in f:
+            k = i // 2; uv.append((k / n, i % 2))
+    uvl = me.uv_layers.new(); uvl.data.foreach_set('uv', np.array(uv, np.float32).ravel())
+    for p in me.polygons: p.use_smooth = len(p.vertices) == 4
+    me.materials.append(m); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); return o
+
+
+def cup_tex(n=256):
+    """A deli coffee cup of our own: white paper, two blue bands and a running Greek key between them (no words)."""
+    from PIL import Image, ImageDraw
+    im = Image.new('RGB', (n, n), (237, 237, 230)); d = ImageDraw.Draw(im); blue = (26, 64, 158)
+    d.rectangle((0, int(n * 0.12), n, int(n * 0.18)), fill=blue); d.rectangle((0, int(n * 0.8), n, int(n * 0.86)), fill=blue)
+    u = 40; s_ = u / 8; w = max(2, int(s_)); y0 = int(n * 0.36)
+    for k in range(n // u + 1):
+        x = k * u
+        d.line([(x + px * s_, y0 + py * s_) for px, py in ((0, 0), (6, 0), (6, 6), (2, 6), (2, 3), (4, 3))], fill=blue, width=w)
+        d.line([(x, y0 + 6 * s_), (x, y0)], fill=blue, width=w); d.line([(x, y0 + 8 * s_), (x + 8 * s_, y0 + 8 * s_)], fill=blue, width=w)
+    return np.asarray(im, np.float32) / 255
+
+
+def sign_tex(text, fg, bg, w=512, h=128):
+    from PIL import Image, ImageDraw
+    im = Image.new('RGB', (w, h), bg); d = ImageDraw.Draw(im); TX.text_fit(d, (8, 6, w - 8, h - 6), text, fg, maxpx=int(h * 0.8))
+    return np.asarray(im, np.float32) / 255
+
+
+def steam(at, n=7, seed=1):
+    """Steam off a hot cup: thin, curling, translucent wisps (a volume would cost minutes a frame; these are planes
+    with a soft noise alpha)."""
+    rs = random.Random(seed); out = []
+    m = bpy.data.materials.new('steam'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (1, 1, 1, 1); b.inputs['Roughness'].default_value = 1.0
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 6.0; nz.inputs['Distortion'].default_value = 2.0
+    tc = nt.nodes.new('ShaderNodeTexCoord'); g = nt.nodes.new('ShaderNodeTexGradient'); g.gradient_type = 'QUADRATIC_SPHERE'
+    mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Location'].default_value = (-0.5, -0.5, 0); nt.links.new(tc.outputs['UV'], mp.inputs['Vector'])
+    nt.links.new(mp.outputs['Vector'], g.inputs['Vector']); nt.links.new(tc.outputs['UV'], nz.inputs['Vector'])
+    mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; nt.links.new(g.outputs['Fac'], mul.inputs[0]); nt.links.new(nz.outputs['Fac'], mul.inputs[1])
+    k_ = nt.nodes.new('ShaderNodeMath'); k_.operation = 'MULTIPLY'; k_.inputs[1].default_value = 0.18; nt.links.new(mul.outputs[0], k_.inputs[0])
+    nt.links.new(k_.outputs[0], b.inputs['Alpha'])
+    for i in range(n):
+        x, y = at[0] + rs.uniform(-0.012, 0.012) + i * 0.004, at[1] + rs.uniform(-0.012, 0.012); z = at[2] + 0.005 + i * 0.016
+        sz = 0.014 + i * 0.006; tw = rs.uniform(-0.4, 0.4)
+        q = quad((x - sz, y + tw * sz, z), (x + sz, y - tw * sz, z), (x + sz, y - tw * sz, z + sz * 1.6), (x - sz, y + tw * sz, z + sz * 1.6), m, name='steam')
+        out.append(q)
+    return out
+
+
+def glasses(h, rim=(0.06, 0.05, 0.045)):
+    """Reading glasses: two rounded-square rims, a bridge, arms to the ears, clear lenses; on the head bone."""
+    from mathutils import Matrix
+    L = h.L; eL, eR = Vector(L['eyeL']), Vector(L['eyeR'])
+    fm = mat('frame', color=rim, rough=0.35, metal=0.2)
+    lm = bpy.data.materials.new('lens'); lm.use_nodes = True; lb = lm.node_tree.nodes['Principled BSDF']
+    lb.inputs['Roughness'].default_value = 0.0; lb.inputs['Alpha'].default_value = 0.05
+    objs = []
+    for e in (eL, eR):
+        cen = e + Vector((0, 0.028, 0.002))
+        v, f = [], []
+        for k in range(24):
+            a = 2 * math.pi * k / 24; r = 0.024 * (1 + 0.12 * math.cos(4 * a) ** 2)
+            v.append((cen.x + r * math.cos(a), cen.y, cen.z + 0.82 * r * math.sin(a)))
+        me = bpy.data.meshes.new('lens'); me.from_pydata([tuple(cen)] + v, [], [(0, 1 + k, 1 + (k + 1) % 24) for k in range(24)]); me.materials.append(lm)
+        o = bpy.data.objects.new('lens', me); bpy.context.scene.collection.objects.link(o); objs.append(o)
+        for k in range(24):
+            a, b_ = Vector(v[k]), Vector(v[(k + 1) % 24]); objs.append(cylinder_between(a, b_, 0.0018, fm))
+    objs.append(cylinder_between(eL + Vector((-0.02 * 0 + 0.024, 0.03, 0.006)), eR + Vector((-0.024, 0.03, 0.006)), 0.0018, fm))
+    for e, sx in ((eL, -1), (eR, 1)):
+        a = e + Vector((sx * 0.026, 0.028, 0.006)); objs.append(cylinder_between(a, a + Vector((sx * 0.01, -0.095, 0.004)), 0.0016, fm))
+    for o in objs:                                                             # they ride the head (built before any posing)
+        if o.rotation_mode == 'QUATERNION':                                    # bake each rod's own transform into its vertices
+            o.data.transform(o.matrix_basis); o.matrix_basis.identity()
+        vg = o.vertex_groups.new(name='head'); vg.add(list(range(len(o.data.vertices))), 1.0, 'REPLACE')
+        md = o.modifiers.new('arm', 'ARMATURE'); md.object = h.rig
+    return objs
+
+
+def cylinder_between(a, b, r, m, n=6):
+    d = b - a; L_ = d.length; o = cylinder((0, 0, 0), r, L_, m, n=n, name='rod')
+    o.location = a; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d.normalized()); return o
+
+
+def grade(path, warm=(1.05, 1.0, 0.92), sat=0.86, lift=0.035, grain=0.018, seed=1):
+    """The early-PS3 matte: warmer, a little desaturated, the blacks lifted, the contrast softened, a faint grain."""
+    from PIL import Image
+    a = np.asarray(Image.open(path).convert('RGB'), np.float32) / 255
+    g = a.mean(-1, keepdims=True); a = g + (a - g) * sat
+    a = a * np.array(warm, np.float32)
+    a = lift + a * (1 - lift * 1.4)
+    a = 0.5 + (a - 0.5) * 0.94
+    a += np.random.RandomState(seed).normal(0, grain, a.shape[:2])[..., None]
+    Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8)).save(path)
+
+
+# ------------------------------------------------------------------------------------------------ the moments
+def coffee(fr=0):
+    """The corner bodega, early. A regular in reading glasses and a short-sleeved shirt mid-sip from the blue-and-white
+    deli cup, eyes down at it, steam coming off; behind him the clerk at the register bagging an order, the cat on the
+    counter, the signs over the grill, the shelves and the fridges; morning sun in through the door."""
+    sc = setup(); world((0.42, 0.36, 0.3), 0.3)
+    c = dict(name='regular', male=1, age=56, skin='olive', weight=0.64, hair='short', hairc=(70, 66, 62), top='tee', topc=(142, 150, 120),
+             legs='slacks', legc=(48, 46, 50), shoes='leather', beard=True, eyec=(70, 48, 30))
+    h = HR.person(c, 'regular'); HR.garment(h, 'shirt', (142, 150, 120), sleeve='short', pattern=None)
+    glasses(h)
+    rb = h.rig.data.bones; head = rb['head'].head_local.copy()
+    # the sip: the right hand brings the cup up to the mouth, the left arm on the counter's edge, the head a little
+    # down to meet it, the eyes on the coffee
+    HR.turn(h, 'upperarm01.R', (0, 1, 0), 44); HR.turn(h, 'upperarm01.R', (1, 0, 0), 24)
+    HR.turn(h, 'lowerarm01.R', (1, 0, 0), 84); HR.turn(h, 'lowerarm01.R', (0, 0, 1), 72)
+    HR.turn(h, 'upperarm01.L', (0, 1, 0), -34); HR.turn(h, 'upperarm01.L', (1, 0, 0), 22); HR.turn(h, 'lowerarm01.L', (1, 0, 0), 38)
+    HR.curl(h, 'R', 0.8, 0.45); HR.curl(h, 'L', 0.35, 0.25)
+    HR.turn(h, 'neck01', (1, 0, 0), -6); HR.turn(h, 'head', (1, 0, 0), -10); HR.turn(h, 'head', (0, 0, 1), 7)
+    for e in ('eye.L', 'eye.R'):
+        if e in h.rig.pose.bones: HR.turn(h, e, (1, 0, 0), -22)
+    kb = h.mesh.data.shape_keys.key_blocks
+    for k, v in (('purse', 0.35), ('browup', 0.18), ('browup2', 0.1), ('smile', 0.08), ('blinkL', 0.25), ('blinkR', 0.3)): kb[k].value = v
+    bpy.context.view_layer.update()
+    pbs = h.rig.pose.bones
+    grip = sum((pbs['finger%d-2.R' % f].head for f in (2, 3, 4)), Vector()) / 3; thumb = pbs['finger1-3.R'].head
+    cup_at = (grip + thumb) / 2 + Vector((-0.014, 0.012, -0.015))
+    cylinder((cup_at.x, cup_at.y, cup_at.z - 0.065), 0.033, 0.115, mat('cup', tex=cup_tex(), rough=0.45), r2=0.043, name='cup')
+    cylinder((cup_at.x, cup_at.y, cup_at.z + 0.038), 0.04, 0.003, mat('coffee', color=(0.14, 0.07, 0.03), rough=0.12), name='coffee')
+    steam((cup_at.x, cup_at.y, cup_at.z + 0.05))
+    rs = random.Random(3)
+    # the counter he leans on, the bodega round him
+    box((-1.6, 0.4, 0.0), (1.4, 1.05, 0.96), mat('ctrfront', color=(0.3, 0.22, 0.15), rough=0.6), name='counterbody')
+    box((-1.65, 0.38, 0.96), (1.45, 1.08, 1.0), mat('ctrtop', color=(0.5, 0.48, 0.44), rough=0.25), name='countertop')
+    quad((-0.55, 0.52, 1.001), (-0.18, 0.5, 1.001), (-0.17, 0.78, 1.001), (-0.54, 0.8, 1.001), mat('paper', tex=TX.newspaper(4)[..., :3], rough=0.85), name='paper')
+    # the register counter off to the side behind, the clerk bagging, the cat, the signs over the grill
+    box((-1.5, -2.2, 0.0), (0.1, -1.4, 1.0), mat('regctr', color=(0.36, 0.25, 0.16), rough=0.55), name='regctr')
+    box((-1.52, -2.22, 1.0), (0.12, -1.38, 1.03), mat('regtop', color=(0.5, 0.48, 0.44), rough=0.3), name='regtop')
+    box((-1.2, -1.9, 1.03), (-0.85, -1.6, 1.3), mat('register', color=(0.1, 0.1, 0.11), rough=0.4), name='register')
+    box((-0.5, -1.85, 1.03), (-0.25, -1.6, 1.3), mat('bag', color=(0.62, 0.48, 0.3), rough=0.9), name='bag')
+    cat = box((-0.15, -1.95, 1.03), (0.05, -1.6, 1.17), mat('cat', color=(0.75, 0.42, 0.16), rough=0.8), name='cat')
+    c2 = dict(name='clerk', male=1, age=34, skin='brown', weight=0.45, hair='short', hairc=(16, 14, 12), top='tee', topc=(30, 30, 34), legs='jeans', legc=(40, 50, 80), shoes='sneaker', beard=True)
+    h2 = HR.person(c2, 'clerk', subdiv=0); HR.garment(h2, 'tee', (36, 36, 40), sleeve='short')
+    h2.rig.location = (-0.6, -2.6, 0.0); h2.rig.rotation_euler = (0, 0, 0.25)
+    HR.turn(h2, 'upperarm01.R', (0, 1, 0), 40); HR.turn(h2, 'upperarm01.R', (1, 0, 0), 30); HR.turn(h2, 'lowerarm01.R', (1, 0, 0), 60)
+    HR.turn(h2, 'upperarm01.L', (0, 1, 0), -40); HR.turn(h2, 'upperarm01.L', (1, 0, 0), 35); HR.turn(h2, 'lowerarm01.L', (1, 0, 0), 55)
+    HR.turn(h2, 'head', (1, 0, 0), -12)
+    for k, (txt, fg, bg) in enumerate((('HERO SANDWICHES', (250, 250, 240), (160, 30, 30)), ('BREAKFAST ALL DAY', (30, 30, 30), (240, 200, 60)), ('COLD BEER  ICE  SODA', (250, 250, 250), (30, 70, 150)))):
+        x0 = -2.8 + k * 1.25
+        quad((x0, -3.4, 2.15), (x0 + 1.15, -3.4, 2.15), (x0 + 1.15, -3.4, 2.45), (x0, -3.4, 2.45), mat('sign%d' % k, tex=sign_tex(txt, fg, bg), rough=0.5, emit_k=0.6), name='sign')
+    box((-3.0, -3.5, 0.0), (1.9, -3.4, 2.9), mat('backwall', color=(0.78, 0.72, 0.58), rough=0.85), name='backwall')
+    box((-2.9, -3.38, 0.9), (-0.2, -3.0, 1.9), mat('grillwall', tex=TX.shelves(12)[..., :3], rough=0.7), name='backshelf')
+    for x0, x1, sd in ((0.8, 1.3, 5), (1.45, 1.95, 9)):
+        box((x0, -3.3, 0.0), (x1, -0.3, 2.0), mat('shelf%d' % sd, tex=TX.shelves(sd)[..., :3], rough=0.7), uv_scale=2.0, name='shelf')
+    box((1.95, -3.3, 0.0), (2.4, 0.3, 2.3), mat('fridge', tex=TX.shelves(8, fridge=True)[..., :3], rough=0.15, emit_k=1.0), uv_scale=2.0, name='fridge')
+    box((-3.0, -3.5, 2.9), (2.5, 1.5, 3.0), mat('ceil', color=(0.78, 0.76, 0.7), rough=0.9), name='ceiling')
+    box((-3.0, -3.5, -0.05), (2.5, 1.5, 0.0), mat('floor', tex=_checker(), rough=0.35), uv_scale=8.0, name='floor')
+    for y in (-0.6, -2.4):
+        quad((-0.5, y - 0.5, 2.88), (0.5, y - 0.5, 2.88), (0.5, y + 0.5, 2.88), (-0.5, y + 0.5, 2.88), mat('fl%d' % int(y * 10), color=(1, 1, 1), emit=(1.0, 0.93, 0.8), emit_k=5.0), name='fluoro')
+    point((-1.6, -2.9, 2.0), 40, (1.0, 0.7, 0.4), 0.2)                         # the warm glow over the grill
+    # light: low morning sun through the door (camera side), a soft fill, a cool rim from the fridges
+    area((2.2, 2.4, 1.9), head, 380, (1.0, 0.78, 0.52), 1.2)
+    area((-1.6, 1.4, 2.4), head, 22, (0.9, 0.92, 1.0), 1.6)
+    area((1.2, -1.6, 2.0), head + Vector((0, -0.05, 0.02)), 120, (0.75, 0.88, 1.0), 0.6)
+    camera(Vector((0.48, 1.42, 1.6)), head + Vector((0.02, 0.06, -0.15)), lens=44, focus=head + Vector((0, 0.08, -0.03)), fstop=2.0)
+    return h
+
+
+def _checker(n=64):
+    a = np.zeros((n, n, 3), np.float32); yy, xx = np.mgrid[0:n, 0:n]
+    a[:] = np.where((((xx // (n // 2)) + (yy // (n // 2))) % 2 == 0)[..., None], np.array((0.82, 0.8, 0.76)), np.array((0.12, 0.12, 0.13)))
+    return a
+
+
+MOMENTS = {'coffee': coffee}
+
+
+def main():
+    moment, out = sys.argv[1], sys.argv[2]
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    MOMENTS[moment](int(sys.argv[3]) if len(sys.argv) > 3 else 0)
+    bpy.context.view_layer.update()
+    bpy.context.scene.render.filepath = out; bpy.ops.render.render(write_still=True)
+    grade(out)
+
+
+if __name__ == '__main__':
+    main()
