@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T01:59:37.186076Z",
+  "generated_at": "2026-12-17T03:24:06.887664Z",
   "items": [
     {
       "id": "1481a668-4d45-43bc-bc48-36e4197b004d",
@@ -277,63 +277,6 @@
       "last_error": null
     },
     {
-      "id": "89d75825-e188-47e9-939b-c87b55be06f5",
-      "scheduled_for": "2026-12-17T14:57:00-05:00",
-      "rendered_at": "2026-12-17T01:59:37.186076Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-17/89d75825-e188-47e9-939b-c87b55be06f5.mp4",
-      "caption": "zoom in on old art, every time\n[art history] [public domain art] [museum] [art details]\n🎧 Evil Close Quarters – @close__quarters #arthistory #museum #artdetails #oldart #closerlook",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.47,
-        "anchor_y": 0.266,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Evil Close Quarters by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 2500,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c6c5372a-0c25-4e88-9257-a259d56668a8",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T17:42:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "zoom in on old art, every time\n[art history] [public domain art] [museum] [art details]\n🎧 Evil Close Quarters – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nlink in bio to stream Evil Close Quarters"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "a1d60424-6610-41b3-b8fa-969c0f86db52",
       "scheduled_for": "2026-12-17T15:52:00-05:00",
       "rendered_at": "2026-12-16T15:30:06.189201Z",
@@ -439,63 +382,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "f08aed03-ae28-4449-8dda-c95c66b5d6d5",
-      "scheduled_for": "2026-12-17T20:27:00-05:00",
-      "rendered_at": "2026-12-17T01:59:37.186076Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-17/f08aed03-ae28-4449-8dda-c95c66b5d6d5.mp4",
-      "caption": "the same painting twice. a few things changed in the second\nspot the difference · art history · painting · find the difference\n🎧 Evil Close Quarters – @close__quarters #arthistory #spotthedifference #museum #paintings #publicdomain",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.593,
-        "anchor_y": 0.73,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e1e5e91d-96d7-4372-957d-6ae8756fc0d6",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T20:27:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the same painting twice. a few things changed in the second\nspot the difference · art history · painting · find the difference\n🎧 Evil Close Quarters – @close__quarters #arthistory #spotthedifference #museum #paintings #publicdomain\n\nEvil Close Quarters is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
