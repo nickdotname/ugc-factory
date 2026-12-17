@@ -56,13 +56,31 @@
     "d052",
     "d053",
     "d054",
-    "d055"
+    "d055",
+    "d056",
+    "d057",
+    "d058",
+    "d059",
+    "d060",
+    "d061",
+    "d062",
+    "d063",
+    "d064",
+    "d065",
+    "d066",
+    "d067",
+    "d068",
+    "d069",
+    "d070"
    ],
    "look": [
     "dusk",
     "orchid",
     "rainbow",
-    "sunset"
+    "sunset",
+    "ember",
+    "flamingo",
+    "mauve"
    ],
    "ink": [
     "black",
@@ -71,6 +89,24 @@
    "face": [
     "round",
     "strong"
+   ],
+   "kind": [
+    "song",
+    "friend",
+    "self",
+    "list",
+    "two-beat"
+   ],
+   "set": [
+    "card",
+    "poster",
+    "block"
+   ],
+   "paper": [
+    "white",
+    "black",
+    "tint",
+    "lime"
    ]
   }
  },
@@ -374,6 +410,162 @@
    },
    "lyrics_proven": true,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "talk",
+   "file": "talk_s01_notes_date_738027.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "notes_date",
+   "seed": 738027,
+   "window": [
+    23.69,
+    41.39
+   ],
+   "plan": {
+    "caption": "my therapist said stop going back. my ex said come over. guess who's more convincing",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "d033",
+    "kind": "friend",
+    "look": "sunset",
+    "ink": "white",
+    "face": "round",
+    "set": "block",
+    "paper": "lime",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.93,
+    "bass": 0.75,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
- ]
+ ],
+ "offers": {
+  "notes_date": {
+   "line": [
+    "d001",
+    "d002",
+    "d003",
+    "d005",
+    "d006",
+    "d008",
+    "d009",
+    "d010",
+    "d011",
+    "d012",
+    "d015",
+    "d017",
+    "d018",
+    "d019",
+    "d020",
+    "d021",
+    "d022",
+    "d023",
+    "d024",
+    "d025",
+    "d026",
+    "d027",
+    "d028",
+    "d031",
+    "d032",
+    "d033",
+    "d034",
+    "d035",
+    "d036",
+    "d041",
+    "d043",
+    "d044",
+    "d049",
+    "d051",
+    "d052",
+    "d053",
+    "d054",
+    "d055",
+    "d056",
+    "d057",
+    "d058",
+    "d059",
+    "d060",
+    "d061",
+    "d062",
+    "d063",
+    "d064",
+    "d065",
+    "d066",
+    "d067",
+    "d068",
+    "d069",
+    "d070"
+   ],
+   "kind": [
+    "song",
+    "friend",
+    "self",
+    "list",
+    "two-beat"
+   ],
+   "look": [
+    "ember",
+    "flamingo",
+    "mauve",
+    "sunset"
+   ],
+   "ink": [
+    "black",
+    "white"
+   ],
+   "face": [
+    "round",
+    "strong"
+   ],
+   "set": [
+    "card",
+    "poster",
+    "block"
+   ],
+   "paper": [
+    "white",
+    "black",
+    "tint",
+    "lime"
+   ]
+  }
+ },
+ "odds": {
+  "notes_date": {
+   "look": {
+    "ember": 2.0,
+    "flamingo": 2.0,
+    "mauve": 2.0,
+    "sunset": 3.0
+   },
+   "ink": {
+    "black": 1.0,
+    "white": 3.0
+   },
+   "face": {
+    "round": 2.0,
+    "strong": 2.0
+   },
+   "set": {
+    "card": 1.0,
+    "poster": 0.0,
+    "block": 2.0
+   },
+   "paper": {
+    "white": 3.0,
+    "black": 1.0,
+    "tint": 1.0,
+    "lime": 2.0
+   }
+  }
+ }
 }
