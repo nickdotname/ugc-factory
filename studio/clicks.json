@@ -35,19 +35,22 @@
   "notes": 1,
   "other": 1
  },
- "2026-12-17": {},
+ "2026-12-17": {
+  "ascii": 1,
+  "cinema": 1
+ },
  "last": {
   "8bit": {
    "app": "browser",
    "at": "2026-12-03T20:52:18.885Z"
   },
   "ascii": {
-   "app": "instagram",
-   "at": "2026-12-14T11:24:34.708Z"
+   "app": "browser",
+   "at": "2026-12-17T02:30:25.315Z"
   },
   "cinema": {
    "app": "browser",
-   "at": "2026-12-03T20:21:00.848Z"
+   "at": "2026-12-17T02:30:23.339Z"
   },
   "college": {
    "app": "browser",
@@ -132,7 +135,8 @@
  },
  "out": {},
  "week": {
-  "ascii": 2,
+  "ascii": 3,
+  "cinema": 1,
   "cq": 1,
   "date": 1,
   "dc": 1,

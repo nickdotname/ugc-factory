@@ -201,6 +201,43 @@
     "parts",
     "filter"
    ]
+  },
+  "nycfeel": {
+   "lead": [
+    "avenue",
+    "plaza",
+    "bridge",
+    "roof",
+    "park",
+    "chinatown",
+    "bodega",
+    "counter",
+    "el",
+    "court",
+    "block",
+    "train",
+    "platform"
+   ],
+   "borough": [
+    "brooklyn",
+    "manhattan",
+    "queens",
+    "bronx",
+    "staten",
+    "mixed"
+   ],
+   "time": [
+    "rain",
+    "clear",
+    "dusk",
+    "snow",
+    "morning",
+    "mixed"
+   ],
+   "line": [
+    "how the bronx must feel like...",
+    "how the bronx must feel in the summer..."
+   ]
   }
  },
  "nightly": [
@@ -1881,6 +1918,106 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_nycfeel_742043.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "nycfeel",
+   "seed": 742043,
+   "window": [
+    11.6,
+    34.43
+   ],
+   "plan": {
+    "caption": "how the bronx must feel like...",
+    "scenes": [
+     {
+      "scene": "counter",
+      "t": 0.0
+     },
+     {
+      "scene": "roof",
+      "t": 2.963
+     },
+     {
+      "scene": "el",
+      "t": 5.926
+     },
+     {
+      "scene": "block",
+      "t": 8.889
+     }
+    ]
+   },
+   "knobs": {
+    "lead": "counter",
+    "borough": "bronx",
+    "time": "clear",
+    "line": "how the bronx must feel like...",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.67,
+    "bass": 0.78,
+    "other": 0.69
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "talk",
+   "file": "talk_s01_nycfeel_399326.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "nycfeel",
+   "seed": 399326,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "caption": "how the bronx must feel in the summer...",
+    "scenes": [
+     {
+      "scene": "counter",
+      "t": 0.0
+     },
+     {
+      "scene": "roof",
+      "t": 3.934
+     },
+     {
+      "scene": "el",
+      "t": 7.869
+     },
+     {
+      "scene": "block",
+      "t": 11.803
+     }
+    ]
+   },
+   "knobs": {
+    "lead": "counter",
+    "borough": "bronx",
+    "time": "mixed",
+    "line": "how the bronx must feel in the summer...",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -1914,6 +2051,16 @@
    "game": {
     "parts": 3.0,
     "filter": 1.0
+   }
+  },
+  "nycfeel": {
+   "time": {
+    "rain": 3.0,
+    "clear": 2.0,
+    "dusk": 2.0,
+    "snow": 1.0,
+    "morning": 1.0,
+    "mixed": 3.0
    }
   }
  },
@@ -2044,6 +2191,43 @@
    "game": [
     "parts",
     "filter"
+   ]
+  },
+  "nycfeel": {
+   "lead": [
+    "avenue",
+    "plaza",
+    "bridge",
+    "roof",
+    "park",
+    "chinatown",
+    "bodega",
+    "counter",
+    "el",
+    "court",
+    "block",
+    "train",
+    "platform"
+   ],
+   "borough": [
+    "brooklyn",
+    "manhattan",
+    "queens",
+    "bronx",
+    "staten",
+    "mixed"
+   ],
+   "time": [
+    "rain",
+    "clear",
+    "dusk",
+    "snow",
+    "morning",
+    "mixed"
+   ],
+   "line": [
+    "how the bronx must feel like...",
+    "how the bronx must feel in the summer..."
    ]
   }
  }

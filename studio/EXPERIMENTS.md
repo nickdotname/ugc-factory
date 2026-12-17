@@ -37,8 +37,17 @@ against trials). A verdict needs 5 posts: winning is 1.3x the others or better, 
 | psy_station | psy | normal | 64 | 46.0 | 78.0 | 0.59x | 9.2 | **losing** |
 | retro_arcade | retro | normal | 18 | 60.0 | None | - | 0.0 | **running** |
 | rocket_league | rocket | normal | 29 | 143.0 | None | - | 3.64 | **running** |
-| stare_lab | hue (new) | normal | 16 | 1582.5 | 198.0 | 7.99x | 0.19 | **winning** |
-| stare_lab | measure (new) | normal | 1 | 1721.0 | 890.25 | 1.93x | 0.0 | **running** |
-| stare_lab | stare (new) | normal | 38 | 198.0 | 1582.5 | 0.13x | 0.1 | **losing** |
+| stare_lab | hue (new) | normal | 16 | 1582.5 | 198.5 | 7.97x | 0.19 | **winning** |
+| stare_lab | measure (new) | normal | 1 | 1722.0 | 890.5 | 1.93x | 0.0 | **running** |
+| stare_lab | stare (new) | normal | 38 | 198.5 | 1582.5 | 0.13x | 0.1 | **losing** |
 | tiny_code | tinycode | normal | 71 | 1118.0 | None | - | 1.61 | **running** |
 | vintage_archive | vintage | normal | 17 | 54.0 | None | - | 3.92 | **running** |
+
+## Knobs inside the experiments
+
+Each value of each knob of a style marked `experiment: true`, against that style's median views in the same lane. Same
+thresholds as above; `retired` = learn.py stopped choosing it.
+
+| page | style | knob | value | lane | posts | median views | style | ratio | verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| none yet | | | | | | | | | |
