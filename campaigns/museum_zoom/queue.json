@@ -594,9 +594,9 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-5ae4611d-b285-486e-a33c-f133033270d2",
           "last_error": null,
           "scheduled_for": "2026-12-18T14:57:00-05:00"
         }
@@ -605,7 +605,7 @@
         "instagram": "look closer than you usually would\nspot the difference · museum · public domain art · puzzle\n🎧 Subway Maintenance – @close__quarters #arthistory #spotthedifference #museum #paintings #publicdomain\n\nlink in bio to stream Subway Maintenance"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
