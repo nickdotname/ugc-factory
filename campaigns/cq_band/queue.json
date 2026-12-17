@@ -700,9 +700,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9ae1e48a-c3d0-4c7e-b8aa-a517479044d1",
           "last_error": null,
           "scheduled_for": "2026-12-17T21:05:00-05:00"
         }
@@ -711,7 +711,7 @@
         "instagram": "lesson 8 of 15. class is in session.\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
