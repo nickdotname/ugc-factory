@@ -99,9 +99,9 @@
         {
           "account": "fourier_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-78668a96-9459-43e9-88de-c28e449fa49b",
           "last_error": null,
           "scheduled_for": "2026-12-17T16:32:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "the circles never see the map. they only know how fast to spin\n🎧 Silver and Gold – @close__quarters #geography #maps #fourier #mathart #countries\n\nSilver and Gold is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
