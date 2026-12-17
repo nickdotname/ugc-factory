@@ -40,9 +40,9 @@
         {
           "account": "retro_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e631cccb-adcb-48e4-ba56-bc480b5d4cbd",
           "last_error": null,
           "scheduled_for": "2026-12-17T12:50:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "the wall comes down in time with the song\n🎧 Won't Be the Same Again – @close__quarters #ps2aesthetic #ps2 #retrogaming #liminalspaces #y2k\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
