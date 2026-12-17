@@ -1,6 +1,7 @@
 """studio/nycfeel_places.py: every neighbourhood's lines, stations, els and names belong to its borough (Dylan,
 2026-12-17: "Bruh is Greenpoint even the Bronx tho?")."""
 import sys
+import pytest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -49,7 +50,7 @@ def test_scenes_fit_the_place():
 
 def test_mocap_clips_are_baked_and_credited():
     import json
-    import numpy as np
+    np = pytest.importorskip("numpy")
     anim = REPO / "studio" / "planet" / "peds" / "anim"
     idx = json.loads((anim / "index.json").read_text())
     kinds = {v['kind'] for v in idx.values()}
