@@ -95,9 +95,9 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-cc1d082b-036d-468a-8e91-b59390933737",
           "last_error": null,
           "scheduled_for": "2026-12-18T18:15:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "the freeze is where you find out who was listening\n🎧 Evil Close Quarters – @close__quarters #nyc #newyork #nycaesthetic #nightcity #rhythm\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
