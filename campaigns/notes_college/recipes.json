@@ -1699,6 +1699,41 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "prologue",
+   "file": "prologue_s08_notes_college_86437.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "notes_college",
+   "seed": 86437,
+   "window": [
+    179.99,
+    186.54
+   ],
+   "plan": {
+    "caption": "the dining hall has a \"build your own\" bar and it is the closest thing to free will this semester",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c056",
+    "kind": "self",
+    "look": "mint",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.59,
+    "bass": 0.62,
+    "other": 0.31
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -1725,7 +1760,7 @@
    "set": {
     "card": 1.0,
     "poster": 0.0,
-    "block": 0.0
+    "block": 2.0
    }
   }
  },
@@ -1741,9 +1776,7 @@
     "c043",
     "c046",
     "c056",
-    "c057",
-    "c060",
-    "c062"
+    "c060"
    ],
    "kind": [
     "song",
