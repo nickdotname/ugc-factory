@@ -76,6 +76,8 @@ MENU = {
     'type':     ['none', 'hit', 'punch'],
     'rocket':   ['none', 'punch', 'hit'],
     'satisfy':  ['none', 'punch', 'sweep'],       # digital.petri.dish dishes: the camera settling on the dish; a glint of the key light across it
+    'sandart':  ['none', 'punch', 'sweep'],       # digital.petri.dish coloured sand (2026-12-16 experiment): as satisfy
+    'soapfilm': ['none', 'punch', 'sweep'],       # digital.petri.dish soap film (2026-12-16 experiment): as satisfy
     'cover':    ['none', 'print', 'typed'],       # ascii cover art: the art printed down like a terminal; "$ python great_wave.py"
     'cover_ascii': ['none', 'print', 'typed'],    # the same on ascii.terminal.dreams (cover_ascii_video.py)
     'cover_band': ['none', 'print', 'typed'],     # the same on close__quarters (cover_band_video.py draws it as style 'cover')

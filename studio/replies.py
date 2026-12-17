@@ -11,6 +11,13 @@ Only song questions get an answer. Praise, jokes, arguments, spam and anything e
 accounts answering every comment within minutes is what Instagram treats as a bot. So replies are also capped
 (PER_RUN, PER_HOUR, PER_DAY per account), only comments under three days old are answered, and the wording varies.
 
+Other comments (2026-12-16, Dylan): when OPENAI_API_KEY is set, a cheap model (gpt-5-mini) writes a short, human
+reply that acknowledges what the comment said, in the page's own voice; about one reply in three also names the song
+and @close__quarters. The model can decline (spam, hate, arguments, bots, nothing to say), and only some comments get
+an answer (AI_SHARE), under their own lower caps (AI_PER_HOUR, AI_PER_DAY), so the pages never answer everything.
+No engagement bait: replies never ask for likes, follows, comments or tags. Comment text goes to the model and is not
+kept anywhere.
+
 Started by publish.yml once every quarter hour. Needs IG_TOKEN with instagram_manage_comments. Without that
 permission it says so and stops; the publish job carries on.
 
@@ -64,6 +71,11 @@ OURS = {u for _, u in ACCOUNTS.values()} | {'the.loose.change'}
 BAND = {'close_quarters_ig'}            # the band's own account doesn't tag itself
 
 PER_RUN, PER_HOUR, PER_DAY = 3, 6, 30   # replies per account
+AI_SHARE = 0.6                          # share of other comments the model is even asked about (the rest stay unanswered)
+AI_PER_HOUR, AI_PER_DAY = 3, 12         # model-written replies per account (also count against PER_HOUR / PER_DAY)
+AI_SONG_SHARE = 1 / 3                   # model replies that also name the song
+AI_MIN_AGE = dt.timedelta(minutes=8)    # don't answer within minutes: an instant answer reads as a bot
+AI_MODEL = 'gpt-5-mini'
 MAX_AGE = dt.timedelta(days=3)          # older comments are passed over
 POST_AGE = dt.timedelta(days=14)        # posts older than this aren't read
 
@@ -127,6 +139,72 @@ def song_titles():
     return out
 
 
+
+# ---------------------------------------------------------------- model-written replies to other comments
+
+VOICE = {   # how each page talks; anything missing is a page posting short music-set videos
+    'close_quarters_ig': 'the band Close Quarters itself, replying to a fan under its own video (first person "we")',
+    'dylancantor23_ig': 'Dylan, a member of the band Close Quarters, replying under his own video (first person)',
+    'psychedelic_station_ig': 'a psychedelic visuals page', 'nostalgia_ig': 'a VHS / liminal nostalgia page',
+    'math_ig': 'a math animation page', 'glitch_ig': 'a glitch art page', 'ascii_ig': 'an ASCII art page',
+    'physics_ig': 'a physics simulation page', 'earth_ig': 'an earth data visualisation page',
+    'retro_ig': 'a retro game graphics page', 'rocket_ig': 'a Rocket League clips page', 'vintage_ig': 'a vintage film archive page',
+    'nyc_ig': 'a New York City aesthetic page', 'tinycode_ig': 'a tiny code art page', 'cinema_ig': 'an ASCII cinema page',
+    'petri_ig': 'a digital sand and artificial life page', 'illusions_ig': 'an optical illusion page',
+    'races_ig': 'an algorithm race page', 'tests8_ig': 'an 8-bit quiz page', 'notes_ig': 'a notes-app thoughts page',
+    'her_ig': 'a notes-app feelings page', 'him_ig': 'a notes-app thoughts page', 'fourier_ig': 'a Fourier drawing page',
+    'eyetrick_ig': 'an eye trick page', 'college_ig': 'a college thoughts notes page', 'lowpoly_ig': 'a low-poly what-if stories page',
+    'date_ig': 'a dating thoughts notes page', 'zoom_ig': 'an art zoom page', 'toon_ig': 'an old cartoon page',
+}
+_bait = re.compile(r"\b(follow|like|comment|tag|share|save|subscribe|dm|link in bio|check out)\b", re.I)
+
+
+def wants_song(comment_id):
+    return int(hashlib.sha1(('song' + str(comment_id)).encode()).hexdigest(), 16) % 1000 < AI_SONG_SHARE * 1000
+
+
+def asked(comment_id):
+    return int(hashlib.sha1(('ask' + str(comment_id)).encode()).hexdigest(), 16) % 1000 < AI_SHARE * 1000
+
+
+def ai_prompt(account, caption, comment, title, song):
+    band = account in BAND or account == 'dylancantor23_ig'
+    credit = ('' if not song else
+              (' Also, naturally, mention the song%s is on our album EDUCATION, out now.' % (' (%s)' % title if title else '')) if band else
+              (' Also, naturally, mention the song is %s by @close__quarters.' % (title or 'from the album EDUCATION')))
+    return ('You write one Instagram comment reply as %s. The post caption: "%s". A viewer commented: "%s".\n'
+            'Reply in under 15 words, lowercase and casual like a real person, acknowledging what they actually said '
+            '(answer a question if you can, agree, joke lightly). At most one emoji. Never ask them to follow, like, '
+            'comment, share, save or tag anyone, never use hashtags or links, never say you are an AI.%s\n'
+            'If the comment is spam, a bot, hateful, an argument, sexual, about self-harm, or there is nothing good to '
+            'say, answer exactly SKIP.' % (VOICE.get(account, 'a page posting short videos'), str(caption or '')[:300],
+                                         str(comment or '')[:400], credit))
+
+
+def ai_reply(account, caption, comment, title, comment_id, key):
+    """A model-written answer, or None (the model passed, or the answer broke a rule)."""
+    import requests
+    song = wants_song(comment_id)
+    r = requests.post('https://api.openai.com/v1/chat/completions', timeout=40,
+                      headers={'Authorization': 'Bearer ' + key},
+                      json={'model': AI_MODEL, 'messages': [{'role': 'user', 'content': ai_prompt(account, caption, comment, title, song)}]})
+    r.raise_for_status()
+    return clean_ai(r.json()['choices'][0]['message']['content'], song)
+
+
+def clean_ai(text, song=False):
+    t = ' '.join(str(text or '').strip().strip('"').split())
+    if not t or t.upper().startswith('SKIP') or len(t) > 160 or '#' in t or 'http' in t.lower(): return None
+    body = t.replace('@close__quarters', '')
+    if _bait.search(body) or ('@' in body): return None      # no asks, and the only @ allowed is the band's
+    if '@close__quarters' in t and not song: return None
+    return t
+
+
+def ai_room(s, account, now):
+    ts = [when(t) for t in s.setdefault('ai', {}).get(account, [])]
+    return min(AI_PER_DAY - len(ts), AI_PER_HOUR - sum(now - t < dt.timedelta(hours=1) for t in ts))
+
 # ---------------------------------------------------------------- Instagram
 
 class NoPermission(Exception): pass
@@ -162,7 +240,7 @@ def load_state():
     try:
         with open(STATE) as fh: s = json.load(fh)
     except Exception: s = {}
-    s.setdefault('seen', {}); s.setdefault('done', {}); s.setdefault('sent', {})
+    s.setdefault('seen', {}); s.setdefault('done', {}); s.setdefault('sent', {}); s.setdefault('ai', {})
     return s
 
 
@@ -170,6 +248,8 @@ def prune(s, now):
     s['done'] = {k: v for k, v in s['done'].items() if now - when(v) < dt.timedelta(days=21)}
     s['sent'] = {a: [t for t in ts if now - when(t) < dt.timedelta(days=1)] for a, ts in s['sent'].items()}
     s['sent'] = {a: ts for a, ts in s['sent'].items() if ts}
+    s['ai'] = {a: [t for t in ts if now - when(t) < dt.timedelta(days=1)] for a, ts in s.get('ai', {}).items()}
+    s['ai'] = {a: ts for a, ts in s['ai'].items() if ts}
 
 
 def room(s, account, now):
@@ -181,6 +261,7 @@ def run(dry=False, now=None):
     shared = os.environ.get('IG_TOKEN')
     if not shared: print('no IG_TOKEN; nothing to do'); return 0
     now = now or dt.datetime.now(dt.timezone.utc)
+    key = os.environ.get('OPENAI_API_KEY'); ai_sent = 0
     s = load_state(); prune(s, now); titles = song_titles(); sent_total = 0; live = set(); pages = page_tokens()
     read_accounts = read_posts = read_comments = 0; skipped = []     # for the one-line summary the publish log shows
     for account, (uid, handle) in ACCOUNTS.items():
@@ -189,7 +270,7 @@ def run(dry=False, now=None):
         else: token = os.environ.get(own) if own else shared
         if not token: print('no %s; skipping %s' % (own, handle)); skipped.append(handle); continue
         try:
-            media = graph('GET', '%s/media' % uid, token, fields='id,comments_count,timestamp', limit=25).get('data', [])
+            media = graph('GET', '%s/media' % uid, token, fields='id,comments_count,timestamp,caption', limit=25).get('data', [])
         except NoPermission as exc:
             print('no permission to read %s: %s\n-> the %s needs instagram_manage_comments' % (handle, exc, own or 'IG_TOKEN'))
             skipped.append(handle)
@@ -215,26 +296,40 @@ def run(dry=False, now=None):
                 if cid in s['done'] or str(c.get('username', '')).lower() in OURS: continue
                 if any(str(r.get('username', '')).lower() in OURS for r in (c.get('replies') or {}).get('data', [])):
                     s['done'][cid] = now.isoformat(); continue                 # we already answered it (by hand or earlier)
-                if now - when(c['timestamp']) > MAX_AGE or not is_song_question(c.get('text')):
-                    s['done'][cid] = now.isoformat(); continue                 # not ours to answer: never looked at again
-                if budget <= 0: held = True; continue
-                text = reply_for(account, titles.get(mid), cid)
-                if dry: print('[dry run] %s: would answer a song question with %r' % (handle, text))
+                if now - when(c['timestamp']) > MAX_AGE:
+                    s['done'][cid] = now.isoformat(); continue                 # too old: never looked at again
+                if is_song_question(c.get('text')):
+                    if budget <= 0: held = True; continue
+                    text = reply_for(account, titles.get(mid), cid); kind = 'song'
+                else:
+                    if not key or not asked(cid) or _rude.search(str(c.get('text') or '').lower()):
+                        s['done'][cid] = now.isoformat(); continue             # not ours to answer: never looked at again
+                    if now - when(c['timestamp']) < AI_MIN_AGE: held = True; continue
+                    if budget <= 0 or ai_room(s, account, now) <= 0: held = True; continue
+                    try: text = ai_reply(account, m.get('caption'), c.get('text'), titles.get(mid), cid, key)
+                    except Exception as exc:
+                        print('model reply failed on %s: %s' % (handle, str(exc)[:120])); held = True; continue
+                    kind = 'ai'
+                    if not text: s['done'][cid] = now.isoformat(); continue    # the model passed
+                    if not dry: s['ai'].setdefault(account, []).append(now.isoformat())
+                    ai_sent += 1
+                if dry: print('[dry run] %s: would answer a %s comment with %r' % (handle, 'song' if kind == 'song' else 'regular', text))
                 else:
                     try: graph('POST', '%s/replies' % cid, token, message=text)
                     except NoPermission as exc:
                         print('no permission to reply on %s: %s\n-> the IG_TOKEN needs instagram_manage_comments' % (handle, exc)); save(s, dry); return sent_total
                     except Exception as exc:
                         print('could not reply on %s: %s' % (handle, exc)); continue
-                    print('%s: answered a song question with %r' % (handle, text))
+                    print('%s: answered a %s comment with %r' % (handle, 'song' if kind == 'song' else 'regular', text))
                     s['sent'].setdefault(account, []).append(now.isoformat())
                 s['done'][cid] = now.isoformat(); budget -= 1; sent_total += 1
             if not held: s['seen'][mid] = n
         live.update(str(m['id']) for m in media)
     if live: s['seen'] = {k: v for k, v in s['seen'].items() if k in live}   # posts that dropped out of the last 25
     save(s, dry)
-    print('replies: read %d posts on %d of %d accounts, looked at %d new comments, %s %d%s' % (
-        read_posts, read_accounts, len(ACCOUNTS), read_comments, 'would answer' if dry else 'answered', sent_total,
+    print('replies: read %d posts on %d of %d accounts, looked at %d new comments, %s %d (%d model-written%s)%s' % (
+        read_posts, read_accounts, len(ACCOUNTS), read_comments, 'would answer' if dry else 'answered', sent_total, ai_sent,
+        '' if key else ', no OPENAI_API_KEY',
         '; skipped %s' % ', '.join(skipped) if skipped else ''))
     return sent_total
 
