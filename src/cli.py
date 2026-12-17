@@ -883,7 +883,7 @@ def _render(
         # band 2 against lofi 1 / cutout 1 / cursor 1 / mv 1); now that slot stays empty.
         if config.selection.style_quota:
             pools = _beyond_quota(config, pools)
-        if len(picks) < count and pools:
+        if len(picks) < count and pools and not (config.selection.style_quota and config.selection.quota_only):
             picks += selector.select_batch_multi(
                 pools, weights, count - len(picks), config.composition.bodies_per_video,
                 config.composition.bodies_per_video_max,
