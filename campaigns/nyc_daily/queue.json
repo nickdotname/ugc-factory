@@ -40,9 +40,9 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7775eb4b-ff45-41ca-a901-13479f03cce1",
           "last_error": null,
           "scheduled_for": "2026-12-18T12:45:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "new york in five quiet scenes\n🎧 Epilogue: Dismissal – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -95,7 +95,7 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "cancelled",
+          "status": "pending",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
@@ -106,7 +106,7 @@
         "instagram": "the freeze is where you find out who was listening\n🎧 Evil Close Quarters – @close__quarters #nyc #newyork #nycaesthetic #nightcity #rhythm\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "cancelled",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
