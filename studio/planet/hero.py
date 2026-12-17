@@ -731,7 +731,7 @@ def garment(h, kind='shirt', rgb=(150, 170, 200), sleeve='short', tuck=False, pa
             elif sleeve == 'long':
                 # the cuff: from just inside the sleeve's end, drawn in towards the wrist bone
                 w_ = np.array(wr[s_]); pa, pb_ = Q[a_] + N[a_] * 0.003, Q[b_] + N[b_] * 0.003
-                ia = w_ + (pa - w_) * 0.8 - up * 0.045; ib = w_ + (pb_ - w_) * 0.8 - up * 0.045
+                ia = w_ + (pa - w_) * 0.55 - up * 0.04; ib = w_ + (pb_ - w_) * 0.55 - up * 0.04
                 det.quad(pa + up * 0.01, pb_ + up * 0.01, ib, ia, 'rib')
         elif trunk[a_] and trunk[b_] and P[a_][2] < hem + 0.05 and P[b_][2] < hem + 0.05:
             na, nb_ = N[a_] * 0.004, N[b_] * 0.004

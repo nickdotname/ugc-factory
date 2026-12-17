@@ -380,7 +380,7 @@ def cap(h, rgb=(24, 40, 90), brim_turn=0.0, sticker=True):
     undervisor and the round gold sticker left on (no words, no logo); rides the head bone. The hair stays under it
     at the sides and the back."""
     L = h.L; e = (Vector(L['eyeL']) + Vector(L['eyeR'])) / 2
-    cen = e + Vector((0, -0.045, 0.058)); lin = tuple((v / 255) ** 2.2 for v in rgb)
+    cen = e + Vector((0, -0.05, 0.068)); lin = tuple((v / 255) ** 2.2 for v in rgb)
     m = mat('cap', tex=cap_tex(rgb), rough=0.92)
     try: m.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = 0.15
     except KeyError: pass
@@ -420,7 +420,7 @@ def cap(h, rgb=(24, 40, 90), brim_turn=0.0, sticker=True):
         a = math.radians(70) + brim_turn; rr = R + 0.045; sc_ = Vector((cen.x + rr * math.cos(a) * 0.93, cen.y + rr * math.sin(a) * 1.1, cen.z - 0.006))
         st = cylinder((0, 0, 0), 0.011, 0.0012, mat('sticker', color=(0.72, 0.52, 0.16), rough=0.25, metal=0.85), n=20, name='sticker')
         st.rotation_euler = (math.radians(-14), 0, 0); st.location = sc_; out.append(st)
-    tip_back = Matrix.Translation(cen) @ Matrix.Rotation(math.radians(-9), 4, 'X') @ Matrix.Translation(-cen)   # worn a little back: the face shows
+    tip_back = Matrix.Translation(cen) @ Matrix.Rotation(math.radians(14), 4, 'X') @ Matrix.Translation(-cen)   # worn a little back: the face shows
     for o in out:
         o.data.transform(tip_back @ o.matrix_basis); o.matrix_basis.identity()
         vg = o.vertex_groups.new(name='head'); vg.add(list(range(len(o.data.vertices))), 1.0, 'REPLACE')

@@ -364,29 +364,29 @@ def pizza(k):
     h = HR.person(c, 'kid'); HR.garment(h, 'hoodie', (52, 70, 58), sleeve='long'); PC.cap(h, (20, 22, 28))
     h.rig.rotation_euler = (0, 0, math.radians(-14))
     bpy.context.view_layer.update()
-    R = A.Hand(h, 'R', grip='slice'); Lh = A.Hand(h, 'L', grip='plate')
+    R = A.Hand(h, 'R', grip='fold'); Lh = A.Hand(h, 'L', grip='plate')
     S.hero(h)
     mouth = mouth_of(h); head = head_of(h); fwd = h.rig.matrix_world.to_3x3() @ V(0, 1, 0); side = h.rig.matrix_world.to_3x3() @ V(1, 0, 0)
     sl = slice_obj('slice'); slb = slice_obj('sliceb', bitten=0.28)
     kb = h.mesh.data.shape_keys.key_blocks
     plate = PC.cylinder((0, 0, 0), 0.1, 0.004, PC.mat('plate', color=(0.93, 0.92, 0.88), rough=0.75), n=28, name='plate')
     grease = PC.cylinder((0.01, 0.02, 0.0045), 0.04, 0.0005, PC.mat('grease', color=(0.8, 0.62, 0.35), rough=0.3), n=16, name='grease'); grease.parent = plate
+    h.lids = 0.18
     def hands(t):
         A.live(h, t, seed=3, blinks=(0.45, 2.35), look=(0.0, 0.05 - 0.04 * seg(t, 0.3, 1.0) + 0.06 * seg(t, 1.6, 2.3)))
         A.add(h, 'neck01', dx=-0.08 * seg(t, 0.8, 1.2) + 0.08 * seg(t, 1.5, 2.0))
         bpy.context.view_layer.update(); mouth = mouth_now(h)
         up = seg(t, 0.15, 1.05); bite = seg(t, 1.05, 1.3) - seg(t, 1.45, 1.75) * 0.6; away = seg(t, 1.5, 2.1)
         # the slice's tip at the lips at the bite; before it, low and flat at the chest; after, a little down and out
-        out = (fwd * 0.8 + side * 0.4 - V(0, 0, 0.12 + 0.5 * (1 - up))).normalized()      # from the lips out to the hand
-        lips = mouth + fwd * 0.004 - V(0, 0, 0.004)
-        low = mouth + fwd * 0.12 + side * 0.04 - V(0, 0, 0.2)
-        tip = low.lerp(lips + fwd * 0.05, up).lerp(lips, bite).lerp(lips + fwd * 0.06 - V(0, 0, 0.04), away)
-        tdir = -out; up_ = (V(0, 0, 1) + fwd * 0.35 + out * 0.1).normalized()                # its top towards the lens
-        R.set_tz(V(0, 0, 0), tdir, up_)                                          # orient first, then place so the tip is at `tip`
-        g = A.GRIPS['slice']['at']; D = R.D; Tv, Yv, Zv = D.col[0], D.col[1], D.col[2]
+        # the crust in the hand in front of the face, a little higher than the mouth; the tip angled down into it
+        tip = (mouth + fwd * 0.12 + side * 0.06 - V(0, 0, 0.12)).lerp(mouth + fwd * 0.02, up).lerp(mouth, bite).lerp(mouth + fwd * 0.06 - V(0, 0, 0.03), away)
         L_ = 0.26 * (1 - 0.28 * (t >= 1.38))
-        crust = tip - Tv * (L_ + 0.012)
-        R.set_tz(crust - Tv * g[0] - Yv * g[1] - Zv * g[2], tdir, up_)
+        axis = (-side * 0.8 - fwd * 0.25 - V(0, 0, 0.14 + 0.2 * (1 - up))).normalized()      # crust -> tip: in from his right, down into the mouth
+        fing = (V(0, 0, 1) - axis * axis.z).normalized()
+        g = A.GRIPS['fold']['at']
+        R.set(V(0, 0, 0), fing, axis); Tv, Yv, Zv = R.D.col[0], R.D.col[1], R.D.col[2]
+        crust = tip - axis * (L_ + 0.012)
+        R.set(crust - Tv * g[0] - Yv * g[1] - Zv * g[2], fing, axis)
         pz = mouth - V(0, 0, 0.55) + fwd * 0.22 - side * 0.06 + V(0, 0, 0.01 * math.sin(t * 2))
         Lh.set(pz, fwd * 0.9 + side * 0.35, V(0, 0, 1))
         bpy.context.view_layer.update()
@@ -448,12 +448,12 @@ def pizza(k):
     PC.area((1.4, 1.4, 2.6), head, 85, (1.0, 0.86, 0.72), 0.8, spread=45)
     PC.area((-0.8, -1.0, 2.3), head + V(0, -0.05, 0.05), 60, (1.0, 0.6, 0.3), 0.6)
     for yy in (-2.8, -0.8, 1.2):
-        PC.quad((-0.6, yy - 0.3, 3.08), (0.6, yy - 0.3, 3.08), (0.6, yy + 0.3, 3.08), (-0.6, yy + 0.3, 3.08), PC.mat('fl', emit=(0.95, 0.95, 1.0), emit_k=3.0), name='fluoro')
+        PC.quad((-0.6, yy - 0.3, 3.08), (0.6, yy - 0.3, 3.08), (0.6, yy + 0.3, 3.08), (-0.6, yy + 0.3, 3.08), PC.mat('flw', emit=(1.0, 0.88, 0.72), emit_k=3.0), name='fluoro')
     cam = camera_rig(lens=42, fstop=4.0)
     face = face_of(h)
-    p0 = face + fwd * 1.3 - side * 0.3 - V(0, 0, 0.13); p1 = face + fwd * 1.18 - side * 0.27 - V(0, 0, 0.125)
-    look = face - V(0, 0, 0.19) + side * 0.02 + fwd * 0.05                   # chest up: the face, the hand and the slice
-    PC.area(tuple(face + fwd * 0.9 - V(0, 0, 0.6)), tuple(face), 22, (1.0, 0.85, 0.7), 0.8)      # bounce off the counter: eyes under the brim
+    p0 = face + fwd * 1.5 - side * 0.12 - V(0, 0, 0.1); p1 = face + fwd * 1.36 - side * 0.1 - V(0, 0, 0.095)
+    look = face - V(0, 0, 0.2) + side * 0.13 + fwd * 0.05                   # chest up: the face, the hand and the slice
+    PC.area(tuple(face + fwd * 0.9 - V(0, 0, 0.55)), tuple(face), 38, (1.0, 0.8, 0.6), 0.9)      # bounce off the counter: eyes under the brim
     S.cams['a'] = move(cam, p0, p1, look, look + V(0, 0, 0.01), focus=lambda t: face_of(h) + fwd * 0.06, dur=S.dur)
     def hand_cam(t):                                                            # a check camera: the hand, the slice and the mouth from the side
         p = face_of(h) + side * 0.55 + fwd * 0.35 - V(0, 0, 0.08); l = mouth_of(h) + fwd * 0.12
@@ -471,7 +471,7 @@ def coffee(k):
     tail; the lotto screen, the shelves, the cold fridge glow."""
     sc = PC.setup(k.get('samples', 24)); PC.world((0.32, 0.28, 0.24), 0.12); sc.view_settings.exposure = -0.9
     S = Shot(dur=k.get('dur', 2.8))
-    c = dict(name='regular', male=1, age=58, skin='olive', weight=0.62, hair='short', hairc=(92, 88, 84), top='tank', topc=(142, 150, 120),
+    c = dict(name='regular', male=1, age=58, skin='olive', weight=0.62, hair='short', hairc=(52, 48, 46), top='tank', topc=(142, 150, 120),
              legs='slacks', legc=(48, 46, 50), shoes='leather', beard=True, eyec=(70, 48, 30), dressed=True)
     h = HR.person(c, 'regular'); HR.garment(h, 'shirt', (92, 112, 140), sleeve='short'); PC.glasses(h)
     h.rig.rotation_euler = (0, 0, math.radians(18)); bpy.context.view_layer.update()
@@ -550,8 +550,8 @@ def coffee(k):
         for o in tail: o.rotation_euler = (0, 0, 0.9 + 0.25 * math.sin(t * 3.0))
     S.on(back)
     # light: low morning sun through the door (from camera right), the shop's fluorescents, the fridges' cold rim
-    PC.area((2.6, 2.6, 2.0), head, 300, (1.0, 0.74, 0.46), 1.0, spread=34)
-    PC.area((-1.8, 1.2, 2.6), head, 18, (0.9, 0.93, 1.0), 1.5)
+    PC.area((2.6, 2.6, 2.0), head, 170, (1.0, 0.76, 0.5), 2.2, spread=50)
+    PC.area((-1.2, 1.8, 1.7), head, 75, (0.95, 0.93, 0.9), 2.0)
     PC.area((1.4, -1.0, 2.2), head + V(0, -0.06, 0.03), 90, (0.72, 0.86, 1.0), 0.6)
     for yy in (-2.8, -0.9):
         PC.quad((-1.2, yy - 0.15, 2.93), (0.6, yy - 0.15, 2.93), (0.6, yy + 0.15, 2.93), (-1.2, yy + 0.15, 2.93), PC.mat('fl', emit=(0.95, 0.97, 1.0), emit_k=2.4), name='fluoro')
@@ -687,9 +687,13 @@ def dominoes(k):
         a = math.radians(ang); px, py = 0.72 * math.sin(a), -0.72 * math.cos(a)
         hdg = facing((px, py, 0), (0, 0, 0))
         hh = seated(c, 'dom%d' % i, (px, py, 0.15), hdg, seat=0.47, top=tops[i][0], topc=tops[i][1], cap_=(30, 30, 34) if i == 3 else None)
-        PC.box((px - 0.2, py - 0.2, 0.15 + 0.4), (px + 0.2, py + 0.2, 0.15 + 0.45), PC.mat('chair', color=(0.5, 0.08, 0.06), rough=0.4), name='chairseat')
-        for lx in (-0.17, 0.17):
-            for ly in (-0.17, 0.17): PC.cylinder((px + lx, py + ly, 0.15), 0.012, 0.4, PC.mat('chairleg', color=(0.6, 0.6, 0.62), metal=1.0, rough=0.3), n=6, name='chairleg')
+        if i % 2 == 0:                                                         # a milk crate on its end, a cushion on it
+            PC.box((px - 0.17, py - 0.17, 0.15), (px + 0.17, py + 0.17, 0.15 + 0.42), PC.mat(('crate', i), tex=_crate_tex([(30, 70, 160), (190, 40, 40)][i // 2]), rough=0.5), name='crate')
+            PC.box((px - 0.18, py - 0.18, 0.57), (px + 0.18, py + 0.18, 0.62), PC.mat('cushion', color=(0.25, 0.2, 0.15), rough=0.9), name='cushion')
+        else:                                                                  # a folding chair
+            PC.box((px - 0.2, py - 0.2, 0.15 + 0.4), (px + 0.2, py + 0.2, 0.15 + 0.45), PC.mat('fchair', color=(0.35, 0.33, 0.3), rough=0.4, metal=0.5), name='chairseat')
+            for lx in (-0.17, 0.17):
+                for ly in (-0.17, 0.17): PC.cylinder((px + lx, py + ly, 0.15), 0.012, 0.4, PC.mat('chairleg', color=(0.4, 0.4, 0.42), metal=1.0, rough=0.3), n=6, name='chairleg')
         men.append(hh)
     hands = []
     for i, hh in enumerate(men):
@@ -730,9 +734,11 @@ def dominoes(k):
     S.on(act_)
     # the block: prewar walk-ups across St. Nicholas, their shops lit; our side's shop behind the table
     street(9.0, -3.5, wet=False)
-    block(9.0, -30, 30, ['prewar', 'tenement', 'prewar2', 'tenement3'], seed=7, face=-1, night=True, shops=[None, ('FARMACIA', (255, 255, 255), (20, 120, 60)), ('SUPERMERCADO', (255, 236, 60), (180, 30, 30)), ('UNISEX BARBERIA', (255, 255, 255), (20, 60, 150)), None])
+    block(9.0, -30, 30, ['prewar', 'tenement', 'prewar2', 'tenement3'], seed=7, face=-1, night=True, hmin=13, hmax=17, shops=[None, ('FARMACIA', (255, 255, 255), (20, 120, 60)), ('SUPERMERCADO', (255, 236, 60), (180, 30, 30)), ('UNISEX BARBERIA', (255, 255, 255), (20, 60, 150)), None])
     building(-12, 12, -3.5, 18, 'prewar', 31, lit=0.4, face='+y', emit=2.0)
-    shopfront(-4.0, 3.5, -3.5, 'DELI GROCERY', (255, 236, 60), (30, 30, 34), face=1, night=True, seed=3, awning=(0.12, 0.3, 0.16))
+    shopfront(-4.0, 3.5, -3.5, 'DELI GROCERY', (255, 236, 60), (30, 30, 34), face=1, night=False, seed=3, awning=None)
+    PC.quad((-4.0, -3.45, 2.95), (3.5, -3.45, 2.95), (3.5, -1.2, 2.55), (-4.0, -1.2, 2.55), PC.mat('awn', color=(0.08, 0.28, 0.14), rough=0.8), name='awning')
+    PC.area((-0.3, -2.6, 2.4), (0.0, 0.0, 0.8), 120, (1.0, 0.78, 0.5), 2.0)
     PC.box((-30, -3.5, 0.0), (30, 1.0, 0.15), PC.mat('swalk', tex=TX.sidewalk(2)[..., :3], rough=0.8), uv_scale=12.0, name='ourwalk')
     lamp_post(2.2, 1.5, 0.15, arm=(0, 1), power=500)
     PC.point((-0.8, -2.8, 2.6), 60, (1.0, 0.75, 0.45), 0.3)                    # the deli's light spilling out
@@ -746,11 +752,17 @@ def dominoes(k):
         A.walker(pas[0], (-9, 7.0, 0.15), (9, 7.0, 0.15), t, wc[1], off=6.0)
         A.walker(pas[1], (8, 7.6, 0.15), (-8, 7.6, 0.15), t, wc[3], off=3.0)
     S.on(walkers)
-    cam = camera_rig(lens=26, fstop=5.0)
-    p0 = V(1.9, 3.3, 1.3); p1 = V(1.65, 2.9, 1.27)
-    S.cams['a'] = move(cam, p0, p1, V(-0.3, -1.2, 1.15), V(-0.3, -1.2, 1.12), focus=V(0.0, 0.0, 1.0), dur=S.dur)
+    cam = camera_rig(lens=22, fstop=5.0)
+    p0 = V(-1.7, -2.75, 1.3); p1 = V(-1.5, -2.45, 1.27)                        # from the deli's door, out to the street and the sky
+    S.cams['a'] = move(cam, p0, p1, V(0.5, 2.0, 2.15), V(0.5, 2.0, 2.1), focus=V(0.1, 0.1, 1.0), dur=S.dur)
     S.caption = 'dominoes on St. Nicholas Av'
     return S
+
+
+def _crate_tex(c, n=64):
+    a = np.ones((n, n, 3), np.float32) * np.array(c, np.float32) / 255; yy, xx = np.mgrid[0:n, 0:n]
+    a[((xx % 16) > 3) & ((xx % 16) < 13) & ((yy % 16) > 3) & ((yy % 16) < 13)] *= 0.18          # the slots
+    return a
 
 
 def _tile_tex(n=128):
@@ -1347,7 +1359,7 @@ def fitted(k):
         pR.set(pc + bsd * 0.28, V(0, 0, 1), -bfw); pL.set(pc - bsd * 0.28, V(0, 0, 1), -bfw)
         paper.location = pc + bfw * 0.02; paper.rotation_euler = (0, 0, bench.rig.rotation_euler[2])
         A.live(marcus, t, seed=91, blinks=(0.5, 2.9, 6.2, 9.1, 12.8), look=(0.0, 0.05))
-        A.live(dee, t, seed=92, blinks=(1.4, 4.4, 8.0, 11.0, 14.6), look=(0.0, 0.25))
+        A.live(dee, t, seed=92, blinks=(1.4, 4.4, 8.0, 11.0, 14.6), look=(0.0, 0.08))
         A.live(bench, t, seed=93, blinks=(2.2, 9.6), look=(0.0, 0.1 if low else 0.25))
         if i == 0: talk(dk, 0.2, 2.0); dk['smile'].value = 0.3
         if i == 1: talk(mk, 0.2, 1.4); mk['smile'].value = 0.15

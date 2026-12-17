@@ -39,6 +39,10 @@ GRIPS = {
     # runs out past the index finger (its tip along T)
     'slice':  dict(f=[(0.55, 0.9, 0.6), (0.6, 0.95, 0.6), (0.7, 1.0, 0.65), (0.8, 1.05, 0.7)], th=(0.9, 0.35), spread=0.0,
                    at=(-0.03, 0.035, 0.022), axes=('Y', 'T', 'Z')),
+    # the slice held up to the mouth: palm towards the face, the crust's U pinched between the thumb and the fingers,
+    # the slice running from the palm towards the face (Z), its fold opening upwards along the fingers (Y)
+    'fold':   dict(f=[(0.45, 0.65, 0.45), (0.5, 0.7, 0.45), (0.6, 0.8, 0.5), (0.7, 0.85, 0.55)], th=(0.75, 0.35), spread=0.0,
+                   at=(0.0, 0.045, 0.02), axes=('T', 'Z', 'Y')),
     'plate':  dict(f=[(0.08, 0.12, 0.08), (0.08, 0.12, 0.08), (0.1, 0.14, 0.1), (0.12, 0.16, 0.1)], th=(0.1, 0.05), spread=0.08,
                    at=(0.0, 0.045, 0.012), axes=('T', 'Y', 'Z')),
     'pinch':  dict(f=[(0.5, 0.6, 0.4), (0.55, 0.9, 0.6), (0.7, 1.1, 0.7), (0.8, 1.2, 0.8)], th=(0.5, 0.25), spread=0.0,
