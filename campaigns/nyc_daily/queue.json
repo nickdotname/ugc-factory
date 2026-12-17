@@ -40,9 +40,9 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-38a3066b-2370-4ff5-90bb-a5b54dd9a637",
           "last_error": null,
           "scheduled_for": "2026-12-19T12:45:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "the stoop, the slice, the late train. that's the whole plan\n🎧 Talk – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
