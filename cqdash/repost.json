@@ -8,8 +8,8 @@
    "what": "groove · scoop · mint",
    "posted": "2026-12-16T22:12:03.310808Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-16/9e27968e-c409-4d2d-a810-5e878390c5bc.mp4",
-   "score": 160.3,
-   "views": 16029,
+   "score": 162.9,
+   "views": 16287,
    "shares": 0,
    "saves": 0
   },
@@ -20,8 +20,8 @@
    "what": "groove · swirl · pink",
    "posted": "2026-12-16T17:27:18.204029Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-16/fc812607-e733-4f3d-a93a-84867decf247.mp4",
-   "score": 142.4,
-   "views": 13839,
+   "score": 143.2,
+   "views": 13925,
    "shares": 0,
    "saves": 1
   },
@@ -62,6 +62,18 @@
    "saves": 3
   },
   {
+   "handle": "rotation.illusions",
+   "song": "Myth of Sisyphus",
+   "style": "illusion",
+   "what": "shadow · cube",
+   "posted": "2026-12-17T02:32:40.355943Z",
+   "video": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/06d38052-5050-49e0-a828-3dd64a2489fb.mp4",
+   "score": 28.0,
+   "views": 1998,
+   "shares": 1,
+   "saves": 0
+  },
+  {
    "handle": "ascii.terminal.dreams",
    "song": "Subway Maintenance",
    "style": "cover_ascii",
@@ -84,18 +96,6 @@
    "views": 257,
    "shares": 0,
    "saves": 5
-  },
-  {
-   "handle": "digital.petri.dish",
-   "song": "Passage (Waiting)",
-   "style": "satisfy",
-   "what": "groove · scoop · pink",
-   "posted": "2026-12-16T23:47:22.387065Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-16/824abf92-0453-4682-90d9-9baa5637b153.mp4",
-   "score": 21.6,
-   "views": 2158,
-   "shares": 0,
-   "saves": 0
   }
  ]
 }
