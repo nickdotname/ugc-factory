@@ -209,9 +209,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-3e446d2e-b3fb-40fb-bf2a-614b2be90c76",
           "last_error": null,
           "scheduled_for": "2026-12-17T15:21:40-05:00"
         }
@@ -220,7 +220,7 @@
         "instagram": "t is time. k is the kick. that's the whole trick.\n🎧 Myth of Sisyphus – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Myth of Sisyphus"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
