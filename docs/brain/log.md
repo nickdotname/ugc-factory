@@ -2,6 +2,10 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-17: first nightly run of the new formats: duel and hose were skipped ("too short": nightly cut 7-9 s
+  windows) and years crashed (numpy seed > 2**32 from nightly's large seeds). duel/hose/spot/years joined WHOLE; every
+  RandomState in years/hose/spot/pi now takes its seed mod 2**32.
+
 - 2026-12-16: duel (earth.data.live), race2 (algorithm.races), hose (rubberhose.radio), spot (zoom.into.art) and years
   (vintage.media.archive, which is unpaused with years only) went live as experiments after Dylan saw the samples
   ("these are all solid"); each page +1 post a day. years labels now cleaned (no cast/AKA) and fitted inside the card;
