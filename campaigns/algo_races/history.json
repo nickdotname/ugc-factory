@@ -1961,8 +1961,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-b4e97c97-6f14-41d7-9f4a-aa110fb7670d",
+      "post_ids": {
+        "races_ig": "igo-b4e97c97-6f14-41d7-9f4a-aa110fb7670d"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
