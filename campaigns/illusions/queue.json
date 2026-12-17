@@ -95,9 +95,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ba9215b3-75d9-4558-bc0c-5ded7df4e066",
           "last_error": null,
           "scheduled_for": "2026-12-17T21:20:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "the grain inside the letters drifts up, everything else drifts down. that is all it is\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
