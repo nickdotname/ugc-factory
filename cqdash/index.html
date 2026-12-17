@@ -203,7 +203,7 @@ function drawAccounts() {
       ${a.followers != null || a.taps7 != null ? `<div class="kpis"><div class="kpi"><b>${fn(a.followers)}${delta}</b><span>followers${span ? ` · ${Math.min(span, 7)}d` : ''}</span></div>
         <div class="kpi"><b>${a.taps7 != null ? a.taps7 : '–'}</b><span>bio taps 7d${a.tap_last ? ` · last ${ago(a.tap_last)}` : a.taps7 != null ? ' · none yet' : ''}${a.listens7 && Object.keys(a.listens7).length ? ` · then ${Object.entries(a.listens7).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${v} ${esc(k)}`).join(', ')}` : ''}</span></div>
         <div class="kpi"><b>${fn(a.media)}</b><span>posts on grid</span></div></div>` : ''}
-      ${spark(per)}<div class="next">${nxt ? `next: <b>${dayLabel(nxt.t)} ${fmt(nxt.t, {hour: 'numeric', minute: '2-digit'})}</b> · ${esc(nxt.song || '')}` : 'nothing booked'}</div>
+      ${spark(per)}<div class="next">${nxt ? `next: <b>${dayLabel(nxt.t)} ${fmt(nxt.t, {hour: 'numeric', minute: '2-digit'})}</b> · ${esc(nxt.song || '')}` : ready ? `nothing booked yet · <b>${ready} ready</b>, booked at the next top-up` : 'nothing booked'}</div>
       <div class="next">${last ? `last post: <b>${ago(last.posted || last.due)}</b>` : 'nothing posted yet'}${a.numbers_at ? ` · numbers as of ${ago(a.numbers_at)}` : had.length < wk.length ? ' · numbers not in yet' : ''}</div>
       ${best ? `<div class="next">best: <b>${n(best.m.views)}</b> views · ${esc(best.song || '')}${best.what ? ' · ' + esc(best.what) : ''}</div>` : ''}</div>`;
   }).join('') + '</div>';
