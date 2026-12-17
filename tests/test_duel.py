@@ -9,17 +9,17 @@ DATA = REPO / "studio" / "data" / "duel"
 
 
 def test_data_files_are_sourced_and_complete():
-    states = json.load(open(REPO / "studio" / "data" / "us_states.json"))["states"]
+    states = json.loads((REPO / "studio" / "data" / "us_states.json").read_text())["states"]
     assert len(states) == 51
     files = sorted(DATA.glob("*.json")); assert len(files) >= 3
     for f in files:
-        d = json.load(open(f))
+        d = json.loads(f.read_text())
         assert d["kind"] in ("duel", "most") and d["source"] and d["source_short"] and d["dates"], f.name
         tables = [d["counts"]] if d["kind"] == "most" else [d["counts"][s["key"]] for s in d["sides"]]
         for t in tables:
             assert set(t) == set(states), f.name
             assert all(isinstance(v, int) and v >= 0 for v in t.values()), f.name
-    np_ = json.load(open(DATA / "national_parks.json"))["counts"]
+    np_ = json.loads((DATA / "national_parks.json").read_text())["counts"]
     assert np_["CA"] == 9 and np_["AK"] == 8 and np_["UT"] == 5 and sum(np_.values()) == 65   # 61 parks in states, 4 cross a line
 
 

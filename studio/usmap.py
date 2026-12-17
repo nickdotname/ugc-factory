@@ -19,6 +19,14 @@ DATA = os.path.join(HERE, 'data', 'us_states.json')
 NAMES = None
 
 
+
+def _read(p):
+    with open(p) as fh: return fh.read()
+
+
+def _write(p, t):
+    with open(p, 'w') as fh: fh.write(t)
+
 def albers(lon, lat, lon0, lat0, p1, p2):
     lon, lat = np.radians(lon), np.radians(lat)
     lon0, lat0, p1, p2 = (math.radians(v) for v in (lon0, lat0, p1, p2))
@@ -56,7 +64,7 @@ def _centroid(p):
 
 def load():
     global NAMES
-    d = json.load(open(DATA))['states']
+    d = json.loads(_read(DATA))['states']
     NAMES = {k: v['name'] for k, v in d.items()}
     return d
 

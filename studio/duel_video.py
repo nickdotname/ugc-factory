@@ -49,6 +49,14 @@ PALETTES = {
 SS = 3                                       # sub-pixel bits for cv2's anti-aliased polygons
 
 
+
+def _read(p):
+    with open(p) as fh: return fh.read()
+
+
+def _write(p, t):
+    with open(p, 'w') as fh: fh.write(t)
+
 def hexc(h):
     h = h.lstrip('#'); return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
@@ -64,7 +72,7 @@ def pairs():
 
 
 def load_pair(pid):
-    d = json.load(open(os.path.join(DATA, pid + '.json')))
+    d = json.loads(_read(os.path.join(DATA, pid + '.json')))
     assert d.get('source') and d.get('dates'), pid + ': every data file names its source and date'
     return d
 
@@ -95,7 +103,7 @@ def badge(side, h):
 class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0 = t0; self.seed = seed
-        r = random.Random(seed); song = json.load(open(os.path.join(song_dir, 'song.json')))
+        r = random.Random(seed); song = json.loads(_read(os.path.join(song_dir, 'song.json')))
         self.pid = K.pick('pair', pairs(), r); self.D = load_pair(self.pid)
         self.palette = K.pick('palette', ['paper', 'paper', 'night'], r); self.P = PALETTES[self.palette]
         self.mode = self.D['kind']
@@ -445,7 +453,7 @@ class Video:
         rec = K.record(); w = self.result()
         rec['plan'] = dict(pair=self.pid, mode=self.mode, reveal=self.reveal, winner=w[0], tally=[w[1], w[2]], seconds=round(self.n / FPS, 2),
                            source=self.D['source_short'])
-        json.dump(rec, open(out[:-4] + '.json', 'w')); print('done', out, rec['knobs'])
+        _write(out[:-4] + '.json', json.dumps(rec)); print('done', out, rec['knobs'])
 
 
 Video.frame = polish.wrap(Video.frame, 'duel')
