@@ -73,7 +73,7 @@ LYRIC['cutout'] = 'cutout_video.py'  # the same dance footage, full screen and t
 NEEDS_PROJECT = {'physics'}
 # Styles whose renderer cuts from a footage library and skips what the account has shown (studio/used.py, CQ_USED):
 # rendered one at a time, so each sees what the night's earlier videos took.
-SHOWS_FOOTAGE = {'glitch', 'cinema', 'nyc', 'toon', 'zoom', 'artplay', 'rocket', 'retro', 'lofi', 'mv'}             # styles whose hits come from the song's Ableton project (project_hits.json)
+SHOWS_FOOTAGE = {'glitch', 'cinema', 'nyc', 'toon', 'zoom', 'artplay', 'rocket', 'retro', 'lofi', 'mv', 'spot', 'years'}             # styles whose hits come from the song's Ableton project (project_hits.json)
 VISUAL['collage'] = 'collage_video.py'
 STORY = {'lowpoly'}   # a premise, 3-5 steps and a payoff need 10-20 s: never the 6-9 s loop (2026-12-01: 2 of 4 posted stories were cut before their payoff)
 WHOLE = {'math', 'race', 'race2', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'defrag', 'harmo', 'track', 'morph', 'brick'}      # styles choreographed to a fixed number of beats: never cut shorter

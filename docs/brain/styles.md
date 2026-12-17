@@ -626,7 +626,8 @@ cv2 polygons/circles at 1/16 px with antialiasing (crisp at 1080x1920, no new de
   not written (nor one outside its floor..ceiling: the first run's Costco 1,882 and Sam's 1,127 counted gas
   stations and pharmacies; stores are now filtered and de-duplicated). First run 2026-12-17 (ATP run 2026-12-05):
   pizza (Domino's 37 – Pizza Hut 12), burgers2 (Burger King 34 – Wendy's 15), big_box (Walmart 42 – Target 9),
-  quakes_tornadoes (USGS M2.5+ 2016-2025 vs NOAA SPC tornadoes); Dunkin' and Lowe's spiders had no output that run,
+  quakes_tornadoes (USGS M2.5+ 2016-2025 vs NOAA SPC tornadoes); the second run, filtered, added warehouse (Costco 654,
+  Sam's Club 589); Trader Joe's (663) stayed out over its ceiling; Overpass (lighthouses/ski areas) timed out both runs; Dunkin' and Lowe's spiders had no output that run,
   McDonald's came back empty (coffee, home, burgers wait for a run that has them).
 - Knobs: `pair` (the data file), `palette` (paper 2, night), `order` (shuffle, sweep west to east, suspense: widest
   margins first, the close ones one a beat at the end). ~21 s at most; exits 3 under 12 s. polish look `duel`
