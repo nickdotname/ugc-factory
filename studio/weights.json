@@ -907,7 +907,7 @@
      ],
      "20-35s": [
       19,
-      8.95,
+      8.94,
       0.858
      ],
      "over 35s": [
@@ -2980,7 +2980,7 @@
      ],
      "mac": [
       20,
-      11.66,
+      11.65,
       0.925
      ]
     },
@@ -3362,7 +3362,7 @@
      ],
      "glitch": [
       6,
-      3.76,
+      3.75,
       0.953
      ]
     },
@@ -7579,7 +7579,7 @@
      ],
      "persistent": [
       14,
-      12.03,
+      12.02,
       0.972
      ],
      "end": [
@@ -8841,7 +8841,7 @@
      ],
      "is it doing what you think it is doing?": [
       3,
-      2.4,
+      2.39,
       1.068
      ],
      "relax your eyes and look through the screen. when the two dots turn into three, it stands out of the page": [
@@ -12995,7 +12995,7 @@
     "knob:motif": {
      "eye": [
       11,
-      5.93,
+      5.92,
       0.929
      ],
      "none": [
@@ -20107,7 +20107,7 @@
      ],
      "myth_of_sisyphus": [
       1,
-      0.52,
+      0.51,
       0.988
      ],
      "talk": [
@@ -20184,7 +20184,7 @@
      ],
      "myth_of_sisyphus/s06": [
       1,
-      0.52,
+      0.51,
       0.988
      ],
      "talk/s06": [
