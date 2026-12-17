@@ -777,9 +777,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-4a5b287c-0d2f-43e6-85f9-4dca8c753f36",
           "last_error": null,
           "scheduled_for": "2026-12-17T19:45:00-05:00"
         }
@@ -788,7 +788,7 @@
         "instagram": "only move when your side is lit. the sound decides who goes\n🎧 Evil Close Quarters – @close__quarters #satisfying #simulation #physics #oddlysatisfying #rhythm\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
