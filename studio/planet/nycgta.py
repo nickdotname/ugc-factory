@@ -1497,13 +1497,13 @@ def build_bodega(r, tname, shot='walk'):
     c = ys[0] if ys[0] > 10 else ys[1]
     idlers(r, [(7.2 + r.uniform(-0.6, 0.6), c - 7.5 + k * 1.1, r.uniform(0, 6.28)) for k in range(4)], phone=0.5)
     idlers(r, [(10.5, c - 4.5, 0.6), (10.9, c - 3.6, 3.5)], phone=0.0)
-    props = MB(); cart(props, 6.0, c - 9.5, r); props.obj('cart')
+    props = MB(); cart(props, 6.4, c - 16.0, r); props.obj('cart')
     street_life(r, ys, 5.2, 9.4, C=11.0, talk=5, wait=4, cross=4, sit=10, y0=c - 60, y1=c + 30)
     if shot == 'track':
         cam = track_cam(0.4, c - 36.0, 1.3, 1.8, 7.5, lead=9.0, look_z=2.2); fov = 64
         return dict(cam=cam, fov=fov, player=lambda t: cam(t)[0], map=lines)
     if shot == 'corner':
-        cam = pan_cam((5.2 + 1.2, c - 5.5 - 1.2, 0.5), (8.0, c - 30, 2.5), (3.0, c - 40, 4.5)); fov = 72
+        cam = pan_cam((4.5, c - 7.5, 0.55), (7.5, c - 35, 2.6), (3.5, c - 45, 4.6)); fov = 72          # from the kerb by the corner, clear of the cart and the boxes
         return dict(cam=cam, fov=fov, player=lambda t: cam(t)[0], map=lines)
     w = hero(r, 6.9, c - 32.0)
     return dict(cam=WalkCam(w, back=3.8, up=2.1, side=-1.1, ahead=10), fov=66, player=lambda t: w.p.rig.location, map=lines)
