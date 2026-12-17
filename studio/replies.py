@@ -184,8 +184,8 @@ def ai_prompt(account, caption, comment, title, song):
 def song_credit(account, title):
     """What follows every model reply: the song, so each answer also tells them what they are hearing."""
     band = account in BAND or account == 'dylancantor23_ig'
-    if band: return ('🎧 %s, on EDUCATION' % title) if title else '🎧 from EDUCATION, out now'
-    return ('🎧 %s by @close__quarters' % title) if title else '🎧 @close__quarters'
+    if band: return ('🎧 the song is %s, from our album EDUCATION' % title) if title else '🎧 the song is from our album EDUCATION'
+    return ('🎧 the song is %s by @close__quarters' % title) if title else '🎧 the song is by @close__quarters'   # 2026-12-17 (Dylan): say "the song is ...", plainly
 
 
 def ai_reply(account, caption, comment, title, comment_id, key):
