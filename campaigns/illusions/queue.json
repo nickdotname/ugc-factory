@@ -91,12 +91,22 @@
       "first_comment": "song: Won't Be the Same Again by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {},
       "cover_at_ms": 14000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-18T14:20:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "one half at a time, then every beat, then a freeze\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #rhythm #brainteaser #creativecoding\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -138,7 +148,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 2000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "your eyes are guessing and they are very confident\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Notta Problem – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Notta Problem"
       },
@@ -185,7 +205,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "your brain made a decision here without asking you\n[ames window] [rotating trapezoid] [optical illusion] [perception]\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Recess (Rewind): link in bio"
       },
@@ -232,7 +262,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the person next to you might be seeing it differently right now\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
@@ -279,7 +319,17 @@
         "kw": "none"
       },
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "you are not seeing what is on the screen\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Won't Be the Same Again"
       },
@@ -326,7 +376,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 1500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "no tricks in the edit. the trick is in your head\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Prologue: Before: link in bio"
       },
@@ -371,7 +431,17 @@
       "first_comment": "song: Won't Be the Same Again by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {},
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "no editing trick in the answer: a copy shifted by exactly one repeat cancels everything except the hidden shape\n🎧 Won't Be the Same Again – @close__quarters #magiceye #stereogram #opticalillusion #hiddenimage #3dart\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
@@ -416,7 +486,17 @@
       "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the Penrose triangle can't exist. this one does, as long as you stand exactly here\n🎧 Notta Problem – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d\n\nlink in bio to stream Notta Problem"
       },
@@ -461,7 +541,17 @@
       "first_comment": "the sound is Notta Problem, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "nothing in any one frame. the letters are only in the movement\n🎧 Notta Problem – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser\n\nstream Notta Problem: link in bio"
       },
@@ -506,7 +596,17 @@
       "first_comment": "song: Notta Problem by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {},
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "they never leave the lines. your eyes add the running\n🎧 Notta Problem – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser\n\nNotta Problem is out now. link in bio to stream it"
       },
@@ -551,7 +651,17 @@
       "first_comment": "♪ Won't Be the Same Again — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the ball does the same thing every time. only the shadow changes\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #depthperception #creativecoding #brainteaser\n\nlink in bio to stream Won't Be the Same Again"
       },
