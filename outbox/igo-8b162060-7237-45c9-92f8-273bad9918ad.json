@@ -12,9 +12,9 @@
   "scheduled_for": "2026-12-17T16:09:00-05:00",
   "share_to_feed": true,
   "status": "queued",
-  "trial": false,
-  "trial_graduation": null,
-  "trial_optional": false,
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
   "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-16/622cc8ea-68a0-459e-a64a-7779ea370b92.mp4",
   "video_volume": null
 }
