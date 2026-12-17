@@ -40,9 +40,9 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6103cd26-0fe1-4a7f-9bed-08da97d67791",
           "last_error": null,
           "scheduled_for": "2026-12-19T12:45:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "the stoop, the slice, the late train. that's the whole plan\n🎧 Myth of Sisyphus – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nlink in bio to stream Myth of Sisyphus"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
