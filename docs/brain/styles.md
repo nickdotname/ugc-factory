@@ -664,3 +664,17 @@ printed: tint (sepia, mono, twostrip), grain at quarter size, flicker, gate weav
   and holds; the last 9 frames fade into frame 0.
 - Knobs: `tint`, `stage` (hills with the sun, theatre with curtains), `lead` (who is drawn in front). Up to 18 s;
   exits 3 under 10 s. ~0.05 s a frame. Captions captions/hose.txt; keywords `hose`. tests/test_hose.py.
+
+## spot (zoom.into.art; built 2026-12-16, target paused until Dylan has seen the sample)
+`studio/spot_video.py`: spot the difference, so the viewer looks into the painting instead of being shown it. A wide
+CC0 work from the art library (w >= 1.2 h; never one the page has shown, as zoom/artplay) hangs twice between y 372
+and 1420 in a gilt or plain frame. The lower copy gets `count` (3 or 5) changes, each in a busy spot (Laplacian
+energy), at least 2.2 patch widths apart, each a different kind where it can be: a detail mirrored, a detail painted
+out (cv2.inpaint over its edges), a patch copied from beside it, or (last resort, the easy one) recoloured; every
+change must move its patch by >= 13/255 on average or another is tried; patches are feathered so no seams show.
+- While you look: "3 differences" and a timer bar running out (seconds left), a loupe (2.2x) wandering the lower copy
+  to a new spot each beat (never parked on a change), a small push on the kicks. Then the circles draw on, one a beat,
+  numbered, on both copies; the last lands on the last bar line that leaves ~3 s; the header becomes the work's title
+  (Fraunces) and "artist, date · museum".
+- `CQ_ART_NOPULL=1` reads only what is in studio/art/cache (a cloud session cannot pull the whole library).
+  Captions captions/spot.txt; keywords `spot`. tests/test_spot.py.

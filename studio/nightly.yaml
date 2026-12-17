@@ -205,6 +205,12 @@ targets:
     paused: true
     per_night: 1
     join: 18
+  - campaign: museum_zoom     # studio/spot_video.py: spot the difference in a public-domain painting
+    style: spot
+    experiment: true
+    paused: true
+    per_night: 1
+    join: 20
   - campaign: earth_data     # studio/duel_video.py: "does your state have more X or Y?", a US map filling in on the beats
     style: duel
     experiment: true
