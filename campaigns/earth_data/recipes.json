@@ -103,6 +103,23 @@
     "parts",
     "filter"
    ]
+  },
+  "track": {
+   "palette": [
+    "night",
+    "blueprint",
+    "paper"
+   ],
+   "ink": [
+    "rainbow",
+    "single"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
   }
  },
  "nightly": [
@@ -3804,6 +3821,157 @@
    },
    "lyrics_proven": false,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_sides_814302.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "sides",
+   "seed": 814302,
+   "window": [
+    165.37,
+    180.8
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again: pick a side.",
+    "window": [
+     171.64,
+     199.07
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      51
+     ],
+     [
+      "left",
+      51,
+      206
+     ],
+     [
+      "right",
+      206,
+      360
+     ],
+     [
+      "swap2",
+      360,
+      463
+     ],
+     [
+      "swap1",
+      463,
+      514
+     ],
+     [
+      "count",
+      514,
+      566
+     ],
+     [
+      "all",
+      566,
+      822
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": -1.2,
+     "bass": 6.0
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "earth",
+    "palette": "marble",
+    "egg": "right",
+    "script": "choose",
+    "game": "parts",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_track_56377.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "track",
+   "seed": 56377,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "caption": "where the space station goes in 24 hours",
+    "lon0": 71.42,
+    "lap_frames": 17.19,
+    "seconds": 11.07
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "single",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_earth_914854.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "earth",
+   "seed": 914854,
+   "window": [
+    55.25,
+    66.71
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "satellites",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "fact",
+    "opener": "typed",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.85,
+    "bass": 0.3,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
@@ -3837,6 +4005,14 @@
    "game": {
     "parts": 3.0,
     "filter": 1.0
+   }
+  },
+  "track": {
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    }
   }
  },
@@ -3925,6 +4101,23 @@
    "game": [
     "parts",
     "filter"
+   ]
+  },
+  "track": {
+   "palette": [
+    "night",
+    "blueprint",
+    "paper"
+   ],
+   "ink": [
+    "rainbow",
+    "single"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  }
