@@ -942,3 +942,7 @@ low-poly: Dylan rejected that look twice).
   (`--full` also saves each frame); `CQ_KNOBS='{"first":"boombox","mode":"decades"}'`.
 - Tests: tests/test_listen.py (devices' spectra, sections on downbeats, decades order, frame size and safe area,
   captions clean, one real frame of every set when bpy is present).
+
+## familiar (retro.vibes.arcade, live 2026-12-17)
+
+`studio/familiar_video.py` (Blender via the listen kit, `studio/listen/rooms.py` `Rooftop`): one held, slowly drifting PS2 shot of someone sitting on a rooftop ledge, back to us, over a generic skyline at dusk or night; plain song; one small nostalgia line mid-frame ("this feels familiar..."). Knobs: set, light, line. Dylan (2026-12-17): good enough to post, keep improving: more places (mall atrium, cul-de-sac at dusk, boardwalk, empty arcade, CRT bedroom), better backgrounds and characters, more animation.

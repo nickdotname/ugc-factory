@@ -10,6 +10,11 @@ min_confidence: 0.8
 first_fill: 14
 first_fill_cap: 16
 targets:
+  - campaign: retro_arcade     # studio/familiar_video.py: one held PS2 vista (someone on a rooftop at dusk, back to us) and a nostalgia line ("this feels familiar...")
+    style: familiar            # live 2026-12-17 (Dylan: "good enough to post but ... continue to improve": more places, better characters, more animation)
+    experiment: true
+    per_night: 1
+    join: 16                   # held 8-16 s of whole bars; under 8 the renderer exits 3
   - campaign: cq_producer   # dylancantor23: stems + playhead + lyrics
     style: producer
     # 2026-11-29 review: windows under 12 s n=9 median 119 views (completion 0.34) against 36-58 for 12-35 s; the
