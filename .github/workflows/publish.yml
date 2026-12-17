@@ -121,14 +121,25 @@ jobs:
           git commit -q -m "collab invites accepted [skip ci]"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
 
-      # "what song is this?" under our posts gets the song and @close__quarters as a reply
-      # (studio/replies.py). Once a quarter hour, capped per account; nothing else is answered.
+      # "what song is this?" under our posts gets the song and @close__quarters as a reply, and (with OPENAI_API_KEY)
+      # some other comments get a short model-written answer (studio/replies.py). Once a quarter hour, capped per account.
       - name: Answer song questions in the comments
         if: ${{ inputs.dry_run != true }}
         continue-on-error: true
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_PAGE_TOKENS: ${{ secrets.IG_PAGE_TOKENS }}
+          IG_TOKEN_2: ${{ secrets.IG_TOKEN_2 }}
+          IG_TOKEN_3: ${{ secrets.IG_TOKEN_3 }}
+          IG_TOKEN_4: ${{ secrets.IG_TOKEN_4 }}
+          IG_TOKEN_5: ${{ secrets.IG_TOKEN_5 }}
+          IG_TOKEN_6: ${{ secrets.IG_TOKEN_6 }}
+          IG_TOKEN_7: ${{ secrets.IG_TOKEN_7 }}
+          IG_TOKEN_8: ${{ secrets.IG_TOKEN_8 }}
+          IG_TOKEN_9: ${{ secrets.IG_TOKEN_9 }}
+          IG_TOKEN_10: ${{ secrets.IG_TOKEN_10 }}
+          IG_TOKEN_11: ${{ secrets.IG_TOKEN_11 }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           m=$(( 10#$(date -u +%M) )); [ $(( m % 15 )) -lt 5 ] || exit 0
           python studio/replies.py

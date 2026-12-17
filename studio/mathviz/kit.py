@@ -11,6 +11,10 @@ sys.path.insert(0, _HERE); import beat as audio
 sys.path.insert(0, _STUDIO); import knobs as K
 
 W, H, FPS = 1080, 1920, 30
+
+def _load(p):
+    with open(p) as fh: return json.load(fh)
+
 def _font(*names):
     """The first of these fonts found: the repo's fonts/ first, then the system's (CI installs fonts-inter and fonts-dejavu-core)."""
     roots = [os.path.join(_REPO, 'fonts'), '/usr/share/fonts', '/Library/Fonts', os.path.expanduser('~/Library/Fonts')]
@@ -41,7 +45,7 @@ def beats(default=44):
 def short(): return beats() == 24
 
 def credit(slug):
-    s = json.load(open(os.path.join(audio.SONGS, slug, 'song.json')))
+    s = _load(os.path.join(audio.SONGS, slug, 'song.json'))
     return '\u266a %s \u2014 %s' % (s.get('title', slug), s.get('artist', 'Close Quarters'))
 
 def seconds(clock): return int(round(clock.beats * clock.spb))
@@ -70,7 +74,7 @@ class Clock:
     beat(i) is the exact (fractional) beat at video frame i, so a scene choreographed in beats stays on the music
     even where the band speeds up or slows down."""
     def __init__(self, slug, b0, beats, loop=False):
-        s = json.load(open(os.path.join(audio.SONGS, slug, 'song.json'))); self.song = s
+        s = _load(os.path.join(audio.SONGS, slug, 'song.json')); self.song = s
         self.slug = slug; self.spb = 60 / s['tempo']; self.b0 = b0; self.beats = beats
         self.loop = bool(loop)                                      # a short scene loops: render() fades its last 9 frames into frame 0
         self.t0 = audio.time_of_beat(s, b0); self.t1 = audio.time_of_beat(s, b0 + beats)

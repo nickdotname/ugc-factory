@@ -162,3 +162,53 @@ def test_page_tokens_are_used_for_the_accounts_they_cover(tmp_path, monkeypatch,
     assert R.ACCOUNTS["zoom_ig"][0] not in seen                      # no IG_TOKEN_8: skipped, not tried with IG_TOKEN
     out = capsys.readouterr().out.splitlines()[-1]
     assert out.startswith("replies: read 0 posts on") and "skipped" in out and "zoom.into.art" in out
+
+
+def test_model_replies_follow_the_rules():
+    assert R.clean_ai("SKIP") is None
+    assert R.clean_ai("haha same, this one never gets old") == "haha same, this one never gets old"
+    assert R.clean_ai("follow for more!") is None                             # no engagement bait
+    assert R.clean_ai("tag a friend who needs this") is None
+    assert R.clean_ai("check @someone out") is None                           # the only @ is the band's
+    assert R.clean_ai("it's Talk by @close__quarters 🎧", song=True)
+    assert R.clean_ai("it's Talk by @close__quarters 🎧", song=False) is None
+    assert R.clean_ai("#music vibes") is None and R.clean_ai("x" * 200) is None
+    share = sum(R.wants_song(str(i)) for i in range(3000)) / 3000
+    assert 0.28 < share < 0.39
+    p = R.ai_prompt("math_ig", "a cube", "how does this work", "Talk", True)
+    assert "@close__quarters" in p and "Talk" in p and "SKIP" in p
+    assert "@close__quarters" not in R.ai_prompt("math_ig", "", "nice", "Talk", False)
+
+
+def test_model_replies_are_capped_and_never_instant(tmp_path, monkeypatch):
+    now = dt.datetime(2026, 12, 16, 16, 0, tzinfo=dt.timezone.utc)
+    old = (now - dt.timedelta(minutes=30)).isoformat()
+    comments = [{"id": "k%d" % i, "text": "this is so satisfying %d" % i, "username": "u%d" % i, "timestamp": old} for i in range(40)]
+    comments.append({"id": "new", "text": "love this", "username": "v", "timestamp": (now - dt.timedelta(minutes=2)).isoformat()})
+    comments.append({"id": "rude", "text": "this is trash", "username": "w", "timestamp": old})
+    fake = FakeGraph(comments, now)
+    calls = []
+    monkeypatch.setattr(R, "graph", fake)
+    monkeypatch.setattr(R, "STATE", str(tmp_path / "state.json"))
+    monkeypatch.setattr(R, "song_titles", lambda: {"m1": "Talk"})
+    monkeypatch.setattr(R, "ai_reply", lambda a, cap, text, title, cid, key: calls.append(cid) or "haha right")
+    monkeypatch.setenv("IG_TOKEN", "x"); monkeypatch.setenv("OPENAI_API_KEY", "k")
+    sent = R.run(now=now)
+    assert sent == min(R.PER_RUN, R.AI_PER_HOUR)
+    assert "new" not in calls and "rude" not in calls                      # too fresh / rude never go to the model
+    assert all(R.asked(c) for c in calls)                                     # only the sampled share is asked about
+    for k in range(1, 8):
+        R.run(now=now + dt.timedelta(minutes=15 * k))
+    assert len(fake.posted) <= R.AI_PER_HOUR * 2 + 1
+    assert "this is so satisfying" not in (tmp_path / "state.json").read_text()
+
+
+def test_no_model_key_means_song_answers_only(tmp_path, monkeypatch):
+    now = dt.datetime(2026, 12, 16, 16, 0, tzinfo=dt.timezone.utc)
+    ts = (now - dt.timedelta(minutes=30)).isoformat()
+    fake = FakeGraph([{"id": "a", "text": "love this", "username": "u", "timestamp": ts}], now)
+    monkeypatch.setattr(R, "graph", fake)
+    monkeypatch.setattr(R, "STATE", str(tmp_path / "state.json"))
+    monkeypatch.setattr(R, "song_titles", lambda: {})
+    monkeypatch.setenv("IG_TOKEN", "x"); monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    assert R.run(now=now) == 0 and not fake.posted

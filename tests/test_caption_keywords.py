@@ -227,6 +227,8 @@ SUBJECTS: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = {
     "algo_races": {
         "sorts": (("race-sorts",), ("sort",)),
         "paths": (("race-paths",), ("maze", "path", "search")),
+        "pi": (("race2-pi",), ("pi", "archimedes")),
+        "primes": (("race2-primes",), ("prime", "sieve")),
     },
     "ascii_cinema": {
         "silent": (("cinema-comedy", "cinema-dream"), ("silent", "early cinema", "old comedy")),
