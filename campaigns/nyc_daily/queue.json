@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T20:20:38.645858Z",
+  "generated_at": "2026-12-17T20:40:02.398914Z",
   "items": [
     {
       "id": "d94e9050-5475-4c10-8ffc-e99b694f722c",
@@ -84,6 +84,51 @@
       "posts": [],
       "captions": {
         "instagram": "the freeze is where you find out who was listening\n🎧 Evil Close Quarters – @close__quarters #nyc #newyork #nycaesthetic #nightcity #rhythm\n\nlink in bio to stream Evil Close Quarters"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "22825b7d-71e2-45f8-878d-db8a637ec7a8",
+      "scheduled_for": "2026-12-18T18:15:00-05:00",
+      "rendered_at": "2026-12-17T20:40:02.398914Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-17/22825b7d-71e2-45f8-878d-db8a637ec7a8.mp4",
+      "caption": "the small moments are the whole city\n🎧 Recess (Rewind) – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.493,
+        "anchor_y": 0.546,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Recess (Rewind) – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 7000,
+      "posts": [],
+      "captions": {
+        "instagram": "the small moments are the whole city\n🎧 Recess (Rewind) – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nstream Recess (Rewind): link in bio"
       },
       "titles": {},
       "status": "pending",
