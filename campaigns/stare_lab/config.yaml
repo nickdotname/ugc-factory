@@ -41,7 +41,7 @@ accounts:
   names: [eyetrick_ig]          # @eye.trick.lab (Adrianne's), from 2026-11-26
 
 posting:
-  posts_per_day: 5            # 2026-12-14 audit: stare 2 + hue 2 + measure 1; 4 from 12-06
+  posts_per_day: 6            # 2026-12-17 experiments: + 1 hue (winning, 1,582.5 median vs stare 198.5). 5 from 2026-12-14 audit: stare 2 + hue 2 + measure 1; 4 from 12-06
   cover_at_sec: 1          # the grid cover: the question ("which blue is brighter?"), never the reveal the auto pick can land on (src/cover.py)
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
@@ -141,7 +141,7 @@ funnel:
   end_card_sec: 2.0
 
 selection:
-  style_quota: {stare: 2, hue: 2, measure: 1}   # 2026-12-14: measure back, one a day. 2026-12-06: the day's split
+  style_quota: {stare: 2, hue: 3, measure: 1}   # 2026-12-14: measure back, one a day. 2026-12-06: the day's split
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0

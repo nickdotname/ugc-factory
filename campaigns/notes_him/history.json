@@ -2151,6 +2151,76 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-17T11:05:21.874969Z",
+      "item_id": "530414dd-a9c2-4358-b93c-51b03ec148a7",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "i will not ask for directions. i will drive until i become one with the road\n🎧 Full Ride – @close__quarters #skateboarding #humor #relatable",
+      "title": null,
+      "creative": "full_ride",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.493,
+        "anchor_y": 0.434,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-e6a97897-5062-493f-8dfd-151591c02273",
+      "post_ids": {
+        "him_ig": "igo-e6a97897-5062-493f-8dfd-151591c02273"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-17T11:05:21.874969Z",
+      "item_id": "eee66de9-5fe2-435a-85c9-052cdbd160ff",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the security guard knows our names now. that's not a warning, that's a relationship\n🎧 Prologue: Before – @close__quarters #skateboarding #skatelife #relatable",
+      "title": null,
+      "creative": "prologue",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.381,
+        "anchor_y": 0.556,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-0675f2d4-6890-42fc-9c50-6981751e4ee5",
+      "post_ids": {
+        "him_ig": "igo-0675f2d4-6890-42fc-9c50-6981751e4ee5"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

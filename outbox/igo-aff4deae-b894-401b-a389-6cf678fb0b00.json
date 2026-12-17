@@ -12,9 +12,9 @@
   "scheduled_for": "2026-12-17T16:57:30-05:00",
   "share_to_feed": true,
   "status": "queued",
-  "trial": false,
-  "trial_graduation": null,
-  "trial_optional": false,
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
   "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-16/05f39d1d-9c1e-412a-94d4-74bc165e1c3d.mp4",
   "video_volume": null
 }

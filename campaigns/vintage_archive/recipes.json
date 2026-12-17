@@ -866,6 +866,106 @@
     ]
    ],
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_years_364542.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "years",
+   "seed": 364542,
+   "window": [
+    67.12,
+    82.67
+   ],
+   "plan": {
+    "years": [
+     1905,
+     1916,
+     1917,
+     1921,
+     1924,
+     1925,
+     1926,
+     1928,
+     1929
+    ],
+    "seconds": 15.53
+   },
+   "knobs": {
+    "tint": "silver",
+    "gate": "card",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.48,
+    "bass": 0.72,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:2A.M.InTheSubway1905",
+    "silent:TheFloorwalker1916",
+    "silent:TheImmigrant",
+    "silent:LichtspielOpusI",
+    "silent:mymovie_202004",
+    "silent:silent-the-freshman",
+    "silent:rienquelesheuresalbertocavalcanti1926",
+    "silent:TheCameramanWBusterKeatonFULLHDVideoDailymotion",
+    "silent:iron_mask"
+   ],
+   "segments": [
+    [
+     "silent:2A.M.InTheSubway1905",
+     26.73,
+     28.26
+    ],
+    [
+     "silent:TheFloorwalker1916",
+     262.2,
+     263.17
+    ],
+    [
+     "silent:TheImmigrant",
+     607.19,
+     609.29
+    ],
+    [
+     "silent:LichtspielOpusI",
+     297.86,
+     299.0
+    ],
+    [
+     "silent:mymovie_202004",
+     2364.19,
+     2366.49
+    ],
+    [
+     "silent:silent-the-freshman",
+     3880.27,
+     3881.43
+    ],
+    [
+     "silent:rienquelesheuresalbertocavalcanti1926",
+     1844.9,
+     1847.2
+    ],
+    [
+     "silent:TheCameramanWBusterKeatonFULLHDVideoDailymotion",
+     1891.41,
+     1892.54
+    ],
+    [
+     "silent:iron_mask",
+     781.06,
+     783.96
+    ]
+   ],
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {

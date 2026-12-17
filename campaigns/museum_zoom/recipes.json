@@ -2775,6 +2775,183 @@
     "nga:1211"
    ],
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_spot_61895.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "spot",
+   "seed": 61895,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": {
+    "work": "aic:81545",
+    "changes": [
+     [
+      410,
+      399,
+      64,
+      "clone"
+     ],
+     [
+      295,
+      173,
+      64,
+      "clone"
+     ],
+     [
+      149,
+      259,
+      64,
+      "clone"
+     ],
+     [
+      451,
+      64,
+      64,
+      "hue"
+     ],
+     [
+      597,
+      94,
+      64,
+      "hue"
+     ]
+    ],
+    "seconds": 19.97
+   },
+   "knobs": {
+    "count": "5",
+    "frame": "gilt",
+    "work": "aic:81545",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "aic:81545"
+   ],
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_zoom_39387.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "zoom",
+   "seed": 39387,
+   "window": [
+    92.6,
+    118.77
+   ],
+   "plan": null,
+   "knobs": {
+    "work": "nga:42922",
+    "dive": "snap",
+    "mark": "none",
+    "wall": "gallery",
+    "tour": "one",
+    "build": "tiles",
+    "hook": "who",
+    "opener": "sweep",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.54,
+    "bass": 0.49,
+    "other": 0.71
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "nga:42922"
+   ],
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_artplay_506335.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "artplay",
+   "seed": 506335,
+   "window": [
+    33.71,
+    49.5
+   ],
+   "plan": {
+    "play": "swap",
+    "hook": "two paintings trade colours"
+   },
+   "knobs": {
+    "play": "swap",
+    "work": "cleveland:140152",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.51,
+    "drums": 0.5,
+    "bass": 0.49,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "cleveland:140152",
+    "cleveland:134072"
+   ],
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_artplay_166254.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "artplay",
+   "seed": 166254,
+   "window": [
+    167.17,
+    181.98
+   ],
+   "plan": {
+    "play": "restyle",
+    "hook": "which version would you hang?"
+   },
+   "knobs": {
+    "play": "restyle",
+    "work": "cleveland:120225",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.97,
+    "drums": 0.63,
+    "bass": 0.69,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "cleveland:120225"
+   ],
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -3489,7 +3666,6 @@
     "cleveland:152006",
     "cleveland:152490",
     "cleveland:152493",
-    "cleveland:152505",
     "cleveland:157656",
     "cleveland:159501",
     "cleveland:164602",
@@ -3502,7 +3678,6 @@
     "cleveland:95413",
     "nga:104243",
     "nga:1146",
-    "nga:117",
     "nga:1220",
     "nga:1224",
     "nga:1226",

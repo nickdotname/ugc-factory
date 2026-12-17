@@ -2388,6 +2388,193 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-17T11:07:37.603699Z",
+      "item_id": "d0daa579-2774-467e-8269-61172382e0a6",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "sound on. the beat gives it away\n🎧 Myth of Sisyphus – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {
+        "instagram": "sound on. the beat gives it away\n[8bit] [pixel art] [brain test] [pixel animation]\n🎧 Myth of Sisyphus – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Myth of Sisyphus"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.632,
+        "anchor_y": 0.458,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-fac21ce4-dc41-4a70-b775-ab6e6d082fb2",
+      "post_ids": {
+        "tests8_ig": "igo-fac21ce4-dc41-4a70-b775-ab6e6d082fb2"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-17T11:07:37.603699Z",
+      "item_id": "11624614-66f9-43ab-9978-3eddaa38c8be",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "headphones help more than you'd think\n🎧 Suspended – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "title": null,
+      "creative": "suspended",
+      "captions": {
+        "instagram": "headphones help more than you'd think\n[counting test] [fireworks] [pixel art] [8 bit]\n🎧 Suspended – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Suspended: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.689,
+        "anchor_y": 0.266,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-a6e57931-3e8f-4e40-842f-6d514533c2b4",
+      "post_ids": {
+        "tests8_ig": "igo-a6e57931-3e8f-4e40-842f-6d514533c2b4"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-17T11:07:37.603699Z",
+      "item_id": "bdc6abef-d69f-4211-b1ab-a6f1b036c3ea",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "everything here moves on a kick or a snare\n🎧 Prologue: Before – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "everything here moves on a kick or a snare\nreaction time test · pixel art · 8 bit · timing test\n🎧 Prologue: Before – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nPrologue: Before is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.417,
+        "anchor_y": 0.67,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-17T11:07:37.603699Z",
+      "item_id": "7980b2e8-76a5-4d4a-8bc6-4c9c039c2f44",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "one of these breaks the rule. find it before it loops\n🎧 Fixation – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference",
+      "title": null,
+      "creative": "fixation",
+      "captions": {
+        "instagram": "one of these breaks the rule. find it before it loops\n🎧 Fixation – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference\n\nlink in bio to stream Fixation"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.338,
+        "anchor_y": 0.67,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-43722885-6998-4424-9caf-101d6ff8e835",
+      "post_ids": {
+        "tests8_ig": "igo-43722885-6998-4424-9caf-101d6ff8e835"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-17T11:07:37.603699Z",
+      "item_id": "8dddc38b-1c42-4583-bbd9-dc32bcbe0e98",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "they all move on the beat. except one\n🎧 Subway Maintenance – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference",
+      "title": null,
+      "creative": "subway_maintenance",
+      "captions": {
+        "instagram": "they all move on the beat. except one\n🎧 Subway Maintenance – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference\n\nstream Subway Maintenance: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.64,
+        "anchor_y": 0.507,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

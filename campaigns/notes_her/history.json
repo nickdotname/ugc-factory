@@ -2151,6 +2151,76 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-17T11:05:46.010858Z",
+      "item_id": "8b04f8f1-47f0-4622-a827-88296f124b82",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "i have 47 tabs open in my brain and 46 of them are a conversation from 2019\n🎧 Hair of the Dog – @close__quarters #relatable #mood #girlythings #overthinking",
+      "title": null,
+      "creative": "hair_of_the_dog",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.666,
+        "anchor_y": 0.63,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-c116b862-eb99-466b-9a5e-f1431be0cf47",
+      "post_ids": {
+        "her_ig": "igo-c116b862-eb99-466b-9a5e-f1431be0cf47"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-17T11:05:46.010858Z",
+      "item_id": "a0537263-f426-4b28-8fe3-70e96e656cff",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "why do i get the urge to change my entire life at 1am on a tuesday\n🎧 Prologue: Before – @close__quarters #girlhumor #relatable #girlythings",
+      "title": null,
+      "creative": "prologue",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.387,
+        "anchor_y": 0.642,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-2d075db9-002c-427c-ba1c-becc4fc5abfe",
+      "post_ids": {
+        "her_ig": "igo-2d075db9-002c-427c-ba1c-becc4fc5abfe"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

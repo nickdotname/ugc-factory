@@ -22325,6 +22325,276 @@
     ]
    ],
    "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_producer_544206.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "producer",
+   "seed": 544206,
+   "window": [
+    65.01,
+    77.01
+   ],
+   "plan": {
+    "story": "build",
+    "first": "Drums",
+    "steps": [
+     [
+      65.01,
+      [
+       "Drums"
+      ],
+      "DRUMS ONLY"
+     ],
+     [
+      66.724,
+      [
+       "Bass",
+       "Drums"
+      ],
+      "+ BASS"
+     ],
+     [
+      67.581,
+      [
+       "Bass",
+       "Drums",
+       "Other"
+      ],
+      "+ INSTRUMENTS"
+     ],
+     [
+      68.439,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "FULL MIX"
+     ]
+    ],
+    "drop": 68.439,
+    "line": "drums first. then the rest of the song",
+    "pal": [
+     [
+      255,
+      196,
+      92
+     ],
+     [
+      255,
+      92,
+      120
+     ],
+     [
+      110,
+      170,
+      255
+     ],
+     [
+      90,
+      225,
+      170
+     ]
+    ],
+    "bg": [
+     12,
+     13,
+     17
+    ],
+    "punch": 0.03,
+    "caption": "montserrat",
+    "segs": [
+     [
+      65.01,
+      [
+       null,
+       110
+      ],
+      0,
+      []
+     ]
+    ],
+    "hook": "drums first. then the rest of the song",
+    "hook_angle": "story",
+    "hook_mode": "story",
+    "faces": true,
+    "face_block": 7
+   },
+   "knobs": {
+    "story": "build",
+    "colours": "0",
+    "first": "Drums",
+    "punch": "0.03",
+    "caption": "montserrat",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.68,
+    "bass": 0.61,
+    "other": 0.46
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_sides_345969.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "sides",
+   "seed": 345969,
+   "window": [
+    154.55,
+    164.83
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again: pick a side.",
+    "window": [
+     156.21,
+     183.64
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      51
+     ],
+     [
+      "left",
+      51,
+      206
+     ],
+     [
+      "right",
+      206,
+      360
+     ],
+     [
+      "swap2",
+      360,
+      463
+     ],
+     [
+      "swap1",
+      463,
+      514
+     ],
+     [
+      "count",
+      514,
+      566
+     ],
+     [
+      "all",
+      566,
+      822
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": -0.7,
+     "bass": 6.2
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "fretboard",
+    "palette": "neon",
+    "egg": "right",
+    "script": "choose",
+    "game": "parts",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.82,
+    "bass": 0.47,
+    "other": 0.26
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "talk",
+   "file": "talk_s04_breakdown_405114.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "breakdown",
+   "seed": 405114,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": {
+    "caption": "Talk, the voice over each part.",
+    "window": [
+     101.68,
+     119.38
+    ],
+    "parts": [
+     "DRUMS",
+     "BASS",
+     "REST"
+    ],
+    "hits": "project",
+    "mode": "swap",
+    "sections": [
+     [
+      "VOCALS + DRUMS",
+      0.0,
+      3.93
+     ],
+     [
+      "VOCALS + BASS",
+      3.93,
+      7.87
+     ],
+     [
+      "VOCALS + THE REST",
+      7.87,
+      11.8
+     ],
+     [
+      "FULL MIX",
+      11.8,
+      17.67
+     ]
+    ],
+    "lift_db": {
+     "G0": -2.1,
+     "G1": 2.2,
+     "G2": 1.1
+    }
+   },
+   "knobs": {
+    "ask": "apart",
+    "accent": "coral",
+    "look": "car",
+    "order": "drums-bass-vocals",
+    "mode": "swap",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
@@ -22427,12 +22697,18 @@
     "terminal",
     "tinycode",
     "vhs",
-    "sprouts"
+    "sprouts",
+    "foamroom",
+    "garage",
+    "rooftop"
    ],
    "palette": [
     "coral",
     "ember",
-    "gold"
+    "gold",
+    "dusk",
+    "neon",
+    "stage"
    ],
    "egg": [
     "right",
@@ -22444,6 +22720,45 @@
    ],
    "game": [
     "parts"
+   ]
+  },
+  "breakdown": {
+   "ask": [
+    "apart",
+    "moving",
+    "nod"
+   ],
+   "accent": [
+    "coral",
+    "dusk",
+    "ember",
+    "ice",
+    "mint",
+    "sodium"
+   ],
+   "look": [
+    "stage",
+    "gig",
+    "foamroom",
+    "garage",
+    "rooftop",
+    "bedroom",
+    "car"
+   ],
+   "order": [
+    "drums-bass-vocals",
+    "bass-drums-vocals",
+    "drums-vocals-bass",
+    "vocals-drums-bass"
+   ],
+   "mode": [
+    "breakdown",
+    "build",
+    "strip",
+    "filter",
+    "room",
+    "solo",
+    "swap"
    ]
   }
  },
@@ -22457,6 +22772,14 @@
     "none": 3.0,
     "warm": 1.0,
     "mono": 1.0
+   }
+  },
+  "breakdown": {
+   "order": {
+    "drums-bass-vocals": 3.0,
+    "bass-drums-vocals": 2.0,
+    "drums-vocals-bass": 1.0,
+    "vocals-drums-bass": 1.0
    }
   }
  },
@@ -22521,7 +22844,9 @@
     "dish",
     "dots",
     "earth",
+    "foamroom",
     "fretboard",
+    "garage",
     "glitch",
     "jam",
     "looper",
@@ -22529,6 +22854,7 @@
     "pixels",
     "psy",
     "rehearsal",
+    "rooftop",
     "skyline",
     "tape",
     "terminal",
@@ -22537,9 +22863,9 @@
     "sprouts"
    ],
    "palette": [
-    "coral",
-    "ember",
-    "gold"
+    "dusk",
+    "neon",
+    "stage"
    ],
    "egg": [
     "right",
@@ -22551,6 +22877,45 @@
    ],
    "game": [
     "parts"
+   ]
+  },
+  "breakdown": {
+   "ask": [
+    "apart",
+    "moving",
+    "nod"
+   ],
+   "accent": [
+    "coral",
+    "dusk",
+    "ember",
+    "ice",
+    "mint",
+    "sodium"
+   ],
+   "look": [
+    "stage",
+    "gig",
+    "foamroom",
+    "garage",
+    "rooftop",
+    "bedroom",
+    "car"
+   ],
+   "order": [
+    "drums-bass-vocals",
+    "bass-drums-vocals",
+    "drums-vocals-bass",
+    "vocals-drums-bass"
+   ],
+   "mode": [
+    "breakdown",
+    "build",
+    "strip",
+    "filter",
+    "room",
+    "solo",
+    "swap"
    ]
   }
  }

@@ -130,7 +130,8 @@
     "pharmacy",
     "pizza",
     "quakes_tornadoes",
-    "warehouse"
+    "warehouse",
+    "lighthouses_ski"
    ],
    "palette": [
     "paper",
@@ -4191,6 +4192,166 @@
    },
    "lyrics_proven": true,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_sides_118605.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "sides",
+   "seed": 118605,
+   "window": [
+    86.93,
+    92.86
+   ],
+   "plan": {
+    "caption": "Evil Close Quarters: pick a side.",
+    "window": [
+     48.75,
+     73.94
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      89
+     ],
+     [
+      "left",
+      89,
+      222
+     ],
+     [
+      "right",
+      222,
+      356
+     ],
+     [
+      "swap2",
+      356,
+      444
+     ],
+     [
+      "swap1",
+      444,
+      489
+     ],
+     [
+      "count",
+      489,
+      533
+     ],
+     [
+      "all",
+      533,
+      756
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": 3.5,
+     "bass": -2.0
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "earth",
+    "palette": "marble",
+    "egg": "right",
+    "script": "choose",
+    "game": "parts",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.7,
+    "bass": 0.71,
+    "other": 0.66
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_track_542868.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "track",
+   "seed": 542868,
+   "window": [
+    184.5,
+    206.47
+   ],
+   "plan": {
+    "caption": "where the space station goes in 24 hours",
+    "lon0": -146.63,
+    "lap_frames": 22.22,
+    "seconds": 13.47
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "single",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.66,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_duel_536338.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "duel",
+   "seed": 536338,
+   "window": [
+    141.4,
+    163.05
+   ],
+   "plan": {
+    "pair": "big_box",
+    "mode": "duel",
+    "reveal": 509,
+    "winner": "walmart",
+    "tally": [
+     42,
+     9
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "big_box",
+    "palette": "paper",
+    "order": "sweep",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.8,
+    "bass": 0.58,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
   }
  ],
  "odds": {
@@ -4352,6 +4513,7 @@
     "big_box",
     "burgers2",
     "dollar",
+    "lighthouses_ski",
     "national_parks",
     "pharmacy",
     "pizza",

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T03:23:50.451446Z",
+  "generated_at": "2026-12-17T11:07:37.603699Z",
   "items": [
     {
       "id": "607df09e-3e91-4a15-8d22-0364d9fc1b84",
@@ -36,9 +36,300 @@
       "first_comment": "this one is set to Talk by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "most people need a few loops for this one\n🎧 Talk – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference\n\nTalk is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "d0daa579-2774-467e-8269-61172382e0a6",
+      "scheduled_for": "2026-12-17T12:33:00-05:00",
+      "rendered_at": "2026-12-17T11:07:37.603699Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-17/d0daa579-2774-467e-8269-61172382e0a6.mp4",
+      "caption": "sound on. the beat gives it away\n[8bit] [pixel art] [brain test] [pixel animation]\n🎧 Myth of Sisyphus – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.632,
+        "anchor_y": 0.458,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Myth of Sisyphus by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 11000,
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-fac21ce4-dc41-4a70-b775-ab6e6d082fb2",
+          "last_error": null,
+          "scheduled_for": "2026-12-17T14:23:00-05:00"
+        }
+      ],
+      "captions": {
+        "instagram": "sound on. the beat gives it away\n[8bit] [pixel art] [brain test] [pixel animation]\n🎧 Myth of Sisyphus – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Myth of Sisyphus"
+      },
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "11624614-66f9-43ab-9978-3eddaa38c8be",
+      "scheduled_for": "2026-12-17T14:23:00-05:00",
+      "rendered_at": "2026-12-17T11:07:37.603699Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-17/11624614-66f9-43ab-9978-3eddaa38c8be.mp4",
+      "caption": "headphones help more than you'd think\n[counting test] [fireworks] [pixel art] [8 bit]\n🎧 Suspended – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.689,
+        "anchor_y": 0.266,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Suspended – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 12500,
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-a6e57931-3e8f-4e40-842f-6d514533c2b4",
+          "last_error": null,
+          "scheduled_for": "2026-12-17T16:13:00-05:00"
+        }
+      ],
+      "captions": {
+        "instagram": "headphones help more than you'd think\n[counting test] [fireworks] [pixel art] [8 bit]\n🎧 Suspended – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Suspended: link in bio"
+      },
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "bdc6abef-d69f-4211-b1ab-a6f1b036c3ea",
+      "scheduled_for": "2026-12-17T16:13:00-05:00",
+      "rendered_at": "2026-12-17T11:07:37.603699Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-17/bdc6abef-d69f-4211-b1ab-a6f1b036c3ea.mp4",
+      "caption": "everything here moves on a kick or a snare\nreaction time test · pixel art · 8 bit · timing test\n🎧 Prologue: Before – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.417,
+        "anchor_y": 0.67,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 7000,
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {
+        "instagram": "everything here moves on a kick or a snare\nreaction time test · pixel art · 8 bit · timing test\n🎧 Prologue: Before – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nPrologue: Before is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7980b2e8-76a5-4d4a-8bc6-4c9c039c2f44",
+      "scheduled_for": "2026-12-17T18:03:00-05:00",
+      "rendered_at": "2026-12-17T11:07:37.603699Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-17/7980b2e8-76a5-4d4a-8bc6-4c9c039c2f44.mp4",
+      "caption": "one of these breaks the rule. find it before it loops\n🎧 Fixation – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.338,
+        "anchor_y": 0.67,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "fixation",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Fixation by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {},
+      "cover_at_ms": 8000,
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-43722885-6998-4424-9caf-101d6ff8e835",
+          "last_error": null,
+          "scheduled_for": "2026-12-17T18:03:00-05:00"
+        }
+      ],
+      "captions": {
+        "instagram": "one of these breaks the rule. find it before it loops\n🎧 Fixation – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference\n\nlink in bio to stream Fixation"
+      },
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "8dddc38b-1c42-4583-bbd9-dc32bcbe0e98",
+      "scheduled_for": "2026-12-17T19:53:00-05:00",
+      "rendered_at": "2026-12-17T11:07:37.603699Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-17/8dddc38b-1c42-4583-bbd9-dc32bcbe0e98.mp4",
+      "caption": "they all move on the beat. except one\n🎧 Subway Maintenance – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.64,
+        "anchor_y": 0.507,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Subway Maintenance – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 7000,
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {
+        "instagram": "they all move on the beat. except one\n🎧 Subway Maintenance – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference\n\nstream Subway Maintenance: link in bio"
       },
       "titles": {},
       "status": "pending",

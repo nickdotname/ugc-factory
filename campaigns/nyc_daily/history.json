@@ -1916,6 +1916,80 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-17T11:08:18.358015Z",
+      "item_id": "36b6ea20-e246-468f-8dcb-47fa8ce0d931",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the stoop, the slice, the late train. that's the whole plan\n🎧 Myth of Sisyphus – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {
+        "instagram": "the stoop, the slice, the late train. that's the whole plan\n🎧 Myth of Sisyphus – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nlink in bio to stream Myth of Sisyphus"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.36,
+        "anchor_y": 0.579,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-6103cd26-0fe1-4a7f-9bed-08da97d67791",
+      "post_ids": {
+        "nyc_ig": "igo-6103cd26-0fe1-4a7f-9bed-08da97d67791"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-17T11:08:18.358015Z",
+      "item_id": "398dbf60-b680-46c2-ace9-a71a8deb0165",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "brooklyn at sunset, the way it feels\n🎧 Epilogue: Dismissal – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {
+        "instagram": "brooklyn at sunset, the way it feels\n🎧 Epilogue: Dismissal – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nstream Epilogue: Dismissal: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.454,
+        "anchor_y": 0.421,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-3daf8657-f27f-43bf-95ee-9938bb362af3",
+      "post_ids": {
+        "nyc_ig": "igo-3daf8657-f27f-43bf-95ee-9938bb362af3"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

@@ -171,7 +171,10 @@
     "terminal",
     "tinycode",
     "vhs",
-    "sprouts"
+    "sprouts",
+    "foamroom",
+    "garage",
+    "rooftop"
    ],
    "palette": [
     "agar",
@@ -188,6 +191,58 @@
    "game": [
     "parts",
     "filter"
+   ]
+  },
+  "sandart": {
+   "scene": [
+    "rake",
+    "pendulum",
+    "chladni"
+   ],
+   "palette": [
+    "desert",
+    "pastel",
+    "rainbow"
+   ],
+   "line": [
+    "top",
+    "none"
+   ],
+   "opener": [
+    "none",
+    "punch",
+    "sweep"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  },
+  "soapfilm": {
+   "puff": [
+    "kick",
+    "beat"
+   ],
+   "drain": [
+    "slow",
+    "fast"
+   ],
+   "line": [
+    "top",
+    "none"
+   ],
+   "opener": [
+    "none",
+    "punch",
+    "sweep"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  },
@@ -3744,6 +3799,415 @@
     "other": 0.41
    },
    "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_sides_879942.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "sides",
+   "seed": 879942,
+   "window": [
+    168.55,
+    180.55
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again: pick a side.",
+    "window": [
+     171.64,
+     199.07
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      51
+     ],
+     [
+      "left",
+      51,
+      206
+     ],
+     [
+      "right",
+      206,
+      360
+     ],
+     [
+      "swap2",
+      360,
+      463
+     ],
+     [
+      "swap1",
+      463,
+      514
+     ],
+     [
+      "count",
+      514,
+      566
+     ],
+     [
+      "all",
+      566,
+      822
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "left",
+    "hits": "stems",
+    "lift_db": {
+     "drums": -1.3,
+     "bass": 6.3
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "dish",
+    "palette": "agar",
+    "egg": "left",
+    "script": "go",
+    "game": "parts",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.73,
+    "bass": 0.61,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_satisfy_415265.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "satisfy",
+   "seed": 415265,
+   "window": [
+    67.41,
+    81.16
+   ],
+   "plan": {
+    "material": "sand",
+    "bar": "comb",
+    "disturb": "swirl",
+    "turn_s": 4.584,
+    "disturb_at": 1.24,
+    "settle": 0.04,
+    "turns": 2.0,
+    "taken": 0,
+    "poured": 0,
+    "line": "back to where it started",
+    "s_per_frame": 0.824
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "sand",
+    "bar": "comb",
+    "disturb": "swirl",
+    "line": "top",
+    "opener": "punch",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.51,
+    "drums": 0.5,
+    "bass": 0.76,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_satisfy_380608.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "satisfy",
+   "seed": 380608,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": {
+    "material": "pink",
+    "bar": "comb",
+    "disturb": "swirl",
+    "turn_s": 3.529,
+    "disturb_at": 1.305,
+    "settle": 0.525,
+    "turns": 4.0,
+    "taken": 0,
+    "poured": 0,
+    "line": "",
+    "s_per_frame": 0.696
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "pink",
+    "bar": "comb",
+    "disturb": "swirl",
+    "line": "none",
+    "opener": "none",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_satisfy_945416.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "satisfy",
+   "seed": 945416,
+   "window": [
+    87.95,
+    103.38
+   ],
+   "plan": {
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "scoop",
+    "turn_s": 3.429,
+    "disturb_at": 1.83,
+    "settle": 0.525,
+    "turns": 4.0,
+    "taken": 245522,
+    "poured": 0,
+    "line": "nothing stays out of place for long",
+    "s_per_frame": 0.685
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "scoop",
+    "line": "top",
+    "opener": "none",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.82,
+    "bass": 0.48,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_satisfy_986856.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "satisfy",
+   "seed": 986856,
+   "window": [
+    217.23,
+    227.94
+   ],
+   "plan": {
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "swirl",
+    "turn_s": 5.926,
+    "disturb_at": 1.151,
+    "settle": 0.04,
+    "turns": 1.5,
+    "taken": 0,
+    "poured": 0,
+    "line": "a visual representation of the healing power of time",
+    "s_per_frame": 0.784
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "swirl",
+    "line": "top",
+    "opener": "none",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.64,
+    "bass": 0.78,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_turing_806329.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "turing",
+   "seed": 806329,
+   "window": [
+    47.66,
+    67.67
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "pattern": "spots",
+    "palette": "neon",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.71,
+    "bass": 0.28,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_ebru_878979.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "ebru",
+   "seed": 878979,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "pattern": "stir",
+    "palette": "forest",
+    "bath": "cream",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_sandart_756408.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "sandart",
+   "seed": 756408,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": {
+    "palette": "desert",
+    "pitch": 80.0,
+    "drag": 83,
+    "strokes": 4,
+    "beats_a_stroke": 4,
+    "first_stroke": -1.129,
+    "done": 9.184,
+    "line": "",
+    "s_per_frame": 0.515,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rake",
+    "palette": "desert",
+    "line": "none",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_soapfilm_18065.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "soapfilm",
+   "seed": 18065,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "puff": "kick",
+    "drain": "fast",
+    "puffs": 10,
+    "pop_at_s": 13.601,
+    "line": "a soap film thinning in real time",
+    "s_per_frame": 0.349,
+    "trial": true
+   },
+   "knobs": {
+    "puff": "kick",
+    "drain": "fast",
+    "line": "top",
+    "opener": "sweep",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
@@ -3820,6 +4284,44 @@
    "game": {
     "parts": 3.0,
     "filter": 1.0
+   }
+  },
+  "sandart": {
+   "scene": {
+    "rake": 3.0,
+    "pendulum": 2.0,
+    "chladni": 2.0
+   },
+   "palette": {
+    "desert": 1.0,
+    "pastel": 3.0,
+    "rainbow": 2.0
+   },
+   "line": {
+    "top": 2.0,
+    "none": 1.0
+   },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
+   }
+  },
+  "soapfilm": {
+   "puff": {
+    "kick": 2.0,
+    "beat": 1.0
+   },
+   "line": {
+    "top": 2.0,
+    "none": 1.0
+   },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    }
   }
  },
@@ -3981,7 +4483,9 @@
     "dish",
     "dots",
     "earth",
+    "foamroom",
     "fretboard",
+    "garage",
     "glitch",
     "jam",
     "looper",
@@ -3989,6 +4493,7 @@
     "pixels",
     "psy",
     "rehearsal",
+    "rooftop",
     "skyline",
     "tape",
     "terminal",
@@ -4011,6 +4516,58 @@
    "game": [
     "parts",
     "filter"
+   ]
+  },
+  "sandart": {
+   "scene": [
+    "rake",
+    "pendulum",
+    "chladni"
+   ],
+   "palette": [
+    "desert",
+    "pastel",
+    "rainbow"
+   ],
+   "line": [
+    "top",
+    "none"
+   ],
+   "opener": [
+    "none",
+    "punch",
+    "sweep"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  },
+  "soapfilm": {
+   "puff": [
+    "kick",
+    "beat"
+   ],
+   "drain": [
+    "slow",
+    "fast"
+   ],
+   "line": [
+    "top",
+    "none"
+   ],
+   "opener": [
+    "none",
+    "punch",
+    "sweep"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  }

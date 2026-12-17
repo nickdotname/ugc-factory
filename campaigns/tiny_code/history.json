@@ -3483,6 +3483,343 @@
       "caption_knobs": {
         "kw": "none"
       }
+    },
+    {
+      "tuple_hash": "fe91b0e15ead7d6c4e7263b7d77c4863e967ff23077f7207a76d051a3dd39ba9",
+      "timestamp": "2026-12-17T11:07:59.729696Z",
+      "item_id": "c0150585-2f87-438a-9721-8ed81a9bbab0",
+      "hook": "hook_09.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the code on top draws the picture below. live.\n🎧 Talk – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "the code on top draws the picture below. live.\n[creative coding] [python] [tiny code] [generative art]\n🎧 Talk – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nTalk is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.519,
+        "anchor_y": 0.546,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "d565a8161d572a1641684aaeaaf5e24dea574a6b4ee1cfd96368afc81244b276",
+      "timestamp": "2026-12-17T11:07:59.729696Z",
+      "item_id": "0ec39df6-2f37-4501-9e76-00fcf45d44b9",
+      "hook": "hook_12.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "made of trigonometry and a kick drum\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #mathart #python",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "made of trigonometry and a kick drum\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Won't Be the Same Again"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.285,
+        "anchor_y": 0.646,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "4321edd8881a9b22f4ade7604be99899022ac143e29ae9cb27fe955df54575bc",
+      "timestamp": "2026-12-17T11:07:59.729696Z",
+      "item_id": "9afc5194-101c-4384-b933-da596bfec4bd",
+      "hook": "hook_10.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "this is what sin and cos look like when they dance\n🎧 Prologue: Before – @close__quarters #generativeart #creativecoding #codeart #tinycode",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "this is what sin and cos look like when they dance\n🎧 Prologue: Before – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nstream Prologue: Before: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.705,
+        "anchor_y": 0.417,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-17T11:07:59.729696Z",
+      "item_id": "e5f3f491-fd89-4d26-88e4-ce0486e1eb47",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "this runs in plain python\n🎧 Passage (Waiting) – @close__quarters #generativeart #creativecoding #codeart #tinycode",
+      "title": null,
+      "creative": "passage_waiting",
+      "captions": {
+        "instagram": "this runs in plain python\ncreative coding · generative art · python · numpy\n🎧 Passage (Waiting) – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nPassage (Waiting) is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.43,
+        "anchor_y": 0.613,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-01f1533e-8712-486b-8df5-6d62871461ad",
+      "post_ids": {
+        "tinycode_ig": "igo-01f1533e-8712-486b-8df5-6d62871461ad"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "fe91b0e15ead7d6c4e7263b7d77c4863e967ff23077f7207a76d051a3dd39ba9",
+      "timestamp": "2026-12-17T11:07:59.729696Z",
+      "item_id": "08a8fafd-d837-4f91-930b-02e43c7b8b72",
+      "hook": "hook_09.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "nothing hand-drawn. nothing keyframed.\n🎧 Notta Problem – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "nothing hand-drawn. nothing keyframed.\n🎧 Notta Problem – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nlink in bio to stream Notta Problem"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.419,
+        "anchor_y": 0.499,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-17T11:07:59.729696Z",
+      "item_id": "d36a3242-a199-409b-9544-d7c15f178503",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "same code every frame. only t changes.\n🎧 Recess (Rewind) – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "creative": "recess_rewind",
+      "captions": {
+        "instagram": "same code every frame. only t changes.\ncreative coding · generative art · python · numpy\n🎧 Recess (Rewind) – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Recess (Rewind): link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.485,
+        "anchor_y": 0.297,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
+      "timestamp": "2026-12-17T11:07:59.729696Z",
+      "item_id": "782b2b89-22bd-4201-a04b-f3ab2b155054",
+      "hook": "hook_07.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "pause on the code. it's short enough to copy.\n🎧 Epilogue: Dismissal – @close__quarters #creativecoding #generativeart #mathart #python",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {
+        "instagram": "pause on the code. it's short enough to copy.\ncreative coding · python · tiny code · generative art\n🎧 Epilogue: Dismissal – @close__quarters #creativecoding #generativeart #mathart #python\n\nEpilogue: Dismissal is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.413,
+        "anchor_y": 0.699,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-79618949-b964-41bb-8d5b-48d8903fb57c",
+      "post_ids": {
+        "tinycode_ig": "igo-79618949-b964-41bb-8d5b-48d8903fb57c"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "4321edd8881a9b22f4ade7604be99899022ac143e29ae9cb27fe955df54575bc",
+      "timestamp": "2026-12-17T11:07:59.729696Z",
+      "item_id": "a7418780-aefe-4edf-b091-a24e814769a6",
+      "hook": "hook_10.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the whole program is on screen. it moves on the beat\n🎧 Notta Problem – @close__quarters #creativecoding #generativeart #python #bauhaus #motiondesign",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "the whole program is on screen. it moves on the beat\n🎧 Notta Problem – @close__quarters #creativecoding #generativeart #python #bauhaus #motiondesign\n\nlink in bio to stream Notta Problem"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.372,
+        "anchor_y": 0.505,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-13195ffc-c9ed-43e0-9c74-129c849568e5",
+      "post_ids": {
+        "tinycode_ig": "igo-13195ffc-c9ed-43e0-9c74-129c849568e5"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "da6a2687e2156b043b1ad24d0709af55cb1e08e28bb859f6c036db7d39512996",
+      "timestamp": "2026-12-17T11:07:59.729696Z",
+      "item_id": "f93be46a-bdfb-470d-bc06-b5a617d468a2",
+      "hook": "hook_13.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "one half at a time, then every beat, then a freeze\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "one half at a time, then every beat, then a freeze\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Won't Be the Same Again: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.258,
+        "anchor_y": 0.432,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-fd9529a7-1e1b-46c0-a8e9-504778829c6a",
+      "post_ids": {
+        "tinycode_ig": "igo-fd9529a7-1e1b-46c0-a8e9-504778829c6a"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

@@ -129,7 +129,8 @@
    ],
    "set": [
     "card",
-    "poster"
+    "poster",
+    "block"
    ]
   }
  },
@@ -2157,6 +2158,76 @@
    },
    "lyrics_proven": true,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_notes_134957.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "notes",
+   "seed": 134957,
+   "window": [
+    198.81,
+    204.74
+   ],
+   "plan": {
+    "caption": "my friends: don't text them",
+    "kind": "two-beat"
+   },
+   "knobs": {
+    "line": "n072",
+    "kind": "two-beat",
+    "look": "dusk",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.64,
+    "bass": 0.84,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "full_ride",
+   "file": "full-ride_s04_notes_551740.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "notes",
+   "seed": 551740,
+   "window": [
+    74.57,
+    91.39
+   ],
+   "plan": {
+    "caption": "his hands, his voice, his playlist. i'm not okay",
+    "kind": "song"
+   },
+   "knobs": {
+    "line": "n085",
+    "kind": "song",
+    "look": "dusk",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.72,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -2181,14 +2252,14 @@
    },
    "set": {
     "card": 1.0,
-    "poster": 0.0
+    "poster": 0.0,
+    "block": 0.0
    }
   }
  },
  "offers": {
   "notes": {
    "line": [
-    "n005",
     "n007",
     "n009",
     "n013",
@@ -2208,7 +2279,6 @@
     "n048",
     "n052",
     "n055",
-    "n057",
     "n061",
     "n062",
     "n063",
@@ -2252,7 +2322,8 @@
    ],
    "set": [
     "card",
-    "poster"
+    "poster",
+    "block"
    ]
   }
  }

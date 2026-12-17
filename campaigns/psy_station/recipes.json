@@ -8036,6 +8036,203 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_sides_561693.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "sides",
+   "seed": 561693,
+   "window": [
+    165.37,
+    172.23
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again: pick a side.",
+    "window": [
+     171.64,
+     199.07
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      51
+     ],
+     [
+      "left",
+      51,
+      206
+     ],
+     [
+      "right",
+      206,
+      360
+     ],
+     [
+      "swap2",
+      360,
+      463
+     ],
+     [
+      "swap1",
+      463,
+      514
+     ],
+     [
+      "count",
+      514,
+      566
+     ],
+     [
+      "all",
+      566,
+      822
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "left",
+    "hits": "stems",
+    "lift_db": {
+     "drums": -1.3,
+     "bass": 6.3
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "psy",
+    "palette": "acid",
+    "egg": "left",
+    "script": "choose",
+    "game": "parts",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.69,
+    "bass": 0.61,
+    "other": 0.4
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_harmo_928557.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "harmo",
+   "seed": 928557,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": {
+    "caption": "one pen, no hands",
+    "freqs": [
+     0.94122,
+     0.94122,
+     0.94718,
+     0.96504
+    ],
+    "phases": [
+     0.0,
+     5.752,
+     1.571,
+     7.323
+    ],
+    "damping": 0.004225,
+    "seconds": 16.33
+   },
+   "knobs": {
+    "ratio": "1:1",
+    "palette": "neon",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05-s06_psy_235584.mp4",
+   "song": "recess-rewind",
+   "section": "s05-s06",
+   "style": "psy",
+   "seed": 235584,
+   "window": [
+    70.16,
+    104.43
+   ],
+   "plan": {
+    "field": "bryce",
+    "sym": 6,
+    "pal": "sunset",
+    "feedback": true,
+    "spin": 0.069175256995859,
+    "warp": 1.2510259544806888,
+    "mirror": false,
+    "grain": false,
+    "strobe": false,
+    "lyrics": null,
+    "ring": false,
+    "motif": null,
+    "contour": true,
+    "poster": false,
+    "font": "DejaVuSerif-Bold.ttf",
+    "word_y": 0.5,
+    "scale": 4.171655559960415,
+    "second": "marble",
+    "flip_at": 0.5817727779191388,
+    "speed": 0.6,
+    "trip": true,
+    "hook": ""
+   },
+   "knobs": {
+    "field": "bryce",
+    "sym": "6",
+    "pal": "sunset",
+    "feedback": "true",
+    "mirror": "false",
+    "grain": "false",
+    "strobe": "false",
+    "lyrics": "line",
+    "ring": "true",
+    "motif": "eye",
+    "contour": "true",
+    "poster": "false",
+    "font": "DejaVuSerif-Bold.ttf",
+    "word_y": "0.5",
+    "second": "marble",
+    "speed": "0.6",
+    "trip": "true",
+    "opener": "hit",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.68,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -8226,6 +8423,25 @@
     "parts",
     "filter"
    ]
+  },
+  "harmo": {
+   "ratio": [
+    "1:2",
+    "1:3",
+    "1:1"
+   ],
+   "palette": [
+    "acid",
+    "ice",
+    "neon",
+    "sunset"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
   }
  },
  "odds": {
@@ -8277,6 +8493,14 @@
    "game": {
     "parts": 3.0,
     "filter": 1.0
+   }
+  },
+  "harmo": {
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    }
   }
  },
@@ -8445,6 +8669,25 @@
    "game": [
     "parts",
     "filter"
+   ]
+  },
+  "harmo": {
+   "ratio": [
+    "1:2",
+    "1:3",
+    "1:1"
+   ],
+   "palette": [
+    "acid",
+    "ice",
+    "neon",
+    "sunset"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  }

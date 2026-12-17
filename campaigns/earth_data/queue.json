@@ -1,6 +1,96 @@
 {
-  "generated_at": "2026-12-17T03:23:59.436319Z",
+  "generated_at": "2026-12-17T11:05:42.216514Z",
   "items": [
+    {
+      "id": "2476f755-cce8-41ef-8d70-222f75d09b60",
+      "scheduled_for": "2026-12-17T12:35:00-05:00",
+      "rendered_at": "2026-12-17T11:05:42.216514Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-17/2476f755-cce8-41ef-8d70-222f75d09b60.mp4",
+      "caption": "51.6 degrees north to 51.6 degrees south, all day\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_19.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.354,
+        "anchor_y": 0.432,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {
+        "instagram": "51.6 degrees north to 51.6 degrees south, all day\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "38ae48fe-3f79-4293-9d80-d28947ff816c",
+      "scheduled_for": "2026-12-17T13:57:30-05:00",
+      "rendered_at": "2026-12-17T11:05:42.216514Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-17/38ae48fe-3f79-4293-9d80-d28947ff816c.mp4",
+      "caption": "only move when your side is lit. the sound decides who goes\n🎧 Evil Close Quarters – @close__quarters #dataviz #earth #space #maps #rhythm",
+      "title": null,
+      "parts": {
+        "hook": "hook_17.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.25,
+        "anchor_y": 0.399,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Evil Close Quarters by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {},
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {
+        "instagram": "only move when your side is lit. the sound decides who goes\n🎧 Evil Close Quarters – @close__quarters #dataviz #earth #space #maps #rhythm\n\nlink in bio to stream Evil Close Quarters"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
     {
       "id": "05cc7e02-e0b9-4d2d-a6d9-b77772740360",
       "scheduled_for": "2026-12-17T15:20:00-05:00",
@@ -57,55 +147,45 @@
       "last_error": null
     },
     {
-      "id": "0cb8f8b1-e87b-49f0-8bbf-c30308bec9fb",
-      "scheduled_for": "2026-12-17T18:05:00-05:00",
-      "rendered_at": "2026-12-17T01:57:41.701431Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-17/0cb8f8b1-e87b-49f0-8bbf-c30308bec9fb.mp4",
-      "caption": "the map, one state on every beat\n[us map] [states] [map of the united states] [data visualization]\n🎧 Evil Close Quarters – @close__quarters #dataviz #maps #usa #mapping #datavisualization",
+      "id": "05853fa0-f607-4318-9934-d238c972ad82",
+      "scheduled_for": "2026-12-17T16:42:30-05:00",
+      "rendered_at": "2026-12-17T11:05:42.216514Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-17/05853fa0-f607-4318-9934-d238c972ad82.mp4",
+      "caption": "which one does your state have more of?\n🎧 Evil Close Quarters – @close__quarters #dataviz #maps #usa #mapping #datavisualization",
       "title": null,
       "parts": {
-        "hook": "hook_15.mp4",
+        "hook": "hook_18.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.25,
-        "anchor_y": 0.558,
+        "anchor_x": 0.319,
+        "anchor_y": 0.275,
         "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
       "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Evil Close Quarters by @close__quarters. the full album EDUCATION is linked in our bio",
+      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "none"
       },
       "cover_at_ms": 12500,
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pending",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": null,
-          "scheduled_for": null
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "the map, one state on every beat\n[us map] [states] [map of the united states] [data visualization]\n🎧 Evil Close Quarters – @close__quarters #dataviz #maps #usa #mapping #datavisualization\n\nlink in bio to stream Evil Close Quarters"
+        "instagram": "which one does your state have more of?\n🎧 Evil Close Quarters – @close__quarters #dataviz #maps #usa #mapping #datavisualization\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
       "status": "pending",

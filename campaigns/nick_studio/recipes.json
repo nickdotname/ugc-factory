@@ -2923,6 +2923,122 @@
    },
    "lyrics_proven": true,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_sides_51355.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "sides",
+   "seed": 51355,
+   "window": [
+    108.95,
+    122.66
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again: pick a side.",
+    "window": [
+     109.92,
+     137.35
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      51
+     ],
+     [
+      "left",
+      51,
+      206
+     ],
+     [
+      "right",
+      206,
+      360
+     ],
+     [
+      "swap2",
+      360,
+      463
+     ],
+     [
+      "swap1",
+      463,
+      514
+     ],
+     [
+      "count",
+      514,
+      566
+     ],
+     [
+      "all",
+      566,
+      822
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": -1.8,
+     "bass": 5.0
+    }
+   },
+   "knobs": {
+    "skin": "garage",
+    "palette": "mint",
+    "egg": "right",
+    "script": "go",
+    "game": "parts",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.8,
+    "bass": 0.55,
+    "other": 0.33
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_type_836949.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "type",
+   "seed": 836949,
+   "window": [
+    165.37,
+    177.37
+   ],
+   "plan": null,
+   "knobs": {
+    "layout": "block",
+    "palette": "hazard",
+    "font": "anton",
+    "motion": "wipe",
+    "texture": "photocopy",
+    "echo": "none",
+    "flip": "line",
+    "opener": "punch",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.74,
+    "bass": 0.61,
+    "other": 0.38
+   },
+   "lyrics_proven": true
   }
  ],
  "since": "2026-11-22T20:42:47.589548+00:00",
@@ -3108,7 +3224,10 @@
     "candy",
     "ember",
     "royal",
-    "siren"
+    "siren",
+    "dusk",
+    "mint",
+    "sodium"
    ],
    "egg": [
     "right",
@@ -3206,10 +3325,9 @@
     "sprouts"
    ],
    "palette": [
-    "candy",
-    "ember",
-    "royal",
-    "siren"
+    "dusk",
+    "mint",
+    "sodium"
    ],
    "egg": [
     "right",

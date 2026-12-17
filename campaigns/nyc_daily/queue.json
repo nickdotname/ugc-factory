@@ -1,12 +1,67 @@
 {
-  "generated_at": "2026-12-17T03:25:29.065955Z",
+  "generated_at": "2026-12-17T11:08:18.358015Z",
   "items": [
     {
-      "id": "0bd296d1-1786-4fa0-a764-1dd20e7142d7",
+      "id": "36b6ea20-e246-468f-8dcb-47fa8ce0d931",
       "scheduled_for": "2026-12-17T12:45:00-05:00",
-      "rendered_at": "2026-12-17T03:25:29.065955Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-17/0bd296d1-1786-4fa0-a764-1dd20e7142d7.mp4",
-      "caption": "the stoop, the slice, the late train. that's the whole plan\n🎧 Talk – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "rendered_at": "2026-12-17T11:08:18.358015Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-17/36b6ea20-e246-468f-8dcb-47fa8ce0d931.mp4",
+      "caption": "the stoop, the slice, the late train. that's the whole plan\n🎧 Myth of Sisyphus – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.36,
+        "anchor_y": 0.579,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Myth of Sisyphus. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 6000,
+      "posts": [
+        {
+          "account": "nyc_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-6103cd26-0fe1-4a7f-9bed-08da97d67791",
+          "last_error": null,
+          "scheduled_for": "2026-12-19T12:45:00-05:00"
+        }
+      ],
+      "captions": {
+        "instagram": "the stoop, the slice, the late train. that's the whole plan\n🎧 Myth of Sisyphus – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nlink in bio to stream Myth of Sisyphus"
+      },
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "398dbf60-b680-46c2-ace9-a71a8deb0165",
+      "scheduled_for": "2026-12-17T18:15:00-05:00",
+      "rendered_at": "2026-12-17T11:08:18.358015Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-17/398dbf60-b680-46c2-ace9-a71a8deb0165.mp4",
+      "caption": "brooklyn at sunset, the way it feels\n🎧 Epilogue: Dismissal – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
       "title": null,
       "parts": {
         "hook": "hook_05.mp4",
@@ -16,65 +71,10 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.307,
-        "anchor_y": 0.489,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Talk – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 2500,
-      "posts": [
-        {
-          "account": "nyc_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-38a3066b-2370-4ff5-90bb-a5b54dd9a637",
-          "last_error": null,
-          "scheduled_for": "2026-12-19T12:45:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the stoop, the slice, the late train. that's the whole plan\n🎧 Talk – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nstream Talk: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "112a0dd3-0fd4-45b3-90e9-0a82f631e025",
-      "scheduled_for": "2026-12-17T18:15:00-05:00",
-      "rendered_at": "2026-12-17T03:25:29.065955Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-17/112a0dd3-0fd4-45b3-90e9-0a82f631e025.mp4",
-      "caption": "brooklyn at sunset, the way it feels\n🎧 Evil Close Quarters – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.43,
-        "anchor_y": 0.487,
+        "anchor_x": 0.454,
+        "anchor_y": 0.421,
         "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -83,30 +83,30 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "epilogue_dismissal",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
+      "first_comment": "🎧 Epilogue: Dismissal – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
-      "cover_at_ms": 2000,
+      "cover_at_ms": 2500,
       "posts": [
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "cancelled",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-3daf8657-f27f-43bf-95ee-9938bb362af3",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-19T18:15:00-05:00"
         }
       ],
       "captions": {
-        "instagram": "brooklyn at sunset, the way it feels\n🎧 Evil Close Quarters – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nEvil Close Quarters is out now. link in bio to stream it"
+        "instagram": "brooklyn at sunset, the way it feels\n🎧 Epilogue: Dismissal – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nstream Epilogue: Dismissal: link in bio"
       },
       "titles": {},
-      "status": "cancelled",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

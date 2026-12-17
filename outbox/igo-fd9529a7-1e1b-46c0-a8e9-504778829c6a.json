@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Won't Be the Same Again \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "one half at a time, then every beat, then a freeze\n\ud83c\udfa7 Won't Be the Same Again \u2013 @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Won't Be the Same Again: link in bio",
+  "channel_id": "17841456251449087",
+  "cover_at_ms": 5000,
+  "created_at": "2026-12-17T15:34:40.311160+00:00",
+  "first_comment": "\ud83c\udfa7 the song is Won't Be the Same Again by @close__quarters, from their album EDUCATION",
+  "id": "igo-fd9529a7-1e1b-46c0-a8e9-504778829c6a",
+  "scheduled_for": "2026-12-18T12:55:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-17/f93be46a-bdfb-470d-bc06-b5a617d468a2.mp4",
+  "video_volume": null
+}
