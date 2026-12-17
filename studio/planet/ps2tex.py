@@ -6,7 +6,7 @@ the top. The alpha channel is a self-lit mask (lit windows, signs, lamps) unless
 where alpha is coverage.
 
     python studio/planet/ps2tex.py OUT.png        (a sheet of the textures, to look at)"""
-import os, random
+import math, os, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
@@ -837,6 +837,119 @@ def stars(seed, w=256, h=128):
     rs = np.random.RandomState(seed); a = np.zeros((h, w, 3), np.float32)
     for _ in range(80): y, x = rs.randint(0, h), rs.randint(0, w); a[y, x] = rs.uniform(0.4, 1.0)
     return rgba(a, np.ones((h, w), np.float32))
+
+
+def newspaper(seed, w=64, h=64):
+    """A folded paper on the rack: a masthead of a made-up name, a headline, a photo block, columns of grey lines."""
+    r = random.Random(seed)
+    im = Image.new('RGB', (w, h), (226, 222, 208)); d = ImageDraw.Draw(im)
+    text_fit(d, (2, 1, w - 2, 12), r.choice(['THE CITY', 'THE DAILY', 'METRO', 'THE POST-STAR', 'EVENING NEWS']), (20, 20, 20), fname='LiberationSans-Regular.ttf', maxpx=11)
+    d.line((2, 13, w - 2, 13), fill=(30, 30, 30))
+    text_fit(d, (2, 15, w - 2, 30), r.choice(['HEAT WAVE!', 'FARE HIKE', 'BLACKOUT', 'SNOW DAY', 'RENT WAR', 'BIG WIN']), (20, 20, 20), maxpx=16)
+    d.rectangle((3, 32, w // 2, 52), fill=r.choice([(120, 110, 100), (90, 100, 120), (140, 120, 90)]))
+    for y in range(33, h - 3, 3): d.line((w // 2 + 3, y, w - 3, y), fill=(140, 138, 130))
+    for y in range(54, h - 2, 3): d.line((3, y, w // 2, y), fill=(140, 138, 130))
+    return rgba(np.asarray(im, np.float32) / 255)
+
+
+def lotto(k, w=64, h=32):
+    """The lottery screen over the counter: big numbers on blue, a different draw each picture (k)."""
+    r = random.Random(k)
+    im = Image.new('RGB', (w, h), (16, 40, 120)); d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, w, 8), fill=(240, 200, 30)); text_fit(d, (2, 0, w - 2, 8), 'TONIGHT', (20, 20, 60), fname='LiberationSans-Regular.ttf', maxpx=8)
+    for j in range(5):
+        cx = 7 + j * 12; d.ellipse((cx - 5, 12, cx + 5, 22), fill=(250, 250, 250)); text_fit(d, (cx - 5, 12, cx + 5, 22), str(r.randint(1, 69)), (200, 20, 30), fname='LiberationSans-Regular.ttf', maxpx=9)
+    text_fit(d, (2, 23, w - 2, 31), '$%d MILLION' % r.choice([40, 85, 120, 310, 640]), (255, 255, 255), fname='LiberationSans-Regular.ttf', maxpx=8)
+    return rgba(np.asarray(im, np.float32) / 255, np.full((h, w), 1.0, np.float32))
+
+
+def ceiling(seed, w=64, h=64):
+    """A drop ceiling: off-white tiles in a grey grid, a water stain or two."""
+    rs = np.random.RandomState(seed)
+    a = np.ones((h, w, 3), np.float32) * col((214, 212, 204)) * (0.9 + 0.1 * rs.rand(h, w, 1))
+    a[::32] = col((140, 140, 140)); a[:, ::32] = col((140, 140, 140))
+    st = fbm(rs, h, w, (8, 4)) > 0.86; a[st] *= col((0.9, 0.85, 0.74))
+    return rgba(a)
+
+
+def washer(seed, w=64, h=64, dryer=False):
+    """A front-loader: white enamel, a dial panel on top, the round door's chrome ring and dark glass (the drum's
+    clothes are a separate turning disc behind it)."""
+    rs = np.random.RandomState(seed)
+    a = np.ones((h, w, 3), np.float32) * col((222, 222, 214) if not dryer else (200, 200, 196)) * (0.93 + 0.07 * rs.rand(h, w, 1))
+    a[:12] = col((70, 74, 80)); a[3:9, 6:20] = col((240, 60, 40)); a[3:9, 40:58] = col((180, 230, 255))
+    yy, xx = np.mgrid[0:h, 0:w]; rr = np.hypot(xx - 32, yy - 38)
+    a[(rr < 22) & (rr > 18)] = col((180, 182, 186)); a[(rr <= 18)] = col((20, 24, 30))
+    a[(rr < 22) & (rr > 21)] *= 0.6
+    al = np.ones((h, w), np.float32); al[rr <= 18] = 0.0                   # drawn 'cut': the glass shows the drum behind it
+    return rgba(grime(rs, a.copy(), 0.12, 16), al)
+
+
+def clothes(seed, s=32):
+    """The drum's load seen through the door: a tumble of coloured cloth."""
+    r = random.Random(seed); im = Image.new('RGB', (s, s), (40, 40, 50)); d = ImageDraw.Draw(im)
+    for _ in range(14):
+        c = r.choice([(200, 40, 40), (40, 90, 200), (240, 240, 230), (40, 40, 40), (240, 200, 60), (60, 160, 90), (230, 120, 170)])
+        x, y = r.randint(0, s), r.randint(0, s); d.ellipse((x - 6, y - 4, x + 6, y + 4), fill=c)
+    yy, xx = np.mgrid[0:s, 0:s]; m = np.hypot(xx - s / 2 + 0.5, yy - s / 2 + 0.5) < s / 2
+    return rgba(np.asarray(im, np.float32) / 255 * 0.8, m.astype(np.float32) * 0.0 + 0.25)
+
+
+def pizza_case(seed, w=128, h=64):
+    """Pies under the glass: whole and cut, cheese, pepperoni, white, a square Sicilian."""
+    r = random.Random(seed); im = Image.new('RGB', (w, h), (190, 190, 184)); d = ImageDraw.Draw(im)
+    for k in range(4):
+        cx = 16 + k * 32; cy = 32
+        if k == 3: d.rectangle((cx - 14, cy - 22, cx + 14, cy + 22), fill=(200, 120, 50)); d.rectangle((cx - 12, cy - 20, cx + 12, cy + 20), fill=(220, 80, 40)); continue
+        d.ellipse((cx - 15, cy - 15, cx + 15, cy + 15), fill=(200, 140, 70)); top = [(240, 200, 90), (236, 230, 200), (230, 170, 70)][k % 3]
+        d.ellipse((cx - 13, cy - 13, cx + 13, cy + 13), fill=top)
+        if k != 1:
+            for _ in range(8): x, y = cx + r.randint(-9, 9), cy + r.randint(-9, 9); d.ellipse((x - 2, y - 2, x + 2, y + 2), fill=(170, 40, 30))
+        for a_ in range(0, 360, 60 if k else 90): d.line((cx, cy, cx + 15 * math.cos(math.radians(a_)), cy + 15 * math.sin(math.radians(a_))), fill=(160, 110, 60))
+    return rgba(np.asarray(im, np.float32) / 255, np.full((h, w), 0.35, np.float32))
+
+
+def menu_board(items, w=128, h=64, bg=(20, 20, 24), fg=(255, 240, 200), accent=(240, 60, 40)):
+    """A lit menu board: a heading in the accent colour, then items with their prices."""
+    im = Image.new('RGB', (w, h), bg); d = ImageDraw.Draw(im)
+    text_fit(d, (4, 1, w - 4, 14), items[0], accent, maxpx=14)
+    rows = items[1:]; rh = (h - 16) / max(1, len(rows))
+    for k, (it, pr) in enumerate(rows):
+        y = 16 + k * rh
+        text_fit(d, (4, y, w * 0.7, y + rh - 1), it, fg, fname='LiberationSans-Regular.ttf', maxpx=int(rh))
+        text_fit(d, (w * 0.72, y, w - 4, y + rh - 1), pr, fg, fname='LiberationSans-Regular.ttf', maxpx=int(rh))
+    return rgba(np.asarray(im, np.float32) / 255, np.full((h, w), 1.0, np.float32))
+
+
+def vinyl(c, seed=1, w=32, h=32):
+    """Diner booth vinyl: tufted rows with a sheen."""
+    rs = np.random.RandomState(seed); a = np.ones((h, w, 3), np.float32) * col(c)
+    for y in range(0, h, 8): a[y] *= 0.6; a[y + 1:y + 3] *= 1.15
+    a *= 0.92 + 0.08 * rs.rand(h, w, 1)
+    return rgba(np.clip(a, 0, 1))
+
+
+def ocean(seed, w=128, h=128):
+    """Night water: dark blue-black swells with pale crests."""
+    rs = np.random.RandomState(seed); n = fbm(rs, h, w, (64, 32, 16, 8))
+    a = np.ones((h, w, 3), np.float32) * col((14, 20, 34)) * (0.7 + 0.6 * n[..., None])
+    crest = np.sin(np.mgrid[0:h, 0:w][0] * 0.35 + n * 6) > 0.92; a[crest] = col((90, 100, 120))
+    return rgba(a)
+
+
+def sand(seed, w=128, h=128):
+    rs = np.random.RandomState(seed); n = fbm(rs, h, w, (32, 16, 8, 4))
+    a = np.ones((h, w, 3), np.float32) * col((176, 160, 128)) * (0.8 + 0.3 * n[..., None]); a *= 0.94 + 0.06 * rs.rand(h, w, 1)
+    return rgba(np.clip(a, 0, 1))
+
+
+def tv(k, w=32, h=24):
+    """A small TV's picture (k: a different picture each time): blocks of colour, a lower third."""
+    r = random.Random(k); im = Image.new('RGB', (w, h), r.choice([(40, 80, 140), (60, 120, 60), (140, 60, 40), (30, 30, 60)])); d = ImageDraw.Draw(im)
+    for _ in range(3):
+        x, y = r.randint(0, w - 8), r.randint(0, h - 10); d.rectangle((x, y, x + r.randint(6, 14), y + r.randint(6, 12)), fill=tuple(r.randint(60, 250) for _ in range(3)))
+    d.rectangle((0, h - 6, w, h), fill=(200, 30, 30)); d.rectangle((0, h - 4, w, h), fill=(240, 240, 240))
+    return rgba(np.asarray(im, np.float32) / 255, np.full((h, w), 1.0, np.float32))
 
 
 def sheet(out):

@@ -127,3 +127,90 @@ def test_registered():
     assert all(t.get('paused') for t in cfg['targets'] if t['campaign'] == 'nyc_daily' and t['style'] != 'nycfeel')
     camp = yaml.safe_load((REPO / "campaigns" / "nyc_daily" / "config.yaml").read_text(encoding="utf-8"))
     assert camp['selection']['style_quota'] == {'nycfeel': camp['posting']['posts_per_day']}
+
+
+@pytest.mark.parametrize("borough", ['bronx', 'brooklyn', 'manhattan', 'queens', 'staten', 'subway', 'mixed'])
+def test_area_cards_match_the_line(NV, borough):
+    # the first live render said "how the bronx must feel in the summer..." over GREENPOINT and FLATBUSH (Brooklyn)
+    names = {b: set(NV.HOODS[b]) | {n for sc in NV.SCENE_AREAS.values() for n in sc.get(b, [])} | set(NV.STATIONS.get(b, [])) for b in NV.REAL}
+    anywhere = {n for v in NV.ANYWHERE.values() for n in v}
+    for a in NV.REAL:                                                               # no place is in two boroughs
+        for b in NV.REAL:
+            if a < b: assert not (names[a] & names[b]), (a, b, names[a] & names[b])
+    for seed in range(12):
+        for time in ('rain', 'dusk', 'snow'):
+            v = make(NV, borough, time, seed=seed)                              # (a forced lead the borough lacks moves the borough)
+            for s in v.shots:
+                assert s['boro'] in NV.REAL and v.borough in NV.SCENES[s['scene']][0]
+                if v.borough in NV.REAL: assert s['boro'] == v.borough
+                assert s['area'] in names[s['boro']] | anywhere, s
+                others = set().union(*(names[b] for b in NV.REAL if b != s['boro']))
+                assert s['area'] not in others, (v.borough, s)
+                if s['scene'] == 'platform': assert s['station'] in NV.STATIONS[s['boro']]
+            assert v.areas == [s['area'] for s in v.shots]
+            plan = v.plan([0])
+            assert [g['boro'] for g in plan['segments']] == [s['boro'] for s in v.shots]   # Blender names its streets and lines from it
+
+
+def test_lines_fit_the_time(NV):
+    for b in NV.BOROUGHS:
+        assert not [l for l in NV.lines_for(b, 'snow') if 'summer' in l]
+        for t in ('dusk', 'morning'): assert not [l for l in NV.lines_for(b, t) if 'at night' in l or '2am' in l]
+    for s in NV.SEASON['snow']: assert s not in NV.scenes_for('mixed', 'snow')
+    # the street names, el lines and stations Blender draws exist for every borough and station the montage can pick
+    src = (REPO / "studio" / "planet" / "nycgta.py").read_text(encoding="utf-8")
+    for st in {s for v in NV.STATIONS.values() for s in v}: assert "'%s': (" % st in src, st
+
+
+def test_new_scenes_are_in_the_pools(NV):
+    for sc in ('laundromat', 'pizza', 'diner', 'boardwalk', 'stoop'):
+        assert sc in NV.SCENES and sc in NV.ORDER
+        assert any(sc in NV.scenes_for(b, 'rain') for b in ('brooklyn', 'queens', 'staten'))
+    for b in NV.BOROUGHS: assert len(NV.scenes_for(b, 'snow')) >= (3 if b == 'subway' else 4), b
+
+
+def test_camera_check_finds_blockers():
+    sys.path.insert(0, str(REPO / "studio" / "planet"))
+    import math
+    import camcheck as C
+    # a fake world: an infinite wall at y = wy, and a pole (a vertical cylinder) at px, py of radius pr
+    def world(wy=None, pole=None, box=None):
+        def cast(o, d, dist):
+            hits = []
+            if wy is not None and abs(d[1]) > 1e-9:
+                t = (wy - o[1]) / d[1]
+                if 0 < t < dist: hits.append(t)
+            if pole is not None:
+                px, py, pr = pole; ox, oy = o[0] - px, o[1] - py; a = d[0] ** 2 + d[1] ** 2; b = 2 * (ox * d[0] + oy * d[1]); c = ox * ox + oy * oy - pr * pr
+                disc = b * b - 4 * a * c
+                if a > 1e-12 and disc >= 0:
+                    t = (-b - math.sqrt(disc)) / (2 * a)
+                    if 0 < t < dist: hits.append(t)
+            if box is not None:                                                  # an axis-aligned box (a parked truck)
+                (x0, y0, z0), (x1, y1, z1) = box; tmin, tmax = 0.0, dist
+                for k, (lo, hi) in enumerate(((x0, x1), (y0, y1), (z0, z1))):
+                    if abs(d[k]) < 1e-12:
+                        if not lo <= o[k] <= hi: tmin = 1e9
+                        continue
+                    ta, tb = (lo - o[k]) / d[k], (hi - o[k]) / d[k]; tmin = max(tmin, min(ta, tb)); tmax = min(tmax, max(ta, tb))
+                if tmin <= tmax and tmin < dist: hits.append(tmin)
+            return min(hits) if hits else None
+        return cast
+    fov, asp = math.radians(66), 360 / 640
+    cam = lambda t: ((0.0, 0.0, 1.7), (0.0, 20.0, 1.5))
+    walker = lambda t: (0.0, 4.0, 1.2)
+    ok, _ = C.blocked(cam, [0, 1, 2], world(wy=60.0), fov, asp, subject=walker)
+    assert not ok                                                                   # an open street
+    bad, _ = C.blocked(cam, [0, 1, 2], world(wy=60.0, pole=(0.05, 2.0, 0.12)), fov, asp, subject=walker)
+    assert bad                                                                      # a lamp post between the camera and the walker
+    bad, _ = C.blocked(cam, [0, 1, 2], world(wy=60.0, pole=(0.3, 1.0, 0.1)), fov, asp)
+    assert bad                                                                      # a pole right in front of the lens, no subject
+    bad, _ = C.blocked(cam, [0, 1, 2], world(box=((-1.3, 1.2, 0.0), (1.3, 7.0, 3.9))), fov, asp)
+    assert bad                                                                      # a truck filling the frame
+    ok, _ = C.blocked(cam, [0, 1, 2], world(wy=60.0, pole=(4.0, 30.0, 0.12)), fov, asp, subject=walker)
+    assert not ok                                                                   # a lamp post far off to the side is fine
+    flash = lambda t: world(wy=60.0, pole=(0.3, 1.0, 0.1)) if t == 0 else world(wy=60.0)
+    n = []
+    for t in (0, 1, 2, 3):
+        loc, look = cam(t); n.append((C.score(loc, look, None, flash(t), fov, asp), C.pole(loc, look, flash(t), fov, asp)))
+    assert not C.judge(n)[0]                                                        # a pole flashing past in one moment is fine

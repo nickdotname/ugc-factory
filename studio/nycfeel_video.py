@@ -41,21 +41,27 @@ SCENES = {
     'plaza':     (('manhattan', 'mixed'), ('cctv', 'corner', 'walk')),
     'bridge':    (('brooklyn', 'manhattan', 'mixed'), ('walk', 'still')),
     'roof':      (('brooklyn', 'manhattan', 'queens', 'bronx', 'mixed'), ('pan',)),
-    'park':      (('manhattan', 'brooklyn', 'mixed'), ('track', 'walk')),
+    'park':      (('manhattan', 'brooklyn', 'queens', 'bronx', 'staten', 'mixed'), ('track', 'walk')),
     'chinatown': (('manhattan', 'queens', 'brooklyn', 'mixed'), ('walk', 'track')),
     'bodega':    (('brooklyn', 'bronx', 'queens', 'manhattan', 'staten', 'mixed'), ('walk', 'track', 'corner')),
-    'counter':   (('brooklyn', 'bronx', 'queens', 'manhattan', 'staten', 'mixed'), ('two',)),
+    'counter':   (('brooklyn', 'bronx', 'queens', 'manhattan', 'staten', 'mixed'), ('two', 'cctv')),
+    'stoop':     (('brooklyn', 'bronx', 'manhattan', 'queens', 'mixed'), ('track', 'corner')),
+    'pizza':     (('manhattan', 'brooklyn', 'queens', 'bronx', 'staten', 'mixed'), ('two', 'cctv')),
+    'laundromat': (('brooklyn', 'bronx', 'queens', 'manhattan', 'staten', 'mixed'), ('cctv', 'track')),
+    'diner':     (('manhattan', 'queens', 'brooklyn', 'bronx', 'staten', 'mixed'), ('booth', 'track')),
     'el':        (('queens', 'bronx', 'brooklyn', 'subway', 'mixed'), ('walk', 'track', 'corner')),
     'court':     (('queens', 'bronx', 'brooklyn', 'mixed'), ('courtside', 'cctv')),
     'block':     (('bronx', 'brooklyn', 'staten', 'queens', 'mixed'), ('party', 'cctv', 'track')),
+    'boardwalk': (('brooklyn', 'queens', 'staten', 'mixed'), ('walk', 'still', 'track')),
     'train':     (('queens', 'bronx', 'brooklyn', 'subway', 'staten', 'mixed'), ('window',)),
     'platform':  (('subway', 'manhattan', 'brooklyn', 'queens', 'bronx', 'mixed'), ('arrive', 'track')),
 }
 # what kind of camera each shot is: a montage never uses the same kind twice in a row and walks behind someone at most twice
 FAMILY = {'chase': 'chase', 'walk': 'walk', 'party': 'walk', 'arrive': 'walk', 'track': 'track', 'cctv': 'high', 'corner': 'low', 'still': 'low',
-          'pan': 'pan', 'two': 'cutscene', 'courtside': 'low', 'window': 'window'}
+          'pan': 'pan', 'two': 'cutscene', 'booth': 'cutscene', 'courtside': 'low', 'window': 'window'}
 # the order a montage goes in: the big establishing views first, then the streets, the close and underground ones last
-ORDER = ['avenue', 'plaza', 'bridge', 'roof', 'park', 'chinatown', 'bodega', 'counter', 'el', 'court', 'block', 'train', 'platform']
+ORDER = ['avenue', 'plaza', 'bridge', 'roof', 'park', 'chinatown', 'bodega', 'counter', 'stoop', 'pizza', 'laundromat', 'diner', 'el', 'court', 'block', 'boardwalk',
+         'train', 'platform']
 BOROUGHS = ('brooklyn', 'manhattan', 'queens', 'bronx', 'staten', 'subway', 'mixed')
 TIMES = ('rain', 'clear', 'dusk', 'snow', 'morning', 'mixed')
 MIXED = ['dusk', 'dusk', 'clear', 'clear', 'rain', 'rain']      # `mixed`: the montage goes from dusk into a wet night
@@ -85,25 +91,83 @@ AREAS = {'brooklyn': 'BROOKLYN', 'manhattan': 'MANHATTAN', 'queens': 'QUEENS', '
 
 
 def lines_for(borough, time):
+    """The lines that fit the borough and the time: no '2am' or 'at night' over dusk or morning, no summer in the snow."""
     out = list(LINES[borough])
     if borough in ('mixed', 'manhattan'): out += TIME_LINES[time]
-    if '2am' in ' '.join(out) and time in ('dusk', 'morning'): out = [l for l in out if '2am' not in l]
-    return out
+    bad = {'dusk': ('2am', 'at night'), 'morning': ('2am', 'at night'), 'snow': ('summer',), 'mixed': ('6am', 'golden hour', '2am')}.get(time, ())
+    out = [l for l in out if not any(b in l for b in bad)] or [LINES[borough][0]]
+    return list(dict.fromkeys(out))
+
+
+# The area card of each shot names a place in the borough the line names. A scene's card is drawn from its own names
+# in that borough (SCENE_AREAS) or else from the borough's neighbourhoods (HOODS) and the scene's placeless names
+# (ANYWHERE). tests/test_nycfeel.py checks that no borough's names turn up under another borough's line.
+HOODS = {
+    'manhattan': ['MIDTOWN', 'HARLEM', 'KIPS BAY', 'CHELSEA', 'THE LOWER EAST SIDE', 'THE EAST VILLAGE', 'WASHINGTON HEIGHTS', 'HELLS KITCHEN', 'INWOOD'],
+    'brooklyn': ['BED-STUY', 'BUSHWICK', 'CROWN HEIGHTS', 'FLATBUSH', 'GREENPOINT', 'SUNSET PARK', 'BAY RIDGE', 'WILLIAMSBURG', 'DUMBO'],
+    'queens': ['ASTORIA', 'JACKSON HEIGHTS', 'WOODSIDE', 'CORONA', 'FLUSHING', 'SUNNYSIDE', 'RIDGEWOOD', 'ELMHURST'],
+    'bronx': ['MOTT HAVEN', 'THE GRAND CONCOURSE', 'FORDHAM', 'HUNTS POINT', 'MORRISANIA', 'PELHAM BAY', 'KINGSBRIDGE'],
+    'staten': ['ST. GEORGE', 'STAPLETON', 'PORT RICHMOND', 'NEW DORP', 'TOTTENVILLE', 'WEST BRIGHTON'],
+}
+SCENE_AREAS = {
+    'avenue': {'manhattan': ['MIDTOWN', 'HARLEM', 'KIPS BAY', 'CHELSEA'], 'brooklyn': ['DOWNTOWN BROOKLYN', 'FLATBUSH', 'BAY RIDGE'], 'queens': ['JACKSON HEIGHTS', 'ASTORIA', 'LONG ISLAND CITY'],
+               'bronx': ['THE GRAND CONCOURSE', 'FORDHAM', 'MOTT HAVEN']},
+    'plaza': {'manhattan': ['TIMES SQUARE', 'THE CROSSROADS', 'MIDTOWN']},
+    'bridge': {'manhattan': ['TWO BRIDGES', 'CITY HALL'], 'brooklyn': ['DUMBO', 'BROOKLYN HEIGHTS']},
+    'park': {'manhattan': ['THE RAMBLE', 'THE GREAT LAWN', 'INWOOD HILL'], 'brooklyn': ['PROSPECT PARK', 'FORT GREENE PARK'], 'queens': ['FLUSHING MEADOWS', 'ASTORIA PARK'],
+             'bronx': ['CROTONA PARK', 'VAN CORTLANDT'], 'staten': ['CLOVE LAKES', 'SILVER LAKE']},
+    'chinatown': {'manhattan': ['CHINATOWN'], 'queens': ['FLUSHING'], 'brooklyn': ['SUNSET PARK']},
+    'el': {'queens': ['JACKSON HEIGHTS', 'WOODSIDE', 'SUNNYSIDE'], 'bronx': ['WESTCHESTER AV', 'JEROME AV', 'PARKCHESTER'], 'brooklyn': ['BUSHWICK', 'BROADWAY', 'NEW LOTS']},
+    'court': {'queens': ['CORONA'], 'bronx': ['MORRISANIA', 'MOTT HAVEN'], 'brooklyn': ['BROWNSVILLE', 'BUSHWICK']},
+    'train': {'queens': ['QUEENSBORO PLAZA', '61 ST WOODSIDE'], 'bronx': ['149 ST', 'FORDHAM RD'], 'brooklyn': ['MARCY AV', 'MYRTLE AV'], 'staten': ['THE SIR', 'ST. GEORGE']},
+    'platform': {'manhattan': ['14 ST', 'CANAL ST', '125 ST'], 'brooklyn': ['DEKALB AV', 'BROADWAY JCT', 'BERGEN ST'], 'queens': ['74 ST', 'QUEENSBORO PLAZA'], 'bronx': ['149 ST', 'FORDHAM RD']},
+    'boardwalk': {'brooklyn': ['CONEY ISLAND', 'BRIGHTON BEACH'], 'queens': ['THE ROCKAWAYS'], 'staten': ['MIDLAND BEACH', 'SOUTH BEACH']},
+}
+ANYWHERE = {'roof': ['TAR BEACH', 'THE ROOF'], 'counter': ['THE BODEGA', 'THE CORNER STORE'], 'block': ['THE BLOCK'], 'court': ['THE COURTS'], 'park': ['THE PARK'],
+            'platform': ['UNDERGROUND'], 'train': ['THE ELEVATED'], 'laundromat': ['THE LAUNDROMAT', 'WASH & FOLD'], 'pizza': ['THE SLICE SHOP', '$1 SLICE'],
+            'diner': ['THE DINER', 'LATE NIGHT'], 'stoop': ['THE STOOP', 'THE BLOCK'], 'bridge': ['THE BRIDGE']}
+# the stations a platform shot can be in, by borough (the sign on the wall says the same; nycgta.STATIONS has their lines)
+STATIONS = {'manhattan': ['14 ST', 'CANAL ST', '125 ST'], 'brooklyn': ['DEKALB AV', 'BROADWAY JCT', 'BERGEN ST'], 'queens': ['74 ST', 'QUEENSBORO PLAZA'], 'bronx': ['149 ST', 'FORDHAM RD']}
+REAL = ('manhattan', 'brooklyn', 'queens', 'bronx', 'staten')
+
+
+def areas_for(scene, boro):
+    """The names an area card for this scene may show in this borough (boro one of REAL)."""
+    own = SCENE_AREAS.get(scene, {}).get(boro)
+    return list(own or HOODS[boro]) + ANYWHERE.get(scene, [])
+
+
+def boro_of_shot(scene, borough, r):
+    """The real borough a shot is in: the montage's own, or for `mixed` and `subway` one of the scene's boroughs."""
+    if borough in REAL: return borough
+    return r.choice([b for b in REAL if b in SCENES[scene][0]] or ['manhattan'])
 
 
 OFF = set()          # built but kept out of the picker
+SEASON = {'snow': {'block', 'court', 'boardwalk', 'stoop'}}     # summer scenes are not shown in the snow
 
 
 def scenes_for(borough, time):
-    return [s for s in ORDER if s not in OFF and borough in SCENES[s][0]]
+    return [s for s in ORDER if s not in OFF and borough in SCENES[s][0] and s not in SEASON.get(time, ())]
 
 
 def pick_shots(scenes, r):
-    """A camera for each scene: never the same kind twice running, behind-a-walker at most twice a montage."""
-    out, last, walks = [], None, 0
-    for sc in scenes:
-        opts = [s for s in SCENES[sc][1] if FAMILY[s] != last and not (FAMILY[s] == 'walk' and walks >= 2)] or list(SCENES[sc][1])
-        sh = r.choice(opts); out.append(sh); last = FAMILY[sh]; walks += FAMILY[sh] == 'walk'
+    """A camera for each scene: never the same kind twice running, behind-a-walker at most twice a montage (a small
+    search over each scene's shots in a random order; if no montage meets both, the first rule gives)."""
+    opts = [r.sample(list(SCENES[sc][1]), len(SCENES[sc][1])) for sc in scenes]
+    def go(k, last, walks):
+        if k == len(scenes): return []
+        for sh in opts[k]:
+            f = FAMILY[sh]
+            if f == last or (f == 'walk' and walks >= 2): continue
+            rest = go(k + 1, f, walks + (f == 'walk'))
+            if rest is not None: return [sh] + rest
+        return None
+    out = go(0, None, 0)
+    if out is None:
+        out, last = [], None
+        for o in opts:
+            sh = next((s_ for s_ in o if FAMILY[s_] != last), o[0]); out.append(sh); last = FAMILY[sh]
     return out
 
 
@@ -117,6 +181,7 @@ class Video:
         if self.lead not in SCENES or self.borough not in SCENES[self.lead][0]: self.lead = scenes_for(self.borough, 'rain')[0]
         self.time = K.pick('time', list(TIMES), r, weights=[3, 2, 2, 1, 1, 3])
         if self.time not in TIMES: self.time = 'rain'
+        if self.lead not in scenes_for(self.borough, self.time): self.lead = scenes_for(self.borough, self.time)[0]
         self.line = K.pick('line', lines_for(self.borough, self.time), r)
         if self.line not in lines_for(self.borough, self.time): self.line = lines_for(self.borough, self.time)[0]
         self.song = json.load(open(os.path.join(song_dir, 'song.json')))
@@ -147,18 +212,13 @@ class Video:
         self.beats_t = [(f / FPS) for _b, f in a['beats']]
         self.kick = audio.hits(a['kicks'], self.n, 7.0)
         self.caption = self.line
-        self.areas = [self._area(s_['scene'], r) for s_ in self.shots]
+        for s_ in self.shots:                                                   # the borough each shot is in and its area card
+            s_['boro'] = boro_of_shot(s_['scene'], self.borough, r); s_['area'] = r.choice(areas_for(s_['scene'], s_['boro']))
+            if s_['scene'] == 'platform': s_['station'] = r.choice(STATIONS[s_['boro']])
+            if s_.get('station') and s_['area'] not in ANYWHERE['platform']: s_['area'] = s_['station']
+        self.areas = [s_['area'] for s_ in self.shots]
         self._tmp = None; self._sheet = None
         self.overlay = self._overlay()
-
-    def _area(self, scene, r):
-        names = {'avenue': ['MIDTOWN', 'HARLEM', 'KIPS BAY', 'CHELSEA', 'DOWNTOWN BROOKLYN', 'JACKSON HEIGHTS'], 'bridge': ['THE BRIDGE', 'DUMBO', 'BROOKLYN HEIGHTS'],
-                 'bodega': ['BED-STUY', 'BUSHWICK', 'WASHINGTON HEIGHTS', 'SUNSET PARK', 'MOTT HAVEN', 'ASTORIA'], 'el': ['JACKSON HEIGHTS', 'WOODSIDE', 'BUSHWICK', 'THE GRAND CONCOURSE'],
-                 'train': ['THE ELEVATED', 'QUEENSBORO PLAZA', 'MARCY AV'], 'platform': ['UNDERGROUND', 'DEKALB AV', 'BROADWAY JCT'], 'block': ['THE BLOCK', 'CROWN HEIGHTS', 'THE SOUTH BRONX', 'FLATBUSH'],
-                 'plaza': ['TIMES SQUARE', 'THE CROSSROADS', 'MIDTOWN'], 'chinatown': ['CHINATOWN', 'FLUSHING', 'SUNSET PARK'], 'court': ['THE COURTS', 'CORONA', 'THE SOUTH BRONX'],
-                 'park': ['THE PARK', 'PROSPECT PARK', 'THE RAMBLE'], 'counter': ['THE BODEGA', 'THE CORNER STORE'], 'roof': ['TAR BEACH', 'THE ROOF', 'HARLEM', 'GREENPOINT']}
-        if self.borough == 'manhattan' and scene == 'avenue': return r.choice(['MIDTOWN', 'HARLEM', 'KIPS BAY', 'CHELSEA'])
-        return r.choice(names.get(scene, [AREAS[self.borough]]))
 
     # ---- the line, in a pixel font
     def _overlay(self):
@@ -197,7 +257,7 @@ class Video:
     # ---- Blender
     def plan(self, frames):
         return dict(w=LW, h=LH, seed=self.seed, samples=int(os.environ.get('CQ_NYC_SAMPLES', '2')), time=self.time,
-                    segments=[dict(scene=s['scene'], shot=s['shot'], time=s['time'], t0=s['t0'], t1=s['t1']) for s in self.shots],
+                    segments=[dict(scene=s['scene'], shot=s['shot'], time=s['time'], t0=s['t0'], t1=s['t1'], boro=s['boro'], area=s['area'], station=s.get('station')) for s in self.shots],
                     beats=self.beats_t, frames=[dict(i=i, t=i / FPS, kick=float(self.kick[min(i, self.n - 1)])) for i in frames])
 
     def blender(self, frames):
@@ -207,6 +267,8 @@ class Video:
         log = open(os.path.join(self._tmp, 'blender.log'), 'w')
         p = subprocess.run([sys.executable, os.path.join(HERE, 'planet', 'nycgta.py'), os.path.join(self._tmp, 'plan.json'), self._tmp], stdout=log, stderr=subprocess.STDOUT)
         if p.returncode: print(open(os.path.join(self._tmp, 'blender.log')).read()[-3000:]); sys.exit('nycfeel: Blender failed')
+        for ln in open(os.path.join(self._tmp, 'blender.log')):                 # what the camera check found, shot by shot
+            if ln.startswith(('camera check', 'built')): print(ln.rstrip())
 
     # ---- the PS2 pass: coronas, their reflections in the wet street, light trails, the colour filter
     def _sprite(self, px, kind):
