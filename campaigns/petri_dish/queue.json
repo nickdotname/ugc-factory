@@ -99,9 +99,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-8601e717-f32c-4d05-96d8-a7d54d116ebb",
           "last_error": null,
           "scheduled_for": "2026-12-17T17:17:20-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "no paint: every colour is light bouncing inside a film of soap\n[soap bubble colors] [satisfying video] [creative coding]\n🎧 Notta Problem – @close__quarters #soapfilm #thinfilm #physics #satisfying #oddlysatisfying\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
