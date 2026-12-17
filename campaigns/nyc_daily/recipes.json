@@ -2594,6 +2594,195 @@
    "footage": [
     "nycfeel|2026-12-17|montage|-|none|chinatown"
    ]
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_sides_733020.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "sides",
+   "seed": 733020,
+   "window": [
+    168.55,
+    175.41
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again: pick a side.",
+    "window": [
+     171.64,
+     199.07
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      51
+     ],
+     [
+      "left",
+      51,
+      206
+     ],
+     [
+      "right",
+      206,
+      360
+     ],
+     [
+      "swap2",
+      360,
+      463
+     ],
+     [
+      "swap1",
+      463,
+      514
+     ],
+     [
+      "count",
+      514,
+      566
+     ],
+     [
+      "all",
+      566,
+      822
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": -1.3,
+     "bass": 6.3
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "skyline",
+    "palette": "cine",
+    "egg": "right",
+    "script": "go",
+    "game": "parts",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.76,
+    "bass": 0.61,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_nycfeel_151572.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "nycfeel",
+   "seed": 151572,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "caption": "how queens must feel under the 7...",
+    "format": "montage",
+    "hood": null,
+    "event": "none",
+    "scenes": [
+     {
+      "scene": "pizza",
+      "t": 0.0
+     },
+     {
+      "scene": "avenue",
+      "t": 3.428
+     },
+     {
+      "scene": "el",
+      "t": 6.925
+     },
+     {
+      "scene": "block",
+      "t": 10.425
+     },
+     {
+      "scene": "boardwalk",
+      "t": 13.83
+     },
+     {
+      "scene": "train",
+      "t": 17.461
+     }
+    ]
+   },
+   "knobs": {
+    "format": "montage",
+    "lead": "pizza",
+    "borough": "queens",
+    "time": "dusk",
+    "line": "how queens must feel under the 7...",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "nycfeel|2026-12-17|montage|-|none|pizza"
+   ],
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_postcard_654686.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "postcard",
+   "seed": 654686,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": {
+    "caption": "how the city must feel like...",
+    "moments": [
+     "busker",
+     "train7",
+     "coffee",
+     "dominoes",
+     "rooftop"
+    ]
+   },
+   "knobs": {
+    "format": "postcard",
+    "lead": "busker",
+    "shots": 5,
+    "line": "how the city must feel like...",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -2797,6 +2986,8 @@
     "brooklyn",
     "manhattan",
     "queens",
+    "bronx",
+    "staten",
     "mixed"
    ],
    "time": [
@@ -2808,11 +2999,8 @@
     "mixed"
    ],
    "line": [
-    "how manhattan must feel like...",
-    "how new york must feel like...",
-    "how midtown must feel at night...",
-    "how new york must feel after the rain...",
-    "how new york must feel at night..."
+    "how queens must feel like...",
+    "how queens must feel under the 7..."
    ],
    "format": [
     "montage"

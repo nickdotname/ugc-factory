@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T11:05:54.759512Z",
+  "generated_at": "2026-12-17T20:40:49.251587Z",
   "items": [
     {
       "id": "017f0477-beb9-4fc5-ad8c-d3c8dc01c1ef",
@@ -95,18 +95,18 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-09ee7506-b2bf-4a86-8f82-ef66936a5afc",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-18T15:35:00-05:00"
         }
       ],
       "captions": {
         "instagram": "pov: it's 2am and this comes on shuffle\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -662,22 +662,22 @@
       "last_error": null
     },
     {
-      "id": "50cd3844-7ed6-4bd5-b826-b6b92a6ae242",
+      "id": "2ecc18f8-b88c-4f48-8d07-187c194b72ab",
       "scheduled_for": "2026-12-17T15:35:00-05:00",
-      "rendered_at": "2026-12-17T11:05:54.759512Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-17/50cd3844-7ed6-4bd5-b826-b6b92a6ae242.mp4",
-      "caption": "your new favourite band. you're welcome\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "rendered_at": "2026-12-17T20:21:38.055100Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-17/2ecc18f8-b88c-4f48-8d07-187c194b72ab.mp4",
+      "caption": "for walking home with your headphones on\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
       "title": null,
       "parts": {
-        "hook": "hook_14.mp4",
+        "hook": "hook_16.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.262,
-        "anchor_y": 0.352,
+        "anchor_x": 0.374,
+        "anchor_y": 0.556,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -693,22 +693,22 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "Full Ride, from EDUCATION. save the album (linked in our bio) so it comes back around",
+      "first_comment": "EDUCATION is out now — Full Ride is one of 15. save it, link in bio",
       "caption_knobs": {},
-      "cover_at_ms": 6000,
+      "cover_at_ms": 7500,
       "posts": [
         {
           "account": "close_quarters_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-e76952b8-4107-41e3-9397-71feb66b607d",
+          "buffer_post_id": "igo-0e8a48f7-c7b4-403b-a6e5-a75e73313dec",
           "last_error": null,
-          "scheduled_for": "2026-12-18T12:50:00-05:00"
+          "scheduled_for": "2026-12-18T18:20:00-05:00"
         }
       ],
       "captions": {
-        "instagram": "your new favourite band. you're welcome\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Full Ride: link in bio"
+        "instagram": "for walking home with your headphones on\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nFull Ride is out now. link in bio to stream it"
       },
       "titles": {},
       "status": "pushed",

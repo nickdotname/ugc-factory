@@ -946,3 +946,6 @@ low-poly: Dylan rejected that look twice).
 ## cs (algorithm.races, live 2026-12-17)
 
 `studio/cs_video.py` + `studio/csviz/` (core.py: cairo vectors at 1080x1920, Inter + Latin Modern from `fonts/` through Pillow masks, bloom, drifting dot grid, eased motion, kick pulses). 32 beats, question on frame 0, every number computed. Topics: `memory` (if L1 took 1 s: the hierarchy as low-poly slabs, a request falling through, latencies x2e9), `bigo` (curves rescaling, then six lanes racing one log clock at 1 us/op: n^2 11.6 days, 2^n 10^301,016 years), `bsearch` (binary search zooming into a million vs a linear scan). ~50 s a video on 2 cores. Next topics: CPU scheduling, paging, deadlock, cache lines, pipelines, hash tables.
+## familiar (retro.vibes.arcade, live 2026-12-17)
+
+`studio/familiar_video.py` (Blender via the listen kit, `studio/listen/rooms.py` `Rooftop`): one held, slowly drifting PS2 shot of someone sitting on a rooftop ledge, back to us, over a generic skyline at dusk or night; plain song; one small nostalgia line mid-frame ("this feels familiar..."). Knobs: set, light, line. Dylan (2026-12-17): good enough to post, keep improving: more places (mall atrium, cul-de-sac at dusk, boardwalk, empty arcade, CRT bedroom), better backgrounds and characters, more animation.

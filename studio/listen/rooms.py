@@ -71,7 +71,7 @@ class Set:
     def camera(self, f):
         sh = self.SHOTS[f['shot'] % len(self.SHOTS)]
         if isinstance(sh, dict):                                  # an orbit round the device: it never leaves the frame
-            u = ease(f['u']); c = sh['c']; r = sh['r'][0] + (sh['r'][1] - sh['r'][0]) * u
+            u = ease(f['u']); c = sh['c']; r = (sh['r'][0] + (sh['r'][1] - sh['r'][0]) * u) * f.get('wide', 1.0)   # `wide`: retro `familiar` holds one long, farther shot
             yaw = math.radians(sh['yaw'][0] + (sh['yaw'][1] - sh['yaw'][0]) * u); p = math.radians(sh['p'][0] + (sh['p'][1] - sh['p'][0]) * u)
             loc = (c[0] - r * math.sin(yaw) * math.cos(p), c[1] - r * math.cos(yaw) * math.cos(p), c[2] + r * math.sin(p))
             sway = (0.01 * math.sin(f['gt'] * 0.9), 0.0, 0.006 * math.sin(f['gt'] * 1.3))
@@ -1126,4 +1126,91 @@ class Handheld(Set):
         self.anims.append(a)
 
 
-SETS = {'vinyl': Vinyl, 'boombox': Boombox, 'walkman': Walkman, 'car': Car, 'jukebox': Jukebox, 'handheld': Handheld}
+
+# ============================================================================================================ rooftop
+def _facade(seed, w=64, h=128, wall=(60, 50, 70), lit=(255, 200, 120), p=0.45):
+    """A tower face at dusk: dark wall, a grid of windows, some lit warm, some blue TV-lit, most dark."""
+    r = np.random.default_rng(seed); rgb = np.ones((h, w, 3)) * np.asarray(wall, float)
+    rgb *= (0.85 + 0.15 * r.random((h, w)))[..., None]
+    for yy in range(3, h - 2, 4):
+        for xx in range(2, w - 2, 4):
+            q = r.random()
+            c = np.asarray(lit) * r.uniform(0.6, 1.0) if q < p else (np.array((120, 150, 230)) * r.uniform(0.5, 0.8) if q < p + 0.06 else np.asarray(wall) * 0.45)
+            rgb[yy:yy + 2, xx:xx + 2] = c
+    return T._rgba(T._post(rgb, 24))
+
+
+class Rooftop(Street):
+    """A rooftop at dusk (retro `familiar`, after Dylan's reference): a brick parapet, a water tank on legs, vents, and
+    someone sitting on the ledge with their back to us, looking out over a city whose windows are coming on, a dusk sky
+    from violet to pink. The skyline is generic (no real towers)."""
+    FOG = (150, 90, 150); FOG_START, FOG_END = 30.0, 420.0
+    OUTDOOR = True
+    SNOW = ((0, 2, 1.0), (6, 5, 4))
+    SHOTS = [((-0.9, -4.0, 3.3), (1.2, 40.0, -1.0), (-0.5, -2.3, 2.9), (1.0, 40.0, 0.0), 24),
+             ((1.4, -3.8, 3.1), (-1.0, 40.0, -1.0), (0.9, -2.1, 2.8), (-0.6, 40.0, 0.0), 24)]
+
+    def build(self):
+        k = self.kit; r = self.r
+        k.ambient = ((175, 120, 175), (90, 60, 80))
+        tar = k.mat('roofconc', tex=T.concrete(301, (110, 100, 104)))
+        k.floor(tar, (0, 0, 0), (14, 10), uv=0.8, seg=0.5)
+        brick = k.mat('parapet', tex=T.brick(302, (150, 70, 52)))
+        k.box(brick, (0, 4.0, 0.45), (14, 0.35, 0.9), uv=1.2, seg=0.4)
+        k.box(k.mat('coping', tex=T.concrete(303, (170, 160, 150), seams=False)), (0, 4.0, 0.93), (14.1, 0.45, 0.08), uv=1.0)
+        for x in (-7.0, 7.0): k.box(brick, (x, 0, 0.45), (0.35, 8.4, 0.9), uv=1.2, seg=0.4)
+        # the water tank on its legs, left; a chimney, vents and an AC box
+        wood = k.mat('tankwood', tex=T.wood(304, (120, 84, 56), (84, 56, 36), 64, 8))
+        for sx in (-1, 1):
+            for sy in (-1, 1): k.cyl(k.mat('tankleg', tex=T.metal(305, (60, 56, 54))), (-4.6 + sx * 0.7, 2.2 + sy * 0.7, 1.0), 0.06, 2.0, n=5)
+        k.cyl(wood, (-4.6, 2.2, 2.9), 1.05, 1.8, n=14, uv=1.0)
+        k.cyl(k.mat('tankroof', tex=T.metal(306, (70, 66, 64))), (-4.6, 2.2, 4.1), 1.12, 0.6, n=14, r2=0.05)
+        for z in (2.3, 3.0, 3.6): k.cyl(k.mat('hoop', col=(40, 36, 34)), (-4.6, 2.2, z), 1.07, 0.04, n=14, caps=False)
+        k.box(brick, (3.8, 2.6, 1.0), (0.7, 0.7, 2.0), uv=1.2)
+        for j, (x, y) in enumerate(((2.4, -1.0), (4.6, 0.6), (-2.2, -2.0))):
+            k.cyl(k.mat('vent', tex=T.metal(307 + j, (150, 150, 156))), (x, y, 0.35), 0.18, 0.7, n=8)
+            k.cyl(k.mat('venttop', col=(90, 90, 96)), (x, y, 0.76), 0.26, 0.12, n=8, r2=0.05)
+        k.box(k.mat('acbox', tex=T.metal(310, (190, 190, 186))), (5.2, -2.2, 0.45), (1.2, 0.8, 0.9))
+        k.box(k.mat('acgrille', tex=T.grille(311)), (5.2, -2.62, 0.5), (0.9, 0.02, 0.6))
+        fan = k.cyl(k.mat('acfan', col=(40, 40, 44)), (5.2, -2.2, 0.92), 0.3, 0.03, n=8)
+        self.anims.append(lambda f, o=fan: setattr(o, 'rotation_euler', (0, 0, f['gt'] * 9.0)))
+        # someone on the ledge, back to us
+        self.sitter((0.3, 3.85, 0.98))
+        # the city: towers in rows, windows coming on, a river and its far bank
+        for row, (y0, n, hmax) in enumerate(((45, 8, 55), (85, 13, 70), (140, 18, 95), (220, 24, 120))):   # the roof is ~60 m up: most tops sit below it
+            for j in range(n):
+                x = -60 - row * 30 + (120 + row * 60) * (j + r.uniform(-0.3, 0.3)) / n
+                bw = r.uniform(6, 14) * (1 + row * 0.35); bh = r.uniform(0.35, 1.0) * hmax
+                wall = tuple(int(c * r.uniform(0.8, 1.1)) for c in ((70, 56, 80), (90, 70, 90), (64, 58, 86))[j % 3])
+                m = k.mat('tower%d_%d' % (row, j), tex=_facade(400 + row * 50 + j, wall=wall), lit=False, emit=0.95)
+                k.box(m, (x, y0 + r.uniform(-4, 4), bh / 2 - 62), (bw, bw * 0.8, bh), uv=0.06, seg=bw)
+                if r.random() < 0.3: k.glow((x, y0 - bw * 0.4, bh - 62 + 0.6), 1.2, col=(255, 60, 60), strength=0.8)   # a red light on top
+        k.floor(k.mat('streets', tex=T.city_night(313, 128, 64, (40, 30, 60)), lit=False, emit=0.7), (0, 150, -62.2), (900, 420), uv=0.01, seg=60)
+        sky = k.mat('duskSky', tex=T.sky((50, 40, 110), (250, 130, 150), 64, 8), lit=False, emit=1.0, fog=False)
+        k.plane(sky, (0, 380, 60), (1400, 420), uv=None)
+        sun = k.glow((40, 370, -10), 40, col=(255, 160, 120), strength=0.9)
+        for x, y, z in ((-120, 300, 20), (90, 320, 45), (10, 340, 70)):      # thin clouds catching the light
+            k.plane(k.mat('cloud', tex=T.puff(312), cut=True, lit=False, emit=0.8, fog=False), (x, y, z), (90, 14))
+        self.streetlamp((-6.2, -3.2, 0), h=2.6, arm=0.6, face=1)
+
+    def sitter(self, loc):
+        """A person sitting on the coping, legs over the edge, back to the camera: hoodie, jeans, a cap, breathing."""
+        k = self.kit; x, y, z = loc; g = k.empty((x, y, z))
+        hood = k.mat('hoodie', tex=T.fabric(320, (60, 90, 70), (70, 100, 80), (50, 80, 60), 64)); jean = k.mat('jeans', tex=T.fabric(321, (50, 70, 110), (60, 80, 120), (40, 60, 100), 64))
+        skin = k.mat('skin', col=(170, 120, 90)); cap = k.mat('cap', col=(30, 30, 36))
+        body = k.empty((0, 0, 0), parent=g)
+        k.box(hood, (0, 0.05, 0.36), (0.46, 0.28, 0.6), parent=body, bevel=0.06)          # torso
+        k.box(hood, (0, 0.18, 0.66), (0.3, 0.2, 0.12), parent=body, bevel=0.04)            # hood rolled at the neck
+        head = k.cyl(skin, (0, 0.09, 0.82), 0.115, 0.24, n=10, parent=body)               # the face is away from us
+        k.cyl(k.mat('hair', col=(30, 22, 18)), (0, 0.05, 0.85), 0.125, 0.2, n=10, parent=body)  # the back of the head
+        k.cyl(cap, (0, 0.06, 0.95), 0.13, 0.08, n=10, parent=body)
+        k.box(cap, (0, -0.1, 0.93), (0.2, 0.12, 0.02), parent=body)                            # cap turned backwards
+        for sx in (-1, 1):
+            k.box(hood, (sx * 0.27, 0.1, 0.32), (0.13, 0.32, 0.5), rot=(0.35, 0, 0), parent=body, bevel=0.04)   # arms, elbows on knees
+            k.box(jean, (sx * 0.12, 0.3, -0.02), (0.17, 0.5, 0.16), parent=g, bevel=0.03)                       # thighs over the edge
+            k.box(jean, (sx * 0.12, 0.55, -0.28), (0.15, 0.15, 0.5), parent=g, bevel=0.03)                      # shins hanging
+        self.anims.append(lambda f, b=body: setattr(b, 'scale', (1.0, 1.0, 1.0 + 0.012 * math.sin(f['gt'] * 1.6))))
+        self.anims.append(lambda f, h=head: setattr(h, 'rotation_euler', (0, 0, 0.12 * math.sin(f['gt'] * 0.25))))
+        k.blob((x, y - 0.1, z - 0.02), (0.7, 0.5))
+
+SETS = {'rooftop': Rooftop, 'vinyl': Vinyl, 'boombox': Boombox, 'walkman': Walkman, 'car': Car, 'jukebox': Jukebox, 'handheld': Handheld}
