@@ -30,10 +30,10 @@ TODAY = datetime.date.today().isoformat()
 ATP = 'All The Places (alltheplaces.xyz, CC0), each company\'s store locator'
 
 
-def side(key, name, spiders, mapc, bg, fg, text=None, font='Montserrat-ExtraBold', border=None, floor=50):
+def side(key, name, spiders, mapc, bg, fg, text=None, font='Montserrat-ExtraBold', border=None, floor=50, ceiling=10 ** 6):
     b = dict(bg=bg, fg=fg, text=text or name, font=font)
     if border: b['border'] = border
-    return dict(key=key, name=name, spiders=spiders, map=mapc, badge=b, floor=floor)
+    return dict(key=key, name=name, spiders=spiders, map=mapc, badge=b, floor=floor, ceiling=ceiling)
 
 
 BRANDS = {
@@ -41,26 +41,23 @@ BRANDS = {
         side('starbucks', 'Starbucks', ['starbucks_us'], '#00704A', '#00704A', '#FFFFFF', 'STARBUCKS', floor=12000),
         side('dunkin', 'Dunkin\'', ['dunkin_us'], '#FF671F', '#FF671F', '#FFFFFF', 'DUNKIN\'', floor=7000)]),
     'warehouse': ('Does your state have more Costco or Sam\'s Club?', [
-        side('costco', 'Costco', ['costco_ca_gb_us'], '#E31837', '#005DAA', '#FFFFFF', 'COSTCO', floor=450),
-        side('sams_club', 'Sam\'s Club', ['sams_club'], '#0067A0', '#FFFFFF', '#0067A0', 'Sam\'s Club', 'Poppins-Bold', '#0067A0', floor=450)]),
+        side('costco', 'Costco', ['costco_ca_gb_us'], '#E31837', '#005DAA', '#FFFFFF', 'COSTCO', floor=450, ceiling=700),
+        side('sams_club', 'Sam\'s Club', ['sams_club'], '#0067A0', '#FFFFFF', '#0067A0', 'Sam\'s Club', 'Poppins-Bold', '#0067A0', floor=450, ceiling=650)]),
     'pizza': ('Does your state have more Domino\'s or Pizza Hut?', [
         side('dominos', 'Domino\'s', ['dominos_pizza_us'], '#006491', '#006491', '#FFFFFF', 'Domino\'s', 'Poppins-Bold', floor=5000),
         side('pizza_hut', 'Pizza Hut', ['pizza_hut_us'], '#C8102E', '#C8102E', '#FFFFFF', 'Pizza Hut', 'Poppins-Bold', floor=5000)]),
     'burgers': ('Does your state have more McDonald\'s or Burger King?', [
         side('mcdonalds', 'McDonald\'s', ['mcdonalds_us', 'mcdonalds'], '#FFC72C', '#DA291C', '#FFC72C', 'McDonald\'s', 'Poppins-Bold', floor=11000),
-        side('burger_king', 'Burger King', ['burger_king'], '#502314', '#F5EBDC', '#D62300', 'BURGER KING', floor=5000)]),
+        side('burger_king', 'Burger King', ['burger_king'], '#502314', '#F5EBDC', '#D62300', 'BURGER KING', border='#D62300', floor=5000)]),
     'burgers2': ('Does your state have more Burger King or Wendy\'s?', [
-        side('burger_king', 'Burger King', ['burger_king'], '#D62300', '#F5EBDC', '#D62300', 'BURGER KING', floor=5000),
+        side('burger_king', 'Burger King', ['burger_king'], '#D62300', '#F5EBDC', '#D62300', 'BURGER KING', border='#D62300', floor=5000),
         side('wendys', 'Wendy\'s', ['wendys'], '#1F6FB5', '#FFFFFF', '#E2203D', 'Wendy\'s', 'Fraunces', '#E2203D', floor=5000)]),
     'home': ('Does your state have more Home Depot or Lowe\'s?', [
         side('home_depot', 'Home Depot', ['home_depot'], '#F96302', '#F96302', '#FFFFFF', 'THE HOME DEPOT', floor=1800),
         side('lowes', 'Lowe\'s', ['lowes_us'], '#004990', '#004990', '#FFFFFF', 'LOWE\'S', floor=1500)]),
     'groceries': ('Does your state have more Trader Joe\'s or Whole Foods?', [
-        side('trader_joes', 'Trader Joe\'s', ['trader_joes_us'], '#BA0C2F', '#FFFFFF', '#BA0C2F', 'Trader Joe\'s', 'Fraunces', '#BA0C2F', floor=450),
-        side('whole_foods', 'Whole Foods', ['whole_foods'], '#00674B', '#00674B', '#FFFFFF', 'WHOLE FOODS', floor=450)]),
-    'chicken_tacos': ('Does your state have more Chick-fil-A or Taco Bell?', [
-        side('chick_fil_a', 'Chick-fil-A', ['chick_fil_a'], '#DD0031', '#DD0031', '#FFFFFF', 'Chick-fil-A', 'Fraunces', floor=2500),
-        side('taco_bell', 'Taco Bell', ['taco_bell_us'], '#702082', '#702082', '#FFFFFF', 'TACO BELL', floor=6000)]),
+        side('trader_joes', 'Trader Joe\'s', ['trader_joes_us'], '#BA0C2F', '#FFFFFF', '#BA0C2F', 'Trader Joe\'s', 'Fraunces', '#BA0C2F', floor=450, ceiling=650),
+        side('whole_foods', 'Whole Foods', ['whole_foods'], '#00674B', '#00674B', '#FFFFFF', 'WHOLE FOODS', floor=450, ceiling=600)]),
     'big_box': ('Does your state have more Walmart or Target?', [
         side('walmart', 'Walmart', ['walmart_us'], '#0071CE', '#0071CE', '#FFFFFF', 'Walmart', 'Poppins-Bold', floor=4000),
         side('target', 'Target', ['target_us'], '#CC0000', '#FFFFFF', '#CC0000', 'TARGET', border='#CC0000', floor=1700)]),
@@ -130,16 +127,32 @@ def atp_run():
     return d.get('run_id') or base.rsplit('/', 1)[-1], base
 
 
+SKIP_WORDS = ('gas', 'fuel', 'pharmacy', 'wine', 'liquor', 'optical', 'tire', 'hearing', 'car wash', 'propane')
+SKIP_TAGS = {'amenity': ('fuel', 'pharmacy', 'car_wash'), 'shop': ('alcohol', 'wine', 'optician', 'hearing_aids', 'tyres', 'car_repair'),
+             'healthcare': ('pharmacy', 'optometrist', 'audiologist')}
+
+
+def is_store(pr):
+    """The store itself, not its gas station, pharmacy, wine shop or tyre centre (warehouse clubs list those apart)."""
+    for k, bad in SKIP_TAGS.items():
+        if pr.get(k) in bad: return False
+    nm = ' '.join(str(pr.get(k) or '') for k in ('name', 'branch', '@spider_category')).lower()
+    return not any(w in nm for w in SKIP_WORDS)
+
+
 def atp_points(base, spider):
     g = json.loads(get('%s/output/%s.geojson' % (base, spider)))
-    pts = []
+    pts = []; seen = set()
     for f in g.get('features', []):
         geo = f.get('geometry') or {}; pr = f.get('properties') or {}
         if geo.get('type') != 'Point': continue
         cc = (pr.get('addr:country') or 'US').upper()
         if cc not in ('US', 'USA'): continue
+        if not is_store(pr): continue
         lon, lat = geo['coordinates'][:2]
-        pts.append((float(lon), float(lat), pr.get('addr:state')))
+        key = (round(float(lon), 4), round(float(lat), 4))
+        if key in seen: continue                               # the same store listed twice
+        seen.add(key); pts.append((float(lon), float(lat), pr.get('addr:state')))
     return pts
 
 
@@ -148,15 +161,17 @@ def fetch_brand(mid, run, base):
     for s in sides:
         pts = None
         for sp in s['spiders']:
-            try: pts = atp_points(base, sp); used = sp; break
-            except Exception as e: print('  ', sp, 'failed:', e)
+            try: pts = atp_points(base, sp); used = sp
+            except Exception as e: print('  ', sp, 'failed:', e); pts = None; continue
+            if pts: break
+            print('  ', sp, 'is empty'); pts = None
         if pts is None: print('SKIP', mid, s['key'], 'no spider output'); return None
         c, off = count_points(pts); tot = sum(c.values()); n_st = sum(1 for v in c.values() if v)
         print('  %s %s: %d stores in %d states (%d outside)' % (mid, s['key'], tot, n_st, off))
-        if tot < s['floor']: print('SKIP', mid, s['key'], 'total %d is under the floor %d' % (tot, s['floor'])); return None
+        if not s['floor'] <= tot <= s['ceiling']: print('SKIP', mid, s['key'], 'total %d is outside %d-%d' % (tot, s['floor'], s['ceiling'])); return None
         counts[s['key']] = c; meta[s['key']] = dict(spider=used, total=tot, states=n_st)
     return dict(kind='duel', question=q, unit='stores',
-                sides=[{k: v for k, v in s.items() if k not in ('spiders', 'floor')} for s in sides], counts=counts,
+                sides=[{k: v for k, v in s.items() if k not in ('spiders', 'floor', 'ceiling')} for s in sides], counts=counts,
                 source=ATP + '; All The Places run ' + run + '.', source_short='All The Places (CC0), %s' % run[:10],
                 dates={k: '%s (ATP run %s, fetched %s)' % (run[:10], run, TODAY) for k in counts}, atp=meta,
                 checked='scripts/fetch_duel_data.py %s: totals over each side\'s floor; counted by the store\'s point in the state polygons.' % TODAY)
@@ -165,7 +180,11 @@ def fetch_brand(mid, run, base):
 # ------------------------------------------------------------ open data
 def osm_points(flt):
     q = '[out:json][timeout:600];area["ISO3166-1"="US"][admin_level=2]->.us;(%s(area.us););out center;' % flt
-    d = json.loads(get('https://overpass-api.de/api/interpreter', data=urllib.parse.urlencode({'data': q}).encode(), timeout=900))
+    d = None
+    for url in ('https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'):
+        try: d = json.loads(get(url, data=urllib.parse.urlencode({'data': q}).encode(), tries=2, timeout=900)); break
+        except Exception as e: print('  overpass', url, e)
+    if d is None: raise RuntimeError('every Overpass server failed')
     pts = []
     for e in d.get('elements', []):
         lat = e.get('lat') or (e.get('center') or {}).get('lat'); lon = e.get('lon') or (e.get('center') or {}).get('lon')
@@ -216,9 +235,9 @@ def fetch_open(mid):
             srcs.append('Tornadoes: NOAA SPC tornado database (%s), %s' % (u.rsplit('/', 1)[-1], span)); dates[key] = 'NOAA SPC, %s, fetched %s' % (span, TODAY)
         tot = sum(c.values()); print('  %s %s: %d' % (mid, key, tot))
         if tot < floor: print('SKIP', mid, key, 'total %d under %d' % (tot, floor)); return None
-        counts[key] = c; sides.append(dict(key=key, name=name, map=col, badge=dict(bg=col, fg='#FFFFFF', text=name, font='Montserrat-ExtraBold')))
+        counts[key] = c; sides.append(dict(key=key, name=name.lower(), map=col, badge=dict(bg=col, fg='#FFFFFF', text=name.lower(), font='Montserrat-ExtraBold')))
     short = '; '.join(s.split(':')[0] + ': ' + ('OpenStreetMap (ODbL)' if 'OpenStreetMap' in s else 'USGS' if 'USGS' in s else 'NOAA SPC') for s in srcs) + ', ' + TODAY[:4]
-    return dict(kind='duel', question=q, unit='', sides=sides, counts=counts, source='. '.join(srcs) + '.', source_short=short, dates=dates,
+    return dict(kind='duel', question=q, unit='', plural=True, sides=sides, counts=counts, source='. '.join(srcs) + '.', source_short=short, dates=dates,
                 checked='scripts/fetch_duel_data.py %s: totals over each side\'s floor.' % TODAY)
 
 

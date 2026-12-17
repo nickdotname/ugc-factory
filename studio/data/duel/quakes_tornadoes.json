@@ -5,23 +5,23 @@
  "sides": [
   {
    "key": "earthquakes",
-   "name": "Earthquakes",
+   "name": "earthquakes",
    "map": "#8E5A2B",
    "badge": {
     "bg": "#8E5A2B",
     "fg": "#FFFFFF",
-    "text": "Earthquakes",
+    "text": "earthquakes",
     "font": "Montserrat-ExtraBold"
    }
   },
   {
    "key": "tornadoes",
-   "name": "Tornadoes",
+   "name": "tornadoes",
    "map": "#4A6FA5",
    "badge": {
     "bg": "#4A6FA5",
     "fg": "#FFFFFF",
-    "text": "Tornadoes",
+    "text": "tornadoes",
     "font": "Montserrat-ExtraBold"
    }
   }
@@ -142,5 +142,6 @@
  },
  "checked": "scripts/fetch_duel_data.py 2026-12-17: totals over each side's floor.",
  "id": "quakes_tornadoes",
- "fetched": "2026-12-17"
+ "fetched": "2026-12-17",
+ "plural": true
 }

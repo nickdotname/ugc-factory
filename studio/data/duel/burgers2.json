@@ -11,7 +11,8 @@
     "bg": "#F5EBDC",
     "fg": "#D62300",
     "text": "BURGER KING",
-    "font": "Montserrat-ExtraBold"
+    "font": "Montserrat-ExtraBold",
+    "border": "#D62300"
    }
   },
   {

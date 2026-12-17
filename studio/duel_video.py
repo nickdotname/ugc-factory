@@ -176,7 +176,8 @@ class Video:
         P = self.P; im = Image.new('RGB', (W, H), P['bg']); d = ImageDraw.Draw(im)
         D = self.D
         if self.mode == 'duel':
-            f = font('Montserrat-ExtraBold', 56); line = 'Does your state have more'
+            f = font('Montserrat-ExtraBold', 56); q = D.get('question', ''); nm0 = D['sides'][0]['name']
+            line = q[:q.index(nm0)].strip() if nm0 in q else 'Does your state have more'
             d.text(((W - d.textlength(line, font=f)) / 2, 262), line, font=f, fill=P['ink'])
             bh = 96; ba, bb = (badge(s, bh) for s in D['sides'])
             fo = font('Montserrat-ExtraBold', 56); orw = d.textlength('or', font=fo); qw = d.textlength('?', font=fo)
@@ -347,7 +348,8 @@ class Video:
             u = ease_out_back(min(1, (i - self.reveal) / 9.0))
             name = next(s['name'] for s in sides if s['key'] == wkey) if wkey else None
             hi, lo = (fa, fb) if fa >= fb else (fb, fa)
-            msg = ('%s wins %d–%d' % (name, hi, lo)) if name else ('a tie, %d–%d' % (fa, fb))
+            verb = 'win' if D.get('plural') else 'wins'
+            msg = ('%s %s %d–%d' % (name, verb, hi, lo)) if name else ('a tie, %d–%d' % (fa, fb))
             fbig = font('Montserrat-ExtraBold', int(58 * u) or 1)
             col = hexc(next(s['map'] for s in sides if s['key'] == wkey)) if wkey else P['ink']
             tw = d.textlength(msg, font=fbig); pad = 30
