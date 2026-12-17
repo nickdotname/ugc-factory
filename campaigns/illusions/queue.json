@@ -205,9 +205,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-8bfeecab-9c80-46cb-8888-0ca22661fdbf",
           "last_error": null,
           "scheduled_for": "2026-12-17T22:20:00-05:00"
         }
@@ -216,7 +216,7 @@
         "instagram": "nothing in this video moves. only the colours change\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
