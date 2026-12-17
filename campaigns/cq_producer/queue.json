@@ -1,61 +1,6 @@
 {
-  "generated_at": "2026-12-17T20:40:17.763288Z",
+  "generated_at": "2026-12-17T21:15:38.668357Z",
   "items": [
-    {
-      "id": "9757fa99-b470-4557-a320-b40245509794",
-      "scheduled_for": "2026-12-17T12:30:00-05:00",
-      "rendered_at": "2026-12-17T03:24:12.405931Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-17/9757fa99-b470-4557-a320-b40245509794.mp4",
-      "caption": "Won't Be the Same Again with parts muted, then all of it\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
-      "title": null,
-      "parts": {
-        "hook": "hook_17.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.628,
-        "anchor_y": 0.605,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Won't Be the Same Again by @close__quarters, off EDUCATION — save the full album in bio so it comes back",
-      "caption_knobs": {},
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5c260e96-ada6-4a78-ac09-70a436838661",
-          "last_error": null,
-          "scheduled_for": "2026-12-19T12:30:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "Won't Be the Same Again with parts muted, then all of it\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nlink in bio to stream Won't Be the Same Again"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "05b252a7-bd96-427e-bd61-2026e09f3240",
       "scheduled_for": "2026-12-17T16:10:00-05:00",
@@ -159,6 +104,51 @@
       ],
       "captions": {
         "instagram": "how Notta Problem sounds from the inside\nNotta Problem – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nNotta Problem is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "53f3416f-2b3b-4abd-bd1a-0f6c0b759129",
+      "scheduled_for": "2026-12-18T12:30:00-05:00",
+      "rendered_at": "2026-12-17T21:15:38.668357Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-17/53f3416f-2b3b-4abd-bd1a-0f6c0b759129.mp4",
+      "caption": "the vocal, the drums, the bass, the rest\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
+      "title": null,
+      "parts": {
+        "hook": "hook_16.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.638,
+        "anchor_y": 0.644,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "Evil Close Quarters – @close__quarters. EDUCATION is out now — save it, link in bio",
+      "caption_knobs": {},
+      "cover_at_ms": 8500,
+      "posts": [],
+      "captions": {
+        "instagram": "the vocal, the drums, the bass, the rest\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
       "status": "pending",
