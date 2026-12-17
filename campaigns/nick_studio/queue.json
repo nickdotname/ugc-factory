@@ -40,9 +40,9 @@
         {
           "account": "nickdotname_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "6b23462795d4c490d9e5bb04",
           "last_error": null,
           "scheduled_for": "2026-12-17T12:30:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "a lyric sheet that prints itself.\nHair of the Dog by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nstream Hair of the Dog: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
