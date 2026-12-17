@@ -64,7 +64,7 @@
    "NJ": 154,
    "NM": 53,
    "NV": 65,
-   "NY": 330,
+   "NY": 328,
    "OH": 273,
    "OK": 56,
    "OR": 74,
@@ -123,7 +123,7 @@
    "OR": 40,
    "PA": 249,
    "RI": 16,
-   "SC": 135,
+   "SC": 134,
    "SD": 8,
    "TN": 161,
    "TX": 418,
@@ -145,12 +145,12 @@
  "atp": {
   "burger_king": {
    "spider": "burger_king",
-   "total": 6202,
+   "total": 6200,
    "states": 51
   },
   "wendys": {
    "spider": "wendys",
-   "total": 5544,
+   "total": 5543,
    "states": 51
   }
  },

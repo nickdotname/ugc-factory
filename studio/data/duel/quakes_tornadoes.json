@@ -2,6 +2,7 @@
  "kind": "duel",
  "question": "Does your state get more earthquakes or tornadoes?",
  "unit": "",
+ "plural": true,
  "sides": [
   {
    "key": "earthquakes",
@@ -142,6 +143,5 @@
  },
  "checked": "scripts/fetch_duel_data.py 2026-12-17: totals over each side's floor.",
  "id": "quakes_tornadoes",
- "fetched": "2026-12-17",
- "plural": true
+ "fetched": "2026-12-17"
 }
