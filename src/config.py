@@ -589,6 +589,10 @@ class SelectionConfig(StrictModel):
     #: the band style they were meant to replace. A quota is a promise.
     style_quota: dict[str, int] | None = None
 
+    #: Only the quota's styles are ever booked: when they are short, the slot stays empty instead of going to an
+    #: older style still in the library (nyc.daily.aesthetic 2026-12-17: a `sides` clip took a postcard's slot).
+    quota_only: bool = False
+
     #: Ceiling on the advantage a winner can accumulate. Uncapped weighting is
     #: a feedback loop: a clip that got lucky early is picked more, gathers
     #: more luck, and entrenches. Every option keeps a floor of 1 so nothing
