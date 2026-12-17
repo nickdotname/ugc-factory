@@ -70,14 +70,14 @@ TOKENS = {'races_ig': 'IG_TOKEN_2', 'tests8_ig': 'IG_TOKEN_3', 'notes_ig': 'IG_T
 OURS = {u for _, u in ACCOUNTS.values()} | {'the.loose.change'}
 BAND = {'close_quarters_ig'}            # the band's own account doesn't tag itself
 
-PER_RUN, PER_HOUR, PER_DAY = 6, 15, 80  # replies per account (2026-12-17, Dylan: "why only 10, there's more comments"; was 3, 6, 30)
+PER_RUN, PER_HOUR, PER_DAY = 10, 30, 200  # 2026-12-17 evening (Dylan: "make sure gpt is responding to all comments"); was 6, 15, 80. replies per account (2026-12-17, Dylan: "why only 10, there's more comments"; was 3, 6, 30)
 AI_SHARE = 1.0                          # every comment goes to the model (it still SKIPs spam, hate, bots); was 0.6
-AI_PER_HOUR, AI_PER_DAY = 12, 70        # model-written replies per account (was 3, 12) (also count against PER_HOUR / PER_DAY)
+AI_PER_HOUR, AI_PER_DAY = 30, 200       # was 12, 70; model-written replies per account (was 3, 12) (also count against PER_HOUR / PER_DAY)
 AI_SONG_SHARE = 1.0                     # 2026-12-17 (Dylan): every reply answers AND names the song; the credit is added by code, not the model
 AI_MIN_AGE = dt.timedelta(minutes=8)    # don't answer within minutes: an instant answer reads as a bot
 AI_MODEL = 'gpt-5-mini'
-MAX_AGE = dt.timedelta(days=7)          # older comments are passed over (was 3)
-POST_AGE = dt.timedelta(days=14)        # posts older than this aren't read
+MAX_AGE = dt.timedelta(days=30)         # was 7; older comments are passed over (was 3)
+POST_AGE = dt.timedelta(days=30)        # was 14 (and only the newest 25 posts were read: ~5 days on a busy page); posts older than this aren't read
 
 # ---------------------------------------------------------------- what counts as a song question
 
@@ -272,6 +272,23 @@ def graph(method, path, token, **params):
     return body
 
 
+def graph_all(path, token, most=100, stop=None, **params):
+    """A GET that follows Instagram's paging until `most` items, or until stop(item) is true (the list is newest first)."""
+    import requests
+    body = graph('GET', path, token, **params); out = []
+    while True:
+        for it in body.get('data', []):
+            if stop and stop(it): return out
+            out.append(it)
+            if len(out) >= most: return out
+        nxt = (body.get('paging') or {}).get('next')
+        if not nxt: return out
+        r = requests.get(nxt, timeout=30)
+        try: body = r.json()
+        except Exception: return out
+        if not isinstance(body, dict) or body.get('error'): return out
+
+
 def when(s):
     return dt.datetime.fromisoformat(str(s).replace('Z', '+00:00').replace('+0000', '+00:00'))
 
@@ -310,7 +327,7 @@ def run(dry=False, now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     key = os.environ.get('OPENAI_API_KEY'); ai_sent = 0
     s = load_state()
-    if s.get('v', 1) < 2: s['done'] = {}; s['seen'] = {}; s['v'] = 2   # 2026-12-17: one second look at what was passed over before the model key worked
+    if s.get('v', 1) < 3: s['done'] = {}; s['seen'] = {}; s['v'] = 3   # 2026-12-17: a second look at everything passed over (v2: before the model key worked; v3: posts past the newest 25, comments past 50, a 7-day age limit, and model replies dropped before the fallback thanks). Comments we already answered are recognised by our reply under them.
     prune(s, now); titles = song_titles(); sent_total = 0; live = set(); pages = page_tokens()
     read_accounts = read_posts = read_comments = 0; skipped = []     # for the one-line summary the publish log shows
     shared_dead = False                                              # the shared IG_TOKEN was refused this run
@@ -321,7 +338,8 @@ def run(dry=False, now=None):
         if not token: print('no %s; skipping %s' % (own, handle)); skipped.append(handle); continue
         if not own and shared_dead: skipped.append(handle); continue        # the shared token can't: don't ask again this run
         try:
-            media = graph('GET', '%s/media' % uid, token, fields='id,comments_count,timestamp,caption', limit=25).get('data', [])
+            media = graph_all('%s/media' % uid, token, most=120, stop=lambda m: now - when(m['timestamp']) > POST_AGE,
+                              fields='id,comments_count,timestamp,caption', limit=50)
         except NoPermission as exc:
             print('no permission to read %s: %s\n-> the %s needs instagram_manage_comments' % (handle, exc, own or 'IG_TOKEN'))
             skipped.append(handle)
@@ -335,7 +353,7 @@ def run(dry=False, now=None):
             mid, n = str(m['id']), int(m.get('comments_count') or 0)
             if now - when(m['timestamp']) > POST_AGE or n == 0 or s['seen'].get(mid) == n: continue
             try:
-                comments = graph('GET', '%s/comments' % mid, token, fields='id,text,username,timestamp,replies{username}', limit=50).get('data', [])
+                comments = graph_all('%s/comments' % mid, token, most=500, fields='id,text,username,timestamp,replies{username}', limit=50)
             except NoPermission as exc:
                 print('no permission to read comments on %s: %s\n-> the %s needs instagram_manage_comments' % (handle, exc, own or 'IG_TOKEN'))
                 skipped.append(handle); shared_dead = shared_dead or not own; break     # this account only (2026-12-17: it used to stop every page)

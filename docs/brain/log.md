@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-17: replies read every post of the last 30 days (paged; was the newest 25, ~5 days on busy pages) and every comment (was the first 50), answer comments up to 30 days old (was 7), caps 10 a run / 30 an hour / 200 a day per account; state v3 re-reads everything once (already-answered comments are recognised by our reply).
 - 2026-12-17: `familiar` live on retro.vibes.arcade (1 a night, experiment; posts_per_day 4). Dylan: good enough to post, keep adding places and raising quality.
 - 2026-12-17: retro `familiar` sample renderer (studio/familiar_video.py): one held PS2 shot of someone on a rooftop at dusk over a generic skyline, nostalgia line ("this feels familiar..."). Rooftop set in listen/rooms.py; camera clip_end 1200. Not live yet: waiting on Dylan's look at the sample.
 
