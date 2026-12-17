@@ -11,7 +11,7 @@ with Principled materials.
 import math, os, random, sys
 import numpy as np
 import bpy
-from mathutils import Vector
+from mathutils import Vector, Matrix
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import hero as HR
@@ -142,24 +142,28 @@ def sign_tex(text, fg, bg, w=512, h=128):
     return np.asarray(im, np.float32) / 255
 
 
-def steam(at, n=7, seed=1):
-    """Steam off a hot cup: thin, curling, translucent wisps (a volume would cost minutes a frame; these are planes
-    with a soft noise alpha)."""
+def steam(at, away=(0.0, 1.0, 0.0), n=5, seed=1):
+    """Steam off a hot cup: a few thin, bright, curling wisps rising above the rim and drifting away from the face
+    (`away`), lit from behind; planes with a soft streaky alpha (a volume would cost minutes a frame)."""
     rs = random.Random(seed); out = []
     m = bpy.data.materials.new('steam'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = (1, 1, 1, 1); b.inputs['Roughness'].default_value = 1.0
-    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 6.0; nz.inputs['Distortion'].default_value = 2.0
-    tc = nt.nodes.new('ShaderNodeTexCoord'); g = nt.nodes.new('ShaderNodeTexGradient'); g.gradient_type = 'QUADRATIC_SPHERE'
-    mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Location'].default_value = (-0.5, -0.5, 0); nt.links.new(tc.outputs['UV'], mp.inputs['Vector'])
-    nt.links.new(mp.outputs['Vector'], g.inputs['Vector']); nt.links.new(tc.outputs['UV'], nz.inputs['Vector'])
-    mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; nt.links.new(g.outputs['Fac'], mul.inputs[0]); nt.links.new(nz.outputs['Fac'], mul.inputs[1])
-    k_ = nt.nodes.new('ShaderNodeMath'); k_.operation = 'MULTIPLY'; k_.inputs[1].default_value = 0.18; nt.links.new(mul.outputs[0], k_.inputs[0])
+    b.inputs['Emission Color'].default_value = (1, 0.97, 0.92, 1); b.inputs['Emission Strength'].default_value = 0.6
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    w = nt.nodes.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = 'X'; w.inputs['Scale'].default_value = 2.5; w.inputs['Distortion'].default_value = 7.0
+    nt.links.new(tc.outputs['UV'], w.inputs['Vector'])
+    g = nt.nodes.new('ShaderNodeTexGradient'); g.gradient_type = 'QUADRATIC_SPHERE'
+    mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Location'].default_value = (-0.5, -0.5, 0); nt.links.new(tc.outputs['UV'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], g.inputs['Vector'])
+    pw = nt.nodes.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 12.0; nt.links.new(w.outputs['Fac'], pw.inputs[0])
+    mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; nt.links.new(g.outputs['Fac'], mul.inputs[0]); nt.links.new(pw.outputs[0], mul.inputs[1])
+    k_ = nt.nodes.new('ShaderNodeMath'); k_.operation = 'MULTIPLY'; k_.inputs[1].default_value = 0.3; nt.links.new(mul.outputs[0], k_.inputs[0])
     nt.links.new(k_.outputs[0], b.inputs['Alpha'])
+    aw = Vector(away).normalized()
     for i in range(n):
-        x, y = at[0] + rs.uniform(-0.012, 0.012) + i * 0.004, at[1] + rs.uniform(-0.012, 0.012); z = at[2] + 0.005 + i * 0.016
-        sz = 0.014 + i * 0.006; tw = rs.uniform(-0.4, 0.4)
-        q = quad((x - sz, y + tw * sz, z), (x + sz, y - tw * sz, z), (x + sz, y - tw * sz, z + sz * 1.6), (x - sz, y + tw * sz, z + sz * 1.6), m, name='steam')
-        out.append(q)
+        base = Vector(at) + Vector((rs.uniform(-0.01, 0.01), rs.uniform(-0.01, 0.01), 0.006))
+        top = base + aw * (0.02 + 0.015 * i) + Vector((0, 0, 0.06 + 0.012 * i)); wd = 0.012 + 0.003 * i
+        side = aw.cross(Vector((0, 0, 1))).normalized() * wd
+        out.append(quad(tuple(base - side), tuple(base + side), tuple(top + side * 1.6), tuple(top - side * 1.6), m, name='steam'))
     return out
 
 
@@ -197,6 +201,65 @@ def cylinder_between(a, b, r, m, n=6):
     o.location = a; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d.normalized()); return o
 
 
+def grime(a, seed=1, k=0.18):
+    """Dirt over a texture: soft blotches darker, a little streaking down, so nothing looks new."""
+    rs = np.random.RandomState(seed); h, w = a.shape[:2]
+    n = TX.tnoise(rs, h, w, max(4, w // 8)) if hasattr(TX, 'tnoise') else rs.rand(h, w)
+    streak = np.cumsum(rs.rand(h, w) * 0.02, axis=0); streak = (streak / streak.max()) * 0.3
+    return np.clip(a * (1 - k * (0.6 * n + 0.4 * streak))[..., None], 0, 1)
+
+
+def bodega_cat(at, heading=0.0, col=(0.78, 0.45, 0.18)):
+    """The bodega cat, loafed on the counter: a body, a head with ears, a tail wrapped round, tabby stripes."""
+    m = bpy.data.materials.new('cat'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    w = nt.nodes.new('ShaderNodeTexWave'); w.inputs['Scale'].default_value = 9.0; w.inputs['Distortion'].default_value = 4.0
+    mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.inputs['A'].default_value = (*col, 1); mix.inputs['B'].default_value = (*(v * 0.45 for v in col), 1)
+    nt.links.new(w.outputs['Fac'], mix.inputs['Factor']); nt.links.new(mix.outputs['Result'], b.inputs['Base Color']); b.inputs['Roughness'].default_value = 0.9
+    try: b.inputs['Sheen Weight'].default_value = 0.6
+    except KeyError: pass
+    parts = []
+    def blob(c, sc_, name):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, radius=1.0, location=c); o = bpy.context.active_object
+        o.scale = sc_; o.data.materials.append(m); o.name = name
+        for p in o.data.polygons: p.use_smooth = True
+        parts.append(o); return o
+    x, y, z = at
+    blob((x, y, z + 0.075), (0.09, 0.16, 0.08), 'catbody')
+    blob((x, y + 0.15, z + 0.13), (0.065, 0.06, 0.058), 'cathead')
+    for sx in (-1, 1):
+        bpy.ops.mesh.primitive_cone_add(vertices=6, radius1=0.022, depth=0.04, location=(x + sx * 0.035, y + 0.15, z + 0.19)); e = bpy.context.active_object
+        e.data.materials.append(m); parts.append(e)
+    blob((x - 0.07, y - 0.02, z + 0.02), (0.02, 0.15, 0.02), 'tail')
+    piv = Vector(at)
+    for o in parts:
+        o.location = piv + Matrix.Rotation(heading, 3, 'Z') @ (o.location - piv); o.rotation_euler = (0, 0, heading)
+    return parts
+
+
+def chip_rack(at):
+    """A wire rack of chip bags by the counter: four rows of bright bags on hooks."""
+    x, y, z = at; rs = random.Random(5)
+    box((x - 0.02, y - 0.02, z), (x + 0.02, y + 0.02, z + 1.7), mat('rackpole', color=(0.3, 0.3, 0.32), rough=0.4, metal=0.8), name='rack')
+    cols = [(0.9, 0.15, 0.1), (0.95, 0.75, 0.1), (0.1, 0.35, 0.8), (0.15, 0.6, 0.2), (0.85, 0.4, 0.1), (0.6, 0.1, 0.5)]
+    for r_ in range(4):
+        for k in range(5):
+            c = rs.choice(cols); bx = x - 0.32 + k * 0.16; bz = z + 0.45 + r_ * 0.3
+            box((bx - 0.065, y - 0.03, bz - 0.12), (bx + 0.065, y + 0.03, bz + 0.1), mat('bag%d%d' % (r_, k), color=c, rough=0.3), name='chips')
+            quad((bx - 0.04, y + 0.031, bz - 0.04), (bx + 0.04, y + 0.031, bz - 0.04), (bx + 0.04, y + 0.031, bz + 0.03), (bx - 0.04, y + 0.031, bz + 0.03), mat('logo%d%d' % (r_, k), color=(0.95, 0.93, 0.85), rough=0.3), name='logo')
+
+
+def deli_case(at):
+    """The deli case: a glass-fronted cooler, lit warm inside, trays of cold cuts and cheese."""
+    x, y, z = at
+    box((x - 0.7, y - 0.4, z), (x + 0.7, y + 0.4, z + 0.85), mat('dcbase', color=(0.85, 0.85, 0.82), rough=0.4), name='dcbase')
+    glass = bpy.data.materials.new('glass'); glass.use_nodes = True; gb = glass.node_tree.nodes['Principled BSDF']
+    gb.inputs['Roughness'].default_value = 0.02; gb.inputs['Alpha'].default_value = 0.1
+    box((x - 0.7, y - 0.4, z + 0.85), (x + 0.7, y + 0.4, z + 1.3), glass, name='dcglass')
+    for k, c in enumerate(((0.85, 0.45, 0.42), (0.95, 0.82, 0.5), (0.8, 0.35, 0.3), (0.95, 0.9, 0.75))):
+        box((x - 0.62 + k * 0.32, y - 0.3, z + 0.86), (x - 0.36 + k * 0.32, y + 0.25, z + 0.95), mat('cut%d' % k, color=c, rough=0.5), name='tray')
+    point((x, y, z + 1.2), 6, (1.0, 0.85, 0.65), 0.2)
+
+
 def grade(path, warm=(1.05, 1.0, 0.92), sat=0.86, lift=0.035, grain=0.018, seed=1):
     """The early-PS3 matte: warmer, a little desaturated, the blacks lifted, the contrast softened, a faint grain."""
     from PIL import Image
@@ -205,6 +268,11 @@ def grade(path, warm=(1.05, 1.0, 0.92), sat=0.86, lift=0.035, grain=0.018, seed=
     a = a * np.array(warm, np.float32)
     a = lift + a * (1 - lift * 1.4)
     a = 0.5 + (a - 0.5) * 0.94
+    h_, w_ = a.shape[:2]
+    yy, xx = np.mgrid[0:h_, 0:w_]; r2 = ((xx - w_ / 2) / (w_ / 2)) ** 2 + ((yy - h_ / 2) / (h_ / 2)) ** 2
+    a *= (1 - 0.2 * np.clip(r2 - 0.3, 0, 1.5) / 1.5)[..., None]            # a gentle vignette
+    sh = max(1, w_ // 540)                                                     # a touch of colour fringing towards the edges
+    a[..., 0] = a[..., 0] * 0.6 + 0.4 * np.roll(a[..., 0], sh, 1); a[..., 2] = a[..., 2] * 0.6 + 0.4 * np.roll(a[..., 2], -sh, 1)
     a += np.random.RandomState(seed).normal(0, grain, a.shape[:2])[..., None]
     Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8)).save(path)
 
@@ -214,7 +282,7 @@ def coffee(fr=0):
     """The corner bodega, early. A regular in reading glasses and a short-sleeved shirt mid-sip from the blue-and-white
     deli cup, eyes down at it, steam coming off; behind him the clerk at the register bagging an order, the cat on the
     counter, the signs over the grill, the shelves and the fridges; morning sun in through the door."""
-    sc = setup(); world((0.42, 0.36, 0.3), 0.3)
+    sc = setup(); world((0.42, 0.36, 0.3), 0.18)
     c = dict(name='regular', male=1, age=56, skin='olive', weight=0.64, hair='short', hairc=(70, 66, 62), top='tee', topc=(142, 150, 120),
              legs='slacks', legc=(48, 46, 50), shoes='leather', beard=True, eyec=(70, 48, 30))
     h = HR.person(c, 'regular'); HR.garment(h, 'shirt', (142, 150, 120), sleeve='short', pattern=None)
@@ -222,8 +290,8 @@ def coffee(fr=0):
     rb = h.rig.data.bones; head = rb['head'].head_local.copy()
     # the sip: the right hand brings the cup up to the mouth, the left arm on the counter's edge, the head a little
     # down to meet it, the eyes on the coffee
-    HR.turn(h, 'upperarm01.R', (0, 1, 0), 44); HR.turn(h, 'upperarm01.R', (1, 0, 0), 24)
-    HR.turn(h, 'lowerarm01.R', (1, 0, 0), 84); HR.turn(h, 'lowerarm01.R', (0, 0, 1), 72)
+    HR.turn(h, 'upperarm01.R', (0, 1, 0), 45); HR.turn(h, 'upperarm01.R', (1, 0, 0), 18)
+    HR.turn(h, 'lowerarm01.R', (1, 0, 0), 76); HR.turn(h, 'lowerarm01.R', (0, 0, 1), 64)
     HR.turn(h, 'upperarm01.L', (0, 1, 0), -34); HR.turn(h, 'upperarm01.L', (1, 0, 0), 22); HR.turn(h, 'lowerarm01.L', (1, 0, 0), 38)
     HR.curl(h, 'R', 0.8, 0.45); HR.curl(h, 'L', 0.35, 0.25)
     HR.turn(h, 'neck01', (1, 0, 0), -6); HR.turn(h, 'head', (1, 0, 0), -10); HR.turn(h, 'head', (0, 0, 1), 7)
@@ -237,18 +305,22 @@ def coffee(fr=0):
     cup_at = (grip + thumb) / 2 + Vector((-0.014, 0.012, -0.015))
     cylinder((cup_at.x, cup_at.y, cup_at.z - 0.065), 0.033, 0.115, mat('cup', tex=cup_tex(), rough=0.45), r2=0.043, name='cup')
     cylinder((cup_at.x, cup_at.y, cup_at.z + 0.038), 0.04, 0.003, mat('coffee', color=(0.14, 0.07, 0.03), rough=0.12), name='coffee')
-    steam((cup_at.x, cup_at.y, cup_at.z + 0.05))
+    mouth = Vector((0, h.L['eyeL'][1] + 0.01, h.L['mouth']))
+    if (cup_at - mouth).length > 0.16: steam((cup_at.x, cup_at.y, cup_at.z + 0.05), away=(1.0, 0.2, 0.0), n=3)   # not into his face
     rs = random.Random(3)
     # the counter he leans on, the bodega round him
     box((-1.6, 0.4, 0.0), (1.4, 1.05, 0.96), mat('ctrfront', color=(0.3, 0.22, 0.15), rough=0.6), name='counterbody')
-    box((-1.65, 0.38, 0.96), (1.45, 1.08, 1.0), mat('ctrtop', color=(0.5, 0.48, 0.44), rough=0.25), name='countertop')
+    box((-1.65, 0.38, 0.96), (1.45, 1.08, 1.0), mat('ctrtop', color=(0.22, 0.2, 0.18), rough=0.3), name='countertop')
     quad((-0.55, 0.52, 1.001), (-0.18, 0.5, 1.001), (-0.17, 0.78, 1.001), (-0.54, 0.8, 1.001), mat('paper', tex=TX.newspaper(4)[..., :3], rough=0.85), name='paper')
     # the register counter off to the side behind, the clerk bagging, the cat, the signs over the grill
     box((-1.5, -2.2, 0.0), (0.1, -1.4, 1.0), mat('regctr', color=(0.36, 0.25, 0.16), rough=0.55), name='regctr')
     box((-1.52, -2.22, 1.0), (0.12, -1.38, 1.03), mat('regtop', color=(0.5, 0.48, 0.44), rough=0.3), name='regtop')
     box((-1.2, -1.9, 1.03), (-0.85, -1.6, 1.3), mat('register', color=(0.1, 0.1, 0.11), rough=0.4), name='register')
     box((-0.5, -1.85, 1.03), (-0.25, -1.6, 1.3), mat('bag', color=(0.62, 0.48, 0.3), rough=0.9), name='bag')
-    cat = box((-0.15, -1.95, 1.03), (0.05, -1.6, 1.17), mat('cat', color=(0.75, 0.42, 0.16), rough=0.8), name='cat')
+    bodega_cat((-0.05, -1.78, 1.03), heading=0.6)
+    point((-0.6, -1.8, 2.1), 35, (1.0, 0.86, 0.66), 0.25)                       # the lamp over the register
+    chip_rack((0.55, -0.9, 0.0))
+    deli_case((-1.45, -1.0, 0.0))
     c2 = dict(name='clerk', male=1, age=34, skin='brown', weight=0.45, hair='short', hairc=(16, 14, 12), top='tee', topc=(30, 30, 34), legs='jeans', legc=(40, 50, 80), shoes='sneaker', beard=True)
     h2 = HR.person(c2, 'clerk', subdiv=0); HR.garment(h2, 'tee', (36, 36, 40), sleeve='short')
     h2.rig.location = (-0.6, -2.6, 0.0); h2.rig.rotation_euler = (0, 0, 0.25)
@@ -258,21 +330,22 @@ def coffee(fr=0):
     for k, (txt, fg, bg) in enumerate((('HERO SANDWICHES', (250, 250, 240), (160, 30, 30)), ('BREAKFAST ALL DAY', (30, 30, 30), (240, 200, 60)), ('COLD BEER  ICE  SODA', (250, 250, 250), (30, 70, 150)))):
         x0 = -2.8 + k * 1.25
         quad((x0, -3.4, 2.15), (x0 + 1.15, -3.4, 2.15), (x0 + 1.15, -3.4, 2.45), (x0, -3.4, 2.45), mat('sign%d' % k, tex=sign_tex(txt, fg, bg), rough=0.5, emit_k=0.6), name='sign')
-    box((-3.0, -3.5, 0.0), (1.9, -3.4, 2.9), mat('backwall', color=(0.78, 0.72, 0.58), rough=0.85), name='backwall')
+    box((-3.0, -3.5, 0.0), (1.9, -3.4, 2.9), mat('backwall', tex=grime(np.ones((256, 256, 3), np.float32) * np.array((0.78, 0.72, 0.58)), 7, 0.25), rough=0.85), name='backwall')
     box((-2.9, -3.38, 0.9), (-0.2, -3.0, 1.9), mat('grillwall', tex=TX.shelves(12)[..., :3], rough=0.7), name='backshelf')
     for x0, x1, sd in ((0.8, 1.3, 5), (1.45, 1.95, 9)):
-        box((x0, -3.3, 0.0), (x1, -0.3, 2.0), mat('shelf%d' % sd, tex=TX.shelves(sd)[..., :3], rough=0.7), uv_scale=2.0, name='shelf')
-    box((1.95, -3.3, 0.0), (2.4, 0.3, 2.3), mat('fridge', tex=TX.shelves(8, fridge=True)[..., :3], rough=0.15, emit_k=1.0), uv_scale=2.0, name='fridge')
+        box((x0, -3.3, 0.0), (x1, -0.3, 2.0), mat('shelf%d' % sd, tex=grime(TX.shelves(sd)[..., :3], sd), rough=0.7), uv_scale=2.0, name='shelf')
+    box((1.95, -3.3, 0.0), (2.4, 0.3, 2.3), mat('fridge', tex=grime(TX.shelves(8, fridge=True)[..., :3], 2), rough=0.15, emit_k=1.4), uv_scale=2.0, name='fridge')
+    area((2.1, -1.5, 1.2), (2.6, -1.5, 1.2), 25, (0.75, 0.9, 1.0), 1.5, size_y=2.0)    # the beer fridge's cold glow
     box((-3.0, -3.5, 2.9), (2.5, 1.5, 3.0), mat('ceil', color=(0.78, 0.76, 0.7), rough=0.9), name='ceiling')
     box((-3.0, -3.5, -0.05), (2.5, 1.5, 0.0), mat('floor', tex=_checker(), rough=0.35), uv_scale=8.0, name='floor')
     for y in (-0.6, -2.4):
-        quad((-0.5, y - 0.5, 2.88), (0.5, y - 0.5, 2.88), (0.5, y + 0.5, 2.88), (-0.5, y + 0.5, 2.88), mat('fl%d' % int(y * 10), color=(1, 1, 1), emit=(1.0, 0.93, 0.8), emit_k=5.0), name='fluoro')
+        quad((-0.5, y - 0.5, 2.88), (0.5, y - 0.5, 2.88), (0.5, y + 0.5, 2.88), (-0.5, y + 0.5, 2.88), mat('fl%d' % int(y * 10), color=(1, 1, 1), emit=(1.0, 0.93, 0.8), emit_k=3.0), name='fluoro')
     point((-1.6, -2.9, 2.0), 40, (1.0, 0.7, 0.4), 0.2)                         # the warm glow over the grill
     # light: low morning sun through the door (camera side), a soft fill, a cool rim from the fridges
     area((2.2, 2.4, 1.9), head, 380, (1.0, 0.78, 0.52), 1.2)
     area((-1.6, 1.4, 2.4), head, 22, (0.9, 0.92, 1.0), 1.6)
     area((1.2, -1.6, 2.0), head + Vector((0, -0.05, 0.02)), 120, (0.75, 0.88, 1.0), 0.6)
-    camera(Vector((0.48, 1.42, 1.6)), head + Vector((0.02, 0.06, -0.15)), lens=44, focus=head + Vector((0, 0.08, -0.03)), fstop=2.0)
+    camera(Vector((0.62, 1.32, 1.74)), head + Vector((0.0, 0.05, -0.15)), lens=44, focus=head + Vector((0, 0.08, -0.03)), fstop=2.0)
     return h
 
 

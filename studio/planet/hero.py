@@ -288,7 +288,7 @@ def detail(img, c, P, N, Bt, cov, L):
         line = ez + 0.05
         scalp = (z > line + 0.012 * np.clip((y - L['eyeL'][1] + 0.06) / 0.06, 0, 1)) | ((y < L['eyeL'][1] - 0.075) & (z > ez - 0.04))
         hcol = np.array(c['hairc'], np.float32) / 255
-        fade = 0.75 * sm(z - line + 0.004, 0.02)[..., None]
+        fade = 0.55 * sm(z - line + 0.002, 0.025)[..., None]
         base_ = np.where((head & scalp)[..., None], base_ * (1 - fade) + hcol * fade, base_)
     img = np.where(head[..., None], base_, img)
     for sx in (-1, 1):                                                         # brows: arched, thicker inside, strokes
@@ -304,7 +304,7 @@ def detail(img, c, P, N, Bt, cov, L):
         lip = head & front & (np.abs(z - zz) < wd * (1 - 0.6 * np.clip(np.abs(x) / 0.026, 0, 1))) & (np.abs(x) < 0.026)
         tone = np.array((0.62, 0.34, 0.32) if not c['male'] else (0.56, 0.38, 0.34), np.float32)
         img[lip] = img[lip] * 0.35 + tone * img[lip].mean(-1, keepdims=True) * 1.25 * 0.65
-    img[head & front & (np.abs(z - mz) < 0.0009) & (np.abs(x) < 0.024)] *= 0.5
+    img[head & front & (np.abs(z - mz) < 0.0007) & (np.abs(x) < 0.022)] *= 0.72
     cheek = head & front & (np.abs(np.abs(x) - 0.038) < 0.016) & (np.abs(z - (ez - 0.032)) < 0.014)
     img[cheek] *= np.array([1.02, 0.99, 0.985], np.float32)
     # the collar: a clean line round the neck (the crowd painter decides it texel by bone, which is ragged this close)
@@ -409,7 +409,7 @@ def hair_cards(c, name, Q, Nv, faces, solid, eye, rig, density=1.0):
     """Hair with volume: cards lying along the scalp, combed back and down, each a little lifted, with a strand
     texture and alpha, over the shell."""
     rs = np.random.RandomState(abs(hash(name)) % 1000)
-    L = {'short': 0.032, 'fade': 0.02, 'long': 0.09, 'pony': 0.06, 'bun': 0.05}.get(c.get('hair'), 0.03)
+    L = {'short': 0.024, 'fade': 0.016, 'long': 0.09, 'pony': 0.06, 'bun': 0.05}.get(c.get('hair'), 0.03)
     tri = []
     for f in faces:
         for k in range(1, len(f) - 1): tri.append((f[0], f[k], f[k + 1]))
@@ -421,8 +421,8 @@ def hair_cards(c, name, Q, Nv, faces, solid, eye, rig, density=1.0):
         w = rs.dirichlet((1, 1, 1)); i0, i1, i2 = tri[t]
         p = w[0] * Q[i0] + w[1] * Q[i1] + w[2] * Q[i2]; nn = w[0] * Nv[i0] + w[1] * Nv[i1] + w[2] * Nv[i2]; nn /= np.linalg.norm(nn) + 1e-9
         sol = w[0] * solid[i0] + w[1] * solid[i1] + w[2] * solid[i2]
-        if sol < 0.2: continue
-        comb = np.array([0.25 * np.sign(p[0] - eye[0] * 0 + 1e-6), -1.0, -0.6]) + rs.normal(0, 0.25, 3)
+        if sol < 0.08: continue
+        comb = np.array([0.25 * np.sign(p[0] + 1e-6), -1.0, -0.6]) + rs.normal(0, 0.12, 3)
         d = comb - nn * comb.dot(nn); d /= np.linalg.norm(d) + 1e-9
         side = np.cross(nn, d); wd = rs.uniform(0.008, 0.014); ln = L * rs.uniform(0.6, 1.2) * (0.5 + 0.5 * sol)
         q0 = p - side * wd / 2 + nn * 0.0008; q1 = p + side * wd / 2 + nn * 0.0008
@@ -563,7 +563,8 @@ def garment(h, kind='shirt', rgb=(150, 170, 200), sleeve='short', tuck=False, pa
     Q = _smooth(P, faces, sel, it=6, k=0.5)
     thick = {'shirt': 0.007, 'tee': 0.005, 'hoodie': 0.016}[kind]
     belly = np.clip((L['chest'] - P[:, 2]) / 0.3, 0, 1) * 0.006                # it hangs a little looser below the chest
-    Q = Q + N * (thick + belly)[:, None]
+    armv = np.array([arm_[v] for v in range(len(P))])
+    Q = Q + N * (thick + belly + armv * (0.008 if kind == 'shirt' else 0.004))[:, None]
     loc = {v: k for k, v in enumerate(sel)}
     me = bpy.data.meshes.new(c['name'] + '_' + kind)
     me.from_pydata([tuple(Q[v]) for v in sel], [], [tuple(loc[v] for v in vs) for vs in faces])
@@ -590,22 +591,28 @@ def garment(h, kind='shirt', rgb=(150, 170, 200), sleeve='short', tuck=False, pa
         ring = np.array(ring); cx, cy = ring[:, 0].mean(), ring[:, 1].mean(); rad = np.mean(np.hypot(ring[:, 0] - cx, ring[:, 1] - cy))
     else: cx, cy, rad = 0.0, 0.0, 0.06
     if kind == 'shirt':
-        # the collar: a stand round the neck, open at the front, its points falling onto the chest
-        for k in range(28):
-            a0 = math.radians(25 + 310 * k / 28); a1 = math.radians(25 + 310 * (k + 1) / 28)
-            pt = lambda a, r, z: (cx + r * math.sin(a), cy + r * math.cos(a), z)
-            r0 = rad + 0.006
-            det.quad(pt(a0, r0, nb - 0.004), pt(a1, r0, nb - 0.004), pt(a1, r0 + 0.002, nb + 0.03), pt(a0, r0 + 0.002, nb + 0.03))       # the stand
-            det.quad(pt(a0, r0 + 0.004, nb + 0.032), pt(a1, r0 + 0.004, nb + 0.032), pt(a1, r0 + 0.03, nb - 0.006), pt(a0, r0 + 0.03, nb - 0.006))   # the fall
-        for sx in (-1, 1):                                                     # the collar points
-            a = math.radians(25) * sx
-            p0 = (cx + (rad + 0.034) * math.sin(a), cy + (rad + 0.034) * math.cos(a), nb - 0.006)
-            det.tri((cx + (rad + 0.01) * math.sin(a), cy + (rad + 0.01) * math.cos(a), nb + 0.03), p0, (cx + sx * 0.02, front_y + 0.004, nb - 0.055))
+        # the collar: a stand round the neck, then two leaves folded over it, each widening to a point that lies on the
+        # chest either side of the top button; the leaves roll a little (their middle stands proud)
+        pt = lambda a, r, z: (cx + r * math.sin(a), cy + r * math.cos(a), z)
+        r0 = rad + 0.006; top = nb + 0.03
+        det.grid([[pt(math.radians(22 + 316 * k / 30), r0, nb - 0.004), pt(math.radians(22 + 316 * k / 30), r0 + 0.002, top)] for k in range(31)])
+        for sx in (1, -1):
+            n_ = 14; rows = []
+            for k in range(n_ + 1):
+                u = k / n_; a = sx * math.radians(180 - 158 * u)                      # from the back of the neck to the front
+                fr = u ** 2.2
+                w = 0.022 + 0.022 * fr; drop = 0.014 + 0.04 * fr
+                inner = pt(a, r0 + 0.004, top + 0.002); mid = pt(a, r0 + 0.004 + 0.55 * w, top - 0.45 * drop + 0.004)
+                outer = pt(a, r0 + 0.004 + w, top - drop)
+                rows.append((inner, mid, outer))
+            det.grid([list(r_) for r_ in (rows if sx > 0 else rows)])
+            i_, m_, o_ = rows[-1]                                                     # the point, down onto the chest
+            tip = (sx * 0.035, front_y + 0.006, nb - 0.075)
+            det.tri(m_, o_, tip); det.tri(i_, m_, tip)
         # the placket, one strip down the front following the cloth, and its buttons
         zs = np.arange(nb - 0.05, hem + 0.01, -0.02)
         ys = [max([Q[v][1] for v in sel if abs(Q[v][0]) < 0.015 and abs(Q[v][2] - z) < 0.012] or [front_y]) + 0.0018 for z in zs]
-        for k in range(len(zs) - 1):
-            det.quad((-0.015, ys[k + 1], zs[k + 1]), (0.015, ys[k + 1], zs[k + 1]), (0.015, ys[k], zs[k]), (-0.015, ys[k], zs[k]))
+        det.strip([((-0.015, ys[k], zs[k]), (0.015, ys[k], zs[k])) for k in range(len(zs))])
         for k in range(0, len(zs), 4): det.disc((0.0, ys[k] + 0.0015, zs[k] - 0.01), 0.0048, 'button')
         # a chest pocket on the left, with its top hem
         pz = L['chest'] - 0.035; px = -0.072
@@ -628,13 +635,35 @@ def garment(h, kind='shirt', rgb=(150, 170, 200), sleeve='short', tuck=False, pa
         det.quad((-0.1, yy, pz - 0.06), (0.1, yy, pz - 0.06), (0.08, yy, pz + 0.07), (-0.08, yy, pz + 0.07), 'pocket')
         for sx in (-1, 1):
             det.cord((sx * 0.035, front_y + 0.01, nb - 0.01), (sx * 0.04, front_y + 0.015, nb - 0.17))
+    # the sleeve ends: a turned-up band round each opening
+    if sleeve == 'short':
+        from collections import Counter
+        ec = Counter(tuple(sorted((a_, b_))) for vs in faces for a_, b_ in zip(vs, vs[1:] + vs[:1]))
+        for (a_, b_), n_ in ec.items():
+            if n_ != 1 or not (arm_[a_] and arm_[b_]): continue
+            s_ = 'L' if P[a_][0] < 0 else 'R'; up = np.array(sh[s_]) - (Q[a_] + Q[b_]) / 2; up /= np.linalg.norm(up) + 1e-9
+            na, nb_ = N[a_] * 0.004, N[b_] * 0.004
+            det.quad(Q[a_] + na, Q[b_] + nb_, Q[b_] + nb_ + up * 0.02, Q[a_] + na + up * 0.02, 'pocket')
     if det.v:
         dob = det.obj(c['name'] + '_detail', {'': cloth_mat(c['name'] + '_det', rgb, fold=0.15, pattern=pattern),
                                                'pocket': cloth_mat(c['name'] + '_pk', tuple(int(v * 0.93) for v in rgb), fold=0.2, pattern=pattern),
                                                'rib': cloth_mat(c['name'] + '_rib', tuple(int(v * 0.9) for v in rgb), fold=0.4),
                                                'button': _mat(c['name'] + '_btn', lambda m, nt, b: (b.inputs['Base Color'].__setattr__('default_value', (0.85, 0.83, 0.78, 1)), b.inputs['Roughness'].__setattr__('default_value', 0.25))),
                                                'cord': _mat(c['name'] + '_cord', lambda m, nt, b: b.inputs['Base Color'].__setattr__('default_value', (0.85, 0.85, 0.82, 1)))})
-        vg = dob.vertex_groups.new(name='spine01'); vg.add(list(range(len(det.v))), 1.0, 'REPLACE')
+        # each trim vertex takes the weights of the nearest cloth vertex (cuffs follow the arms, the collar the neck)
+        from mathutils import kdtree
+        kd = kdtree.KDTree(len(sel))
+        for i, v in enumerate(sel): kd.insert(Q[v], i)
+        kd.balance()
+        near = [sel[kd.find(p_)[1]] for p_ in det.v]
+        vw = {}
+        for bn, lst in B['w'].items():
+            for vi, w in lst: vw.setdefault(vi, []).append((bn, w))
+        groups = {}
+        for i, v in enumerate(near):
+            for bn, w in vw.get(v, []):
+                if bn not in groups: groups[bn] = dob.vertex_groups.new(name=bn)
+                groups[bn].add([i], w, 'REPLACE')
         md = dob.modifiers.new('arm', 'ARMATURE'); md.object = h.rig; dob.parent = h.rig
         so = dob.modifiers.new('sol', 'SOLIDIFY'); so.thickness = 0.002
     return ob
@@ -657,6 +686,21 @@ class MBuild:
 
     def quad(self, a, b, c, d, slot=''):
         k = len(self.v); self.v += [tuple(a), tuple(b), tuple(c), tuple(d)]; self.f.append((k, k + 1, k + 2, k + 3)); self.m.append(slot)
+
+    def strip(self, pairs, slot=''):
+        """A ribbon through pairs of points, sharing its vertices (smooth, no seams between its quads)."""
+        k0 = len(self.v)
+        for a, b in pairs: self.v += [tuple(a), tuple(b)]
+        for k in range(len(pairs) - 1):
+            i = k0 + 2 * k; self.f.append((i, i + 1, i + 3, i + 2)); self.m.append(slot)
+
+    def grid(self, rows, slot=''):
+        """A sheet through rows of points (each row the same length), its vertices shared so it shades smooth."""
+        k0 = len(self.v); m = len(rows[0])
+        for r in rows: self.v += [tuple(p) for p in r]
+        for i in range(len(rows) - 1):
+            for j in range(m - 1):
+                a = k0 + i * m + j; self.f.append((a, a + m, a + m + 1, a + 1)); self.m.append(slot)
 
     def tri(self, a, b, c, slot=''):
         k = len(self.v); self.v += [tuple(a), tuple(b), tuple(c)]; self.f.append((k, k + 1, k + 2)); self.m.append(slot)
