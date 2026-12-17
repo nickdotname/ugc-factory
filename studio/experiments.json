@@ -172,7 +172,7 @@
     "n": 102,
     "views": 176.5,
     "sends": 0.48,
-    "done": 0.45809012763740553,
+    "done": 0.462196986112479,
     "score": 0.925,
     "first": 25,
     "base_views": null,
@@ -184,7 +184,7 @@
   "glitch_archive": {
    "glitch/normal": {
     "n": 40,
-    "views": 84.5,
+    "views": 85.0,
     "sends": 2.04,
     "done": 0.2525793121902772,
     "score": 0.925,
@@ -198,13 +198,13 @@
   "illusions": {
    "depth/normal": {
     "n": 1,
-    "views": 1808.0,
+    "views": 1819.0,
     "sends": 0.0,
-    "done": 0.43772992373261566,
-    "score": 0.842,
+    "done": 0.43750560789591764,
+    "score": 0.845,
     "first": 2,
     "base_views": 1766.5,
-    "ratio": 1.02,
+    "ratio": 1.03,
     "verdict": "running",
     "new": true
    },
@@ -212,7 +212,7 @@
     "n": 108,
     "views": 1766.5,
     "sends": 0.24,
-    "done": 0.7695484268086336,
+    "done": 0.7692285973843265,
     "score": 0.926,
     "first": 23,
     "base_views": null,
@@ -240,7 +240,7 @@
     "n": 7,
     "views": 44.0,
     "sends": 0.0,
-    "done": 0.3171511627906979,
+    "done": 0.3136627906976746,
     "score": 0.977,
     "first": 8,
     "base_views": 29.0,

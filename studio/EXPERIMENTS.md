@@ -20,8 +20,8 @@ against trials). A verdict needs 5 posts: winning is 1.3x the others or better, 
 | cq_producer | mv (new) | normal | 8 | 41.0 | 51.0 | 0.80x | 0.0 | **level** |
 | cq_producer | producer | normal | 62 | 51.0 | 41.0 | 1.24x | 0.26 | **level** |
 | earth_data | earth | normal | 102 | 176.5 | None | - | 0.48 | **running** |
-| glitch_archive | glitch | normal | 40 | 84.5 | None | - | 2.04 | **running** |
-| illusions | depth (new) | normal | 1 | 1808.0 | 1766.5 | 1.02x | 0.0 | **running** |
+| glitch_archive | glitch | normal | 40 | 85.0 | None | - | 2.04 | **running** |
+| illusions | depth (new) | normal | 1 | 1819.0 | 1766.5 | 1.03x | 0.0 | **running** |
 | illusions | illusion | normal | 108 | 1766.5 | None | - | 0.24 | **running** |
 | nick_studio | type | normal | 29 | 27.0 | None | - | 1.15 | **running** |
 | nostalgia | dream (new) | normal | 7 | 44.0 | 29.0 | 1.52x | 0.0 | **winning** |
