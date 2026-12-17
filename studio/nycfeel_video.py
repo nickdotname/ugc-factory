@@ -37,7 +37,7 @@ FONT = os.path.join(REPO, 'fonts', 'DejaVuSansMono-Bold.ttf')   # fonts/LICENSE-
 SCENES = {
     'bridge':   (('brooklyn', 'manhattan', 'mixed'), ('sunset', 'night', 'snow', 'fall'), 'walk'),
     'stoop':    (('brooklyn', 'bronx', 'staten', 'mixed'), ('sunset', 'night', 'snow', 'fall'), 'stoop'),
-    'rooftop':  (('brooklyn', 'queens', 'mixed'), ('sunset', 'night', 'snow', 'fall'), 'roof'),
+    'rooftop':  (('brooklyn', 'queens', 'staten', 'mixed'), ('sunset', 'night', 'snow', 'fall'), 'roof'),
     'coney':    (('brooklyn', 'mixed'), ('sunset', 'night', 'fall'), 'wheel'),
     'park':     (('manhattan', 'mixed'), ('sunset', 'night', 'snow', 'fall'), 'pond'),
     'times':    (('manhattan', 'mixed'), ('night', 'snow', 'sunset'), 'square'),
@@ -47,7 +47,7 @@ SCENES = {
     'ferry':    (('staten', 'manhattan', 'mixed'), ('sunset', 'night', 'snow', 'fall'), 'deck'),
     'subway':   (('subway', 'manhattan', 'brooklyn', 'queens', 'bronx', 'mixed'), ('night', 'snow', 'sunset', 'fall'), 'car'),
     'platform': (('subway', 'manhattan', 'brooklyn', 'queens', 'bronx', 'mixed'), ('night', 'snow', 'sunset', 'fall'), 'arrive'),
-    'block':    (('bronx', 'brooklyn', 'mixed'), ('sunset', 'night', 'fall'), 'party'),
+    'block':    (('bronx', 'brooklyn', 'staten', 'mixed'), ('sunset', 'night', 'fall'), 'party'),
 }
 # the order a montage goes in: the big establishing views first, the close and the indoor ones in the middle
 ORDER = ['bridge', 'ferry', 'rooftop', 'park', 'times', 'coney', 'stoop', 'seven', 'block', 'bodega', 'pizza', 'platform', 'subway']
@@ -65,7 +65,7 @@ LINES = {
 }
 TIME_LINES = {'fall': ['how new york feels in the fall...'], 'snow': ['how new york must feel in the snow...'],
               'night': ['how new york must feel at night...'], 'sunset': []}
-GRADES = {'sunset': dict(warm=1.10, sat=1.22, gain=1.10, bloom=0.35), 'night': dict(warm=1.06, sat=1.20, gain=1.35, bloom=0.6),
+GRADES = {'sunset': dict(warm=1.10, sat=1.22, gain=1.10, bloom=0.45), 'night': dict(warm=1.04, sat=1.25, gain=1.3, bloom=1.1),
           'snow': dict(warm=1.0, sat=1.08, gain=1.3, bloom=0.5), 'fall': dict(warm=1.08, sat=1.2, gain=1.08, bloom=0.25)}
 
 
@@ -76,8 +76,12 @@ def lines_for(borough, time):
     return out
 
 
+# 2026-12-16 review (docs/brain/reviews/2026-12-16-nycfeel.md): built, but not up to the bar yet: kept out of the picker
+OFF = {'stoop', 'park', 'coney', 'pizza'}
+
+
 def scenes_for(borough, time):
-    return [s for s in ORDER if borough in SCENES[s][0] and time in SCENES[s][1]]
+    return [s for s in ORDER if s not in OFF and borough in SCENES[s][0] and time in SCENES[s][1]]
 
 
 class Video:
@@ -171,10 +175,11 @@ class Video:
             if not self._sheet: os.remove(p)
             g = GRADES[self.time]
             a = np.asarray(im, np.float32) / 255.0
-            hi = np.clip(a - 0.6, 0, 1)                                          # bloom, at the small size: lights glow
-            glow = np.asarray(Image.fromarray((hi * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(LW / 45)), np.float32) / 255.0
-            glow2 = np.asarray(Image.fromarray((hi * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(LW / 15)), np.float32) / 255.0
-            a = a * g['gain'] + g['bloom'] * (glow + 0.6 * glow2)
+            hi = np.clip(a - 0.45, 0, 1) * 1.6                                   # bloom: additive halos round every lamp, sign and window
+            u8 = Image.fromarray((np.clip(hi, 0, 1) * 255).astype(np.uint8))
+            glow = np.asarray(u8.filter(ImageFilter.GaussianBlur(LW / 60)), np.float32) / 255.0
+            glow2 = np.asarray(u8.filter(ImageFilter.GaussianBlur(LW / 18)), np.float32) / 255.0
+            a = a * g['gain'] + g['bloom'] * (0.7 * glow + 0.9 * glow2)
             grey = a.mean(-1, keepdims=True); a = grey + (a - grey) * g['sat']
             a[..., 0] *= g['warm']; a[..., 2] /= g['warm']
             a = a / (1 + 0.25 * a)
@@ -219,8 +224,8 @@ class Video:
         self.blender(list(range(0, self.n, HOLD)))
         tmp = out[:-4] + '.part.mp4'
         p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
-                              '-c:v', 'libx264', '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-crf', os.environ.get('CQ_CRF', '19'),
-                              '-maxrate', os.environ.get('CQ_MAXRATE', '8M'), '-bufsize', os.environ.get('CQ_BUFSIZE', '16M'), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', tmp], stdin=subprocess.PIPE)
+                              '-c:v', 'libx264', '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-tune', 'grain', '-crf', os.environ.get('CQ_CRF', '15'),
+                              '-maxrate', os.environ.get('CQ_MAXRATE', '18M'), '-bufsize', os.environ.get('CQ_BUFSIZE', '36M'), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', tmp], stdin=subprocess.PIPE)
         for i in range(self.n):
             p.stdin.write(self.frame(i).tobytes())
             if i % 60 == 0: print(i, '/', self.n, flush=True)

@@ -218,12 +218,7 @@ class Person:
         obj('ball', sk, self.head, loc=(0, 0.005, 0.12), scale=(0.093, 0.105, 0.12), seg=14, rings=8)
         obj('cone', sk, self.head, loc=(0, 0.105, 0.1), scale=(0.018, 0.02, 0.05), verts=6)                     # a nose, for the profile
         for sx in (-1, 1): obj('ball', sk, self.head, loc=(sx * 0.09, -0.005, 0.11), scale=(0.018, 0.028, 0.032), seg=8, rings=4)
-        eye = plain((0.04, 0.03, 0.03), rough=0.3, key=('eye',)); lip = plain(tuple(c * 0.72 for c in lk['skin']), rough=0.5, key=('lip', lk['skin']))
-        brow = plain(tuple(c * 0.8 for c in lk['hair']), rough=0.8, key=('brow', lk['hair']))
-        for sx in (-1, 1):
-            obj('ball', eye, self.head, loc=(sx * 0.036, 0.094, 0.135), scale=(0.011, 0.008, 0.015), seg=8, rings=4)
-            obj('box', brow, self.head, loc=(sx * 0.037, 0.096, 0.168), scale=(0.035, 0.012, 0.008), rot=(0, sx * 0.12, 0), bevel=0.0)
-        obj('box', lip, self.head, loc=(0, 0.098, 0.058), scale=(0.035, 0.012, 0.009), bevel=0.0)
+        quad(face_mat(lk['skin'], lk['hair']), (0, 0.1, 0.115), 0.15, 0.17, (0, 1), parent=self.head)     # a PS2 face: 8 x 10 texels
         st = lk.get('style')
         if st != 'bald':
             shell(hair, self.head, -0.05, 1.0, (0, -0.012, 0.125), (0.101, 0.116, 0.13))
@@ -429,12 +424,38 @@ class Traffic:
             for sx in (-1, 1):
                 obj('box', tail, root, loc=(sx * 0.5, -1.36, 0.55), scale=(0.18, 0.02, 0.08), bevel=0.0)
                 obj('box', head, root, loc=(sx * 0.5, 1.36, 0.55), scale=(0.18, 0.02, 0.08), bevel=0.0)
+                obj('cone', beam_mat(), root, loc=(sx * 0.5, 1.36 + 2.6, 0.45), scale=(0.9, 0.9, 5.2), rot=(math.pi / 2, 0, 0), verts=8, top=0.08)   # the beam, as PS2 games faked it
             self.items.append((root, x))
 
     def tick(self, t):
         L = self.span[1] - self.span[0]
         for root, x in self.items:
             root.location.x = self.span[0] + ((x + self.v * t) - self.span[0]) % L
+
+
+def beam_mat():
+    """A headlight beam: a cone of faint additive light (transparent + emission), brighter at night."""
+    if ('beam',) in _K: return _K[('beam',)]
+    m = bpy.data.materials.new('beam'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); L = nt.links.new
+    out = nt.nodes.new('ShaderNodeOutputMaterial'); tr = nt.nodes.new('ShaderNodeBsdfTransparent'); em = nt.nodes.new('ShaderNodeEmission')
+    em.inputs['Color'].default_value = (1.0, 0.9, 0.7, 1); em.inputs['Strength'].default_value = 0.1
+    ad = nt.nodes.new('ShaderNodeAddShader'); L(tr.outputs[0], ad.inputs[0]); L(em.outputs[0], ad.inputs[1]); L(ad.outputs[0], out.inputs['Surface'])
+    if hasattr(m, 'blend_method'): m.blend_method = 'BLEND'
+    m['ps2'] = 1; LAMPS.append((em.inputs['Strength'], 0.1)); _K[('beam',)] = m; return m
+
+
+class Rain:
+    """Rain streaks in a box ahead of the camera, falling fast and slanting a little."""
+
+    def __init__(self, r, lo, hi, n=500):
+        m = plain((0.75, 0.8, 0.9), rough=0.4, emit=0.3, key=('rain',)); self.lo = Vector(lo); self.hi = Vector(hi); self.items = []
+        for k in range(n): self.items.append((obj('box', m, None, scale=(0.012, 0.012, 0.55), rot=(0.12, 0, 0), bevel=0.0), Vector((r.random(), r.random(), r.random())), r.uniform(0.85, 1.15)))
+
+    def tick(self, t):
+        d = self.hi - self.lo
+        for o, u, sp in self.items:
+            z = (u.z - t * sp * 9.0 / max(1.0, d.z)) % 1.0
+            o.location = (self.lo.x + d.x * u.x, self.lo.y + d.y * ((u.y + 0.1 * (1 - z)) % 1.0), self.lo.z + d.z * z)
 
 
 class Birds:
@@ -530,8 +551,13 @@ def scene(name, boroughs, times=('sunset', 'night', 'snow', 'fall'), shots=('a',
     return deco
 
 
+CAST = [random.Random(0)]   # the scene's own RNG for its lead pair (main sets it): a different cast in every scene
+
+
 def couple(her_at, him_at, d):
-    her = Person(HER, 0.96); him = Person(HIM, 1.03)
+    r = CAST[0]; a = random_look(r); a.update(she=True, style=r.choice(('braid', 'long', 'bun')), bag=r.choice(('cross', 'back', None)))
+    b = random_look(r); b.update(she=False, style=r.choice(('short', 'cap', 'beanie')))
+    her = Person(a, 0.96); him = Person(b, 1.03)
     her.root.location = her_at; him.root.location = him_at; face(her.root, d); face(him.root, d)
     return her, him
 
@@ -722,7 +748,7 @@ def build_stoop(r, T):
 
 
 # ---------------------------------------------------------------------------------------------- the rooftop
-@scene('rooftop', ('brooklyn', 'queens', 'mixed'), shots=('roof',))
+@scene('rooftop', ('brooklyn', 'queens', 'staten', 'mixed'), shots=('roof',))
 def build_rooftop(r, T):
     """A tar roof with a water tower and string lights, friends standing round, the couple sitting on the parapet
     with their backs to us, the river and the whole skyline lit across it."""
@@ -1122,7 +1148,7 @@ def build_bodega(r, T):
         clerk.stand(t, 1, head=(0.3 * math.sin(t * 0.4), 0))
         her.stand(t, 0, arms=((0.2, 0.1), (1.0, 0.1)), head=(0.6, -0.1)); her.el[1].rotation_euler.x = 1.0
         him.stand(t, 1, arms=((0.15, 0.1), (0.15, 0.1)), head=(-0.5 + 0.2 * math.sin(t * 0.5), 0.0)); him.spine.rotation_euler.z = -0.3
-    shots = {'corner': dict(frm0=V(-7.5, -4.6, 1.6), frm1=V(-4.6, -3.6, 1.55), tgt0=V(0.4, 4.6, 1.4), tgt1=V(0.6, 4.8, 1.4), lens=30, focus='her', fstop=2.2)}
+    shots = {'corner': dict(frm0=V(-7.5, -4.6, 1.6), frm1=V(-4.6, -3.6, 1.55), tgt0=V(0.4, 4.6, 1.4), tgt1=V(0.6, 4.8, 1.4), lens=30, focus='her', fstop=2.2, back=1.2)}
     return dict(shots=shots, tick=tick, couple=(her, him), sun_az=-40)
 
 
@@ -1158,7 +1184,7 @@ def build_seven(r, T):
         while y < 140:
             w = r.uniform(6, 9); h = r.uniform(8, 16)
             obj('box', fac, None, loc=(sx * (14 + 4), y + w / 2, h / 2), scale=(8, w, h), bevel=0.0)
-            obj('box', glow_mat((1.0, 0.82, 0.55), 0.8, key=('qshop', sx)), None, loc=(sx * 13.95, y + w / 2, 1.5), scale=(0.1, w - 1.0, 2.6), bevel=0.0)
+            obj('box', glow_mat((1.0, 0.82, 0.55), 0.12, key=('qshop', sx)), None, loc=(sx * 13.95, y + w / 2, 1.5), scale=(0.1, w - 1.0, 2.6), bevel=0.0)
             obj('box', plain(r.choice(shopcols), rough=0.6), None, loc=(sx * 13.3, y + w / 2, 3.1), scale=(1.4, w - 0.6, 0.08), rot=(0, sx * 0.35, 0), bevel=0.0)
             obj('box', plain(r.choice(shopcols), rough=0.5, emit=0.8 if T['win'] > 1 else 0.0), None, loc=(sx * 13.92, y + w / 2, 3.7), scale=(0.1, w - 1.4, 0.7), bevel=0.0)
             y += w
@@ -1201,7 +1227,7 @@ def build_seven(r, T):
 def build_ferry(r, T):
     """The outer deck of the big orange ferry: the rail, the deck above, the harbour, the statue on its island going
     by, the skyline across the water, gulls; the couple at the rail, her head on his shoulder."""
-    orange = plain((0.95, 0.42, 0.10), rough=0.45); white = plain((0.92, 0.9, 0.86), rough=0.5); deckm = planks((0.42, 0.40, 0.38), (0.38, 0.36, 0.34), scale=1.5)
+    orange = plain((0.42, 0.15, 0.04), rough=0.9); white = plain((0.92, 0.9, 0.86), rough=0.5); deckm = planks((0.42, 0.40, 0.38), (0.38, 0.36, 0.34), scale=1.5)
     ship = empty(None, (0, 0, 0)); ship.rotation_mode = 'XYZ'
     obj('box', deckm, ship, loc=(0, 0, -0.05), scale=(40, 8, 0.1), bevel=0.0)
     obj('box', orange, ship, loc=(0, -0.2, -3.0), scale=(42, 9, 6), bevel=0.3)
@@ -1215,7 +1241,7 @@ def build_ferry(r, T):
     obj('box', rail, ship, loc=(0, -3.0, 1.15), scale=(40, 0.22, 0.1), bevel=0.02)
     for k in range(8): obj('box', white, ship, loc=(-14 + 4 * k, 3.6, 0.45), scale=(2.8, 0.6, 0.08), bevel=0.02)
     for k in range(6): obj('box', glow_mat((1.0, 0.85, 0.6), 6.0, key='ferrylamp', lamp=True), ship, loc=(-15 + 6 * k, 1.0, 3.35), scale=(0.8, 0.3, 0.05), bevel=0.0)
-    point((1.0, 0.8, 0.5), 45, (0, -1.0, 2.6), soft=1.5)
+    point((1.0, 0.8, 0.5), 18, (0, -1.0, 2.6), soft=1.5)
     ground(water((0.03, 0.07, 0.1), 0.05, 'harbour', 4.0, 0.45), (0, -300, -1.0), (1200, 600, 0.1))
     # the statue on its island (a robed figure holding a torch up, on a star-shaped fort and a pedestal)
     sx, sy = -60, -170; gr = plain((0.38, 0.62, 0.52), rough=0.55); stone = plain((0.62, 0.58, 0.5), rough=0.8)
@@ -1251,7 +1277,7 @@ def build_ferry(r, T):
         her.spine.rotation_euler.y = 0.2; her.head.rotation_euler = (0, -0.35, 0.2)
         for k, p in enumerate(railers): p.rail(t, k + 3, head=(0.4 * math.sin(t * 0.4 + k), 0))
         for m in WATER: pass
-    shots = {'deck': dict(frm0=V(0.7, 2.8, 1.75), frm1=V(0.2, 1.6, 1.65), tgt0=V(-10, -60, 4), tgt1=V(-13, -60, 4.5), lens=24, focus='him', fstop=2.2, ship=True)}
+    shots = {'deck': dict(frm0=V(0.7, 2.8, 1.75), frm1=V(0.2, 1.6, 1.65), tgt0=V(-10, -60, 4), tgt1=V(-13, -60, 4.5), lens=24, focus='him', fstop=2.2, ship=True, back=0.9)}
     return dict(shots=shots, tick=tick, couple=(her, him), sun_az=200, ship=ship)
 
 
@@ -1334,10 +1360,10 @@ def build_platform(r, T):
     area((1.0, 0.88, 0.7), 500, (0, 2.5, 3.8), 12.0)
     for x in (-12, 6): obj('box', planks((0.45, 0.3, 0.2), (0.4, 0.27, 0.18), scale=3), None, loc=(x, 4.6, 0.45), scale=(2.4, 0.5, 0.08), bevel=0.02)
     # the train, coming in from the far end, braking
-    tr = empty(None, (0, -2.0, -1.0)); silver = plain((0.72, 0.73, 0.75), rough=0.25, spec=0.8); band = glow_mat((1.0, 0.93, 0.8), 1.2, key='trainwin2')
+    tr = empty(None, (0, -2.0, -1.0)); silver = plain((0.42, 0.43, 0.46), rough=0.55, spec=0.4); band = glow_mat((1.0, 0.93, 0.8), 1.2, key='trainwin2')
     for c in range(5):
         x = c * 16.0; obj('box', silver, tr, loc=(x, 0, 2.0), scale=(15.4, 2.9, 3.6), bevel=0.15); obj('box', band, tr, loc=(x, 0, 2.5), scale=(13.5, 2.95, 0.9), bevel=0.0)
-    head = glow_mat((1.0, 0.95, 0.85), 12.0, key='headl', lamp=True)
+    head = glow_mat((1.0, 0.95, 0.85), 4.0, key='headl', lamp=True)
     for sy in (-0.9, 0.9): obj('ball', head, tr, loc=(-7.75, sy, 1.2), scale=(0.15,) * 3, seg=8, rings=4)
     hl = point((1.0, 0.9, 0.75), 120, (-8.5, 0, 1.4), soft=0.3, parent=tr)
     her, him = couple(V(-2.4, 1.3, 0), V(-1.65, 1.3, 0), (0.3, -1))
@@ -1373,7 +1399,7 @@ def build_platform(r, T):
 
 
 # ---------------------------------------------------------------------------------------------- the block party
-@scene('block', ('bronx', 'brooklyn', 'mixed'), times=('sunset', 'night', 'fall'), shots=('party',))
+@scene('block', ('bronx', 'brooklyn', 'staten', 'mixed'), times=('sunset', 'night', 'fall'), shots=('party',))
 def build_block(r, T):
     """A block party between brick walk-ups with fire escapes: the hydrant open and spraying, a DJ table with
     speakers, string lights across the street, everyone dancing on the beat, the couple dancing in the middle."""
@@ -1448,7 +1474,7 @@ def build_block(r, T):
 # flat shading), textures snapped to texels (procedural noise and bricks read as 16-texel-a-metre pixel art), no bump maps,
 # distance fog in the time of day's haze colour, and sodium street light at night. The picture is drawn at 270 x 480 and
 # blown up 4x with nearest-neighbour by nycfeel_video.py, with a 15-bit colour dither.
-FOG = {'sunset': ((0.95, 0.55, 0.38), 0.010, 0.80), 'night': ((0.13, 0.09, 0.12), 0.012, 0.85), 'snow': ((0.45, 0.47, 0.56), 0.020, 0.9),
+FOG = {'sunset': ((0.95, 0.55, 0.38), 0.010, 0.80), 'night': ((0.035, 0.05, 0.10), 0.03, 0.93), 'snow': ((0.45, 0.47, 0.56), 0.020, 0.9),
        'fall': ((0.78, 0.74, 0.70), 0.008, 0.75)}
 SNAP = 14.0          # texels a unit
 FOGD = []            # the fog density inputs of every material
@@ -1703,7 +1729,7 @@ class Steam:
     """White steam out of a manhole or an orange-and-white stack: puffs that rise, swell and thin out."""
 
     def __init__(self, r, at, n=14, stack=True):
-        m = plain((0.92, 0.92, 0.95), rough=1.0, emit=0.15, key=('steam',))
+        m = plain((0.62, 0.64, 0.68), rough=1.0, emit=0.02, key=('steam',))
         self.at = Vector(at); self.items = []
         if stack:
             for k in range(4):
@@ -1759,6 +1785,15 @@ def cart(x, y, r):
     v = Person(random_look(r), 1.0); v.root.location = (x + 0.3, y + 0.75, 0); face(v.root, (0, -1)); return v
 
 
+def face_mat(skin, hair):
+    sk = tuple(int(255 * c) for c in skin); hr = tuple(int(255 * c * 0.9) for c in hair)
+    def draw(d, w, h):
+        d.rectangle((0, 0, w, h), fill=sk); d.rectangle((0, 0, w, 1), fill=hr)
+        for x in (2, 5): d.point((x, 3), fill=hr); d.point((x, 4), fill=(25, 20, 20)); d.point((x + (1 if x == 2 else 0), 4), fill=(245, 245, 240) if False else (25, 20, 20))
+        d.point((4, 6), fill=tuple(int(c * 0.8) for c in sk)); d.line((3, 8, 5, 8), fill=tuple(int(c * 0.6) for c in sk))
+    return img_mat(('face', sk, hr), draw, (8, 10), interp='Closest')
+
+
 def phone(p, k=1):
     """The arm up, a lit phone in the hand at the face (or at the chest)."""
     obj('box', glow_mat((0.7, 0.85, 1.0), 3.0, key='phone'), p.hands[k], loc=(0, 0.02, -0.05), scale=(0.07, 0.02, 0.13), bevel=0.0)
@@ -1777,7 +1812,7 @@ def main():
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'
     cy = sc.cycles; cy.device = 'CPU'; cy.samples = plan.get('samples', 6); cy.use_adaptive_sampling = False; cy.use_denoising = True
     cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 1; cy.transmission_bounces = 1; cy.transparent_max_bounces = 2
-    cy.caustics_reflective = False; cy.caustics_refractive = False; cy.use_light_tree = False
+    cy.filter_width = 0.01; cy.caustics_reflective = False; cy.caustics_refractive = False; cy.use_light_tree = False
     if hasattr(cy, 'denoiser'): cy.denoiser = 'OPENIMAGEDENOISE'
     cy.sample_clamp_indirect = 6.0
     sc.render.use_persistent_data = True; sc.render.resolution_x, sc.render.resolution_y = plan['w'], plan['h']; sc.render.resolution_percentage = 100
@@ -1797,6 +1832,7 @@ def main():
         clear(sc); tb = time.time()
         r = random.Random('%s-%s-%s-%d' % (plan['seed'], seg['scene'], seg.get('shot'), take))
         T = TIMES[tname]
+        CAST[0] = random.Random('cast-%s-%s-%d' % (plan['seed'], seg['scene'], take))
         S = SCENES[seg['scene']]['build'](r, T)
         set_time(sc, tname, S.get('sun_az'))
         if S.get('inside'): sc.world.node_tree.nodes['Background'].inputs[1].default_value *= 0.3
@@ -1808,6 +1844,9 @@ def main():
         cd = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cd); sc.collection.objects.link(cam); sc.camera = cam; cam.rotation_mode = 'QUATERNION'
         cd.dof.use_dof = True; cd.sensor_width = 24; cd.clip_end = 3000
         shot = S['shots'][seg['shot']]; her, him = S['couple']
+        if tname == 'night' and not S.get('inside') and not shot.get('ship') and (r.random() < 0.7 or os.environ.get('NYC_RAIN')):   # rain, most nights
+            c0 = shot['frm0']; dv = (shot['tgt0'] - c0).normalized(); mid = c0 + dv * 9
+            EXTRA.append(Rain(r, (mid.x - 9, mid.y - 9, 0), (mid.x + 9, mid.y + 9, 9), 650))
         print('built', seg['scene'], seg['shot'], len(bpy.data.objects), 'objects', round(time.time() - tb, 1), 's', flush=True)
         t_ = time.time()
         for fr in fs:
@@ -1826,6 +1865,8 @@ def main():
             if shot.get('rattle'): frm = frm + V(0.0, 0.006 * math.sin(lt * 23), 0.008 * math.sin(lt * 17 + 1))
             if os.environ.get('NYC_CAM'):
                 c_ = [float(x) for x in os.environ['NYC_CAM'].split(',')]; frm = V(*c_[:3]); tgt = V(*c_[3:6])
+            back = shot.get('back', 0.6 if S.get('inside') else 3.2)           # pulled back: the people smaller, the street fuller
+            dv = (tgt - frm).normalized(); frm = frm - dv * back + V(0, 0, 0.3 * back)
             push = 0.02 * kick
             frm = frm + (tgt - frm).normalized() * push * 2.0
             cam.location = frm; cam.rotation_quaternion = (tgt - frm).to_track_quat('-Z', 'Y')

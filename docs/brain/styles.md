@@ -281,6 +281,8 @@ Classic (`studio/lowpoly_video.py`, the fallback): a "what if" story told in big
 
 ## nycfeel (nyc.daily.aesthetic's replacement format; target paused until Dylan approves the sample)
 
+Third pass (2026-12-16): aliased edges, dense night fog, rain, headlight beams, a new cast every scene, the camera pulled back; stoop/park/coney/pizza off the picker (`OFF`). See [[reviews/2026-12-16-nycfeel]].
+
 `studio/nycfeel_video.py`, Blender scenes in `studio/planet/nyc.py`. It is drawn as a PS2 game would draw it
 ([[reviews/2026-12-16-nycfeel]] is the checklist). Cycles renders 6 samples at 270 x 480, and the video blows that up 4x
 nearest-neighbour with a 15-bit ordered dither and bloom; each picture is held 2 frames. `nyc.ps2()` runs on every built
