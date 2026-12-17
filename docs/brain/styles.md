@@ -646,3 +646,21 @@ cv2 polygons/circles at 1/16 px with antialiasing (crisp at 1080x1920, no new de
   finish lands on the bar line; "every divisor" is still around 110.
 - Knobs: `topic` (pi, primes), `beats` (24, 44), the kit's look knobs, pi's `lanes` (shuffled, fixed).
   Captions captions/race2.txt (true of both); keywords race2-pi, race2-primes. tests/test_race2.py checks the numbers.
+
+## hose (rubberhose.radio; built 2026-12-16, target paused until Dylan has seen the sample)
+`studio/hose_video.py`: a rubber-hose cartoon of our own, so the page has something that is not a cut of
+public-domain cartoons. Drawn every frame with OpenCV anti-aliased polygons (no new dependency) on a grey canvas, then
+printed: tint (sepia, mono, twostrip), grain at quarter size, flicker, gate weave, scratches and dust, vignette.
+- The cast (ours; checked against the obvious: no round black ears, no Mickey-style face mask, no studio's
+  character): **drum** (a bass drum with a face on its skin, noodle legs, sticks in white gloves coming down on every
+  kick and snare, alternating, impact lines), **horn** (a round black fellow, white round face, derby hat tipping,
+  bow tie, trumpet tilting up on the beat, cheeks puffing with the vocal and kick, notes floating out every two
+  beats), the **sun** and two **trees** with faces bobbing and swaying (the "everything dances" trope). Pie-cut eyes,
+  four-finger gloves with three stitches, big shoes with a shine, hose limbs (one Bezier, no joints).
+- Motion: one bounce function on the song's measured beats (down and squashed on the beat, stretched at the top),
+  limbs alternate beat by beat, blinks on bar ends, marquee bulbs chase on eighths. The marquee (y 255-480) carries
+  the song title in Anton and "CLOSE QUARTERS PICTURES"; the small credit at y 1452.
+- Opening iris half open on frame 0 (fully open by 0.4 s); the iris closes on a THE END card 2.3 s before the end
+  and holds; the last 9 frames fade into frame 0.
+- Knobs: `tint`, `stage` (hills with the sun, theatre with curtains), `lead` (who is drawn in front). Up to 18 s;
+  exits 3 under 10 s. ~0.05 s a frame. Captions captions/hose.txt; keywords `hose`. tests/test_hose.py.
