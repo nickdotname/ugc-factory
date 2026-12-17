@@ -435,6 +435,11 @@ def main():
     lines += clicks(now)
     board, etext = experiments(cfg, out['campaigns'])
     json.dump(dict(updated=out['updated'], board=board), open(os.path.join(HERE, 'experiments.json'), 'w'), indent=1)
+    try:                                                      # nyc.daily.aesthetic: which formats and neighbourhoods have been made
+        import nycfeel_places
+        etext += [''] + nycfeel_places.coverage_md(json.load(open(os.path.join(REPO, 'campaigns', 'nyc_daily', 'recipes.json'))))
+    except Exception as exc:
+        print('::warning::nycfeel coverage skipped: %r' % exc)
     open(os.path.join(HERE, 'EXPERIMENTS.md'), 'w').write('\n'.join(etext) + '\n')
     json.dump(out, open(os.path.join(HERE, 'weights.json'), 'w'), indent=1)
     open(os.path.join(HERE, 'LEARNED.md'), 'w').write('\n'.join(lines) + '\n')

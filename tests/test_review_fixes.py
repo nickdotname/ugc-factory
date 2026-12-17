@@ -88,6 +88,14 @@ class TestRetiredStock:
         assert "dropped" in retired["hook_05.mp4"]                   # band is per_night 0
         # a paused target keeps its stock; the campaign's own pause is what stops it
 
+    def test_require_retires_clips_without_the_knob(self, tmp_path, monkeypatch) -> None:
+        # nycfeel's pre-engine montages carry no `format` (2026-12-17): nightly.yaml `require: [format]` retires them
+        recipes = [{"creative": "talk", "clip": "hook_07.mp4", "style": "nycfeel", "knobs": {"lead": "avenue", "borough": "bronx"}},
+                   {"creative": "talk", "clip": "hook_08.mp4", "style": "nycfeel", "knobs": {"format": "montage", "lead": "avenue"}}]
+        config = _config(tmp_path, monkeypatch, recipes, [{"campaign": "fix", "style": "nycfeel", "per_night": 2, "require": ["format"]}])
+        retired = cli._retired_clips(config)["talk"]
+        assert set(retired) == {"hook_07.mp4"} and "no format knob" in retired["hook_07.mp4"]
+
     def test_keep_stock_and_no_nightly_target(self, tmp_path, monkeypatch) -> None:
         nightly = [dict(self.NIGHTLY[1], keep_stock=True), self.NIGHTLY[0]]
         config = _config(tmp_path, monkeypatch, self.RECIPES, nightly)

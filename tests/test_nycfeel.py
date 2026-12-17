@@ -112,21 +112,28 @@ def test_lines_fit_and_ask_nothing(NV):
     assert a[: int(NV.H * 0.12)].max() == 0 and a[int(NV.H * 0.33):].max() == 0      # only the line (under the HUD clock), nothing else
 
 
+def nyc_require():
+    import yaml
+    cfg = yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))
+    return next(t for t in cfg['targets'] if t['campaign'] == 'nyc_daily' and t['style'] == 'nycfeel').get('require')
+
+
 def test_registered():
     # read, not imported: importing studio/nightly.py runs the nightly job
     src = (REPO / "studio" / "nightly.py").read_text(encoding="utf-8")
     assert "VISUAL['nycfeel'] = 'nycfeel_video.py'" in src
-    assert "'nycfeel': 'lead'" in src                                             # the subject nightly freshens
+    assert "'nycfeel': 'format'" in src                                           # the subject nightly freshens (pass 7: the format)
     assert re.search(r"WHOLE = \{[^}]*'nycfeel'", src)
-    assert "'nycfeel': ['lead', 'borough', 'time', 'line']" in (REPO / "scripts" / "dash_data.py").read_text(encoding="utf-8")
+    assert "'nycfeel': ['format', 'hood', 'event', 'borough', 'caption'" in (REPO / "scripts" / "dash_data.py").read_text(encoding="utf-8")
+    assert nyc_require() == ['format']                                              # the pre-engine clips are never booked
     import yaml
     cfg = yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))
     nyc = {t['style']: t for t in cfg['targets'] if t['campaign'] == 'nyc_daily'}
-    assert not nyc['nycfeel'].get('paused') and nyc['nycfeel'].get('experiment')    # live since 2026-12-16 (Dylan: "ready to go")
-    assert nyc['nyc'].get('paused')                                                 # the old formats it replaced
-    assert all(t.get('paused') for t in cfg['targets'] if t['campaign'] == 'nyc_daily' and t['style'] != 'nycfeel')
+    assert nyc['nycfeel'].get('paused') and nyc['nycfeel'].get('experiment')    # 2026-12-17: the postcards replaced it (tests/test_postcard.py)
+    assert nyc['nyc'].get('paused')                                                 # the old formats
+    assert all(t.get('paused') for t in cfg['targets'] if t['campaign'] == 'nyc_daily' and t['style'] != 'postcard')
     camp = yaml.safe_load((REPO / "campaigns" / "nyc_daily" / "config.yaml").read_text(encoding="utf-8"))
-    assert camp['selection']['style_quota'] == {'nycfeel': camp['posting']['posts_per_day']}
+    assert camp['selection']['style_quota'] == {'postcard': camp['posting']['posts_per_day']}
 
 
 @pytest.mark.parametrize("borough", ['bronx', 'brooklyn', 'manhattan', 'queens', 'staten', 'subway', 'mixed'])
@@ -214,3 +221,71 @@ def test_camera_check_finds_blockers():
     for t in (0, 1, 2, 3):
         loc, look = cam(t); n.append((C.score(loc, look, None, flash(t), fov, asp), C.pole(loc, look, flash(t), fov, asp)))
     assert not C.judge(n)[0]                                                        # a pole flashing past in one moment is fine
+
+
+# ---------------------------------------------------------------------------------------- pass 7: formats (2026-12-17)
+def make_fmt(NV, fmt, seed=3, t=(30.0, 50.0), **kn):
+    import knobs
+    knobs.FORCED.update(format=fmt, **kn); old = NV.LIVE; NV.LIVE = list(NV.FORMATS)
+    try:
+        return NV.Video(str(REPO / "studio" / "songs" / "talk"), seed, *t)
+    finally:
+        NV.LIVE = old
+        for k in ['format'] + list(kn): knobs.FORCED.pop(k, None)
+        knobs.EXCLUDE.clear()
+
+
+def test_go_live_keeps_todays_montage(NV):
+    assert NV.LIVE == ['montage']                                                     # until Dylan approves the samples
+    assert set(NV.FORMATS) >= {'montage', 'oneplace', 'seasons', 'route', 'mission', 'cutscene', 'pov', 'map'}
+    assert len([f for f in NV.FORMATS if f != 'montage']) >= 5
+    v = make(NV, 'brooklyn', 'rain')
+    assert v.fmt == 'montage'
+
+
+@pytest.mark.parametrize("fmt", ['oneplace', 'seasons', 'route', 'mission', 'cutscene', 'pov', 'map'])
+def test_formats_build_true_places(NV, fmt):
+    import beat
+    import nycfeel_places as PL
+    seen = set()
+    for seed in range(8):
+        v = make_fmt(NV, fmt, seed=seed)
+        h = PL.H[v.hood]; seen.add(v.hood)
+        assert v.fmt == fmt and v.hud == NV.HUDS[fmt]
+        assert 12.0 <= v.n / NV.FPS <= NV.MAX_SEC + 3
+        for s in v.shots:
+            assert s['scene'] in NV.SCENES and s['shot'] in NV.SCENES[s['scene']][1], s
+            assert s['scene'] in h['scenes'], (v.hood, s['scene'])                    # only scenes true to the neighbourhood
+            assert s['boro'] == h['boro'] and s['hood']['key'] == v.hood
+            assert s['time'] in NV.GRADES
+            bt = beat.beat_of_time(v.song, v.t0 + s['t0']); assert abs(bt - 4 * round(bt / 4)) < 0.03   # cuts on bars
+            if s['scene'] == 'platform':
+                assert (s['station'], s['bullet'][0]) in h['stations']
+                assert s['area'] == s['station']
+            elif s['area']: assert s['area'] == h['name']
+        assert not BAIT.search(v.caption) and v.caption == v.caption.lower()
+        if v.line_name: assert v.line_name in PL.BORO_LINES[h['boro']]
+        if fmt in ('oneplace', 'seasons', 'cutscene'):                                  # one place: the same layout in every stretch
+            assert len({s['scene'] for s in v.shots}) == 1 and len({s.get('layout') for s in v.shots}) == 1
+        if fmt == 'route': assert len(v.shots) == 1
+        if fmt == 'mission': assert v.mission and v.mission['title'] and '{' not in v.mission['goal']
+        if fmt == 'cutscene': assert v.script and all('{' not in t for _w, t in v.script)
+    assert len(seen) >= 3                                                               # seeds spread over neighbourhoods
+
+
+def test_page_never_repeats_a_combination(NV, tmp_path, monkeypatch):
+    import datetime as dt, json as js
+    today = dt.date.today()
+    keys = {'nycfeel|%s|oneplace|%s|none|-' % ((today - dt.timedelta(days=d)).isoformat(), h): 1 for d, h in ((1, 'bushwick'), (2, 'harlem'), (5, 'astoria'))}
+    p = tmp_path / 'used.json'; p.write_text(js.dumps({'keys': keys, 'segments': {}}))
+    monkeypatch.setenv('CQ_USED', str(p))
+    for seed in range(10):
+        v = make_fmt(NV, 'oneplace', seed=seed, hood='bushwick')                       # asked for a neighbourhood shown yesterday
+        assert v.hood not in ('bushwick', 'harlem', 'astoria')
+
+
+def test_records_what_it_showed(NV):
+    import knobs
+    v = make_fmt(NV, 'mission', seed=4)
+    rec = knobs.record()['knobs']
+    assert rec['format'] == 'mission' and rec['hood'] == v.hood and rec['event'] == v.event

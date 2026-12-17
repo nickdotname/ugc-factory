@@ -279,7 +279,7 @@ Classic (`studio/lowpoly_video.py`, the fallback): a "what if" story told in big
 - **tests8 `test: code`** (8bit.tests, weight 6 beside tap's 8): TYPE THE CODE. A keypad and a code; level 1 four digits, each key lit on its beat; level 2 five digits hidden before you start (the empty slot blinks on the beat, the digit shows after it); level 3 eight digits at two a beat. `KEYS n / 17`, then DID YOU GET IN?
 - **notes `set: poster`** (the four text pages, **weight 0: off**): the same thought cut at its heaviest word (`heavy()`): the words before it small, the word itself in capitals as wide as the column, the rest in small spaced capitals. Still one still card on the page's own gradient. Off until Dylan says so (2026-12-01: these pages stay the plain card).
 
-## nycfeel (nyc.daily.aesthetic's only format; live 2026-12-16, experiment, 2 a night)
+## nycfeel (nyc.daily.aesthetic's only style; live 2026-12-16, experiment, 2 a night; eight formats since 2026-12-17)
 
 Fourth to sixth passes (2026-12-16/17, "old GTA", variety and walking, then places, blockers, live interiors and five
 new scenes): New York as a 2002 PS2 open-world game. The review and its checklist are in [[reviews/2026-12-16-nycfeel]]
@@ -344,6 +344,46 @@ no Blender: `python studio/planet/ps2tex.py /tmp/t.png` draws a sheet of them), 
   shot by shot) lights each shot, sets its grade and the HUD clock, and adds rain streaks or falling snow on snowy
   ground; `line` is the trend's yellow pixel-font line, drawn from the borough's and the time's bank (at a quarter of
   the height, under the HUD clock).
+- **Pass 7, the engine (2026-12-17; [[reviews/2026-12-17-nycfeel-engine]])**. Dylan: "these variants are very similar ...
+  this whole thing needs to be improved so the long term can remain strong." A video is now one of eight structures
+  (knob `format`, nightly's SUBJECT, so two posts running differ): `montage` (above, kept), `oneplace` (one corner,
+  three later moments dissolving dusk -> night -> rain/snow/blackout, the camera creeping all video, the clock spinning
+  between), `seasons` (the same corner in April, July, October, December: month card, cast dressed for each, Halloween
+  pumpkins, Christmas bulbs, snow), `route` (one take, no cuts, a waypoint counting down), `mission` (our own title
+  card, objective, three shots of a small job, an end card; `MISSIONS`), `cutscene` (2-3 angles of the same layout,
+  letterboxed, two speakers' subtitles; `CUTSCENES`), `pov` (first person, a slice / coffee / phone in hand, then the
+  el's window or the platform), `map` (full-screen map of the neighbourhood with its street names, zooming and diving
+  from 70 m to the street). Each has its HUD (`HUDS`: full, minimal, none, letterbox) and caption families (`CAPTIONS`:
+  feel, place, time, year, train with the line's bullet, pov, mission).
+  - **Neighbourhoods**: `studio/nycfeel_places.py` (40 real ones, every borough): building kinds, avenues, side and
+    cross streets, stations with their real lines, the el where one runs, shop words in the local language (Spanish,
+    Polish, Russian, Greek: Cyrillic and Greek signs fall back to Liberation Sans), parks, and which scenes are true
+    there. nycgta reads it from the plan (`hood()`, `kinds()`, `shops()`, `el_line`, the station's `bullet`).
+    tests/test_nycfeel_places.py holds it to the MTA map.
+  - **Events** (knob `event`): none, firstsnow, heatwave (hydrants open, tees), blackout (no lamps, rooms, signs or
+    signals; torches on people), rushhour (wet dusk, crowds), empty (4am), halloween, xmas, nye (fireworks on the beat
+    over the sky). nycgta: `TIMES['rush'|'blackout']`, `decorate()`, `cast()` (wardrobe by `season`), `crowd()`.
+  - **Blender plan fields** (per segment): `hood`, `event`, `season`, `crowd`, `layout` (segments sharing it are the
+    same street: same dice, textures redrawn), `toff` (world time), `cam0`/`camk` (one slow camera move across
+    segments), `pov` + `item` (`PovCam`, `held`), `dive` (seconds of the map dive), `pre` (seconds filmed before the
+    cut as x%05d for a dissolve), `bullet`. Bodega interiors vary (walls, floor, light, name, counter sign, cat, coffee
+    machine, plexiglass in the Bronx at night); shelves are painted cans, bottles, bags and boxes.
+  - **No repeats**: each video records `footage: ["nycfeel|date|format|hood|event|lead"]` (studio/used.py); the
+    renderer leaves out neighbourhoods the page showed in 6 days, the same format + neighbourhood + event inside 14,
+    and (montage) a lead from the last 3. nycfeel is in nightly's SHOWS_FOOTAGE, so the night's two render one after
+    the other and see each other. Coverage: `python studio/nycfeel_video.py --coverage`, also at the end of
+    studio/EXPERIMENTS.md.
+  - **Go-live**: `LIVE = ['montage']` in nycfeel_video.py until Dylan approves; then `LIVE = list(FORMATS)`.
+    `CQ_NYC_FORMATS=all CQ_KNOBS='{"format":"mission","mission":"cheese","hood":"bushwick"}'` draws one for a sample.
+    Old clips (no `format` knob) are retired by nightly.yaml `require: [format]`.
+  - Render cost on two cores (2026-12-17, 360 x 640, 2 samples): 80-115 s for an 18 s mission or cutscene; a oneplace
+    with dissolves renders ~10% more frames.
+- **Motion capture (pass 8, 2026-12-17)**: people walk, stand, talk and dance with recorded CMU motion. The clips are
+  baked by `studio/planet/mocap.py BVH_DIR` into `studio/planet/peds/anim/` (credits there) and fitted to each body
+  by nycgta `fit` (trunk rotations copied, limbs direction-matched, the stride measured on the body's own feet).
+  `Ped.walk(u)` plays the ped's walk clip by gait cycles, so a Walker or Errand moving at stride x cadence keeps the
+  planted foot still. `CQ_NYC_MOCAP=0` switches back to the procedural motion. Debug lineups: `LMODE=idle:idle_still`
+  with the `lineup` scene.
 - Contact sheet with chosen shots: `CQ_WINDOW=30,75 CQ_NYC_SHOTS=avenue:chase:dusk,plaza:corner:clear,chinatown:walk:rain,bodega:track:snow python studio/nycfeel_video.py studio/songs/talk 21 /tmp/s.png --frames 50,170,290,410` (scene:shot:time, a shot every ~118 frames).
 - Uses bpy APIs that are the same in 4.x (Actions) and 5.x (here). The view is Standard with no look, so colours are what
   the textures say.
