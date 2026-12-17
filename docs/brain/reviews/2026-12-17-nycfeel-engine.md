@@ -141,3 +141,70 @@ procedural motion.
 
 Also: passers-by inside 1.4 m in front of the lens are not drawn for that frame, and street blades are two faces a
 centimetre apart, so their text no longer shows mirrored.
+
+## Pass 9: the postcard look (2026-12-17, night)
+
+Dylan sent the reels he wants nyc.daily.aesthetic to match ("we're super close ... just need to make it way more
+advanced; I've seen people code these"). They are probably AI-made, but we build the look in code.
+
+**What the references do** (frames at 1 fps in /tmp/sd/nyc/refs on the session machine):
+- *"how hong kong must feel like..."* (a white blackletter caption at the top): every 2-3 s a new postcard moment,
+  each a slice of daily life with people filling the frame. Tai chi in front of a rainbow housing estate. A man in a
+  cha chaan teng mid-sip of milk tea, eyes down, an old man reading a paper behind him. A green tram under bamboo
+  scaffolding. A junk on the harbour at sunset, people at the rail. A neon street at night. A street wok throwing
+  flames. The camera is cinematic (medium and close shots, low angles, slow push-ins), never gameplay.
+- *"how California must feel like..."* (a yellow pixel caption, as ours): friends laughing in front of the Painted
+  Ladies, a convertible on the Golden Gate with a surfboard, a cable car with people hanging off it, a garage
+  startup, a Yosemite overlook, a skater over a bowl at sunset, a beach bonfire with a guitar.
+- *The "3ddamien" story*: a recurring character (a man in a three-piece suit at a Brazilian beach bar) with a
+  running joke (he won't take off the jacket), yellow subtitles at the bottom, reaction close-ups and a payoff (he
+  dances, still in the shirt and tie).
+- **The look**: late-PS2 / early-PS3 remaster: clean, higher resolution, a soft warm key, bounce light, occlusion,
+  shallow depth of field, haze, warm and slightly desaturated, matte, a faint grain; faces with features, clothes with
+  collars, buttons and folds; no HUD.
+
+**Built so far** (studio/planet/hero.py, postcard.py, mhdata.py; the first moment `coffee`):
+- People in front of the lens are the full MakeHuman body (CC0, pulled by mhdata.py), not the crowd peds. They have
+  real eyes, lashes and teeth, the 163-bone skeleton with fingers (posed by world-axis turns, `turn`), expression
+  shape keys (blink, open, smile, purse, press, brows), a 1024 px painted face (soft brows, lips, stubble shadow,
+  pores), a skin/cloth mask, strand-card hair over a shell, glasses, and tops as cloth shells (a shirt with a
+  pointed collar, placket, buttons, pocket and turned-up sleeves; a tee; a hoodie) with the skin under them removed.
+- Lit in Cycles (AgX, Principled, area lights with spread, 3-4 bounces, denoised), then graded: warm, desaturated,
+  lifted blacks, softer contrast, vignette, slight colour fringing, grain.
+- Props: the Greek-key deli cup, steam wisps (kept off faces), a loafed tabby bodega cat, a chip rack, a deli case,
+  a beer-fridge glow, signs, grime.
+
+**Render budget, measured** (2 CPU cores, bpy 5.3): 16 s a frame at 540x960 with 12 samples; 98 s at 720x1280
+with 40. A ~20 s video at 10 pictures a second is ~50 min at the lower setting. That does not fit a 15-minute CPU
+job, and the coordinator's call is not to cut the look for it. **Plan**:
+1. Render this style on Kaggle's T4s, like retro.vibes.arcade already does (studio/retro_gen.py, .github/workflows/
+   retro.yml): a `studio/postcard_gen.py` writes a GPU script kernel with the night's jobs (moment, neighbourhood,
+   time, caption, song stretch, seed). The kernel clones the public repo, pip-installs bpy (matching Kaggle's Python),
+   runs `python studio/planet/mhdata.py`, and renders with `CQ_GPU=1` (postcard.setup picks OptiX or CUDA on every
+   GPU found). Back on GitHub the mp4s are checked and uploaded to a release `postcard-library` with an index.
+   nycfeel's `postcard` format only reads that library (like retro_video), so Kaggle being slow never stops a night.
+   Cycles on a T4 should be 10-20x two CPU cores; 2 GPUs x ~30 h a week is far more than 2 videos a night need.
+2. Static moments (a held tableau, a slow camera move) render few unique frames and move the camera in post.
+3. Eevee where a GPU and a display context are available (not on Kaggle's headless kernels without extra setup).
+Not built yet: postcard_gen.py and its workflow (next step, after the look is approved).
+
+**The moment list** (each a 2-3 s postcard, people doing the thing, true to the neighbourhood): 1 a regular mid-sip
+from the Greek-key deli cup at the bodega counter (built: `coffee`); 2 the bodega cat asleep by the lotto machine,
+the clerk reaching past it; 3 a chopped cheese on the flat-top, the spatula chopping; 4 folding a dollar slice at
+the pizza window, the first bite; 5 a domino table on a Washington Heights sidewalk at dusk, a tile slapped down;
+6 stickball with the hydrant open; 7 kids running through the hydrant's spray; 8 abuela on the stoop with a fan;
+9 the 7 on the el at sunset over Roosevelt Av, faces in the windows; 10 a busker in a subway car, a sleeping
+commuter; 11 a pole-flip crew seen by the riders; 12 a yellow cab in the rain on Fifth Av, wipers going;
+13 the Brooklyn Bridge walk at golden hour, a couple's photo; 14 Coney Island: the wheel and a hot dog at the rail;
+15 a dim sum cart in a Chinatown banquet hall, a lid lifted; 16 a Mott Street fruit stand, oranges bagged; 17 a
+steam stack at night, a cab through it; 18 a rooftop on the 4th of July, fireworks over the river; 19 a laundromat
+at 2am, folding; 20 a Harlem barber's chair; 21 a Brighton Beach grandpa with a Russian paper; 22 Astoria: old men
+with coffee outside a Greek cafe; 23 Flushing: hand-pulled noodles; 24 a hot-dog cart in the snow; 25 shovelling a
+brownstone stoop in the first snow; 26 the halal cart at midnight, the grill flaring; 27 a dunk on a court under
+the el; 28 a kickflip at a plaza at dusk; 29 a park chess hustler; 30 a Bronx block-party DJ and a dance circle;
+31 a lit square in the rain under umbrellas (our own signs); 32 a deli man slicing pastrami; 33 a delivery rider in
+the rain; 34 the ferry deck at sunset.
+
+**Story format** (`episode`): a recurring character, a running joke across posts, subtitles, reaction close-ups and a
+payoff. Candidates: the guy who won't take off his fitted cap; the tourist who keeps asking the way to where he is
+standing; the bodega cat who judges every order.

@@ -303,7 +303,7 @@ def detail(img, c, P, N, Bt, cov, L):
     for k, (zz, wd) in enumerate(((mz + 0.004, 0.0045), (mz - 0.005, 0.0055))):          # upper and lower lip
         lip = head & front & (np.abs(z - zz) < wd * (1 - 0.6 * np.clip(np.abs(x) / 0.026, 0, 1))) & (np.abs(x) < 0.026)
         tone = np.array((0.62, 0.34, 0.32) if not c['male'] else (0.56, 0.38, 0.34), np.float32)
-        img[lip] = img[lip] * 0.35 + tone * img[lip].mean(-1, keepdims=True) * 1.25 * 0.65
+        img[lip] = img[lip] * 0.6 + tone * img[lip].mean(-1, keepdims=True) * 1.25 * 0.4
     img[head & front & (np.abs(z - mz) < 0.0007) & (np.abs(x) < 0.022)] *= 0.72
     cheek = head & front & (np.abs(np.abs(x) - 0.038) < 0.016) & (np.abs(z - (ez - 0.032)) < 0.014)
     img[cheek] *= np.array([1.02, 0.99, 0.985], np.float32)
@@ -594,20 +594,20 @@ def garment(h, kind='shirt', rgb=(150, 170, 200), sleeve='short', tuck=False, pa
         # the collar: a stand round the neck, then two leaves folded over it, each widening to a point that lies on the
         # chest either side of the top button; the leaves roll a little (their middle stands proud)
         pt = lambda a, r, z: (cx + r * math.sin(a), cy + r * math.cos(a), z)
-        r0 = rad + 0.006; top = nb + 0.03
+        r0 = rad + 0.004; top = nb + 0.022
         det.grid([[pt(math.radians(22 + 316 * k / 30), r0, nb - 0.004), pt(math.radians(22 + 316 * k / 30), r0 + 0.002, top)] for k in range(31)])
         for sx in (1, -1):
             n_ = 14; rows = []
             for k in range(n_ + 1):
                 u = k / n_; a = sx * math.radians(180 - 158 * u)                      # from the back of the neck to the front
                 fr = u ** 2.2
-                w = 0.022 + 0.022 * fr; drop = 0.014 + 0.04 * fr
+                w = 0.014 + 0.013 * fr; drop = 0.009 + 0.026 * fr
                 inner = pt(a, r0 + 0.004, top + 0.002); mid = pt(a, r0 + 0.004 + 0.55 * w, top - 0.45 * drop + 0.004)
                 outer = pt(a, r0 + 0.004 + w, top - drop)
                 rows.append((inner, mid, outer))
             det.grid([list(r_) for r_ in (rows if sx > 0 else rows)])
             i_, m_, o_ = rows[-1]                                                     # the point, down onto the chest
-            tip = (sx * 0.035, front_y + 0.006, nb - 0.075)
+            tip = (sx * 0.03, front_y + 0.004, nb - 0.052)
             det.tri(m_, o_, tip); det.tri(i_, m_, tip)
         # the placket, one strip down the front following the cloth, and its buttons
         zs = np.arange(nb - 0.05, hem + 0.01, -0.02)

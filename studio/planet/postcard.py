@@ -24,6 +24,16 @@ W, H = int(os.environ.get('CQ_PC_W', '720')), int(os.environ.get('CQ_PC_H', '128
 def setup(samples=40):
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; cy = sc.cycles
     cy.device = 'CPU'; cy.samples = samples; cy.use_denoising = True; cy.use_adaptive_sampling = True
+    if os.environ.get('CQ_GPU'):                                                 # Kaggle's T4s: OptiX (or CUDA), every GPU found
+        pr = bpy.context.preferences.addons['cycles'].preferences
+        for kind in ('OPTIX', 'CUDA'):
+            try:
+                pr.compute_device_type = kind; pr.get_devices()
+                if any(d.type == kind for d in pr.devices):
+                    for d in pr.devices: d.use = d.type == kind
+                    cy.device = 'GPU'; cy.denoiser = 'OPTIX' if kind == 'OPTIX' else 'OPENIMAGEDENOISE'; break
+            except TypeError: continue
+        print('postcard: rendering on', cy.device, pr.compute_device_type, flush=True)
     cy.max_bounces = 4; cy.diffuse_bounces = 3; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.volume_bounces = 0
     cy.caustics_reflective = False; cy.caustics_refractive = False; cy.blur_glossy = 1.0
     sc.render.resolution_x, sc.render.resolution_y = W, H; sc.render.resolution_percentage = 100
@@ -39,8 +49,9 @@ def world(top=(0.35, 0.3, 0.26), strength=0.5):
     bg.inputs[0].default_value = (*top, 1); bg.inputs[1].default_value = strength; bpy.context.scene.world = w
 
 
-def area(loc, look, power, col=(1, 1, 1), size=1.0, shape='SQUARE', size_y=None):
+def area(loc, look, power, col=(1, 1, 1), size=1.0, shape='SQUARE', size_y=None, spread=None):
     ld = bpy.data.lights.new('a', 'AREA'); ld.energy = power; ld.color = col; ld.size = size; ld.shape = shape
+    if spread: ld.spread = math.radians(spread)                                 # a key that falls on the subject, not the whole shop
     if size_y: ld.shape = 'RECTANGLE'; ld.size_y = size_y
     o = bpy.data.objects.new('a', ld); bpy.context.scene.collection.objects.link(o); o.location = loc
     o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = (Vector(look) - Vector(loc)).to_track_quat('-Z', 'Y'); return o
@@ -282,8 +293,8 @@ def coffee(fr=0):
     """The corner bodega, early. A regular in reading glasses and a short-sleeved shirt mid-sip from the blue-and-white
     deli cup, eyes down at it, steam coming off; behind him the clerk at the register bagging an order, the cat on the
     counter, the signs over the grill, the shelves and the fridges; morning sun in through the door."""
-    sc = setup(); world((0.42, 0.36, 0.3), 0.18)
-    c = dict(name='regular', male=1, age=56, skin='olive', weight=0.64, hair='short', hairc=(70, 66, 62), top='tee', topc=(142, 150, 120),
+    sc = setup(); world((0.42, 0.36, 0.3), 0.09)
+    c = dict(name='regular', male=1, age=56, skin='olive', weight=0.64, hair='short', hairc=(70, 66, 62), top='tank', topc=(142, 150, 120),
              legs='slacks', legc=(48, 46, 50), shoes='leather', beard=True, eyec=(70, 48, 30))
     h = HR.person(c, 'regular'); HR.garment(h, 'shirt', (142, 150, 120), sleeve='short', pattern=None)
     glasses(h)
@@ -334,16 +345,16 @@ def coffee(fr=0):
     box((-2.9, -3.38, 0.9), (-0.2, -3.0, 1.9), mat('grillwall', tex=TX.shelves(12)[..., :3], rough=0.7), name='backshelf')
     for x0, x1, sd in ((0.8, 1.3, 5), (1.45, 1.95, 9)):
         box((x0, -3.3, 0.0), (x1, -0.3, 2.0), mat('shelf%d' % sd, tex=grime(TX.shelves(sd)[..., :3], sd), rough=0.7), uv_scale=2.0, name='shelf')
-    box((1.95, -3.3, 0.0), (2.4, 0.3, 2.3), mat('fridge', tex=grime(TX.shelves(8, fridge=True)[..., :3], 2), rough=0.15, emit_k=1.4), uv_scale=2.0, name='fridge')
+    box((1.95, -3.3, 0.0), (2.4, 0.3, 2.3), mat('fridge', tex=grime(TX.shelves(8, fridge=True)[..., :3], 2), rough=0.15, emit_k=0.7), uv_scale=2.0, name='fridge')
     area((2.1, -1.5, 1.2), (2.6, -1.5, 1.2), 25, (0.75, 0.9, 1.0), 1.5, size_y=2.0)    # the beer fridge's cold glow
     box((-3.0, -3.5, 2.9), (2.5, 1.5, 3.0), mat('ceil', color=(0.78, 0.76, 0.7), rough=0.9), name='ceiling')
     box((-3.0, -3.5, -0.05), (2.5, 1.5, 0.0), mat('floor', tex=_checker(), rough=0.35), uv_scale=8.0, name='floor')
     for y in (-0.6, -2.4):
-        quad((-0.5, y - 0.5, 2.88), (0.5, y - 0.5, 2.88), (0.5, y + 0.5, 2.88), (-0.5, y + 0.5, 2.88), mat('fl%d' % int(y * 10), color=(1, 1, 1), emit=(1.0, 0.93, 0.8), emit_k=3.0), name='fluoro')
+        quad((-0.5, y - 0.5, 2.88), (0.5, y - 0.5, 2.88), (0.5, y + 0.5, 2.88), (-0.5, y + 0.5, 2.88), mat('fl%d' % int(y * 10), color=(1, 1, 1), emit=(1.0, 0.93, 0.8), emit_k=1.4), name='fluoro')
     point((-1.6, -2.9, 2.0), 40, (1.0, 0.7, 0.4), 0.2)                         # the warm glow over the grill
     # light: low morning sun through the door (camera side), a soft fill, a cool rim from the fridges
-    area((2.2, 2.4, 1.9), head, 380, (1.0, 0.78, 0.52), 1.2)
-    area((-1.6, 1.4, 2.4), head, 22, (0.9, 0.92, 1.0), 1.6)
+    area((2.2, 2.4, 1.9), head, 420, (1.0, 0.78, 0.52), 1.2, spread=38)
+    area((-1.6, 1.4, 2.4), head, 14, (0.9, 0.92, 1.0), 1.2)
     area((1.2, -1.6, 2.0), head + Vector((0, -0.05, 0.02)), 120, (0.75, 0.88, 1.0), 0.6)
     camera(Vector((0.62, 1.32, 1.74)), head + Vector((0.0, 0.05, -0.15)), lens=44, focus=head + Vector((0, 0.08, -0.03)), fstop=2.0)
     return h
