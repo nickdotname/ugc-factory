@@ -90,7 +90,10 @@
     "terminal",
     "tinycode",
     "vhs",
-    "sprouts"
+    "sprouts",
+    "foamroom",
+    "garage",
+    "rooftop"
    ],
    "palette": [
     "dusk",
@@ -108,6 +111,50 @@
    "game": [
     "parts",
     "filter"
+   ]
+  },
+  "race2": {
+   "topic": [
+    "pi",
+    "primes"
+   ],
+   "beats": [
+    "44",
+    "24"
+   ],
+   "theme": [
+    "chalk",
+    "midnight",
+    "mono",
+    "paper",
+    "synth"
+   ],
+   "font": [
+    "inter",
+    "montserrat",
+    "poppins"
+   ],
+   "grid": [
+    "grid",
+    "dots",
+    "none"
+   ],
+   "shake": [
+    "0.6",
+    "1.0",
+    "1.3"
+   ],
+   "glow": [
+    "0.6",
+    "1.0"
+   ],
+   "chip": [
+    "pill",
+    "tag"
+   ],
+   "lanes": [
+    "shuffled",
+    "fixed"
    ]
   }
  },
@@ -1932,6 +1979,162 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_sides_103208.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "sides",
+   "seed": 103208,
+   "window": [
+    188.39,
+    206.17
+   ],
+   "plan": {
+    "caption": "Evil Close Quarters: pick a side.",
+    "window": [
+     48.75,
+     73.94
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      89
+     ],
+     [
+      "left",
+      89,
+      222
+     ],
+     [
+      "right",
+      222,
+      356
+     ],
+     [
+      "swap2",
+      356,
+      444
+     ],
+     [
+      "swap1",
+      444,
+      489
+     ],
+     [
+      "count",
+      489,
+      533
+     ],
+     [
+      "all",
+      533,
+      756
+     ]
+    ],
+    "sides": [
+     "lows",
+     "highs"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "lows": -1.1,
+     "highs": 7.2
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "bars",
+    "palette": "midnight",
+    "egg": "right",
+    "script": "choose",
+    "game": "filter",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.67,
+    "bass": 0.79,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "prologue",
+   "file": "prologue_s05_race2_148707.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "race2",
+   "seed": 148707,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "pi",
+    "beats": "44",
+    "theme": "chalk",
+    "font": "inter",
+    "grid": "dots",
+    "shake": "1.0",
+    "glow": "0.6",
+    "chip": "pill",
+    "lanes": "shuffled",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "full_ride",
+   "file": "full-ride_s04_race_930262.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "race",
+   "seed": 930262,
+   "window": [
+    73.1,
+    95.63
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "paths",
+    "beats": "44",
+    "theme": "paper",
+    "font": "montserrat",
+    "grid": "dots",
+    "shake": "1.3",
+    "glow": "0.6",
+    "chip": "pill",
+    "maze": "bfs-dfs-astar",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.74,
+    "bass": 0.68,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -1961,6 +2164,16 @@
    "game": {
     "parts": 3.0,
     "filter": 1.0
+   }
+  },
+  "race2": {
+   "topic": {
+    "pi": 1.0,
+    "primes": 1.0
+   },
+   "beats": {
+    "44": 1.0,
+    "24": 2.0
    }
   }
  },
@@ -2041,7 +2254,9 @@
     "dish",
     "dots",
     "earth",
+    "foamroom",
     "fretboard",
+    "garage",
     "glitch",
     "jam",
     "looper",
@@ -2049,6 +2264,7 @@
     "pixels",
     "psy",
     "rehearsal",
+    "rooftop",
     "skyline",
     "tape",
     "terminal",
@@ -2072,6 +2288,50 @@
    "game": [
     "parts",
     "filter"
+   ]
+  },
+  "race2": {
+   "topic": [
+    "pi",
+    "primes"
+   ],
+   "beats": [
+    "44",
+    "24"
+   ],
+   "theme": [
+    "chalk",
+    "midnight",
+    "mono",
+    "paper",
+    "synth"
+   ],
+   "font": [
+    "inter",
+    "montserrat",
+    "poppins"
+   ],
+   "grid": [
+    "grid",
+    "dots",
+    "none"
+   ],
+   "shake": [
+    "0.6",
+    "1.0",
+    "1.3"
+   ],
+   "glow": [
+    "0.6",
+    "1.0"
+   ],
+   "chip": [
+    "pill",
+    "tag"
+   ],
+   "lanes": [
+    "shuffled",
+    "fixed"
    ]
   }
  }
