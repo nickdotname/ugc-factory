@@ -2019,8 +2019,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-41d92e0b-9f31-4cb8-99ed-9a66ad4cb808",
+      "post_ids": {
+        "nyc_ig": "igo-41d92e0b-9f31-4cb8-99ed-9a66ad4cb808"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
