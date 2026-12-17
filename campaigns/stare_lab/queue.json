@@ -327,9 +327,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ee240aa3-3528-4131-9307-490c2cfec414",
           "last_error": null,
           "scheduled_for": "2026-12-17T14:49:00-05:00"
         }
@@ -338,7 +338,7 @@
         "instagram": "the codes are read off this video's own pixels\n[bezold effect] [color illusion] [color assimilation] [optical illusion]\n🎧 Suspended – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nSuspended is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
