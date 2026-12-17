@@ -37,7 +37,8 @@
  },
  "2026-12-17": {
   "ascii": 1,
-  "cinema": 1
+  "cinema": 1,
+  "direct": 1
  },
  "last": {
   "8bit": {
@@ -70,7 +71,7 @@
   },
   "direct": {
    "app": "browser",
-   "at": "2026-12-16T03:01:49.718Z"
+   "at": "2026-12-17T03:29:49.279Z"
   },
   "earth": {
    "app": "browser",
@@ -140,7 +141,7 @@
   "cq": 1,
   "date": 1,
   "dc": 1,
-  "direct": 24,
+  "direct": 25,
   "earth": 1,
   "lowpoly": 2,
   "nostalgia": 1,

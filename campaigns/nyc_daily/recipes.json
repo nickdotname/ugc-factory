@@ -224,7 +224,8 @@
     "queens",
     "bronx",
     "staten",
-    "mixed"
+    "mixed",
+    "subway"
    ],
    "time": [
     "rain",
@@ -236,7 +237,13 @@
    ],
    "line": [
     "how the bronx must feel like...",
-    "how the bronx must feel in the summer..."
+    "how the bronx must feel in the summer...",
+    "how new york must feel like...",
+    "how nyc must feel like...",
+    "how nyc must have felt in 2002...",
+    "how new york must feel from dusk till 2am...",
+    "how brooklyn must feel like...",
+    "how brooklyn must feel at 2am..."
    ]
   }
  },
@@ -2018,6 +2025,307 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_sides_545385.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "sides",
+   "seed": 545385,
+   "window": [
+    59.71,
+    77.49
+   ],
+   "plan": {
+    "caption": "Evil Close Quarters: pick a side.",
+    "window": [
+     48.75,
+     73.94
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      89
+     ],
+     [
+      "left",
+      89,
+      222
+     ],
+     [
+      "right",
+      222,
+      356
+     ],
+     [
+      "swap2",
+      356,
+      444
+     ],
+     [
+      "swap1",
+      444,
+      489
+     ],
+     [
+      "count",
+      489,
+      533
+     ],
+     [
+      "all",
+      533,
+      756
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "left",
+    "hits": "stems",
+    "lift_db": {
+     "drums": 3.4,
+     "bass": -2.0
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "skyline",
+    "palette": "cine",
+    "egg": "left",
+    "script": "go",
+    "game": "parts",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.87,
+    "bass": 0.64,
+    "other": 0.65
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_nycfeel_736437.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "nycfeel",
+   "seed": 736437,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": {
+    "caption": "how the bronx must feel like...",
+    "scenes": [
+     {
+      "scene": "avenue",
+      "t": 0.0
+     },
+     {
+      "scene": "counter",
+      "t": 3.429
+     },
+     {
+      "scene": "block",
+      "t": 6.857
+     },
+     {
+      "scene": "train",
+      "t": 10.286
+     }
+    ]
+   },
+   "knobs": {
+    "lead": "avenue",
+    "borough": "bronx",
+    "time": "mixed",
+    "line": "how the bronx must feel like...",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "talk",
+   "file": "talk_s07_nycfeel_876856.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "nycfeel",
+   "seed": 876856,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "caption": "how nyc must have felt in 2002...",
+    "scenes": [
+     {
+      "scene": "chinatown",
+      "t": 0.0
+     },
+     {
+      "scene": "plaza",
+      "t": 3.934
+     },
+     {
+      "scene": "park",
+      "t": 7.869
+     },
+     {
+      "scene": "bodega",
+      "t": 11.803
+     },
+     {
+      "scene": "court",
+      "t": 15.738
+     },
+     {
+      "scene": "platform",
+      "t": 19.672
+     }
+    ]
+   },
+   "knobs": {
+    "lead": "chinatown",
+    "borough": "mixed",
+    "time": "mixed",
+    "line": "how nyc must have felt in 2002...",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_nycfeel_787305.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "nycfeel",
+   "seed": 787305,
+   "window": [
+    77.14,
+    100.07
+   ],
+   "plan": {
+    "caption": "how brooklyn must feel like...",
+    "scenes": [
+     {
+      "scene": "bridge",
+      "t": 0.0
+     },
+     {
+      "scene": "park",
+      "t": 3.566
+     },
+     {
+      "scene": "chinatown",
+      "t": 7.102
+     },
+     {
+      "scene": "el",
+      "t": 10.622
+     },
+     {
+      "scene": "court",
+      "t": 14.152
+     },
+     {
+      "scene": "platform",
+      "t": 17.675
+     }
+    ]
+   },
+   "knobs": {
+    "lead": "bridge",
+    "borough": "brooklyn",
+    "time": "mixed",
+    "line": "how brooklyn must feel like...",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_nycfeel_24712.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "nycfeel",
+   "seed": 24712,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "caption": "how nyc must have felt in 2002...",
+    "scenes": [
+     {
+      "scene": "train",
+      "t": 0.0
+     },
+     {
+      "scene": "roof",
+      "t": 3.55
+     },
+     {
+      "scene": "el",
+      "t": 7.146
+     },
+     {
+      "scene": "platform",
+      "t": 10.913
+     }
+    ]
+   },
+   "knobs": {
+    "lead": "train",
+    "borough": "mixed",
+    "time": "mixed",
+    "line": "how nyc must have felt in 2002...",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -2211,10 +2519,10 @@
    ],
    "borough": [
     "brooklyn",
-    "manhattan",
     "queens",
     "bronx",
     "staten",
+    "subway",
     "mixed"
    ],
    "time": [
@@ -2226,8 +2534,10 @@
     "mixed"
    ],
    "line": [
-    "how the bronx must feel like...",
-    "how the bronx must feel in the summer..."
+    "how new york must feel like...",
+    "how nyc must feel like...",
+    "how nyc must have felt in 2002...",
+    "how new york must feel from dusk till 2am..."
    ]
   }
  }
