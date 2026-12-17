@@ -38,12 +38,22 @@
         "kw": "none"
       },
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-17T20:50:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the sky above the sky\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -83,7 +93,17 @@
       "first_comment": "♪ Won't Be the Same Again — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the freeze is where you find out who was listening\n🎧 Won't Be the Same Again – @close__quarters #dataviz #earth #space #maps #rhythm\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
@@ -128,7 +148,17 @@
       "first_comment": "song: Notta Problem by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {},
       "cover_at_ms": 6500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "each lap crosses the equator about 23 degrees further west\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Notta Problem"
       },
@@ -173,7 +203,17 @@
       "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 14000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "pick a half before it starts switching\n🎧 Evil Close Quarters – @close__quarters #dataviz #earth #space #maps #rhythm\n\nstream Evil Close Quarters: link in bio"
       },
@@ -220,7 +260,17 @@
         "kw": "line"
       },
       "cover_at_ms": 6500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "every active satellite, where it was when this was made\nsatellites · satellite tracking · orbits · space\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nNotta Problem is out now. link in bio to stream it"
       },
@@ -267,7 +317,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 12500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the map, one state on every beat\n[us map] [states] [map of the united states] [data visualization]\n🎧 Evil Close Quarters – @close__quarters #dataviz #maps #usa #mapping #datavisualization\n\nlink in bio to stream Evil Close Quarters"
       },
@@ -312,7 +372,17 @@
       "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "one day of the space station, every lap\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Evil Close Quarters: link in bio"
       },
