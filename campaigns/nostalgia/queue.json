@@ -1,23 +1,68 @@
 {
-  "generated_at": "2026-12-17T11:05:20.095388Z",
+  "generated_at": "2026-12-17T20:22:46.539972Z",
   "items": [
     {
-      "id": "4faf6b9c-896f-4ce8-89b5-8e93115bf902",
-      "scheduled_for": "2026-12-17T12:32:00-05:00",
-      "rendered_at": "2026-12-17T11:05:20.095388Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-17/4faf6b9c-896f-4ce8-89b5-8e93115bf902.mp4",
-      "caption": "the pool closed years ago. the lights did not\n🎧 Prologue: Before – @close__quarters #liminalspaces #dreamcore #liminal #nostalgiacore #weirdcore",
+      "id": "7c0d23be-df40-43d0-9ffd-530e96f05957",
+      "scheduled_for": "2026-12-17T18:02:00-05:00",
+      "rendered_at": "2026-12-17T20:22:46.539972Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-17/7c0d23be-df40-43d0-9ffd-530e96f05957.mp4",
+      "caption": "a door with no house. the light is on\n🎧 Talk – @close__quarters #liminalspaces #dreamcore #liminal #nostalgiacore #weirdcore",
       "title": null,
       "parts": {
-        "hook": "hook_08.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.315,
-        "anchor_y": 0.546,
+        "anchor_x": 0.426,
+        "anchor_y": 0.458,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Talk · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {},
+      "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {
+        "instagram": "a door with no house. the light is on\n🎧 Talk – @close__quarters #liminalspaces #dreamcore #liminal #nostalgiacore #weirdcore\n\nstream Talk: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "f01c1248-0ee6-4e0b-8f73-4d15107a0af3",
+      "scheduled_for": "2026-12-17T20:47:00-05:00",
+      "rendered_at": "2026-12-17T20:22:46.539972Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-17/f01c1248-0ee6-4e0b-8f73-4d15107a0af3.mp4",
+      "caption": "the family computer, after dinner, 2003\n🎧 Prologue: Before – @close__quarters #liminalspaces #dreamcore #liminal #nostalgiacore #weirdcore",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.346,
+        "anchor_y": 0.348,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -33,25 +78,60 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "nostalgia_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-402ce932-aec5-4498-a02c-fb837e2ca96e",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T16:12:00-05:00"
-        }
-      ],
+      "cover_at_ms": 9000,
+      "posts": [],
       "captions": {
-        "instagram": "the pool closed years ago. the lights did not\n🎧 Prologue: Before – @close__quarters #liminalspaces #dreamcore #liminal #nostalgiacore #weirdcore\n\nlink in bio to stream Prologue: Before"
+        "instagram": "the family computer, after dinner, 2003\n🎧 Prologue: Before – @close__quarters #liminalspaces #dreamcore #liminal #nostalgiacore #weirdcore\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c88d9e29-d45f-4561-9ef7-6ceb430637af",
+      "scheduled_for": "2026-12-18T12:32:00-05:00",
+      "rendered_at": "2026-12-17T20:22:46.539972Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-17/c88d9e29-d45f-4561-9ef7-6ceb430637af.mp4",
+      "caption": "pick a half before it starts switching\n🎧 Prologue: Before – @close__quarters #liminalspaces #vhs #nostalgiacore #dreamcore #rhythm",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.326,
+        "anchor_y": 0.321,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 13000,
+      "posts": [],
+      "captions": {
+        "instagram": "pick a half before it starts switching\n🎧 Prologue: Before – @close__quarters #liminalspaces #vhs #nostalgiacore #dreamcore #rhythm\n\nlink in bio to stream Prologue: Before"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
