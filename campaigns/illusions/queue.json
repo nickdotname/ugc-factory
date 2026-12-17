@@ -40,9 +40,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7f4d102c-1855-417a-8080-a2976dcac82c",
           "last_error": null,
           "scheduled_for": "2026-12-17T20:20:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "a real solid, no editing tricks. the last beam is cut along the line of sight so it hides its own end\n🎧 Won't Be the Same Again – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
