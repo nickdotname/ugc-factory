@@ -1,63 +1,6 @@
 {
-  "generated_at": "2026-12-17T03:23:38.213259Z",
+  "generated_at": "2026-12-17T11:05:28.257347Z",
   "items": [
-    {
-      "id": "93cbf868-6fd2-4531-ae05-5f3adbe86b6c",
-      "scheduled_for": "2026-12-16T15:11:00-05:00",
-      "rendered_at": "2026-12-16T19:00:20.347091Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-16/93cbf868-6fd2-4531-ae05-5f3adbe86b6c.mp4",
-      "caption": "how computers actually decide things\nmaze algorithm · pathfinding visualization · computer science · algorithms\n🎧 Evil Close Quarters – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.528,
-        "anchor_y": 0.319,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Evil Close Quarters by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 9500,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-0848f19e-7697-4824-a14f-6fefa2cd0244",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T16:50:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "how computers actually decide things\nmaze algorithm · pathfinding visualization · computer science · algorithms\n🎧 Evil Close Quarters – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nEvil Close Quarters is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "eb0280cf-533a-4926-bf35-a40e6d2842d4",
       "scheduled_for": "2026-12-16T19:46:00-05:00",
@@ -163,6 +106,239 @@
       ],
       "captions": {
         "instagram": "the gap at the end is the whole lesson\n🎧 Full Ride – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Full Ride: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "07ba2b37-904b-4af7-b71c-104a96ed1cd3",
+      "scheduled_for": "2026-12-17T12:26:00-05:00",
+      "rendered_at": "2026-12-17T11:05:28.257347Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-17/07ba2b37-904b-4af7-b71c-104a96ed1cd3.mp4",
+      "caption": "rewatch and follow a different one\nmaze algorithm · pathfinding visualization · computer science · algorithms\n🎧 Fixation – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.377,
+        "anchor_y": 0.579,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "fixation",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Fixation, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 12500,
+      "posts": [],
+      "captions": {
+        "instagram": "rewatch and follow a different one\nmaze algorithm · pathfinding visualization · computer science · algorithms\n🎧 Fixation – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Fixation: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "d1b085ef-7ca8-4622-89e9-28e5e336d79f",
+      "scheduled_for": "2026-12-17T14:38:00-05:00",
+      "rendered_at": "2026-12-17T11:05:28.257347Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-17/d1b085ef-7ca8-4622-89e9-28e5e336d79f.mp4",
+      "caption": "same problem. same start. different plans\n[pathfinding] [maze solving] [a star search] [breadth first search] [depth first search]\n🎧 Myth of Sisyphus – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.266,
+        "anchor_y": 0.44,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Myth of Sisyphus by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 6000,
+      "posts": [],
+      "captions": {
+        "instagram": "same problem. same start. different plans\n[pathfinding] [maze solving] [a star search] [breadth first search] [depth first search]\n🎧 Myth of Sisyphus – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nMyth of Sisyphus is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "1f7666b0-cf07-40bf-b728-6ab09d0b85d0",
+      "scheduled_for": "2026-12-17T16:50:00-05:00",
+      "rendered_at": "2026-12-17T11:05:28.257347Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-17/1f7666b0-cf07-40bf-b728-6ab09d0b85d0.mp4",
+      "caption": "big O, but you can hear it\nsorting visualized · algorithms · coding · computer science\n🎧 Suspended – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.36,
+        "anchor_y": 0.526,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Suspended. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 5500,
+      "posts": [],
+      "captions": {
+        "instagram": "big O, but you can hear it\nsorting visualized · algorithms · coding · computer science\n🎧 Suspended – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nlink in bio to stream Suspended"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "a8311e73-e1c5-47fa-b30d-892a4836f475",
+      "scheduled_for": "2026-12-17T19:02:00-05:00",
+      "rendered_at": "2026-12-17T11:05:28.257347Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-17/a8311e73-e1c5-47fa-b30d-892a4836f475.mp4",
+      "caption": "some of these ideas are over 2,000 years old\nprimes · trial division · computer science · algorithm visualization\n🎧 Prologue: Before – @close__quarters #algorithms #math #pi #computerscience #coding",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.605,
+        "anchor_y": 0.299,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 7500,
+      "posts": [],
+      "captions": {
+        "instagram": "some of these ideas are over 2,000 years old\nprimes · trial division · computer science · algorithm visualization\n🎧 Prologue: Before – @close__quarters #algorithms #math #pi #computerscience #coding\n\nstream Prologue: Before: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7078fc48-2003-4d17-9b5d-58a40a757cba",
+      "scheduled_for": "2026-12-17T21:14:00-05:00",
+      "rendered_at": "2026-12-17T11:05:28.257347Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-17/7078fc48-2003-4d17-9b5d-58a40a757cba.mp4",
+      "caption": "the freeze is where you find out who was listening\n🎧 Fixation – @close__quarters #algorithms #computerscience #coding #visualization #rhythm",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.623,
+        "anchor_y": 0.625,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "fixation",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Fixation by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 15000,
+      "posts": [],
+      "captions": {
+        "instagram": "the freeze is where you find out who was listening\n🎧 Fixation – @close__quarters #algorithms #computerscience #coding #visualization #rhythm\n\nFixation is out now. link in bio to stream it"
       },
       "titles": {},
       "status": "pending",
