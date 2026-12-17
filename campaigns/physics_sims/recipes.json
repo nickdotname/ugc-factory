@@ -5640,6 +5640,416 @@
     "other": 0.29
    },
    "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_sides_982992.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "sides",
+   "seed": 982992,
+   "window": [
+    217.23,
+    223.16
+   ],
+   "plan": {
+    "caption": "Evil Close Quarters: pick a side.",
+    "window": [
+     48.75,
+     73.94
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      89
+     ],
+     [
+      "left",
+      89,
+      222
+     ],
+     [
+      "right",
+      222,
+      356
+     ],
+     [
+      "swap2",
+      356,
+      444
+     ],
+     [
+      "swap1",
+      444,
+      489
+     ],
+     [
+      "count",
+      489,
+      533
+     ],
+     [
+      "all",
+      533,
+      756
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "left",
+    "hits": "stems",
+    "lift_db": {
+     "drums": 3.4,
+     "bass": -1.9
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "balls",
+    "palette": "siren",
+    "egg": "left",
+    "script": "choose",
+    "game": "parts",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.6,
+    "bass": 0.77,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_strings_310728.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "strings",
+   "seed": 310728,
+   "window": [
+    79.53,
+    86.55
+   ],
+   "plan": {
+    "land": 14,
+    "doubles": [
+     27,
+     41,
+     67,
+     93,
+     120
+    ],
+    "counts": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32
+    ],
+    "strings": 1046,
+    "layers": [
+     20,
+     53,
+     53,
+     56,
+     264,
+     600
+    ],
+    "snaps": 469,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "ember",
+    "ask": "deep",
+    "start": "right",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.82,
+    "bass": 0.62,
+    "other": 0.49
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "suspended",
+   "file": "suspended_s01_physics_796266.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "physics",
+   "seed": 796266,
+   "window": [
+    18.63,
+    24.78
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rings",
+    "hits": "kick",
+    "palette": "neon",
+    "trail": "short",
+    "hook": "none",
+    "opener": "typed",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.86,
+    "bass": 0.38,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "prologue",
+   "file": "prologue_s09_physics_905343.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "physics",
+   "seed": 905343,
+   "window": [
+    191.79,
+    198.34
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "circle",
+    "hits": "drums",
+    "palette": "neon",
+    "trail": "short",
+    "hook": "none",
+    "rule": "lines",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.72,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_fluid_373986.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "fluid",
+   "seed": 373986,
+   "window": [
+    162.07,
+    172.11
+   ],
+   "plan": {
+    "hook": "which way does the air spin behind a guitar?",
+    "hook_mode": "hold",
+    "trial": true
+   },
+   "knobs": {
+    "obstacle": "guitar",
+    "view": "vorticity",
+    "palette": "inferno",
+    "gust": "kick",
+    "scene": "tunnel",
+    "opener": "typed",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.75,
+    "bass": 0.26,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_fluid_212660.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "fluid",
+   "seed": 212660,
+   "window": [
+    168.55,
+    177.12
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a lab flask to the brim?",
+    "hook_mode": "hold",
+    "trial": true
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "flask",
+    "paint": "candy",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.76,
+    "bass": 0.61,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_stopit_509018.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "stopit",
+   "seed": 509018,
+   "window": [
+    44.33,
+    50.26
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "thing": "bollard",
+    "sky": "golden",
+    "ask": "pause",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.61,
+    "bass": 0.75,
+    "other": 0.67
+   },
+   "lyrics_proven": true,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_stopit_256485.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "stopit",
+   "seed": 256485,
+   "window": [
+    137.81,
+    148.34
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "thing": "crate",
+    "sky": "golden",
+    "ask": "pause",
+    "opener": "count",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.79,
+    "bass": 0.15,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "talk",
+   "file": "talk_s07_marble_877243.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "marble",
+   "seed": 877243,
+   "window": [
+    139.77,
+    145.67
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "animal": "frog",
+    "board": "navy",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.48,
+    "drums": 0.76,
+    "bass": 0.53,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_smoke_893637.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "smoke",
+   "seed": 893637,
+   "window": [
+    200.11,
+    206.04
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "palette": "ember",
+    "snow": "calm",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.65,
+    "bass": 0.77,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_23.mp4"
   }
  ],
  "odds": {

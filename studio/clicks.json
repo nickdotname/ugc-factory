@@ -36,14 +36,16 @@
   "other": 1
  },
  "2026-12-17": {
+  "8bit": 1,
   "ascii": 1,
   "cinema": 1,
-  "direct": 1
+  "direct": 4,
+  "tinycode": 1
  },
  "last": {
   "8bit": {
    "app": "browser",
-   "at": "2026-12-03T20:52:18.885Z"
+   "at": "2026-12-17T10:07:28.976Z"
   },
   "ascii": {
    "app": "browser",
@@ -71,7 +73,7 @@
   },
   "direct": {
    "app": "browser",
-   "at": "2026-12-17T03:29:49.279Z"
+   "at": "2026-12-17T15:45:58.345Z"
   },
   "earth": {
    "app": "browser",
@@ -127,7 +129,7 @@
   },
   "tinycode": {
    "app": "instagram",
-   "at": "2026-12-15T20:54:46.087Z"
+   "at": "2026-12-17T09:42:08.066Z"
   },
   "toon": {
    "app": "browser",
@@ -136,12 +138,13 @@
  },
  "out": {},
  "week": {
+  "8bit": 1,
   "ascii": 3,
   "cinema": 1,
   "cq": 1,
   "date": 1,
   "dc": 1,
-  "direct": 25,
+  "direct": 28,
   "earth": 1,
   "lowpoly": 2,
   "nostalgia": 1,
@@ -150,6 +153,6 @@
   "petri": 1,
   "physics": 3,
   "psy": 1,
-  "tinycode": 4
+  "tinycode": 5
  }
 }
