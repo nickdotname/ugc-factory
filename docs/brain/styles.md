@@ -942,3 +942,7 @@ low-poly: Dylan rejected that look twice).
   (`--full` also saves each frame); `CQ_KNOBS='{"first":"boombox","mode":"decades"}'`.
 - Tests: tests/test_listen.py (devices' spectra, sections on downbeats, decades order, frame size and safe area,
   captions clean, one real frame of every set when bpy is present).
+
+## cs (algorithm.races, samples 2026-12-17, paused)
+
+`studio/cs_video.py` + `studio/csviz/` (core.py: cairo vectors at 1080x1920, Inter + Latin Modern from `fonts/` through Pillow masks, bloom, drifting dot grid, eased motion, kick pulses). 32 beats, question on frame 0, every number computed. Topics: `memory` (if L1 took 1 s: the hierarchy as low-poly slabs, a request falling through, latencies x2e9), `bigo` (curves rescaling, then six lanes racing one log clock at 1 us/op: n^2 11.6 days, 2^n 10^301,016 years), `bsearch` (binary search zooming into a million vs a linear scan). ~50 s a video on 2 cores. Next topics: CPU scheduling, paging, deadlock, cache lines, pipelines, hash tables.

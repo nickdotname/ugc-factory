@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-17: algorithm.races `cs` explainers (memory hierarchy, Big-O race, binary search) drawn with cairo; target paused until Dylan sees the samples. Fonts Inter + Latin Modern added (OFL / GUST).
 
 - 2026-12-17: a model reply the rules reject (judging a guess, code, asks) now becomes a plain thanks + the song line
   instead of leaving the comment unanswered (Dylan: "there are other comments to reply to still"). Only the model's

@@ -139,3 +139,5 @@ In order of expected return:
   stills: get the reel itself and measure its pacing before building (`traps.md`). Paintings: the museum_zoom library.
   It would be a new `topic` for `race_video.py`; sorts as bars sit at 213 a post against paths' 1,431, so a sort
   needs this kind of picture to earn its place.
+- 2026-12-17 (Dylan's reference): a "follow the pink bubble" tracking game: clay-style 3D faces, one blows a bubble, they shuffle, "who's got it?" with a numbered grid, reveal. Fits a play-along account (tests8 / illusions); our own characters, Blender.
+- retro `familiar`: more places (mall atrium, cul-de-sac at dusk, boardwalk, empty arcade, CRT bedroom), better characters and backgrounds, more animation (Dylan 2026-12-17).
