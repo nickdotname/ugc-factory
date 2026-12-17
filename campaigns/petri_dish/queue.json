@@ -38,12 +38,22 @@
         "kw": "line"
       },
       "cover_at_ms": 6500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-17T16:04:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "coloured sand, combed on the beat\nsatisfying sand · sand combing · creative coding\n🎧 Notta Problem – @close__quarters #sandart #satisfying #oddlysatisfying #colorsand #simulation\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -85,7 +95,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 8500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "no paint: every colour is light bouncing inside a film of soap\n[soap bubble colors] [satisfying video] [creative coding]\n🎧 Notta Problem – @close__quarters #soapfilm #thinfilm #physics #satisfying #oddlysatisfying\n\nstream Notta Problem: link in bio"
       },
@@ -130,7 +150,17 @@
       "first_comment": "music: Won't Be the Same Again · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 15000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "pick a half before it starts switching\n🎧 Won't Be the Same Again – @close__quarters #artificiallife #generativeart #satisfying #creativecoding #rhythm\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
@@ -177,7 +207,17 @@
         "kw": "none"
       },
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a dish that puts itself back together\n🎧 Evil Close Quarters – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Evil Close Quarters"
       },
@@ -224,7 +264,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "no hands at the end. just the turning\n[oddly satisfying] [satisfying video] [simulation] [generative art]\n🎧 Won't Be the Same Again – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Won't Be the Same Again: link in bio"
       },
@@ -271,7 +321,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "simulated grain by grain. nothing here is real except the music\n[oddly satisfying] [satisfying video] [simulation] [generative art]\n🎧 Notta Problem – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nNotta Problem is out now. link in bio to stream it"
       },
@@ -318,7 +378,17 @@
         "kw": "line"
       },
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "scooped, swirled or poured: the dish always comes back\noddly satisfying · satisfying video · simulation · generative art\n🎧 Epilogue: Dismissal – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Epilogue: Dismissal"
       },
@@ -363,7 +433,17 @@
       "first_comment": "this one is set to Notta Problem by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "scratch a hole in it and the same rule fills it back in. nothing remembers the old pattern\n🎧 Notta Problem – @close__quarters #turingpattern #reactiondiffusion #generativeart #simulation #mathart\n\nstream Notta Problem: link in bio"
       },
@@ -408,7 +488,17 @@
       "first_comment": "music: Notta Problem · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a drop, then another on top of it, then a straight line through the middle\n🎧 Notta Problem – @close__quarters #marbling #ebru #papermarbling #satisfying #generativeart\n\nNotta Problem is out now. link in bio to stream it"
       },
