@@ -1,116 +1,6 @@
 {
-  "generated_at": "2026-12-17T01:58:59.621945Z",
+  "generated_at": "2026-12-17T03:24:57.593890Z",
   "items": [
-    {
-      "id": "1e8e4862-94da-4aef-ae84-86bf6e15e79b",
-      "scheduled_for": "2026-12-16T19:40:00-05:00",
-      "rendered_at": "2026-12-16T15:30:37.250826Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/1e8e4862-94da-4aef-ae84-86bf6e15e79b.mp4",
-      "caption": "a real solid, no editing tricks. the last beam is cut along the line of sight so it hides its own end\n🎧 Won't Be the Same Again – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d",
-      "title": null,
-      "parts": {
-        "hook": "hook_12.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.75,
-        "anchor_y": 0.475,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Won't Be the Same Again, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 7500,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-7f4d102c-1855-417a-8080-a2976dcac82c",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T20:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "a real solid, no editing tricks. the last beam is cut along the line of sight so it hides its own end\n🎧 Won't Be the Same Again – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d\n\nstream Won't Be the Same Again: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "e478056a-f5e2-4c25-90ce-6a7f5ada6a9e",
-      "scheduled_for": "2026-12-16T20:35:00-05:00",
-      "rendered_at": "2026-12-16T15:30:37.250826Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/e478056a-f5e2-4c25-90ce-6a7f5ada6a9e.mp4",
-      "caption": "the grain inside the letters drifts up, everything else drifts down. that is all it is\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_20.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.462,
-        "anchor_y": 0.423,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Evil Close Quarters by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {},
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-ba9215b3-75d9-4558-bc0c-5ded7df4e066",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T21:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the grain inside the letters drifts up, everything else drifts down. that is all it is\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser\n\nEvil Close Quarters is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "a0e8aa35-37b9-49ab-a71d-860da421d2d9",
       "scheduled_for": "2026-12-16T21:20:00-05:00",
@@ -167,61 +57,6 @@
       "last_error": null
     },
     {
-      "id": "bb6fe479-961b-4806-83bd-dbf73adfa6cf",
-      "scheduled_for": "2026-12-16T21:30:00-05:00",
-      "rendered_at": "2026-12-16T15:30:37.250826Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-16/bb6fe479-961b-4806-83bd-dbf73adfa6cf.mp4",
-      "caption": "nothing in this video moves. only the colours change\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_13.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.652,
-        "anchor_y": 0.332,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 6500,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-8bfeecab-9c80-46cb-8888-0ca22661fdbf",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T22:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "nothing in this video moves. only the colours change\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser\n\nlink in bio to stream Prologue: Before"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "13c6b9d4-f143-4d40-8302-fe052d1477c6",
       "scheduled_for": "2026-12-16T22:25:00-05:00",
       "rendered_at": "2026-12-16T15:30:37.250826Z",
@@ -269,6 +104,51 @@
       ],
       "captions": {
         "instagram": "your eyes ask the shadow where the ball is. the shadow is lying half the time\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #depthperception #creativecoding #brainteaser\n\nstream Prologue: Before: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "d7cb7594-8a88-4bea-bf33-57d99be97fbb",
+      "scheduled_for": "2026-12-17T12:20:00-05:00",
+      "rendered_at": "2026-12-17T03:24:57.593890Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-17/d7cb7594-8a88-4bea-bf33-57d99be97fbb.mp4",
+      "caption": "the gap is the beam length times the square root of three. from the front it is zero\n🎧 Myth of Sisyphus – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.528,
+        "anchor_y": 0.532,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Myth of Sisyphus, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 7000,
+      "posts": [],
+      "captions": {
+        "instagram": "the gap is the beam length times the square root of three. from the front it is zero\n🎧 Myth of Sisyphus – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
       "status": "pending",
