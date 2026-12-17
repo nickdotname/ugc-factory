@@ -377,8 +377,8 @@ def hair_shell(c, name, P, VT, F, rig):
         bump = nt.nodes.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.25
         nt.links.new(w.outputs['Fac'], bump.inputs['Height']); nt.links.new(bump.outputs['Normal'], b.inputs['Normal'])
         mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'
-        mix.inputs['A'].default_value = (*hc, 1); mix.inputs['B'].default_value = (*(min(1, v * 2.2 + 0.01) for v in hc), 1)
-        nt.links.new(w.outputs['Fac'], mix.inputs['Factor']); nt.links.new(mix.outputs['Result'], b.inputs['Base Color'])
+        mix.inputs[6].default_value = (*hc, 1); mix.inputs[7].default_value = (*(min(1, v * 2.2 + 0.01) for v in hc), 1)
+        nt.links.new(w.outputs['Fac'], mix.inputs['Factor']); nt.links.new(mix.outputs[2], b.inputs['Base Color'])
         at = nt.nodes.new('ShaderNodeVertexColor'); at.layer_name = 'solid'
         nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 600.0
         mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; nt.links.new(at.outputs['Color'], mul.inputs[0])
@@ -437,8 +437,8 @@ def hair_cards(c, name, Q, Nv, faces, solid, eye, rig, density=1.0):
     def setup(m, nt, b):
         t = nt.nodes.new('ShaderNodeTexImage'); t.image = im
         mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'; mix.inputs['Factor'].default_value = 1.0
-        mix.inputs['A'].default_value = (*(min(1, v * 1.8 + 0.006) for v in hc), 1)
-        nt.links.new(t.outputs['Color'], mix.inputs['B']); nt.links.new(mix.outputs['Result'], b.inputs['Base Color'])
+        mix.inputs[6].default_value = (*(min(1, v * 1.8 + 0.006) for v in hc), 1)
+        nt.links.new(t.outputs['Color'], mix.inputs[7]); nt.links.new(mix.outputs[2], b.inputs['Base Color'])
         nt.links.new(t.outputs['Alpha'], b.inputs['Alpha'])
         b.inputs['Roughness'].default_value = 0.42
         try: b.inputs['Specular IOR Level'].default_value = 0.3
@@ -510,7 +510,7 @@ def cloth_mat(name, rgb, rough=0.86, fold=0.25, pattern=None):
     def setup(m, nt, b):
         L_ = nt.links.new
         b.inputs['Base Color'].default_value = (*col, 1); b.inputs['Roughness'].default_value = rough
-        try: b.inputs['Sheen Weight'].default_value = 0.35; b.inputs['Specular IOR Level'].default_value = 0.3
+        try: b.inputs['Sheen Weight'].default_value = 0.08; b.inputs['Specular IOR Level'].default_value = 0.25
         except KeyError: pass
         tc_ = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (9.0, 9.0, 3.0)
         L_(tc_.outputs['Object'], mp.inputs['Vector'])
@@ -525,13 +525,13 @@ def cloth_mat(name, rgb, rough=0.86, fold=0.25, pattern=None):
         cr = nt.nodes.new('ShaderNodeMapRange'); cr.inputs['From Min'].default_value = 0.3; cr.inputs['From Max'].default_value = 0.7
         cr.inputs['To Min'].default_value = 0.82; cr.inputs['To Max'].default_value = 1.05; L_(folds.outputs['Fac'], cr.inputs['Value'])
         mul = nt.nodes.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 1.0
-        mul.inputs['A'].default_value = (*col, 1)
+        mul.inputs[6].default_value = (*col, 1)
         if pattern == 'check':
             ck = nt.nodes.new('ShaderNodeTexChecker'); ck.inputs['Scale'].default_value = 60.0
             ck.inputs['Color1'].default_value = (*col, 1); ck.inputs['Color2'].default_value = (*(v * 0.55 for v in col), 1)
-            L_(tc_.outputs['Object'], ck.inputs['Vector']); L_(ck.outputs['Color'], mul.inputs['A'])
+            L_(tc_.outputs['Object'], ck.inputs['Vector']); L_(ck.outputs['Color'], mul.inputs[6])
         cc = nt.nodes.new('ShaderNodeCombineColor'); [L_(cr.outputs['Result'], cc.inputs[j]) for j in range(3)]
-        L_(cc.outputs[0], mul.inputs['B']); L_(mul.outputs['Result'], b.inputs['Base Color'])
+        L_(cc.outputs[0], mul.inputs[7]); L_(mul.outputs[2], b.inputs['Base Color'])
     return _mat(name, setup)
 
 

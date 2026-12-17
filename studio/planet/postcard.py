@@ -224,8 +224,8 @@ def bodega_cat(at, heading=0.0, col=(0.78, 0.45, 0.18)):
     """The bodega cat, loafed on the counter: a body, a head with ears, a tail wrapped round, tabby stripes."""
     m = bpy.data.materials.new('cat'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
     w = nt.nodes.new('ShaderNodeTexWave'); w.inputs['Scale'].default_value = 9.0; w.inputs['Distortion'].default_value = 4.0
-    mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.inputs['A'].default_value = (*col, 1); mix.inputs['B'].default_value = (*(v * 0.45 for v in col), 1)
-    nt.links.new(w.outputs['Fac'], mix.inputs['Factor']); nt.links.new(mix.outputs['Result'], b.inputs['Base Color']); b.inputs['Roughness'].default_value = 0.9
+    mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.inputs[6].default_value = (*col, 1); mix.inputs[7].default_value = (*(v * 0.45 for v in col), 1)
+    nt.links.new(w.outputs['Fac'], mix.inputs['Factor']); nt.links.new(mix.outputs[2], b.inputs['Base Color']); b.inputs['Roughness'].default_value = 0.9
     try: b.inputs['Sheen Weight'].default_value = 0.6
     except KeyError: pass
     parts = []
@@ -293,7 +293,7 @@ def coffee(fr=0):
     """The corner bodega, early. A regular in reading glasses and a short-sleeved shirt mid-sip from the blue-and-white
     deli cup, eyes down at it, steam coming off; behind him the clerk at the register bagging an order, the cat on the
     counter, the signs over the grill, the shelves and the fridges; morning sun in through the door."""
-    sc = setup(); world((0.42, 0.36, 0.3), 0.09)
+    sc = setup(); world((0.42, 0.36, 0.3), 0.09); sc.view_settings.exposure = -2.4
     c = dict(name='regular', male=1, age=56, skin='olive', weight=0.64, hair='short', hairc=(70, 66, 62), top='tank', topc=(142, 150, 120),
              legs='slacks', legc=(48, 46, 50), shoes='leather', beard=True, eyec=(70, 48, 30))
     h = HR.person(c, 'regular'); HR.garment(h, 'shirt', (142, 150, 120), sleeve='short', pattern=None)
@@ -360,13 +360,135 @@ def coffee(fr=0):
     return h
 
 
+def cap(h, rgb=(24, 40, 90), brim_turn=0.0):
+    """A fitted cap: a six-panel dome on the head, a curved brim, a button on top; rides the head bone."""
+    L = h.L; e = (Vector(L['eyeL']) + Vector(L['eyeR'])) / 2
+    cen = e + Vector((0, -0.045, 0.05)); m = mat('cap', color=tuple((v / 255) ** 2.2 for v in rgb), rough=0.92)
+    try: m.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = 0.15
+    except KeyError: pass
+    v, f = [], []
+    R = 0.086; n, rings = 24, 7
+    for j in range(rings + 1):
+        t = j / rings * math.pi / 2
+        for k in range(n):
+            a = 2 * math.pi * k / n
+            v.append((cen.x + R * math.cos(t) * math.cos(a) * 0.92, cen.y + R * math.cos(t) * math.sin(a) * 1.1, cen.z + R * 0.85 * math.sin(t)))
+    for j in range(rings):
+        for k in range(n): f.append((j * n + k, j * n + (k + 1) % n, (j + 1) * n + (k + 1) % n, (j + 1) * n + k))
+    me = bpy.data.meshes.new('cap'); me.from_pydata(v, [], f); me.materials.append(m)
+    for p_ in me.polygons: p_.use_smooth = True
+    dome = bpy.data.objects.new('cap', me); bpy.context.scene.collection.objects.link(dome)
+    bv, bf = [], []
+    for k in range(13):                                                        # the brim: a curved half-moon out front
+        a = math.radians(48 + 84 * k / 12) + brim_turn
+        for rr, zz in ((R * 1.0, 0.0), (R * 1.0 + 0.075, -0.014 - 0.008 * math.sin(math.radians(48 + 84 * k / 12)))):
+            bv.append((cen.x + rr * math.cos(a) * 0.92, cen.y + rr * math.sin(a) * 1.1, cen.z + zz))
+    for k in range(12): bf.append((2 * k, 2 * k + 2, 2 * k + 3, 2 * k + 1))
+    me2 = bpy.data.meshes.new('brim'); me2.from_pydata(bv, [], bf); me2.materials.append(m)
+    brim = bpy.data.objects.new('brim', me2); bpy.context.scene.collection.objects.link(brim)
+    s_ = brim.modifiers.new('s', 'SOLIDIFY'); s_.thickness = 0.004
+    out = [dome, brim]
+    for o in out:
+        vg = o.vertex_groups.new(name='head'); vg.add(list(range(len(o.data.vertices))), 1.0, 'REPLACE')
+        md = o.modifiers.new('arm', 'ARMATURE'); md.object = h.rig
+    if h.hair: h.hair.hide_render = True                                       # the cap sits where the hair would show
+    for o in bpy.data.objects:
+        if o.name.startswith(h.c['name'] + '_cards'): o.hide_render = True
+    return out
+
+
+def slice_mesh(at, fold_axis=(1, 0, 0), size=0.2):
+    """A New York slice folded down the middle: two halves of a long triangle tilted up into a V, cheese and
+    pepperoni on top, the crust's lip at the back."""
+    top = mat('slicetop', tex=slice_tex(), rough=0.35); crust = mat('crust', color=(0.62, 0.38, 0.16), rough=0.7)
+    v, f, uv = [], [], []
+    n = 8; ang = math.radians(38)
+    for i in range(n + 1):
+        t = i / n; half = 0.055 * (1 - t) + 0.004
+        y = -size * t                                                          # the tip towards -y (the mouth end)
+        for sx in (-1, 0, 1):
+            x = sx * half * math.cos(ang); z = abs(sx) * half * math.sin(ang)
+            v.append((x, y, z)); uv.append((0.5 + sx * 0.5 * (1 - t), t))
+    for i in range(n):
+        for j in range(2):
+            a = i * 3 + j; f.append((a, a + 1, a + 4, a + 3))
+    me = bpy.data.meshes.new('slice'); me.from_pydata(v, [], f)
+    uvl = me.uv_layers.new(); uvl.data.foreach_set('uv', np.array([uv[i] for p_ in f for i in p_], np.float32).ravel())
+    me.materials.append(top)
+    for p_ in me.polygons: p_.use_smooth = True
+    o = bpy.data.objects.new('slice', me); bpy.context.scene.collection.objects.link(o)
+    sol = o.modifiers.new('s', 'SOLIDIFY'); sol.thickness = 0.008; sol.offset = -1
+    o.location = at; return o
+
+
+def slice_tex(n=256, seed=2):
+    rs = np.random.RandomState(seed); a = np.ones((n, n, 3), np.float32) * np.array((0.96, 0.78, 0.36))
+    a *= (0.85 + 0.2 * TX.tnoise(rs, n, n, 16))[..., None]
+    yy, xx = np.mgrid[0:n, 0:n]
+    for _ in range(9):
+        x, y = rs.randint(30, n - 30), rs.randint(20, n - 40); r = rs.randint(14, 20)
+        d = (xx - x) ** 2 + (yy - y) ** 2
+        a[d < r * r] = np.array((0.66, 0.16, 0.1)) * (0.85 + 0.15 * rs.rand()); a[(d < r * r) & (d > (r - 3) ** 2)] *= 0.7
+    a[(rs.rand(n, n) > 0.995)] = np.array((0.95, 0.9, 0.7))
+    return np.clip(a, 0, 1)
+
+
+def pizza(fr=0):
+    """The slice shop at night: a kid in a fitted cap at the window counter folding his slice, about to bite; the
+    oven's glow and the menu board behind, the neon in the window, a guy at the register."""
+    sc = setup(); world((0.2, 0.17, 0.2), 0.06)
+    c = dict(name='kid', male=1, age=19, skin='brown', weight=0.42, hair='short', hairc=(14, 12, 10), top='tank', topc=(40, 40, 46),
+             legs='jeans', legc=(40, 50, 80), shoes='sneaker', beard=False, eyec=(50, 34, 22))
+    h = HR.person(c, 'kid'); HR.garment(h, 'hoodie', (48, 52, 60), sleeve='long')
+    cap(h, (20, 30, 70))
+    rb = h.rig.data.bones; head = rb['head'].head_local.copy()
+    # the right hand brings the folded slice to his mouth, the left holds the paper plate low
+    HR.turn(h, 'upperarm01.R', (0, 1, 0), 46); HR.turn(h, 'upperarm01.R', (1, 0, 0), 26)
+    HR.turn(h, 'lowerarm01.R', (1, 0, 0), 82); HR.turn(h, 'lowerarm01.R', (0, 0, 1), 70)
+    HR.turn(h, 'upperarm01.L', (0, 1, 0), -46); HR.turn(h, 'upperarm01.L', (1, 0, 0), 8); HR.turn(h, 'lowerarm01.L', (1, 0, 0), 55); HR.turn(h, 'lowerarm01.L', (0, 0, 1), -20)
+    HR.curl(h, 'R', 0.55, 0.4); HR.curl(h, 'L', 0.2, 0.2)
+    HR.turn(h, 'head', (1, 0, 0), -6); HR.turn(h, 'head', (0, 0, 1), -8)
+    kb = h.mesh.data.shape_keys.key_blocks
+    for k, v in (('open', 0.45), ('browup', 0.2), ('browup2', 0.25), ('smile', 0.1)): kb[k].value = v
+    bpy.context.view_layer.update()
+    pbs = h.rig.pose.bones
+    hand = (pbs['finger2-1.R'].head + pbs['finger1-2.R'].head) / 2
+    mouth = Vector((0, h.L['eyeL'][1] + 0.03, h.L['mouth']))
+    # the slice: held at its crust by the hand, its folded tip up at his open mouth
+    tipdir = (mouth - hand).normalized(); base = mouth - tipdir * 0.19 + Vector((0, 0.0, -0.01))
+    sl = slice_mesh(base, size=0.19)
+    sl.rotation_mode = 'QUATERNION'; sl.rotation_quaternion = Vector((0, -1, 0)).rotation_difference(tipdir)
+    plate_at = (pbs['finger3-1.L'].head + pbs['wrist.L'].head) / 2
+    cylinder((plate_at.x, plate_at.y + 0.03, plate_at.z - 0.01), 0.085, 0.004, mat('plate', color=(0.95, 0.94, 0.9), rough=0.7), n=24, name='plate')
+    # the counter by the window, the shop behind: the oven, the menu board, the register guy, the neon
+    box((-1.4, 0.35, 0.0), (1.4, 0.9, 1.05), mat('pctr', color=(0.55, 0.12, 0.08), rough=0.5), name='pctr')
+    box((-1.42, 0.33, 1.05), (1.42, 0.92, 1.09), mat('pctrtop', color=(0.82, 0.8, 0.74), rough=0.35), name='pctrtop')
+    box((-3.0, -3.6, 0.0), (3.0, -3.5, 3.0), mat('pwall', tex=grime(np.ones((256, 256, 3), np.float32) * np.array((0.85, 0.82, 0.74)), 4, 0.3), rough=0.85), name='pwall')
+    box((-2.2, -3.45, 0.8), (-0.4, -2.6, 1.9), mat('oven', color=(0.35, 0.36, 0.38), rough=0.3, metal=0.6), name='oven')
+    quad((-1.9, -2.59, 1.05), (-0.7, -2.59, 1.05), (-0.7, -2.59, 1.35), (-1.9, -2.59, 1.35), mat('ovenmouth', color=(1, 0.5, 0.2), emit=(1.0, 0.45, 0.15), emit_k=6.0), name='ovenmouth')
+    for k, (txt, fg, bg) in enumerate((('PLAIN SLICE  2.75', (250, 250, 240), (30, 30, 30)), ('PEPPERONI  3.50', (250, 250, 240), (30, 30, 30)), ('GARLIC KNOTS', (250, 220, 80), (30, 30, 30)))):
+        quad((0.3, -3.44, 2.3 - k * 0.32), (2.2, -3.44, 2.3 - k * 0.32), (2.2, -3.44, 2.58 - k * 0.32), (0.3, -3.44, 2.58 - k * 0.32), mat('menu%d' % k, tex=sign_tex(txt, fg, bg), rough=0.5, emit_k=0.8), name='menu')
+    c2 = dict(name='counterman', male=1, age=48, skin='light', weight=0.7, hair='short', hairc=(40, 34, 30), top='tank', topc=(240, 240, 236), legs='slacks', legc=(40, 40, 46), shoes='leather', beard=True)
+    h2 = HR.person(c2, 'counterman', subdiv=0); HR.garment(h2, 'tee', (238, 238, 232), sleeve='short')
+    h2.rig.location = (0.9, -2.3, 0.0); h2.rig.rotation_euler = (0, 0, -0.4)
+    HR.turn(h2, 'upperarm01.R', (0, 1, 0), 40); HR.turn(h2, 'upperarm01.L', (0, 1, 0), -40); HR.turn(h2, 'upperarm01.L', (1, 0, 0), 40); HR.turn(h2, 'lowerarm01.L', (1, 0, 0), 60)
+    neon = mat('neon', color=(1, 0.1, 0.1), emit=(1.0, 0.12, 0.1), emit_k=12.0)
+    for k in range(5):                                                         # a neon tube sign in the window (letters as bars, our own design)
+        box((-0.6 + k * 0.28, 1.4, 1.9), (-0.52 + k * 0.28, 1.42, 2.25), neon, name='neon')
+    area((-1.2, -2.0, 1.4), head, 30, (1.0, 0.55, 0.25), 1.0, spread=60)        # the oven's glow on his face
+    area((1.4, 1.6, 2.4), head, 70, (1.0, 0.86, 0.7), 0.9, spread=40)          # the shop's warm key
+    area((0.0, 1.6, 1.9), head, 12, (1.0, 0.25, 0.25), 1.2)                     # the neon behind the camera
+    camera(Vector((-0.55, 1.6, 1.62)), head + Vector((0.03, 0.05, -0.16)), lens=46, focus=head + Vector((0, 0.08, -0.03)), fstop=2.0)
+    return h
+
+
 def _checker(n=64):
     a = np.zeros((n, n, 3), np.float32); yy, xx = np.mgrid[0:n, 0:n]
     a[:] = np.where((((xx // (n // 2)) + (yy // (n // 2))) % 2 == 0)[..., None], np.array((0.82, 0.8, 0.76)), np.array((0.12, 0.12, 0.13)))
     return a
 
 
-MOMENTS = {'coffee': coffee}
+MOMENTS = {'coffee': coffee, 'pizza': pizza}
 
 
 def main():
