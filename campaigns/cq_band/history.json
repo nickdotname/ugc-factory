@@ -5554,8 +5554,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-c85a0cef-6e22-4367-be11-ae11d3b4afec",
+      "post_ids": {
+        "close_quarters_ig": "igo-c85a0cef-6e22-4367-be11-ae11d3b4afec"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
