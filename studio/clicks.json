@@ -39,7 +39,8 @@
   "8bit": 1,
   "ascii": 1,
   "cinema": 1,
-  "direct": 4,
+  "direct": 5,
+  "petri": 1,
   "tinycode": 1
  },
  "last": {
@@ -73,7 +74,7 @@
   },
   "direct": {
    "app": "browser",
-   "at": "2026-12-17T15:45:58.345Z"
+   "at": "2026-12-17T20:09:53.927Z"
   },
   "earth": {
    "app": "browser",
@@ -113,7 +114,7 @@
   },
   "petri": {
    "app": "instagram",
-   "at": "2026-12-15T11:56:24.903Z"
+   "at": "2026-12-17T19:56:18.262Z"
   },
   "physics": {
    "app": "browser",
@@ -144,13 +145,13 @@
   "cq": 1,
   "date": 1,
   "dc": 1,
-  "direct": 28,
+  "direct": 29,
   "earth": 1,
   "lowpoly": 2,
   "nostalgia": 1,
   "notes": 1,
   "other": 7,
-  "petri": 1,
+  "petri": 2,
   "physics": 3,
   "psy": 1,
   "tinycode": 5

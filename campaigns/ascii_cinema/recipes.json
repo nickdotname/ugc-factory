@@ -3033,6 +3033,133 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "talk",
+   "file": "talk_s05_sides_256957.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "sides",
+   "seed": 256957,
+   "window": [
+    102.59,
+    110.46
+   ],
+   "plan": {
+    "caption": "Talk: pick a side.",
+    "window": [
+     103.65,
+     129.22
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      59
+     ],
+     [
+      "left",
+      59,
+      177
+     ],
+     [
+      "right",
+      177,
+      295
+     ],
+     [
+      "swap2",
+      295,
+      413
+     ],
+     [
+      "swap1",
+      413,
+      472
+     ],
+     [
+      "count",
+      472,
+      531
+     ],
+     [
+      "all",
+      531,
+      766
+     ]
+    ],
+    "sides": [
+     "lows",
+     "highs"
+    ],
+    "egg": "right",
+    "hits": "project",
+    "lift_db": {
+     "lows": -0.9,
+     "highs": 5.8
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "cinema",
+    "palette": "starry",
+    "egg": "right",
+    "script": "go",
+    "game": "filter",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.85,
+    "bass": 0.83,
+    "other": 0.45
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_cover_62552.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "cover",
+   "seed": 62552,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": {
+    "window": [
+     42.02,
+     57.45
+    ],
+    "piece": "fuji_red",
+    "band": false,
+    "trial": false,
+    "title": "Fine Wind, Clear Morning (Red Fuji)",
+    "artist": "Katsushika Hokusai",
+    "year": "early 1830s",
+    "source": "The Cleveland Museum of Art",
+    "licence": "CC0 (Cleveland Museum of Art Open Access)",
+    "page": "https://clevelandart.org/art/1930.189"
+   },
+   "knobs": {
+    "scene": "fuji_red",
+    "opener": "typed",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
