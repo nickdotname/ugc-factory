@@ -40,18 +40,18 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-17T20:20:00-05:00"
         }
       ],
       "captions": {
         "instagram": "a real solid, no editing tricks. the last beam is cut along the line of sight so it hides its own end\n🎧 Won't Be the Same Again – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -146,7 +146,17 @@
       "first_comment": "♪ Full Ride — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the pattern repeats every few centimetres, except where the shape is. that one difference is what your eyes turn into depth\n🎧 Full Ride – @close__quarters #magiceye #stereogram #opticalillusion #hiddenimage #3dart\n\nlink in bio to stream Full Ride"
       },
