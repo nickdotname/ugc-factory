@@ -264,29 +264,32 @@ def run(dry=False, now=None):
     key = os.environ.get('OPENAI_API_KEY'); ai_sent = 0
     s = load_state(); prune(s, now); titles = song_titles(); sent_total = 0; live = set(); pages = page_tokens()
     read_accounts = read_posts = read_comments = 0; skipped = []     # for the one-line summary the publish log shows
+    shared_dead = False                                              # the shared IG_TOKEN was refused this run
     for account, (uid, handle) in ACCOUNTS.items():
         own = TOKENS.get(account)
         if uid in pages: token, own = pages[uid], 'IG_PAGE_TOKENS'
         else: token = os.environ.get(own) if own else shared
         if not token: print('no %s; skipping %s' % (own, handle)); skipped.append(handle); continue
+        if not own and shared_dead: skipped.append(handle); continue        # the shared token can't: don't ask again this run
         try:
             media = graph('GET', '%s/media' % uid, token, fields='id,comments_count,timestamp,caption', limit=25).get('data', [])
         except NoPermission as exc:
             print('no permission to read %s: %s\n-> the %s needs instagram_manage_comments' % (handle, exc, own or 'IG_TOKEN'))
             skipped.append(handle)
-            if own: continue                # its own token: the others are unaffected
-            break
+            if not own: shared_dead = True  # every account on the shared token is skipped; own-token pages still run
+            continue
         except Exception as exc:
             print('could not read %s: %s' % (handle, exc)); skipped.append(handle); continue
         read_accounts += 1; read_posts += len(media)
-        budget = min(PER_RUN, room(s, account, now))
+        budget = min(PER_RUN, room(s, account, now)); blocked = False
         for m in media:
             mid, n = str(m['id']), int(m.get('comments_count') or 0)
             if now - when(m['timestamp']) > POST_AGE or n == 0 or s['seen'].get(mid) == n: continue
             try:
                 comments = graph('GET', '%s/comments' % mid, token, fields='id,text,username,timestamp,replies{username}', limit=50).get('data', [])
             except NoPermission as exc:
-                print('no permission to read comments on %s: %s\n-> the IG_TOKEN needs instagram_manage_comments' % (handle, exc)); return sent_total
+                print('no permission to read comments on %s: %s\n-> the %s needs instagram_manage_comments' % (handle, exc, own or 'IG_TOKEN'))
+                skipped.append(handle); shared_dead = shared_dead or not own; break     # this account only (2026-12-17: it used to stop every page)
             except Exception as exc:
                 print('could not read comments on %s %s: %s' % (handle, mid, exc)); continue
             read_comments += len(comments)
@@ -317,12 +320,14 @@ def run(dry=False, now=None):
                 else:
                     try: graph('POST', '%s/replies' % cid, token, message=text)
                     except NoPermission as exc:
-                        print('no permission to reply on %s: %s\n-> the IG_TOKEN needs instagram_manage_comments' % (handle, exc)); save(s, dry); return sent_total
+                        print('no permission to reply on %s: %s\n-> the %s needs instagram_manage_comments' % (handle, exc, own or 'IG_TOKEN'))
+                        skipped.append(handle); shared_dead = shared_dead or not own; blocked = True; break
                     except Exception as exc:
                         print('could not reply on %s: %s' % (handle, exc)); continue
                     print('%s: answered a %s comment with %r' % (handle, 'song' if kind == 'song' else 'regular', text))
                     s['sent'].setdefault(account, []).append(now.isoformat())
                 s['done'][cid] = now.isoformat(); budget -= 1; sent_total += 1
+            if blocked: break
             if not held: s['seen'][mid] = n
         live.update(str(m['id']) for m in media)
     if live: s['seen'] = {k: v for k, v in s['seen'].items() if k in live}   # posts that dropped out of the last 25

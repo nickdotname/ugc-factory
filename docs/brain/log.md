@@ -2,6 +2,10 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-17: replies.py no longer stops every page when the shared IG_TOKEN is refused (it lacks
+  instagram_manage_comments): it skips the shared-token pages and still reads/answers the pages on their own tokens
+  (8bit.tests, algorithm.races, the notes pages, what.if.town...). Model replies start once OPENAI_API_KEY is set.
+
 - 2026-12-17: nyc.daily.aesthetic posts only postcards (Dylan: "I want NYC to just be posting this type of content... good
   enough for now, let's continue to improve"): style `postcard` (studio/postcard_render.py) draws 4-5 checked moments
   (READY: train7, coffee, busker, dominoes, rooftop) at 540x960, cut on beats under "how new york must feel like...".
