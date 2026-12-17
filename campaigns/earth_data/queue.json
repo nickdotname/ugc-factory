@@ -97,9 +97,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9eee9416-9621-445d-9fd5-7f6fa83fd60d",
           "last_error": null,
           "scheduled_for": "2026-12-17T22:12:30-05:00"
         }
@@ -108,7 +108,7 @@
         "instagram": "the freeze is where you find out who was listening\n🎧 Won't Be the Same Again – @close__quarters #dataviz #earth #space #maps #rhythm\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
