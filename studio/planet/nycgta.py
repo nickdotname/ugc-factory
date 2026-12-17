@@ -32,7 +32,7 @@ TICKS = []        # f(t) called every frame
 STATIC = []       # meshes whose vertex colours are baked once the scene is built
 ENV = dict(amb=np.array([0.3, 0.3, 0.4]), up=np.array([0.2, 0.2, 0.3]), sun=None, fog=(0.1, 0.1, 0.15), f0=20.0, f1=140.0, glow=1.0, lit=0.4, wet=True, snow=False, lampk=1.0)
 ROOFS, STOOPS = [], []   # roofs (lot, top) a camera can stand on; stoops (x, y, z, heading) people can sit on
-FRONTS, BLOCKS, HYDRANTS = [], [], []   # building fronts (x, side), blocks (y0, y1), hydrants (x, y): where an event's decorations go
+FRONTS, BLOCKS, HYDRANTS, PEDS = [], [], [], []   # building fronts (x, side), blocks (y0, y1), hydrants (x, y): where an event's decorations go
 _IMG, _MAT = {}, {}
 FOGN = []         # (map range node, fog colour node) of every material, set per scene
 GLOWN = []        # (scale node, strength) of the self-lit part of every lit material, set per shot
@@ -341,6 +341,88 @@ def ped_data(name):
     return _PED[name]
 
 
+# ================================================================================================= motion capture
+# Real people's movement (CMU mocap, studio/planet/mocap.py bakes it; credits in peds/anim/CREDITS.md). A clip is stored
+# body-free (world rotations of the trunk, world directions of the limbs, the hips' path in leg lengths); `solve` fits
+# it to one body's own rest pose once (direction matching from the hips out, so a long-legged and a short body both
+# plant their feet), and `pose` sets a ped's bones from it, between frames.
+ANIM = os.path.join(PEDDIR, 'anim')
+MOCAP = os.environ.get('CQ_NYC_MOCAP', '1') != '0'
+_CLIP, _FIT, ANK = {}, {}, {}
+FRAME_B = ['hips', 'spine', 'chest', 'neck', 'head']
+DIR_B = ['shoulder.L', 'upperarm.L', 'forearm.L', 'hand.L', 'shoulder.R', 'upperarm.R', 'forearm.R', 'hand.R', 'thigh.L', 'shin.L', 'foot.L', 'thigh.R', 'shin.R', 'foot.R']
+
+
+def clips(kind):
+    """The baked clips of a kind (walk, idle, talk, wave, dance), by name."""
+    try: idx = json.load(open(os.path.join(ANIM, 'index.json')))
+    except (OSError, ValueError): return []
+    return sorted(k for k, v in idx.items() if v['kind'] == kind)
+
+
+def clip(name):
+    if name not in _CLIP:
+        d = np.load(os.path.join(ANIM, name + '.npz'))
+        _CLIP[name] = dict(rot=d['rot'].astype(np.float64), dir=d['dir'].astype(np.float64), root=d['root'].astype(np.float64), kind=str(d['kind']),
+                           cycles=int(d['cycles']) if 'cycles' in d.files else 1, dist=float(d['dist']) if 'dist' in d.files else 0.0,
+                           speed=float(d['speed']) if 'speed' in d.files else 0.0, fps=int(d['fps']))
+    return _CLIP[name]
+
+
+def fit(name, body):
+    """The clip's frames as this body's bone rotations (XYZ eulers) and its hips' offset (in the hips bone's own space)."""
+    key = (name, body)
+    if key in _FIT: return _FIT[key]
+    c = clip(name); D = _PED[body]; arm = D['arm']; bones = D['bones']
+    rest = {b: arm.bones[b].matrix_local.to_quaternion() for b in bones}
+    par = {b: (arm.bones[b].parent.name if arm.bones[b].parent else None) for b in bones}
+    order = [b for b in bones]                                                  # baked in hierarchy order (parents first)
+    n = len(c['rot']); E = np.zeros((n, len(bones), 3)); prev = {}; ANK[key] = []
+    hd = {b: arm.bones[b].head_local.copy() for b in bones}
+    from mathutils import Quaternion
+    for f in range(n):
+        W = {}
+        for b in order:
+            p = par[b]
+            W0 = (W[p] @ (rest[p].inverted() @ rest[b])) if p else rest[b]
+            if b in FRAME_B:
+                q = c['rot'][f, FRAME_B.index(b)]; Wb = Quaternion((q[0], q[1], q[2], q[3])).normalized() @ rest[b]
+            elif b in DIR_B:
+                d = Vector(c['dir'][f, DIR_B.index(b)]).normalized(); y0 = W0 @ Vector((0, 1, 0))
+                if b.startswith('forearm') and c['kind'] == 'walk':              # the recorded elbows pump up to 90 degrees: walking arms hang looser
+                    up_ = Vector(c['dir'][f, DIR_B.index(b.replace('forearm', 'upperarm'))]).normalized(); a_ = up_.angle(d)
+                    if a_ > math.radians(42): d = up_.slerp(d, math.radians(42) / a_)
+                if b.startswith('hand'):                                          # the wrist follows the forearm (no flapping hands)
+                    d = (W[par[b]] @ Vector((0, 1, 0))).slerp(d, 0.3)
+                Wb = y0.rotation_difference(d) @ W0
+            else: Wb = W0
+            W[b] = Wb
+            e = (W0.inverted() @ Wb).to_euler('XYZ', prev[b]) if b in prev else (W0.inverted() @ Wb).to_euler('XYZ')
+            prev[b] = e; E[f, bones.index(b)] = tuple(e)
+        if c['kind'] == 'walk':                                                  # where the ankles are in this pose (the hips at their recorded height)
+            H = {'hips': hd['hips'] + Vector((c['root'][f, 0] * D['leg'], 0.0, c['root'][f, 2] * D['leg']))}
+            for b in order[1:]:
+                p = par[b]; H[b] = H[p] + W[p] @ (rest[p].inverted() @ (hd[b] - hd[p]))
+            ANK[key].append([tuple(H['foot.L']), tuple(H['foot.R'])])
+    hipq = rest['hips'].inverted()
+    R = c['root'] * D['leg']; dist = 0.0
+    if c['kind'] == 'walk':
+        # Root motion from the feet (foot locking): pose the body in place, find the planted foot each frame (the
+        # lower ankle) and move the body so that foot stays put. Then the body's path is exactly what this body's own
+        # legs cover, the loop's distance is the gait's (per cycle), and the forward surge within a step is kept.
+        ank = np.array(ANK[key])                                               # (n, 2, 3), from the solve's own forward kinematics
+        Dy = np.zeros(n)
+        for f in range(1, n + 1):
+            k = f % n; j = f - 1
+            pl = 0 if ank[j, 0, 2] < ank[j, 1, 2] else 1                         # planted: the lower ankle
+            step = -(ank[k, pl, 1] - ank[j, pl, 1])
+            if f < n: Dy[f] = Dy[f - 1] + step
+            else: dist = (Dy[n - 1] + step) / c['cycles']
+        R = R.copy(); R[:, 1] = Dy - np.arange(n) / n * dist * c['cycles']
+    L = np.array([tuple(hipq @ Vector(tuple(r))) for r in R])
+    _FIT[key] = (E, L, dist); return _FIT[key]
+
+
 class Ped:
     """One person in the street: an armature object (its own pose) driving a copy of the baked mesh."""
 
@@ -366,12 +448,27 @@ class Ped:
         if self.rig.pose is None: bpy.context.view_layer.update()
         self.pb = {b: self.rig.pose.bones[b] for b in D['bones']}
         for p in self.pb.values(): p.rotation_mode = 'XYZ'
-        MOVERS.append((self.mesh, (0, 0, 1.0), self.rig))
+        MOVERS.append((self.mesh, (0, 0, 1.0), self.rig)); PEDS.append(self)
         self.ph = random.random() * 6.28
+        rr = random.Random(hash((name, self.ph)))
+        W_, I_, T_, Dn = clips('walk'), clips('idle'), clips('talk'), clips('dance')
+        slow = [w for w in W_ if 'slow' in w or 'cool' in w]
+        self.mo = dict(walk=(rr.choice(slow) if name == 'oldlady' and slow else rr.choice(W_)) if (MOCAP and W_) else None,
+                       idle=rr.choice(I_) if (MOCAP and I_) else None, talk=rr.choice(T_) if (MOCAP and T_) else None,
+                       dance=rr.choice(Dn) if (MOCAP and Dn) else None, rate=rr.uniform(0.9, 1.1), off=rr.uniform(0, 30))
         if ENV.get('event') == 'blackout' and random.random() < 0.4:           # a phone's torch or a flashlight
             CORONAS.append(dict(obj=self.rig, off=(-0.28, 0.32, 1.05), col=(1.0, 0.97, 0.88), size=0.55, kind='head'))
 
     ARM = 0.62          # the baked mesh stands in an A-pose: the arms come down this much to hang
+
+    def play(self, name, x, loop=True):
+        """Pose from a mocap clip at frame x (a float: between frames is blended; it loops)."""
+        E, L, _d = fit(name, self.name); n = len(E)
+        x = x % n if loop else min(max(x, 0.0), n - 1.001); i = int(x); j = (i + 1) % n; w = x - i
+        e = E[i] * (1 - w) + E[j] * w; l = L[i] * (1 - w) + L[j] * w
+        for k, b in enumerate(_PED[self.name]['bones']):
+            self.pb[b].rotation_euler = tuple(e[k])
+        self.pb['hips'].location = tuple(l)
 
     def arms(self, l=(0, 0, 0), r=(0, 0, 0)):
         self.pb['upperarm.L'].rotation_euler = (l[0], l[1], l[2] - self.ARM)
@@ -388,6 +485,9 @@ class Ped:
         base = {'oldlady': (1.05, 0.82, 0.45, 0.6, 0.12), 'suit': (1.55, 0.98, 0.8, 0.8, 0.04), 'jogger': (1.6, 1.0, 1.0, 1.0, 0.05),
                 'hoodie': (1.45, 0.9, 1.05, 1.2, 0.03), 'officer': (1.4, 0.86, 0.7, 0.8, 0.0)}.get(self.name, (1.42, 0.92, 0.9, 1.0, 0.03))
         st, cad, arm, bob, lean = base
+        if self.mo.get('walk'):                                                 # the recorded walk: its stride (per gait cycle) and its speed
+            c = clip(self.mo['walk']); st = fit(self.mo['walk'], self.name)[2]          # this body's own stride on this walk (foot-locked)
+            cad = c['cycles'] * c['fps'] / len(c['rot']) * r.uniform(0.95, 1.05)        # its recorded cadence
         self.g = dict(stride=st * r.uniform(0.92, 1.08) * self.rig.scale[0], cad=cad * r.uniform(0.92, 1.08), arm=arm * r.uniform(0.85, 1.15),
                       bob=bob * r.uniform(0.8, 1.2), lean=lean + r.uniform(-0.02, 0.03), swayk=r.uniform(0.7, 1.3))
         return self.g
@@ -399,6 +499,10 @@ class Ped:
         swinging leg and drops on its side; the chest turns against it, the head holds still; arms swing from the
         shoulder opposite the legs, the elbows bending as they come forward."""
         g = getattr(self, 'g', None) or self.gait()
+        if self.mo.get('walk'):                                                 # mocap: u counts gait cycles; the clip holds `cycles` of them
+            c = clip(self.mo['walk']); n = len(c['rot'])
+            self.play(self.mo['walk'], (u / c['cycles']) * n)
+            return
         P = self.pb; L_ = _PED[self.name]['leg'] * self.rig.scale[0]
         A = math.asin(min(0.7, 0.3 * g['stride'] / L_))
         def leg(v):
@@ -436,14 +540,18 @@ class Ped:
         self.arms((0.5, 0, 0.1), (0.5, 0, -0.1)); P['forearm.L'].rotation_euler = (0.9, 0, 0); P['forearm.R'].rotation_euler = (0.9, 0, 0)
 
     def talk(self, t, ph=0.0):
-        """Standing and talking: weight on one leg, a hand gesturing on the words, the head nodding."""
+        """Standing and talking: a recorded conversation (explaining with the hands)."""
+        if self.mo.get('talk'):
+            self.play(self.mo['talk'], (t * self.mo['rate'] + self.mo['off'] + ph * 3) * 30.0); return
         self.idle(t, ph); P = self.pb; k = max(0.0, math.sin(t * 2.3 + ph)) ** 2
         P['upperarm.R'].rotation_euler = (0.5 + 0.5 * k, 0, self.ARM - 0.2); P['forearm.R'].rotation_euler = (1.0 + 0.4 * math.sin(t * 5 + ph), 0, 0)
         P['head'].rotation_euler = (0.08 * math.sin(t * 3.1 + ph), 0.1 * math.sin(t * 0.9 + ph), 0)
 
     def idle(self, t, ph=0.0):
-        """Standing: the weight shifts from leg to leg every few seconds (that hip out, the other knee loose), a slow
-        breath, the head looking about."""
+        """Standing: a recorded person waiting (weight shifts, looking about, hands moving), each ped at its own place
+        in its own clip; without mocap the procedural stand below."""
+        if self.mo.get('idle'):
+            self.play(self.mo['idle'], (t * self.mo['rate'] + self.mo['off'] + ph * 3) * 30.0); return
         P = self.pb; w = math.sin(t * 0.45 + ph); s = math.sin(t * 1.3 + ph)
         for b in P.values(): b.rotation_euler = (0, 0, 0)
         P['hips'].location = (0.025 * w, -0.01 * abs(w), 0); P['hips'].rotation_euler = (0, 0.05 * w, 0.04 * w)
@@ -455,7 +563,7 @@ class Ped:
         P['head'].rotation_euler = (0.05 * math.sin(t * 0.7 + ph), 0.35 * math.sin(t * 0.33 + ph) ** 3, 0)
 
     def phone(self, side='R'):
-        P = self.pb
+        P = self.pb; P['shoulder.' + side].rotation_euler = (0, 0, 0); P['hand.' + side].rotation_euler = (0.3, 0, 0)
         P['upperarm.' + side].rotation_euler = (1.15, 0, 0.1 if side == 'R' else -0.1)
         P['forearm.' + side].rotation_euler = (2.2, 0, 0)
 
@@ -526,6 +634,8 @@ class Ped:
         self.breathe(t, ph)
 
     def dance(self, t, bp, ph=0.0):
+        if self.mo.get('dance'):
+            self.play(self.mo['dance'], (t + self.mo['off'] + ph * 3) * 30.0); return
         P = self.pb; b = math.sin(2 * math.pi * bp)
         P['hips'].location = (0, 0, -0.04 * abs(b))
         P['thigh.L'].rotation_euler = (0.2 * abs(b), 0, 0); P['thigh.R'].rotation_euler = (0.2 * abs(b), 0, 0)
@@ -644,7 +754,7 @@ def scene(name, boroughs, times=('night', 'sunset'), shots=('a',)):
 
 def clear():
     for o in list(bpy.context.scene.collection.objects): bpy.data.objects.remove(o, do_unlink=True)
-    for L_ in (LAMPS, CORONAS, MOVERS, TICKS, STATIC, ROOFS, STOOPS, FRONTS, BLOCKS, HYDRANTS): L_.clear()
+    for L_ in (LAMPS, CORONAS, MOVERS, TICKS, STATIC, ROOFS, STOOPS, FRONTS, BLOCKS, HYDRANTS, PEDS): L_.clear()
 
 
 TIMES = {   # the light of a shot: ambient and sky light baked into the vertices, the sun, the haze, the sky, how many rooms
@@ -739,6 +849,7 @@ def main():
             clear()
             if seg.get("layout"): _MAT.clear(); _IMG.clear()                                  # textures drawn lazily take dice from r: a shared layout must draw them again to come out the same
             r = random.Random('%s-%s-%s' % (plan['seed'], seg['scene'], lkey) + ('' if not attempt else '-%d' % attempt))
+            random.seed('%s-%s-%s-%d' % (plan['seed'], seg['scene'], lkey, attempt))         # the peds' own dice (phase, clip) too
             ENV['boro'] = seg.get('boro') or 'manhattan'; ENV['station'] = seg.get('station'); ENV['inside'] = False
             ENV['hood'] = seg.get('hood'); ENV['bullet'] = seg.get('bullet'); ENV['event'] = seg.get('event') or 'none'
             ENV['season'] = seg.get('season'); ENV['crowd'] = float(seg.get('crowd') or 1.0)
@@ -780,6 +891,11 @@ def main():
                 else: light_obj_root(o, root, off)
             ct = (float(seg['cam0']) + (t - seg['t0']) * float(seg.get('camk', 1.0))) if seg.get('cam0') is not None else lt
             loc, look = shot_cam(ct)
+            for pd in PEDS:                                                     # a passer-by brushing the lens (inside 1.4 m, in front) is not drawn
+                if pd.rig.parent is not None or pd is getattr(getattr(S['cam'], 'w', None), 'p', None): continue
+                d_ = pd.rig.location + Vector((0, 0, 1.0)) - loc
+                near_ = d_.length < 1.4 and d_.dot(look - loc) > 0
+                if near_ != pd.mesh.hide_render: pd.mesh.hide_render = near_
             if seg.get('dive') and t - seg['t0'] < float(seg['dive']):       # the dive from the map down to the street
                 loc, look = dive(loc, look, (S['player'](lt) if S.get('player') else loc), (t - seg['t0']) / float(seg['dive']))
             cam.location = loc; cam.rotation_quaternion = (look - loc).to_track_quat('-Z', 'Y')
@@ -1237,8 +1353,9 @@ def signal(x, y, arm_dir, length, state='green', face=(0, -1)):
 def street_blade(mb, x, y, z, name, along):
     sg = M(('blade', name), lambda: TX.sign(name, (255, 255, 255), (20, 110, 60), w=128, h=24, border=(230, 230, 230)), mode='lit')
     ax, ay = along
-    for s in (1, -1):
-        p0 = (x - ax * 0.9, y - ay * 0.9, z); p1 = (x + ax * 0.9, y + ay * 0.9, z)
+    for s in (1, -1):                                                           # two faces a centimetre apart: each side reads the right way round
+        ox, oy = -ay * 0.012 * s, ax * 0.012 * s
+        p0 = (x - ax * 0.9 + ox, y - ay * 0.9 + oy, z); p1 = (x + ax * 0.9 + ox, y + ay * 0.9 + oy, z)
         q = [p0, p1, (p1[0], p1[1], z + 0.24), (p0[0], p0[1], z + 0.24)]
         if s < 0: q = [q[1], q[0], q[3], q[2]]
         mb.poly(q, sg, ((0, 0), (1, 0), (1, 1), (0, 1)))
@@ -3172,6 +3289,7 @@ def build_lineup(r, tname, shot=None):
         p = Ped(n, loc=(-5.5 + k * 1.0, 2.0, 0), heading=math.pi); peds.append(p)
     def tick(t, kick, bp):
         for k, p in enumerate(peds):
+            if os.environ.get('LMODE'): p.mo[os.environ['LMODE'].split(':')[0]] = os.environ['LMODE'].split(':')[1] if ':' in os.environ['LMODE'] else p.mo.get(os.environ['LMODE']); getattr(p, os.environ['LMODE'].split(':')[0])(t, k) if not os.environ['LMODE'].startswith('walk') else p.walk(t * 0.9 + k * 0.17); continue
             if k % 3 == 0: p.walk(t * 6 + k)
             elif k % 3 == 1: p.idle(t, k); p.phone()
             else: p.idle(t, k); p.wave(t)

@@ -98,3 +98,46 @@ the platform scene is underground.
 
 Still weak: Christmas bulbs read small at 360 x 640; the street blades show mirrored text from behind; a passer-by
 sometimes walks close in front of the follow camera; signal heads stay lit (their glow goes) in a blackout.
+
+## Pass 8: real motion capture (2026-12-17)
+
+Dylan on the eight samples: "This is closer but the walking is still messed up and the animation could be better ...
+it's still incredibly amateur." The procedural walk (passes 5-6) could not get there, so people now move with recorded
+motion.
+
+**What the research said** (sources looked at: Blender's GSoC mocap retargeting tool (`retarget.py`, Benjy Cook) and
+its manual, MakeWalk (MakeHuman's BVH retargeter), the MTA wiki's GTA San Andreas animation groups, Rune Skovbo
+Johansen's thesis on semi-procedural locomotion, the "distance matching" threads on the Unreal forums, and the SIGGRAPH
+2021 talk "The Right Foot in the Wrong Place"):
+- **Retargeting between rigs** is done by matching what the bones *do*, not their numbers. The trunk (hips, spine,
+  chest, neck, head) copies the source's world rotation relative to standing; each limb bone is turned so it points
+  where the source bone points, working out from the hips. This copes with different rest poses (CMU's T-pose against
+  our A-pose) and proportions. Twist is left out, which is invisible at our resolution.
+- **Foot sliding** comes from the body moving at a speed the legs don't cover. Games fix it in one of two ways: drive
+  the body by the animation's root motion, or drive the animation's phase by the distance the body moves ("distance
+  matching", cadence = speed / stride). We do both. The stride is measured on *this body's* retargeted legs: pose it in
+  place, find the planted (lower) ankle each frame, and move the body so that ankle stays put. That gives the loop's
+  distance and the small forward surge within each step. The planted ankle then stays within ~1-2 cm over a whole stance.
+- **What made GTA III/VC/SA crowds read** (the San Andreas animation groups): each ped type has its own walk set (old
+  people, gang walks, women, fat, "pro" walks), idles, chat clips and gestures. Clips are blended (walk -> stop -> idle,
+  turning), playback speed follows ground speed, and every ped starts at a random phase. Variety comes from many clips
+  per role, not from procedural noise.
+- **Data**: CMU (free for commercial use) has plenty of walks, standing, conversation and waving. Quaternius' Universal
+  Animation Library (CC0) is the obvious next source, but itch/opengameart can't be reached from here (backlog: a
+  workflow_dispatch job to pull it into a release). Bandai Namco's set, AMASS and LAFAN1 are non-commercial and Mixamo
+  needs a login, so none of them is used.
+
+**Built**: `studio/planet/mocap.py` (pure numpy: BVH parser, forward kinematics, clip extraction) bakes 15 clips into
+`studio/planet/peds/anim/*.npz` (~0.5 MB): 10 walks (each two whole gait cycles cut on left heel strikes from the
+steadiest straight stretch, so they loop), 2 idles and a conversation (calm stretches chosen automatically: chest
+upright, standing in one place, looping with a half-second blend), a wave and a dance. Clips whose posture read wrong
+were left out: wait-for-bus (leaning), the pregnant woman's stand (hands on the belly), the second conversation
+(arms over the head). Credits are in `peds/anim/CREDITS.md`. In nycgta, `fit(clip, body)` solves a clip onto each body
+once and measures its foot-locked stride. `Ped.play` blends between frames. `walk`, `idle`, `talk` and `dance` play
+the ped's own clip (chosen per ped, slow walks for the old lady), each with its own rate and offset. The walk cadence
+is the recorded one (+-5%). Recorded elbows pumping up to 90 degrees are limited to 42 degrees, and wrists follow the
+forearm. Errand's walk/stop/turn blends now blend between recorded poses. `CQ_NYC_MOCAP=0` falls back to the
+procedural motion.
+
+Also: passers-by inside 1.4 m in front of the lens are not drawn for that frame, and street blades are two faces a
+centimetre apart, so their text no longer shows mirrored.

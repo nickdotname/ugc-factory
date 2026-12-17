@@ -12,7 +12,7 @@ Back to [[README]]. Ideas and half-built work, with enough detail to pick up. Ne
   don't lean on the bodega (a barbershop, the inside of a cab or a car, a bus, a fire escape, a deli case and grill
   behind the counter); a parade (flags, barricades, a float) and a street fair; Chinese/Korean signage for Chinatown and
   Flushing (needs a CJK font in the repo, ~16 MB); trees that change with the season (bare in December, orange in
-  October); more scripts per cutscene scene (written to the neighbourhood); a close two-shot on the stoop so its cutscene can come back (`CUTSCENE_OFF`); a car-ride route over a bridge.
+  October); more scripts per cutscene scene (written to the neighbourhood); a close two-shot on the stoop so its cutscene can come back (`CUTSCENE_OFF`); a car-ride route over a bridge; more mocap: a workflow_dispatch job to pull Quaternius' CC0 Universal Animation Library into a release (itch/opengameart can't be reached from a session), sitting and phone-call clips, turns and starts/stops from CMU 69_13 and 131_01, finger poses (the ped rig has no fingers).
 - **Account ideas from the same day** (each needs an Instagram account made on the phone and a tester invite; four
   token slots are free, `IG_TOKEN_5`…`8`):
   - *Reveal* ("can you guess it?"): **built 2026-11-26 for countries** as circle_atlas ([[ready-pages]]). Still open: animals, instruments, everyday objects (need our own outlines).

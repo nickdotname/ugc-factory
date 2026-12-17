@@ -378,6 +378,12 @@ no Blender: `python studio/planet/ps2tex.py /tmp/t.png` draws a sheet of them), 
     Old clips (no `format` knob) are retired by nightly.yaml `require: [format]`.
   - Render cost on two cores (2026-12-17, 360 x 640, 2 samples): 80-115 s for an 18 s mission or cutscene; a oneplace
     with dissolves renders ~10% more frames.
+- **Motion capture (pass 8, 2026-12-17)**: people walk, stand, talk and dance with recorded CMU motion. The clips are
+  baked by `studio/planet/mocap.py BVH_DIR` into `studio/planet/peds/anim/` (credits there) and fitted to each body
+  by nycgta `fit` (trunk rotations copied, limbs direction-matched, the stride measured on the body's own feet).
+  `Ped.walk(u)` plays the ped's walk clip by gait cycles, so a Walker or Errand moving at stride x cadence keeps the
+  planted foot still. `CQ_NYC_MOCAP=0` switches back to the procedural motion. Debug lineups: `LMODE=idle:idle_still`
+  with the `lineup` scene.
 - Contact sheet with chosen shots: `CQ_WINDOW=30,75 CQ_NYC_SHOTS=avenue:chase:dusk,plaza:corner:clear,chinatown:walk:rain,bodega:track:snow python studio/nycfeel_video.py studio/songs/talk 21 /tmp/s.png --frames 50,170,290,410` (scene:shot:time, a shot every ~118 frames).
 - Uses bpy APIs that are the same in 4.x (Actions) and 5.x (here). The view is Standard with no look, so colours are what
   the textures say.

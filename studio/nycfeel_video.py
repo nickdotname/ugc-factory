@@ -274,6 +274,13 @@ POV_LINES = {
 HOLD_ITEMS = ['slice', 'coffee', 'phone']
 
 
+def walks_for(h, extra=()):
+    """The follow-cam walks true to a neighbourhood. The side-street walk passes the stoops, so it is left out where most
+    houses are brownstones: their stoops fill the sidewalk and the camera would cut through a railing."""
+    brown = h['kinds'].count('brownstone') >= len(h['kinds']) / 2
+    return [c for c in list(WALKS) + list(extra) if c[0] in h['scenes'] and not (brown and c == ('bodega', 'walk'))]
+
+
 def recent_shown(today=None):
     """What the page posted lately, from the record nightly passes back (studio/used.py, CQ_USED): each of our videos
     writes `nycfeel|date|format|hood|event|lead` as its footage. Returns [(days ago, format, hood, event, lead)]."""
@@ -458,9 +465,9 @@ class Video:
         """One continuous take, no cuts: walking the block to the bodega, under the el to the station, over the
         bridge, or the cab up the avenue; a waypoint counting down to where they're going."""
         walks = WALKS + [('avenue', 'chase')]
-        h = self._place(r, lambda h: any(sc in h['scenes'] for sc, _ in walks))
+        h = self._place(r, lambda h: bool(walks_for(h, [('avenue', 'chase')])))
         tm = self._day(r)
-        sc, sh = r.choice([c for c in walks if c[0] in h['scenes']])
+        sc, sh = r.choice(walks_for(h, [('avenue', 'chase')]))
         self._family(r)
         self.goal = (GOAL.get(sc, 'HOME'), r.randint(9, 24) * 10)
         return [dict(scene=sc, shot=sh, time=tm, bars=self.bars(min(MAX_SEC - 2, 19.0)))]
@@ -504,12 +511,12 @@ class Video:
     def _pov(self, r):
         """First person: something in the hand, walking the block, then the platform or the train window."""
         povw = [c for c in WALKS if c[0] not in ('platform',)]
-        h = self._place(r, lambda h: any(sc in h['scenes'] for sc, _ in povw))
+        h = self._place(r, lambda h: bool([c for c in walks_for(h) if c in povw]))
         tm = self._day(r, ['none', 'firstsnow', 'rushhour', 'empty', 'halloween', 'xmas', 'heatwave'])
         self.item = K.pick('item', HOLD_ITEMS, r)
         if self.item == 'coffee' and tm in ('clear', 'rain'): tm = 'morning' if self.event == 'none' else tm
         self._family(r)
-        sc, sh = r.choice([c for c in povw if c[0] in h['scenes']])
+        sc, sh = r.choice([c for c in walks_for(h) if c in povw])
         segs = [dict(scene=sc, shot=sh, time=tm, bars=self.bars(10.0), pov=True, item=self.item)]
         if 'train' in h['scenes'] and h['el']:                                  # then up on the el, at the window (its line in the caption)
             segs.append(dict(scene='train', shot='window', time=tm, bars=self.bars(7.0))); self.line_name = h['el'][1]
@@ -522,10 +529,10 @@ class Video:
         """It opens on the neighbourhood's map, zooms in and dives from 70 m down to the street, and walks it; then
         one more place of the neighbourhood."""
         walks = WALKS + [('avenue', 'chase')]
-        h = self._place(r, lambda h: any(sc in h['scenes'] for sc, _ in walks))
+        h = self._place(r, lambda h: bool(walks_for(h, [('avenue', 'chase')])))
         tm = self._day(r)
         self._family(r)
-        sc, sh = r.choice([c for c in walks if c[0] in h['scenes']])
+        sc, sh = r.choice(walks_for(h, [('avenue', 'chase')]))
         rest = [s for s in h['scenes'] if s != sc and s in SCENES and s not in ('train',)]
         sc2 = r.choice(rest) if rest else sc
         sh2 = r.choice([s_ for s_ in SCENES[sc2][1] if (sc2, s_) not in WALKS] or list(SCENES[sc2][1]))
