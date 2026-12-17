@@ -35,3 +35,14 @@ def test_the_learner_ranks_trials_among_trials():
         have = [(i, r[0]['views']) for i, r in enumerate(rows) if r[0]['trial'] == group]
         for (i, _), rk in zip(have, learn.ranks([v for _, v in have])): score[i] += rk
     assert score[1] == score[3] and score[0] == score[2]
+
+
+def test_a_share_of_a_proven_style_goes_out_as_trials():
+    import importlib, sys
+    sys.path.insert(0, 'tests')
+    lane = importlib.import_module("test_nightly").N['lane']
+    t = {'trial_share': 0.3}
+    got = [bool(lane(t, {'caption': 'c%d' % k}, {'scene': 'x%d' % k}).get('trial')) for k in range(400)]
+    assert 0.2 < sum(got) / len(got) < 0.4                                       # about the share asked for
+    assert got == [bool(lane(t, {'caption': 'c%d' % k}, {'scene': 'x%d' % k}).get('trial')) for k in range(400)]   # stable per video
+    assert lane({}, {'a': 1}, {}) == {'a': 1}

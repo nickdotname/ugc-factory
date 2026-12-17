@@ -266,18 +266,18 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-0f0e1577-8634-4850-a885-d26530c0d930",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-16T21:20:00-05:00"
         }
       ],
       "captions": {
         "instagram": "no tricks in the edit. the trick is in your head\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -494,18 +494,18 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-339e0983-1ffa-4636-9bf1-d3aee0727841",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-16T22:20:00-05:00"
         }
       ],
       "captions": {
         "instagram": "it is doing exactly one thing. count how many you see\n[ames window] [rotating trapezoid] [optical illusion] [perception]\n🎧 Hair of the Dog – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Hair of the Dog"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

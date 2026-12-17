@@ -159,6 +159,45 @@ targets:
     join: 20
     retire: {look: [sprouts]}
     mix: {order: {drums-bass-vocals: 1}}
+  # 2026-12-16: new formats from Dylan's references and the breakout search; he saw every sample ("All looks good").
+  # Each is an experiment (studio/EXPERIMENTS.md compares it with the page's other styles), a trial where the page has a lane.
+  - campaign: physics_sims     # studio/strings_video.py: a ball through a string field, its weight doubling on the beat
+    style: strings
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 26
+  - campaign: tiny_code     # studio/bauhaus_video.py: okazzsp-style motion graphics with the program shown
+    style: bauhaus
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 26
+  - campaign: nostalgia     # studio/defrag_video.py: a 90s defrag window sorting a drive into a rainbow
+    style: defrag
+    experiment: true
+    per_night: 1
+    join: 20
+  - campaign: psy_station     # studio/harmo_video.py: a harmonograph drawn by damped pendulums on the beat
+    style: harmo
+    experiment: true
+    per_night: 1
+    join: 20
+  - campaign: earth_data     # studio/track_video.py: one day of the ISS ground track, a lap a beat
+    style: track
+    experiment: true
+    per_night: 1
+    join: 20
+  - campaign: circle_atlas     # studio/morph_video.py: the same 60 Fourier circles morphing country to country
+    style: morph
+    experiment: true
+    per_night: 1
+    join: 20
+  - campaign: retro_arcade     # studio/brick_video.py: a pixel brick breaker, one brick a beat
+    style: brick
+    experiment: true
+    per_night: 1
+    join: 20
   - campaign: cq_producer   # dylancantor23: the same music-video clips (band footage is allowed here), as trial reels
     style: mv
     per_night: 0               # 1 from 2026-11-28 to 12-06; dylancantor23 is 1 a day now (producer), this stock stays bookable
@@ -225,6 +264,7 @@ targets:
   # and 0 of 18 old ball posts passed 223.
   - campaign: physics_sims  # satisfying physics sims: every collision lands on a hit from the song
     style: physics
+    trial_share: 0.34          # 2026-12-16 (Dylan): some of the proven posts go to non-followers as trials too
     retire: {scene: [square, pendulum]}              # docs/brain/reviews/2026-11-26: circle and rings stay
     # 2026-12-02: the ring escape (PR #217/#218, Dylan's pick) came up once in a week at 1 a night across 3 scenes, so
     # one slot a night is now always the escape (its eq and mode knobs still learn) and the other is circle or rings.
@@ -235,6 +275,7 @@ targets:
     join: 30
   - campaign: physics_sims  # wind-tunnel fluid sims (studio/fluid_video.py): the song title, a guitar or a wing in real Navier-Stokes flow
     style: fluid
+    trial: true                # 2026-12-16 (Dylan: "trial reels are incredibly important to our network"): every post of this style goes to non-followers first
     # 2026-11-28: every fluid post over 600 views was a known shape (guitar 1,369, plane 1,280, headphones 632; the wing in
     # speed 623); the cylinder (138, 3.5 s watch) and the smoke view (131, 3.2 s, the account's shortest watch) were the floor.
     # fluid_video.py added five shapes the same night: 12 live obstacles is what nightly's 3-night fresh-subject rule needs
@@ -245,6 +286,7 @@ targets:
     join: 30
   - campaign: physics_sims  # "can you stop this?" (studio/stopit_video.py): our own low-poly street, a thing thrown through a red line on a beat
     style: stopit
+    trial: true                # 2026-12-16 (Dylan: "trial reels are incredibly important to our network"): every post of this style goes to non-followers first
     retire: {thing: [car]}     # 2026-12-06 review: car n=3 median 177 against bollard 745
     per_night: 2               # 2026-12-14 audit: bollard/crate/cone 753-1,211 median (n=7) against fluid 280-633 outside the guitar; 1 until 12-14, 2 until 2026-11-26
     join: 30
@@ -260,6 +302,7 @@ targets:
     join: 30
   - campaign: ascii_art     # the ASCII account: 3D scenes drawn in letters, with their code (scene and look are knobs)
     style: ascii
+    trial: true                # 2026-12-16 (Dylan: "trial reels are incredibly important to our network")
     # the three weakest scenes (docs/brain/reviews/2026-11-26, science.md); the 6-9 s loop is off here (2026-11-28): the
     # 10-20 s builds hold every big post (court 14 s, galaxy 18 s, bridge 15 s, subway 11 s) and the short cuts were the
     # floor (bridge 6.9 s 171 views and 0 saves against the same world at 15 s, 560 and 8; aurora 6 s, daisies 9 s ~150, 0 saves)
@@ -272,15 +315,16 @@ targets:
     join: 30
   - campaign: ascii_art     # ascii.terminal.dreams, 2026-12-08: lit 3D scenes in 120 x 60 letters with their code (studio/cover_ascii_video.py)
     style: cover_ascii      # the format of the reference pages (docs/brain/research/ascii.md, third pass); campaigns/ascii_art style_quota
+    trial_share: 0.25          # 2026-12-16 (Dylan): some of the proven posts go to non-followers as trials too
     # 2026-12-15 (Dylan: this page has trial reels; 2 a day on top): the trial lane. Two more a night, always from the
     # scenes that have not proven themselves (one post each at 167-186 views, and nighttrain, never posted); any video of
     # one of them is a trial reel. spill 2,279 / tunnel 1,767 and 907 / saturn 1,430 / starry 1,071 / wave 742 /
     # station 484 / dragon 416 stay normal posts. Move a scene off the list when a trial of it does numbers.
     # 2026-12-16 (Dylan on the night train: not high quality enough; "crossing and all those were actually strong, it's just
     # occasionally some aren't"): nighttrain retired, the rest stay in the lane while the ASCII engine is improved.
-    mix: {scene: {'rally|record|lighthouse|earthrise|crossing': 2}}
-    trial: {scene: [rally, record, lighthouse, earthrise, crossing]}
-    retire: {scene: [nighttrain]}
+    # nighttrain back 2026-12-16 evening, rebuilt on the new ASCII engine (studio/coverviz/shade.py); Dylan saw it: "Yes all of this is good".
+    mix: {scene: {'nighttrain|rally|record|lighthouse|earthrise|crossing': 2}}
+    trial: {scene: [nighttrain, rally, record, lighthouse, earthrise, crossing]}
     per_night: 6               # 2026-12-15: 4 + the trial lane's 2. 4 from the 2026-12-14 audit (3 until 12-14, 2 until 2026-12-09)
     join: 16
   - campaign: earth_data    # the real planet on the beat: satellites, airliners, earthquakes (studio/earthdata.py fetches them daily)
@@ -325,6 +369,7 @@ targets:
     join: 30
   - campaign: tiny_code     # tiny.code.loops: a few lines of numpy shown in an editor, and what they draw (studio/tinycode_video.py)
     style: tinycode
+    trial_share: 0.25          # 2026-12-16 (Dylan): some of the proven posts go to non-followers as trials too
     # the thin programs (docs/brain/reviews/2026-11-26, science.md); 2026-12-06 review (docs/brain/reviews/2026-12-06.md):
     # interference (n=3, median 229), tunnel (n=4, 189) and spirograph (n=3, 155) against seeds 2,295 / plasma 2,126 /
     # tiles 1,775 / metaballs 1,490. knot and sunflower (n=2) stay in the learner's hands.
@@ -396,6 +441,23 @@ targets:
   - campaign: petri_dish    # paper marbling by exact equations, drops on the beat, then a comb (studio/ebru_video.py)
     style: ebru
     trial: true                # 2026-12-15: trial lane
+    per_night: 1
+    join: 24
+  # 2026-12-16 experiments (Dylan: "maybe do some color sand and other weird stuff for digital petri dish. We should make the
+  # experimenting with formats very smart and test well"). PAUSED until Dylan has seen the samples. When un-pausing: add
+  # the style to campaigns/petri_dish/config.yaml selection.style_quota (sandart: 1, soapfilm: 1) or no post is booked.
+  # Both go out as trial reels (non-followers first), one a night; studio/learn.py compares styles, LEARNED.md the knobs.
+  - campaign: petri_dish    # coloured sand (studio/sandart_video.py): stripes combed into chevrons, a sand pendulum, a Chladni plate
+    style: sandart
+    retire: {scene: [pendulum, chladni]}   # 2026-12-16: Dylan approved rake (and soapfilm); pendulum and chladni read too small on a phone, kept off until improved
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 24
+  - campaign: petri_dish    # a soap film's real thin-film colours, swirled on the beat, then it pops (studio/soapfilm_video.py)
+    style: soapfilm
+    trial: true
+    experiment: true
     per_night: 1
     join: 24
   - campaign: eye_tricks     # @eye.trick.lab: replaced 2026-11-26 by stare_lab (its own format, not rotation.illusions')
@@ -508,6 +570,7 @@ targets:
     retire: {reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no beat reveal, no Remotion page)
   - campaign: lowpoly_stories     # @what.if.town
     style: lowpoly
+    trial_share: 0.5          # 2026-12-16: what.if.town has trial reels (200 followers); half the stories go to non-followers first
     per_night: 2
     join: 12
     retire: {voice: ['off']}       # 2026-12-02 Dylan: every what.if.town video has the voice-over (a night without the narrator books none)
@@ -517,7 +580,7 @@ targets:
     # 2026-12-15: live (Dylan saw the samples: "that one planet looks great", then "I want to start getting these new
     # styles up and live": the illusion, planets). One a night beside the two stories; style_quota {lowpoly: 2, planet: 1}.
     per_night: 1
-    join: 15
+    join: 26                      # 15 until 2026-12-16: the story now visits all four worlds (~24 s)
   - campaign: notes_college     # @dining.hall.philosopher
     style: notes_college
     per_night: 2

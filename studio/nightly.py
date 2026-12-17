@@ -76,7 +76,7 @@ NEEDS_PROJECT = {'physics'}
 SHOWS_FOOTAGE = {'glitch', 'cinema', 'nyc', 'toon', 'zoom', 'artplay', 'rocket', 'retro', 'lofi', 'mv'}             # styles whose hits come from the song's Ableton project (project_hits.json)
 VISUAL['collage'] = 'collage_video.py'
 STORY = {'lowpoly'}   # a premise, 3-5 steps and a payoff need 10-20 s: never the 6-9 s loop (2026-12-01: 2 of 4 posted stories were cut before their payoff)
-WHOLE = {'math', 'race', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone'}      # styles choreographed to a fixed number of beats: never cut shorter
+WHOLE = {'sandart', 'soapfilm', 'math', 'race', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'defrag', 'harmo', 'track', 'morph', 'brick'}      # styles choreographed to a fixed number of beats: never cut shorter
 EXPLORE = 0.1         # share of videos whose look is left entirely to chance (0.2 until 2026-11-26: with retirement now automatic, less re-testing of known losers)
 # Cosmetic knobs held at one value so the posts go to what can be learned at 2-5 posts a night: subject x cut x hook.
 # Set 2026-11-26 for two weeks (the review found 1,565 option weights all within 0.87-1.13: a dozen knobs varying at once
@@ -121,6 +121,8 @@ VISUAL['marble'] = 'marble_video.py'    # physics.bounce.lab: marbles rain into 
 VISUAL['smoke'] = 'smoke_video.py'      # physics.bounce.lab: Santa & Navier-Stokes, a 2D buoyant smoke sim of a blocked chimney (seasonal)
 VISUAL['alife'] = 'alife_video.py'       # digital.petri.dish: a slime-mould simulation, the music as its weather
 VISUAL['satisfy'] = 'satisfy_video.py'   # digital.petri.dish: satisfying dishes (a comb bar healing a scoop, ferrofluid, a sand table), simulated and lit
+VISUAL['sandart'] = 'sandart_video.py'   # digital.petri.dish experiment (2026-12-16): coloured sand combed into chevrons, a sand pendulum, a Chladni plate
+VISUAL['soapfilm'] = 'soapfilm_video.py' # digital.petri.dish experiment (2026-12-16): a soap film's real interference colours, swirled on the beat, then it pops
 VISUAL['illusion'] = 'illusion_video.py' # rotation.illusions: dot shapes whose turning direction is up to your eyes
 VISUAL['race'] = 'race_video.py'       # algorithm.races: sorting and pathfinding algorithms racing on the same problem
 VISUAL['tests8'] = 'tests8_video.py'   # 8bit.tests: pixel-art tests you take along with the song
@@ -153,7 +155,17 @@ VISUAL['cover_ascii'] = 'cover_ascii_video.py'   # ascii.terminal.dreams: the fi
 VISUAL['artplay'] = 'artplay_video.py'      # zoom.into.art: a painting as a game (reveal, puzzle, restyle, swap), 2026-12-08
 VISUAL['dream'] = 'dream_video.py'          # nostalgia.hub.vhs: a liminal place rendered in Blender, one slow push in (2026-12-08)
 VISUAL['cover_band'] = 'cover_band_video.py'   # close__quarters: the same format from the band's own cover and footage, trial reels
+VISUAL['strings'] = 'strings_video.py'   # physics.bounce.lab (2026-12-16, no target until Dylan has seen the sample): a ball whose weight doubles on the beat tears down through a column of simulated strings
+VISUAL['bauhaus'] = 'bauhaus_video.py'   # tiny.code.loops (2026-12-16, no target until Dylan has seen the sample): Bauhaus/Swiss motion graphics (rotating cylinders the hero) and the few lines that draw them
 VISUAL['zoom'] = 'zoom_video.py'       # museum-zoom page: a public-domain painting, then a dive into one detail on the drop (studio/art.py)
+# 2026-12-16, Dylan: "fourier, earth data live, retro vibes arcade, nostalgia hub, and psychedelic could all experiment with
+# more formats that could potentially be their new format" (docs/brain/reviews/2026-12-16-page-formats.md). No targets
+# until Dylan has seen the samples.
+VISUAL['defrag'] = 'defrag_video.py'  # nostalgia.hub.vhs: an old PC's defragmenter putting a scrambled drive in order on the beats
+VISUAL['harmo'] = 'harmo_video.py'    # psychedelic.station: a harmonograph (two damped pendulums, one pen) drawing until it runs down
+VISUAL['track'] = 'track_video.py'    # earth.data.live: one day of the ISS, its ground track weaving round a turning Earth, a lap a beat
+VISUAL['morph'] = 'morph_video.py'    # fourier.reveal: the same 60 Fourier circles morph one country into the next, a seamless loop
+VISUAL['brick'] = 'brick_video.py'    # retro.vibes.arcade (paused page): a pixel brick breaker, one brick a beat, the song's title behind the wall
 
 def lofi_cover(slug, win):
     """How much of a stretch the band's dance footage covers (0..1)."""
@@ -196,9 +208,9 @@ def thompson(options, stats, r, retired=()):
 # The knob that says what a video is about, for each style. The learner would happily show a winning subject night
 # after night (math posted Fourier four times running), so whatever the knobs come out as, a video's subject is never
 # one the account showed in its last REPEAT_NIGHTS nights (see freshen).
-SUBJECT = {'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
+SUBJECT = {'harmo': 'ratio', 'morph': 'country', 'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
            'retro': 'theme', 'cursor': 'world', 'fluid': 'obstacle', 'growth': 'look',
-           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'marble': 'animal', 'planet': 'world', 'escalate': 'story', 'nycfeel': 'borough', 'sides': 'script', 'breakdown': 'ask', 'ghost': 'script', 'still': 'cast', 'lift': 'palette', 'oddone': 'kind', 'smoke': 'palette', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern', 'cover': 'scene', 'cover_band': 'scene', 'cover_ascii': 'scene', 'dream': 'scene', 'artplay': 'play'}
+           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'marble': 'animal', 'planet': 'world', 'escalate': 'story', 'nycfeel': 'borough', 'sides': 'script', 'breakdown': 'ask', 'ghost': 'script', 'still': 'cast', 'lift': 'palette', 'oddone': 'kind', 'smoke': 'palette', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern', 'cover': 'scene', 'cover_band': 'scene', 'cover_ascii': 'scene', 'dream': 'scene', 'artplay': 'play', 'strings': 'palette', 'bauhaus': 'look', 'sandart': 'scene'}
 REPEAT_NIGHTS = 3                                     # a subject is not shown again on an account for this many nights
 # glitch is not in SUBJECT (2026-12-09): its subject was `source`, and with nyc offering no clips and band capped to 1 in 4,
 # the only source fresh after a space night was rocket, whose clips glitch.archive had shown in full: four nights skipped
@@ -290,8 +302,15 @@ def lane(t, plan, kn):
     `{knob: [options]}` only the ones that drew one of those options. A trial reel is shown to people who do not follow
     the account and joins the profile by itself if it does well (accounts.yaml trial_graduation), so an experiment
     costs the page nothing. The mark is the recipe's plan.trial, which src/cli.py `_trial_clips` reads when it posts."""
-    want = t.get('trial')
+    want = t.get('trial'); share = t.get('trial_share')
     hit = want is True or (isinstance(want, dict) and any((kn or {}).get(k) in v for k, v in want.items()))
+    # `trial_share: 0.3` on a proven style: about that share of its videos go out as trials too, to reach people who do not
+    # follow the page yet (2026-12-16, Dylan: "occasionally do some of our successful formats ... in front of more people
+    # who aren't following yet"). Chosen by the video's own knobs and plan, so it is stable for a video.
+    if not hit and share:
+        import hashlib
+        h = int(hashlib.md5(json.dumps([kn or {}, (plan or {}).get('caption')], sort_keys=True, default=str).encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
+        hit = h < float(share)
     return dict(plan or {}, trial=True) if hit else plan
 
 

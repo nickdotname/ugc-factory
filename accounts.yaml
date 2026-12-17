@@ -458,6 +458,7 @@ accounts:
     channel_id: "17841466172284190"
     post_type: reel
     title_strategy: derive
+    trial_lane: true           # Dylan, 2026-12-16: the page reached 200 followers, so it has trial reels now
     trial_reels: false         # normal reels; only what the trial lane marks goes out as a trial (studio/nightly.yaml `trial:`)
     trial_graduation: SS_PERFORMANCE   # and a trial that does well joins the profile by itself
 

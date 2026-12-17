@@ -80,3 +80,20 @@ def test_an_option_under_the_campaigns_25th_percentile_retires_after_four_posts(
     assert result['retired'].get('knob:pal') == ['bad']
     assert result['stats']['knob:pal']['bad'][0] == 4
     assert any(l.startswith('**retired**') and '25th percentile' in l for l in text)
+
+
+def test_the_experiment_board_compares_like_with_like():
+    import sys
+    sys.path.insert(0, 'studio')
+    import learn
+    old = dict(n=20, views=1000, sends=2.0, done=0.5, score=0.5, first=40)
+    camp = {'p': {'styles': {
+        'old': {'trial': dict(old, views=300), 'normal': old},
+        'hit': {'trial': dict(n=6, views=600, sends=3.0, done=0.6, score=0.7, first=8)},          # a trial: against trials (300), not normal reels
+        'flop': {'normal': dict(n=7, views=400, sends=0.5, done=0.3, score=0.2, first=10)},
+        'young': {'normal': dict(n=2, views=5000, sends=9.0, done=0.9, score=0.9, first=2)}}}}
+    board, text = learn.experiments({'targets': []}, camp)
+    b = board['p']
+    assert b['hit/trial']['verdict'] == 'winning' and b['hit/trial']['base_views'] == 300 and b['hit/trial']['new']
+    assert b['flop/normal']['verdict'] == 'losing' and b['young/normal']['verdict'] == 'running'      # too few posts to call
+    assert not b['old/normal']['new'] and any('| p | hit (new) | trial |' in r for r in text)

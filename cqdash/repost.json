@@ -8,10 +8,10 @@
    "what": "groove · scoop · pink",
    "posted": "2026-12-15T17:27:59.896864Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-14/ab00e895-fd0a-4fef-8f3b-2f2fcad35f13.mp4",
-   "score": 141.2,
-   "views": 12915,
+   "score": 147.8,
+   "views": 13177,
    "shares": 0,
-   "saves": 3
+   "saves": 4
   },
   {
    "handle": "tiny.code.loops",
@@ -20,22 +20,10 @@
    "what": "plasma",
    "posted": "2026-12-16T01:52:44.215818Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-13/650f055d-b520-495b-9976-7ad244acae29.mp4",
-   "score": 102.4,
-   "views": 1837,
+   "score": 102.5,
+   "views": 1850,
    "shares": 2,
    "saves": 17
-  },
-  {
-   "handle": "tiny.code.loops",
-   "song": "Suspended",
-   "style": "tinycode",
-   "what": "tiles",
-   "posted": "2026-12-15T22:21:39.067046Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-13/d73b7407-eb1a-46c6-b55d-53e7c2d862a8.mp4",
-   "score": 76.5,
-   "views": 1250,
-   "shares": 3,
-   "saves": 10
   },
   {
    "handle": "tiny.code.loops",
@@ -44,8 +32,20 @@
    "what": "seeds",
    "posted": "2026-12-15T20:11:58.437691Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-12/7158c206-2e66-43d8-b7bf-16cb3e497d32.mp4",
-   "score": 76.2,
-   "views": 1224,
+   "score": 101.8,
+   "views": 1382,
+   "shares": 3,
+   "saves": 16
+  },
+  {
+   "handle": "tiny.code.loops",
+   "song": "Suspended",
+   "style": "tinycode",
+   "what": "tiles",
+   "posted": "2026-12-15T22:21:39.067046Z",
+   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-13/d73b7407-eb1a-46c6-b55d-53e7c2d862a8.mp4",
+   "score": 77.5,
+   "views": 1352,
    "shares": 3,
    "saves": 10
   },
@@ -56,8 +56,8 @@
    "what": "groove · swirl · foam",
    "posted": "2026-12-16T00:46:44.985816Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-15/7505608e-12fd-400b-a8b4-b003df08966e.mp4",
-   "score": 72.2,
-   "views": 6423,
+   "score": 72.6,
+   "views": 6464,
    "shares": 0,
    "saves": 2
   },
@@ -68,10 +68,10 @@
    "what": "metaballs",
    "posted": "2026-12-15T17:58:02.215387Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-12/3e0b6a90-80ce-4240-8de9-7a222db0532b.mp4",
-   "score": 47.8,
-   "views": 779,
+   "score": 52.2,
+   "views": 816,
    "shares": 1,
-   "saves": 8
+   "saves": 9
   },
   {
    "handle": "digital.petri.dish",
@@ -80,8 +80,8 @@
    "what": "groove · scoop · black",
    "posted": "2026-12-15T22:57:53.508186Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-15/4e42a8a8-096f-44f5-8d39-7aac779e6cfb.mp4",
-   "score": 33.3,
-   "views": 3327,
+   "score": 33.5,
+   "views": 3346,
    "shares": 0,
    "saves": 0
   },
@@ -93,7 +93,7 @@
    "posted": "2026-12-15T21:31:48.500207Z",
    "video": "https://factory.nickbenak.com/v/render-illusions-2026-12-15/31f8e423-c8d1-43c8-97d0-53f6c11febdf.mp4",
    "score": 30.8,
-   "views": 1875,
+   "views": 1876,
    "shares": 1,
    "saves": 1
   }
