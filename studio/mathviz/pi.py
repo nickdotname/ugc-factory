@@ -46,7 +46,7 @@ def traces(steps):
     x, c = 0.0, [0.0]
     for t in range(steps): x += (-1) ** t * 4 / (2 * t + 1); c.append(x)
     out['leibniz'] = c
-    r = np.random.RandomState(SEED * 7 + 5); pts = r.rand(steps * 20, 2); inside = (pts ** 2).sum(1) <= 1
+    r = np.random.RandomState((SEED * 7 + 5) % 2**32); pts = r.rand(steps * 20, 2); inside = (pts ** 2).sum(1) <= 1
     d = [0.0] + [4 * inside[:20 * t].mean() for t in range(1, steps + 1)]
     out['darts'] = d; out['dart_pts'] = pts; out['dart_in'] = inside
     return out

@@ -412,3 +412,7 @@ failed push: `git rebase --abort` exits 128 when no rebase is in progress and th
 `|| true`. Two pages' recipes were lost and re-made. 2. All runs share the repo's GitHub API allowance (uploads,
 release lookups): nostalgia and illusions hit "rate limit exhausted" after their new video was uploaded. Dispatch at
 most ~6 pages at a time, and remember `--count` also makes a page's paused and zero targets.
+
+- **numpy seeds from nightly overflow.** Nightly seeds run to ~10^6; `RandomState(seed * 7919 + i)` passes 2**32 and
+  raises. Take any derived seed `% 2**32`. A style choreographed to fixed beats must be in `WHOLE` (studio/nightly.py)
+  or nightly hands it a short window and it exits "too short" (2026-12-17: duel, hose).
