@@ -150,18 +150,18 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-18T13:20:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the gap is the beam length times the square root of three. from the front it is zero\n🎧 Myth of Sisyphus – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
