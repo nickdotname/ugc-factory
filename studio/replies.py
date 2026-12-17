@@ -214,6 +214,8 @@ def ai_reply(account, caption, comment, title, comment_id, key):
             text = j['choices'][0]['message']['content']
         if not _WORKS: _WORKS.append((api, model)); print('model replies via %s %s' % (api, model))
         a = clean_ai(text, False)
+        if not a and not str(text or '').strip().upper().startswith('SKIP'):
+            a = fallback(comment_id)          # the model wrote something the rules threw out: a plain thanks instead of silence
         return (a + ' ' + song_credit(account, title)) if a else None
     raise RuntimeError('no model answered (%s)' % last)
 
@@ -223,6 +225,15 @@ AI_MODELS = [AI_MODEL, 'gpt-5-nano', 'gpt-4.1-mini', 'gpt-4o-mini']
 
 
 _verdict = re.compile(r"\b(spotted|nailed|correct|incorrect|right answer|wrong|you got it|got it right|almost missed|sharp eye|good eye|nice eye|well done|bingo|close but|not quite|that's it|you found|solid guess|good guess|nice guess|trips people up|keep (?:those|the|em|them) \w+ coming|keep listening|keep watching)\b", re.I)
+
+
+FALLBACKS = ['appreciate you 🙏', 'love that 🙌', 'thank you for watching 🖤', 'glad this one found you ✨', 'means a lot 🙏',
+             'love to hear it 🙌', 'thanks for tuning in ✨']
+
+
+def fallback(comment_id):
+    """2026-12-17: replies the rules rejected used to leave the comment unanswered for good."""
+    return FALLBACKS[int(hashlib.sha1(('fb' + str(comment_id)).encode()).hexdigest(), 16) % len(FALLBACKS)]
 
 
 def clean_ai(text, song=False):
