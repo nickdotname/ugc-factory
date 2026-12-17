@@ -509,6 +509,7 @@ targets:
     join: 30
   - campaign: illusions     # rotation.illusions: turning shapes your eyes cannot pin down (studio/illusion_video.py)
     style: illusion
+    trial_share: 0.3           # 2026-12-17 (Dylan): rotation.illusions has trial reels; about a third of the proven illusions go to non-followers too
     # 2026-12-06 review: wheel (n=3, median 474) and group (n=7, 314) retired beside cone (n=3, 209); walker (n=1) and the
     # new axis/feet/pinna/binding stay on trial.
     retire: {kind: [cone, wheel, group, motion]}   # motion: 2026-12-16, Dylan on the profile grid ("pause the video, the deer disappears" at 0-214 against 1,800-2,000 for ames/stereogram/spin): "I don't think this new format is working, let's go back"

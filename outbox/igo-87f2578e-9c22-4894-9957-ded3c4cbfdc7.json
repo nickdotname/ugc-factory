@@ -12,9 +12,9 @@
   "scheduled_for": "2026-12-18T13:20:00-05:00",
   "share_to_feed": true,
   "status": "queued",
-  "trial": false,
-  "trial_graduation": null,
-  "trial_optional": false,
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
   "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-17/d7cb7594-8a88-4bea-bf33-57d99be97fbb.mp4",
   "video_volume": null
 }
