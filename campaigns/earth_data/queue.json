@@ -207,9 +207,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7ef1761d-4f5e-431a-aea7-ff14dbf0bb3c",
           "last_error": null,
           "scheduled_for": "2026-12-18T18:05:00-05:00"
         }
@@ -218,7 +218,7 @@
         "instagram": "which one does your state have more of?\n🎧 Evil Close Quarters – @close__quarters #dataviz #maps #usa #mapping #datavisualization\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
