@@ -129,11 +129,11 @@ def test_registered():
     import yaml
     cfg = yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))
     nyc = {t['style']: t for t in cfg['targets'] if t['campaign'] == 'nyc_daily'}
-    assert not nyc['nycfeel'].get('paused') and nyc['nycfeel'].get('experiment')    # live since 2026-12-16 (Dylan: "ready to go")
-    assert nyc['nyc'].get('paused')                                                 # the old formats it replaced
-    assert all(t.get('paused') for t in cfg['targets'] if t['campaign'] == 'nyc_daily' and t['style'] != 'nycfeel')
+    assert nyc['nycfeel'].get('paused') and nyc['nycfeel'].get('experiment')    # 2026-12-17: the postcards replaced it (tests/test_postcard.py)
+    assert nyc['nyc'].get('paused')                                                 # the old formats
+    assert all(t.get('paused') for t in cfg['targets'] if t['campaign'] == 'nyc_daily' and t['style'] != 'postcard')
     camp = yaml.safe_load((REPO / "campaigns" / "nyc_daily" / "config.yaml").read_text(encoding="utf-8"))
-    assert camp['selection']['style_quota'] == {'nycfeel': camp['posting']['posts_per_day']}
+    assert camp['selection']['style_quota'] == {'postcard': camp['posting']['posts_per_day']}
 
 
 @pytest.mark.parametrize("borough", ['bronx', 'brooklyn', 'manhattan', 'queens', 'staten', 'subway', 'mixed'])

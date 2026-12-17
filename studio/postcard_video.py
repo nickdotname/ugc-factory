@@ -93,6 +93,9 @@ def main():
     plan = json.load(open(sys.argv[1])); out = sys.argv[2]
     song_dir = os.path.join(HERE, 'songs', plan['song']); song = json.load(open(os.path.join(song_dir, 'song.json')))
     t0, beat = song_start(song, plan.get('section', 1))
+    if plan.get('t0') is not None:                           # a nightly window: start on the first downbeat at or after it
+        bt = song['beat_times']; i = next((j for j in range(len(bt)) if bt[j] >= float(plan['t0']) - 0.05), 0); i += (-i) % 4
+        t0 = bt[min(i, len(bt) - 1)]
     tmp = tempfile.mkdtemp(prefix='pcv_'); parts = []; overlays = []; total = 0.0
     if plan.get('episode'):
         d = plan['episode']; meta = json.load(open(os.path.join(d, 'shot.json'))); dur = meta['dur']

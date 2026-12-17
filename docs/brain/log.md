@@ -2,6 +2,12 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-17: nyc.daily.aesthetic posts only postcards (Dylan: "I want NYC to just be posting this type of content... good
+  enough for now, let's continue to improve"): style `postcard` (studio/postcard_render.py) draws 4-5 checked moments
+  (READY: train7, coffee, busker, dominoes, rooftop) at 540x960, cut on beats under "how new york must feel like...".
+  nycfeel paused; style_quota {postcard: 2}; studio.yml installs bpy for it. Still to improve: faces/hands, more
+  moments past the frame check, per-video casting (moments ignore the seed yet), Kaggle GPU renders.
+
 - 2026-12-17: **nycfeel people move with real motion capture** (Dylan: "the walking is still messed up ... incredibly amateur"): CMU mocap (free for commercial use) baked by studio/planet/mocap.py into peds/anim/*.npz, retargeted per body in nycgta (`fit`), walks phase-locked to distance with foot-locked strides (planted ankle within ~2 cm), idles, conversation and dance clips per ped; close passers-by hidden from the lens; street blades no longer mirrored. [[reviews/2026-12-17-nycfeel-engine]]
 - 2026-12-17: **nycfeel engine (pass 7)** after Dylan's "these variants are very similar ... the long term": eight formats (montage, oneplace, seasons, route, mission, cutscene, pov, map; knob `format`, now nightly's subject), 40 real neighbourhoods with true lines, stations, els, streets and sign languages (studio/nycfeel_places.py, tests/test_nycfeel_places.py), events (first snow, heatwave, blackout, rush hour, 4am, Halloween, Christmas, New Year's), varied bodega interiors and painted shelf goods, a no-repeat record through CQ_USED and a coverage section in EXPERIMENTS.md. New formats wait behind `LIVE = ['montage']`; pre-engine clips retired by nightly.yaml `require: [format]` (src/cli.py). [[reviews/2026-12-17-nycfeel-engine]]
 - 2026-12-17: retro.vibes.arcade posts listen twice a day (Dylan: "raise to 2 a day"): per_night 2, posts_per_day 3,
