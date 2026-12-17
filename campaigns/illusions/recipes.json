@@ -250,7 +250,10 @@
     "terminal",
     "tinycode",
     "vhs",
-    "sprouts"
+    "sprouts",
+    "foamroom",
+    "garage",
+    "rooftop"
    ],
    "palette": [
     "acid",
@@ -5010,6 +5013,420 @@
     "other": 0.45
    },
    "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_sides_471902.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "sides",
+   "seed": 471902,
+   "window": [
+    165.37,
+    173.94
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again: pick a side.",
+    "window": [
+     171.64,
+     199.07
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      51
+     ],
+     [
+      "left",
+      51,
+      206
+     ],
+     [
+      "right",
+      206,
+      360
+     ],
+     [
+      "swap2",
+      360,
+      463
+     ],
+     [
+      "swap1",
+      463,
+      514
+     ],
+     [
+      "count",
+      514,
+      566
+     ],
+     [
+      "all",
+      566,
+      822
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": -1.3,
+     "bass": 6.3
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "dots",
+    "palette": "candy",
+    "egg": "right",
+    "script": "choose",
+    "game": "parts",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.73,
+    "bass": 0.59,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_illusion_650264.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 650264,
+   "window": [
+    44.67,
+    53.24
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "bike",
+    "palette": "candy",
+    "ask": "dare",
+    "phase": "pct",
+    "level": "extreme",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.41,
+    "bass": 0.81,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_illusion_479766.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 479766,
+   "window": [
+    59.95,
+    66.83
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "donut",
+    "palette": "candy",
+    "ask": "dare",
+    "phase": "secs",
+    "level": "extreme",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.79,
+    "bass": 0.39,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "prologue",
+   "file": "prologue_s07_illusion_416670.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "illusion",
+   "seed": 416670,
+   "window": [
+    148.79,
+    155.34
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "teapot",
+    "palette": "ice",
+    "ask": "sure",
+    "phase": "secs",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.64,
+    "bass": 0.63,
+    "other": 0.25
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s02_illusion_674980.mp4",
+   "song": "recess-rewind",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 674980,
+   "window": [
+    17.83,
+    35.57
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "ember",
+    "phase": "pct",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_illusion_574919.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 574919,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "dancer",
+    "palette": "ember",
+    "ask": "which",
+    "phase": "pct",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_depth_842506.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "depth",
+   "seed": 842506,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "shape": "ring",
+    "kind": "dome",
+    "texture": "mono",
+    "repeat": "120",
+    "pulse": "on",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_angle_863771.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "angle",
+   "seed": 863771,
+   "window": [
+    67.12,
+    82.67
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "triangle",
+    "orient": "d",
+    "palette": "clay",
+    "turn": "left",
+    "size": "5",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.48,
+    "bass": 0.72,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_ghost_356682.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "ghost",
+   "seed": 356682,
+   "window": [
+    25.72,
+    46.33
+   ],
+   "plan": {
+    "caption": "words you can only read while it plays. pause and they are gone",
+    "words": [
+     "ONLY WHEN / IT MOVES",
+     "PAUSE / ME",
+     "NOTHING / HERE",
+     "NOTTA / PROBLEM"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "script": "moves",
+    "tone": "paper",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.31,
+    "bass": 0.15,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_still_962699.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "still",
+   "seed": 962699,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": {
+    "caption": "nothing in this video moves. only the colours change"
+   },
+   "knobs": {
+    "cast": "mixed",
+    "tone": "candy",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_lift_165858.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "lift",
+   "seed": 165858,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "rose",
+    "floor": "checker",
+    "way": "left",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
   }
  ],
  "odds": {
@@ -5239,9 +5656,10 @@
     "right"
    ],
    "size": [
+    "4",
     "5",
     "6",
-    "8"
+    "7"
    ],
    "credit": [
     "persistent",
@@ -5323,7 +5741,9 @@
     "dish",
     "dots",
     "earth",
+    "foamroom",
     "fretboard",
+    "garage",
     "glitch",
     "jam",
     "looper",
@@ -5331,6 +5751,7 @@
     "pixels",
     "psy",
     "rehearsal",
+    "rooftop",
     "skyline",
     "tape",
     "terminal",

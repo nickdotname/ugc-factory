@@ -177,7 +177,10 @@
     "terminal",
     "tinycode",
     "vhs",
-    "sprouts"
+    "sprouts",
+    "foamroom",
+    "garage",
+    "rooftop"
    ],
    "palette": [
     "editor",
@@ -2904,6 +2907,132 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "talk",
+   "file": "talk_s02_sides_36204.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "sides",
+   "seed": 36204,
+   "window": [
+    53.05,
+    66.82
+   ],
+   "plan": {
+    "caption": "Talk: pick a side.",
+    "window": [
+     62.34,
+     87.91
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      59
+     ],
+     [
+      "left",
+      59,
+      177
+     ],
+     [
+      "right",
+      177,
+      295
+     ],
+     [
+      "swap2",
+      295,
+      413
+     ],
+     [
+      "swap1",
+      413,
+      472
+     ],
+     [
+      "count",
+      472,
+      531
+     ],
+     [
+      "all",
+      531,
+      766
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "left",
+    "hits": "project",
+    "lift_db": {
+     "drums": -0.6,
+     "bass": 6.7
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "cinema",
+    "palette": "print",
+    "egg": "left",
+    "script": "choose",
+    "game": "parts",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.85,
+    "bass": 0.8,
+    "other": 0.38
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_cover_567833.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "cover",
+   "seed": 567833,
+   "window": [
+    101.85,
+    116.66
+   ],
+   "plan": {
+    "window": [
+     101.85,
+     116.66
+    ],
+    "piece": "water_pitcher",
+    "band": false,
+    "trial": false,
+    "title": "Young Woman with a Water Pitcher",
+    "artist": "Johannes Vermeer",
+    "year": "c. 1662",
+    "source": "Wikimedia Commons",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Young_Woman_with_a_Water_Pitcher_MET_DP353257.jpg"
+   },
+   "knobs": {
+    "scene": "water_pitcher",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.62,
+    "bass": 0.78,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -3075,7 +3204,9 @@
     "dish",
     "dots",
     "earth",
+    "foamroom",
     "fretboard",
+    "garage",
     "glitch",
     "jam",
     "looper",
@@ -3083,6 +3214,7 @@
     "pixels",
     "psy",
     "rehearsal",
+    "rooftop",
     "skyline",
     "tape",
     "terminal",

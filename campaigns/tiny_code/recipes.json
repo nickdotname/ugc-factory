@@ -75,7 +75,10 @@
     "terminal",
     "tinycode",
     "vhs",
-    "sprouts"
+    "sprouts",
+    "foamroom",
+    "garage",
+    "rooftop"
    ],
    "palette": [
     "neon",
@@ -93,6 +96,29 @@
    "game": [
     "parts",
     "filter"
+   ]
+  },
+  "bauhaus": {
+   "look": [
+    "blocks",
+    "cylinders",
+    "dots",
+    "pack",
+    "routes",
+    "symbols",
+    "tiles"
+   ],
+   "palette": [
+    "bauhaus",
+    "neon",
+    "okazz",
+    "swiss"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  },
@@ -3038,6 +3064,362 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_sides_132954.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "sides",
+   "seed": 132954,
+   "window": [
+    136.79,
+    143.65
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again: pick a side.",
+    "window": [
+     139.07,
+     166.49
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      51
+     ],
+     [
+      "left",
+      51,
+      206
+     ],
+     [
+      "right",
+      206,
+      360
+     ],
+     [
+      "swap2",
+      360,
+      463
+     ],
+     [
+      "swap1",
+      463,
+      514
+     ],
+     [
+      "count",
+      514,
+      566
+     ],
+     [
+      "all",
+      566,
+      822
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": 0.3,
+     "bass": 5.3
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "tinycode",
+    "palette": "number",
+    "egg": "right",
+    "script": "go",
+    "game": "parts",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.57,
+    "bass": 0.75,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_bauhaus_664138.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "bauhaus",
+   "seed": 664138,
+   "window": [
+    117.17,
+    123.57
+   ],
+   "plan": {
+    "look": "routes",
+    "palette": "bauhaus",
+    "chars": 122,
+    "lines": 4,
+    "beats": [
+     0.284,
+     11.396
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "look": "routes",
+    "palette": "bauhaus",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.6,
+    "bass": 0.98,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_tinycode_909691.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "tinycode",
+   "seed": 909691,
+   "window": [
+    87.95,
+    96.52
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "seeds",
+    "palette": "sunset",
+    "glow": "1.0",
+    "trail": "0.55",
+    "opener": "fast",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.84,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_tinycode_157627.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "tinycode",
+   "seed": 157627,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "plasma",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "fast",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_tinycode_57958.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "tinycode",
+   "seed": 57958,
+   "window": [
+    56.89,
+    66.06
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "heart",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.0",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.84,
+    "bass": 0.31,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s02_tinycode_147736.mp4",
+   "song": "passage-waiting",
+   "section": "s02",
+   "style": "tinycode",
+   "seed": 147736,
+   "window": [
+    21.18,
+    39.81
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "julia",
+    "palette": "ice",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "peek",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.81,
+    "bass": 0.73,
+    "other": 0.75
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_tinycode_545563.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "tinycode",
+   "seed": 545563,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "sunflower",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.0",
+    "opener": "fast",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "talk",
+   "file": "talk_s03-s04_tinycode_253223.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "tinycode",
+   "seed": 253223,
+   "window": [
+    73.85,
+    83.69
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "knot",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "peek",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.78,
+    "bass": 0.64,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "prologue",
+   "file": "prologue_s04_tinycode_628205.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "tinycode",
+   "seed": 628205,
+   "window": [
+    95.93,
+    102.48
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "kaleido",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.55",
+    "opener": "fast",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.52,
+    "bass": 0.68,
+    "other": 0.25
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
@@ -3081,6 +3463,23 @@
    "game": {
     "parts": 3.0,
     "filter": 1.0
+   }
+  },
+  "bauhaus": {
+   "look": {
+    "blocks": 1.0,
+    "cylinders": 4.0,
+    "dots": 1.0,
+    "pack": 1.0,
+    "routes": 1.0,
+    "symbols": 1.0,
+    "tiles": 1.0
+   },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    }
   }
  },
@@ -3146,7 +3545,9 @@
     "dish",
     "dots",
     "earth",
+    "foamroom",
     "fretboard",
+    "garage",
     "glitch",
     "jam",
     "looper",
@@ -3154,6 +3555,7 @@
     "pixels",
     "psy",
     "rehearsal",
+    "rooftop",
     "skyline",
     "tape",
     "terminal",
@@ -3177,6 +3579,29 @@
    "game": [
     "parts",
     "filter"
+   ]
+  },
+  "bauhaus": {
+   "look": [
+    "blocks",
+    "cylinders",
+    "dots",
+    "pack",
+    "routes",
+    "symbols",
+    "tiles"
+   ],
+   "palette": [
+    "bauhaus",
+    "neon",
+    "okazz",
+    "swiss"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  }

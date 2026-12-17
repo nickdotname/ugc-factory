@@ -98,7 +98,8 @@
    ],
    "set": [
     "card",
-    "poster"
+    "poster",
+    "block"
    ]
   }
  },
@@ -1628,6 +1629,76 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "prologue",
+   "file": "prologue_s09_notes_college_713234.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "notes_college",
+   "seed": 713234,
+   "window": [
+    191.79,
+    198.34
+   ],
+   "plan": {
+    "caption": "to the one who still sits next to me in orgo after everything: we're adults. pass the notes",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c062",
+    "kind": "self",
+    "look": "tangerine",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.72,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_notes_college_451429.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "notes_college",
+   "seed": 451429,
+   "window": [
+    59.25,
+    66.01
+   ],
+   "plan": {
+    "caption": "group project: you did the slides, i did the talking, he said \"looks good\". we got an a. nobody learned anything",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "c057",
+    "kind": "friend",
+    "look": "lilac",
+    "ink": "white",
+    "face": "tall",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.99,
+    "drums": 0.89,
+    "bass": 0.88,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -1653,7 +1724,8 @@
    },
    "set": {
     "card": 1.0,
-    "poster": 0.0
+    "poster": 0.0,
+    "block": 0.0
    }
   }
  },
@@ -1663,13 +1735,11 @@
     "c017",
     "c027",
     "c028",
-    "c031",
     "c034",
     "c037",
     "c039",
     "c043",
     "c046",
-    "c054",
     "c056",
     "c057",
     "c060",
@@ -1703,7 +1773,8 @@
    ],
    "set": [
     "card",
-    "poster"
+    "poster",
+    "block"
    ]
   }
  }

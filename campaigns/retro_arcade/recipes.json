@@ -52,6 +52,72 @@
     "slide",
     "dissolve"
    ]
+  },
+  "brick": {
+   "palette": [
+    "arcade",
+    "neon",
+    "pocket"
+   ],
+   "order": [
+    "sweep",
+    "zigzag",
+    "scatter"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  },
+  "listen": {
+   "mode": [
+    "tour",
+    "decades"
+   ],
+   "bars": [
+    "2",
+    "1"
+   ],
+   "hud": [
+    "eq",
+    "none"
+   ],
+   "count": [
+    "4",
+    "5",
+    "6"
+   ],
+   "light": [
+    "night",
+    "golden",
+    "snow"
+   ],
+   "grade": [
+    "cold",
+    "sa",
+    "vc"
+   ],
+   "title": [
+    "every",
+    "year",
+    "speakers"
+   ],
+   "first": [
+    "vinyl",
+    "boombox",
+    "walkman",
+    "car",
+    "jukebox",
+    "handheld"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
   }
  },
  "nightly": [
@@ -734,6 +800,177 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_brick_569916.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "brick",
+   "seed": 569916,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 28,
+    "seconds": 13.9
+   },
+   "knobs": {
+    "palette": "arcade",
+    "order": "zigzag",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "talk",
+   "file": "talk_s04_listen_259131.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "listen",
+   "seed": 259131,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": null,
+   "knobs": {
+    "mode": "tour",
+    "bars": "2",
+    "hud": "eq",
+    "count": "4",
+    "light": "night",
+    "grade": "sa",
+    "title": "year",
+    "first": "vinyl",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
   }
- ]
+ ],
+ "offers": {
+  "brick": {
+   "palette": [
+    "arcade",
+    "neon",
+    "pocket"
+   ],
+   "order": [
+    "sweep",
+    "zigzag",
+    "scatter"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  },
+  "listen": {
+   "mode": [
+    "tour",
+    "decades"
+   ],
+   "bars": [
+    "2",
+    "1"
+   ],
+   "hud": [
+    "eq",
+    "none"
+   ],
+   "count": [
+    "4",
+    "5",
+    "6"
+   ],
+   "light": [
+    "night",
+    "golden",
+    "snow"
+   ],
+   "grade": [
+    "cold",
+    "sa",
+    "vc"
+   ],
+   "title": [
+    "every",
+    "year",
+    "speakers"
+   ],
+   "first": [
+    "vinyl",
+    "boombox",
+    "walkman",
+    "car",
+    "jukebox",
+    "handheld"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  }
+ },
+ "odds": {
+  "brick": {
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
+   }
+  },
+  "listen": {
+   "mode": {
+    "tour": 3.0,
+    "decades": 1.0
+   },
+   "bars": {
+    "2": 2.0,
+    "1": 1.0
+   },
+   "hud": {
+    "eq": 4.0,
+    "none": 1.0
+   },
+   "light": {
+    "night": 3.0,
+    "golden": 2.0,
+    "snow": 1.0
+   },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
+   }
+  }
+ }
 }

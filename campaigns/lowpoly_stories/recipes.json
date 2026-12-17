@@ -2555,6 +2555,98 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "full_ride",
+   "file": "full-ride_s02_lowpoly_261796.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "lowpoly",
+   "seed": 261796,
+   "window": [
+    35.25,
+    50.54
+   ],
+   "plan": {
+    "caption": "what if everything in town needed sample clearance",
+    "story": "clearance",
+    "rule": "vanish",
+    "steps": 4,
+    "hush": 0.4,
+    "step_sec": [
+     0.33,
+     3.4,
+     6.47,
+     9.5
+    ],
+    "payoff_sec": 12.57,
+    "engine": "town",
+    "voice_sec": []
+   },
+   "knobs": {
+    "story": "clearance",
+    "light": "day",
+    "voice": "off",
+    "intro": "town",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.7,
+    "bass": 0.65,
+    "other": 0.5
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_lowpoly_553664.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "lowpoly",
+   "seed": 553664,
+   "window": [
+    86.93,
+    98.78
+   ],
+   "plan": {
+    "caption": "what if your speakers grew every time you made the master louder",
+    "story": "loud",
+    "rule": "grow",
+    "steps": 4,
+    "hush": 0.4,
+    "step_sec": [
+     0.33,
+     2.57,
+     4.8,
+     7.0
+    ],
+    "payoff_sec": 9.23,
+    "engine": "town",
+    "voice_sec": []
+   },
+   "knobs": {
+    "story": "loud",
+    "light": "golden",
+    "voice": "off",
+    "intro": "none",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.71,
+    "bass": 0.7,
+    "other": 0.58
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {

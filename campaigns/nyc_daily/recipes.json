@@ -216,7 +216,12 @@
     "court",
     "block",
     "train",
-    "platform"
+    "platform",
+    "stoop",
+    "pizza",
+    "laundromat",
+    "diner",
+    "boardwalk"
    ],
    "borough": [
     "brooklyn",
@@ -243,7 +248,9 @@
     "how nyc must have felt in 2002...",
     "how new york must feel from dusk till 2am...",
     "how brooklyn must feel like...",
-    "how brooklyn must feel at 2am..."
+    "how brooklyn must feel at 2am...",
+    "how queens must feel like...",
+    "how queens must feel under the 7..."
    ]
   }
  },
@@ -2326,6 +2333,116 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "talk",
+   "file": "talk_s06_nycfeel_245087.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "nycfeel",
+   "seed": 245087,
+   "window": [
+    117.82,
+    140.08
+   ],
+   "plan": {
+    "caption": "how brooklyn must feel like...",
+    "scenes": [
+     {
+      "scene": "court",
+      "t": 0.0
+     },
+     {
+      "scene": "park",
+      "t": 3.934
+     },
+     {
+      "scene": "chinatown",
+      "t": 7.869
+     },
+     {
+      "scene": "bodega",
+      "t": 11.803
+     },
+     {
+      "scene": "boardwalk",
+      "t": 15.738
+     }
+    ]
+   },
+   "knobs": {
+    "lead": "court",
+    "borough": "brooklyn",
+    "time": "dusk",
+    "line": "how brooklyn must feel like...",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.88,
+    "bass": 0.78,
+    "other": 0.41
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_nycfeel_77670.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "nycfeel",
+   "seed": 77670,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "caption": "how queens must feel like...",
+    "scenes": [
+     {
+      "scene": "block",
+      "t": 0.0
+     },
+     {
+      "scene": "roof",
+      "t": 3.465
+     },
+     {
+      "scene": "park",
+      "t": 6.864
+     },
+     {
+      "scene": "chinatown",
+      "t": 10.547
+     },
+     {
+      "scene": "bodega",
+      "t": 13.994
+     },
+     {
+      "scene": "stoop",
+      "t": 17.524
+     }
+    ]
+   },
+   "knobs": {
+    "lead": "block",
+    "borough": "queens",
+    "time": "mixed",
+    "line": "how queens must feel like...",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false
   }
  ],
  "odds": {
@@ -2511,9 +2628,14 @@
     "chinatown",
     "bodega",
     "counter",
+    "stoop",
+    "pizza",
+    "laundromat",
+    "diner",
     "el",
     "court",
     "block",
+    "boardwalk",
     "train",
     "platform"
    ],
@@ -2522,7 +2644,6 @@
     "queens",
     "bronx",
     "staten",
-    "subway",
     "mixed"
    ],
    "time": [
@@ -2534,10 +2655,8 @@
     "mixed"
    ],
    "line": [
-    "how new york must feel like...",
-    "how nyc must feel like...",
-    "how nyc must have felt in 2002...",
-    "how new york must feel from dusk till 2am..."
+    "how queens must feel like...",
+    "how queens must feel under the 7..."
    ]
   }
  }

@@ -2067,6 +2067,158 @@
     "other": 0.37
    },
    "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_sides_853826.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "sides",
+   "seed": 853826,
+   "window": [
+    157.93,
+    164.79
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again: pick a side.",
+    "window": [
+     157.92,
+     185.35
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      51
+     ],
+     [
+      "left",
+      51,
+      206
+     ],
+     [
+      "right",
+      206,
+      360
+     ],
+     [
+      "swap2",
+      360,
+      463
+     ],
+     [
+      "swap1",
+      463,
+      514
+     ],
+     [
+      "count",
+      514,
+      566
+     ],
+     [
+      "all",
+      566,
+      822
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": -1.3,
+     "bass": 4.5
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "vhs",
+    "palette": "rink",
+    "egg": "right",
+    "script": "go",
+    "game": "parts",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.8,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "talk",
+   "file": "talk_s01_defrag_433232.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "defrag",
+   "seed": 433232,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "caption": "sunday afternoon on the family computer",
+    "moves": 820,
+    "files": 45,
+    "done_s": 14.14,
+    "seconds": 15.83
+   },
+   "knobs": {
+    "look": "rainbow",
+    "files": "many",
+    "words": "line",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "prologue",
+   "file": "prologue_s08_dream_99551.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "dream",
+   "seed": 99551,
+   "window": [
+    179.99,
+    190.47
+   ],
+   "plan": {
+    "scene": "pool",
+    "push": 1.14,
+    "line": "it was always this quiet"
+   },
+   "knobs": {
+    "scene": "pool",
+    "words": "line",
+    "opener": "punch",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.62,
+    "bass": 0.5,
+    "other": 0.32
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "menu": {
@@ -2146,7 +2298,10 @@
     "terminal",
     "tinycode",
     "vhs",
-    "sprouts"
+    "sprouts",
+    "foamroom",
+    "garage",
+    "rooftop"
    ],
    "palette": [
     "dusk",
@@ -2164,6 +2319,26 @@
    "game": [
     "parts",
     "filter"
+   ]
+  },
+  "defrag": {
+   "look": [
+    "rainbow",
+    "classic"
+   ],
+   "files": [
+    "few",
+    "many"
+   ],
+   "words": [
+    "line",
+    "none"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   }
  },
@@ -2193,7 +2368,9 @@
     "dish",
     "dots",
     "earth",
+    "foamroom",
     "fretboard",
+    "garage",
     "glitch",
     "jam",
     "looper",
@@ -2201,6 +2378,7 @@
     "pixels",
     "psy",
     "rehearsal",
+    "rooftop",
     "skyline",
     "tape",
     "terminal",
@@ -2258,6 +2436,26 @@
     "date",
     "none"
    ]
+  },
+  "defrag": {
+   "look": [
+    "rainbow",
+    "classic"
+   ],
+   "files": [
+    "few",
+    "many"
+   ],
+   "words": [
+    "line",
+    "none"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
   }
  },
  "odds": {
@@ -2265,6 +2463,14 @@
    "game": {
     "parts": 3.0,
     "filter": 1.0
+   }
+  },
+  "defrag": {
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    }
   }
  }

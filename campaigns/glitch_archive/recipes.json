@@ -82,7 +82,10 @@
     "terminal",
     "tinycode",
     "vhs",
-    "sprouts"
+    "sprouts",
+    "foamroom",
+    "garage",
+    "rooftop"
    ],
    "palette": [
     "drift",
@@ -2287,6 +2290,90 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_sides_556294.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "sides",
+   "seed": 556294,
+   "window": [
+    41.19,
+    49.87
+   ],
+   "plan": {
+    "caption": "Silver and Gold: pick a side.",
+    "window": [
+     42.6,
+     70.97
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      70
+     ],
+     [
+      "left",
+      70,
+      197
+     ],
+     [
+      "right",
+      197,
+      327
+     ],
+     [
+      "swap2",
+      327,
+      459
+     ],
+     [
+      "swap1",
+      459,
+      523
+     ],
+     [
+      "count",
+      523,
+      589
+     ],
+     [
+      "all",
+      589,
+      850
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "left",
+    "hits": "stems",
+    "lift_db": {
+     "drums": 10.0,
+     "bass": 2.0
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "glitch",
+    "palette": "drift",
+    "egg": "left",
+    "script": "go",
+    "game": "parts",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.59,
+    "bass": 0.48,
+    "other": 0.72
+   },
+   "lyrics_proven": true
   }
  ],
  "odds": {
@@ -2394,7 +2481,9 @@
     "dish",
     "dots",
     "earth",
+    "foamroom",
     "fretboard",
+    "garage",
     "glitch",
     "jam",
     "looper",
@@ -2402,6 +2491,7 @@
     "pixels",
     "psy",
     "rehearsal",
+    "rooftop",
     "skyline",
     "tape",
     "terminal",
