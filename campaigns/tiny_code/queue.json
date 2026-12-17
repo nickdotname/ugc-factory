@@ -663,9 +663,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-15e22c36-4b37-484a-a4d9-54a2f6572706",
           "last_error": null,
           "scheduled_for": "2026-12-17T20:15:00-05:00"
         }
@@ -674,7 +674,7 @@
         "instagram": "nothing hand-drawn. nothing keyframed.\n🎧 Notta Problem – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
