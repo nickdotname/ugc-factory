@@ -555,6 +555,42 @@ notes on the Talk sample:
 - **Bass**: overtones made from the stem itself so a phone can play it ([[traps]]). Every solo now sits 3 dB under the full mix:
   a part is turned up past its own rare peaks by at most 4 dB and those are rounded off (the bass was 6 dB under).
 - Cost: ~6.5 s a picture on two cores, 354 pictures for a 24 s video (~40 min); `CQ_GIG_SAMPLES` still sets samples.
+## breakdown, the takes and the rooms (built 2026-12-16; behind a `mix:` until Dylan has seen the samples)
+`studio/breakdown_takes.py` (the sound and the words of each take) + `studio/rooms2d.py` (line-art rooms) +
+`breakdown_video.py` (`*_take` methods). Dylan: "all of these Mackey styled posts need to be varying and experiment as
+well". The page stays Mackey's (artist small and spaced, title, rule, mode label with a dot, the 1080 x 810 panel, the
+two-row caption, the progress line); what is done to the song and what the panel shows now vary, and every value is
+judged on the experiment board ([[learning]], knobs inside an experiment).
+- **`mode`** (equal odds; a take whose parts do not all play in the stretch falls back to `breakdown`, recorded so):
+  - `breakdown`: as above.
+  - `build`: one part (the `order`'s first), then the second on top, then the rest of the band where it plays, then the
+    full mix. Each section is the sum of the full-quality stems heard (lifted as a solo is, bass overtones when the bass
+    plays without the kit). Label: what is heard ("DRUMS + BASS").
+  - `strip`: the full mix, then without the order's last part ("NO VOCALS", in that part's colour), then the first two,
+    then the first alone, then everything back.
+  - `filter`: the master through a low-pass that opens 150 Hz -> 18 kHz, then a high-pass that closes 20 Hz -> 2.5 kHz,
+    then the full mix at once. Two RBJ biquads (Q 0.54 and 1.3: 24 dB an octave with a DJ-mixer bump), the cutoff moved
+    every 256 samples with the state carried. The label shows the cutoff live ("LOW-PASS  390 HZ"); the picture goes
+    through the same filter (a blur that clears as the low-pass opens; edges only as the high-pass closes).
+  - `room`: four places in a shuffled order, then "AS MIXED": PHONE SPEAKER (mono, nothing under 420 Hz, a 2 kHz bump, a
+    little crunch), THROUGH THE WALL (under 210 Hz and a ring of the room), IN THE CAR (lows lifted under 95 Hz, top
+    softened, narrow, a short cabin), CLUB SYSTEM (more sub, a 1.7 s room, pushed). Code, no samples. Each place has its
+    own picture: a phone on a table, a shut door with the light under it thumping, the car, the stage, then the desk.
+    The `look` knob is dropped for this take.
+  - `solo`: the order's first part alone for ~10 s, then everything drops in.
+  - `swap`: the voice over only the drums, over only the bass, over the rest where it plays, then the record.
+- **`look`** (the panel; equal odds): `stage` and `gig` as before; `foamroom`, `garage`, `rooftop` (the 3D rooms of
+  `sides`, studio/planet/jam3d.py in batch: the drummer's half lit and playing only while the drums are heard, the
+  bassist's only while the bass is, the white one hopping on the beat while the voice is; ~1.5 s a picture, ~8 min a
+  video on two cores); `bedroom` (a producer from behind, monitors pumping with the low end, a DAW with a lane a part,
+  lit only while heard, the rest muted) and `car` (the road a dash a beat, streetlights, the driver nodding on the kick,
+  the head unit's bars and a light a part heard). The band appears only on the two band pages, as before.
+- **Words**: three opening questions a take under the breakdown's `ask` keys (so freshness still works), two or three
+  versions of every section's line picked by the seed; plain sentences to the viewer, no asks (tests check BAIT).
+- **`accent`**: + `sodium`, `dusk`, `ice` (each set now has a colour for the rest of the band).
+- **To make it live**: on the `cq_band` breakdown target in `studio/nightly.yaml` delete the `mix:` line; on
+  `cq_producer` change it to `mix: {order: {drums-bass-vocals: 1}}`. Samples: Talk, `room` (2D) and `build` in the garage.
+
 ## notes pages: the `block` setting (built 2026-12-16, weight 0 until Dylan has seen the samples)
 `studio/text_video.py`, knob `set` = `block` (beside `card`, the plain gradient card, and `poster`, off). The thought as
 one block: Liberation Sans (Arial's metrics, OFL, in `fonts/`) drawn at 0.675 of its width, rows 1.31 ascenders apart,

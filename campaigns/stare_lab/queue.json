@@ -270,18 +270,18 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f22466fa-e670-4d03-8f28-ea6a5bbfc0ff",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-17T12:37:00-05:00"
         }
       ],
       "captions": {
         "instagram": "take the surroundings away and only one colour is left\n[confetti illusion] [color illusion] [same color illusion] [optical illusion]\n🎧 Myth of Sisyphus – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -327,18 +327,18 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ee240aa3-3528-4131-9307-490c2cfec414",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-17T14:49:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the codes are read off this video's own pixels\n[bezold effect] [color illusion] [color assimilation] [optical illusion]\n🎧 Suspended – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nSuspended is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

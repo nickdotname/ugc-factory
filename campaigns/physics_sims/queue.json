@@ -889,12 +889,22 @@
       "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-cf244d62-469e-43ac-bfad-efebf7bbaede",
+          "last_error": null,
+          "scheduled_for": "2026-12-17T13:25:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the smoke is solved from the Navier-Stokes equations, on the beat\n🎧 Notta Problem – @close__quarters #navierstokes #fluidsimulation #physics #christmas #simulation\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

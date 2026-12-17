@@ -38,12 +38,22 @@
         "kw": "none"
       },
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "vintage_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-550a336a-a4c3-4739-91d3-8dcdd4979fea",
+          "last_error": null,
+          "scheduled_for": "2026-12-17T18:10:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "one film for every year, in order\n🎧 Talk – @close__quarters #silentfilm #earlycinema #filmhistory #vintagefilm #publicdomain\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

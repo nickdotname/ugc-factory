@@ -54,3 +54,13 @@ place, take it off the `trial` list. Instagram offers trial reels account by acc
 a lane trial it refuses is posted as a normal reel (`trial_refused` on the outbox item); the two band accounts post
 trials only and never fall back.
 
+## Knobs inside an experiment (2026-12-16)
+The experiment board compares styles; a style marked `experiment: true` in `studio/nightly.yaml` also gets a table of its
+own knobs (`learn.py knob_table`, the second table in `studio/EXPERIMENTS.md`, keys `style/knob=value/lane` in
+`studio/experiments.json`): every value of every knob the style draws, its posts and median views against the style's own
+median in the same lane (trials against trials), with the board's thresholds (5 posts; winning >= 1.3x, losing <= 0.6x)
+and `retired` where learn.py has stopped choosing it. Built for the breakdown's `mode` (seven takes on the sound) and
+`look` (seven pictures), so the daily review can retire a losing take by hand (`retire: {mode: [...]}` on the target)
+or leave it to learn.py's own rule, which already works on every knob. New values start at equal odds (the renderer
+draws `mode` and the new looks with no weights), so each gets posts before the learner leans.
+
