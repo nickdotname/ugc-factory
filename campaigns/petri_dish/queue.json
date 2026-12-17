@@ -40,9 +40,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a121fa55-3105-4130-974d-0b8f376bbc43",
           "last_error": null,
           "scheduled_for": "2026-12-18T15:42:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "a drop, then another on top of it, then a straight line through the middle\n🎧 Notta Problem – @close__quarters #marbling #ebru #papermarbling #satisfying #generativeart\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
