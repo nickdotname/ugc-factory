@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-17T20:40:02.398914Z",
+  "generated_at": "2026-12-17T21:15:06.469053Z",
   "items": [
     {
-      "id": "d94e9050-5475-4c10-8ffc-e99b694f722c",
+      "id": "ce562377-69b2-4810-a1b1-2123e3bba34e",
       "scheduled_for": "2026-12-17T18:15:00-05:00",
-      "rendered_at": "2026-12-17T20:20:38.645858Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-17/d94e9050-5475-4c10-8ffc-e99b694f722c.mp4",
-      "caption": "the walk home is the best part of the day\n🎧 Won't Be the Same Again – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "rendered_at": "2026-12-17T21:15:06.469053Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-17/ce562377-69b2-4810-a1b1-2123e3bba34e.mp4",
+      "caption": "new york in five quiet scenes\n🎧 Epilogue: Dismissal – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
       "title": null,
       "parts": {
-        "hook": "hook_09.mp4",
+        "hook": "hook_06.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.479,
-        "anchor_y": 0.534,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.544,
+        "anchor_y": 0.548,
+        "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -28,30 +28,20 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "wont_be_the_same_again",
+      "creative": "epilogue_dismissal",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "the sound is Won't Be the Same Again, by @close__quarters. album: EDUCATION",
+      "first_comment": "the sound is Epilogue: Dismissal, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 10500,
-      "posts": [
-        {
-          "account": "nyc_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-41d92e0b-9f31-4cb8-99ed-9a66ad4cb808",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T18:15:00-05:00"
-        }
-      ],
+      "cover_at_ms": 12500,
+      "posts": [],
       "captions": {
-        "instagram": "the walk home is the best part of the day\n🎧 Won't Be the Same Again – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nWon't Be the Same Again is out now. link in bio to stream it"
+        "instagram": "new york in five quiet scenes\n🎧 Epilogue: Dismissal – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -107,61 +97,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "22825b7d-71e2-45f8-878d-db8a637ec7a8",
-      "scheduled_for": "2026-12-18T18:15:00-05:00",
-      "rendered_at": "2026-12-17T20:40:02.398914Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-17/22825b7d-71e2-45f8-878d-db8a637ec7a8.mp4",
-      "caption": "the small moments are the whole city\n🎧 Recess (Rewind) – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.493,
-        "anchor_y": 0.546,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Recess (Rewind) – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "nyc_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-2fa094a4-1156-4fdf-8dec-e404a91beb32",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T18:15:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the small moments are the whole city\n🎧 Recess (Rewind) – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nstream Recess (Rewind): link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
