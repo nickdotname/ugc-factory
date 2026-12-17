@@ -64,7 +64,7 @@ accounts:
   names: [nyc_ig]
 
 posting:
-  posts_per_day: 2 # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-06 review (median 23): 2 until 12-06; 4 until 2026-11-28 (5 before): a shown Pexels clip is spent; 37 clips, ~10-12 videos left
+  posts_per_day: 2 # When nycfeel goes live (its nightly target is paused until Dylan approves), both slots are nycfeel (selection.style_quota). Before: 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-06 review (median 23): 2 until 12-06; 4 until 2026-11-28 (5 before): a shown Pexels clip is spent; 37 clips, ~10-12 videos left
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 10
@@ -172,6 +172,9 @@ selection:
   performance_statistic: mean
   # false = post ONLY what lineup.yaml spells out.
   auto_fill: true
+  # nycfeel is to be the page's only format (Dylan: "completely replace the current daily nyc"). The quota fills both slots
+  # with it and caps it there; old nyc/sides clips only fill a slot nycfeel cannot. Inert while nycfeel's target is paused.
+  style_quota: {nycfeel: 2}
 
 # Legacy single-channel binding. Fan-out posts through accounts.yaml; this
 # only decides which network's limits captions are checked against first.

@@ -140,7 +140,8 @@ targets:
     join: 20
     trial: true
   - campaign: nyc_daily
-    style: sides
+    style: sides            # nyc_daily: paused 2026-12-16, nycfeel went live (Dylan: replace the daily nyc format completely)
+    paused: true
     per_night: 1
     join: 20
     trial: true
@@ -392,8 +393,18 @@ targets:
     paused: true
     per_night: 1               # 2 until 2026-11-26; back 2026-11-25 as ink line art (look=ink) after the originality notice
     join: 30
-  - campaign: nyc_daily     # nyc.daily.aesthetic: New York clips as memes and animated facts (studio/nyc_video.py)
+  - campaign: nyc_daily     # nyc.daily.aesthetic, 2026-12-16: "how new york must feel like...", New York as a 2002 PS2 game: 4-6
+    style: nycfeel          # gameplay shots cut on bars, one big pixel-font line (studio/nycfeel_video.py, Blender: studio/planet/nycgta.py).
+    # It REPLACES the clip memes below (Dylan: "completely replace the current daily nyc bc the current format is not doing
+    # well at all"). LIVE 2026-12-16 after the fifth pass (Dylan: "they're ready to go but make sure to vary these"): every
+    # video draws its own lead scene (the subject, freshened over 3 nights), borough, time, scenes, cameras and line.
+    # The page's only style; config selection.style_quota {nycfeel: 2}. Two a night (~10 min of Cycles each on a runner).
+    experiment: true
+    per_night: 2
+    join: 20                # only where it starts looking: it cuts its own ~20 s of whole bars
+  - campaign: nyc_daily     # retired for nycfeel (above) 2026-12-16: New York clips as memes and animated facts (studio/nyc_video.py)
     style: nyc
+    paused: true
     retire: {kind: [fact, thennow, walk]}            # 2026-12-14 audit: walk n=5 median 11 against meme 117 (n=25). fact 16 views vs meme 116 (2026-11-25); thennow off until its old film looks right (2026-11-27). meme : walk 1 : 1
     # 2026-11-28: a Pexels clip the account has shown is spent (studio/used.py); a video uses 2-4 clips, so the 37 usable
     # clips are ~10-12 videos. Two a night until the library grows (footage theme nyc_now, Nick's own clips).
