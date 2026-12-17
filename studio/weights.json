@@ -907,7 +907,7 @@
      ],
      "20-35s": [
       19,
-      8.94,
+      8.95,
       0.858
      ],
      "over 35s": [
@@ -3362,7 +3362,7 @@
      ],
      "glitch": [
       6,
-      3.75,
+      3.76,
       0.953
      ]
     },
@@ -4482,7 +4482,7 @@
     "length": {
      "under 10s": [
       64,
-      44.51,
+      44.52,
       0.96
      ],
      "20-35s": [
@@ -6498,7 +6498,7 @@
      ],
      "machine": [
       6,
-      4.4,
+      4.41,
       0.83
      ],
      "orbit": [
@@ -8841,7 +8841,7 @@
      ],
      "is it doing what you think it is doing?": [
       3,
-      2.39,
+      2.4,
       1.068
      ],
      "relax your eyes and look through the screen. when the two dots turn into three, it stands out of the page": [
@@ -12995,7 +12995,7 @@
     "knob:motif": {
      "eye": [
       11,
-      5.92,
+      5.93,
       0.929
      ],
      "none": [
@@ -20997,7 +20997,7 @@
      "hair_of_the_dog/s03": [
       1,
       0.47,
-      0.987
+      0.988
      ],
      "wont_be_the_same_again/s03": [
       1,
@@ -21161,7 +21161,7 @@
      "this is why we queue at 2am": [
       1,
       0.47,
-      0.987
+      0.988
      ],
      "wait for it": [
       2,
