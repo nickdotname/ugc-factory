@@ -208,8 +208,10 @@ class Video:
         # 'block' (2026-12-16, after a picture Dylan sent: "let's experiment w this font style for the notes accounts"): the
         # thought as one block of narrow grotesque, every row pulled out to both edges, a little soft, on a flat colour.
         # OFF (weight 0) until he has seen the samples.
-        self.set = K.pick('set', ['card', 'poster', 'block'], random.Random(seed * 31 + 7), weights=[1, 0, 0])
-        if self.set == 'block': self.paper = K.pick('paper', ['white', 'black', 'tint'], random.Random(seed * 37 + 3), weights=[2, 1, 2])
+        # 2026-12-17: 'block' (the brat look) ON, two of every three cards (Dylan: "I haven't seen any of the new brat style
+        # font... I want to start seeing all the new stuff being posted"); 'lime' is the brat cover's own green.
+        self.set = K.pick('set', ['card', 'poster', 'block'], random.Random(seed * 31 + 7), weights=[1, 0, 2])
+        if self.set == 'block': self.paper = K.pick('paper', ['white', 'black', 'tint', 'lime'], random.Random(seed * 37 + 3), weights=[3, 1, 1, 2])
         self.written = '\n' in self.text.strip('\n') or ' / ' in self.text   # a pause the writer put in: the payoff goes under a gap
         self.t1 = min(t1, t0 + MAX_SEC['one' if self.tail is None else 'two'])
         self.n = int(round((self.t1 - t0) * FPS))
@@ -334,8 +336,9 @@ class Video:
         a = cv2.resize(small, (col, hgt), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 255.0
         if self.paper == 'tint':
             cols = np.array([c for _, _, c in LOOKS[self.look]], np.float32); paper = cols.mean(0)
+        elif self.paper == 'lime': paper = np.array((138, 206, 0), np.float32)            # brat green, black ink
         else: paper = np.array((250, 250, 248) if self.paper == 'white' else (14, 14, 16), np.float32)
-        ink = np.array((12, 12, 14) if paper.mean() > 120 else (246, 246, 244), np.float32)
+        ink = np.array((12, 12, 14) if (paper.mean() > 120 or self.paper == 'lime') else (246, 246, 244), np.float32)
         card = np.empty((H, W, 3), np.float32); card[:] = paper
         y0 = int((SAFE_Y[0] + SAFE_Y[1]) / 2 - hgt / 2); x0 = SAFE_X[0]
         card[y0:y0 + hgt, x0:x0 + col] = paper * (1 - a[..., None]) + ink * a[..., None]
