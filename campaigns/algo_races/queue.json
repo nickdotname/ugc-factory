@@ -266,18 +266,18 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-17T14:38:00-05:00"
         }
       ],
       "captions": {
         "instagram": "same clock, same number of steps. very different answers\n[digits of pi] [pi approximation] [infinite series] [math]\n🎧 Prologue: Before – @close__quarters #algorithms #math #computerscience #coding #programming\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
