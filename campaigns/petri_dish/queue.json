@@ -211,9 +211,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-af8b56b9-8709-4033-80db-85e36bc04b83",
           "last_error": null,
           "scheduled_for": "2026-12-17T19:44:00-05:00"
         }
@@ -222,7 +222,7 @@
         "instagram": "a dish that puts itself back together\n🎧 Evil Close Quarters – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
