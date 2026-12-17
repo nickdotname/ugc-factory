@@ -66,7 +66,7 @@ accounts:
   names: [petri_ig]
 
 posting:
-  posts_per_day: 9 # 2026-12-16: + sandart rake + soapfilm (Dylan: \"those look good\"). Was 7: # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-14 audit: satisfy 4 + turing 1 + ebru 1 (trials); 5 until 12-14. 2026-12-06 review: satisfy groove median 3,677; 2 until 12-06. 5 until docs/brain/reviews/2026-11-26: rethinking the arc (warm-up off, frame-0 line) before volume
+  posts_per_day: 10 # 2026-12-17 experiments: + 1 satisfy (winning, 2,564 median). Was 9: 2026-12-16: + sandart rake + soapfilm (Dylan: \"those look good\"). Was 7: # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-14 audit: satisfy 4 + turing 1 + ebru 1 (trials); 5 until 12-14. 2026-12-06 review: satisfy groove median 3,677; 2 until 12-06. 5 until docs/brain/reviews/2026-11-26: rethinking the arc (warm-up off, frame-0 line) before volume
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 10
@@ -167,7 +167,7 @@ funnel:
 selection:
   # 2026-12-06: satisfy 4 (groove 3 of them, studio/nightly.yaml mix) and alife 1 a day; a style gets its slots and no more.
   # 2026-12-14: alife (median ~190 over 22 posts against satisfy's 2,300+) gives its slot up; turing and ebru take one each on trial.
-  style_quota: {sandart: 1, soapfilm: 1, sides: 1, satisfy: 4, turing: 1, ebru: 1}
+  style_quota: {sandart: 1, soapfilm: 1, sides: 1, satisfy: 5, turing: 1, ebru: 1}
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0
