@@ -212,6 +212,11 @@ targets:
     experiment: true
     per_night: 1
     join: 20
+  - campaign: algo_races     # studio/cs_video.py: CS explainers (memory hierarchy, Big-O race, binary search), cairo vectors on the beat
+    style: cs                  # live 2026-12-17 (Dylan saw the samples: "this all looks ready")
+    experiment: true
+    per_night: 1
+    join: 20
   - campaign: toon_edits     # studio/hose_video.py: our own rubber-hose cartoon band, drawn in code
     style: hose
     experiment: true
