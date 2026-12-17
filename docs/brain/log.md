@@ -2,6 +2,9 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-17: listen (retro.vibes.arcade) holds one look, the approved sample's (grade sa, light night): Dylan wants the
+  page's PS2 vibe consistent. Devices, places, order, bars, titles and cameras still vary.
+
 - 2026-12-17: breakdown's new modes (build, strip, filter, room, solo, swap), rooms (foamroom, garage, rooftop, bedroom,
   car) and palettes live on cq_band and cq_producer as experiments (Dylan saw the room and build samples: "These are good").
 
