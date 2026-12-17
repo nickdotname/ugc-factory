@@ -1,177 +1,6 @@
 {
-  "generated_at": "2026-12-16T19:11:14.090194Z",
+  "generated_at": "2026-12-17T01:59:32.765426Z",
   "items": [
-    {
-      "id": "0ae9c433-0924-4ea1-ad60-60a464a26e7e",
-      "scheduled_for": "2026-12-12T17:53:00-05:00",
-      "rendered_at": "2026-12-12T19:52:58.225689Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-12/0ae9c433-0924-4ea1-ad60-60a464a26e7e.mp4",
-      "caption": "every drum hit moves something in this. watch for it\n🎧 Myth of Sisyphus – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.362,
-        "anchor_y": 0.654,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Myth of Sisyphus – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": "not booked: psy sym=8 is retired in studio/nightly.yaml",
-          "scheduled_for": null
-        }
-      ],
-      "captions": {
-        "instagram": "every drum hit moves something in this. watch for it\n🎧 Myth of Sisyphus – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nlink in bio to stream Myth of Sisyphus"
-      },
-      "titles": {},
-      "status": "cancelled",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "3833fb6c-ff23-4032-8d60-5078f44dcc4b",
-      "scheduled_for": "2026-12-13T17:53:00-05:00",
-      "rendered_at": "2026-12-13T08:32:20.686894Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-13/3833fb6c-ff23-4032-8d60-5078f44dcc4b.mp4",
-      "caption": "1960s light shows did this with oil, water and a projector. this one is maths\n[julia set] [fractal] [psychedelic art] [music visualizer]\n🎧 Evil Close Quarters – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
-      "title": null,
-      "parts": {
-        "hook": "hook_12.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.37,
-        "anchor_y": 0.493,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 1500,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": "not booked: psy sym=8 is retired in studio/nightly.yaml",
-          "scheduled_for": null
-        }
-      ],
-      "captions": {
-        "instagram": "1960s light shows did this with oil, water and a projector. this one is maths\n[julia set] [fractal] [psychedelic art] [music visualizer]\n🎧 Evil Close Quarters – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nstream Evil Close Quarters: link in bio"
-      },
-      "titles": {},
-      "status": "cancelled",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "a2fa7d1f-e5af-4ab4-9462-6b0fad8399e2",
-      "scheduled_for": "2026-12-14T17:53:00-05:00",
-      "rendered_at": "2026-12-13T19:17:27.261036Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-13/a2fa7d1f-e5af-4ab4-9462-6b0fad8399e2.mp4",
-      "caption": "turn the sound up and see if your eyes can find the beat\n🎧 Notta Problem – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
-      "title": null,
-      "parts": {
-        "hook": "hook_11.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.701,
-        "anchor_y": 0.27,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Notta Problem by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": "not booked: psy sym=3 is retired in studio/nightly.yaml",
-          "scheduled_for": null
-        }
-      ],
-      "captions": {
-        "instagram": "turn the sound up and see if your eyes can find the beat\n🎧 Notta Problem – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nNotta Problem is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "cancelled",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "c2a45dce-05b8-4695-aa5a-1c7dac15f6c0",
       "scheduled_for": "2026-12-16T17:53:00-05:00",
@@ -228,81 +57,71 @@
       "last_error": null
     },
     {
-      "id": "7ccba717-4d7b-48fa-ab72-a386e498df93",
+      "id": "0ad45822-330c-4016-8059-2b2f9be94d44",
       "scheduled_for": "2026-12-17T12:23:00-05:00",
-      "rendered_at": "2026-12-16T19:11:14.090194Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-16/7ccba717-4d7b-48fa-ab72-a386e498df93.mp4",
-      "caption": "a psychedelic visualiser that follows the song, not a timer\n🎧 Won't Be the Same Again – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
+      "rendered_at": "2026-12-17T01:59:32.765426Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-17/0ad45822-330c-4016-8059-2b2f9be94d44.mp4",
+      "caption": "left gets one part of the song, right gets another. then they trade\n🎧 Won't Be the Same Again – @close__quarters #psychedelicart #mandala #satisfying #generativeart #audiovisual",
       "title": null,
       "parts": {
-        "hook": "hook_09.mp4",
+        "hook": "hook_10.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.325,
-        "anchor_y": 0.303,
+        "anchor_x": 0.611,
+        "anchor_y": 0.325,
         "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
       "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Won't Be the Same Again – @close__quarters (EDUCATION, out now)",
+      "first_comment": "🎧 the song is Won't Be the Same Again by @close__quarters, from their album EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 13000,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-ca927055-9c3c-4fab-a8b6-d8cdc00550f3",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T12:23:00-05:00"
-        }
-      ],
+      "cover_at_ms": 11000,
+      "posts": [],
       "captions": {
-        "instagram": "a psychedelic visualiser that follows the song, not a timer\n🎧 Won't Be the Same Again – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nlink in bio to stream Won't Be the Same Again"
+        "instagram": "left gets one part of the song, right gets another. then they trade\n🎧 Won't Be the Same Again – @close__quarters #psychedelicart #mandala #satisfying #generativeart #audiovisual\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "592398ef-9c83-41a4-81ca-deb3e875e1bf",
-      "scheduled_for": "2026-12-17T17:53:00-05:00",
-      "rendered_at": "2026-12-16T19:11:14.090194Z",
-      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-16/592398ef-9c83-41a4-81ca-deb3e875e1bf.mp4",
-      "caption": "the colours change on every drum hit\n[psychedelic art] [trippy visuals] [audio visualizer] [visual art]\n🎧 Prologue: Before – @close__quarters #psychedelicart #trippy #visuals #opart #generativeart",
+      "id": "10d74069-2a02-46ed-a797-3f42d6abde89",
+      "scheduled_for": "2026-12-17T16:03:00-05:00",
+      "rendered_at": "2026-12-17T01:59:32.765426Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-17/10d74069-2a02-46ed-a797-3f42d6abde89.mp4",
+      "caption": "watch it twice. the second time you'll see the drums\n🎧 Prologue: Before – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
       "title": null,
       "parts": {
-        "hook": "hook_11.mp4",
+        "hook": "hook_10.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.572,
-        "anchor_y": 0.364,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.466,
+        "anchor_y": 0.625,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -314,27 +133,15 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 5500,
-      "posts": [
-        {
-          "account": "psychedelic_station_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-9327b131-6703-4148-a145-595b4000abd0",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T12:23:00-05:00"
-        }
-      ],
+      "first_comment": "🎧 Prologue: Before – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 9000,
+      "posts": [],
       "captions": {
-        "instagram": "the colours change on every drum hit\n[psychedelic art] [trippy visuals] [audio visualizer] [visual art]\n🎧 Prologue: Before – @close__quarters #psychedelicart #trippy #visuals #opart #generativeart\n\nstream Prologue: Before: link in bio"
+        "instagram": "watch it twice. the second time you'll see the drums\n🎧 Prologue: Before – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
