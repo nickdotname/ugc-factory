@@ -250,7 +250,14 @@
     "how brooklyn must feel like...",
     "how brooklyn must feel at 2am...",
     "how queens must feel like...",
-    "how queens must feel under the 7..."
+    "how queens must feel under the 7...",
+    "how manhattan must feel like...",
+    "how midtown must feel at night...",
+    "how new york must feel after the rain...",
+    "how new york must feel at night..."
+   ],
+   "format": [
+    "montage"
    ]
   }
  },
@@ -2443,6 +2450,150 @@
     "other": 0.18
    },
    "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "talk",
+   "file": "talk_s02_sides_644482.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "sides",
+   "seed": 644482,
+   "window": [
+    55.45,
+    63.32
+   ],
+   "plan": {
+    "caption": "Talk: pick a side.",
+    "window": [
+     62.34,
+     87.91
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      59
+     ],
+     [
+      "left",
+      59,
+      177
+     ],
+     [
+      "right",
+      177,
+      295
+     ],
+     [
+      "swap2",
+      295,
+      413
+     ],
+     [
+      "swap1",
+      413,
+      472
+     ],
+     [
+      "count",
+      472,
+      531
+     ],
+     [
+      "all",
+      531,
+      766
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "project",
+    "lift_db": {
+     "drums": -0.6,
+     "bass": 6.6
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "skyline",
+    "palette": "sunset",
+    "egg": "right",
+    "script": "choose",
+    "game": "parts",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.94,
+    "drums": 0.85,
+    "bass": 0.81,
+    "other": 0.37
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_nycfeel_739015.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "nycfeel",
+   "seed": 739015,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "caption": "how manhattan must feel like...",
+    "format": "montage",
+    "hood": null,
+    "event": "none",
+    "scenes": [
+     {
+      "scene": "chinatown",
+      "t": 0.0
+     },
+     {
+      "scene": "plaza",
+      "t": 3.33
+     },
+     {
+      "scene": "bridge",
+      "t": 6.921
+     },
+     {
+      "scene": "park",
+      "t": 10.54
+     },
+     {
+      "scene": "bodega",
+      "t": 14.11
+     }
+    ]
+   },
+   "knobs": {
+    "format": "montage",
+    "lead": "chinatown",
+    "borough": "manhattan",
+    "time": "rain",
+    "line": "how manhattan must feel like...",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "nycfeel|2026-12-17|montage|-|none|chinatown"
+   ]
   }
  ],
  "odds": {
@@ -2486,6 +2637,9 @@
     "snow": 1.0,
     "morning": 1.0,
     "mixed": 3.0
+   },
+   "format": {
+    "montage": 1.0
    }
   }
  },
@@ -2641,9 +2795,8 @@
    ],
    "borough": [
     "brooklyn",
+    "manhattan",
     "queens",
-    "bronx",
-    "staten",
     "mixed"
    ],
    "time": [
@@ -2655,8 +2808,14 @@
     "mixed"
    ],
    "line": [
-    "how queens must feel like...",
-    "how queens must feel under the 7..."
+    "how manhattan must feel like...",
+    "how new york must feel like...",
+    "how midtown must feel at night...",
+    "how new york must feel after the rain...",
+    "how new york must feel at night..."
+   ],
+   "format": [
+    "montage"
    ]
   }
  }

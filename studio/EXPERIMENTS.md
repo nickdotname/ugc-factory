@@ -17,12 +17,12 @@ against trials). A verdict needs 5 posts: winning is 1.3x the others or better, 
 | cq_band | cutout | normal | 19 | 108.0 | 112.0 | 0.96x | 4.58 | **level** |
 | cq_band | lofi | normal | 29 | 112.0 | 108.0 | 1.04x | 5.47 | **level** |
 | cq_band | mv (new) | normal | 2 | 114.0 | 108.0 | 1.06x | 0.0 | **running** |
-| cq_producer | mv (new) | normal | 8 | 41.0 | 51.0 | 0.80x | 0.0 | **level** |
-| cq_producer | producer | normal | 62 | 51.0 | 41.0 | 1.24x | 0.26 | **level** |
-| earth_data | earth | normal | 104 | 176.5 | None | - | 0.47 | **running** |
+| cq_producer | mv (new) | normal | 8 | 41.0 | 55.0 | 0.75x | 0.0 | **level** |
+| cq_producer | producer | normal | 63 | 55.0 | 41.0 | 1.34x | 0.26 | **winning** |
+| earth_data | earth | normal | 105 | 174.0 | None | - | 0.47 | **running** |
 | glitch_archive | glitch | normal | 40 | 86.0 | None | - | 2.04 | **running** |
-| illusions | depth (new) | normal | 1 | 1822.0 | 1757.0 | 1.04x | 0.0 | **running** |
-| illusions | illusion | normal | 111 | 1757.0 | None | - | 0.24 | **running** |
+| illusions | depth (new) | normal | 2 | 1645.0 | 1757.0 | 0.94x | 0.0 | **running** |
+| illusions | illusion | normal | 111 | 1757.0 | 1645.0 | 1.07x | 0.24 | **level** |
 | nick_studio | type | normal | 30 | 26.0 | None | - | 1.11 | **running** |
 | nostalgia | dream (new) | normal | 7 | 44.0 | 29.0 | 1.52x | 0.0 | **winning** |
 | nostalgia | liminal | normal | 39 | 29.0 | 44.0 | 0.66x | 0.14 | **level** |
@@ -40,9 +40,9 @@ against trials). A verdict needs 5 posts: winning is 1.3x the others or better, 
 | psy_station | psy | normal | 64 | 46.0 | 78.0 | 0.59x | 9.2 | **losing** |
 | retro_arcade | retro | normal | 18 | 60.0 | None | - | 0.0 | **running** |
 | rocket_league | rocket | normal | 29 | 143.0 | None | - | 3.64 | **running** |
-| stare_lab | hue (new) | normal | 16 | 1582.5 | 198.5 | 7.97x | 0.19 | **winning** |
-| stare_lab | measure (new) | normal | 1 | 1722.0 | 890.5 | 1.93x | 0.0 | **running** |
-| stare_lab | stare (new) | normal | 40 | 198.5 | 1582.5 | 0.13x | 0.09 | **losing** |
+| stare_lab | hue (new) | normal | 17 | 1594.0 | 198.5 | 8.03x | 0.22 | **winning** |
+| stare_lab | measure (new) | normal | 1 | 1722.0 | 896.25 | 1.92x | 0.0 | **running** |
+| stare_lab | stare (new) | normal | 40 | 198.5 | 1594.0 | 0.12x | 0.09 | **losing** |
 | tiny_code | tinycode | normal | 74 | 1040.0 | None | - | 1.59 | **running** |
 | vintage_archive | vintage | normal | 17 | 54.0 | None | - | 3.92 | **running** |
 
@@ -54,3 +54,14 @@ thresholds as above; `retired` = learn.py stopped choosing it.
 | page | style | knob | value | lane | posts | median views | style | ratio | verdict |
 |---|---|---|---|---|---|---|---|---|---|
 | none yet | | | | | | | | | |
+
+## nycfeel coverage (nyc.daily.aesthetic)
+
+How often each format, neighbourhood, borough and event has been made (studio/nycfeel_places.py). Their views are in the knob table above (knobs format, hood, event, borough, caption).
+
+- format: montage 8
+- borough: bronx 3, mixed 2, brooklyn 2, queens 1
+- event: none yet
+- hood: none yet
+- never shown: astoria, bayridge, bedstuy, brighton, bushwick, chinatown, concourse, coney, corona, crownheights, dumbo, eastvillage, flatbush, flushing, fordham, greenpoint, harlem, heights, hellskitchen, huntspoint, inwood, jacksonhts, kingsbridge, les, lic, longwood, midland, midtown, motthaven, newdorp, pelhambay, portrichmond, ridgewood, rockaway, stapleton, stgeorge, sunsetpark, washheights, williamsburg, woodside
+
