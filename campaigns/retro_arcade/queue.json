@@ -38,12 +38,22 @@
         "kw": "brackets"
       },
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-18T12:50:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "an empty level and a full soundtrack\n[ps2] [early 2000s] [liminal space] [retro aesthetic]\n🎧 Prologue: Before – @close__quarters #ps2aesthetic #ps2 #retrogaming #liminalspaces #y2k\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
