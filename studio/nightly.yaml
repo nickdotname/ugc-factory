@@ -193,6 +193,12 @@ targets:
     per_night: 1
     join: 20
   # 2026-12-16 (branch more-formats): built from Dylan's references; paused until he has seen the samples.
+  - campaign: algo_races     # studio/race2_video.py: four ways to find pi; every prime up to 400 three ways
+    style: race2
+    experiment: true
+    paused: true
+    per_night: 1
+    join: 20
   - campaign: earth_data     # studio/duel_video.py: "does your state have more X or Y?", a US map filling in on the beats
     style: duel
     experiment: true

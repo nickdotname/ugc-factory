@@ -27,7 +27,7 @@ BEATS = 44
 BEAT_MENU, BEAT_WEIGHTS = [44, 24], [1, 2]
 # Scenes with a 24-beat choreography (kit.short()). derivative is retired and was not given one; a topic without one
 # keeps its 44 beats and the knob is dropped from the record, so it is never scored on a video it had no part in.
-SHORT_OK = {'zeta', 'fourier', 'fold', 'integral', 'sci8', 'sorts', 'paths'}
+SHORT_OK = {'zeta', 'fourier', 'fold', 'integral', 'sci8', 'sorts', 'paths', 'pi', 'primes'}
 
 def start_beat(song_dir, t0, beats=BEATS):
     """The first bar line (a multiple of four beats from the first downbeat) at or after t0 at which the whole scene

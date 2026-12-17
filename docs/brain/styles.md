@@ -627,3 +627,18 @@ cv2 polygons/circles at 1/16 px with antialiasing (crisp at 1080x1920, no new de
 - Knobs: `pair` (the data file), `palette` (paper 2, night), `order` (shuffle, sweep west to east, suspense: widest
   margins first, the close ones one a beat at the end). ~21 s at most; exits 3 under 12 s. polish look `duel`
   (flat). Captions captions/duel.txt; keywords `duel`. tests/test_duel.py.
+
+## race2 (algorithm.races; built 2026-12-16, target paused until Dylan has seen the samples)
+`studio/race2_video.py` (topics in `studio/mathviz/pi.py`, `studio/mathviz/primes.py`), the math kit's look and
+3-2-1-GO like sorts/paths, a separate style so the live `race` style's topic odds and learned knobs are untouched.
+- **pi**: four lanes, the same number of steps each (a polygon doubling / a series term / 20 darts): Archimedes'
+  hexagon doubled with s' = sqrt(2 - sqrt(4 - s^2)) (no pi used) gets 3.14159 at 8 doublings (1,536 sides); the
+  Nilakantha series for good at term 46; Leibniz and the darts never in the clip (Leibniz needs ~200,000 terms). Each
+  lane: a picture (the polygon in its circle; distance to pi on a log scale; the darts in the quarter circle), the
+  estimate with the digits that agree with pi lit. The tick rate puts Nilakantha's finish on a bar line (beat 16 of
+  24, 28 of 44); then the results card.
+- **primes**: 2..400 as a 40 x 10 grid per lane, one operation a tick: trial division by every divisor (14,447 ops),
+  up to the square root (1,561), the sieve of Eratosthenes (910: crossed-out cells sink, primes light). The root's
+  finish lands on the bar line; "every divisor" is still around 110.
+- Knobs: `topic` (pi, primes), `beats` (24, 44), the kit's look knobs, pi's `lanes` (shuffled, fixed).
+  Captions captions/race2.txt (true of both); keywords race2-pi, race2-primes. tests/test_race2.py checks the numbers.
