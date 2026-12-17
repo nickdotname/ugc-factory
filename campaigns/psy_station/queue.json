@@ -150,9 +150,9 @@
         {
           "account": "psychedelic_station_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ca9c59fe-3beb-4f9c-9234-c9fed82c3ef9",
           "last_error": null,
           "scheduled_for": "2026-12-18T16:03:00-05:00"
         }
@@ -161,7 +161,7 @@
         "instagram": "watch it twice. the second time you'll see the drums\n🎧 Prologue: Before – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
