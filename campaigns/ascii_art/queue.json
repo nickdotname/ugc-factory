@@ -270,9 +270,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7af76aa8-36f1-4e0d-ba36-177697534d61",
           "last_error": null,
           "scheduled_for": "2026-12-17T20:10:00-05:00"
         }
@@ -281,7 +281,7 @@
         "instagram": "no sprites, no image files. every block is placed by code.\n🎧 Recess (Rewind) – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Recess (Rewind): link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
