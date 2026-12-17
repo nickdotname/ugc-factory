@@ -323,9 +323,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-fbc0d7df-d609-4847-a090-bf4965c93530",
           "last_error": null,
           "scheduled_for": "2026-12-17T17:48:20-05:00"
         }
@@ -334,7 +334,7 @@
         "instagram": "change one number and it's a different picture\n[code art] [generative art] [python art] [math art]\n🎧 Suspended – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Suspended: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
