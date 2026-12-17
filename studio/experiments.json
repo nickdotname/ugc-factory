@@ -1,0 +1,475 @@
+{
+ "updated": "2026-12-17",
+ "board": {
+  "ascii_art": {
+   "ascii/normal": {
+    "n": 75,
+    "views": 210.0,
+    "sends": 2.44,
+    "done": 0.21756473058082565,
+    "score": 0.916,
+    "first": 25,
+    "base_views": 277.0,
+    "ratio": 0.76,
+    "verdict": "level",
+    "new": false
+   },
+   "cover_ascii/normal": {
+    "n": 17,
+    "views": 277.0,
+    "sends": 1.7,
+    "done": 0.2414409810935106,
+    "score": 0.963,
+    "first": 8,
+    "base_views": 210.0,
+    "ratio": 1.32,
+    "verdict": "winning",
+    "new": true
+   }
+  },
+  "ascii_cinema": {
+   "cinema/normal": {
+    "n": 37,
+    "views": 91.0,
+    "sends": 0.45,
+    "done": 0.19642004773269703,
+    "score": 0.885,
+    "first": 23,
+    "base_views": 125.0,
+    "ratio": 0.73,
+    "verdict": "level",
+    "new": false
+   },
+   "cover/normal": {
+    "n": 13,
+    "views": 125.0,
+    "sends": 0.0,
+    "done": 0.26841186736474687,
+    "score": 1.039,
+    "first": 8,
+    "base_views": 91.0,
+    "ratio": 1.37,
+    "verdict": "winning",
+    "new": true
+   }
+  },
+  "circle_atlas": {
+   "reveal/normal": {
+    "n": 37,
+    "views": 175.0,
+    "sends": 0.25,
+    "done": 0.5516424751718868,
+    "score": 0.925,
+    "first": 21,
+    "base_views": null,
+    "ratio": null,
+    "verdict": "running",
+    "new": true
+   }
+  },
+  "cq_band": {
+   "band/normal": {
+    "n": 37,
+    "views": 104.0,
+    "sends": 2.91,
+    "done": 0.18306068601583117,
+    "score": 0.904,
+    "first": 25,
+    "base_views": 112.0,
+    "ratio": 0.93,
+    "verdict": "level",
+    "new": false
+   },
+   "cover_band/normal": {
+    "n": 2,
+    "views": 91.0,
+    "sends": 0.0,
+    "done": 0.2019085832143423,
+    "score": 0.871,
+    "first": 8,
+    "base_views": 112.0,
+    "ratio": 0.81,
+    "verdict": "running",
+    "new": true
+   },
+   "cursor/normal": {
+    "n": 19,
+    "views": 118.0,
+    "sends": 0.44,
+    "done": 0.2024822695035461,
+    "score": 0.936,
+    "first": 24,
+    "base_views": 109.0,
+    "ratio": 1.08,
+    "verdict": "level",
+    "new": false
+   },
+   "cutout/normal": {
+    "n": 18,
+    "views": 109.0,
+    "sends": 4.83,
+    "done": 0.23475047246660158,
+    "score": 0.959,
+    "first": 24,
+    "base_views": 112.0,
+    "ratio": 0.97,
+    "verdict": "level",
+    "new": false
+   },
+   "lofi/normal": {
+    "n": 28,
+    "views": 112.0,
+    "sends": 5.29,
+    "done": 0.2537410915967713,
+    "score": 0.956,
+    "first": 24,
+    "base_views": 109.0,
+    "ratio": 1.03,
+    "verdict": "level",
+    "new": false
+   },
+   "mv/normal": {
+    "n": 2,
+    "views": 114.0,
+    "sends": 0.0,
+    "done": 0.247125,
+    "score": 0.955,
+    "first": 18,
+    "base_views": 109.0,
+    "ratio": 1.05,
+    "verdict": "running",
+    "new": true
+   }
+  },
+  "cq_producer": {
+   "mv/normal": {
+    "n": 8,
+    "views": 41.0,
+    "sends": 0.0,
+    "done": 0.21294661610268378,
+    "score": 0.911,
+    "first": 18,
+    "base_views": 51.0,
+    "ratio": 0.8,
+    "verdict": "level",
+    "new": true
+   },
+   "producer/normal": {
+    "n": 62,
+    "views": 51.0,
+    "sends": 0.26,
+    "done": 0.19184499945554792,
+    "score": 0.927,
+    "first": 25,
+    "base_views": 41.0,
+    "ratio": 1.24,
+    "verdict": "level",
+    "new": false
+   }
+  },
+  "earth_data": {
+   "earth/normal": {
+    "n": 102,
+    "views": 176.5,
+    "sends": 0.48,
+    "done": 0.462196986112479,
+    "score": 0.925,
+    "first": 25,
+    "base_views": null,
+    "ratio": null,
+    "verdict": "running",
+    "new": false
+   }
+  },
+  "glitch_archive": {
+   "glitch/normal": {
+    "n": 40,
+    "views": 85.0,
+    "sends": 2.04,
+    "done": 0.2525793121902772,
+    "score": 0.925,
+    "first": 25,
+    "base_views": null,
+    "ratio": null,
+    "verdict": "running",
+    "new": false
+   }
+  },
+  "illusions": {
+   "depth/normal": {
+    "n": 1,
+    "views": 1819.0,
+    "sends": 0.0,
+    "done": 0.43750560789591764,
+    "score": 0.845,
+    "first": 2,
+    "base_views": 1766.5,
+    "ratio": 1.03,
+    "verdict": "running",
+    "new": true
+   },
+   "illusion/normal": {
+    "n": 108,
+    "views": 1766.5,
+    "sends": 0.24,
+    "done": 0.7692285973843265,
+    "score": 0.926,
+    "first": 23,
+    "base_views": null,
+    "ratio": null,
+    "verdict": "running",
+    "new": false
+   }
+  },
+  "nick_studio": {
+   "type/normal": {
+    "n": 29,
+    "views": 27.0,
+    "sends": 1.15,
+    "done": 0.19631512071156276,
+    "score": 0.85,
+    "first": 25,
+    "base_views": null,
+    "ratio": null,
+    "verdict": "running",
+    "new": false
+   }
+  },
+  "nostalgia": {
+   "dream/normal": {
+    "n": 7,
+    "views": 44.0,
+    "sends": 0.0,
+    "done": 0.3136627906976746,
+    "score": 0.977,
+    "first": 8,
+    "base_views": 29.0,
+    "ratio": 1.52,
+    "verdict": "winning",
+    "new": true
+   },
+   "liminal/normal": {
+    "n": 39,
+    "views": 29.0,
+    "sends": 0.14,
+    "done": 0.1984615384615384,
+    "score": 0.916,
+    "first": 25,
+    "base_views": 44.0,
+    "ratio": 0.66,
+    "verdict": "level",
+    "new": false
+   }
+  },
+  "nyc_daily": {
+   "nyc/normal": {
+    "n": 43,
+    "views": 94.0,
+    "sends": 0.78,
+    "done": 0.2858077174623936,
+    "score": 0.925,
+    "first": 24,
+    "base_views": null,
+    "ratio": null,
+    "verdict": "running",
+    "new": false
+   }
+  },
+  "petri_dish": {
+   "alife/normal": {
+    "n": 33,
+    "views": 198.0,
+    "sends": 0.95,
+    "done": 0.28809679529103993,
+    "score": 0.84,
+    "first": 23,
+    "base_views": 2564.0,
+    "ratio": 0.08,
+    "verdict": "losing",
+    "new": false
+   },
+   "satisfy/normal": {
+    "n": 42,
+    "views": 2564.0,
+    "sends": 0.01,
+    "done": 0.43431087731794465,
+    "score": 0.992,
+    "first": 14,
+    "base_views": 198.0,
+    "ratio": 12.95,
+    "verdict": "winning",
+    "new": true
+   }
+  },
+  "physics_sims": {
+   "fluid/normal": {
+    "n": 63,
+    "views": 160.0,
+    "sends": 0.95,
+    "done": 0.4757267441860464,
+    "score": 0.915,
+    "first": 24,
+    "base_views": 183.5,
+    "ratio": 0.87,
+    "verdict": "level",
+    "new": false
+   },
+   "marble/normal": {
+    "n": 2,
+    "views": 149.0,
+    "sends": 0.0,
+    "done": 0.6476794321451804,
+    "score": 0.889,
+    "first": 3,
+    "base_views": 183.5,
+    "ratio": 0.81,
+    "verdict": "running",
+    "new": true
+   },
+   "physics/normal": {
+    "n": 32,
+    "views": 183.5,
+    "sends": 1.4,
+    "done": 0.5733782539483121,
+    "score": 0.967,
+    "first": 25,
+    "base_views": 160.0,
+    "ratio": 1.15,
+    "verdict": "level",
+    "new": false
+   },
+   "stopit/normal": {
+    "n": 18,
+    "views": 217.0,
+    "sends": 0.44,
+    "done": 0.4420207266030469,
+    "score": 0.889,
+    "first": 21,
+    "base_views": 160.0,
+    "ratio": 1.36,
+    "verdict": "winning",
+    "new": true
+   }
+  },
+  "psy_station": {
+   "collage/normal": {
+    "n": 12,
+    "views": 78.0,
+    "sends": 3.62,
+    "done": 0.1311450501205763,
+    "score": 0.892,
+    "first": 25,
+    "base_views": 46.0,
+    "ratio": 1.7,
+    "verdict": "winning",
+    "new": false
+   },
+   "psy/normal": {
+    "n": 64,
+    "views": 46.0,
+    "sends": 9.2,
+    "done": 0.18616182881446036,
+    "score": 0.931,
+    "first": 25,
+    "base_views": 78.0,
+    "ratio": 0.59,
+    "verdict": "losing",
+    "new": false
+   }
+  },
+  "retro_arcade": {
+   "retro/normal": {
+    "n": 18,
+    "views": 60.0,
+    "sends": 0.0,
+    "done": 0.18918900293786958,
+    "score": 0.925,
+    "first": 24,
+    "base_views": null,
+    "ratio": null,
+    "verdict": "running",
+    "new": false
+   }
+  },
+  "rocket_league": {
+   "rocket/normal": {
+    "n": 29,
+    "views": 143.0,
+    "sends": 3.64,
+    "done": 0.36367367880964596,
+    "score": 0.925,
+    "first": 25,
+    "base_views": null,
+    "ratio": null,
+    "verdict": "running",
+    "new": false
+   }
+  },
+  "stare_lab": {
+   "hue/normal": {
+    "n": 16,
+    "views": 1582.5,
+    "sends": 0.19,
+    "done": 0.47202288726347097,
+    "score": 1.019,
+    "first": 18,
+    "base_views": 198.0,
+    "ratio": 7.99,
+    "verdict": "winning",
+    "new": true
+   },
+   "measure/normal": {
+    "n": 1,
+    "views": 1721.0,
+    "sends": 0.0,
+    "done": 0.38168642951251636,
+    "score": 0.924,
+    "first": 2,
+    "base_views": 890.25,
+    "ratio": 1.93,
+    "verdict": "running",
+    "new": true
+   },
+   "stare/normal": {
+    "n": 38,
+    "views": 198.0,
+    "sends": 0.1,
+    "done": 0.4508431075942237,
+    "score": 0.885,
+    "first": 21,
+    "base_views": 1582.5,
+    "ratio": 0.13,
+    "verdict": "losing",
+    "new": true
+   }
+  },
+  "tiny_code": {
+   "tinycode/normal": {
+    "n": 71,
+    "views": 1118.0,
+    "sends": 1.61,
+    "done": 0.34475644699140395,
+    "score": 0.925,
+    "first": 24,
+    "base_views": null,
+    "ratio": null,
+    "verdict": "running",
+    "new": false
+   }
+  },
+  "vintage_archive": {
+   "vintage/normal": {
+    "n": 17,
+    "views": 54.0,
+    "sends": 3.92,
+    "done": 0.20375218150087246,
+    "score": 0.925,
+    "first": 24,
+    "base_views": null,
+    "ratio": null,
+    "verdict": "running",
+    "new": false
+   }
+  }
+ }
+}

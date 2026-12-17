@@ -62,7 +62,7 @@ accounts:
   names: [retro_ig]
 
 posting:
-  posts_per_day: 1 # 2026-12-16: back with `brick` only (our own drawing; the AI clips stay off). Was 2:          # 4 until 2026-11-25 (median 16 views)
+  posts_per_day: 2 # 2026-12-16: + 1 listen (the song on every retro device; Dylan saw the sample). Was 1: back with `brick` only (our own drawing; the AI clips stay off). Was 2:          # 4 until 2026-11-25 (median 16 views)
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 10
@@ -170,7 +170,7 @@ selection:
   performance_statistic: mean
   # false = post ONLY what lineup.yaml spells out.
   auto_fill: true
-  style_quota: {brick: 1}      # 2026-12-16: the whole day is brick; the old AI clips are never booked again
+  style_quota: {brick: 1, listen: 1}      # 2026-12-16: brick and listen, one each; the old AI clips are never booked again
 
 # Legacy single-channel binding. Fan-out posts through accounts.yaml; this
 # only decides which network's limits captions are checked against first.

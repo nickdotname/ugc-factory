@@ -4366,6 +4366,265 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "e26456cada776f4d71f6c697672d7f0a232d65af5938b57dd4e915527376f5f5",
+      "timestamp": "2026-12-17T01:57:41.701431Z",
+      "item_id": "175b81dc-ccd1-4d8a-979e-a343faef7775",
+      "hook": "hook_16.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the sky above the sky\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "the sky above the sky\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Evil Close Quarters: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.709,
+        "anchor_y": 0.411,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-58ddb2a9-152b-407a-aca0-aadc6e2da211",
+      "post_ids": {
+        "earth_ig": "igo-58ddb2a9-152b-407a-aca0-aadc6e2da211"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "401b4099b41b145801b2022bfc1009334bf1d8968d374864839a65e82e3f83a1",
+      "timestamp": "2026-12-17T01:57:41.701431Z",
+      "item_id": "c42ee42a-e377-4684-a7f2-d55e922103b4",
+      "hook": "hook_14.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the freeze is where you find out who was listening\n🎧 Won't Be the Same Again – @close__quarters #dataviz #earth #space #maps #rhythm",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "the freeze is where you find out who was listening\n🎧 Won't Be the Same Again – @close__quarters #dataviz #earth #space #maps #rhythm\n\nWon't Be the Same Again is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.299,
+        "anchor_y": 0.603,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-9eee9416-9621-445d-9fd5-7f6fa83fd60d",
+      "post_ids": {
+        "earth_ig": "igo-9eee9416-9621-445d-9fd5-7f6fa83fd60d"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "da6a2687e2156b043b1ad24d0709af55cb1e08e28bb859f6c036db7d39512996",
+      "timestamp": "2026-12-17T01:57:41.701431Z",
+      "item_id": "09f8c9ec-8621-4a5d-b4c6-ea3a901a52b4",
+      "hook": "hook_13.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "each lap crosses the equator about 23 degrees further west\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "each lap crosses the equator about 23 degrees further west\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Notta Problem"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.495,
+        "anchor_y": 0.613,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-6afba3d4-6acf-4740-9f07-e1dc2d2eeea0",
+      "post_ids": {
+        "earth_ig": "igo-6afba3d4-6acf-4740-9f07-e1dc2d2eeea0"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "da6a2687e2156b043b1ad24d0709af55cb1e08e28bb859f6c036db7d39512996",
+      "timestamp": "2026-12-17T01:57:41.701431Z",
+      "item_id": "05cc7e02-e0b9-4d2d-a6d9-b77772740360",
+      "hook": "hook_13.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "pick a half before it starts switching\n🎧 Evil Close Quarters – @close__quarters #dataviz #earth #space #maps #rhythm",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "pick a half before it starts switching\n🎧 Evil Close Quarters – @close__quarters #dataviz #earth #space #maps #rhythm\n\nstream Evil Close Quarters: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.272,
+        "anchor_y": 0.705,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "401b4099b41b145801b2022bfc1009334bf1d8968d374864839a65e82e3f83a1",
+      "timestamp": "2026-12-17T01:57:41.701431Z",
+      "item_id": "a6a7d737-ae04-4da4-be51-6ff44280a84d",
+      "hook": "hook_14.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "every active satellite, where it was when this was made\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "every active satellite, where it was when this was made\nsatellites · satellite tracking · orbits · space\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nNotta Problem is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.605,
+        "anchor_y": 0.674,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-cc8a3eae-fce6-4658-828d-89dd4af781ce",
+      "post_ids": {
+        "earth_ig": "igo-cc8a3eae-fce6-4658-828d-89dd4af781ce"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "5b729c43aa10886906271dee4c9c6a7e420746d2eecfd2202c5514d032345754",
+      "timestamp": "2026-12-17T01:57:41.701431Z",
+      "item_id": "0cb8f8b1-e87b-49f0-8bbf-c30308bec9fb",
+      "hook": "hook_15.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the map, one state on every beat\n🎧 Evil Close Quarters – @close__quarters #dataviz #maps #usa #mapping #datavisualization",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "the map, one state on every beat\n[us map] [states] [map of the united states] [data visualization]\n🎧 Evil Close Quarters – @close__quarters #dataviz #maps #usa #mapping #datavisualization\n\nlink in bio to stream Evil Close Quarters"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.25,
+        "anchor_y": 0.558,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "401b4099b41b145801b2022bfc1009334bf1d8968d374864839a65e82e3f83a1",
+      "timestamp": "2026-12-17T01:57:41.701431Z",
+      "item_id": "949aaabc-1fb2-496e-aa31-25fbdd243cfc",
+      "hook": "hook_14.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "one day of the space station, every lap\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "one day of the space station, every lap\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Evil Close Quarters: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.46,
+        "anchor_y": 0.287,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

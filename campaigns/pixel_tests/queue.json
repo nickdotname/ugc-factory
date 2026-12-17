@@ -1,181 +1,12 @@
 {
-  "generated_at": "2026-12-16T19:17:25.198525Z",
+  "generated_at": "2026-12-17T01:59:06.391702Z",
   "items": [
     {
-      "id": "fc2a01d5-06bc-4dc7-8797-b46b17e87a66",
-      "scheduled_for": "2026-12-16T12:33:00-05:00",
-      "rendered_at": "2026-12-16T15:30:59.482137Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-16/fc2a01d5-06bc-4dc7-8797-b46b17e87a66.mp4",
-      "caption": "the drummer set this test\n🎧 Full Ride – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.446,
-        "anchor_y": 0.517,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "full_ride",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Full Ride by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 12500,
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-7bf69b96-3d69-4e0e-98c8-8bec757cde40",
-          "last_error": null,
-          "scheduled_for": "2026-12-16T16:13:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the drummer set this test\n🎧 Full Ride – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nlink in bio to stream Full Ride"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "dbadd206-4aa6-41c9-abde-11a3d407e40c",
-      "scheduled_for": "2026-12-16T14:45:00-05:00",
-      "rendered_at": "2026-12-16T15:30:59.482137Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-16/dbadd206-4aa6-41c9-abde-11a3d407e40c.mp4",
-      "caption": "watch it once. no rewinding\nreaction time test · pixel art · 8 bit · timing test\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
-      "title": null,
-      "parts": {
-        "hook": "hook_10.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.487,
-        "anchor_y": 0.462,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 10000,
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-9d2793cc-a552-459f-a84c-5b86bd80ba3e",
-          "last_error": null,
-          "scheduled_for": "2026-12-16T18:03:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "watch it once. no rewinding\nreaction time test · pixel art · 8 bit · timing test\n🎧 Evil Close Quarters – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nstream Evil Close Quarters: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "3cfd4d72-2386-4497-b7ce-ca73ce10d215",
-      "scheduled_for": "2026-12-16T16:13:00-05:00",
-      "rendered_at": "2026-12-16T19:17:25.198525Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-16/3cfd4d72-2386-4497-b7ce-ca73ce10d215.mp4",
-      "caption": "left gets one part of the song, right gets another. then they trade\n🎧 Talk – @close__quarters #pixelart #8bit #braintest #rhythmgame #puzzle",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.432,
-        "anchor_y": 0.266,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Talk – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-06b99b52-962e-4308-9878-fbdccc360c20",
-          "last_error": null,
-          "scheduled_for": "2026-12-16T19:53:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "left gets one part of the song, right gets another. then they trade\n🎧 Talk – @close__quarters #pixelart #8bit #braintest #rhythmgame #puzzle\n\nstream Talk: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "7cc474ae-b817-4ace-942d-7789c93c307e",
-      "scheduled_for": "2026-12-16T16:57:00-05:00",
-      "rendered_at": "2026-12-16T15:30:59.482137Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-16/7cc474ae-b817-4ace-942d-7789c93c307e.mp4",
-      "caption": "sound on. the drums tell you which one is wrong\n🎧 Suspended – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference",
+      "id": "607df09e-3e91-4a15-8d22-0364d9fc1b84",
+      "scheduled_for": "2026-12-16T21:43:00-05:00",
+      "rendered_at": "2026-12-17T01:59:06.391702Z",
+      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-17/607df09e-3e91-4a15-8d22-0364d9fc1b84.mp4",
+      "caption": "most people need a few loops for this one\n🎧 Talk – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference",
       "title": null,
       "parts": {
         "hook": "hook_05.mp4",
@@ -185,65 +16,10 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.458,
-        "anchor_y": 0.526,
+        "anchor_x": 0.738,
+        "anchor_y": 0.721,
         "rotate_deg": 0.0,
         "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "suspended",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Suspended by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-9131f17b-88f3-4294-a83a-4553c5e10852",
-          "last_error": null,
-          "scheduled_for": "2026-12-16T21:43:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "sound on. the drums tell you which one is wrong\n🎧 Suspended – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference\n\nSuspended is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "d32e80f9-31f5-4c04-a0e8-d5bd40f38997",
-      "scheduled_for": "2026-12-16T19:09:00-05:00",
-      "rendered_at": "2026-12-16T15:30:59.482137Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-16/d32e80f9-31f5-4c04-a0e8-d5bd40f38997.mp4",
-      "caption": "it loops with no seam. so does the hunt\n🎧 Talk – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.53,
-        "anchor_y": 0.464,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -257,25 +33,15 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Talk by @close__quarters. the full album EDUCATION is linked in our bio",
+      "first_comment": "this one is set to Talk by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-1af048f9-7780-42db-8cc1-2cd8c52d6ad1",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T12:33:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "it loops with no seam. so does the hunt\n🎧 Talk – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference\n\nlink in bio to stream Talk"
+        "instagram": "most people need a few loops for this one\n🎧 Talk – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

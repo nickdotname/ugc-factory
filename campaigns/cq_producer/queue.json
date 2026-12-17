@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-16T19:06:22.408684Z",
+  "generated_at": "2026-12-17T01:57:41.650711Z",
   "items": [
     {
-      "id": "be154432-b70a-46c9-a1b0-117d196f5250",
-      "scheduled_for": "2026-12-16T16:10:00-05:00",
-      "rendered_at": "2026-12-16T19:06:22.408684Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-16/be154432-b70a-46c9-a1b0-117d196f5250.mp4",
-      "caption": "Full Ride with parts muted, then all of it\nFull Ride – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
+      "id": "55801d5d-4850-4a41-9fc7-3e5b3636f411",
+      "scheduled_for": "2026-12-17T12:30:00-05:00",
+      "rendered_at": "2026-12-17T01:57:41.650711Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-17/55801d5d-4850-4a41-9fc7-3e5b3636f411.mp4",
+      "caption": "solo one track. then everything plays\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
       "title": null,
       "parts": {
-        "hook": "hook_05.mp4",
+        "hook": "hook_18.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.432,
-        "anchor_y": 0.726,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "anchor_x": 0.564,
+        "anchor_y": 0.621,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -28,27 +28,27 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "full_ride",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this is Full Ride from EDUCATION (@close__quarters). save it so it finds you again",
+      "first_comment": "🎧 Evil Close Quarters by @close__quarters, off EDUCATION — save the full album in bio so it comes back",
       "caption_knobs": {},
-      "cover_at_ms": 2000,
+      "cover_at_ms": 7500,
       "posts": [
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-19400761-4804-4cec-a916-7e64cc8dda1e",
+          "buffer_post_id": "igo-a837500a-7f95-4325-b83f-8a16782a3da0",
           "last_error": null,
-          "scheduled_for": "2026-12-16T19:50:00-05:00"
+          "scheduled_for": "2026-12-18T12:30:00-05:00"
         }
       ],
       "captions": {
-        "instagram": "Full Ride with parts muted, then all of it\nFull Ride – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nstream Full Ride: link in bio"
+        "instagram": "solo one track. then everything plays\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
       "status": "pushed",
@@ -57,81 +57,26 @@
       "last_error": null
     },
     {
-      "id": "e4fe6453-e578-48b3-8118-12d7fb4c1ebe",
-      "scheduled_for": "2026-12-16T16:30:00-05:00",
-      "rendered_at": "2026-12-16T15:30:29.833148Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-16/e4fe6453-e578-48b3-8118-12d7fb4c1ebe.mp4",
-      "caption": "Hair of the Dog with parts muted, then all of it\nHair of the Dog – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
+      "id": "5f73ee6f-84ef-44de-a940-1e1301c72c9c",
+      "scheduled_for": "2026-12-17T16:10:00-05:00",
+      "rendered_at": "2026-12-17T01:57:41.650711Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-17/5f73ee6f-84ef-44de-a940-1e1301c72c9c.mp4",
+      "caption": "the session, opened up\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
       "title": null,
       "parts": {
-        "hook": "hook_07.mp4",
+        "hook": "hook_15.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.277,
-        "anchor_y": 0.701,
+        "anchor_x": 0.436,
+        "anchor_y": 0.511,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "hair_of_the_dog",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Hair of the Dog by @close__quarters, off EDUCATION — save the full album in bio so it comes back",
-      "caption_knobs": {},
-      "cover_at_ms": 2500,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-cdec5f1f-d59a-45e0-8250-b3d412d4ddb5",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T12:30:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "Hair of the Dog with parts muted, then all of it\nHair of the Dog – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nlink in bio to stream Hair of the Dog"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "19c39ba4-beec-41fb-9b04-993b058608ae",
-      "scheduled_for": "2026-12-16T19:50:00-05:00",
-      "rendered_at": "2026-12-16T19:06:22.408684Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-16/19c39ba4-beec-41fb-9b04-993b058608ae.mp4",
-      "caption": "nothing here lights up at random. it is all the song\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic",
-      "title": null,
-      "parts": {
-        "hook": "hook_16.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.423,
-        "anchor_y": 0.399,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -143,25 +88,80 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "Won't Be the Same Again – @close__quarters. EDUCATION is out now — save it, link in bio",
+      "first_comment": "this is Won't Be the Same Again from EDUCATION (@close__quarters). save it so it finds you again",
       "caption_knobs": {},
-      "cover_at_ms": 13500,
+      "cover_at_ms": 2500,
       "posts": [
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-581185d8-2508-4fa8-8c5b-68dad871d993",
+          "buffer_post_id": "igo-0a5821b9-b5be-4f83-8382-c3a9b4654b57",
           "last_error": null,
-          "scheduled_for": "2026-12-17T19:50:00-05:00"
+          "scheduled_for": "2026-12-18T19:50:00-05:00"
         }
       ],
       "captions": {
-        "instagram": "nothing here lights up at random. it is all the song\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic\n\nWon't Be the Same Again is out now. link in bio to stream it"
+        "instagram": "the session, opened up\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
       "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "eaed3788-f444-4d0a-acdc-314bbbfa1333",
+      "scheduled_for": "2026-12-17T19:50:00-05:00",
+      "rendered_at": "2026-12-17T01:57:41.650711Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-17/eaed3788-f444-4d0a-acdc-314bbbfa1333.mp4",
+      "caption": "how Notta Problem sounds from the inside\nNotta Problem – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
+      "title": null,
+      "parts": {
+        "hook": "hook_11.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.605,
+        "anchor_y": 0.419,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "Notta Problem – @close__quarters. EDUCATION is out now — save it, link in bio",
+      "caption_knobs": {},
+      "cover_at_ms": 6500,
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {
+        "instagram": "how Notta Problem sounds from the inside\nNotta Problem – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nNotta Problem is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

@@ -120,7 +120,7 @@ class Video:
         return cv2.resize(g, (PW, PH), interpolation=cv2.INTER_LINEAR)
 
     def grade(self, g, i, s):
-        rng = np.random.RandomState(self.seed * 7919 + i)
+        rng = np.random.RandomState((self.seed * 7919 + i) % 2**32)
         x = g.astype(np.float32) / 255
         x = np.clip((x - 0.06) / 0.88, 0, 1); x = x * x * (3 - 2 * x) * 0.75 + x * 0.25       # an S curve: deeper blacks
         x *= 1 + 0.04 * math.sin(i * 2.3) + rng.uniform(-0.025, 0.025)                        # flicker
@@ -191,7 +191,7 @@ class Video:
     def frame_raw(self, i):
         s = self.seg_at(i); f = self.base.copy()
         pic = self.grade(self.film_frame(s, i), i, s)
-        rng = np.random.RandomState(self.seed + i * 31)
+        rng = np.random.RandomState((self.seed + i * 31) % 2**32)
         dx, dy = int(rng.randint(-2, 3)), int(rng.randint(-2, 3)) + int(round(3 * float(self.kick[min(i, self.n - 1)])))   # gate weave, a jolt on the kick
         f[PY + dy:PY + dy + PH, PX + dx:PX + dx + PW] = pic
         im = Image.fromarray(f)

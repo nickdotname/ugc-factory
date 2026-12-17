@@ -137,7 +137,7 @@ class Video:
         self.hitf = sorted(set(int(x) for x in list(a.get('kicks', [])) + list(a.get('snares', []))))
         self.vox = a['vocals']
         self.title = song.get('title', self.slug); self.credit = '♪ %s – Close Quarters' % self.title
-        self.rng = np.random.RandomState(seed)
+        self.rng = np.random.RandomState((seed) % 2**32)
         self.notes = []                                                  # (born frame, x drift, kind)
         for b, f in self.beats:
             if b % 2 == 0: self.notes.append((f, self.rng.uniform(-1, 1), self.rng.randint(2)))
@@ -334,7 +334,7 @@ class Video:
 
     # ------------------------------------------------------------ the print
     def film(self, g, i):
-        rng = np.random.RandomState(self.seed * 1000 + i)
+        rng = np.random.RandomState((self.seed * 1000 + i) % 2**32)
         dx, dy = int(rng.randint(-2, 3)), int(rng.randint(-3, 4))                  # gate weave
         g = np.roll(np.roll(g, dy, 0), dx, 1)
         flick = 1 + 0.035 * math.sin(i * 1.7) + rng.uniform(-0.02, 0.02)

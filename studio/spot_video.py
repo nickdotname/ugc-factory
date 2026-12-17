@@ -138,7 +138,7 @@ class Video:
         pw = int(min(960, avail_h * ar)); ph = int(pw / ar)
         self.pw, self.ph = pw, ph
         self.a_img = cv2.resize(img, (pw, ph), interpolation=cv2.INTER_AREA)
-        rng = np.random.RandomState(seed * 11 + 3)
+        rng = np.random.RandomState((seed * 11 + 3) % 2**32)
         self.changes, self.b_img = plan_changes(self.a_img, self.count, rng)
         if len(self.changes) < self.count: print('not rendered: only %d visible changes found' % len(self.changes)); sys.exit(NO_VIDEO)
         self.x0 = (W - pw) // 2; self.ya = TOP + int((avail_h - ph) / 2); self.yb = self.ya + ph + GAP
@@ -190,7 +190,7 @@ class Video:
 
     def spots(self):
         if hasattr(self, '_spots'): return self._spots
-        rng = np.random.RandomState(self.seed * 5 + 1); out = []
+        rng = np.random.RandomState((self.seed * 5 + 1) % 2**32); out = []
         while len(out) < 200:
             x, y = rng.uniform(0.12, 0.88) * self.pw, rng.uniform(0.15, 0.85) * self.ph
             if all(math.hypot(x - (cx + s_ / 2), y - (cy + s_ / 2)) > 1.6 * s_ for cx, cy, s_, _ in self.changes): out.append((x, y))
