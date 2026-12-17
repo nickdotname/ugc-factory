@@ -62,6 +62,7 @@ class Skin:
         if h > 240 and r.random() < 0.6:                                                             # a setback crown: the top floors are narrower
             inset = r.randrange(8, 15); ch = r.randrange(34, 80); shape[top:top + ch, :inset] = 0; shape[top:top + ch, w - inset:] = 0
         kind = 'none' if b['egg'] else r.choice(['tank', 'tank', 'mast', 'none', 'box'])
+        if kind in ('tank', 'box') and w - 2 * inset < 30: kind = 'none'                                      # too narrow for a tank (2026-12-17: randrange crash)
         if kind == 'tank':                                                                           # a rooftop water tank on legs, with its cone
             cx = r.randrange(inset + 14, w - inset - 13); cv2.rectangle(shape, (cx - 9, top - 26), (cx + 9, top - 8), 255, -1)
             cv2.fillPoly(shape, [np.array([(cx - 11, top - 26), (cx + 11, top - 26), (cx, top - 36)], np.int32)], 255)
