@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T11:06:19.270575Z",
+  "generated_at": "2026-12-17T20:21:36.261196Z",
   "items": [
     {
       "id": "6aa7481f-28e2-4ed4-80f1-7fb2e93e201e",
@@ -344,63 +344,6 @@
       "last_error": null
     },
     {
-      "id": "3fa5e50f-7ae3-4d38-9db0-980100760a72",
-      "scheduled_for": "2026-12-17T12:37:00-05:00",
-      "rendered_at": "2026-12-17T11:06:19.270575Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-17/3fa5e50f-7ae3-4d38-9db0-980100760a72.mp4",
-      "caption": "everything here is drawn in code. the strange part happens in you\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
-      "title": null,
-      "parts": {
-        "hook": "hook_19.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.377,
-        "anchor_y": 0.517,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-3ad95a83-2a24-47b8-88b5-0f1310abfec8",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T17:01:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "everything here is drawn in code. the strange part happens in you\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nstream Prologue: Before: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "34dc0f92-2ef4-473e-a589-4c1c535cf672",
       "scheduled_for": "2026-12-17T14:49:00-05:00",
       "rendered_at": "2026-12-17T11:06:19.270575Z",
@@ -567,63 +510,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "0005f3c6-9e31-4f09-83da-a1896773f3f0",
-      "scheduled_for": "2026-12-17T21:25:00-05:00",
-      "rendered_at": "2026-12-17T11:06:19.270575Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-17/0005f3c6-9e31-4f09-83da-a1896773f3f0.mp4",
-      "caption": "measured off this video's own frame. same number both times\nponzo illusion · size illusion · optical illusion · perception\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #perception #brain #geometry",
-      "title": null,
-      "parts": {
-        "hook": "hook_19.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.303,
-        "anchor_y": 0.713,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Epilogue: Dismissal · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-3bb52bd0-6eaa-49de-bfc7-56542ebe36a9",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T21:25:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "measured off this video's own frame. same number both times\nponzo illusion · size illusion · optical illusion · perception\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #perception #brain #geometry\n\nEpilogue: Dismissal is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
