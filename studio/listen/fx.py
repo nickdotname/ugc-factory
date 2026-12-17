@@ -14,18 +14,20 @@ from scipy import signal as sg
 # (filters, character) per device. filters: (kind, freq(s), order or gain dB, q) applied in order.
 #   kind: 'hp'/'lp' butterworth, 'bp' band, 'peak' / 'lowshelf' / 'highshelf' RBJ biquads (gain dB, q)
 DEVICES = {
-    'vinyl':    dict(filters=[('hp', 30, 2), ('lowshelf', 180, 2.5, 0.7), ('highshelf', 6000, -5.0, 0.7), ('lp', 12500, 4)],
-                     drive=1.15, wow=(0.55, 0.0009), flutter=(0, 0), crackle=0.9, hiss=0.0, width=0.75, intro='needle'),
-    'boombox':  dict(filters=[('hp', 110, 3), ('peak', 900, 4.5, 0.8), ('peak', 2600, 3.0, 1.2), ('lp', 6500, 4)],
-                     drive=2.4, wow=(0, 0), flutter=(0, 0), crackle=0, hiss=0.004, width=0.0, room=(0.09, 0.22), intro='click'),
-    'walkman':  dict(filters=[('hp', 60, 2), ('peak', 120, 3.0, 0.9), ('highshelf', 7000, -6.0, 0.7), ('lp', 11000, 4)],
-                     drive=1.3, wow=(0.6, 0.0016), flutter=(7.5, 0.00018), crackle=0, hiss=0.009, width=1.0, intro='click'),
-    'car':      dict(filters=[('lowshelf', 90, 9.0, 0.7), ('peak', 3500, -4.0, 0.9), ('lp', 7000, 4)],
-                     drive=1.6, wow=(0.4, 0.0006), flutter=(0, 0), crackle=0, hiss=0.005, width=0.6, road=0.02, intro='click'),
-    'jukebox':  dict(filters=[('hp', 70, 2), ('peak', 250, 3.0, 0.8), ('peak', 1800, 3.5, 1.0), ('lp', 8000, 4)],
-                     drive=1.5, wow=(0.3, 0.0004), flutter=(0, 0), crackle=0.35, hiss=0.0, width=0.0, room=(0.035, 0.45), intro='needle'),
-    'handheld': dict(filters=[('hp', 420, 3), ('peak', 1500, 5.0, 1.0), ('lp', 4200, 4)],
-                     drive=1.8, wow=(0, 0), flutter=(0, 0), crackle=0, hiss=0.0, width=0.0, crush=(4, 8000), intro=None),
+    # 2026-12-16, Dylan on the first sample: "very close but the EQing needs to be stronger". Each device is now
+    # unmistakable on its own: hard band limits, big boosts, audible noise, real distortion.
+    'vinyl':    dict(filters=[('hp', 40, 3), ('lowshelf', 160, 3.0, 0.7), ('highshelf', 5000, -7.0, 0.7), ('lp', 10000, 6)],
+                     drive=1.6, wow=(0.5, 0.0016), flutter=(0, 0), crackle=2.6, hiss=0.004, width=0.7, intro='needle'),
+    'boombox':  dict(filters=[('hp', 200, 4), ('peak', 1100, 8.0, 0.7), ('peak', 2600, 4.0, 1.2), ('lp', 5000, 6)],
+                     drive=6.0, clip=0.55, wow=(0, 0), flutter=(0, 0), crackle=0, hiss=0.006, width=0.0, room=(0.11, 0.25), intro='click'),
+    'walkman':  dict(filters=[('hp', 120, 3), ('peak', 300, 2.0, 0.9), ('highshelf', 5000, -5.0, 0.7), ('lp', 9000, 6)],
+                     drive=1.6, wow=(0.9, 0.0045), flutter=(8.0, 0.00035), crackle=0, hiss=0.03, width=1.0, intro='click'),
+    'car':      dict(filters=[('lowshelf', 120, 10.0, 0.7), ('peak', 60, 4.0, 1.0), ('peak', 2500, -6.0, 0.8), ('lp', 6000, 8)],
+                     drive=2.2, wow=(0.4, 0.0008), flutter=(0, 0), crackle=0, hiss=0.004, width=0.5, road=0.12, rain=0.025, intro='click'),
+    'jukebox':  dict(filters=[('hp', 150, 4), ('peak', 900, 7.0, 0.8), ('peak', 2200, 3.0, 1.0), ('lp', 6000, 6)],
+                     drive=2.2, wow=(0.3, 0.0006), flutter=(0, 0), crackle=0.8, hiss=0.0, width=0.0, room=(0.03, 0.6), intro='needle'),
+    'handheld': dict(filters=[('hp', 400, 4), ('peak', 1600, 6.0, 1.0), ('lp', 4000, 8)],
+                     drive=3.0, wow=(0, 0), flutter=(0, 0), crackle=0, hiss=0.0, width=0.0, crush=(4, 8000), buzz=0.012, intro=None),
     'radio':    dict(filters=[('hp', 320, 4), ('peak', 1200, 4.0, 0.9), ('lp', 3200, 6)],
                      drive=2.0, wow=(0, 0), flutter=(0, 0), crackle=0, hiss=0.022, width=0.0, fade=0.25, intro='tune'),
     'discman':  dict(filters=[('hp', 25, 2), ('highshelf', 9000, 1.5, 0.7)],
@@ -128,11 +130,18 @@ def intro_sound(kind, sr, r):
     return np.zeros(1)
 
 
+def loud(y, sr):
+    """Loudness, K-weighted like ITU-R BS.1770 / LUFS (pre-filter + RLB high-pass), as a linear RMS."""
+    k = np.vstack([_biquad('highshelf', 1500, 4.0, 0.71, sr), sg.butter(2, 38, 'highpass', fs=sr, output='sos')])
+    z = sg.sosfilt(k, np.asarray(y, np.float64), axis=0)
+    return float(np.sqrt(np.mean(z ** 2) * (1 if z.ndim == 1 else z.shape[1])) + 1e-12)
+
+
 def process(device, y, sr, seed=0, intro=True):
     """y: (n, 2) float -> (n, 2) float32, the stretch as heard on `device`."""
     D = DEVICES[device]; r = np.random.default_rng(seed); y = np.asarray(y, np.float64).copy(); n = len(y)
     if y.ndim == 1: y = np.stack([y, y], 1)
-    ref = np.sqrt(np.mean(y ** 2)) + 1e-9
+    ref_y = y.copy()
     if D.get('crush'):                                                            # sample-rate and bit crush (before the speaker)
         bits, rate = D['crush']; hold = max(1, int(round(sr / rate)))
         y = np.repeat(y[::hold], hold, axis=0)[:n]
@@ -150,6 +159,9 @@ def process(device, y, sr, seed=0, intro=True):
     if D['drive'] > 1.0:
         g = D['drive']; pk = np.percentile(np.abs(y), 99.5) + 1e-9
         y = np.tanh(y / pk * g) / np.tanh(g) * pk
+    if D.get('clip'):                                                             # a cheap amp driven into hard clipping
+        c = D['clip'] * (np.percentile(np.abs(y), 99.5) + 1e-9); y = np.clip(y, -c, c)
+        y = sg.sosfilt(sg.butter(4, 5500, 'lowpass', fs=sr, output='sos'), y, axis=0)   # through the same small speaker
     if D.get('fade'):                                                             # AM fading: the station breathing
         t = np.arange(n) / sr; y *= (1 - D['fade'] * (0.5 + 0.5 * np.sin(2 * np.pi * 0.35 * t + r.uniform(0, 6))))[:, None]
     if D.get('skip'):                                                             # a Discman skip: a few ms stuck, repeating
@@ -158,17 +170,24 @@ def process(device, y, sr, seed=0, intro=True):
             if p + L * reps < n:
                 chunk = y[p:p + L].copy(); env = np.ones(L); env[:64] = np.linspace(0, 1, 64); env[-64:] = np.linspace(1, 0, 64)
                 for k in range(reps): y[p + k * L:p + (k + 1) * L] = chunk * env[:, None]
-    # levels: matched to the untouched stretch, then the noises on top
-    y *= ref / (np.sqrt(np.mean(y ** 2)) + 1e-9)
+    # levels: matched in loudness (K-weighted, as LUFS) to the untouched stretch, then the noises on top
+    y *= loud(ref_y, sr) / (loud(y, sr) + 1e-9)
     if D['crackle']: c = _crackle(n, sr, D['crackle'], r); y += c[:, None] * (np.array([1.0, 0.9])[None] if w else 1)
     if D['hiss']:
         h = sg.sosfilt(sg.butter(1, 2500, 'highpass', fs=sr, output='sos'), r.normal(0, 1, (n, 2)), axis=0) * D['hiss']
         y += h if w else h.mean(1, keepdims=True)
     if D.get('hum'): t = np.arange(n) / sr; y += (np.sin(2 * np.pi * 60 * t) + 0.5 * np.sin(2 * np.pi * 120 * t))[:, None] * D['hum']
+    if D.get('rain'):                                                             # rain on the roof: a hiss of drops
+        rn = r.normal(0, 1, n) * (r.random(n) < 0.02) * 3 + r.normal(0, 0.3, n)
+        y += sg.sosfilt(sg.butter(2, [1500, 7000], 'bandpass', fs=sr, output='sos'), rn)[:, None] * D['rain']
+    if D.get('buzz'):                                                             # the speaker buzzing on the loud bits
+        t = np.arange(n) / sr; env = np.abs(y).mean(1); env = np.convolve(env, np.ones(441) / 441, 'same')
+        y += (np.sign(np.sin(2 * np.pi * 120 * t)) * env / (env.max() + 1e-9) * D['buzz'])[:, None]
     if D.get('road'): y += sg.sosfilt(sg.butter(2, 180, 'lowpass', fs=sr, output='sos'), r.normal(0, 1, (n, 1)), axis=0) * D['road'] * 6
     if intro and D.get('intro'):
         s = intro_sound(D['intro'], sr, r); L = min(len(s), n); y[:L] += s[:L, None]
         if D['intro'] == 'needle': y[:int(sr * 0.06)] *= np.linspace(0, 1, int(sr * 0.06))[:, None] ** 2
+    if np.abs(y).max() > 0.98 and device != 'now': y = np.tanh(y)                           # a soft limiter, not a hard clip
     return np.clip(y, -1, 1).astype(np.float32)
 
 

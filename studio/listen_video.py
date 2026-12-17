@@ -42,13 +42,13 @@ SAFE_TOP, SAFE_BOTTOM = 250, 1500
 # the devices: their set in studio/listen/rooms.py, the words on screen, the year for the decades mode
 DEVICES = {
     'gramophone': dict(say='ON A GRAMOPHONE', sub='1925 · 78 RPM · ACOUSTIC HORN', year=1925),
-    'jukebox':  dict(say='ON A DINER JUKEBOX', sub='1956 · 45 RPM · ROOM SOUND', year=1956),
+    'jukebox':  dict(say='ON A DINER JUKEBOX', sub='1956 · 150 HZ - 6 KHZ · ROOM', year=1956),
     'radio':    dict(say='ON AM RADIO', sub='1962 · 300 HZ - 3 KHZ · STATIC', year=1962),
-    'vinyl':    dict(say='ON VINYL', sub='1977 · 33 RPM · WARM, CRACKLE', year=1977),
-    'walkman':  dict(say='ON A WALKMAN', sub='1983 · CASSETTE · WOW + HISS', year=1983),
-    'boombox':  dict(say='ON A BOOMBOX', sub='1986 · MONO · MIDS DRIVEN', year=1986),
-    'car':      dict(say='IN A CAR TAPE DECK', sub='1989 · BASS BOOST · RAIN', year=1989),
-    'handheld': dict(say='ON A HANDHELD', sub='1990 · 4-BIT · TINY SPEAKER', year=1990),
+    'vinyl':    dict(say='ON VINYL', sub='1977 · 40 HZ - 10 KHZ · CRACKLE', year=1977),
+    'walkman':  dict(say='ON A WALKMAN', sub='1983 · 120 HZ - 9 KHZ · WOW + HISS', year=1983),
+    'boombox':  dict(say='ON A BOOMBOX', sub='1986 · 200 HZ - 5 KHZ · DISTORTED', year=1986),
+    'car':      dict(say='IN A CAR TAPE DECK', sub='1989 · +10 DB BASS · RAIN', year=1989),
+    'handheld': dict(say='ON A HANDHELD', sub='1990 · 4-BIT · 400 HZ - 4 KHZ', year=1990),
     'discman':  dict(say='ON A DISCMAN', sub='1995 · CD · SKIP PROTECTION OFF', year=1995),
     'now':      dict(say='AND NOW', sub='2026 · THE MASTER, UNTOUCHED', year=2026),
 }
@@ -108,7 +108,7 @@ class Video:
                                       t0=audio.time_of_beat(song, cuts[j]), t1=audio.time_of_beat(song, cuts[j + 1])))
         self.title = song.get('title', self.slug)
         self.credit = '♪ %s — %s' % (self.title.lower(), song.get('artist', 'Close Quarters').lower())
-        self.f_title = font(150); self.f_by = font(50); self.f_sub = font(64); self.f_dev = font(104); self.f_small = font(36, 'BarlowCondensed-Medium.ttf')
+        self.f_title = font(90); self.f_by = font(32); self.f_sub = font(40); self.f_dev = font(68); self.f_small = font(30, 'BarlowCondensed-Medium.ttf')
         self.f_credit = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 30) if os.path.exists('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf') else font(30)
         self.sound()
         self.post = ps2look.Post(bloom=0.75, thr=0.6, trails=0.35, bits=6, sat=1.1, contrast=1.05)
@@ -116,12 +116,12 @@ class Video:
 
     # ------------------------------------------------------------------ the sound
     def sound(self):
-        """Every section processed as its device, joined with 12 ms crossfades; the per-frame features for the sets."""
+        """Every section processed as its device, joined with 30 ms crossfades; the per-frame features for the sets."""
         m = os.path.join(self.song_dir, 'master.ogg')
         info = sf.info(m); sr = self.sr = info.samplerate
         y, _ = sf.read(m, start=int(self.ts * sr), stop=int(self.te * sr) + int(0.02 * sr), dtype='float32', always_2d=True)
         if y.shape[1] == 1: y = np.repeat(y, 2, 1)
-        out = np.zeros((int(round((self.te - self.ts) * sr)), 2), np.float32); xf = int(0.012 * sr)
+        out = np.zeros((int(round((self.te - self.ts) * sr)), 2), np.float32); xf = int(0.03 * sr)
         for j, s in enumerate(self.sections):
             a = int(round(s['start'] / FPS * sr)); b = int(round(s['end'] / FPS * sr)) if j < len(self.sections) - 1 else len(out)
             seg = fx.process(s['dev'], y[a:min(len(y), b + xf)], sr, self.seed * 7 + j)
@@ -172,7 +172,7 @@ class Video:
 
     def hud_panel(self, c, i, s):
         """A game HUD: the device's EQ curve (its filters) and the live spectrum under it, in the bottom left."""
-        x0, y0, w, h = (RW - 150) // 2, int(RH * 0.665), 150, 60
+        x0, y0, w, h = (RW - 120) // 2, int(RH * 0.685), 120, 48
         box = c[y0:y0 + h, x0:x0 + w].astype(np.int16); c[y0:y0 + h, x0:x0 + w] = (box * 0.35 + np.array([8, 10, 30]) * 0.65).astype(np.uint8)
         c[y0, x0:x0 + w] = c[y0 + h - 1, x0:x0 + w] = (240, 220, 90); c[y0:y0 + h, x0] = c[y0:y0 + h, x0 + w - 1] = (240, 220, 90)
         ptext(c, 'EQ', x0 + 4, y0 + 4, (240, 220, 90))
@@ -183,14 +183,14 @@ class Video:
             bx = gx + b * gw // 8
             col = np.array([60, 200, 255]) if b < 5 else np.array([255, 110, 200])
             c[gy + gh - bh:gy + gh, bx + 1:bx + gw // 8 - 1] = (col * 0.75).astype(np.uint8)
-        db = np.clip(self.curves[s['dev']], -30, 12); prev = None
+        db = np.clip(self.curves[s['dev']], -36, 14); prev = None
         for k, v in enumerate(db):                                                 # the device's response, 0 dB in the middle line
-            x = gx + int(k * (gw - 1) / (len(db) - 1)); y = gy + int(gh * 0.35 - v / 30.0 * gh * 0.6)
+            x = gx + int(k * (gw - 1) / (len(db) - 1)); y = gy + int(gh * 0.3 - v / 36.0 * gh * 0.7)
             y = min(gy + gh - 1, max(gy, y))
             if prev is not None:
                 for yy in range(min(prev[1], y), max(prev[1], y) + 1): c[yy, x] = (255, 255, 255)
             c[y, x] = (255, 255, 255); prev = (x, y)
-        c[gy + int(gh * 0.35), gx:gx + gw:3] = (150, 150, 170)
+        c[gy + int(gh * 0.3), gx:gx + gw:3] = (150, 150, 170)
 
     def small(self, i, raw):
         s = self.section_at(i)
@@ -204,19 +204,19 @@ class Video:
         # the premise, all the way through: the song's name, then what this is
         y = SAFE_TOP + 30
         t = self.title.upper(); f = self.f_title
-        while f.getlength(t) > W - 160 and f.size > 70: f = font(f.size - 8)
-        self.shadowed(d, (W / 2, y + f.size * 0.5), t, f, (255, 226, 60), 10, (0, 0, 0)); y += f.size * 1.02
-        self.shadowed(d, (W / 2, y + 26), 'BY CLOSE QUARTERS', self.f_by, (255, 255, 255), 6, (0, 0, 0)); y += 66
+        while f.getlength(t) > W - 200 and f.size > 50: f = font(f.size - 6)
+        self.shadowed(d, (W / 2, y + f.size * 0.5), t, f, (255, 226, 60), 7, (0, 0, 0)); y += f.size * 1.02
+        self.shadowed(d, (W / 2, y + 17), 'BY CLOSE QUARTERS', self.f_by, (255, 255, 255), 4, (0, 0, 0)); y += 42
         tag = 'ON EVERY RETRO DEVICE' if self.mode == 'tour' else 'THROUGH THE DECADES'
-        self.shadowed(d, (W / 2, y + 34), tag, self.f_sub, (120, 230, 255), 8, (0, 0, 0))
+        self.shadowed(d, (W / 2, y + 22), tag, self.f_sub, (120, 230, 255), 5, (0, 0, 0))
         # the device, popping in on its cut (GTA-style place name), lower third
         age = (i - s['start']) / FPS; info = DEVICES[s['dev']]
         pop = 1.0 + 0.25 * max(0.0, 1 - age / 0.18)
         f = font(int(self.f_dev.size * pop)); t = info['say']
-        while f.getlength(t) > W - 120 and f.size > 50: f = font(f.size - 6)
-        yd = 1130
-        self.shadowed(d, (W / 2, yd), t, f, (255, 255, 255), 10, (0, 0, 0), drop=(150, 40, 200))
-        self.shadowed(d, (W / 2, yd + 82), info['sub'], self.f_small, (255, 230, 120), 5, (0, 0, 0))
+        while f.getlength(t) > W - 200 and f.size > 40: f = font(f.size - 4)
+        yd = 1230
+        self.shadowed(d, (W / 2, yd), t, f, (255, 255, 255), 7, (0, 0, 0), drop=(150, 40, 200))
+        self.shadowed(d, (W / 2, yd + 54), info['sub'], self.f_small, (255, 230, 120), 4, (0, 0, 0))
         n_dev = len(self.sections); j = self.sections.index(s)
         pips = '' if self.hud == 'eq' else ' '.join('■' if q <= j else '□' for q in range(n_dev))
         d.text((W / 2, yd + 125), pips, font=self.f_credit, fill=(255, 255, 255), anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0))

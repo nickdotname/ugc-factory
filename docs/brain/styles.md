@@ -719,7 +719,12 @@ low-poly: Dylan rejected that look twice).
   4-green EQ, CRT, cartridges, comics, cube).
 - Sound (`fx.DEVICES`): filters (drawn in the HUD as the device's frequency response with the live spectrum) plus
   character: drive, wow/flutter, crackle and pops, hiss, bit/sample-rate crush, mono, a room, AM fading, a Discman skip,
-  and an intro sound (needle drop, play click, radio tuning). Levels are matched so the cut is the change, not volume.
+  and an intro sound (needle drop, play click, radio tuning). Levels are matched in K-weighted loudness (LUFS-style,
+  `fx.loud`) so the cut is the change, not volume; 30 ms crossfades. 2026-12-16, Dylan on the sample: "very close but
+  the EQing needs to be stronger": vinyl 40 Hz-10 kHz, loud crackle, slow wow; car +10 dB under 120 Hz, cut above
+  6 kHz, rain and road audible; jukebox mono 150 Hz-6 kHz, mid bump, short room; Walkman 120 Hz-9 kHz, audible wow and
+  flutter, hiss; boombox mono 200 Hz-5 kHz, pushed mids, hard clipping, slapback; handheld 400 Hz-4 kHz, 4-bit/8 kHz,
+  buzz. He also asked for smaller text: the title block is ~60% of its first size, the device line ~65%.
   Also defined, no set yet: radio, discman, tv, phone, gramophone, now (the master untouched).
 - Render: Cycles, one sample a pixel, near-zero box filter, emission-only materials (texture x baked vertex light,
   fogged by camera distance): ~0.3 s a frame at 432x768 on 2 cores, a 24 s video in ~2.5 min here. Needs bpy
