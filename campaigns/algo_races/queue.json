@@ -209,9 +209,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7267df72-135f-4894-8a52-49e185cf718c",
           "last_error": null,
           "scheduled_for": "2026-12-17T12:26:00-05:00"
         }
@@ -220,7 +220,7 @@
         "instagram": "left gets one part of the song, right gets another. then they trade\n🎧 Evil Close Quarters – @close__quarters #algorithms #computerscience #coding #visualization #rhythm\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
