@@ -212,3 +212,20 @@ def test_no_model_key_means_song_answers_only(tmp_path, monkeypatch):
     monkeypatch.setattr(R, "song_titles", lambda: {})
     monkeypatch.setenv("IG_TOKEN", "x"); monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     assert R.run(now=now) == 0 and not fake.posted
+
+
+def test_a_refused_shared_token_does_not_stop_pages_with_their_own(tmp_path, monkeypatch):
+    """2026-12-17: the shared IG_TOKEN lacked instagram_manage_comments and the run stopped at the first page, so 8bit.tests
+    (its own token, IG_TOKEN_3) was never read."""
+    seen = []
+    def graph(method, path, token, **k):
+        seen.append(token)
+        if token == "shared": raise R.NoPermission("needs instagram_manage_comments")
+        return {"data": []}
+    monkeypatch.setattr(R, "graph", graph)
+    monkeypatch.setattr(R, "STATE", str(tmp_path / "state.json"))
+    monkeypatch.setattr(R, "song_titles", lambda: {})
+    monkeypatch.setattr(R, "page_tokens", lambda: {})
+    monkeypatch.setenv("IG_TOKEN", "shared"); monkeypatch.setenv("IG_TOKEN_3", "own3")
+    R.run()
+    assert "own3" in seen and seen.count("shared") == 1
