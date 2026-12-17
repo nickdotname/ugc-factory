@@ -2,6 +2,10 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-17: replies answer far more (Dylan: "why only 10"): every comment goes to the model (was 60%), 12/hour and
+  70/day per page, 6 per run, comments up to 7 days old; replies/state.json `done`/`seen` cleared so the comments passed
+  over before the key worked get answered (a comment that already has a reply from our accounts is still skipped).
+
 - 2026-12-17: first 10 model replies went out (via responses gpt-4.1-mini). Fixed after reading them: every reply now
   ends with the song added by code ("🎧 Talk by @close__quarters"; Dylan: "responding with an answer and the song name"),
   the model no longer mentions music itself, never says a quiz guess is right or wrong (8bit.tests), and code blocks /

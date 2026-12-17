@@ -81,6 +81,7 @@ def test_run_answers_questions_only_within_caps(tmp_path, monkeypatch):
     monkeypatch.setattr(R, "graph", fake)
     monkeypatch.setattr(R, "STATE", str(tmp_path / "state.json"))
     monkeypatch.setattr(R, "song_titles", lambda: {"m1": "Talk"})
+    monkeypatch.setattr(R, "PER_RUN", 3); monkeypatch.setattr(R, "MAX_AGE", dt.timedelta(days=3))   # the caps this test was written for
     monkeypatch.setenv("IG_TOKEN", "x")
 
     assert R.run(now=now) == R.PER_RUN
@@ -173,6 +174,7 @@ def test_model_replies_follow_the_rules():
     assert R.clean_ai("it's Talk by @close__quarters 🎧", song=True)
     assert R.clean_ai("it's Talk by @close__quarters 🎧", song=False) is None
     assert R.clean_ai("#music vibes") is None and R.clean_ai("x" * 200) is None
+    assert R.clean_ai("e2 spotted! you're sharp, almost missed that one") is None and R.clean_ai("e6 nailed it!") is None
     assert R.clean_ai("``` ╔══╗ hey ```") is None and R.clean_ai('print("hi")') is None
     p = R.ai_prompt("math_ig", "a cube", "how does this work", "Talk", True)
     assert "SKIP" in p and "@close__quarters" not in p and "right or wrong" in p
