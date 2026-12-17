@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T03:26:05.850786Z",
+  "generated_at": "2026-12-17T11:05:24.419942Z",
   "items": [
     {
       "id": "c2a45dce-05b8-4695-aa5a-1c7dac15f6c0",
@@ -49,6 +49,98 @@
       ],
       "captions": {
         "instagram": "1960s light shows did this with oil, water and a projector. this one is maths\n🎧 Talk – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nTalk is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "ced51c21-c4de-44ad-8d4a-4a38b3540ee1",
+      "scheduled_for": "2026-12-17T12:23:00-05:00",
+      "rendered_at": "2026-12-17T11:05:24.419942Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-17/ced51c21-c4de-44ad-8d4a-4a38b3540ee1.mp4",
+      "caption": "visuals made from the separate tracks of one song\n[ray tracing] [3d render] [retro cgi] [psychedelic art]\n🎧 Recess (Rewind) – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.368,
+        "anchor_y": 0.703,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Recess (Rewind). band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 8500,
+      "posts": [],
+      "captions": {
+        "instagram": "visuals made from the separate tracks of one song\n[ray tracing] [3d render] [retro cgi] [psychedelic art]\n🎧 Recess (Rewind) – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nstream Recess (Rewind): link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "2aeedbb6-4581-45eb-b765-392b3c051d74",
+      "scheduled_for": "2026-12-17T16:03:00-05:00",
+      "rendered_at": "2026-12-17T11:05:24.419942Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-17/2aeedbb6-4581-45eb-b765-392b3c051d74.mp4",
+      "caption": "the pen stops when the pendulums do\n🎧 Recess (Rewind) – @close__quarters #psychedelicart #trippy #visuals #opart #generativeart",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.317,
+        "anchor_y": 0.348,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Recess (Rewind) by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 9500,
+      "posts": [],
+      "captions": {
+        "instagram": "the pen stops when the pendulums do\n🎧 Recess (Rewind) – @close__quarters #psychedelicart #trippy #visuals #opart #generativeart\n\nRecess (Rewind) is out now. link in bio to stream it"
       },
       "titles": {},
       "status": "pending",
