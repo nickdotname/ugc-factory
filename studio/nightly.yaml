@@ -73,6 +73,13 @@ targets:
     per_night: 1
     retire: {look: [sprouts]}
     join: 20                  # only where the renderer starts looking: it cuts its own 17-26 s of whole bars (its reference runs 27 s and is watched for 24)
+    # 2026-12-16 (Dylan: "all of these Mackey styled posts need to be varying and experiment as well"): six more takes on
+    # the sound (`mode`: build, strip, filter, room, solo, swap; studio/breakdown_takes.py), five more rooms in the panel
+    # (`look`: foamroom, garage, rooftop in 3D, bedroom and car in line art) and three more colour sets (`accent`). Every
+    # value is judged on the experiment board (studio/EXPERIMENTS.md, "Knobs inside the experiments"). Until Dylan has seen
+    # the samples a `mix` kept the old breakdown; Dylan saw them 2026-12-17 ("These are good") and the line is gone (every
+    # value then starts at equal odds and the learner takes it from there).
+    experiment: true
   # `sides` (studio/sides_video.py): "pick a side", a game played with the song, one picture a page (studio/sideskins/,
   # nightly.py `sides_skins`: a page only ever draws in its own skins). Rebuilt 2026-12-16 from the reel it comes from;
   # Dylan saw every page's sample ("These all look great ... I want the accounts to start posting these formats today").
@@ -157,7 +164,8 @@ targets:
     per_night: 1
     join: 20
     retire: {look: [sprouts]}
-    mix: {order: {drums-bass-vocals: 1}}
+    experiment: true          # 2026-12-16: the breakdown's new takes and rooms, as on cq_band; the mix keeps today's video until switched:
+    mix: {order: {drums-bass-vocals: 1}}   # 2026-12-16: the new takes and rooms live (Dylan saw the room and build samples: "These are good")
   # 2026-12-16: new formats from Dylan's references and the breakout search; he saw every sample ("All looks good").
   # Each is an experiment (studio/EXPERIMENTS.md compares it with the page's other styles), a trial where the page has a lane.
   - campaign: physics_sims     # studio/strings_video.py: a ball through a string field, its weight doubling on the beat

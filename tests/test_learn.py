@@ -97,3 +97,24 @@ def test_the_experiment_board_compares_like_with_like():
     assert b['hit/trial']['verdict'] == 'winning' and b['hit/trial']['base_views'] == 300 and b['hit/trial']['new']
     assert b['flop/normal']['verdict'] == 'losing' and b['young/normal']['verdict'] == 'running'      # too few posts to call
     assert not b['old/normal']['new'] and any('| p | hit (new) | trial |' in r for r in text)
+
+
+def test_the_knobs_inside_an_experiment_are_judged_value_by_value():
+    """2026-12-16 (the breakdown's takes): each value of a knob of an `experiment: true` style against the style's median."""
+    import sys
+    sys.path.insert(0, 'studio')
+    import learn
+    rows = [(dict(views=v, trial=True), {'style': 'breakdown', 'knob:mode': m, 'knob:accent': 'ember'})
+            for m, vs in (('room', [900, 800, 1000, 950, 700]), ('strip', [100, 90, 120, 80, 110]), ('build', [400, 380]))
+            for v in vs]
+    kt = learn.knob_table(rows, {'knob:mode': ['strip']})
+    assert set(kt['breakdown']) == {'mode'}                               # a knob with one value says nothing
+    room = kt['breakdown']['mode']['room']['trial']
+    assert room['n'] == 5 and room['base'] == 390 and room['ratio'] == 2.31
+    camp = {'cq_band': {'styles': {}, 'knobs': kt}}
+    board, text = learn.experiments({'targets': [{'campaign': 'cq_band', 'style': 'breakdown', 'experiment': True}]}, camp)
+    b = board['cq_band']
+    assert b['breakdown/mode=room/trial']['verdict'] == 'winning' and b['breakdown/mode=strip/trial']['verdict'] == 'retired'
+    assert b['breakdown/mode=build/trial']['verdict'] == 'running' and '## Knobs inside the experiments' in text
+    board, _ = learn.experiments({'targets': []}, camp)                   # not marked: not on the knob table
+    assert not any('=' in k for k in board.get('cq_band', {}))

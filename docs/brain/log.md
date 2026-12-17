@@ -2,6 +2,13 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-17: breakdown's new modes (build, strip, filter, room, solo, swap), rooms (foamroom, garage, rooftop, bedroom,
+  car) and palettes live on cq_band and cq_producer as experiments (Dylan saw the room and build samples: "These are good").
+
+- 2026-12-16: **breakdown takes and rooms** (PR, not live until Dylan sees the samples): knob `mode` (build, strip, filter,
+  room, solo, swap beside breakdown; `studio/breakdown_takes.py`), looks foamroom/garage/rooftop (3D, jam3d) and
+  bedroom/car (`studio/rooms2d.py`), three more accents, caption banks per take. Both breakdown targets `experiment:
+  true`, a `mix:` pins today's video until removed; learn.py's new knob table judges each value ([[learning]]).
 - 2026-12-16: `listen` is live on retro.vibes.arcade (Dylan: "That one's great! Let's make sure we vary them too"):
   target unpaused (experiment, 1 a night), the page posts 2 a day (style_quota brick 1, listen 1). Variation knobs:
   count, light (night/golden/snow), grade (sa/vc/cold), title wording; alternate places per device (record store,

@@ -197,6 +197,7 @@ def test_the_real_mixes_name_options_on_the_menu():
         menu = menus[t['style']]
         for knob, counts in t['mix'].items():
             assert sum(counts.values()) <= t['per_night']
+            if knob not in menu: continue                   # a new knob: on the menu from its first render (breakdown `mode`, 2026-12-16)
             for opt in counts:
                 assert set(str(opt).split('|')) <= set(menu[knob]), (t['campaign'], knob, opt)
 

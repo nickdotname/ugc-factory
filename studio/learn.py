@@ -270,7 +270,7 @@ def learn(camp, zone, now, trials=None):
         text.append('**retired** (no longer chosen: %d posts clearly below typical, or %d posts under the campaign\'s 25th percentile, %.2f)' % (MIN_RETIRE, MIN_RETIRE_LOW, q25))
         text += ['- %s: %s' % (d, ', '.join(o)) for d, o in sorted(retired.items())] + ['']
     return dict(posts=len(rows), waiting=young, typical_views=med([r[0]['views'] for r in rows]), weights=weights, stats=stats, retired=retired,
-                styles=style_table(rows, score, born(rec, now))), text
+                styles=style_table(rows, score, born(rec, now)), knobs=knob_table(rows, retired)), text
 
 
 def born(rec, now):
@@ -299,6 +299,36 @@ def style_table(rows, score, age_of=None):
     return {st: {lane: dict(n=len(g['v']), views=med(g['v']), sends=round(sum(g['s']) / len(g['s']), 2), done=med(g['d']), score=round(sum(g['sc']) / len(g['sc']), 3),
                             first=age_of.get(st, round(max(g['age']), 1)))
                  for lane, g in lanes.items()} for st, lanes in out.items()}
+
+
+def knob_table(rows, retired=None):
+    """style -> knob -> option -> lane -> {n, views (median), base (the style's median in that lane), ratio}: how each
+    value of each knob a style draws does against the style as a whole (2026-12-16, Dylan: "all of these Mackey styled
+    posts need to be varying and experiment as well": the breakdown's `mode` and `look` are judged here, value by value).
+    `retired` marks the options learn() has retired on the page."""
+    med = lambda xs: statistics.median(xs) if xs else None
+    by = {}
+    for n, opts in rows:
+        st = opts.get('style')
+        if not st: continue
+        lane = 'trial' if n.get('trial') else 'normal'
+        by.setdefault(st, {}).setdefault(lane, []).append((n, opts))
+    out = {}
+    for st, lanes in by.items():
+        for lane, items in lanes.items():
+            base = med([n['views'] for n, _ in items])
+            groups = {}
+            for n, opts in items:
+                for dim, v in opts.items():
+                    if dim.startswith('knob:'): groups.setdefault(dim[5:], {}).setdefault(v, []).append(n['views'])
+            for knob, vals in groups.items():
+                if len(vals) < 2: continue                        # a knob with one value says nothing about its values
+                for v, views in vals.items():
+                    m = med(views)
+                    out.setdefault(st, {}).setdefault(knob, {}).setdefault(v, {})[lane] = dict(
+                        n=len(views), views=m, base=base, ratio=round(m / base, 2) if base else None,
+                        retired=v in ((retired or {}).get('knob:' + knob) or ()))
+    return out
 
 
 EXP_MIN, EXP_WIN, EXP_LOSE = 5, 1.3, 0.6      # posts before a verdict; median views against the page's established styles, same lane
@@ -331,6 +361,24 @@ def experiments(cfg, campaigns):
             'against trials). A verdict needs %d posts: winning is %.1fx the others or better, losing %.1fx or worse. (new) = started within' % (EXP_MIN, EXP_WIN, EXP_LOSE),
             '21 days or marked `experiment: true` in nightly.yaml.', '',
             '| page | style | lane | posts | median views | others | ratio | sends/1k | verdict |', '|---|---|---|---|---|---|---|---|---|'] + (rows or ['| none yet | | | | | | | | |'])
+    # Inside an experiment: every value of every knob against the style's own median, same lane (the breakdown's `mode`,
+    # `look`, `accent`...). Same thresholds; a value the learner has retired says so. The daily review retires losers by
+    # hand (nightly.yaml `retire:`) or lets learn.py's own rule do it.
+    krows = []
+    for camp, res in sorted(campaigns.items()):
+        for st, knobs in sorted((res.get('knobs') or {}).items()):
+            if (camp, st) not in marked: continue
+            for knob, vals in sorted(knobs.items()):
+                for v, lanes in sorted(vals.items()):
+                    for lane, a in sorted(lanes.items()):
+                        r = a.get('ratio')
+                        verdict = 'retired' if a.get('retired') else 'running' if a['n'] < EXP_MIN or r is None else 'winning' if r >= EXP_WIN else 'losing' if r <= EXP_LOSE else 'level'
+                        board.setdefault(camp, {})['%s/%s=%s/%s' % (st, knob, v, lane)] = dict(a, verdict=verdict)
+                        krows.append('| %s | %s | %s | %s | %s | %d | %s | %s | %s | **%s** |' % (camp, st, knob, v, lane, a['n'], a['views'], a['base'], '-' if r is None else '%.2fx' % r, verdict))
+    text += ['', '## Knobs inside the experiments', '',
+             'Each value of each knob of a style marked `experiment: true`, against that style\'s median views in the same lane. Same',
+             'thresholds as above; `retired` = learn.py stopped choosing it.', '',
+             '| page | style | knob | value | lane | posts | median views | style | ratio | verdict |', '|---|---|---|---|---|---|---|---|---|---|'] + (krows or ['| none yet | | | | | | | | | |'])
     return board, text
 
 

@@ -87,9 +87,9 @@ def vid(BV, tmp_path_factory):
         y, sr = sf.read(str(REPO / "studio" / "songs" / "talk" / "stems" / (stem + ".ogg")), start=48 * 22050, stop=98 * 22050)
         y = y if y.ndim == 1 else y.mean(1); sf.write(str(d / (stem + ".flac")), np.repeat(np.repeat(y, 2)[:, None], 2, 1), 44100)
     (d / "meta.json").write_text(json.dumps({"start": 48.0, "seconds": 50.0}))
-    os.environ['CQ_HIFI'] = str(root); BV.K.FORCED.update(order='drums-bass-vocals', look='stage')
+    os.environ['CQ_HIFI'] = str(root); BV.K.FORCED.update(order='drums-bass-vocals', look='stage', mode='breakdown')
     try: return BV.Video(str(REPO / "studio" / "songs" / "talk"), 3, 52.0, 80.0)
-    finally: os.environ.pop('CQ_HIFI', None); BV.K.FORCED.pop('order', None); BV.K.FORCED.pop('look', None)
+    finally: os.environ.pop('CQ_HIFI', None); BV.K.FORCED.pop('order', None); BV.K.FORCED.pop('look', None); BV.K.FORCED.pop('mode', None)
 
 
 def test_every_cut_is_on_a_bar_line_and_the_order_is_the_story(BV, vid):
@@ -188,11 +188,11 @@ def test_the_other_orders_and_the_3d_look_use_the_same_cut(BV, vid, tmp_path_fac
     hd = os.path.dirname(vid.hd); os.environ['CQ_HIFI'] = hd
     try:
         for order in BV.ORDERS:
-            BV.K.FORCED.update(order=order, look='stage'); v = BV.Video(str(REPO / "studio" / "songs" / "talk"), 3, 52.0, 80.0)
+            BV.K.FORCED.update(order=order, look='stage', mode='breakdown'); v = BV.Video(str(REPO / "studio" / "songs" / "talk"), 3, 52.0, 80.0)
             assert [m for m, _a, _b in v.sections][1:-1] == [x.upper() for x in order.split('-')]
-        BV.K.FORCED.update(order='drums-bass-vocals', look='stage'); v = BV.Video(str(REPO / "studio" / "songs" / "talk"), 3, 52.0, 80.0)
+        BV.K.FORCED.update(order='drums-bass-vocals', look='stage', mode='breakdown'); v = BV.Video(str(REPO / "studio" / "songs" / "talk"), 3, 52.0, 80.0)
     finally:
-        os.environ.pop('CQ_HIFI', None); BV.K.FORCED.pop('order', None); BV.K.FORCED.pop('look', None)
+        os.environ.pop('CQ_HIFI', None); BV.K.FORCED.pop('order', None); BV.K.FORCED.pop('look', None); BV.K.FORCED.pop('mode', None)
     plan = v.plan3d([0, v.sections[1][1] + 40, v.sections[2][1] + 60, v.n - 20])
     assert (plan['w'], plan['h']) == (720, 540) and all(set(f) == {'i', 'accent', 'light', 'hop', 'sway', 'up', 'bass', 'drum', 'voice', 'cam', 'bars', 'confetti'} for f in plan['frames'])
     assert all(len(f['bars']) == BV.BARS and 0 <= min(f['bars']) and max(f['bars']) <= 1 for f in plan['frames'])
@@ -211,3 +211,88 @@ def test_nightly_only_offers_songs_the_breakdown_can_take_apart(BV):
     sys.path.insert(0, str(REPO / "studio"))
     src = (REPO / "studio" / "nightly.py").read_text()
     assert "if style == 'breakdown' and not breakdown_ok(sd)" in src
+
+
+# ---- the takes (2026-12-16, Dylan: "all of these Mackey styled posts need to be varying and experiment as well")
+def _take(BV, vid, mode, look='stage', order='drums-bass-vocals'):
+    os.environ['CQ_HIFI'] = os.path.dirname(vid.hd)
+    try:
+        BV.K.FORCED.update(order=order, look=look, mode=mode)
+        return BV.Video(str(REPO / "studio" / "songs" / "talk"), 3, 52.0, 80.0)
+    finally:
+        os.environ.pop('CQ_HIFI', None)
+        for k in ('order', 'look', 'mode'): BV.K.FORCED.pop(k, None)
+
+
+def test_every_take_is_cut_on_bar_lines_and_its_words_are_the_pages(BV, vid):
+    import random
+    from PIL import ImageDraw, Image
+    T = BV.T; d = ImageDraw.Draw(Image.new('RGB', (8, 8)))
+    assert T.MODES[0] == 'breakdown' and set(T.MODES) == {'breakdown', 'build', 'strip', 'filter', 'room', 'solo', 'swap'}
+    for mode in T.MODES[1:]:
+        for order in BV.ORDERS:
+            for seed in range(4):
+                for v in T.takes(mode, order, 1.97, random.Random(seed)):
+                    assert v[-1]['heard'] == T.ALL and not v[-1]['fx'] or mode == 'room'     # every take ends on the whole song
+                    for sp in v:
+                        assert set(sp['heard']) <= set(T.ALL) and sp['n'] >= 1
+                        for a, b in sp['lines']:
+                            assert not BAIT.search(a + ' ' + b) and len((a + ' ' + b).split()) >= 5, (mode, a, b)
+                            assert d.textlength(a, font=vid.f_cap) <= BV.W - 2 * BV.MARGIN and d.textlength(b, font=vid.f_cap) <= BV.W - 2 * BV.MARGIN, (a, b)
+        for key in BV.ASKS:
+            q = T.ask(mode, key, 'Bass'); assert q.count('\n') == 1 and not BAIT.search(q) and '{' not in q
+            assert all(d.textlength(r, font=vid.f_cap) <= BV.W - 2 * BV.MARGIN for r in q.split('\n')), q
+    v = _take(BV, vid, 'build'); bt = [float(x) for x in v.song['beat_times']]; down = {int(round((x - v.t0) * BV.FPS)) for x in bt[::4]}
+    assert v.take == 'build' and [sp['heard'] for sp in v.spec][0] == ('Drums',)
+    for (_m, a, b), (_m2, a2, _b2) in zip(v.sections, v.sections[1:]): assert a2 == b and a2 in down
+    assert 15 * BV.FPS <= v.n <= 27 * BV.FPS
+
+
+def test_a_take_sounds_like_its_parts_and_nothing_else(BV, vid, tmp_path):
+    import numpy as np
+    corr = lambda x, y: float(np.corrcoef(x, y)[0, 1])
+    for mode in ('build', 'swap', 'solo'):
+        v = _take(BV, vid, mode); mix = v.sound(str(tmp_path / (mode + '.wav'))); assert float(np.abs(mix).max()) <= 0.93
+        for (key, fa, fb), sp in zip(v.sections, v.spec):
+            if set(sp['heard']) == set(BV.T.ALL): continue
+            a, b = int(fa / BV.FPS * BV.SR), int(fb / BV.FPS * BV.SR); want = sum(v.read(s)[a:b] for s in sp['heard'])
+            if 'Bass' in sp['heard'] and 'Drums' not in sp['heard']: want = want + BV.overtones(v.read('Bass')[a:b])
+            assert corr(mix[a + 2000:b - 2000].mean(1), want[2000:-2000].mean(1)) > 0.99, (mode, sp['label'])
+            for s in BV.T.ALL:                                                       # a part not in the label is not in the sound
+                if s not in sp['heard']: assert abs(corr(mix[a + 2000:b - 2000].mean(1), v.read(s)[a + 2000:b - 2000].mean(1))) < 0.5, (mode, sp['label'], s)
+
+
+def test_the_filter_and_the_rooms_are_really_heard(BV, vid):
+    import numpy as np
+    from scipy import signal as sg
+    hi = lambda x: float(np.mean(sg.sosfilt(sg.butter(4, 2000, btype='high', fs=BV.SR, output='sos'), x, axis=0) ** 2))
+    lo = lambda x: float(np.mean(sg.sosfilt(sg.butter(4, 150, btype='low', fs=BV.SR, output='sos'), x, axis=0) ** 2))
+    v = _take(BV, vid, 'filter'); mix = v.sound(None); (_k, a0, b0), (_k1, a1, b1), (_k2, a2, b2) = v.sections[:3]
+    S = lambda a, b: mix[int(a / BV.FPS * BV.SR):int(b / BV.FPS * BV.SR)]
+    full, lp, hp = S(a0, b0), S(a1, a1 + (b1 - a1) // 3), S(a2 + (b2 - a2) * 2 // 3, b2)
+    assert hi(lp) < 0.02 * hi(full) and lo(hp) < 0.05 * lo(full)                 # the low-pass shuts the top, the high-pass the bottom
+    assert v.label_take(a1 + 5)[0].startswith('LOW-PASS  1') and 'KHZ' in v.label_take(b1 - 2)[0]
+    v = _take(BV, vid, 'room'); mix = v.sound(None); seg = {sp['fx'][1]: S(a, b) for (_k, a, b), sp in zip(v.sections, v.spec) if sp['fx']}
+    assert hi(seg['wall']) < 0.01 * hi(seg['club']) and lo(seg['phone']) < 0.05 * lo(seg['car'])     # through a wall: no top; a phone: no bottom
+    assert [sp['scene'] for sp in v.spec][-1] == 'bedroom' and 'look' not in BV.K.CHOSEN
+
+
+def test_the_picture_of_a_take_follows_what_is_heard(BV, vid):
+    import numpy as np
+    v = _take(BV, vid, 'swap', look='car')
+    for (key, a, b), sp in zip(v.sections, v.spec):
+        st = v.state_take((a + b) // 2); heard = {BV.T.NAME[s] for s in sp['heard']}
+        assert st['heard'] == heard
+        if 'Drums' not in sp['heard']: assert st['kick'] == 0 and st['drum'] == 0
+        if 'Bass' not in sp['heard']: assert st['bass'] == 0 and st['sway'] == 0
+    f = v.frame(v.sections[1][1] + 30); assert f.shape == (BV.H, BV.W, 3) and float((f.max(-1) < 40).mean()) > 0.6
+    plan = v.plan_jam([v.sections[0][1] + 20, v.sections[1][1] + 20])
+    assert plan['frames'][0]['on'] == [True, False] and plan['frames'][1]['on'] == [False, True]      # the drummer's half, then the bassist's
+    assert all(f_['u']['E'] >= 0 for f_ in plan['frames'])                                              # the voice is in both: the white one hops
+
+
+def test_the_takes_are_live_and_judged_as_experiments(BV):
+    import yaml
+    cfg = yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))
+    for t in [t for t in cfg['targets'] if t['style'] == 'breakdown']:
+        assert t.get('experiment') and 'mode' not in (t.get('mix') or {}) and 'look' not in (t.get('mix') or {})   # live 2026-12-17
