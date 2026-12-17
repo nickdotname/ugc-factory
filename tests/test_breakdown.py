@@ -291,8 +291,8 @@ def test_the_picture_of_a_take_follows_what_is_heard(BV, vid):
     assert all(f_['u']['E'] >= 0 for f_ in plan['frames'])                                              # the voice is in both: the white one hops
 
 
-def test_the_takes_wait_for_dylan_and_are_judged_as_experiments(BV):
+def test_the_takes_are_live_and_judged_as_experiments(BV):
     import yaml
     cfg = yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))
     for t in [t for t in cfg['targets'] if t['style'] == 'breakdown']:
-        assert t.get('experiment') and t['mix']['mode'] == {'breakdown': 1} and t['mix']['look'] == {'stage|gig': 1}
+        assert t.get('experiment') and 'mode' not in (t.get('mix') or {}) and 'look' not in (t.get('mix') or {})   # live 2026-12-17

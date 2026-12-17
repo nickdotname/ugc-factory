@@ -2,6 +2,9 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-17: breakdown's new modes (build, strip, filter, room, solo, swap), rooms (foamroom, garage, rooftop, bedroom,
+  car) and palettes live on cq_band and cq_producer as experiments (Dylan saw the room and build samples: "These are good").
+
 - 2026-12-16: **breakdown takes and rooms** (PR, not live until Dylan sees the samples): knob `mode` (build, strip, filter,
   room, solo, swap beside breakdown; `studio/breakdown_takes.py`), looks foamroom/garage/rooftop (3D, jam3d) and
   bedroom/car (`studio/rooms2d.py`), three more accents, caption banks per take. Both breakdown targets `experiment:
