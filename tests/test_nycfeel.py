@@ -1,5 +1,5 @@
 """studio/nycfeel_video.py (style `nycfeel`, nyc.daily.aesthetic): a montage of low-poly New York postcards cut on bars,
-one pixel-font line over every scene (Blender, studio/planet/nyc.py). Checked without Blender: the scene table, the
+one pixel-font line over every scene (Blender, studio/planet/nycgta.py). Checked without Blender: the scene table, the
 timeline, the overlay and the registration."""
 import re
 import sys
@@ -43,19 +43,20 @@ def make(NV, borough, time, seed=3, t=(30.0, 50.0), line=None):
 
 
 def test_scene_table_matches_the_builder(NV):
-    # read, not imported: nyc.py needs Blender
-    src = (REPO / "studio" / "planet" / "nyc.py").read_text(encoding="utf-8")
+    # read, not imported: nycgta.py needs Blender
+    src = (REPO / "studio" / "planet" / "nycgta.py").read_text(encoding="utf-8")
     built = {}
     for m in re.finditer(r"@scene\('(\w+)', \(([^)]*)\)(?:, times=\(([^)]*)\))?, shots=\(([^)]*)\)\)", src):
         names = lambda s: tuple(re.findall(r"'(\w+)'", s or ''))
-        built[m.group(1)] = (names(m.group(2)), names(m.group(3)) or ('sunset', 'night', 'snow', 'fall'), names(m.group(4)))
-    assert set(built) == set(NV.SCENES) and len(built) >= 10
+        built[m.group(1)] = (names(m.group(2)), names(m.group(3)) or ('night', 'sunset'), names(m.group(4)))
+    built.pop('lineup', None)                                                       # the pedestrians' test stage
+    assert set(built) == set(NV.SCENES) and len(built) >= 6
     for name, (bor, times, shot) in NV.SCENES.items():
         assert set(bor) == set(built[name][0]), name
         assert set(times) == set(built[name][1]), name
         assert shot in built[name][2], name
         assert set(bor) <= set(NV.BOROUGHS) and set(times) <= set(NV.TIMES)
-        assert re.search(r"def build_%s\(r, T\):\n    \"\"\"" % name if name != 'block' else r"def build_block\(r, T\)", src) or name in src
+        assert re.search(r"def build_%s\(r, tname\):\n    \"\"\"" % name, src), name
     assert sorted(NV.ORDER) == sorted(NV.SCENES)
     for b in NV.BOROUGHS:                                                            # every borough has a montage in every time it offers
         assert len(NV.scenes_for(b, 'night')) >= 3, b
@@ -64,7 +65,7 @@ def test_scene_table_matches_the_builder(NV):
     assert 'body.text' not in src and "'FONT'" not in src and 'TextCurve' not in src
 
 
-@pytest.mark.parametrize("borough,time", [('brooklyn', 'sunset'), ('mixed', 'night'), ('subway', 'night'), ('staten', 'fall'), ('manhattan', 'snow'), ('queens', 'sunset')])
+@pytest.mark.parametrize("borough,time", [('brooklyn', 'sunset'), ('mixed', 'night'), ('subway', 'night'), ('staten', 'night'), ('manhattan', 'sunset'), ('queens', 'sunset')])
 def test_montage_cuts_on_bars(NV, borough, time):
     v = make(NV, borough, time)
     assert 4 <= len(v.shots) <= 6
@@ -88,7 +89,7 @@ def test_lines_fit_and_ask_nothing(NV):
                 seen.add(ln)
                 assert ln.startswith('how ') and ln.endswith('...') and ln == ln.lower(), ln
                 assert not BAIT.search(ln)
-    v = make(NV, 'mixed', 'snow', line='how new york must feel in the snow...')
+    v = make(NV, 'mixed', 'night', line='how new york must feel at night...')
     for ln in sorted(seen, key=len)[-3:]:
         v.line = ln; v.overlay = v._overlay()
         x0, y0, x1, y1 = v.text_box
@@ -97,7 +98,7 @@ def test_lines_fit_and_ask_nothing(NV):
         assert v.px >= 3                                                            # big enough pixels to read as pixels
     import numpy as np
     a = np.asarray(v.overlay)[..., 3]
-    assert a[: int(NV.H * 0.12)].max() == 0 and a[int(NV.H * 0.3):].max() == 0       # only the line, nothing else on screen
+    assert a[: int(NV.H * 0.12)].max() == 0 and a[int(NV.H * 0.33):].max() == 0      # only the line (under the HUD clock), nothing else
 
 
 def test_registered():

@@ -281,28 +281,50 @@ Classic (`studio/lowpoly_video.py`, the fallback): a "what if" story told in big
 
 ## nycfeel (nyc.daily.aesthetic's replacement format; target paused until Dylan approves the sample)
 
-Third pass (2026-12-16): aliased edges, dense night fog, rain, headlight beams, a new cast every scene, the camera pulled back; stoop/park/coney/pizza off the picker (`OFF`). See [[reviews/2026-12-16-nycfeel]].
+Fourth pass (2026-12-16, "old GTA"): New York as a 2002 PS2 open-world game. The review and its checklist are in
+[[reviews/2026-12-16-nycfeel]] ("Pass 4").
 
-`studio/nycfeel_video.py`, Blender scenes in `studio/planet/nyc.py`. It is drawn as a PS2 game would draw it
-([[reviews/2026-12-16-nycfeel]] is the checklist). Cycles renders 6 samples at 270 x 480, and the video blows that up 4x
-nearest-neighbour with a 15-bit ordered dither and bloom; each picture is held 2 frames. `nyc.ps2()` runs on every built
-scene: it removes bevels, flat-shades everything, snaps procedural textures to texels, drops bump maps, adds distance fog
-in the haze colour and turns night lamps sodium orange. Brick, sidewalk, asphalt and tile are 64 px pixel textures (`pix`).
-Signs are small PIL pictures on quads: deli awnings, shop names, green street blades, black station signs with line
-bullets, subway ads. The streets carry steam stacks, trash bags, hydrants, sidewalk sheds, hot dog carts, cabs, pigeons,
-and riders on their phones. After the "How Kraków must feel like..." reels Dylan sent (@alex_animate): a montage of
-4-6 low-poly New York postcards cut on whole bars (~20 s), the same couple (fixed looks, seen from behind or in profile) in
-every scene, crowds, traffic, trains and boats moving, one big yellow pixel-font line in the upper third (two rows when long).
-It replaced the clip memes (`nyc`, median 23 views) on Dylan's word: "completely replace the current daily nyc".
-
-- 13 scenes: bridge promenade, brownstone stoop, rooftop + water tower, boardwalk wheel, park bow bridge, the lit square,
-  slice counter, bodega + cat, under the el, ferry past the statue, subway car, platform with a train coming in, block party.
-- Knobs: `borough` (the subject: brooklyn, manhattan, queens, bronx, staten, subway, mixed) picks the pool of scenes,
-  `time` (sunset, night, snow, fall) lights it, `line` is the overlay for that borough and time. Each seed draws other
-  crowds, cars and a different subset/order of the pool.
-- No words or logos in the world (screens are colour fields), no real people, no band.
-- Contact sheet: `CQ_WINDOW=23,38 CQ_KNOBS='{"borough":"mixed","time":"night"}' python studio/nycfeel_video.py studio/songs/talk 5 /tmp/s.png --frames 20,140,250`.
-- Runs on bpy 4.x in Actions (the AgX look is set by either of its names) and 5.x locally.
+`studio/nycfeel_video.py`, Blender scenes in `studio/planet/nycgta.py`, textures in `studio/planet/ps2tex.py` (numpy/PIL,
+no Blender: `python studio/planet/ps2tex.py /tmp/t.png` draws a sheet of them), people in `studio/planet/peds/`.
+- **How it is drawn**: every material is an unlit Cycles emission: texture x a colour baked per vertex from the lamps,
+  shop windows and sky (the PS2's pre-lit vertex colours; big faces are split into ~2-3 m cells so the pools land) x a
+  per-object light for things that move (`obj.color`, from the same lamps where they stand). The texture's alpha is a
+  self-lit mask (lit rooms, signs, lenses). Fog by camera distance mixes into the haze colour (the draw distance). Two
+  samples at 360 x 640 (a PS2 frame's pixel density), no bounces, so a frame is clean and takes ~1-2 s on two cores.
+  Each picture is held for two frames (15 a second).
+- **The PS2 pass** (in the video script, from the per-frame JSON Blender writes): star coronas on every lamp,
+  headlight, tail light, signal and subway globe, occlusion-tested by ray casts, fading in the fog. Vertical streaks
+  where their mirror images land on the wet street. Light trails (a third of the last picture stays). A colour filter
+  (night blue-magenta, dusk San Andreas brown), 3x nearest upscale with a slight blur. Then the HUD: a round radar that
+  turns with the camera (the scene's street lines and a few blips), a clock, a money counter, a bar, and the area's
+  name fading in at each cut, in our own fonts (Barlow Condensed, Fraunces Italic). Nothing of Rockstar's (no logos, no
+  Pricedown, no wanted stars).
+- **The city kit**: `street_grid` lays an avenue or a side street with cross streets. Buildings are end to end
+  (`building`: tenement, prewar, office, low, brownstone). Each has storefronts recessed behind pilasters, sign bands,
+  gate housings and awnings with depth; a belt course; whole-bay facade tiles (4 x 4 windows, each different); AC units;
+  fire escapes (grate landings, rails, stairs, a drop ladder); a cornice on brackets; parapets; setbacks; and on the roof
+  bulkheads, chimneys, water towers on legs and billboards. Brownstones get stoops with railings and door hoods. Corners
+  turn the corner, and the cross streets get their own buildings. The street furniture is cobra-head lamps, mast-arm
+  signals, street blades, crosswalks, manholes, hydrants, news boxes, baskets, trash bags, tree pits with crossed leaf
+  cards, subway entrances (stairs, railings, green globes), sidewalk sheds with bills and bulbs, steam stacks and hot
+  dog carts. Vehicles are profile-extruded sedans and cabs (arches, greenhouse, bumpers, mirrors, roof sign), a box truck
+  and a bus, with blob shadows and headlight pools. The el (riveted columns, braces, plate girders, deck of ties, rails)
+  and subway cars (fluted sides, door pairs, lit windows, ends with the bullet) are built the same way, and so is the
+  car interior, whose windows are cut out.
+- **People**: 12 MakeHuman (CC0) bodies baked by `peds_bake.py` (macro targets, 19-bone rig from the default skeleton's
+  weights, ~2,300 tris): suit, hoodie, old lady, officer (no insignia), vendor, jogger, girl, puffer, trench, tee,
+  worker, student. Clothes, faces and hair are painted into the mesh's own UV layout; hair and coats use MakeHuman's
+  helpers. `Ped` poses: walk cycle, idle sway, phone to the ear, wave, dance (on the beat), sit. Credits:
+  `studio/planet/peds/CREDITS.md`.
+- **Scenes** (gameplay cameras): `avenue` (a chase cam behind a cab, with a lane change), `bridge` (walking the
+  promenade to the gothic tower, traffic below, Manhattan in the haze), `bodega` (walking a side street to the corner
+  deli), `el` (walking under the elevated, a train going over), `block` (a block party: dancers, DJ, string lights, an
+  open hydrant), `train` (at the window of an el train, riders on the seats), `platform` (a station, a train coming in).
+- Knobs: `borough` picks the pool of scenes, `time` (night, sunset) lights it, `line` is the trend's yellow pixel-font
+  line (now at a quarter of the height, under the HUD clock).
+- Contact sheet: `CQ_WINDOW=30,60 CQ_KNOBS='{"borough":"mixed","time":"night"}' CQ_NYC_SCENES=avenue,bridge,bodega,el,block,train,platform python studio/nycfeel_video.py studio/songs/talk 7 /tmp/s.png --frames 40,180,300,420,540,660,780`.
+- Uses bpy APIs that are the same in 4.x (Actions) and 5.x (here). The view is Standard with no look, so colours are what
+  the textures say.
 
 ## escalate (what.if.town, and `set: band` for close__quarters; built 2026-12-16, no target until Dylan has seen the samples)
 `studio/escalate_video.py` + `studio/planet/escalate.py`. After a reel Dylan sent as "the good standard of how much going

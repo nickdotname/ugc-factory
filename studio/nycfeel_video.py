@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""How New York must feel: a montage of warm low-poly 3D postcards of the city, cut on bars (style `nycfeel`).
+"""How New York must feel: New York as a 2002 PS2 open-world game, cut on bars (style `nycfeel`).
 
     python studio/nycfeel_video.py SONG_DIR SEED OUT.mp4          (CQ_WINDOW="t0,t1" picks the stretch of the song)
     python studio/nycfeel_video.py SONG_DIR SEED SHEET.png --frames 0,90,200
 
-After a reel Dylan sent on 2026-12-16 for @nyc.daily.aesthetic (@alex_animate, "How Kraków must feel like...", 22.5K
-likes, 10.4K sends, 2,978 saves): six stylised 3D scenes of one city, each a postcard moment of a young couple seen from
-behind or in profile (the riverbank at sunset, the castle lit at night, the market square, street food, a cellar club,
-the dragon statue), every scene full of people and life, golden-hour and night light, the city's real landmarks, one
-yellow pixel-font line in the upper third over every scene, a slow camera drift, music. Ours is New York, its boroughs
-and its subway, all our own 3D (studio/planet/nyc.py, Cycles): no AI video, no stock footage, no brands or signs, no
-real people; landmarks only as architecture. The same couple (two fixed looks) is in every scene.
+After a reel Dylan sent on 2026-12-16 for @nyc.daily.aesthetic (@alex_animate, "How Krakow must feel like...", 22.5K
+likes, 10.4K sends), then his notes on three passes (docs/brain/reviews/2026-12-16-nycfeel.md): "old GTA style", "it
+should actually look like people and real GTA graphics". So every scene is gameplay from a made-up 2002 PS2 New York:
+chasing a cab up an avenue at night, walking behind someone over the bridge, a bodega corner, under the el, a train
+window, a subway platform, a block party; textured streets end to end, MakeHuman people (CC0) on walk cycles, coronas
+on every lamp, headlight and signal, wet-street reflections, haze for a draw distance, light trails, and a HUD (radar,
+clock, money, the area's name) in our own fonts. All our own 3D (studio/planet/nycgta.py, Cycles, unlit and vertex-lit):
+no game assets, no brands, no real people. The pixel-font line of the trend sits in the upper third.
 
-Knobs (studio/knobs.py): borough (the subject: brooklyn, manhattan, queens, bronx, staten, subway, mixed), time (sunset,
-night, snow, fall), line (the overlay, one of the lines for that borough and time).
+Knobs (studio/knobs.py): borough (the subject: brooklyn, manhattan, queens, bronx, staten, subway, mixed), time (night,
+sunset), line (the overlay, one of the lines for that borough and time).
 Exits 3 (no video) where Blender's Python module is missing.
 """
 import importlib.util, json, math, os, random, shutil, subprocess, sys, tempfile
@@ -26,33 +27,28 @@ import beat as audio
 import knobs as K
 
 W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
-LW, LH = int(os.environ.get('CQ_NYC_W', '270')), int(os.environ.get('CQ_NYC_H', '480'))   # PS2-sized: drawn at 270 x 480, blown up 4x with hard pixels
+LW, LH = int(os.environ.get('CQ_NYC_W', '360')), int(os.environ.get('CQ_NYC_H', '640'))   # a PS2 frame's pixel density (640 x 448), blown up 3x
 HOLD = 2                           # each picture is held for two frames (15 a second)
 SHOT_SEC = 2.6                     # each scene holds at least this long (whole bars)
 MAX_SEC = 20.0
 FONT = os.path.join(REPO, 'fonts', 'DejaVuSansMono-Bold.ttf')   # fonts/LICENSE-DejaVu.txt; drawn at 12 px without smoothing and blown up: a pixel font
+HUD_FONT = os.path.join(REPO, 'fonts', 'BarlowCondensed-Medium.ttf'); AREA_FONT = os.path.join(REPO, 'fonts', 'Fraunces-Italic.ttf')
 
-# The scenes studio/planet/nyc.py builds: (boroughs, times it works in, shot). tests/test_nycfeel.py checks this table
-# against the @scene lines in nyc.py.
+# The scenes studio/planet/nycgta.py builds: (boroughs, times it works in, shot). tests/test_nycfeel.py checks this table
+# against the @scene lines in nycgta.py.
 SCENES = {
-    'bridge':   (('brooklyn', 'manhattan', 'mixed'), ('sunset', 'night', 'snow', 'fall'), 'walk'),
-    'stoop':    (('brooklyn', 'bronx', 'staten', 'mixed'), ('sunset', 'night', 'snow', 'fall'), 'stoop'),
-    'rooftop':  (('brooklyn', 'queens', 'staten', 'mixed'), ('sunset', 'night', 'snow', 'fall'), 'roof'),
-    'coney':    (('brooklyn', 'mixed'), ('sunset', 'night', 'fall'), 'wheel'),
-    'park':     (('manhattan', 'mixed'), ('sunset', 'night', 'snow', 'fall'), 'pond'),
-    'times':    (('manhattan', 'mixed'), ('night', 'snow', 'sunset'), 'square'),
-    'pizza':    (('manhattan', 'brooklyn', 'bronx', 'queens', 'staten', 'mixed'), ('sunset', 'night', 'snow', 'fall'), 'counter'),
-    'bodega':   (('brooklyn', 'bronx', 'queens', 'manhattan', 'staten', 'mixed'), ('sunset', 'night', 'snow', 'fall'), 'corner'),
-    'seven':    (('queens', 'bronx', 'subway', 'mixed'), ('sunset', 'night', 'snow', 'fall'), 'under'),
-    'ferry':    (('staten', 'manhattan', 'mixed'), ('sunset', 'night', 'snow', 'fall'), 'deck'),
-    'subway':   (('subway', 'manhattan', 'brooklyn', 'queens', 'bronx', 'mixed'), ('night', 'snow', 'sunset', 'fall'), 'car'),
-    'platform': (('subway', 'manhattan', 'brooklyn', 'queens', 'bronx', 'mixed'), ('night', 'snow', 'sunset', 'fall'), 'arrive'),
-    'block':    (('bronx', 'brooklyn', 'staten', 'mixed'), ('sunset', 'night', 'fall'), 'party'),
+    'avenue':   (('manhattan', 'brooklyn', 'queens', 'bronx', 'mixed'), ('night', 'sunset'), 'chase'),
+    'bridge':   (('brooklyn', 'manhattan', 'mixed'), ('night', 'sunset'), 'walk'),
+    'bodega':   (('brooklyn', 'bronx', 'queens', 'manhattan', 'staten', 'mixed'), ('night', 'sunset'), 'walk'),
+    'el':       (('queens', 'bronx', 'brooklyn', 'subway', 'mixed'), ('night', 'sunset'), 'walk'),
+    'train':    (('queens', 'bronx', 'brooklyn', 'subway', 'staten', 'mixed'), ('night', 'sunset'), 'window'),
+    'platform': (('subway', 'manhattan', 'brooklyn', 'queens', 'bronx', 'mixed'), ('night', 'sunset'), 'arrive'),
+    'block':    (('bronx', 'brooklyn', 'staten', 'queens', 'mixed'), ('night', 'sunset'), 'party'),
 }
-# the order a montage goes in: the big establishing views first, the close and the indoor ones in the middle
-ORDER = ['bridge', 'ferry', 'rooftop', 'park', 'times', 'coney', 'stoop', 'seven', 'block', 'bodega', 'pizza', 'platform', 'subway']
+# the order a montage goes in: the big establishing views first, the close and the underground ones later
+ORDER = ['avenue', 'bridge', 'bodega', 'el', 'block', 'train', 'platform']
 BOROUGHS = ('brooklyn', 'manhattan', 'queens', 'bronx', 'staten', 'subway', 'mixed')
-TIMES = ('sunset', 'night', 'snow', 'fall')
+TIMES = ('night', 'sunset')
 # the line over every scene (our own; the trend's wording, "must feel like", kept as people write it)
 LINES = {
     'brooklyn': ['how brooklyn must feel like...', 'how brooklyn feels at golden hour...'],
@@ -63,21 +59,23 @@ LINES = {
     'subway': ['how the subway must feel at 2am...', 'how the subway must feel like...'],
     'mixed': ['how new york must feel like...', 'how nyc must feel like...'],
 }
-TIME_LINES = {'fall': ['how new york feels in the fall...'], 'snow': ['how new york must feel in the snow...'],
-              'night': ['how new york must feel at night...'], 'sunset': []}
-GRADES = {'sunset': dict(warm=1.10, sat=1.22, gain=1.10, bloom=0.45), 'night': dict(warm=1.04, sat=1.25, gain=1.3, bloom=1.1),
-          'snow': dict(warm=1.0, sat=1.08, gain=1.3, bloom=0.5), 'fall': dict(warm=1.08, sat=1.2, gain=1.08, bloom=0.25)}
+TIME_LINES = {'night': ['how new york must feel at night...'], 'sunset': []}
+GRADES = {   # the colour filter over the game: night blue-magenta (Vice City), dusk a warm brown haze (San Andreas)
+    'night': dict(gain=1.08, lift=(0.008, 0.002, 0.022), tint=(1.02, 0.95, 1.06), sat=1.14, crush=0.035),
+    'sunset': dict(gain=1.08, lift=(0.06, 0.035, 0.02), tint=(1.08, 0.98, 0.86), sat=1.05, crush=0.04),
+}
+AREAS = {'brooklyn': 'BROOKLYN', 'manhattan': 'MANHATTAN', 'queens': 'QUEENS', 'bronx': 'THE BRONX', 'staten': 'STATEN ISLAND', 'subway': 'UNDERGROUND', 'mixed': 'NEW YORK'}
 
 
 def lines_for(borough, time):
     out = list(LINES[borough])
     if borough in ('mixed', 'manhattan'): out += TIME_LINES[time]
     if borough == 'subway' and time != 'night': out = [l for l in out if '2am' not in l]
+    if time != 'sunset': out = [l for l in out if 'golden hour' not in l]
     return out
 
 
-# 2026-12-16 review (docs/brain/reviews/2026-12-16-nycfeel.md): built, but not up to the bar yet: kept out of the picker
-OFF = {'stoop', 'park', 'coney', 'pizza'}
+OFF = set()          # built but kept out of the picker
 
 
 def scenes_for(borough, time):
@@ -89,7 +87,7 @@ class Video:
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.seed = seed
         r = random.Random(seed)
         self.borough = K.pick('borough', list(BOROUGHS), r)
-        self.time = K.pick('time', list(TIMES), r, weights=[3, 3, 1, 2])
+        self.time = K.pick('time', list(TIMES), r, weights=[3, 1])
         if self.borough == 'subway' and self.time == 'sunset' and 'time' not in K.FORCED: self.time = 'night'
         self.line = K.pick('line', lines_for(self.borough, self.time), r)
         if self.line not in lines_for(self.borough, self.time): self.line = lines_for(self.borough, self.time)[0]
@@ -98,7 +96,7 @@ class Video:
         b0 = math.ceil(audio.beat_of_time(self.song, t0) / 4 - 1e-6) * 4; t0 = audio.time_of_beat(self.song, b0)
         per = max(1, math.ceil(SHOT_SEC / bar - 1e-6))                            # bars a scene
         pool = scenes_for(self.borough, self.time)
-        n = max(4, min(6, len(pool), int(MAX_SEC // (per * bar))))
+        n = max(4, min(5, len(pool), int(MAX_SEC // (per * bar))))
         # keep the first (establishing) scene, the rest drawn from the pool in the montage's order
         pick = [pool[0]] + sorted(r.sample(pool[1:], min(n - 1, len(pool) - 1)), key=ORDER.index)
         if os.environ.get('CQ_NYC_SCENES'): pick = os.environ['CQ_NYC_SCENES'].split(','); n = len(pick)     # a sample with chosen scenes
@@ -117,8 +115,16 @@ class Video:
         self.beats_t = [(f / FPS) for _b, f in a['beats']]
         self.kick = audio.hits(a['kicks'], self.n, 7.0)
         self.caption = self.line
+        self.areas = [self._area(s_['scene'], r) for s_ in self.shots]
         self._tmp = None; self._sheet = None
         self.overlay = self._overlay()
+
+    def _area(self, scene, r):
+        names = {'avenue': ['MIDTOWN', 'HARLEM', 'KIPS BAY', 'CHELSEA', 'DOWNTOWN BROOKLYN', 'JACKSON HEIGHTS'], 'bridge': ['THE BRIDGE', 'DUMBO', 'BROOKLYN HEIGHTS'],
+                 'bodega': ['BED-STUY', 'BUSHWICK', 'WASHINGTON HEIGHTS', 'SUNSET PARK', 'MOTT HAVEN', 'ASTORIA'], 'el': ['JACKSON HEIGHTS', 'WOODSIDE', 'BUSHWICK', 'THE GRAND CONCOURSE'],
+                 'train': ['THE ELEVATED', 'QUEENSBORO PLAZA', 'MARCY AV'], 'platform': ['UNDERGROUND', 'DEKALB AV', 'BROADWAY JCT'], 'block': ['THE BLOCK', 'CROWN HEIGHTS', 'THE SOUTH BRONX', 'FLATBUSH']}
+        if self.borough == 'manhattan' and scene == 'avenue': return r.choice(['MIDTOWN', 'HARLEM', 'KIPS BAY', 'CHELSEA'])
+        return r.choice(names.get(scene, [AREAS[self.borough]]))
 
     # ---- the line, in a pixel font
     def _overlay(self):
@@ -142,7 +148,7 @@ class Video:
         wmax = max(s_.width for s_ in smalls)
         scale = max(3, min(8, int(960 // wmax))); self.px = scale
         L = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-        lh = 15 * scale; y0 = int(0.205 * H) - (lh * len(rows)) // 2; boxes = []
+        lh = 15 * scale; y0 = int(0.25 * H) - (lh * len(rows)) // 2; boxes = []
         for k, sm in enumerate(smalls):
             big = sm.resize((sm.width * scale, sm.height * scale), Image.NEAREST)
             x0 = (W - big.width) // 2; y = y0 + k * lh
@@ -156,7 +162,7 @@ class Video:
 
     # ---- Blender
     def plan(self, frames):
-        return dict(w=LW, h=LH, seed=self.seed, samples=int(os.environ.get('CQ_NYC_SAMPLES', '6')), time=self.time,
+        return dict(w=LW, h=LH, seed=self.seed, samples=int(os.environ.get('CQ_NYC_SAMPLES', '2')), time=self.time,
                     segments=[dict(scene=s['scene'], shot=s['shot'], t0=s['t0'], t1=s['t1']) for s in self.shots],
                     beats=self.beats_t, frames=[dict(i=i, t=i / FPS, kick=float(self.kick[min(i, self.n - 1)])) for i in frames])
 
@@ -165,44 +171,128 @@ class Video:
         self._tmp = tempfile.mkdtemp(prefix='nycfeel_')
         json.dump(self.plan(frames), open(os.path.join(self._tmp, 'plan.json'), 'w'))
         log = open(os.path.join(self._tmp, 'blender.log'), 'w')
-        p = subprocess.run([sys.executable, os.path.join(HERE, 'planet', 'nyc.py'), os.path.join(self._tmp, 'plan.json'), self._tmp], stdout=log, stderr=subprocess.STDOUT)
-        if p.returncode: print(open(os.path.join(self._tmp, 'blender.log')).read()[-2000:]); sys.exit('nycfeel: Blender failed')
+        p = subprocess.run([sys.executable, os.path.join(HERE, 'planet', 'nycgta.py'), os.path.join(self._tmp, 'plan.json'), self._tmp], stdout=log, stderr=subprocess.STDOUT)
+        if p.returncode: print(open(os.path.join(self._tmp, 'blender.log')).read()[-3000:]); sys.exit('nycfeel: Blender failed')
+
+    # ---- the PS2 pass: coronas, their reflections in the wet street, light trails, the colour filter
+    def _sprite(self, px, kind):
+        """A corona: a soft core, a wider glow and a four-point star (lamps get a fainter diagonal cross too)."""
+        key = (int(px * 2), kind)
+        if key in self._spr: return self._spr[key]
+        s = max(2.0, px); R = int(s * 2.6) + 2
+        yy, xx = np.mgrid[-R:R + 1, -R:R + 1].astype(np.float32)
+        r2 = xx ** 2 + yy ** 2
+        a = np.exp(-r2 / (2 * (0.22 * s) ** 2)) + 0.35 * np.exp(-r2 / (2 * (0.6 * s) ** 2))
+        star = np.exp(-np.abs(yy) / 0.6) * np.clip(1 - np.abs(xx) / (2.5 * s), 0, 1) ** 2 + np.exp(-np.abs(xx) / 0.6) * np.clip(1 - np.abs(yy) / (2.5 * s), 0, 1) ** 2
+        a += (0.55 if kind in ('lamp', 'head', 'signal', 'globe', 'beacon') else 0.25) * star
+        if kind in ('lamp', 'head'):
+            d1 = np.exp(-np.abs(xx - yy) / 0.8) * np.clip(1 - np.sqrt(r2) / (1.6 * s), 0, 1) ** 2
+            d2 = np.exp(-np.abs(xx + yy) / 0.8) * np.clip(1 - np.sqrt(r2) / (1.6 * s), 0, 1) ** 2
+            a += 0.18 * (d1 + d2)
+        self._spr[key] = (a, R); return self._spr[key]
+
+    def _streak(self, px):
+        key = int(px * 2)
+        if key in self._str: return self._str[key]
+        s = max(2.0, px); Rx = int(s * 0.9) + 1; Ry = int(s * 4.5) + 2
+        yy, xx = np.mgrid[-Ry:Ry + 1, -Rx:Rx + 1].astype(np.float32)
+        a = np.exp(-xx ** 2 / (2 * (0.28 * s) ** 2)) * np.exp(-yy ** 2 / (2 * (1.6 * s) ** 2))
+        self._str[key] = (a, Rx, Ry); return self._str[key]
+
+    @staticmethod
+    def _add(img, spr, x, y, rx, ry, col):
+        h, w = img.shape[:2]; x, y = int(round(x)), int(round(y))
+        x0, x1, y0, y1 = x - rx, x + rx + 1, y - ry, y + ry + 1
+        sx0, sy0 = max(0, -x0), max(0, -y0); sx1, sy1 = spr.shape[1] - max(0, x1 - w), spr.shape[0] - max(0, y1 - h)
+        if sx1 <= sx0 or sy1 <= sy0: return
+        img[max(0, y0):min(h, y1), max(0, x0):min(w, x1)] += spr[sy0:sy1, sx0:sx1, None] * np.asarray(col, np.float32)[None, None]
 
     def picture(self, i):
         k = i // HOLD * HOLD if not self._sheet else i
-        if getattr(self, '_last', (None,))[0] != k:
-            p = os.path.join(self._tmp, 'f%05d.png' % k); im = Image.open(p).convert('RGB')
-            if not self._sheet: os.remove(p)
-            g = GRADES[self.time]
-            a = np.asarray(im, np.float32) / 255.0
-            hi = np.clip(a - 0.45, 0, 1) * 1.6                                   # bloom: additive halos round every lamp, sign and window
-            u8 = Image.fromarray((np.clip(hi, 0, 1) * 255).astype(np.uint8))
-            glow = np.asarray(u8.filter(ImageFilter.GaussianBlur(LW / 60)), np.float32) / 255.0
-            glow2 = np.asarray(u8.filter(ImageFilter.GaussianBlur(LW / 18)), np.float32) / 255.0
-            a = a * g['gain'] + g['bloom'] * (0.7 * glow + 0.9 * glow2)
-            grey = a.mean(-1, keepdims=True); a = grey + (a - grey) * g['sat']
-            a[..., 0] *= g['warm']; a[..., 2] /= g['warm']
-            a = a / (1 + 0.25 * a)
-            a = np.clip(a * 1.25, 0, 1)
-            # the PS2's 15-bit colour: 32 levels a channel, with its 4x4 ordered dither
-            if not hasattr(self, '_bayer'):
-                b4 = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], np.float32) / 16.0 - 0.5
-                self._bayer = np.tile(b4, (a.shape[0] // 4 + 1, a.shape[1] // 4 + 1))[:a.shape[0], :a.shape[1], None]
-            a = np.floor(a * 31 + 0.5 + self._bayer * 0.9) / 31
-            im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
-            big = im.resize((W, H), Image.NEAREST)
-            self._last = (k, big)
-        return self._last[1]
+        if getattr(self, '_last', (None,))[0] == k: return self._last[1]
+        if not hasattr(self, '_spr'): self._spr, self._str = {}, {}
+        p = os.path.join(self._tmp, 'f%05d.png' % k); a = np.asarray(Image.open(p).convert('RGB'), np.float32) / 255.0
+        info = json.load(open(p[:-4] + '.json'))
+        if not self._sheet: os.remove(p); os.remove(p[:-4] + '.json')
+        g = GRADES[self.time]
+        for x, y, px, r_, g_, b_, al in info['refl']:                         # wet street: the lights' streaks
+            spr, rx, ry = self._streak(px * 0.8)
+            self._add(a, spr, x, y + px * 1.2, rx, ry, (r_ * al * 0.42, g_ * al * 0.42, b_ * al * 0.42))
+        for x, y, px, r_, g_, b_, al, kind in info['coronas']:
+            if px < 0.6 or al < 0.03: continue
+            k_ = {'lamp': 0.85, 'head': 0.95, 'tail': 0.7, 'signal': 0.9, 'globe': 0.8, 'bulb': 0.6, 'beacon': 0.9}.get(kind, 0.7)
+            spr, R = self._sprite(min(px, 46), kind)
+            self._add(a, spr, x, y, R, R, (r_ * al * k_, g_ * al * k_, b_ * al * k_))
+        a = a * g['gain']
+        grey = a.mean(-1, keepdims=True); a = grey + (a - grey) * g['sat']
+        a = a * np.asarray(g['tint'], np.float32) + np.asarray(g['lift'], np.float32)
+        a = (a - g['crush']) / (1 - g['crush'])
+        a = a / (1 + 0.18 * np.clip(a - 0.8, 0, None))                         # bright things roll off, not clip hard
+        a = np.clip(a, 0, 1)
+        prev = getattr(self, '_trail', None)                                    # light trails: a third of the last picture stays
+        cut = self.shot_at(k / FPS) != self.shot_at(max(0, k - HOLD) / FPS)
+        if prev is not None and not self._sheet and not cut: a = 0.66 * a + 0.34 * np.maximum(prev, a * 0.9)
+        self._trail = a
+        im = Image.fromarray((a * 255 + 0.5).astype(np.uint8))
+        big = im.resize((W, H), Image.NEAREST).filter(ImageFilter.GaussianBlur(0.7))
+        self._last = (k, big, info); return big
+
+    # ---- the HUD: radar, clock, money, the area's name (our own fonts and drawing; no game's marks)
+    def _hud(self, img, i):
+        info = self._last[2]; d = ImageDraw.Draw(img)
+        t = i / FPS
+        # radar, bottom-left above the caption area
+        R = 150; cx, cy = 200, 1380
+        if not hasattr(self, '_radar_bg'):
+            m = Image.new('L', (2 * R + 1, 2 * R + 1), 0); ImageDraw.Draw(m).ellipse((0, 0, 2 * R, 2 * R), fill=255); self._radar_mask = m
+        layer = Image.new('RGBA', (2 * R + 1, 2 * R + 1), (34, 44, 38, 200)); ld = ImageDraw.Draw(layer)
+        yaw = math.radians(info.get('yaw', 0.0)); px, py = info.get('pos', (0, 0)); sc = 1.05
+        def to(x, y):
+            dx, dy = (x - px) * sc, (y - py) * sc
+            c_, s_ = math.cos(yaw), math.sin(yaw)
+            rx, ry = dx * c_ - dy * s_, dx * s_ + dy * c_
+            return R + rx, R - ry
+        for x0, y0, x1, y1, wd in info.get('map', []):
+            ld.line([to(x0, y0), to(x1, y1)], fill=(150, 156, 150, 255), width=max(3, int(wd * sc * 0.8)))
+        for bx, by, bc in ((px + 60, py + 120, (240, 210, 40)), (px - 40, py + 260, (230, 60, 60)), (px + 110, py - 30, (90, 170, 255))):
+            qx, qy = to(bx, by)
+            if (qx - R) ** 2 + (qy - R) ** 2 < (R - 10) ** 2: ld.rectangle((qx - 7, qy - 7, qx + 7, qy + 7), fill=bc + (255,), outline=(0, 0, 0, 255), width=2)
+        nx_, ny_ = to(px, py + 1e4); ang = math.atan2(ny_ - R, nx_ - R)
+        img.paste(layer, (cx - R, cy - R), Image.composite(layer, Image.new('RGBA', layer.size, (0, 0, 0, 0)), self._radar_mask).split()[3])
+        d.ellipse((cx - R - 6, cy - R - 6, cx + R + 6, cy + R + 6), outline=(10, 10, 10), width=9)
+        d.ellipse((cx - R - 2, cy - R - 2, cx + R + 2, cy + R + 2), outline=(220, 220, 210), width=3)
+        tri = [(cx, cy - 22), (cx - 14, cy + 14), (cx, cy + 6), (cx + 14, cy + 14)]
+        d.polygon(tri, fill=(250, 250, 250), outline=(0, 0, 0)); d.line(tri + [tri[0]], fill=(0, 0, 0), width=3)
+        nxp, nyp = cx + (R + 2) * math.cos(ang), cy + (R + 2) * math.sin(ang)
+        d.ellipse((nxp - 20, nyp - 20, nxp + 20, nyp + 20), fill=(20, 20, 20), outline=(230, 230, 220), width=2)
+        f = ImageFont.truetype(HUD_FONT, 34); d.text((nxp, nyp), 'N', font=f, fill=(250, 250, 250), anchor='mm')
+        # clock and money, top right
+        mins = (23 * 60 + 41 + int(t)) % (24 * 60) if self.time == 'night' else (19 * 60 + 12 + int(t))
+        fc = ImageFont.truetype(HUD_FONT, 92); fm = ImageFont.truetype(HUD_FONT, 76)
+        clock = '%02d:%02d' % (mins // 60, mins % 60); money = '$%08d' % (420 + 25 * int(t * 0.8))
+        for txt, f_, y, col in ((clock, fc, 70, (236, 230, 214)), (money, fm, 168, (126, 200, 120))):
+            d.text((W - 60, y), txt, font=f_, fill=col, anchor='ra', stroke_width=6, stroke_fill=(8, 8, 8))
+        d.rectangle((W - 330, 262, W - 60, 282), fill=(8, 8, 8)); d.rectangle((W - 326, 266, W - 64 - int(40 * (1 + math.sin(t * 0.2))), 278), fill=(200, 40, 40))
+        # the area's name as you enter it: fades in and out at the start of each scene
+        k = self.shot_at(t); u = t - self.shots[k]['t0']
+        al = min(1.0, u / 0.3) * min(1.0, max(0.0, (2.2 - u) / 0.5))
+        if al > 0.02:
+            name = self.areas[k]
+            sz = 104
+            while sz > 50 and ImageFont.truetype(AREA_FONT, sz).getlength(name) > W - 160: sz -= 4
+            fa = ImageFont.truetype(AREA_FONT, sz)
+            lay = Image.new('RGBA', (W, 200), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+            dl.text((W - 70, 100), name, font=fa, fill=(232, 226, 210, 255), anchor='rm', stroke_width=7, stroke_fill=(10, 10, 10, 255))
+            r_, g_, b_, a_ = lay.split(); a_ = a_.point(lambda v: int(v * al))
+            img.paste(lay, (0, 1080), Image.merge('RGBA', (r_, g_, b_, a_)).split()[3])
+        return img
 
     def frame(self, i):
         img = self.picture(i).copy()
-        arr = np.asarray(img, np.float32)
-        if not hasattr(self, '_vig'):
-            yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-            r2 = ((xx - W / 2) / (W * 0.72)) ** 2 + ((yy - H / 2) / (H * 0.72)) ** 2; self._vig = (1 - 0.32 * np.clip(r2, 0, 1) ** 1.4)[..., None]
         k = self.shot_at(i / FPS); s = self.shots[k]; u = i / FPS - s['t0']
-        dip = max(0.0, 1 - u / 0.12) * 0.35 if k > 0 else 0.0                 # a quick dip on each cut
-        img = Image.fromarray(np.clip(arr * self._vig * (1 - dip), 0, 255).astype(np.uint8))
+        if k > 0 and u < 0.1:                                                   # a hard cut with one dark frame, like a game's camera switch
+            img = Image.fromarray((np.asarray(img, np.float32) * (0.4 + 6 * u)).clip(0, 255).astype(np.uint8))
+        img = self._hud(img.convert('RGB'), i)
         img.paste(self.overlay, (0, 0), self.overlay)
         return np.asarray(img)
 

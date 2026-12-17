@@ -2,6 +2,7 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: **nycfeel, fourth pass: old GTA.** Dylan turned down the low-poly look ("Old GTA style", "the graphics themselves are too simple", "should actually look like people and real GTA graphics"). It is now a 2002 PS2 game: unlit vertex-lit textured city (`studio/planet/nycgta.py`, `ps2tex.py`), MakeHuman CC0 peds baked to ~2.3k tris (`peds/`, `peds_bake.py`), coronas, wet reflections, trails, a HUD; 7 gameplay scenes; `studio/planet/nyc.py` removed. Target still paused. See [[reviews/2026-12-16-nycfeel]].
 - 2026-12-16: **nycfeel replaces the nyc.daily.aesthetic format** (Dylan: the old one "is not doing well at all"): low-poly 3D "how new york must feel like..." montages, 13 Blender scenes x 4 times x 7 boroughs (`studio/nycfeel_video.py`, `studio/planet/nyc.py`). Reworked the same day as PS2-style low poly after Dylan turned down the first look ([[reviews/2026-12-16-nycfeel]]); its nightly target stays paused until he approves; config style_quota {nycfeel: 2} (inert until then). See [[styles]].
 - 2026-12-16: duel (earth.data.live), race2 (algorithm.races), hose (rubberhose.radio), spot (zoom.into.art) and years
   (vintage.media.archive, which is unpaused with years only) went live as experiments after Dylan saw the samples

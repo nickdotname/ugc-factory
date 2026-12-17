@@ -379,7 +379,7 @@ targets:
     per_night: 1               # 2 until 2026-11-26; back 2026-11-25 as ink line art (look=ink) after the originality notice
     join: 30
   - campaign: nyc_daily     # nyc.daily.aesthetic, 2026-12-16: "how new york must feel like...", low-poly 3D postcards of the boroughs and the
-    style: nycfeel          # subway cut on bars, one big pixel-font line (studio/nycfeel_video.py, Blender: studio/planet/nyc.py). It REPLACES
+    style: nycfeel          # subway cut on bars, one big pixel-font line (studio/nycfeel_video.py, Blender: studio/planet/nycgta.py). It REPLACES
     # the clip memes below (Dylan: "completely replace the current daily nyc bc the current format is not doing well at all").
     # To be the page's only style; config selection.style_quota {nycfeel: 2}. Two a night (~10 min of Cycles each on a runner).
     # PAUSED until Dylan approves the PS2 rework's sample (he turned down the first look 2026-12-16). To go live: drop
