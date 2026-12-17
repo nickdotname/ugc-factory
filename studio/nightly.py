@@ -76,7 +76,7 @@ NEEDS_PROJECT = {'physics'}
 SHOWS_FOOTAGE = {'glitch', 'cinema', 'nyc', 'toon', 'zoom', 'artplay', 'rocket', 'retro', 'lofi', 'mv'}             # styles whose hits come from the song's Ableton project (project_hits.json)
 VISUAL['collage'] = 'collage_video.py'
 STORY = {'lowpoly'}   # a premise, 3-5 steps and a payoff need 10-20 s: never the 6-9 s loop (2026-12-01: 2 of 4 posted stories were cut before their payoff)
-WHOLE = {'math', 'race', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'defrag', 'harmo', 'track', 'morph', 'brick'}      # styles choreographed to a fixed number of beats: never cut shorter
+WHOLE = {'sandart', 'soapfilm', 'math', 'race', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'defrag', 'harmo', 'track', 'morph', 'brick'}      # styles choreographed to a fixed number of beats: never cut shorter
 EXPLORE = 0.1         # share of videos whose look is left entirely to chance (0.2 until 2026-11-26: with retirement now automatic, less re-testing of known losers)
 # Cosmetic knobs held at one value so the posts go to what can be learned at 2-5 posts a night: subject x cut x hook.
 # Set 2026-11-26 for two weeks (the review found 1,565 option weights all within 0.87-1.13: a dozen knobs varying at once
@@ -121,6 +121,8 @@ VISUAL['marble'] = 'marble_video.py'    # physics.bounce.lab: marbles rain into 
 VISUAL['smoke'] = 'smoke_video.py'      # physics.bounce.lab: Santa & Navier-Stokes, a 2D buoyant smoke sim of a blocked chimney (seasonal)
 VISUAL['alife'] = 'alife_video.py'       # digital.petri.dish: a slime-mould simulation, the music as its weather
 VISUAL['satisfy'] = 'satisfy_video.py'   # digital.petri.dish: satisfying dishes (a comb bar healing a scoop, ferrofluid, a sand table), simulated and lit
+VISUAL['sandart'] = 'sandart_video.py'   # digital.petri.dish experiment (2026-12-16): coloured sand combed into chevrons, a sand pendulum, a Chladni plate
+VISUAL['soapfilm'] = 'soapfilm_video.py' # digital.petri.dish experiment (2026-12-16): a soap film's real interference colours, swirled on the beat, then it pops
 VISUAL['illusion'] = 'illusion_video.py' # rotation.illusions: dot shapes whose turning direction is up to your eyes
 VISUAL['race'] = 'race_video.py'       # algorithm.races: sorting and pathfinding algorithms racing on the same problem
 VISUAL['tests8'] = 'tests8_video.py'   # 8bit.tests: pixel-art tests you take along with the song
@@ -206,7 +208,7 @@ def thompson(options, stats, r, retired=()):
 # one the account showed in its last REPEAT_NIGHTS nights (see freshen).
 SUBJECT = {'harmo': 'ratio', 'morph': 'country', 'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
            'retro': 'theme', 'cursor': 'world', 'fluid': 'obstacle', 'growth': 'look',
-           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'marble': 'animal', 'planet': 'world', 'sides': 'script', 'breakdown': 'ask', 'ghost': 'script', 'still': 'cast', 'lift': 'palette', 'oddone': 'kind', 'smoke': 'palette', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern', 'cover': 'scene', 'cover_band': 'scene', 'cover_ascii': 'scene', 'dream': 'scene', 'artplay': 'play', 'strings': 'palette', 'bauhaus': 'look'}
+           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'marble': 'animal', 'planet': 'world', 'sides': 'script', 'breakdown': 'ask', 'ghost': 'script', 'still': 'cast', 'lift': 'palette', 'oddone': 'kind', 'smoke': 'palette', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern', 'cover': 'scene', 'cover_band': 'scene', 'cover_ascii': 'scene', 'dream': 'scene', 'artplay': 'play', 'strings': 'palette', 'bauhaus': 'look', 'sandart': 'scene'}
 REPEAT_NIGHTS = 3                                     # a subject is not shown again on an account for this many nights
 # glitch is not in SUBJECT (2026-12-09): its subject was `source`, and with nyc offering no clips and band capped to 1 in 4,
 # the only source fresh after a space night was rocket, whose clips glitch.archive had shown in full: four nights skipped
