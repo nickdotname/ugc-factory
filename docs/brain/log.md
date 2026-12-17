@@ -2,6 +2,9 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-17: the brat look (text_video.py set `block`) is ON for the notes pages, 2 of every 3 cards (Dylan: "I haven't
+  seen any of the new brat style font... I want to start seeing all the new stuff"); new paper `lime` (brat green, black ink).
+
 - 2026-12-17: OPENAI_API_KEY is set; the first run got 404 from chat/completions for gpt-5-mini, so replies.py tries the
   Responses API then Chat Completions down gpt-5-mini / gpt-5-nano / gpt-4.1-mini / gpt-4o-mini and keeps the first
   that answers (logged as "model replies via ...").
