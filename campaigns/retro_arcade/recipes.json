@@ -51,6 +51,12 @@
     "flash",
     "slide",
     "dissolve"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
    ]
   },
   "brick": {
@@ -868,6 +874,112 @@
    },
    "lyrics_proven": false,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_brick_844085.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "brick",
+   "seed": 844085,
+   "window": [
+    165.08,
+    182.04
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 28,
+    "seconds": 13.83
+   },
+   "knobs": {
+    "palette": "neon",
+    "order": "scatter",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_listen_221510.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "listen",
+   "seed": 221510,
+   "window": [
+    33.78,
+    56.16
+   ],
+   "plan": null,
+   "knobs": {
+    "mode": "decades",
+    "bars": "2",
+    "hud": "eq",
+    "count": "6",
+    "light": "night",
+    "grade": "sa",
+    "title": "year",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "prologue",
+   "file": "prologue_s06_retro_54799.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "retro",
+   "seed": 54799,
+   "window": [
+    130.83,
+    143.92
+   ],
+   "plan": null,
+   "knobs": {
+    "theme": "impossible",
+    "screen": "ps2",
+    "frame": "none",
+    "trans": "dissolve",
+    "pace": "2",
+    "hook": "memory",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.98,
+    "drums": 0.61,
+    "bass": 0.59,
+    "other": 0.21
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "1c2b423231aaadac.mp4",
+    "1c766866a62f50e9.mp4",
+    "e35009bf5bc10ede.mp4",
+    "e41b0a254074d743.mp4"
+   ],
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {
@@ -936,6 +1048,56 @@
     "both",
     "none"
    ]
+  },
+  "retro": {
+   "theme": [
+    "racing",
+    "skate",
+    "hub",
+    "town",
+    "city",
+    "mall",
+    "pool",
+    "arcade",
+    "space",
+    "beach",
+    "snow",
+    "water",
+    "impossible",
+    "aero",
+    "mixed"
+   ],
+   "screen": [
+    "ps2",
+    "crt",
+    "vhs",
+    "clean"
+   ],
+   "frame": [
+    "osd",
+    "none"
+   ],
+   "trans": [
+    "hard",
+    "flash",
+    "slide",
+    "dissolve"
+   ],
+   "pace": [
+    "1",
+    "2"
+   ],
+   "hook": [
+    "spot",
+    "memory",
+    "none"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
   }
  },
  "odds": {
@@ -964,6 +1126,19 @@
     "night": 3.0,
     "golden": 2.0,
     "snow": 1.0
+   },
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
+   }
+  },
+  "retro": {
+   "hook": {
+    "spot": 1.0,
+    "memory": 1.0,
+    "none": 0.0
    },
    "credit": {
     "persistent": 2.0,

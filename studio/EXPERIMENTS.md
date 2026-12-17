@@ -6,8 +6,8 @@ against trials). A verdict needs 5 posts: winning is 1.3x the others or better, 
 
 | page | style | lane | posts | median views | others | ratio | sends/1k | verdict |
 |---|---|---|---|---|---|---|---|---|
-| ascii_art | ascii | normal | 75 | 210.0 | 366.0 | 0.57x | 2.44 | **losing** |
-| ascii_art | cover_ascii (new) | normal | 19 | 366.0 | 210.0 | 1.74x | 1.96 | **winning** |
+| ascii_art | ascii | normal | 75 | 210.0 | 394.0 | 0.53x | 2.44 | **losing** |
+| ascii_art | cover_ascii (new) | normal | 20 | 394.0 | 210.0 | 1.88x | 2.2 | **winning** |
 | ascii_cinema | cinema | normal | 37 | 91.0 | 126.0 | 0.72x | 0.45 | **level** |
 | ascii_cinema | cover (new) | normal | 14 | 126.0 | 91.0 | 1.38x | 0.0 | **winning** |
 | circle_atlas | reveal (new) | normal | 38 | 174.5 | None | - | 0.24 | **running** |
@@ -28,13 +28,14 @@ against trials). A verdict needs 5 posts: winning is 1.3x the others or better, 
 | nostalgia | liminal | normal | 39 | 29.0 | 44.0 | 0.66x | 0.14 | **level** |
 | nyc_daily | nyc | normal | 43 | 94.0 | None | - | 0.78 | **running** |
 | petri_dish | alife | normal | 33 | 198.0 | 2568.0 | 0.08x | 0.95 | **losing** |
+| petri_dish | ebru (new) | normal | 1 | 264.0 | 1383.0 | 0.19x | 0.0 | **running** |
 | petri_dish | satisfy (new) | normal | 43 | 2568.0 | 198.0 | 12.97x | 0.01 | **winning** |
-| petri_dish | turing (new) | normal | 1 | 345.0 | 1383.0 | 0.25x | 0.0 | **running** |
-| physics_sims | fluid | normal | 63 | 160.0 | 183.5 | 0.87x | 0.95 | **level** |
-| physics_sims | marble (new) | normal | 2 | 150.0 | 183.5 | 0.82x | 0.0 | **running** |
-| physics_sims | physics | normal | 32 | 183.5 | 160.0 | 1.15x | 1.4 | **level** |
-| physics_sims | smoke (new) | normal | 1 | 141.0 | 171.75 | 0.82x | 0.0 | **running** |
-| physics_sims | stopit (new) | normal | 19 | 201.0 | 160.0 | 1.26x | 0.42 | **level** |
+| petri_dish | turing (new) | normal | 1 | 353.0 | 1383.0 | 0.26x | 0.0 | **running** |
+| physics_sims | fluid | normal | 64 | 162.5 | 183.5 | 0.89x | 0.94 | **level** |
+| physics_sims | marble (new) | normal | 2 | 151.0 | 183.5 | 0.82x | 0.0 | **running** |
+| physics_sims | physics | normal | 32 | 183.5 | 162.5 | 1.13x | 1.4 | **level** |
+| physics_sims | smoke (new) | normal | 1 | 143.0 | 173.0 | 0.83x | 0.0 | **running** |
+| physics_sims | stopit (new) | normal | 19 | 201.0 | 162.5 | 1.24x | 0.42 | **level** |
 | psy_station | collage | normal | 12 | 78.0 | 46.0 | 1.70x | 3.62 | **winning** |
 | psy_station | psy | normal | 64 | 46.0 | 78.0 | 0.59x | 9.2 | **losing** |
 | retro_arcade | retro | normal | 18 | 60.0 | None | - | 0.0 | **running** |
@@ -42,7 +43,7 @@ against trials). A verdict needs 5 posts: winning is 1.3x the others or better, 
 | stare_lab | hue (new) | normal | 16 | 1582.5 | 198.5 | 7.97x | 0.19 | **winning** |
 | stare_lab | measure (new) | normal | 1 | 1722.0 | 890.5 | 1.93x | 0.0 | **running** |
 | stare_lab | stare (new) | normal | 40 | 198.5 | 1582.5 | 0.13x | 0.09 | **losing** |
-| tiny_code | tinycode | normal | 73 | 959.0 | None | - | 1.59 | **running** |
+| tiny_code | tinycode | normal | 74 | 1040.0 | None | - | 1.59 | **running** |
 | vintage_archive | vintage | normal | 17 | 54.0 | None | - | 3.92 | **running** |
 
 ## Knobs inside the experiments
