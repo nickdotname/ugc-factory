@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T20:23:05.224551Z",
+  "generated_at": "2026-12-17T21:17:38.386721Z",
   "items": [
     {
       "id": "9fd70201-4983-488d-acf9-1b9ab39598d0",
@@ -618,63 +618,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "08a8fafd-d837-4f91-930b-02e43c7b8b72",
-      "scheduled_for": "2026-12-17T19:01:40-05:00",
-      "rendered_at": "2026-12-17T11:07:59.729696Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-17/08a8fafd-d837-4f91-930b-02e43c7b8b72.mp4",
-      "caption": "nothing hand-drawn. nothing keyframed.\n🎧 Notta Problem – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.419,
-        "anchor_y": 0.499,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 5500,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-15e22c36-4b37-484a-a4d9-54a2f6572706",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T20:15:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "nothing hand-drawn. nothing keyframed.\n🎧 Notta Problem – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nlink in bio to stream Notta Problem"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
