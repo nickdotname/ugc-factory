@@ -313,12 +313,22 @@
         "kw": "brackets"
       },
       "cover_at_ms": 13500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "zoom_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-18T12:12:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "you never notice this part\n[art] [hidden details] [museum collection] [art history]\n🎧 Subway Maintenance – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nlink in bio to stream Subway Maintenance"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -468,7 +478,17 @@
       "first_comment": "🎧 Myth of Sisyphus – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "zoom_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "how fast did you get it?\n🎧 Myth of Sisyphus – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nstream Myth of Sisyphus: link in bio"
       },
@@ -513,7 +533,17 @@
       "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "zoom_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the name is at the end\n🎧 Evil Close Quarters – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
@@ -560,7 +590,17 @@
         "kw": "line"
       },
       "cover_at_ms": 11500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "zoom_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "look closer than you usually would\nspot the difference · museum · public domain art · puzzle\n🎧 Subway Maintenance – @close__quarters #arthistory #spotthedifference #museum #paintings #publicdomain\n\nlink in bio to stream Subway Maintenance"
       },
