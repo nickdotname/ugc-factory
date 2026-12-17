@@ -1117,9 +1117,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d3206e41-b666-4e71-bc8b-a2e98415dc85",
           "last_error": null,
           "scheduled_for": "2026-12-18T12:25:00-05:00"
         }
@@ -1128,7 +1128,7 @@
         "instagram": "every marble takes its colour from a hidden picture\n🎧 Talk – @close__quarters #satisfying #marbles #2048 #pixelart #oddlysatisfying\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
