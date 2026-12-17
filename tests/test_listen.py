@@ -91,9 +91,9 @@ def test_videos_vary(LV):
 def test_live_on_the_page():
     import yaml
     t = [t for t in yaml.safe_load(open(REPO / "studio" / "nightly.yaml"))['targets'] if t.get('style') == 'listen']
-    assert t and not t[0].get('paused') and t[0]['campaign'] == 'retro_arcade' and t[0].get('per_night') == 1
+    assert t and not t[0].get('paused') and t[0]['campaign'] == 'retro_arcade' and t[0].get('per_night') == 2
     cfg = yaml.safe_load(open(REPO / "campaigns" / "retro_arcade" / "config.yaml"))
-    assert cfg['selection']['style_quota'] == {'brick': 1, 'listen': 1} and cfg['posting']['posts_per_day'] == 2
+    assert cfg['selection']['style_quota'] == {'brick': 1, 'listen': 2} and cfg['posting']['posts_per_day'] == 3
 
 
 def test_captions_clean():
