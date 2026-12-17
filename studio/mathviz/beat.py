@@ -110,7 +110,7 @@ def project(slug, t0, t1, merge=0.03, heard=0.03):
     layers, a doubled synth) count once. None when the song has no project."""
     path = os.path.join(SONGS, slug, 'project_hits.json')
     if not os.path.exists(path): return None
-    P = json.load(open(path)); spb = 60.0 / P['tempo']; a, b = P.get('scale', 1.0), P['offset_sec']
+    P = _load(path); spb = 60.0 / P['tempo']; a, b = P.get('scale', 1.0), P['offset_sec']
     out = {r: [] for r in ('kick', 'snare', 'hats', 'drums', 'bass', 'melody')}; leads = []
     for tr in P['tracks']:
         if not tr['on']: continue
