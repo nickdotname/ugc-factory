@@ -2,6 +2,8 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-17: reply song line reads "🎧 the song is Talk by @close__quarters" (Dylan: just the name isn't clear enough).
+
 - 2026-12-17: replies answer far more (Dylan: "why only 10"): every comment goes to the model (was 60%), 12/hour and
   70/day per page, 6 per run, comments up to 7 days old; replies/state.json `done`/`seen` cleared so the comments passed
   over before the key worked get answered (a comment that already has a reply from our accounts is still skipped).

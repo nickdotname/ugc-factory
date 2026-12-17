@@ -180,7 +180,7 @@ def test_model_replies_follow_the_rules():
     assert R.clean_ai("``` ╔══╗ hey ```") is None and R.clean_ai('print("hi")') is None
     p = R.ai_prompt("math_ig", "a cube", "how does this work", "Talk", True)
     assert "SKIP" in p and "@close__quarters" not in p and "right or wrong" in p
-    assert R.song_credit("math_ig", "Talk") == "🎧 Talk by @close__quarters"
+    assert R.song_credit("math_ig", "Talk") == "🎧 the song is Talk by @close__quarters"
     assert "EDUCATION" in R.song_credit("close_quarters_ig", "Talk")
 
 
