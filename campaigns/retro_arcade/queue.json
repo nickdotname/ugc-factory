@@ -95,18 +95,18 @@
         {
           "account": "retro_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-17T18:20:00-05:00"
         }
       ],
       "captions": {
         "instagram": "needle drop, play button, coin in the jukebox\n🎧 Talk – @close__quarters #ps2aesthetic #ps2 #retro #jukebox #walkman\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
