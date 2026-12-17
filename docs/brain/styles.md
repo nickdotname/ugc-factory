@@ -279,10 +279,16 @@ Classic (`studio/lowpoly_video.py`, the fallback): a "what if" story told in big
 - **tests8 `test: code`** (8bit.tests, weight 6 beside tap's 8): TYPE THE CODE. A keypad and a code; level 1 four digits, each key lit on its beat; level 2 five digits hidden before you start (the empty slot blinks on the beat, the digit shows after it); level 3 eight digits at two a beat. `KEYS n / 17`, then DID YOU GET IN?
 - **notes `set: poster`** (the four text pages, **weight 0: off**): the same thought cut at its heaviest word (`heavy()`): the words before it small, the word itself in capitals as wide as the column, the rest in small spaced capitals. Still one still card on the page's own gradient. Off until Dylan says so (2026-12-01: these pages stay the plain card).
 
-## nycfeel (nyc.daily.aesthetic's only style since 2026-12-16, 2 a night)
+## nycfeel (nyc.daily.aesthetic's replacement format; target paused until Dylan approves the sample)
 
-`studio/nycfeel_video.py`, Blender scenes in `studio/planet/nyc.py` (Cycles, 6 samples at 324 x 576, denoised, upscaled with
-Lanczos; each picture held 2 frames). After the "How Kraków must feel like..." reels Dylan sent (@alex_animate): a montage of
+`studio/nycfeel_video.py`, Blender scenes in `studio/planet/nyc.py`. It is drawn as a PS2 game would draw it
+([[reviews/2026-12-16-nycfeel]] is the checklist). Cycles renders 6 samples at 270 x 480, and the video blows that up 4x
+nearest-neighbour with a 15-bit ordered dither and bloom; each picture is held 2 frames. `nyc.ps2()` runs on every built
+scene: it removes bevels, flat-shades everything, snaps procedural textures to texels, drops bump maps, adds distance fog
+in the haze colour and turns night lamps sodium orange. Brick, sidewalk, asphalt and tile are 64 px pixel textures (`pix`).
+Signs are small PIL pictures on quads: deli awnings, shop names, green street blades, black station signs with line
+bullets, subway ads. The streets carry steam stacks, trash bags, hydrants, sidewalk sheds, hot dog carts, cabs, pigeons,
+and riders on their phones. After the "How Kraków must feel like..." reels Dylan sent (@alex_animate): a montage of
 4-6 low-poly New York postcards cut on whole bars (~20 s), the same couple (fixed looks, seen from behind or in profile) in
 every scene, crowds, traffic, trains and boats moving, one big yellow pixel-font line in the upper third (two rows when long).
 It replaced the clip memes (`nyc`, median 23 views) on Dylan's word: "completely replace the current daily nyc".

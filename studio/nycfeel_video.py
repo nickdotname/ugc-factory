@@ -26,7 +26,7 @@ import beat as audio
 import knobs as K
 
 W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
-LW, LH = int(os.environ.get('CQ_NYC_W', '324')), int(os.environ.get('CQ_NYC_H', '576'))   # Cycles draws small; scaled up with Lanczos and sharpened
+LW, LH = int(os.environ.get('CQ_NYC_W', '270')), int(os.environ.get('CQ_NYC_H', '480'))   # PS2-sized: drawn at 270 x 480, blown up 4x with hard pixels
 HOLD = 2                           # each picture is held for two frames (15 a second)
 SHOT_SEC = 2.6                     # each scene holds at least this long (whole bars)
 MAX_SEC = 20.0
@@ -97,6 +97,7 @@ class Video:
         n = max(4, min(6, len(pool), int(MAX_SEC // (per * bar))))
         # keep the first (establishing) scene, the rest drawn from the pool in the montage's order
         pick = [pool[0]] + sorted(r.sample(pool[1:], min(n - 1, len(pool) - 1)), key=ORDER.index)
+        if os.environ.get('CQ_NYC_SCENES'): pick = os.environ['CQ_NYC_SCENES'].split(','); n = len(pick)     # a sample with chosen scenes
         while len(pick) < n: pick.append(pick[len(pick) % len(pool)])          # a short pool shows a scene twice (another moment of it)
         self.shots = []
         tb = lambda b: audio.time_of_beat(self.song, b0 + 4 * b) - t0
@@ -170,14 +171,21 @@ class Video:
             if not self._sheet: os.remove(p)
             g = GRADES[self.time]
             a = np.asarray(im, np.float32) / 255.0
-            hi = np.clip(a - 0.55, 0, 1)                                         # bloom, at the small size: lights glow
-            glow = np.asarray(Image.fromarray((hi * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(LW / 40)), np.float32) / 255.0
-            a = a * g['gain'] + g['bloom'] * glow
+            hi = np.clip(a - 0.6, 0, 1)                                          # bloom, at the small size: lights glow
+            glow = np.asarray(Image.fromarray((hi * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(LW / 45)), np.float32) / 255.0
+            glow2 = np.asarray(Image.fromarray((hi * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(LW / 15)), np.float32) / 255.0
+            a = a * g['gain'] + g['bloom'] * (glow + 0.6 * glow2)
             grey = a.mean(-1, keepdims=True); a = grey + (a - grey) * g['sat']
             a[..., 0] *= g['warm']; a[..., 2] /= g['warm']
-            a = a / (1 + 0.25 * a)                                              # soft shoulder: no hard clipping
-            im = Image.fromarray((np.clip(a * 1.25, 0, 1) * 255).astype(np.uint8))
-            big = im.resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2.0, percent=60, threshold=2))
+            a = a / (1 + 0.25 * a)
+            a = np.clip(a * 1.25, 0, 1)
+            # the PS2's 15-bit colour: 32 levels a channel, with its 4x4 ordered dither
+            if not hasattr(self, '_bayer'):
+                b4 = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], np.float32) / 16.0 - 0.5
+                self._bayer = np.tile(b4, (a.shape[0] // 4 + 1, a.shape[1] // 4 + 1))[:a.shape[0], :a.shape[1], None]
+            a = np.floor(a * 31 + 0.5 + self._bayer * 0.9) / 31
+            im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
+            big = im.resize((W, H), Image.NEAREST)
             self._last = (k, big)
         return self._last[1]
 

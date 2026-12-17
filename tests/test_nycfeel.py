@@ -109,9 +109,8 @@ def test_registered():
     assert "'nycfeel': ['borough', 'time', 'line']" in (REPO / "scripts" / "dash_data.py").read_text(encoding="utf-8")
     import yaml
     cfg = yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))
-    nyc = [t for t in cfg['targets'] if t['campaign'] == 'nyc_daily']
-    live = [t for t in nyc if not t.get('paused')]
-    assert [t['style'] for t in live] == ['nycfeel']                                # 2026-12-16: it replaces the page's old formats
-    assert {t['style'] for t in nyc} >= {'nyc', 'nycfeel'}                          # the old target kept, paused
+    nyc = {t['style']: t for t in cfg['targets'] if t['campaign'] == 'nyc_daily'}
+    assert nyc['nycfeel'].get('paused')                                             # waits for Dylan's yes on the sample
+    assert not nyc['nyc'].get('paused')                                             # the old format runs until the switch
     camp = yaml.safe_load((REPO / "campaigns" / "nyc_daily" / "config.yaml").read_text(encoding="utf-8"))
     assert camp['selection']['style_quota'] == {'nycfeel': camp['posting']['posts_per_day']}

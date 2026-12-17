@@ -2,7 +2,7 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
-- 2026-12-16: **nycfeel replaces the nyc.daily.aesthetic format** (Dylan: the old one "is not doing well at all"): low-poly 3D "how new york must feel like..." montages, 13 Blender scenes x 4 times x 7 boroughs (`studio/nycfeel_video.py`, `studio/planet/nyc.py`). nightly.yaml: nycfeel 2 a night; the `nyc` and `sides` targets for nyc_daily paused; config style_quota {nycfeel: 2}. See [[styles]].
+- 2026-12-16: **nycfeel replaces the nyc.daily.aesthetic format** (Dylan: the old one "is not doing well at all"): low-poly 3D "how new york must feel like..." montages, 13 Blender scenes x 4 times x 7 boroughs (`studio/nycfeel_video.py`, `studio/planet/nyc.py`). Reworked the same day as PS2-style low poly after Dylan turned down the first look ([[reviews/2026-12-16-nycfeel]]); its nightly target stays paused until he approves; config style_quota {nycfeel: 2} (inert until then). See [[styles]].
 - 2026-12-16: **digital.petri.dish: sandart rake and soapfilm live** (Dylan: "those look good"), one a night each as experiments; pendulum and chladni stay retired until they read better on a phone.
 - 2026-12-16: **seven new formats live** (Dylan: "All looks good"), one a night each, as experiments (and trials where the page has a lane): strings (physics.bounce.lab), bauhaus (tiny.code.loops), defrag (nostalgia), harmo (psychedelic.station), track (earth.data.live), morph (fourier.reveal), brick (retro.vibes.arcade, unpaused with brick only).
 - 2026-12-16: **experiment board** (`studio/EXPERIMENTS.md`, `studio/experiments.json`, written by learn.py each night): every

@@ -90,16 +90,18 @@ def windows(palette, sp=1.7, fl=3.3, lit=0.55, key=None, brick=False, glass=(0.0
     strength = N('ShaderNodeMath'); strength.operation = 'MULTIPLY'; strength.inputs[1].default_value = 1.0
     L(op('MULTIPLY', op('MULTIPLY', mask, litm), op('ADD', op('MULTIPLY', sep.outputs[1], 0.8), 0.4)), strength.inputs[0])
     L(strength.outputs[0], bs.inputs['Emission Strength']); L(warm.outputs['Color'], bs.inputs['Emission Color'])
-    GLOW.append((strength.inputs[1], 1.0))
+    GLOW.append((strength.inputs[1], 0.28))                      # lit, not blown out: the PS2 pass reads the rooms as warm, not white
     pal = kit.ramp(nt, [(k / len(palette), c) for k, c in enumerate(palette)]); pal.color_ramp.interpolation = 'CONSTANT'
     L(oi.outputs['Random'], pal.inputs['Fac']); fac = pal.outputs['Color']
-    if brick:
-        bt = N('ShaderNodeTexBrick'); cx = N('ShaderNodeCombineXYZ'); L(u, cx.inputs[0]); L(p.outputs['Z'], cx.inputs[1])
-        bt.inputs['Scale'].default_value = 3.2; bt.inputs['Mortar Size'].default_value = 0.015
-        L(cx.outputs[0], bt.inputs['Vector']); L(fac, bt.inputs['Color1'])
-        dk = N('ShaderNodeMix'); dk.data_type = 'RGBA'; dk.blend_type = 'MULTIPLY'; dk.inputs['Factor'].default_value = 0.25
-        L(fac, dk.inputs[6]); dk.inputs[7].default_value = (0.6, 0.5, 0.45, 1); L(dk.outputs[2], bt.inputs['Color2'])
-        bt.inputs['Mortar'].default_value = (0.55, 0.5, 0.45, 1); fac = bt.outputs['Color']
+    if brick:                                             # pixel brick (pix's 64 px picture, ~1.6 m), tinted by the facade's colour
+        import numpy as np
+        a_ = _pix_image('brick') ** 2.2; a_ = a_ / a_.mean((0, 1), keepdims=True)          # linear, mean 1: keeps the facade's own colour
+        bi = bpy.data.images.new('pixbrick', 64, 64, float_buffer=True); rgba = np.concatenate([a_, np.ones((64, 64, 1), np.float32)], -1)[::-1]
+        bi.pixels.foreach_set(rgba.astype(np.float32).ravel()); bi.pack()
+        cx = N('ShaderNodeCombineXYZ'); L(op('DIVIDE', u, 1.6), cx.inputs[0]); L(op('DIVIDE', p.outputs['Z'], 1.6), cx.inputs[1])
+        bt = N('ShaderNodeTexImage'); bt.image = bi; bt.interpolation = 'Closest'; L(cx.outputs[0], bt.inputs['Vector'])
+        dk = N('ShaderNodeMix'); dk.data_type = 'RGBA'; dk.blend_type = 'MULTIPLY'; dk.inputs['Factor'].default_value = 1.0
+        L(fac, dk.inputs[6]); L(bt.outputs['Color'], dk.inputs[7]); fac = dk.outputs[2]
     mix = N('ShaderNodeMix'); mix.data_type = 'RGBA'; L(mask, mix.inputs['Factor']); L(fac, mix.inputs[6]); mix.inputs[7].default_value = (*glass, 1)
     L(mix.outputs[2], bs.inputs['Base Color'])
     rr = N('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = 0.85; rr.inputs['To Max'].default_value = 0.12; L(mask, rr.inputs['Value']); L(rr.outputs['Result'], bs.inputs['Roughness'])
@@ -123,16 +125,8 @@ def water(rgb=(0.02, 0.05, 0.09), rough=0.03, key='water', stretch=7.0, bump=0.3
 
 
 def wet(rgb, key, rough=0.18):
-    """A wet street at night: dark asphalt with glossy puddles."""
-    if ('wet', key) in _K: return _K[('wet', key)]
-    m = bpy.data.materials.new('wet'); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes['Principled BSDF']
-    tc = nt.nodes.new('ShaderNodeTexCoord'); nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.35; nz.inputs['Detail'].default_value = 3
-    nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
-    cr = kit.ramp(nt, [(0.42, tuple(c * 1.15 for c in rgb)), (0.52, tuple(c * 0.55 for c in rgb))]); nt.links.new(nz.outputs['Fac'], cr.inputs['Fac'])
-    nt.links.new(cr.outputs['Color'], bs.inputs['Base Color'])
-    rr = kit.ramp(nt, [(0.42, (0.75, 0.75, 0.75)), (0.52, (rough, rough, rough))]); nt.links.new(nz.outputs['Fac'], rr.inputs['Fac'])
-    nt.links.new(rr.outputs['Color'], bs.inputs['Roughness'])
-    _K[('wet', key)] = m; return m
+    """A wet street at night: pixel asphalt with glossy puddles."""
+    return pix('asphalt', tint=tuple(min(2.0, c / 0.17) for c in rgb), size=4.0, rough=rough, wet=True)
 
 
 def screen_mat(seed, key):
@@ -180,6 +174,8 @@ def random_look(r, winter=False):
               bag=r.choice((None, None, 'back', 'cross')), bagc=r.choice(((0.1, 0.1, 0.1), (0.5, 0.32, 0.18), (0.3, 0.3, 0.32))), skirt=she and r.random() < 0.2,
               hat=r.choice(COATS))
     if winter and lk['style'] in ('short', 'bald') and r.random() < 0.6: lk['style'] = 'beanie'
+    if not lk['coat'] and r.random() < 0.3: lk['hood'] = True                       # a hoodie: the hood down behind the neck
+    if lk['bag'] is None and r.random() < 0.08: lk['bag'] = 'case'                  # a guitar case on the back
     return lk
 
 
@@ -252,6 +248,13 @@ class Person:
             obj('cone', sleeve if (coat or lk.get('long_sleeve')) else sk, e, loc=(0, 0, -0.12), scale=(0.044, 0.044, 0.25), rot=(math.pi, 0, 0), verts=8, top=0.8)
             hd = obj('ball', sk, e, loc=(0, 0.0, -0.27), scale=(0.042, 0.03, 0.058), seg=8, rings=5)
             self.sh.append(a); self.el.append(e); self.hands.append(hd)
+        if lk.get('hood'):
+            obj('ball', top, self.spine, loc=(0, -0.09, 0.56), scale=(0.15, 0.1, 0.1), seg=8, rings=5)
+            obj('box', plain((0.9, 0.9, 0.88), rough=0.8), self.spine, loc=(0.05, 0.1, 0.4), scale=(0.01, 0.01, 0.16), bevel=0.0)
+        if lk.get('bag') == 'case':
+            cm = plain((0.06, 0.06, 0.07), rough=0.5)
+            obj('ball', cm, self.spine, loc=(0, -0.19, 0.12), scale=(0.2, 0.08, 0.24), rot=(0, 0.25, 0), seg=10, rings=6)
+            obj('box', cm, self.spine, loc=(0.08, -0.19, 0.62), scale=(0.09, 0.07, 0.6), rot=(0, 0.25, 0), bevel=0.0)
         if lk.get('bag') == 'back':
             bm = plain(lk['bagc'], rough=0.7)
             obj('box', bm, self.spine, loc=(0, -0.17, 0.3), scale=(0.28, 0.14, 0.36), bevel=0.05)
@@ -643,7 +646,7 @@ def brownstone(r, x, w, h, lit, T, stoop=True, col=None):
         for k in range(3):
             wx = x - w / 2 + 2.6 + k * (w - 3.2) / 2.6
             if fz < 3 and abs(wx - door_x) < 1.2: continue
-            m = (inside if r.random() < 0.5 else inside2) if r.random() < lit else plain((0.05, 0.06, 0.08), rough=0.15, spec=0.8, key=('pane',))
+            m = room_mat(r.randrange(12)) if r.random() < lit else plain((0.05, 0.06, 0.08), rough=0.15, spec=0.8, key=('pane',))
             obj('box', trim, None, loc=(wx, 5.96, fz + 1.2), scale=(1.15, 0.12, 2.2), bevel=0.02)
             obj('box', m, None, loc=(wx, 5.92, fz + 1.2), scale=(0.95, 0.1, 2.0), bevel=0.0)
             obj('box', trim, None, loc=(wx, 5.88, fz + 1.2), scale=(0.95, 0.1, 0.06), bevel=0.0)
@@ -674,9 +677,9 @@ def brownstone(r, x, w, h, lit, T, stoop=True, col=None):
 def build_stoop(r, T):
     """A row of brownstones, the couple sitting on a stoop sharing something, neighbours walking past under the street
     trees, parked and passing cars, the windows lit."""
-    walk = bricks((0.55, 0.52, 0.5), (0.5, 0.48, 0.46), (0.4, 0.38, 0.36), scale=0.6, rough=0.8, bump=0.2, coords='Object')
+    walk = pix('sidewalk', size=1.6)
     ground(walk if not T.get('snow') else plain((0.88, 0.9, 0.96), rough=0.7), (0, 2.5, -0.05), (120, 7, 0.1))
-    asph = wet((0.12, 0.12, 0.13), 'stoopst', 0.12) if T['win'] > 1 else noisy([(0.3, (0.16, 0.16, 0.17)), (0.7, (0.24, 0.24, 0.25))], scale=40, bump=0.15, rough=0.85, key=('asphalt',))
+    asph = wet((0.12, 0.12, 0.13), 'stoopst', 0.12) if T['win'] > 1 else pix('asphalt', size=4.0, rough=0.8)
     ground(asph, (0, -5.0, -0.2), (120, 8, 0.1)); obj('box', plain((0.55, 0.54, 0.52), rough=0.8), None, loc=(0, -1.0, -0.1), scale=(120, 0.2, 0.22), bevel=0.0)
     ground(walk, (0, -13, -0.05), (120, 8, 0.1))
     x = -30.0; doors = []
@@ -699,7 +702,13 @@ def build_stoop(r, T):
     ws = crowd_line(r, (-40, 1.6, 0), (40, 1.6, 0), 12, lanes=(0, 0.9)) + crowd_line(r, (-40, -13, 0), (40, -13, 0), 8, lanes=(0, 1))
     ppl_win = []
     snow = Flakes(r, (d0 - 8, -10, 0), (d0 + 8, 6, 10), 300) if T.get('snow') else (Flakes(r, (d0 - 7, -8, 0), (d0 + 7, 4, 7), 70, leaves=True) if T.get('leaves') else None)
-    point((1.0, 0.7, 0.4), 120, (d0, 5.2, top + 3.2), soft=0.4)
+    point((1.0, 0.7, 0.4), 120, (d0, 5.2, top + 3.2), soft=0.4); point((1.0, 0.6, 0.3), 260, (d0 - 3.0, -1.5, 4.5), soft=1.0)
+    # street life (PS2 pass): the shed, bags at the curb, a hydrant, steam out of the street, the corner signs, more people
+    shed(d0 - 22, d0 - 9, 2.6, lit=True); trash(r, d0 - 3.2, d0 - 0.8, -0.45, 6); trash(r, d0 + 4.5, d0 + 6.5, -0.45, 4); hydrant(d0 - 1.8, -0.55)
+    a_, b_ = r.choice(STREETS); sign_post(d0 - 8.5, -0.6, a_, b_)
+    EXTRA.append(Steam(r, (d0 - 4.0, -6.5, -0.15), 14, stack=True)); EXTRA.append(Traffic(r, -3.6, 9.0, 3, span=(-60, 60), models=('taxi', 'taxi', 'sedan', 'taxi')))
+    EXTRA.extend(crowd_line(r, (d0 - 30, 0.9, 0), (d0 + 30, 0.9, 0), 8, lanes=(0, 0.5), winter=T.get('snow')))
+    EXTRA.append(Birds(r, (d0 - 2.5, 0.6, 0), 6, spread=1.5, fly_at=2.0, height=5))
     def tick(t, kick, bp):
         for w in ws: w.tick(t)
         traffic.tick(t)
@@ -708,7 +717,7 @@ def build_stoop(r, T):
             c.sit(0.62, t, k, hands='knees' if k == 0 else 'lap', head=((0.5 if k == 0 else -0.35) + 0.12 * math.sin(t * 0.6 + k), 0.05))
         her.spine.rotation_euler.y = -0.12
         for crown in crowns: crown.rotation_euler = (0.02 * math.sin(t * 1.1 + crown.location.x), 0, 0)
-    shots = {'stoop': dict(frm0=V(d0 - 7.5, -4.6, 1.5), frm1=V(d0 - 6.0, -4.0, 1.6), tgt0=V(d0 + 0.6, 3.6, 2.4), tgt1=V(d0 + 0.5, 3.7, 2.5), lens=27, focus='her', fstop=2.4)}
+    shots = {'stoop': dict(frm0=V(d0 - 9.5, -4.8, 1.5), frm1=V(d0 - 5.5, -3.9, 1.7), tgt0=V(d0 + 0.6, 3.6, 2.4), tgt1=V(d0 + 0.5, 3.7, 2.5), lens=27, focus='her', fstop=2.4)}
     return dict(shots=shots, tick=tick, couple=(her, him), sun_az=-120)
 
 
@@ -978,7 +987,7 @@ def slice_(parent, loc, rot=(0, 0, 0)):
 def build_pizza(r, T):
     """Inside a slice shop late: the counter with whole pies under glass, the oven glowing, the guy at the counter,
     people at the standing ledge by the window, the street outside; the couple at the ledge with slices."""
-    tile = bricks((0.85, 0.82, 0.76), (0.8, 0.77, 0.7), (0.6, 0.58, 0.55), scale=2.4, rough=0.3, bump=0.1, coords='Object')
+    tile = pix('tile', size=1.2, rough=0.3)
     floor = bricks((0.55, 0.15, 0.12), (0.85, 0.82, 0.78), (0.4, 0.4, 0.4), scale=1.2, rough=0.5, bump=0.1, coords='Object')
     ground(floor, (0, 4, -0.05), (10, 12, 0.1)); obj('box', tile, None, loc=(0, 10, 1.6), scale=(10, 0.2, 3.2), bevel=0.0)
     obj('box', plain((0.92, 0.9, 0.85), rough=0.8), None, loc=(0, 4, 3.2), scale=(10, 12, 0.1), bevel=0.0)
@@ -1046,7 +1055,7 @@ def cat(loc, d, col=(0.85, 0.55, 0.25)):
 def build_bodega(r, T):
     """A corner store at night: the awning, the lit window stacked with goods, buckets of flowers and crates of fruit
     on the sidewalk, the store's cat sitting on a stack of crates in the doorway; the couple stopping for flowers."""
-    walk = bricks((0.5, 0.48, 0.46), (0.46, 0.44, 0.42), (0.35, 0.34, 0.33), scale=0.6, rough=0.5, bump=0.2, coords='Object')
+    walk = pix('sidewalk', size=1.6)
     ground(walk if not T.get('snow') else plain((0.86, 0.88, 0.95), rough=0.6), (0, 2.5, -0.05), (60, 7, 0.1))
     ground(wet((0.1, 0.1, 0.11), 'bdst', 0.06), (0, -5.0, -0.2), (60, 8, 0.1)); obj('box', plain((0.5, 0.5, 0.48), rough=0.8), None, loc=(0, -1.0, -0.1), scale=(60, 0.2, 0.22), bevel=0.0)
     brick = windows([(0.45, 0.2, 0.14), (0.52, 0.26, 0.18), (0.38, 0.2, 0.16)], sp=1.8, fl=3.2, lit=0.55, key='bod', brick=True)
@@ -1067,7 +1076,6 @@ def build_bodega(r, T):
     for x in (-4, -1.0, 1.0, 2.6, 4): obj('box', plain((0.1, 0.1, 0.1), rough=0.4), None, loc=(x, 6.0, 1.6), scale=(0.12, 0.12, 3.2), bevel=0.0)
     aw = plain((0.12, 0.42, 0.25), rough=0.6)
     obj('box', aw, None, loc=(0, 5.3, 3.4), scale=(8.4, 1.8, 0.08), rot=(-0.35, 0, 0), bevel=0.02); obj('box', aw, None, loc=(0, 4.45, 3.0), scale=(8.4, 0.08, 0.6), bevel=0.0)
-    obj('box', plain((0.95, 0.92, 0.85), rough=0.6), None, loc=(0, 4.4, 3.0), scale=(5, 0.06, 0.18), bevel=0.0)
     for k in range(5): obj('box', glow_mat(r.choice([(1.0, 0.2, 0.3), (0.3, 0.8, 1.0), (1.0, 0.7, 0.2)]), 8.0, key=('neon', k), lamp=True), None, loc=(-3 + k * 1.2 if k < 2 else 3.2, 6.0, 2.2 + 0.25 * (k % 2)), scale=(0.5, 0.04, 0.05), rot=(0, 0.4 * (k % 3 - 1), 0), bevel=0.0) if k < 3 else None
     point((1.0, 0.75, 0.45), 260, (0, 4.6, 2.6), soft=1.5)
     # flowers in buckets on tiered stands, fruit crates
@@ -1096,6 +1104,15 @@ def build_bodega(r, T):
     ws = crowd_line(r, (-30, 1.0, 0), (30, 1.0, 0), 6, lanes=(0, 0.4), winter=T.get('snow'))
     clerk = Person(random_look(r), 1.0); clerk.root.location = (-1.2, 6.8, 0); face(clerk.root, (0.3, -1))
     snow = Flakes(r, (-6, -4, 0), (6, 4, 8), 300) if T.get('snow') else None
+    # PS2 pass: the awning's words, the window's signs, the street around it
+    quad(text_sign('DELI  GROCERY', (255, 255, 255), (20, 100, 55), (240, 28)), (0, 4.38, 3.0), 8.2, 0.55, (0, -1))
+    quad(text_sign('24 HRS', (255, 60, 60), (10, 10, 12), (64, 24), glow=6.0), (-2.6, 5.98, 2.5), 1.0, 0.38, (0, -1))
+    quad(text_sign('OPEN', (60, 220, 255), (10, 10, 12), (48, 24), glow=6.0), (3.4, 5.98, 2.4), 0.8, 0.4, (0, -1))
+    quad(text_sign('ATM', (255, 255, 255), (30, 80, 170), (48, 24)), (-3.4, 5.98, 1.2), 0.6, 0.3, (0, -1))
+    quad(text_sign('CANDY - SODA - COFFEE', (30, 30, 30), (250, 220, 60), (192, 20)), (0, 5.98, 0.15), 6.0, 0.3, (0, -1))
+    trash(r, 4.5, 7.0, -0.45, 6); hydrant(-4.2, -0.55); a_, b_ = r.choice(STREETS); sign_post(-5.2, -0.6, a_, b_)
+    EXTRA.append(Steam(r, (2.0, -5.5, -0.15), 12, stack=False)); EXTRA.append(Traffic(r, -3.6, 8.0, 3, span=(-40, 40), models=('taxi', 'taxi', 'sedan')))
+    EXTRA.append(cart(-8.5, 2.6, r) and Birds(r, (-2.5, 1.5, 0), 5, spread=1.2, fly_at=3.0, height=4))
     def tick(t, kick, bp):
         for w in ws: w.tick(t)
         traffic.tick(t)
@@ -1105,7 +1122,7 @@ def build_bodega(r, T):
         clerk.stand(t, 1, head=(0.3 * math.sin(t * 0.4), 0))
         her.stand(t, 0, arms=((0.2, 0.1), (1.0, 0.1)), head=(0.6, -0.1)); her.el[1].rotation_euler.x = 1.0
         him.stand(t, 1, arms=((0.15, 0.1), (0.15, 0.1)), head=(-0.5 + 0.2 * math.sin(t * 0.5), 0.0)); him.spine.rotation_euler.z = -0.3
-    shots = {'corner': dict(frm0=V(-6.0, -4.2, 1.5), frm1=V(-4.8, -3.8, 1.55), tgt0=V(0.4, 4.6, 1.4), tgt1=V(0.6, 4.8, 1.4), lens=30, focus='her', fstop=2.2)}
+    shots = {'corner': dict(frm0=V(-7.5, -4.6, 1.6), frm1=V(-4.6, -3.6, 1.55), tgt0=V(0.4, 4.6, 1.4), tgt1=V(0.6, 4.8, 1.4), lens=30, focus='her', fstop=2.2)}
     return dict(shots=shots, tick=tick, couple=(her, him), sun_az=-40)
 
 
@@ -1114,9 +1131,9 @@ def build_bodega(r, T):
 def build_seven(r, T):
     """An avenue under the elevated line: steel columns and girders, the light coming through the tracks in stripes,
     shops with awnings both sides, a train rumbling over; the couple walking under it."""
-    asph = wet((0.14, 0.14, 0.15), 'elst', 0.15) if T['win'] > 1 else noisy([(0.3, (0.18, 0.18, 0.19)), (0.7, (0.26, 0.26, 0.27))], scale=40, bump=0.15, rough=0.85, key=('asphalt',))
+    asph = wet((0.14, 0.14, 0.15), 'elst', 0.15) if T['win'] > 1 else pix('asphalt', size=4.0, rough=0.8)
     ground(asph, (0, 40, -0.05), (16, 160, 0.1))
-    walk = bricks((0.55, 0.53, 0.5), (0.5, 0.48, 0.46), (0.4, 0.38, 0.36), scale=0.6, rough=0.8, bump=0.2, coords='Object')
+    walk = pix('sidewalk', size=1.6)
     for sx in (-1, 1): ground(walk, (sx * 11, 40, 0.05), (6, 160, 0.1))
     green = plain((0.18, 0.28, 0.22), rough=0.55, spec=0.4)
     # the structure: two rows of columns, cross beams, girders, the deck with gaps
@@ -1141,7 +1158,7 @@ def build_seven(r, T):
         while y < 140:
             w = r.uniform(6, 9); h = r.uniform(8, 16)
             obj('box', fac, None, loc=(sx * (14 + 4), y + w / 2, h / 2), scale=(8, w, h), bevel=0.0)
-            obj('box', glow_mat((1.0, 0.82, 0.55), 2.2, key=('qshop', sx)), None, loc=(sx * 13.95, y + w / 2, 1.5), scale=(0.1, w - 1.0, 2.6), bevel=0.0)
+            obj('box', glow_mat((1.0, 0.82, 0.55), 0.8, key=('qshop', sx)), None, loc=(sx * 13.95, y + w / 2, 1.5), scale=(0.1, w - 1.0, 2.6), bevel=0.0)
             obj('box', plain(r.choice(shopcols), rough=0.6), None, loc=(sx * 13.3, y + w / 2, 3.1), scale=(1.4, w - 0.6, 0.08), rot=(0, sx * 0.35, 0), bevel=0.0)
             obj('box', plain(r.choice(shopcols), rough=0.5, emit=0.8 if T['win'] > 1 else 0.0), None, loc=(sx * 13.92, y + w / 2, 3.7), scale=(0.1, w - 1.4, 0.7), bevel=0.0)
             y += w
@@ -1155,6 +1172,16 @@ def build_seven(r, T):
     her, him = couple(V(10.6, 2.0, 0.1), V(11.4, 2.0, 0.1), (0, 1))
     pig = Birds(r, (9.5, 9, 0.1), 7, spread=1.2, fly_at=1.2, height=7)
     snow = Flakes(r, (5, 0, 0), (15, 25, 10), 260) if T.get('snow') else None
+    # PS2 pass: the station on the el, shop signs, steam and bags, a cart
+    stn = station_sign(r.choice(['46 ST - BLISS ST', '52 ST', '61 ST - WOODSIDE', '74 ST - BROADWAY', '82 ST - JACKSON HTS']), ['7'])
+    for k in range(3): quad(stn, (4.75, 12 + 7 * k, 11.3), 4.0, 0.75, (1, 0)) ; quad(stn, (-4.75, 12 + 7 * k, 11.3), 4.0, 0.75, (-1, 0))
+    for sx in (-1, 1):
+        y = 2.0
+        while y < 80:
+            fg, bg = r.choice(SIGNCOL); quad(text_sign(r.choice(SHOPS), fg, bg, (160, 26)), (sx * 13.84, y, 3.75), 5.0, 0.62, (-sx, 0)); y += r.uniform(6.5, 9)
+    trash(r, 7.8, 9.0, 4.0, 5); trash(r, -9.0, -7.8, 20.0, 5)
+    EXTRA.append(Steam(r, (3.2, 14.0, -0.05), 14, stack=True)); hydrant(8.3, 9.0)
+    v_ = cart(9.6, 22.0, r); EXTRA.extend(crowd_line(r, (-10.5, -10, 0), (-10.5, 120, 0), 8, lanes=(0, 1.2), winter=T.get('snow')))
     def tick(t, kick, bp):
         for w in ws: w.tick(t)
         for t_ in tf:
@@ -1165,7 +1192,7 @@ def build_seven(r, T):
         d = 0.85 * t
         for k, c in enumerate((her, him)): c.root.location.y = 2.0 + d; c.walk(d / 1.35 + 0.5 * k, swing=0.8)
         her.sh[1].rotation_euler = (0.1, -0.35, 0); him.sh[0].rotation_euler = (0.1, 0.35, 0); her.head.rotation_euler = (0.1, 0, -0.4)
-    shots = {'under': dict(frm0=V(11.3, -2.2, 1.5), frm1=V(11.1, -1.4, 1.55), tgt0=V(9.5, 30, 5), tgt1=V(9.2, 32, 5.5), lens=24, focus='him', fstop=2.4, follow=0.85)}
+    shots = {'under': dict(frm0=V(11.6, -3.0, 1.6), frm1=V(11.0, -1.0, 1.75), tgt0=V(9.5, 30, 5), tgt1=V(9.2, 32, 5.5), lens=24, focus='him', fstop=2.4, follow=0.85)}
     return dict(shots=shots, tick=tick, couple=(her, him), sun_az=110)
 
 
@@ -1188,7 +1215,7 @@ def build_ferry(r, T):
     obj('box', rail, ship, loc=(0, -3.0, 1.15), scale=(40, 0.22, 0.1), bevel=0.02)
     for k in range(8): obj('box', white, ship, loc=(-14 + 4 * k, 3.6, 0.45), scale=(2.8, 0.6, 0.08), bevel=0.02)
     for k in range(6): obj('box', glow_mat((1.0, 0.85, 0.6), 6.0, key='ferrylamp', lamp=True), ship, loc=(-15 + 6 * k, 1.0, 3.35), scale=(0.8, 0.3, 0.05), bevel=0.0)
-    point((1.0, 0.8, 0.5), 140, (0, 0, 3.0), soft=1.5)
+    point((1.0, 0.8, 0.5), 45, (0, -1.0, 2.6), soft=1.5)
     ground(water((0.03, 0.07, 0.1), 0.05, 'harbour', 4.0, 0.45), (0, -300, -1.0), (1200, 600, 0.1))
     # the statue on its island (a robed figure holding a torch up, on a star-shaped fort and a pedestal)
     sx, sy = -60, -170; gr = plain((0.38, 0.62, 0.52), rough=0.55); stone = plain((0.62, 0.58, 0.5), rough=0.8)
@@ -1246,8 +1273,8 @@ def build_subway(r, T):
         obj('box', plain((0.95, 0.62, 0.15), rough=0.35), None, loc=(0, sy * 1.25, 0.45), scale=(L - 6, 0.45, 0.08), bevel=0.04)            # the benches
         obj('box', plain((0.95, 0.62, 0.15), rough=0.35), None, loc=(0, sy * 1.43, 0.75), scale=(L - 6, 0.08, 0.55), bevel=0.03)
         obj('box', steel, None, loc=(0, sy * 0.95, 2.1), scale=(L, 0.05, 0.05), bevel=0.0)
-    for k in range(4): obj('box', glow_mat((0.95, 0.95, 1.0), 9.0, key='strip', lamp=True), None, loc=(-8 + 5.3 * k, 0, 2.29), scale=(4.4, 0.35, 0.03), bevel=0.0)
-    area((1.0, 0.92, 0.82), 260, (0, 0, 2.2), 6.0)
+    for k in range(4): obj('box', glow_mat((0.95, 0.95, 1.0), 4.0, key='strip', lamp=True), None, loc=(-8 + 5.3 * k, 0, 2.29), scale=(4.4, 0.35, 0.03), bevel=0.0)
+    area((1.0, 0.92, 0.82), 140, (0, 0, 2.2), 6.0)
     for x in (-8.5, -4.0, 0.0, 4.0, 8.5): obj('cyl', steel, None, loc=(x, 0, 1.15), scale=(0.03, 0.03, 2.3), verts=10)
     for sx in (-1, 1): obj('box', plain((0.35, 0.36, 0.4), rough=0.3, spec=0.6), None, loc=(sx * L / 2, 0, 1.2), scale=(0.1, 3.0, 2.4), bevel=0.0)
     # the tunnel outside: lights that streak by
@@ -1260,6 +1287,18 @@ def build_subway(r, T):
     her, him = couple(V(-1.0, 1.25, 0), V(-0.25, 1.25, 0), (0, -1))
     riders = seat_people(r, [(V(x, sy * 1.25, 0), (0, -sy)) for x, sy in ((-6.5, 1), (-4.6, 1), (2.6, 1), (5.5, 1), (-5.5, -1), (-2.2, -1), (1.8, -1), (6.4, -1))])
     standers = seat_people(r, [(V(3.8, 0.25, 0), (1, 0.3)), (V(-8.2, -0.25, 0), (-0.4, 1))])
+    # PS2 pass: the ads have words now, a line map strip, the door bullets, riders on their phones
+    ads = [('NIGHT SCHOOL', (255, 255, 255), (30, 60, 140)), ('LOST CAT', (20, 20, 20), (250, 220, 60)), ('COURTESY COUNTS', (255, 255, 255), (200, 40, 40)),
+           ('HOLD ON', (20, 20, 20), (245, 245, 240)), ('LEARN TO SWIM', (255, 255, 255), (20, 140, 120)), ('STAND CLEAR', (255, 230, 40), (20, 20, 20)),
+           ('FRESH BAGELS', (120, 60, 20), (250, 230, 190)), ('INJURED? CALL NOW', (255, 255, 255), (40, 40, 160))]
+    line = r.choice(['L', 'G', 'A', '2', 'F', 'Q', '7'])
+    for sy in (-1, 1):
+        for k in range(7):
+            tx_, fg, bg = ads[(k * 3 + (sy > 0) * 5) % len(ads)]
+            quad(text_sign(tx_, fg, bg, (128, 40)), (-9 + 3 * k, sy * 1.40, 2.05), 2.3, 0.4, (0, -sy))
+    for sx in (-1, 1): quad(bullet(line), (sx * 10.94, 0, 1.95), 0.4, 0.4, (-sx, 0))
+    for k, p in enumerate(riders):
+        if k % 2 == 0: phone(p, 1)
     def tick(t, kick, bp):
         for o, x0, sy in outside: o.location.x = 40 - ((x0 + 60 * t) % 56)
         sway = 0.012 * math.sin(t * 2.3)
@@ -1267,8 +1306,9 @@ def build_subway(r, T):
         her.spine.rotation_euler.y = 0.22; her.head.rotation_euler = (0.1, 0.35, 0.15)
         for k, p in enumerate(riders):
             p.sit(0.45, t, k, hands='lap' if k % 2 else 'knees', head=(0.2 * math.sin(k), 0.4 if k % 3 == 0 else 0.1)); p.spine.rotation_euler.y += sway
+            if k % 2 == 0: p.sh[1].rotation_euler = (0.9, -0.3, 0); p.el[1].rotation_euler = (1.6, 0, 0); p.head.rotation_euler.x = 0.45
         for k, p in enumerate(standers): p.stand(t, k, arms=((2.9, 0.1), (0.2, 0.1)), head=(0, 0.2)); p.root.rotation_euler.y = sway
-    shots = {'car': dict(frm0=V(-6.0, -1.0, 1.45), frm1=V(-5.0, -0.9, 1.4), tgt0=V(1.5, 1.0, 1.0), tgt1=V(1.0, 1.0, 1.0), lens=22, focus='her', fstop=2.0, rattle=True)}
+    shots = {'car': dict(frm0=V(-7.5, -1.0, 1.5), frm1=V(-4.5, -0.8, 1.4), tgt0=V(1.5, 1.0, 1.0), tgt1=V(1.0, 1.0, 1.0), lens=22, focus='her', fstop=2.0, rattle=True)}
     return dict(shots=shots, tick=tick, couple=(her, him), sun_az=0, inside=True)
 
 
@@ -1277,7 +1317,7 @@ def build_subway(r, T):
 def build_platform(r, T):
     """A station platform: white tile walls with a coloured mosaic band, steel columns, the yellow edge, people
     waiting, a musician playing; a train coming in out of the dark, headlights first; the couple near the edge."""
-    tile = bricks((0.9, 0.88, 0.82), (0.86, 0.84, 0.78), (0.55, 0.53, 0.5), scale=4.0, rough=0.25, bump=0.1, coords='Object')
+    tile = pix('tile', size=1.2, rough=0.25)
     floor = noisy([(0.3, (0.38, 0.37, 0.36)), (0.7, (0.48, 0.47, 0.45))], scale=8, bump=0.1, rough=0.6, key=('pfloor',))
     L = 70.0
     ground(floor, (0, 2.5, -0.05), (L, 5, 0.1)); obj('box', plain((0.95, 0.8, 0.1), rough=0.6), None, loc=(0, 0.2, 0.003), scale=(L, 0.4, 0.01), bevel=0.0)
@@ -1290,16 +1330,16 @@ def build_platform(r, T):
     for k in range(12):
         x = -L / 2 + 3 + k * 6.0
         obj('box', col, None, loc=(x, 2.2, 2.0), scale=(0.3, 0.3, 4.0), bevel=0.0); obj('box', col, None, loc=(x, -4.0, 1.4), scale=(0.3, 0.3, 5.0), bevel=0.0)
-    for k in range(10): obj('box', glow_mat((1.0, 0.88, 0.7), 8.0, key='flu', lamp=True), None, loc=(-L / 2 + 4 + 7 * k, 2.2, 3.85), scale=(2.4, 0.2, 0.05), bevel=0.0)
+    for k in range(10): obj('box', glow_mat((1.0, 0.88, 0.7), 4.0, key='flu', lamp=True), None, loc=(-L / 2 + 4 + 7 * k, 2.2, 3.85), scale=(2.4, 0.2, 0.05), bevel=0.0)
     area((1.0, 0.88, 0.7), 500, (0, 2.5, 3.8), 12.0)
     for x in (-12, 6): obj('box', planks((0.45, 0.3, 0.2), (0.4, 0.27, 0.18), scale=3), None, loc=(x, 4.6, 0.45), scale=(2.4, 0.5, 0.08), bevel=0.02)
     # the train, coming in from the far end, braking
-    tr = empty(None, (0, -2.0, -1.0)); silver = plain((0.72, 0.73, 0.75), rough=0.25, spec=0.8); band = glow_mat((1.0, 0.93, 0.8), 4.0, key='trainwin2')
+    tr = empty(None, (0, -2.0, -1.0)); silver = plain((0.72, 0.73, 0.75), rough=0.25, spec=0.8); band = glow_mat((1.0, 0.93, 0.8), 1.2, key='trainwin2')
     for c in range(5):
         x = c * 16.0; obj('box', silver, tr, loc=(x, 0, 2.0), scale=(15.4, 2.9, 3.6), bevel=0.15); obj('box', band, tr, loc=(x, 0, 2.5), scale=(13.5, 2.95, 0.9), bevel=0.0)
-    head = glow_mat((1.0, 0.95, 0.85), 40.0, key='headl', lamp=True)
+    head = glow_mat((1.0, 0.95, 0.85), 12.0, key='headl', lamp=True)
     for sy in (-0.9, 0.9): obj('ball', head, tr, loc=(-7.75, sy, 1.2), scale=(0.15,) * 3, seg=8, rings=4)
-    hl = point((1.0, 0.9, 0.75), 400, (-8.5, 0, 1.4), soft=0.3, parent=tr)
+    hl = point((1.0, 0.9, 0.75), 120, (-8.5, 0, 1.4), soft=0.3, parent=tr)
     her, him = couple(V(-2.4, 1.3, 0), V(-1.65, 1.3, 0), (0.3, -1))
     waiting = seat_people(r, [(V(r.uniform(-25, 25), r.uniform(1.2, 4.2), 0), (r.uniform(-1, 1), -1)) for _ in range(18)], winter=T.get('snow'))
     ws = crowd_line(r, (-34, 3.4, 0), (34, 3.4, 0), 8, lanes=(0, 0.6))
@@ -1307,15 +1347,28 @@ def build_platform(r, T):
     gtr = empty(busker.spine, (0.0, 0.16, 0.2)); gtr.rotation_mode = 'XYZ'; gtr.rotation_euler = (0, 0.9, 0)
     obj('ball', plain((0.6, 0.35, 0.15), rough=0.4), gtr, loc=(0, 0, 0), scale=(0.2, 0.06, 0.24), seg=12, rings=6); obj('box', plain((0.25, 0.15, 0.08), rough=0.5), gtr, loc=(0, 0, 0.4), scale=(0.05, 0.03, 0.55), bevel=0.0)
     obj('box', plain((0.3, 0.2, 0.12), rough=0.7), None, loc=(4.0, 3.6, 0.12), scale=(0.6, 0.35, 0.24), bevel=0.03)
+    # PS2 pass: the station's name on every column and in the tile, line bullets, people on their phones
+    nm = r.choice(['BEDFORD AV', 'LORIMER ST', 'GRAHAM AV', 'MONTROSE AV', 'MORGAN AV', 'DEKALB AV', 'BROADWAY JCT'])
+    stn = station_sign(nm, ['L']); mos = text_sign(nm, (40, 40, 40), (225, 222, 210), (160, 28), border=(140, 60, 40))
+    for k in range(12):
+        x = -L / 2 + 3 + k * 6.0
+        if k % 2 == 1: quad(stn, (x + 3.0, 1.3, 3.3), 2.6, 0.5, (-1, 0)); stick(plain((0.1, 0.1, 0.1)), (x + 3.0, 1.3, 3.55), (x + 3.0, 1.3, 3.95), 0.02)
+        if k % 2 == 0: quad(mos, (x + 3, 4.99, 1.9), 3.0, 0.45, (0, -1))
+    for k in range(6): quad(bullet('L'), (-L / 2 + 6 + k * 12.0, 4.99, 2.45), 0.35, 0.35, (0, -1))
+    for k, p in enumerate(waiting):
+        if k % 3 == 0: phone(p, 1)
+    trash(r, -20, -19, 4.6, 2)
     def tick(t, kick, bp):
         for w in ws: w.tick(t)
         u = min(1.0, t / 4.5); tr.location.x = -6 + 75 * (1 - u) ** 2                     # coming in fast, braking to a stop
-        for k, p in enumerate(waiting): p.stand(t, k, head=(0.6 * math.sin(k) + 0.2 * math.sin(t * 0.5 + k), 0.05))
+        for k, p in enumerate(waiting):
+            p.stand(t, k, head=(0.6 * math.sin(k) + 0.2 * math.sin(t * 0.5 + k), 0.05) if k % 3 else (0.1, 0.45))
+            if k % 3 == 0: p.sh[1].rotation_euler = (1.1, -0.3, 0); p.el[1].rotation_euler = (1.9, 0, 0)
         for k, c in enumerate((her, him)): c.stand(t, k, arms=((0.2, 0.1), (0.2, 0.1)), head=((0.5 if k == 0 else 0.3), 0))
         her.sh[1].rotation_euler = (0.1, -0.35, 0); him.sh[0].rotation_euler = (0.1, 0.35, 0)
         busker.stand(t, 3, arms=((0.6, 0.3), (0.9, 0.1)), head=(0, 0.15 + 0.1 * math.sin(TAU * bp)))
         busker.el[1].rotation_euler.x = 1.3 + 0.25 * math.sin(t * 12)
-    shots = {'arrive': dict(frm0=V(-7.0, 0.9, 1.7), frm1=V(-6.2, 1.0, 1.65), tgt0=V(20, -0.6, 1.3), tgt1=V(20, -0.4, 1.3), lens=24, focus='her', fstop=2.2)}
+    shots = {'arrive': dict(frm0=V(-8.5, 1.0, 1.75), frm1=V(-5.8, 1.1, 1.6), tgt0=V(20, -0.6, 1.3), tgt1=V(20, -0.4, 1.3), lens=24, focus='her', fstop=2.2)}
     return dict(shots=shots, tick=tick, couple=(her, him), sun_az=0, inside=True)
 
 
@@ -1324,9 +1377,9 @@ def build_platform(r, T):
 def build_block(r, T):
     """A block party between brick walk-ups with fire escapes: the hydrant open and spraying, a DJ table with
     speakers, string lights across the street, everyone dancing on the beat, the couple dancing in the middle."""
-    asph = noisy([(0.3, (0.18, 0.18, 0.19)), (0.7, (0.26, 0.26, 0.27))], scale=40, bump=0.15, rough=0.7, key=('asphalt2',))
+    asph = pix('asphalt', size=4.0, rough=0.8)
     ground(asph, (0, 20, -0.05), (10, 100, 0.1))
-    walk = bricks((0.55, 0.53, 0.5), (0.5, 0.48, 0.46), (0.4, 0.38, 0.36), scale=0.6, rough=0.8, bump=0.2, coords='Object')
+    walk = pix('sidewalk', size=1.6)
     for sx in (-1, 1): ground(walk, (sx * 7.5, 20, 0.08), (5, 100, 0.1))
     fac = windows([(0.5, 0.22, 0.15), (0.58, 0.3, 0.2), (0.45, 0.25, 0.2), (0.62, 0.42, 0.3)], sp=1.8, fl=3.2, lit=0.5, key='bx', brick=True)
     iron = plain((0.05, 0.05, 0.06), rough=0.45, spec=0.5)
@@ -1371,6 +1424,9 @@ def build_block(r, T):
     for k in range(4):
         p = Person(random_look(r), 0.6); kids.append((p, r.uniform(0, TAU)))
     stoopers = seat_people(r, [(V(sx * 8.6, r.uniform(0, 40), 0.12), (-sx, 0)) for sx in (-1, 1) for _ in range(5)])
+    # PS2 pass: corner signs, bags, a cart
+    a_, b_ = r.choice(STREETS); sign_post(-9.6, 4.0, a_, b_); trash(r, 9.0, 9.6, 2, 6); EXTRA.append(Birds(r, (-3, 26, 0), 6, spread=2, fly_at=1.0, height=8))
+    cart(7.6, 24.0, r)
     def tick(t, kick, bp):
         for k, (o, u, dx, sp) in enumerate(spray):
             tt = (u + t * 0.9 * sp) % 1.0; v = V(-4.5 * sp, dx * 3, 3.2 * sp)
@@ -1386,11 +1442,333 @@ def build_block(r, T):
     return dict(shots=shots, tick=tick, couple=(her, him), sun_az=-100)
 
 
+# ================================================================================================== the PS2 look
+# Dylan (2026-12-16, rejecting the first sample): "low poly PS2 style graphics ... more going on, more high quality".
+# docs/brain/reviews/2026-12-16-nycfeel.md is the checklist. What this pass does to any built scene: hard edges (no bevels,
+# flat shading), textures snapped to texels (procedural noise and bricks read as 16-texel-a-metre pixel art), no bump maps,
+# distance fog in the time of day's haze colour, and sodium street light at night. The picture is drawn at 270 x 480 and
+# blown up 4x with nearest-neighbour by nycfeel_video.py, with a 15-bit colour dither.
+FOG = {'sunset': ((0.95, 0.55, 0.38), 0.010, 0.80), 'night': ((0.13, 0.09, 0.12), 0.012, 0.85), 'snow': ((0.45, 0.47, 0.56), 0.020, 0.9),
+       'fall': ((0.78, 0.74, 0.70), 0.008, 0.75)}
+SNAP = 14.0          # texels a unit
+FOGD = []            # the fog density inputs of every material
+EXTRA = []           # things with tick(t) a scene adds besides its own tick (steam, more walkers, pigeons)
+
+
+def ps2(sc, tname, inside=False):
+    for o in sc.collection.objects:
+        for md in list(getattr(o, 'modifiers', [])):
+            if md.type == 'BEVEL': o.modifiers.remove(md)
+    for me in bpy.data.meshes:
+        if len(me.polygons) and me.polygons[0].use_smooth: me.polygons.foreach_set('use_smooth', [False] * len(me.polygons))
+    col, dens, mx = FOG[tname]
+    if inside: dens *= 0.25
+    for m in bpy.data.materials:
+        if not m.use_nodes or m.get('ps2'): continue
+        m['ps2'] = 1; nt = m.node_tree; L = nt.links.new; N = nt.nodes.new
+        for n in list(nt.nodes):
+            if n.type in ('TEX_NOISE', 'TEX_BRICK', 'TEX_WAVE') and n.inputs['Vector'].is_linked:
+                src = n.inputs['Vector'].links[0].from_socket
+                a = N('ShaderNodeVectorMath'); a.operation = 'SCALE'; a.inputs['Scale'].default_value = SNAP
+                f = N('ShaderNodeVectorMath'); f.operation = 'FLOOR'
+                b = N('ShaderNodeVectorMath'); b.operation = 'SCALE'; b.inputs['Scale'].default_value = 1.0 / SNAP
+                L(src, a.inputs[0]); L(a.outputs['Vector'], f.inputs[0]); L(f.outputs['Vector'], b.inputs[0]); L(b.outputs['Vector'], n.inputs['Vector'])
+            if n.type == 'BSDF_PRINCIPLED' and n.inputs['Normal'].is_linked:
+                nt.links.remove(n.inputs['Normal'].links[0])
+        out = next((n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'), None)
+        if out is None or not out.inputs['Surface'].is_linked: continue
+        surf = out.inputs['Surface'].links[0].from_socket
+        cd = N('ShaderNodeCameraData'); dist = cd.outputs['View Distance'] if 'View Distance' in cd.outputs else cd.outputs['View Z Depth']
+        def op(o_, a_, b_=None):
+            x = N('ShaderNodeMath'); x.operation = o_
+            for k, v in enumerate((a_, b_)):
+                if v is None: continue
+                if isinstance(v, (int, float)): x.inputs[k].default_value = v
+                else: L(v, x.inputs[k])
+            return x.outputs[0]
+        dn = N('ShaderNodeMath'); dn.operation = 'MULTIPLY'; L(op('MAXIMUM', op('SUBTRACT', dist, 6.0), 0.0), dn.inputs[0]); FOGD.append(dn.inputs[1])
+        fac = op('MULTIPLY', op('SUBTRACT', 1.0, op('EXPONENT', dn.outputs[0])), mx)
+        em = N('ShaderNodeEmission'); em.inputs['Color'].default_value = (*col, 1); em.inputs['Strength'].default_value = 1.0
+        mix = N('ShaderNodeMixShader'); L(fac, mix.inputs['Fac']); L(surf, mix.inputs[1]); L(em.outputs[0], mix.inputs[2]); L(mix.outputs[0], out.inputs['Surface'])
+    for d_ in FOGD: d_.default_value = -dens                          # materials are shared between scenes: indoors, thinner haze
+    if tname in ('night', 'snow'):                                    # sodium street light: lamps and their pools go orange
+        for ld, e in LIGHTS:
+            c = ld.color
+            if c[0] > 0.9 and c[2] < 0.6: ld.color = (1.0, 0.52, 0.18); ld.energy *= 1.4
+        for s_, w_ in LAMPS:
+            nd = s_.node
+            if nd.type == 'EMISSION':
+                c = nd.inputs['Color'].default_value
+                if c[0] > 0.9 and 0.6 < c[1] < 0.8 and c[2] < 0.5: nd.inputs['Color'].default_value = (1.0, 0.55, 0.2, 1)
+
+
+# ---- pixel textures: small pictures sampled with nearest filtering, mapped by world position (box projection)
+def _pix_image(kind, seed=7):
+    import numpy as np
+    rs = np.random.RandomState(seed)
+    if kind == 'brick':                                   # 64 x 64 = 8 courses of 4 bricks; ~1.6 m
+        a = np.zeros((64, 64, 3), np.float32)
+        for row in range(8):
+            off = 4 if row % 2 else 0
+            for b in range(5):
+                c = np.array([0.55, 0.26, 0.18]) * rs.uniform(0.75, 1.15) + rs.uniform(-0.04, 0.04, 3)
+                x0 = b * 16 - off; a[row * 8:row * 8 + 8, max(0, x0):max(0, x0 + 16)] = c
+            a[row * 8 + 7, :] = (0.62, 0.58, 0.52)
+            for b in range(5): a[row * 8:row * 8 + 8, (b * 16 - off) % 64] = (0.62, 0.58, 0.52)
+        a *= rs.uniform(0.9, 1.08, (64, 64, 1)); return a
+    if kind == 'sidewalk':                                # 64 x 64 ~ 1.6 m: two slabs, joints, gum, stains
+        a = np.full((64, 64, 3), 0.56, np.float32) + rs.uniform(-0.035, 0.035, (64, 64, 1))
+        a[:, 0] = a[0, :] = a[:, 32] = a[32, :] = 0.36
+        for _ in range(14):
+            y, x = rs.randint(0, 64, 2); a[y, x] = 0.25
+        for _ in range(3):
+            y, x = rs.randint(4, 60, 2); a[y - 2:y + 3, x - 3:x + 3] *= 0.82
+        x, y = rs.randint(8, 56, 2)
+        for k in range(18): y = (y + rs.randint(-1, 2)) % 64; x = (x + 1) % 64; a[y, x] = 0.33
+        return a
+    if kind == 'asphalt':                                 # 64 x 64 ~ 4 m: grain, a crack, a patch
+        a = np.full((64, 64, 3), 0.17, np.float32) + rs.uniform(-0.03, 0.03, (64, 64, 1))
+        a[20:34, 30:50] = 0.12 + rs.uniform(-0.015, 0.015, (14, 20, 1))
+        for c in range(2):
+            x, y = rs.randint(0, 64, 2)
+            for k in range(40): y = (y + rs.randint(-1, 2)) % 64; x = (x + rs.choice([0, 1, 1])) % 64; a[y, x] = 0.07
+        return a
+    if kind == 'tile':                                    # 64 x 64 ~ 1.2 m of white subway tile
+        a = np.full((64, 64, 3), 0.86, np.float32) * np.array([1.0, 0.99, 0.94]) + rs.uniform(-0.03, 0.02, (64, 64, 1))
+        for row in range(16):
+            a[row * 4, :] = 0.55
+            off = 4 if row % 2 else 0
+            for b in range(9): a[row * 4:row * 4 + 4, (b * 8 + off) % 64] = 0.55
+        for _ in range(30):
+            y, x = rs.randint(0, 64, 2); a[y, x] *= 0.8
+        return a
+    raise KeyError(kind)
+
+
+def pix(kind, tint=(1, 1, 1), size=1.6, rough=0.85, wet=False, key=None):
+    key = key or ('pix', kind, tuple(tint), size, rough, wet)
+    if key in _K: return _K[key]
+    import numpy as np
+    a = _pix_image(kind); h, w = a.shape[:2]
+    bi = bpy.data.images.new('pix_' + kind, w, h)
+    rgba = np.concatenate([np.clip(a, 0, 1) ** 2.2, np.ones((h, w, 1), np.float32)], -1)[::-1]
+    bi.pixels.foreach_set(rgba.astype(np.float32).ravel()); bi.pack()
+    m = bpy.data.materials.new('pix'); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes['Principled BSDF']; L = nt.links.new
+    geo = nt.nodes.new('ShaderNodeNewGeometry'); sc_ = nt.nodes.new('ShaderNodeVectorMath'); sc_.operation = 'SCALE'; sc_.inputs['Scale'].default_value = 1.0 / size
+    L(geo.outputs['Position'], sc_.inputs[0])
+    tx = nt.nodes.new('ShaderNodeTexImage'); tx.image = bi; tx.interpolation = 'Closest'; tx.projection = 'BOX'; tx.projection_blend = 0.0
+    L(sc_.outputs['Vector'], tx.inputs['Vector'])
+    mul = nt.nodes.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 1.0
+    L(tx.outputs['Color'], mul.inputs[6]); mul.inputs[7].default_value = (*tint, 1); L(mul.outputs[2], bs.inputs['Base Color'])
+    bs.inputs['Roughness'].default_value = rough
+    if wet:                                               # puddles: big blotches of mirror
+        nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.25; L(geo.outputs['Position'], nz.inputs['Vector'])
+        cr = kit.ramp(nt, [(0.46, (0.7, 0.7, 0.7)), (0.54, (0.05, 0.05, 0.05))]); L(nz.outputs['Fac'], cr.inputs['Fac']); L(cr.outputs['Color'], bs.inputs['Roughness'])
+    _K[key] = m; return m
+
+
+# ================================================================================================== signs and street life
+SHOPS = ['PHARMACY', 'NAILS', 'LAUNDROMAT', '99\u00a2 STORE', 'DELI', 'PIZZA', 'CHECK CASHING', 'BAKERY', 'MEAT MARKET', 'TAQUERIA', 'CELL PHONES', 'BARBER', 'LIQUORS', 'HARDWARE', 'DUMPLINGS', 'FRUIT & VEG']
+STREETS = [('DEKALB AV', 'CARLTON AV'), ('BEDFORD AV', 'N 7 ST'), ('NOSTRAND AV', 'FULTON ST'), ('ATLANTIC AV', 'BOND ST'), ('GRAND ST', 'ROEBLING ST')]
+SIGNCOL = [((255, 255, 255), (190, 30, 30)), ((255, 240, 60), (20, 60, 140)), ((20, 20, 20), (250, 210, 40)), ((255, 255, 255), (20, 120, 70)), ((255, 255, 255), (30, 30, 30)), ((255, 90, 60), (250, 245, 230))]
+_IMG = {}
+FONTS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'fonts')
+
+
+def img_mat(key, draw, size, glow=0.0, alpha=False, interp='Linear'):
+    """A material from a small picture drawn with PIL (`draw(ImageDraw, w, h)`), sampled with nearest filtering:
+    signs read as pixel art, like a PS2 texture."""
+    if ('img', key) in _K: return _K[('img', key)]
+    from PIL import Image, ImageDraw
+    import numpy as np
+    w, h = size; im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); draw(ImageDraw.Draw(im), w, h)
+    bi = bpy.data.images.new('sign', w, h, alpha=True)
+    a = np.asarray(im.transpose(Image.FLIP_TOP_BOTTOM), np.float32) / 255.0; a[..., :3] = a[..., :3] ** 2.2
+    bi.pixels.foreach_set(a.astype(np.float32).ravel()); bi.pack()
+    m = bpy.data.materials.new('sign'); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes['Principled BSDF']
+    tx = nt.nodes.new('ShaderNodeTexImage'); tx.image = bi; tx.interpolation = interp      # signs bilinear, as the PS2 filtered them
+    uv = nt.nodes.new('ShaderNodeTexCoord'); nt.links.new(uv.outputs['UV'], tx.inputs['Vector'])
+    nt.links.new(tx.outputs['Color'], bs.inputs['Base Color']); bs.inputs['Roughness'].default_value = 0.6
+    if glow:
+        nt.links.new(tx.outputs['Color'], bs.inputs['Emission Color']); bs.inputs['Emission Strength'].default_value = glow; GLOW.append((bs.inputs['Emission Strength'], glow))
+    if alpha:
+        nt.links.new(tx.outputs['Alpha'], bs.inputs['Alpha'])
+        if hasattr(m, 'blend_method'): m.blend_method = 'CLIP'
+    _K[('img', key)] = m; return m
+
+
+def quad(mat, loc, w, h, face_dir=(0, -1), parent=None):
+    """A flat picture w x h (metres) standing at loc, its front looking along face_dir (x, y); or lying flat when
+    face_dir is 'up'."""
+    me = bpy.data.meshes.new('q')
+    if face_dir == 'up': vs = [(-w / 2, -h / 2, 0), (w / 2, -h / 2, 0), (w / 2, h / 2, 0), (-w / 2, h / 2, 0)]
+    else: vs = [(-w / 2, 0, -h / 2), (w / 2, 0, -h / 2), (w / 2, 0, h / 2), (-w / 2, 0, h / 2)]
+    me.from_pydata(vs, [], [(0, 1, 2, 3)]); uvl = me.uv_layers.new()
+    for k, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))): uvl.data[k].uv = c
+    me.materials.append(mat)
+    o = bpy.data.objects.new('q', me); bpy.context.scene.collection.objects.link(o); o.parent = parent; o.location = loc
+    if face_dir != 'up': o.rotation_euler = (0, 0, math.atan2(face_dir[0], -face_dir[1]))
+    return o
+
+
+def _font(px, name='Anton-Regular.ttf'):
+    from PIL import ImageFont
+    return ImageFont.truetype(os.path.join(FONTS, name), px)
+
+
+def room_mat(k):
+    """A lit window: a warm room behind blinds or curtains, a lamp, sometimes someone's shape. Mapped across the
+    window box by its generated coordinates (no UVs needed)."""
+    key = ('room_img', k)
+    if key in _K: return _K[key]
+    from PIL import Image, ImageDraw
+    import numpy as np
+    rr = random.Random(k); w, h = 24, 40
+    base = rr.choice([(255, 190, 110), (255, 160, 90), (250, 215, 150), (170, 200, 255), (255, 140, 120)])
+    im = Image.new('RGB', (w, h), base); d = ImageDraw.Draw(im)
+    for y in range(h): d.line((0, y, w, y), fill=tuple(int(c * (0.65 + 0.35 * y / h)) for c in base))
+    kind = rr.choice(['blinds', 'curtain', 'person', 'plant', 'plain'])
+    if kind == 'blinds':
+        for y in range(0, int(h * rr.uniform(0.4, 0.9)), 3): d.line((0, y, w, y), fill=tuple(int(c * 0.6) for c in base))
+    elif kind == 'curtain':
+        cc = rr.choice([(150, 40, 40), (60, 80, 140), (200, 180, 140)]); d.rectangle((0, 0, 6, h), fill=cc); d.rectangle((w - 6, 0, w, h), fill=cc)
+    elif kind == 'person':
+        x = rr.randint(6, 16); d.ellipse((x, 12, x + 6, 18), fill=(40, 25, 20)); d.rectangle((x - 2, 18, x + 8, h), fill=(40, 25, 20))
+    elif kind == 'plant':
+        d.ellipse((2, h - 14, 12, h - 4), fill=(40, 90, 40)); d.rectangle((5, h - 5, 9, h), fill=(120, 60, 30))
+    d.rectangle((0, h - 2, w, h), fill=(230, 225, 215))
+    a = np.asarray(im.transpose(Image.FLIP_TOP_BOTTOM), np.float32) / 255.0
+    bi = bpy.data.images.new('room', w, h); rgba = np.concatenate([a ** 2.2, np.ones((h, w, 1), np.float32)], -1)
+    bi.pixels.foreach_set(rgba.astype(np.float32).ravel()); bi.pack()
+    m = bpy.data.materials.new('room'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); L = nt.links.new
+    out = nt.nodes.new('ShaderNodeOutputMaterial'); em = nt.nodes.new('ShaderNodeEmission')
+    tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); cb = nt.nodes.new('ShaderNodeCombineXYZ')
+    L(tc.outputs['Generated'], sp.inputs[0]); L(sp.outputs['X'], cb.inputs[0]); L(sp.outputs['Z'], cb.inputs[1])
+    tx = nt.nodes.new('ShaderNodeTexImage'); tx.image = bi; tx.interpolation = 'Closest'; L(cb.outputs[0], tx.inputs['Vector'])
+    L(tx.outputs['Color'], em.inputs['Color']); em.inputs['Strength'].default_value = 1.0; L(em.outputs[0], out.inputs['Surface'])
+    GLOW.append((em.inputs['Strength'], 0.55)); _K[key] = m; return m
+
+
+def text_sign(text, fg, bg, size=(128, 32), font='Anton-Regular.ttf', glow=0.0, border=None):
+    def draw(d, w, h):
+        d.rectangle((0, 0, w, h), fill=bg)
+        if border: d.rectangle((1, 1, w - 2, h - 2), outline=border, width=2)
+        px = int(h * 0.78); f = _font(px, font)
+        while f.getlength(text) > w - 8 and px > 6: px -= 1; f = _font(px, font)
+        bb = d.textbbox((0, 0), text, font=f)
+        d.text(((w - (bb[2] - bb[0])) / 2 - bb[0], (h - (bb[3] - bb[1])) / 2 - bb[1]), text, font=f, fill=fg)
+    return img_mat(('txt', text, fg, bg, size, glow), draw, size, glow)
+
+
+LINES_ = {'L': (167, 169, 172), 'G': (108, 190, 69), '7': (185, 51, 173), 'A': (0, 57, 166), 'Q': (252, 204, 10), 'F': (255, 99, 25),
+          '4': (0, 147, 60), '2': (238, 53, 46), 'J': (153, 102, 51), 'C': (0, 57, 166), 'N': (252, 204, 10), '1': (238, 53, 46)}
+
+
+def station_sign(name, bullets, size=(192, 36)):
+    """The black station sign: the stop's name in white and the lines' coloured bullets."""
+    def draw(d, w, h):
+        d.rectangle((0, 0, w, h), fill=(16, 16, 18)); d.line((0, 5, w, 5), fill=(235, 235, 235), width=2)
+        f = _font(int(h * 0.62), 'Anton-Regular.ttf')                         # heavy: thin strokes vanish at 270 px
+        d.text((5, h * 0.08), name, font=f, fill=(245, 245, 245))
+        x = w - 6 - len(bullets) * (h * 0.62)
+        for b in bullets:
+            r_ = h * 0.27; cx = x + r_; cy = h * 0.55; c = LINES_.get(b, (200, 200, 200))
+            d.ellipse((cx - r_, cy - r_, cx + r_, cy + r_), fill=c)
+            fb = _font(int(h * 0.42), 'Figtree.ttf' if False else 'BarlowCondensed-Medium.ttf'); bb = d.textbbox((0, 0), b, font=fb)
+            d.text((cx - (bb[2] - bb[0]) / 2 - bb[0], cy - (bb[3] - bb[1]) / 2 - bb[1]), b, font=fb, fill=(20, 20, 20) if c[0] > 240 and c[1] > 180 else (255, 255, 255))
+            x += h * 0.62
+    return img_mat(('stn', name, tuple(bullets), size), draw, size, 0.6)
+
+
+def bullet(b, size=32):
+    def draw(d, w, h):
+        c = LINES_.get(b, (200, 200, 200)); d.ellipse((1, 1, w - 2, h - 2), fill=c)
+        f = _font(int(h * 0.7), 'BarlowCondensed-Medium.ttf'); bb = d.textbbox((0, 0), b, font=f)
+        d.text(((w - (bb[2] - bb[0])) / 2 - bb[0], (h - (bb[3] - bb[1])) / 2 - bb[1]), b, font=f, fill=(20, 20, 20) if c[0] > 240 and c[1] > 180 else (255, 255, 255))
+    return img_mat(('bul', b, size), draw, (size, size), 1.2, alpha=True)
+
+
+def street_sign(name):
+    return text_sign(name, (255, 255, 255), (20, 110, 60), (128, 26), border=(255, 255, 255))
+
+
+def sign_post(x, y, a, b):
+    """The corner pole with the two green street-name blades."""
+    iron = plain((0.15, 0.25, 0.18), rough=0.5); obj('cyl', iron, None, loc=(x, y, 1.9), scale=(0.05, 0.05, 3.8), verts=6)
+    quad(street_sign(a), (x, y - 0.03, 3.55), 1.4, 0.26, (0, -1)); quad(street_sign(a), (x, y + 0.03, 3.55), 1.4, 0.26, (0, 1))
+    quad(street_sign(b), (x - 0.03, y, 3.85), 1.4, 0.26, (-1, 0)); quad(street_sign(b), (x + 0.03, y, 3.85), 1.4, 0.26, (1, 0))
+
+
+class Steam:
+    """White steam out of a manhole or an orange-and-white stack: puffs that rise, swell and thin out."""
+
+    def __init__(self, r, at, n=14, stack=True):
+        m = plain((0.92, 0.92, 0.95), rough=1.0, emit=0.15, key=('steam',))
+        self.at = Vector(at); self.items = []
+        if stack:
+            for k in range(4):
+                obj('cyl', plain((0.95, 0.45, 0.1) if k % 2 == 0 else (0.95, 0.95, 0.95), rough=0.6), None, loc=self.at + V(0, 0, 0.25 + 0.5 * k), scale=(0.32, 0.32, 0.5), verts=8)
+            self.at = self.at + V(0, 0, 2.0)
+        else: obj('cyl', plain((0.12, 0.12, 0.12), rough=0.5), None, loc=self.at + V(0, 0, 0.01), scale=(0.45, 0.45, 0.02), verts=10)
+        for k in range(n): self.items.append((obj('ball', m, None, seg=7, rings=5), k / n, r.uniform(-0.3, 0.3), r.uniform(0, TAU)))
+
+    def tick(self, t):
+        for o, u0, dx, ph in self.items:
+            u = (u0 + t * 0.22) % 1.0
+            o.location = self.at + V(dx + 0.6 * u * math.sin(ph + t * 0.4), 0.4 * u * math.cos(ph), 4.5 * u)
+            sz = 0.25 + 1.1 * u * (1 - 0.5 * u); o.scale = (sz, sz, sz * 0.8)
+            o.hide_render = u > 0.92
+
+
+def trash(r, x0, x1, y, n=8):
+    bag = plain((0.03, 0.03, 0.035), rough=0.25, spec=0.9, key=('bag',)); bag2 = plain((0.35, 0.33, 0.3), rough=0.6, key=('bag2',))
+    for k in range(n):
+        x = r.uniform(x0, x1); s_ = r.uniform(0.35, 0.55)
+        obj('ball', bag if r.random() < 0.8 else bag2, None, loc=(x, y + r.uniform(-0.3, 0.3), s_ * 0.7), scale=(s_, s_ * 0.9, s_ * 0.75), rot=(0, 0, r.uniform(0, 3)), seg=7, rings=5)
+
+
+def hydrant(x, y):
+    red = plain((0.8, 0.12, 0.06), rough=0.4); obj('cyl', red, None, loc=(x, y, 0.35), scale=(0.15, 0.15, 0.7), verts=8)
+    obj('ball', red, None, loc=(x, y, 0.72), scale=(0.16, 0.16, 0.12), seg=8, rings=4); obj('cyl', red, None, loc=(x, y, 0.45), scale=(0.07, 0.07, 0.42), rot=(math.pi / 2, 0, 0), verts=6)
+
+
+def shed(x0, x1, y, h=3.2, depth=2.4, lit=True):
+    """A sidewalk shed (the scaffolding over half of every block): dark green plywood on posts, lights underneath."""
+    g = plain((0.12, 0.22, 0.16), rough=0.7, key=('shed',)); post = plain((0.1, 0.12, 0.1), rough=0.5)
+    obj('box', g, None, loc=((x0 + x1) / 2, y, h), scale=(x1 - x0, depth, 0.15), bevel=0.0)
+    obj('box', g, None, loc=((x0 + x1) / 2, y - depth / 2, h + 0.5), scale=(x1 - x0, 0.06, 1.0), bevel=0.0)
+    x = x0
+    while x <= x1 + 0.01:
+        for dy in (-depth / 2 + 0.1, depth / 2 - 0.1): obj('box', post, None, loc=(x, y + dy, h / 2), scale=(0.1, 0.1, h), bevel=0.0)
+        x += 2.4
+    if lit:
+        for k in range(int((x1 - x0) / 3)): obj('box', glow_mat((1.0, 0.95, 0.85), 6.0, key='shedl', lamp=True), None, loc=(x0 + 1.5 + 3 * k, y, h - 0.09), scale=(0.6, 0.12, 0.03), bevel=0.0)
+
+
+def cart(x, y, r):
+    """A hot dog cart under a striped umbrella, its vendor."""
+    steel = plain((0.75, 0.76, 0.78), rough=0.25, spec=0.8)
+    obj('box', steel, None, loc=(x, y, 0.75), scale=(1.8, 0.9, 0.9), bevel=0.0)
+    for sx in (-1, 1): obj('cyl', plain((0.08, 0.08, 0.08)), None, loc=(x + sx * 0.6, y - 0.46, 0.25), scale=(0.25, 0.25, 0.08), rot=(math.pi / 2, 0, 0), verts=10)
+    quad(text_sign('HOT DOGS', (255, 230, 40), (200, 25, 20), (128, 32)), (x, y - 0.46, 0.85), 1.6, 0.4, (0, -1))
+    obj('cyl', steel, None, loc=(x, y, 1.9), scale=(0.03, 0.03, 2.2), verts=6)
+    for k in range(8):
+        a = k * TAU / 8
+        obj('cone', plain((0.95, 0.75, 0.1) if k % 2 else (0.15, 0.35, 0.75), rough=0.6), None, loc=(x + 0.55 * math.cos(a), y + 0.55 * math.sin(a), 2.9),
+            scale=(0.7, 0.45, 0.35), rot=(0, 0, a + math.pi / 2), verts=3)
+    v = Person(random_look(r), 1.0); v.root.location = (x + 0.3, y + 0.75, 0); face(v.root, (0, -1)); return v
+
+
+def phone(p, k=1):
+    """The arm up, a lit phone in the hand at the face (or at the chest)."""
+    obj('box', glow_mat((0.7, 0.85, 1.0), 3.0, key='phone'), p.hands[k], loc=(0, 0.02, -0.05), scale=(0.07, 0.02, 0.13), bevel=0.0)
+
+
 # ================================================================================================== render
 def clear(sc):
     """Take the last scene's objects away (materials and meshes stay cached for the next one)."""
     for o in list(sc.collection.objects): bpy.data.objects.remove(o, do_unlink=True)
-    LIGHTS.clear()
+    LIGHTS.clear(); EXTRA.clear()
 
 
 def main():
@@ -1424,6 +1802,7 @@ def main():
         if S.get('inside'): sc.world.node_tree.nodes['Background'].inputs[1].default_value *= 0.3
         if T.get('moon') or T.get('snow'):
             pass
+        ps2(sc, tname, S.get('inside', False))
         for m in bpy.data.materials:
             if m.use_nodes: m.cycles.emission_sampling = 'NONE'
         cd = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cd); sc.collection.objects.link(cam); sc.camera = cam; cam.rotation_mode = 'QUATERNION'
@@ -1436,6 +1815,7 @@ def main():
             jb = max([j for j, b in enumerate(beats) if b <= t], default=-1)
             bp = (t - beats[jb]) / max(1e-3, (beats[jb + 1] - beats[jb]) if 0 <= jb < len(beats) - 1 else 0.5) if jb >= 0 else 0.0
             S['tick'](lt, kick, bp)
+            for x_ in EXTRA: x_.tick(lt)
             for mp in WATER: mp.inputs['Location'].default_value = (0.05 * lt, 0.25 * lt, 0.15 * lt)
             u = (t - seg['t0']) / max(1e-3, seg['t1'] - seg['t0']); a = ease(u) * 0.5 + u * 0.5
             frm = shot['frm0'].lerp(shot['frm1'], a); tgt = shot['tgt0'].lerp(shot['tgt1'], a)
