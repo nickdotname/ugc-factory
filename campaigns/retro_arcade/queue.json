@@ -36,12 +36,22 @@
       "first_comment": "track: Won't Be the Same Again. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 2500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-17T12:50:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the wall comes down in time with the song\n🎧 Won't Be the Same Again – @close__quarters #ps2aesthetic #ps2 #retrogaming #liminalspaces #y2k\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -81,7 +91,17 @@
       "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "needle drop, play button, coin in the jukebox\n🎧 Talk – @close__quarters #ps2aesthetic #ps2 #retro #jukebox #walkman\n\nTalk is out now. link in bio to stream it"
       },
