@@ -95,9 +95,9 @@
         {
           "account": "nostalgia_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-56cbdd7d-7b8c-4e5f-8a32-58d5ec2b4bcd",
           "last_error": null,
           "scheduled_for": "2026-12-17T20:47:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "the family computer, after dinner, 2003\n🎧 Prologue: Before – @close__quarters #liminalspaces #dreamcore #liminal #nostalgiacore #weirdcore\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

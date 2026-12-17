@@ -1989,8 +1989,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-56cbdd7d-7b8c-4e5f-8a32-58d5ec2b4bcd",
+      "post_ids": {
+        "nostalgia_ig": "igo-56cbdd7d-7b8c-4e5f-8a32-58d5ec2b4bcd"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
