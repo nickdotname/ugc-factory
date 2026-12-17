@@ -40,9 +40,9 @@
         {
           "account": "nostalgia_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-402ce932-aec5-4498-a02c-fb837e2ca96e",
           "last_error": null,
           "scheduled_for": "2026-12-17T16:12:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "the pool closed years ago. the lights did not\n🎧 Prologue: Before – @close__quarters #liminalspaces #dreamcore #liminal #nostalgiacore #weirdcore\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

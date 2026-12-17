@@ -1915,8 +1915,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-402ce932-aec5-4498-a02c-fb837e2ca96e",
+      "post_ids": {
+        "nostalgia_ig": "igo-402ce932-aec5-4498-a02c-fb837e2ca96e"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
