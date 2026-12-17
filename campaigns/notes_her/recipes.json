@@ -2151,6 +2151,41 @@
    },
    "lyrics_proven": true,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_notes_her_644455.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "notes_her",
+   "seed": 644455,
+   "window": [
+    41.19,
+    49.87
+   ],
+   "plan": {
+    "caption": "my aesthetic is \"has five water bottles and drinks none of them\"",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "h045",
+    "kind": "friend",
+    "look": "blush",
+    "ink": "white",
+    "face": "strong",
+    "set": "card",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.59,
+    "bass": 0.48,
+    "other": 0.72
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -2176,7 +2211,7 @@
    "set": {
     "card": 1.0,
     "poster": 0.0,
-    "block": 0.0
+    "block": 2.0
    }
   }
  },
@@ -2193,8 +2228,6 @@
     "h031",
     "h015",
     "h041",
-    "h016",
-    "h012",
     "h021",
     "h027",
     "h025",
@@ -2206,7 +2239,9 @@
     "h073",
     "h003",
     "h074",
-    "h039"
+    "h039",
+    "h020",
+    "h045"
    ],
    "kind": [
     "song",
