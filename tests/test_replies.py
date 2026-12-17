@@ -173,11 +173,11 @@ def test_model_replies_follow_the_rules():
     assert R.clean_ai("it's Talk by @close__quarters 🎧", song=True)
     assert R.clean_ai("it's Talk by @close__quarters 🎧", song=False) is None
     assert R.clean_ai("#music vibes") is None and R.clean_ai("x" * 200) is None
-    share = sum(R.wants_song(str(i)) for i in range(3000)) / 3000
-    assert 0.28 < share < 0.39
+    assert R.clean_ai("``` ╔══╗ hey ```") is None and R.clean_ai('print("hi")') is None
     p = R.ai_prompt("math_ig", "a cube", "how does this work", "Talk", True)
-    assert "@close__quarters" in p and "Talk" in p and "SKIP" in p
-    assert "@close__quarters" not in R.ai_prompt("math_ig", "", "nice", "Talk", False)
+    assert "SKIP" in p and "@close__quarters" not in p and "right or wrong" in p
+    assert R.song_credit("math_ig", "Talk") == "🎧 Talk by @close__quarters"
+    assert "EDUCATION" in R.song_credit("close_quarters_ig", "Talk")
 
 
 def test_model_replies_are_capped_and_never_instant(tmp_path, monkeypatch):
