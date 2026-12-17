@@ -2,6 +2,9 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-17: retro.vibes.arcade posts listen twice a day (Dylan: "raise to 2 a day"): per_night 2, posts_per_day 3,
+  style_quota {brick: 1, listen: 2}; the look mix covers both videos.
+
 - 2026-12-17: rotation.illusions gets trial reels (accounts.yaml trial_lane; its depth/angle/ghost/sides lanes now count;
   illusion trial_share 0.3). 8 queued posts on ascii.terminal.dreams, what.if.town and rotation.illusions switched to
   trials in the outbox (what.if.town's were booked before its trial lane existed, so none had gone out as trials).
