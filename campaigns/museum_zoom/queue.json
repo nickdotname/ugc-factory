@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T11:08:02.602180Z",
+  "generated_at": "2026-12-17T20:22:46.066638Z",
   "items": [
     {
       "id": "1481a668-4d45-43bc-bc48-36e4197b004d",
@@ -277,63 +277,6 @@
       "last_error": null
     },
     {
-      "id": "3c7fce35-3ca1-45c1-81e2-c9e8675c2cc7",
-      "scheduled_for": "2026-12-17T14:57:00-05:00",
-      "rendered_at": "2026-12-17T11:08:02.602180Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-17/3c7fce35-3ca1-45c1-81e2-c9e8675c2cc7.mp4",
-      "caption": "you never notice this part\n[art] [hidden details] [museum collection] [art history]\n🎧 Subway Maintenance – @close__quarters #arthistory #museum #artdetails #oldart #closerlook",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.75,
-        "anchor_y": 0.326,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "subway_maintenance",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Subway Maintenance by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 13500,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-085ca367-9444-4810-8f70-96b6b197ef90",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T12:12:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "you never notice this part\n[art] [hidden details] [museum collection] [art history]\n🎧 Subway Maintenance – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nlink in bio to stream Subway Maintenance"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "a1d60424-6610-41b3-b8fa-969c0f86db52",
       "scheduled_for": "2026-12-17T15:52:00-05:00",
       "rendered_at": "2026-12-16T15:30:06.189201Z",
@@ -549,63 +492,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "4b267e4d-6867-4ee9-94a6-b1b087d6095e",
-      "scheduled_for": "2026-12-18T14:57:00-05:00",
-      "rendered_at": "2026-12-17T11:08:02.602180Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-17/4b267e4d-6867-4ee9-94a6-b1b087d6095e.mp4",
-      "caption": "look closer than you usually would\nspot the difference · museum · public domain art · puzzle\n🎧 Subway Maintenance – @close__quarters #arthistory #spotthedifference #museum #paintings #publicdomain",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.423,
-        "anchor_y": 0.532,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "subway_maintenance",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Subway Maintenance by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 11500,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5ae4611d-b285-486e-a33c-f133033270d2",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T14:57:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "look closer than you usually would\nspot the difference · museum · public domain art · puzzle\n🎧 Subway Maintenance – @close__quarters #arthistory #spotthedifference #museum #paintings #publicdomain\n\nlink in bio to stream Subway Maintenance"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
