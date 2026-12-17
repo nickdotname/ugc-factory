@@ -340,7 +340,7 @@ def coffee(fr=0):
     HR.turn(h2, 'head', (1, 0, 0), -12)
     for k, (txt, fg, bg) in enumerate((('HERO SANDWICHES', (250, 250, 240), (160, 30, 30)), ('BREAKFAST ALL DAY', (30, 30, 30), (240, 200, 60)), ('COLD BEER  ICE  SODA', (250, 250, 250), (30, 70, 150)))):
         x0 = -2.8 + k * 1.25
-        quad((x0, -3.4, 2.15), (x0 + 1.15, -3.4, 2.15), (x0 + 1.15, -3.4, 2.45), (x0, -3.4, 2.45), mat('sign%d' % k, tex=sign_tex(txt, fg, bg), rough=0.5, emit_k=0.6), name='sign')
+        quad((x0, -3.4, 2.15), (x0 + 1.15, -3.4, 2.15), (x0 + 1.15, -3.4, 2.45), (x0, -3.4, 2.45), mat('sign%d' % k, tex=sign_tex(txt, fg, bg), rough=0.5, emit_k=0.6), uv=((1, 0), (0, 0), (0, 1), (1, 1)), name="sign")
     box((-3.0, -3.5, 0.0), (1.9, -3.4, 2.9), mat('backwall', tex=grime(np.ones((256, 256, 3), np.float32) * np.array((0.78, 0.72, 0.58)), 7, 0.25), rough=0.85), name='backwall')
     box((-2.9, -3.38, 0.9), (-0.2, -3.0, 1.9), mat('grillwall', tex=TX.shelves(12)[..., :3], rough=0.7), name='backshelf')
     for x0, x1, sd in ((0.8, 1.3, 5), (1.45, 1.95, 9)):
@@ -467,7 +467,7 @@ def pizza(fr=0):
     box((-2.2, -3.45, 0.8), (-0.4, -2.6, 1.9), mat('oven', color=(0.35, 0.36, 0.38), rough=0.3, metal=0.6), name='oven')
     quad((-1.9, -2.59, 1.05), (-0.7, -2.59, 1.05), (-0.7, -2.59, 1.35), (-1.9, -2.59, 1.35), mat('ovenmouth', color=(1, 0.5, 0.2), emit=(1.0, 0.45, 0.15), emit_k=6.0), name='ovenmouth')
     for k, (txt, fg, bg) in enumerate((('PLAIN SLICE  2.75', (250, 250, 240), (30, 30, 30)), ('PEPPERONI  3.50', (250, 250, 240), (30, 30, 30)), ('GARLIC KNOTS', (250, 220, 80), (30, 30, 30)))):
-        quad((0.3, -3.44, 2.3 - k * 0.32), (2.2, -3.44, 2.3 - k * 0.32), (2.2, -3.44, 2.58 - k * 0.32), (0.3, -3.44, 2.58 - k * 0.32), mat('menu%d' % k, tex=sign_tex(txt, fg, bg), rough=0.5, emit_k=0.8), name='menu')
+        quad((0.3, -3.44, 2.3 - k * 0.32), (2.2, -3.44, 2.3 - k * 0.32), (2.2, -3.44, 2.58 - k * 0.32), (0.3, -3.44, 2.58 - k * 0.32), mat('menu%d' % k, tex=sign_tex(txt, fg, bg), rough=0.5, emit_k=0.8), uv=((1, 0), (0, 0), (0, 1), (1, 1)), name="menu")
     c2 = dict(name='counterman', male=1, age=48, skin='light', weight=0.7, hair='short', hairc=(40, 34, 30), top='tank', topc=(240, 240, 236), legs='slacks', legc=(40, 40, 46), shoes='leather', beard=True)
     h2 = HR.person(c2, 'counterman', subdiv=0); HR.garment(h2, 'tee', (238, 238, 232), sleeve='short')
     h2.rig.location = (0.9, -2.3, 0.0); h2.rig.rotation_euler = (0, 0, -0.4)
