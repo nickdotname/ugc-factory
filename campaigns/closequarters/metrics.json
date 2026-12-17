@@ -3893,6 +3893,130 @@
         }
       ],
       "metrics_updated_at": "2026-12-15T10:00:04.021000Z"
+    },
+    {
+      "date": "2026-12-17",
+      "scope": "lifetime",
+      "fetched_at": "2026-12-17T06:39:57.239248Z",
+      "window_start": "2026-11-15T00:00:00Z",
+      "window_end": "2026-12-18T00:00:00Z",
+      "service": "tiktok",
+      "metrics": [
+        {
+          "type": "postCount",
+          "name": "Posts",
+          "value": 257.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 809.9699999999999,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 7.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 4818.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 88.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 4.0,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 331.90000000000003,
+          "unit": "count"
+        },
+        {
+          "type": "views",
+          "name": "Video Views",
+          "value": 5413.0,
+          "unit": "count"
+        }
+      ],
+      "metrics_updated_at": null
+    },
+    {
+      "date": "2026-12-17",
+      "scope": "rolling",
+      "fetched_at": "2026-12-17T06:39:57.239248Z",
+      "window_start": "2026-11-17T00:00:00Z",
+      "window_end": "2026-12-17T00:00:00Z",
+      "service": "tiktok",
+      "metrics": [
+        {
+          "type": "postCount",
+          "name": "Posts",
+          "value": 60.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 63.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 5.0,
+          "unit": "count"
+        },
+        {
+          "type": "engagementRate",
+          "name": "Eng. Rate",
+          "value": 3.74,
+          "unit": "percentage"
+        },
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 1818.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 1686.0,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 139.37,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 3.31,
+          "unit": "count"
+        }
+      ],
+      "metrics_updated_at": "2026-12-17T06:10:06.273000Z"
     }
   ]
 }
