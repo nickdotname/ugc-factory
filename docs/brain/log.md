@@ -2,6 +2,10 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-17: OPENAI_API_KEY is set; the first run got 404 from chat/completions for gpt-5-mini, so replies.py tries the
+  Responses API then Chat Completions down gpt-5-mini / gpt-5-nano / gpt-4.1-mini / gpt-4o-mini and keeps the first
+  that answers (logged as "model replies via ...").
+
 - 2026-12-17: replies.py no longer stops every page when the shared IG_TOKEN is refused (it lacks
   instagram_manage_comments): it skips the shared-token pages and still reads/answers the pages on their own tokens
   (8bit.tests, algorithm.races, the notes pages, what.if.town...). Model replies start once OPENAI_API_KEY is set.
