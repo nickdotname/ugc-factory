@@ -604,3 +604,26 @@ cv2 polygons/circles at 1/16 px with antialiasing (crisp at 1080x1920, no new de
   (near-black colours are dropped there). Captions captions/bauhaus.txt (the page's footer and tags).
 - tests/test_bauhaus.py: the programs are short and are the code run; every look draws; cylinders repeat exactly
   every 4 beats and move between beats, not on them; frames are deterministic.
+
+## duel (earth.data.live; built 2026-12-16, target paused until Dylan has seen the sample)
+`studio/duel_video.py` (+ `studio/usmap.py`), from Dylan's @deardataa reference ("Does your state have more X or Y?").
+- **duel mode**: the question with both names as wordmark badges in brand colours (`assets/logos/<key>.png` is used
+  instead when it exists), two chips with a running tally of states won, a tug-of-war bar ("18 of 51"), a US map
+  (Albers equal-area, Alaska at 0.35 scale and Hawaii as insets; DC a dot) whose states pop in on the beats in the
+  colour of the side with more, a ticker under the map with that state's two real counts, and on the last downbeat
+  that leaves ~3 s: "Walgreens wins 26–25", the loser's chip and states greyed, the winner's states pulsing, both
+  national totals under the bar. States with neither (Dollar General/Tree in AK, HI) stay grey.
+- **most mode**: "Which state has the most national parks?": a one-colour ramp (says "total"), states fill in rising
+  order (zero drops out to the page), a top-5 list builds 5th to 1st, the 1st on the reveal downbeat; ties share a row.
+- Data: `studio/data/duel/<id>.json` (`kind`, `question`, `sides` with map colour and badge, `counts` for all 51,
+  `source`, `source_short` shown under the map, `dates`, `checked`). Shipped by hand 2026-12-16: `pharmacy` (CVS vs
+  Walgreens, store locators via github.com/stiles/locations, CVS Feb 2024 / Walgreens Nov 2024, 25–26), `dollar`
+  (Dollar General vs Dollar Tree, Sep / Jun 2024, 36–13), `national_parks` (NPS, checked park by park). The stiles
+  Starbucks and McDonald's scrapes were left out (Starbucks had 0 in Maine and New Hampshire, McDonald's 0 in AK/HI:
+  incomplete). `scripts/fetch_duel_data.py` (workflow `duel-data`, on push of the script, monthly, or by hand)
+  writes coffee, warehouse, pizza, burgers, burgers2, home, groceries, chicken_tacos, big_box from All The Places
+  (CC0) and lighthouses_ski (OSM, ODbL) and quakes_tornadoes (USGS, NOAA SPC); a matchup under its sanity floor is
+  not written.
+- Knobs: `pair` (the data file), `palette` (paper 2, night), `order` (shuffle, sweep west to east, suspense: widest
+  margins first, the close ones one a beat at the end). ~21 s at most; exits 3 under 12 s. polish look `duel`
+  (flat). Captions captions/duel.txt; keywords `duel`. tests/test_duel.py.

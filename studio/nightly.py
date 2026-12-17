@@ -162,6 +162,8 @@ VISUAL['harmo'] = 'harmo_video.py'    # psychedelic.station: a harmonograph (two
 VISUAL['track'] = 'track_video.py'    # earth.data.live: one day of the ISS, its ground track weaving round a turning Earth, a lap a beat
 VISUAL['morph'] = 'morph_video.py'    # fourier.reveal: the same 60 Fourier circles morph one country into the next, a seamless loop
 VISUAL['brick'] = 'brick_video.py'    # retro.vibes.arcade (paused page): a pixel brick breaker, one brick a beat, the song's title behind the wall
+# 2026-12-16 (branch more-formats): new formats, paused targets until Dylan has seen the samples.
+VISUAL['duel'] = 'duel_video.py'    # earth.data.live: "does your state have more X or Y?" (or the most of one thing), a US map filling in on the beats (data: studio/data/duel/)
 
 def lofi_cover(slug, win):
     """How much of a stretch the band's dance footage covers (0..1)."""

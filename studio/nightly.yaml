@@ -192,6 +192,13 @@ targets:
     experiment: true
     per_night: 1
     join: 20
+  # 2026-12-16 (branch more-formats): built from Dylan's references; paused until he has seen the samples.
+  - campaign: earth_data     # studio/duel_video.py: "does your state have more X or Y?", a US map filling in on the beats
+    style: duel
+    experiment: true
+    paused: true
+    per_night: 1
+    join: 22
   - campaign: retro_arcade     # studio/brick_video.py: a pixel brick breaker, one brick a beat
     style: brick
     experiment: true

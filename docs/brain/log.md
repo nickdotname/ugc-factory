@@ -2,6 +2,7 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: **duel** (earth.data.live, built, target paused until Dylan sees the sample): "Does your state have more CVS or Walgreens?" on a US map that fills in on the beats, plus "which state has the most national parks?". Data in studio/data/duel/ (sourced, dated); scripts/fetch_duel_data.py + .github/workflows/duel-data.yml refresh brand counts from All The Places (CC0) and open data (OSM, USGS, NOAA SPC). [[styles]] `duel`.
 - 2026-12-16: **seven new formats live** (Dylan: "All looks good"), one a night each, as experiments (and trials where the page has a lane): strings (physics.bounce.lab), bauhaus (tiny.code.loops), defrag (nostalgia), harmo (psychedelic.station), track (earth.data.live), morph (fourier.reveal), brick (retro.vibes.arcade, unpaused with brick only).
 - 2026-12-16: **experiment board** (`studio/EXPERIMENTS.md`, `studio/experiments.json`, written by learn.py each night): every
   style against the page's other styles in the same lane (trials against trials), median views; winning >= 1.3x, losing
