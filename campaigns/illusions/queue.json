@@ -95,9 +95,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-281b8be7-db1f-4519-87a4-1dcfb551b2e0",
           "last_error": null,
           "scheduled_for": "2026-12-18T12:20:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "your eyes ask the shadow where the ball is. the shadow is lying half the time\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #depthperception #creativecoding #brainteaser\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
