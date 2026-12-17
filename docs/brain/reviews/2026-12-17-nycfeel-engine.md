@@ -81,7 +81,7 @@ montage, its lead freshened by the renderer itself) until Dylan approves the sam
 All eight formats are in studio/nycfeel_video.py; the Blender side (layouts, camera time, POV, dive, dissolves,
 events, neighbourhood streets) is in studio/planet/nycgta.py. Samples (1080x1920, real song audio, ~16-20 s), rendered
 on two cores in 80-200 s each: mission (Bushwick: the last train, and Greenpoint in the first snow: the chopped cheese
-run), cutscene (Bed-Stuy, a stoop), oneplace (Bed-Stuy, a block party from 7pm to midnight, dissolving into rain),
+run), cutscene (Crown Heights, a laundromat: "that dryer is mine"), oneplace (Bed-Stuy, a block party from 7pm to midnight, dissolving into rain),
 pov (Jackson Heights, a slice in hand, then the 7's window), map (Astoria at Christmas, the map diving to the street),
 seasons (Greenpoint, one corner in April, July, October and December), route (Jackson Heights in a blackout, one take
 behind a cab).
@@ -91,7 +91,10 @@ its own (walls, floor, light, its name in the neighbourhood's language, a counte
 CAFE CON LECHE, a cat or none, a coffee machine, plexiglass at night in the Bronx and upper Manhattan, a different
 clerk); the counter's garbled poster words are gone; the shelves are painted cans, bottles, chip bags and cereal boxes;
 the mission's clock runs straight through; the end card sits on a blurred, dimmed frame. The samples were moved off the
-bodega (the last train, the stoop), and the bodega that remains is a different shop.
+bodega (the last train on the M, the laundromat), and the bodega that remains is a different shop. The stoop cutscene
+is off (`CUTSCENE_OFF`) until the stoop has a close two-shot: its corner camera looked up the block and the two
+speakers were specks. The last train keeps to the el's own line (walk under it, track along it, its window), since
+the platform scene is underground.
 
 Still weak: Christmas bulbs read small at 360 x 640; the street blades show mirrored text from behind; a passer-by
 sometimes walks close in front of the follow camera; signal heads stay lit (their glow goes) in a blackout.

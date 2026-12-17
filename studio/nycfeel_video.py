@@ -225,7 +225,7 @@ MONTHS = [('APRIL', 'none', 'rush', None, 'APRIL SHOWERS'), ('JULY', 'heatwave',
 MISSIONS = [
     dict(key='cheese', title='CHOPPED CHEESE RUN', goal='Get to the bodega before the grill shuts off.', done='RUN COMPLETE', pay='-$6.50',
          shots=[('bodega', 'walk'), ('counter', 'two'), ('counter', 'cctv')]),
-    dict(key='lasttrain', title='LAST TRAIN', goal='Make the last {line} home.', done='MADE IT', pay='-$2.90', shots=[('el', 'walk'), ('el', 'corner'), ('train', 'window')]),     # all on the el's own line (the platform scene is underground)
+    dict(key='lasttrain', title='LAST TRAIN', goal='Make the last {line} home.', done='MADE IT', pay='-$2.90', shots=[('el', 'walk'), ('el', 'track'), ('train', 'window')]),     # all on the el's own line (the platform scene is underground)
     dict(key='slice', title='LAST SLICE', goal='Get a slice before they pull the last pie.', done='SLICE SECURED', pay='-$3.50',
          shots=[('avenue', 'chase'), ('pizza', 'two'), ('pizza', 'cctv')]),
     dict(key='laundry', title='LAUNDRY DAY', goal='Get your stuff out before the dryer stops.', done='STILL WARM', pay='-$4.75',
@@ -254,6 +254,7 @@ CUTSCENES = {
     'laundromat': dict(shots=['cctv', 'track', 'cctv'], who=('YOU', 'MRS. K'), scripts=[
         [('MRS. K', 'that dryer is mine'), ('YOU', "it's been done an hour"), ('MRS. K', "and it's still mine."), ('YOU', "...i'll wait.")],
         [('YOU', 'you got quarters?'), ('MRS. K', 'it takes cards now.'), ('YOU', 'since when'), ('MRS. K', 'since you stopped coming.')]]),
+    # the stoop has no close two-shot yet (its corner camera looks up the block): kept here, not drawn (CUTSCENE_OFF)
     'stoop': dict(shots=['corner'], who=('YOU', 'MS. JEAN'), scripts=[
         [('MS. JEAN', "you're home late"), ('YOU', 'missed the last {line}'), ('MS. JEAN', 'again?'), ('YOU', "it's the {line}, ms. jean.")],
         [('YOU', 'you been out here all night?'), ('MS. JEAN', "since '79."), ('YOU', '...fair'), ('MS. JEAN', "sit down. it's nice out.")]]),
@@ -263,6 +264,7 @@ CUTSCENES = {
     'platform': dict(shots=['arrive', 'track'], who=('YOU', 'STRANGER'), scripts=[
         [('STRANGER', 'this one going to the city?'), ('YOU', 'other side. up and over.'), ('STRANGER', "...it's pulling in right now isn't it"), ('YOU', 'yeah.')]]),
 }
+CUTSCENE_OFF = {'stoop'}
 # First person: what's in the hand on the walk, and what the line says.
 POV_LINES = {
     'slice': ['pov: you got the last slice and the {line} is 8 min away', 'pov: $1 slice, {hood}, 2am', 'pov: walking it off in {hood}'],
@@ -486,7 +488,7 @@ class Video:
 
     def _cutscene(self, r):
         """Two people, two or three angles of the same moment (the same layout), letterboxed, subtitles."""
-        ok_s = [s for s in CUTSCENES if any(s in h['scenes'] for h in PL.H.values())]
+        ok_s = [s for s in CUTSCENES if s not in CUTSCENE_OFF and any(s in h['scenes'] for h in PL.H.values())]
         sc = K.pick('talk', ok_s, r)
         h = self._place(r, lambda h: sc in h['scenes'] and (sc != 'platform' or h['stations']))
         tm = self._day(r, ['none', 'firstsnow', 'blackout', 'empty', 'halloween', 'xmas', 'rushhour'])
