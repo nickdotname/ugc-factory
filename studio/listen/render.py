@@ -28,7 +28,7 @@ def setup(w, h):
     sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
     sc.render.threads_mode = 'AUTO'
     wd = bpy.data.worlds.new('w'); sc.world = wd; wd.use_nodes = True
-    cd = bpy.data.cameras.new('cam'); cd.clip_start = 0.03; cd.clip_end = 200; cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 24
+    cd = bpy.data.cameras.new('cam'); cd.clip_start = 0.03; cd.clip_end = 1200; cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 24
     cam = bpy.data.objects.new('cam', cd); sc.collection.objects.link(cam); sc.camera = cam; cam.rotation_mode = 'QUATERNION'
     return sc, wd, cam, cd
 
@@ -60,7 +60,7 @@ def main(plan_path, out):
         if cur is not sec['set']:
             bg.inputs['Color'].default_value = (*lin(st.kit.fog_col), 1); cur = sec['set']
         dur = (sec['end'] - sec['start']) / P['fps']; t = (i - sec['start']) / P['fps']; u = t / max(1e-6, dur)
-        feat = dict(kick=F['kick'][i], rms=F['rms'][i], beat=F['beat'][i], bands=F['bands'][i], t=t, u=u, dur=dur, gt=i / P['fps'], shot=sec.get('shot', 0))
+        feat = dict(kick=F['kick'][i], rms=F['rms'][i], beat=F['beat'][i], bands=F['bands'][i], t=t, u=u, dur=dur, gt=i / P['fps'], shot=sec.get('shot', 0), wide=sec.get('wide', 1.0))
         loc, tgt, lens = st.camera(feat)
         loc = Vector(loc); tgt = Vector(tgt)
         q = 0.006                                                                 # the camera snaps to a coarse grid: slow moves step
