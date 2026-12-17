@@ -154,9 +154,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6edcfe29-5c99-46c9-897b-21283821651b",
           "last_error": null,
           "scheduled_for": "2026-12-18T16:20:00-05:00"
         }
@@ -165,7 +165,7 @@
         "instagram": "the person next to you might be seeing it differently right now\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
