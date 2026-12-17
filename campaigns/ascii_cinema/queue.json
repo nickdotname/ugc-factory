@@ -36,7 +36,17 @@
       "first_comment": "🎧 Talk – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 13000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "cinema_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "pick a half before it starts switching\n🎧 Talk – @close__quarters #asciiart #textart #creativecoding #generativeart #rhythm\n\nstream Talk: link in bio"
       },
@@ -83,12 +93,22 @@
         "kw": "none"
       },
       "cover_at_ms": 6500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "cinema_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-7d4ed5cf-f752-4a59-8369-6c98c1d3c2f6",
+          "last_error": null,
+          "scheduled_for": "2026-12-17T19:25:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "cover art in ASCII, the code is underneath\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

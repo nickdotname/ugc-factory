@@ -7,7 +7,7 @@ trend's line at the top (studio/postcard_video.py).
     CQ_WINDOW=t0,t1 python studio/postcard_render.py SONG_DIR SEED OUT.mp4
 
 Only moments that passed a frame check are drawn (READY); the others stay out until they do. Each moment renders at
-540x960, 12 samples (CQ_PC_W/H) and is interpolated to 24 fps and scaled up by postcard_video.
+432x768, 8 samples, denoised (CQ_PC_W/H, CQ_PC_SAMPLES; 540x960 at 12 took 67 min a video on the runner) and is interpolated to 24 fps and scaled up by postcard_video.
 """
 import json, os, random, shutil, subprocess, sys, tempfile
 
@@ -33,13 +33,13 @@ def main():
     if not os.path.exists(os.path.join(data, '3dobjs', 'base.obj')):     # the MakeHuman meshes the people are built from (CC0)
         subprocess.run([sys.executable, os.path.join(HERE, 'planet', 'mhdata.py')], check=True)   # 2026-12-17: the first runner render had none
     tmp = tempfile.mkdtemp(prefix='pcr_')
-    env = dict(os.environ, CQ_PC_W=os.environ.get('CQ_PC_W', '540'), CQ_PC_H=os.environ.get('CQ_PC_H', '960'))
+    env = dict(os.environ, CQ_PC_W=os.environ.get('CQ_PC_W', '432'), CQ_PC_H=os.environ.get('CQ_PC_H', '768'))   # 540x960 until 2026-12-17: one video took 67 min on the runner
     env.pop('CQ_KNOBS', None)
     dirs = []
     for i, m in enumerate(shots):
         d = os.path.join(tmp, m)
         r = subprocess.run([sys.executable, os.path.join(HERE, 'planet', 'moments.py'), m, d, '--knobs',
-                            json.dumps({'samples': 12, 'seed': seed * 31 + i})], env=env, capture_output=True, text=True)
+                            json.dumps({'samples': int(os.environ.get('CQ_PC_SAMPLES', '8')), 'seed': seed * 31 + i})], env=env, capture_output=True, text=True)
         if r.returncode or not os.path.exists(os.path.join(d, 'shot.json')):
             print('moment %s failed: %s' % (m, (r.stderr or r.stdout)[-600:]), file=sys.stderr); continue
         dirs.append(d)
