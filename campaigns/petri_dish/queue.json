@@ -325,9 +325,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-01b51b5b-50bb-4687-b09e-1cfa75278ad5",
           "last_error": null,
           "scheduled_for": "2026-12-17T22:10:40-05:00"
         }
@@ -336,7 +336,7 @@
         "instagram": "simulated grain by grain. nothing here is real except the music\n[oddly satisfying] [satisfying video] [simulation] [generative art]\n🎧 Notta Problem – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
