@@ -42,9 +42,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f0e7d16c-752f-4ac7-8fd3-a2032d076df9",
           "last_error": null,
           "scheduled_for": "2026-12-17T14:25:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "it starts muffled on purpose: the filter opens with every ring it clears\n🎧 Prologue: Before – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
