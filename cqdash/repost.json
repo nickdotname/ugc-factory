@@ -32,8 +32,8 @@
    "what": "flow",
    "posted": "2026-12-16T21:06:57.326115Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-16/c4799d62-a4ba-4daa-a593-793e8699e1ed.mp4",
-   "score": 128.1,
-   "views": 1614,
+   "score": 128.2,
+   "views": 1625,
    "shares": 2,
    "saves": 24
   },
@@ -44,8 +44,8 @@
    "what": "kaleido",
    "posted": "2026-12-16T22:42:41.328035Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/f21d9435-80b4-4148-9e52-bffe33c214f3.mp4",
-   "score": 52.2,
-   "views": 424,
+   "score": 52.9,
+   "views": 489,
    "shares": 2,
    "saves": 8
   },
@@ -57,7 +57,7 @@
    "posted": "2026-12-17T03:22:11.207634Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-16/ca7687e2-e01f-483a-916b-b466331e2ae4.mp4",
    "score": 50.0,
-   "views": 1397,
+   "views": 1403,
    "shares": 1,
    "saves": 7
   },
@@ -69,9 +69,21 @@
    "posted": "2026-12-17T00:17:48.507516Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-16/7733a396-2983-43b2-8585-369ad0050f4d.mp4",
    "score": 48.9,
-   "views": 1692,
+   "views": 1694,
    "shares": 1,
    "saves": 6
+  },
+  {
+   "handle": "tiny.code.loops",
+   "song": "Talk",
+   "style": "tinycode",
+   "what": "rose",
+   "posted": "2026-12-16T19:31:42.800162Z",
+   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-16/d6e804e9-73b9-4c24-b817-6468e93b87f4.mp4",
+   "score": 42.4,
+   "views": 639,
+   "shares": 2,
+   "saves": 5
   },
   {
    "handle": "eye.trick.lab",
@@ -84,18 +96,6 @@
    "views": 1730,
    "shares": 1,
    "saves": 3
-  },
-  {
-   "handle": "tiny.code.loops",
-   "song": "Won't Be the Same Again",
-   "style": "tinycode",
-   "what": "attractor",
-   "posted": "2026-12-17T01:51:56.094022Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-16/1583ea93-a7ce-4b4d-9d43-5ecaed7a7fb4.mp4",
-   "score": 32.8,
-   "views": 480,
-   "shares": 0,
-   "saves": 7
   }
  ]
 }
