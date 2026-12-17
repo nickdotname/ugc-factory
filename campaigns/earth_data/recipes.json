@@ -120,6 +120,33 @@
     "both",
     "none"
    ]
+  },
+  "duel": {
+   "pair": [
+    "big_box",
+    "burgers2",
+    "dollar",
+    "national_parks",
+    "pharmacy",
+    "pizza",
+    "quakes_tornadoes",
+    "warehouse"
+   ],
+   "palette": [
+    "paper",
+    "night"
+   ],
+   "order": [
+    "shuffle",
+    "sweep",
+    "suspense"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
   }
  },
  "nightly": [
@@ -3972,6 +3999,198 @@
    },
    "lyrics_proven": false,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_sides_413525.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "sides",
+   "seed": 413525,
+   "window": [
+    26.21,
+    32.14
+   ],
+   "plan": {
+    "caption": "Evil Close Quarters: pick a side.",
+    "window": [
+     26.53,
+     51.71
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      89
+     ],
+     [
+      "left",
+      89,
+      222
+     ],
+     [
+      "right",
+      222,
+      356
+     ],
+     [
+      "swap2",
+      356,
+      444
+     ],
+     [
+      "swap1",
+      444,
+      489
+     ],
+     [
+      "count",
+      489,
+      533
+     ],
+     [
+      "all",
+      533,
+      756
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "left",
+    "hits": "stems",
+    "lift_db": {
+     "drums": 3.3,
+     "bass": -0.0
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "earth",
+    "palette": "aurora",
+    "egg": "left",
+    "script": "go",
+    "game": "parts",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.68,
+    "bass": 0.77,
+    "other": 0.68
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_track_658589.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "track",
+   "seed": 658589,
+   "window": [
+    162.4,
+    184.87
+   ],
+   "plan": {
+    "caption": "where the space station goes in 24 hours",
+    "lon0": -16.86,
+    "lap_frames": 22.22,
+    "seconds": 13.37
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "rainbow",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.66,
+    "bass": 0.72,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_duel_508607.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "duel",
+   "seed": 508607,
+   "window": [
+    119.28,
+    141.91
+   ],
+   "plan": {
+    "pair": "quakes_tornadoes",
+    "mode": "duel",
+    "reveal": 506,
+    "winner": "tornadoes",
+    "tally": [
+     16,
+     35
+    ],
+    "seconds": 21.0,
+    "source": "Earthquakes: USGS; Tornadoes: NOAA SPC, 2026"
+   },
+   "knobs": {
+    "pair": "quakes_tornadoes",
+    "palette": "night",
+    "order": "shuffle",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.76,
+    "bass": 0.77,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_earth_223118.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "earth",
+   "seed": 223118,
+   "window": [
+    104.55,
+    113.44
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "satellites",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "question",
+    "opener": "none",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.62,
+    "bass": 0.78,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
   }
  ],
  "odds": {
@@ -4008,6 +4227,14 @@
    }
   },
   "track": {
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
+   }
+  },
+  "duel": {
    "credit": {
     "persistent": 2.0,
     "end": 2.0,
@@ -4112,6 +4339,33 @@
    "ink": [
     "rainbow",
     "single"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  },
+  "duel": {
+   "pair": [
+    "big_box",
+    "burgers2",
+    "dollar",
+    "national_parks",
+    "pharmacy",
+    "pizza",
+    "quakes_tornadoes",
+    "warehouse"
+   ],
+   "palette": [
+    "paper",
+    "night"
+   ],
+   "order": [
+    "shuffle",
+    "sweep",
+    "suspense"
    ],
    "credit": [
     "persistent",
