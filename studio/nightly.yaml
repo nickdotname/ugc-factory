@@ -208,8 +208,7 @@ targets:
     per_night: 1
     join: 20
   - campaign: algo_races     # studio/cs_video.py: CS explainers (memory hierarchy, Big-O race, binary search), cairo vectors on the beat
-    style: cs
-    paused: true               # 2026-12-17: samples sent; live once Dylan has seen them
+    style: cs                  # live 2026-12-17 (Dylan saw the samples: "this all looks ready")
     experiment: true
     per_night: 1
     join: 20

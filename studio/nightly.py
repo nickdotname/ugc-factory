@@ -169,7 +169,7 @@ VISUAL['track'] = 'track_video.py'    # earth.data.live: one day of the ISS, its
 VISUAL['morph'] = 'morph_video.py'    # fourier.reveal: the same 60 Fourier circles morph one country into the next, a seamless loop
 VISUAL['brick'] = 'brick_video.py'    # retro.vibes.arcade (paused page): a pixel brick breaker, one brick a beat, the song's title behind the wall
 # 2026-12-16 (branch more-formats): new formats, paused targets until Dylan has seen the samples.
-VISUAL['cs'] = 'cs_video.py'  # algorithm.races (2026-12-17, paused until Dylan has seen the samples): CS explainers drawn with cairo (studio/csviz/)
+VISUAL['cs'] = 'cs_video.py'  # algorithm.races (live 2026-12-17): CS explainers drawn with cairo (studio/csviz/)
 VISUAL['race2'] = 'race2_video.py'  # algorithm.races: two newer races, pi (4 ways to 3.14159) and primes (trial division vs the sieve)
 VISUAL['hose'] = 'hose_video.py'    # rubberhose.radio: our own 1930s rubber-hose band (a drum and a horn player), drawn in code, on the beat
 VISUAL['spot'] = 'spot_video.py'    # zoom.into.art: spot the difference in a public-domain painting (changes made in code, circled on the beats)
