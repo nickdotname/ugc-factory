@@ -13,8 +13,8 @@ on every lamp, headlight and signal, wet-street reflections, haze for a draw dis
 clock, money, the area's name) in our own fonts. All our own 3D (studio/planet/nycgta.py, Cycles, unlit and vertex-lit):
 no game assets, no brands, no real people. The pixel-font line of the trend sits in the upper third.
 
-Knobs (studio/knobs.py): borough (the subject: brooklyn, manhattan, queens, bronx, staten, subway, mixed), time (night,
-sunset), line (the overlay, one of the lines for that borough and time).
+Knobs (studio/knobs.py): borough (the subject: brooklyn, manhattan, queens, bronx, staten, subway, mixed), time (rain, clear, dusk, snow,
+morning, or mixed: dusk into a wet night, shot by shot), line (the overlay, one of the lines for that borough and time).
 Exits 3 (no video) where Blender's Python module is missing.
 """
 import importlib.util, json, math, os, random, shutil, subprocess, sys, tempfile
@@ -30,48 +30,64 @@ W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
 LW, LH = int(os.environ.get('CQ_NYC_W', '360')), int(os.environ.get('CQ_NYC_H', '640'))   # a PS2 frame's pixel density (640 x 448), blown up 3x
 HOLD = 2                           # each picture is held for two frames (15 a second)
 SHOT_SEC = 2.6                     # each scene holds at least this long (whole bars)
-MAX_SEC = 20.0
+MAX_SEC = 24.0
 FONT = os.path.join(REPO, 'fonts', 'DejaVuSansMono-Bold.ttf')   # fonts/LICENSE-DejaVu.txt; drawn at 12 px without smoothing and blown up: a pixel font
 HUD_FONT = os.path.join(REPO, 'fonts', 'BarlowCondensed-Medium.ttf'); AREA_FONT = os.path.join(REPO, 'fonts', 'Fraunces-Italic.ttf')
 
-# The scenes studio/planet/nycgta.py builds: (boroughs, times it works in, shot). tests/test_nycfeel.py checks this table
-# against the @scene lines in nycgta.py.
+# The scenes studio/planet/nycgta.py builds: (boroughs, shots it can be filmed with). tests/test_nycfeel.py checks this
+# table against the @scene lines in nycgta.py. Every scene works at every time of day.
 SCENES = {
-    'avenue':   (('manhattan', 'brooklyn', 'queens', 'bronx', 'mixed'), ('night', 'sunset'), 'chase'),
-    'bridge':   (('brooklyn', 'manhattan', 'mixed'), ('night', 'sunset'), 'walk'),
-    'bodega':   (('brooklyn', 'bronx', 'queens', 'manhattan', 'staten', 'mixed'), ('night', 'sunset'), 'walk'),
-    'el':       (('queens', 'bronx', 'brooklyn', 'subway', 'mixed'), ('night', 'sunset'), 'walk'),
-    'train':    (('queens', 'bronx', 'brooklyn', 'subway', 'staten', 'mixed'), ('night', 'sunset'), 'window'),
-    'platform': (('subway', 'manhattan', 'brooklyn', 'queens', 'bronx', 'mixed'), ('night', 'sunset'), 'arrive'),
-    'block':    (('bronx', 'brooklyn', 'staten', 'queens', 'mixed'), ('night', 'sunset'), 'party'),
+    'avenue':    (('manhattan', 'brooklyn', 'queens', 'bronx', 'mixed'), ('chase', 'cctv', 'corner')),
+    'plaza':     (('manhattan', 'mixed'), ('cctv', 'corner', 'walk')),
+    'bridge':    (('brooklyn', 'manhattan', 'mixed'), ('walk', 'still')),
+    'roof':      (('brooklyn', 'manhattan', 'queens', 'bronx', 'mixed'), ('pan',)),
+    'park':      (('manhattan', 'brooklyn', 'mixed'), ('track', 'walk')),
+    'chinatown': (('manhattan', 'queens', 'brooklyn', 'mixed'), ('walk', 'track')),
+    'bodega':    (('brooklyn', 'bronx', 'queens', 'manhattan', 'staten', 'mixed'), ('walk', 'track', 'corner')),
+    'counter':   (('brooklyn', 'bronx', 'queens', 'manhattan', 'staten', 'mixed'), ('two',)),
+    'el':        (('queens', 'bronx', 'brooklyn', 'subway', 'mixed'), ('walk', 'track', 'corner')),
+    'court':     (('queens', 'bronx', 'brooklyn', 'mixed'), ('courtside', 'cctv')),
+    'block':     (('bronx', 'brooklyn', 'staten', 'queens', 'mixed'), ('party', 'cctv', 'track')),
+    'train':     (('queens', 'bronx', 'brooklyn', 'subway', 'staten', 'mixed'), ('window',)),
+    'platform':  (('subway', 'manhattan', 'brooklyn', 'queens', 'bronx', 'mixed'), ('arrive', 'track')),
 }
-# the order a montage goes in: the big establishing views first, the close and the underground ones later
-ORDER = ['avenue', 'bridge', 'bodega', 'el', 'block', 'train', 'platform']
+# what kind of camera each shot is: a montage never uses the same kind twice in a row and walks behind someone at most twice
+FAMILY = {'chase': 'chase', 'walk': 'walk', 'party': 'walk', 'arrive': 'walk', 'track': 'track', 'cctv': 'high', 'corner': 'low', 'still': 'low',
+          'pan': 'pan', 'two': 'cutscene', 'courtside': 'low', 'window': 'window'}
+# the order a montage goes in: the big establishing views first, then the streets, the close and underground ones last
+ORDER = ['avenue', 'plaza', 'bridge', 'roof', 'park', 'chinatown', 'bodega', 'counter', 'el', 'court', 'block', 'train', 'platform']
 BOROUGHS = ('brooklyn', 'manhattan', 'queens', 'bronx', 'staten', 'subway', 'mixed')
-TIMES = ('night', 'sunset')
+TIMES = ('rain', 'clear', 'dusk', 'snow', 'morning', 'mixed')
+MIXED = ['dusk', 'dusk', 'clear', 'clear', 'rain', 'rain']      # `mixed`: the montage goes from dusk into a wet night
 # the line over every scene (our own; the trend's wording, "must feel like", kept as people write it)
 LINES = {
-    'brooklyn': ['how brooklyn must feel like...', 'how brooklyn feels at golden hour...'],
-    'manhattan': ['how manhattan must feel like...', 'how new york must feel like...'],
-    'queens': ['how queens must feel like...'],
-    'bronx': ['how the bronx must feel like...'],
+    'brooklyn': ['how brooklyn must feel like...', 'how brooklyn must feel at 2am...'],
+    'manhattan': ['how manhattan must feel like...', 'how new york must feel like...', 'how midtown must feel at night...'],
+    'queens': ['how queens must feel like...', 'how queens must feel under the 7...'],
+    'bronx': ['how the bronx must feel like...', 'how the bronx must feel in the summer...'],
     'staten': ['how staten island must feel like...'],
     'subway': ['how the subway must feel at 2am...', 'how the subway must feel like...'],
-    'mixed': ['how new york must feel like...', 'how nyc must feel like...'],
+    'mixed': ['how new york must feel like...', 'how nyc must feel like...', 'how nyc must have felt in 2002...'],
 }
-TIME_LINES = {'night': ['how new york must feel at night...'], 'sunset': []}
-GRADES = {   # the colour filter over the game: night blue-magenta (Vice City), dusk a warm brown haze (San Andreas)
-    'night': dict(gain=1.08, lift=(0.008, 0.002, 0.022), tint=(1.02, 0.95, 1.06), sat=1.14, crush=0.035),
-    'sunset': dict(gain=1.08, lift=(0.06, 0.035, 0.02), tint=(1.08, 0.98, 0.86), sat=1.05, crush=0.04),
+TIME_LINES = {'rain': ['how new york must feel after the rain...', 'how new york must feel at night...'], 'clear': ['how new york must feel at night...'],
+              'dusk': ['how new york must feel at golden hour...'], 'snow': ['how new york must feel in the snow...'],
+              'morning': ['how new york must feel at 6am...'], 'mixed': ['how new york must feel from dusk till 2am...']}
+GRADES = {   # the colour filter over each shot: night blue-magenta (Vice City), dusk a warm brown haze and morning a grey-green
+             # one (San Andreas), snow cold and lifted
+    'rain': dict(gain=1.08, lift=(0.008, 0.002, 0.022), tint=(1.02, 0.95, 1.06), sat=1.14, crush=0.035),
+    'clear': dict(gain=1.1, lift=(0.0, 0.006, 0.02), tint=(0.96, 0.98, 1.08), sat=1.1, crush=0.03),
+    'dusk': dict(gain=1.08, lift=(0.06, 0.035, 0.02), tint=(1.08, 0.98, 0.86), sat=1.05, crush=0.04),
+    'snow': dict(gain=1.05, lift=(0.03, 0.035, 0.05), tint=(0.95, 0.99, 1.08), sat=0.88, crush=0.02),
+    'morning': dict(gain=1.0, lift=(0.03, 0.035, 0.025), tint=(1.0, 1.02, 0.97), sat=0.82, crush=0.03),
 }
+CLOCK = {'dusk': 19 * 60 + 12, 'clear': 22 * 60 + 31, 'rain': 23 * 60 + 41, 'snow': 60 + 20, 'morning': 6 * 60 + 35}
 AREAS = {'brooklyn': 'BROOKLYN', 'manhattan': 'MANHATTAN', 'queens': 'QUEENS', 'bronx': 'THE BRONX', 'staten': 'STATEN ISLAND', 'subway': 'UNDERGROUND', 'mixed': 'NEW YORK'}
 
 
 def lines_for(borough, time):
     out = list(LINES[borough])
     if borough in ('mixed', 'manhattan'): out += TIME_LINES[time]
-    if borough == 'subway' and time != 'night': out = [l for l in out if '2am' not in l]
-    if time != 'sunset': out = [l for l in out if 'golden hour' not in l]
+    if '2am' in ' '.join(out) and time in ('dusk', 'morning'): out = [l for l in out if '2am' not in l]
     return out
 
 
@@ -79,16 +95,28 @@ OFF = set()          # built but kept out of the picker
 
 
 def scenes_for(borough, time):
-    return [s for s in ORDER if s not in OFF and borough in SCENES[s][0] and time in SCENES[s][1]]
+    return [s for s in ORDER if s not in OFF and borough in SCENES[s][0]]
+
+
+def pick_shots(scenes, r):
+    """A camera for each scene: never the same kind twice running, behind-a-walker at most twice a montage."""
+    out, last, walks = [], None, 0
+    for sc in scenes:
+        opts = [s for s in SCENES[sc][1] if FAMILY[s] != last and not (FAMILY[s] == 'walk' and walks >= 2)] or list(SCENES[sc][1])
+        sh = r.choice(opts); out.append(sh); last = FAMILY[sh]; walks += FAMILY[sh] == 'walk'
+    return out
 
 
 class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.seed = seed
         r = random.Random(seed)
-        self.borough = K.pick('borough', list(BOROUGHS), r)
-        self.time = K.pick('time', list(TIMES), r, weights=[3, 1])
-        if self.borough == 'subway' and self.time == 'sunset' and 'time' not in K.FORCED: self.time = 'night'
+        # the lead scene is the subject nightly freshens (nightly.SUBJECT): a page never opens on the same place twice in 3 nights
+        self.lead = K.pick('lead', list(ORDER), r)
+        self.borough = K.pick('borough', [b for b in BOROUGHS if b in SCENES[self.lead][0]], r)
+        if self.lead not in SCENES or self.borough not in SCENES[self.lead][0]: self.lead = scenes_for(self.borough, 'rain')[0]
+        self.time = K.pick('time', list(TIMES), r, weights=[3, 2, 2, 1, 1, 3])
+        if self.time not in TIMES: self.time = 'rain'
         self.line = K.pick('line', lines_for(self.borough, self.time), r)
         if self.line not in lines_for(self.borough, self.time): self.line = lines_for(self.borough, self.time)[0]
         self.song = json.load(open(os.path.join(song_dir, 'song.json')))
@@ -96,15 +124,19 @@ class Video:
         b0 = math.ceil(audio.beat_of_time(self.song, t0) / 4 - 1e-6) * 4; t0 = audio.time_of_beat(self.song, b0)
         per = max(1, math.ceil(SHOT_SEC / bar - 1e-6))                            # bars a scene
         pool = scenes_for(self.borough, self.time)
-        n = max(4, min(5, len(pool), int(MAX_SEC // (per * bar))))
-        # keep the first (establishing) scene, the rest drawn from the pool in the montage's order
-        pick = [pool[0]] + sorted(r.sample(pool[1:], min(n - 1, len(pool) - 1)), key=ORDER.index)
-        if os.environ.get('CQ_NYC_SCENES'): pick = os.environ['CQ_NYC_SCENES'].split(','); n = len(pick)     # a sample with chosen scenes
-        while len(pick) < n: pick.append(pick[len(pick) % len(pool)])          # a short pool shows a scene twice (another moment of it)
+        n = r.randint(4, max(4, min(6, len(pool), int(MAX_SEC // (per * bar)))))        # 4-6 shots
+        # the lead scene first, the rest drawn from the borough's pool in the montage's order
+        first = self.lead; rest = [p_ for p_ in pool if p_ != first]
+        pick = [first] + sorted(r.sample(rest, min(n - 1, len(rest))), key=ORDER.index)
+        shots = pick_shots(pick, r); times = [MIXED[min(k, len(MIXED) - 1)] if self.time == 'mixed' else self.time for k in range(len(pick))]
+        if os.environ.get('CQ_NYC_SCENES'): pick = os.environ['CQ_NYC_SCENES'].split(','); n = len(pick); shots = pick_shots(pick, r); times = [MIXED[min(k, 5)] if self.time == 'mixed' else self.time for k in range(n)]
+        if os.environ.get('CQ_NYC_SHOTS'):                                     # a sample with chosen scene:shot:time
+            trip = [x.split(':') for x in os.environ['CQ_NYC_SHOTS'].split(',')]; pick = [t_[0] for t_ in trip]; shots = [t_[1] for t_ in trip]; times = [t_[2] for t_ in trip]; n = len(pick)
+        while len(pick) < n: pick.append(pick[len(pick) % len(pool)]); shots.append(r.choice(SCENES[pick[-1]][1])); times.append(times[-1])
         self.shots = []
         tb = lambda b: audio.time_of_beat(self.song, b0 + 4 * b) - t0
         for k, sc in enumerate(pick):
-            self.shots.append(dict(scene=sc, shot=SCENES[sc][2], t0=tb(k * per), t1=tb((k + 1) * per), bars=per))
+            self.shots.append(dict(scene=sc, shot=shots[k], time=times[k], t0=tb(k * per), t1=tb((k + 1) * per), bars=per))
         end_t = t0 + tb(n * per)
         self.t0, self.t1 = t0, end_t
         dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', os.path.join(song_dir, 'master.ogg')], capture_output=True, text=True).stdout.strip() or 0)
@@ -122,7 +154,9 @@ class Video:
     def _area(self, scene, r):
         names = {'avenue': ['MIDTOWN', 'HARLEM', 'KIPS BAY', 'CHELSEA', 'DOWNTOWN BROOKLYN', 'JACKSON HEIGHTS'], 'bridge': ['THE BRIDGE', 'DUMBO', 'BROOKLYN HEIGHTS'],
                  'bodega': ['BED-STUY', 'BUSHWICK', 'WASHINGTON HEIGHTS', 'SUNSET PARK', 'MOTT HAVEN', 'ASTORIA'], 'el': ['JACKSON HEIGHTS', 'WOODSIDE', 'BUSHWICK', 'THE GRAND CONCOURSE'],
-                 'train': ['THE ELEVATED', 'QUEENSBORO PLAZA', 'MARCY AV'], 'platform': ['UNDERGROUND', 'DEKALB AV', 'BROADWAY JCT'], 'block': ['THE BLOCK', 'CROWN HEIGHTS', 'THE SOUTH BRONX', 'FLATBUSH']}
+                 'train': ['THE ELEVATED', 'QUEENSBORO PLAZA', 'MARCY AV'], 'platform': ['UNDERGROUND', 'DEKALB AV', 'BROADWAY JCT'], 'block': ['THE BLOCK', 'CROWN HEIGHTS', 'THE SOUTH BRONX', 'FLATBUSH'],
+                 'plaza': ['TIMES SQUARE', 'THE CROSSROADS', 'MIDTOWN'], 'chinatown': ['CHINATOWN', 'FLUSHING', 'SUNSET PARK'], 'court': ['THE COURTS', 'CORONA', 'THE SOUTH BRONX'],
+                 'park': ['THE PARK', 'PROSPECT PARK', 'THE RAMBLE'], 'counter': ['THE BODEGA', 'THE CORNER STORE'], 'roof': ['TAR BEACH', 'THE ROOF', 'HARLEM', 'GREENPOINT']}
         if self.borough == 'manhattan' and scene == 'avenue': return r.choice(['MIDTOWN', 'HARLEM', 'KIPS BAY', 'CHELSEA'])
         return r.choice(names.get(scene, [AREAS[self.borough]]))
 
@@ -163,7 +197,7 @@ class Video:
     # ---- Blender
     def plan(self, frames):
         return dict(w=LW, h=LH, seed=self.seed, samples=int(os.environ.get('CQ_NYC_SAMPLES', '2')), time=self.time,
-                    segments=[dict(scene=s['scene'], shot=s['shot'], t0=s['t0'], t1=s['t1']) for s in self.shots],
+                    segments=[dict(scene=s['scene'], shot=s['shot'], time=s['time'], t0=s['t0'], t1=s['t1']) for s in self.shots],
                     beats=self.beats_t, frames=[dict(i=i, t=i / FPS, kick=float(self.kick[min(i, self.n - 1)])) for i in frames])
 
     def blender(self, frames):
@@ -214,7 +248,7 @@ class Video:
         p = os.path.join(self._tmp, 'f%05d.png' % k); a = np.asarray(Image.open(p).convert('RGB'), np.float32) / 255.0
         info = json.load(open(p[:-4] + '.json'))
         if not self._sheet: os.remove(p); os.remove(p[:-4] + '.json')
-        g = GRADES[self.time]
+        g = GRADES[info.get('time', 'rain') if info.get('time') in GRADES else 'rain']
         for x, y, px, r_, g_, b_, al in info['refl']:                         # wet street: the lights' streaks
             spr, rx, ry = self._streak(px * 0.8)
             self._add(a, spr, x, y + px * 1.2, rx, ry, (r_ * al * 0.42, g_ * al * 0.42, b_ * al * 0.42))
@@ -235,7 +269,25 @@ class Video:
         self._trail = a
         im = Image.fromarray((a * 255 + 0.5).astype(np.uint8))
         big = im.resize((W, H), Image.NEAREST).filter(ImageFilter.GaussianBlur(0.7))
+        big = self._weather(big, k, info)
         self._last = (k, big, info); return big
+
+    def _weather(self, img, k, info):
+        """Rain as slanted streaks, snow as drifting flakes, over the picture (outdoors only)."""
+        tm = info.get('time'); 
+        if info.get('inside') or tm not in ('rain', 'snow'): return img
+        lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); rs = random.Random(1000 + k)
+        if tm == 'rain':
+            for _ in range(260):
+                x, y = rs.uniform(-100, W), rs.uniform(-100, H); L_ = rs.uniform(40, 110)
+                d.line((x, y, x + 0.18 * L_, y + L_), fill=(200, 210, 235, rs.randint(40, 95)), width=2)
+        else:
+            t = k / FPS
+            for j in range(320):
+                r2 = random.Random(j); x0, y0, sp, sz = r2.uniform(0, W), r2.uniform(0, H), r2.uniform(60, 160), r2.uniform(3, 9)
+                y = (y0 + sp * t) % H; x = (x0 + 30 * math.sin(t * 0.8 + j)) % W
+                d.ellipse((x - sz / 2, y - sz / 2, x + sz / 2, y + sz / 2), fill=(240, 244, 255, r2.randint(120, 220)))
+        img = img.convert('RGBA'); img.alpha_composite(lay); return img.convert('RGB')
 
     # ---- the HUD: radar, clock, money, the area's name (our own fonts and drawing; no game's marks)
     def _hud(self, img, i):
@@ -267,7 +319,8 @@ class Video:
         d.ellipse((nxp - 20, nyp - 20, nxp + 20, nyp + 20), fill=(20, 20, 20), outline=(230, 230, 220), width=2)
         f = ImageFont.truetype(HUD_FONT, 34); d.text((nxp, nyp), 'N', font=f, fill=(250, 250, 250), anchor='mm')
         # clock and money, top right
-        mins = (23 * 60 + 41 + int(t)) % (24 * 60) if self.time == 'night' else (19 * 60 + 12 + int(t))
+        sh = self.shots[self.shot_at(t)]
+        mins = (CLOCK.get(sh['time'], 23 * 60) + int(t)) % (24 * 60)
         fc = ImageFont.truetype(HUD_FONT, 92); fm = ImageFont.truetype(HUD_FONT, 76)
         clock = '%02d:%02d' % (mins // 60, mins % 60); money = '$%08d' % (420 + 25 * int(t * 0.8))
         for txt, f_, y, col in ((clock, fc, 70, (236, 230, 214)), (money, fm, 168, (126, 200, 120))):

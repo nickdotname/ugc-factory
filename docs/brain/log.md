@@ -2,6 +2,7 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: **nycfeel live on nyc.daily.aesthetic** (Dylan on the fifth pass: "they're ready to go but make sure to vary these"): target unpaused (experiment, 2 a night), the old `nyc` and nyc_daily's `sides` targets paused, style_quota {nycfeel: 2}. Fifth pass: a planted-foot gait with per-person style, people talking/sitting/waiting/crossing, 13 scenes (plaza, Chinatown, court, park, counter, roof added), 8 camera kinds never repeated back to back, times rain/clear/dusk/snow/morning/mixed, more lines; per video a `lead` scene (the freshened subject), 4-6 shots. See [[reviews/2026-12-16-nycfeel]].
 - 2026-12-16: **nycfeel, fourth pass: old GTA.** Dylan turned down the low-poly look ("Old GTA style", "the graphics themselves are too simple", "should actually look like people and real GTA graphics"). It is now a 2002 PS2 game: unlit vertex-lit textured city (`studio/planet/nycgta.py`, `ps2tex.py`), MakeHuman CC0 peds baked to ~2.3k tris (`peds/`, `peds_bake.py`), coronas, wet reflections, trails, a HUD; 7 gameplay scenes; `studio/planet/nyc.py` removed. Target still paused. See [[reviews/2026-12-16-nycfeel]].
 - 2026-12-16: `listen` is live on retro.vibes.arcade (Dylan: "That one's great! Let's make sure we vary them too"):
   target unpaused (experiment, 1 a night), the page posts 2 a day (style_quota brick 1, listen 1). Variation knobs:

@@ -279,10 +279,10 @@ Classic (`studio/lowpoly_video.py`, the fallback): a "what if" story told in big
 - **tests8 `test: code`** (8bit.tests, weight 6 beside tap's 8): TYPE THE CODE. A keypad and a code; level 1 four digits, each key lit on its beat; level 2 five digits hidden before you start (the empty slot blinks on the beat, the digit shows after it); level 3 eight digits at two a beat. `KEYS n / 17`, then DID YOU GET IN?
 - **notes `set: poster`** (the four text pages, **weight 0: off**): the same thought cut at its heaviest word (`heavy()`): the words before it small, the word itself in capitals as wide as the column, the rest in small spaced capitals. Still one still card on the page's own gradient. Off until Dylan says so (2026-12-01: these pages stay the plain card).
 
-## nycfeel (nyc.daily.aesthetic's replacement format; target paused until Dylan approves the sample)
+## nycfeel (nyc.daily.aesthetic's only format; live 2026-12-16, experiment, 2 a night)
 
-Fourth pass (2026-12-16, "old GTA"): New York as a 2002 PS2 open-world game. The review and its checklist are in
-[[reviews/2026-12-16-nycfeel]] ("Pass 4").
+Fourth and fifth passes (2026-12-16, "old GTA", then variety and walking): New York as a 2002 PS2 open-world game.
+The review and its checklist are in [[reviews/2026-12-16-nycfeel]] ("Pass 4", "Pass 5").
 
 `studio/nycfeel_video.py`, Blender scenes in `studio/planet/nycgta.py`, textures in `studio/planet/ps2tex.py` (numpy/PIL,
 no Blender: `python studio/planet/ps2tex.py /tmp/t.png` draws a sheet of them), people in `studio/planet/peds/`.
@@ -316,13 +316,24 @@ no Blender: `python studio/planet/ps2tex.py /tmp/t.png` draws a sheet of them), 
   worker, student. Clothes, faces and hair are painted into the mesh's own UV layout; hair and coats use MakeHuman's
   helpers. `Ped` poses: walk cycle, idle sway, phone to the ear, wave, dance (on the beat), sit. Credits:
   `studio/planet/peds/CREDITS.md`.
-- **Scenes** (gameplay cameras): `avenue` (a chase cam behind a cab, with a lane change), `bridge` (walking the
-  promenade to the gothic tower, traffic below, Manhattan in the haze), `bodega` (walking a side street to the corner
-  deli), `el` (walking under the elevated, a train going over), `block` (a block party: dancers, DJ, string lights, an
-  open hydrant), `train` (at the window of an el train, riders on the seats), `platform` (a station, a train coming in).
-- Knobs: `borough` picks the pool of scenes, `time` (night, sunset) lights it, `line` is the trend's yellow pixel-font
-  line (now at a quarter of the height, under the HUD clock).
-- Contact sheet: `CQ_WINDOW=30,60 CQ_KNOBS='{"borough":"mixed","time":"night"}' CQ_NYC_SCENES=avenue,bridge,bodega,el,block,train,platform python studio/nycfeel_video.py studio/songs/talk 7 /tmp/s.png --frames 40,180,300,420,540,660,780`.
+- **Scenes** (13, each with one or more shots): `avenue` (chase / cctv / corner), `plaza` (a lit midtown plaza
+  with giant screens: cctv / corner / walk), `bridge` (walk / still), `roof` (two on the parapet, pan), `park` (track /
+  walk), `chinatown` (walk / track), `bodega` (walk / track / corner), `counter` (a cutscene two-shot inside), `el`
+  (walk / track / corner), `court` (a pickup game under the el: courtside / cctv), `block` (party / cctv / track),
+  `train` (window), `platform` (arrive / track). `pick_shots` never puts the same kind of camera (`FAMILY`) twice in a
+  row and uses walk-behind at most twice.
+- **Walk**: `Ped.walk(u)` plants the stance foot (the hip sweeps back at body speed), bends the knee through the
+  swing, bobs and sways the pelvis, counter-rotates the chest, and swings the arms with the elbows. `Ped.gait()` gives
+  each person their own stride, cadence and arm swing; `Walker` walks polylines (corners, crossings). Also `idle`
+  (weight shifts), `talk`, `sit`, `phone`, `wave`, `dance`; `street_life` puts talkers, corner waiters, crossers and
+  stoop sitters about.
+- Knobs: `lead` (the first scene, any of the 13) is the subject nightly freshens (`SUBJECT`), so the page doesn't
+  open on the same place twice in 3 nights; `borough` (one that has the lead) picks the pool the other scenes come
+  from (4-6 shots, 16-24 s of whole bars); `time` (rain, clear, dusk, snow, morning, or mixed = dusk into a wet night
+  shot by shot) lights each shot, sets its grade and the HUD clock, and adds rain streaks or falling snow on snowy
+  ground; `line` is the trend's yellow pixel-font line, drawn from the borough's and the time's bank (at a quarter of
+  the height, under the HUD clock).
+- Contact sheet with chosen shots: `CQ_WINDOW=30,75 CQ_NYC_SHOTS=avenue:chase:dusk,plaza:corner:clear,chinatown:walk:rain,bodega:track:snow python studio/nycfeel_video.py studio/songs/talk 21 /tmp/s.png --frames 50,170,290,410` (scene:shot:time, a shot every ~118 frames).
 - Uses bpy APIs that are the same in 4.x (Actions) and 5.x (here). The view is Standard with no look, so colours are what
   the textures say.
 

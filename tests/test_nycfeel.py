@@ -46,26 +46,36 @@ def test_scene_table_matches_the_builder(NV):
     # read, not imported: nycgta.py needs Blender
     src = (REPO / "studio" / "planet" / "nycgta.py").read_text(encoding="utf-8")
     built = {}
-    for m in re.finditer(r"@scene\('(\w+)', \(([^)]*)\)(?:, times=\(([^)]*)\))?, shots=\(([^)]*)\)\)", src):
+    for m in re.finditer(r"@scene\('(\w+)', \(([^)]*)\), shots=\(([^)]*)\)\)", src):
         names = lambda s: tuple(re.findall(r"'(\w+)'", s or ''))
-        built[m.group(1)] = (names(m.group(2)), names(m.group(3)) or ('night', 'sunset'), names(m.group(4)))
-    built.pop('lineup', None)                                                       # the pedestrians' test stage
-    assert set(built) == set(NV.SCENES) and len(built) >= 6
-    for name, (bor, times, shot) in NV.SCENES.items():
+        built[m.group(1)] = (names(m.group(2)), names(m.group(3)))
+    assert set(built) == set(NV.SCENES) and len(built) >= 12
+    for name, (bor, shots) in NV.SCENES.items():
         assert set(bor) == set(built[name][0]), name
-        assert set(times) == set(built[name][1]), name
-        assert shot in built[name][2], name
-        assert set(bor) <= set(NV.BOROUGHS) and set(times) <= set(NV.TIMES)
-        assert re.search(r"def build_%s\(r, tname\):\n    \"\"\"" % name, src), name
+        assert set(shots) == set(built[name][1]), name
+        assert all(s in NV.FAMILY for s in shots), name
+        assert set(bor) <= set(NV.BOROUGHS)
+        assert re.search(r"def build_%s\(r, tname, shot='\w+'\):\n    \"\"\"" % name, src), name
     assert sorted(NV.ORDER) == sorted(NV.SCENES)
-    for b in NV.BOROUGHS:                                                            # every borough has a montage in every time it offers
-        assert len(NV.scenes_for(b, 'night')) >= 3, b
+    for b in NV.BOROUGHS:                                                            # every borough has a montage
+        assert len(NV.scenes_for(b, 'rain')) >= 3, b
     assert {s for s in NV.SCENES if 'mixed' in NV.SCENES[s][0]} == set(NV.SCENES)   # mixed can show any scene
+    for t in ('rain', 'clear', 'dusk', 'snow', 'morning'):                           # every time has its light and its grade
+        assert "'%s': dict(" % t in src and t in NV.GRADES and t in NV.CLOCK
     # no brands, no words on screens: the builder never writes text into the world
     assert 'body.text' not in src and "'FONT'" not in src and 'TextCurve' not in src
 
 
-@pytest.mark.parametrize("borough,time", [('brooklyn', 'sunset'), ('mixed', 'night'), ('subway', 'night'), ('staten', 'night'), ('manhattan', 'sunset'), ('queens', 'sunset')])
+def test_montages_vary_their_cameras(NV):
+    import random as _r
+    for seed in range(40):
+        r = _r.Random(seed); pool = NV.scenes_for('mixed', 'rain'); sc = r.sample(pool, 5)
+        sh = NV.pick_shots(sc, r); fam = [NV.FAMILY[s] for s in sh]
+        assert all(a != b for a, b in zip(fam, fam[1:])), (sc, sh)                   # never the same kind of camera twice running
+        assert fam.count('walk') <= 2
+
+
+@pytest.mark.parametrize("borough,time", [('brooklyn', 'dusk'), ('mixed', 'rain'), ('subway', 'clear'), ('staten', 'snow'), ('manhattan', 'mixed'), ('queens', 'morning')])
 def test_montage_cuts_on_bars(NV, borough, time):
     v = make(NV, borough, time)
     assert 4 <= len(v.shots) <= 6
@@ -73,7 +83,8 @@ def test_montage_cuts_on_bars(NV, borough, time):
     import beat
     for a, b in zip(v.shots, v.shots[1:]): assert abs(a['t1'] - b['t0']) < 1e-6
     for s in v.shots:
-        assert s['scene'] in NV.scenes_for(v.borough, v.time)
+        assert s['scene'] in NV.scenes_for(v.borough, v.time) and s['shot'] in NV.SCENES[s['scene']][1]
+        assert s['time'] in NV.GRADES
         bt = beat.beat_of_time(v.song, v.t0 + s['t0'])
         assert abs(bt - 4 * round(bt / 4)) < 0.03, (s, bt)                          # every cut on a bar line
         assert s['t1'] - s['t0'] >= NV.SHOT_SEC - 0.05 or s is v.shots[-1]
@@ -89,7 +100,7 @@ def test_lines_fit_and_ask_nothing(NV):
                 seen.add(ln)
                 assert ln.startswith('how ') and ln.endswith('...') and ln == ln.lower(), ln
                 assert not BAIT.search(ln)
-    v = make(NV, 'mixed', 'night', line='how new york must feel at night...')
+    v = make(NV, 'mixed', 'rain', line='how new york must feel at night...')
     for ln in sorted(seen, key=len)[-3:]:
         v.line = ln; v.overlay = v._overlay()
         x0, y0, x1, y1 = v.text_box
@@ -105,13 +116,14 @@ def test_registered():
     # read, not imported: importing studio/nightly.py runs the nightly job
     src = (REPO / "studio" / "nightly.py").read_text(encoding="utf-8")
     assert "VISUAL['nycfeel'] = 'nycfeel_video.py'" in src
-    assert "'nycfeel': 'borough'" in src
+    assert "'nycfeel': 'lead'" in src                                             # the subject nightly freshens
     assert re.search(r"WHOLE = \{[^}]*'nycfeel'", src)
-    assert "'nycfeel': ['borough', 'time', 'line']" in (REPO / "scripts" / "dash_data.py").read_text(encoding="utf-8")
+    assert "'nycfeel': ['lead', 'borough', 'time', 'line']" in (REPO / "scripts" / "dash_data.py").read_text(encoding="utf-8")
     import yaml
     cfg = yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))
     nyc = {t['style']: t for t in cfg['targets'] if t['campaign'] == 'nyc_daily'}
-    assert nyc['nycfeel'].get('paused')                                             # waits for Dylan's yes on the sample
-    assert not nyc['nyc'].get('paused')                                             # the old format runs until the switch
+    assert not nyc['nycfeel'].get('paused') and nyc['nycfeel'].get('experiment')    # live since 2026-12-16 (Dylan: "ready to go")
+    assert nyc['nyc'].get('paused')                                                 # the old formats it replaced
+    assert all(t.get('paused') for t in cfg['targets'] if t['campaign'] == 'nyc_daily' and t['style'] != 'nycfeel')
     camp = yaml.safe_load((REPO / "campaigns" / "nyc_daily" / "config.yaml").read_text(encoding="utf-8"))
     assert camp['selection']['style_quota'] == {'nycfeel': camp['posting']['posts_per_day']}

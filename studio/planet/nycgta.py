@@ -29,9 +29,11 @@ CORONAS = []      # dict(obj, off, col, size, kind): the star sprites the post p
 MOVERS = []       # objects lit per frame (their obj.color), with a probe offset
 TICKS = []        # f(t) called every frame
 STATIC = []       # meshes whose vertex colours are baked once the scene is built
-ENV = dict(amb=np.array([0.3, 0.3, 0.4]), up=np.array([0.2, 0.2, 0.3]), sun=None, fog=(0.1, 0.1, 0.15), f0=20.0, f1=140.0, glow=1.0)
+ENV = dict(amb=np.array([0.3, 0.3, 0.4]), up=np.array([0.2, 0.2, 0.3]), sun=None, fog=(0.1, 0.1, 0.15), f0=20.0, f1=140.0, glow=1.0, lit=0.4, wet=True, snow=False, lampk=1.0)
+ROOFS, STOOPS = [], []   # roofs (lot, top) a camera can stand on; stoops (x, y, z, heading) people can sit on
 _IMG, _MAT = {}, {}
 FOGN = []         # (map range node, fog colour node) of every material, set per scene
+GLOWN = []        # (scale node, strength) of the self-lit part of every lit material, set per shot
 
 
 # ================================================================================================= images, materials
@@ -73,7 +75,7 @@ def mat(key, fn=None, mode='lit', interp='Linear', strength=1.0, img=None):
         lit = mul(mul(tx.outputs['Color'], vc.outputs['Color']), oi.outputs['Color'])
         if mode == 'lit':
             g = N('ShaderNodeMix'); g.data_type = 'RGBA'; L(tx.outputs['Alpha'], g.inputs['Factor']); L(lit, g.inputs[6])
-            L(scale(tx.outputs['Color'], strength * ENV['glow']), g.inputs[7]); col = g.outputs[2]
+            sc_ = scale(tx.outputs['Color'], strength * ENV['glow']); GLOWN.append((sc_.node, strength)); L(sc_, g.inputs[7]); col = g.outputs[2]
         else: col = lit
     elif mode == 'glow':
         col = scale(tx.outputs['Color'], strength)
@@ -108,6 +110,7 @@ def mat(key, fn=None, mode='lit', interp='Linear', strength=1.0, img=None):
 
 def set_fog(col, f0, f1):
     ENV['fog'] = col; ENV['f0'] = f0; ENV['f1'] = f1
+    for n_, k_ in GLOWN: n_.inputs['Scale'].default_value = k_ * ENV['glow']
     for mr, fc in FOGN:
         mr.inputs['From Min'].default_value = f0; mr.inputs['From Max'].default_value = f1; fc.outputs[0].default_value = (*col, 1)
 
@@ -356,27 +359,78 @@ class Ped:
         for b, r in rots.items():
             self.pb[b.replace('_', '.')].rotation_euler = r
 
-    def walk(self, ph, amp=1.0, arms=1.0):
-        s = math.sin(ph); c = math.cos(ph)
-        P = self.pb
-        P['thigh.L'].rotation_euler = (0.42 * amp * s, 0, 0); P['thigh.R'].rotation_euler = (-0.42 * amp * s, 0, 0)
-        P['shin.L'].rotation_euler = (-0.75 * amp * max(0.0, math.sin(ph - 1.3)) - 0.08, 0, 0)
-        P['shin.R'].rotation_euler = (-0.75 * amp * max(0.0, math.sin(ph + math.pi - 1.3)) - 0.08, 0, 0)
-        P['foot.L'].rotation_euler = (0.25 * amp * max(0.0, -s), 0, 0); P['foot.R'].rotation_euler = (0.25 * amp * max(0.0, s), 0, 0)
-        self.arms((-0.38 * arms * s, 0, 0), (0.38 * arms * s, 0, 0))
-        P['forearm.L'].rotation_euler = (0.25 + 0.2 * arms * max(0, -s), 0, 0); P['forearm.R'].rotation_euler = (0.25 + 0.2 * arms * max(0, s), 0, 0)
-        P['spine'].rotation_euler = (0.04, 0.0, 0.06 * amp * s); P['chest'].rotation_euler = (0, 0, -0.08 * amp * s)
-        P['hips'].location = (0, 0, 0.025 * amp * abs(c) - 0.01)
-        P['head'].rotation_euler = (0, 0, 0.04 * s)
+    def gait(self, r=None):
+        """This person's way of walking: stride, cadence, arm swing, bounce, lean (the old walk short and slow, the
+        suit brisk, the kid loose)."""
+        r = r or random.Random(hash((self.name, self.ph)))
+        base = {'oldlady': (1.05, 0.82, 0.45, 0.6, 0.12), 'suit': (1.55, 0.98, 0.8, 0.8, 0.04), 'jogger': (1.6, 1.0, 1.0, 1.0, 0.05),
+                'hoodie': (1.45, 0.9, 1.05, 1.2, 0.03), 'officer': (1.4, 0.86, 0.7, 0.8, 0.0)}.get(self.name, (1.42, 0.92, 0.9, 1.0, 0.03))
+        st, cad, arm, bob, lean = base
+        self.g = dict(stride=st * r.uniform(0.92, 1.08) * self.rig.scale[0], cad=cad * r.uniform(0.92, 1.08), arm=arm * r.uniform(0.85, 1.15),
+                      bob=bob * r.uniform(0.8, 1.2), lean=lean + r.uniform(-0.02, 0.03), swayk=r.uniform(0.7, 1.3))
+        return self.g
+
+    def walk(self, u, arms=1.0):
+        """One stride is u in [0, 1): the left heel strikes at 0, the right at 0.5. Each leg's stance (60%) sweeps the hip
+        back at the speed the body moves, so the planted foot stays put; the swing (40%) brings it through with the knee
+        bent. The pelvis bobs (low at heel strike, high at mid-stance), shifts over the stance foot, turns with the
+        swinging leg and drops on its side; the chest turns against it, the head holds still; arms swing from the
+        shoulder opposite the legs, the elbows bending as they come forward."""
+        g = getattr(self, 'g', None) or self.gait()
+        P = self.pb; L_ = 0.88 * self.rig.scale[0]
+        A = math.asin(min(0.7, 0.3 * g['stride'] / L_))
+        def leg(v):
+            v %= 1.0
+            if v < 0.6:
+                w = v / 0.6; hip = A * (1 - 2 * w); knee = 0.18 * math.sin(math.pi * min(1, w / 0.5)) if w < 0.5 else 0.05 + 0.25 * max(0, (w - 0.75) / 0.25)
+                ank = 0.18 * (1 - w / 0.15) if w < 0.15 else (-0.35 * (w - 0.7) / 0.3 if w > 0.7 else 0.0)
+            else:
+                w = (v - 0.6) / 0.4; e = w * w * (3 - 2 * w); hip = -A + 2 * A * e + 0.08 * math.sin(math.pi * w)
+                knee = 0.3 + 0.85 * math.sin(math.pi * min(1.0, w * 1.15)) * (1 - w) + 0.05; ank = 0.15 * math.sin(math.pi * w)
+            return hip, knee, ank
+        hl, kl, al = leg(u); hr, kr, ar = leg(u + 0.5)
+        P['thigh.L'].rotation_euler = (hl, 0, 0); P['thigh.R'].rotation_euler = (hr, 0, 0)
+        P['shin.L'].rotation_euler = (-kl, 0, 0); P['shin.R'].rotation_euler = (-kr, 0, 0)
+        P['foot.L'].rotation_euler = (al, 0, 0); P['foot.R'].rotation_euler = (ar, 0, 0)
+        c2 = math.cos(4 * math.pi * u); sw = math.sin(2 * math.pi * u)
+        P['hips'].location = (0.018 * g['swayk'] * sw, 0.022 * g['bob'] * (0.5 - 0.5 * c2) - 0.012, 0)
+        yaw = 0.09 * (hl - hr) / max(0.1, 2 * A)
+        P['hips'].rotation_euler = (0, yaw, 0.04 * g['swayk'] * sw)
+        P['spine'].rotation_euler = (g['lean'], -0.6 * yaw, -0.02 * sw)
+        P['chest'].rotation_euler = (0.02, -0.9 * yaw, -0.02 * sw)
+        P['neck'].rotation_euler = (-g['lean'] * 0.5, 0.7 * yaw, 0); P['head'].rotation_euler = (-0.03, 0.6 * yaw, 0.03 * sw)
+        sa = g['arm'] * arms
+        self.arms((-0.55 * sa * (hl / max(0.1, A)) * 0.45, 0, 0.04), (-0.55 * sa * (hr / max(0.1, A)) * 0.45, 0, -0.04))
+        fl = max(0.0, -hl / A); fr = max(0.0, -hr / A)
+        P['forearm.L'].rotation_euler = (0.06 + 0.3 * sa * fl, 0, 0); P['forearm.R'].rotation_euler = (0.06 + 0.3 * sa * fr, 0, 0)
+        for h in ('hand.L', 'hand.R'): P[h].rotation_euler = (0.1, 0, 0)
+
+    def sit(self, t, ph=0.0, step=0.0):
+        """Sitting on a bench or a stoop step (feet `step` metres lower than the seat)."""
+        self.idle(t, ph); P = self.pb
+        P['thigh.L'].rotation_euler = (1.5, 0, 0.08); P['thigh.R'].rotation_euler = (1.5, 0, -0.08)
+        P['shin.L'].rotation_euler = (-1.5 + step, 0, 0); P['shin.R'].rotation_euler = (-1.4 + step, 0, 0)
+        P['hips'].location = (0, -0.44, -0.05); P['spine'].rotation_euler = (0.12, 0, 0)
+        self.arms((0.5, 0, 0.1), (0.5, 0, -0.1)); P['forearm.L'].rotation_euler = (0.9, 0, 0); P['forearm.R'].rotation_euler = (0.9, 0, 0)
+
+    def talk(self, t, ph=0.0):
+        """Standing and talking: weight on one leg, a hand gesturing on the words, the head nodding."""
+        self.idle(t, ph); P = self.pb; k = max(0.0, math.sin(t * 2.3 + ph)) ** 2
+        P['upperarm.R'].rotation_euler = (0.5 + 0.5 * k, 0, self.ARM - 0.2); P['forearm.R'].rotation_euler = (1.0 + 0.4 * math.sin(t * 5 + ph), 0, 0)
+        P['head'].rotation_euler = (0.08 * math.sin(t * 3.1 + ph), 0.1 * math.sin(t * 0.9 + ph), 0)
 
     def idle(self, t, ph=0.0):
-        P = self.pb; s = math.sin(t * 1.3 + ph)
-        for b in ('thigh.L', 'thigh.R', 'shin.L', 'shin.R', 'foot.L', 'foot.R'): P[b].rotation_euler = (0, 0, 0)
-        P['thigh.L'].rotation_euler = (0.05, 0, 0.02 * s); P['spine'].rotation_euler = (0.02, 0.03 * s, 0)
-        self.arms((0.05, 0, 0.03 * s), (0.05, 0, -0.03 * s))
-        P['forearm.L'].rotation_euler = (0.2, 0, 0); P['forearm.R'].rotation_euler = (0.2, 0, 0)
-        P['head'].rotation_euler = (0.05 * math.sin(t * 0.7 + ph), 0, 0.2 * math.sin(t * 0.4 + ph))
-        P['hips'].location = (0, 0, 0)
+        """Standing: the weight shifts from leg to leg every few seconds (that hip out, the other knee loose), a slow
+        breath, the head looking about."""
+        P = self.pb; w = math.sin(t * 0.45 + ph); s = math.sin(t * 1.3 + ph)
+        for b in P.values(): b.rotation_euler = (0, 0, 0)
+        P['hips'].location = (0.025 * w, -0.01 * abs(w), 0); P['hips'].rotation_euler = (0, 0.05 * w, 0.04 * w)
+        P['thigh.L'].rotation_euler = (0.04 + 0.06 * max(0, -w), 0, -0.03 * w); P['thigh.R'].rotation_euler = (0.04 + 0.06 * max(0, w), 0, -0.03 * w)
+        P['shin.L'].rotation_euler = (-0.12 * max(0, -w), 0, 0); P['shin.R'].rotation_euler = (-0.12 * max(0, w), 0, 0)
+        P['spine'].rotation_euler = (0.02 + 0.01 * s, -0.04 * w, -0.03 * w); P['chest'].rotation_euler = (0.01 * s, 0, 0)
+        self.arms((0.06, 0, 0.03 + 0.02 * s), (0.06, 0, -0.03 - 0.02 * s))
+        P['forearm.L'].rotation_euler = (0.25, 0, 0); P['forearm.R'].rotation_euler = (0.25, 0, 0)
+        P['head'].rotation_euler = (0.05 * math.sin(t * 0.7 + ph), 0.35 * math.sin(t * 0.33 + ph) ** 3, 0)
 
     def phone(self, side='R'):
         P = self.pb
@@ -399,18 +453,36 @@ class Ped:
 
 
 class Walker:
-    """A ped walking a straight line a -> b and round again (popping back at the start, the way a game recycles peds)."""
+    """A ped walking a path (a polyline: turning corners, crossing a street) and round again, the way a game recycles
+    its peds. Its speed comes from its own stride x cadence, and the stride phase from the distance walked, so the
+    feet don't skate. It turns smoothly through corners."""
 
-    def __init__(self, ped, a, b, speed=1.35, off=0.0, phone=False):
-        self.p = ped; self.a = Vector(a); self.b = Vector(b); self.v = speed; self.off = off; self.phone = phone
-        d = self.b - self.a; self.L = d.length; self.dir = d.normalized()
+    def __init__(self, ped, a, b=None, speed=None, off=0.0, phone=False, path=None, loop=True):
+        self.p = ped; ped.gait(); self.phone = phone; self.loop = loop
+        pts = [Vector(q) for q in (path or [a, b])]
+        self.pts = pts; self.seg = [(pts[k + 1] - pts[k]).length for k in range(len(pts) - 1)]; self.L = sum(self.seg)
+        g = ped.g
+        if speed: g['cad'] = speed / g['stride']
+        self.v = g['stride'] * g['cad']; self.off = off
+        self.a = pts[0]; self.dir = (pts[1] - pts[0]).normalized()
         self.p.rig.rotation_euler = (0, 0, math.atan2(-self.dir.x, self.dir.y))
         TICKS.append(self.tick)
 
+    def at(self, s):
+        for k, L_ in enumerate(self.seg):
+            if s <= L_ or k == len(self.seg) - 1:
+                d = (self.pts[k + 1] - self.pts[k]).normalized(); return self.pts[k] + d * min(s, L_), d
+            s -= L_
+
     def tick(self, t):
-        s = (self.off + self.v * t) % self.L
-        self.p.rig.location = self.a + self.dir * s
-        self.p.walk(s / 0.72 * math.pi + self.p.ph, arms=0.4 if self.phone else 1.0)
+        s = self.off + self.v * t
+        s = s % self.L if self.loop else min(s, self.L - 1e-3)
+        p, d = self.at(s)
+        d2 = (self.at(min(self.L - 1e-3, s + 1.2))[0] - self.at(max(0.0, s - 1.2))[0])
+        if d2.length > 1e-3: d = d2.normalized()
+        self.dir = d
+        self.p.rig.location = p; self.p.rig.rotation_euler = (0, 0, math.atan2(-d.x, d.y))
+        self.p.walk(s / self.p.g['stride'] + self.p.ph / 6.283, arms=0.45 if self.phone else 1.0)
         if self.phone: self.p.phone()
 
 
@@ -425,13 +497,18 @@ def scene(name, boroughs, times=('night', 'sunset'), shots=('a',)):
 
 def clear():
     for o in list(bpy.context.scene.collection.objects): bpy.data.objects.remove(o, do_unlink=True)
-    for L_ in (LAMPS, CORONAS, MOVERS, TICKS, STATIC): L_.clear()
+    for L_ in (LAMPS, CORONAS, MOVERS, TICKS, STATIC, ROOFS, STOOPS): L_.clear()
 
 
-TIMES = {
-    'night': dict(amb=(0.11, 0.11, 0.17), up=(0.07, 0.07, 0.12), sun=None, fog=(0.068, 0.062, 0.098), sky=((0.012, 0.012, 0.035), (0.045, 0.04, 0.075)), f0=30, f1=150, glow=1.0, lampk=1.0),
-    'sunset': dict(amb=(0.45, 0.36, 0.32), up=(0.22, 0.2, 0.24), sun=((0.75, -0.45, 0.35), (0.75, 0.45, 0.22)), fog=(0.62, 0.42, 0.32), sky=((0.22, 0.22, 0.42), (0.85, 0.52, 0.32)), f0=25, f1=170, glow=0.75, lampk=0.4),
+TIMES = {   # the light of a shot: ambient and sky light baked into the vertices, the sun, the haze, the sky, how many rooms
+            # are lit, the lamps' strength; wet streets reflect the lights, snow covers the ground
+    'rain': dict(amb=(0.11, 0.11, 0.17), up=(0.07, 0.07, 0.12), sun=None, fog=(0.068, 0.062, 0.098), sky=((0.012, 0.012, 0.035), (0.045, 0.04, 0.075)), f0=30, f1=150, glow=1.0, lampk=1.0, lit=0.45, wet=True),
+    'clear': dict(amb=(0.09, 0.1, 0.16), up=(0.08, 0.09, 0.15), sun=None, fog=(0.05, 0.06, 0.1), sky=((0.004, 0.008, 0.03), (0.035, 0.045, 0.085)), f0=55, f1=220, glow=1.0, lampk=1.0, lit=0.5, wet=False),
+    'dusk': dict(amb=(0.45, 0.36, 0.32), up=(0.22, 0.2, 0.24), sun=((0.75, -0.45, 0.35), (0.75, 0.45, 0.22)), fog=(0.62, 0.42, 0.32), sky=((0.22, 0.22, 0.42), (0.85, 0.52, 0.32)), f0=25, f1=170, glow=0.75, lampk=0.45, lit=0.25, wet=False),
+    'snow': dict(amb=(0.2, 0.21, 0.26), up=(0.16, 0.17, 0.22), sun=None, fog=(0.26, 0.27, 0.32), sky=((0.08, 0.085, 0.11), (0.2, 0.21, 0.26)), f0=12, f1=105, glow=1.0, lampk=1.0, lit=0.5, wet=False, snow=True),
+    'morning': dict(amb=(0.5, 0.51, 0.54), up=(0.26, 0.27, 0.3), sun=None, fog=(0.56, 0.57, 0.6), sky=((0.42, 0.44, 0.5), (0.6, 0.61, 0.64)), f0=25, f1=165, glow=0.55, lampk=0.0, lit=0.12, wet=False),
 }
+TIMES['night'] = TIMES['rain']; TIMES['sunset'] = TIMES['dusk']; TIMES['mixed'] = TIMES['rain']
 
 
 def world(T):
@@ -454,6 +531,7 @@ def report(sc, cam, W, H):
     out = []; refl = []
     fwd = cam.matrix_world.to_quaternion() @ Vector((0, 0, -1))
     for c in CORONAS:
+        if ENV['lampk'] == 0 and c['kind'] in ('lamp', 'bulb', 'globe'): continue
         p = (c['obj'].matrix_world @ Vector(c['off'])) if c['obj'] is not None else Vector(c['off'])
         d = p - cp; dist = d.length
         if dist < 0.5 or d.dot(fwd) < 0.3 or dist > ENV['f1'] * 1.1: continue
@@ -490,10 +568,7 @@ def main():
     sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGB'
     sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
     sc.render.threads_mode = 'AUTO'
-    tname = plan.get('time', 'night'); T = TIMES[tname]
-    ENV.update(amb=np.array(T['amb']), up=np.array(T['up']), glow=T['glow'])
-    ENV['sun'] = (np.array(T['sun'][0]) / np.linalg.norm(T['sun'][0]), np.array(T['sun'][1])) if T['sun'] else None
-    sc.world = world(T)
+    ptime = plan.get('time', 'rain')
     seen = {}
     for seg in plan['segments']:
         take = seen.get(seg['scene'], 0); seen[seg['scene']] = take + 1
@@ -501,9 +576,11 @@ def main():
         if not fs: continue
         clear(); tb = time.time()
         r = random.Random('%s-%s-%d' % (plan['seed'], seg['scene'], take))
-        ENV['lampk'] = T['lampk']; ENV.update(amb=np.array(T['amb']), up=np.array(T['up']), glow=T['glow'])
+        tname = seg.get('time', ptime); T = TIMES[tname]
+        ENV.update(amb=np.array(T['amb']), up=np.array(T['up']), glow=T['glow'], lampk=T['lampk'], lit=T['lit'], wet=T['wet'], snow=T.get('snow', False))
         ENV['sun'] = (np.array(T['sun'][0]) / np.linalg.norm(T['sun'][0]), np.array(T['sun'][1])) if T['sun'] else None
-        S = SCENES[seg['scene']]['build'](r, tname)
+        sc.world = world(T)
+        S = SCENES[seg['scene']]['build'](r, tname, seg.get('shot') or SCENES[seg['scene']]['shots'][0])
         set_fog(S.get('fog', T['fog']), S.get('f0', T['f0']), S.get('f1', T['f1']))
         for o in STATIC: bake(o)
         cd = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cd); link(cam); sc.camera = cam
@@ -531,7 +608,7 @@ def main():
             cor, refl = report(sc, cam, W, H)
             fwd = (look - loc); yaw = math.degrees(math.atan2(fwd.x, fwd.y))
             pl = S['player'](lt) if S.get('player') else loc
-            json.dump(dict(coronas=cor, refl=refl, yaw=round(yaw, 2), pos=[round(pl.x, 2), round(pl.y, 2)], area=S.get('area', ''), map=S.get('map', [])),
+            json.dump(dict(coronas=cor, refl=refl if ENV['wet'] else [], yaw=round(yaw, 2), pos=[round(pl.x, 2), round(pl.y, 2)], area=S.get('area', ''), map=S.get('map', []), time=tname, inside=bool(S.get('inside'))),
                       open(os.path.join(outdir, 'f%05d.json' % i), 'w'))
             print('frame', i, seg['scene'], '%.2f s' % (time.time() - t_), flush=True); t_ = time.time()
 
@@ -544,6 +621,15 @@ def light_obj_root(o, root, off):
 
 # ================================================================================================= the city kit
 def M(key, fn, mode='lit', interp='Linear', strength=1.0): return mat(key, fn, mode, interp, strength)
+
+
+def groundm(kind, seed=1):
+    """Street surfaces, under old snow when it snows: asphalt (tyre tracks), sidewalk, roof, planks, court."""
+    sn = ENV['snow']
+    fn = {'asph': lambda: TX.asphalt(seed, wet=ENV['wet']), 'sw': lambda: TX.sidewalk(seed), 'roof': lambda: TX.roof(seed), 'planks': lambda: TX.planks(seed),
+          'court': lambda: TX.court(seed), 'grass': lambda: TX.grass(seed)}[kind]
+    if sn: return M((kind, seed, 'snow'), lambda: TX.snowify(fn(), seed, 0.75 if kind != 'asph' else 0.55, tracks=kind == 'asph'))
+    return M((kind, seed, ENV['wet']), fn)
 def plainm(c, seed=1, noise=0.12): return M(('plain', tuple(c), seed), lambda: TX.plain(c, seed, noise=noise))
 def glowm(c, k=1.0): return M(('glow', tuple(c)), lambda: TX.glow(c), mode='glow', strength=k)
 def metalm(c=(40, 40, 38), rust=0.3): return M(('metal', tuple(c), rust), lambda: TX.metal(3, c, rust))
@@ -558,7 +644,7 @@ def pooled(kind, r, n=3):
 
 
 def facade_m(kind, k, lit):
-    return M(('fac', kind, k), lambda: TX.facade(kind, 100 + 7 * k + hash(kind) % 50, lit=lit))
+    return M(('fac', kind, k, round(lit, 1)), lambda: TX.facade(kind, 100 + 7 * k + hash(kind) % 50, lit=lit))
 
 
 def shop_m(name, k, gate=None):
@@ -618,7 +704,7 @@ def building(mb, L, kind, r, lit=0.35, shops=True, ends=(False, False), name_poo
     nb = max(2, int(round(W / 2.3))); bw = W / nb
     fm = facade_m(fac, pooled(fac, r), lit)
     sw = M(('side', TX.FACADES[fac][0]), lambda: TX.sidewall(5, TX.FACADES[fac][0] if TX.FACADES[fac][0] in TX.WALLS and TX.WALLS[TX.FACADES[fac][0]][1] else 'redbrick'))
-    rf = M('roof', lambda: TX.roof(2)); trim = plainm(cc, 3)
+    rf = groundm('roof', 2); trim = plainm(cc, 3)
     z_up = g + 0.4 if g else 0.0
     # the mass (front left open for the facade quads), ends where they show
     L.box(L.u0, L.u1, 0, depth, 0, top, sw, tile=4.0, faces='lrt', mats={'t': rf})
@@ -679,6 +765,7 @@ def building(mb, L, kind, r, lit=0.35, shops=True, ends=(False, False), name_poo
             L.mb.seg(L.P(u, -3.3, 0.0), L.P(u, -3.3, 1.0), 0.06, rl, n=6)
             for k in range(1, 7): L.mb.seg(L.P(u, -3.3 + k * 0.4, 0.19 * k * 1.1), L.P(u, -3.3 + k * 0.4, 0.19 * k * 1.1 + 0.9), 0.012, rl, n=3)
         L.front(du + 0.2, du + 1.4, zp, zp + 2.6, -0.05, dm, (0, 0, 1, 1))
+        for k in (3, 5, 7): STOOPS.append((L.P(du + 0.8, -3.3 + k * 0.36 + 0.18, 0.19 * (k + 1)), L))
         L.box(du - 0.2, du + 1.8, -0.45, 0.0, zp + 2.6, zp + 2.95, st, faces='fltmr')
         for u in (du - 0.2, du + 1.65): L.box(u, u + 0.15, -0.3, 0.0, zp, zp + 2.6, st, faces='flr')
         lamp(L.P(du + 0.8, -0.6, zp + 2.4), np.array((1.0, 0.8, 0.5)), R=4.0, k=0.6, corona=dict(col=(1, 0.85, 0.6), size=0.4, kind='bulb'))
@@ -748,6 +835,7 @@ def building(mb, L, kind, r, lit=0.35, shops=True, ends=(False, False), name_poo
             water_tower(L.mb, L.P(r.uniform(L.u0 + 2.5, L.u1 - 2.5), r.uniform(6, depth - 3), zt), r)
     if kind == 'low' and r.random() < 0.8:
         billboard(L.mb, L, zt, r)
+    ROOFS.append((L, top, kind, depth))
     return top
 
 
@@ -1110,13 +1198,13 @@ AVE = dict(road=9.0, walk=4.5, block=80.0, cross=12.0)
 AVENUES = ['LEXINGTON AV', '3 AV', '2 AV', 'BROADWAY', '7 AV', '8 AV', 'AMSTERDAM AV', 'FLATBUSH AV', 'BEDFORD AV', 'ATLANTIC AV']
 
 
-def street_grid(r, y0, y1, kinds, lit, names=('3 AV', None), cross_names=None, shops=None, trees=0.5, R=9.0, Wk=4.5, B=80.0, C=12.0, lanes=(-5.4, -1.8, 1.8, 5.4), signals=True, sheds=0.4, subway=0.35):
+def street_grid(r, y0, y1, kinds, lit, names=('3 AV', None), cross_names=None, shops=None, trees=0.5, R=9.0, Wk=4.5, B=80.0, C=12.0, lanes=(-5.4, -1.8, 1.8, 5.4), signals=True, sheds=0.4, subway=0.35, gaps=()):
     """An avenue along y with cross streets every block: road and sidewalks with kerbs, buildings end to end on
     both sides (corners turn the corner), the cross streets' first buildings, lamps, signals, crosswalks, trees,
     hydrants, news boxes, trash, a subway entrance and a shed. Returns the intersections' y and the map lines."""
     R_ = R
     F = R_ + Wk
-    asph = M(('asph', 1), lambda: TX.asphalt(1)); swm = M(('sw', 2), lambda: TX.sidewalk(2)); kb = M('kerb', lambda: TX.kerb(1))
+    asph = groundm('asph', 1); swm = groundm('sw', 2); kb = M('kerb', lambda: TX.kerb(1))
     road = MB(sub=2.0); walk = MB(sub=1.6); bld = MB(sub=3.2); props = MB()
     ys = [c for c in np.arange(math.floor(y0 / B) * B + B / 2, y1 + B, B)]
     road.box((-R_, y0, -0.2), (R_, y1, 0.0), asph, tile=8.0, faces='Z')
@@ -1160,6 +1248,7 @@ def street_grid(r, y0, y1, kinds, lit, names=('3 AV', None), cross_names=None, s
                 if w < 5: break
                 lots.append((u, u + w, kind)); u += w
             if lots: lots[-1] = (lots[-1][0], b1 - Wk, lots[-1][2])
+            lots = [lt for lt in lots if not any(g[0] == sd and lt[0] < g[2] and lt[1] > g[1] for g in gaps)]
             for j, (u0, u1, kind) in enumerate(lots):
                 ends = (j == 0 and k > 0, j == len(lots) - 1 and k < len(ys))
                 building(bld, Lot(bld, F, sd, u0, u1), kind, r, lit=lit, ends=ends, name_pool=shops)
@@ -1238,7 +1327,7 @@ def sidewalk_peds(r, xs, y0, y1, n, phone=0.15, z=0.15):
         p = Ped(r.choice(PED_NAMES), scale=r.uniform(0.95, 1.05))
         blob(p.rig, 0.8, 0.8, 0.5)
         a, b = (y0, y1) if d > 0 else (y1, y0)
-        Walker(p, (x, a, z), (x, b, z), speed=r.uniform(1.1, 1.6), off=r.uniform(0, L_), phone=r.random() < phone)
+        Walker(p, (x, a, z), (x, b, z), off=r.uniform(0, L_), phone=r.random() < phone)
 
 
 class ChaseCam:
@@ -1256,11 +1345,11 @@ class ChaseCam:
         return cam, look
 
 
-@scene('avenue', ('manhattan', 'brooklyn', 'queens', 'bronx', 'mixed'), shots=('chase',))
-def build_avenue(r, tname):
+@scene('avenue', ('manhattan', 'brooklyn', 'queens', 'bronx', 'mixed'), shots=('chase', 'cctv', 'corner'))
+def build_avenue(r, tname, shot='chase'):
     """Chasing a cab up a Manhattan avenue at night: buildings end to end, cross streets every block with their
     signals, traffic on four lanes, parked cars, people both ways on both sidewalks, steam from a stack."""
-    lit = 0.42 if tname == 'night' else 0.22
+    lit = ENV['lit']
     y0, y1 = -40.0, 260.0
     ys, lines = street_grid(r, y0, y1, ['tenement', 'tenement', 'prewar', 'office', 'low', 'tenement', 'prewar'], lit, names=(r.choice(AVENUES), None))
     parked(r, (-7.9, 7.9), y0, y1, ys, AVE['cross'])
@@ -1273,9 +1362,79 @@ def build_avenue(r, tname):
     lc = lambda t: lane_x + (3.6 * ease((t - 1.8) / 1.4) if t > 1.8 else 0.0)
     def tick(t, kick, bp):
         cab.location = (lc(t), ystart + v * t, 0); cab.rotation_euler = (0, 0, -0.12 * math.sin(math.pi * min(1, max(0, (t - 1.8) / 1.4))))
-    cam = ChaseCam(cab, lane_change=lc)
-    area = r.choice(['MIDTOWN', 'MURRAY HILL', 'KIPS BAY', 'HELL\'S KITCHEN', 'HARLEM'])
-    return dict(cam=cam, tick=tick, fov=68, area=area, player=lambda t: cab.location, map=lines)
+    c = [y for y in ys if y > 20][0]
+    street_life(r, ys, 9.0, 13.5, C=12.0, talk=4, wait=8, cross=6, sit=0, y0=c - 70, y1=c + 40)
+    fov = 68
+    if shot == 'cctv':
+        cam = pan_cam((9.0 + 2.5, c - 6 - 4.5, 11.5), (0.0, c + 8, 0.0), (-5.0, c - 2, 0.0)); fov = 62
+    elif shot == 'corner':
+        cam = pan_cam((9.0 + 1.3, c - 6 - 9.0, 0.55), (6.0, c + 40, 7.0), (3.0, c + 55, 15.0)); fov = 76
+    else:
+        cam = ChaseCam(cab, lane_change=lc)
+    return dict(cam=cam, tick=tick, fov=fov, player=lambda t: cab.location, map=lines)
+
+
+def face_to(dx, dy): return math.atan2(-dx, dy)
+
+
+def track_cam(x, y0, v, z, look_dx, lead=1.2, look_z=None, sway=0.04):
+    """Side-tracking: the camera slides along the kerb looking across at the storefronts and the people passing."""
+    def f(t):
+        y = y0 + v * t
+        return Vector((x, y, z + sway * math.sin(t * 1.3))), Vector((x + look_dx, y + lead, look_z if look_z is not None else z - 0.2))
+    return f
+
+
+def pan_cam(p, a, b, dur=4.0, push=0.0):
+    """A still camera turning slowly from looking at a to looking at b (a cutscene or a CCTV sweep), creeping in."""
+    p, a, b = Vector(p), Vector(a), Vector(b)
+    def f(t):
+        u = ease(min(1.0, t / dur)); look = a.lerp(b, u)
+        return p + (look - p).normalized() * push * u, look
+    return f
+
+
+def street_life(r, ys, R, F, C=12.0, talk=4, wait=6, cross=4, sit=8, y0=-1e9, y1=1e9):
+    """People doing things, not only walking: pairs talking by the shops, a few waiting at the corner for the light,
+    some crossing at the crosswalk and turning onto the far sidewalk, and folks sitting out on the stoops."""
+    out = []
+    ok = lambda y: y0 < y < y1
+    for _ in range(talk):
+        sd = r.choice((-1, 1)); y = r.uniform(max(y0, -20), min(y1, 120))
+        if any(abs(y - c) < C / 2 + 2 for c in ys): continue
+        x = sd * (F - 1.4)
+        a = Ped(r.choice(PED_NAMES), loc=(x, y, 0.15), heading=face_to(0, 1)); b = Ped(r.choice(PED_NAMES), loc=(x, y + 0.95, 0.15), heading=face_to(0, -1))
+        for p in (a, b): blob(p.rig, 0.8, 0.8, 0.5)
+        ph = r.uniform(0, 6)
+        def tk(t, a=a, b=b, ph=ph): a.talk(t, ph); b.idle(t, ph + 1); b.pb['head'].rotation_euler = (0.05 * math.sin(t * 2 + ph), 0, 0)
+        TICKS.append(tk); out += [a, b]
+    for c in ys:
+        if not ok(c): continue
+        for sd in (-1, 1):
+            for k in range(r.randint(0, max(1, wait // max(1, len(ys))))):
+                yy = c - C / 2 - 0.8 - r.uniform(0, 1.6); xx = sd * (R + 0.9 + r.uniform(0, 1.8))
+                p = Ped(r.choice(PED_NAMES), loc=(xx, yy, 0.15), heading=face_to(-sd * 0.3, 1)); blob(p.rig, 0.8, 0.8, 0.5)
+                ph = r.uniform(0, 6); ph_on = r.random() < 0.4
+                def tk(t, p=p, ph=ph, ph_on=ph_on):
+                    p.idle(t, ph)
+                    if ph_on: p.phone()
+                TICKS.append(tk); out.append(p)
+        for k in range(cross // max(1, len(ys)) + 1):
+            sd = r.choice((-1, 1)); yy = c - C / 2 - 1.6
+            path = [(sd * (F - 1.0), yy - 14, 0.15), (sd * (R + 1.2), yy, 0.15), (sd * R, yy, 0.0), (-sd * R, yy, 0.0), (-sd * (R + 1.2), yy, 0.15), (-sd * (F - 1.6), yy + r.choice((-1, 1)) * 14, 0.15)]
+            p = Ped(r.choice(PED_NAMES)); blob(p.rig, 0.8, 0.8, 0.5)
+            out.append(Walker(p, None, path=path, off=r.uniform(4, 26), loop=False).p)
+    cands = [sp for sp in STOOPS if ok(sp[0][1])]
+    r.shuffle(cands)
+    for (pos, L), k in zip(cands[:sit], range(sit)):
+        hd = face_to(-L.s, 0) if L.axis == 'y' else face_to(0, -L.s)
+        p = Ped(r.choice(PED_NAMES), loc=(pos[0] + r.uniform(-0.3, 0.3), pos[1], pos[2] + 0.02), heading=hd)
+        ph = r.uniform(0, 6); tw = r.random() < 0.3
+        def tk(t, p=p, ph=ph, tw=tw):
+            p.sit(t, ph, step=0.35)
+            if tw: p.phone()
+        TICKS.append(tk); out.append(p)
+    return out
 
 
 class WalkCam:
@@ -1293,7 +1452,7 @@ class WalkCam:
         return cam, look
 
 
-def hero(r, x, y, d=(0, 1), speed=1.45, who=None, z=0.15):
+def hero(r, x, y, d=(0, 1), speed=None, who=None, z=0.15):
     p = Ped(who or r.choice(['hoodie', 'girl', 'puffer', 'tee', 'student', 'trench']))
     blob(p.rig, 0.8, 0.8, 0.5)
     w = Walker(p, (x, y, z), (x + d[0] * 200, y + d[1] * 200, z), speed=speed)
@@ -1324,11 +1483,11 @@ def cart(mb, x, y, r):
     return Steam((x + 0.5, y, 1.3), n=5)
 
 
-@scene('bodega', ('brooklyn', 'bronx', 'queens', 'manhattan', 'staten', 'mixed'), shots=('walk',))
-def build_bodega(r, tname):
+@scene('bodega', ('brooklyn', 'bronx', 'queens', 'manhattan', 'staten', 'mixed'), shots=('walk', 'track', 'corner'))
+def build_bodega(r, tname, shot='walk'):
     """Walking a Brooklyn side street to the corner bodega: brownstones and tenements with stoops and fire escapes,
     trees, parked cars, the deli's lit awning at the corner, people hanging out front, a cart steaming."""
-    lit = 0.45 if tname == 'night' else 0.25
+    lit = ENV['lit']
     deli = ['DELI GROCERY', 'DELI & GRILL', 'GROCERY', 'LAUNDROMAT', 'PIZZA', 'BARBER SHOP', 'CHINESE FOOD', 'NAIL SALON', '99c & UP', 'FRIED CHICKEN', 'LIQUORS']
     ys, lines = street_grid(r, -30.0, 150.0, ['brownstone', 'brownstone', 'tenement', 'tenement', 'low'], lit, names=(r.choice(['NOSTRAND AV', 'MARCY AV', 'KNICKERBOCKER AV']), None),
                             shops=deli, trees=0.75, R=5.2, Wk=4.2, B=70.0, C=11.0, lanes=(), sheds=0.25, subway=0.0)
@@ -1339,8 +1498,15 @@ def build_bodega(r, tname):
     idlers(r, [(7.2 + r.uniform(-0.6, 0.6), c - 7.5 + k * 1.1, r.uniform(0, 6.28)) for k in range(4)], phone=0.5)
     idlers(r, [(10.5, c - 4.5, 0.6), (10.9, c - 3.6, 3.5)], phone=0.0)
     props = MB(); cart(props, 6.0, c - 9.5, r); props.obj('cart')
+    street_life(r, ys, 5.2, 9.4, C=11.0, talk=5, wait=4, cross=4, sit=10, y0=c - 60, y1=c + 30)
+    if shot == 'track':
+        cam = track_cam(0.4, c - 36.0, 1.3, 1.8, 7.5, lead=9.0, look_z=2.2); fov = 64
+        return dict(cam=cam, fov=fov, player=lambda t: cam(t)[0], map=lines)
+    if shot == 'corner':
+        cam = pan_cam((5.2 + 1.2, c - 5.5 - 1.2, 0.5), (8.0, c - 30, 2.5), (3.0, c - 40, 4.5)); fov = 72
+        return dict(cam=cam, fov=fov, player=lambda t: cam(t)[0], map=lines)
     w = hero(r, 6.9, c - 32.0)
-    return dict(cam=WalkCam(w, back=3.8, up=2.1, side=-0.6, ahead=10), fov=66, player=lambda t: w.p.rig.location, map=lines)
+    return dict(cam=WalkCam(w, back=3.8, up=2.1, side=-1.1, ahead=10), fov=66, player=lambda t: w.p.rig.location, map=lines)
 
 
 def el_structure(mb, y0, y1, z=8.6, half=4.6, col=(58, 78, 66)):
@@ -1434,11 +1600,11 @@ class Train:
         for k, o in enumerate(self.cars): o.location = (self.x, y - self.d * k * 15.9, self.z)
 
 
-@scene('el', ('queens', 'bronx', 'brooklyn', 'subway', 'mixed'), shots=('walk',))
-def build_el(r, tname):
+@scene('el', ('queens', 'bronx', 'brooklyn', 'subway', 'mixed'), shots=('walk', 'track', 'corner'))
+def build_el(r, tname, shot='walk'):
     """Under the el: walking a Queens avenue under the elevated line, riveted columns going by, a train thundering
     over, traffic between the columns, shops lit on both sides."""
-    lit = 0.45 if tname == 'night' else 0.25
+    lit = ENV['lit']
     ys, lines = street_grid(r, -30.0, 220.0, ['tenement', 'low', 'tenement', 'prewar', 'low'], lit, names=('ROOSEVELT AV', None), trees=0.0, R=9.0, Wk=4.0, B=75.0, C=11.0,
                             lanes=(-1.8, 1.8), sheds=0.3, subway=0.0, shops=['TAQUERIA', 'CELL PHONE REPAIR', 'BAKERY', 'TRAVEL AGENCY', 'JEWELRY', 'DUMPLINGS', 'PHARMACY', 'DISCOUNT', 'FRUIT & VEG', 'MEAT MARKET', 'OPTICAL'])
     mb = MB(sub=4.0); el_structure(mb, -30.0, 220.0); mb.obj('el')
@@ -1449,15 +1615,23 @@ def build_el(r, tname):
     sidewalk_peds(r, (-10.2, -11.8, 10.2, 11.8), -30.0, 220.0, 34)
     Train(-2.3, 150.0, 8.6, 5, -13.0)
     props = MB(); cart(props, 10.3, 30.0, r); props.obj('cart')
+    street_life(r, ys, 9.0, 13.0, C=11.0, talk=4, wait=6, cross=4, sit=0, y0=-20, y1=80)
+    c = [y for y in ys if y > 15][0]
+    if shot == 'track':
+        cam = track_cam(3.2, 2.0, 1.6, 1.7, -9.0, lead=3.0, look_z=2.6)
+        return dict(cam=cam, fov=64, player=lambda t: cam(t)[0], map=lines)
+    if shot == 'corner':
+        cam = pan_cam((-(9.0 + 1.2), c - 5.5 - 2.0, 0.5), (0.0, c + 14, 8.0), (2.0, c + 30, 11.0))
+        return dict(cam=cam, fov=76, player=lambda t: cam(t)[0], map=lines)
     w = hero(r, 10.0, 4.0)
     return dict(cam=WalkCam(w, back=4.2, up=2.0, side=1.6, ahead=12, look_z=3.4), fov=68, player=lambda t: w.p.rig.location, map=lines)
 
 
 @scene('train', ('queens', 'bronx', 'brooklyn', 'subway', 'staten', 'mixed'), shots=('window',))
-def build_train(r, tname):
+def build_train(r, tname, shot='window'):
     """At the window of an elevated train: riders on the seats and at the poles, ads over the windows, and the city
     sliding past outside, fire escapes and lit rooms at arm's length, the street below."""
-    lit = 0.5 if tname == 'night' else 0.3
+    lit = ENV['lit']
     ys, lines = street_grid(r, -60.0, 260.0, ['tenement', 'tenement', 'prewar', 'low', 'brownstone'], lit, names=('31 ST', None), trees=0.3, R=9.0, Wk=4.0, B=75.0, C=11.0,
                             lanes=(-1.8, 1.8), sheds=0.3, subway=0.0)
     mb = MB(sub=4.0); el_structure(mb, -60.0, 260.0); mb.obj('el')
@@ -1488,8 +1662,8 @@ def build_train(r, tname):
     return dict(cam=cam, tick=tick, fov=64, player=lambda t: Vector((2.3, tr.pos(t), 0)), map=lines)
 
 
-@scene('platform', ('subway', 'manhattan', 'brooklyn', 'queens', 'bronx', 'mixed'), shots=('arrive',))
-def build_platform(r, tname):
+@scene('platform', ('subway', 'manhattan', 'brooklyn', 'queens', 'bronx', 'mixed'), shots=('arrive', 'track'))
+def build_platform(r, tname, shot='arrive'):
     """A subway platform late at night: white tile with the station's name in the frieze, blue I-beam columns with
     hanging signs, fluorescent strips, benches, people waiting on their phones, a train's lights coming in."""
     ENV.update(amb=np.array((0.26, 0.28, 0.26)), up=np.array((0.08, 0.08, 0.08)), sun=None)
@@ -1506,7 +1680,8 @@ def build_platform(r, tname):
     mb.quad((-5.0, y1, -1.3), (5.6, y1, -1.3), (5.6, y1, 4.4), (-5.0, y1, 4.4), plainm((6, 6, 8), 1))
     for x, sgn in ((-5.0, 1), (5.6, -1)):
         q = [(x, y0, -1.3 if x > 0 else 0.0), (x, y1, -1.3 if x > 0 else 0.0), (x, y1, 4.4), (x, y0, 4.4)]
-        mb.poly(q if sgn < 0 else q[::-1], tile, ((0, 0), ((y1 - y0) / 6.0, 0), ((y1 - y0) / 6.0, 1), (0, 1)) if sgn < 0 else ((0, 1), ((y1 - y0) / 6.0, 1), ((y1 - y0) / 6.0, 0), (0, 0)))
+        Lt = (y1 - y0) / 6.0
+        mb.poly(q if sgn < 0 else q[::-1], tile, ((Lt, 0), (0, 0), (0, 1), (Lt, 1)) if sgn < 0 else ((0, 1), (Lt, 1), (Lt, 0), (0, 0)))
     mb.box((-5.0, y0, 4.4), (5.6, y1, 4.5), ceil, tile=2.0, faces='z')
     sgm = M(('psign', name), lambda: TX.sign(name, (255, 255, 255), (16, 16, 16), w=192, h=32, bullet=(line[1], line[0])))
     for k, y in enumerate(np.arange(y0 + 3, y1, 5.0)):
@@ -1530,16 +1705,18 @@ def build_platform(r, tname):
     spots = [(r.uniform(-3.8, -1.2), y, r.choice([1.57, 1.3, 1.8, 0.0])) for y in np.arange(12.0, 90.0, 5.5) if r.random() < 0.75]
     idlers(r, spots, phone=0.55, z=0.0)
     w = hero(r, -2.3, 2.0, z=0.0, speed=1.35)
-    return dict(cam=WalkCam(w, back=3.6, up=1.9, side=0.4, ahead=10, look_z=1.5), fov=68, player=lambda t: w.p.rig.location, map=[[0, y0, 0, y1, 6]],
+    cam = WalkCam(w, back=3.6, up=1.9, side=0.9, ahead=10, look_z=1.5)
+    if shot == 'track': cam = track_cam(-4.3, 18.0, 0.8, 1.7, 4.5, lead=9.0, look_z=1.2)
+    return dict(cam=cam, inside=True, fov=68, player=lambda t: w.p.rig.location, map=[[0, y0, 0, y1, 6]],
                 fog=(0.05, 0.058, 0.052), f0=12, f1=95)
 
 
-@scene('bridge', ('brooklyn', 'manhattan', 'mixed'), shots=('walk',))
-def build_bridge(r, tname):
+@scene('bridge', ('brooklyn', 'manhattan', 'mixed'), shots=('walk', 'still'))
+def build_bridge(r, tname, shot='walk'):
     """Walking the bridge promenade towards the gothic tower: plank deck, iron lattice rails, lanterns, the web of
     cables, traffic both ways on the roadways below, Manhattan's towers lit in the haze ahead."""
-    pl = M(('planks', 1), lambda: TX.planks(1)); lat = M('lattice', lambda: TX.lattice(), mode='cut', interp='Closest'); st = metalm((50, 50, 48), 0.3)
-    cab = metalm((70, 68, 64), 0.2); asph = M(('asph', 1), lambda: TX.asphalt(1))
+    pl = groundm('planks', 1); lat = M('lattice', lambda: TX.lattice(), mode='cut', interp='Closest'); st = metalm((50, 50, 48), 0.3)
+    cab = metalm((70, 68, 64), 0.2); asph = groundm('asph', 1)
     y0, y1, Ty = -40.0, 260.0, 75.0
     mb = MB(sub=3.0)
     mb.box((-2.6, y0, -0.3), (2.6, Ty, 0.0), pl, tile=(1.0, 2.0), faces='Zz'); mb.box((-2.6, Ty + 12, -0.3), (2.6, y1, 0.0), pl, tile=(1.0, 2.0), faces='Zz')
@@ -1577,7 +1754,7 @@ def build_bridge(r, tname):
     sk = MB(sub=12.0)
     for k in range(26):
         x = r.uniform(-140, 140); y = r.uniform(330, 520); w = r.uniform(18, 40); h = r.uniform(60, 260)
-        fm = facade_m('office', k % 3, 0.55)
+        fm = facade_m('office', k % 3, ENV['lit'] + 0.1)
         sk.box((x - w / 2, y - w / 2, -30), (x + w / 2, y + w / 2, h), fm, tile=(w / 2, 12.6), faces='yxXZ')
         if r.random() < 0.3: lamp((x, y - w / 2, h + 2), (1, 0.2, 0.1), R=0.1, k=0, corona=dict(col=(1.0, 0.25, 0.2), size=3.0, kind='beacon'))
     sk.obj('skyline')
@@ -1588,8 +1765,10 @@ def build_bridge(r, tname):
         _sink(tr, -5.8)
     sidewalk_peds(r, (-1.6, -0.6, 1.4), y0, Ty - 3, 22, phone=0.25, z=0.0)
     w = hero(r, 0.5, 0.0, z=0.0)
-    return dict(cam=WalkCam(w, back=3.8, up=2.0, side=-0.4, ahead=14, look_z=3.0), fov=68, player=lambda t: w.p.rig.location, map=[[0, y0, 0, y1, 8], [-7.5, y0, -7.5, y1, 8], [7.5, y0, 7.5, y1, 8]],
-                f0=40, f1=240, **({'fog': (0.1, 0.09, 0.13)} if tname == 'night' else {}))
+    cam = WalkCam(w, back=3.8, up=2.0, side=-1.0, ahead=14, look_z=3.0)
+    if shot == 'still': cam = pan_cam((-1.9, Ty - 40.0, 1.0), (0.0, Ty, 6.0), (0.5, Ty, 16.0), push=2.0)
+    return dict(cam=cam, fov=68 if shot == 'walk' else 74, player=lambda t: w.p.rig.location, map=[[0, y0, 0, y1, 8], [-7.5, y0, -7.5, y1, 8], [7.5, y0, 7.5, y1, 8]],
+                f0=40, f1=240, **({'fog': (0.1, 0.09, 0.13)} if tname in ('rain', 'night') else {}))
 
 
 def _sink(tr, z):
@@ -1620,11 +1799,11 @@ def string_lights(mb, y0, y1, half, z, r, step=7.0):
         y += step; side = -side
 
 
-@scene('block', ('bronx', 'brooklyn', 'staten', 'queens', 'mixed'), shots=('party',))
-def build_block(r, tname):
+@scene('block', ('bronx', 'brooklyn', 'staten', 'queens', 'mixed'), shots=('party', 'cctv', 'track'))
+def build_block(r, tname, shot='party'):
     """A block party: the street closed, a crowd dancing between the stoops, a DJ on a folding table with two
     speakers, string lights across, a hydrant open, smoke off a grill, folks on the stoops."""
-    lit = 0.55 if tname == 'night' else 0.3
+    lit = ENV['lit']
     ys, lines = street_grid(r, -30.0, 140.0, ['brownstone', 'brownstone', 'tenement', 'brownstone', 'tenement'], lit, names=('PARK PL', None), trees=0.6, R=5.0, Wk=4.0, B=85.0, C=11.0,
                             lanes=(), sheds=0.0, subway=0.0, signals=True)
     parked(r, (-3.8, 3.8), -30.0, 4.0, ys, 11.0); parked(r, (-3.8, 3.8), 55.0, 140.0, ys, 11.0)
@@ -1655,13 +1834,314 @@ def build_block(r, tname):
             else: p.idle(t, ph); p.phone()
         dj.idle(t); dj.pb['upperarm.L'].rotation_euler = (1.0, 0, 0.2); dj.pb['forearm.L'].rotation_euler = (0.6 + 0.2 * math.sin(t * 8), 0, 0)
         dj.pb['head'].rotation_euler = (0.25 * abs(math.sin(math.pi * bp)), 0, 0)
+    street_life(r, [], 5.0, 9.0, talk=3, wait=0, cross=0, sit=12, y0=0, y1=60)
     w = hero(r, 0.4, 9.0, z=0.0, speed=1.1)
-    return dict(cam=WalkCam(w, back=4.2, up=2.4, side=-0.5, ahead=9, look_z=1.8), tick=tick, fov=66, player=lambda t: w.p.rig.location, map=lines)
+    cam = WalkCam(w, back=4.2, up=2.4, side=-1.0, ahead=9, look_z=1.8)
+    if shot == 'cctv': cam = pan_cam((-(5.0 + 3.0), 4.0, 10.5), (0.0, 24.0, 0.0), (1.5, 33.0, 0.0))
+    elif shot == 'track': cam = track_cam(-4.6, 12.0, 0.9, 1.6, 10.0, lead=1.5, look_z=1.4)
+    return dict(cam=cam, tick=tick, fov=66, player=lambda t: w.p.rig.location, map=lines)
 
 
 # ================================================================================================= scenes
+def wander(r, n, box, z=0.0, phone=0.3):
+    """People crossing an open space every which way (a plaza, a park lawn): each walks its own line."""
+    (x0, y0), (x1, y1) = box
+    for _ in range(n):
+        a = (r.uniform(x0, x1), r.uniform(y0, y1), z); ang = r.uniform(0, 6.283); L_ = r.uniform(25, 60)
+        b = (a[0] + math.cos(ang) * L_, a[1] + math.sin(ang) * L_, z)
+        p = Ped(r.choice(PED_NAMES)); blob(p.rig, 0.8, 0.8, 0.5)
+        Walker(p, a, b, off=r.uniform(0, L_), phone=r.random() < phone)
+
+
+def loiter(r, n, box, z=0.0):
+    """People standing about: on the phone, taking a picture (both hands up), talking, looking up."""
+    (x0, y0), (x1, y1) = box
+    for _ in range(n):
+        p = Ped(r.choice(PED_NAMES), loc=(r.uniform(x0, x1), r.uniform(y0, y1), z), heading=r.uniform(0, 6.283)); blob(p.rig, 0.8, 0.8, 0.5)
+        mode = r.choice(['phone', 'photo', 'talk', 'look', 'idle']); ph = r.uniform(0, 6)
+        def tk(t, p=p, mode=mode, ph=ph):
+            if mode == 'talk': p.talk(t, ph); return
+            p.idle(t, ph)
+            if mode == 'phone': p.phone()
+            elif mode == 'photo':
+                for sd, z_ in (('L', -0.25), ('R', 0.25)): p.pb['upperarm.' + sd].rotation_euler = (1.35, 0, z_); p.pb['forearm.' + sd].rotation_euler = (1.0, 0, 0)
+            elif mode == 'look': p.pb['neck'].rotation_euler = (-0.35, 0, 0); p.pb['head'].rotation_euler = (-0.3, 0.2 * math.sin(t * 0.4 + ph), 0)
+        TICKS.append(tk)
+
+
+@scene('plaza', ('manhattan', 'mixed'), shots=('cctv', 'corner', 'walk'))
+def build_plaza(r, tname, shot='cctv'):
+    """A lit plaza in midtown: towers wrapped in giant screens and signs, a news ticker, red bleacher steps, the
+    crowd standing about taking pictures, cabs going through."""
+    lit = ENV['lit']
+    ys, lines = street_grid(r, -40.0, 220.0, ['office', 'prewar', 'office', 'low'], lit, names=('7 AV', None), trees=0.0, R=9.0, Wk=9.0, B=110.0, C=14.0,
+                            lanes=(-5.4, -1.8, 1.8, 5.4), sheds=0.0, subway=0.6, shops=['THEATER', 'SOUVENIRS', 'PIZZA', 'DINER', 'TICKETS', 'ELECTRONICS', 'DELI GROCERY', 'JEWELRY'])
+    mb = MB()
+    pal = [(255, 60, 90), (60, 140, 255), (255, 200, 40), (80, 255, 180), (200, 80, 255), (255, 120, 30)]
+    for sd in (-1, 1):
+        y = -30.0
+        while y < 200:
+            w = r.uniform(8, 18); h = w * r.uniform(0.5, 0.8); z = r.uniform(6, 30); k = r.randrange(8)
+            sm = M(('screen', k), lambda k=k: TX.big_screen(k))
+            x = sd * (18.0 - 0.4)
+            q = [(x, y, z), (x, y + w, z), (x, y + w, z + h), (x, y, z + h)] if sd < 0 else [(x, y + w, z), (x, y, z), (x, y, z + h), (x, y + w, z + h)]
+            mb.poly(q, sm, ((0, 0), (1, 0), (1, 1), (0, 1)))
+            c = pal[k % len(pal)]
+            lamp((x - sd * 6, y + w / 2, z * 0.4), np.array(c) / 255.0, R=22.0, k=0.7)
+            y += w + r.uniform(1, 8)
+        tk = M('ticker', lambda: TX.ticker())
+        x = sd * (18.0 - 0.5); zt = 5.6
+        q = [(x, -20, zt), (x, 60, zt), (x, 60, zt + 1.0), (x, -20, zt + 1.0)] if sd < 0 else [(x, 60, zt), (x, -20, zt), (x, -20, zt + 1.0), (x, 60, zt + 1.0)]
+        mb.poly(q, tk, ((0, 0), (5, 0), (5, 1), (0, 1)))
+    red = M('bleach', lambda: TX.plain((200, 40, 40), 3, noise=0.1))
+    for k in range(8):
+        mb.box((-4.0, 70.0 + k * 0.9, 0.0), (4.0, 71.2 + k * 0.9, 0.45 * (k + 1)), red, faces='yZxX')
+    lamp((0, 66.0, 1.0), np.array((1.0, 0.3, 0.3)), R=10, k=0.8)
+    mb.obj('plaza')
+    parked(r, (), -40, 220, ys, 14.0)
+    Traffic(r, (-5.4, -1.8, 1.8, 5.4), 14, (-40.0, 220.0), speed=(5, 9))
+    sidewalk_peds(r, (-11.0, -13.5, -16.0, 11.0, 13.5, 16.0), -40.0, 220.0, 40)
+    loiter(r, 30, ((-16.0, 20.0), (-10.0, 75.0)), z=0.15); loiter(r, 30, ((10.0, 20.0), (16.0, 75.0)), z=0.15)
+    for k in range(10):
+        p = Ped(r.choice(PED_NAMES), loc=(r.uniform(-3.4, 3.4), 70.6 + (k % 7) * 0.9, 0.45 * (k % 7 + 1)), heading=math.pi + r.uniform(-0.4, 0.4))
+        TICKS.append(lambda t, p=p, ph=r.uniform(0, 6): p.sit(t, ph, step=0.1))
+    if shot == 'corner': cam = pan_cam((13.0, 6.0, 0.6), (4.0, 60.0, 10.0), (-6.0, 70.0, 26.0)); fov = 76
+    elif shot == 'walk':
+        w = hero(r, -12.5, 0.0); cam = WalkCam(w, back=4.0, up=2.2, side=-1.0, ahead=12, look_z=4.0); fov = 70
+    else: cam = pan_cam((14.5, -6.0, 13.0), (-2.0, 35.0, 0.0), (-8.0, 55.0, 2.0)); fov = 64
+    return dict(cam=cam, fov=fov, player=lambda t: cam(t)[0], map=lines)
+
+
+@scene('chinatown', ('manhattan', 'queens', 'brooklyn', 'mixed'), shots=('walk', 'track'))
+def build_chinatown(r, tname, shot='walk'):
+    """A Chinatown street: narrow, tenements close on both sides, blade signs stacked out over the sidewalk, red
+    lanterns strung across, fruit stands, a crowd spilling into the road."""
+    lit = ENV['lit']
+    names = ['DUMPLING HOUSE', 'NOODLES', 'BAKERY', 'HERBS', 'SEAFOOD', 'TEA SHOP', 'BBQ', 'JADE', 'KARAOKE', 'BUBBLE TEA', 'DIM SUM', 'GIFTS', 'FRUIT & VEG']
+    ys, lines = street_grid(r, -30.0, 140.0, ['tenement', 'tenement', 'tenement'], lit, names=('MOTT ST', None), shops=names, trees=0.0, R=3.8, Wk=3.0, B=70.0, C=10.0,
+                            lanes=(), sheds=0.2, subway=0.0, signals=False)
+    mb = MB()
+    sigc = [((255, 230, 80), (190, 20, 20)), ((255, 255, 255), (200, 30, 30)), ((200, 20, 20), (250, 210, 60)), ((255, 255, 255), (20, 110, 70))]
+    for sd in (-1, 1):
+        y = -25.0
+        while y < 130:
+            y += r.uniform(2.0, 5.0); fg, bg = r.choice(sigc); nm = r.choice(names); z0 = r.uniform(3.4, 8.5)
+            sg = M(('blade2', nm, bg), lambda nm=nm, fg=fg, bg=bg: TX.sign(nm, fg, bg, w=128, h=40, border=fg, glow_=0.9))
+            x0, x1 = sd * 6.8, sd * 5.2
+            for yy in (y - 0.05, y + 0.05):
+                q = [(x0, yy, z0), (x1, yy, z0), (x1, yy, z0 + 0.9), (x0, yy, z0 + 0.9)]
+                mb.poly(q if yy < y else q[::-1], sg, ((0, 0), (1, 0), (1, 1), (0, 1)) if yy < y else ((1, 1), (0, 1), (0, 0), (1, 0)))
+            mb.box((min(x0, x1), y - 0.05, z0 + 0.9), (max(x0, x1), y + 0.05, z0 + 0.95), metalm())
+            if r.random() < 0.5: lamp((sd * 5.8, y, z0), np.array(bg) / 255.0, R=6.0, k=0.6)
+        for k in range(3):
+            yy = r.uniform(-20, 120)
+            fr = M(('fruit', k), lambda k=k: TX.fruit(k))
+            mb.box((min(sd * 6.7, sd * 5.3), yy, 0.15), (max(sd * 6.7, sd * 5.3), yy + 2.4, 0.95), plainm((90, 70, 50), 3), mats={'Z': fr}, tile=(1.4, 2.4))
+    lant = M('lantern', lambda: TX.lantern(), mode='lit')
+    for y in np.arange(-10.0, 120.0, 9.0):
+        wire = plainm((20, 20, 20), 1)
+        for k in range(9):
+            u = k / 8; x = -6.8 + 13.6 * u; z = 7.5 - 1.0 * math.sin(math.pi * u)
+            if k < 8: mb.seg((x, y, z), (-6.8 + 13.6 * (k + 1) / 8, y, 7.5 - 1.0 * math.sin(math.pi * (k + 1) / 8)), 0.015, wire, n=3)
+            if 0 < k < 8:
+                mb.cyl((x, y, z - 0.6), 0.22, 0.45, lant, n=8, u=(0, 1), v=(0, 1))
+                LAMPS.append((np.array((x, y, z - 0.4)), np.array((1.0, 0.25, 0.15)), 4.5, 0.5))
+                CORONAS.append(dict(obj=None, off=(x, y, z - 0.38), col=(1.0, 0.3, 0.2), size=0.5, kind='bulb'))
+    mb.obj('chinatown')
+    parked(r, (2.8,), -30.0, 140.0, ys, 10.0)
+    sidewalk_peds(r, (-5.0, -6.0, 5.0, 6.0, -1.5, 1.5), -30.0, 140.0, 46, phone=0.2)
+    street_life(r, ys, 3.8, 6.8, C=10.0, talk=6, wait=0, cross=0, sit=0, y0=-10, y1=90)
+    if shot == 'track':
+        cam = track_cam(-1.8, 0.0, 1.2, 1.7, 7.0, lead=3.0, look_z=3.2); return dict(cam=cam, fov=66, player=lambda t: cam(t)[0], map=lines)
+    w = hero(r, -0.6, 0.0, z=0.0)
+    return dict(cam=WalkCam(w, back=4.2, up=2.0, side=-0.9, ahead=12, look_z=3.4), fov=68, player=lambda t: w.p.rig.location, map=lines)
+
+
+@scene('court', ('queens', 'bronx', 'brooklyn', 'mixed'), shots=('courtside', 'cctv'))
+def build_court(r, tname, shot='courtside'):
+    """A basketball court under the el: chain-link fence, two hoops, a pickup game going, folks on the bench, the
+    train going over."""
+    lit = ENV['lit']
+    ys, lines = street_grid(r, -60.0, 160.0, ['tenement', 'low', 'tenement'], lit, names=('ROOSEVELT AV', None), trees=0.0, R=9.0, Wk=4.0, B=90.0, C=11.0,
+                            lanes=(-1.8, 1.8), sheds=0.0, subway=0.0, gaps=[(1, -8.0, 36.0)])
+    mb = MB(sub=3.0); el_structure(mb, -60.0, 160.0); mb.obj('el')
+    # the court in the lot on the east side, the fence round it
+    ct = MB(sub=2.0); cm = groundm('court', 1); fence = M('chain', lambda: TX.chainlink(), mode='cut', interp='Closest'); pole = metalm((60, 64, 60), 0.3)
+    x0, x1, yy0, yy1 = 13.3, 29.3, 0.0, 28.0
+    ct.box((x0, yy0, -0.05), (x1, yy1, 0.02), cm, tile=(16.0, 28.0), faces='Z')
+    for (ax, ay, bx, by) in ((x0, yy0, x1, yy0), (x1, yy0, x1, yy1), (x1, yy1, x0, yy1), (x0, yy1, x0, yy0)):
+        L_ = math.hypot(bx - ax, by - ay)
+        q = [(ax, ay, 0.0), (bx, by, 0.0), (bx, by, 4.0), (ax, ay, 4.0)]
+        ct.poly(q, fence, ((0, 0), (L_ / 0.6, 0), (L_ / 0.6, 4 / 0.6), (0, 4 / 0.6))); ct.poly(q[::-1], fence, ((0, 4 / 0.6), (L_ / 0.6, 4 / 0.6), (L_ / 0.6, 0), (0, 0)))
+        for k in range(int(L_ / 3) + 1):
+            u = k * 3 / L_; ct.seg((ax + (bx - ax) * u, ay + (by - ay) * u, 0), (ax + (bx - ax) * u, ay + (by - ay) * u, 4.1), 0.04, pole, n=4)
+    bb = plainm((230, 230, 226), 2); rim = plainm((230, 90, 30), 2)
+    hoops = []
+    for e, yh in ((1, yy0 + 1.2), (-1, yy1 - 1.2)):
+        cx = (x0 + x1) / 2
+        ct.seg((cx, yh - e * 0.8, 0), (cx, yh - e * 0.8, 3.3), 0.08, pole, n=6); ct.seg((cx, yh - e * 0.8, 3.3), (cx, yh, 3.3), 0.06, pole, n=4)
+        ct.box((cx - 0.9, yh - 0.03, 2.9), (cx + 0.9, yh + 0.03, 3.95), bb)
+        for k in range(8):
+            a0, a1 = 2 * math.pi * k / 8, 2 * math.pi * (k + 1) / 8; yc = yh + e * 0.3
+            ct.seg((cx + 0.23 * math.cos(a0), yc + 0.23 * math.sin(a0), 3.05), (cx + 0.23 * math.cos(a1), yc + 0.23 * math.sin(a1), 3.05), 0.015, rim, n=3)
+        hoops.append(Vector((cx, yh + e * 0.3, 3.05)))
+    bench = plainm((90, 120, 80), 3)
+    ct.box((x0 + 0.3, 8.0, 0.42), (x0 + 0.8, 14.0, 0.5), bench)
+    for y in (8.0, 10.0, 12.0, 14.0, 24.0): lamp((x0 + 0.8 if y < 20 else x1 - 0.8, y, 6.0), np.array(SODIUM), R=14, k=1.0 * max(0.4, ENV['lampk']), corona=dict(col=(1, 0.75, 0.45), size=0.9, kind='lamp'))
+    ct.obj('court')
+    players = []
+    for k in range(6):
+        p = Ped(r.choice(['hoodie', 'tee', 'jogger', 'puffer', 'student', 'worker'])); blob(p.rig, 0.8, 0.8, 0.5); p.gait(); p.g['stride'] *= 1.25; p.g['arm'] *= 1.3
+        players.append((p, r.uniform(0, 6.28), r.uniform(1.6, 3.2), Vector((r.uniform(x0 + 3, x1 - 3), r.uniform(6, 22), 0.02))))
+    sitters = [Ped(r.choice(PED_NAMES), loc=(x0 + 0.55, 8.6 + k * 1.3, 0.47), heading=face_to(1, 0)) for k in range(4)]
+    Train(-2.3, 120.0, 8.6, 5, -12.0)
+    def tick(t, kick, bp):
+        for k, (p, ph, rad, c) in enumerate(players):
+            a = ph + t * 0.6 * (1 if k % 2 else -1)
+            pos = c + Vector((math.cos(a) * rad * 0.6, math.sin(a) * rad, 0))
+            d = Vector((-math.sin(a) * 0.6, math.cos(a), 0)) * (1 if k % 2 else -1)
+            p.rig.location = pos; p.rig.rotation_euler = (0, 0, face_to(d.x, d.y))
+            p.walk(t * 1.5 + ph)
+            if k == 0 and (t % 3.0) > 2.2:                                         # a jump shot
+                u = ((t % 3.0) - 2.2) / 0.8; p.rig.location = pos + Vector((0, 0, 0.45 * math.sin(math.pi * u)))
+                for sd in 'LR': p.pb['upperarm.' + sd].rotation_euler = (2.8, 0, 0); p.pb['forearm.' + sd].rotation_euler = (0.4, 0, 0)
+        for j, p in enumerate(sitters): p.sit(t, j)
+    sidewalk_peds(r, (-10.2, -11.8, 10.2), -60.0, 160.0, 20)
+    cam = pan_cam((x0 + 1.0, yy0 + 1.2, 1.1), (x1 - 4.0, 14.0, 1.6), (x1 - 3.0, 22.0, 2.6), push=1.0)
+    if shot == 'cctv': cam = pan_cam((x1 + 1.0, yy1 + 3.0, 9.5), (x0 + 6.0, 12.0, 0.0), (x0 + 4.0, 8.0, 1.0))
+    return dict(cam=cam, tick=tick, fov=70, player=lambda t: cam(t)[0], map=lines)
+
+
+@scene('park', ('manhattan', 'brooklyn', 'mixed'), shots=('track', 'walk'))
+def build_park(r, tname, shot='track'):
+    """A path through the park: lanterns, benches with people on them, trees close over, joggers and couples,
+    the towers lit beyond the trees."""
+    gm = groundm('grass', 3); pa = groundm('asph', 4); st = metalm((40, 40, 38), 0.2)
+    mb = MB(sub=3.0)
+    mb.box((-80, -40, -0.05), (80, 200, 0.0), gm, tile=6.0, faces='Z')
+    pts = [Vector((6.0 * math.sin(y / 23.0), y, 0.0)) for y in np.arange(-40.0, 200.0, 4.0)]
+    for a, b in zip(pts, pts[1:]):
+        d = (b - a).normalized(); n_ = Vector((-d.y, d.x, 0)) * 2.2
+        mb.quad(a - n_ + Vector((0, 0, 0.02)), a + n_ + Vector((0, 0, 0.02)), b + n_ + Vector((0, 0, 0.02)), b - n_ + Vector((0, 0, 0.02)), pa, ((0, 0), (1, 0), (1, 1), (0, 1)))
+        for sd in (-1, 1):
+            e0, e1 = a + n_ * sd, b + n_ * sd
+            mb.quad(e0, e1, e1 + Vector((0, 0, 0.12)), e0 + Vector((0, 0, 0.12)), plainm((120, 116, 110), 3))
+    lg = glowm((255, 225, 170)); bench = plainm((40, 70, 46), 3); sit_spots = []
+    for k, a in enumerate(pts[::4]):
+        for sd in (-1, 1):
+            q = a + Vector((sd * 2.8, 0, 0))
+            mb.cyl((q.x, q.y, 0), 0.07, 3.4, st, n=6); mb.box((q.x - 0.18, q.y - 0.18, 3.4), (q.x + 0.18, q.y + 0.18, 3.85), lg); mb.cyl((q.x, q.y, 3.85), 0.25, 0.25, st, n=6, r2=0.02)
+            lamp((q.x, q.y, 3.6), np.array((1.0, 0.82, 0.55)), R=11.0, k=1.0 * max(0.5, ENV['lampk']), corona=dict(col=(1, 0.85, 0.6), size=0.8, kind='lamp'))
+            if k % 2 == 0:
+                b0 = a + Vector((sd * 3.2, 4.0, 0))
+                mb.box((b0.x - 0.25, b0.y - 1.0, 0.42), (b0.x + 0.25, b0.y + 1.0, 0.5), bench); mb.box((b0.x + sd * 0.25, b0.y - 1.0, 0.5), (b0.x + sd * 0.3, b0.y + 1.0, 0.95), bench)
+                sit_spots.append((b0, sd))
+    for k in range(150):
+        y = r.uniform(-40, 200); xs = 6.0 * math.sin(y / 23.0) + r.choice((-1, 1)) * r.uniform(4.5, 22.0)
+        tree(mb, xs, y, r, r.uniform(1.1, 1.6))
+    mb.obj('park')
+    sk = MB(sub=12.0)
+    for k in range(18):
+        x = r.uniform(-160, 160); y = r.uniform(260, 420); w = r.uniform(18, 40); h = r.uniform(60, 220)
+        sk.box((x - w / 2, y - w / 2, -5), (x + w / 2, y + w / 2, h), facade_m('prewar' if k % 2 else 'office', k % 3, ENV['lit'] + 0.1), tile=(w / 2, 12.6), faces='yxXZ')
+    sk.obj('skyline')
+    for b0, sd in sit_spots:
+        if r.random() < 0.6:
+            p = Ped(r.choice(PED_NAMES), loc=(b0.x, b0.y + r.uniform(-0.5, 0.5), 0.47), heading=face_to(-sd, 0))
+            TICKS.append(lambda t, p=p, ph=r.uniform(0, 6), on=r.random() < 0.4: (p.sit(t, ph), p.phone() if on else None))
+    for k in range(22):
+        off = r.uniform(-1.4, 1.4); path = [(pp.x + off, pp.y, 0.02) for pp in pts]
+        if r.random() < 0.5: path = path[::-1]
+        p = Ped(r.choice(PED_NAMES)); blob(p.rig, 0.8, 0.8, 0.5)
+        Walker(p, None, path=path, off=r.uniform(0, 230), phone=r.random() < 0.2)
+    if shot == 'walk':
+        p = Ped(r.choice(['girl', 'trench', 'puffer', 'student'])); w = Walker(p, None, path=[(pp.x + 0.6, pp.y, 0.02) for pp in pts], off=40.0)
+        return dict(cam=WalkCam(w, back=4.2, up=2.0, side=-1.0, ahead=10, look_z=2.5), fov=66, player=lambda t: w.p.rig.location, map=[[0, -40, 0, 200, 4]], f0=30, f1=200)
+    def cam(t):
+        y = 30.0 + 1.1 * t; x = 6.0 * math.sin(y / 23.0) - 4.0
+        y2 = y + 12.0; return Vector((x, y, 1.6)), Vector((6.0 * math.sin(y2 / 23.0) + 1.5, y2, 1.4))
+    return dict(cam=cam, fov=66, player=lambda t: cam(t)[0], map=[[0, -40, 0, 200, 4]], f0=30, f1=200)
+
+
+@scene('counter', ('brooklyn', 'bronx', 'queens', 'manhattan', 'staten', 'mixed'), shots=('two',))
+def build_counter(r, tname, shot='two'):
+    """Inside the bodega, a cutscene two-shot: the guy behind the counter and a customer talking over the lotto
+    tickets, shelves packed, the drinks fridge humming, the street through the front window."""
+    ENV.update(amb=np.array((0.42, 0.42, 0.4)), up=np.array((0.12, 0.12, 0.1)), sun=None)
+    mb = MB(sub=1.5)
+    fl = M('tilefloor', lambda: TX.subway_tile(9, 'DELI', band=(200, 200, 196))); wl = plainm((220, 214, 196), 4, 0.2); ce = plainm((200, 200, 196), 2)
+    mb.box((-3.5, -1.0, -0.05), (3.5, 10.0, 0.0), M('chk', lambda: _checker()), tile=1.2, faces='Z')
+    mb.box((-3.5, -1.0, 3.2), (3.5, 10.0, 3.25), ce, faces='z')
+    for x in (-3.5, 3.5): mb.box((x - 0.05, -1.0, 0.0), (x + 0.05, 10.0, 3.2), wl, faces='xX')
+    mb.box((-3.5, 9.95, 0), (3.5, 10.0, 3.2), wl, faces='y')
+    for k, x in enumerate((-3.4, 3.4)):
+        sh = M(('shelf', k), lambda k=k: TX.shelves(k + 3)); fr = M(('fridge', k), lambda k=k: TX.shelves(k + 7, fridge=True))
+        q = [(x, 0.5, 0.0), (x, 9.5, 0.0), (x, 9.5, 2.4), (x, 0.5, 2.4)]
+        mb.poly(q if x > 0 else q[::-1], fr if k == 1 else sh, ((0, 0), (4, 0), (4, 1.4), (0, 1.4)) if x > 0 else ((4, 0), (0, 0), (0, 1.4), (4, 1.4)))
+    for y in (1.6, 3.4):
+        mb.box((-1.6, y - 0.4, 0.0), (1.6, y + 0.4, 1.6), plainm((180, 180, 176), 3), mats={'y': M(('shelf', 9), lambda: TX.shelves(11)), 'Y': M(('shelf', 9), lambda: TX.shelves(11))}, tile=(3.2, 1.6))
+    mb.box((-3.4, 7.6, 0.0), (-0.6, 8.4, 1.05), plainm((120, 80, 50), 4)); mb.box((-3.4, 7.5, 1.05), (-0.5, 8.5, 1.12), plainm((60, 60, 64), 2))
+    mb.box((-2.2, 7.8, 1.12), (-1.6, 8.3, 1.4), plainm((40, 40, 44), 2))
+    lot = M('lotto', lambda: TX.sign('LOTTO', (255, 255, 255), (20, 120, 200), w=64, h=24, glow_=0.9)); mb.quad((-3.3, 9.85, 2.2), (-2.3, 9.85, 2.2), (-2.3, 9.85, 2.55), (-3.3, 9.85, 2.55), lot)
+    cig = M(('shelf', 12), lambda: TX.shelves(12)); mb.quad((-3.4, 9.9, 1.2), (-0.6, 9.9, 1.2), (-0.6, 9.9, 2.8), (-3.4, 9.9, 2.8), cig)
+    mb.quad((3.5, -1.0, 0.0), (-3.5, -1.0, 0.0), (-3.5, -1.0, 3.2), (3.5, -1.0, 3.2), plainm((20, 26, 40) if ENV['lampk'] else (120, 130, 140), 2))
+    lt = glowm((245, 255, 245))
+    for y in (1.5, 4.5, 7.5):
+        mb.box((-0.15, y - 1.2, 3.15), (0.15, y + 1.2, 3.2), lt, faces='z'); lamp((0, y, 2.9), np.array((0.95, 1.0, 0.95)), R=7.0, k=0.9)
+    mb.obj('shop')
+    cat_m = plainm((220, 140, 60), 5); cb = MB(); cb.box((-1.9, 8.0, 1.12), (-1.5, 8.3, 1.35), cat_m); cb.box((-1.55, 8.05, 1.3), (-1.4, 8.25, 1.48), cat_m); cb.obj('cat')
+    clerk = Ped('vendor', loc=(-2.2, 8.9, 0.0), heading=face_to(0, -1)); cust = Ped(r.choice(['hoodie', 'girl', 'oldlady', 'puffer', 'student']), loc=(-1.9, 6.9, 0.0), heading=face_to(0, 1))
+    other = Ped(r.choice(['suit', 'trench', 'tee']), loc=(2.6, 8.2, 0.0), heading=face_to(1, 0.3))
+    for p in (clerk, cust, other): p.mesh['fixed'] = (1.0, 1.0, 0.95)
+    def tick(t, kick, bp):
+        clerk.talk(t, 0.0); cust.talk(t, 2.4); other.idle(t, 1.0); other.pb['head'].rotation_euler = (0.2, 0.3, 0)
+    cam = pan_cam((1.4, 5.0, 1.75), (-2.0, 8.0, 1.35), (-1.8, 8.1, 1.45), push=0.6)
+    return dict(cam=cam, tick=tick, fov=60, inside=True, player=lambda t: Vector((0, 0, 0)), map=[[0, -40, 0, 40, 6]], fog=(0.3, 0.3, 0.3), f0=40, f1=200)
+
+
+def _checker():
+    a = np.zeros((32, 32, 3), np.float32); yy, xx = np.mgrid[0:32, 0:32]
+    a[:] = np.where((((xx // 16) + (yy // 16)) % 2 == 0)[..., None], TX.col((220, 216, 206)), TX.col((60, 60, 64)))
+    a *= (0.9 + 0.1 * np.random.RandomState(3).rand(32, 32, 1))
+    return TX.rgba(a)
+
+
+@scene('roof', ('brooklyn', 'manhattan', 'queens', 'bronx', 'mixed'), shots=('pan',))
+def build_roof(r, tname, shot='pan'):
+    """Up on a tenement roof: two people sitting on the parapet with their backs to us, the water tower behind,
+    the avenue below with its lights, the other roofs and the towers in the haze; the camera turning slowly."""
+    lit = ENV['lit']
+    ys, lines = street_grid(r, -60.0, 260.0, ['tenement', 'prewar', 'tenement', 'office', 'low', 'tenement'], lit, names=(r.choice(AVENUES), None), trees=0.4)
+    parked(r, (-7.9, 7.9), -60.0, 260.0, ys, 12.0)
+    Traffic(r, (-5.4, -1.8, 1.8, 5.4), 16, (-60.0, 260.0), speed=(7, 11))
+    sidewalk_peds(r, (-10.6, -12.2, 10.6, 12.2), -60.0, 260.0, 30)
+    row = sorted([(L, top, d) for (L, top, kind, d) in ROOFS if L.axis == 'y' and L.s < 0 and L.f == 13.5], key=lambda c: c[0].u0)
+    cands = [row[k] for k in range(1, len(row) - 1) if 12 < row[k][1] < 34 and row[k][1] >= row[k - 1][1] - 1 and row[k][1] >= row[k + 1][1] - 1 and 0 < row[k][0].u0 < 150]
+    L, top, d = (cands or row[1:2])[0]
+    uc = (L.u0 + L.u1) / 2; xr = -(13.5 + 0.6); zr = top + 0.9
+    sitters = []
+    for k, du in enumerate((-0.4, 0.4)):
+        p = Ped(r.choice(['girl', 'hoodie', 'trench', 'puffer', 'student', 'tee']), loc=(-13.95, uc + du, zr - 0.46), heading=face_to(1, 0)); sitters.append(p)
+    def tick(t, kick, bp):
+        for k, p in enumerate(sitters): p.sit(t, k * 2.0, step=-0.3); p.pb['head'].rotation_euler = (0.1, 0.25 * math.sin(t * 0.5 + k * 2) * (1 if k else -1), 0)
+    p0 = Vector((-15.6, uc - 2.2, zr + 1.3))
+    cam = pan_cam(p0, Vector((4.0, uc + 18.0, zr - 9.0)), Vector((2.0, uc + 45.0, zr - 3.0)))
+    return dict(cam=cam, tick=tick, fov=66, player=lambda t: p0, map=lines, f0=45, f1=230)
+
+
+@scene('walktest', ('test',))
+def build_walktest(r, tname, shot=None):
+    mb = MB(sub=1.0); g = mat('sw', lambda: TX.sidewalk(1)); mb.box((-6, -10, -0.1), (6, 30, 0), g, tile=3.0, faces='Z'); mb.obj('ground')
+    lamp((-3, 3, 4), (1.0, 0.9, 0.8), R=14, k=1.2)
+    ws = [Walker(Ped(n), (k * 1.2 - 1.5, -2.0 - k * 0.7, 0), (k * 1.2 - 1.5, 40, 0)) for k, n in enumerate(['suit', 'girl', 'oldlady', 'hoodie'])]
+    def cam(t):
+        y = ws[0].p.rig.location.y
+        return V(-4.5, y + 4.0, 1.3), V(0, y + 0.3, 0.95)
+    return dict(cam=cam, fov=34)
+
+
 @scene('lineup', ('test',))
-def build_lineup(r, tname):
+def build_lineup(r, tname, shot=None):
     mb = MB(sub=1.0); g = mat('sw', lambda: TX.sidewalk(1)); mb.box((-6, -4, -0.1), (6, 8, 0), g, tile=3.0, faces='Z'); mb.obj('ground')
     lamp((0, -2, 4), (1.0, 0.6, 0.3), R=10, k=1.2)
     peds = []

@@ -726,6 +726,119 @@ def speaker(w=64, h=96):
     return rgba(np.asarray(im, np.float32) / 255)
 
 
+# ---------------------------------------------------------------------------------------------------- snow, plazas, courts, parks, shops inside
+def snowify(a, seed, amount=0.8, tracks=False):
+    """Cover a ground texture with old snow: white where the noise is high, grey slush in the low parts, and two
+    dark tyre tracks when it is a street."""
+    rs = np.random.RandomState(seed + 77); h, w = a.shape[:2]
+    n = fbm(rs, h, w, (32, 16, 8, 4))
+    cover = np.clip((n - (1 - amount)) * 4, 0, 1)
+    snow = col((226, 230, 238)) * (0.88 + 0.12 * rs.rand(h, w, 1))
+    out = a.copy(); out[..., :3] = a[..., :3] * (1 - cover[..., None]) + snow * cover[..., None]
+    if tracks:
+        for x0 in (w // 5, w // 5 + w // 7, 3 * w // 5, 3 * w // 5 + w // 7):
+            out[:, x0:x0 + w // 20, :3] = out[:, x0:x0 + w // 20, :3] * 0.35 + a[:, x0:x0 + w // 20, :3] * 0.6
+    return out
+
+
+def big_screen(seed, w=256, h=192):
+    """A plaza's giant screen or wrap: bold colour, a big word, a figure-ish shape (our own ads, no brands)."""
+    r = random.Random(seed); rs = np.random.RandomState(seed)
+    words = [('LIVE', 'TONIGHT'), ('NEW', 'MUSICAL'), ('FLY', 'NONSTOP'), ('SALE', '50% OFF'), ('NEWS', 'AT 11'), ('COLD', 'COLA'), ('BIG', 'SHOW'), ('JEANS', 'FOR ALL')]
+    t1, t2 = words[seed % len(words)]
+    bg = r.choice([(220, 30, 60), (30, 80, 220), (250, 180, 20), (20, 20, 24), (140, 30, 200), (20, 170, 140), (250, 90, 20)])
+    im = Image.new('RGB', (w, h), bg); d = ImageDraw.Draw(im)
+    for k in range(r.randint(2, 4)):
+        c = tuple(min(255, max(0, v + r.randint(-80, 80))) for v in bg); x = r.randint(-60, w); y = r.randint(-60, h)
+        d.ellipse((x, y, x + r.randint(60, 200), y + r.randint(60, 200)), fill=c)
+    fg = (255, 255, 255) if sum(bg) < 450 else (20, 20, 20)
+    text_fit(d, (8, 10, w - 8, int(h * 0.55)), t1, fg, maxpx=110); text_fit(d, (8, int(h * 0.55), w - 8, h - 10), t2, fg, fname='LiberationSans-Regular.ttf', maxpx=50)
+    a = np.asarray(im, np.float32) / 255
+    a = a * (0.9 + 0.1 * (np.arange(h)[:, None, None] % 3 == 0))                       # the screen's rows
+    return rgba(a, np.full((h, w), 1.0, np.float32))
+
+
+def ticker(w=256, h=24):
+    im = Image.new('RGB', (w, h), (10, 10, 12)); d = ImageDraw.Draw(im)
+    text_fit(d, (2, 1, w - 2, h - 1), 'NEWS * SPORTS * WEATHER * TRAFFIC', (255, 210, 60), fname='LiberationSans-Regular.ttf', maxpx=h)
+    return rgba(np.asarray(im, np.float32) / 255, np.full((h, w), 1.0, np.float32))
+
+
+def court(seed, w=256, h=256):
+    """A park court: painted asphalt, worn, the lines."""
+    rs = np.random.RandomState(seed)
+    a = np.ones((h, w, 3), np.float32) * col((54, 92, 70)); a *= (0.8 + 0.3 * fbm(rs, h, w, (32, 16, 8)))[..., None]
+    a[h // 4:3 * h // 4, w // 6:5 * w // 6] = a[h // 4:3 * h // 4, w // 6:5 * w // 6] * 0.6 + col((150, 60, 50)) * 0.4
+    im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)); d = ImageDraw.Draw(im); c = (230, 230, 220)
+    d.rectangle((4, 4, w - 5, h - 5), outline=c, width=3); d.line((4, h // 2, w - 5, h // 2), fill=c, width=3)
+    d.ellipse((w // 2 - 28, h // 2 - 28, w // 2 + 28, h // 2 + 28), outline=c, width=3)
+    for y0, sg in ((4, 1), (h - 5, -1)):
+        d.rectangle((w // 2 - 30, min(y0, y0 + sg * 70), w // 2 + 30, max(y0, y0 + sg * 70)), outline=c, width=3)
+        d.arc((w // 2 - 100, y0 - 100, w // 2 + 100, y0 + 100), 0 if sg < 0 else 180, 180 if sg < 0 else 360, fill=c, width=3)
+    a = np.asarray(im, np.float32) / 255
+    return rgba(grime(rs, a.copy(), 0.3, 16))
+
+
+def chainlink(w=32, h=32, c=(150, 152, 150)):
+    a = np.ones((h, w, 3), np.float32) * col(c); al = np.zeros((h, w), np.float32)
+    yy, xx = np.mgrid[0:h, 0:w]
+    al[((xx + yy) % 8 == 0) | ((xx - yy) % 8 == 0)] = 1
+    return rgba(a, al)
+
+
+def grass(seed, w=128, h=128):
+    rs = np.random.RandomState(seed)
+    a = np.ones((h, w, 3), np.float32) * col((62, 92, 44)); a *= (0.7 + 0.45 * fbm(rs, h, w, (32, 16, 8, 4, 2)))[..., None]
+    a += rs.uniform(-0.05, 0.05, (h, w, 1)) * col((1, 1.3, 0.6))
+    dirt = fbm(rs, h, w, (32, 16)) > 0.75; a[dirt] = a[dirt] * 0.4 + col((110, 90, 60)) * 0.5
+    return rgba(np.clip(a, 0, 1))
+
+
+def shelves(seed, w=128, h=128, fridge=False):
+    """A shop's shelves full of goods, or a fridge door of drinks (lit)."""
+    r = random.Random(seed); rs = np.random.RandomState(seed)
+    im = Image.new('RGB', (w, h), (210, 210, 206) if not fridge else (200, 220, 230)); d = ImageDraw.Draw(im)
+    for y in range(0, h, 21):
+        d.rectangle((0, y + 18, w, y + 21), fill=(120, 120, 124))
+        x = 0
+        while x < w:
+            cw_ = r.randint(4, 9) if not fridge else 6
+            c = r.choice([(220, 40, 40), (40, 120, 220), (250, 210, 40), (40, 170, 80), (240, 240, 240), (230, 120, 40), (120, 40, 120), (30, 30, 30)])
+            top = y + r.randint(2, 8) if not fridge else y + 4
+            d.rectangle((x, top, x + cw_ - 1, y + 17), fill=c)
+            if fridge: d.rectangle((x + 1, top - 2, x + cw_ - 2, top), fill=(220, 220, 220))
+            x += cw_ + 1
+    if fridge:
+        for x in (0, w // 2 - 2, w - 4): d.rectangle((x, 0, x + 4, h), fill=(150, 150, 154))
+    a = np.asarray(im, np.float32) / 255
+    return rgba(grime(rs, a.copy(), 0.15, 16), np.full((h, w), 0.85 if fridge else 0.0, np.float32))
+
+
+def fruit(seed, w=128, h=64):
+    r = random.Random(seed)
+    im = Image.new('RGB', (w, h), (120, 90, 60)); d = ImageDraw.Draw(im)
+    for bx in range(0, w, 32):
+        c = r.choice([(230, 60, 40), (250, 170, 30), (240, 220, 60), (120, 180, 50), (150, 40, 90), (250, 120, 60)])
+        for k in range(28):
+            x, y = bx + r.randint(2, 28), r.randint(2, h - 4); rr = r.randint(3, 5)
+            d.ellipse((x - rr, y - rr, x + rr, y + rr), fill=tuple(min(255, max(0, v + r.randint(-30, 30))) for v in c))
+        d.line((bx, 0, bx, h), fill=(80, 60, 40), width=2)
+    return rgba(np.asarray(im, np.float32) / 255)
+
+
+def lantern(w=32, h=32):
+    yy, xx = (np.mgrid[0:h, 0:w] - 15.5) / 16
+    a = np.ones((h, w, 3), np.float32) * col((230, 40, 30)); a[(np.abs(yy) > 0.8)] = col((240, 200, 60))
+    for y in range(4, h - 4, 5): a[y] *= 0.75
+    return rgba(a, np.ones((h, w), np.float32) * 0.9)
+
+
+def stars(seed, w=256, h=128):
+    rs = np.random.RandomState(seed); a = np.zeros((h, w, 3), np.float32)
+    for _ in range(80): y, x = rs.randint(0, h), rs.randint(0, w); a[y, x] = rs.uniform(0.4, 1.0)
+    return rgba(a, np.ones((h, w), np.float32))
+
+
 def sheet(out):
     items = [facade('tenement', 1), facade('prewar', 2), facade('brownstone', 3), facade('office', 4), facade('tenement2', 5), facade('prewar2', 6),
              storefront('DELI GROCERY', 1), storefront('LAUNDROMAT', 2), storefront('PIZZA', 3, gate=True), asphalt(1), sidewalk(2),
