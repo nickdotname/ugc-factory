@@ -313,12 +313,22 @@
         "kw": "brackets"
       },
       "cover_at_ms": 2500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "zoom_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-17T17:42:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "zoom in on old art, every time\n[art history] [public domain art] [museum] [art details]\n🎧 Evil Close Quarters – @close__quarters #arthistory #museum #artdetails #oldart #closerlook\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -413,7 +423,17 @@
       "first_comment": "🎧 Suspended – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "zoom_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the name is at the end\n🎧 Suspended – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nstream Suspended: link in bio"
       },
@@ -460,7 +480,17 @@
         "kw": "line"
       },
       "cover_at_ms": 8500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "zoom_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the same painting twice. a few things changed in the second\nspot the difference · art history · painting · find the difference\n🎧 Evil Close Quarters – @close__quarters #arthistory #spotthedifference #museum #paintings #publicdomain\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
