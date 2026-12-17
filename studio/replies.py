@@ -221,10 +221,14 @@ _WORKS = []
 AI_MODELS = [AI_MODEL, 'gpt-5-nano', 'gpt-4.1-mini', 'gpt-4o-mini']
 
 
+_verdict = re.compile(r"\b(spotted|nailed|correct|incorrect|right answer|wrong|you got it|got it right|almost missed|sharp eye|good eye|well done|bingo|close but|not quite|that's it|you found)\b", re.I)
+
+
 def clean_ai(text, song=False):
     t = ' '.join(str(text or '').strip().strip('"').strip("'").split())
     if not t or t.upper().startswith('SKIP') or len(t) > 140 or '#' in t or 'http' in t.lower(): return None
     if '`' in t or any(c in t for c in '╔╗╚╝║═│─┌┐└┘') or 'print(' in t: return None    # 2026-12-17: ascii boxes and code blocks
+    if _verdict.search(t): return None      # 2026-12-17 (Dylan): "you can't [say] almost missed that... we have no idea": no right/wrong on a guess
     body = t.replace('@close__quarters', '')
     if _bait.search(body) or ('@' in body): return None      # no asks, and the only @ allowed is the band's
     if '@close__quarters' in t and not song: return None
