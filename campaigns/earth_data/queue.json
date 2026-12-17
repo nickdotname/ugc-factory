@@ -152,9 +152,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6afba3d4-6acf-4740-9f07-e1dc2d2eeea0",
           "last_error": null,
           "scheduled_for": "2026-12-18T12:35:00-05:00"
         }
@@ -163,7 +163,7 @@
         "instagram": "each lap crosses the equator about 23 degrees further west\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
