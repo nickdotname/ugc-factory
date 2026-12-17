@@ -42,9 +42,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-58ddb2a9-152b-407a-aca0-aadc6e2da211",
           "last_error": null,
           "scheduled_for": "2026-12-17T20:50:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "the sky above the sky\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
