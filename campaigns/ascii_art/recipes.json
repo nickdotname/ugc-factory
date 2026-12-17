@@ -5027,6 +5027,364 @@
     "other": 0.78
    },
    "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_sides_605565.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "sides",
+   "seed": 605565,
+   "window": [
+    119.57,
+    137.35
+   ],
+   "plan": {
+    "caption": "Evil Close Quarters: pick a side.",
+    "window": [
+     48.75,
+     73.94
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      89
+     ],
+     [
+      "left",
+      89,
+      222
+     ],
+     [
+      "right",
+      222,
+      356
+     ],
+     [
+      "swap2",
+      356,
+      444
+     ],
+     [
+      "swap1",
+      444,
+      489
+     ],
+     [
+      "count",
+      489,
+      533
+     ],
+     [
+      "all",
+      533,
+      756
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "left",
+    "hits": "stems",
+    "lift_db": {
+     "drums": 3.4,
+     "bass": -2.0
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "terminal",
+    "palette": "tube",
+    "egg": "left",
+    "script": "go",
+    "game": "parts",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.56,
+    "drums": 0.74,
+    "bass": 0.78,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_ascii_224176.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "ascii",
+   "seed": 224176,
+   "window": [
+    34.89,
+    46.33
+   ],
+   "plan": {
+    "looks": {
+     "bridge_season": "summer",
+     "bridge_roof": "green",
+     "pixel_camera": "left",
+     "pixel_zoom": "near"
+    },
+    "trial": true
+   },
+   "knobs": {
+    "scene": "bridge",
+    "pixel_cuts": "bars",
+    "pixel_sky": "night",
+    "pixel_weather": "snow",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.3,
+    "bass": 0.15,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_cover_ascii_177965.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "cover_ascii",
+   "seed": 177965,
+   "window": [
+    108.21,
+    121.96
+   ],
+   "plan": {
+    "window": [
+     108.21,
+     121.96
+    ],
+    "piece": "record",
+    "band": false,
+    "trial": true,
+    "title": "Side A",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "record",
+    "opener": "print",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.69,
+    "bass": 0.68,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_cover_ascii_244010.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "cover_ascii",
+   "seed": 244010,
+   "window": [
+    165.37,
+    180.8
+   ],
+   "plan": {
+    "window": [
+     165.37,
+     180.8
+    ],
+    "piece": "nighttrain",
+    "band": false,
+    "trial": true,
+    "title": "Night Train",
+    "artist": "Close Quarters",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "nighttrain",
+    "opener": "print",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_cover_ascii_350951.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "cover_ascii",
+   "seed": 350951,
+   "window": [
+    104.55,
+    116.4
+   ],
+   "plan": {
+    "window": [
+     104.55,
+     116.4
+    ],
+    "piece": "spill",
+    "band": false,
+    "trial": false,
+    "title": "Spill",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "spill",
+    "opener": "print",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.63,
+    "bass": 0.77,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "talk",
+   "file": "talk_s06_cover_ascii_361146.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "cover_ascii",
+   "seed": 361146,
+   "window": [
+    120.57,
+    126.47
+   ],
+   "plan": {
+    "window": [
+     120.57,
+     126.47
+    ],
+    "piece": "dragon",
+    "band": false,
+    "trial": false,
+    "title": "Dragon curve",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "dragon",
+    "opener": "print",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.98,
+    "drums": 0.91,
+    "bass": 0.79,
+    "other": 0.35
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_cover_ascii_373142.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "cover_ascii",
+   "seed": 373142,
+   "window": [
+    58.23,
+    72.27
+   ],
+   "plan": {
+    "window": [
+     58.23,
+     72.27
+    ],
+    "piece": "starry",
+    "band": false,
+    "trial": true,
+    "title": "The Starry Night",
+    "artist": "Vincent van Gogh",
+    "year": "1889"
+   },
+   "knobs": {
+    "scene": "starry",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.67,
+    "bass": 0.78,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_cover_ascii_168952.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 168952,
+   "window": [
+    23.21,
+    35.28
+   ],
+   "plan": {
+    "window": [
+     23.21,
+     35.28
+    ],
+    "piece": "wave",
+    "band": false,
+    "trial": false,
+    "title": "The Great Wave off Kanagawa",
+    "artist": "Katsushika Hokusai",
+    "year": "c. 1831"
+   },
+   "knobs": {
+    "scene": "wave",
+    "opener": "print",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.73,
+    "bass": 0.34,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
