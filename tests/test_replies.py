@@ -175,6 +175,8 @@ def test_model_replies_follow_the_rules():
     assert R.clean_ai("it's Talk by @close__quarters 🎧", song=False) is None
     assert R.clean_ai("#music vibes") is None and R.clean_ai("x" * 200) is None
     assert R.clean_ai("e2 spotted! you're sharp, almost missed that one") is None and R.clean_ai("e6 nailed it!") is None
+    assert R.clean_ai("e6 huh? nice eye, that one always trips people up") is None and R.clean_ai("keep those guesses coming") is None
+    assert R.clean_ai("love this 🎧") == "love this"
     assert R.clean_ai("``` ╔══╗ hey ```") is None and R.clean_ai('print("hi")') is None
     p = R.ai_prompt("math_ig", "a cube", "how does this work", "Talk", True)
     assert "SKIP" in p and "@close__quarters" not in p and "right or wrong" in p

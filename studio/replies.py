@@ -171,7 +171,8 @@ def ai_prompt(account, caption, comment, title, song):
     """The model writes only the answer; song_credit() adds the song's name after it, so the name is always right."""
     return ('You write one Instagram comment reply as %s. The post caption: "%s". A viewer commented: "%s".\n'
             'Reply in under 14 words, lowercase and casual like a real person, answering or acknowledging what they actually '
-            'said (answer a question if you can, agree, joke lightly). Plain text only: no code, no code blocks, no ascii art, '
+            'said (answer a question if you can, agree, joke lightly); do not ask them anything back. If the comment is only emoji, '
+            'answer with a few warm words. Plain text only: no code, no code blocks, no ascii art, '
             'no markdown, no quotes. At most one emoji. Do not mention the song or the music. If they guessed an answer to a '
             'quiz or test, do not say whether it is right or wrong (you do not know); react to the guess instead. Never ask '
             'them to follow, like, comment, share, save or tag anyone, never use hashtags or links, never say you are an AI.\n'
@@ -221,11 +222,12 @@ _WORKS = []
 AI_MODELS = [AI_MODEL, 'gpt-5-nano', 'gpt-4.1-mini', 'gpt-4o-mini']
 
 
-_verdict = re.compile(r"\b(spotted|nailed|correct|incorrect|right answer|wrong|you got it|got it right|almost missed|sharp eye|good eye|well done|bingo|close but|not quite|that's it|you found)\b", re.I)
+_verdict = re.compile(r"\b(spotted|nailed|correct|incorrect|right answer|wrong|you got it|got it right|almost missed|sharp eye|good eye|nice eye|well done|bingo|close but|not quite|that's it|you found|solid guess|good guess|nice guess|trips people up|keep (?:those|the|em|them) \w+ coming|keep listening|keep watching)\b", re.I)
 
 
 def clean_ai(text, song=False):
     t = ' '.join(str(text or '').strip().strip('"').strip("'").split())
+    t = t.replace('🎧', '').strip()                                   # the song line brings its own; the model's doubled it
     if not t or t.upper().startswith('SKIP') or len(t) > 140 or '#' in t or 'http' in t.lower(): return None
     if '`' in t or any(c in t for c in '╔╗╚╝║═│─┌┐└┘') or 'print(' in t: return None    # 2026-12-17: ascii boxes and code blocks
     if _verdict.search(t): return None      # 2026-12-17 (Dylan): "you can't [say] almost missed that... we have no idea": no right/wrong on a guess
