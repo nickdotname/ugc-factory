@@ -29,6 +29,9 @@ def main():
     shots = pool[:n - 1] + sorted(FINALE)[:1] if (n > len(pool) or rng.random() < 0.7) else pool[:n]
     line = knobs.get('line') if knobs.get('line') in LINES else rng.choice(LINES)
     t0 = float((os.environ.get('CQ_WINDOW') or '0,0').split(',')[0])
+    data = os.environ.get('CQ_MHDATA', '/tmp/mhdata')
+    if not os.path.exists(os.path.join(data, '3dobjs', 'base.obj')):     # the MakeHuman meshes the people are built from (CC0)
+        subprocess.run([sys.executable, os.path.join(HERE, 'planet', 'mhdata.py')], check=True)   # 2026-12-17: the first runner render had none
     tmp = tempfile.mkdtemp(prefix='pcr_')
     env = dict(os.environ, CQ_PC_W=os.environ.get('CQ_PC_W', '540'), CQ_PC_H=os.environ.get('CQ_PC_H', '960'))
     env.pop('CQ_KNOBS', None)

@@ -416,3 +416,7 @@ most ~6 pages at a time, and remember `--count` also makes a page's paused and z
 - **numpy seeds from nightly overflow.** Nightly seeds run to ~10^6; `RandomState(seed * 7919 + i)` passes 2**32 and
   raises. Take any derived seed `% 2**32`. A style choreographed to fixed beats must be in `WHOLE` (studio/nightly.py)
   or nightly hands it a short window and it exits "too short" (2026-12-17: duel, hose).
+
+- **postcard needs the MakeHuman data on the runner.** hero.py reads /tmp/mhdata (studio/planet/mhdata.py pulls it
+  from GitHub); the first runner render (2026-12-17) failed with FileNotFoundError base.obj. postcard_render.py now
+  pulls it when missing.
