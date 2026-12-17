@@ -156,9 +156,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-883ec8a6-f501-4010-8e47-efee3b9790e1",
           "last_error": null,
           "scheduled_for": "2026-12-17T18:20:00-05:00"
         }
@@ -167,7 +167,7 @@
         "instagram": "every bounce of the ball is a hit from the song\n[basketball] [pixel art] [isometric art] [creative coding]\n🎧 Evil Close Quarters – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
