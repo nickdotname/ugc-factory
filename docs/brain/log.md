@@ -2,6 +2,12 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: comment replies with a model (Dylan): `studio/replies.py` now also answers some non-song comments with a
+  short gpt-5-mini reply in the page's voice (needs the `OPENAI_API_KEY` secret; without it only song questions are
+  answered). ~60% of comments are considered, the model may SKIP, 3/hour and 12/day per account, never within 8 min,
+  ~1 in 3 also names the song + @close__quarters; bait/@/links/hashtags rejected. The replies step now also gets
+  IG_TOKEN_2..11 (it never had them, so the own-token pages were never read). Until now it had sent 0 replies.
+
 - 2026-12-16: **digital.petri.dish: sandart rake and soapfilm live** (Dylan: "those look good"), one a night each as experiments; pendulum and chladni stay retired until they read better on a phone.
 - 2026-12-16: **seven new formats live** (Dylan: "All looks good"), one a night each, as experiments (and trials where the page has a lane): strings (physics.bounce.lab), bauhaus (tiny.code.loops), defrag (nostalgia), harmo (psychedelic.station), track (earth.data.live), morph (fourier.reveal), brick (retro.vibes.arcade, unpaused with brick only).
 - 2026-12-16: **experiment board** (`studio/EXPERIMENTS.md`, `studio/experiments.json`, written by learn.py each night): every
