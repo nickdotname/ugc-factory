@@ -154,9 +154,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-563054ed-01bd-4577-8518-736bdf0d44ff",
           "last_error": null,
           "scheduled_for": "2026-12-17T18:30:40-05:00"
         }
@@ -165,7 +165,7 @@
         "instagram": "pick a half before it starts switching\n🎧 Won't Be the Same Again – @close__quarters #artificiallife #generativeart #satisfying #creativecoding #rhythm\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
