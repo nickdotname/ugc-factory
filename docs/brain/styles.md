@@ -281,8 +281,9 @@ Classic (`studio/lowpoly_video.py`, the fallback): a "what if" story told in big
 
 ## nycfeel (nyc.daily.aesthetic's only format; live 2026-12-16, experiment, 2 a night)
 
-Fourth and fifth passes (2026-12-16, "old GTA", then variety and walking): New York as a 2002 PS2 open-world game.
-The review and its checklist are in [[reviews/2026-12-16-nycfeel]] ("Pass 4", "Pass 5").
+Fourth to sixth passes (2026-12-16/17, "old GTA", variety and walking, then places, blockers, live interiors and five
+new scenes): New York as a 2002 PS2 open-world game. The review and its checklist are in [[reviews/2026-12-16-nycfeel]]
+("Pass 4", "Pass 5", "Pass 6").
 
 `studio/nycfeel_video.py`, Blender scenes in `studio/planet/nycgta.py`, textures in `studio/planet/ps2tex.py` (numpy/PIL,
 no Blender: `python studio/planet/ps2tex.py /tmp/t.png` draws a sheet of them), people in `studio/planet/peds/`.
@@ -316,13 +317,23 @@ no Blender: `python studio/planet/ps2tex.py /tmp/t.png` draws a sheet of them), 
   worker, student. Clothes, faces and hair are painted into the mesh's own UV layout; hair and coats use MakeHuman's
   helpers. `Ped` poses: walk cycle, idle sway, phone to the ear, wave, dance (on the beat), sit. Credits:
   `studio/planet/peds/CREDITS.md`.
-- **Scenes** (13, each with one or more shots): `avenue` (chase / cctv / corner), `plaza` (a lit midtown plaza
-  with giant screens: cctv / corner / walk), `bridge` (walk / still), `roof` (two on the parapet, pan), `park` (track /
-  walk), `chinatown` (walk / track), `bodega` (walk / track / corner), `counter` (a cutscene two-shot inside), `el`
-  (walk / track / corner), `court` (a pickup game under the el: courtside / cctv), `block` (party / cctv / track),
+- **Scenes** (18, each with one or more shots): `avenue` (chase / cctv / corner), `plaza` (a lit midtown plaza
+  with giant screens: cctv / corner / walk), `bridge` (walk / still), `roof` (two on the parapet talking and drinking,
+  pan), `park` (lamp pools, the skyline's glow: track / walk), `chinatown` (walk / track), `bodega` (walk / track /
+  corner), `counter` (inside the bodega: two / cctv), `stoop` (neighbours, dominoes: track / corner), `pizza` (two /
+  cctv), `laundromat` (cctv / track), `diner` (booth / track), `el` (walk / track / corner), `court` (a pickup game
+  under the el: courtside / cctv), `block` (party / cctv / track), `boardwalk` (Coney-style: walk / still / track),
   `train` (window), `platform` (arrive / track). `pick_shots` never puts the same kind of camera (`FAMILY`) twice in a
-  row and uses walk-behind at most twice.
-- **Walk**: `Ped.walk(u)` plants the stance foot (the hip sweeps back at body speed), bends the knee through the
+  row and uses walk-behind at most twice. Summer scenes (block, court, boardwalk, stoop) sit out the snow (`SEASON`).
+- **Places agree with the line**: each shot has a borough (`boro`) and its area card, street blades, el bullet and
+  station come from it (`HOODS`, `SCENE_AREAS`, `ANYWHERE`, `STATIONS`; nycgta `AVENUES`, `SIDES`, `ELS`, `STATIONS`).
+- **Camera check** (`studio/planet/camcheck.py`, pure Python): rays from each shot's camera at 5 moments; a pole,
+  car, sign or wall in front of the lens (or before the subject) re-rolls the layout, up to `CQ_NYC_TRIES` (4).
+- **Errands and idle life**: `Errand` walks someone from stop to stop (short first and last steps, a turn on the spot
+  in two small steps, an act at each stop: reach, pay, pour); `Ped.breathe`, `look`, `gesture`, `sit_social` (talk /
+  listen / drink / lean back), `hold` (a can or a peel in the hand). Interiors see the street through their windows
+  (`outside`).
+- **Walk**: `Ped.walk(u)` plants the stance foot (the swing sized to each body's own hip height) (the hip sweeps back at body speed), bends the knee through the
   swing, bobs and sways the pelvis, counter-rotates the chest, and swings the arms with the elbows. `Ped.gait()` gives
   each person their own stride, cadence and arm swing; `Walker` walks polylines (corners, crossings). Also `idle`
   (weight shifts), `talk`, `sit`, `phone`, `wave`, `dance`; `street_life` puts talkers, corner waiters, crossers and
