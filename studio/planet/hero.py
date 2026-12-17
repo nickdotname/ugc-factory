@@ -203,8 +203,10 @@ def person(c, name='hero', subdiv=1):
         L_(mixh.outputs['Result'], bump.inputs['Height']); L_(bump.outputs['Normal'], b.inputs['Normal'])
     eye_im = _img(name + '_eye', iris(c))
     def eye_setup(m, nt, b):
-        _tex_node(nt, eye_im, b); b.inputs['Roughness'].default_value = 0.35       # the wet look is the coat's: sharp catchlights
-        try: b.inputs['Coat Weight'].default_value = 1.0; b.inputs['Coat Roughness'].default_value = 0.0; b.inputs['Coat IOR'].default_value = 1.38
+        _tex_node(nt, eye_im, b); b.inputs['Roughness'].default_value = 0.6        # the iris stays dark; the wet look is the coat's catchlight
+        try:
+            b.inputs['Specular IOR Level'].default_value = 0.0
+            b.inputs['Coat Weight'].default_value = 0.5; b.inputs['Coat Roughness'].default_value = 0.02; b.inputs['Coat IOR'].default_value = 1.3
         except KeyError: pass
     def lash_setup(m, nt, b):
         b.inputs['Base Color'].default_value = (0.02, 0.015, 0.012, 1); b.inputs['Roughness'].default_value = 0.6
@@ -243,6 +245,29 @@ def person(c, name='hero', subdiv=1):
         kb = ob.shape_key_add(name=key)
         co = P + PB.to_blender(Vs + d, foot) - P
         kb.data.foreach_set('co', co.astype(np.float32).ravel()); kb.value = 0.0
+    # ---- the eyes: MakeHuman's eye helper has ~70 faces, too few for an iris painted by UV (it smeared into a pale
+    # blur), so each eye is a fine sphere of its own, its iris mapped per vertex, riding the eye bone; the helper goes
+    eye_m = me.materials[mats.index('eye')]
+    import bmesh
+    bm = bmesh.new(); bm.from_mesh(me)
+    bmesh.ops.delete(bm, geom=[f_ for f_ in bm.faces if f_.material_index == mats.index('eye')], context='FACES_ONLY'); bm.to_mesh(me); bm.free()
+    for g_, e_, bn in (('helper-l-eye', eyeL, 'eye.L'), ('helper-r-eye', eyeR, 'eye.R')):
+        vs_ = P[sorted({v for f in F if f[2] == g_ for v in f[0]})]; rad = float(np.percentile(np.linalg.norm(vs_ - e_, axis=1), 90))
+        sm_ = bpy.data.meshes.new(name + '_' + bn); bm = bmesh.new()
+        bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=24, radius=rad); bm.to_mesh(sm_); bm.free()
+        R_ = np.array(((1, 0, 0), (0, 0, 1), (0, -1, 0)), float)                 # poles along y: the iris at +y
+        co = np.array([v.co[:] for v in sm_.vertices]) @ R_.T + e_
+        sm_.vertices.foreach_set('co', co.astype(np.float32).ravel())
+        uvl_ = sm_.uv_layers.new(name='UVMap'); uvs_ = []
+        for p_ in sm_.polygons:
+            for li in p_.loop_indices:
+                d_ = co[sm_.loops[li].vertex_index] - e_; d_ = d_ / (np.linalg.norm(d_) + 1e-9)
+                uvs_.append((0.5 + 0.5 * d_[0] * 1.15, 0.5 + 0.5 * d_[2] * 1.15) if d_[1] > 0 else (0.97, 0.5))
+            p_.use_smooth = True
+        uvl_.data.foreach_set('uv', np.array(uvs_, np.float32).ravel()); sm_.materials.append(eye_m)
+        eo = bpy.data.objects.new(name + '_' + bn, sm_); bpy.context.scene.collection.objects.link(eo)
+        vg_ = eo.vertex_groups.new(name=bn if bn in skel['bones'] else 'head'); vg_.add(list(range(len(sm_.vertices))), 1.0, 'REPLACE')
+        mdx = eo.modifiers.new('arm', 'ARMATURE'); mdx.object = rig; eo.parent = rig
     # ---- hair: the hair helper as a shell, a little proud of the scalp, with a strand texture
     hz = hair_shell(c, name, P, VT, F, rig)
     h = Hero(); h.rig = rig; h.mesh = ob; h.hair = hz; h.P = P; h.L = L; h.c = c; h.W19 = Wt19
@@ -258,9 +283,9 @@ def iris(c, n=256):
     pal = [(84, 52, 30), (60, 38, 24), (96, 70, 40), (70, 96, 120), (88, 100, 64)]; col = np.array(c.get('eyec', pal[rs.randint(len(pal))]), np.float32) / 255
     img = np.ones((n, n, 3), np.float32) * np.array((0.86, 0.82, 0.78)) * (1 - 0.25 * np.clip(r - 0.5, 0, 1))[..., None]
     fib = 0.75 + 0.5 * (np.sin(th * 60 + rs.rand() * 6) * 0.5 + 0.5) * rs.rand(n, n) ** 0.3
-    ir = r < 0.42
-    img[ir] = (col * fib[..., None] * (0.7 + 0.5 * (r / 0.42))[..., None])[ir]
-    img[(r > 0.37) & (r < 0.43)] *= 0.45
+    ir = r < 0.46
+    img[ir] = (col * fib[..., None] * (0.7 + 0.5 * (r / 0.46))[..., None])[ir]
+    img[(r > 0.41) & (r < 0.47)] *= 0.45
     img[r < 0.15] = 0.02
     return np.clip(img, 0, 1)
 
