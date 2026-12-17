@@ -1,4 +1,95 @@
 {
-  "generated_at": "2026-12-17T01:56:48.467734Z",
-  "items": []
+  "generated_at": "2026-12-17T03:25:29.065955Z",
+  "items": [
+    {
+      "id": "0bd296d1-1786-4fa0-a764-1dd20e7142d7",
+      "scheduled_for": "2026-12-17T12:45:00-05:00",
+      "rendered_at": "2026-12-17T03:25:29.065955Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-17/0bd296d1-1786-4fa0-a764-1dd20e7142d7.mp4",
+      "caption": "the stoop, the slice, the late train. that's the whole plan\n🎧 Talk – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.307,
+        "anchor_y": 0.489,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Talk – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 2500,
+      "posts": [],
+      "captions": {
+        "instagram": "the stoop, the slice, the late train. that's the whole plan\n🎧 Talk – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nstream Talk: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "112a0dd3-0fd4-45b3-90e9-0a82f631e025",
+      "scheduled_for": "2026-12-17T18:15:00-05:00",
+      "rendered_at": "2026-12-17T03:25:29.065955Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-17/112a0dd3-0fd4-45b3-90e9-0a82f631e025.mp4",
+      "caption": "brooklyn at sunset, the way it feels\n🎧 Evil Close Quarters – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.43,
+        "anchor_y": 0.487,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 2000,
+      "posts": [],
+      "captions": {
+        "instagram": "brooklyn at sunset, the way it feels\n🎧 Evil Close Quarters – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }
