@@ -95,9 +95,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7922a8dd-c142-41e0-a8d1-8760dd3753f9",
           "last_error": null,
           "scheduled_for": "2026-12-18T14:20:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "one half at a time, then every beat, then a freeze\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #rhythm #brainteaser #creativecoding\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
