@@ -948,9 +948,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2ec2d516-c632-4ff4-a09c-a325fd9eb154",
           "last_error": null,
           "scheduled_for": "2026-12-17T21:35:00-05:00"
         }
@@ -959,7 +959,7 @@
         "instagram": "the stream follows the kick drum\npaint pour · satisfying · cellular automaton · simulation\n🎧 Won't Be the Same Again – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
