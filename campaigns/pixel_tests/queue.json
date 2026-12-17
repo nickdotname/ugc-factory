@@ -266,9 +266,9 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-43722885-6998-4424-9caf-101d6ff8e835",
           "last_error": null,
           "scheduled_for": "2026-12-17T18:03:00-05:00"
         }
@@ -277,7 +277,7 @@
         "instagram": "one of these breaks the rule. find it before it loops\n🎧 Fixation – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference\n\nlink in bio to stream Fixation"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
