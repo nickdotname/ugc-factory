@@ -150,9 +150,9 @@
         {
           "account": "nostalgia_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-8afb8c3d-b149-4b11-81bb-fcf5e7a2ad2e",
           "last_error": null,
           "scheduled_for": "2026-12-18T12:32:00-05:00"
         }
@@ -161,7 +161,7 @@
         "instagram": "pick a half before it starts switching\n🎧 Prologue: Before – @close__quarters #liminalspaces #vhs #nostalgiacore #dreamcore #rhythm\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
