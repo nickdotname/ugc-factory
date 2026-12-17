@@ -236,6 +236,7 @@ targets:
     experiment: true
     per_night: 1
     join: 26                   # four to six devices of two bars each; under four the renderer exits 3
+    mix: {grade: {sa: 1}, light: {night: 1}}   # 2026-12-17, Dylan: "the vibe of the ps2 graphics should be consistent for retro vibe arcade": one look (the approved sample's); devices, places, order and cameras still vary
   - campaign: cq_producer   # dylancantor23: the same music-video clips (band footage is allowed here), as trial reels
     style: mv
     per_night: 0               # 1 from 2026-11-28 to 12-06; dylancantor23 is 1 a day now (producer), this stock stays bookable
