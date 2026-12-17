@@ -11,7 +11,7 @@ BAIT = re.compile(r"comment|tag a friend|like if|follow for|share this", re.I)
 def test_familiar_is_wired():
     src = (REPO / "studio" / "nightly.py").read_text()
     assert "VISUAL['familiar'] = 'familiar_video.py'" in src and "'familiar'}" in src
-    t = [t for t in yaml.safe_load(open(REPO / "studio" / "nightly.yaml"))['targets'] if t.get('style') == 'familiar']
+    t = [t for t in yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text())['targets'] if t.get('style') == 'familiar']
     assert len(t) == 1 and t[0]['campaign'] == 'retro_arcade' and not t[0].get('paused')
     assert 'familiar' in (REPO / ".github" / "workflows" / "studio.yml").read_text()
 
