@@ -372,12 +372,12 @@ def pizza(k):
     plate = PC.cylinder((0, 0, 0), 0.1, 0.004, PC.mat('plate', color=(0.93, 0.92, 0.88), rough=0.75), n=28, name='plate')
     grease = PC.cylinder((0.01, 0.02, 0.0045), 0.04, 0.0005, PC.mat('grease', color=(0.8, 0.62, 0.35), rough=0.3), n=16, name='grease'); grease.parent = plate
     def hands(t):
-        A.live(h, t, seed=3, blinks=(0.45, 2.35), look=(0.0, -0.09 * seg(t, 0.3, 1.0) + 0.12 * seg(t, 1.6, 2.3)))
+        A.live(h, t, seed=3, blinks=(0.45, 2.35), look=(0.0, 0.05 - 0.04 * seg(t, 0.3, 1.0) + 0.06 * seg(t, 1.6, 2.3)))
         A.add(h, 'neck01', dx=-0.08 * seg(t, 0.8, 1.2) + 0.08 * seg(t, 1.5, 2.0))
         bpy.context.view_layer.update(); mouth = mouth_now(h)
         up = seg(t, 0.15, 1.05); bite = seg(t, 1.05, 1.3) - seg(t, 1.45, 1.75) * 0.6; away = seg(t, 1.5, 2.1)
         # the slice's tip at the lips at the bite; before it, low and flat at the chest; after, a little down and out
-        out = (fwd * 0.45 + side * 0.85 - V(0, 0, 0.12 + 0.5 * (1 - up))).normalized()      # from the lips out to the hand
+        out = (fwd * 0.8 + side * 0.4 - V(0, 0, 0.12 + 0.5 * (1 - up))).normalized()      # from the lips out to the hand
         lips = mouth + fwd * 0.004 - V(0, 0, 0.004)
         low = mouth + fwd * 0.12 + side * 0.04 - V(0, 0, 0.2)
         tip = low.lerp(lips + fwd * 0.05, up).lerp(lips, bite).lerp(lips + fwd * 0.06 - V(0, 0, 0.04), away)
@@ -451,8 +451,9 @@ def pizza(k):
         PC.quad((-0.6, yy - 0.3, 3.08), (0.6, yy - 0.3, 3.08), (0.6, yy + 0.3, 3.08), (-0.6, yy + 0.3, 3.08), PC.mat('fl', emit=(0.95, 0.95, 1.0), emit_k=3.0), name='fluoro')
     cam = camera_rig(lens=42, fstop=4.0)
     face = face_of(h)
-    p0 = face + fwd * 1.5 - side * 0.3 - V(0, 0, 0.1); p1 = face + fwd * 1.33 - side * 0.26 - V(0, 0, 0.09)
-    look = face - V(0, 0, 0.27) + side * 0.1 + fwd * 0.05
+    p0 = face + fwd * 1.3 - side * 0.3 - V(0, 0, 0.13); p1 = face + fwd * 1.18 - side * 0.27 - V(0, 0, 0.125)
+    look = face - V(0, 0, 0.19) + side * 0.02 + fwd * 0.05                   # chest up: the face, the hand and the slice
+    PC.area(tuple(face + fwd * 0.9 - V(0, 0, 0.6)), tuple(face), 22, (1.0, 0.85, 0.7), 0.8)      # bounce off the counter: eyes under the brim
     S.cams['a'] = move(cam, p0, p1, look, look + V(0, 0, 0.01), focus=lambda t: face_of(h) + fwd * 0.06, dur=S.dur)
     def hand_cam(t):                                                            # a check camera: the hand, the slice and the mouth from the side
         p = face_of(h) + side * 0.55 + fwd * 0.35 - V(0, 0, 0.08); l = mouth_of(h) + fwd * 0.12
@@ -591,7 +592,7 @@ def sign_mat(text, fg, bg, emit=0.8, w=512, h=128):
 def shopfront(x0, x1, y, text, fg, bg, face=1, night=True, seed=1, awning=None):
     """A ground-floor shop: its lit sign band, a glass window with shelves glowing behind it, a door; optional awning."""
     sgn = face; yy = y + sgn * 0.04
-    PC.quad((x0, yy, 3.0), (x1, yy, 3.0), (x1, yy, 3.7), (x0, yy, 3.7), sign_mat(text, fg, bg, 1.6 if night else 0.2), uv=((0, 0), (1, 0), (1, 1), (0, 1)) if sgn > 0 else ((1, 0), (0, 0), (0, 1), (1, 1)), name='shopsign')
+    PC.quad((x0, yy, 3.0), (x1, yy, 3.0), (x1, yy, 3.7), (x0, yy, 3.7), sign_mat(text, fg, bg, 1.6 if night else 0.2), uv=((0, 0), (1, 0), (1, 1), (0, 1)) if sgn < 0 else ((1, 0), (0, 0), (0, 1), (1, 1)), name='shopsign')
     inside = PC.mat(('win', seed, night), tex=PC.grime(TX.shelves(seed + 20)[..., :3], seed, 0.2), rough=0.3, emit_k=1.4 if night else 0.35)
     PC.quad((x0 + 0.2, yy, 0.5), (x1 - 1.4, yy, 0.5), (x1 - 1.4, yy, 2.8), (x0 + 0.2, yy, 2.8), inside, uv=((0, 0), (1.5, 0), (1.5, 1), (0, 1)), name='shopwin')
     PC.quad((x1 - 1.2, yy, 0.0), (x1 - 0.2, yy, 0.0), (x1 - 0.2, yy, 2.5), (x1 - 1.2, yy, 2.5), PC.mat('door', color=(0.08, 0.07, 0.06), rough=0.3, emit=(1.0, 0.85, 0.6), emit_k=0.4 if night else 0.0), name='door')
@@ -1397,7 +1398,7 @@ def render(name, out, fps=12, dur=None, only=None, cam='a', knobs=None, grade=Tr
 
 
 def main():
-    a = sys.argv[1:]
+    a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]      # also under `blender -b -P moments.py -- ...`
     if '--list' in a: print('\n'.join('%-12s %-8s %s' % (k, v['time'], v['place']) for k, v in MOMENTS.items())); return
     def opt(n, d=None):
         return a[a.index(n) + 1] if n in a else d

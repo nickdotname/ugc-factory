@@ -380,7 +380,7 @@ def cap(h, rgb=(24, 40, 90), brim_turn=0.0, sticker=True):
     undervisor and the round gold sticker left on (no words, no logo); rides the head bone. The hair stays under it
     at the sides and the back."""
     L = h.L; e = (Vector(L['eyeL']) + Vector(L['eyeR'])) / 2
-    cen = e + Vector((0, -0.05, 0.032)); lin = tuple((v / 255) ** 2.2 for v in rgb)
+    cen = e + Vector((0, -0.045, 0.058)); lin = tuple((v / 255) ** 2.2 for v in rgb)
     m = mat('cap', tex=cap_tex(rgb), rough=0.92)
     try: m.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = 0.15
     except KeyError: pass
@@ -390,7 +390,7 @@ def cap(h, rgb=(24, 40, 90), brim_turn=0.0, sticker=True):
         t = j / rings * math.pi / 2
         for k in range(n + 1):
             a = 2 * math.pi * k / n
-            v.append((cen.x + R * math.cos(t) * math.cos(a) * 0.9, cen.y + R * math.cos(t) * math.sin(a) * 1.08 + 0.008 * math.sin(t), cen.z + R * 0.8 * math.sin(t) - 0.03 * (1 - math.sin(t)) * max(0.0, -math.sin(a))))
+            v.append((cen.x + R * math.cos(t) * math.cos(a) * 0.9, cen.y + R * math.cos(t) * math.sin(a) * 1.08 + 0.008 * math.sin(t), cen.z + R * 0.72 * math.sin(t) - (0.012 + 0.04 * max(0.0, -math.sin(a))) * (1 - math.sin(t)) ** 2))
             uv.append((k / n, j / rings))
     for j in range(rings):
         for k in range(n): f.append((j * (n + 1) + k, j * (n + 1) + k + 1, (j + 1) * (n + 1) + k + 1, (j + 1) * (n + 1) + k))
@@ -399,12 +399,12 @@ def cap(h, rgb=(24, 40, 90), brim_turn=0.0, sticker=True):
     for p_ in me.polygons: p_.use_smooth = True
     dome = bpy.data.objects.new('cap', me); bpy.context.scene.collection.objects.link(dome)
     dome.modifiers.new('s', 'SOLIDIFY').thickness = 0.003
-    top = Vector((cen.x, cen.y + 0.008, cen.z + R * 0.8))
+    top = Vector((cen.x, cen.y + 0.008, cen.z + R * 0.72))
     btn = cylinder((top.x, top.y, top.z - 0.004), 0.007, 0.007, mat('capbtn', color=lin, rough=0.9), r2=0.004, n=12, name='capbtn')
     bv, bf = [], []
     for k in range(17):                                                        # the brim: a curved half-moon out front, its edge bent down
-        a = math.radians(42 + 96 * k / 16) + brim_turn; s_ = math.sin(math.radians(42 + 96 * k / 16))
-        for rr, zz in ((R * 0.98, 0.0), (R + 0.04, -0.008 - 0.004 * s_), (R + 0.078, -0.018 - 0.012 * s_ - 0.01 * (1 - s_))):
+        a = math.radians(50 + 80 * k / 16) + brim_turn; s_ = math.sin(math.radians(50 + 80 * k / 16))
+        for rr, zz in ((R * 0.98, -0.012), (R + 0.035, -0.019 - 0.004 * s_), (R + 0.066, -0.03 - 0.008 * s_ - 0.016 * (1 - s_))):
             bv.append((cen.x + rr * math.cos(a) * 0.93, cen.y + rr * math.sin(a) * 1.1, cen.z + zz))
     for k in range(16):
         for r_ in range(2): bf.append((3 * k + r_, 3 * k + 3 + r_, 3 * k + 4 + r_, 3 * k + 1 + r_))

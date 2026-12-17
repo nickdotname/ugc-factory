@@ -208,3 +208,50 @@ the rain; 34 the ferry deck at sunset.
 **Story format** (`episode`): a recurring character, a running joke across posts, subtitles, reaction close-ups and a
 payoff. Candidates: the guy who won't take off his fitted cap; the tourist who keeps asking the way to where he is
 standing; the bodega cat who judges every order.
+
+## Pass 10: moments that move (2026-12-17, night)
+
+The coordinator's review of the two pass-9 stills: the slice floated beside the face and the hands didn't hold
+anything; the cap sat on a bald head; the hoodie was flat; faces were plasticky; the coffee background was pastel;
+the framing didn't match the references. Then: animate everything, build at least eight moments and a story episode.
+
+**Hands that hold things** (studio/planet/act.py). Each hand gets a frame from its own rest bones (Y along the
+fingers, Z out of the palm found from the rest hand's natural cupping, T to the thumb side). MakeHuman's finger rolls
+make a positive X turn *open* the fingers, so the old `curl` bent them backwards; the grips use the detected sign.
+`Hand.set(palm, fingers, palm_dir)` (or `set_tz`) places one empty; a four-bone IK chain puts the wrist there, a Copy
+Rotation turns it, the elbow's pole follows the hand. A prop is parented to the hand at its grip's spot (`GRIPS`):
+cup, slice (the New York fold, the crust's U in the fingers, the slice running out past the index finger to the
+mouth), plate, pinch, rod, phone, relax, fist, flat. Verified numerically (posed hand = asked frame) and by check
+frames (hand, prop and face in shot) before the production renders.
+
+**Recorded motion on the close-up people**: CMU clips mapped onto MakeHuman bones (trunk by world rotation, limbs by
+direction), no depsgraph updates; `walker` (cadence from the stride), `sit`, `live` (breathing, sway, head drift,
+blinks, glances).
+
+**Faces and clothes** (hero.py): blotchy tone, redness (nose, cheeks, ears, chin), creases (nose to mouth, lid fold,
+under the eye, crow's feet and forehead lines with age), a lash line, shaded lips, asymmetry; rougher skin with more
+subsurface; coat on the eyes plus an eye light by the lens. Under a garment the trunk is skin and the neck is kept
+(no dark collar ring). Hoodies: sag folds, ribbed cuffs and hem, a rolled hood, round cords with metal tips. The
+fitted is rebuilt: six panels, button, a ~7 cm curved brim with the grey-green undervisor and the gold sticker (no
+words, no logo); the hair is cut under the crown and kept as a painted taper at the sides and back. Caps and glasses
+ride the rig.
+
+**Moments** (`python studio/planet/moments.py --list`): pizza, coffee, dominoes, train7, busker, rooftop, hydrant,
+dimsum, steamstack, coney; the episode `fitted` (Lenox Av barbershop: Marcus won't take off his fitted; 7 beats with
+cameras and subtitles; payoff: Dee lines him up round the cap, "Clean.").
+
+**Video** (studio/postcard_video.py): 12 fps shots motion-interpolated to 24, 1080x1920, cut on whole beats from a
+section's downbeat, the trend's yellow pixel line (or a white serif variant), episode subtitles, the song's master.
+
+**Render cost** (2 CPU cores): ~20 s a frame at 540x960, 16 samples; a 2.8 s moment ~11 min, the episode ~1 h.
+**Kaggle** (studio/postcard_gen.py, studio/postcard/kernel.py, .github/workflows/postcard.yml): written like retro
+(jobs baked into the kernel, one job per GPU with CQ_GPU=1, frames zipped, uploaded to the release `postcard-library`,
+indexed in studio/postcard/index.json). **Not tested** (no Kaggle from this session). Dylan: no new secrets
+(KAGGLE_USERNAME/KAGGLE_KEY already serve retro); run the "postcard" workflow by hand with `ref` = nyc-engine until it
+merges. The kernel pip-installs bpy and falls back to Blender 4.2's build if no wheel fits; kernel.log comes back in
+the output if it fails.
+
+**Still weak**: MakeHuman bodies under simple light are a step below the references' detail; sets are sparser than
+the AI-made refs (low-res facade textures up close); steam is noise sheets; episode mouths flap rather than lip-sync;
+eyes under a cap brim stay dark; the job `seed` doesn't vary a moment yet; the postcard format isn't wired into
+nycfeel_video FORMATS (`LIVE` stays ['montage']).
