@@ -4868,6 +4868,75 @@
     ]
    ],
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_toon_898842.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "toon",
+   "seed": 898842,
+   "window": [
+    82.61,
+    89.12
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "cut",
+    "stutter": "on",
+    "wash": "bw",
+    "frame": "card",
+    "caption": "hook",
+    "opener": "punch",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.93,
+    "drums": 0.79,
+    "bass": 0.79,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:die-abenteuer-des-prinzen-achmed"
+   ],
+   "segments": [
+    [
+     "silent:die-abenteuer-des-prinzen-achmed",
+     1676.13,
+     1677.93
+    ],
+    [
+     "silent:die-abenteuer-des-prinzen-achmed",
+     718.83,
+     720.33
+    ],
+    [
+     "silent:die-abenteuer-des-prinzen-achmed",
+     1676.13,
+     1677.63
+    ],
+    [
+     "silent:die-abenteuer-des-prinzen-achmed",
+     1676.2,
+     1677.7
+    ],
+    [
+     "silent:die-abenteuer-des-prinzen-achmed",
+     1676.13,
+     1677.6
+    ],
+    [
+     "silent:die-abenteuer-des-prinzen-achmed",
+     1675.4,
+     1676.53
+    ]
+   ],
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {

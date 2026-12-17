@@ -607,6 +607,96 @@ cv2 polygons/circles at 1/16 px with antialiasing (crisp at 1080x1920, no new de
 - tests/test_bauhaus.py: the programs are short and are the code run; every look draws; cylinders repeat exactly
   every 4 beats and move between beats, not on them; frames are deterministic.
 
+## duel (earth.data.live; built 2026-12-16, target paused until Dylan has seen the sample)
+`studio/duel_video.py` (+ `studio/usmap.py`), from Dylan's @deardataa reference ("Does your state have more X or Y?").
+- **duel mode**: the question with both names as wordmark badges in brand colours (`assets/logos/<key>.png` is used
+  instead when it exists), two chips with a running tally of states won, a tug-of-war bar ("18 of 51"), a US map
+  (Albers equal-area, Alaska at 0.35 scale and Hawaii as insets; DC a dot) whose states pop in on the beats in the
+  colour of the side with more, a ticker under the map with that state's two real counts, and on the last downbeat
+  that leaves ~3 s: "Walgreens wins 26–25", the loser's chip and states greyed, the winner's states pulsing, both
+  national totals under the bar. States with neither (Dollar General/Tree in AK, HI) stay grey.
+- **most mode**: "Which state has the most national parks?": a one-colour ramp (says "total"), states fill in rising
+  order (zero drops out to the page), a top-5 list builds 5th to 1st, the 1st on the reveal downbeat; ties share a row.
+- Data: `studio/data/duel/<id>.json` (`kind`, `question`, `sides` with map colour and badge, `counts` for all 51,
+  `source`, `source_short` shown under the map, `dates`, `checked`). Shipped by hand 2026-12-16: `pharmacy` (CVS vs
+  Walgreens, store locators via github.com/stiles/locations, CVS Feb 2024 / Walgreens Nov 2024, 25–26), `dollar`
+  (Dollar General vs Dollar Tree, Sep / Jun 2024, 36–13), `national_parks` (NPS, checked park by park). The stiles
+  Starbucks and McDonald's scrapes were left out (Starbucks had 0 in Maine and New Hampshire, McDonald's 0 in AK/HI:
+  incomplete). `scripts/fetch_duel_data.py` (workflow `duel-data`, on push of the script, monthly, or by hand)
+  writes coffee, warehouse, pizza, burgers, burgers2, home, groceries, big_box from All The Places
+  (CC0) and lighthouses_ski (OSM, ODbL) and quakes_tornadoes (USGS, NOAA SPC); a matchup under its sanity floor is
+  not written (nor one outside its floor..ceiling: the first run's Costco 1,882 and Sam's 1,127 counted gas
+  stations and pharmacies; stores are now filtered and de-duplicated). First run 2026-12-17 (ATP run 2026-12-05):
+  pizza (Domino's 37 – Pizza Hut 12), burgers2 (Burger King 34 – Wendy's 15), big_box (Walmart 42 – Target 9),
+  quakes_tornadoes (USGS M2.5+ 2016-2025 vs NOAA SPC tornadoes); the second run, filtered, added warehouse (Costco 654,
+  Sam's Club 589); Trader Joe's (663) stayed out over its ceiling; Overpass (lighthouses/ski areas) timed out both runs; Dunkin' and Lowe's spiders had no output that run,
+  McDonald's came back empty (coffee, home, burgers wait for a run that has them).
+- Knobs: `pair` (the data file), `palette` (paper 2, night), `order` (shuffle, sweep west to east, suspense: widest
+  margins first, the close ones one a beat at the end). ~21 s at most; exits 3 under 12 s. polish look `duel`
+  (flat). Captions captions/duel.txt; keywords `duel`. tests/test_duel.py.
+
+## race2 (algorithm.races; built 2026-12-16, target paused until Dylan has seen the samples)
+`studio/race2_video.py` (topics in `studio/mathviz/pi.py`, `studio/mathviz/primes.py`), the math kit's look and
+3-2-1-GO like sorts/paths, a separate style so the live `race` style's topic odds and learned knobs are untouched.
+- **pi**: four lanes, the same number of steps each (a polygon doubling / a series term / 20 darts): Archimedes'
+  hexagon doubled with s' = sqrt(2 - sqrt(4 - s^2)) (no pi used) gets 3.14159 at 8 doublings (1,536 sides); the
+  Nilakantha series for good at term 46; Leibniz and the darts never in the clip (Leibniz needs ~200,000 terms). Each
+  lane: a picture (the polygon in its circle; distance to pi on a log scale; the darts in the quarter circle), the
+  estimate with the digits that agree with pi lit. The tick rate puts Nilakantha's finish on a bar line (beat 16 of
+  24, 28 of 44); then the results card.
+- **primes**: 2..400 as a 40 x 10 grid per lane, one operation a tick: trial division by every divisor (14,447 ops),
+  up to the square root (1,561), the sieve of Eratosthenes (910: crossed-out cells sink, primes light). The root's
+  finish lands on the bar line; "every divisor" is still around 110.
+- Knobs: `topic` (pi, primes), `beats` (24, 44), the kit's look knobs, pi's `lanes` (shuffled, fixed).
+  Captions captions/race2.txt (true of both); keywords race2-pi, race2-primes. tests/test_race2.py checks the numbers.
+
+## hose (rubberhose.radio; built 2026-12-16, target paused until Dylan has seen the sample)
+`studio/hose_video.py`: a rubber-hose cartoon of our own, so the page has something that is not a cut of
+public-domain cartoons. Drawn every frame with OpenCV anti-aliased polygons (no new dependency) on a grey canvas, then
+printed: tint (sepia, mono, twostrip), grain at quarter size, flicker, gate weave, scratches and dust, vignette.
+- The cast (ours; checked against the obvious: no round black ears, no Mickey-style face mask, no studio's
+  character): **drum** (a bass drum with a face on its skin, noodle legs, sticks in white gloves coming down on every
+  kick and snare, alternating, impact lines), **horn** (a round black fellow, white round face, derby hat tipping,
+  bow tie, trumpet tilting up on the beat, cheeks puffing with the vocal and kick, notes floating out every two
+  beats), the **sun** and two **trees** with faces bobbing and swaying (the "everything dances" trope). Pie-cut eyes,
+  four-finger gloves with three stitches, big shoes with a shine, hose limbs (one Bezier, no joints).
+- Motion: one bounce function on the song's measured beats (down and squashed on the beat, stretched at the top),
+  limbs alternate beat by beat, blinks on bar ends, marquee bulbs chase on eighths. The marquee (y 255-480) carries
+  the song title in Anton and "CLOSE QUARTERS PICTURES"; the small credit at y 1452.
+- Opening iris half open on frame 0 (fully open by 0.4 s); the iris closes on a THE END card 2.3 s before the end
+  and holds; the last 9 frames fade into frame 0.
+- Knobs: `tint`, `stage` (hills with the sun, theatre with curtains), `lead` (who is drawn in front). Up to 18 s;
+  exits 3 under 10 s. ~0.05 s a frame. Captions captions/hose.txt; keywords `hose`. tests/test_hose.py.
+
+## spot (zoom.into.art; built 2026-12-16, target paused until Dylan has seen the sample)
+`studio/spot_video.py`: spot the difference, so the viewer looks into the painting instead of being shown it. A wide
+CC0 work from the art library (w >= 1.2 h; never one the page has shown, as zoom/artplay) hangs twice between y 372
+and 1420 in a gilt or plain frame. The lower copy gets `count` (3 or 5) changes, each in a busy spot (Laplacian
+energy), at least 2.2 patch widths apart, each a different kind where it can be: a detail mirrored, a detail painted
+out (cv2.inpaint over its edges), a patch copied from beside it, or (last resort, the easy one) recoloured; every
+change must move its patch by >= 13/255 on average or another is tried; patches are feathered so no seams show.
+- While you look: "3 differences" and a timer bar running out (seconds left), a loupe (2.2x) wandering the lower copy
+  to a new spot each beat (never parked on a change), a small push on the kicks. Then the circles draw on, one a beat,
+  numbered, on both copies; the last lands on the last bar line that leaves ~3 s; the header becomes the work's title
+  (Fraunces) and "artist, date · museum".
+- `CQ_ART_NOPULL=1` reads only what is in studio/art/cache (a cloud session cannot pull the whole library).
+  Captions captions/spot.txt; keywords `spot`. tests/test_spot.py.
+
+## years (vintage.media.archive; built 2026-12-16, target paused: the page itself is paused)
+`studio/years_video.py`: the answer to the 2026-11-27 originality notice. Not an old print reposted but a sequence of
+ours cut from many: the footage library's theme `silent` (films published 1905-1930), one film per year, in year
+order, a cut every 2 beats (4 when the beat is under 0.42 s); with more cuts than years each year holds longer. Each
+film's liveliest clip (index `motion`), never one the page has shown (CQ_USED; the json's `segments`).
+- Frame: a projector gate (`gate` strip: black stock with sprocket holes; card: a cream museum mat), the picture
+  4:3 at 920 x 690 (y 612), cropped to fill. Over it a year counter (Anton, y 330-556) whose changed digits roll up
+  on each cut, clipped to its band; a header "FILM, ONE YEAR A CUT · 1905–1929"; under it a museum label with the
+  film's title (Fraunces; a trailing year stripped) and "Internet Archive / Library of Congress · public domain
+  (year)": all from footage/index.json. Credit at y 1500.
+- Grade in code: grey, an S curve, `tint` (sepia, silver, cyan like tinted stock), flicker, grain, dust, scratches,
+  vignette, gate weave with a jolt on the kick, a 3-frame splice flash on each cut. Loops into frame 0.
+- `CQ_FOOTAGE_NOPULL=1` reads only studio/footage/cache. Captions captions/years.txt; keywords `years`.
+  tests/test_years.py.
+
 ## listen (retro.vibes.arcade; built 2026-12-16, target paused until Dylan has seen the sample)
 
 "talk by close quarters on every retro device": the song cut on bars, every two bars (one for slow songs) a new device
@@ -640,4 +730,3 @@ low-poly: Dylan rejected that look twice).
   (`--full` also saves each frame); `CQ_KNOBS='{"first":"boombox","mode":"decades"}'`.
 - Tests: tests/test_listen.py (devices' spectra, sections on downbeats, decades order, frame size and safe area,
   captions clean, one real frame of every set when bpy is present).
-

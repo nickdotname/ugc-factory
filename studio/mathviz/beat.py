@@ -6,6 +6,10 @@ SONGS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = 30
 
 
+
+def _load(p):
+    with open(p) as fh: return json.load(fh)
+
 def read(path, t0, t1, pad=0.15):
     """A stretch of a stem, by time. The stems are stored at their own sample rate (22.05 kHz), not the master's:
     reading them at 44.1 kHz offsets put every hit in the wrong place, so the rate is always taken from the file."""
@@ -74,7 +78,7 @@ def stretch(sd, stem, t0, t1, off=0.0):
 
 
 def load(slug, t0, t1):
-    sd = os.path.join(SONGS, slug); song = json.load(open(os.path.join(sd, 'song.json')))
+    sd = os.path.join(SONGS, slug); song = _load(os.path.join(sd, 'song.json'))
     n = int(round((t1 - t0) * FPS)); out = dict(song=song, n=n, t0=t0, t1=t1)
     off = float(song.get('stems_start_sec') or 0.0)                 # where the stems' time zero sits in the master
     for stem in ('Vocals', 'Drums', 'Bass', 'Other'):
@@ -106,7 +110,7 @@ def project(slug, t0, t1, merge=0.03, heard=0.03):
     layers, a doubled synth) count once. None when the song has no project."""
     path = os.path.join(SONGS, slug, 'project_hits.json')
     if not os.path.exists(path): return None
-    P = json.load(open(path)); spb = 60.0 / P['tempo']; a, b = P.get('scale', 1.0), P['offset_sec']
+    P = _load(path); spb = 60.0 / P['tempo']; a, b = P.get('scale', 1.0), P['offset_sec']
     out = {r: [] for r in ('kick', 'snare', 'hats', 'drums', 'bass', 'melody')}; leads = []
     for tr in P['tracks']:
         if not tr['on']: continue
@@ -137,7 +141,7 @@ def project(slug, t0, t1, merge=0.03, heard=0.03):
         # each hit kept only if it is heard in this stretch of the released song: an attack in the stem it belongs to
         # within 30 ms. The time kept is still the project's; the stems only confirm that the part is audible here
         # (a muted clip, a fader pulled down, a part cut in the final mix all drop out)
-        sd = os.path.join(SONGS, slug); s0 = float(json.load(open(os.path.join(sd, 'song.json'))).get('stems_start_sec') or 0)
+        sd = os.path.join(SONGS, slug); s0 = float(_load(os.path.join(sd, 'song.json')).get('stems_start_sec') or 0)
         att = {}
         for stem in ('Drums', 'Bass', 'Other'):
             f = os.path.join(sd, 'stems', stem + '.ogg')
