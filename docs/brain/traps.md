@@ -420,3 +420,4 @@ most ~6 pages at a time, and remember `--count` also makes a page's paused and z
 - **postcard needs the MakeHuman data on the runner.** hero.py reads /tmp/mhdata (studio/planet/mhdata.py pulls it
   from GitHub); the first runner render (2026-12-17) failed with FileNotFoundError base.obj. postcard_render.py now
   pulls it when missing.
+- 2026-12-17: one nyc `postcard` video took 67 min on the Actions runner (540x960, 12 samples, ~170 frames). Dropped to 432x768 at 8 samples (the pixel look hides it). If the night still runs long, cache rendered moments instead of rendering every one per video.
