@@ -697,7 +697,7 @@ film's liveliest clip (index `motion`), never one the page has shown (CQ_USED; t
 - `CQ_FOOTAGE_NOPULL=1` reads only studio/footage/cache. Captions captions/years.txt; keywords `years`.
   tests/test_years.py.
 
-## listen (retro.vibes.arcade; built 2026-12-16, target paused until Dylan has seen the sample)
+## listen (retro.vibes.arcade; live 2026-12-16, 1 a night, experiment; Dylan: "That one's great!")
 
 "talk by close quarters on every retro device": the song cut on bars, every two bars (one for slow songs) a new device
 in its own PS2-era 3D set, and the audio of that stretch **really processed** to sound like that device. Review and
@@ -730,7 +730,17 @@ low-poly: Dylan rejected that look twice).
   fogged by camera distance): ~0.3 s a frame at 432x768 on 2 cores, a 24 s video in ~2.5 min here. Needs bpy
   (studio.yml installs it when nightly.yaml has `style: lowpoly` or `style: listen`).
 - Knobs: `mode` (tour / decades: oldest device to newest), `first` (the cover's device; SUBJECT for freshness),
-  `bars` (2 / 1), `hud` (eq / none), plus `credit`. Exits 3 when fewer than four devices fit the window (join 26).
+  `bars` (2 / 1 a device), `count` (4 / 5 / 6 devices), `light` (night / golden: warm ambient and a low sun / snow:
+  cool ambient, pale fog outdoors, flakes falling where each set says, no rain), `grade` (sa: San Andreas warm haze /
+  vc: Vice City magenta night / cold: blue), `title` (every: "ON EVERY RETRO DEVICE" / year: "BUT IT'S 1987" (a year
+  drawn per video) / speakers: "THROUGH EVERY SPEAKER YOU GREW UP WITH"), `hud` (eq / none), plus `credit`. Exits 3
+  when fewer than four devices fit the window (join 26).
+- Variation (Dylan, 2026-12-16: "let's make sure we vary them too"): each device also draws its place per video
+  (`PLACES` in listen_video.py, written to the video's .json as `places`): vinyl bedroom or **record store** (bins,
+  sleeves up the wall, RECORDS neon, strip lights), boombox stoop or **basketball court** (chain-link fence, hoop, the
+  boombox on a bench), Walkman night bus or **park bench** (lamps, trees, bushes, pigeons), car rain or **sunset**
+  (dry, a low sun in orange haze). Not built yet (asked for): jukebox in a bowling alley, handheld in a car's back
+  seat. Camera: one of three orbits per device, drawn per section. Song windows vary across the album as nightly does.
 - Sheets: `CQ_WINDOW=23,49 python studio/listen_video.py studio/songs/talk 5 /tmp/sheet.png --frames 40,160,290`
   (`--full` also saves each frame); `CQ_KNOBS='{"first":"boombox","mode":"decades"}'`.
 - Tests: tests/test_listen.py (devices' spectra, sections on downbeats, decades order, frame size and safe area,

@@ -45,6 +45,9 @@ class Kit:
         L.new(cam.outputs['View Distance'], mr.inputs['Value']); L.new(mr.outputs['Result'], mx.inputs[0])
         L.new(gi.outputs[0], mx.inputs[6]); L.new(mx.outputs[2], go.inputs[0])
 
+    def set_fog(self, col):
+        self.fog_col = tuple(int(c) for c in col); self.fog_mix.inputs[7].default_value = (*lin(self.fog_col), 1.0)
+
     # ------------------------------------------------------------------ textures and materials
     def image(self, key, arr):
         if key in self.images: return self.images[key]

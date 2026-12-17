@@ -2,6 +2,12 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: `listen` is live on retro.vibes.arcade (Dylan: "That one's great! Let's make sure we vary them too"):
+  target unpaused (experiment, 1 a night), the page posts 2 a day (style_quota brick 1, listen 1). Variation knobs:
+  count, light (night/golden/snow), grade (sa/vc/cold), title wording; alternate places per device (record store,
+  basketball court, park bench, sunset highway). Earlier the same day: stronger per-device EQ, LUFS-matched cuts,
+  smaller text.
+
 - 2026-12-17: first nightly run of the new formats: duel and hose were skipped ("too short": nightly cut 7-9 s
   windows) and years crashed (numpy seed > 2**32 from nightly's large seeds). duel/hose/spot/years joined WHOLE; every
   RandomState in years/hose/spot/pi now takes its seed mod 2**32.

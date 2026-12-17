@@ -406,6 +406,29 @@ def flat(col, size=4):
     return _rgba(np.zeros((size, size, 3)) + col)
 
 
+def chainlink(size=32, col=(150, 155, 160)):
+    """A chain-link fence, alpha-cut."""
+    y, x = np.mgrid[0:size, 0:size]
+    a = ((np.abs(((x + y) % 16) - 8) < 1) | (np.abs(((x - y) % 16) - 8) < 1)) * 255
+    rgb = np.asarray(col, float)[None, None] * (0.8 + 0.3 * fbm(size, size, 5, 8, 2))[..., None] * np.ones((size, size, 1))
+    return _rgba(rgb, a)
+
+
+def court(seed=33, size=128):
+    """Outdoor court asphalt, green-painted, worn, with a painted line."""
+    a = np.asarray(asphalt(seed, size)[..., :3], float)
+    rgb = a * 0.5 + np.array([40, 90, 70]) * (0.6 + 0.4 * fbm(size, size, seed, 32, 3))[..., None] * 0.8
+    y, x = np.mgrid[0:size, 0:size]; rgb[(x % size) < 3] = (230, 225, 210)
+    return _rgba(grime(rgb, seed, 0.6, stains=3))
+
+
+def grass(seed=34, size=128, col=(70, 120, 50)):
+    r = _rng(seed)
+    rgb = np.asarray(col, float)[None, None] * (0.6 + 0.84 * r.random((size, size)) * fbm(size, size, seed, 16, 3))[..., None]
+    rgb = rgb * (0.75 + 0.4 * fbm(size, size, seed + 1, 64, 3))[..., None]
+    return _rgba(soften(np.clip(rgb, 0, 255)))
+
+
 ALL = dict(wood=wood, carpet=carpet, wallpaper=wallpaper, brick=brick, tiles=tiles, concrete=concrete, asphalt=asphalt, grille=grille,
            fabric=fabric, vinyl_seat=vinyl_seat, metal=metal, plastic=plastic, foam=foam, leaves=leaves, radial=radial, puff=puff, rain=rain,
            city_night=city_night, sky=sky, poster=poster, sleeve=sleeve, spines=spines, record=record, reel=reel, label=label)

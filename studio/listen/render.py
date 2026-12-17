@@ -44,8 +44,9 @@ def main(plan_path, out):
         if s['set'] not in names: names.append(s['set'])
     t0 = time.time()
     for k, name in enumerate(names):
-        built[name] = sets.SETS[name](offset=(k * 400.0, 0, 0), seed=P['seed'])
-        built[name].build(); built[name].kit.bake()
+        place = next((s.get('place', '') for s in P['sections'] if s['set'] == name), '')
+        built[name] = sets.SETS[name](offset=(k * 400.0, 0, 0), seed=P['seed'], place=place, light=P.get('light', 'night'))
+        built[name].build(); built[name].finish(); built[name].kit.bake()
         for o in built[name].kit.objs:
             if o.get('glow'):
                 c = o.constraints.new('TRACK_TO'); c.target = cam; c.track_axis = 'TRACK_NEGATIVE_Y'; c.up_axis = 'UP_Z'

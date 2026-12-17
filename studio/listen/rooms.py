@@ -26,10 +26,47 @@ class Set:
     FOG = (60, 50, 70); FOG_START, FOG_END = 4.0, 16.0
     SHOTS = []          # [(loc0, tgt0, loc1, tgt1, lens)]
 
-    def __init__(self, offset, seed):
+    PLACES = {}         # alternate settings: {place: dict(fog=..., shots=[...], snow=(centre, size))}; '' is the first one
+    SNOW = None         # where falling snow is seen (local centre, size), when the light is 'snow'
+
+    def __init__(self, offset, seed, place='', light='night'):
         self.seed = seed; self.r = random.Random(seed * 31 + len(type(self).__name__))
-        self.kit = Kit(type(self).__name__.lower(), fog=self.FOG, fog_start=self.FOG_START, fog_end=self.FOG_END, offset=offset)
+        self.place = place if place in self.PLACES else ''; self.light = light
+        alt = self.PLACES.get(self.place, {})
+        self.SHOTS = alt.get('shots', self.SHOTS); self.SNOW = alt.get('snow', self.SNOW)
+        fog = alt.get('fog', self.FOG)
+        self.kit = Kit(type(self).__name__.lower(), fog=fog, fog_start=alt.get('fog_start', self.FOG_START), fog_end=alt.get('fog_end', self.FOG_END), offset=offset)
         self.anims = []
+
+    def finish(self):
+        """The time of day and weather, laid over whatever build() made: golden hour warms the ambient and adds a low
+        sun; snow cools it, pales the fog and lets flakes fall where SNOW says."""
+        k = self.kit; sky, gnd = k.ambient
+        if self.light == 'golden':
+            k.ambient = (tuple(min(255, c * m) for c, m in zip(sky, (1.25, 1.05, 0.8))), tuple(min(255, c * m) for c, m in zip(gnd, (1.2, 1.0, 0.8))))
+            if self.SNOW: k.light(tuple(a + b for a, b in zip(self.SNOW[0], (0, 2.0, 1.0))), (255, 170, 90), 1.6, 6.0)
+            if self.OUTDOOR: k.set_fog(tuple(int(c * 0.6 + o * 0.4) for c, o in zip(k.fog_col, (240, 150, 80))))
+        elif self.light == 'snow':
+            k.ambient = (tuple(min(255, c * m) for c, m in zip(sky, (0.95, 1.05, 1.25))), tuple(min(255, c * m) for c, m in zip(gnd, (1.0, 1.05, 1.2))))
+            if self.OUTDOOR: k.set_fog(tuple(int(c * 0.45 + o * 0.55) for c, o in zip(k.fog_col, (180, 190, 210))))
+            if self.SNOW: self.snow(*self.SNOW)
+            for key in ('rain',):
+                if key in k.maps: k.emit_nodes[key].outputs[0].default_value = 0.0      # no rain when it snows
+    OUTDOOR = False
+
+    def snow(self, c, size, n=130):
+        k = self.kit; r = random.Random(self.seed + 77); flakes = []
+        for j in range(n):
+            o = k.glow((c[0] + r.uniform(-size[0], size[0]), c[1] + r.uniform(-size[1], size[1]), c[2] + r.uniform(0, size[2])), r.uniform(0.08, 0.16),
+                       col=(240, 244, 255), strength=1.0)
+            o['ph'] = r.uniform(0, 6.28); flakes.append(o)
+        top = c[2] + size[2]; base = [(o, o.location.copy()) for o in flakes]
+
+        def a(f):
+            for o, b in base:
+                z = (b.z - k.off.z - c[2] - f['gt'] * 0.6) % size[2]
+                o.location = Vector((b.x + 0.15 * math.sin(f['gt'] * 1.3 + o['ph']), b.y, k.off.z + c[2] + z))
+        self.anims.append(a)
 
     def camera(self, f):
         sh = self.SHOTS[f['shot'] % len(self.SHOTS)]
@@ -59,6 +96,28 @@ class Set:
         self.anims.append(a)
 
     # ---- shared props
+    def pigeons(self, spots=((-0.4, -0.9), (-0.7, -0.4), (0.3, 1.1)), z=0.12):
+        k = self.kit; m = k.mat('pigeon', col=(120, 124, 140)); hm = k.mat('pigeonhead', col=(80, 100, 110)); birds = []
+        for j, (x, y) in enumerate(spots):
+            g = k.empty((x, y, z), rot=(0, 0, j * 2.0))
+            k.box(m, (0, 0, 0.09), (0.09, 0.18, 0.1), parent=g); hd = k.empty((0, -0.1, 0.15), parent=g)
+            k.box(hm, (0, 0, 0), (0.06, 0.07, 0.06), parent=hd); k.box(k.mat('beak', col=(230, 180, 60)), (0, -0.05, -0.01), (0.02, 0.04, 0.02), parent=hd)
+            k.blob((x, y, z), 0.18); birds.append((hd, j))
+
+        def a(f):
+            for hd, j in birds:
+                peck = max(0.0, math.sin(f['beat'] * math.pi + j * 1.7)) ** 6
+                hd.location = Vector((0, -0.1 - 0.03 * peck, 0.15 - 0.09 * peck))
+        self.anims.append(a)
+
+    def neon(self, text, p, cell, col):
+        k = self.kit; cells, w = _pixel_cells(text); m = k.mat('neon%d%d%d' % col, col=col, lit=False, emit=2.0)
+        x0 = p[0] - w * cell / 2
+        for cx, cy in cells: k.box(m, (x0 + cx * cell, p[1], p[2] + cy * cell), (cell * 0.8, 0.02, cell * 0.8))
+        gl = k.glow((p[0], p[1] - 0.1, p[2] + 3 * cell), w * cell * 1.8, col=col, strength=0.55)
+        key = 'neon%d%d%d' % col; ph = sum(col) * 0.01
+        self.anims.append(lambda f: setattr(k.emit_nodes[key].outputs[0], 'default_value', 0.35 if (math.sin(f['gt'] * 13 + ph) > 0.97 and f['gt'] % 3 < 0.6) else 2.0))
+
     def poster(self, loc, size, rot, seed):
         k = self.kit; return k.plane(k.mat('poster%d' % seed, tex=T.poster(seed)), loc, size, rot=rot)
 
@@ -127,13 +186,17 @@ class Set:
 
 # ======================================================================================================== record player
 class Vinyl(Set):
-    """A bedroom at night: the turntable on a low cabinet, speakers either side, records everywhere, rain on the window."""
+    """A bedroom at night: the turntable on a low cabinet, speakers either side, records everywhere, rain on the window.
+    Place `store`: a record store's listening counter, bins of records, sleeves up the walls, strip lights."""
     FOG = (40, 26, 40); FOG_START, FOG_END = 3.5, 11.0
+    SNOW = ((1.4, 3.4, 0.4), (1.4, 0.6, 2.2))
+    PLACES = {'store': dict(fog=(70, 62, 52), fog_start=4.0, fog_end=14.0, snow=None)}
     SHOTS = [dict(c=(-0.2, 1.7, 0.84), r=(0.55, 1.9), yaw=(15, -25), p=(52, 28), lens=20),
              dict(c=(-0.2, 1.7, 0.84), r=(1.6, 0.8), yaw=(-40, 10), p=(30, 42), lens=20),
              dict(c=(-0.2, 1.7, 0.84), r=(2.6, 1.3), yaw=(20, 35), p=(22, 34), lens=20)]
 
     def build(self):
+        if self.place == 'store': return self.build_store()
         k = self.kit; k.ambient = ((70, 58, 92), (40, 28, 34))
         car = k.mat('carpet', tex=T.carpet(2, (110, 44, 56), (150, 70, 66)), )
         wp = k.mat('wall', tex=T.wallpaper(3, (178, 150, 104), (156, 128, 88), (110, 80, 60)))
@@ -205,6 +268,46 @@ class Vinyl(Set):
         k.light((0.55, 1.2, 0.9), (255, 170, 80), 0.35, 0.8)
         k.light((1.0, -2.0, 2.2), (120, 110, 200), 0.3, 3.0)
         self.anims.append(lambda f: self.rain_scroll(f))
+
+    def build_store(self):
+        k = self.kit; k.ambient = ((150, 150, 160), (80, 74, 70))
+        k.floor(k.mat('lino', tex=T.tiles(201, (200, 190, 170), (150, 60, 50), 128, 8)), (0, 0, 0), (7.0, 7.0), uv=0.8, seg=0.4)
+        k.floor(k.mat('sceil', tex=T.concrete(202, (210, 206, 196))), (0, 0, 2.8), (7.0, 7.0), uv=0.5, seg=0.7, rot=(math.pi, 0, 0))
+        wall = k.mat('swall', tex=T.brick(203, (150, 90, 70), (120, 110, 100)))
+        k.box(wall, (0, 2.05, 1.4), (7, 0.1, 2.8), uv=1.2, seg=0.35, faces='y')
+        for x in (-3.0, 3.0): k.box(wall, (x, 0, 1.4), (0.1, 7, 2.8), uv=1.2, seg=0.35, faces='X' if x < 0 else 'x')
+        # sleeves pinned up the back wall in a grid, a neon sign over the counter
+        r = random.Random(self.seed + 5)
+        for gx in range(-8, 9):
+            for gz in range(3):
+                if abs(gx) < 3 and gz < 2: continue
+                k.box(k.mat('ws%d' % r.randrange(18), tex=T.sleeve(300 + r.randrange(18), 64)), (gx * 0.34, 1.99, 1.45 + gz * 0.36), (0.31, 0.01, 0.31), uv=None, faces='y')
+        self.neon('RECORDS', (0.0, 1.98, 2.55), 0.028, (255, 80, 60))
+        # the listening counter (where the bedroom cabinet was, so the turntable is in the same place)
+        k.box(k.mat('scounter', tex=T.wood(204, (120, 80, 50), (80, 50, 30))), (0, 1.72, 0.36), (2.4, 0.55, 0.72), uv=4.0, seg=0.3)
+        k.box(k.mat('stop', tex=T.concrete(205, (60, 58, 56), seams=False)), (0, 1.7, 0.73), (2.5, 0.6, 0.03))
+        self.turntable((-0.15, 1.7, 0.745)); self.amp((0.55, 1.75, 0.745))
+        hp = k.mat('shp', tex=T.plastic(206, (30, 30, 32)))
+        for sx in (-1, 1): k.cyl(hp, (-0.85 + sx * 0.08, 1.6, 0.8), 0.045, 0.03, n=10, rot=(0, math.pi / 2, 0))
+        k.box(k.mat('till', tex=T.plastic(207, (190, 186, 170))), (0.95, 1.8, 0.86), (0.35, 0.3, 0.22))
+        self.records_row((0.62, 1.88, 0.75), 0.25, 0.3, 208)
+        # bins of records down the shop, flipped through
+        for by in (0.3, -1.1, -2.5):
+            for bx in (-1.5, 1.5):
+                k.box(k.mat('bin', tex=T.wood(209, (170, 130, 90), (120, 90, 60))), (bx, by, 0.4), (1.5, 0.6, 0.8), uv=3.0)
+                xx = bx - 0.65
+                while xx < bx + 0.65:
+                    k.box(k.mat('bs%d' % r.randrange(18), tex=T.sleeve(300 + r.randrange(18), 64)), (xx, by, 0.92), (0.01, 0.31, 0.31), rot=(0, r.uniform(-0.25, 0.25), 0), uv=None)
+                    xx += r.uniform(0.02, 0.04)
+                k.box(k.mat('divider', tex=T.label(1, 32, 16, (240, 230, 200), (40, 40, 40), 210)), (bx, by - 0.2, 1.1), (0.25, 0.01, 0.1), uv=None)
+                k.blob((bx, by, 0), (1.7, 0.8))
+        for x in (-1.5, 1.5):
+            for y in (1.0, -1.0, -3.0):
+                k.box(k.mat('strip', col=(240, 250, 255), lit=False, emit=1.4), (x, y, 2.77), (0.2, 1.4, 0.03))
+                k.light((x, y, 2.5), (230, 240, 255), 1.0, 2.6)
+        k.light((0, 1.4, 1.4), (255, 200, 150), 0.7, 1.5)
+        self.plant((2.6, 1.7, 0), h=1.0, seed=9)
+        self.poster((-2.94, 0.5, 1.6), (0.7, 1.0), (0, 0, math.radians(-90)), 220 + self.seed); self.poster((2.94, -0.5, 1.6), (0.7, 1.0), (0, 0, math.radians(90)), 221 + self.seed)
 
     def rain_scroll(self, f):
         self.kit.maps['rain'].inputs['Location'].default_value = (0.0, f['gt'] * 1.6, 0)
@@ -380,13 +483,17 @@ class Street(Set):
 
 # ============================================================================================================ boombox
 class Boombox(Street):
-    """A brownstone stoop at dusk: the boombox on the steps, the street running off into orange smog."""
+    """A brownstone stoop at dusk: the boombox on the steps, the street running off into orange smog.
+    Place `court`: a fenced basketball court, the boombox on a bench by the hoop."""
     FOG = (214, 120, 92); FOG_START, FOG_END = 6.0, 34.0
+    OUTDOOR = True; SNOW = ((0.5, 0.0, 0.0), (3.0, 4.0, 3.0))
+    PLACES = {'court': dict(fog=(120, 100, 150), fog_start=6.0, fog_end=32.0)}
     SHOTS = [dict(c=(0.76, -0.35, 0.62), r=(0.8, 2.1), yaw=(22, 6), p=(10, 13), lens=20),
              dict(c=(0.76, -0.35, 0.62), r=(1.9, 0.9), yaw=(-22, 12), p=(8, 12), lens=20),
              dict(c=(0.76, -0.35, 0.62), r=(2.5, 1.2), yaw=(38, 14), p=(13, 8), lens=20)]
 
     def build(self):
+        if self.place == 'court': return self.build_court()
         k = self.kit; k.ambient = ((150, 110, 150), (90, 60, 60))
         side = k.mat('sidewalk', tex=T.concrete(41, (160, 150, 140))); road = k.mat('road', tex=T.asphalt(42))
         k.floor(side, (0.25, 0, 0.12), (3.5, 80), uv=0.5, seg=1.0)
@@ -432,6 +539,42 @@ class Boombox(Street):
         self.boombox((0.76, -0.35, 0.12 + 0.32))
         k.light((1.2, 0.0, 2.5), (255, 200, 150), 0.6, 2.2)
 
+    def build_court(self):
+        k = self.kit; k.ambient = ((130, 120, 170), (70, 60, 70))
+        k.floor(k.mat('court', tex=T.court(230)), (0, 4, 0), (16, 22), uv=0.25, seg=1.0)
+        fence = k.mat('fence', tex=T.chainlink(), cut=True); post = k.mat('fpost', tex=T.metal(231, (120, 124, 128)))
+        for x, y, w, rot in ((2.4, 4, 22, math.pi / 2), (-6, 4, 22, math.pi / 2), (-1.8, 15, 8.4, 0), (-1.8, -7, 8.4, 0)):
+            k.plane(fence, (x, y, 1.8), (w, 3.6), rot=(0, 0, rot), uv=2.5)
+        for y in range(-7, 16, 3):
+            for x in (2.4, -6): k.cyl(post, (x, y, 1.8), 0.04, 3.6, n=6)
+        # the hoop: pole, backboard, rim and a net
+        k.cyl(post, (-1.8, 12.5, 1.6), 0.08, 3.2, n=8); k.box(post, (-1.8, 12.2, 3.15), (0.08, 0.7, 0.08))
+        k.box(k.mat('board', tex=T.label(1, 32, 24, (235, 235, 235), (200, 60, 40), 232)), (-1.8, 11.85, 3.4), (1.6, 0.05, 1.0), uv=None)
+        k.cyl(k.mat('rim', col=(230, 90, 30)), (-1.8, 11.55, 3.05), 0.24, 0.02, n=14, caps=False)
+        k.cyl(k.mat('net', tex=T.chainlink(16, (240, 240, 240)), cut=True), (-1.8, 11.55, 2.85), 0.22, 0.4, n=12, r2=0.15, caps=False, uv=6.0)
+        # the bench the boombox sits on, a ball, cans
+        wood = k.mat('bench', tex=T.wood(233, (170, 120, 70), (110, 70, 40)))
+        for j in range(3): k.box(wood, (0.76, -0.35 + (j - 1) * 0.12, 0.42), (1.8, 0.1, 0.04))
+        for x in (0.0, 1.5): k.box(post, (x, -0.35, 0.2), (0.06, 0.34, 0.4))
+        k.blob((0.76, -0.35, 0), (1.9, 0.45), dark=0.6)
+        ball = k.cyl(k.mat('ball', tex=T.carpet(234, (220, 110, 40), (160, 70, 30), 32)), (-0.4, 0.4, 0.12), 0.12, 0.24, n=10, smooth=True)
+        k.blob((-0.4, 0.4, 0), 0.3)
+        k.cyl(k.mat('can2', tex=T.sleeve(235, 32)), (1.3, -0.4, 0.5), 0.033, 0.12, n=10)
+        # beyond the fence: brick blocks with lit windows, a wall of posters, streetlights, a tree
+        rr = random.Random(self.seed + 3); win = k.mat('winon2', tex=T.fabric(45, (255, 200, 120), (255, 170, 90), (240, 150, 80)), lit=False, emit=1.15)
+        for y in range(-6, 22, 7):
+            h = rr.uniform(6, 12); k.box(k.mat('blk', tex=T.brick(236, (130, 70, 55), (100, 92, 86))), (7.0, y, h / 2), (6, 6, h), uv=0.8, seg=2.0)
+            for zz in np.arange(2.0, h - 1, 2.2):
+                for yy in (y - 1.6, y, y + 1.6):
+                    if rr.random() < 0.5: k.box(win, (3.98, yy, zz), (0.02, 0.9, 1.2), faces='x')
+        k.box(k.mat('wallp', tex=T.concrete(237, (150, 140, 130))), (-8.5, 4, 1.5), (0.3, 22, 3.0), uv=0.6, seg=1.5)
+        for j, y in enumerate(np.arange(-3, 12, 1.1)): self.poster((-8.33, y, 1.5), (0.8, 1.15), (0, 0, math.radians(-90)), 240 + j + self.seed)
+        for y in (-3, 6, 14): self.streetlamp((2.8, y, 0), face=-1)
+        self.tree((3.6, 9.5, 0), seed=91)
+        self.pigeons(spots=((-0.9, 0.9), (0.2, 1.6)), z=0.0)
+        self.boombox((0.76, -0.35, 0.44))
+        k.light((0.6, -0.8, 2.2), (255, 210, 160), 0.5, 2.0)
+
     def stoop(self, p, stone, main=False):
         k = self.kit; x, y, z = p; n = 6; rail = k.mat('rail', col=(24, 24, 26))
         for j in range(n):
@@ -468,20 +611,6 @@ class Boombox(Street):
             a.location = base_a + Vector((0, 40 - ((f['gt'] * 9.0 + 10) % 80), 0))
             b.location = base_b + Vector((0, -40 + ((f['gt'] * 7.0 + 50) % 80), 0))
         self.anims.append(mv)
-
-    def pigeons(self):
-        k = self.kit; m = k.mat('pigeon', col=(120, 124, 140)); hm = k.mat('pigeonhead', col=(80, 100, 110)); birds = []
-        for j, (x, y) in enumerate(((-0.4, -0.9), (-0.7, -0.4), (0.3, 1.1))):
-            g = k.empty((x, y, 0.12), rot=(0, 0, j * 2.0))
-            k.box(m, (0, 0, 0.09), (0.09, 0.18, 0.1), parent=g); hd = k.empty((0, -0.1, 0.15), parent=g)
-            k.box(hm, (0, 0, 0), (0.06, 0.07, 0.06), parent=hd); k.box(k.mat('beak', col=(230, 180, 60)), (0, -0.05, -0.01), (0.02, 0.04, 0.02), parent=hd)
-            k.blob((x, y, 0.12), 0.18); birds.append((hd, j))
-
-        def a(f):
-            for hd, j in birds:
-                peck = max(0.0, math.sin(f['beat'] * math.pi + j * 1.7)) ** 6
-                hd.location = Vector((0, -0.1 - 0.03 * peck, 0.15 - 0.09 * peck))
-        self.anims.append(a)
 
     def boombox(self, p):
         k = self.kit; g = k.empty(p, rot=(0, 0, math.radians(-8)))      # faces down the sidewalk (-y)
@@ -537,13 +666,17 @@ class Boombox(Street):
 
 # ============================================================================================================ walkman
 class Walkman(Street):
-    """A night bus: the Walkman on the seat with its orange foam headphones, the city sliding past the windows."""
+    """A night bus: the Walkman on the seat with its orange foam headphones, the city sliding past the windows.
+    Place `park`: a park bench under the lamps, trees and paths, the city behind."""
     FOG = (30, 34, 52); FOG_START, FOG_END = 4.0, 14.0
+    SNOW = ((2.4, 3.0, 0.5), (0.7, 5.0, 2.0))
+    PLACES = {'park': dict(fog=(46, 54, 80), fog_start=5.0, fog_end=26.0, snow=((0.6, 1.0, 0.0), (3.0, 4.0, 3.0)))}
     SHOTS = [dict(c=(0.62, 0.02, 0.56), r=(0.35, 0.9), yaw=(20, 65), p=(55, 28), lens=22),
              dict(c=(0.62, 0.02, 0.56), r=(0.9, 0.45), yaw=(75, 45), p=(25, 45), lens=22),
              dict(c=(0.62, 0.02, 0.56), r=(1.1, 0.5), yaw=(70, 30), p=(22, 50), lens=22)]
 
     def build(self):
+        if self.place == 'park': return self.build_park()
         k = self.kit; k.ambient = ((80, 90, 120), (40, 40, 52))
         L = 12.0
         k.floor(k.mat('busfloor', tex=T.grille(61, (60, 62, 66), (44, 46, 50), 16, 4)), (0, 3, 0), (2.6, L), uv=3.0, seg=0.5)
@@ -604,6 +737,27 @@ class Walkman(Street):
         k.box(k.mat('ticket', tex=T.label(2, 32, 16, (230, 200, 120), (40, 40, 40), 69)), (0.83, 0.12, 0.535), (0.06, 0.03, 0.001), rot=(0, 0, 0.9), uv=None, bevel=0)
         self.anims.append(lambda f: None)
 
+    def build_park(self):
+        self.OUTDOOR = True
+        k = self.kit; k.ambient = ((90, 100, 140), (50, 56, 60))
+        k.floor(k.mat('grass', tex=T.grass(250)), (0, 4, 0), (30, 30), uv=0.6, seg=1.2)
+        k.floor(k.mat('path', tex=T.concrete(251, (150, 140, 120), seams=False)), (0.6, 4, 0.01), (2.2, 30), uv=0.6, seg=1.2)
+        wood = k.mat('pbench', tex=T.wood(252, (140, 100, 60), (90, 60, 35))); iron = k.mat('piron', tex=T.metal(253, (50, 54, 50)))
+        for j in range(4): k.box(wood, (0.62, -0.12 + j * 0.11, 0.515), (1.8, 0.09, 0.04))
+        for j in range(3): k.box(wood, (0.62, 0.36, 0.65 + j * 0.13), (1.8, 0.03, 0.09), rot=(math.radians(-12), 0, 0))
+        for x in (-0.15, 1.39): k.box(iron, (x, 0.12, 0.27), (0.06, 0.55, 0.54)); k.box(iron, (x, 0.0, 0.62), (0.05, 0.5, 0.04))
+        k.blob((0.62, 0.1, 0), (2.0, 0.8))
+        bin_ = k.cyl(k.mat('pbin', tex=T.metal(254, (60, 80, 60))), (1.9, 0.2, 0.42), 0.22, 0.84, n=10)
+        for (x, y) in ((-2.5, 3.0), (3.5, 2.0), (-3.5, 9.0), (4.0, 10.0), (-2.0, 15.0), (3.0, 17.0)): self.tree((x, y, 0), h=4.0, seed=int(x * 7 + y))
+        for y in (-1.5, 6.0, 13.0): self.streetlamp((-0.7, y, 0), h=3.6, arm=0.5, col=(255, 210, 140), face=1)
+        for j, (x, y) in enumerate(((-1.2, 1.5), (2.3, 4.5), (-1.6, 7.5))):
+            lm = k.mat('bush%d' % j, tex=T.leaves(260 + j, 64, (50, 100, 50)), cut=True); g = k.empty((x, y, 0.4))
+            for a in (0, 60, 120): k.plane(lm, (0, 0, 0), (1.1, 0.9), rot=(0, 0, math.radians(a)), parent=g)
+        k.plane(k.mat('pcity', tex=T.city_night(261, 128, 64, (20, 24, 56)), lit=False, emit=1.0, fog=False), (0, 30, 5), (60, 14), uv=None)
+        self.pigeons(spots=((-0.2, -0.8), (1.4, -1.0), (0.3, -1.5)), z=0.01)
+        self.walkman((0.62, 0.02, 0.535))
+        k.cyl(k.mat('soda', tex=T.sleeve(65)), (0.98, -0.1, 0.59), 0.033, 0.12, n=10, bevel=0.004)
+
     def walkman(self, p):
         k = self.kit; g = k.empty(p, rot=(0, 0, math.radians(-12)))
         body = k.mat('wbody', tex=T.metal(66, (70, 110, 190))); dark = k.mat('wdark', col=(30, 30, 36))
@@ -642,8 +796,11 @@ class Walkman(Street):
 
 # ================================================================================================================ car
 class Car(Street):
-    """A car at night in the rain: the tape deck glowing in the dash, wipers going, street lights rushing at the glass."""
+    """A car at night in the rain: the tape deck glowing in the dash, wipers going, street lights rushing at the glass.
+    Place `sunset`: the same car on a highway at sunset, dry, the sun low ahead in an orange haze."""
     FOG = (22, 26, 48); FOG_START, FOG_END = 5.0, 42.0
+    OUTDOOR = True; SNOW = ((0.0, 6.0, 0.0), (4.0, 5.0, 4.0))
+    PLACES = {'sunset': dict(fog=(240, 140, 80), fog_start=8.0, fog_end=60.0)}
     SHOTS = [((0.04, -0.25, 1.12), (0.0, 0.3, 0.2), (0.1, -0.42, 1.18), (-0.03, 0.9, 0.32), 19),
              ((0.38, -0.25, 1.02), (-0.1, 0.5, 0.72), (-0.05, -0.45, 1.12), (-0.1, 4.0, 1.0), 20),
              ((-0.3, -0.5, 1.12), (-0.1, 5.0, 1.0), (0.2, -0.12, 0.9), (-0.02, 0.3, 0.64), 22)]
@@ -721,6 +878,10 @@ class Car(Street):
         ob = onc.location.copy(); self.anims.append(lambda f: setattr(onc, 'location', ob + Vector((0, -((f['gt'] * 30.0) % 90), 0))))
         k.light((0, 0.4, 0.75), (90, 255, 150), 0.5, 0.5); k.light((-0.42, 0.45, 0.9), (255, 150, 60), 0.5, 0.5)
         k.light((0, 8, 5), (255, 160, 80), 1.5, 9.0)
+        if self.place == 'sunset':                                         # dry, a low sun ahead, the dash warm
+            k.emit_nodes['rain'].outputs[0].default_value = 0.0
+            k.glow((0, 70, 3.0), 30.0, col=(255, 200, 120), strength=1.2)
+            k.ambient = ((200, 140, 110), (90, 60, 50)); k.light((0, 4.0, 1.6), (255, 170, 100), 1.2, 3.0)
 
     def deck(self, p):
         k = self.kit; x, y, z = p
@@ -767,6 +928,7 @@ class Car(Street):
 class Jukebox(Set):
     """A diner at night: the jukebox's bubble tubes cycling, records turning behind its glass, neon on the wall."""
     FOG = (50, 30, 50); FOG_START, FOG_END = 5.0, 18.0
+    SNOW = ((-4.6, -0.6, 0.8), (0.8, 1.8, 2.0))
     SHOTS = [dict(c=(1.9, 1.95, 1.05), r=(1.6, 2.7), yaw=(-20, 25), p=(8, 14), lens=20),
              dict(c=(1.9, 1.95, 1.05), r=(2.6, 1.8), yaw=(30, -10), p=(12, 8), lens=20),
              dict(c=(1.9, 1.95, 1.05), r=(3.0, 1.9), yaw=(10, -25), p=(16, 10), lens=20)]
@@ -884,6 +1046,7 @@ class Handheld(Set):
     """A bedroom floor on a sunny afternoon: a handheld console on the carpet, its green screen dancing to the song,
     cartridges, comics and a soda around it, a CRT and the bed behind."""
     FOG = (230, 200, 150); FOG_START, FOG_END = 4.0, 14.0
+    SNOW = ((-3.0, 0.2, 0.8), (0.4, 0.6, 1.4))
     SHOTS = [dict(c=(0.0, 0.03, 0.02), r=(0.26, 0.8), yaw=(0, 25), p=(70, 32), lens=22),
              dict(c=(0.0, 0.03, 0.02), r=(0.75, 0.3), yaw=(-30, -5), p=(30, 65), lens=22),
              dict(c=(0.0, 0.03, 0.02), r=(0.95, 0.45), yaw=(35, 10), p=(28, 55), lens=22)]

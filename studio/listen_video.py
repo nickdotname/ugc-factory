@@ -18,8 +18,10 @@ then studio/ps2look.py (bloom, 35% trails, a warm haze, ordered dither) and a sm
 PS2 on a TV.
 No band, no footage, no logos: everything is ours.
 
-Knobs: mode (tour: devices in a shuffled order / decades: oldest to newest, the last one the untouched master),
-bars (bars a device: 2, or 1 for slow songs), hud (eq: the EQ panel / none).
+Knobs: mode (tour: devices in a shuffled order / decades: oldest to newest), first (the cover's device), bars (2 or 1
+a device), count (4-6 devices), light (night / golden / snow), grade (sa / vc / cold colour filter), title (every /
+year / speakers wording), hud (eq / none). Each device's place is drawn per video (PLACES: vinyl bedroom or record
+store, boombox stoop or court, Walkman bus or park, car rain or sunset) and written to the .json.
 Exits 3 when the stretch holds fewer than four devices' worth of bars."""
 import json, math, os, random, shutil, subprocess, sys, tempfile
 import numpy as np
@@ -53,6 +55,11 @@ DEVICES = {
     'now':      dict(say='AND NOW', sub='2026 · THE MASTER, UNTOUCHED', year=2026),
 }
 READY = ['vinyl', 'boombox', 'walkman', 'car', 'jukebox', 'handheld']          # the sets that exist (rooms.SETS)
+PLACES = {'vinyl': ['', 'store'], 'boombox': ['', 'court'], 'walkman': ['', 'park'], 'car': ['', 'sunset']}   # '' = the set's first place
+# colour filters (studio/ps2look.Post): San Andreas' warm haze, Vice City's magenta night, a cold blue
+GRADES = {'sa': dict(sat=1.1, contrast=1.05, haze=((255, 190, 120), 0.10)),
+          'vc': dict(sat=1.22, contrast=1.06, haze=((235, 80, 200), 0.12), gain=(1.03, 0.96, 1.04)),
+          'cold': dict(sat=0.95, contrast=1.07, haze=((90, 150, 255), 0.11), gain=(0.95, 1.0, 1.06))}
 
 
 def font(size, name='Anton-Regular.ttf'):
@@ -79,14 +86,21 @@ class Video:
         r = random.Random(seed); song = json.load(open(os.path.join(song_dir, 'song.json'))); self.song = song
         self.mode = K.pick('mode', ['tour', 'decades'], r, weights=[3, 1])
         spb = 60.0 / song['tempo']
-        self.bars = int(K.pick('bars', ['2', '1'], r, weights=[1, 0] if spb * 4 < 2.6 else [1, 2]))
+        self.bars = int(K.pick('bars', ['2', '1'], r, weights=[2, 1] if spb * 4 < 2.6 else [1, 2]))
         self.hud = K.pick('hud', ['eq', 'none'], r, weights=[4, 1])
+        # 2026-12-16, Dylan: "let's make sure we vary them too". Every video draws its own: how many devices, the time
+        # of day / weather, the colour filter, the title's wording, and (per device) which of its places it is in.
+        self.count = int(K.pick('count', ['4', '5', '6'], r))
+        self.light = K.pick('light', ['night', 'golden', 'snow'], r, weights=[3, 2, 1])
+        self.grade = K.pick('grade', sorted(GRADES), r)
+        self.wording = K.pick('title', ['every', 'year', 'speakers'], r)
+        self.year = r.choice([1979, 1984, 1987, 1989, 1993, 1996])
         # the clip starts on a bar line and every device gets the same whole number of bars
         b0 = int(math.ceil(audio.beat_of_time(song, t0) / 4.0 - 1e-6) * 4)
         self.ts = audio.time_of_beat(song, b0)
         per = 4 * self.bars
         cuts = [b0]
-        while audio.time_of_beat(song, cuts[-1] + per) <= t1 + 0.05 and len(cuts) <= 6: cuts.append(cuts[-1] + per)
+        while audio.time_of_beat(song, cuts[-1] + per) <= t1 + 0.05 and len(cuts) <= self.count: cuts.append(cuts[-1] + per)
         if len(cuts) - 1 < 4: print('not rendered: %d devices fit %.1f-%.1f s' % (len(cuts) - 1, t0, t1)); sys.exit(3)
         self.te = audio.time_of_beat(song, cuts[-1]); self.n = n = int(round((self.te - self.ts) * FPS))
         self.t0, self.t1 = self.ts, self.te
@@ -104,14 +118,14 @@ class Video:
         self.sections = []
         for j in range(k):
             a = int(round((audio.time_of_beat(song, cuts[j]) - self.ts) * FPS)); b = int(round((audio.time_of_beat(song, cuts[j + 1]) - self.ts) * FPS))
-            self.sections.append(dict(dev=chosen[j], start=a, end=min(b, n) if j < k - 1 else n, shot=r.randrange(3),
+            self.sections.append(dict(dev=chosen[j], start=a, end=min(b, n) if j < k - 1 else n, shot=r.randrange(3), place=r.choice(PLACES.get(chosen[j], [''])),
                                       t0=audio.time_of_beat(song, cuts[j]), t1=audio.time_of_beat(song, cuts[j + 1])))
         self.title = song.get('title', self.slug)
         self.credit = '♪ %s — %s' % (self.title.lower(), song.get('artist', 'Close Quarters').lower())
         self.f_title = font(90); self.f_by = font(32); self.f_sub = font(40); self.f_dev = font(68); self.f_small = font(30, 'BarlowCondensed-Medium.ttf')
         self.f_credit = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 30) if os.path.exists('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf') else font(30)
         self.sound()
-        self.post = ps2look.Post(bloom=0.75, thr=0.6, trails=0.35, bits=6, sat=1.1, contrast=1.05)
+        self.post = ps2look.Post(bloom=0.75, thr=0.6, trails=0.35, bits=6, **GRADES[self.grade])
         self.curves = {s['dev']: fx.curve(s['dev'], self.sr, 48)[1] for s in self.sections}
 
     # ------------------------------------------------------------------ the sound
@@ -142,7 +156,7 @@ class Video:
     def start_blender(self, frames=None):
         self.tmp = tempfile.mkdtemp(prefix='listen-')
         plan = dict(w=RW, h=RH, fps=FPS, seed=self.seed, n=self.n, frames=frames,
-                    sections=[dict(set=s['dev'], start=s['start'], end=s['end'], shot=s['shot']) for s in self.sections],
+                    light=self.light, sections=[dict(set=s['dev'], start=s['start'], end=s['end'], shot=s['shot'], place=s['place']) for s in self.sections],
                     feats=dict(kick=[round(float(x), 3) for x in self.kick], rms=[round(float(x), 3) for x in self.rms], beat=[round(float(x), 3) for x in self.beat],
                                bands=[[round(float(v), 3) for v in row] for row in self.bands]))
         json.dump(plan, open(os.path.join(self.tmp, 'plan.json'), 'w'))
@@ -207,7 +221,8 @@ class Video:
         while f.getlength(t) > W - 200 and f.size > 50: f = font(f.size - 6)
         self.shadowed(d, (W / 2, y + f.size * 0.5), t, f, (255, 226, 60), 7, (0, 0, 0)); y += f.size * 1.02
         self.shadowed(d, (W / 2, y + 17), 'BY CLOSE QUARTERS', self.f_by, (255, 255, 255), 4, (0, 0, 0)); y += 42
-        tag = 'ON EVERY RETRO DEVICE' if self.mode == 'tour' else 'THROUGH THE DECADES'
+        tag = {'every': 'ON EVERY RETRO DEVICE', 'year': "BUT IT'S %d" % self.year, 'speakers': 'THROUGH EVERY SPEAKER YOU GREW UP WITH'}[self.wording]
+        if self.mode == 'decades': tag = 'THROUGH THE DECADES'
         self.shadowed(d, (W / 2, y + 22), tag, self.f_sub, (120, 230, 255), 5, (0, 0, 0))
         # the device, popping in on its cut (GTA-style place name), lower third
         age = (i - s['start']) / FPS; info = DEVICES[s['dev']]
@@ -260,7 +275,7 @@ class Video:
                             '-shortest', '-movflags', '+faststart', out])
         os.remove(part); os.remove(wav)
         if r.returncode: sys.exit('mux failed')
-        json.dump(dict(K.record(), devices=[s['dev'] for s in self.sections]), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
+        json.dump(dict(K.record(), devices=[s['dev'] for s in self.sections], places=[s['place'] for s in self.sections]), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
 
 
 _credit.attach(Video, 'listen')      # the `credit` knob: the song named small, at the end, both or not (studio/credit.py)

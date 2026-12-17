@@ -224,8 +224,7 @@ targets:
     per_night: 1
     join: 20
   - campaign: retro_arcade     # studio/listen_video.py: the song on every retro device (PS2 sets in Blender, the audio processed per device)
-    style: listen
-    paused: true               # 2026-12-16: built; Dylan sees the sample first (docs/brain/reviews/2026-12-16-retro-listen.md)
+    style: listen              # live 2026-12-16 (Dylan: "That one's great! Let's make sure we vary them too"); was paused for the sample
     experiment: true
     per_night: 1
     join: 26                   # four to six devices of two bars each; under four the renderer exits 3

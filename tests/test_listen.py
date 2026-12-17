@@ -19,6 +19,7 @@ def LV():
 
 def make(LV, seed=5, **kn):
     LV.K.FORCED.update(kn)
+    LV.K.CHOSEN.clear()
     try: return LV.Video(str(REPO / "studio" / "songs" / "talk"), seed, 23.0, 49.0)
     finally: LV.K.FORCED.clear()
 
@@ -48,7 +49,7 @@ def test_devices_sound_like_devices(LV):
 
 
 def test_sections_on_bars_and_each_processed(LV):
-    v = make(LV, mode='tour', bars='2')
+    v = make(LV, mode='tour', bars='2', count='6')
     assert 4 <= len(v.sections) <= 6 and v.sections[0]['start'] == 0 and v.sections[-1]['end'] == v.n
     devs = [s['dev'] for s in v.sections]; assert len(set(devs)) == len(devs)
     spb = 60 / v.song['tempo']
@@ -72,6 +73,27 @@ def test_frame_size_and_words_in_safe_area(LV):
     f = v.frame(5, raw); assert f.shape == (LV.H, LV.W, 3)
     rows = np.nonzero((f.max(2) > 40).any(1))[0]
     assert rows.min() >= LV.SAFE_TOP and rows.max() < LV.SAFE_BOTTOM
+
+
+def test_videos_vary(LV):
+    seen = {k: set() for k in ('count', 'light', 'grade', 'title', 'first')}; places = set(); orders = set()
+    for seed in range(1, 25):
+        v = make(LV, seed=seed)
+        for k in seen: seen[k].add(LV.K.CHOSEN.get(k))
+        places |= {(s['dev'], s['place']) for s in v.sections}; orders.add(tuple(s['dev'] for s in v.sections))
+        assert len(v.sections) <= int(LV.K.CHOSEN['count'])
+        assert all(s['place'] in LV.PLACES.get(s['dev'], ['']) for s in v.sections)
+    for k in ('light', 'grade', 'title'): assert len(seen[k] - {None}) == 3, (k, seen[k])
+    assert len(seen['first'] - {None}) >= 4 and len(orders) >= 20
+    assert {('vinyl', 'store'), ('boombox', 'court'), ('walkman', 'park'), ('car', 'sunset')} <= places
+
+
+def test_live_on_the_page():
+    import yaml
+    t = [t for t in yaml.safe_load(open(REPO / "studio" / "nightly.yaml"))['targets'] if t.get('style') == 'listen']
+    assert t and not t[0].get('paused') and t[0]['campaign'] == 'retro_arcade' and t[0].get('per_night') == 1
+    cfg = yaml.safe_load(open(REPO / "campaigns" / "retro_arcade" / "config.yaml"))
+    assert cfg['selection']['style_quota'] == {'brick': 1, 'listen': 1} and cfg['posting']['posts_per_day'] == 2
 
 
 def test_captions_clean():
