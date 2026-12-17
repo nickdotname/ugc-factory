@@ -2,6 +2,16 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: duel (earth.data.live), race2 (algorithm.races), hose (rubberhose.radio), spot (zoom.into.art) and years
+  (vintage.media.archive, which is unpaused with years only) went live as experiments after Dylan saw the samples
+  ("these are all solid"); each page +1 post a day. years labels now cleaned (no cast/AKA) and fitted inside the card;
+  the pi race dims its lanes under the 3-2-1 count.
+
+- 2026-12-16: **years** (vintage.media.archive, built, target paused like the page): pre-1931 public-domain film from the `silent` library, one film per year in year order (1905 → 1929), a cut every 2 beats, in our own gate (film strip or museum mat), a year counter whose digits roll on each cut, a museum label with the film's real title/year/source, our grade (tint, grain, weave, flicker, dust, splice flash). Built for the originality notice: a sequence of our own, not a repost. [[styles]] `years`.
+- 2026-12-16: **spot** (zoom.into.art, built, target paused): spot the difference in a CC0 museum painting from the art library: the work hangs twice, the lower copy with 3 or 5 changes made in code (mirrored, painted out, copied, recoloured; each checked visible), a loupe roams while a timer runs, the changes are circled one a beat on both, the last on a bar line, then the title. [[styles]] `spot`.
+- 2026-12-16: **hose** (rubberhose.radio, built, target paused): our own rubber-hose cartoon band drawn in code (a bass drum with a face and sticks, a derby-hatted trumpet player, a sun and two trees that dance), bouncing on the measured beats, sepia print with grain/weave/scratches, iris in and out on THE END. No public-domain cartoon footage. [[styles]] `hose`.
+- 2026-12-16: **race2** (algorithm.races, built, target paused): two new races drawn by the math kit, `pi` (Archimedes' polygons vs the Nilakantha and Leibniz series vs random darts: first to 3.14159) and `primes` (every divisor vs up to the square root vs the sieve of Eratosthenes, up to 400). Its own style so the live `race` knobs are untouched. [[styles]] `race2`.
+- 2026-12-16: **duel** (earth.data.live, built, target paused until Dylan sees the sample): "Does your state have more CVS or Walgreens?" on a US map that fills in on the beats, plus "which state has the most national parks?". Data in studio/data/duel/ (sourced, dated); scripts/fetch_duel_data.py + .github/workflows/duel-data.yml refresh brand counts from All The Places (CC0) and open data (OSM, USGS, NOAA SPC). [[styles]] `duel`.
 - 2026-12-16: comment replies with a model (Dylan): `studio/replies.py` now also answers some non-song comments with a
   short gpt-5-mini reply in the page's voice (needs the `OPENAI_API_KEY` secret; without it only song questions are
   answered). ~60% of comments are considered, the model may SKIP, 3/hour and 12/day per account, never within 8 min,

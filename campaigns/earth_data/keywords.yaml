@@ -16,3 +16,6 @@ earth-satellites:
 earth-iss:
   - [iss, international space station, iss tracker, satellite tracking]
   - [space station, iss pass, orbit, data visualization]
+duel:
+  - [us map, states, map of the united states, data visualization]
+  - [united states map, every state, maps, data map]

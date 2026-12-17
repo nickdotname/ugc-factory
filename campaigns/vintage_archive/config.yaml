@@ -74,7 +74,7 @@ posting:
   fan_out: true
   # Both switches are ON so nothing can post until you have looked at a
   # sample. To go live: paused -> false, then dry_run -> false.
-  paused: true                 # PAUSED docs/brain/reviews/2026-11-26: opener and originality notice; fold into ascii.cinema.tty or fix the opener before posting again
+  paused: false                # 2026-12-16: back with `years` only (our own sequence, frame and labels; Dylan saw the sample). Was PAUSED docs/brain/reviews/2026-11-26: opener and originality notice; fold into ascii.cinema.tty or fix the opener before posting again
   dry_run: false
 
 video:
@@ -171,6 +171,7 @@ selection:
   performance_statistic: mean
   # false = post ONLY what lineup.yaml spells out.
   auto_fill: true
+  style_quota: {years: 1}    # 2026-12-16: the page posts only `years`; old vintage cuts stay in the library unposted
 
 # Legacy single-channel binding. Fan-out posts through accounts.yaml; this
 # only decides which network's limits captions are checked against first.
