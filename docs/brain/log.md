@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-17: retro `familiar` sample renderer (studio/familiar_video.py): one held PS2 shot of someone on a rooftop at dusk over a generic skyline, nostalgia line ("this feels familiar..."). Rooftop set in listen/rooms.py; camera clip_end 1200. Not live yet: waiting on Dylan's look at the sample.
 
 - 2026-12-17: a model reply the rules reject (judging a guess, code, asks) now becomes a plain thanks + the song line
   instead of leaving the comment unanswered (Dylan: "there are other comments to reply to still"). Only the model's
