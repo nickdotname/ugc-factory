@@ -36,12 +36,22 @@
       "first_comment": "the sound is Won't Be the Same Again, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 2500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-17T16:30:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "every hit lands on the beat\n🎧 Won't Be the Same Again – @close__quarters #ps2aesthetic #ps2 #retrogaming #liminalspaces #y2k\n\nlink in bio to stream Won't Be the Same Again"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -81,7 +91,17 @@
       "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "needle drop, play button, coin in the jukebox\n🎧 Evil Close Quarters – @close__quarters #ps2aesthetic #ps2 #retro #jukebox #walkman\n\nstream Evil Close Quarters: link in bio"
       },
