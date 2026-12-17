@@ -209,18 +209,18 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-17T15:21:40-05:00"
         }
       ],
       "captions": {
         "instagram": "t is time. k is the kick. that's the whole trick.\n🎧 Myth of Sisyphus – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Myth of Sisyphus"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
