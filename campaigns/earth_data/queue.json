@@ -264,9 +264,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-cc8a3eae-fce6-4658-828d-89dd4af781ce",
           "last_error": null,
           "scheduled_for": "2026-12-18T13:57:30-05:00"
         }
@@ -275,7 +275,7 @@
         "instagram": "every active satellite, where it was when this was made\nsatellites · satellite tracking · orbits · space\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
