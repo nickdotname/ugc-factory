@@ -2,6 +2,10 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 
+- 2026-12-16: **breakdown takes and rooms** (PR, not live until Dylan sees the samples): knob `mode` (build, strip, filter,
+  room, solo, swap beside breakdown; `studio/breakdown_takes.py`), looks foamroom/garage/rooftop (3D, jam3d) and
+  bedroom/car (`studio/rooms2d.py`), three more accents, caption banks per take. Both breakdown targets `experiment:
+  true`, a `mix:` pins today's video until removed; learn.py's new knob table judges each value ([[learning]]).
 - 2026-12-17: first nightly run of the new formats: duel and hose were skipped ("too short": nightly cut 7-9 s
   windows) and years crashed (numpy seed > 2**32 from nightly's large seeds). duel/hose/spot/years joined WHOLE; every
   RandomState in years/hose/spot/pi now takes its seed mod 2**32.
