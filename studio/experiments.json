@@ -250,13 +250,13 @@
   "nostalgia": {
    "dream/normal": {
     "n": 8,
-    "views": 45.5,
+    "views": 45.0,
     "sends": 0.0,
     "done": 0.3021802325581394,
-    "score": 0.961,
+    "score": 0.96,
     "first": 8,
     "base_views": 29.0,
-    "ratio": 1.57,
+    "ratio": 1.55,
     "verdict": "winning",
     "new": true
    },
@@ -267,7 +267,7 @@
     "done": 0.1984615384615384,
     "score": 0.918,
     "first": 25,
-    "base_views": 45.5,
+    "base_views": 45.0,
     "ratio": 0.64,
     "verdict": "level",
     "new": false
