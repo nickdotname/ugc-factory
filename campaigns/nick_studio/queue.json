@@ -40,18 +40,18 @@
         {
           "account": "nickdotname_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-17T12:30:00-05:00"
         }
       ],
       "captions": {
         "instagram": "a lyric sheet that prints itself.\nHair of the Dog by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nstream Hair of the Dog: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -91,7 +91,17 @@
       "first_comment": "Subway Maintenance — off EDUCATION by @close__quarters. save the album in bio so it comes back",
       "caption_knobs": {},
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nickdotname_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the words print the moment they're sung.\nSubway Maintenance by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\nSubway Maintenance is out now. link in bio to stream it"
       },
