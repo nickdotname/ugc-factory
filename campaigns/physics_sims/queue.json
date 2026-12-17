@@ -722,9 +722,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e50e93a8-1bed-40af-820a-408fc0ab171a",
           "last_error": null,
           "scheduled_for": "2026-12-17T17:55:00-05:00"
         }
@@ -733,7 +733,7 @@
         "instagram": "the strings hold it until the weight doubles\n🎧 Myth of Sisyphus – @close__quarters #satisfying #physics #simulation #oddlysatisfying #strings\n\nlink in bio to stream Myth of Sisyphus"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
