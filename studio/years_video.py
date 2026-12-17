@@ -49,6 +49,16 @@ def clips():
     return [e for e in have if e.get('theme') == 'silent' and e.get('year') and int(e['year']) <= 1930]
 
 
+
+def clean_title(t):
+    """An archive record's title as a museum label would give it: no cast lists, alternative names or brackets."""
+    t = re.sub(r'\s+(starring|featuring|with)\s+.*$', '', t, flags=re.I)
+    t = re.sub(r'\s+(AKA|a\.k\.a\.)\s+.*$', '', t, flags=re.I)
+    t = re.sub(r'\s*\(\s*\d{4}\s*\)', '', t).strip()
+    t = t.strip('[]').strip().strip('"\u201c\u201d').strip()
+    t = re.sub(r'^(Charlie Chaplin|Buster Keaton|Harold Lloyd)\'s\s+', '', t)
+    return t.strip().strip('"\u201c\u201d') or 'Untitled'
+
 class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0 = t0; self.seed = seed
@@ -162,9 +172,10 @@ class Video:
         band = Image.new('RGBA', (W, 226), BG + (255,)); self.counter(ImageDraw.Draw(band, 'RGBA'), i, s)
         im.paste(band, (0, 330))                                            # the rolling digits stay inside the band
         e = s['clip']; t = re.sub(r'\s*[\(\[]?\b1[89]\d\d\b[\)\]]?\s*$', '', e['title'].strip()).strip().strip('"')
-        if len(t) > 44: t = t[:42].rsplit(' ', 1)[0] + '…'
-        ft = font('Fraunces.ttf', 36)
-        while d.textlength(t, font=ft) > 880 and ft.size > 22: ft = font('Fraunces.ttf', ft.size - 2)
+        t = clean_title(t)
+        ft = font('Fraunces.ttf', 36); room = PW - 120 - 48                # inside the label, with margins
+        while d.textlength(t, font=ft) > room and ft.size > 26: ft = font('Fraunces.ttf', ft.size - 2)
+        while d.textlength(t, font=ft) > room and ' ' in t: t = t.rsplit(' ', 1)[0].rstrip(',:;-–/') + '…'
         src = '%s · public domain (%d)' % ('Library of Congress' if e.get('source') == 'loc' else 'Internet Archive', s['year'])
         fs = font('Figtree.ttf', 26)
         ly = PY + PH + 70

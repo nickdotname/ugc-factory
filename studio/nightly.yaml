@@ -192,35 +192,30 @@ targets:
     experiment: true
     per_night: 1
     join: 20
-  # 2026-12-16 (branch more-formats): built from Dylan's references; paused until he has seen the samples.
+  # 2026-12-16: built from Dylan's references; live as experiments after he saw the samples ("these are all solid").
   - campaign: algo_races     # studio/race2_video.py: four ways to find pi; every prime up to 400 three ways
     style: race2
     experiment: true
-    paused: true
     per_night: 1
     join: 20
   - campaign: toon_edits     # studio/hose_video.py: our own rubber-hose cartoon band, drawn in code
     style: hose
     experiment: true
-    paused: true
     per_night: 1
     join: 18
   - campaign: museum_zoom     # studio/spot_video.py: spot the difference in a public-domain painting
     style: spot
     experiment: true
-    paused: true
     per_night: 1
     join: 20
-  - campaign: vintage_archive     # studio/years_video.py: pre-1931 film, one year a cut, our own frame and type (the page is paused too)
+  - campaign: vintage_archive     # studio/years_video.py: pre-1931 film, one year a cut, our own frame and type (the page's only live style from 2026-12-16)
     style: years
     experiment: true
-    paused: true
     per_night: 1
     join: 18
   - campaign: earth_data     # studio/duel_video.py: "does your state have more X or Y?", a US map filling in on the beats
     style: duel
     experiment: true
-    paused: true
     per_night: 1
     join: 22
   - campaign: retro_arcade     # studio/brick_video.py: a pixel brick breaker, one brick a beat

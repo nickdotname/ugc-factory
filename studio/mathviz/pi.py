@@ -146,6 +146,8 @@ def frame(i):
     for j, nm in enumerate(ORDER): lane(c, j, nm, k, kick)
     if CD <= k < CD + 3.6:
         n = int(k - CD); lab = ['3', '2', '1', 'GO'][min(3, n)]; e = float(ease_back((k - CD - n) / 0.3))
+        dim = 0.72 * min(1.0, (k - CD) / 0.25, (CD + 3.6 - k) / 0.35)       # the lanes step back so the count reads cleanly
+        c[:] = c * (1 - dim) + BG * dim
         paste(c, text(lab, F(FONT, 240), ST.c if lab == 'GO' else ST.fg, stroke=6), W / 2, 1000, e * (1 + 0.06 * kick), min(1, e) * (1 - float(ease_out((k - CD - n - 0.7) / 0.3))))
     if k >= OVER:
         f = float(ease_out((k - OVER) / 0.8)); c[:] = c * (1 - 0.88 * f) + BG * 0.88 * f
