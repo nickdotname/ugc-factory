@@ -152,9 +152,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-407f48f9-4dff-44a5-8e9f-3d43940d5729",
           "last_error": null,
           "scheduled_for": "2026-12-19T12:20:00-05:00"
         }
@@ -163,7 +163,7 @@
         "instagram": "they never leave the lines. your eyes add the running\n🎧 Notta Problem – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
