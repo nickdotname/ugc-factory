@@ -141,7 +141,7 @@ funnel:
   end_card_sec: 2.0
 
 selection:
-  style_quota: {stare: 2, hue: 3, measure: 1}   # 2026-12-14: measure back, one a day. 2026-12-06: the day's split
+  style_quota: {stare: 1, hue: 4, measure: 1}   # 2026-12-18 experiments: a stare slot to hue (0.16x against 2.81x)   # 2026-12-14: measure back, one a day. 2026-12-06: the day's split
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0
