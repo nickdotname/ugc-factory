@@ -115,9 +115,7 @@ funnel:
   name: Education by Close Quarters
   link: ""                    # your smart link — fill this in before going live
   cta:
-    - "link in bio to stream {name}"
-    - "stream {name}: link in bio"
-    - "{name} is out now. link in bio to stream it"
+    - "🎧 {name} — Close Quarters · EDUCATION"     # 2026-12-18 Muse audit: "link in bio" asks convert at ~0 and read as bait; a plain credit only
   cta_by_network:
     youtube:                  # YouTube descriptions carry a real link
       - "Full song — {name}: {link}"

@@ -528,6 +528,31 @@ SET = dict(x.split('=', 1) for x in a.set.replace(' ', '').split(',') if '=' in 
 SKIP = 3              # a renderer's exit code for "no video in this stretch" (studio/physics_video.py)
 SOLO = {k: '1' for k in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMBA_NUM_THREADS', 'OPENCV_FOR_THREADS_NUM')}
 
+# 2026-12-18 Muse audit: rap vocals (and their profanity) under calm content (illusions, data, facts, nostalgia, NYC)
+# made the reels unsendable and lost viewers before the payoff; the winners on those pages ran under instrumentals. A
+# target with `audio: instrumental` gets its song with the vocal taken out: after the render, its sound is replaced
+# by the song's Drums + Bass + Other stems over the same stretch (the renderer's own window, from its plan), levelled.
+# Styles that speak over the music keep their own mix.
+SPEAKS = {'tripintro', 'lowpoly', 'zd'}
+
+
+def instrumental(out, song_dir):
+    import voice
+    st = voice.stems_of(song_dir); meta = out[:-4] + '.json'
+    if not st or not os.path.exists(meta): return False
+    plan = (json.load(open(meta)).get('plan') or {}); t0 = plan.get('t0')
+    if t0 is None: return False
+    d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out], capture_output=True, text=True).stdout or 0)
+    if d <= 0: return False
+    tmp = out[:-4] + '.inst.mp4'; cmd = ['ffmpeg', '-v', 'error', '-y', '-i', out]
+    for n in ('Drums', 'Bass', 'Other'): cmd += ['-ss', '%.3f' % float(t0), '-t', '%.3f' % d, '-i', st[n]]
+    cmd += ['-filter_complex', '[1:a][2:a][3:a]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:d=0.05,afade=t=out:st=%.2f:d=0.6[a]' % max(0, d - 0.6),
+            '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', tmp]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode or not os.path.exists(tmp): print('   instrumental swap failed: ' + r.stderr.strip()[-300:], flush=True); return False
+    os.replace(tmp, out); return True
+
+
 def render(job, solo=False):
     song_dir, style, seed, out, (t0, t1) = job[:5]
     # Moving colour fields fall apart into blocks at a low bitrate, and Instagram re-encodes whatever it is given,
@@ -546,6 +571,7 @@ def render(job, solo=False):
     if r.returncode == SKIP:                       # the renderer judged the stretch unusable (a ball with nothing to hit): not a failure
         print('skip ' + os.path.basename(out) + '  ' + (r.stdout.strip().splitlines() or [''])[-1], flush=True); return None
     if os.path.exists(out[:-4] + '.wav'): os.remove(out[:-4] + '.wav')
+    if ok and env.get('CQ_AUDIO') == 'instrumental': instrumental(out, song_dir)
     sig = {-9: 'killed: out of memory?', -11: 'crashed: segmentation fault', -6: 'aborted'}.get(r.returncode, 'signal %d' % -r.returncode if r.returncode < 0 else '')
     why = '' if ok else '\n   exit %s%s  knobs %s %s\n%s' % (r.returncode, ' (%s)' % sig if sig else '', json.dumps(kn), json.dumps(extra), (r.stderr.strip()[:2000] if r.returncode < 0 else (r.stderr.strip() or r.stdout.strip())[-600:]))
     print(('ok   ' if ok else 'FAIL ') + os.path.basename(out) + why, flush=True)
@@ -671,6 +697,7 @@ def run_target(t):
         while seed in seeds: seed = rng.randrange(1000, 10 ** 6)
         kn, extra, how = choose(style, menu, L, seed, frozen_for(style, t, today), odds=(rec.get('odds') or {}).get(style))
         extra = dict(extra, CQ_USED=used_path)
+        if t.get('audio') == 'instrumental' and style not in SPEAKS: extra = dict(extra, CQ_AUDIO='instrumental')
         sub = SUBJECT.get(style)
         past = [(e.get('knobs') or {}).get(sub) for e in rec.get('nightly', []) if e.get('style') == style]
         window = window_of(t, menu, L, sub)                      # never so wide that nothing is left fresh for a whole night

@@ -1026,8 +1026,8 @@ def _render(
             if usable:
                 ask = usable[(turn // funnel.cta_every) % len(usable)]
                 break
-        if not ask or ask.lower() in text.lower():
-            return text
+        if not ask or ask.lower() in text.lower() or ('🎧' in ask and '🎧' in text):
+            return text            # (a caption that already carries its 🎧 credit gets no second one)
         joined = f"{text.rstrip()}\n\n{ask}"
         if check_description(joined, service):
             # Too long with the ask on: the caption someone wrote wins.

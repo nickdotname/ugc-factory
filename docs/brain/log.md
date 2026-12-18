@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-18 (Muse harsh audit): captions lose every "link in bio" ask (35 campaign configs; the funnel line is now a plain 🎧 credit, skipped when the caption already has one); `audio: instrumental` on calm pages (stare/hue, earth, nostalgia, nyc, fourier, psy, retro): the song's vocal is swapped out after the render (studio/nightly.py instrumental); physics fluid 2 -> 0 and ball-in-rings 3 -> 5; psy visualiser 1 -> 0 and the trip 2 -> 3. Full audit: [[research/muse-audit-2026-12-18]].
 - 2026-12-18: tripintro varies and calls back to its place: knobs flavor (realm/tunnel/mandala), angle (game/low/close), entities (place people or jesters), plus kaleidoscope wedges and hue; the place's object (casket, desk, roast, lava lamp) multiplies into the trip, its people float in, and its words drift past (drawn after the trip pass so they stay readable).
 - 2026-12-18: tripintro live on psychedelic.station (2 a night, posts_per_day 5): the whole trip in the life-sim look, studio/animkit/skills/sims/trip.html via studio/moment_video.py. Built from trip reports: breathing/drifting surfaces, tracers, Klüver form constants, tunnel vision, chrysanthemum, dome, jester entities.
 - 2026-12-18: after #423 (sides paused on niche pages), the quota slot sides held goes to each page's best style: physics stopit, petri satisfy, illusions illusion, pixel tests8, ascii_art cover_ascii.
