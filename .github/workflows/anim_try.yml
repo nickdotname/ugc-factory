@@ -18,7 +18,6 @@ jobs:
         include:
           - {mode: trip, seeds: '11', song: talk}
           - {mode: trip, seeds: '12', song: talk}
-          - {mode: trip, seeds: '13', song: talk}
           - {mode: trip, seeds: '14', song: talk}
     steps:
       - uses: actions/checkout@v4
@@ -29,7 +28,7 @@ jobs:
           bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1
           sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
           pip install -q -r requirements.txt -r studio/requirements.txt
-          if [ "${{ matrix.mode }}" = trip ]; then pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro>=0.9"; fi
+          if [ "${{ matrix.mode }}" = trip ]; then pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro>=0.9"; fi
           bash studio/animkit/setup.sh
       - name: render
         run: |
@@ -50,7 +49,7 @@ jobs:
         run: |
           ls out/*.mp4 >/dev/null 2>&1 || exit 0
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for i in 1 2 3 4 5 6; do
+          for i in 1 2 3 4 5 6 7 8; do
             rm -rf o && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o
             mkdir -p o/moments && cp out/*.mp4 out/*.json o/moments/ && { [ -d out/snaps ] && mkdir -p o/moments/snaps && cp out/snaps/* o/moments/snaps/ || true; } && cd o && git add -A && git commit -qm "moment samples (${{ matrix.mode }} ${{ matrix.seeds }})" && git push -q origin anim-try-out && cd .. && break
             cd ..; sleep $((i * 7))
@@ -83,7 +82,7 @@ jobs:
         run: |
           ls out/*.mp4 >/dev/null 2>&1 || exit 0
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for i in 1 2 3 4 5 6; do
+          for i in 1 2 3 4 5 6 7 8; do
             rm -rf o && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o
             mkdir -p o/samples && cp out/*.mp4 out/*.json o/samples/ && cd o && git add -A && git commit -qm "animkit samples (${{ matrix.skill }})" && git push -q origin anim-try-out && cd .. && break
             cd ..; sleep $((i * 7))

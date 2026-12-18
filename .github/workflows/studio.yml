@@ -92,7 +92,7 @@ jobs:
         id: kokoro
         run: |
           if grep -qE "style: (lowpoly|tripintro)" studio/nightly.yaml; then
-            pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+            pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
             pip install -q "kokoro>=0.9"
             echo "version=$(pip show kokoro | awk '/^Version/{print $2}')" >> "$GITHUB_OUTPUT"
           else echo "no narrated page tonight"; fi
