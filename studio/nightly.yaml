@@ -212,6 +212,12 @@ targets:
     experiment: true
     per_night: 1
     join: 20
+  - campaign: pixel_tests    # 8bit.tests (Dylan 2026-12-18: "the roaches should be 8bit tests"). studio/months_video.py (Blender, studio/roachrace/): PICK YOUR MONTH, 12 roaches race a kitchen floor, 10 traps
+    style: months              # land on the beats, 1 month wins; pixel HUD. After Dylan's 2026-12-17 reference.
+    paused: true               # 2026-12-18: sample sent; live once Dylan has seen it
+    experiment: true
+    per_night: 1
+    join: 40
   - campaign: algo_races     # studio/cs_video.py: CS explainers (memory hierarchy, Big-O race, binary search), cairo vectors on the beat
     style: cs                  # live 2026-12-17 (Dylan saw the samples: "this all looks ready")
     experiment: true
@@ -533,6 +539,12 @@ targets:
     style: illusion
     per_night: 0
     join: 30
+  - campaign: illusions     # rotation.illusions: find the odd face in a 9 x 11 grid of glowing blobs (studio/findit_video.py, csviz/findit.py),
+    style: findit           # after Dylan's 2026-12-17 reference; the answer is shown at the end (no "comment where it is").
+    paused: true            # 2026-12-18: sample sent; live once Dylan has seen it
+    experiment: true
+    per_night: 1
+    join: 20
   - campaign: illusions     # rotation.illusions: turning shapes your eyes cannot pin down (studio/illusion_video.py)
     style: illusion
     trial_share: 0.3           # 2026-12-17 (Dylan): rotation.illusions has trial reels; about a third of the proven illusions go to non-followers too
@@ -661,6 +673,12 @@ targets:
     per_night: 2               # 5 until 2026-11-26
     join: 12
     retire: {look: [asphalt], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no dark asphalt look, no beat reveal, no Remotion page)
+  - campaign: circle_atlas     # @fourier.reveal: a public-domain portrait drawn by 3 .. 16,384 Fourier circles (studio/portrait_video.py,
+    style: portrait            # studio/csviz/portrait.py; works in csviz/portraits.json). After Dylan's 2026-12-17 reference.
+    paused: true               # 2026-12-18: sample sent; live once Dylan has seen it
+    experiment: true
+    per_night: 1
+    join: 20
   - campaign: circle_atlas     # @fourier.reveal (from 2026-11-26): countries drawn by Fourier circles (studio/reveal_video.py)
     style: reveal              # 2026-11-27 to 2026-12-18: easy countries 6 : 1 over hard (reveal_video.py re-draws a hard pick), then 3 : 1
     per_night: 2               # stage one is 3 circles for one bar, so the shape shows inside ~2 s

@@ -168,7 +168,7 @@ def keep(data, path):
     img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
     if img is None: return None
     h, w = img.shape[:2]
-    if max(h, w) < MIN_SIDE or skin(img) > 0.30: return None
+    if max(h, w) < MIN_SIDE or skin(img) > float(os.environ.get('CQ_ART_SKIN', '0.30')): return None   # portraits for fourier.reveal: 0.6 (faces are skin)
     s = min(1.0, MAX_SIDE / max(h, w))
     if s < 1: img = cv2.resize(img, (int(w * s), int(h * s)), interpolation=cv2.INTER_AREA)
     cv2.imwrite(path, img, [cv2.IMWRITE_JPEG_QUALITY, 90])
@@ -279,7 +279,7 @@ def fetch(maximum):
     adopted = adopt(idx)
     if adopted:
         with open(INDEX, 'w') as f: json.dump(idx, f, indent=1, ensure_ascii=False); f.write('\n')
-    with open(QUERIES) as f: qs = json.load(f)
+    with open(os.environ.get('CQ_ART_QUERIES') or QUERIES) as f: qs = json.load(f)        # studio/art/faces.json: famous public-domain portraits (fourier.reveal)
     work = os.path.join(DIR, 'new'); os.makedirs(work, exist_ok=True); new = []
     jobs = []
     for q in qs:
