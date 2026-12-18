@@ -91,12 +91,22 @@
       "first_comment": "song: Evil Close Quarters by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {},
       "cover_at_ms": 11000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "cinema_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-18T12:05:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "film played back in a terminal, cut to the beat\n🎧 Evil Close Quarters – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -138,7 +148,17 @@
         "kw": "none"
       },
       "cover_at_ms": 6500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "cinema_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "The Blue Marble (1972), Apollo 17, in ASCII\nNASA's photograph set in letters by code, the code is underneath\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Evil Close Quarters: link in bio"
       },
@@ -185,7 +205,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "cinema_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "The Scream (1893), Edvard Munch, in ASCII\nthe painting set in letters by code, the code is underneath\n[the scream] [edvard munch] [ascii art] [creative coding]\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
