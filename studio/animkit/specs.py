@@ -1,0 +1,53 @@
+"""Seeded specs for the vendored animation templates (studio/animkit/skills, MIT, from artemnovitckii/
+claude-animation-skills): our own words, colours and places, so every night's videos differ. No game names or marks:
+the PS2-style title is never "MISSION PASSED" and the life-sim crystal is hidden (sims template, SPEC.gem)."""
+import random
+
+PS2_TITLE = ['LEVEL CLEARED', 'CHASE COMPLETE', 'JOB DONE', 'YOU ESCAPED', 'HEAT LOST', 'NOT TODAY', 'STUNT BONUS',
+             'NEW RECORD', 'CLEAN GETAWAY', 'RESPECT +100']
+PS2_SUB = ['home before bingo', 'the casserole survived', 'made it to church', 'back for wheel of fortune',
+           'groceries still cold', "didn't spill the soup", 'early bird special secured', 'pharmacy closes at 6',
+           'the grandkids never knew', 'she still has it', 'the pie is still warm', 'library books returned',
+           'made her hair appointment', 'beat the 4pm dinner rush']
+PS2_PROMPT = ['Press ✕ to drift', 'Hold ○ to floor it', 'Press △ to honk', 'Press □ to knit', 'Hold ✕ to e-brake',
+              'Press ○ to call Gramps', 'Hold △ for coupons']
+PS2_PLATE = ['NANA', 'GRAMS', 'MEEMAW', 'BINGO', 'OMA', 'NONNA', 'GIGI', 'GRANNY']
+PS2_CAR = ['#d8c49a', '#9fb7c9', '#b54a3c', '#6f8a6a', '#e6e1d3', '#7a5c8e', '#c9a24a']
+PS2_CARDIGAN = ['#e0568c', '#5aa0d8', '#e8a23a', '#8cc152', '#b07ad8', '#e05a4a']
+
+SIMS_LINES = [('New skill: Cooking', 'level 0'), ('Toast attempt #4', 'still no toast'), ('Mood: Inspired', 'kitchen: on fire'),
+              ('Breakfast unlocked', 'fire also unlocked'), ('Chef mode: ON', 'smoke alarm: ON'), ('Hunger restored', 'by absolutely nothing'),
+              ('Cooking +1', 'kitchen -1'), ('Wants: breakfast', 'gets: a fire'), ('Fun +10', 'house -10'),
+              ('Life skill: Toast', 'failed successfully')]
+SIMS_NEEDS = [['Hunger', 'Fun', 'Comfort', 'Energy'], ['Hunger', 'Hygiene', 'Social', 'Energy'], ['Hunger', 'Fun', 'Room', 'Sleep']]
+SIMS_PAPER = ['teal', 'mustard', 'rose', 'sky']
+SIMS_SHIRT = ['#6a5136', '#2f5d8a', '#8a2f3c', '#3c7a4a', '#d8b45a', '#5a3c7a', '#e07a3a']
+
+# NYC trips: decorative street labels around the route, and a destination with a plausible walk/bike/ride time
+NYC_AREAS = {
+    'williamsburg': (['Bedford Av', 'McCarren Park', 'N 7th St', 'Domino Park', 'East River'],
+                     [('McCarren Park', 9, 0.4), ('Domino Park', 12, 0.6), ('Bedford Av station', 6, 0.3), ('the Williamsburg Bridge', 18, 0.9)]),
+    'east-village': (['St Marks Pl', 'Tompkins Sq', 'Avenue A', 'Washington Sq', 'East River'],
+                     [('Tompkins Square Park', 8, 0.4), ('Washington Square Park', 16, 0.8), ('Union Square', 14, 0.7), ('Astor Place', 7, 0.35)]),
+    'brooklyn': (['7th Av', 'Prospect Park', 'Flatbush Av', 'Grand Army Plaza', 'Gowanus'],
+                 [('Prospect Park', 11, 0.5), ('Grand Army Plaza', 9, 0.45), ('Barclays Center', 17, 0.85), ('the Gowanus Canal', 15, 0.7)]),
+    'midtown': (['5th Av', 'Bryant Park', '42nd St', 'Central Park', 'Hudson River'],
+                [('Bryant Park', 7, 0.35), ('Grand Central', 10, 0.5), ('Central Park', 19, 1.0), ('Times Square', 8, 0.4)]),
+}
+ACCENT = ['#2f7cf6', '#e0463c', '#0bb07b', '#f2a20c', '#8a4bf2', '#ff5aa8']
+
+
+def spec(kind, seed):
+    r = random.Random(seed * 7919 + {'ps2': 1, 'sims': 2, 'map-route': 3}[kind])
+    if kind == 'ps2':
+        return dict(title=r.choice(PS2_TITLE), sub=r.choice(PS2_SUB), prompt=r.choice(PS2_PROMPT), plate=r.choice(PS2_PLATE),
+                    car=r.choice(PS2_CAR), cardigan=r.choice(PS2_CARDIGAN), stars=r.randint(3, 5))
+    if kind == 'sims':
+        return dict(lines=list(r.choice(SIMS_LINES)), needs=r.choice(SIMS_NEEDS), wallpaper=r.choice(SIMS_PAPER), shirt=r.choice(SIMS_SHIRT), gem=False)
+    area = r.choice(sorted(NYC_AREAS)); places, dests = NYC_AREAS[area]; d, m, mi = r.choice(dests)
+    return dict(destination=d, minutes=m, distance=mi, unit='mi', places=places, accent=r.choice(ACCENT), seed=r.randint(1, 999))
+
+
+if __name__ == '__main__':
+    import json, sys
+    print(json.dumps(spec(sys.argv[1], int(sys.argv[2])), ensure_ascii=False))
