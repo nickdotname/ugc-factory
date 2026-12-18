@@ -41,12 +41,20 @@ class Video:
         self.credit = '%s \u2014 %s' % (song.get('title', slug), song.get('artist', 'Close Quarters'))
 
     def start(self, frames):
+        pre = os.environ.get('CQ_ZD_FROM')   # frames already rendered elsewhere (the Mac worker), as one video file
+        if pre:
+            self.cap = cv2.VideoCapture(pre); self.ci = -1; self.want = frames; self.tmp = None; return
         self.tmp = tempfile.mkdtemp(prefix='zd-')
         json.dump(dict(episode=self.ep, seed=self.seed, w=RW, h=RH, samples=SAMPLES, bpos=self.bpos, frames=frames), open(os.path.join(self.tmp, 'plan.json'), 'w'))
         self.log = open(os.path.join(self.tmp, 'blender.log'), 'w')
         self.p = subprocess.Popen([sys.executable, os.path.join(HERE, 'zd', 'render.py'), os.path.join(self.tmp, 'plan.json'), self.tmp], stdout=subprocess.PIPE, stderr=self.log, text=True, bufsize=1)
 
     def next(self):
+        if self.tmp is None:
+            while True:
+                ok, im = self.cap.read(); self.ci += 1
+                if not ok: sys.exit('zd: prerendered video ended at frame %d' % self.ci)
+                if self.want is None or self.ci in self.want: return self.ci, im
         while True:
             line = self.p.stdout.readline()
             if not line: self.log.flush(); sys.exit('zd: Blender stopped:\n' + open(os.path.join(self.tmp, 'blender.log')).read()[-2500:])
@@ -55,6 +63,7 @@ class Video:
                 im = cv2.imread(path); os.remove(path); return i, im
 
     def stop(self):
+        if self.tmp is None: self.cap.release(); return
         try: self.p.wait(timeout=30)
         except Exception: self.p.kill()
         shutil.rmtree(self.tmp, ignore_errors=True)
