@@ -427,9 +427,9 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-61f31e4d-0d55-4ca6-b587-7c305c0af104",
           "last_error": null,
           "scheduled_for": "2026-12-19T12:12:00-05:00"
         }
@@ -438,7 +438,7 @@
         "instagram": "the same painting twice. a few things changed in the second\n🎧 Full Ride – @close__quarters #arthistory #spotthedifference #museum #paintings #publicdomain\n\nstream Full Ride: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
