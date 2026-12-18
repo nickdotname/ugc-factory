@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T21:15:58.396095Z",
+  "generated_at": "2026-12-18T09:34:27.928011Z",
   "items": [
     {
       "id": "a0e8aa35-37b9-49ab-a71d-860da421d2d9",
@@ -114,342 +114,6 @@
       "last_error": null
     },
     {
-      "id": "76f2ca17-7045-43c3-bec5-b22358b67705",
-      "scheduled_for": "2026-12-17T15:20:00-05:00",
-      "rendered_at": "2026-12-17T11:05:42.080839Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-17/76f2ca17-7045-43c3-bec5-b22358b67705.mp4",
-      "caption": "the person next to you might be seeing it differently right now\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.517,
-        "anchor_y": 0.677,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Epilogue: Dismissal by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-6edcfe29-5c99-46c9-897b-21283821651b",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T16:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the person next to you might be seeing it differently right now\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nEpilogue: Dismissal is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "7c450d5c-739c-4b55-99b6-85cc6574b20b",
-      "scheduled_for": "2026-12-17T16:20:00-05:00",
-      "rendered_at": "2026-12-17T11:05:42.080839Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-17/7c450d5c-739c-4b55-99b6-85cc6574b20b.mp4",
-      "caption": "you are not seeing what is on the screen\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_15.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.332,
-        "anchor_y": 0.53,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Won't Be the Same Again — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 3500,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-ccda6924-97c8-4dc0-b940-da81317d0abe",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T17:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "you are not seeing what is on the screen\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Won't Be the Same Again"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "dd424771-e61a-4b61-a865-aa4efc622c2f",
-      "scheduled_for": "2026-12-17T17:20:00-05:00",
-      "rendered_at": "2026-12-17T11:05:42.080839Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-17/dd424771-e61a-4b61-a865-aa4efc622c2f.mp4",
-      "caption": "no tricks in the edit. the trick is in your head\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_15.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.287,
-        "anchor_y": 0.495,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 1500,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-2058fd2c-d8bf-48fe-8c72-820d195bcb41",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T18:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "no tricks in the edit. the trick is in your head\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Prologue: Before: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "8e5b53ce-129b-408e-b776-91a2ef9d4e7b",
-      "scheduled_for": "2026-12-17T18:20:00-05:00",
-      "rendered_at": "2026-12-17T11:05:42.080839Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-17/8e5b53ce-129b-408e-b776-91a2ef9d4e7b.mp4",
-      "caption": "no editing trick in the answer: a copy shifted by exactly one repeat cancels everything except the hidden shape\n🎧 Won't Be the Same Again – @close__quarters #magiceye #stereogram #opticalillusion #hiddenimage #3dart",
-      "title": null,
-      "parts": {
-        "hook": "hook_17.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.458,
-        "anchor_y": 0.303,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Won't Be the Same Again by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {},
-      "cover_at_ms": 5500,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e6a47150-22e2-408d-85ce-5f4acad3a7f2",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T19:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "no editing trick in the answer: a copy shifted by exactly one repeat cancels everything except the hidden shape\n🎧 Won't Be the Same Again – @close__quarters #magiceye #stereogram #opticalillusion #hiddenimage #3dart\n\nWon't Be the Same Again is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "022932e6-97e1-459a-828b-17fe75f71347",
-      "scheduled_for": "2026-12-17T19:20:00-05:00",
-      "rendered_at": "2026-12-17T11:05:42.080839Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-17/022932e6-97e1-459a-828b-17fe75f71347.mp4",
-      "caption": "the Penrose triangle can't exist. this one does, as long as you stand exactly here\n🎧 Notta Problem – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d",
-      "title": null,
-      "parts": {
-        "hook": "hook_16.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.45,
-        "anchor_y": 0.411,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-000621aa-a9a0-4761-900d-605c434a1fa6",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T20:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the Penrose triangle can't exist. this one does, as long as you stand exactly here\n🎧 Notta Problem – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d\n\nlink in bio to stream Notta Problem"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "8fc5c260-16b2-4f8e-b0d6-7e845fdf8137",
-      "scheduled_for": "2026-12-17T20:20:00-05:00",
-      "rendered_at": "2026-12-17T11:05:42.080839Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-17/8fc5c260-16b2-4f8e-b0d6-7e845fdf8137.mp4",
-      "caption": "nothing in any one frame. the letters are only in the movement\n🎧 Notta Problem – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_17.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.532,
-        "anchor_y": 0.57,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Notta Problem, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-03891eb0-563f-4737-bc17-f4c6d335f853",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T21:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "nothing in any one frame. the letters are only in the movement\n🎧 Notta Problem – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser\n\nstream Notta Problem: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "aed444ee-760d-4f7a-8d6d-b738a7bf71ed",
       "scheduled_for": "2026-12-17T21:20:00-05:00",
       "rendered_at": "2026-12-17T11:05:42.080839Z",
@@ -552,6 +216,51 @@
       ],
       "captions": {
         "instagram": "the ball does the same thing every time. only the shadow changes\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #depthperception #creativecoding #brainteaser\n\nlink in bio to stream Won't Be the Same Again"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "a7eae0cd-c46f-4ae6-92d7-6610021992f4",
+      "scheduled_for": "2026-12-18T12:20:00-05:00",
+      "rendered_at": "2026-12-18T09:34:27.928011Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-18/a7eae0cd-c46f-4ae6-92d7-6610021992f4.mp4",
+      "caption": "the Penrose triangle can't exist. this one does, as long as you stand exactly here\n🎧 Talk – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d",
+      "title": null,
+      "parts": {
+        "hook": "hook_13.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.632,
+        "anchor_y": 0.701,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Talk, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {
+        "instagram": "the Penrose triangle can't exist. this one does, as long as you stand exactly here\n🎧 Talk – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d\n\nstream Talk: link in bio"
       },
       "titles": {},
       "status": "pending",
