@@ -1174,9 +1174,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-0a68829b-89b6-484a-ac6c-d5c9f9600212",
           "last_error": null,
           "scheduled_for": "2026-12-18T19:45:00-05:00"
         }
@@ -1185,7 +1185,7 @@
         "instagram": "poured on the kick, stacked by the bar\n🎧 Evil Close Quarters – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
