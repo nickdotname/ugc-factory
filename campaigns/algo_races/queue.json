@@ -1,61 +1,6 @@
 {
-  "generated_at": "2026-12-17T21:15:42.432387Z",
+  "generated_at": "2026-12-18T09:33:47.616680Z",
   "items": [
-    {
-      "id": "eb0280cf-533a-4926-bf35-a40e6d2842d4",
-      "scheduled_for": "2026-12-16T19:46:00-05:00",
-      "rendered_at": "2026-12-16T08:45:05.335296Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-16/eb0280cf-533a-4926-bf35-a40e6d2842d4.mp4",
-      "caption": "nobody told the last one it was a race\n🎧 Prologue: Before – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.415,
-        "anchor_y": 0.332,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 7500,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-bea1438a-3901-48df-8c59-b3dc8c9115c4",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T12:26:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "nobody told the last one it was a race\n🎧 Prologue: Before – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Prologue: Before: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "823318af-f86e-4f83-af5d-d6170513b096",
       "scheduled_for": "2026-12-16T21:14:00-05:00",
@@ -228,14 +173,14 @@
       "last_error": null
     },
     {
-      "id": "7078fc48-2003-4d17-9b5d-58a40a757cba",
-      "scheduled_for": "2026-12-17T21:14:00-05:00",
-      "rendered_at": "2026-12-17T11:05:28.257347Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-17/7078fc48-2003-4d17-9b5d-58a40a757cba.mp4",
-      "caption": "the freeze is where you find out who was listening\n🎧 Fixation – @close__quarters #algorithms #computerscience #coding #visualization #rhythm",
+      "id": "0f9db902-492e-4e88-9638-90da7b758577",
+      "scheduled_for": "2026-12-18T12:26:00-05:00",
+      "rendered_at": "2026-12-18T09:33:47.616680Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-18/0f9db902-492e-4e88-9638-90da7b758577.mp4",
+      "caption": "one of these is about to be embarrassed\n🎧 Hair of the Dog – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
       "title": null,
       "parts": {
-        "hook": "hook_03.mp4",
+        "hook": "hook_02.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
@@ -243,9 +188,99 @@
       "treatment": {
         "zoom": 0.0,
         "anchor_x": 0.623,
-        "anchor_y": 0.625,
+        "anchor_y": 0.45,
         "rotate_deg": -0.0,
         "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "hair_of_the_dog",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Hair of the Dog. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 7000,
+      "posts": [],
+      "captions": {
+        "instagram": "one of these is about to be embarrassed\n🎧 Hair of the Dog – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nlink in bio to stream Hair of the Dog"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e3def596-5a70-4126-b6bf-6982c7ebba49",
+      "scheduled_for": "2026-12-18T14:16:00-05:00",
+      "rendered_at": "2026-12-18T09:33:47.616680Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-18/e3def596-5a70-4126-b6bf-6982c7ebba49.mp4",
+      "caption": "the slow one is trying its best\n🎧 Evil Close Quarters – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.354,
+        "anchor_y": 0.483,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {
+        "instagram": "the slow one is trying its best\n🎧 Evil Close Quarters – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Evil Close Quarters: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "367b7129-209d-4e1a-acaa-4a7ca324871c",
+      "scheduled_for": "2026-12-18T16:06:00-05:00",
+      "rendered_at": "2026-12-18T09:33:47.616680Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-18/367b7129-209d-4e1a-acaa-4a7ca324871c.mp4",
+      "caption": "every step lands on the beat\n🎧 Evil Close Quarters – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.717,
+        "anchor_y": 0.419,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -254,30 +289,20 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "fixation",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Fixation by @close__quarters, off EDUCATION",
+      "first_comment": "this one is set to Evil Close Quarters by @close__quarters, off EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 15000,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b144a07a-4cbb-40f6-903e-d1150cc298a1",
-          "last_error": null,
-          "scheduled_for": "2026-12-17T17:56:00-05:00"
-        }
-      ],
+      "cover_at_ms": 9500,
+      "posts": [],
       "captions": {
-        "instagram": "the freeze is where you find out who was listening\n🎧 Fixation – @close__quarters #algorithms #computerscience #coding #visualization #rhythm\n\nFixation is out now. link in bio to stream it"
+        "instagram": "every step lands on the beat\n🎧 Evil Close Quarters – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
