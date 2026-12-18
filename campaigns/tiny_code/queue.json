@@ -830,9 +830,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-11fa6db2-b265-4ed0-a47b-1e6f7a708cf5",
           "last_error": null,
           "scheduled_for": "2026-12-18T21:28:20-05:00"
         }
@@ -841,7 +841,7 @@
         "instagram": "a few lines of numpy, running to the beat\ncode art · generative art · python art · math art\n🎧 Evil Close Quarters – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
