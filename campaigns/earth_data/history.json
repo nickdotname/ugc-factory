@@ -4508,8 +4508,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-af7f434b-e8ab-48be-9913-079ea9dbafe4",
+      "post_ids": {
+        "earth_ig": "igo-af7f434b-e8ab-48be-9913-079ea9dbafe4"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},

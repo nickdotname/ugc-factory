@@ -95,9 +95,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-af7f434b-e8ab-48be-9913-079ea9dbafe4",
           "last_error": null,
           "scheduled_for": "2026-12-18T20:50:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "pick a half before it starts switching\n🎧 Evil Close Quarters – @close__quarters #dataviz #earth #space #maps #rhythm\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
