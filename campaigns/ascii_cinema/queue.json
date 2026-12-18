@@ -209,9 +209,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-24f08b00-2fad-4a2c-80fa-a44a18dc916e",
           "last_error": null,
           "scheduled_for": "2026-12-18T19:25:00-05:00"
         }
@@ -220,7 +220,7 @@
         "instagram": "The Scream (1893), Edvard Munch, in ASCII\nthe painting set in letters by code, the code is underneath\n[the scream] [edvard munch] [ascii art] [creative coding]\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
