@@ -961,3 +961,7 @@ low-poly: Dylan rejected that look twice).
 ## months (8bit.tests, sample 2026-12-18, paused)
 
 `studio/months_video.py` + `studio/roachrace/` (sim.py: the race decided from the seed, traps on beats, one trap takes two; render.py: Blender with the listen PS2 kit, kitchen floor wood → tiles → wood, cabinets, crumbs and props, 12 roaches with tripod legs, traps: swatter, glue, vacuum, mousetrap, rolling pin, rolling orange, toast, bug spray, glass, cat paw; label positions streamed per frame). 64 beats, 540x960 rendered, nearest-scaled, pixel-font HUD from listen_video.ptext. Knob `winner` (the month).
+
+## zd (earth.data.live, in progress 2026-12-18, paused)
+
+`studio/zd_video.py` streams frames from `studio/zd/render.py` (Blender Cycles, denoised, AgX; `kit.py`: night sky with stars, sun/sky, PBR node materials with noise, lamps, glass glows, rods, DoF camera `look`). One episode file per story (`ep_<name>.py`: `CAPS` beat captions + `Episode.frame(b)` moving camera and props per beat). Post: light bloom, one caption at a time with a gold key word. Locally ~3-5 s a frame at 432x768, 10 samples: an Actions run per video is ~1 h, so it may move to Kaggle's GPU. Episodes: tower. Planned: satellites overhead (real count from earthdata), the undersea cable.

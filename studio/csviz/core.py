@@ -14,7 +14,7 @@ W, H, FPS = 1080, 1920, 30
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 FONT = {k: os.path.join(REPO, 'fonts', v) for k, v in dict(
     sans='Inter-Medium.otf', semi='Inter-SemiBold.otf', bold='Inter-Bold.otf',
-    tex='lmroman10-regular.otf', texi='lmroman10-italic.otf', texb='lmroman10-bold.otf', mono='lmmono10-regular.otf', sym='DejaVuSansMono-Bold.ttf').items()}
+    tex='lmroman10-regular.otf', texi='lmroman10-italic.otf', texb='lmroman10-bold.otf', mono='lmmono10-regular.otf', sym='DejaVuSansMono-Bold.ttf', cond='BarlowCondensed-Medium.ttf', heavy='Anton-Regular.ttf').items()}
 
 # 3Blue1Brown-like: a near-black blue ground and saturated, slightly soft accents
 BG = (11, 14, 22)

@@ -196,6 +196,12 @@ targets:
     experiment: true
     per_night: 1
     join: 20
+  - campaign: earth_data     # studio/zd_video.py (Blender Cycles, studio/zd/): cinematic 3D explainers, Zack D. Films look (Dylan 2026-12-18).
+    style: zd                  # Episodes: tower (how your phone reaches a cell tower). Next: satellites overhead, the undersea cable.
+    paused: true               # in progress: samples first
+    experiment: true
+    per_night: 1
+    join: 40
   - campaign: earth_data     # studio/track_video.py: one day of the ISS ground track, a lap a beat
     style: track
     experiment: true

@@ -56,11 +56,17 @@ class Run:
 
     def picture(self, i):
         c = self.frame.begin(); core.dots(c, float(self.bpos[i]), float(self.kick[i]))
-        self.scene.draw(c, float(self.bpos[i]), dict(kick=float(self.kick[i]), snare=float(self.snare[i]), i=i, t=i / FPS))
+        self.scene.draw(c, float(self.bpos[i]), dict(kick=float(self.kick[i]), snare=float(self.snare[i]), i=i, t=i / FPS, frame=self.frame))
         cr = self.scene.credit[2:]; w = core.text_w(cr, 'sans', 30)
         core.text(c, '\u266a', W / 2 - w / 2 - 8, H - 120, 'sym', 30, core.C['grey'], 0.85, 'r')
         core.text(c, cr, W / 2 - w / 2, H - 120, 'sans', 30, core.C['grey'], 0.85, 'l')
-        return self.frame.finish(i, getattr(self.scene, 'bloom', 0.85))
+        out = self.frame.finish(i, getattr(self.scene, 'bloom', 0.85))
+        z = self.scene.zoom(float(self.bpos[i])) if hasattr(self.scene, 'zoom') else 1.0
+        if z > 1.001:                                                      # a punch-in (cuts), scaled about the centre
+            import cv2
+            M = np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H / 2 * (1 - z)]])
+            out = cv2.warpAffine(out, M, (W, H), flags=cv2.INTER_LINEAR)
+        return out
 
     def sound(self, wav):
         m = os.path.join(self.song_dir, 'master.ogg'); sr = sf.info(m).samplerate
