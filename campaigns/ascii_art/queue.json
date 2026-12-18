@@ -1111,9 +1111,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-4095fc05-84e0-4857-bbcd-0c4fabcfc2db",
           "last_error": null,
           "scheduled_for": "2026-12-18T14:03:20-05:00"
         }
@@ -1122,7 +1122,7 @@
         "instagram": "side A, in ASCII\nabout fifty lines of numpy, running under the picture\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
