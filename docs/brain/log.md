@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-18: rubberhose.radio (toon_ig, campaign toon_edits) becomes a 3D math explainer page (Dylan renamed the account on Instagram): hose paused, toon already off; selection quota_only {math3d: 2}, so nothing posts there until the new 3D math format is approved. The dashboard handle is still the old one until the new name is in HANDLES.
 - 2026-12-17: digital.petri.dish has trial reels (petri_ig `trial_lane: true`): its trial targets (sandart, soapfilm, turing, ebru) now go out as trials.
 - 2026-12-17: dashboard account card says "N ready, booked at the next top-up" instead of a bare "nothing booked" when rendered videos are waiting (nyc looked empty with 3 waiting).
 - 2026-12-17: `selection.quota_only` (nyc_daily): only quota styles are booked, a short night leaves the slot empty. A `sides` clip had taken a postcard slot: cancelled, and the first postcard moved into its 6:15 pm slot today.
