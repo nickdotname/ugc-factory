@@ -3896,6 +3896,265 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "c544e8ea1087abf53ce2403c69e0828cd6aee90b4b63cf389ef1016b1ce3ddce",
+      "timestamp": "2026-12-18T10:42:17.327826Z",
+      "item_id": "448469bf-5adb-469c-9c41-1bbcd15db82f",
+      "hook": "hook_11.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "every frame is this program, run again\n🎧 Prologue: Before – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "every frame is this program, run again\ncreative coding · generative art · python · numpy\n🎧 Prologue: Before – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Prologue: Before: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.293,
+        "anchor_y": 0.27,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-18T10:42:17.327826Z",
+      "item_id": "7cb276f9-d1ed-4bad-805f-7b62b17debe1",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "change one number and it's a different picture\n🎧 Epilogue: Dismissal – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {
+        "instagram": "change one number and it's a different picture\ncode art · generative art · python art · math art\n🎧 Epilogue: Dismissal – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nEpilogue: Dismissal is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.411,
+        "anchor_y": 0.436,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "d565a8161d572a1641684aaeaaf5e24dea574a6b4ee1cfd96368afc81244b276",
+      "timestamp": "2026-12-18T10:42:17.327826Z",
+      "item_id": "7b4f6c12-a119-40d3-b344-0d6dc36bfc4c",
+      "hook": "hook_12.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a few lines of numpy, running to the beat\n🎧 Evil Close Quarters – @close__quarters #creativecoding #generativeart #mathart #python",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "a few lines of numpy, running to the beat\ncode art · generative art · python art · math art\n🎧 Evil Close Quarters – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Evil Close Quarters"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.623,
+        "anchor_y": 0.274,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "4321edd8881a9b22f4ade7604be99899022ac143e29ae9cb27fe955df54575bc",
+      "timestamp": "2026-12-18T10:42:17.327826Z",
+      "item_id": "475e5238-fdff-49e0-9bba-a872bc845d93",
+      "hook": "hook_10.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a tiny program and a loud song\n🎧 Talk – @close__quarters #creativecoding #mathart #algorithmicart #python",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "a tiny program and a loud song\ncode art · generative art · python art · math art\n🎧 Talk – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nstream Talk: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.346,
+        "anchor_y": 0.348,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "5b729c43aa10886906271dee4c9c6a7e420746d2eecfd2202c5514d032345754",
+      "timestamp": "2026-12-18T10:42:17.327826Z",
+      "item_id": "bf07335e-6d7c-4d89-86e7-b563f6322d6f",
+      "hook": "hook_15.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "math you can watch\n🎧 Won't Be the Same Again – @close__quarters #generativeart #creativecoding #codeart #tinycode",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "math you can watch\n🎧 Won't Be the Same Again – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nWon't Be the Same Again is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.611,
+        "anchor_y": 0.391,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-18T10:42:17.327826Z",
+      "item_id": "3371a0d2-d829-4bf0-a22f-0234f6caacf2",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the code on top draws the picture below. live.\n🎧 Recess (Rewind) – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "creative": "recess_rewind",
+      "captions": {
+        "instagram": "the code on top draws the picture below. live.\n🎧 Recess (Rewind) – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nlink in bio to stream Recess (Rewind)"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.285,
+        "anchor_y": 0.405,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "c544e8ea1087abf53ce2403c69e0828cd6aee90b4b63cf389ef1016b1ce3ddce",
+      "timestamp": "2026-12-18T10:42:17.327826Z",
+      "item_id": "a5b5f83d-f61c-4c15-b4bf-c9a939f2fdcd",
+      "hook": "hook_11.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a picture you could fit in a tweet\n🎧 Notta Problem – @close__quarters #creativecoding #mathart #algorithmicart #python",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "a picture you could fit in a tweet\n🎧 Notta Problem – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nstream Notta Problem: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.509,
+        "anchor_y": 0.446,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
     }
   ]
 }
