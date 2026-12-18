@@ -10,6 +10,16 @@ min_confidence: 0.8
 first_fill: 14
 first_fill_cap: 16
 targets:
+  - campaign: retro_arcade     # studio/arcade3d_video.py: PS2-era game scenes (a getaway car chase, a life-sim kitchen fire) from the vendored
+    style: arcade3d            # MIT templates in studio/animkit (HyperFrames + three.js in Chrome), our own jokes from studio/animkit/specs.py.
+    experiment: true           # live 2026-12-18 (Dylan saw the samples: "these are all great ... make sure it experiments and improves")
+    per_night: 2
+    join: 8                    # the scenes are ~7 s; the song plays under them from the window's start
+  - campaign: nyc_daily        # studio/nycroute_video.py: a 3D city map, a route drawn to a New York spot, the pin, the walk time, a hook line
+    style: nycroute            # live 2026-12-18 (Dylan saw the sample). Learnable: place, hook (incl. none)
+    experiment: true
+    per_night: 1
+    join: 8
   - campaign: retro_arcade     # studio/familiar_video.py: one held PS2 vista (someone on a rooftop at dusk, back to us) and a nostalgia line ("this feels familiar...")
     style: familiar            # live 2026-12-17 (Dylan: "good enough to post but ... continue to improve": more places, better characters, more animation)
     experiment: true

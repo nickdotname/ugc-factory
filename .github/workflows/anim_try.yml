@@ -1,0 +1,42 @@
+# Samples of the animkit styles (studio/animkit_video.py: ps2scene, simsscene, nycroute) for review before they go live.
+# Runs only on pushes to the anim-try branch; the finished videos are pushed to the anim-try-out branch.
+name: anim-try
+on:
+  push:
+    branches: [anim-try]
+    paths: ['.github/workflows/anim_try.yml', 'studio/animkit/**', 'studio/animkit_video.py']
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {skill: ps2, seeds: '1 2 3', song: talk}
+          - {skill: sims, seeds: '1 2 3', song: full-ride}
+          - {skill: map-route, seeds: '1 2 3', song: subway-maintenance}
+    steps:
+      - uses: actions/checkout@v4
+      - name: setup
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          bash studio/animkit/setup.sh
+      - name: render
+        run: |
+          mkdir -p out
+          for s in ${{ matrix.seeds }}; do
+            CQ_KNOBS='{"skill":"${{ matrix.skill }}"}' timeout 900 python3 studio/animkit_video.py studio/songs/${{ matrix.song }} $s out/${{ matrix.skill }}_$s.mp4 || true
+          done
+          ls -la out
+      - name: publish to the anim-try-out branch
+        run: |
+          ls out/*.mp4 >/dev/null 2>&1 || exit 0
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do
+            rm -rf o && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o
+            mkdir -p o/samples && cp out/*.mp4 out/*.json o/samples/ && cd o && git add -A && git commit -qm "animkit samples (${{ matrix.skill }})" && git push -q origin anim-try-out && cd .. && break
+            cd ..; sleep $((i * 7))
+          done

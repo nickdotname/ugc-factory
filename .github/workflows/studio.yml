@@ -77,6 +77,15 @@ jobs:
             pip install -q "bpy>=4.2,<5"
           else echo "no low-poly page tonight"; fi
 
+      # The vendored animation templates (studio/animkit, MIT): three.js + GSAP, rendered by HyperFrames in the runner's
+      # Chrome. Only on nights with an animkit page (retro's arcade3d, NYC's nycroute).
+      - name: Install the animation kit
+        continue-on-error: true
+        run: |
+          if grep -qE "style: (arcade3d|nycroute)" studio/nightly.yaml; then
+            bash studio/animkit/setup.sh && echo "HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else echo "no animkit page tonight"; fi
+
       # The narrator for @what.if.town (studio/voice.py): Kokoro-82M on the CPU. torch's default Linux wheel is the CUDA
       # build (gigabytes), so the CPU wheel is named first. Same nights as Blender: only the low-poly page speaks.
       - name: Install the narrator (Kokoro)
