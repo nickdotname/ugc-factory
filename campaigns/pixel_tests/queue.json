@@ -95,9 +95,9 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e8b2dd15-4f86-4667-8794-de0f9d2b4e44",
           "last_error": null,
           "scheduled_for": "2026-12-18T16:13:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "pick a half before it starts switching\n🎧 Prologue: Before – @close__quarters #pixelart #8bit #braintest #rhythmgame #puzzle\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
