@@ -3683,6 +3683,261 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "c544e8ea1087abf53ce2403c69e0828cd6aee90b4b63cf389ef1016b1ce3ddce",
+      "timestamp": "2026-12-18T10:42:18.223566Z",
+      "item_id": "ae02358e-ba6b-4158-b10a-18d6cf103572",
+      "hook": "hook_11.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "left gets one part of the song, right gets another. then they trade\n🎧 Won't Be the Same Again – @close__quarters #artificiallife #generativeart #satisfying #creativecoding #rhythm",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "left gets one part of the song, right gets another. then they trade\n🎧 Won't Be the Same Again – @close__quarters #artificiallife #generativeart #satisfying #creativecoding #rhythm\n\nlink in bio to stream Won't Be the Same Again"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.519,
+        "anchor_y": 0.528,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
+      "timestamp": "2026-12-18T10:42:18.223566Z",
+      "item_id": "84a1fee2-f3c3-4e9d-9724-e5aaf0e002f8",
+      "hook": "hook_07.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "one ball, one line, one flower\n🎧 Myth of Sisyphus – @close__quarters #sandtable #satisfying #oddlysatisfying #zengarden #simulation",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {
+        "instagram": "one ball, one line, one flower\n[sand table] [sisyphus table] [oddly satisfying] [simulation]\n🎧 Myth of Sisyphus – @close__quarters #sandtable #satisfying #oddlysatisfying #zengarden #simulation\n\nstream Myth of Sisyphus: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.525,
+        "anchor_y": 0.272,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-18T10:42:18.223566Z",
+      "item_id": "0cf4bee3-5411-4195-8ddd-38ef5da67823",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a visual representation of the healing power of time\n🎧 Talk – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "a visual representation of the healing power of time\n[oddly satisfying] [satisfying video] [simulation] [generative art]\n🎧 Talk – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nTalk is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.277,
+        "anchor_y": 0.67,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "da6a2687e2156b043b1ad24d0709af55cb1e08e28bb859f6c036db7d39512996",
+      "timestamp": "2026-12-18T10:42:18.223566Z",
+      "item_id": "a5a3349d-e5a6-4a7f-926a-16c78a8fcbe5",
+      "hook": "hook_13.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "it heals the same way every time\n🎧 Notta Problem – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "it heals the same way every time\n[satisfying] [relaxing video] [3d simulation] [creative coding]\n🎧 Notta Problem – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nlink in bio to stream Notta Problem"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.587,
+        "anchor_y": 0.464,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "d565a8161d572a1641684aaeaaf5e24dea574a6b4ee1cfd96368afc81244b276",
+      "timestamp": "2026-12-18T10:42:18.223566Z",
+      "item_id": "8cb73c56-2181-4eb3-8686-07b55ca8ee14",
+      "hook": "hook_12.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a dish that puts itself back together\n🎧 Won't Be the Same Again – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "a dish that puts itself back together\n🎧 Won't Be the Same Again – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nstream Won't Be the Same Again: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.636,
+        "anchor_y": 0.515,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "d565a8161d572a1641684aaeaaf5e24dea574a6b4ee1cfd96368afc81244b276",
+      "timestamp": "2026-12-18T10:42:18.223566Z",
+      "item_id": "0ee70e48-6015-4630-b698-92d2628db8a7",
+      "hook": "hook_12.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the comb never hurries\n🎧 Evil Close Quarters – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "the comb never hurries\noddly satisfying · satisfying video · simulation · generative art\n🎧 Evil Close Quarters – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.744,
+        "anchor_y": 0.719,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "401b4099b41b145801b2022bfc1009334bf1d8968d374864839a65e82e3f83a1",
+      "timestamp": "2026-12-18T10:42:18.223566Z",
+      "item_id": "123cca5a-6cb1-467a-9f7a-66e52e9e812e",
+      "hook": "hook_14.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "two chemicals, one rule, no drawing. the numbers on screen decide whether it grows spots or a maze\n🎧 Notta Problem – @close__quarters #turingpattern #reactiondiffusion #generativeart #simulation #mathart",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "two chemicals, one rule, no drawing. the numbers on screen decide whether it grows spots or a maze\n🎧 Notta Problem – @close__quarters #turingpattern #reactiondiffusion #generativeart #simulation #mathart\n\nlink in bio to stream Notta Problem"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.456,
+        "anchor_y": 0.491,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
