@@ -219,6 +219,7 @@ targets:
     join: 20
   - campaign: toon_edits     # studio/hose_video.py: our own rubber-hose cartoon band, drawn in code
     style: hose
+    paused: true               # 2026-12-18: the page is becoming a 3D math explainer account (Dylan)
     experiment: true
     per_night: 1
     join: 18
