@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T09:34:27.928011Z",
+  "generated_at": "2026-12-18T10:40:39.862541Z",
   "items": [
     {
       "id": "a0e8aa35-37b9-49ab-a71d-860da421d2d9",
@@ -261,6 +261,96 @@
       "posts": [],
       "captions": {
         "instagram": "the Penrose triangle can't exist. this one does, as long as you stand exactly here\n🎧 Talk – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d\n\nstream Talk: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "10fb4c1f-2160-499c-adf8-e005e0a346be",
+      "scheduled_for": "2026-12-18T13:20:00-05:00",
+      "rendered_at": "2026-12-18T10:40:39.862541Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-18/10fb4c1f-2160-499c-adf8-e005e0a346be.mp4",
+      "caption": "it starts slow. by the end it switches on every beat\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #rhythm #brainteaser #creativecoding",
+      "title": null,
+      "parts": {
+        "hook": "hook_19.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.65,
+        "anchor_y": 0.55,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Won't Be the Same Again by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {},
+      "cover_at_ms": 15500,
+      "posts": [],
+      "captions": {
+        "instagram": "it starts slow. by the end it switches on every beat\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #rhythm #brainteaser #creativecoding\n\nWon't Be the Same Again is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "8b5ecca6-f18d-4993-91ba-65251d6e806d",
+      "scheduled_for": "2026-12-18T14:20:00-05:00",
+      "rendered_at": "2026-12-18T10:40:39.862541Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-18/8b5ecca6-f18d-4993-91ba-65251d6e806d.mp4",
+      "caption": "your brain assumes things that touch in the picture touch in space. this one only touches in the picture\n🎧 Prologue: Before – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d",
+      "title": null,
+      "parts": {
+        "hook": "hook_12.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.658,
+        "anchor_y": 0.43,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 7500,
+      "posts": [],
+      "captions": {
+        "instagram": "your brain assumes things that touch in the picture touch in space. this one only touches in the picture\n🎧 Prologue: Before – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
       "status": "pending",
