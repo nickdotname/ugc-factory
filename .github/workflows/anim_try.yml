@@ -16,10 +16,10 @@ jobs:
       fail-fast: false
       matrix:
         include:     # trip samples with the knobs forced: place, flavor (realm/tunnel/mandala), angle, entities, voice
-          - {mode: trip, seeds: '21', song: talk, knobs: '{"place":"funeral","flavor":"mandala","angle":"close","entities":"place","voice":"on"}'}
-          - {mode: trip, seeds: '22', song: talk, knobs: '{"place":"classroom","flavor":"tunnel","angle":"low","entities":"place","voice":"off"}'}
-          - {mode: trip, seeds: '23', song: talk, knobs: '{"place":"dinner","flavor":"realm","angle":"game","entities":"place","voice":"on"}'}
-          - {mode: trip, seeds: '24', song: talk, knobs: '{"place":"home","flavor":"tunnel","angle":"close","voice":"off"}'}
+          - {mode: trip, seeds: '31', song: talk, knobs: '{"place":"funeral","flavor":"mandala","entities":"place","voice":"on"}'}
+          - {mode: trip, seeds: '32', song: talk, knobs: '{"place":"classroom","flavor":"tunnel","entities":"place","voice":"off"}'}
+          - {mode: trip, seeds: '33', song: talk, knobs: '{"place":"dinner","flavor":"realm","entities":"place","voice":"on"}'}
+          - {mode: trip, seeds: '34', song: talk, knobs: '{"place":"home","flavor":"tunnel","voice":"off"}'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

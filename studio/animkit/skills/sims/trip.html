@@ -594,6 +594,37 @@ function act(t) {   // a hand up to his mouth, a long breath in, then he looks u
 }
 
 const panelUI = needPanel(SPEC.needs), box1 = notice(SPEC.lines, 'flame');
+// ---- edited coverage before the breakthrough: hard cuts between shots (SPEC.shots, one per beat of the story:
+// setup 0-T1, onset T1-TE, the absurd moment from his eyes TE-TE+1.5, his reaction to T3), each with a slow move
+const SHOTS = SPEC.shots || null, TS = [0, T1, TE, TE + 1.5, T3 + 1];
+function focusPt() {
+  const who = NPC.find((x) => x.role === 'gran' || x.role === 'teacher') || NPC.filter((x) => x.role === 'fam')[2];
+  if (who) return who.n.top(-.35);
+  if (lavaG) return lavaG.localToWorld(new THREE.Vector3(0, .75, 0));
+  return new THREE.Vector3(SPOT[0], 1, SPOT[2] - 2);
+}
+function shotCam(t, on) {
+  let i = 0; while (i < 3 && t >= TS[i + 1]) i++;
+  const name = SHOTS[i], u = (t - TS[i]) / (TS[i + 1] - TS[i]), sh = [.02 * on * Math.sin(t * 9), .015 * on * Math.cos(t * 7)], Y = YAW / D2R;
+  const m = sim.mouth(), hd = sim.top(-.3), fw = m.clone().sub(hd).setY(0).normalize(), rt = new THREE.Vector3(-fw.z, 0, fw.x);
+  if (name === 'face' || name === 'over') {   // framed off his actual head: in front of his face, or over his shoulder at the thing
+    const f = focusPt();
+    if (name === 'face') camera.position.copy(m).addScaledVector(fw, lerp(1.15, .95, u)).add(new THREE.Vector3(0, .06, 0)).addScaledVector(rt, .12);
+    else camera.position.copy(hd).addScaledVector(fw, -1.25).addScaledVector(rt, .6).add(new THREE.Vector3(0, .42, 0));
+    camera.fov = name === 'face' ? 38 : 46; camera.updateProjectionMatrix();
+    if (name === 'face') camera.lookAt(m.x, m.y + .04, m.z); else camera.lookAt(f.x, f.y - .1, f.z);
+    camera.translateX(sh[0] * .5); camera.translateY(sh[1] * .5); camera.updateMatrixWorld(); return;
+  }
+  if (name === 'pov') {     // from his eyes, at the thing happening; handheld, drifting in
+    const f = focusPt(), dir = f.clone().sub(hd).normalize();
+    camera.position.copy(hd).addScaledVector(fw, .2).addScaledVector(dir, .1); camera.fov = lerp(48, 34, u); camera.updateProjectionMatrix();
+    camera.lookAt(f.x + .03 * Math.sin(t * 5), f.y + .03 * Math.cos(t * 4), f.z); camera.rotateZ(.04 * Math.sin(t * 3)); camera.updateMatrixWorld(); return;
+  }
+  const S = { wide: [1.0, Y - 50, 40, 230, 260], low: [1.35, Y - 30, 5, 330, 400], top: [.9, Y - 20, 72, 230, 270],
+    dutch: [1.3, Y - 75, 14, 420, 520] }[name] || [1.0, -22, 40, 240, 300];
+  gameCam({ target: [SPOT[0] + .05, S[0], SPOT[2]], az: S[1] + 6 * u, pitch: S[2], zoom: lerp(S[3], S[4], u), shake: sh });
+  if (name === 'dutch') { camera.rotateZ(.22); camera.updateMatrixWorld(); }
+}
 function update(t) {
   const on = smooth(T1, T1 + 1.2, t), geo = smooth(T2 - .4, T2 + 1.0, t), br = smooth(T3, T3 + .9, t), sp = smooth(T4 - .4, T4 + .6, t);
   // the room breathes, then flies apart
@@ -656,7 +687,8 @@ function update(t) {
   const CK = { game: { y: [[0, .95], [T1, 1.25]], az: [[0, -22], [T1, -30], [T3, -60]], pitch: [[0, 40], [T1, 28], [T3, 16]], zoom: [[0, 240], [T1, 330], [T3, 520]] },
     low: { y: [[0, 1.15], [T1, 1.4]], az: [[0, -12], [T1, -24], [T3, -48]], pitch: [[0, 10], [T1, 7], [T3, 5]], zoom: [[0, 330], [T1, 400], [T3, 560]] },
     close: { y: [[0, 1.5], [TE, 1.5], [TE + .5, 1.05], [T3, 1.25]], az: [[0, -30], [TE, -34], [TE + .5, -20], [T3, -50]], pitch: [[0, 14], [TE, 16], [TE + .5, 34], [T3, 20]], zoom: [[0, 820], [TE, 900], [TE + .5, 260], [T3, 480]] } }[CAMV] || null;
-  if (br < .5) gameCam({ target: [SPOT[0] + .05, track(t, CK.y), SPOT[2]], az: track(t, CK.az), pitch: track(t, CK.pitch), zoom: track(t, CK.zoom), shake: [.02 * on * Math.sin(t * 9), .015 * on * Math.cos(t * 7)] });
+  if (br < .5 && SHOTS) shotCam(t, on);
+  else if (br < .5) gameCam({ target: [SPOT[0] + .05, track(t, CK.y), SPOT[2]], az: track(t, CK.az), pitch: track(t, CK.pitch), zoom: track(t, CK.zoom), shake: [.02 * on * Math.sin(t * 9), .015 * on * Math.cos(t * 7)] });
   else if (FLAV === 'tunnel') { const a = 1.0 + .15 * Math.sin(t * .7), d = lerp(3.4, 2.4, sp); camera.position.set(hc[0] + Math.sin(a) * d, hc[1] + .35, hc[2] + Math.cos(a) * d); camera.lookAt(hc[0], hc[1] + .1, hc[2]); camera.rotateZ(.35 * Math.sin(t * .6) + (t - T3) * .22); camera.updateMatrixWorld(); }
   else if (FLAV === 'mandala') { const a = YAW + .1 * Math.sin(t * .5), d = lerp(4.2, 6.4, sp); camera.position.set(hc[0] + Math.sin(a) * d, hc[1] + .1, hc[2] + Math.cos(a) * d); camera.lookAt(hc[0], hc[1], hc[2]); camera.rotateZ((t - T3) * .3); camera.updateMatrixWorld(); }
   else { const a = (t - T3) * .5 + 1.0, d = lerp(3.4, 4.6, sp); camera.position.set(hc[0] + Math.sin(a) * d, hc[1] + .3 + .4 * Math.sin(t * .8), hc[2] + Math.cos(a) * d); camera.lookAt(hc[0], hc[1], hc[2]); camera.updateMatrixWorld(); }
