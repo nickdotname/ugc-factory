@@ -36,7 +36,6 @@ jobs:
       - name: Fetch
         env:
           GH_TOKEN: ${{ github.token }}
-        env:
           CQ_ART_QUERIES: ${{ github.event.inputs.queries }}
           CQ_ART_SKIN: ${{ github.event.inputs.queries != '' && '0.6' || '0.30' }}
         run: python studio/art.py fetch --max "${{ github.event.inputs.max || '60' }}"
