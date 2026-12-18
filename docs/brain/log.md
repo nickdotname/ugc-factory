@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-18: tripintro live on psychedelic.station (2 a night, posts_per_day 5): the whole trip in the life-sim look, studio/animkit/skills/sims/trip.html via studio/moment_video.py. Built from trip reports: breathing/drifting surfaces, tracers, Klüver form constants, tunnel vision, chrysanthemum, dome, jester entities.
 - 2026-12-18: after #423 (sides paused on niche pages), the quota slot sides held goes to each page's best style: physics stopit, petri satisfy, illusions illusion, pixel tests8, ascii_art cover_ascii.
 - 2026-12-18: post_file.yml + studio/post_file.py: post one finished video now (from a branch path), e.g. a Mac-rendered 3D episode.
 - 2026-12-18: toon_edits (renamed rubberhose page) posts the 2D math explainers (style math, quota {math: 2}) until math3d renders nightly (Dylan: stop the rubberhose posts). situationship.notes back on with trial reels: date_ig trial_lane, notes_date trial_share 0.5, campaign unpaused.

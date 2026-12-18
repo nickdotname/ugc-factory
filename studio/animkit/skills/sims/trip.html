@@ -429,10 +429,15 @@ function bubble(icon = 'flame') { const d = el('bubble', `<svg viewBox="0 0 232 
 // #  breakthrough: the room flies apart into a chrysanthemum, a tunnel, and a domed neon space with jester-like   #
 // #  entities around him. A full-screen pass does the perception effects; the breakthrough is real geometry.      #
 // ############################################################################################
-const T1 = 1.75, T2 = 4.6, T3 = 7.4, T4 = 9.6;      // onset, geometry, breakthrough, hyperspace
+const T1 = 1.75, T2 = 4.6, T3 = 7.4, T4 = 9.6, TE = 3.1;      // onset, geometry, breakthrough, hyperspace; the absurd moment
 const PAPER = SPEC.wallpaper;
 const X0 = -5.3, XM = -1.9, X1 = 1.6, Z0 = -4.3, ZB = -1.5, Z1 = 1.95;
 const before = new Set(scene.children);
+const PLACE = SPEC.place || 'home';
+let lavaG = null, lavaM = null, lavaH = null, lavaL = null;
+const PROPS = [];                                    // things that float during the absurd moment
+let casketLid = null;
+if (PLACE === 'home') {
 lawn(); road(-10.4);
 floor(XM, X1, ZB, Z1, '#8a7a64', 'tile', [.5, .45]); floor(X0, XM, ZB, Z1, '#8a5a32', 'planks', [.5, .5]); floor(X0, XM, Z0, ZB, '#7d3a30', 'carpet', [.5, .5]); floor(XM, X1, Z0, ZB, '#6c7d86', 'tile', [.5, .5]);
 const wBack = wall([XM, ZB], [X1, ZB], { paper: 'cream', holes: [[1.62, 1.5, .92, .8]] }); windowFrame(wBack, 1.62, 1.5, .92, .8);
@@ -442,18 +447,53 @@ wall([X1, ZB], [X1, Z1], { paper: 'cream', cut: [[0, 2.35], [.82, 2.35], [1.3, .
 const wFar = wall([X0, Z0], [X1, Z0], { paper: 'mustard', holes: [[1.9, 1.5, 1, .8]] }); windowFrame(wFar, 1.9, 1.5, 1, .8);
 wall([X1, Z0], [X1, ZB], { paper: 'sky' }); wall([XM, Z0], [XM, ZB], { paper: 'sky' }); wall([X0, Z1], [X0, Z0], { paper: PAPER, cut: [[0, .16], [1.6, .16], [2.2, 2.35], [Z1 - Z0, 2.35]] });
 wall([X1, Z1], [XM + 1.2, Z1], { cut: [[0, .16], [X1 - XM - 1.2, .16]], base: false }); wall([XM, Z1], [X0, Z1], { paper: PAPER, cut: [[0, .16], [XM - X0, .16]], base: false });
-roomLight(.1, .3, 4.2, 5); const lavaL = roomLight(-3.5, .3, 4.6, 5, 0xd8a0ff); roomLight(-3.5, -3, 5, 4.4);
+roomLight(.1, .3, 4.2, 5); lavaL = roomLight(-3.5, .3, 4.6, 5, 0xd8a0ff); roomLight(-3.5, -3, 5, 4.4);
 rug(-3.55, .45, 2.2, 1.6, '#7c2f2a', '#d9b56a', '#34545c'); sofa(null, -4.75, .4, Math.PI / 2); lamp(null, -4.75, -1.0); plant(null, -2.15, 0, 1.55, 1.9); plant(null, -2.4, 0, -1.1, 1.3);
 bed(null, -4.2, -3.1, 0); counter(null, 1.5, -.6, ZB + .37); fridge(null, 1.2, ZB + .42);
 hedge(2.15, -.1, 2.6); hedge(2.15, 2.3, 2.6); path(2.9, 1.1, 2.4, .9); hedge(-4.9, 2.6, 3.0); tree(4.5, -2.2, 1.0); tree(5.8, 3.4, .8); hedge(-9, -6.6, 5.2); hedge(0, -6.6, 5.2);
 // a lava lamp on a side table: the first thing that starts to breathe
-const lavaG = group(null, -2.55, 0, -.9); rbox(lavaG, .45, .5, .45, .03, matte({ map: woodTex('#7a4a22') }), 0, .25, 0);
-const lavaM = new THREE.MeshBasicMaterial({ color: 0xff5ab4 }); add(lavaG, new THREE.CylinderGeometry(.07, .11, .42, 20), lavaM, 0, .73, 0, { cast: false }); const lavaH = halo(1.1, 0xff6ad0, .5); lavaH.position.set(0, .75, 0); lavaG.add(lavaH);
-const house = scene.children.filter((o) => !before.has(o) && !o.isLight);
+lavaG = group(null, -2.55, 0, -.9); rbox(lavaG, .45, .5, .45, .03, matte({ map: woodTex('#7a4a22') }), 0, .25, 0);
+lavaM = new THREE.MeshBasicMaterial({ color: 0xff5ab4 }); add(lavaG, new THREE.CylinderGeometry(.07, .11, .42, 20), lavaM, 0, .73, 0, { cast: false }); lavaH = halo(1.1, 0xff6ad0, .5); lavaH.position.set(0, .75, 0); lavaG.add(lavaH);
+} else {
+  // a room around him: back wall (-z) and right wall (+x) only, so the game camera (front left) sees in
+  const RX0 = -7.2, RX1 = -.4, RZ0 = -2.2, RZ1 = 3.0;
+  lawn(); roomLight(-3.3, .3, 5.5, 7); roomLight(-5.5, 1.5, 3.5, 5);
+  if (PLACE === 'funeral') {
+    floor(RX0, RX1, RZ0, RZ1, '#5a2a2a', 'carpet', [.5, .5]);
+    const wb = wall([RX0, RZ0], [RX1, RZ0], { paper: 'cream', h: 2.8 }); wall([RX1, RZ0], [RX1, RZ1], { paper: 'cream', h: 2.8 });
+    picture(wb, 3.1, 1.8, .7, .9, (g, w, h) => { fade(g, 0, 0, 0, h, [[0, '#d8c8a0'], [1, '#a89070']], [0, 0, w, h]); g.fillStyle = '#5a4a3a'; g.beginPath(); g.arc(w / 2, h * .42, w * .22, 0, 7); g.fill(); g.fillRect(w * .25, h * .62, w * .5, h * .3); }, '#c8a040');
+    const cg = group(null, -3.3, 0, -1.25); rbox(cg, 2.1, .5, .75, .06, matte({ map: woodTex('#5a2e18') }), 0, .55, 0); for (const x of [-.85, .85]) rbox(cg, .12, .3, .6, .02, matte({ color: 0x8a6a2a }), x, .15, 0);
+    casketLid = group(cg, 0, .8, -.36); rbox(casketLid, 2.12, .1, .78, .05, matte({ map: woodTex('#6a361c') }), 0, .05, .38);
+    plant(null, -4.8, 0, -1.4, 1.5); plant(null, -1.8, 0, -1.4, 1.5); lamp(null, -6.5, -1.6, 1.6); lamp(null, -.9, -1.6, 1.6);
+    for (const z of [1.5, 2.4]) for (const x0 of [-6.6, -2.4]) { const pg = group(null, x0 + 1.0, 0, z); rbox(pg, 2.0, .08, .45, .02, matte({ map: woodTex('#7a4a2a') }), 0, .45, 0); rbox(pg, 2.0, .55, .08, .02, matte({ map: woodTex('#7a4a2a') }), 0, .72, .22); }
+  } else if (PLACE === 'classroom') {
+    floor(RX0, RX1, RZ0, RZ1, '#8a8a7a', 'tile', [.5, .5]);
+    const wb = wall([RX0, RZ0], [RX1, RZ0], { paper: 'sky', h: 2.8 }); wall([RX1, RZ0], [RX1, RZ1], { paper: 'sky', h: 2.8, holes: [[2.6, 1.6, 1.2, .9]] });
+    picture(wb, 3.4, 1.6, 2.6, 1.1, (g, w, h) => { g.fillStyle = '#2f4a38'; g.fillRect(0, 0, w, h); g.strokeStyle = '#e8eee0'; g.lineWidth = 2; g.font = '14px serif'; g.fillStyle = '#e8eee0'; g.fillText('x² + 2x − 8 = 0', 8, 22); g.fillText('x = ?', 8, 44); g.beginPath(); g.arc(70, 66, 18, 0, 5); g.stroke(); }, '#8a6a3a');
+    for (const [x, z] of [[-5.9, .4], [-5.9, 1.8], [-1.6, 1.8], [-1.6, .4], [-4.6, 2.5]]) { const dg = group(null, x, 0, z); rbox(dg, .9, .05, .6, .02, matte({ map: woodTex('#b88a4a') }), 0, .74, 0); for (const i of [-1, 1]) for (const j of [-1, 1]) cyl(dg, .02, .02, .72, matte({ color: 0x6a6a72 }), i * .4, .36, j * .25); PROPS.push(dg); }
+    plant(null, -.9, 0, -1.6, 1.2); bin(null, -6.6, -1.7);
+  } else {   // dinner
+    floor(RX0, RX1, RZ0, RZ1, '#8a5a32', 'planks', [.5, .5]);
+    const wb = wall([RX0, RZ0], [RX1, RZ0], { paper: PAPER, h: 2.6 }); wall([RX1, RZ0], [RX1, RZ1], { paper: PAPER, h: 2.6 });
+    picture(wb, 1.4, 1.5, .8, .6, (g, w, h) => { fade(g, 0, 0, 0, h, [[0, '#9ad0f0'], [1, '#e8d8a0']], [0, 0, w, h]); g.fillStyle = '#3a6a3a'; g.fillRect(0, h * .65, w, h * .35); });
+    const tg = group(null, -3.3, 0, -.9); rbox(tg, 2.4, .06, 1.0, .02, matte({ map: woodTex('#9a5a2a') }), 0, .76, 0); rbox(tg, 2.3, .01, .9, .005, matte({ color: 0xf2eee0 }), 0, .795, 0);
+    for (const i of [-1, 1]) for (const j of [-1, 1]) cyl(tg, .04, .04, .74, matte({ map: woodTex('#7a4a2a') }), i * 1.05, .37, j * .4);
+    for (let i = 0; i < 4; i++) cyl(tg, .13, .13, .015, gloss({ color: 0xf6f4ee }, 60), -.85 + i * .57, .81, .28, { n: 24 });
+    const roast = group(null, -3.3, .86, -.9); rbox(roast, .42, .22, .3, .1, gloss({ color: 0x9a4a1a }, 40), 0, .11, 0); for (const s of [-1, 1]) cyl(roast, .03, .04, .22, matte({ color: 0xf0e0c0 }), s * .16, .18, .1); PROPS.push(roast);
+    lamp(null, -6.4, -1.6, 1.5); plant(null, -.9, 0, -1.6, 1.4);
+  }
+}
+const house = scene.children.filter((o) => !before.has(o) && !o.isLight);   // the set (people come after)
 house.forEach((o) => { o.userData.p0 = o.position.clone(); o.userData.r0 = o.rotation.clone(); o.userData.s0 = o.scale.clone(); });
 
+// people in the room (they stay out of the flying-apart: they float instead)
+const NPC = [];
+function npc(o, pos, yaw, role) { const n = makeSim(o); n.root.userData.npc = 1; NPC.push({ n, pos, yaw, role, k: NPC.length }); return n; }
+if (PLACE === 'funeral') { npc({ shirt: '#222228', jeans: '#2a2a30' }, [-5.6, 0, 1.45], .5, 'mourn'); npc({ shirt: '#1e1e24', jeans: '#26262c', hair: '#2a1a10' }, [-1.4, 0, 1.45], -.4, 'mourn'); npc({ shirt: '#2a2a2e', jeans: '#2a2a30', hair: '#c8c0b0' }, [-1.9, 0, -.3], -.9, 'mourn'); npc({ shirt: '#b8a0c8', jeans: '#6a5a7a', hair: '#eeeeee', skin: '#e8c0a8' }, [-2.45, .62, -1.25], 0, 'gran'); }
+if (PLACE === 'classroom') { npc({ shirt: '#5a6a8a', jeans: '#3a3a4a', hair: '#5a3a2a' }, [-3.3, 0, -1.5], 0, 'teacher'); npc({ shirt: '#c84a3a' }, [-5.9, 0, .95], Math.PI, 'kid'); npc({ shirt: '#3a8a5a', hair: '#1a1a1a' }, [-1.6, 0, .95], Math.PI, 'kid'); }
+if (PLACE === 'dinner') { npc({ shirt: '#8a3a4a', hair: '#3a2a1a' }, [-4.8, 0, -.9], Math.PI / 2, 'fam'); npc({ shirt: '#3a5a8a', hair: '#8a8a8a' }, [-1.8, 0, -.9], -Math.PI / 2, 'fam'); npc({ shirt: '#d8a040', hair: '#6a3a1a' }, [-3.3, 0, -1.9], 0, 'fam'); }
 const sim = makeSim({ shirt: SPEC.shirt }), gem = crystal(scene, .9), ringG = footRing(), feet = blob(scene, .8, .62, 0, 0, .55, .016); gem.g.visible = false;
-const SPOT = [-3.3, 0, .35], YAW = .35, BASE = { ...STAND, pos: SPOT, yaw: YAW };
+const SPOT = PLACE === 'dinner' ? [-3.3, 0, .15] : [-3.3, 0, .35], YAW = .35, BASE = { ...STAND, pos: SPOT, yaw: YAW };
 
 // ---- the breakthrough: chrysanthemum (rings of petals), a tunnel of rings, a dome, crystals, entities
 const neon = (h, s = 1, l = .55) => new THREE.Color().setHSL(((h % 1) + 1) % 1, s, l);
@@ -544,7 +584,20 @@ function update(t) {
     const dir = new THREE.Vector3(p0.x - SPOT[0], .3 + hash2(k, 1, 2), p0.z - SPOT[2]).normalize(), fly = br * br * (12 + 10 * hash2(k, 5, 1));
     o.position.set(p0.x + dir.x * fly, p0.y * b + dir.y * fly, p0.z + dir.z * fly); o.scale.set(s0.x * b, s0.y * b, s0.z * b);
     o.rotation.set(o.userData.r0.x + br * 3 * hash2(k, 2, 3), o.userData.r0.y + br * 4 * hash2(k, 3, 4), o.userData.r0.z); o.visible = br < .98; });
-  lavaM.color.setHSL((t * .35) % 1, 1, .55); lavaH.scale.setScalar(1.1 + .4 * on * Math.sin(t * 3)); lavaL.color.setHSL((t * .2) % 1, .8, .7);
+  if (lavaM) { lavaM.color.setHSL((t * .35) % 1, 1, .55); lavaH.scale.setScalar(1.1 + .4 * on * Math.sin(t * 3)); lavaL.color.setHSL((t * .2) % 1, .8, .7); }
+  // the absurd moment (TE) and the people
+  const ev = smooth(TE, TE + .8, t);
+  if (casketLid) casketLid.rotation.x = -1.9 * ev;
+  PROPS.forEach((o, k) => { if (!o.userData.p0x) { o.userData.p0x = o.position.x; o.userData.p0y = o.position.y; o.userData.p0z = o.position.z; } const f = ev * (1 - br); o.position.y = o.userData.p0y + f * (.6 + .3 * Math.sin(t * 2 + k)); o.rotation.set(f * .4 * Math.sin(t + k), f * t * (PLACE === 'dinner' ? 3 : .6), f * .3 * Math.cos(t * 1.3 + k)); if (PLACE === 'dinner') o.scale.setScalar(1 + 1.2 * f); });
+  NPC.forEach(({ n, pos, yaw, role, k }) => {
+    const idle = Math.sin(t * 2 + k) * .02, P = { ...STAND, pos: [...pos], yaw, spine: [.04, 0, idle], head: [.05, .2 * Math.sin(t * .7 + k), 0], handL: [.26, .96, .1], handR: [-.26, .96, .1], elbowL: [.9, -.3, -.4], elbowR: [-.9, -.3, -.4], curlL: .7, curlR: .7 };
+    if (role === 'mourn') { P.spine = [.25, 0, idle]; P.head = [.35, 0, 0]; if (ev > 0) P.head = [-.2, -.6 * ev, 0]; }
+    if (role === 'gran') { const up = ev; P.pos = [pos[0], pos[1] + up * .2 + smooth(TE + .8, TE + 2.2, t) * 1.2 * (1 - br), pos[2] + up * .35]; P.handR = [-.3, lerp(.96, 1.75, up), .25]; P.elbowR = [-1, -.2, .2]; P.curlR = 0; P.head = [0, .3 * Math.sin(t * 3), 0]; }
+    if (role === 'teacher') { P.pos = [pos[0], ev * (1.1 + .15 * Math.sin(t * 2)) * (1 - br), pos[2]]; P.yaw = yaw + ev * (t - TE) * 2.2; P.handL = [lerp(.26, .7, ev), lerp(.96, 1.5, ev), .1]; P.handR = [lerp(-.26, -.7, ev), lerp(.96, 1.5, ev), .1]; }
+    if (role === 'fam') P.head = [0, ev * (t - TE) * 9, 0];
+    if (role === 'kid') P.head = [-.1 * ev, ev * Math.sin(t * 6 + k) * .6, 0];
+    if (br > 0) { const d = br * br * (8 + 4 * k); P.pos = [P.pos[0] + (P.pos[0] - SPOT[0]) * d * .3, P.pos[1] + d * .6, P.pos[2] + (P.pos[2] - SPOT[2]) * d * .3]; P.yaw += br * 6; }
+    n.pose(P); n.root.rotation.z = role === 'gran' ? Math.PI / 2 * (1 - ev) : 0; n.root.visible = br < .97; n.face(ev > .1 ? (role === 'gran' ? 'curious' : 'panic') : 'calm'); });
   sim.pose(act(t)); sim.face(t > 1.55 && t < T4 ? 'panic' : t >= T4 ? 'curious' : 'calm');
   feet.visible = br < .5; feet.position.set(SPOT[0], .016, SPOT[2]); ringG.set(SPOT[0], SPOT[2], 0, 1, 0);
   // breakthrough geometry, centred on him

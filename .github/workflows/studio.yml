@@ -82,7 +82,7 @@ jobs:
       - name: Install the animation kit
         continue-on-error: true
         run: |
-          if grep -qE "style: (arcade3d|nycroute)" studio/nightly.yaml; then
+          if grep -qE "style: (arcade3d|nycroute|tripintro)" studio/nightly.yaml; then
             bash studio/animkit/setup.sh && echo "HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
           else echo "no animkit page tonight"; fi
 
@@ -91,7 +91,7 @@ jobs:
       - name: Install the narrator (Kokoro)
         id: kokoro
         run: |
-          if grep -q "style: lowpoly" studio/nightly.yaml; then
+          if grep -qE "style: (lowpoly|tripintro)" studio/nightly.yaml; then
             pip install -q torch --index-url https://download.pytorch.org/whl/cpu
             pip install -q "kokoro>=0.9"
             echo "version=$(pip show kokoro | awk '/^Version/{print $2}')" >> "$GITHUB_OUTPUT"

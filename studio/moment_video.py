@@ -16,6 +16,7 @@ import knobs as K
 import specs
 
 AFTER = {'trip': 'psy_video.py', 'memory': 'familiar_video.py'}
+VOICE = 'am_michael'                            # psychedelic.station's narrator (Kokoro); one voice for the page
 XF = 0.3                                      # the white flash between the two halves
 
 
@@ -38,8 +39,20 @@ def main():
     if True:
         # one scene. trip: the song muffled (through a wall) until the hit lands at 1.75 s, then in full. memory: the song throughout
         af = ("lowpass=f=420:enable='lt(t,1.75)',volume=0.45:enable='lt(t,1.75)'," if mode == 'trip' else "") + "afade=t=in:d=0.3,afade=t=out:st=%.2f:d=0.6" % (dur(intro) - 0.6)
-        r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', intro, '-ss', '%.3f' % t0, '-i', os.path.join(song_dir, 'master.ogg'), '-map', '0:v', '-map', '1:a',
-                            '-af', af, '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], capture_output=True, text=True)
+        song_wav = os.path.join(tmp, 'song.wav')
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % t0, '-t', '%.3f' % dur(intro), '-i', os.path.join(song_dir, 'master.ogg'), '-af', af, song_wav], capture_output=True, text=True)
+        if r.returncode: sys.exit('song clip failed: ' + r.stderr[-800:])
+        audio = song_wav
+        if mode == 'trip' and sp.get('say') and K.pick('voice', ['on', 'off'], rng) == 'on':
+            # the narrator: the setup over the muffled start, the absurd moment as it happens (3.1 s)
+            try:
+                import voice
+                said = [voice.speak(line, voice=VOICE)[0] for line in sp['say']]
+                audio = voice.mix(song_wav, [(said[0], .25), (said[1], 3.1)], os.path.join(tmp, 'mix.m4a'), stems=voice.stems_of(song_dir), t0=t0)
+            except Exception as exc:                      # no voice tonight: the music-only version
+                print('moment: no narration (%s)' % exc, file=sys.stderr); K.CHOSEN['voice'] = 'off'
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', intro, '-i', audio, '-map', '0:v', '-map', '1:a',
+                            '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], capture_output=True, text=True)
         if r.returncode: sys.exit('mux failed: ' + r.stderr[-800:])
         rec = K.record(); rec['spec'] = {k: v for k, v in sp.items() if k not in ('out',)}
         json.dump(dict(rec, plan=dict(t0=t0, t1=t0 + dur(out))), open(out[:-4] + '.json', 'w'), ensure_ascii=False)

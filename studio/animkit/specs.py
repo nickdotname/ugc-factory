@@ -38,6 +38,16 @@ HOME_TITLE = ['HOME IN TIME', 'JUST MADE IT', 'SAFE AT HOME', 'CURFEW BEATEN', '
 HOME_SUB = ['mom made pizza bagels', 'the cartoons are still on', 'your save file is safe', 'it smells like dinner',
             'summer 2004 never ended', 'five more minutes, please', 'the ice cream truck passed', 'no homework tonight']
 HOME_SHIRT = ['#d84a3a', '#3a7ad8', '#e8b83a', '#4aa86a', '#8a4ad8', '#e87a3a']
+# where the trip happens: the game message, and what the narrator says (setup, then the absurd moment at 3.1 s)
+TRIP_PLACES = {
+    'home': (None, ["you're tripping alone in your living room.", 'and the walls just started breathing.']),
+    'funeral': ([('You take a huge hit', "at grandma's funeral"), ('Mood: Inappropriate', 'grandma: awake?'), ('Respect -100', 'vibes +100')],
+                ["you're tripping at your grandma's funeral.", 'and grandma just sat up to say hi.']),
+    'classroom': ([('You take a huge hit', 'before the math test'), ('Focus -100', 'the board is breathing'), ('Pop quiz: NOW', 'reality: optional')],
+                  ["you're tripping in the middle of a math test.", 'and your teacher just started floating.']),
+    'dinner': ([('You take a huge hit', 'family dinner in 5 min'), ('Social -50', 'pass the potatoes'), ('Family dinner', 'the roast is staring')],
+               ["you're tripping at family dinner.", "and everyone's heads just started spinning."]),
+}
 MOMENT_NEEDS = {'trip': ['Fun', 'Vibes', 'Reality', 'Energy'], 'memory': ['Fun', 'Comfort', 'Summer', 'Energy']}
 
 # NYC trips: decorative street labels around the route, and a destination with a plausible walk/bike/ride time
@@ -60,6 +70,11 @@ def spec(kind, seed, pick=None):
     pk = pick or (lambda name, opts, rng: rng.choice(opts))
     if kind == 'home':
         return dict(objective=pk('objective', HOME_OBJECTIVE, r), title=pk('title', HOME_TITLE, r), sub=pk('joke', HOME_SUB, r), shirt=r.choice(HOME_SHIRT), cap=r.choice(HOME_SHIRT))
+    if kind == 'trip':
+        place = pk('place', sorted(TRIP_PLACES), r); own, say = TRIP_PLACES[place]
+        bank = own or TRIP_LINES
+        line = pk('message', [a + ' / ' + b for a, b in bank], r).split(' / ')
+        return dict(mode=kind, place=place, say=say, lines=line, needs=MOMENT_NEEDS[kind], wallpaper=pk('wallpaper', SIMS_PAPER, r), shirt=r.choice(SIMS_SHIRT), gem=False)
     if kind in ('trip', 'memory'):
         bank = TRIP_LINES if kind == 'trip' else MEMORY_LINES
         line = pk('message', [a + ' / ' + b for a, b in bank], r).split(' / ')
