@@ -256,7 +256,7 @@ targets:
     join: 20
   - campaign: psy_station   # psychedelic.station: audio-reactive visuals
     style: psy
-    retire: {field: [marble, spiral, warp, oil], strobe: ['true'], sym: ['8', '4', '3'], cut: [short, full], grain: ['true'], word_y: ['0.5'], motif: [none]}   # 2026-12-17 experiments: psy losing (46 median, n=64); word_y 0.5 n=24 34.5 against 0.72 80, motif none n=13 33. 2026-12-15 review: 5-, 6- and 12-fold ~110 against 8-fold 40 (n=8); tight 103, short 64, full 31; grain 53 against 89     # fields: 15-29 views vs tunnel 109, moire 79 (2026-11-25); strobe off 2026-11-26 (review: lock the winning look; the string 'true' is what the menu holds)
+    retire: {field: [marble, spiral, warp, oil], strobe: ['true'], sym: ['8', '4', '3'], cut: [short, full], grain: ['true'], word_y: ['0.5'], motif: [none], font: [Poppins-Bold.ttf]}   # 2026-12-18 experiments: psy still losing (45 vs 78, 0.58x, n=65); font Poppins-Bold n=16 median 37.5 against Black 95 (n=15). 2026-12-17 experiments: psy losing (46 median, n=64); word_y 0.5 n=24 34.5 against 0.72 80, motif none n=13 33. 2026-12-15 review: 5-, 6- and 12-fold ~110 against 8-fold 40 (n=8); tight 103, short 64, full 31; grain 53 against 89     # fields: 15-29 views vs tunnel 109, moire 79 (2026-11-25); strobe off 2026-11-26 (review: lock the winning look; the string 'true' is what the menu holds)
     per_night: 1               # 2 until 2026-11-27, 4 until 2026-11-25 (8 before): its fact reels beat the visualisers 3-4x; they carry the account now
     join: 40
   # psy_station collage (studio/collage_video.py) dropped 2026-11-24: median 13 views over 3 posts, flat and samey.
@@ -364,7 +364,7 @@ targets:
     # learner's 0.93) join them; the pixel worlds, galaxy and hoops carry the account
     # 2026-12-06 review: jelly (n=6, median 179) and goldfish (n=4, 170, already retired by learn.py) join them; subway 612,
     # court 549, galaxy 479, bridge 308 carry the account, hoops stays.
-    retire: {scene: [aurora, daisies, planet, wild, boulder, jelly, goldfish], cut: [short], palette: [mono]}   # mono: jelly as a grey statue (144)
+    retire: {scene: [aurora, daisies, planet, wild, boulder, jelly, goldfish], cut: [short], palette: [mono], ramp: [texture]}   # mono: jelly as a grey statue (144). texture: 2026-12-18 experiments, ascii losing (213 vs cover_ascii 398, 0.54x, n=77); ramp texture n=9 median 155 against classic 208
     per_night: 1               # 2026-12-14 audit: cover_ascii median 450 (tunnel 1,767, saturn 1,417) against 226-432 for these; 2 until 12-14, 5 until 2026-12-08, 3 until 12-09
     join: 30
   - campaign: ascii_art     # ascii.terminal.dreams, 2026-12-08: lit 3D scenes in 120 x 60 letters with their code (studio/cover_ascii_video.py)
@@ -379,7 +379,7 @@ targets:
     # nighttrain back 2026-12-16 evening, rebuilt on the new ASCII engine (studio/coverviz/shade.py); Dylan saw it: "Yes all of this is good".
     mix: {scene: {'nighttrain|rally|record|lighthouse|earthrise|crossing': 2}}
     trial: {scene: [nighttrain, rally, record, lighthouse, earthrise, crossing]}
-    per_night: 7               # 2026-12-17 experiments: winning (277 median vs ascii 210, 1.32x, n=17), +1; trial_share stays 0.25. 6 from 2026-12-15: 4 + the trial lane's 2. 4 from the 2026-12-14 audit (3 until 12-14, 2 until 2026-12-09)
+    per_night: 8               # 2026-12-18 experiments: winning wider (398 vs ascii 213, 1.87x, n=21), +1; trial_share stays 0.25. 7 from 2026-12-17 experiments: winning (277 median vs ascii 210, 1.32x, n=17), +1; trial_share stays 0.25. 6 from 2026-12-15: 4 + the trial lane's 2. 4 from the 2026-12-14 audit (3 until 12-14, 2 until 2026-12-09)
     join: 16
   - campaign: earth_data    # the real planet on the beat: satellites, airliners, earthquakes (studio/earthdata.py fetches them daily)
     style: earth
@@ -498,7 +498,7 @@ targets:
     # 2026-12-14 audit (21 days): every groove cell 2,259-12,603 median (scoop/sand 12,603, n=2), sisyphus 2,181-2,265,
     # ferro 450 (n=3, 58% skipped): ferro is off, so the fourth slot is groove or sisyphus.
     retire: {cut: [short], scene: [ferro]}           # a 6-9 s cut is under one healing arc (the renderer needs 8 s of whole turns)
-    per_night: 5               # 2026-12-17 experiments: winning (2,564 median vs the page's other styles 198, n=42), +1. 4 from 12-06; 2 from 2026-12-02 to 12-06
+    per_night: 6               # 2026-12-18 experiments: still winning (2,565 vs 198, 12.95x, n=47), +1. 5 from 2026-12-17 experiments: winning (2,564 median vs the page's other styles 198, n=42), +1. 4 from 12-06; 2 from 2026-12-02 to 12-06
     join: 30
   # 2026-12-14 (Dylan: more formats per account, the way sand garden lifted this one): two finished renderers that were
   # waiting for accounts of their own (docs/brain/ready-pages.md) go on trial here, one a night each. Both are dishes:
@@ -672,14 +672,14 @@ targets:
   - campaign: stare_lab        # stare-at-the-dot illusions (studio/stare_video.py)
     style: stare
     retire: {kind: [chaser, spiral], hold: [long]}   # 2026-12-17 experiments: stare losing (198.5 vs hue 1,582.5, 0.13x, n=38); hold long n=18 median 182 against short n=15 1,371. 2026-12-06 review: chaser n=6 median 191, spiral n=5 155, against colour n=8 1,405
-    per_night: 2               # 1 from 2026-11-27, 2 from 2026-11-28 (the two posts with numbers are both stare)
+    per_night: 1               # 2026-12-18 experiments: losing (198.5 vs hue 1,595, 0.16x, n=40), a slot to hue. 2 from 2026-11-28, 1 from 2026-11-27
     join: 24
   - campaign: stare_lab        # colour illusions proven with hex codes read off the frame (studio/hue_video.py); captions/hue.txt
     style: hue
     # 2026-12-06 review: munker 1,896 and confetti 1,690 (bezold 180, n=1, stays in rotation): one of the two a night is
     # munker or confetti, the other the learner's. 2 a night (1 until 12-06); posts_per_day 4 = stare 2 + hue 2.
     mix: {kind: {'munker|confetti': 1}}
-    per_night: 3               # 2026-12-17 experiments: winning (1,582.5 median vs stare 198.5, n=16), +1. 2 from 12-06
+    per_night: 4               # 2026-12-18 experiments: stare's slot (hue 1,595 vs 567 for the page's others, 2.81x, n=17). 3 from 2026-12-17 experiments: winning (1,582.5 median vs stare 198.5, n=16), +1. 2 from 12-06
     join: 24
     # 2026-11-30: rebuilt (Munker field with no gaps, 12 px stripes; docs/brain/research/munker.md). Every set before it
     # was renamed, so the old look (black gaps, nobody saw the colour) is never booked again; contrast left rotation.
