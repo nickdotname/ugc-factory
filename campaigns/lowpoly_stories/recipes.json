@@ -2647,6 +2647,161 @@
    },
    "lyrics_proven": true,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "fixation",
+   "file": "fixation_s02_lowpoly_57288.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "lowpoly",
+   "seed": 57288,
+   "window": [
+    86.97,
+    100.95
+   ],
+   "plan": {
+    "caption": "what if gravity stayed off until you finished your song",
+    "story": "finish",
+    "rule": "float",
+    "steps": 4,
+    "hush": 0.4,
+    "step_sec": [
+     0.67,
+     3.13,
+     6.13,
+     8.53
+    ],
+    "payoff_sec": 11.13,
+    "engine": "town",
+    "voice_sec": [],
+    "trial": true
+   },
+   "knobs": {
+    "story": "finish",
+    "light": "golden",
+    "voice": "off",
+    "intro": "none",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.99,
+    "drums": 0.9,
+    "bass": 0.58,
+    "other": 0.5
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "talk",
+   "file": "talk_s05_lowpoly_567599.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "lowpoly",
+   "seed": 567599,
+   "window": [
+    102.59,
+    116.36
+   ],
+   "plan": {
+    "caption": "what if you grew every time your song got a stream",
+    "story": "ego",
+    "rule": "grow",
+    "steps": 4,
+    "hush": 0.4,
+    "step_sec": [
+     0.57,
+     3.03,
+     5.97,
+     8.43
+    ],
+    "payoff_sec": 10.9,
+    "engine": "town",
+    "voice_sec": []
+   },
+   "knobs": {
+    "story": "ego",
+    "light": "day",
+    "voice": "off",
+    "intro": "none",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.85,
+    "bass": 0.77,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_planet_986085.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "planet",
+   "seed": 986085,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "caption": "the lighthouse is for the fish.",
+    "trial": true
+   },
+   "knobs": {
+    "world": "ocean",
+    "sky": "violet",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_planet_4235.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "planet",
+   "seed": 4235,
+   "window": [
+    47.62,
+    67.11
+   ],
+   "plan": {
+    "caption": "it rained once. they still talk about it.",
+    "trial": true
+   },
+   "knobs": {
+    "world": "desert",
+    "sky": "dusk",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {
