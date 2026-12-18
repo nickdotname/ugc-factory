@@ -380,9 +380,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-446aff4d-980b-4ec6-9c74-cff5267e1647",
           "last_error": null,
           "scheduled_for": "2026-12-19T12:24:00-05:00"
         }
@@ -391,7 +391,7 @@
         "instagram": "two chemicals, one rule, no drawing. the numbers on screen decide whether it grows spots or a maze\n🎧 Notta Problem – @close__quarters #turingpattern #reactiondiffusion #generativeart #simulation #mathart\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
