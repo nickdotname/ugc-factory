@@ -2,6 +2,18 @@
  "day": "2026-12-17",
  "posts": [
   {
+   "handle": "digital.petri.dish",
+   "song": "Notta Problem",
+   "style": "satisfy",
+   "what": "groove · swirl · sand",
+   "posted": "2026-12-18T03:12:32.412386Z",
+   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-17/ee4cfb05-ce90-42d0-94c8-1a264772cf75.mp4",
+   "score": 103.5,
+   "views": 10350,
+   "shares": 0,
+   "saves": 0
+  },
+  {
    "handle": "tiny.code.loops",
    "song": "Notta Problem",
    "style": "tinycode",
@@ -84,18 +96,6 @@
    "views": 555,
    "shares": 0,
    "saves": 6
-  },
-  {
-   "handle": "digital.petri.dish",
-   "song": "Notta Problem",
-   "style": "satisfy",
-   "what": "groove · swirl · sand",
-   "posted": "2026-12-18T03:12:32.412386Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-17/ee4cfb05-ce90-42d0-94c8-1a264772cf75.mp4",
-   "score": 29.5,
-   "views": 2947,
-   "shares": 0,
-   "saves": 0
   }
  ]
 }
