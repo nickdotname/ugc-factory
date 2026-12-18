@@ -1035,6 +1035,76 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
+      "timestamp": "2026-12-18T10:40:56.837273Z",
+      "item_id": "3cf40876-56c6-4532-8da3-515a5037bce5",
+      "hook": "hook_07.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "same song, one machine after another: vinyl, tape, jukebox, boombox, car stereo, handheld\n🎧 Prologue: Before – @close__quarters #ps2aesthetic #ps2 #retro #vinyl #walkman",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "same song, one machine after another: vinyl, tape, jukebox, boombox, car stereo, handheld\n🎧 Prologue: Before – @close__quarters #ps2aesthetic #ps2 #retro #vinyl #walkman\n\nstream Prologue: Before: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.403,
+        "anchor_y": 0.444,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-18T10:40:56.837273Z",
+      "item_id": "1ad57c86-12e6-4213-ad52-ea9af3a79f7b",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "this song on every retro device\n🎧 Talk – @close__quarters #ps2aesthetic #ps2 #retro #vinyl #cassette",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "this song on every retro device\n🎧 Talk – @close__quarters #ps2aesthetic #ps2 #retro #vinyl #cassette\n\nTalk is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.468,
+        "anchor_y": 0.513,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T09:35:53.459623Z",
+  "generated_at": "2026-12-18T10:40:56.837273Z",
   "items": [
     {
       "id": "c2a47cf9-b587-43ca-b790-e424c3a81508",
@@ -39,6 +39,96 @@
       "posts": [],
       "captions": {
         "instagram": "the loading screen was the best part\n🎧 Prologue: Before – @close__quarters #ps2aesthetic #ps2 #retrogaming #liminalspaces #y2k\n\nlink in bio to stream Prologue: Before"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "3cf40876-56c6-4532-8da3-515a5037bce5",
+      "scheduled_for": "2026-12-18T15:35:00-05:00",
+      "rendered_at": "2026-12-18T10:40:56.837273Z",
+      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-18/3cf40876-56c6-4532-8da3-515a5037bce5.mp4",
+      "caption": "same song, one machine after another: vinyl, tape, jukebox, boombox, car stereo, handheld\n🎧 Prologue: Before – @close__quarters #ps2aesthetic #ps2 #retro #vinyl #walkman",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.403,
+        "anchor_y": 0.444,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 3500,
+      "posts": [],
+      "captions": {
+        "instagram": "same song, one machine after another: vinyl, tape, jukebox, boombox, car stereo, handheld\n🎧 Prologue: Before – @close__quarters #ps2aesthetic #ps2 #retro #vinyl #walkman\n\nstream Prologue: Before: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "1ad57c86-12e6-4213-ad52-ea9af3a79f7b",
+      "scheduled_for": "2026-12-18T18:20:00-05:00",
+      "rendered_at": "2026-12-18T10:40:56.837273Z",
+      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-18/1ad57c86-12e6-4213-ad52-ea9af3a79f7b.mp4",
+      "caption": "this song on every retro device\n🎧 Talk – @close__quarters #ps2aesthetic #ps2 #retro #vinyl #cassette",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.468,
+        "anchor_y": 0.513,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {
+        "instagram": "this song on every retro device\n🎧 Talk – @close__quarters #ps2aesthetic #ps2 #retro #vinyl #cassette\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
       "status": "pending",
