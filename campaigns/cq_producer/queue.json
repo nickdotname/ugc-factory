@@ -95,9 +95,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-05b6d88f-5583-4421-8711-a55235cc7adb",
           "last_error": null,
           "scheduled_for": "2026-12-20T12:30:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "how Notta Problem sounds from the inside\nNotta Problem – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
