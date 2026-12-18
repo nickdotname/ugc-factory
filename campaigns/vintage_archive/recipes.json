@@ -966,6 +966,85 @@
     ]
    ],
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_years_110494.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "years",
+   "seed": 110494,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": {
+    "years": [
+     1917,
+     1921,
+     1924,
+     1925,
+     1928,
+     1929
+    ],
+    "seconds": 18.0
+   },
+   "knobs": {
+    "tint": "sepia",
+    "gate": "card",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:EasyStreet1917",
+    "silent:FourHorsemenOfTheApocalypse",
+    "silent:MyMovie_20190318",
+    "silent:thefreshmanpart2",
+    "silent:speedy_1928",
+    "silent:metropoliscamera1"
+   ],
+   "segments": [
+    [
+     "silent:EasyStreet1917",
+     925.34,
+     928.1
+    ],
+    [
+     "silent:FourHorsemenOfTheApocalypse",
+     3315.32,
+     3317.89
+    ],
+    [
+     "silent:MyMovie_20190318",
+     1747.78,
+     1751.21
+    ],
+    [
+     "silent:thefreshmanpart2",
+     437.28,
+     439.85
+    ],
+    [
+     "silent:speedy_1928",
+     4335.55,
+     4338.12
+    ],
+    [
+     "silent:metropoliscamera1",
+     1055.09,
+     1059.19
+    ]
+   ],
+   "clip": "hook_02.mp4"
   }
  ],
  "offers": {

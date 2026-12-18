@@ -3420,6 +3420,362 @@
    },
    "lyrics_proven": true,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_sides_170039.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "sides",
+   "seed": 170039,
+   "window": [
+    116.89,
+    123.75
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again: pick a side.",
+    "window": [
+     118.49,
+     145.92
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      51
+     ],
+     [
+      "left",
+      51,
+      206
+     ],
+     [
+      "right",
+      206,
+      360
+     ],
+     [
+      "swap2",
+      360,
+      463
+     ],
+     [
+      "swap1",
+      463,
+      514
+     ],
+     [
+      "count",
+      514,
+      566
+     ],
+     [
+      "all",
+      566,
+      822
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": -0.5,
+     "bass": 5.7
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "tinycode",
+    "palette": "neon",
+    "egg": "right",
+    "script": "choose",
+    "game": "parts",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.78,
+    "bass": 0.55,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_bauhaus_380728.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "bauhaus",
+   "seed": 380728,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": {
+    "look": "pack",
+    "palette": "neon",
+    "chars": 126,
+    "lines": 4,
+    "beats": [
+     0.004,
+     51.855
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "look": "pack",
+    "palette": "neon",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_tinycode_242650.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "tinycode",
+   "seed": 242650,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "tiles",
+    "palette": "ice",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "fast",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_tinycode_98547.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "tinycode",
+   "seed": 98547,
+   "window": [
+    140.29,
+    147.17
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "metaballs",
+    "palette": "sunset",
+    "glow": "1.0",
+    "trail": "0.0",
+    "opener": "fast",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.62,
+    "bass": 0.97,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_tinycode_627802.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "tinycode",
+   "seed": 627802,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "sort",
+    "palette": "sunset",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "fast",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_tinycode_136914.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "tinycode",
+   "seed": 136914,
+   "window": [
+    44.67,
+    51.53
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "flow",
+    "palette": "ice",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "fast",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.39,
+    "bass": 0.84,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "talk",
+   "file": "talk_s01_tinycode_118859.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "tinycode",
+   "seed": 118859,
+   "window": [
+    38.23,
+    44.13
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "rose",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "fast",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.86,
+    "bass": 0.77,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "prologue",
+   "file": "prologue_s10_tinycode_536817.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "tinycode",
+   "seed": 536817,
+   "window": [
+    237.13,
+    243.68
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "voronoi",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "fast",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.48,
+    "drums": 0.68,
+    "bass": 0.53,
+    "other": 0.85
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_tinycode_671382.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "tinycode",
+   "seed": 671382,
+   "window": [
+    168.97,
+    174.9
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "attractor",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.0",
+    "opener": "fast",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.93,
+    "drums": 0.69,
+    "bass": 0.7,
+    "other": 0.67
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {

@@ -3160,6 +3160,175 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_sides_493095.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "sides",
+   "seed": 493095,
+   "window": [
+    16.59,
+    31.4
+   ],
+   "plan": {
+    "caption": "Evil Close Quarters: pick a side.",
+    "window": [
+     17.64,
+     42.83
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      89
+     ],
+     [
+      "left",
+      89,
+      222
+     ],
+     [
+      "right",
+      222,
+      356
+     ],
+     [
+      "swap2",
+      356,
+      444
+     ],
+     [
+      "swap1",
+      444,
+      489
+     ],
+     [
+      "count",
+      489,
+      533
+     ],
+     [
+      "all",
+      533,
+      756
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": 2.1,
+     "bass": -0.9
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "cinema",
+    "palette": "starry",
+    "egg": "right",
+    "script": "choose",
+    "game": "parts",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.69,
+    "bass": 0.76,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_cover_756818.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "cover",
+   "seed": 756818,
+   "window": [
+    168.97,
+    183.78
+   ],
+   "plan": {
+    "window": [
+     168.97,
+     183.78
+    ],
+    "piece": "blue_marble",
+    "band": false,
+    "trial": false,
+    "title": "The Blue Marble",
+    "artist": "Apollo 17 crew, NASA",
+    "year": "1972",
+    "source": "NASA Image and Video Library",
+    "licence": "Public Domain (NASA)",
+    "page": "https://images.nasa.gov/details/as17-148-22727"
+   },
+   "knobs": {
+    "scene": "blue_marble",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.96,
+    "drums": 0.66,
+    "bass": 0.68,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_cover_562892.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "cover",
+   "seed": 562892,
+   "window": [
+    165.08,
+    182.04
+   ],
+   "plan": {
+    "window": [
+     165.08,
+     180.51
+    ],
+    "piece": "scream",
+    "band": false,
+    "trial": false,
+    "title": "The Scream",
+    "artist": "Edvard Munch",
+    "year": "1893",
+    "source": "Wikimedia Commons",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg"
+   },
+   "knobs": {
+    "scene": "scream",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {

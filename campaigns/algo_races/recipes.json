@@ -156,6 +156,13 @@
     "shuffled",
     "fixed"
    ]
+  },
+  "cs": {
+   "topic": [
+    "memory",
+    "bigo",
+    "bsearch"
+   ]
   }
  },
  "nightly": [
@@ -2363,6 +2370,157 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_sides_405174.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "sides",
+   "seed": 405174,
+   "window": [
+    152.95,
+    161.84
+   ],
+   "plan": {
+    "caption": "Evil Close Quarters: pick a side.",
+    "window": [
+     48.75,
+     73.94
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      89
+     ],
+     [
+      "left",
+      89,
+      222
+     ],
+     [
+      "right",
+      222,
+      356
+     ],
+     [
+      "swap2",
+      356,
+      444
+     ],
+     [
+      "swap1",
+      444,
+      489
+     ],
+     [
+      "count",
+      489,
+      533
+     ],
+     [
+      "all",
+      533,
+      756
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": 3.4,
+     "bass": -2.0
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "bars",
+    "palette": "synth",
+    "egg": "right",
+    "script": "choose",
+    "game": "parts",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.72,
+    "bass": 0.65,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_race2_913265.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "race2",
+   "seed": 913265,
+   "window": [
+    119.28,
+    141.91
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "pi",
+    "beats": "24",
+    "theme": "mono",
+    "font": "inter",
+    "grid": "dots",
+    "shake": "0.6",
+    "glow": "0.6",
+    "chip": "tag",
+    "lanes": "shuffled",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.76,
+    "bass": 0.77,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_cs_600348.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "cs",
+   "seed": 600348,
+   "window": [
+    47.62,
+    67.11
+   ],
+   "plan": {
+    "t0": 48.9452,
+    "t1": 62.4664,
+    "beats": 32
+   },
+   "knobs": {
+    "topic": "bsearch",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -2402,6 +2560,13 @@
    "beats": {
     "44": 1.0,
     "24": 2.0
+   }
+  },
+  "cs": {
+   "topic": {
+    "memory": 1.0,
+    "bigo": 1.0,
+    "bsearch": 1.0
    }
   }
  },
@@ -2560,6 +2725,13 @@
    "lanes": [
     "shuffled",
     "fixed"
+   ]
+  },
+  "cs": {
+   "topic": [
+    "memory",
+    "bigo",
+    "bsearch"
    ]
   }
  }

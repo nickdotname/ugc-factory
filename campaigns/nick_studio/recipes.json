@@ -3039,6 +3039,124 @@
     "other": 0.38
    },
    "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_sides_736993.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "sides",
+   "seed": 736993,
+   "window": [
+    213.49,
+    225.34
+   ],
+   "plan": {
+    "caption": "Evil Close Quarters: pick a side.",
+    "window": [
+     48.75,
+     73.94
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      89
+     ],
+     [
+      "left",
+      89,
+      222
+     ],
+     [
+      "right",
+      222,
+      356
+     ],
+     [
+      "swap2",
+      356,
+      444
+     ],
+     [
+      "swap1",
+      444,
+      489
+     ],
+     [
+      "count",
+      489,
+      533
+     ],
+     [
+      "all",
+      533,
+      756
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": 3.5,
+     "bass": -2.0
+    }
+   },
+   "knobs": {
+    "skin": "sprouts",
+    "palette": "candy",
+    "egg": "right",
+    "script": "choose",
+    "game": "parts",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.63,
+    "bass": 0.78,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_type_609100.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "type",
+   "seed": 609100,
+   "window": [
+    65.01,
+    77.01
+   ],
+   "plan": null,
+   "knobs": {
+    "layout": "block",
+    "palette": "hazard",
+    "font": "fraunces",
+    "motion": "wipe",
+    "texture": "clean",
+    "echo": "halftone",
+    "flip": "line",
+    "opener": "hit",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.68,
+    "bass": 0.61,
+    "other": 0.46
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "since": "2026-11-22T20:42:47.589548+00:00",
@@ -3325,9 +3443,10 @@
     "sprouts"
    ],
    "palette": [
-    "dusk",
-    "mint",
-    "sodium"
+    "candy",
+    "ember",
+    "royal",
+    "siren"
    ],
    "egg": [
     "right",

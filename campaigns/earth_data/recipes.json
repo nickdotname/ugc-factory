@@ -4352,6 +4352,327 @@
    },
    "lyrics_proven": true,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "prologue",
+   "file": "prologue_s09_sides_544912.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "sides",
+   "seed": 544912,
+   "window": [
+    190.11,
+    196.66
+   ],
+   "plan": {
+    "caption": "Prologue: Before: pick a side.",
+    "window": [
+     191.46,
+     219.82
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      65
+     ],
+     [
+      "left",
+      65,
+      196
+     ],
+     [
+      "right",
+      196,
+      327
+     ],
+     [
+      "swap2",
+      327,
+      458
+     ],
+     [
+      "swap1",
+      458,
+      524
+     ],
+     [
+      "count",
+      524,
+      589
+     ],
+     [
+      "all",
+      589,
+      850
+     ]
+    ],
+    "sides": [
+     "lows",
+     "highs"
+    ],
+    "egg": "right",
+    "hits": "project",
+    "lift_db": {
+     "lows": -0.6,
+     "highs": 7.5
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "earth",
+    "palette": "aurora",
+    "egg": "right",
+    "script": "go",
+    "game": "filter",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.76,
+    "bass": 0.5,
+    "other": 0.26
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "prologue",
+   "file": "prologue_s06_track_988858.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "track",
+   "seed": 988858,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "caption": "the ISS, one full day, every lap",
+    "lon0": -169.59,
+    "lap_frames": 16.36,
+    "seconds": 10.63
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "rainbow",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_duel_369329.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "duel",
+   "seed": 369329,
+   "window": [
+    55.58,
+    77.49
+   ],
+   "plan": {
+    "pair": "pizza",
+    "mode": "duel",
+    "reveal": 506,
+    "winner": "dominos",
+    "tally": [
+     36,
+     13
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "pizza",
+    "palette": "paper",
+    "order": "shuffle",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "prologue",
+   "file": "prologue_s07_earth_550795.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "earth",
+   "seed": 550795,
+   "window": [
+    148.79,
+    155.34
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "satellites",
+    "palette": "ember",
+    "spin": "slow",
+    "hook": "question",
+    "opener": "ticker",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.64,
+    "bass": 0.63,
+    "other": 0.25
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_earth_495329.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "earth",
+   "seed": 495329,
+   "window": [
+    46.35,
+    53.21
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "satellites",
+    "palette": "ember",
+    "spin": "slow",
+    "hook": "question",
+    "opener": "typed",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.82,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "talk",
+   "file": "talk_s06_earth_678043.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "earth",
+   "seed": 678043,
+   "window": [
+    130.19,
+    136.09
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "quakes",
+    "palette": "marble",
+    "spin": "slow",
+    "hook": "question",
+    "opener": "none",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.88,
+    "bass": 0.75,
+    "other": 0.43
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_earth_738345.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "earth",
+   "seed": 738345,
+   "window": [
+    165.25,
+    172.11
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "quakes",
+    "palette": "ember",
+    "spin": "fast",
+    "hook": "question",
+    "opener": "ticker",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.75,
+    "bass": 0.24,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_earth_4423.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "earth",
+   "seed": 4423,
+   "window": [
+    34.89,
+    46.33
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "flights",
+    "palette": "ember",
+    "spin": "slow",
+    "hook": "question",
+    "place": "New York",
+    "opener": "none",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.3,
+    "bass": 0.15,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
   }
  ],
  "odds": {
@@ -4367,12 +4688,12 @@
     "question": 2.0
    },
    "place": {
-    "New York": 90.0,
-    "Los Angeles": 74.0,
-    "Tokyo": 66.0,
-    "Beijing": 36.0,
-    "Hong Kong": 43.0,
-    "Bangkok": 37.0
+    "London": 128.0,
+    "Paris": 97.0,
+    "Frankfurt": 97.0,
+    "Amsterdam": 99.0,
+    "Madrid": 62.0,
+    "New York": 83.0
    },
    "credit": {
     "persistent": 2.0,
@@ -4427,12 +4748,12 @@
     "question"
    ],
    "place": [
-    "New York",
-    "Los Angeles",
-    "Tokyo",
-    "Beijing",
-    "Hong Kong",
-    "Bangkok"
+    "London",
+    "Paris",
+    "Frankfurt",
+    "Amsterdam",
+    "Madrid",
+    "New York"
    ],
    "opener": [
     "none",

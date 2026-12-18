@@ -2373,6 +2373,193 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_sides_919765.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "sides",
+   "seed": 919765,
+   "window": [
+    79.53,
+    86.55
+   ],
+   "plan": {
+    "caption": "Myth of Sisyphus: pick a side.",
+    "window": [
+     80.9,
+     109.11
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      52
+     ],
+     [
+      "left",
+      52,
+      212
+     ],
+     [
+      "right",
+      212,
+      370
+     ],
+     [
+      "swap2",
+      370,
+      475
+     ],
+     [
+      "swap1",
+      475,
+      528
+     ],
+     [
+      "count",
+      528,
+      582
+     ],
+     [
+      "all",
+      582,
+      846
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": 3.6,
+     "bass": 8.0
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "vhs",
+    "palette": "playplace",
+    "egg": "right",
+    "script": "go",
+    "game": "parts",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.82,
+    "bass": 0.62,
+    "other": 0.49
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "talk",
+   "file": "talk_s06_defrag_42165.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "defrag",
+   "seed": 42165,
+   "window": [
+    117.82,
+    140.08
+   ],
+   "plan": {
+    "caption": "defragmenting drive C",
+    "moves": 755,
+    "files": 44,
+    "done_s": 14.14,
+    "seconds": 15.83
+   },
+   "knobs": {
+    "look": "rainbow",
+    "files": "many",
+    "words": "none",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.88,
+    "bass": 0.78,
+    "other": 0.41
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_dream_54770.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "dream",
+   "seed": 54770,
+   "window": [
+    215.87,
+    224.76
+   ],
+   "plan": {
+    "scene": "hill",
+    "push": 1.14,
+    "line": "the door was not here yesterday"
+   },
+   "knobs": {
+    "scene": "hill",
+    "words": "line",
+    "opener": "punch",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.61,
+    "bass": 0.81,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_dream_657228.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "dream",
+   "seed": 657228,
+   "window": [
+    40.83,
+    47.85
+   ],
+   "plan": {
+    "scene": "pool",
+    "push": 1.14,
+    "line": ""
+   },
+   "knobs": {
+    "scene": "pool",
+    "words": "none",
+    "opener": "sweep",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.8,
+    "bass": 0.79,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "menu": {

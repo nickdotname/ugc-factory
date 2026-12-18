@@ -2374,6 +2374,135 @@
     "other": 0.72
    },
    "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "talk",
+   "file": "talk_s07_sides_479312.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "sides",
+   "seed": 479312,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "caption": "Talk: pick a side.",
+    "window": [
+     141.02,
+     166.6
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      59
+     ],
+     [
+      "left",
+      59,
+      177
+     ],
+     [
+      "right",
+      177,
+      295
+     ],
+     [
+      "swap2",
+      295,
+      413
+     ],
+     [
+      "swap1",
+      413,
+      472
+     ],
+     [
+      "count",
+      472,
+      531
+     ],
+     [
+      "all",
+      531,
+      766
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "project",
+    "lift_db": {
+     "drums": -1.4,
+     "bass": 7.0
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "glitch",
+    "palette": "night",
+    "egg": "right",
+    "script": "choose",
+    "game": "parts",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_glitch_501775.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "glitch",
+   "seed": 501775,
+   "window": [
+    45.85,
+    51.78
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "transition",
+    "accent": "blocks",
+    "tone": "natural",
+    "pace": "2",
+    "label": "rec",
+    "opener": "none",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.61,
+    "bass": 0.75,
+    "other": 0.69
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "commons:File:Earth rotation during Galileo flyby (PIA00114) (color-adjusted).webm"
+   ],
+   "segments": [
+    [
+     "commons:File:Earth rotation during Galileo flyby (PIA00114) (color-adjusted).webm",
+     13.2,
+     19.57
+    ]
+   ],
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {

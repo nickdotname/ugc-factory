@@ -22595,6 +22595,277 @@
     "other": 0.68
    },
    "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "prologue",
+   "file": "prologue_s08_producer_889737.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "producer",
+   "seed": 889737,
+   "window": [
+    177.75,
+    188.66
+   ],
+   "plan": {
+    "story": "strip",
+    "first": "Vocals",
+    "steps": [
+     [
+      177.75,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "FULL MIX"
+     ],
+     [
+      182.114,
+      [
+       "Vocals"
+      ],
+      "VOCAL ONLY"
+     ],
+     [
+      186.477,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "ALL BACK IN"
+     ]
+    ],
+    "drop": 186.477,
+    "line": "what the vocal sounds like with nothing under it",
+    "pal": [
+     [
+      250,
+      250,
+      250
+     ],
+     [
+      255,
+      210,
+      60
+     ],
+     [
+      90,
+      220,
+      160
+     ],
+     [
+      255,
+      120,
+      200
+     ]
+    ],
+    "bg": [
+     12,
+     13,
+     17
+    ],
+    "punch": 0.03,
+    "caption": "inter",
+    "segs": [
+     [
+      177.75,
+      [
+       null,
+       110
+      ],
+      0,
+      []
+     ]
+    ],
+    "hook": "what the vocal sounds like with nothing under it",
+    "hook_angle": "story",
+    "hook_mode": "story",
+    "faces": true,
+    "face_block": 6
+   },
+   "knobs": {
+    "story": "strip",
+    "colours": "1",
+    "first": "Vocals",
+    "punch": "0.03",
+    "caption": "inter",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.66,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_sides_902424.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "sides",
+   "seed": 902424,
+   "window": [
+    215.87,
+    227.72
+   ],
+   "plan": {
+    "caption": "Evil Close Quarters: pick a side.",
+    "window": [
+     48.75,
+     73.94
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      89
+     ],
+     [
+      "left",
+      89,
+      222
+     ],
+     [
+      "right",
+      222,
+      356
+     ],
+     [
+      "swap2",
+      356,
+      444
+     ],
+     [
+      "swap1",
+      444,
+      489
+     ],
+     [
+      "count",
+      489,
+      533
+     ],
+     [
+      "all",
+      533,
+      756
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": 3.5,
+     "bass": -2.0
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "fretboard",
+    "palette": "dusk",
+    "egg": "right",
+    "script": "go",
+    "game": "parts",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.64,
+    "bass": 0.77,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "talk",
+   "file": "talk_s01_breakdown_941477.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "breakdown",
+   "seed": 941477,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "caption": "Talk, one part at a time.",
+    "window": [
+     24.96,
+     48.56
+    ],
+    "parts": [
+     "DRUMS",
+     "BASS",
+     "VOCALS"
+    ],
+    "hits": "project",
+    "mode": "breakdown",
+    "sections": [
+     [
+      "FULL",
+      0.0,
+      1.97
+     ],
+     [
+      "DRUMS",
+      1.97,
+      7.87
+     ],
+     [
+      "BASS",
+      7.87,
+      13.77
+     ],
+     [
+      "VOCALS",
+      13.77,
+      17.7
+     ],
+     [
+      "FULL",
+      17.7,
+      23.6
+     ]
+    ],
+    "lift_db": {
+     "DRUMS": -0.7,
+     "BASS": 7.5,
+     "VOCALS": 5.5
+    }
+   },
+   "knobs": {
+    "ask": "moving",
+    "accent": "ember",
+    "look": "rooftop",
+    "order": "drums-bass-vocals",
+    "mode": "breakdown",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",

@@ -2952,6 +2952,74 @@
     "cleveland:120225"
    ],
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "full_ride",
+   "file": "full-ride_s01_spot_55574.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "spot",
+   "seed": 55574,
+   "window": [
+    7.58,
+    29.27
+   ],
+   "plan": {
+    "work": "aic:14586",
+    "changes": [
+     [
+      280,
+      179,
+      64,
+      "flip"
+     ],
+     [
+      479,
+      69,
+      64,
+      "clone"
+     ],
+     [
+      20,
+      140,
+      64,
+      "flip"
+     ],
+     [
+      295,
+      24,
+      64,
+      "clone"
+     ],
+     [
+      470,
+      257,
+      64,
+      "flip"
+     ]
+    ],
+    "seconds": 20.0
+   },
+   "knobs": {
+    "count": "5",
+    "frame": "gilt",
+    "work": "aic:14586",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.67,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "aic:14586"
+   ],
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -3617,7 +3685,6 @@
     "aic:81533",
     "aic:81537",
     "aic:81539",
-    "aic:81545",
     "aic:83897",
     "aic:86998",
     "aic:9861",
@@ -3640,12 +3707,10 @@
     "cleveland:129805",
     "cleveland:132618",
     "cleveland:132646",
-    "cleveland:134072",
     "cleveland:135323",
     "cleveland:136510",
     "cleveland:136911",
     "cleveland:138885",
-    "cleveland:140152",
     "cleveland:140492",
     "cleveland:141639",
     "cleveland:142315",

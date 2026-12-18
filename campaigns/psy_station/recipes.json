@@ -8233,6 +8233,190 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_sides_678662.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "sides",
+   "seed": 678662,
+   "window": [
+    65.01,
+    71.87
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again: pick a side.",
+    "window": [
+     84.21,
+     111.64
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      51
+     ],
+     [
+      "left",
+      51,
+      206
+     ],
+     [
+      "right",
+      206,
+      360
+     ],
+     [
+      "swap2",
+      360,
+      463
+     ],
+     [
+      "swap1",
+      463,
+      514
+     ],
+     [
+      "count",
+      514,
+      566
+     ],
+     [
+      "all",
+      566,
+      822
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": -1.2,
+     "bass": 5.9
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "psy",
+    "palette": "acid",
+    "egg": "right",
+    "script": "go",
+    "game": "parts",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.91,
+    "drums": 0.6,
+    "bass": 0.65,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_harmo_911050.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "harmo",
+   "seed": 911050,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "caption": "a harmonograph, three swings a beat",
+    "freqs": [
+     0.94122,
+     1.88244,
+     0.94462,
+     1.90961
+    ],
+    "phases": [
+     0.0,
+     0.715,
+     1.571,
+     2.286
+    ],
+    "damping": 0.004312,
+    "seconds": 16.03
+   },
+   "knobs": {
+    "ratio": "1:2",
+    "palette": "acid",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_psy_917808.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "psy",
+   "seed": 917808,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": {
+    "field": "pour",
+    "sym": 5,
+    "pal": "candy",
+    "feedback": false,
+    "spin": -0.0948635118749212,
+    "warp": 1.2471954745438945,
+    "mirror": false,
+    "grain": false,
+    "strobe": false,
+    "lyrics": null,
+    "ring": false,
+    "motif": null,
+    "contour": false,
+    "poster": false,
+    "font": "Poppins-Bold.ttf",
+    "word_y": 0.72,
+    "scale": 2.4926154579874398,
+    "second": null,
+    "flip_at": 0.4412680191458318,
+    "speed": 1.0,
+    "hook": "the bass is moving the picture"
+   },
+   "knobs": {
+    "field": "pour",
+    "sym": "5",
+    "pal": "candy",
+    "grain": "false",
+    "opener": "sweep",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",

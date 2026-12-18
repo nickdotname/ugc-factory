@@ -5385,6 +5385,398 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_sides_841852.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "sides",
+   "seed": 841852,
+   "window": [
+    184.79,
+    199.6
+   ],
+   "plan": {
+    "caption": "Evil Close Quarters: pick a side.",
+    "window": [
+     48.75,
+     73.94
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      89
+     ],
+     [
+      "left",
+      89,
+      222
+     ],
+     [
+      "right",
+      222,
+      356
+     ],
+     [
+      "swap2",
+      356,
+      444
+     ],
+     [
+      "swap1",
+      444,
+      489
+     ],
+     [
+      "count",
+      489,
+      533
+     ],
+     [
+      "all",
+      533,
+      756
+     ]
+    ],
+    "sides": [
+     "lows",
+     "highs"
+    ],
+    "egg": "left",
+    "hits": "stems",
+    "lift_db": {
+     "lows": -1.1,
+     "highs": 7.2
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "terminal",
+    "palette": "tube",
+    "egg": "left",
+    "script": "choose",
+    "game": "filter",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.67,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_ascii_638812.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "ascii",
+   "seed": 638812,
+   "window": [
+    53.11,
+    64.57
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "scene": "galaxy",
+    "ramp": "blocks",
+    "palette": "ember",
+    "layout": "code",
+    "sparks": "1.0",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.9,
+    "bass": 0.17,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_cover_ascii_308091.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "cover_ascii",
+   "seed": 308091,
+   "window": [
+    85.87,
+    97.33
+   ],
+   "plan": {
+    "window": [
+     85.87,
+     97.33
+    ],
+    "piece": "lighthouse",
+    "band": false,
+    "trial": true,
+    "title": "Lighthouse",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "lighthouse",
+    "opener": "print",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.27,
+    "bass": 0.33,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_cover_ascii_682327.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "cover_ascii",
+   "seed": 682327,
+   "window": [
+    86.93,
+    98.78
+   ],
+   "plan": {
+    "window": [
+     86.93,
+     98.78
+    ],
+    "piece": "rally",
+    "band": false,
+    "trial": true,
+    "title": "Night rally",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "rally",
+    "opener": "print",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.71,
+    "bass": 0.7,
+    "other": 0.58
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_cover_ascii_630768.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "cover_ascii",
+   "seed": 630768,
+   "window": [
+    136.79,
+    143.65
+   ],
+   "plan": {
+    "window": [
+     136.79,
+     143.65
+    ],
+    "piece": "crossing",
+    "band": false,
+    "trial": true,
+    "title": "Crossing",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "crossing",
+    "opener": "typed",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.57,
+    "bass": 0.75,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "talk",
+   "file": "talk_s02_cover_ascii_646824.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "cover_ascii",
+   "seed": 646824,
+   "window": [
+    53.05,
+    64.85
+   ],
+   "plan": {
+    "window": [
+     53.05,
+     64.85
+    ],
+    "piece": "station",
+    "band": false,
+    "trial": false,
+    "title": "Platform",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "station",
+    "opener": "typed",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.91,
+    "drums": 0.86,
+    "bass": 0.82,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "suspended",
+   "file": "suspended_s06_cover_ascii_290641.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "cover_ascii",
+   "seed": 290641,
+   "window": [
+    108.45,
+    126.91
+   ],
+   "plan": {
+    "window": [
+     108.45,
+     123.83
+    ],
+    "piece": "earthrise",
+    "band": false,
+    "trial": true,
+    "title": "Earthrise",
+    "artist": "William Anders, Apollo 8",
+    "year": "1968"
+   },
+   "knobs": {
+    "scene": "earthrise",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.16,
+    "drums": 0.76,
+    "bass": 0.47,
+    "other": 0.85
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "prologue",
+   "file": "prologue_s05_cover_ascii_266251.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "cover_ascii",
+   "seed": 266251,
+   "window": [
+    109.85,
+    125.12
+   ],
+   "plan": {
+    "window": [
+     109.85,
+     125.12
+    ],
+    "piece": "tunnel",
+    "band": false,
+    "trial": false,
+    "title": "Tunnel",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "tunnel",
+    "opener": "print",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.78,
+    "bass": 0.6,
+    "other": 0.19
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_cover_ascii_17734.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "cover_ascii",
+   "seed": 17734,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": {
+    "window": [
+     156.06,
+     170.75
+    ],
+    "piece": "saturn",
+    "band": false,
+    "trial": false,
+    "title": "Ringed planet",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "saturn",
+    "opener": "print",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -5447,8 +5839,6 @@
    },
    "credit": {
     "persistent": 2.0,
-    "end": 2.0,
-    "both": 2.0,
     "none": 1.0
    }
   },
@@ -5550,8 +5940,6 @@
    ],
    "credit": [
     "persistent",
-    "end",
-    "both",
     "none"
    ]
   },

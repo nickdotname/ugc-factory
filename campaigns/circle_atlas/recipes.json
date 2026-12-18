@@ -1441,6 +1441,48 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_morph_700426.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "morph",
+   "seed": 700426,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "caption": "the same 60 circles draw every country",
+    "countries": [
+     "Norway",
+     "the USA",
+     "Australia",
+     "Japan"
+    ],
+    "window": [
+     55.745,
+     69.779
+    ],
+    "seconds": 14.03
+   },
+   "knobs": {
+    "country": "Norway",
+    "palette": "night",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
