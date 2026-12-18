@@ -1,0 +1,55 @@
+# Try-out renders of the open-source claude-animation-skills (MIT, github.com/artemnovitckii/claude-animation-skills)
+# with their default specs, to see which looks could feed our pages. Runs only on pushes to the anim-try branch.
+name: anim-try
+on:
+  push:
+    branches: [anim-try]
+    paths: ['.github/workflows/anim_try.yml']
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        skill: [vox, map-route, breakdown, ps2, kurzgesagt, graph, minecraft, low-poly, sims, roblox, anthropic, dan-koe, minimalistic-graphics]
+    steps:
+      - name: setup
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          git clone -q https://github.com/artemnovitckii/claude-animation-skills cas && cd cas && git checkout -q e225238a715e5533c0c8f1579eb159a2b849760a
+          bash kit/setup.sh
+          cd kit && npx --yes playwright install-deps chromium >/dev/null 2>&1 || true
+          npx --yes hyperframes@0.8.34 browser ensure || true
+      - name: render
+        run: |
+          mkdir -p out && cd out && echo '{}' > ${{ matrix.skill }}.json
+          timeout 1800 python3 ../cas/skills/${{ matrix.skill }}/build.py ${{ matrix.skill }}.json 2>&1 | tail -20
+          ls -la
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anim-${{ matrix.skill }}
+          path: |
+            out/*.mp4
+            out/*.jpg
+          if-no-files-found: warn
+  zach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: setup
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          git clone -q https://github.com/artemnovitckii/claude-animation-skills cas && cd cas && git checkout -q e225238a715e5533c0c8f1579eb159a2b849760a
+          bash kit/setup.sh
+          cd kit && npx --yes playwright install-deps chromium >/dev/null 2>&1 || true
+      - name: render
+        run: |
+          cp -R cas/skills/zach-d-films/engine proj && ln -s "$PWD/cas/kit/node_modules" proj/node_modules
+          cd proj && GL=swiftshader timeout 3000 node render.mjs video silent.mp4 30 2>&1 | tail -20
+          ffmpeg -v error -y -i silent.mp4 -vf scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2 -c:v libx264 -crf 18 -pix_fmt yuv420p zach-d-films.mp4 || cp silent.mp4 zach-d-films.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anim-zach-d-films
+          path: proj/zach-d-films.mp4
+          if-no-files-found: warn
