@@ -667,9 +667,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c907de17-7280-4a29-a25b-134da9e25e90",
           "last_error": null,
           "scheduled_for": "2026-12-18T14:15:00-05:00"
         }
@@ -678,7 +678,7 @@
         "instagram": "a reflex game cut to the song: the throw is a beat, the fit is a later one\n🎧 Notta Problem – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
