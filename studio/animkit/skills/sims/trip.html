@@ -435,7 +435,7 @@ const X0 = -5.3, XM = -1.9, X1 = 1.6, Z0 = -4.3, ZB = -1.5, Z1 = 1.95;
 const before = new Set(scene.children);
 const PLACE = SPEC.place || 'home';
 let lavaG = null, lavaM = null, lavaH = null, lavaL = null;
-const PROPS = [];                                    // things that float during the absurd moment
+const PROPS = [], MOTIF = [];                       // MOTIF: the place's signature object, which follows him into the trip                                    // things that float during the absurd moment
 let casketLid = null;
 if (PLACE === 'home') {
 lawn(); road(-10.4);
@@ -453,7 +453,7 @@ bed(null, -4.2, -3.1, 0); counter(null, 1.5, -.6, ZB + .37); fridge(null, 1.2, Z
 hedge(2.15, -.1, 2.6); hedge(2.15, 2.3, 2.6); path(2.9, 1.1, 2.4, .9); hedge(-4.9, 2.6, 3.0); tree(4.5, -2.2, 1.0); tree(5.8, 3.4, .8); hedge(-9, -6.6, 5.2); hedge(0, -6.6, 5.2);
 // a lava lamp on a side table: the first thing that starts to breathe
 lavaG = group(null, -2.55, 0, -.9); rbox(lavaG, .45, .5, .45, .03, matte({ map: woodTex('#7a4a22') }), 0, .25, 0);
-lavaM = new THREE.MeshBasicMaterial({ color: 0xff5ab4 }); add(lavaG, new THREE.CylinderGeometry(.07, .11, .42, 20), lavaM, 0, .73, 0, { cast: false }); lavaH = halo(1.1, 0xff6ad0, .5); lavaH.position.set(0, .75, 0); lavaG.add(lavaH);
+lavaM = new THREE.MeshBasicMaterial({ color: 0xff5ab4 }); add(lavaG, new THREE.CylinderGeometry(.07, .11, .42, 20), lavaM, 0, .73, 0, { cast: false }); lavaH = halo(1.1, 0xff6ad0, .5); lavaH.position.set(0, .75, 0); lavaG.add(lavaH); MOTIF.push(lavaG);
 } else {
   // a room around him: back wall (-z) and right wall (+x) only, so the game camera (front left) sees in
   const RX0 = -7.2, RX1 = -.4, RZ0 = -2.2, RZ1 = 3.0;
@@ -463,14 +463,14 @@ lavaM = new THREE.MeshBasicMaterial({ color: 0xff5ab4 }); add(lavaG, new THREE.C
     const wb = wall([RX0, RZ0], [RX1, RZ0], { paper: 'cream', h: 2.8 }); wall([RX1, RZ0], [RX1, RZ1], { paper: 'cream', h: 2.8 });
     picture(wb, 3.1, 1.8, .7, .9, (g, w, h) => { fade(g, 0, 0, 0, h, [[0, '#d8c8a0'], [1, '#a89070']], [0, 0, w, h]); g.fillStyle = '#5a4a3a'; g.beginPath(); g.arc(w / 2, h * .42, w * .22, 0, 7); g.fill(); g.fillRect(w * .25, h * .62, w * .5, h * .3); }, '#c8a040');
     const cg = group(null, -3.3, 0, -1.25); rbox(cg, 2.1, .5, .75, .06, matte({ map: woodTex('#5a2e18') }), 0, .55, 0); for (const x of [-.85, .85]) rbox(cg, .12, .3, .6, .02, matte({ color: 0x8a6a2a }), x, .15, 0);
-    casketLid = group(cg, 0, .8, -.36); rbox(casketLid, 2.12, .1, .78, .05, matte({ map: woodTex('#6a361c') }), 0, .05, .38);
+    MOTIF.push(cg); casketLid = group(cg, 0, .8, -.36); rbox(casketLid, 2.12, .1, .78, .05, matte({ map: woodTex('#6a361c') }), 0, .05, .38);
     plant(null, -4.8, 0, -1.4, 1.5); plant(null, -1.8, 0, -1.4, 1.5); lamp(null, -6.5, -1.6, 1.6); lamp(null, -.9, -1.6, 1.6);
     for (const z of [1.5, 2.4]) for (const x0 of [-6.6, -2.4]) { const pg = group(null, x0 + 1.0, 0, z); rbox(pg, 2.0, .08, .45, .02, matte({ map: woodTex('#7a4a2a') }), 0, .45, 0); rbox(pg, 2.0, .55, .08, .02, matte({ map: woodTex('#7a4a2a') }), 0, .72, .22); }
   } else if (PLACE === 'classroom') {
     floor(RX0, RX1, RZ0, RZ1, '#8a8a7a', 'tile', [.5, .5]);
     const wb = wall([RX0, RZ0], [RX1, RZ0], { paper: 'sky', h: 2.8 }); wall([RX1, RZ0], [RX1, RZ1], { paper: 'sky', h: 2.8, holes: [[2.6, 1.6, 1.2, .9]] });
     picture(wb, 3.4, 1.6, 2.6, 1.1, (g, w, h) => { g.fillStyle = '#2f4a38'; g.fillRect(0, 0, w, h); g.strokeStyle = '#e8eee0'; g.lineWidth = 2; g.font = '14px serif'; g.fillStyle = '#e8eee0'; g.fillText('x² + 2x − 8 = 0', 8, 22); g.fillText('x = ?', 8, 44); g.beginPath(); g.arc(70, 66, 18, 0, 5); g.stroke(); }, '#8a6a3a');
-    for (const [x, z] of [[-5.9, .4], [-5.9, 1.8], [-1.6, 1.8], [-1.6, .4], [-4.6, 2.5]]) { const dg = group(null, x, 0, z); rbox(dg, .9, .05, .6, .02, matte({ map: woodTex('#b88a4a') }), 0, .74, 0); for (const i of [-1, 1]) for (const j of [-1, 1]) cyl(dg, .02, .02, .72, matte({ color: 0x6a6a72 }), i * .4, .36, j * .25); PROPS.push(dg); }
+    for (const [x, z] of [[-5.9, .4], [-5.9, 1.8], [-1.6, 1.8], [-1.6, .4], [-4.6, 2.5]]) { const dg = group(null, x, 0, z); if (!MOTIF.length) MOTIF.push(dg); rbox(dg, .9, .05, .6, .02, matte({ map: woodTex('#b88a4a') }), 0, .74, 0); for (const i of [-1, 1]) for (const j of [-1, 1]) cyl(dg, .02, .02, .72, matte({ color: 0x6a6a72 }), i * .4, .36, j * .25); PROPS.push(dg); }
     plant(null, -.9, 0, -1.6, 1.2); bin(null, -6.6, -1.7);
   } else {   // dinner
     floor(RX0, RX1, RZ0, RZ1, '#8a5a32', 'planks', [.5, .5]);
@@ -479,7 +479,7 @@ lavaM = new THREE.MeshBasicMaterial({ color: 0xff5ab4 }); add(lavaG, new THREE.C
     const tg = group(null, -3.3, 0, -.9); rbox(tg, 2.4, .06, 1.0, .02, matte({ map: woodTex('#9a5a2a') }), 0, .76, 0); rbox(tg, 2.3, .01, .9, .005, matte({ color: 0xf2eee0 }), 0, .795, 0);
     for (const i of [-1, 1]) for (const j of [-1, 1]) cyl(tg, .04, .04, .74, matte({ map: woodTex('#7a4a2a') }), i * 1.05, .37, j * .4);
     for (let i = 0; i < 4; i++) cyl(tg, .13, .13, .015, gloss({ color: 0xf6f4ee }, 60), -.85 + i * .57, .81, .28, { n: 24 });
-    const roast = group(null, -3.3, .86, -.9); rbox(roast, .42, .22, .3, .1, gloss({ color: 0x9a4a1a }, 40), 0, .11, 0); for (const s of [-1, 1]) cyl(roast, .03, .04, .22, matte({ color: 0xf0e0c0 }), s * .16, .18, .1); PROPS.push(roast);
+    const roast = group(null, -3.3, .86, -.9); rbox(roast, .42, .22, .3, .1, gloss({ color: 0x9a4a1a }, 40), 0, .11, 0); for (const s of [-1, 1]) cyl(roast, .03, .04, .22, matte({ color: 0xf0e0c0 }), s * .16, .18, .1); PROPS.push(roast); MOTIF.push(roast);
     lamp(null, -6.4, -1.6, 1.5); plant(null, -.9, 0, -1.6, 1.4);
   }
 }
@@ -519,15 +519,32 @@ function entity(hue) {
   const glow = halo(1.6, neon(hue).getHex(), .55); g.add(glow); scene.add(g); return g;
 }
 for (let k = 0; k < 4; k++) ents.push(entity(k * .23 + .1));
+const FLAV = SPEC.flavor || 'realm', CAMV = SPEC.cam || 'game', HUE0 = SPEC.hue0 || 0;
+// ---- callbacks: the place follows him in. Its signature object (casket, desk, roast, lava lamp) multiplies and orbits,
+// its people become the entities, and things said there float by as words.
+const cbs = [], cbG = new THREE.Group(); scene.add(cbG);
+const NCB = FLAV === 'mandala' ? 12 : 9;
+for (let k = 0; k < NCB && MOTIF.length; k++) { const c = MOTIF[0].clone(true); c.position.set(0, 0, 0); c.rotation.set(0, 0, 0); c.traverse((o) => { o.castShadow = false; }); const w = new THREE.Group(); w.add(c); c.position.y = -.4; (FLAV === 'tunnel' ? tunnel : cbG).add(w); cbs.push(w); }
+const folk = [];
+if (SPEC.people === 'place' && PLACE !== 'home') {
+  const look = PLACE === 'funeral' ? { shirt: '#b8a0c8', jeans: '#6a5a7a', hair: '#eeeeee', skin: '#e8c0a8' } : PLACE === 'classroom' ? { shirt: '#5a6a8a', jeans: '#3a3a4a', hair: '#5a3a2a' } : null;
+  const fams = [{ shirt: '#8a3a4a', hair: '#3a2a1a' }, { shirt: '#3a5a8a', hair: '#8a8a8a' }, { shirt: '#d8a040', hair: '#6a3a1a' }, { shirt: '#8a3a4a', hair: '#3a2a1a' }];
+  for (let k = 0; k < 4; k++) { const n = makeSim(look || fams[k]); n.root.scale.setScalar(.42); n.root.traverse((o) => { o.castShadow = false; }); folk.push(n); }
+  ents.forEach((g) => { g.userData.off = 1; });
+}
+const wordScene = new THREE.Scene();                 // drawn after the perception pass, so the words stay readable
+const wordTex = (txt, hue) => { const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const g = c.getContext('2d'); g.font = '600 96px Poppins, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.shadowColor = '#' + neon(hue).getHexString(); g.shadowBlur = 40; g.lineJoin = 'round'; g.lineWidth = 16; g.strokeStyle = '#' + neon(hue, 1, .3).getHexString(); g.strokeText(txt, 512, 128); g.fillStyle = '#ffffff'; for (let i = 0; i < 2; i++) g.fillText(txt, 512, 128); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.userData.fr = Math.min(1, (g.measureText(txt).width + 40) / 1024); return tx; };
+const words = (SPEC.words || []).map((w, k) => { const sp_ = new THREE.Sprite(new THREE.SpriteMaterial({ map: wordTex(w, HUE0 + k * .27), transparent: true, depthWrite: false, fog: false })); sp_.scale.set(2.4, .6, 1); wordScene.add(sp_); return sp_; });
 const breakthrough = [chrys, tunnel, dome, ...crystals, ...ents];
 
 // ---- the perception pass: breathing, drifting, tracers, colour, form constants, kaleidoscope, tunnel vision
 const rtA = new THREE.WebGLRenderTarget(W, H), rtB = new THREE.WebGLRenderTarget(W, H); rtA.texture.colorSpace = rtB.texture.colorSpace = THREE.SRGBColorSpace;
-const U = { tCur: { value: rtA.texture }, tOld: { value: rtB.texture }, uT: { value: 0 }, uOn: { value: 0 }, uGeo: { value: 0 }, uKal: { value: 0 }, uTun: { value: 0 }, uFlash: { value: 0 } };
+const U = { tCur: { value: rtA.texture }, tOld: { value: rtB.texture }, uT: { value: 0 }, uOn: { value: 0 }, uGeo: { value: 0 }, uKal: { value: 0 }, uTun: { value: 0 }, uFlash: { value: 0 }, uN: { value: SPEC.wedges || 8 }, uH: { value: HUE0 * 6.2831853 } };
 const post = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: U, depthTest: false, depthWrite: false,
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
   fragmentShader: `
-  uniform sampler2D tCur, tOld; uniform float uT, uOn, uGeo, uKal, uTun, uFlash; varying vec2 vUv;
+  uniform sampler2D tCur, tOld; uniform float uT, uOn, uGeo, uKal, uTun, uFlash, uN, uH; varying vec2 vUv;
   vec3 hsv(float h, float s, float v){ vec3 k = clamp(abs(mod(h * 6. + vec3(0., 4., 2.), 6.) - 3.) - 1., 0., 1.); return v * mix(vec3(1.), k, s); }
   vec3 hue(vec3 c, float a){ const vec3 k = vec3(.57735); float co = cos(a); return c * co + cross(k, c) * sin(a) + k * dot(k, c) * (1. - co); }
   float hexd(vec2 p){ p = abs(p); return max(dot(p, vec2(.8660254, .5)), p.y); }
@@ -538,7 +555,7 @@ const post = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMater
     uv += (uv - c) * .035 * uOn * sin(uT * 2.1 - r * 7.);
     uv += uOn * .007 * vec2(sin(uv.y * 19. + uT * 1.3 + sin(uv.x * 7. + uT)), cos(uv.x * 17. - uT * 1.1 + sin(uv.y * 9. - uT * .7)));
     // kaleidoscope (breakthrough): fold the angle into mirrored wedges
-    float N = 8., w = 6.2831853 / N, fa = abs(mod(a + uT * .25, w) - w * .5);
+    float N = uN, w = 6.2831853 / N, fa = abs(mod(a + uT * .25, w) - w * .5);
     vec2 kuv = c + vec2(cos(fa), sin(fa)) * r / asp;
     uv = mix(uv, kuv, uKal);
     // chromatic split and tracers (the frame a moment ago, shifted in hue)
@@ -547,7 +564,7 @@ const post = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMater
     vec3 old = texture2D(tOld, uv).rgb;
     vec3 col = max(cur, hue(old, 1.4) * .55 * uOn) * (1. - .15 * uOn) + cur * .15 * uOn;
     // colour: saturation up, hue cycling with the breath
-    float l = dot(col, vec3(.299, .587, .114)); col = mix(vec3(l), col, 1. + 1.4 * uOn); col = hue(col, uOn * (.6 * sin(uT * .9) + uT * .35 * uGeo));
+    float l = dot(col, vec3(.299, .587, .114)); col = mix(vec3(l), col, 1. + 1.4 * uOn); col = hue(col, uOn * (.6 * sin(uT * .9) + uT * .35 * uGeo + uH));
     // form constants in log-polar space: honeycomb lattice, spiral arms, tunnel rings, cobwebs
     vec2 lp = vec2(log(r + .02) * 2.2 - uT * .8, a / 6.2831853 * 12.);
     vec2 hp = lp * 1.7; vec2 hq = vec2(hp.x + hp.y * .577, hp.y * 1.155); vec2 cell = floor(hq + .5);
@@ -608,15 +625,40 @@ function update(t) {
     const grow = smooth(T3 + r * .12, T3 + .6 + r * .12, t) * (1 - .6 * sp); p.position.set(Math.cos(ang) * rad * (1 + 3 * sp), Math.sin(ang) * rad * (1 + 3 * sp), -r * .05); p.rotation.z = ang - Math.PI / 2; p.scale.setScalar(grow * (1 + .2 * r) * (1 + .15 * Math.sin(t * 4 + r)));
     p.material.color.copy(neon(r * .11 + i / n * .5 + t * .2)); });
   tunnel.position.set(...hc); tunnel.quaternion.copy(camera.quaternion);
-  rings.forEach((o, k) => { const z = -((k * .9 - t * 7) % 19.8 + 19.8) % 19.8; o.position.set(.3 * Math.sin(z * .4 + t), .3 * Math.cos(z * .3), z + 1); o.material.color.copy(neon(k * .07 + t * .3)); o.material.opacity = smooth(T3 + .3, T3 + 1, t) * (1 - sp) * smooth(-19.8, -15, z); o.rotation.z = t + k; });
-  dome.position.set(...hc); dome.rotation.set(t * .07, t * .11, 0); dome.visible = sp > .01; dome.scale.setScalar(lerp(.2, 1, sp));
+  rings.forEach((o, k) => { const z = -((k * .9 - t * 7) % 19.8 + 19.8) % 19.8; o.position.set(.3 * Math.sin(z * .4 + t), .3 * Math.cos(z * .3), z + 1); o.material.color.copy(neon(k * .07 + t * .3)); o.material.opacity = smooth(T3 + .3, T3 + 1, t) * (FLAV === 'tunnel' ? 1 : 1 - sp) * smooth(-19.8, -15, z); o.rotation.z = t + k; });
+  dome.position.set(...hc); dome.rotation.set(t * .07, t * .11, 0); dome.visible = sp > .01 && FLAV !== 'tunnel'; dome.scale.setScalar(lerp(.2, 1, sp));
+  // callbacks: copies of the place's object fly in from where the room was, then orbit (realm), stream down the tunnel, or turn as a mandala
+  const cin = smooth(T3 + .2, T3 + 1.4, t);
+  cbs.forEach((w, k) => { w.visible = cin > .01; const u = k / cbs.length;
+    if (FLAV === 'tunnel') { const z = -((u * 19.8 - t * 6) % 19.8 + 19.8) % 19.8, a = u * 6.2831853 * 2.3 + t * .4; w.position.set(Math.cos(a) * 1.25, Math.sin(a) * 1.25, z + 1); w.rotation.set(t * .9 + k, t * 1.3 + k, 0); w.scale.setScalar(.55 * cin); }
+    else if (FLAV === 'mandala') { const ring = k % 2, a = u * 6.2831853 + (ring ? -1 : 1) * t * .35, d = (ring ? 2.6 : 1.7) * lerp(2.5, 1, cin); w.position.set(Math.cos(a) * d, Math.sin(a) * d, -.8 - ring * .8); w.rotation.set(.5, 0, a - Math.PI / 2); w.scale.setScalar((ring ? .42 : .34) * cin); }
+    else { const a = u * 6.2831853 + t * .5, d = lerp(9, 2.9 + .4 * Math.sin(t + k), cin), y = .7 * Math.sin(a * 2 + t); w.position.set(Math.cos(a) * d, y, Math.sin(a) * d); w.rotation.set(t * .6 + k, t * .8 + k * 2, t * .3); w.scale.setScalar(.75); } });
+  cbG.position.set(...hc); if (FLAV === 'mandala') cbG.quaternion.copy(camera.quaternion); else cbG.rotation.set(.25 * Math.sin(t * .3), 0, .15);
+  // the place's people come along, small and floating (grandma waving, teacher spinning, the family's heads turning)
+  folk.forEach((n, k) => { const a = k / folk.length * 6.2831853 - t * .55, d = 2.1 + .3 * Math.sin(t * 1.2 + k), sc = .42 * smooth(T4 - .2 + k * .15, T4 + .4 + k * .15, t);
+    n.root.visible = sc > .01; n.root.scale.setScalar(Math.max(sc, .001));
+    const P = { ...STAND, pos: [hc[0] + Math.cos(a) * d, hc[1] - .6 + .3 * Math.sin(t * 2 + k), hc[2] + Math.sin(a) * d], yaw: -a - Math.PI / 2 + (PLACE === 'classroom' ? t * 4 : 0),
+      head: [0, PLACE === 'dinner' ? t * 8 + k : .3 * Math.sin(t * 3 + k), 0], handL: [.5, 1.5 + .15 * Math.sin(t * 7 + k), .15], handR: [-.5, 1.5 + .15 * Math.sin(t * 7 + k + 2), .15], elbowL: [1, -.2, .2], elbowR: [-1, -.2, .2], curlL: 0, curlR: 0 };
+    n.pose(P); n.root.rotation.z = PLACE === 'funeral' ? .6 * Math.sin(t + k) : 0; n.face(k % 2 ? 'curious' : 'panic'); });
+  // words from the place drift past the camera, one at a time
+  words.forEach((w, k) => { const s0 = T3 + .9 + k * 1.15, a = t - s0; w.visible = a > 0 && a < 2.2; if (!w.visible) return;
+    const side = k % 2 ? 1 : -1, q = camera.quaternion, f = new THREE.Vector3(0, 0, -1).applyQuaternion(q), rt = new THREE.Vector3(1, 0, 0).applyQuaternion(q), upv = new THREE.Vector3(0, 1, 0).applyQuaternion(q);
+    // sized to the frame: it never runs off the edge, and grows a little as it comes at you
+    const pz = lerp(6, 3, a / 2.2), vh = 2 * pz * Math.tan(camera.fov * D2R / 2), vw = vh * camera.aspect, ww = Math.min(vw * .82 / w.material.map.userData.fr, vh * .7) * lerp(.85, 1, a / 2.2);
+    const p = camera.position.clone().addScaledVector(f, pz).addScaledVector(rt, side * Math.max(0, vw - ww * w.material.map.userData.fr) * .35).addScaledVector(upv, vh * ((k % 3 - 1) * .18 + .06));
+    w.position.copy(p); w.scale.set(ww, ww / 4, 1); w.material.opacity = smooth(0, .3, a) * (1 - smooth(1.7, 2.2, a)); w.material.rotation = side * .12 * Math.sin(t * 2); });
   crystals.forEach((o, k) => { const u = o.userData, a = u.a + t * .3 * (k % 2 ? 1 : -1); o.position.set(hc[0] + Math.cos(a) * u.d, hc[1] + u.h + .3 * Math.sin(t + k), hc[2] + Math.sin(a) * u.d); o.rotation.set(t * u.s, t * u.s * 1.3, 0); o.scale.setScalar(sp * (1 + .2 * Math.sin(t * 3 + k))); o.visible = sp > .01; });
-  ents.forEach((g, k) => { const a = k / ents.length * 6.2831853 + t * .45, d = 1.7 + .25 * Math.sin(t * 1.3 + k); g.position.set(hc[0] + Math.cos(a) * d, hc[1] - .2 + .35 * Math.sin(t * 2.2 + k * 1.7), hc[2] + Math.sin(a) * d); g.lookAt(...hc); g.scale.setScalar(smooth(T4 + k * .18, T4 + .5 + k * .18, t)); g.visible = t > T4; g.rotation.z = .25 * Math.sin(t * 3 + k); });
+  ents.forEach((g, k) => { if (g.userData.off) { g.visible = false; return; } const a = k / ents.length * 6.2831853 + t * .45, d = 1.7 + .25 * Math.sin(t * 1.3 + k); g.position.set(hc[0] + Math.cos(a) * d, hc[1] - .2 + .35 * Math.sin(t * 2.2 + k * 1.7), hc[2] + Math.sin(a) * d); g.lookAt(...hc); g.scale.setScalar(smooth(T4 + k * .18, T4 + .5 + k * .18, t)); g.visible = t > T4; g.rotation.z = .25 * Math.sin(t * 3 + k); });
   scene.background = new THREE.Color().setHSL(.75 + .1 * Math.sin(t), .5 * br, .1 + .12 * (1 - br)); scene.fog.far = lerp(46, 300, br);
   hemi.color.setHSL((t * .15) % 1, .4 * on, .8); hemi.intensity = 1.6 + .6 * on;
   // camera: the game view pushing in, then close on him, circling, once the room is gone
   camera.near = .05; camera.fov = 40 + 14 * on * (1 - br) + 6 * Math.sin(t * 2.1) * on * (1 - br); camera.updateProjectionMatrix();
-  if (br < .5) gameCam({ target: [SPOT[0] + .05, lerp(.95, 1.25, on), SPOT[2]], az: track(t, [[0, -22], [T1, -30], [T3, -60]]), pitch: track(t, [[0, 40], [T1, 28], [T3, 16]]), zoom: track(t, [[0, 240], [T1, 330], [T3, 520]]), shake: [.02 * on * Math.sin(t * 9), .015 * on * Math.cos(t * 7)] });
+  const CK = { game: { y: [[0, .95], [T1, 1.25]], az: [[0, -22], [T1, -30], [T3, -60]], pitch: [[0, 40], [T1, 28], [T3, 16]], zoom: [[0, 240], [T1, 330], [T3, 520]] },
+    low: { y: [[0, 1.15], [T1, 1.4]], az: [[0, -12], [T1, -24], [T3, -48]], pitch: [[0, 10], [T1, 7], [T3, 5]], zoom: [[0, 330], [T1, 400], [T3, 560]] },
+    close: { y: [[0, 1.5], [TE, 1.5], [TE + .5, 1.05], [T3, 1.25]], az: [[0, -30], [TE, -34], [TE + .5, -20], [T3, -50]], pitch: [[0, 14], [TE, 16], [TE + .5, 34], [T3, 20]], zoom: [[0, 820], [TE, 900], [TE + .5, 260], [T3, 480]] } }[CAMV] || null;
+  if (br < .5) gameCam({ target: [SPOT[0] + .05, track(t, CK.y), SPOT[2]], az: track(t, CK.az), pitch: track(t, CK.pitch), zoom: track(t, CK.zoom), shake: [.02 * on * Math.sin(t * 9), .015 * on * Math.cos(t * 7)] });
+  else if (FLAV === 'tunnel') { const a = 1.0 + .15 * Math.sin(t * .7), d = lerp(3.4, 2.4, sp); camera.position.set(hc[0] + Math.sin(a) * d, hc[1] + .35, hc[2] + Math.cos(a) * d); camera.lookAt(hc[0], hc[1] + .1, hc[2]); camera.rotateZ(.35 * Math.sin(t * .6) + (t - T3) * .22); camera.updateMatrixWorld(); }
+  else if (FLAV === 'mandala') { const a = YAW + .1 * Math.sin(t * .5), d = lerp(4.2, 6.4, sp); camera.position.set(hc[0] + Math.sin(a) * d, hc[1] + .1, hc[2] + Math.cos(a) * d); camera.lookAt(hc[0], hc[1], hc[2]); camera.rotateZ((t - T3) * .3); camera.updateMatrixWorld(); }
   else { const a = (t - T3) * .5 + 1.0, d = lerp(3.4, 4.6, sp); camera.position.set(hc[0] + Math.sin(a) * d, hc[1] + .3 + .4 * Math.sin(t * .8), hc[2] + Math.cos(a) * d); camera.lookAt(hc[0], hc[1], hc[2]); camera.updateMatrixWorld(); }
   U.uT.value = t; U.uOn.value = on; U.uGeo.value = geo * (1 - .5 * sp); U.uKal.value = smooth(T3 + .2, T3 + .8, t) * (1 - smooth(T4, T4 + .8, t)) * .9 + sp * .25; U.uTun.value = on * (1 - .7 * br); U.uFlash.value = .9 * Math.exp(-Math.max(0, t - T3) * 7) * (t >= T3 ? 1 : 0);
 }
@@ -624,6 +666,7 @@ function renderAt(t) {
   update(Math.max(0, t - .14)); renderer.setRenderTarget(rtB); renderer.render(scene, camera);      // a moment ago, for the tracers
   update(t); renderer.setRenderTarget(rtA); renderer.render(scene, camera);
   renderer.setRenderTarget(null); renderer.render(postScene, postCam);
+  renderer.autoClear = false; renderer.render(wordScene, camera); renderer.autoClear = true;
   // interface: the game message and the needs, gone once the trip takes over
   [[.5, .98], [.6, .99], [.7, .03], [.6, .9]].forEach(([a, b], i) => panelUI.set(i, lerp(a, b, smooth(T1 - .5, T2, t)), t));
   panelUI.p.style.opacity = (1 - smooth(T2, T2 + .5, t)).toFixed(2);
