@@ -47,7 +47,7 @@ def main():
         while True:
             wav, d, _ = voice.speak(spoken(s), voice=vo, speed=sp, out_wav=os.path.join(tmp, 'l%02d.wav' % i))
             if d <= room or sp >= 1.35: break
-            sp = min(1.35, sp * room / d * 1.02 + .02)
+            sp = min(1.35, max(sp + .08, sp * d / max(room, .1) * 1.02))     # faster each try, never slower
         clips.append((wav, t + 0.05))
     song = os.path.join(tmp, 'song.wav')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vn', '-ac', '2', '-ar', '48000', song], check=True)
