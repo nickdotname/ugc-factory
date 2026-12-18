@@ -40,9 +40,9 @@
         {
           "account": "nostalgia_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7342bb97-afef-4055-ab4a-e0a61ad5776f",
           "last_error": null,
           "scheduled_for": "2026-12-18T15:17:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "you're 8 and you've wandered off. this is the tape your dad was recording\n🎧 Myth of Sisyphus – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
