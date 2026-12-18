@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Styles `tripintro` (psychedelic.station) and `memoryintro` (nostalgia.hub.vhs): a character opening, then the page's
+own visuals. A life-sim moment (studio/animkit/skills/sims/moment.html, the vendored MIT kit): the Sim at home, a game
+message ("You take a huge hit / off to the DMT realm", "You're 9 again / summer break, 2004"), the song muffled as if
+through a wall; then the camera dives into his eyes (trip) or the old CRT (memory), a white flash, and the song comes in
+full over the page's visuals: psy_video.py (trip) or familiar_video.py (memory, the PS2 vistas).
+
+    python studio/moment_video.py SONG_DIR SEED OUT.mp4     (CQ_MOMENT=trip|memory; CQ_WINDOW="t0,t1"; CQ_KNOBS)"""
+import json, os, random, shutil, subprocess, sys, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, 'animkit'))
+import knobs as K
+import specs
+
+AFTER = {'trip': 'psy_video.py', 'memory': 'familiar_video.py'}
+XF = 0.3                                      # the white flash between the two halves
+
+
+def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)
+
+
+def main():
+    song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3])
+    mode = os.environ.get('CQ_MOMENT', 'trip'); rng = random.Random(seed * 13 + 5)
+    sp = specs.spec(mode, seed, K.pick); sp['template'] = os.path.join(HERE, 'animkit', 'skills', 'sims', 'moment.html')
+    tmp = tempfile.mkdtemp(prefix='mo-'); intro = os.path.join(tmp, 'intro.mp4'); sp['out'] = intro
+    sj = os.path.join(tmp, 'intro.json'); json.dump(sp, open(sj, 'w'), ensure_ascii=False)
+    env = dict(os.environ)
+    if not env.get('HYPERFRAMES_BROWSER_PATH') and shutil.which('google-chrome'): env['HYPERFRAMES_BROWSER_PATH'] = shutil.which('google-chrome')
+    r = subprocess.run([sys.executable, os.path.join(HERE, 'animkit', 'skills', 'sims', 'build.py'), sj], env=env, capture_output=True, text=True)
+    if not os.path.exists(intro): sys.exit('moment intro failed:\n' + r.stdout[-2000:] + r.stderr[-2000:])
+    # the page's own visuals, on the same window of the song
+    after = os.path.join(tmp, 'after.mp4'); env2 = dict(os.environ); env2.pop('CQ_KNOBS', None)
+    r = subprocess.run([sys.executable, os.path.join(HERE, AFTER[mode]), song_dir, str(seed), after], env=env2, capture_output=True, text=True)
+    if not os.path.exists(after): sys.exit('%s failed:\n%s' % (AFTER[mode], r.stderr[-2500:]))
+    di = dur(intro)
+    w = os.environ.get('CQ_WINDOW'); t0 = float(w.split(',')[0]) if w else 23.0
+    a0 = max(0.0, t0 - di + XF)
+    # intro audio: the song before the window, muffled and low (heard through a wall); then the visuals' own audio in full
+    fc = ('[0:v]fps=30,scale=1080:1920,setsar=1,format=yuv420p[v0];[1:v]fps=30,scale=1080:1920,setsar=1,format=yuv420p[v1];'
+          '[v0][v1]xfade=transition=fadewhite:duration=%.2f:offset=%.3f[v];'
+          '[2:a]atrim=0:%.3f,lowpass=f=420,volume=0.45,afade=t=in:d=0.4[a0];[1:a]anull[a1];[a0][a1]acrossfade=d=%.2f[a]' % (XF, di - XF, di, XF))
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', intro, '-i', after, '-ss', '%.3f' % a0, '-i', os.path.join(song_dir, 'master.ogg'),
+                        '-filter_complex', fc, '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast', '-pix_fmt', 'yuv420p',
+                        '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], capture_output=True, text=True)
+    if r.returncode: sys.exit('compose failed: ' + r.stderr[-1500:])
+    rec = K.record(); rec['knobs']['after'] = AFTER[mode][:-9]
+    bj = after[:-4] + '.json'
+    if os.path.exists(bj):                       # the second half's own choices are learnable too (prefixed)
+        b = json.load(open(bj))
+        for k, v in (b.get('knobs') or {}).items(): rec['knobs']['b_' + k] = v
+        for k, v in (b.get('menu') or {}).items(): rec['menu']['b_' + k] = v
+    rec['spec'] = {k: v for k, v in sp.items() if k not in ('out', 'template')}
+    json.dump(dict(rec, plan=dict(t0=t0, t1=t0 + dur(out) - di)), open(out[:-4] + '.json', 'w'), ensure_ascii=False)
+    shutil.rmtree(tmp, ignore_errors=True)
+    print('done', out, rec['knobs'])
+
+
+if __name__ == '__main__':
+    main()

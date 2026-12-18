@@ -23,6 +23,16 @@ SIMS_NEEDS = [['Hunger', 'Fun', 'Comfort', 'Energy'], ['Hunger', 'Hygiene', 'Soc
 SIMS_PAPER = ['teal', 'mustard', 'rose', 'sky']
 SIMS_SHIRT = ['#6a5136', '#2f5d8a', '#8a2f3c', '#3c7a4a', '#d8b45a', '#5a3c7a', '#e07a3a']
 
+# "moments" (studio/animkit/skills/sims/moment.html): the Sim at home, a game message, then the camera dives in
+TRIP_LINES = [('You take a huge hit', 'off to the DMT realm'), ('Fun +1000', 'reality: loading...'), ('Third eye: OPEN', 'please do not disturb'),
+              ('You close your eyes', 'and the room melts'), ('You hear colours', 'Fun: maxed out'), ('Reality -50', 'vibes +500'),
+              ('The walls breathe', 'just a little'), ('Leaving the body', 'back in 3 minutes'), ('Mind: expanding', 'please wait...'),
+              ('Ego: deleted', 'vibes: immaculate')]
+MEMORY_LINES = [("You're 9 again", 'summer break, 2004'), ('Memory unlocked', 'the first save file'), ('Saturday morning', 'cartoons, then this'),
+                ('Your old bedroom', 'the TV still warm'), ('Nostalgia +100', "it's 2003 again"), ("Mom's calling you", 'five more minutes'),
+                ('Back in 2005', 'no homework, all games'), ('The game you loved', 'the music you forgot')]
+MOMENT_NEEDS = {'trip': ['Fun', 'Vibes', 'Reality', 'Energy'], 'memory': ['Fun', 'Comfort', 'Summer', 'Energy']}
+
 # NYC trips: decorative street labels around the route, and a destination with a plausible walk/bike/ride time
 NYC_AREAS = {
     'williamsburg': (['Bedford Av', 'McCarren Park', 'N 7th St', 'Domino Park', 'East River'],
@@ -41,6 +51,10 @@ def spec(kind, seed, pick=None):
     """pick(name, options, rng) chooses (the renderer passes knobs.pick, so the words are recorded and learnable)."""
     r = random.Random('%s:%d' % (kind, seed))            # a string seed: neighbouring seeds give unrelated picks
     pk = pick or (lambda name, opts, rng: rng.choice(opts))
+    if kind in ('trip', 'memory'):
+        bank = TRIP_LINES if kind == 'trip' else MEMORY_LINES
+        line = pk('message', [a + ' / ' + b for a, b in bank], r).split(' / ')
+        return dict(mode=kind, lines=line, needs=MOMENT_NEEDS[kind], wallpaper=pk('wallpaper', SIMS_PAPER, r), shirt=r.choice(SIMS_SHIRT), gem=False)
     if kind == 'ps2':
         return dict(title=pk('title', PS2_TITLE, r), sub=pk('joke', PS2_SUB, r), prompt=pk('prompt', PS2_PROMPT, r), plate=r.choice(PS2_PLATE),
                     car=r.choice(PS2_CAR), cardigan=r.choice(PS2_CARDIGAN), stars=r.randint(3, 5))
