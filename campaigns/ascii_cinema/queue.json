@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T21:18:34.981512Z",
+  "generated_at": "2026-12-18T09:35:45.285906Z",
   "items": [
     {
       "id": "b99509d8-6e17-4990-a5fa-d08b37cb85cf",
@@ -49,6 +49,51 @@
       ],
       "captions": {
         "instagram": "pick a half before it starts switching\n🎧 Talk – @close__quarters #asciiart #textart #creativecoding #generativeart #rhythm\n\nstream Talk: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "4b2a622b-19c4-465f-b6d3-713191dfe7d8",
+      "scheduled_for": "2026-12-18T12:05:00-05:00",
+      "rendered_at": "2026-12-18T09:35:45.285906Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-18/4b2a622b-19c4-465f-b6d3-713191dfe7d8.mp4",
+      "caption": "film played back in a terminal, cut to the beat\n🎧 Evil Close Quarters – @close__quarters #asciiart #textmode #terminal #publicdomain #film",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.387,
+        "anchor_y": 0.328,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Evil Close Quarters by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {},
+      "cover_at_ms": 11000,
+      "posts": [],
+      "captions": {
+        "instagram": "film played back in a terminal, cut to the beat\n🎧 Evil Close Quarters – @close__quarters #asciiart #textmode #terminal #publicdomain #film\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
       "status": "pending",
