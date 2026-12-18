@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T21:17:38.386721Z",
+  "generated_at": "2026-12-18T09:34:43.552353Z",
   "items": [
     {
       "id": "9fd70201-4983-488d-acf9-1b9ab39598d0",
@@ -397,63 +397,6 @@
       "last_error": null
     },
     {
-      "id": "c0150585-2f87-438a-9721-8ed81a9bbab0",
-      "scheduled_for": "2026-12-17T14:08:20-05:00",
-      "rendered_at": "2026-12-17T11:07:59.729696Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-17/c0150585-2f87-438a-9721-8ed81a9bbab0.mp4",
-      "caption": "the code on top draws the picture below. live.\n[creative coding] [python] [tiny code] [generative art]\n🎧 Talk – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.519,
-        "anchor_y": 0.546,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Talk by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-3c1edaa5-6822-49fc-8b6a-ece148a0ca0f",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T14:08:20-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the code on top draws the picture below. live.\n[creative coding] [python] [tiny code] [generative art]\n🎧 Talk – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nTalk is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "3066645e-12b3-4fdc-ab17-bfc260a8804e",
       "scheduled_for": "2026-12-17T14:29:17.142857-05:00",
       "rendered_at": "2026-12-16T08:47:03.803647Z",
@@ -566,63 +509,6 @@
       "last_error": null
     },
     {
-      "id": "9afc5194-101c-4384-b933-da596bfec4bd",
-      "scheduled_for": "2026-12-17T16:35:00-05:00",
-      "rendered_at": "2026-12-17T11:07:59.729696Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-17/9afc5194-101c-4384-b933-da596bfec4bd.mp4",
-      "caption": "this is what sin and cos look like when they dance\n🎧 Prologue: Before – @close__quarters #generativeart #creativecoding #codeart #tinycode",
-      "title": null,
-      "parts": {
-        "hook": "hook_10.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.705,
-        "anchor_y": 0.417,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 2500,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-68f409e8-3fc8-4381-a936-66a7d1ce62ba",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T15:21:40-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "this is what sin and cos look like when they dance\n🎧 Prologue: Before – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nstream Prologue: Before: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "d36a3242-a199-409b-9544-d7c15f178503",
       "scheduled_for": "2026-12-17T20:15:00-05:00",
       "rendered_at": "2026-12-17T11:07:59.729696Z",
@@ -672,6 +558,96 @@
       ],
       "captions": {
         "instagram": "same code every frame. only t changes.\ncreative coding · generative art · python · numpy\n🎧 Recess (Rewind) – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Recess (Rewind): link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "344d0330-4645-4b21-8c81-7348a9baf93b",
+      "scheduled_for": "2026-12-18T12:55:00-05:00",
+      "rendered_at": "2026-12-18T09:34:43.552353Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-18/344d0330-4645-4b21-8c81-7348a9baf93b.mp4",
+      "caption": "the k in the code is the kick drum\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #mathart #algorithmicart #python",
+      "title": null,
+      "parts": {
+        "hook": "hook_14.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.538,
+        "anchor_y": 0.43,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 12500,
+      "posts": [],
+      "captions": {
+        "instagram": "the k in the code is the kick drum\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nWon't Be the Same Again is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "22649d71-4006-42ce-aa6f-76440c78aee2",
+      "scheduled_for": "2026-12-18T14:08:20-05:00",
+      "rendered_at": "2026-12-18T09:34:43.552353Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-18/22649d71-4006-42ce-aa6f-76440c78aee2.mp4",
+      "caption": "a sketch in numpy, set to the album\n🎧 Recess (Rewind) – @close__quarters #generativeart #creativecoding #codeart #tinycode",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.652,
+        "anchor_y": 0.462,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Recess (Rewind). band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {
+        "instagram": "a sketch in numpy, set to the album\n🎧 Recess (Rewind) – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
       "status": "pending",
