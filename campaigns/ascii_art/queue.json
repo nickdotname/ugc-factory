@@ -1333,9 +1333,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-14553d6c-c3e2-41ba-a36e-1f7ea102a19e",
           "last_error": null,
           "scheduled_for": "2026-12-18T18:56:40-05:00"
         }
@@ -1344,7 +1344,7 @@
         "instagram": "a moon crossing a planet drawn in 7,200 letters, in ASCII\nabout sixty lines of numpy, running under the picture\n🎧 Recess (Rewind) – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Recess (Rewind): link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
