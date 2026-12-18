@@ -44,10 +44,22 @@
    "what": "spill",
    "posted": "2026-12-17T19:17:02.616465Z",
    "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-16/e28762fd-eabf-4694-acc5-8af5e5113f75.mp4",
-   "score": 45.3,
-   "views": 1731,
+   "score": 45.5,
+   "views": 1745,
    "shares": 1,
    "saves": 5
+  },
+  {
+   "handle": "ascii.terminal.dreams",
+   "song": "Won't Be the Same Again",
+   "style": "ascii",
+   "what": "galaxy",
+   "posted": "2026-12-18T02:27:56.134343Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-14/5a05ec7f-a631-47f9-99f7-460640ae613b.mp4",
+   "score": 37.2,
+   "views": 516,
+   "shares": 1,
+   "saves": 6
   },
   {
    "handle": "tiny.code.loops",
@@ -84,18 +96,6 @@
    "views": 2947,
    "shares": 0,
    "saves": 0
-  },
-  {
-   "handle": "digital.petri.dish",
-   "song": "Recess (Rewind)",
-   "style": "turing",
-   "what": "maze · ochre",
-   "posted": "2026-12-17T17:28:08.824799Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-16/11b8cbdf-021c-48f5-9bfe-8e9329fb6d05.mp4",
-   "score": 27.9,
-   "views": 2386,
-   "shares": 0,
-   "saves": 1
   }
  ]
 }
