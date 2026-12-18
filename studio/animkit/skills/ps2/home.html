@@ -527,9 +527,11 @@ function pose(t) {
   const z = kidZ(t), x = kidX(t), home = t >= TH;
   kid.g.position.set(x, .1, z); kid.g.rotation.y = Math.PI + (t > TH - 1.0 && !home ? -.9 * Math.sin(Math.PI * smooth(TH - 1.0, TH, t)) : 0);
   if (!home) { POSE.walk(kid, t * 1.25, 0, 1.15); kid.setMood(t > TL - .8 ? 'focus' : 'calm'); } else { POSE.cheer(kid, t, 0); kid.setMood('smug'); kid.g.rotation.y = 0; }
+  // dusk turns to evening as the lights come on, so they pop
+  const dk = 1 - .45 * smooth(TL - 1.5, TL + .6, t); G.uAmbT.value.set(.62 * dk, .42 * dk, .52 * dk); G.uAmbB.value.set(.26 * dk, .2 * dk, .24 * dk); G.uKeyC.value.set(1.25 * dk * dk, .72 * dk * dk, .48 * dk * dk);
   sky.begin();
-  for (const L of LIGHTS) { const a = t - L.on; if (a < 0) continue; const fl = a < .35 ? (mod(a * 17, 1) < .5 ? 1 : .15) : 1; sky.put(1, L.x, L.y, L.z, 2.6 * fl, 1, .66, .3, .75 * fl, { add: 1 }); sky.put(1, L.x, L.y, L.z, .7, 1, .92, .72, .95 * fl, { add: 1 }); sky.put(1, L.x, .2, L.z, 6 * fl, 1, .6, .25, .16 * fl, { add: 1 }); }
-  if (t > TH - .15) { const a = t - TH + .15, fl = a < .3 ? (mod(a * 15, 1) < .5 ? 1 : .2) : 1; sky.put(1, porch.x, porch.y, porch.z, 2.2 * fl, 1, .8, .45, .8 * fl, { add: 1 }); }
+  for (const L of LIGHTS) { const a = t - L.on; if (a < 0) continue; const fl = a < .35 ? (mod(a * 17, 1) < .5 ? 1 : .15) : 1; sky.put(1, L.x, L.y, L.z, 4.2 * fl, 1, .62, .26, 1 * fl, { add: 1 }); sky.put(1, L.x, L.y, L.z, 1.1, 1, .92, .72, 1 * fl, { add: 1 }); sky.put(1, L.x, .25, L.z, 9 * fl, 1, .58, .22, .34 * fl, { add: 1 }); }
+  if (t > TH - .15) { const a = t - TH + .15, fl = a < .3 ? (mod(a * 15, 1) < .5 ? 1 : .2) : 1; sky.put(1, porch.x, porch.y, porch.z, 3.4 * fl, 1, .8, .45, 1 * fl, { add: 1 }); }
   sky.end();
   // camera: the game's follow view, low behind him; it swings round to see him reach the porch
   const C = stage.cam, sw = smooth(TH - 1.2, TH + .4, t);
