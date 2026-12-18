@@ -20,8 +20,8 @@
    "what": "heart",
    "posted": "2026-12-18T01:16:54.645624Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-17/08a8fafd-d837-4f91-930b-02e43c7b8b72.mp4",
-   "score": 95.5,
-   "views": 1151,
+   "score": 96.2,
+   "views": 1225,
    "shares": 3,
    "saves": 15
   },
@@ -32,8 +32,8 @@
    "what": "metaballs",
    "posted": "2026-12-17T19:12:14.675609Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-14/5685d162-8e49-4854-949b-3e5170aa21e4.mp4",
-   "score": 66.4,
-   "views": 1042,
+   "score": 66.5,
+   "views": 1055,
    "shares": 2,
    "saves": 10
   },
@@ -44,10 +44,22 @@
    "what": "plasma",
    "posted": "2026-12-17T22:53:43.597192Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/8c5b2977-aa2c-4da8-a6c8-9fac572d6cf8.mp4",
-   "score": 50.3,
-   "views": 1034,
+   "score": 54.6,
+   "views": 1064,
    "shares": 0,
-   "saves": 10
+   "saves": 11
+  },
+  {
+   "handle": "tiny.code.loops",
+   "song": "Passage (Waiting)",
+   "style": "tinycode",
+   "what": "seeds",
+   "posted": "2026-12-17T21:39:34.495831Z",
+   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/715db4ea-7320-405a-af6d-fb25ce06304f.mp4",
+   "score": 52.0,
+   "views": 799,
+   "shares": 1,
+   "saves": 9
   },
   {
    "handle": "ascii.terminal.dreams",
@@ -80,22 +92,10 @@
    "what": "julia",
    "posted": "2026-12-18T00:06:57.855629Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-17/e5f3f491-fd89-4d26-88e4-ce0486e1eb47.mp4",
-   "score": 30.4,
-   "views": 239,
+   "score": 35.0,
+   "views": 299,
    "shares": 2,
-   "saves": 3
-  },
-  {
-   "handle": "tiny.code.loops",
-   "song": "Passage (Waiting)",
-   "style": "tinycode",
-   "what": "seeds",
-   "posted": "2026-12-17T21:39:34.495831Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/715db4ea-7320-405a-af6d-fb25ce06304f.mp4",
-   "score": 29.6,
-   "views": 555,
-   "shares": 0,
-   "saves": 6
+   "saves": 4
   }
  ]
 }
