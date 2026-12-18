@@ -48,6 +48,20 @@ TRIP_PLACES = {
     'dinner': ([('You take a huge hit', 'family dinner in 5 min'), ('Social -50', 'pass the potatoes'), ('Family dinner', 'the roast is staring')],
                ["you're tripping at family dinner.", "and everyone's heads just started spinning."]),
 }
+# what floats past in the trip: words from the place (callbacks), and how the trip goes
+TRIP_WORDS = {'home': ['breathe', 'the walls', 'lava', 'is the couch alive', 'ok ok ok'],
+              'funeral': ['hi sweetie', 'R.I.P.', 'she looks great', 'grandma??', 'eat something'],
+              'classroom': ['x² + 2x − 8 = 0', 'x = ?', 'π', 'show your work', 'pencils down'],
+              'dinner': ['pass the salt', 'how is school', 'more roast?', 'elbows off the table', 'say grace']}
+TRIP_FLAVOR = ['realm', 'tunnel', 'mandala']        # dome + entities; an endless tunnel ride; a mirrored mandala of the place
+TRIP_CAM = ['game', 'low', 'close']                  # the classic game view; a low wide angle; tight on his face, pulling out at the absurd moment
+def trip_shots(r):
+    """Four shots with hard cuts: setup, onset, the absurd moment from his eyes (or a reaction), his reaction; no shot twice in a row."""
+    a = r.choice(['wide', 'low', 'top']); b = r.choice([x for x in ['face', 'face', 'dutch', 'low'] if x != a])
+    c = r.choice(['pov', 'pov', 'pov', 'wide']); d = r.choice([x for x in ['face', 'dutch', 'top', 'low', 'wide'] if x not in (b, c)])
+    return [a, b, c if c != b else 'pov', d]
+
+
 MOMENT_NEEDS = {'trip': ['Fun', 'Vibes', 'Reality', 'Energy'], 'memory': ['Fun', 'Comfort', 'Summer', 'Energy']}
 
 # NYC trips: decorative street labels around the route, and a destination with a plausible walk/bike/ride time
@@ -74,7 +88,9 @@ def spec(kind, seed, pick=None):
         place = pk('place', sorted(TRIP_PLACES), r); own, say = TRIP_PLACES[place]
         bank = own or TRIP_LINES
         line = pk('message', [a + ' / ' + b for a, b in bank], r).split(' / ')
-        return dict(mode=kind, place=place, say=say, lines=line, needs=MOMENT_NEEDS[kind], wallpaper=pk('wallpaper', SIMS_PAPER, r), shirt=r.choice(SIMS_SHIRT), gem=False)
+        return dict(mode=kind, place=place, say=say, lines=line, needs=MOMENT_NEEDS[kind], wallpaper=pk('wallpaper', SIMS_PAPER, r), shirt=r.choice(SIMS_SHIRT), gem=False,
+                    flavor=pk('flavor', TRIP_FLAVOR, r), cam=pk('angle', TRIP_CAM, r), words=r.sample(TRIP_WORDS[place], 4),
+                    people=pk('entities', ['place', 'jesters'], r) if place != 'home' else 'jesters', shots=trip_shots(r), wedges=r.choice([6, 8, 12]), hue0=round(r.random(), 2))
     if kind in ('trip', 'memory'):
         bank = TRIP_LINES if kind == 'trip' else MEMORY_LINES
         line = pk('message', [a + ' / ' + b for a, b in bank], r).split(' / ')

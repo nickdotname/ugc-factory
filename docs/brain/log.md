@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-18: tripintro varies and calls back to its place: knobs flavor (realm/tunnel/mandala), angle (game/low/close), entities (place people or jesters), plus kaleidoscope wedges and hue; the place's object (casket, desk, roast, lava lamp) multiplies into the trip, its people float in, and its words drift past (drawn after the trip pass so they stay readable).
 - 2026-12-18: tripintro live on psychedelic.station (2 a night, posts_per_day 5): the whole trip in the life-sim look, studio/animkit/skills/sims/trip.html via studio/moment_video.py. Built from trip reports: breathing/drifting surfaces, tracers, Klüver form constants, tunnel vision, chrysanthemum, dome, jester entities.
 - 2026-12-18: after #423 (sides paused on niche pages), the quota slot sides held goes to each page's best style: physics stopit, petri satisfy, illusions illusion, pixel tests8, ascii_art cover_ascii.
 - 2026-12-18: post_file.yml + studio/post_file.py: post one finished video now (from a branch path), e.g. a Mac-rendered 3D episode.

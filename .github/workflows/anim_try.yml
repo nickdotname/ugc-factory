@@ -3,22 +3,23 @@
 name: anim-try
 on:
   push:
-    branches: [anim-try, moments]
+    branches: [anim-try, moments, trip-vary]
     paths: ['.github/workflows/anim_try.yml', 'studio/animkit/**', 'studio/animkit_video.py', 'studio/moment_video.py']
 permissions:
   contents: write
 jobs:
   moment:
-    if: github.ref_name == 'moments'
+    if: github.ref_name != 'anim-try'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {mode: trip, seeds: '11', song: talk}
-          - {mode: trip, seeds: '12', song: talk}
-          - {mode: trip, seeds: '14', song: talk}
+        include:     # trip samples with the knobs forced: place, flavor (realm/tunnel/mandala), angle, entities, voice
+          - {mode: trip, seeds: '31', song: talk, knobs: '{"place":"funeral","flavor":"mandala","entities":"place","voice":"on"}'}
+          - {mode: trip, seeds: '32', song: talk, knobs: '{"place":"classroom","flavor":"tunnel","entities":"place","voice":"off"}'}
+          - {mode: trip, seeds: '33', song: talk, knobs: '{"place":"dinner","flavor":"realm","entities":"place","voice":"on"}'}
+          - {mode: trip, seeds: '34', song: talk, knobs: '{"place":"home","flavor":"tunnel","voice":"off"}'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,17 +34,7 @@ jobs:
       - name: render
         run: |
           mkdir -p out
-          case ${{ matrix.seeds }} in 11) SP=funeral;; 12) SP=classroom;; 13) SP=dinner;; *) SP=home;; esac
-          if [ "${{ matrix.mode }}" = trip ]; then        # stills first: quick to look at
-            python3 -c "import json,sys;sys.path.insert(0,'studio/animkit');import specs;d=specs.spec('trip',1);d.update(place='$SP',say=specs.TRIP_PLACES['$SP'][1]);print(json.dumps(d))" > snap.json && python3 studio/animkit/skills/sims/build_trip.py snap.json --snap 0.6,2.2,3.5,5.5,7.0,7.8,9.0,10.5,12.0 2>&1 | tail -3
-          else
-            python3 studio/animkit/specs.py home 1 > snap.json && python3 studio/animkit/skills/ps2/build_home.py snap.json --snap 0.5,2.0,4.0,6.0,7.6,8.4,9.2 2>&1 | tail -3
-          fi
-          mkdir -p out/snaps && for f in snap.snaps/*.png; do cp "$f" "out/snaps/${{ matrix.mode }}_${SP}_$(basename $f)"; done 2>/dev/null || true
-          for s in ${{ matrix.seeds }}; do
-            case $s in 11) P=funeral; V=on;; 12) P=classroom; V=off;; 13) P=dinner; V=on;; *) P=home; V=off;; esac
-            CQ_KNOBS="{\"place\":\"$P\",\"voice\":\"$V\"}" CQ_MOMENT=${{ matrix.mode }} CQ_WINDOW=23,36 timeout 1500 python studio/moment_video.py studio/songs/${{ matrix.song }} $s out/${{ matrix.mode }}_$s.mp4 2>&1 | tail -5 || true
-          done
+          CQ_KNOBS='${{ matrix.knobs }}' CQ_MOMENT=${{ matrix.mode }} CQ_WINDOW=23,36 timeout 1500 python studio/moment_video.py studio/songs/${{ matrix.song }} ${{ matrix.seeds }} out/${{ matrix.mode }}_${{ matrix.seeds }}.mp4 2>&1 | tail -5 || true
           ls -la out
       - name: publish to the anim-try-out branch
         run: |
