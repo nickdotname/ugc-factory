@@ -40,9 +40,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-4ef8e22a-ad82-48d7-98f1-bb1dd69d7ab4",
           "last_error": null,
           "scheduled_for": "2026-12-19T12:35:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "real data, taken the morning this was made\n🎧 Won't Be the Same Again – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
