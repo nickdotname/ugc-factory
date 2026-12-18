@@ -1,1 +1,1 @@
-{"knobs": {"skill": "sims"}, "menu": {"skill": ["ps2", "sims", "map-route"]}, "weights": {}, "spec": {"lines": ["Fun +10", "house -10"], "needs": ["Hunger", "Hygiene", "Social", "Energy"], "wallpaper": "mustard", "shirt": "#2f5d8a", "gem": false}, "plan": {"t0": 23.0, "t1": 30.0}}
+{"knobs": {"skill": "sims"}, "menu": {"skill": ["ps2", "sims", "map-route"]}, "weights": {}, "spec": {"lines": ["New skill: Cooking", "level 0"], "needs": ["Hunger", "Hygiene", "Social", "Energy"], "wallpaper": "mustard", "shirt": "#3c7a4a", "gem": false}, "plan": {"t0": 23.0, "t1": 30.0}}
