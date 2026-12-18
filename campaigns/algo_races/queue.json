@@ -321,9 +321,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a15d1076-d9ef-4a1f-b7fd-272c3262b7cc",
           "last_error": null,
           "scheduled_for": "2026-12-18T17:56:00-05:00"
         }
@@ -332,7 +332,7 @@
         "instagram": "every step lands on the beat\n🎧 Evil Close Quarters – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
