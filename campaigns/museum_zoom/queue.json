@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T09:33:45.136443Z",
+  "generated_at": "2026-12-18T10:40:10.630707Z",
   "items": [
     {
       "id": "aee46e4d-f0ba-474d-8dd4-98e7f6192a47",
@@ -379,6 +379,53 @@
       ],
       "captions": {
         "instagram": "the name is at the end\n🎧 Evil Close Quarters – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7e84a5ab-1a1f-4404-988b-8309a0c88b40",
+      "scheduled_for": "2026-12-18T14:57:00-05:00",
+      "rendered_at": "2026-12-18T10:40:10.630707Z",
+      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-18/7e84a5ab-1a1f-4404-988b-8309a0c88b40.mp4",
+      "caption": "the same painting twice. a few things changed in the second\n🎧 Full Ride – @close__quarters #arthistory #spotthedifference #museum #paintings #publicdomain",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.734,
+        "anchor_y": 0.456,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "full_ride",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Full Ride – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 11500,
+      "posts": [],
+      "captions": {
+        "instagram": "the same painting twice. a few things changed in the second\n🎧 Full Ride – @close__quarters #arthistory #spotthedifference #museum #paintings #publicdomain\n\nstream Full Ride: link in bio"
       },
       "titles": {},
       "status": "pending",
