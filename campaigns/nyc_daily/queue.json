@@ -40,9 +40,9 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a87f0286-f78a-4333-b0a8-92e422eeb193",
           "last_error": null,
           "scheduled_for": "2026-12-19T12:45:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "every train ride home looks like this in my head\n🎧 Subway Maintenance – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife\n\nlink in bio to stream Subway Maintenance"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
