@@ -211,9 +211,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ccda6924-97c8-4dc0-b940-da81317d0abe",
           "last_error": null,
           "scheduled_for": "2026-12-18T17:20:00-05:00"
         }
@@ -222,7 +222,7 @@
         "instagram": "you are not seeing what is on the screen\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nlink in bio to stream Won't Be the Same Again"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
