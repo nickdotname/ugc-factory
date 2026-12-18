@@ -205,9 +205,9 @@
         {
           "account": "nostalgia_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c7f31fe6-e380-40af-adc5-c70afab5d04f",
           "last_error": null,
           "scheduled_for": "2026-12-19T12:32:00-05:00"
         }
@@ -216,7 +216,7 @@
         "instagram": "you're recording over somebody's birthday party\n🎧 Myth of Sisyphus – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
