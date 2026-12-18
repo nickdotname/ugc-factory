@@ -773,9 +773,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d7a843c4-fe22-4c21-bcf1-863ed982d65d",
           "last_error": null,
           "scheduled_for": "2026-12-18T17:48:20-05:00"
         }
@@ -784,7 +784,7 @@
         "instagram": "change one number and it's a different picture\ncode art · generative art · python art · math art\n🎧 Epilogue: Dismissal – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
