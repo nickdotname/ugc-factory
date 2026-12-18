@@ -95,9 +95,9 @@
         {
           "account": "retro_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d678e6f3-c46a-4982-a5fb-b6632dba562d",
           "last_error": null,
           "scheduled_for": "2026-12-18T18:20:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "same song, one machine after another: vinyl, tape, jukebox, boombox, car stereo, handheld\n🎧 Prologue: Before – @close__quarters #ps2aesthetic #ps2 #retro #vinyl #walkman\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
