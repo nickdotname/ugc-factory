@@ -268,9 +268,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2058fd2c-d8bf-48fe-8c72-820d195bcb41",
           "last_error": null,
           "scheduled_for": "2026-12-18T18:20:00-05:00"
         }
@@ -279,7 +279,7 @@
         "instagram": "no tricks in the edit. the trick is in your head\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
