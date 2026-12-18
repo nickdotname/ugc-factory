@@ -433,9 +433,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-03891eb0-563f-4737-bc17-f4c6d335f853",
           "last_error": null,
           "scheduled_for": "2026-12-18T21:20:00-05:00"
         }
@@ -444,7 +444,7 @@
         "instagram": "nothing in any one frame. the letters are only in the movement\n🎧 Notta Problem – @close__quarters #opticalillusion #illusion #motionillusion #creativecoding #brainteaser\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
