@@ -31,6 +31,13 @@ TRIP_LINES = [('You take a huge hit', 'off to the DMT realm'), ('Fun +1000', 're
 MEMORY_LINES = [("You're 9 again", 'summer break, 2004'), ('Memory unlocked', 'the first save file'), ('Saturday morning', 'cartoons, then this'),
                 ('Your old bedroom', 'the TV still warm'), ('Nostalgia +100', "it's 2003 again"), ("Mom's calling you", 'five more minutes'),
                 ('Back in 2005', 'no homework, all games'), ('The game you loved', 'the music you forgot')]
+HOME_OBJECTIVE = ['OBJECTIVE: get home before the streetlights come on', 'OBJECTIVE: be home in time for dinner',
+                  'OBJECTIVE: make it home before mom calls you in', 'OBJECTIVE: get home before your show starts',
+                  'OBJECTIVE: get home before it gets dark']
+HOME_TITLE = ['HOME IN TIME', 'JUST MADE IT', 'SAFE AT HOME', 'CURFEW BEATEN', 'DINNER TIME', 'LEVEL COMPLETE']
+HOME_SUB = ['mom made pizza bagels', 'the cartoons are still on', 'your save file is safe', 'it smells like dinner',
+            'summer 2004 never ended', 'five more minutes, please', 'the ice cream truck passed', 'no homework tonight']
+HOME_SHIRT = ['#d84a3a', '#3a7ad8', '#e8b83a', '#4aa86a', '#8a4ad8', '#e87a3a']
 MOMENT_NEEDS = {'trip': ['Fun', 'Vibes', 'Reality', 'Energy'], 'memory': ['Fun', 'Comfort', 'Summer', 'Energy']}
 
 # NYC trips: decorative street labels around the route, and a destination with a plausible walk/bike/ride time
@@ -51,6 +58,8 @@ def spec(kind, seed, pick=None):
     """pick(name, options, rng) chooses (the renderer passes knobs.pick, so the words are recorded and learnable)."""
     r = random.Random('%s:%d' % (kind, seed))            # a string seed: neighbouring seeds give unrelated picks
     pk = pick or (lambda name, opts, rng: rng.choice(opts))
+    if kind == 'home':
+        return dict(objective=pk('objective', HOME_OBJECTIVE, r), title=pk('title', HOME_TITLE, r), sub=pk('joke', HOME_SUB, r), shirt=r.choice(HOME_SHIRT), cap=r.choice(HOME_SHIRT))
     if kind in ('trip', 'memory'):
         bank = TRIP_LINES if kind == 'trip' else MEMORY_LINES
         line = pk('message', [a + ' / ' + b for a, b in bank], r).split(' / ')

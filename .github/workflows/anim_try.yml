@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {mode: trip, seeds: '1', song: talk}
+          - {mode: memory, seeds: '1', song: full-ride}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,8 +33,10 @@ jobs:
           mkdir -p out
           if [ "${{ matrix.mode }}" = trip ]; then        # stills first: quick to look at
             python3 studio/animkit/specs.py trip 1 > snap.json && python3 studio/animkit/skills/sims/build_trip.py snap.json --snap 0.6,2.2,3.5,5.5,7.0,7.8,9.0,10.5,12.0 2>&1 | tail -3
-            mkdir -p out/snaps && cp snap.snaps/*.png out/snaps/ 2>/dev/null || true
+          else
+            python3 studio/animkit/specs.py home 1 > snap.json && python3 studio/animkit/skills/ps2/build_home.py snap.json --snap 0.5,2.0,4.0,6.0,7.6,8.4,9.2 2>&1 | tail -3
           fi
+          mkdir -p out/snaps && for f in snap.snaps/*.png; do cp "$f" "out/snaps/${{ matrix.mode }}_$(basename $f)"; done 2>/dev/null || true
           for s in ${{ matrix.seeds }}; do
             CQ_MOMENT=${{ matrix.mode }} CQ_WINDOW=23,36 timeout 1500 python studio/moment_video.py studio/songs/${{ matrix.song }} $s out/${{ matrix.mode }}_$s.mp4 2>&1 | tail -5 || true
           done

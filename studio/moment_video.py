@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Styles `tripintro` (psychedelic.station) and `memoryintro` (nostalgia.hub.vhs): a character opening, then the page's
+"""Styles `tripintro` (psychedelic.station: studio/animkit/skills/sims/trip.html, the whole trip in the life-sim look) and
+`memoryintro` (nostalgia.hub.vhs: studio/animkit/skills/ps2/home.html, PS2 "home before the streetlights come on").
+OLDER NOTES (the first version): a character opening, then the page's
 own visuals. A life-sim moment (studio/animkit/skills/sims/moment.html, the vendored MIT kit): the Sim at home, a game
 message ("You take a huge hit / off to the DMT realm", "You're 9 again / summer break, 2004"), the song muffled as if
 through a wall; then the camera dives into his eyes (trip) or the old CRT (memory), a white flash, and the song comes in
@@ -23,20 +25,19 @@ def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entrie
 def main():
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3])
     mode = os.environ.get('CQ_MOMENT', 'trip'); rng = random.Random(seed * 13 + 5)
-    sp = specs.spec(mode, seed, K.pick)
+    sp = specs.spec('home' if mode == 'memory' else mode, seed, K.pick)
     w = os.environ.get('CQ_WINDOW'); t0 = float(w.split(',')[0]) if w else 23.0; t1 = float(w.split(',')[1]) if w else t0 + 13
-    if mode == 'trip': sp['dur'] = round(max(11.0, min(15.0, t1 - t0)), 2)        # the whole video is the trip scene
-    else: sp['template'] = os.path.join(HERE, 'animkit', 'skills', 'sims', 'moment.html')
+    sp['dur'] = round(max(11.0, min(15.0, t1 - t0)), 2) if mode == 'trip' else round(max(9.0, min(12.0, t1 - t0)), 2)   # one scene is the whole video
     tmp = tempfile.mkdtemp(prefix='mo-'); intro = os.path.join(tmp, 'intro.mp4'); sp['out'] = intro
     sj = os.path.join(tmp, 'intro.json'); json.dump(sp, open(sj, 'w'), ensure_ascii=False)
     env = dict(os.environ)
     if not env.get('HYPERFRAMES_BROWSER_PATH') and shutil.which('google-chrome'): env['HYPERFRAMES_BROWSER_PATH'] = shutil.which('google-chrome')
-    build = 'build_trip.py' if mode == 'trip' else 'build.py'
-    r = subprocess.run([sys.executable, os.path.join(HERE, 'animkit', 'skills', 'sims', build), sj], env=env, capture_output=True, text=True)
+    build = os.path.join(HERE, 'animkit', 'skills', *(('sims', 'build_trip.py') if mode == 'trip' else ('ps2', 'build_home.py')))
+    r = subprocess.run([sys.executable, build, sj], env=env, capture_output=True, text=True)
     if not os.path.exists(intro): sys.exit('moment scene failed:\n' + r.stdout[-2000:] + r.stderr[-2000:])
-    if mode == 'trip':
-        # one scene: the song muffled (through a wall) until the hit lands at 1.75 s, then in full
-        af = "lowpass=f=420:enable='lt(t,1.75)',volume=0.45:enable='lt(t,1.75)',afade=t=in:d=0.3,afade=t=out:st=%.2f:d=0.6" % (dur(intro) - 0.6)
+    if True:
+        # one scene. trip: the song muffled (through a wall) until the hit lands at 1.75 s, then in full. memory: the song throughout
+        af = ("lowpass=f=420:enable='lt(t,1.75)',volume=0.45:enable='lt(t,1.75)'," if mode == 'trip' else "") + "afade=t=in:d=0.3,afade=t=out:st=%.2f:d=0.6" % (dur(intro) - 0.6)
         r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', intro, '-ss', '%.3f' % t0, '-i', os.path.join(song_dir, 'master.ogg'), '-map', '0:v', '-map', '1:a',
                             '-af', af, '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], capture_output=True, text=True)
         if r.returncode: sys.exit('mux failed: ' + r.stderr[-800:])
