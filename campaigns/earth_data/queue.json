@@ -40,9 +40,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-492a4ad6-2b34-4ee7-a5ff-d19e6dcdaa57",
           "last_error": null,
           "scheduled_for": "2026-12-18T19:27:30-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "only move when your side is lit. the sound decides who goes\n🎧 Evil Close Quarters – @close__quarters #dataviz #earth #space #maps #rhythm\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
