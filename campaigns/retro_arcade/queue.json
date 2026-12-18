@@ -95,18 +95,18 @@
         {
           "account": "retro_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-18T18:20:00-05:00"
         }
       ],
       "captions": {
         "instagram": "same song, one machine after another: vinyl, tape, jukebox, boombox, car stereo, handheld\n🎧 Prologue: Before – @close__quarters #ps2aesthetic #ps2 #retro #vinyl #walkman\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
