@@ -1231,9 +1231,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-26438fab-b4b4-4e84-949c-e6c2e6b94c30",
           "last_error": null,
           "scheduled_for": "2026-12-18T21:35:00-05:00"
         }
@@ -1242,7 +1242,7 @@
         "instagram": "a falling-liquid cellular automaton, poured to the song\npaint pouring · oddly satisfying · layered paint · simulation\n🎧 Notta Problem – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
