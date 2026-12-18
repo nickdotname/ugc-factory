@@ -154,9 +154,9 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-0d2e6b7a-37aa-4019-ad1e-0a03a93939be",
           "last_error": null,
           "scheduled_for": "2026-12-18T19:00:00-05:00"
         }
@@ -165,7 +165,7 @@
         "instagram": "a visual representation of the healing power of time\n[oddly satisfying] [satisfying video] [simulation] [generative art]\n🎧 Talk – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
