@@ -36,12 +36,22 @@
       "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 2500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-18T15:35:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the loading screen was the best part\n🎧 Prologue: Before – @close__quarters #ps2aesthetic #ps2 #retrogaming #liminalspaces #y2k\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -81,7 +91,17 @@
       "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "same song, one machine after another: vinyl, tape, jukebox, boombox, car stereo, handheld\n🎧 Prologue: Before – @close__quarters #ps2aesthetic #ps2 #retro #vinyl #walkman\n\nstream Prologue: Before: link in bio"
       },
@@ -126,7 +146,17 @@
       "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 4500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "this song on every retro device\n🎧 Talk – @close__quarters #ps2aesthetic #ps2 #retro #vinyl #cassette\n\nTalk is out now. link in bio to stream it"
       },
