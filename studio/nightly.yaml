@@ -101,16 +101,19 @@ targets:
   # One a night a page, a trial reel where the page has a trial lane. `game`: drums against bass, or lows against highs.
   - campaign: physics_sims
     style: sides
+    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
     per_night: 1
     join: 20
     trial: true
   - campaign: algo_races
     style: sides
+    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
     per_night: 1
     join: 20
     trial: true
   - campaign: ascii_cinema
     style: sides
+    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
     per_night: 1
     join: 20
     trial: true
@@ -121,21 +124,25 @@ targets:
     trial: true
   - campaign: petri_dish
     style: sides
+    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
     per_night: 1
     join: 20
     trial: true
   - campaign: illusions
     style: sides
+    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
     per_night: 1
     join: 20
     trial: true
   - campaign: earth_data
     style: sides
+    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
     per_night: 1
     join: 20
     trial: true
   - campaign: glitch_archive
     style: sides
+    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
     per_night: 1
     join: 20
     trial: true
@@ -146,11 +153,13 @@ targets:
     trial: true
   - campaign: pixel_tests
     style: sides
+    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
     per_night: 1
     join: 20
     trial: true
   - campaign: psy_station
     style: sides
+    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
     per_night: 1
     join: 20
     trial: true
@@ -162,16 +171,19 @@ targets:
     trial: true
   - campaign: ascii_art
     style: sides
+    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
     per_night: 1
     join: 20
     trial: true
   - campaign: tiny_code
     style: sides
+    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
     per_night: 1
     join: 20
     trial: true
   - campaign: nostalgia
     style: sides
+    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
     per_night: 1
     join: 20
     trial: true
