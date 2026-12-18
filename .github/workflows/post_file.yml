@@ -11,9 +11,8 @@ on:
       caption: {description: 'caption; {name} = the song title, \n = new line', required: true}
 permissions:
   contents: write
-concurrency:
-  group: publish
-  cancel-in-progress: false
+# no shared concurrency group: in the publisher's group a waiting run is replaced by the next 5-minute publish run.
+# This job only writes an outbox file; the publisher sends it on its next run.
 jobs:
   post:
     runs-on: ubuntu-latest
