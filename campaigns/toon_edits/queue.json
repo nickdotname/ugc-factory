@@ -40,9 +40,9 @@
         {
           "account": "toon_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-69803bb1-9fa8-42a1-bcbd-556f7eaeb230",
           "last_error": null,
           "scheduled_for": "2026-12-18T12:08:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "rubber hose era\n🎧 Subway Maintenance – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nstream Subway Maintenance: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
