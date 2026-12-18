@@ -1111,9 +1111,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2f6c05c6-cc21-48cd-9c5b-7c43236429b6",
           "last_error": null,
           "scheduled_for": "2026-12-18T12:50:00-05:00"
         }
@@ -1122,7 +1122,7 @@
         "instagram": "nothing here lights up at random. it is all the song\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #rhythm\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
