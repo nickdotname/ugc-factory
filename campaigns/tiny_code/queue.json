@@ -606,9 +606,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-68f409e8-3fc8-4381-a936-66a7d1ce62ba",
           "last_error": null,
           "scheduled_for": "2026-12-18T15:21:40-05:00"
         }
@@ -617,7 +617,7 @@
         "instagram": "this is what sin and cos look like when they dance\n🎧 Prologue: Before – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
