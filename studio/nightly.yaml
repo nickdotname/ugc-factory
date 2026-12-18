@@ -533,6 +533,12 @@ targets:
     style: illusion
     per_night: 0
     join: 30
+  - campaign: illusions     # rotation.illusions: find the odd face in a 9 x 11 grid of glowing blobs (studio/findit_video.py, csviz/findit.py),
+    style: findit           # after Dylan's 2026-12-17 reference; the answer is shown at the end (no "comment where it is").
+    paused: true            # 2026-12-18: sample sent; live once Dylan has seen it
+    experiment: true
+    per_night: 1
+    join: 20
   - campaign: illusions     # rotation.illusions: turning shapes your eyes cannot pin down (studio/illusion_video.py)
     style: illusion
     trial_share: 0.3           # 2026-12-17 (Dylan): rotation.illusions has trial reels; about a third of the proven illusions go to non-followers too

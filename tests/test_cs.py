@@ -45,3 +45,13 @@ def test_scene_draws(kit, topic):
 
 def test_cs_wired():
     assert "VISUAL['cs'] = 'cs_video.py'" in (REPO / 'studio' / 'nightly.py').read_text()
+
+
+def test_findit_draws_every_ask(kit):
+    import findit, json as _j
+    for ask in findit.ASKS:
+        sc = findit.Scene(random.Random(4)); sc.ask = ask
+        fr = kit.Frame(1)
+        for b in (0.0, 12.2, 25.0):
+            c = fr.begin(); sc.draw(c, b, dict(kick=0.3, snare=0.0, i=0, t=0.0)); assert fr.finish(0, sc.bloom).mean() > 5
+        assert 1 <= sc.tc < findit.COLS - 1 and sc.tc != findit.COLS // 2

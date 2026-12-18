@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-18: rotation.illusions `findit` sample (paused): find the odd blob face in a lettered grid (chew / blink / look / off-beat), countdown ring, answer shown at the end.
 - 2026-12-18: fourier.reveal `portrait` sample (paused): a public-domain portrait as one line (csviz/lineart.py), drawn by 3 .. 16,384 Fourier circles with x and y chains, the painting showing through at the end. One work so far (Van Gogh, AIC CC0); more need adding to csviz/portraits.json.
 - 2026-12-17: digital.petri.dish has trial reels (petri_ig `trial_lane: true`): its trial targets (sandart, soapfilm, turing, ebru) now go out as trials.
 - 2026-12-17: dashboard account card says "N ready, booked at the next top-up" instead of a bare "nothing booked" when rendered videos are waiting (nyc looked empty with 3 waiting).

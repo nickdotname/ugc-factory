@@ -953,3 +953,7 @@ low-poly: Dylan rejected that look twice).
 ## portrait (fourier.reveal, sample 2026-12-18, paused)
 
 `studio/portrait_video.py` (runs `studio/csviz/portrait.py` through cs_video's frame): a public-domain portrait from the art library, smoothed and line-traced into one closed path (`csviz/lineart.py`: median/bilateral/mean shift, difference of Gaussians, skeleton, nearest-stroke tour, 32,768 samples, pen lifts on the hops). Six passes of 3, 20, 128, 512, 4,096, 16,384 harmonics, x chain on top, y chain on the left, dashed lines to the pen, mathtext formula; at the end the painting shows through faintly with its name. Works: `csviz/portraits.json` (key, asset, crop to the head, optional `lines` overrides). Pointillist paintings trace noisily: prefer drawings, engravings, busts.
+
+## findit (rotation.illusions, sample 2026-12-18, paused)
+
+`studio/findit_video.py` (`csviz/findit.py` through cs_video): 9 x 11 grid (A-I, 1-11) of glowing blob faces in five colours, all doing one thing, one doing it differently. Knob `ask`: chew (one chews with its mouth shut), blink (one never blinks), look (one looks the other way), sync (one bounces off the beat). Question on frame 0, a 10-count ring, reveal on beat 22: the rest dim, the odd one circled, "it's F7". The answer is in the video; no comment asks.

@@ -25,6 +25,7 @@ from core import W, H, FPS
 
 TOPICS = ['memory', 'bigo', 'bsearch']
 WEIGHTS = [1, 1, 1]
+if os.environ.get('CQ_CS_TOPICS'): TOPICS = os.environ['CQ_CS_TOPICS'].split(','); WEIGHTS = [1] * len(TOPICS)
 
 
 def credit(song_dir):
@@ -59,7 +60,7 @@ class Run:
         cr = self.scene.credit[2:]; w = core.text_w(cr, 'sans', 30)
         core.text(c, '\u266a', W / 2 - w / 2 - 8, H - 120, 'sym', 30, core.C['grey'], 0.85, 'r')
         core.text(c, cr, W / 2 - w / 2, H - 120, 'sans', 30, core.C['grey'], 0.85, 'l')
-        return self.frame.finish(i)
+        return self.frame.finish(i, getattr(self.scene, 'bloom', 0.85))
 
     def sound(self, wav):
         m = os.path.join(self.song_dir, 'master.ogg'); sr = sf.info(m).samplerate
