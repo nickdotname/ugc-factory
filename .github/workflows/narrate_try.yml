@@ -1,0 +1,38 @@
+# Narrated versions of finished explainers (studio/narrate.py) for review. Runs on pushes to the narrate-try branch;
+# takes final/*.mp4 from the anim-try-out branch and pushes the narrated copies back there as final/*_vo.mp4.
+name: narrate-try
+on:
+  push:
+    branches: [narrate-try]
+permissions:
+  contents: write
+jobs:
+  narrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1 espeak-ng
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro>=0.9"
+      - name: narrate
+        run: |
+          git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o
+          mkdir -p out
+          python studio/narrate.py o/final/earth_tower_v2.mp4 studio/zd_caps/tower.py out/earth_tower_v2_vo.mp4 am_michael || true
+          python studio/narrate.py o/final/math_sphere_v2.mp4 studio/zd_caps/sphere.py out/math_sphere_v2_vo.mp4 am_michael || true
+          python studio/narrate.py o/final/earth_tower_v2.mp4 studio/zd_caps/tower.py out/earth_tower_v2_vo_f.mp4 af_heart || true
+          ls -la out
+      - name: publish
+        run: |
+          ls out/*.mp4 >/dev/null 2>&1 || exit 0
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do
+            rm -rf o && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o
+            cp out/*.mp4 o/final/ && cd o && git add -A && git commit -qm "narrated samples" && git -c http.postBuffer=524288000 push -q origin anim-try-out && cd .. && break
+            cd ..; sleep $((i * 7))
+          done
