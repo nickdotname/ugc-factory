@@ -95,9 +95,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d51791f2-5818-494d-885c-6651bb3796fc",
           "last_error": null,
           "scheduled_for": "2026-12-19T13:57:30-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "what is up there, what is flying, what is shaking\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
