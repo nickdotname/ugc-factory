@@ -23,19 +23,31 @@ def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entrie
 def main():
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3])
     mode = os.environ.get('CQ_MOMENT', 'trip'); rng = random.Random(seed * 13 + 5)
-    sp = specs.spec(mode, seed, K.pick); sp['template'] = os.path.join(HERE, 'animkit', 'skills', 'sims', 'moment.html')
+    sp = specs.spec(mode, seed, K.pick)
+    w = os.environ.get('CQ_WINDOW'); t0 = float(w.split(',')[0]) if w else 23.0; t1 = float(w.split(',')[1]) if w else t0 + 13
+    if mode == 'trip': sp['dur'] = round(max(11.0, min(15.0, t1 - t0)), 2)        # the whole video is the trip scene
+    else: sp['template'] = os.path.join(HERE, 'animkit', 'skills', 'sims', 'moment.html')
     tmp = tempfile.mkdtemp(prefix='mo-'); intro = os.path.join(tmp, 'intro.mp4'); sp['out'] = intro
     sj = os.path.join(tmp, 'intro.json'); json.dump(sp, open(sj, 'w'), ensure_ascii=False)
     env = dict(os.environ)
     if not env.get('HYPERFRAMES_BROWSER_PATH') and shutil.which('google-chrome'): env['HYPERFRAMES_BROWSER_PATH'] = shutil.which('google-chrome')
-    r = subprocess.run([sys.executable, os.path.join(HERE, 'animkit', 'skills', 'sims', 'build.py'), sj], env=env, capture_output=True, text=True)
-    if not os.path.exists(intro): sys.exit('moment intro failed:\n' + r.stdout[-2000:] + r.stderr[-2000:])
+    build = 'build_trip.py' if mode == 'trip' else 'build.py'
+    r = subprocess.run([sys.executable, os.path.join(HERE, 'animkit', 'skills', 'sims', build), sj], env=env, capture_output=True, text=True)
+    if not os.path.exists(intro): sys.exit('moment scene failed:\n' + r.stdout[-2000:] + r.stderr[-2000:])
+    if mode == 'trip':
+        # one scene: the song muffled (through a wall) until the hit lands at 1.75 s, then in full
+        af = "lowpass=f=420:enable='lt(t,1.75)',volume=0.45:enable='lt(t,1.75)',afade=t=in:d=0.3,afade=t=out:st=%.2f:d=0.6" % (dur(intro) - 0.6)
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', intro, '-ss', '%.3f' % t0, '-i', os.path.join(song_dir, 'master.ogg'), '-map', '0:v', '-map', '1:a',
+                            '-af', af, '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], capture_output=True, text=True)
+        if r.returncode: sys.exit('mux failed: ' + r.stderr[-800:])
+        rec = K.record(); rec['spec'] = {k: v for k, v in sp.items() if k not in ('out',)}
+        json.dump(dict(rec, plan=dict(t0=t0, t1=t0 + dur(out))), open(out[:-4] + '.json', 'w'), ensure_ascii=False)
+        shutil.rmtree(tmp, ignore_errors=True); print('done', out, rec['knobs']); return
     # the page's own visuals, on the same window of the song
     after = os.path.join(tmp, 'after.mp4'); env2 = dict(os.environ); env2.pop('CQ_KNOBS', None)
     r = subprocess.run([sys.executable, os.path.join(HERE, AFTER[mode]), song_dir, str(seed), after], env=env2, capture_output=True, text=True)
     if not os.path.exists(after): sys.exit('%s failed:\n%s' % (AFTER[mode], r.stderr[-2500:]))
     di = dur(intro)
-    w = os.environ.get('CQ_WINDOW'); t0 = float(w.split(',')[0]) if w else 23.0
     a0 = max(0.0, t0 - di + XF)
     # intro audio: the song before the window, muffled and low (heard through a wall); then the visuals' own audio in full
     fc = ('[0:v]fps=30,scale=1080:1920,setsar=1,format=yuv420p[v0];[1:v]fps=30,scale=1080:1920,setsar=1,format=yuv420p[v1];'

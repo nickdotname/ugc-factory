@@ -16,8 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {mode: trip, seeds: '1 2', song: talk}
-          - {mode: memory, seeds: '1 2', song: full-ride}
+          - {mode: trip, seeds: '1', song: talk}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,8 +31,12 @@ jobs:
       - name: render
         run: |
           mkdir -p out
+          if [ "${{ matrix.mode }}" = trip ]; then        # stills first: quick to look at
+            python3 studio/animkit/specs.py trip 1 > snap.json && python3 studio/animkit/skills/sims/build_trip.py snap.json --snap 0.6,2.2,3.5,5.5,7.0,7.8,9.0,10.5,12.0 2>&1 | tail -3
+            mkdir -p out/snaps && cp snap.snaps/*.png out/snaps/ 2>/dev/null || true
+          fi
           for s in ${{ matrix.seeds }}; do
-            CQ_MOMENT=${{ matrix.mode }} CQ_WINDOW=23,38 timeout 1500 python studio/moment_video.py studio/songs/${{ matrix.song }} $s out/${{ matrix.mode }}_$s.mp4 2>&1 | tail -5 || true
+            CQ_MOMENT=${{ matrix.mode }} CQ_WINDOW=23,36 timeout 1500 python studio/moment_video.py studio/songs/${{ matrix.song }} $s out/${{ matrix.mode }}_$s.mp4 2>&1 | tail -5 || true
           done
           ls -la out
       - name: publish to the anim-try-out branch
@@ -42,7 +45,7 @@ jobs:
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3 4 5 6; do
             rm -rf o && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o
-            mkdir -p o/moments && cp out/*.mp4 out/*.json o/moments/ && cd o && git add -A && git commit -qm "moment samples (${{ matrix.mode }})" && git push -q origin anim-try-out && cd .. && break
+            mkdir -p o/moments && cp out/*.mp4 out/*.json o/moments/ && { [ -d out/snaps ] && mkdir -p o/moments/snaps && cp out/snaps/* o/moments/snaps/ || true; } && cd o && git add -A && git commit -qm "moment samples (${{ matrix.mode }})" && git push -q origin anim-try-out && cd .. && break
             cd ..; sleep $((i * 7))
           done
   sample:
