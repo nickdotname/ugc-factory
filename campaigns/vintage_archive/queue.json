@@ -38,12 +38,22 @@
         "kw": "none"
       },
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "vintage_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-19T18:10:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "one film for every year, in order\n🎧 Won't Be the Same Again – @close__quarters #silentfilm #earlycinema #filmhistory #vintagefilm #publicdomain\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
