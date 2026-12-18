@@ -1,0 +1,1 @@
+{"knobs": {"skill": "map-route"}, "menu": {"skill": ["ps2", "sims", "map-route"]}, "weights": {}, "spec": {"destination": "Central Park", "minutes": 19, "distance": 1.0, "unit": "mi", "places": ["5th Av", "Bryant Park", "42nd St", "Central Park", "Hudson River"], "accent": "#8a4bf2", "seed": 490}, "plan": {"t0": 23.0, "t1": 30.0}}

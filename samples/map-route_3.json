@@ -1,0 +1,1 @@
+{"knobs": {"skill": "map-route"}, "menu": {"skill": ["ps2", "sims", "map-route"]}, "weights": {}, "spec": {"destination": "Barclays Center", "minutes": 17, "distance": 0.85, "unit": "mi", "places": ["7th Av", "Prospect Park", "Flatbush Av", "Grand Army Plaza", "Gowanus"], "accent": "#2f7cf6", "seed": 550}, "plan": {"t0": 23.0, "t1": 30.0}}
