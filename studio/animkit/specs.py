@@ -69,7 +69,7 @@ def spec(kind, seed, pick=None):
     r = random.Random('%s:%d' % (kind, seed))            # a string seed: neighbouring seeds give unrelated picks
     pk = pick or (lambda name, opts, rng: rng.choice(opts))
     if kind == 'home':
-        return dict(objective=pk('objective', HOME_OBJECTIVE, r), title=pk('title', HOME_TITLE, r), sub=pk('joke', HOME_SUB, r), shirt=r.choice(HOME_SHIRT), cap=r.choice(HOME_SHIRT))
+        return dict(objective=pk('objective', HOME_OBJECTIVE, r), title=pk('title', HOME_TITLE, r), sub=pk('joke', HOME_SUB, r), shirt=r.choice(HOME_SHIRT), cap=r.choice([c for c in HOME_SHIRT if c != HOME_SHIRT[0]] + ['#1a1a2a', '#e8e8e8']))
     if kind == 'trip':
         place = pk('place', sorted(TRIP_PLACES), r); own, say = TRIP_PLACES[place]
         bank = own or TRIP_LINES

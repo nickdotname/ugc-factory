@@ -510,10 +510,14 @@ const HOME = HOUSES.reduce((a, g) => Math.abs(g.position.z - ZH) + (g.position.x
 // trees, mailboxes, a hoop, a parked car
 const tb = new Build(); for (let z = 2; z > -126; z -= rr(7, 11)) for (const s of [-1, 1]) { const x = s * rr(6.2, 7.2); tb.ink('#5a4030').at(x, 0, z).tube(.18, .14, 2.4, 6); tb.ink(['#3f6a34', '#4c7a3a', '#5a6a30'][(z | 0) % 3 & 3] || '#3f6a34').at(x, 3.4, z).ball(rr(1.5, 2.1), rr(1.4, 1.9), rr(1.5, 2.1), 8, 6); } tb.at(0, 0, 0).mesh(plain, scene);
 const mb = new Build(); for (let z = 6; z > -126; z -= 12) { mb.ink('#4a4a5a').box(.08, 1.1, .08, 5.8, .55, z + 2).ink('#2a5aa0').box(.45, .32, .6, 5.8, 1.2, z + 2); } mb.mesh(plain, scene);
-for (const [x, z, p] of [[-2.6, -18, '#8a3a3a'], [2.6, -64, '#3a5a8a'], [-2.6, -92, '#d8d0b8']]) { const c = car({ paint: p, lights: 0 }, scene); c.g.position.set(x, 0, z); c.g.rotation.y = x < 0 ? 0 : Math.PI; }
+for (const [x, z, p] of [[-2.6, -96, '#8a3a3a'], [2.6, -110, '#3a5a8a'], [-2.6, 2, '#d8d0b8']]) { const c = car({ paint: p, lights: 0 }, scene); c.g.position.set(x, 0, z); c.g.rotation.y = x < 0 ? 0 : Math.PI; }
 // the streetlights: off until TL, then they flicker on one after another, far to near
 const LIGHTS = []; for (let i = 0; i < 12; i++) { const z = -126 + i * 11, s = i % 2 ? 1 : -1; streetLamp(scene, [], s * 4.9, z, s > 0 ? Math.PI : 0); LIGHTS.push({ x: s * 4.9 - s * 1.62, y: 6.72, z, on: TL + i * .09 + hash(i, 3) * .08 }); }      // far end first, rolling towards us
 const porch = { x: HOME.position.x - 3.4, y: 2.6, z: HOME.position.z };
+const bulbM = new THREE.MeshBasicMaterial({ color: new THREE.Color(4, 2.6, 1.2) }), poolM = new THREE.MeshBasicMaterial({ color: new THREE.Color(1, .55, .2), transparent: true, opacity: .0, blending: THREE.AdditiveBlending, depthWrite: false });
+for (const L of LIGHTS) { L.bulb = new THREE.Mesh(new THREE.SphereGeometry(.32, 12, 8), bulbM); L.bulb.position.set(L.x, L.y - .12, L.z); scene.add(L.bulb); L.pm = poolM.clone(); L.pool = new THREE.Mesh(new THREE.CircleGeometry(4.2, 28), L.pm); L.pool.rotation.x = -Math.PI / 2; L.pool.position.set(L.x, .03, L.z); scene.add(L.pool); }
+const porchBulb = new THREE.Mesh(new THREE.SphereGeometry(.26, 12, 8), bulbM); porchBulb.position.set(porch.x, porch.y, porch.z); scene.add(porchBulb);
+const flyM = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 3, .6) }), flyGeo = new THREE.SphereGeometry(.06, 6, 4);
 // the kid: a cap, a backpack, a little smaller than a grown-up
 const kid = person({ size: .78, top: SPEC.shirt || '#d84a3a', pants: '#3a4a7a', hair: '#4a2a18', style: 'cap', cap: SPEC.cap || '#2a5ab0', skin: '#e8b48c', moods: ['calm', 'focus', 'smug'] }, scene);
 new Build().ink('#2a6a4a').box(.42, .5, .2, 0, 1.2, -.22).mesh(plain, kid.torso);
@@ -522,6 +526,7 @@ const sky = new Sprites(600, scene);
 const pals = [['#3aa86a', '#2a2a2a', -1.8, -7], ['#e8c83a', '#6a3a1a', 2.6, -12]].map(([top, hair, dx, dz], i) => ({ p: person({ size: .76, top, hair, pants: '#4a4a6a', skin: i ? '#c08a64' : '#f0c8a0', moods: ['focus'] }, scene), dx, dz, i }));
 const mom = person({ top: '#c86a8a', hair: '#5a3a2a', style: 'bun', pants: '#5a5a7a', moods: ['smug'] }, scene); mom.g.visible = false;
 const FLIES = [...Array(70)].map((_, i) => ({ x: (i % 2 ? 1 : -1) * rr(6, 12), z: rr(ZH - 30, ZH + 6), y: rr(.4, 1.6), ph: rr(0, 6.3), sp: rr(.6, 1.4) }));
+FLIES.forEach((f) => { f.m = new THREE.Mesh(flyGeo, flyM); scene.add(f.m); });
 const ROADS = [[0, -140, 0, 20, 7], [-40, -60, 40, -60, 6]];
 const objective = document.createElement('div'); objective.className = 'serif'; objective.style.cssText = 'position:absolute;left:60px;top:250px;width:960px;text-align:center;font-size:54px;white-space:normal;line-height:1.15'; objective.textContent = SPEC.objective; $('hud').appendChild(objective);
 const clock = document.createElement('div'); clock.className = 'serif'; clock.style.cssText = 'position:absolute;right:76px;top:120px;font-size:64px;color:#fff'; $('hud').appendChild(clock);
@@ -536,8 +541,9 @@ function pose(t) {
   // dusk turns to evening as the lights come on, so they pop
   const dk = 1 - .45 * smooth(TL - 1.5, TL + .6, t); G.uAmbT.value.set(.62 * dk, .42 * dk, .52 * dk); G.uAmbB.value.set(.26 * dk, .2 * dk, .24 * dk); G.uKeyC.value.set(1.25 * dk * dk, .72 * dk * dk, .48 * dk * dk);
   sky.begin();
-  for (const L of LIGHTS) { const a = t - L.on; if (a < 0) continue; const fl = a < .35 ? (mod(a * 17, 1) < .5 ? 1 : .15) : 1; sky.put(1, L.x, L.y, L.z, 4.2 * fl, 1, .62, .26, 1 * fl, { add: 1 }); sky.put(1, L.x, L.y, L.z, 1.1, 1, .92, .72, 1 * fl, { add: 1 }); sky.put(1, L.x, .25, L.z, 9 * fl, 1, .58, .22, .34 * fl, { add: 1 }); }
-  for (const f of FLIES) { const a = t - (TL - 2.5) - f.ph * .2; if (a < 0) continue; const b = Math.max(0, Math.sin(t * f.sp * 3 + f.ph)); sky.put(1, f.x + .3 * Math.sin(t * f.sp + f.ph), f.y + .2 * Math.sin(t * 1.3 * f.sp + f.ph), f.z, .35, .85, 1, .35, .9 * b * Math.min(1, a), { add: 1 }); }
+  for (const L of LIGHTS) { const a = t - L.on, fl0 = a < 0 ? 0 : a < .35 ? (mod(a * 17, 1) < .5 ? 1 : .15) : 1; L.bulb.visible = fl0 > .5; L.pm.opacity = .5 * fl0; if (a < 0) continue; const fl = a < .35 ? (mod(a * 17, 1) < .5 ? 1 : .15) : 1; sky.put(1, L.x, L.y, L.z, 4.2 * fl, 1, .62, .26, 1 * fl, { add: 1 }); sky.put(1, L.x, L.y, L.z, 1.1, 1, .92, .72, 1 * fl, { add: 1 }); sky.put(1, L.x, .25, L.z, 9 * fl, 1, .58, .22, .34 * fl, { add: 1 }); }
+  for (const f of FLIES) { const a = t - (TL - 2.5) - f.ph * .2, b0 = Math.max(0, Math.sin(t * f.sp * 3 + f.ph)); f.m.visible = a > 0 && b0 > .35; f.m.position.set(f.x + .3 * Math.sin(t * f.sp + f.ph), f.y + .2 * Math.sin(t * 1.3 * f.sp + f.ph), f.z); if (a < 0) continue; const b = Math.max(0, Math.sin(t * f.sp * 3 + f.ph)); sky.put(1, f.x + .3 * Math.sin(t * f.sp + f.ph), f.y + .2 * Math.sin(t * 1.3 * f.sp + f.ph), f.z, .35, .85, 1, .35, .9 * b * Math.min(1, a), { add: 1 }); }
+  porchBulb.visible = t > TH - .15 && mod((t - TH) * 15, 1) < (t > TH + .15 ? 2 : .5);
   if (t > TH - .15) { const a = t - TH + .15, fl = a < .3 ? (mod(a * 15, 1) < .5 ? 1 : .2) : 1; sky.put(1, porch.x, porch.y, porch.z, 3.4 * fl, 1, .8, .45, 1 * fl, { add: 1 }); }
   sky.end();
   // camera: the game's follow view, low behind him; it swings round to see him reach the porch
