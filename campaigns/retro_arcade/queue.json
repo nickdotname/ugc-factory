@@ -1,59 +1,47 @@
 {
-  "generated_at": "2026-12-17T21:16:58.343516Z",
+  "generated_at": "2026-12-18T09:35:53.459623Z",
   "items": [
     {
-      "id": "e2755bef-b81c-45af-a276-c77a31b4f529",
-      "scheduled_for": "2026-12-17T18:20:00-05:00",
-      "rendered_at": "2026-12-17T21:16:58.343516Z",
-      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-17/e2755bef-b81c-45af-a276-c77a31b4f529.mp4",
-      "caption": "an empty level and a full soundtrack\n[ps2] [early 2000s] [liminal space] [retro aesthetic]\n🎧 Prologue: Before – @close__quarters #ps2aesthetic #ps2 #retrogaming #liminalspaces #y2k",
+      "id": "c2a47cf9-b587-43ca-b790-e424c3a81508",
+      "scheduled_for": "2026-12-18T12:50:00-05:00",
+      "rendered_at": "2026-12-18T09:35:53.459623Z",
+      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-18/c2a47cf9-b587-43ca-b790-e424c3a81508.mp4",
+      "caption": "the loading screen was the best part\n🎧 Prologue: Before – @close__quarters #ps2aesthetic #ps2 #retrogaming #liminalspaces #y2k",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_06.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.538,
-        "anchor_y": 0.636,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.328,
+        "anchor_y": 0.74,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
       "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 7500,
-      "posts": [
-        {
-          "account": "retro_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-3e9c80ff-9a8f-41b5-802d-b1d7254f5078",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T12:50:00-05:00"
-        }
-      ],
+      "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 2500,
+      "posts": [],
       "captions": {
-        "instagram": "an empty level and a full soundtrack\n[ps2] [early 2000s] [liminal space] [retro aesthetic]\n🎧 Prologue: Before – @close__quarters #ps2aesthetic #ps2 #retrogaming #liminalspaces #y2k\n\nPrologue: Before is out now. link in bio to stream it"
+        "instagram": "the loading screen was the best part\n🎧 Prologue: Before – @close__quarters #ps2aesthetic #ps2 #retrogaming #liminalspaces #y2k\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
