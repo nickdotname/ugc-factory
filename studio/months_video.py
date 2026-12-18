@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""algorithm.races, style `months` (2026-12-18, after Dylan's reference): PICK YOUR MONTH. 12 roaches, one a month,
+"""8bit.tests, style `months` (2026-12-18, after Dylan's reference): PICK YOUR MONTH. 12 roaches, one a month,
 race down a kitchen floor in low-poly 3D (studio/roachrace/render.py, the listen PS2 kit); 10 traps land on the beats
 and take 11 of them; the last one left is the winning month. A pixel-font HUD: racers left, what just happened to
 whom, the trap coming next, the twelve months crossed off one by one, and the winner.

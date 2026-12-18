@@ -171,7 +171,7 @@ VISUAL['brick'] = 'brick_video.py'    # retro.vibes.arcade (paused page): a pixe
 # 2026-12-16 (branch more-formats): new formats, paused targets until Dylan has seen the samples.
 VISUAL['portrait'] = 'portrait_video.py'  # fourier.reveal (2026-12-18 sample, paused): public-domain portraits drawn by 3..16,384 Fourier circles
 VISUAL['findit'] = 'findit_video.py'  # rotation.illusions (2026-12-18 sample, paused): find the odd blob face in a 9 x 11 grid
-VISUAL['months'] = 'months_video.py'  # algorithm.races (2026-12-18 sample, paused): pick your month, 12 roaches, 10 traps, 1 winner (Blender)
+VISUAL['months'] = 'months_video.py'  # 8bit.tests (2026-12-18 sample, paused): pick your month, 12 roaches, 10 traps, 1 winner (Blender)
 VISUAL['cs'] = 'cs_video.py'  # algorithm.races (live 2026-12-17): CS explainers drawn with cairo (studio/csviz/)
 VISUAL['race2'] = 'race2_video.py'  # algorithm.races: two newer races, pi (4 ways to 3.14159) and primes (trial division vs the sieve)
 VISUAL['hose'] = 'hose_video.py'    # rubberhose.radio: our own 1930s rubber-hose band (a drum and a horn player), drawn in code, on the beat

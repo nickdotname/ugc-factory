@@ -1,4 +1,4 @@
-"""studio/roachrace/sim.py (algorithm.races `months`): 10 traps take 11 roaches, one each but one taking two, on beats."""
+"""studio/roachrace/sim.py (8bit.tests `months`): 10 traps take 11 roaches, one each but one taking two, on beats."""
 import sys
 from pathlib import Path
 

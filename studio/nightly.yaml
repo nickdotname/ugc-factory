@@ -212,7 +212,7 @@ targets:
     experiment: true
     per_night: 1
     join: 20
-  - campaign: algo_races     # studio/months_video.py (Blender, studio/roachrace/): PICK YOUR MONTH, 12 roaches race a kitchen floor, 10 traps
+  - campaign: pixel_tests    # 8bit.tests (Dylan 2026-12-18: "the roaches should be 8bit tests"). studio/months_video.py (Blender, studio/roachrace/): PICK YOUR MONTH, 12 roaches race a kitchen floor, 10 traps
     style: months              # land on the beats, 1 month wins; pixel HUD. After Dylan's 2026-12-17 reference.
     paused: true               # 2026-12-18: sample sent; live once Dylan has seen it
     experiment: true

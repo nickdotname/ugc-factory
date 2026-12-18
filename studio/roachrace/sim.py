@@ -1,4 +1,4 @@
-"""The month race, decided before anything is drawn (style `months`, algorithm.races): 12 roaches, one a month, run
+"""The month race, decided before anything is drawn (style `months`, 8bit.tests): 12 roaches, one a month, run
 down a kitchen floor; 10 traps, each landing on a beat, take 11 of them (one trap takes two); the last one left wins.
 Pure Python: the Blender process (render.py) and the overlay (studio/months_video.py) both read the same plan.
 

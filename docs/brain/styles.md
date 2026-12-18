@@ -958,6 +958,6 @@ low-poly: Dylan rejected that look twice).
 
 `studio/findit_video.py` (`csviz/findit.py` through cs_video): 9 x 11 grid (A-I, 1-11) of glowing blob faces in five colours, all doing one thing, one doing it differently. Knob `ask`: chew (one chews with its mouth shut), blink (one never blinks), look (one looks the other way), sync (one bounces off the beat). Question on frame 0, a 10-count ring, reveal on beat 22: the rest dim, the odd one circled, "it's F7". The answer is in the video; no comment asks.
 
-## months (algorithm.races, sample 2026-12-18, paused)
+## months (8bit.tests, sample 2026-12-18, paused)
 
 `studio/months_video.py` + `studio/roachrace/` (sim.py: the race decided from the seed, traps on beats, one trap takes two; render.py: Blender with the listen PS2 kit, kitchen floor wood → tiles → wood, cabinets, crumbs and props, 12 roaches with tripod legs, traps: swatter, glue, vacuum, mousetrap, rolling pin, rolling orange, toast, bug spray, glass, cat paw; label positions streamed per frame). 64 beats, 540x960 rendered, nearest-scaled, pixel-font HUD from listen_video.ptext. Knob `winner` (the month).
