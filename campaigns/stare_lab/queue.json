@@ -840,9 +840,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f324aea8-81d2-47b3-a311-2fafc5aedc8e",
           "last_error": null,
           "scheduled_for": "2026-12-18T21:47:00-05:00"
         }
@@ -851,7 +851,7 @@
         "instagram": "your eyes guessed. the numbers didn't\njastrow illusion · size illusion · optical illusion · perception\n🎧 Passage (Waiting) – @close__quarters #opticalillusion #illusion #perception #brain #geometry\n\nPassage (Waiting) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
