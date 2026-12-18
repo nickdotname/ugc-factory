@@ -40,9 +40,9 @@
         {
           "account": "glitch_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-00fd957c-555f-4187-a12b-d57f138f8088",
           "last_error": null,
           "scheduled_for": "2026-12-18T12:38:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "NASA's footage or our own, melted on the cut\n🎧 Talk – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
