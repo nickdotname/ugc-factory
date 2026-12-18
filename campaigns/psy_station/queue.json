@@ -262,9 +262,9 @@
         {
           "account": "psychedelic_station_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ab024cd7-45c4-4c9c-8822-2cb97061576b",
           "last_error": null,
           "scheduled_for": "2026-12-20T12:23:00-05:00"
         }
@@ -273,7 +273,7 @@
         "instagram": "turn the sound up and see if your eyes can find the beat\n🎧 Recess (Rewind) – @close__quarters #psychedelicart #generativeart #visualizer #audioreactive #creativecoding\n\nRecess (Rewind) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
