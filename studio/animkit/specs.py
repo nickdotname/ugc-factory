@@ -37,14 +37,18 @@ NYC_AREAS = {
 ACCENT = ['#2f7cf6', '#e0463c', '#0bb07b', '#f2a20c', '#8a4bf2', '#ff5aa8']
 
 
-def spec(kind, seed):
+def spec(kind, seed, pick=None):
+    """pick(name, options, rng) chooses (the renderer passes knobs.pick, so the words are recorded and learnable)."""
     r = random.Random('%s:%d' % (kind, seed))            # a string seed: neighbouring seeds give unrelated picks
+    pk = pick or (lambda name, opts, rng: rng.choice(opts))
     if kind == 'ps2':
-        return dict(title=r.choice(PS2_TITLE), sub=r.choice(PS2_SUB), prompt=r.choice(PS2_PROMPT), plate=r.choice(PS2_PLATE),
+        return dict(title=pk('title', PS2_TITLE, r), sub=pk('joke', PS2_SUB, r), prompt=pk('prompt', PS2_PROMPT, r), plate=r.choice(PS2_PLATE),
                     car=r.choice(PS2_CAR), cardigan=r.choice(PS2_CARDIGAN), stars=r.randint(3, 5))
     if kind == 'sims':
-        return dict(lines=list(r.choice(SIMS_LINES)), needs=r.choice(SIMS_NEEDS), wallpaper=r.choice(SIMS_PAPER), shirt=r.choice(SIMS_SHIRT), gem=False)
-    area = r.choice(sorted(NYC_AREAS)); places, dests = NYC_AREAS[area]; d, m, mi = r.choice(dests)
+        line = pk('message', [a + ' / ' + b for a, b in SIMS_LINES], r).split(' / ')
+        return dict(lines=line, needs=r.choice(SIMS_NEEDS), wallpaper=pk('wallpaper', SIMS_PAPER, r), shirt=r.choice(SIMS_SHIRT), gem=False)
+    area = pk('area', sorted(NYC_AREAS), r); places, dests = NYC_AREAS[area]
+    d, m, mi = dests[[x[0] for x in dests].index(pk('place', [x[0] for x in dests], r))]
     return dict(destination=d, minutes=m, distance=mi, unit='mi', places=places, accent=r.choice(ACCENT), seed=r.randint(1, 999))
 
 

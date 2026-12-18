@@ -12,16 +12,20 @@ sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, 'animkit'))
 import knobs as K
 import specs
 
-SKILLS = ['ps2', 'sims', 'map-route']
+SKILLS = [s for s in os.environ.get('CQ_AK_SKILLS', 'ps2,sims,map-route').split(',') if s]   # the wrappers narrow it per page
 HOLD = {'ps2': 2.6, 'sims': 2.6, 'map-route': 3.0}            # the scenes are ~4 s; hold the ending so the reel breathes
-FONT = os.path.join(HERE, '..', 'fonts', 'Inter-Medium.otf')
+FONT = os.path.join(HERE, '..', 'fonts', 'Inter-Medium.otf'); BOLD = os.path.join(HERE, '..', 'fonts', 'Inter-ExtraBold.otf')
+HOOKS = ['pov: you\'re {m} min from {d}', 'your walk to {d}', '{d}, {m} minutes', 'new york in {m} minutes', '']
 
 
 def main():
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3])
     rng = random.Random(seed * 31 + 7)
     skill = K.pick('skill', SKILLS, rng)
-    sp = specs.spec(skill, seed); sp['hold'] = HOLD[skill]
+    sp = specs.spec(skill, seed, K.pick); sp['hold'] = HOLD[skill]
+    hook = ''
+    if skill == 'map-route':                      # a line that makes the map a moment, not just a map (learnable, incl. none)
+        hook = K.pick('hook', HOOKS, rng).format(d=sp['destination'], m=sp['minutes'])
     tmp = tempfile.mkdtemp(prefix='ak-'); raw = os.path.join(tmp, 'scene.mp4'); sp['out'] = raw
     sj = os.path.join(tmp, 'scene.json'); json.dump(sp, open(sj, 'w'), ensure_ascii=False)
     env = dict(os.environ)
@@ -35,6 +39,10 @@ def main():
     credit = credit.replace("'", '\u2019').replace(':', '\\:')
     vf = ("scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,"
           "drawtext=fontfile=%s:text='%s':fontcolor=white@0.8:fontsize=28:x=(w-tw)/2:y=h-130:shadowcolor=black@0.6:shadowx=2:shadowy=2" % (FONT, credit))
+    if hook:
+        hk = hook.replace("'", '\u2019').replace(':', '\\:').replace(',', '\\,')
+        vf += (",drawtext=fontfile=%s:text='%s':fontcolor=white:fontsize=%d:x=(w-tw)/2:y=1480:borderw=7:bordercolor=black:enable='gte(t,0.15)'"
+               % (BOLD, hk, 72 if len(hook) <= 24 else 58))
     af = 'afade=t=in:d=0.03,afade=t=out:st=%.2f:d=0.6' % max(0.0, dur - 0.6)
     r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-ss', '%.3f' % t0, '-t', '%.3f' % dur, '-i', os.path.join(song_dir, 'master.ogg'),
                         '-map', '0:v', '-map', '1:a', '-vf', vf, '-af', af, '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', '-pix_fmt', 'yuv420p',

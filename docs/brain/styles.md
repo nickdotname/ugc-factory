@@ -949,3 +949,7 @@ low-poly: Dylan rejected that look twice).
 ## familiar (retro.vibes.arcade, live 2026-12-17)
 
 `studio/familiar_video.py` (Blender via the listen kit, `studio/listen/rooms.py` `Rooftop`): one held, slowly drifting PS2 shot of someone sitting on a rooftop ledge, back to us, over a generic skyline at dusk or night; plain song; one small nostalgia line mid-frame ("this feels familiar..."). Knobs: set, light, line. Dylan (2026-12-17): good enough to post, keep improving: more places (mall atrium, cul-de-sac at dusk, boardwalk, empty arcade, CRT bedroom), better backgrounds and characters, more animation.
+
+
+## arcade3d / nycroute (studio/animkit_video.py)
+Short 3D game-style scenes from open-source templates (MIT, artemnovitckii/claude-animation-skills) vendored in `studio/animkit/`: HyperFrames drives three.js + GSAP in the runner's Chrome (`bash studio/animkit/setup.sh`). `arcade3d` (retro.vibes.arcade) = `ps2` (a grandma getaway chase) or `sims` (a kitchen fire); `nycroute` (nyc.daily.aesthetic) = `map-route`. Words, places and hooks come from `studio/animkit/specs.py` and go through knobs (`skill`, `title`, `joke`, `prompt`, `message`, `wallpaper`, `area`, `place`, `hook`), so the learner sorts them. Rules: our own titles (never the real game's), the life-sim crystal hidden (`gem: false`). Samples: `anim_try.yml` on the `anim-try` branch → branch `anim-try-out`.
