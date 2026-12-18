@@ -40,9 +40,9 @@
         {
           "account": "retro_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-cb713c28-3cf5-4203-a6dc-1b85fdc4ff18",
           "last_error": null,
           "scheduled_for": "2026-12-18T15:35:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "the loading screen was the best part\n🎧 Prologue: Before – @close__quarters #ps2aesthetic #ps2 #retrogaming #liminalspaces #y2k\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
