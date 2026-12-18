@@ -152,9 +152,9 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-cbec6182-db63-4cdf-92e3-d679930e1ca6",
           "last_error": null,
           "scheduled_for": "2026-12-18T15:45:00-05:00"
         }
@@ -163,7 +163,7 @@
         "instagram": "The Blue Marble (1972), Apollo 17, in ASCII\nNASA's photograph set in letters by code, the code is underneath\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
