@@ -71,7 +71,7 @@ posting:
   fan_out: true
   # Both switches are ON so nothing can post until you have looked at a
   # sample. To go live: paused -> false, then dry_run -> false.
-  paused: true                 # PAUSED docs/brain/reviews/2026-11-26: merge into crying.in.trader.joes or make it the clean mixed-signals page first
+  paused: false                # 2026-12-18: back with trial reels (Dylan: "situation notes unlocked trials"); paused 2026-11-26 for weak reach
   dry_run: false
 
 video:
