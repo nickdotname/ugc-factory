@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T21:17:46.901630Z",
+  "generated_at": "2026-12-18T09:34:27.161244Z",
   "items": [
     {
       "id": "0e2a6731-675b-4d4b-8584-18103a843036",
@@ -1068,61 +1068,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "dd440bfb-7afc-4a04-aaf3-47dc10f855da",
-      "scheduled_for": "2026-12-18T14:03:20-05:00",
-      "rendered_at": "2026-12-17T20:19:20.459158Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-17/dd440bfb-7afc-4a04-aaf3-47dc10f855da.mp4",
-      "caption": "side A, in ASCII\nabout fifty lines of numpy, running under the picture\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
-      "title": null,
-      "parts": {
-        "hook": "hook_16.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.289,
-        "anchor_y": 0.354,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-4095fc05-84e0-4857-bbcd-0c4fabcfc2db",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T14:03:20-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "side A, in ASCII\nabout fifty lines of numpy, running under the picture\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nNotta Problem is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
