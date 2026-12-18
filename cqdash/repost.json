@@ -26,6 +26,18 @@
    "saves": 15
   },
   {
+   "handle": "ascii.terminal.dreams",
+   "song": "Won't Be the Same Again",
+   "style": "ascii",
+   "what": "galaxy",
+   "posted": "2026-12-18T02:27:56.134343Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-14/5a05ec7f-a631-47f9-99f7-460640ae613b.mp4",
+   "score": 76.3,
+   "views": 835,
+   "shares": 3,
+   "saves": 11
+  },
+  {
    "handle": "tiny.code.loops",
    "song": "Suspended",
    "style": "tinycode",
@@ -63,25 +75,13 @@
   },
   {
    "handle": "ascii.terminal.dreams",
-   "song": "Won't Be the Same Again",
-   "style": "ascii",
-   "what": "galaxy",
-   "posted": "2026-12-18T02:27:56.134343Z",
-   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-14/5a05ec7f-a631-47f9-99f7-460640ae613b.mp4",
-   "score": 50.5,
-   "views": 645,
-   "shares": 1,
-   "saves": 9
-  },
-  {
-   "handle": "ascii.terminal.dreams",
    "song": "Evil Close Quarters",
    "style": "cover_ascii",
    "what": "spill",
    "posted": "2026-12-17T19:17:02.616465Z",
    "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-16/e28762fd-eabf-4694-acc5-8af5e5113f75.mp4",
    "score": 45.5,
-   "views": 1749,
+   "views": 1755,
    "shares": 1,
    "saves": 5
   },
