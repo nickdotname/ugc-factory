@@ -6,12 +6,12 @@ against trials). A verdict needs 5 posts: winning is 1.3x the others or better, 
 
 | page | style | lane | posts | median views | others | ratio | sends/1k | verdict |
 |---|---|---|---|---|---|---|---|---|
-| ascii_art | ascii | normal | 77 | 213.0 | 394.0 | 0.54x | 2.38 | **losing** |
-| ascii_art | cover_ascii (new) | normal | 21 | 394.0 | 213.0 | 1.85x | 2.06 | **winning** |
-| ascii_art | sides (new) | normal | 1 | 399.0 | 303.5 | 1.31x | 0.0 | **running** |
+| ascii_art | ascii | normal | 77 | 213.0 | 398.0 | 0.54x | 2.38 | **losing** |
+| ascii_art | cover_ascii (new) | normal | 21 | 398.0 | 213.0 | 1.87x | 2.05 | **winning** |
+| ascii_art | sides (new) | normal | 1 | 406.0 | 305.5 | 1.33x | 0.0 | **running** |
 | ascii_cinema | cinema | normal | 37 | 91.0 | 127.0 | 0.72x | 0.45 | **level** |
 | ascii_cinema | cover (new) | normal | 15 | 127.0 | 91.0 | 1.40x | 0.0 | **winning** |
-| ascii_cinema | sides (new) | normal | 1 | 126.0 | 109.0 | 1.16x | 0.0 | **running** |
+| ascii_cinema | sides (new) | normal | 1 | 127.0 | 109.0 | 1.17x | 0.0 | **running** |
 | circle_atlas | reveal | normal | 39 | 175.0 | None | - | 0.24 | **running** |
 | cq_band | band | normal | 37 | 104.0 | 114.0 | 0.91x | 2.91 | **level** |
 | cq_band | cover_band (new) | normal | 3 | 117.0 | 112.0 | 1.04x | 0.0 | **running** |
@@ -27,20 +27,20 @@ against trials). A verdict needs 5 posts: winning is 1.3x the others or better, 
 | illusions | depth (new) | normal | 2 | 1649.0 | 1757.0 | 0.94x | 0.0 | **running** |
 | illusions | illusion | normal | 113 | 1757.0 | 1649.0 | 1.07x | 0.24 | **level** |
 | illusions | lift (new) | normal | 1 | 1673.0 | 1703.0 | 0.98x | 0.0 | **running** |
-| illusions | sides (new) | normal | 1 | 175.0 | 1703.0 | 0.10x | 0.0 | **running** |
-| nick_studio | type | normal | 30 | 26.0 | None | - | 1.11 | **running** |
-| nostalgia | dream (new) | normal | 8 | 45.5 | 29.0 | 1.57x | 0.0 | **winning** |
-| nostalgia | liminal | normal | 39 | 29.0 | 45.5 | 0.64x | 0.14 | **level** |
+| illusions | sides (new) | normal | 1 | 176.0 | 1703.0 | 0.10x | 0.0 | **running** |
+| nick_studio | type | normal | 31 | 25.0 | None | - | 1.08 | **running** |
+| nostalgia | dream (new) | normal | 8 | 46.0 | 29.0 | 1.59x | 0.0 | **winning** |
+| nostalgia | liminal | normal | 39 | 29.0 | 46.0 | 0.63x | 0.14 | **level** |
 | nyc_daily | nyc | normal | 44 | 90.0 | None | - | 0.76 | **running** |
-| petri_dish | alife | normal | 33 | 198.0 | 2563.0 | 0.08x | 0.95 | **losing** |
-| petri_dish | ebru (new) | normal | 1 | 267.0 | 1380.5 | 0.19x | 0.0 | **running** |
-| petri_dish | satisfy (new) | normal | 47 | 2563.0 | 198.0 | 12.94x | 0.01 | **winning** |
-| petri_dish | turing (new) | normal | 1 | 361.0 | 1380.5 | 0.26x | 0.0 | **running** |
+| petri_dish | alife | normal | 33 | 198.0 | 2565.0 | 0.08x | 0.95 | **losing** |
+| petri_dish | ebru (new) | normal | 1 | 267.0 | 1381.5 | 0.19x | 0.0 | **running** |
+| petri_dish | satisfy (new) | normal | 47 | 2565.0 | 198.0 | 12.95x | 0.01 | **winning** |
+| petri_dish | turing (new) | normal | 1 | 361.0 | 1381.5 | 0.26x | 0.0 | **running** |
 | physics_sims | fluid | normal | 65 | 165.0 | 167.75 | 0.98x | 0.92 | **level** |
 | physics_sims | marble (new) | normal | 3 | 152.0 | 174.25 | 0.87x | 0.0 | **running** |
 | physics_sims | physics | normal | 32 | 183.5 | 158.5 | 1.16x | 1.4 | **level** |
 | physics_sims | smoke (new) | normal | 2 | 128.5 | 174.25 | 0.74x | 0.0 | **running** |
-| physics_sims | stopit | normal | 20 | 218.5 | 158.5 | 1.38x | 0.4 | **winning** |
+| physics_sims | stopit | normal | 20 | 220.0 | 158.5 | 1.39x | 0.4 | **winning** |
 | psy_station | collage | normal | 12 | 78.0 | 45.0 | 1.73x | 3.62 | **winning** |
 | psy_station | psy | normal | 65 | 45.0 | 78.0 | 0.58x | 9.05 | **losing** |
 | retro_arcade | retro | normal | 18 | 60.0 | None | - | 0.0 | **running** |

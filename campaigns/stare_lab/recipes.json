@@ -2495,6 +2495,256 @@
    },
    "lyrics_proven": false,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "suspended",
+   "file": "suspended_s06_stare_118832.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "stare",
+   "seed": 118832,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "beach",
+    "hold": "short",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_stare_951426.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "stare",
+   "seed": 951426,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "colour",
+    "scene": "sunset",
+    "hold": "short",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_hue_696313.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "hue",
+   "seed": 696313,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "munker",
+    "set": "rc_pink",
+    "page": "dark",
+    "flip": "false",
+    "shape": "sphere",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "prologue",
+   "file": "prologue_s05_hue_989383.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "hue",
+   "seed": 989383,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "bezold",
+    "set": "emerald",
+    "page": "light",
+    "flip": "true",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_hue_393108.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "hue",
+   "seed": 393108,
+   "window": [
+    181.34,
+    224.45
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "confetti",
+    "set": "yb_grey",
+    "page": "dark",
+    "flip": "false",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.11,
+    "drums": 0.1,
+    "bass": 0.42,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_measure_184010.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "measure",
+   "seed": 184010,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "hering",
+    "palette": "blueprint",
+    "flip": "false",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "prologue",
+   "file": "prologue_s06_measure_377218.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "measure",
+   "seed": 377218,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "mullerlyer",
+    "palette": "blueprint",
+    "flip": "false",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s02_measure_135416.mp4",
+   "song": "passage-waiting",
+   "section": "s02",
+   "style": "measure",
+   "seed": 135416,
+   "window": [
+    21.18,
+    39.81
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "jastrow",
+    "palette": "chalk",
+    "flip": "false",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.81,
+    "bass": 0.73,
+    "other": 0.75
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
   }
  ],
  "odds": {
@@ -2583,9 +2833,9 @@
     "munker"
    ],
    "set": [
-    "cobalt",
-    "crimson",
-    "emerald"
+    "gm_grey",
+    "rc_grey",
+    "yb_grey"
    ],
    "page": [
     "dark",
