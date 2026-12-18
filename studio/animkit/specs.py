@@ -38,7 +38,7 @@ ACCENT = ['#2f7cf6', '#e0463c', '#0bb07b', '#f2a20c', '#8a4bf2', '#ff5aa8']
 
 
 def spec(kind, seed):
-    r = random.Random(seed * 7919 + {'ps2': 1, 'sims': 2, 'map-route': 3}[kind])
+    r = random.Random('%s:%d' % (kind, seed))            # a string seed: neighbouring seeds give unrelated picks
     if kind == 'ps2':
         return dict(title=r.choice(PS2_TITLE), sub=r.choice(PS2_SUB), prompt=r.choice(PS2_PROMPT), plate=r.choice(PS2_PLATE),
                     car=r.choice(PS2_CAR), cardigan=r.choice(PS2_CARDIGAN), stars=r.randint(3, 5))
