@@ -207,12 +207,22 @@
       "first_comment": "track: Hair of the Dog. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-18T14:16:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "one of these is about to be embarrassed\n🎧 Hair of the Dog – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nlink in bio to stream Hair of the Dog"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -252,7 +262,17 @@
       "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the slow one is trying its best\n🎧 Evil Close Quarters – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Evil Close Quarters: link in bio"
       },
@@ -297,7 +317,17 @@
       "first_comment": "this one is set to Evil Close Quarters by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "every step lands on the beat\n🎧 Evil Close Quarters – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
