@@ -600,7 +600,17 @@
       "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 12500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the k in the code is the kick drum\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
@@ -645,12 +655,22 @@
       "first_comment": "track: Recess (Rewind). band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 10000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-18T16:35:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "a sketch in numpy, set to the album\n🎧 Recess (Rewind) – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -692,7 +712,17 @@
         "kw": "line"
       },
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "every frame is this program, run again\ncreative coding · generative art · python · numpy\n🎧 Prologue: Before – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Prologue: Before: link in bio"
       },
@@ -739,7 +769,17 @@
         "kw": "line"
       },
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "change one number and it's a different picture\ncode art · generative art · python art · math art\n🎧 Epilogue: Dismissal – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
@@ -786,7 +826,17 @@
         "kw": "line"
       },
       "cover_at_ms": 1500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a few lines of numpy, running to the beat\ncode art · generative art · python art · math art\n🎧 Evil Close Quarters – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Evil Close Quarters"
       },
@@ -833,7 +883,17 @@
         "kw": "line"
       },
       "cover_at_ms": 2000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a tiny program and a loud song\ncode art · generative art · python art · math art\n🎧 Talk – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nstream Talk: link in bio"
       },
@@ -880,7 +940,17 @@
         "kw": "none"
       },
       "cover_at_ms": 1500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "math you can watch\n🎧 Won't Be the Same Again – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
@@ -927,7 +997,17 @@
         "kw": "none"
       },
       "cover_at_ms": 8500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the code on top draws the picture below. live.\n🎧 Recess (Rewind) – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nlink in bio to stream Recess (Rewind)"
       },
@@ -974,7 +1054,17 @@
         "kw": "none"
       },
       "cover_at_ms": 2000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tinycode_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "a picture you could fit in a tweet\n🎧 Notta Problem – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nstream Notta Problem: link in bio"
       },
