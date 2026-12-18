@@ -213,6 +213,11 @@ targets:
     experiment: true
     per_night: 1
     join: 20
+  - campaign: psy_station      # studio/tripintro_video.py: a whole trip in the life-sim look (breathing room, tracers, form constants, a
+    style: tripintro           # chrysanthemum breakthrough, a neon dome with jester entities). Live 2026-12-18 (Dylan: "amazing and ready to be posted").
+    experiment: true
+    per_night: 2
+    join: 13                   # one 11-15 s scene; the song muffled until the hit
   - campaign: psy_station     # studio/harmo_video.py: a harmonograph drawn by damped pendulums on the beat
     style: harmo
     experiment: true

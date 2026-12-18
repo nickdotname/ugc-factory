@@ -23,6 +23,33 @@ SIMS_NEEDS = [['Hunger', 'Fun', 'Comfort', 'Energy'], ['Hunger', 'Hygiene', 'Soc
 SIMS_PAPER = ['teal', 'mustard', 'rose', 'sky']
 SIMS_SHIRT = ['#6a5136', '#2f5d8a', '#8a2f3c', '#3c7a4a', '#d8b45a', '#5a3c7a', '#e07a3a']
 
+# "moments" (studio/animkit/skills/sims/moment.html): the Sim at home, a game message, then the camera dives in
+TRIP_LINES = [('You take a huge hit', 'off to the DMT realm'), ('Fun +1000', 'reality: loading...'), ('Third eye: OPEN', 'please do not disturb'),
+              ('You close your eyes', 'and the room melts'), ('You hear colours', 'Fun: maxed out'), ('Reality -50', 'vibes +500'),
+              ('The walls breathe', 'just a little'), ('Leaving the body', 'back in 3 minutes'), ('Mind: expanding', 'please wait...'),
+              ('Ego: deleted', 'vibes: immaculate')]
+MEMORY_LINES = [("You're 9 again", 'summer break, 2004'), ('Memory unlocked', 'the first save file'), ('Saturday morning', 'cartoons, then this'),
+                ('Your old bedroom', 'the TV still warm'), ('Nostalgia +100', "it's 2003 again"), ("Mom's calling you", 'five more minutes'),
+                ('Back in 2005', 'no homework, all games'), ('The game you loved', 'the music you forgot')]
+HOME_OBJECTIVE = ['OBJECTIVE: get home before the streetlights come on', 'OBJECTIVE: be home in time for dinner',
+                  'OBJECTIVE: make it home before mom calls you in', 'OBJECTIVE: get home before your show starts',
+                  'OBJECTIVE: get home before it gets dark']
+HOME_TITLE = ['HOME IN TIME', 'JUST MADE IT', 'SAFE AT HOME', 'CURFEW BEATEN', 'DINNER TIME', 'LEVEL COMPLETE']
+HOME_SUB = ['mom made pizza bagels', 'the cartoons are still on', 'your save file is safe', 'it smells like dinner',
+            'summer 2004 never ended', 'five more minutes, please', 'the ice cream truck passed', 'no homework tonight']
+HOME_SHIRT = ['#d84a3a', '#3a7ad8', '#e8b83a', '#4aa86a', '#8a4ad8', '#e87a3a']
+# where the trip happens: the game message, and what the narrator says (setup, then the absurd moment at 3.1 s)
+TRIP_PLACES = {
+    'home': (None, ["you're tripping alone in your living room.", 'and the walls just started breathing.']),
+    'funeral': ([('You take a huge hit', "at grandma's funeral"), ('Mood: Inappropriate', 'grandma: awake?'), ('Respect -100', 'vibes +100')],
+                ["you're tripping at your grandma's funeral.", 'and grandma just sat up to say hi.']),
+    'classroom': ([('You take a huge hit', 'before the math test'), ('Focus -100', 'the board is breathing'), ('Pop quiz: NOW', 'reality: optional')],
+                  ["you're tripping in the middle of a math test.", 'and your teacher just started floating.']),
+    'dinner': ([('You take a huge hit', 'family dinner in 5 min'), ('Social -50', 'pass the potatoes'), ('Family dinner', 'the roast is staring')],
+               ["you're tripping at family dinner.", "and everyone's heads just started spinning."]),
+}
+MOMENT_NEEDS = {'trip': ['Fun', 'Vibes', 'Reality', 'Energy'], 'memory': ['Fun', 'Comfort', 'Summer', 'Energy']}
+
 # NYC trips: decorative street labels around the route, and a destination with a plausible walk/bike/ride time
 NYC_AREAS = {
     'williamsburg': (['Bedford Av', 'McCarren Park', 'N 7th St', 'Domino Park', 'East River'],
@@ -41,6 +68,17 @@ def spec(kind, seed, pick=None):
     """pick(name, options, rng) chooses (the renderer passes knobs.pick, so the words are recorded and learnable)."""
     r = random.Random('%s:%d' % (kind, seed))            # a string seed: neighbouring seeds give unrelated picks
     pk = pick or (lambda name, opts, rng: rng.choice(opts))
+    if kind == 'home':
+        return dict(objective=pk('objective', HOME_OBJECTIVE, r), title=pk('title', HOME_TITLE, r), sub=pk('joke', HOME_SUB, r), shirt=r.choice(HOME_SHIRT), cap=r.choice(HOME_SHIRT))
+    if kind == 'trip':
+        place = pk('place', sorted(TRIP_PLACES), r); own, say = TRIP_PLACES[place]
+        bank = own or TRIP_LINES
+        line = pk('message', [a + ' / ' + b for a, b in bank], r).split(' / ')
+        return dict(mode=kind, place=place, say=say, lines=line, needs=MOMENT_NEEDS[kind], wallpaper=pk('wallpaper', SIMS_PAPER, r), shirt=r.choice(SIMS_SHIRT), gem=False)
+    if kind in ('trip', 'memory'):
+        bank = TRIP_LINES if kind == 'trip' else MEMORY_LINES
+        line = pk('message', [a + ' / ' + b for a, b in bank], r).split(' / ')
+        return dict(mode=kind, lines=line, needs=MOMENT_NEEDS[kind], wallpaper=pk('wallpaper', SIMS_PAPER, r), shirt=r.choice(SIMS_SHIRT), gem=False)
     if kind == 'ps2':
         return dict(title=pk('title', PS2_TITLE, r), sub=pk('joke', PS2_SUB, r), prompt=pk('prompt', PS2_PROMPT, r), plate=r.choice(PS2_PLATE),
                     car=r.choice(PS2_CAR), cardigan=r.choice(PS2_CARDIGAN), stars=r.randint(3, 5))

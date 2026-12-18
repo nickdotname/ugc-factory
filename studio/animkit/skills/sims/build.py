@@ -12,7 +12,7 @@ sys.path.insert(0, str(HERE.parents[1] / 'kit'))
 import anim  # noqa: E402
 
 PAPERS = ('teal', 'mustard', 'rose', 'sky')
-DEFAULTS = {'gem': False, 'lines': ['New skill: Cooking', 'level 0'], 'needs': ['Hunger', 'Fun', 'Comfort', 'Energy'],
+DEFAULTS = {'gem': False, 'mode': 'trip', 'lines': ['New skill: Cooking', 'level 0'], 'needs': ['Hunger', 'Fun', 'Comfort', 'Energy'],
             'wallpaper': 'teal', 'shirt': '#6a5136'}
 
 
