@@ -323,9 +323,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e6a47150-22e2-408d-85ce-5f4acad3a7f2",
           "last_error": null,
           "scheduled_for": "2026-12-18T19:20:00-05:00"
         }
@@ -334,7 +334,7 @@
         "instagram": "no editing trick in the answer: a copy shifted by exactly one repeat cancels everything except the hidden shape\n🎧 Won't Be the Same Again – @close__quarters #magiceye #stereogram #opticalillusion #hiddenimage #3dart\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
