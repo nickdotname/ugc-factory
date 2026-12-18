@@ -3,22 +3,21 @@
 name: anim-try
 on:
   push:
-    branches: [anim-try, moments]
-    paths: ['.github/workflows/anim_try.yml', 'studio/animkit/**', 'studio/animkit_video.py', 'studio/moment_video.py']
+    branches: [anim-try, moments, nostalgia2]
+    paths: ['.github/workflows/anim_try.yml', 'studio/animkit/**', 'studio/animkit_video.py', 'studio/moment_video.py', 'studio/animkit/skills/**']
 permissions:
   contents: write
 jobs:
   moment:
-    if: github.ref_name == 'moments'
+    if: github.ref_name != 'anim-try'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {mode: trip, seeds: '11', song: talk}
-          - {mode: trip, seeds: '12', song: talk}
-          - {mode: trip, seeds: '14', song: talk}
+          - {mode: memory, seeds: '1', song: full-ride}
+          - {mode: memory, seeds: '2', song: talk}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
