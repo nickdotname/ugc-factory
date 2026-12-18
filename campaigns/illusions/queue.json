@@ -372,9 +372,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c01ade1f-b675-475c-a8f1-addc4c6549d0",
           "last_error": null,
           "scheduled_for": "2026-12-19T14:20:00-05:00"
         }
@@ -383,7 +383,7 @@
         "instagram": "your brain assumes things that touch in the picture touch in space. this one only touches in the picture\n🎧 Prologue: Before – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
