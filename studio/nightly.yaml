@@ -298,6 +298,12 @@ targets:
     style: math
     per_night: 0
     join: 30
+  - campaign: toon_edits    # the renamed rubberhose page, now math explainers (2026-12-18, Dylan: "use old math explainer videos in the meantime
+    style: math               # but we ultimately want ... higher quality 3D"): the 2D math renderer until math3d (studio/zd/ep_sphere.py) renders nightly
+    experiment: true
+    retire: {topic: [derivative]}
+    per_night: 2
+    join: 40
   - campaign: math_time     # Math In Time: math explainers moving to the music (topic and look are knobs)
     style: math
     paused: true               # 2026-11-27: @math.explainers was deleted; un-pause with the campaign when its new account exists
@@ -644,8 +650,8 @@ targets:
     per_night: 2
     join: 15
   - campaign: notes_date     # @situationship.notes
-    style: notes_date          # PAUSED 2026-11-26 (docs/brain/reviews/2026-11-26): merge into crying.in.trader.joes or make it the clean mixed-signals page first
-    paused: true
+    style: notes_date          # back 2026-12-18 (Dylan: "situation notes unlocked trials"); paused 2026-11-26 for weak reach
+    trial_share: 0.5           # half the cards go out as trial reels (to non-followers first)
     per_night: 2
     join: 12
     retire: {reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no beat reveal, no Remotion page)
