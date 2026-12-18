@@ -1,16 +1,16 @@
 # Repost by hand
 
-Yesterday's (2026-12-16, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
+Yesterday's (2026-12-17, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
 
 For each one you want: download the video (the link), post it from @close__quarters or @dylancantor23 as a **trial reel**, turn the clip's own sound to 0 and add the song from Instagram's music at the same part, so the reel carries the real track and its audio page. Caption: the song credit and up to 5 hashtags, no asks.
 
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | digital.petri.dish | Epilogue: Dismissal | 16621 | 0 | 0 | - | satisfy groove · scoop · mint | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-16/9e27968e-c409-4d2d-a810-5e878390c5bc.mp4) |
-| 2 | digital.petri.dish | Suspended | 14672 | 0 | 1 | - | satisfy groove · swirl · pink | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-16/fc812607-e733-4f3d-a93a-84867decf247.mp4) |
-| 3 | tiny.code.loops | Evil Close Quarters | 1635 | 2 | 24 | - | tinycode flow | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-16/c4799d62-a4ba-4daa-a593-793e8699e1ed.mp4) |
-| 4 | tiny.code.loops | Won't Be the Same Again | 593 | 3 | 8 | - | tinycode kaleido | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/f21d9435-80b4-4148-9e52-bffe33c214f3.mp4) |
-| 5 | tiny.code.loops | Recess (Rewind) | 1407 | 1 | 7 | - | tinycode voronoi | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-16/ca7687e2-e01f-483a-916b-b466331e2ae4.mp4) |
-| 6 | tiny.code.loops | Notta Problem | 1694 | 1 | 6 | - | tinycode sort | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-16/7733a396-2983-43b2-8585-369ad0050f4d.mp4) |
-| 7 | tiny.code.loops | Talk | 657 | 2 | 5 | - | tinycode rose | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-16/d6e804e9-73b9-4c24-b817-6468e93b87f4.mp4) |
-| 8 | eye.trick.lab | Suspended | 1732 | 1 | 3 | - | hue munker · yb_red | [mp4](https://factory.nickbenak.com/v/render-stare_lab-2026-12-16/2b36f1a4-95ba-460f-8e05-82d58339d888.mp4) |
+| 1 | tiny.code.loops | Notta Problem | 1151 | 3 | 15 | - | tinycode heart | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-17/08a8fafd-d837-4f91-930b-02e43c7b8b72.mp4) |
+| 2 | tiny.code.loops | Suspended | 1042 | 2 | 10 | - | tinycode metaballs | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-14/5685d162-8e49-4854-949b-3e5170aa21e4.mp4) |
+| 3 | tiny.code.loops | Suspended | 1034 | 0 | 10 | - | tinycode plasma | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/8c5b2977-aa2c-4da8-a6c8-9fac572d6cf8.mp4) |
+| 4 | ascii.terminal.dreams | Evil Close Quarters | 1731 | 1 | 5 | - | cover_ascii spill | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-16/e28762fd-eabf-4694-acc5-8af5e5113f75.mp4) |
+| 5 | tiny.code.loops | Passage (Waiting) | 239 | 2 | 3 | - | tinycode julia | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-17/e5f3f491-fd89-4d26-88e4-ce0486e1eb47.mp4) |
+| 6 | tiny.code.loops | Passage (Waiting) | 555 | 0 | 6 | - | tinycode seeds | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/715db4ea-7320-405a-af6d-fb25ce06304f.mp4) |
+| 7 | digital.petri.dish | Notta Problem | 2947 | 0 | 0 | - | satisfy groove · swirl · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-17/ee4cfb05-ce90-42d0-94c8-1a264772cf75.mp4) |
+| 8 | digital.petri.dish | Recess (Rewind) | 2386 | 0 | 1 | - | turing maze · ochre | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-16/11b8cbdf-021c-48f5-9bfe-8e9329fb6d05.mp4) |
