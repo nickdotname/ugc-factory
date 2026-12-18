@@ -10,6 +10,7 @@ import ast, os, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 VOICE = 'am_michael'
+DUCK, LUFS = -20.0, -12.0          # Dylan 2026-12-18: voice louder, music further down under it
 
 
 def caps_of(path):
@@ -51,7 +52,7 @@ def main():
         clips.append((wav, t + 0.05))
     song = os.path.join(tmp, 'song.wav')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vn', '-ac', '2', '-ar', '48000', song], check=True)
-    mixed = voice.mix(song, clips, os.path.join(tmp, 'mix.m4a'), duck_db=-10.0)
+    mixed = voice.mix(song, clips, os.path.join(tmp, 'mix.m4a'), duck_db=DUCK, lufs=LUFS)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-i', mixed, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
                     '-shortest', '-movflags', '+faststart', out], check=True)
     print('done', out, len(clips), 'lines')
