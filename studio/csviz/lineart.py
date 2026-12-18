@@ -40,9 +40,20 @@ def tour(cs):
     return order
 
 
+def from_drawing(png, n=32768):
+    """A clean line drawing (black lines on white, studio/csviz/faces/*.png) as one tour, like path()."""
+    g = cv2.imread(png, cv2.IMREAD_GRAYSCALE)
+    sk = skeletonize(g < 128)
+    return _tour_path(tour(strokes(sk)), n)
+
+
 def path(img, box, n=32768, **kw):
     sk, crop = lines(img, box, **kw)
-    cs = tour(strokes(sk))
+    z, J = _tour_path(tour(strokes(sk)), n)
+    return z, J, crop
+
+
+def _tour_path(cs, n):
     pts, hop = [], []
     for i, c in enumerate(cs):
         pts.append(c); hop.append(np.zeros(len(c), bool))
@@ -56,4 +67,4 @@ def path(img, box, n=32768, **kw):
     s = np.linspace(0, cum[-1], n, endpoint=False); idx = np.searchsorted(cum, s, side='right') - 1
     f = ((s - cum[idx]) / np.maximum(seg[idx], 1e-9))[:, None]
     Q = np.vstack([P, P[:1]]); out = Q[idx] + (Q[idx + 1] - Q[idx]) * f
-    return out[:, 0] + 1j * out[:, 1], J[idx % len(J)], crop
+    return out[:, 0] + 1j * out[:, 1], J[idx % len(J)]

@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-18: fourier.reveal `portrait` v2 (Dylan: "make it a guess the face ... tracing needs to be way improved"): GUESS WHO, 7 passes 3 .. 16,384, the name only at the end. Line art made once by studio/csviz/faceprep.py (Informative Drawings line model, MIT, + U2-Netp mask) into csviz/faces/; six faces (Van Gogh, Washington, Napoleon, Franklin, Lincoln, Jefferson) from a new art query list (studio/art/faces.json, art.yml input `queries`).
 - 2026-12-18: 8bit.tests `months` sample (paused): PICK YOUR MONTH, 12 low-poly roaches race a kitchen floor, 10 traps on the beats take 11, pixel HUD (racers left, log, trap banner, month board, winner). studio/roachrace/ (sim.py decides, render.py draws in Blender).
 - 2026-12-18: rotation.illusions `findit` sample (paused): find the odd blob face in a lettered grid (chew / blink / look / off-beat), countdown ring, answer shown at the end.
 - 2026-12-18: fourier.reveal `portrait` sample (paused): a public-domain portrait as one line (csviz/lineart.py), drawn by 3 .. 16,384 Fourier circles with x and y chains, the painting showing through at the end. One work so far (Van Gogh, AIC CC0); more need adding to csviz/portraits.json.

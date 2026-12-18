@@ -950,7 +950,7 @@ low-poly: Dylan rejected that look twice).
 
 `studio/familiar_video.py` (Blender via the listen kit, `studio/listen/rooms.py` `Rooftop`): one held, slowly drifting PS2 shot of someone sitting on a rooftop ledge, back to us, over a generic skyline at dusk or night; plain song; one small nostalgia line mid-frame ("this feels familiar..."). Knobs: set, light, line. Dylan (2026-12-17): good enough to post, keep improving: more places (mall atrium, cul-de-sac at dusk, boardwalk, empty arcade, CRT bedroom), better backgrounds and characters, more animation.
 
-## portrait (fourier.reveal, sample 2026-12-18, paused)
+## portrait (fourier.reveal, GUESS WHO, sample 2026-12-18, paused)
 
 `studio/portrait_video.py` (runs `studio/csviz/portrait.py` through cs_video's frame): a public-domain portrait from the art library, smoothed and line-traced into one closed path (`csviz/lineart.py`: median/bilateral/mean shift, difference of Gaussians, skeleton, nearest-stroke tour, 32,768 samples, pen lifts on the hops). Six passes of 3, 20, 128, 512, 4,096, 16,384 harmonics, x chain on top, y chain on the left, dashed lines to the pen, mathtext formula; at the end the painting shows through faintly with its name. Works: `csviz/portraits.json` (key, asset, crop to the head, optional `lines` overrides). Pointillist paintings trace noisily: prefer drawings, engravings, busts.
 

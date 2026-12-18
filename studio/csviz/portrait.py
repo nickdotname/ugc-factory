@@ -10,8 +10,8 @@ import cairocffi as cairo
 from core import *
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-STAGES = [3, 20, 128, 512, 4096, 16384]
-SPAN = 4.5                          # beats per pass
+STAGES = [3, 10, 30, 100, 400, 2000, 16384]
+SPAN = 3.8                          # beats per pass
 T0 = 1.0                            # the first pass starts on beat 1
 BOX = (190, 620, 1010, 1560)        # where the drawing sits
 NCIRC = 90                          # circles drawn per chain (the rest are too small to see; the pen uses all)
@@ -49,8 +49,9 @@ class Scene:
         works = json.load(open(os.path.join(HERE, 'portraits.json')))
         self.work = work or K.pick('work', [w['key'] for w in works], r)
         self.work = next(w for w in works if w['key'] == self.work) if isinstance(self.work, str) else self.work
-        img = picture(self.work)
-        z, self.jump, crop = lineart.path(img, self.work['crop'], **self.work.get('lines', {}))
+        face = os.path.join(HERE, 'faces', self.work['key'].replace(':', '_'))
+        z, self.jump = lineart.from_drawing(face + '.png')                 # line art made once by faceprep.py
+        crop = cv2.imread(face + '_crop.jpg')
         n = len(z)
         # fit the drawing into BOX
         x0, y0, x1, y1 = BOX; pmin = complex(z.real.min(), z.imag.min())
@@ -121,7 +122,7 @@ class Scene:
             c.save(); c.set_source_surface(s, *self.ghost_at); c.paint_with_alpha(0.16 * final); c.restore()
         # earlier passes stay behind faintly
         for j in range(k):
-            self.pen_line(c, self.curves[j], 1.0, orange, 0.10 + 0.04 * (j == k - 1), 1.6, j >= 3)
+            self.pen_line(c, self.curves[j], 1.0, orange, 0.08 + 0.05 * (j == k - 1), 1.6, j >= 3)
         pts = self.curves[k]; done = t if b < T0 + SPAN * len(STAGES) else 1.0
         if b < T0: done = 0.0
         self.pen_line(c, pts, done, orange, 0.95, 2.4 if k < 4 else 1.8, k >= 3)
@@ -141,12 +142,18 @@ class Scene:
         text(c, 'Harmonics', W / 2, 1640, 'tex', 34, C['grey'], cnt)
         text(c, '{:,}'.format(STAGES[k]), W / 2, 1706, 'tex', 72, orange, cnt, scale=0.85 + 0.15 * pop + 0.03 * kick)
         c.save(); c.set_source_surface(self.fsurf, 50, 60); c.paint_with_alpha(0.85 * (1 - final)); c.restore()
-        if b < T0 + SPAN * 1.2:
-            text(c, 'how many circles does it take', W / 2, 262, 'bold', 50, C['white'], 1 - smooth(ramp(b, T0 + SPAN, T0 + SPAN * 1.2)))
-            text(c, 'to draw a face?', W / 2, 330, 'bold', 50, (244, 138, 92), 1 - smooth(ramp(b, T0 + SPAN, T0 + SPAN * 1.2)))
+        q = 1 - final
+        text(c, 'GUESS WHO', W / 2, 250, 'bold', 76, C['white'], q, track=2, scale=1 + 0.02 * kick)
+        text(c, 'how many circles until you know?', W / 2, 330, 'semi', 38, orange, q)
+        if 3 <= k <= 5:
+            text(c, 'know it yet?', W / 2, 1560, 'semi', 34, C['grey'], q * smooth(ramp(b - T0 - k * SPAN, 0.2, 0.8)))
         if final > 0:
             w = self.work
             fa = smooth(ramp(b, T0 + SPAN * len(STAGES) + 0.3, T0 + SPAN * len(STAGES) + 1.3))
-            text(c, w['artist'], W / 2, 1640, 'tex', 50, C['white'], fa)
-            text(c, '%s, %s' % (w['title'], w['date']), W / 2, 1702, 'texi', 36, C['grey'], fa)
-            text(c, '16,384 circles', W / 2, 290, 'tex', 40, orange, final)
+            pop = out_back(ramp(b, T0 + SPAN * len(STAGES) + 0.3, T0 + SPAN * len(STAGES) + 1.0))
+            text(c, "it's", W / 2, 240, 'tex', 44, C['grey'], fa)
+            text(c, w['who'], W / 2, 320, 'texb', 70, orange, fa, scale=0.85 + 0.15 * pop)
+            import re; yr = re.search(r'(c\. )?\d{4}', w['date']); yr = yr.group(0) if yr else w['date']
+            title = w['title'] if len(w['title']) < 44 else w['title'][:w['title'].rfind(' ', 0, 44)] + '\u2026'
+            text(c, '%s, %s' % (title, yr), W / 2, 1650, 'texi', 34, C['grey'], fa)
+            text(c, '%s \u00b7 %s' % (w['artist'], w['museum']), W / 2, 1700, 'tex', 28, C['grey'], fa * 0.8)
