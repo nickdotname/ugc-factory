@@ -36,12 +36,22 @@
       "first_comment": "♪ Subway Maintenance — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "toon_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-18T12:08:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "rubber hose era\n🎧 Subway Maintenance – @close__quarters #rubberhose #oldcartoons #1930s #animation #vintagecartoon\n\nstream Subway Maintenance: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
