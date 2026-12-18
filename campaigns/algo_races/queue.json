@@ -266,9 +266,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-06dbf1ae-93a5-465b-8954-206904f824e7",
           "last_error": null,
           "scheduled_for": "2026-12-18T16:06:00-05:00"
         }
@@ -277,7 +277,7 @@
         "instagram": "the slow one is trying its best\n🎧 Evil Close Quarters – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
