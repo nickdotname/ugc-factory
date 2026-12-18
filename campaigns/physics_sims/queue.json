@@ -948,9 +948,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-8931dbc6-8435-4f10-91cc-4c6cd47c31d9",
           "last_error": null,
           "scheduled_for": "2026-12-18T16:05:00-05:00"
         }
@@ -959,7 +959,7 @@
         "instagram": "every layer of strings is twice as strong as the one above\n🎧 Notta Problem – @close__quarters #satisfying #physics #simulation #oddlysatisfying #strings\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
