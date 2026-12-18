@@ -1111,18 +1111,18 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-18T14:03:20-05:00"
         }
       ],
       "captions": {
         "instagram": "side A, in ASCII\nabout fifty lines of numpy, running under the picture\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
