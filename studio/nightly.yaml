@@ -212,6 +212,12 @@ targets:
     experiment: true
     per_night: 1
     join: 20
+  - campaign: algo_races     # studio/months_video.py (Blender, studio/roachrace/): PICK YOUR MONTH, 12 roaches race a kitchen floor, 10 traps
+    style: months              # land on the beats, 1 month wins; pixel HUD. After Dylan's 2026-12-17 reference.
+    paused: true               # 2026-12-18: sample sent; live once Dylan has seen it
+    experiment: true
+    per_night: 1
+    join: 40
   - campaign: algo_races     # studio/cs_video.py: CS explainers (memory hierarchy, Big-O race, binary search), cairo vectors on the beat
     style: cs                  # live 2026-12-17 (Dylan saw the samples: "this all looks ready")
     experiment: true
