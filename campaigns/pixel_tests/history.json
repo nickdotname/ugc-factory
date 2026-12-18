@@ -2579,6 +2579,41 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-18T10:42:17.851986Z",
+      "item_id": "ba36c2b6-f33c-4e0c-bbd5-8ec194c0620f",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "pick a half before it starts switching\n🎧 Prologue: Before – @close__quarters #pixelart #8bit #braintest #rhythmgame #puzzle",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "pick a half before it starts switching\n🎧 Prologue: Before – @close__quarters #pixelart #8bit #braintest #rhythmgame #puzzle\n\nPrologue: Before is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.625,
+        "anchor_y": 0.65,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
