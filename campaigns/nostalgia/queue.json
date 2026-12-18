@@ -36,12 +36,22 @@
       "first_comment": "music: Myth of Sisyphus · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 14500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nostalgia_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-18T15:17:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "you're 8 and you've wandered off. this is the tape your dad was recording\n🎧 Myth of Sisyphus – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -81,7 +91,17 @@
       "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nostalgia_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "you remember the carpet before you remember the room\n🎧 Evil Close Quarters – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
@@ -126,7 +146,17 @@
       "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nostalgia_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "you found this tape in your parents' basement. you're on it\n🎧 Talk – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s\n\nlink in bio to stream Talk"
       },
@@ -171,7 +201,17 @@
       "first_comment": "music: Myth of Sisyphus · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nostalgia_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "you're recording over somebody's birthday party\n🎧 Myth of Sisyphus – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s\n\nstream Myth of Sisyphus: link in bio"
       },
