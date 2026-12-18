@@ -1400,9 +1400,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7c979699-0423-4598-aecf-a7b900795fbd",
           "last_error": null,
           "scheduled_for": "2026-12-19T12:25:00-05:00"
         }
@@ -1411,7 +1411,7 @@
         "instagram": "nothing is footage: the board and the marbles are drawn\n🎧 Evil Close Quarters – @close__quarters #satisfying #marbles #2048 #pixelart #oddlysatisfying\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
