@@ -423,12 +423,22 @@
         "kw": "none"
       },
       "cover_at_ms": 11500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "zoom_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-19T12:12:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "the same painting twice. a few things changed in the second\n🎧 Full Ride – @close__quarters #arthistory #spotthedifference #museum #paintings #publicdomain\n\nstream Full Ride: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
