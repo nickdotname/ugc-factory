@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T21:17:10.969420Z",
+  "generated_at": "2026-12-18T09:33:56.464298Z",
   "items": [
     {
       "id": "607df09e-3e91-4a15-8d22-0364d9fc1b84",
@@ -52,118 +52,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "bdc6abef-d69f-4211-b1ab-a6f1b036c3ea",
-      "scheduled_for": "2026-12-17T16:13:00-05:00",
-      "rendered_at": "2026-12-17T11:07:37.603699Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-17/bdc6abef-d69f-4211-b1ab-a6f1b036c3ea.mp4",
-      "caption": "everything here moves on a kick or a snare\nreaction time test · pixel art · 8 bit · timing test\n🎧 Prologue: Before – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.417,
-        "anchor_y": 0.67,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-4820c971-1e0d-414e-a3e8-73326fbca146",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T12:33:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "everything here moves on a kick or a snare\nreaction time test · pixel art · 8 bit · timing test\n🎧 Prologue: Before – @close__quarters #pixelart #8bit #braintest #reactiontime #memorytest\n\nPrologue: Before is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "8dddc38b-1c42-4583-bbd9-dc32bcbe0e98",
-      "scheduled_for": "2026-12-17T19:53:00-05:00",
-      "rendered_at": "2026-12-17T11:07:37.603699Z",
-      "video_url": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-17/8dddc38b-1c42-4583-bbd9-dc32bcbe0e98.mp4",
-      "caption": "they all move on the beat. except one\n🎧 Subway Maintenance – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.64,
-        "anchor_y": 0.507,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "subway_maintenance",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Subway Maintenance – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "tests8_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-508275ef-5a28-4704-b6fc-2120b10b71ab",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T14:23:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "they all move on the beat. except one\n🎧 Subway Maintenance – @close__quarters #pixelart #8bit #braintest #puzzle #spotthedifference\n\nstream Subway Maintenance: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
