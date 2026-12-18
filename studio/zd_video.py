@@ -18,7 +18,7 @@ import beat as audio
 import core
 
 W, H, FPS = 1080, 1920, 30
-EPISODES = ['tower']
+EPISODES = ['tower', 'sphere']
 RW, RH = int(os.environ.get('CQ_ZD_W', 540)), int(os.environ.get('CQ_ZD_H', 960))
 SAMPLES = int(os.environ.get('CQ_ZD_SAMPLES', 14))
 GOLD = (255, 200, 70)
