@@ -150,9 +150,9 @@
         {
           "account": "retro_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e35c8609-3e48-402e-b23b-2f4dc99434ad",
           "last_error": null,
           "scheduled_for": "2026-12-18T21:05:00-05:00"
         }
@@ -161,7 +161,7 @@
         "instagram": "this song on every retro device\n🎧 Talk – @close__quarters #ps2aesthetic #ps2 #retro #vinyl #cassette\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
