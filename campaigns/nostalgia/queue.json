@@ -150,9 +150,9 @@
         {
           "account": "nostalgia_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-bd971302-3041-49b9-997e-4d25a59b457b",
           "last_error": null,
           "scheduled_for": "2026-12-18T20:47:00-05:00"
         }
@@ -161,7 +161,7 @@
         "instagram": "you found this tape in your parents' basement. you're on it\n🎧 Talk – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s\n\nlink in bio to stream Talk"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
