@@ -5,6 +5,8 @@ on:
   push:
     branches: [anim-try]
     paths: ['.github/workflows/anim_try.yml']
+permissions:
+  contents: write
 jobs:
   quick:
     runs-on: ubuntu-latest
@@ -23,16 +25,25 @@ jobs:
           npx --yes hyperframes@0.8.34 browser ensure || true
       - name: render
         run: |
-          mkdir -p out && cd out && echo '{}' > ${{ matrix.skill }}.json
+          mkdir -p out && cd out
+          case ${{ matrix.skill }} in
+            graph) echo '{"label":"Followers","values":[1.2,2.1,3.4,5,9,24,51,78,100],"labels":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep"],"final":100000}' > graph.json ;;
+            map-route) echo '{"destination":"Iron Yard Gym","minutes":9,"distance":2.8,"unit":"km","seed":7}' > map-route.json ;;
+            *) echo '{}' > ${{ matrix.skill }}.json ;;
+          esac
           timeout 1800 python3 ../cas/skills/${{ matrix.skill }}/build.py ${{ matrix.skill }}.json 2>&1 | tail -20
           ls -la
-      - uses: actions/upload-artifact@v4
-        with:
-          name: anim-${{ matrix.skill }}
-          path: |
-            out/*.mp4
-            out/*.jpg
-          if-no-files-found: warn
+      - name: publish a small preview to the anim-try-out branch
+        run: |
+          mkdir -p prev && for f in out/*.mp4; do [ -f "$f" ] || continue; b=$(basename "$f" .mp4)
+            ffmpeg -v error -y -i "$f" -vf scale=540:-2 -c:v libx264 -crf 27 -preset veryfast -pix_fmt yuv420p -an prev/$b.mp4; done
+          ls prev | grep -q . || exit 0
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do
+            rm -rf o && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o 2>/dev/null || { rm -rf o; mkdir o; cd o; git init -q; git checkout -q -b anim-try-out; git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; cd ..; }
+            cp prev/* o/ && cd o && git add -A && git commit -qm "anim-try preview" && git push -q origin anim-try-out && cd .. && break
+            cd ..; sleep $((i * 7))
+          done
   zach:
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -48,8 +59,14 @@ jobs:
           cp -R cas/skills/zach-d-films/engine proj && ln -s "$PWD/cas/kit/node_modules" proj/node_modules
           cd proj && GL=swiftshader timeout 3000 node render.mjs video silent.mp4 30 2>&1 | tail -20
           ffmpeg -v error -y -i silent.mp4 -vf scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2 -c:v libx264 -crf 18 -pix_fmt yuv420p zach-d-films.mp4 || cp silent.mp4 zach-d-films.mp4
-      - uses: actions/upload-artifact@v4
-        with:
-          name: anim-zach-d-films
-          path: proj/zach-d-films.mp4
-          if-no-files-found: warn
+      - name: publish a small preview to the anim-try-out branch
+        run: |
+          mkdir -p prev && for f in proj/zach-d-films.mp4; do [ -f "$f" ] || continue; b=$(basename "$f" .mp4)
+            ffmpeg -v error -y -i "$f" -vf scale=540:-2 -c:v libx264 -crf 27 -preset veryfast -pix_fmt yuv420p -an prev/$b.mp4; done
+          ls prev | grep -q . || exit 0
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do
+            rm -rf o && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o 2>/dev/null || { rm -rf o; mkdir o; cd o; git init -q; git checkout -q -b anim-try-out; git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; cd ..; }
+            cp prev/* o/ && cd o && git add -A && git commit -qm "anim-try preview" && git push -q origin anim-try-out && cd .. && break
+            cd ..; sleep $((i * 7))
+          done
