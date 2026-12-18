@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-18: post_file.yml + studio/post_file.py: post one finished video now (from a branch path), e.g. a Mac-rendered 3D episode.
 - 2026-12-18: arcade3d (retro: PS2 getaway + life-sim kitchen fire) and nycroute (NYC: 3D route map with a hook line) live, 2 + 1 a night; templates vendored from artemnovitckii/claude-animation-skills (MIT) into studio/animkit, our own words in studio/animkit/specs.py, every word a knob. No game marks (no MISSION PASSED, crystal hidden). studio.yml installs the kit on those nights.
 - 2026-12-18: rubberhose.radio (toon_ig, campaign toon_edits) becomes a 3D math explainer page (Dylan renamed the account on Instagram): hose paused, toon already off; selection quota_only {math3d: 2}, so nothing posts there until the new 3D math format is approved. The dashboard handle is still the old one until the new name is in HANDLES.
 - 2026-12-17: digital.petri.dish has trial reels (petri_ig `trial_lane: true`): its trial targets (sandart, soapfilm, turing, ebru) now go out as trials.
