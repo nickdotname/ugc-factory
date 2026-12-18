@@ -1003,9 +1003,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9dfe6228-d744-42ed-be8c-1e707daef2bb",
           "last_error": null,
           "scheduled_for": "2026-12-18T17:55:00-05:00"
         }
@@ -1014,7 +1014,7 @@
         "instagram": "one half at a time, then every beat, then a freeze\n🎧 Prologue: Before – @close__quarters #satisfying #simulation #physics #oddlysatisfying #rhythm\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

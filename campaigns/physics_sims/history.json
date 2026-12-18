@@ -5963,8 +5963,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-9dfe6228-d744-42ed-be8c-1e707daef2bb",
+      "post_ids": {
+        "physics_ig": "igo-9dfe6228-d744-42ed-be8c-1e707daef2bb"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
