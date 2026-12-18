@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-18: Muse (Meta's agent, muse.ai, Dylan's login) researched nostalgia reels and wrote a 9-script pack ([[research/muse-nostalgia]], studio/nostalgia/scripts.json); new nostalgia renderer studio/nostalgia_video.py + animkit sims/nostalgia.html (one PS2-look house and street, hard-cut shots with their own time of day, formats nap and dayarc, song credit at the end). Not live yet. Dashboard: the math page's handle is math.explainer.
 - 2026-12-18: tripintro live on psychedelic.station (2 a night, posts_per_day 5): the whole trip in the life-sim look, studio/animkit/skills/sims/trip.html via studio/moment_video.py. Built from trip reports: breathing/drifting surfaces, tracers, Klüver form constants, tunnel vision, chrysanthemum, dome, jester entities.
 - 2026-12-18: after #423 (sides paused on niche pages), the quota slot sides held goes to each page's best style: physics stopit, petri satisfy, illusions illusion, pixel tests8, ascii_art cover_ascii.
 - 2026-12-18: post_file.yml + studio/post_file.py: post one finished video now (from a branch path), e.g. a Mac-rendered 3D episode.

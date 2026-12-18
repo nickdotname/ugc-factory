@@ -1,0 +1,51 @@
+{"_source": "Muse script pack 01 (2026-12-18), via Dylan's Muse. Shots: [start, end, text, what, camera]. Same kid in all: ~9, red tee, khaki cargo shorts, white sneakers, spiky brown hair.",
+ "audio": {"checklist": "recess", "dayarc": "dismissal", "nap": "before"},
+ "checklist": {
+  "1A": {"title": "things we did as kids", "end": "we weren't bored. we were just there.", "shots": [
+    ["cheese curls on fingertips like claws", "hands", "extreme close-up"], ["poking holes in the eraser", "pencil into pink eraser", "overhead"],
+    ["twisting the swing chains", "kid spins on a twisted swing", "low"], ["racing raindrops", "finger follows two drops down a window", "pov close"],
+    ["bubble wrap", "hands popping wrap on carpet", "close"], ["blanket fort", "kid crawls in with a flashlight", "wide interior"],
+    ["no hands", "bike down the street, hands up", "side tracking"], ["chocolate milk bubbles", "straw foaming a glass", "table close"],
+    ["pen face", "face drawn on a fingertip", "extreme close-up"], ["clouds", "kid flops on the lawn", "overhead rising"]]},
+  "1B": {"title": "things we did as kids: school edition", "end": "the bell rang and the whole day was ours.", "shots": [
+    ["the click pen sword", "pen clicked out", "extreme close-up"], ["the cootie catcher", "paper fortune teller", "overhead"],
+    ["lunch trades", "fruit snacks for a pudding cup", "cafeteria pov"], ["scooter boards", "gliding across the gym", "low tracking"],
+    ["parachute day", "rainbow parachute billows", "low under fabric"], ["the wall sharpener", "hand cranking", "close"],
+    ["book on head", "hallway walk, arms out", "tracking backward"], ["computer lab race", "sprint to the lab door", "pov run"],
+    ["pencil lead test", "lead tapped on a fingertip", "extreme close-up"], ["the bell", "school doors burst open", "wide from steps"]]},
+  "1C": {"title": "things we did as kids: outside edition", "end": "that light meant run. we always ran.", "shots": [
+    ["only the white stripes", "sneakers on crosswalk stripes", "pov down"], ["key spin", "house key spinning on a finger", "close"],
+    ["dirt soup", "stick stirring a bucket", "overhead"], ["ghost ride", "bike rolls on its own, kid jogs beside", "side tracking"],
+    ["hopscotch", "chalk grid, one-foot hops", "overhead"], ["hose water", "drinking from the garden hose", "close"],
+    ["fireflies", "firefly jar glowing at dusk", "low"], ["paper airplane", "launched from the porch", "tracking pan"],
+    ["curb popsicle", "ice pop on the curb", "street-level low"], ["the light", "streetlight flickers on over his face", "close"]]}},
+ "dayarc": {
+  "3A": {"title": "POV: THE LAST DAY OF SUMMER BREAK", "end": ["made it. barely.", "summer ended. it still felt endless."], "shots": [
+    ["9:42 AM", "waking up, sun through blinds", "pov from pillow"], ["10:15 AM", "cereal in front of the CRT", "pov over bowl"],
+    ["12:30 PM", "bike down a tree-lined street", "pov handlebars"], ["3:05 PM", "running through the sprinkler", "pov chest"],
+    ["6:48 PM", "curb, ice pop, orange sky", "low static"], ["7:31 PM", "the streetlight flickers on; his head snaps up", "close lamp then face"],
+    ["7:32 PM", "sprint home across a lawn", "pov fast"], ["", "porch light, door handle; then at his window", "close then push"]]},
+  "3B": {"title": "POV: A RAINY DAY IN 2004", "end": ["the rain never stopped. neither did we."], "shots": [
+    ["8:07 AM", "smiley drawn on a fogged window", "pov close"], ["9:20 AM", "cereal, rain on the kitchen window", "pov"],
+    ["11:45 AM", "classroom TV cart, rain on tall windows", "desk pov pan"], ["1:15 PM", "cafeteria tray", "tray pov"],
+    ["4:40 PM", "blanket fort, flashlight", "pov inside fort"], ["6:10 PM", "pizza rolls, CRT glow", "couch pov"],
+    ["8:55 PM", "streetlight halos in the rain", "slow push"], ["", "one raindrop wins the race", "extreme close-up"]]},
+  "3C": {"title": "POV: THE FIRST SNOW DAY", "end": ["no school. no plans. perfect."], "shots": [
+    ["6:58 AM", "curtain pulled: everything white", "pov close"], ["7:04 AM", "the TV says school closed", "pov over bowl"],
+    ["9:30 AM", "sled run", "pov sled"], ["11:15 AM", "packing a snowball in mittens", "close"],
+    ["1:40 PM", "hot chocolate, mittens on the radiator", "close"], ["4:15 PM", "blue dusk, dragging the sled home", "low tracking behind"],
+    ["5:02 PM", "boots kicked off on the porch", "pov down"], ["", "under a blanket, CRT glow, snow outside", "wide pull out"]]}},
+ "nap": {
+  "4A": [["POV: you wake up from a nap", "house exterior, golden hour", "wide push"], ["it's September 2003 again", "living room, CRT off", "slow pan"],
+    ["you're back in your childhood home", "kitchen doorway, light through blinds", "static drift"], ["everything is just how you remember", "bedroom, unmade bed, backpack", "push to bed"],
+    ["the last 23 years were just a dream", "sliding door to the porch, pink sky", "tilt up"], ["what was I dreaming about?", "moon over rooftops, one warm window", "static wide"]],
+  "4B": [["POV: you wake up from a nap", "ceiling fan turning", "pov up"], ["it's July 2005 again", "screen door, sprinkler ticking", "static through mesh"],
+    ["the house is quiet", "hallway, photo frames", "dolly forward"], ["someone left the TV on in the other room", "CRT glow on an empty couch", "static"],
+    ["dinner is in an hour", "pot steaming, wall clock", "close pull back"], ["how long was I asleep?", "porch at dusk, bike on the steps", "wide static"]],
+  "4C": [["POV: you wake up from a nap", "snow past the bedroom window", "pov from bed"], ["it's December 2004 again", "lit tree, gifts under it", "slow pan"],
+    ["the tree is already up", "ornaments and tinsel", "close drift"], ["school is out for two weeks", "cocoa, homework folder pushed aside", "overhead rotate"],
+    ["the street is quiet under the snow", "snowy street, lights on early", "wide static"], ["everything was exactly where I left it.", "house at dusk, warm windows, snow", "push hold"]]},
+ "hooks": ["the scholastic book fair", "the computer lab had 12 computers. there were 20 of us.", "mom said 'we have food at home'", "the ice cream truck was two streets away",
+   "POV: you forgot the homework was due today", "rainy day recess meant the rolling TV cart", "parachute day", "your virtual pet died during school", "the PE closet",
+   "you were the flashlight holder", "the last slice rules", "the garage door sound", "the sprinkler was the water park", "lunch trades were serious business",
+   "the streetlight two houses down always flickered"]}
