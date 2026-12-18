@@ -1,4 +1,185 @@
 {
-  "generated_at": "2026-12-17T21:17:07.141557Z",
-  "items": []
+  "generated_at": "2026-12-18T09:34:50.009719Z",
+  "items": [
+    {
+      "id": "d35d3346-3f09-4c8f-83fe-93f011b49f22",
+      "scheduled_for": "2026-12-18T12:32:00-05:00",
+      "rendered_at": "2026-12-18T09:34:50.009719Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-18/d35d3346-3f09-4c8f-83fe-93f011b49f22.mp4",
+      "caption": "you're 8 and you've wandered off. this is the tape your dad was recording\n🎧 Myth of Sisyphus – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.742,
+        "anchor_y": 0.57,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Myth of Sisyphus · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {},
+      "cover_at_ms": 14500,
+      "posts": [],
+      "captions": {
+        "instagram": "you're 8 and you've wandered off. this is the tape your dad was recording\n🎧 Myth of Sisyphus – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s\n\nstream Myth of Sisyphus: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "5d0c3a4a-a616-481e-97a7-6929ab1736ee",
+      "scheduled_for": "2026-12-18T15:17:00-05:00",
+      "rendered_at": "2026-12-18T09:34:50.009719Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-18/5d0c3a4a-a616-481e-97a7-6929ab1736ee.mp4",
+      "caption": "you remember the carpet before you remember the room\n🎧 Evil Close Quarters – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.346,
+        "anchor_y": 0.564,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {
+        "instagram": "you remember the carpet before you remember the room\n🎧 Evil Close Quarters – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c906f471-f6a0-41e5-8f40-72c68812f5ee",
+      "scheduled_for": "2026-12-18T18:02:00-05:00",
+      "rendered_at": "2026-12-18T09:34:50.009719Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-18/c906f471-f6a0-41e5-8f40-72c68812f5ee.mp4",
+      "caption": "you found this tape in your parents' basement. you're on it\n🎧 Talk – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.262,
+        "anchor_y": 0.75,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 9000,
+      "posts": [],
+      "captions": {
+        "instagram": "you found this tape in your parents' basement. you're on it\n🎧 Talk – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s\n\nlink in bio to stream Talk"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "f1daeebc-cea4-4340-8cee-5653276270cf",
+      "scheduled_for": "2026-12-18T20:47:00-05:00",
+      "rendered_at": "2026-12-18T09:34:50.009719Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-18/f1daeebc-cea4-4340-8cee-5653276270cf.mp4",
+      "caption": "you're recording over somebody's birthday party\n🎧 Myth of Sisyphus – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.619,
+        "anchor_y": 0.534,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Myth of Sisyphus · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {},
+      "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {
+        "instagram": "you're recording over somebody's birthday party\n🎧 Myth of Sisyphus – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s\n\nstream Myth of Sisyphus: link in bio"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }

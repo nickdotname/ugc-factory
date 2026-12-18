@@ -2034,6 +2034,146 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-18T09:34:50.009719Z",
+      "item_id": "d35d3346-3f09-4c8f-83fe-93f011b49f22",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "you're 8 and you've wandered off. this is the tape your dad was recording\n🎧 Myth of Sisyphus – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {
+        "instagram": "you're 8 and you've wandered off. this is the tape your dad was recording\n🎧 Myth of Sisyphus – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s\n\nstream Myth of Sisyphus: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.742,
+        "anchor_y": 0.57,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-18T09:34:50.009719Z",
+      "item_id": "5d0c3a4a-a616-481e-97a7-6929ab1736ee",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "you remember the carpet before you remember the room\n🎧 Evil Close Quarters – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "you remember the carpet before you remember the room\n🎧 Evil Close Quarters – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s\n\nEvil Close Quarters is out now. link in bio to stream it"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.346,
+        "anchor_y": 0.564,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-18T09:34:50.009719Z",
+      "item_id": "c906f471-f6a0-41e5-8f40-72c68812f5ee",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "you found this tape in your parents' basement. you're on it\n🎧 Talk – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "you found this tape in your parents' basement. you're on it\n🎧 Talk – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s\n\nlink in bio to stream Talk"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.262,
+        "anchor_y": 0.75,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-18T09:34:50.009719Z",
+      "item_id": "f1daeebc-cea4-4340-8cee-5653276270cf",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "you're recording over somebody's birthday party\n🎧 Myth of Sisyphus – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {
+        "instagram": "you're recording over somebody's birthday party\n🎧 Myth of Sisyphus – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s\n\nstream Myth of Sisyphus: link in bio"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.619,
+        "anchor_y": 0.534,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
