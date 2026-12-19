@@ -893,9 +893,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c10005c5-c2bf-44d5-b50a-8fd0fa0be8c6",
           "last_error": null,
           "scheduled_for": "2026-12-20T12:25:00-05:00"
         }
@@ -904,7 +904,7 @@
         "instagram": "Santa and a 2D smoke simulation: the flue is capped, the pressure builds\n🎧 Evil Close Quarters – @close__quarters #navierstokes #fluidsimulation #physics #christmas #simulation\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
