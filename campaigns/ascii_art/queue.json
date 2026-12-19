@@ -946,9 +946,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6612f02c-0130-467a-b5e6-b11c0820f4a7",
           "last_error": null,
           "scheduled_for": "2026-12-19T19:26:00-05:00"
         }
@@ -957,7 +957,7 @@
         "instagram": "one line folded thirteen times, in ASCII\n8,192 segments by the end, and it never crosses itself\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #python #fractal\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
