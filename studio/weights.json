@@ -4306,7 +4306,7 @@
     "knob:colours": {
      "1": [
       15,
-      9.23,
+      9.22,
       0.923
      ],
      "0": [
@@ -4359,7 +4359,7 @@
     "knob:frame": {
      "fit": [
       4,
-      2.28,
+      2.27,
       0.824
      ],
      "square": [
@@ -9840,7 +9840,7 @@
      ],
      "melody": [
       9,
-      6.39,
+      6.38,
       1.021
      ],
      "kick": [
@@ -17063,7 +17063,7 @@
     "knob:ask": {
      "flip": [
       19,
-      11.87,
+      11.86,
       0.913
      ],
      "sure": [
@@ -17419,7 +17419,7 @@
      ],
      "mug": [
       7,
-      4.46,
+      4.45,
       0.93
      ],
      "chair": [
@@ -19234,7 +19234,7 @@
      "epilogue_dismissal/s06": [
       1,
       0.69,
-      0.913
+      0.912
      ],
      "notta_problem/s06": [
       2,
@@ -20564,7 +20564,7 @@
      "notta_problem/s03": 1.09,
      "silver_and_gold/s02": 1.1,
      "subway_maintenance/s04": 1.1,
-     "notta_problem/s01": 1.11,
+     "notta_problem/s01": 1.1,
      "notta_problem/s07": 1.08,
      "myth_of_sisyphus/s02": 1.09,
      "wont_be_the_same_again/s01": 1.04,
@@ -20609,7 +20609,7 @@
      "what a broken keyframe looks like, on the beat": 1.2,
      "the cut is where it breaks": 1.1,
      "the last frame melts into the first. it never ends.": 1.1,
-     "the file is fine. the picture isn't.": 1.11,
+     "the file is fine. the picture isn't.": 1.1,
      "space footage or our own clips, cut to the music": 1.08,
      "signal lost / signal found": 1.09,
      "every glitch lands on a beat": 1.05,
@@ -23273,7 +23273,7 @@
      ],
      "tight": [
       23,
-      11.89,
+      11.88,
       0.935
      ]
     },
@@ -25086,7 +25086,7 @@
     "style": {
      "ascii": [
       80,
-      48.24,
+      48.23,
       0.901
      ],
      "cover_ascii": [
@@ -26263,7 +26263,7 @@
      ],
      "bridge": [
       11,
-      6.94,
+      6.93,
       0.944
      ],
      "galaxy": [
@@ -29152,7 +29152,7 @@
      "full_ride/s03": [
       1,
       0.43,
-      0.961
+      0.96
      ],
      "myth_of_sisyphus/s05": [
       1,
@@ -29167,7 +29167,7 @@
      "silver_and_gold/s01": [
       1,
       0.44,
-      0.996
+      0.995
      ],
      "full_ride/s04": [
       1,
@@ -29292,7 +29292,7 @@
      "wont_be_the_same_again/s07": [
       1,
       0.73,
-      0.874
+      0.873
      ],
      "notta_problem/s03": [
       1,
@@ -29411,7 +29411,7 @@
      "Silver and Gold \u2013 Close Quarters": [
       1,
       0.44,
-      0.996
+      0.995
      ],
      "Evil Close Quarters \u2013 Close Quarters": [
       1,
@@ -29693,7 +29693,7 @@
      "hotel": [
       1,
       0.43,
-      0.961
+      0.96
      ],
      "parking": [
       3,
@@ -33927,7 +33927,7 @@
      ],
      "the colour around a thing changes the colour you see. not the colour it is": [
       5,
-      3.5,
+      3.49,
       1.036
      ],
      "one dot, a few seconds, and your eyes do the rest": [

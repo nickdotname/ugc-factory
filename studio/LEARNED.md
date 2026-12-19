@@ -3736,10 +3736,10 @@ No posts with numbers yet.
 - notta_problem/s05: weight 1.15 — 1 post, 1579 views, 5.3s watched, 12 shares+saves per 1,000 views
 - wont_be_the_same_again/s05: weight 1.12 — 1 post, 132 views, 2.9s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s07: weight 1.11 — 1 post, 143 views, 4.4s watched, 0 shares+saves per 1,000 views
-- notta_problem/s01: weight 1.11 — 1 post, 178 views, 3.9s watched, 0 shares+saves per 1,000 views
 - talk/s01: weight 1.10 — 1 post, 35 views, 4.4s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s04: weight 1.10 — 1 post, 150 views, 3.6s watched, 0 shares+saves per 1,000 views
 - silver_and_gold/s02: weight 1.10 — 1 post, 159 views, 4.6s watched, 0 shares+saves per 1,000 views
+- notta_problem/s01: weight 1.10 — 1 post, 178 views, 3.9s watched, 0 shares+saves per 1,000 views
 - suspended/s04: weight 1.09 — 1 post, 184 views, 154.8s watched, 27 shares+saves per 1,000 views
 - notta_problem/s06: weight 1.09 — 1 post, 122 views, 3.8s watched, 0 shares+saves per 1,000 views
 - notta_problem/s04: weight 1.09 — 1 post, 86 views, 2.5s watched, 0 shares+saves per 1,000 views
@@ -3768,9 +3768,9 @@ No posts with numbers yet.
 - the old shot drags across the new one, then lets go: weight 1.15 — 2 posts, 88 views, 2.9s watched, 0 shares+saves per 1,000 views
 - nothing here is generated. the glitch is the edit: weight 1.14 — 2 posts, 89 views, 3.7s watched, 0 shares+saves per 1,000 views
 - a datamosh on every cut, landed on the beat: weight 1.12 — 2 posts, 47 views, 3.5s watched, 11 shares+saves per 1,000 views
-- the file is fine. the picture isn't.: weight 1.11 — 1 post, 178 views, 3.9s watched, 0 shares+saves per 1,000 views
 - watch the freeze twice. one of them keeps going: weight 1.10 — 1 post, 35 views, 4.4s watched, 0 shares+saves per 1,000 views
 - the last frame melts into the first. it never ends.: weight 1.10 — 1 post, 150 views, 3.6s watched, 0 shares+saves per 1,000 views
+- the file is fine. the picture isn't.: weight 1.10 — 1 post, 178 views, 3.9s watched, 0 shares+saves per 1,000 views
 
 **knob:accent**
 - blocks: weight 1.61 — 22 posts, 120 views, 3.8s watched, 4 shares+saves per 1,000 views
@@ -8236,10 +8236,10 @@ No posts with numbers yet.
 - notta_problem/s05: weight 1.15 — 1 post, 1579 views, 5.3s watched, 12 shares+saves per 1,000 views
 - wont_be_the_same_again/s05: weight 1.12 — 1 post, 132 views, 2.9s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s07: weight 1.11 — 1 post, 143 views, 4.4s watched, 0 shares+saves per 1,000 views
-- notta_problem/s01: weight 1.11 — 1 post, 178 views, 3.9s watched, 0 shares+saves per 1,000 views
 - talk/s01: weight 1.10 — 1 post, 35 views, 4.4s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s04: weight 1.10 — 1 post, 150 views, 3.6s watched, 0 shares+saves per 1,000 views
 - silver_and_gold/s02: weight 1.10 — 1 post, 159 views, 4.6s watched, 0 shares+saves per 1,000 views
+- notta_problem/s01: weight 1.10 — 1 post, 178 views, 3.9s watched, 0 shares+saves per 1,000 views
 - suspended/s04: weight 1.09 — 1 post, 184 views, 154.8s watched, 27 shares+saves per 1,000 views
 - notta_problem/s06: weight 1.09 — 1 post, 122 views, 3.8s watched, 0 shares+saves per 1,000 views
 - notta_problem/s04: weight 1.09 — 1 post, 86 views, 2.5s watched, 0 shares+saves per 1,000 views
@@ -8268,9 +8268,9 @@ No posts with numbers yet.
 - the old shot drags across the new one, then lets go: weight 1.15 — 2 posts, 88 views, 2.9s watched, 0 shares+saves per 1,000 views
 - nothing here is generated. the glitch is the edit: weight 1.14 — 2 posts, 89 views, 3.7s watched, 0 shares+saves per 1,000 views
 - a datamosh on every cut, landed on the beat: weight 1.12 — 2 posts, 47 views, 3.5s watched, 11 shares+saves per 1,000 views
-- the file is fine. the picture isn't.: weight 1.11 — 1 post, 178 views, 3.9s watched, 0 shares+saves per 1,000 views
 - watch the freeze twice. one of them keeps going: weight 1.10 — 1 post, 35 views, 4.4s watched, 0 shares+saves per 1,000 views
 - the last frame melts into the first. it never ends.: weight 1.10 — 1 post, 150 views, 3.6s watched, 0 shares+saves per 1,000 views
+- the file is fine. the picture isn't.: weight 1.10 — 1 post, 178 views, 3.9s watched, 0 shares+saves per 1,000 views
 
 **knob:accent**
 - blocks: weight 1.61 — 22 posts, 120 views, 3.8s watched, 4 shares+saves per 1,000 views

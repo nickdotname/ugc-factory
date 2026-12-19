@@ -100,6 +100,16 @@
     "card",
     "poster",
     "block"
+   ],
+   "paper": [
+    "white",
+    "black",
+    "tint",
+    "lime"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  },
@@ -1734,6 +1744,43 @@
    },
    "lyrics_proven": true,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "prologue",
+   "file": "prologue_s04_notes_college_318638.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "notes_college",
+   "seed": 318638,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": {
+    "caption": "the library 3rd floor is not for studying and everyone knows it",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c027",
+    "kind": "self",
+    "look": "tangerine",
+    "ink": "black",
+    "face": "strong",
+    "set": "block",
+    "paper": "white",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -1761,6 +1808,12 @@
     "card": 1.0,
     "poster": 0.0,
     "block": 2.0
+   },
+   "paper": {
+    "white": 3.0,
+    "black": 1.0,
+    "tint": 1.0,
+    "lime": 2.0
    }
   }
  },
@@ -1775,7 +1828,6 @@
     "c039",
     "c043",
     "c046",
-    "c056",
     "c060"
    ],
    "kind": [
@@ -1808,6 +1860,16 @@
     "card",
     "poster",
     "block"
+   ],
+   "paper": [
+    "white",
+    "black",
+    "tint",
+    "lime"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  }
