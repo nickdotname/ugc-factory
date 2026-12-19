@@ -2650,7 +2650,8 @@
     "bass": 0.78,
     "other": 0.35
    },
-   "lyrics_proven": false
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   },
   {
    "date": "2026-12-19",
@@ -2666,14 +2667,14 @@
    ],
    "plan": null,
    "knobs": {
-    "source": "band",
-    "mode": "bed",
-    "accent": "blocks",
-    "tone": "thermal",
+    "source": "space",
+    "mode": "full",
+    "accent": "none",
+    "tone": "natural",
     "pace": "1",
     "label": "none",
     "main": "mosh",
-    "opener": "progress",
+    "opener": "none",
     "credit": "none",
     "endcard": "off",
     "cut": "short"
@@ -2687,88 +2688,80 @@
    },
    "lyrics_proven": true,
    "footage": [
-    "band:montage:112"
+    "commons:File:Earth rotation during Galileo flyby (PIA00114).webm",
+    "nasa:Ultimate Saturn V Launch w Enhanced Sound"
    ],
    "segments": [
     [
-     "band:montage:112",
-     0.9,
-     7.17
+     "commons:File:Earth rotation during Galileo flyby (PIA00114).webm",
+     9.07,
+     12.0
+    ],
+    [
+     "nasa:Ultimate Saturn V Launch w Enhanced Sound",
+     33.1,
+     36.43
     ]
-   ]
+   ],
+   "clip": "hook_05.mp4"
   },
   {
    "date": "2026-12-19",
-   "creative": "notta_problem",
-   "file": "notta-problem_s05_glitch_655820.mp4",
-   "song": "notta-problem",
-   "section": "s05",
+   "creative": "full_ride",
+   "file": "full-ride_s01_glitch_85713.mp4",
+   "song": "full-ride",
+   "section": "s01",
    "style": "glitch",
-   "seed": 655820,
+   "seed": 85713,
    "window": [
-    101.28,
-    123.57
+    10.49,
+    18.13
    ],
-   "plan": {
-    "trial": true
-   },
+   "plan": null,
    "knobs": {
-    "source": "band",
-    "mode": "bed",
-    "accent": "blocks",
-    "tone": "xray",
-    "pace": "2",
+    "source": "space",
+    "mode": "full",
+    "accent": "none",
+    "tone": "natural",
+    "pace": "1",
     "label": "none",
     "main": "mosh",
-    "opener": "typed",
-    "credit": "both",
+    "opener": "none",
+    "credit": "persistent",
     "endcard": "off",
-    "cut": "full"
+    "cut": "short"
    },
-   "chosen": "learned",
+   "chosen": "free",
    "playing": {
-    "vocals": 0.75,
-    "drums": 0.75,
-    "bass": 0.55,
-    "other": 0.36
+    "vocals": 0.81,
+    "drums": 0.66,
+    "bass": 0.7,
+    "other": 0.63
    },
    "lyrics_proven": true,
    "footage": [
-    "band:montage:138",
-    "band:montage:34"
+    "commons:File:Earth rotation during Galileo flyby (PIA00114) (color-adjusted).webm"
    ],
    "segments": [
     [
-     "band:montage:138",
-     1.53,
-     6.07
+     "commons:File:Earth rotation during Galileo flyby (PIA00114) (color-adjusted).webm",
+     6.73,
+     9.4
     ],
     [
-     "band:montage:34",
-     0.23,
-     4.83
-    ],
-    [
-     "band:montage:138",
-     1.8,
-     6.37
-    ],
-    [
-     "band:montage:138",
-     1.8,
-     6.4
-    ],
-    [
-     "band:montage:138",
-     1.8,
-     6.07
+     "commons:File:Earth rotation during Galileo flyby (PIA00114) (color-adjusted).webm",
+     7.23,
+     12.7
     ]
-   ]
+   ],
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
   "glitch": {
    "source": {
+    "space": 3.0,
+    "rocket": 2.0,
     "band": 1.0
    },
    "mode": {
@@ -2809,6 +2802,8 @@
  "offers": {
   "glitch": {
    "source": [
+    "space",
+    "rocket",
     "band"
    ],
    "mode": [

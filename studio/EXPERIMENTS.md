@@ -9,9 +9,9 @@ against trials). A verdict needs 5 posts: winning is 1.3x the others or better, 
 | ascii_art | ascii | normal | 80 | 211.5 | 409.0 | 0.52x | 2.33 | **losing** |
 | ascii_art | cover_ascii (new) | normal | 25 | 409.0 | 211.5 | 1.93x | 1.74 | **winning** |
 | ascii_art | sides (new) | normal | 1 | 412.0 | 310.25 | 1.33x | 0.0 | **running** |
-| ascii_cinema | cinema | normal | 37 | 91.0 | 129.0 | 0.71x | 0.45 | **level** |
-| ascii_cinema | cover (new) | normal | 17 | 129.0 | 91.0 | 1.42x | 0.0 | **winning** |
-| ascii_cinema | sides (new) | normal | 1 | 128.0 | 110.0 | 1.16x | 0.0 | **running** |
+| ascii_cinema | cinema | normal | 37 | 91.0 | 129.5 | 0.70x | 0.45 | **level** |
+| ascii_cinema | cover (new) | normal | 17 | 129.0 | 110.5 | 1.17x | 0.0 | **level** |
+| ascii_cinema | sides (new) | normal | 2 | 130.0 | 110.0 | 1.18x | 0.0 | **running** |
 | circle_atlas | reveal | normal | 41 | 174.0 | None | - | 0.23 | **running** |
 | cq_band | band | normal | 37 | 104.0 | 112.0 | 0.93x | 2.91 | **level** |
 | cq_band | cover_band (new) | normal | 3 | 117.0 | 108.0 | 1.08x | 0.0 | **running** |
