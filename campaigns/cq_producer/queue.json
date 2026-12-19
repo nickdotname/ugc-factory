@@ -1,80 +1,25 @@
 {
-  "generated_at": "2026-12-18T10:40:33.844385Z",
+  "generated_at": "2026-12-19T10:20:29.768449Z",
   "items": [
     {
-      "id": "53f3416f-2b3b-4abd-bd1a-0f6c0b759129",
-      "scheduled_for": "2026-12-18T12:30:00-05:00",
-      "rendered_at": "2026-12-17T21:15:38.668357Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-17/53f3416f-2b3b-4abd-bd1a-0f6c0b759129.mp4",
-      "caption": "the vocal, the drums, the bass, the rest\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
+      "id": "a2d20f77-da22-4417-9141-a4c594f773ad",
+      "scheduled_for": "2026-12-19T12:30:00-05:00",
+      "rendered_at": "2026-12-19T10:20:29.768449Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-19/a2d20f77-da22-4417-9141-a4c594f773ad.mp4",
+      "caption": "pick a half before it starts switching\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic",
       "title": null,
       "parts": {
-        "hook": "hook_16.mp4",
+        "hook": "hook_13.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.638,
-        "anchor_y": 0.644,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "Evil Close Quarters – @close__quarters. EDUCATION is out now — save it, link in bio",
-      "caption_knobs": {},
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d89ba5fa-29a7-4bea-936d-fa17b5820469",
-          "last_error": null,
-          "scheduled_for": "2026-12-20T19:50:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the vocal, the drums, the bass, the rest\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nEvil Close Quarters is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "e40e8f91-5c7e-409c-aeb6-b92fd2f1821e",
-      "scheduled_for": "2026-12-18T16:10:00-05:00",
-      "rendered_at": "2026-12-18T09:36:42.187758Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-18/e40e8f91-5c7e-409c-aeb6-b92fd2f1821e.mp4",
-      "caption": "how Prologue: Before sounds from the inside\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
-      "title": null,
-      "parts": {
-        "hook": "hook_12.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.299,
-        "anchor_y": 0.258,
+        "anchor_x": 0.34,
+        "anchor_y": 0.638,
         "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -88,80 +33,105 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Prologue: Before by @close__quarters, off EDUCATION — save the full album in bio so it comes back",
+      "first_comment": "Prologue: Before – @close__quarters. EDUCATION is out now — save it, link in bio",
       "caption_knobs": {},
-      "cover_at_ms": 2000,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-a2e8ab03-e1ba-43f2-834c-17c334c030a3",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T12:30:00-05:00"
-        }
-      ],
+      "cover_at_ms": 11000,
+      "posts": [],
       "captions": {
-        "instagram": "how Prologue: Before sounds from the inside\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nlink in bio to stream Prologue: Before"
+        "instagram": "pick a half before it starts switching\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "1688fa49-16c3-4c2c-9ad4-e18b60b0d1d9",
-      "scheduled_for": "2026-12-18T19:50:00-05:00",
-      "rendered_at": "2026-12-18T09:36:42.187758Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-18/1688fa49-16c3-4c2c-9ad4-e18b60b0d1d9.mp4",
-      "caption": "Talk, one part at a time\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
+      "id": "cd904234-d2ff-4263-967d-cb176c2e574e",
+      "scheduled_for": "2026-12-19T16:10:00-05:00",
+      "rendered_at": "2026-12-19T10:20:29.768449Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-19/cd904234-d2ff-4263-967d-cb176c2e574e.mp4",
+      "caption": "what the full mix is hiding\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
       "title": null,
       "parts": {
-        "hook": "hook_06.mp4",
+        "hook": "hook_18.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.713,
-        "anchor_y": 0.593,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.634,
+        "anchor_y": 0.419,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "talk",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this is Talk from EDUCATION (@close__quarters). save it so it finds you again",
+      "first_comment": "🎧 Won't Be the Same Again by @close__quarters, off EDUCATION — save the full album in bio so it comes back",
       "caption_knobs": {},
-      "cover_at_ms": 13000,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-6a75dc7f-f98b-4d9c-92b6-d80c00446efd",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T19:50:00-05:00"
-        }
-      ],
+      "cover_at_ms": 8500,
+      "posts": [],
       "captions": {
-        "instagram": "Talk, one part at a time\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nstream Talk: link in bio"
+        "instagram": "what the full mix is hiding\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\n🎧 Won't Be the Same Again — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7b1d4fc4-80b0-454c-a4ba-eca2861b07d6",
+      "scheduled_for": "2026-12-19T19:50:00-05:00",
+      "rendered_at": "2026-12-19T10:20:29.768449Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-19/7b1d4fc4-80b0-454c-a4ba-eca2861b07d6.mp4",
+      "caption": "what one stem of Evil Close Quarters sounds like by itself\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
+      "title": null,
+      "parts": {
+        "hook": "hook_17.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.305,
+        "anchor_y": 0.423,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this is Evil Close Quarters from EDUCATION (@close__quarters). save it so it finds you again",
+      "caption_knobs": {},
+      "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {
+        "instagram": "what one stem of Evil Close Quarters sounds like by itself\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\n🎧 Evil Close Quarters — Close Quarters · EDUCATION"
+      },
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
