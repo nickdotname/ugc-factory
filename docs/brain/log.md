@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-19 · studio.yml: the 12-18 night hit the 210-minute job limit and was cancelled mid-render (tonight's was on the same track). Limit now 330 min, and nightly.py skips any render that would start after CQ_BUDGET_MIN (285), so a long night ends on its own with everything finished recorded and ingested.
 - 2026-12-19 · Trial reels on every page that can (Dylan): `trial_lane: true` on all 27 Instagram niche accounts and a default `trial_share` of 0.3 for every target without its own trial setting (nightly.DEFAULT_TRIAL_SHARE). Where Instagram hasn't unlocked trials for a page, the API refuses and the publisher posts the reel normally (trial_optional).
 - 2026-12-19 · physics.bounce.lab: new style `tubes` (studio/tubes_video.py, three.js via HyperFrames, after @marblemusic4d): a striped marble zigzags down a field of dark tubes and lights one on every melody note of our song (vocal or lead stem, pyin, octave-folded), the song alone as the sound; 'This marble plays “<song>”', a note counter, the credit. 1 a night as a trial (Dylan saw v2: "yes good", no piano).
 - 2026-12-19 · what.if.town: planet retired (Muse overhaul, 48/48 reels: tiny-planet tours median 119 views, 61-80% skip), stories 3 a night. Muse's standard: falls-from-sky family strongest, 11-14 s town with a persistent bottom counter, Roblox-style 20-35 s stories with a diegetic HUD, human stakes carried by the duo; next pass builds the counter HUD and its premises.
