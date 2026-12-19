@@ -99,9 +99,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d5b1a112-d6b0-48a9-9e5a-2a300e5ce817",
           "last_error": null,
           "scheduled_for": "2026-12-19T16:05:00-05:00"
         }
@@ -110,7 +110,7 @@
         "instagram": "gravity, a circle and Prologue: Before. the bounces are the beat\nball escape · rotating rings · bouncing ball · physics simulation\n🎧 Prologue: Before – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
