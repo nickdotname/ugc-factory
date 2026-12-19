@@ -211,6 +211,10 @@ class Video:
         # 2026-12-17: 'block' (the brat look) ON, two of every three cards (Dylan: "I haven't seen any of the new brat style
         # font... I want to start seeing all the new stuff being posted"); 'lime' is the brat cover's own green.
         self.set = K.pick('set', ['card', 'poster', 'block'], random.Random(seed * 31 + 7), weights=[1, 0, 2])
+        # the duo (studio/duo.py, 2026-12-19): the network's two drawn characters as one small sticker under the thought,
+        # the only picture on the card. Its own dice; four cards in five. Not on the poster setting (its words fill the band).
+        self.duo = K.pick('duo', ['sticker', 'none'], random.Random(seed * 7919 + 19), weights=[4, 1])
+        if self.set == 'poster': K.drop('duo'); self.duo = 'none'
         if self.set == 'block': self.paper = K.pick('paper', ['white', 'black', 'tint', 'lime'], random.Random(seed * 37 + 3), weights=[3, 1, 1, 2])
         self.written = '\n' in self.text.strip('\n') or ' / ' in self.text   # a pause the writer put in: the payoff goes under a gap
         self.t1 = min(t1, t0 + MAX_SEC['one' if self.tail is None else 'two'])
@@ -261,7 +265,7 @@ class Video:
     def draw_card(self):
         """The one picture every frame of the video is."""
         if self.card is not None: return self.card
-        if self.set == 'block': self.card = self.block_card(); return self.card
+        if self.set == 'block': self.card = self.stick(self.block_card()); return self.card
         g = self.gradient()
         layer = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
         shadow = Image.new('L', (W, H), 0); ds = ImageDraw.Draw(shadow)
@@ -286,7 +290,21 @@ class Video:
             g = g * (1 - SHADOW * sh[..., None])
         lay = np.asarray(layer).astype(np.float32); a = lay[..., 3:4] / 255.0
         self.card = np.clip(g * (1 - a) + lay[..., :3] * a, 0, 255).astype(np.uint8)
+        if self.set != 'poster': self.text_box = (x, ys[-1] + f.size * 0.3)
+        self.card = self.stick(self.card)
         return self.card
+
+    def stick(self, card):
+        """The duo's sticker (studio/duo.py), small, a little turned: under the last row of a gradient card, at the block's
+        lower right corner on a block card. Left off when there is no room for it inside the safe band."""
+        if self.duo != 'sticker': return card
+        import duo as _duo
+        st = _duo.sticker(150).rotate(-7, resample=Image.BICUBIC, expand=True)
+        if self.set == 'block': x0, y0, col, hgt, _ = self.block_box; cx, top = x0 + col - st.width * 0.62, y0 + hgt + 26
+        else: cx, top = self.text_box[0], self.text_box[1] + 30
+        if top + st.height > SAFE_Y[1] + 60: K.drop('duo'); self.duo = 'none'; return card
+        im = Image.fromarray(card); im.paste(st, (int(cx - st.width / 2), int(top)), st)
+        return np.asarray(im)
 
     def block_rows(self):
         """(font, size, rows): the thought, lower case as written, broken into rows of whole words at the largest size that

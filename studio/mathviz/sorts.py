@@ -142,6 +142,7 @@ LINEUP = K.pick('lineup', ['classic', 'fast', 'slow', 'mixed', 'bogo'], random.R
 N = int(K.pick('bars', [32, 48, 64], random.Random(SEED + 1), weights=[2, 3, 1]))
 if SHORT: N = 32; K.drop('bars')                       # fewer numbers in half the beats: the same steps a beat as the long race
 LOOK = K.pick('bars_look', ['bars', 'dots', 'rainbow'], random.Random(SEED + 2))
+DUO = duo_pick(SEED)                          # the duo (studio/duo.py) on the podium: one beside 1st, the other beside 2nd
 VALUES = list(range(1, N + 1)); R.shuffle(VALUES)
 
 
@@ -210,6 +211,7 @@ def draw_lane(c, k, nm, kb, kick):
         e = float(ease_back((kb - FIN[nm]) / 0.4)); p = PLACE[nm]
         lab = {1: '1st', 2: '2nd', 3: '3rd'}.get(p, '%dth' % p)
         paste(c, text(lab, F(FONT, 70), ST.d if p == 1 else ST.fg, stroke=3), x1 - 110, y0 + LANE_H / 2 + 10, e, min(1, e))
+        duo_place(c, DUO, p, x1 - 228, y0 + LANE_H / 2 + 22, 27, e)
     elif kb >= RACE1 + 0.2 and FIN[nm] is None:
         paste(c, text('still shuffling...', F(FONT, 44), ST.c, stroke=3), (x0 + x1) / 2, y0 + LANE_H / 2 + 10, 1, window(kb, RACE1 + 0.2, 99))
 

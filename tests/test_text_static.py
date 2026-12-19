@@ -117,7 +117,7 @@ class TestPosterSetting:
     def test_it_is_off_by_default(self, monkeypatch):
         monkeypatch.delenv("CQ_KNOBS", raising=False)
         k = importlib.reload(K); t = importlib.reload(T)
-        assert all(t.Video(SONG, seed, 23.0, 32.0).set == "card" for seed in range(1, 25))
+        assert all(t.Video(SONG, seed, 23.0, 32.0).set != "poster" for seed in range(1, 25))   # card or (since 2026-12-17) block
 
     def test_the_heavy_word_is_a_real_word_and_not_the_first(self):
         assert T.heavy('i said "i\'m fine" so convincingly that now i have to actually be fine'.split()) == 5
@@ -137,3 +137,34 @@ class TestPosterSetting:
         assert sum(r[3] for r in rows) <= t.SAFE_Y[1] - t.SAFE_Y[0]
         assert v.frame(0) is v.frame(v.n - 1)                                   # still one picture from first frame to last
         monkeypatch.delenv("CQ_KNOBS"); importlib.reload(K); importlib.reload(T)
+
+
+class TestDuoSticker:
+    """2026-12-19: the network's two drawn characters (studio/duo.py) as one small sticker under the thought: knob `duo`
+    (sticker | none). The card is otherwise the same card, and still a still."""
+
+    def cards(self, monkeypatch, setting):
+        out = {}
+        for duo in ("sticker", "none"):
+            monkeypatch.setenv("CQ_KNOBS", '{"set": "%s", "duo": "%s", "line": "n009"}' % (setting, duo))
+            importlib.reload(K); t = importlib.reload(T)
+            v = t.Video(SONG, 5, 23.0, 32.0); out[duo] = (np.array(v.draw_card()).astype(int), v.duo)
+        return out
+
+    def test_the_sticker_is_small_and_under_the_text(self, monkeypatch):
+        c = self.cards(monkeypatch, "card")
+        diff = np.abs(c["sticker"][0] - c["none"][0]).sum(2) > 0
+        assert c["sticker"][1] == "sticker" and diff.any()
+        ys, xs = np.nonzero(diff)
+        assert ys.max() - ys.min() < 220 and xs.max() - xs.min() < 220          # one small sticker, nothing else changed
+        assert ys.max() < T.SAFE_Y[1] + 60 and xs.min() > T.SAFE_X[0]
+
+    def test_a_block_that_fills_the_band_goes_without(self, monkeypatch):
+        c = self.cards(monkeypatch, "block")
+        if c["sticker"][1] == "none": assert (c["sticker"][0] == c["none"][0]).all()   # no room: the plain card, knob dropped
+        else: assert (np.abs(c["sticker"][0] - c["none"][0]).sum(2) > 0).sum() < 220 * 220
+
+    def test_the_knob_is_on_four_in_five(self, monkeypatch):
+        monkeypatch.delenv("CQ_KNOBS", raising=False)
+        importlib.reload(K); t = importlib.reload(T); t.Video(SONG, 3, 23.0, 32.0)
+        assert K.MENU["duo"] == ["sticker", "none"] and K.WEIGHTS["duo"] == {"sticker": 4.0, "none": 1.0}

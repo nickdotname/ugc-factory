@@ -30,6 +30,7 @@ LABEL = {'archimedes': 'Archimedes', 'nilakantha': 'Nilakantha series', 'leibniz
 UNIT = {'archimedes': 'doublings', 'nilakantha': 'terms', 'leibniz': 'terms', 'darts': 'darts'}
 ORDER = NAMES[:]; random.Random(SEED * 3 + 1).shuffle(ORDER)
 ORDER = K.pick('lanes', ['shuffled', 'fixed'], random.Random(SEED)) == 'fixed' and NAMES or ORDER
+DUO = duo_pick(SEED)                          # the duo (studio/duo.py) on the podium: one beside 1st, the other beside 2nd
 
 
 def traces(steps):
@@ -132,6 +133,7 @@ def lane(c, j, nm, kb, kick):
     if FIN[nm] is not None and kb >= FIN[nm]:
         e = float(ease_back((kb - FIN[nm]) / 0.4)); p = PLACE[nm]
         paste(c, text({1: '1st', 2: '2nd'}[p], F(FONT, 84), ST.a if p == 1 else ST.fg, stroke=4), W - 150, y0 + LANE_H / 2 + 20, e * (1 + 0.04 * kick), min(1, e))
+        duo_place(c, DUO, p, W - 150, y0 + LANE_H / 2 - 62, 26, e)
 
 
 def frame(i):

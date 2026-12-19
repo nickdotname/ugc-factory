@@ -168,6 +168,23 @@ def ease_back(x):
     x = np.clip(x, 0, 1); c = 1.5; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
 def window(k, a, b, fade=0.5): return float(ease_out((k - a) / fade) * (1 - ease_out((k - b) / fade)))
 
+def duo_pick(seed):
+    """The `duo` knob for a scene that draws the network's two characters (studio/duo.py): 'santa' or 'elf' (who is the
+    runner, or who takes 1st), or 'none'. Its own dice, so a scene's other knobs come out as before. Only the scenes
+    that draw them ask (the races), so it is never scored on a video they are not in."""
+    import duo
+    return K.pick('duo', duo.PICK, random.Random(seed * 7919 + 19), weights=duo.ODDS)
+
+def duo_head(canvas, who, x, y, r, tilt=0.0, alpha=1.0):
+    """One of the duo (a pale head, his hat) centred on (x, y), radius r, on the scene's canvas."""
+    import duo
+    if who in duo.WHO and r > 1.5 and alpha > 0.01: duo.head_cv(canvas, x, y, r, who, tilt, alpha=min(1.0, alpha))
+
+def duo_place(canvas, pick, place, x, y, r=26, e=1.0):
+    """The podium: the knob's pick beside the '1st' label, the other one beside '2nd'. e: the label's pop (0..1+)."""
+    import duo
+    if pick in duo.WHO and place in (1, 2): duo_head(canvas, pick if place == 1 else duo.other(pick), x, y, r * min(1.15, max(0.0, e)), -6 if place == 1 else 6, min(1, e))
+
 def paste(canvas, sp, cx, cy, scale=1.0, alpha=1.0):
     """Place a sprite centred on (cx, cy) at any scale and sub-pixel position, blended smoothly."""
     if alpha <= 0.004 or scale <= 0.01: return

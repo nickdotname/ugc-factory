@@ -8,7 +8,8 @@ A street drawn here from boxes (no game footage, no photos): a low-poly car, a b
 thrown up off the road on a beat, tumbling, and passes through a hand-drawn red outline exactly once, on a later beat.
 Then the next throw. People replay it to land the pause, which is the point. Nothing on screen asks for a comment.
 Everything is drawn in numpy/OpenCV (no Blender), so it runs anywhere the other renderers run.
-Knobs (studio/knobs.py): thing (what we hit), sky, ask (the line under the title).
+Knobs (studio/knobs.py): thing (what we hit), sky, ask (the line under the title), duo (the network's two drawn
+characters, studio/duo.py, as box people on the kerb just past the thing, watching it go: who stands nearer, or none).
 """
 import json, math, os, random, subprocess, sys
 import numpy as np, cv2
@@ -20,6 +21,7 @@ import beat as audio
 import knobs as K
 import credit as _credit
 import polish as _polish
+import duo as _duo
 
 W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
 F = 1150.0                    # focal length in pixels
@@ -109,6 +111,7 @@ class Video:
         self.kind = K.pick('thing', THINGS, r, weights=[4, 3, 3, 2])
         self.sky = K.pick('sky', sorted(SKIES), r, weights=[2, 3, 1])
         self.ask = K.pick('ask', sorted(ASKS), r)
+        self.duo = K.pick('duo', _duo.PICK, random.Random(seed * 7919 + 19), weights=_duo.ODDS)   # its own dice: the other knobs come out as before
         bars = 2                                                             # one loop: two bars (a 3-5 second clip that repeats)
         a = audio.load(self.slug, t0, t1); self.n = n = a['n']; self.spb = a['spb']
         self.kick = audio.hits(a['kicks'], n, 7.0)
@@ -138,6 +141,11 @@ class Video:
             # 2026-11-27: it used to keep the last try, and physics.bounce.lab posted a car with its line drawn as a dot in the corner.
             print('no throw lands its line in frame on this stretch: skipped'); sys.exit(3)
         self.street_layout(seed)
+        # the duo: two box people at the road's edge a dozen metres past the thing, on the side it does not fly to, facing
+        # us (the picture is narrow: on the pavement they would be out of it before we reach the thing)
+        side = -1.0 if self.vx > 0 else 1.0; pz = self.p0[2] + 12.0
+        self.people = [([q for lo, hi, col in _duo.box_person(kind, 2.25) for q in boxq(lo, hi, col)], np.array([side * (3.7 + 0.95 * k), 0.0, pz + 0.7 * k]))
+                       for k, kind in enumerate(_duo.kinds(self.duo))]
         song = json.load(open(os.path.join(song_dir, 'song.json')))
         self.credit = '♪ %s — %s' % (song.get('title', self.slug).lower(), song.get('artist', 'Close Quarters').lower())
         self.f_title, self.f_sub = font('Anton-Regular.ttf', 118), font('Montserrat-ExtraBold.ttf', 40)
@@ -250,10 +258,32 @@ class Video:
             pts = np.round(proj(w, cz) * 8).astype(np.int32)
             cv2.fillPoly(img, [pts], col, cv2.LINE_AA, 3); cv2.polylines(img, [pts], True, tuple(int(c * 0.7) for c in col), 1, cv2.LINE_AA, 3)
 
+    def draw_people(self, img, j, cz):
+        """The duo on the kerb, once every street period, flat-shaded like the thing; they hop when it is hit."""
+        cam = CAM + np.array([0, 0, cz]); u = (j - self.jl) / (0.45 * FPS); hop = 0.42 * 4 * u * (1 - u) if 0 < u < 1 else 0.0
+        for n, (mesh, at) in enumerate(self.people):
+            for per in (1, 0):                                                # the far copy first
+                o = at + np.array([0.0, hop * (1.0 if n == 0 else 0.75), (math.floor(cz / self.P) + per) * self.P])
+                if o[2] - cz < 1.0: o = o + np.array([0.0, 0.0, self.P])      # passed: the next one down the street
+                if o[2] - cz > 150: continue
+                sp = proj(np.array([o[0], 0.02, o[2]]), cz); rr = 420 / max(o[2] - cz, 1)
+                sh = img.copy(); cv2.ellipse(sh, (int(sp[0]), int(sp[1])), (max(1, int(rr)), max(1, int(rr * 0.28))), 0, 0, 360, (40, 40, 45), -1, cv2.LINE_AA)
+                cv2.addWeighted(sh, 0.3, img, 0.7, 0, img); faces = []
+                for v, col in mesh:
+                    w = v + o; nrm = np.cross(w[1] - w[0], w[2] - w[0]); ln = np.linalg.norm(nrm)
+                    if ln < 1e-9 or (w[:, 2] - cz < 0.4).any(): continue
+                    nrm /= ln; cen = w.mean(0)
+                    if np.dot(nrm, cam - cen) <= 0: continue
+                    lit = 0.6 + 0.4 * max(0.0, float(np.dot(nrm, SUN)))
+                    faces.append((np.linalg.norm(cen - cam), w, tuple(int(min(255, c * lit)) for c in col)))
+                for _d, w, col in sorted(faces, key=lambda f: -f[0]):
+                    cv2.fillPoly(img, [np.round(proj(w, cz) * 8).astype(np.int32)], col, cv2.LINE_AA, 3)
+
     def frame(self, i):
         j = i % self.cyc
         cz = self.speed * j / FPS; k = float(self.kick[min(i, self.n - 1)])
         img = self.street(cz)
+        if self.people: self.draw_people(img, j, cz)
         self.draw_thing(img, j, cz)
         loop = np.round(self.loop * 8).astype(np.int32)                       # the line: on the whole time
         ov = img.copy(); cv2.polylines(ov, [loop], True, (235, 25, 30), 7, cv2.LINE_AA, 3); cv2.addWeighted(ov, 0.95, img, 0.05, 0, img)
