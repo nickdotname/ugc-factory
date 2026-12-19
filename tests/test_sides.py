@@ -213,7 +213,10 @@ def test_the_trial_lane_marks_a_whole_target_or_only_some_options():
     t = {'trial': {'program': ['julia', 'sort']}}
     assert lane(t, {'a': 1}, {'program': 'sort'}) == {'a': 1, 'trial': True}
     assert lane(t, {'a': 1}, {'program': 'seeds'}) == {'a': 1}
-    assert lane({}, None, {'program': 'sort'}) is None and lane({'trial': False}, {'a': 1}, {}) == {'a': 1}
+    assert lane({'trial_share': 0}, None, {'program': 'sort'}) is None and lane({'trial': False}, {'a': 1}, {}) == {'a': 1}
+    # 2026-12-19: a target with no trial setting sends about 30% out as trials (DEFAULT_TRIAL_SHARE)
+    hits = sum(1 for k in range(400) if (lane({}, {'caption': 'c%d' % k}, {}) or {}).get('trial'))
+    assert 80 < hits < 160
 
 
 def test_the_real_trial_lanes():
@@ -227,7 +230,8 @@ def test_the_real_trial_lanes():
             ('stare_lab', 'measure'), ('lowpoly_stories', 'planet')} <= set(lanes)
     # Dylan, 2026-12-15: only physics bounce, ascii terminal and tiny code have trial reels (and the two band accounts,
     # which post nothing else). A lane marker on any other page changes nothing until its account is given `trial_lane`.
-    assert {a_['name'] for a_ in acc.values() if a_.get('trial_lane')} == {'physics_ig', 'ascii_ig', 'tinycode_ig', 'lowpoly_ig', 'illusions_ig', 'petri_ig', 'date_ig'}      # lowpoly_ig (what.if.town) since 2026-12-16 at 200 followers
+    # 2026-12-19 Dylan: every page that can posts trial reels: every Instagram niche page has the lane (a refused trial posts as a normal reel)
+    assert {a_['name'] for a_ in acc.values() if a_.get('trial_lane')} == {n for n, a_ in acc.items() if a_.get('provider') == 'instagram' and not a_.get('trial_reels')}
     assert ('ascii_art', 'cover_ascii') in lanes and lanes[('ascii_art', 'cover_ascii')]['mix']['scene']['|'.join(lanes[('ascii_art', 'cover_ascii')]['trial']['scene'])] == 2
     band = {a_['name'] for a_ in acc.values() if a_.get('trial_reels')}
     assert band == {'close_quarters_ig', 'dylancantor23_ig'}                # the only accounts where a refused trial is never posted normally
