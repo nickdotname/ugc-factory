@@ -579,7 +579,7 @@ def instrumental(out, song_dir):
 
 # Styles that already put the song on screen at the end (or all through): end_credit leaves them alone.
 # stare (2026-12-19): the card's band (y 36-56 %) would sit on the dot for the last 2.2 s, right where the afterimage is.
-OWN_CREDIT = {'feel', 'bassspot', 'memory', 'lowpoly', 'cs', 'breakdown', 'cutout', 'lyric', 'type', 'mv', 'stare'}
+OWN_CREDIT = {'feel', 'bassspot', 'memory', 'lowpoly', 'cs', 'breakdown', 'cutout', 'lyric', 'type', 'mv', 'stare', 'hue'}   # hue (Dylan 2026-12-19): the card covered its payoff
 
 
 def end_credit(out, song_dir, seed, forced=None):

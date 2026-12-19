@@ -120,7 +120,7 @@ def test_stare_lengths_window_and_lines(studio, monkeypatch):
     assert 50.0 <= v.switch / F <= 54.0 and 59.0 <= v.n / F <= 63.5               # ~60 s, the switch on a beat
     assert v.line == st.LINES[1] % (('dot',) * st.LINES[1].count('%s')) and v.payoff == st.PAYOFF['colour'][1]
     rec = K.record()
-    assert rec['knobs']['length'] == 'long' and rec['weights']['length'] == {'long': 2.0, 'short': 1.0}
+    assert rec['knobs']['length'] == 'long' and rec['weights']['length'] == {'long': 1.0, 'short': 1.0}
     assert 'hold' not in rec['knobs']
     monkeypatch.setenv('CQ_KNOBS', '{"kind": "colour", "length": "short"}')
     K = importlib.reload(studio); st = importlib.reload(importlib.import_module('stare_video'))

@@ -127,7 +127,7 @@ class Video:
         self.kind = K.pick('kind', ['colour', 'colour', 'spiral', 'chaser'], r)
         self.scene = K.pick('scene', sorted(S.SCENES), r)
         self.spin = K.pick('spin', ['in', 'out'], r)
-        want = K.pick('length', ['long', 'short'], r, [2, 1])
+        want = K.pick('length', ['long', 'short'], r, [1, 1]   # 2026-12-19 Dylan: "some of Muse's advice and some of our own": long and short, even odds, the posts decide)
         self.length, t0, t1 = plan_window(want, t0, song_end(song_dir, song))
         if self.length != want: K.CHOSEN['length'] = self.length       # the song had no minute to give: say what was made
         self.t0, self.t1 = t0, t1

@@ -53,6 +53,37 @@ TRIP_WORDS = {'home': ['breathe', 'the walls', 'lava', 'is the couch alive', 'ok
               'funeral': ['hi sweetie', 'R.I.P.', 'she looks great', 'grandma??', 'eat something'],
               'classroom': ['x² + 2x − 8 = 0', 'x = ?', 'π', 'show your work', 'pencils down'],
               'dinner': ['pass the salt', 'how is school', 'more roast?', 'elbows off the table', 'say grace']}
+# 2026-12-19 Muse 'Story Formats: Plot and Voices': the trip as a 5-beat plot (sober 0-3 s, onset 3-6, escalation 6-11,
+# peak 11-17 with a 1 s silence, comedown 17-22) with three voices: INNER (the tripper's own voice, more echo as the trip
+# deepens), OUTER (what he says out loud, dry, half a second late) and one person of the place, dry and completely normal.
+# (t, who, line). The lines are Muse's, per place.
+TRIP_PLOT = {
+    'funeral': dict(npc=('AUNT', 'af_sarah'), beats=[
+        (0.4, 'INNER', 'read the card. cry at the right part. easy.'),
+        (3.6, 'AUNT', "you're up, sweetheart."), (5.0, 'OUTER', 'yep. ready.'),
+        (6.8, 'INNER', 'the words are... swimming. just say her name. say her name normal.'),
+        (12.2, 'INNER', 'she knows. she always knew.'), (14.6, 'OUTER', 'she... had a great sense of humor.'),
+        (17.4, 'AUNT', "beautiful. she would've loved that."), (19.6, 'INNER', "she did. that's the problem.")]),
+    'classroom': dict(npc=('TEACHER', 'bm_george'), beats=[
+        (0.4, 'INNER', 'forty questions. i know at least... some of these.'),
+        (3.6, 'TEACHER', 'eyes on your own paper.'), (5.0, 'OUTER', 'they are. they super are.'),
+        (6.8, 'INNER', "don't answer that one. answer the normal ones."),
+        (12.2, 'INNER', 'if i write anything, it counts as a confession.'),
+        (17.4, 'TEACHER', 'question fourteen was a trick. nobody got it.'), (19.8, 'INNER', 'i left it blank.')]),
+    'dinner': dict(npc=('MOM', 'af_nicole'), beats=[
+        (0.4, 'INNER', "eat. nod. don't stare at the wallpaper."),
+        (3.6, 'MOM', 'so. the job. tell us everything.'), (5.4, 'OUTER', "it's... going."),
+        (6.8, 'INNER', "it's coming to me. everything at this table comes to me eventually."),
+        (12.2, 'MOM', 'you seem different tonight.'), (14.4, 'OUTER', 'new... haircut.'),
+        (17.4, 'DAD', 'proud of you, kid.'), (19.2, 'INNER', 'he never says that.')]),
+    'home': dict(npc=(None, None), beats=[
+        (0.4, 'INNER', 'alone. finally. nothing to do but be normal at nobody.'),
+        (3.8, 'INNER', "houses settle. that's a thing houses do."),
+        (6.8, 'INNER', 'i live alone. i live alone. say it like a spell.'),
+        (12.2, 'INNER', "okay. whoever's hosting, i'm a guest now."),
+        (17.6, 'INNER', 'see? fine.')]),
+}
+NPC_VOICE = {'AUNT': 'af_sarah', 'TEACHER': 'bm_george', 'MOM': 'af_nicole', 'DAD': 'am_adam'}
 # 2026-12-19 Dylan: the trips get longer "with more story during the trip based on where they are, with trippy voices from
 # the characters like grandma or the teacher ... delayed, with time modulation". Who speaks in each place (Kokoro voice,
 # pitch factor for the warp) and what they say during the trip, after the absurd moment; three are picked a video.
@@ -107,7 +138,7 @@ def spec(kind, seed, pick=None):
         return dict(mode=kind, place=place, say=say, lines=line, needs=MOMENT_NEEDS[kind], wallpaper=pk('wallpaper', SIMS_PAPER, r), shirt=r.choice(SIMS_SHIRT), gem=False,
                     flavor=pk('flavor', TRIP_FLAVOR, r), cam=pk('angle', TRIP_CAM, r), words=r.sample(TRIP_WORDS[place], 4),
                     people=pk('entities', ['place', 'jesters'], r) if place != 'home' else 'jesters', shots=trip_shots(r), wedges=r.choice([6, 8, 12]), hue0=round(r.random(), 2), duo=pk('duo', DUO, r),
-                    talk=r.sample(TRIP_TALK[place], 3))
+                    talk=r.sample(TRIP_TALK[place], 3), plot=TRIP_PLOT[place]['beats'])
     if kind in ('trip', 'memory'):
         bank = TRIP_LINES if kind == 'trip' else MEMORY_LINES
         line = pk('message', [a + ' / ' + b for a, b in bank], r).split(' / ')
