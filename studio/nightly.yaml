@@ -372,7 +372,7 @@ targets:
     style: math               # but we ultimately want ... higher quality 3D"): the 2D math renderer until math3d (studio/zd/ep_sphere.py) renders nightly
     experiment: true
     retire: {topic: [derivative]}
-    per_night: 2
+    per_night: 3               # 2026-12-19 (was 2): 19 live topics (studio/math_topics.py), so 3 a night never repeats one inside the 3-night window
     join: 40
   - campaign: math_time     # Math In Time: math explainers moving to the music (topic and look are knobs)
     style: math
