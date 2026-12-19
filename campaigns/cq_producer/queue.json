@@ -95,18 +95,18 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-a2e8ab03-e1ba-43f2-834c-17c334c030a3",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-21T12:30:00-05:00"
         }
       ],
       "captions": {
         "instagram": "how Prologue: Before sounds from the inside\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -150,18 +150,18 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6a75dc7f-f98b-4d9c-92b6-d80c00446efd",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-21T19:50:00-05:00"
         }
       ],
       "captions": {
         "instagram": "Talk, one part at a time\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

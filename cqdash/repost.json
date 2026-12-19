@@ -3,15 +3,51 @@
  "posts": [
   {
    "handle": "digital.petri.dish",
+   "song": "Talk",
+   "style": "satisfy",
+   "what": "groove · scoop · sand",
+   "posted": "2026-12-19T00:04:04.004683Z",
+   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-18/0cf4bee3-5411-4195-8ddd-38ef5da67823.mp4",
+   "score": 117.2,
+   "views": 10520,
+   "shares": 1,
+   "saves": 1
+  },
+  {
+   "handle": "digital.petri.dish",
    "song": "Epilogue: Dismissal",
    "style": "satisfy",
    "what": "groove · swirl · pink",
    "posted": "2026-12-18T17:29:30.270358Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-17/5d630d5b-3492-4bca-bec1-db2a01d92847.mp4",
-   "score": 96.3,
-   "views": 9231,
+   "score": 103.7,
+   "views": 9970,
    "shares": 0,
    "saves": 1
+  },
+  {
+   "handle": "ascii.terminal.dreams",
+   "song": "Recess (Rewind)",
+   "style": "cover_ascii",
+   "what": "saturn",
+   "posted": "2026-12-18T23:58:04.029475Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-18/f3b851fd-8491-4e6a-a31a-789ddabf528b.mp4",
+   "score": 98.5,
+   "views": 1449,
+   "shares": 5,
+   "saves": 11
+  },
+  {
+   "handle": "nostalgia.hub.vhs",
+   "song": "Talk",
+   "style": "defrag",
+   "what": "rainbow",
+   "posted": "2026-12-19T01:53:35.552717Z",
+   "video": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-18/c906f471-f6a0-41e5-8f40-72c68812f5ee.mp4",
+   "score": 74.0,
+   "views": 198,
+   "shares": 9,
+   "saves": 0
   },
   {
    "handle": "psychedelic.station",
@@ -20,69 +56,9 @@
    "what": null,
    "posted": "2026-12-18T20:42:05.757320Z",
    "video": "https://factory.nickbenak.com/v/render-tries-2026-12-18/f61a20c9-3814-42d4-972e-2ace3717a962.mp4",
-   "score": 58.2,
-   "views": 223,
-   "shares": 7,
-   "saves": 0
-  },
-  {
-   "handle": "tiny.code.loops",
-   "song": "Prologue: Before",
-   "style": "tinycode",
-   "what": "kaleido",
-   "posted": "2026-12-18T20:27:36.640037Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-17/9afc5194-101c-4384-b933-da596bfec4bd.mp4",
-   "score": 58.0,
-   "views": 1000,
-   "shares": 2,
-   "saves": 8
-  },
-  {
-   "handle": "digital.petri.dish",
-   "song": "Talk",
-   "style": "satisfy",
-   "what": "groove · scoop · sand",
-   "posted": "2026-12-19T00:04:04.004683Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-18/0cf4bee3-5411-4195-8ddd-38ef5da67823.mp4",
-   "score": 38.0,
-   "views": 2999,
-   "shares": 1,
-   "saves": 0
-  },
-  {
-   "handle": "rotation.illusions",
-   "song": "Won't Be the Same Again",
-   "style": "illusion",
-   "what": "cloud · bike",
-   "posted": "2026-12-18T22:42:23.010983Z",
-   "video": "https://factory.nickbenak.com/v/render-illusions-2026-12-17/7c450d5c-739c-4b55-99b6-85cc6574b20b.mp4",
-   "score": 34.7,
-   "views": 2269,
-   "shares": 1,
-   "saves": 1
-  },
-  {
-   "handle": "earth.data.live",
-   "song": "Notta Problem",
-   "style": "track",
-   "what": "night · single",
-   "posted": "2026-12-18T17:39:05.090007Z",
-   "video": "https://factory.nickbenak.com/v/render-earth_data-2026-12-17/09f8c9ec-8621-4a5d-b4c6-ea3a901a52b4.mp4",
-   "score": 23.7,
-   "views": 1573,
-   "shares": 0,
-   "saves": 2
-  },
-  {
-   "handle": "digital.petri.dish",
-   "song": "Myth of Sisyphus",
-   "style": "satisfy",
-   "what": "sisyphus · azure",
-   "posted": "2026-12-18T22:59:20.474090Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-18/84a1fee2-f3c3-4e9d-9724-e5aaf0e002f8.mp4",
-   "score": 23.2,
-   "views": 2323,
-   "shares": 0,
+   "score": 66.9,
+   "views": 288,
+   "shares": 8,
    "saves": 0
   },
   {
@@ -92,10 +68,34 @@
    "what": "sort",
    "posted": "2026-12-18T22:52:58.483085Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-18/7cb276f9-d1ed-4bad-805f-7b62b17debe1.mp4",
-   "score": 23.1,
-   "views": 310,
-   "shares": 0,
-   "saves": 5
+   "score": 59.0,
+   "views": 696,
+   "shares": 2,
+   "saves": 9
+  },
+  {
+   "handle": "tiny.code.loops",
+   "song": "Prologue: Before",
+   "style": "tinycode",
+   "what": "kaleido",
+   "posted": "2026-12-18T20:27:36.640037Z",
+   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-17/9afc5194-101c-4384-b933-da596bfec4bd.mp4",
+   "score": 58.6,
+   "views": 1056,
+   "shares": 2,
+   "saves": 8
+  },
+  {
+   "handle": "ascii.terminal.dreams",
+   "song": "Talk",
+   "style": "cover_ascii",
+   "what": "station",
+   "posted": "2026-12-19T01:18:02.476840Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-18/50b5773d-801f-425b-bf79-89427815f4e9.mp4",
+   "score": 56.1,
+   "views": 1608,
+   "shares": 3,
+   "saves": 4
   }
  ]
 }
