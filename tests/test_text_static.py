@@ -167,4 +167,4 @@ class TestDuoSticker:
     def test_the_knob_is_on_four_in_five(self, monkeypatch):
         monkeypatch.delenv("CQ_KNOBS", raising=False)
         importlib.reload(K); t = importlib.reload(T); t.Video(SONG, 3, 23.0, 32.0)
-        assert K.MENU["duo"] == ["sticker", "none"] and K.WEIGHTS["duo"] == {"sticker": 4.0, "none": 1.0}
+        assert K.MENU["duo"] == ["sticker", "none"] and K.WEIGHTS["duo"] == {"sticker": 0.0, "none": 1.0}

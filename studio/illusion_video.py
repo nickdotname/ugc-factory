@@ -24,7 +24,13 @@ Every video is a real perception effect drawn from scratch, and every line on sc
           seen from below turning the other way), then every edge comes back
   walker  fifteen dots walking in place (a point-light walker, after Johansson), seen a little from the side with
           no perspective: a walker coming towards you and one walking away make the same picture. The cue: the far
-          side's dots drawn smaller and dimmer and hidden behind the body, one way, then the other
+          side's dots drawn smaller and dimmer and hidden behind the body.
+          2026-12-19, the page's lead format, to the standard measured from the niche's top reels: three beats of text
+          in a 12-17 s clip of whole bars. A question from frame 0 (no cue: the brain picks); the FLIP on a beat of the
+          song 4-5 s in (a kick when one is there): the cue snaps on in 4 frames, the dots swell once, the line changes
+          (knob `flipto`: away 2, both 2 = away then towards on a later beat, towards 1); the closing line ~3 s before
+          the end, the cue gone again. Question and closer come as a pair from campaigns/illusions/walker_lines.txt
+          (no pair twice inside 60 days: studio/linebank.py). `phase` is not used (not recorded). Still a seamless loop.
   ames    a trapezoid window of dots (an Ames window) turning a full circle, the same way, the whole time; it seems
           to swing back and forth, because the long side reads as near. The cue: the far side drawn dimmer and
           smaller, so it turns; then the cue goes and it swings again
@@ -62,6 +68,7 @@ import beat as audio
 import knobs as K
 import credit as _credit
 import gallop
+import linebank
 
 W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
 CX, CY, S = W / 2, H * 0.47, 480.0
@@ -70,6 +77,10 @@ PALETTES = {'bone': [(245, 240, 225)], 'acid': [(190, 255, 90), (90, 255, 200)],
 SHAPES = ['mug', 'knot', 'helix', 'cube', 'guitar', 'planet', 'stair', 'chair', 'key', 'hourglass', 'rocket', 'donut',
           'teapot', 'umbrella', 'heart', 'house', 'fish', 'star', 'note', 'bike', 'dancer']
 KINDS = ['cloud', 'shadow', 'cone', 'wheel', 'group', 'stripes', 'necker', 'walker', 'ames', 'axis', 'feet', 'pinna', 'binding', 'motion']
+WALKER_LINES = os.path.join(REPO, 'campaigns', 'illusions', 'walker_lines.txt')   # `question | closer` pairs, ' / ' = a line break
+WALKER_LEN = (12.0, 17.0)         # the walker's clip, seconds (whole bars)
+WALKER_FLIP = (4.0, 5.0)          # the flip lands on a beat in here
+FLIP_LINES = {'away': 'now it walks\naway from you', 'towards': 'now it walks\ntowards you'}
 MOTION_FIGS = ['dog', 'horse', 'deer', 'cat', 'wolf', 'fox']   # the animal that gallops, hidden in the motion field (kind 'motion')
 MOTION_FIELD = (430, 1000)        # the field's top row and height (the line sits above it, the credit below)
 MOTION_SPACING = 17               # one stroke per 17 x 17 px cell: about a third of the field stays black
@@ -79,7 +90,7 @@ MOTION_COLS = [(226, 44, 44), (150, 30, 44), (236, 124, 44), (236, 196, 72), (44
 # free-draw odds. 2026-12-02 (posts to 12-02 05:00Z): cloud median ~2,390 (n=10), shadow ~1,780 (n=7), ames 1,684 and 2,068
 # (2 of 2), group 2,224 on its first varied figure; cone 0 of 3 (retired). The four 2026-12-02 kinds start as trials at 2.
 # 2026-12-13: motion (a shape hidden in the noise, seen only when it moves — "pause the video and it's gone") a trial at 4.
-KIND_WEIGHTS = [6, 5, 0, 1, 2, 1, 1, 1, 2, 2, 2, 2, 2, 4]
+KIND_WEIGHTS = [6, 5, 0, 1, 2, 1, 1, 3, 2, 2, 2, 2, 2, 4]   # walker 3 from 2026-12-19 (the lead format, rebuilt to the reference standard); 1 before
 NO_PALETTE = ('feet', 'pinna', 'motion')  # their colours are the illusion (equiluminant feet, black/white edges on grey; motion's own multicolour strokes)
 # group: dots at A*u_a + B*v_b, a = 1..p, b = 1..q. For each a the q dots are a q-gon, for each b the p dots a p-gon:
 # p q-gons or q p-gons, both true at once. figure: (p, q, what the q-gons are, what the p-gons are)
@@ -91,6 +102,13 @@ NUMBER = {12: 'twelve', 15: 'fifteen', 20: 'twenty'}
 # turn is harder to flip. The shape stands on a ring of dots that turns with it and is as undecided as it is.
 LEVELS = {'easy': 16, 'hard': 8, 'extreme': 4}
 ASKS = {'dare': 'REVERSE THE SPIN', 'which': 'which way\nis it turning?', 'flip': 'left or right?\nnow make it switch', 'sure': 'it turns one way.\nare you sure which?'}
+
+
+def song_seconds(song_dir):
+    """How long the song's master is."""
+    import soundfile as sf
+    m = next((os.path.join(song_dir, 'master' + e) for e in ('.ogg', '.flac', '.wav') if os.path.exists(os.path.join(song_dir, 'master' + e))), None)
+    return float(sf.info(m).duration) if m else 1e9
 
 
 def font(size):
@@ -337,8 +355,16 @@ class Video:
         # whole turns: the last frame runs into the first. Never under 5.5 s: a 'short' cut (6-9 s) of two-bar turns at
         # ~120 bpm rounded down to one 4 s turn, under Instagram's 5 s floor, and render threw 3 of 5 away (2026-11-30).
         turns = max(1, int(n // self.turn), int(math.ceil(5.5 * FPS / self.turn)))
+        if self.kind == 'walker':
+            # 12-17 s whatever stretch nightly gave: the most whole bars under 17 s (a bar is 1, 2 or 4 strides), running on
+            # into the song when the stretch is shorter, and starting earlier if the song ends first
+            bar = 4 * self.spb; T = math.floor(WALKER_LEN[1] / bar + 1e-6) * bar
+            if T < WALKER_LEN[0]: T = math.ceil(WALKER_LEN[0] * FPS / self.turn) * self.turn / FPS
+            turns = int(round(T * FPS / self.turn))
+            end = song_seconds(song_dir)
+            if t0 + T > end - 0.1: t0 = self.t0 = max(0.0, end - T - 0.1)
         self.n = n = int(round(turns * self.turn)); self.t1 = t0 + n / FPS
-        if self.n > a['n']: a = audio.load(self.slug, t0, self.t1); self.kick = audio.hits(a['kicks'], self.n, 6.0)
+        if self.n > a['n'] or t0 != a['t0']: a = audio.load(self.slug, t0, self.t1); self.kick = audio.hits(a['kicks'], self.n, 6.0)
         if self.shape: self.pts = shape(self.shape, 5200, seed); self.col = np.array([self.pal[k % len(self.pal)] for k in range(len(self.pts))], np.float32)
         if self.shape and self.level:                                          # the ring it stands on: five circles of dots under its lowest point
             ang = np.linspace(0, 2 * np.pi, 96, endpoint=False); rad = np.linspace(.60, .88, 5)
@@ -350,6 +376,7 @@ class Video:
         ph = [0.42, 0.62, 0.82]                                                # undecided, cued one way, cued the other, undecided again
         self.marks = [min(int(sec * FPS), int(p * n)) for sec, p in zip((5, 8, 11), ph)] if self.phase == 'secs' else [int(p * n) for p in ph]
         self._first = None
+        if self.kind == 'walker': self._walker_plan(a, seed)
         if self.kind == 'motion':
             self.level = None                                                  # not a turning shape: no dare overlay / ring
             self.hidden = K.pick('hidden', MOTION_FIGS, random.Random(seed + 7))
@@ -379,10 +406,35 @@ class Video:
         sans = next((p for p in ('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',) if os.path.exists(p)), None)
         self.f_small = ImageFont.truetype(sans, 36) if sans else font(34)                # the credit: 28 px was unreadable on a phone
 
+    def _walker_plan(self, a, seed):
+        """The walker's three beats: when the flip lands (a beat 4-5 s in, a kick if one is there), when the second flip
+        does (`flipto` both), when the closing line comes; and this video's question and closer."""
+        K.drop('phase')                                                        # the marks are beats here, not shares of the clip
+        self.flipto = K.pick('flipto', ['away', 'both', 'towards'], random.Random(seed * 23 + 5), weights=[2, 2, 1])
+        T = self.n / FPS; bf = sorted(float(f) for _, f in a['beats'] if 0 <= f < self.n); kk = [float(x) for x in a['kicks']]
+
+        def beat(lo, hi, want):
+            c = [f for f in bf if lo * FPS <= f <= hi * FPS] or sorted(bf, key=lambda f: abs(f - want * FPS))[:1] or [want * FPS]
+            hit = [f for f in c if any(abs(f - k) <= 2 for k in kk)]
+            return int(round(min(hit or c, key=lambda f: abs(f - want * FPS))))
+        fa = beat(WALKER_FLIP[0], WALKER_FLIP[1], 4.5)
+        fc = beat(T - 4.2, T - 2.6, T - 3.2)
+        fb = beat((fa + fc) / 2 / FPS - 1.0, (fa + fc) / 2 / FPS + 1.0, (fa + fc) / 2 / FPS)
+        self.marks = [fa, fb, fc]
+        pairs = [p for p in linebank.load(WALKER_LINES).get('*', []) if '|' in p]
+        self.pair = linebank.fresh(pairs, 'illusions', 'question', random.Random(seed * 29 + 7)) or 'walking towards you / or away? | same 15 dots. / you choose'
+        q, _, cl = self.pair.partition('|')
+        self.w_ask, self.w_close = (x.strip().replace(' / ', '\n') for x in (q, cl))
+
     def cue(self, i):
         """How strongly depth is shown, and which way round: 0 none, +1 the true near side, -1 the far side as near."""
         a, b, c = self.marks; ramp = lambda x: float(np.clip(x / (0.4 * FPS), 0, 1))
         if i < a: return 0.0
+        if self.kind == 'walker':                                              # the flip snaps on in 4 frames, on the beat; gone again by the closing line
+            if i >= c: return 0.0
+            snap = lambda x: float(np.clip((x + 1) / 4, 0, 1)); out = 1 - ramp(i - (c - 0.4 * FPS))
+            way = {'away': -1.0, 'towards': 1.0}.get(self.flipto) or (-1.0 + 2 * snap(i - b) if i >= b else -1.0)
+            return way * snap(i - a) * out
         if self.kind in ('ames', 'feet', 'pinna'): return ramp(i - a) * (1 - ramp(i - (c - 0.4 * FPS))) if i < c else 0.0    # one cue, the true one, then none
         if i < b: return ramp(i - a) * (1 - ramp(i - (b - 0.4 * FPS)))
         if i < c: return -ramp(i - b) * (1 - ramp(i - (c - 0.4 * FPS)))
@@ -401,7 +453,11 @@ class Video:
             return '%s\nor %s?' % (one, two) if i < a else one if i < b else two if i < c else 'same %s dots.\nyou choose' % NUMBER[pn * qn]
         if self.kind == 'stripes': return 'the stripes never move' if i < a else 'only the circles do' if i < c else 'pause it and check.'
         if self.kind == 'necker': return 'which way is\nthe cube turning?' if i < a else 'now it turns right →' if i < b else '← now it turns left' if i < c else 'every edge back.\nyou choose'
-        if self.kind == 'walker': return 'walking towards you\nor away?' if i < a else 'now it walks\ntowards you' if i < b else 'now it walks\naway from you' if i < c else 'same 15 dots.\nyou choose'
+        if self.kind == 'walker':
+            if i < a: return self.w_ask
+            if i >= c: return self.w_close
+            if self.flipto == 'both': return FLIP_LINES['away'] if i < b else 'and now\ntowards you'
+            return FLIP_LINES[self.flipto]
         if self.kind == 'ames': return 'is it turning\nor swinging?' if i < a else 'far side drawn dim:\nit turns full circle' if i < c else 'no cue now.\nit never swings back'
         if self.kind == 'axis': return 'spinning left-right\nor rolling up-down?' if i < a else 'now it spins\nleft-right ↔' if i < b else 'now it rolls\nup-down ↕' if i < c else 'one flat line\nthe whole time. you choose'
         if self.kind == 'feet': return 'do they move\ntogether?' if i < a else 'stripes off:\nsame speed, side by side' if i < c else 'stripes back.\nwatch them step again'
@@ -465,6 +521,8 @@ class Video:
             # Seen 0.5 rad off head-on, no perspective: the dots of a walker coming towards you, mirrored in depth, are a
             # walker going away. The cue: the far side smaller, dimmer, and hidden where the body is in front of it.
             q = walker(2 * math.pi * i / self.turn); yaw = 0.5 * self.flip; cu = self.cue(i); sc = 580.0; gy = 1410   # 2026-12-02: 520 px tall read as a few dots on a phone
+            for m in (self.marks[0], self.marks[1]) if self.flipto == 'both' else (self.marks[0],):   # the flip is felt: the dots swell once on its beat
+                if 0 <= i - m < 8: k = max(k, 1.6 * (1 - (i - m) / 8))
             x = q[:, 0] * math.cos(yaw) + q[:, 2] * math.sin(yaw); d = -q[:, 0] * math.sin(yaw) + q[:, 2] * math.cos(yaw)
             sx, sy = CX + sc * x, gy - sc * q[:, 1]; near = cu * d / 0.2
             body = np.array([(sx[j], sy[j]) for j in (6, 12, 9, 3)], np.float32)   # shoulders and hips
@@ -675,7 +733,11 @@ class Video:
         r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', out])
         os.remove(tmp); os.remove(aud)
         if r.returncode: sys.exit('mux failed')
-        json.dump(K.record(), open(out[:-4] + '.json', 'w')); print('done', out, K.record()['knobs'])
+        rec = K.record()
+        if self.kind == 'walker':                                              # studio/linebank.py reads plan.question back: no pair twice in 60 days
+            rec['plan'] = dict(question=self.pair, flipto=self.flipto, seconds=round(self.n / FPS, 2), flip_at=round(self.marks[0] / FPS, 2),
+                               second_flip_at=round(self.marks[1] / FPS, 2) if self.flipto == 'both' else None, closer_at=round(self.marks[2] / FPS, 2))
+        json.dump(rec, open(out[:-4] + '.json', 'w')); print('done', out, rec['knobs'], rec.get('plan', ''))
 
 
 _credit.attach(Video, 'illusion')      # the `credit` knob: the song named on screen, small, at the end, both or not (studio/credit.py)

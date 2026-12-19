@@ -86,7 +86,7 @@ on footage marked `trial` (studio/mv/index.json), so they post as trial reels on
 ### Adrianne's pages (2026-11-25)
 - **@eye.trick.lab** (`eyetrick_ig`, campaign `eye_tricks`): the illusion style, its own renders. Page "Eye Tricks".
 - **@fourier.reveal** (`fourier_ig`, campaign `fourier_reveal`): the math style. Page "Fournir".
-Both post through their Page tokens (IG_PAGE_TOKENS, from IG_TOKEN's grant; Dylan manages the Pages by invite), 2 a day (eye.trick.lab: 4 since 2026-12-06, stare 2 + hue 2).
+Both post through their Page tokens (IG_PAGE_TOKENS, from IG_TOKEN's grant; Dylan manages the Pages by invite), 2 a day (eye.trick.lab: 4 since 2026-12-06, stare 2 + hue 2). eye.trick.lab since 2026-12-18: 6 a day (hue 4 + stare 1 + measure 1); since 2026-12-19 both formats follow the niche's measured standard (hue: question, held hex proof, one sentence; stare: ~60 s or ~14 s, always instrumental, at most ~1 in 5 posts; [[styles]]).
 satisfying.sims.physics, creature.sim and code.makes.art have no Page yet (creation errored); they can come in
 through connect.closequarters.vip (tester invite + "Continue with Instagram"), IG_TOKEN_13/14/16 reserved.
 - 2026-11-26: eye.trick.lab and fourier.reveal were rendering rotation.illusions' and math_time's style with the same
@@ -94,3 +94,5 @@ through connect.closequarters.vip (tester invite + "Continue with Instagram"), I
   formats: **eye.trick.lab → campaign stare_lab** (stare-at-the-dot illusions, studio/stare_video.py) and
   **fourier.reveal → campaign circle_atlas** (countries drawn by Fourier circles, studio/reveal_video.py). eye_tricks
   and fourier_reveal are paused.
+- 2026-12-19: fourier.reveal's lead format (`reveal`) has a long variant, 3 in 4 videos: 30-45 s, circles doubling 1 to
+  256, ghost outline, error %, a series number; US states join the countries; no subject twice in 60 days ([[styles]]).

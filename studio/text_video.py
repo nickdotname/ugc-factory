@@ -213,7 +213,7 @@ class Video:
         self.set = K.pick('set', ['card', 'poster', 'block'], random.Random(seed * 31 + 7), weights=[1, 0, 2])
         # the duo (studio/duo.py, 2026-12-19): the network's two drawn characters as one small sticker under the thought,
         # the only picture on the card. Its own dice; four cards in five. Not on the poster setting (its words fill the band).
-        self.duo = K.pick('duo', ['sticker', 'none'], random.Random(seed * 7919 + 19), weights=[4, 1])
+        self.duo = K.pick('duo', ['sticker', 'none'], random.Random(seed * 7919 + 19), weights=[0, 1])   # off (Dylan 2026-12-01: plain cards, no extras); CQ_KNOBS can still draw it
         if self.set == 'poster': K.drop('duo'); self.duo = 'none'
         if self.set == 'block': self.paper = K.pick('paper', ['white', 'black', 'tint', 'lime'], random.Random(seed * 37 + 3), weights=[3, 1, 1, 2])
         self.written = '\n' in self.text.strip('\n') or ' / ' in self.text   # a pause the writer put in: the payoff goes under a gap

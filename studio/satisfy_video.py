@@ -30,6 +30,11 @@ Scenes (knob `scene`, the bank key for captions/satisfy-<scene>.txt and keywords
 Knobs: scene, material (groove/sisyphus: foam, sand, pink, black), dish (ferro: white, steel, blush), bar (groove: comb, tines), disturb
 (groove), line (the optional neutral top line, from campaigns/petri_dish/satisfy_lines.txt: top 2 : none 1), opener.
 No words but that line and the credit; nothing asks anything.
+
+2026-12-19, the progress device (groove; knobs `progress` counter 5 : none 1 and `length` short 2 : long 1): a question
+top-centre and a measured counter under the dish from frame one, no opener and no top line, the repair spread in a
+straight line over the clip, an end on the finished dish held HOLD seconds and no loop fade. `none` is everything above,
+unchanged. See the constants under LINES_FILE and docs/brain/styles.md.
 """
 import json, math, os, random, subprocess, sys, time
 import numpy as np, cv2
@@ -40,6 +45,7 @@ sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import beat as audio
 import knobs as K
 import credit as _credit
+import linebank
 from numba import njit
 
 W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
@@ -54,6 +60,16 @@ SETTLE = 0.55                  # the share of a dent a pass of the bar leaves (t
 REPOSE = 1.05                  # tan of the angle loose material slumps to
 LOOP = 9                       # the last frames cross-fade into frame 0 (a safety: groove's end already is frame 0)
 LINES_FILE = os.path.join(REPO, 'campaigns', 'petri_dish', 'satisfy_lines.txt')
+# 2026-12-19, the progress device (groove; knob `progress`: counter 5 : none 1, `none` is the old seamless loop, kept as
+# the control). The reference standard measured from the niche's top reels: a question top-centre and a large counter
+# bottom-centre from frame one that never leave, a static top-down camera, no cuts, and an end on the finished state,
+# held. The question comes from QUESTIONS_FILE (never the same line inside 60 days while the bank allows:
+# studio/linebank.py); the counter is measured from the heights every frame (Groove.deficit), never animated by hand.
+QUESTIONS_FILE = os.path.join(REPO, 'campaigns', 'petri_dish', 'progress_questions.txt')
+HOLD = 2.0                     # the completion hold: the dish stands still, finished, for the last 2 s
+SLOW = 0.8                     # the turn eases to a stop over this long before the hold
+LENGTHS = {'short': (12.0, 14.0), 'long': (35.0, 45.0)}    # knob `length` (short 2 : long 1): the proven band, and a long completion arc
+DISH_K = 0.9                   # with the device the dish is drawn at 90%, so question, dish, counter and credit all sit in y 250-1500
 
 SCENES = ['groove', 'ferro', 'sisyphus']
 SCENE_ODDS = [5, 2, 2]         # the reference first
@@ -88,6 +104,27 @@ def font(name, size):
 def ease(u): u = min(max(u, 0.0), 1.0); return u * u * (3 - 2 * u)
 
 
+# where the progress device sits (y, px): the question, the dish's square, the counter, its label; the credit stays at 1476
+Q_LINE_Y, Q_DISH_TOP, Q_NUM_Y, Q_LAB_Y = 282, 322, 1354, 1430
+
+
+def fit_line(text, name, size, width, floor=52):
+    """The font at `size`, stepped down until one line of text is no wider than `width` (never under `floor`)."""
+    while True:
+        f = font(name, size)
+        try: f.set_variation_by_axes([600])
+        except Exception: pass
+        if size <= floor or f.getlength(text) <= width: return f, size
+        size -= 2
+
+
+def song_seconds(song_dir):
+    """How long the song's master is."""
+    import soundfile as sf
+    m = next((os.path.join(song_dir, 'master' + e) for e in ('.ogg', '.flac', '.wav') if os.path.exists(os.path.join(song_dir, 'master' + e))), None)
+    return float(sf.info(m).duration) if m else 1e9
+
+
 def lines_bank():
     """The neutral top lines (campaigns/petri_dish/satisfy_lines.txt): `scene: line`, or a bare line for every scene."""
     out = {}
@@ -114,6 +151,26 @@ def _sweep(h, loose, c, prof, j0, ncol, rr, settle):
             t = prof[r]; h0 = h[r, j]
             if h0 > t + 1e-4:
                 c[r] += (h0 - t) * w; h[r, j] = t
+                if h0 - t > 0.6: loose[r, j] = 1.0
+            elif h0 < t - 1e-4:
+                need = (t - h0) * (1.0 - settle)
+                h[r, j] = h0 + need; c[r] = max(0.0, c[r] - need * w)
+
+
+@njit(cache=True)
+def _sweep_keep(h, loose, c, prof, j0, ncol, rr, settle, keep):
+    """_sweep for the progress device: as above, and of what stands above the comb's profile `keep` is left standing
+    (0 = all of it scraped, as _sweep does). A poured ridge is then shaved a layer a pass, as a dent is filled a layer
+    a pass, so its counter climbs over the whole clip."""
+    nr, nt = h.shape
+    for k in range(ncol):
+        j = (j0 - k) % nt
+        for r in range(nr):
+            w = max(rr[r] * (2 * np.pi / nt), 0.05)
+            t = prof[r]; h0 = h[r, j]
+            if h0 > t + 1e-4:
+                cut = (h0 - t) * (1.0 - keep)
+                c[r] += cut * w; h[r, j] = h0 - cut
                 if h0 - t > 0.6: loose[r, j] = 1.0
             elif h0 < t - 1e-4:
                 need = (t - h0) * (1.0 - settle)
@@ -446,16 +503,29 @@ class Groove:
         bpr = 8 if 3.2 <= 8 * spb <= 6.4 else (16 if 8 * spb < 3.2 else 4)
         self.rev = bpr * spb; self.omega = 2 * np.pi / self.rev
         L = v.n / FPS
-        # whole turns when they fit (the grain texture is then exactly where it started), else whole half turns (the
-        # bar is symmetric; the 9-frame fade covers the texture)
-        unit = self.rev if int(min(L, 16.5) // self.rev) * self.rev >= 8.0 else self.rev / 2
-        k = int(min(L, 16.5) // unit)
-        if k * unit < 8.0: print('not rendered: %.1f s is too short for whole half turns of %.1f s' % (L, self.rev / 2)); sys.exit(3)
-        v.n = int(round(k * unit * FPS))
+        self.counter = getattr(v, 'progress', 'none') == 'counter'             # the progress device (Video picks the knob)
+        if self.counter:
+            # no loop: the clip ends on the finished dish, held. A whole number of bars inside the length's band when one
+            # fits (else whole beats, else what the song has left), so the hold ends on a bar line.
+            lo, hi = LENGTHS[getattr(v, 'length', 'short')]; bar = 4 * spb
+            T = math.floor(min(L, hi) / bar + 1e-6) * bar
+            if T < lo: T = math.floor(min(L, hi) / spb + 1e-6) * spb
+            if T < lo: T = min(L, hi)
+            if T < 8.0: print('not rendered: %.1f s is too short for a repair and its hold' % L); sys.exit(3)
+            v.n = int(round(T * FPS))
+        else:
+            # whole turns when they fit (the grain texture is then exactly where it started), else whole half turns (the
+            # bar is symmetric; the 9-frame fade covers the texture)
+            unit = self.rev if int(min(L, 16.5) // self.rev) * self.rev >= 8.0 else self.rev / 2
+            k = int(min(L, 16.5) // unit)
+            if k * unit < 8.0: print('not rendered: %.1f s is too short for whole half turns of %.1f s' % (L, self.rev / 2)); sys.exit(3)
+            v.n = int(round(k * unit * FPS))
         self.phi0 = r.uniform(0, 2 * np.pi)
-        # the disturbance: on a beat 1.0-2.6 s in, the strongest kick if there is one
-        beats = [f / FPS for f in v.beat_frames if 1.0 * FPS <= f <= 2.6 * FPS]
-        if not beats: beats = [1.6]
+        # the disturbance: on a beat 1.0-2.6 s in, the strongest kick if there is one. With the progress device it lands
+        # on the first beat from 0.45 s (the tool is already over the dish on frame 0, the counter falls inside 2 s)
+        w0, w1 = (0.45, 1.6) if self.counter else (1.0, 2.6)
+        beats = [f / FPS for f in v.beat_frames if w0 * FPS <= f <= w1 * FPS]
+        if not beats: beats = [0.8 if self.counter else 1.6]
         kicks = set(int(round(x)) for x in v.kicks)
         strong = [b for b in beats if any(abs(int(round(b * FPS)) - kf) <= 2 for kf in kicks)]
         self.tb = (strong or beats)[0]
@@ -463,12 +533,19 @@ class Groove:
         self.td = later[0] if later else self.tb + 1.0
         self.later2 = [f / FPS for f in v.beat_frames if f / FPS > self.tb]
         self.T = v.n / FPS
+        self.t_stop = self.T - HOLD; self.t_slow = self.t_stop - SLOW          # counter: the turn eases from t_slow, stands still from t_stop
         self._tool_plan()
         # how much a pass leaves: SETTLE, or less when there are few passes left after the disturbance, so the dish is
         # perfect again (< 4 % of the dent) a pass before the end, whatever the song's tempo
         done = {'scoop': self.td, 'swirl': getattr(self, 'swirl', (0, self.tb))[1], 'pour': getattr(self, 'pour', (0, self.tb))[1]}[self.disturb]
         passes = int((self.T - done) // (self.rev / 2))
         self.settle = min(SETTLE, 0.04 ** (1.0 / max(passes - 1, 1)))
+        if self.counter:
+            # the repair is spread evenly over the clip: by time t a dent keeps rem(t) of itself, falling in a straight
+            # line from 1 when the damage is done to 0 at heal_end, half a turn before the dish starts to slow, so the
+            # last half turn at full speed leaves nothing (settle 0) and the counter reaches 100% before the hold
+            self.done = {'scoop': self.carve[1] if self.disturb == 'scoop' else 0, 'swirl': done, 'pour': done}[self.disturb]
+            self.heal_end = max(self.t_slow - self.rev / 2, self.done + 0.5)
         self.load = 0.0; self.taken = 0.0; self.dropped = False; self.poured = 0.0
         self.substeps = 4
         self.barpos = [None, None]
@@ -484,6 +561,38 @@ class Groove:
             self.spark_p = g2.random((S, S)).astype(np.float32) * 2 * np.pi
         self.light = v.light
         self._static()
+        self.pct = self.label = None
+        if self.counter: self._measure()
+
+    # -- the progress device: what the counter says, measured
+    def settle_at(self, t):
+        """The share of a dent a pass at time t leaves (counter): rem(t) / rem(half a turn ago), rem a straight line."""
+        rem = lambda u: min(1.0, max(0.0, (self.heal_end - u) / max(self.heal_end - self.done, 1e-6)))
+        b = rem(t - self.rev / 2)
+        return rem(t) / b if b > 1e-6 else 0.0
+
+    def deficit(self):
+        """What is out of place, in px^3: the material missing below the comb's profile (scoop, swirl), or standing above
+        it (pour, which takes nothing away)."""
+        d = self.h - self.prof[:, None]
+        d = np.clip(d, 0, None) if self.disturb == 'pour' else np.clip(-d, 0, None)
+        return float((d * (self.rr[:, None] * DR * DT)).sum())
+
+    def _measure(self):
+        """Run the whole simulation once (no pictures: ~10 ms a frame) and read the deficit at every frame, then put the
+        dish back. pct[f] = 100 * (1 - deficit / the worst it gets): 100 while intact, falling as the tool works,
+        climbing as the bar repairs (never shown going back down), 100 only when under 0.5% is left."""
+        keep = (self.h.copy(), self.loose.copy(), self.c.copy(), self.r.getstate())
+        n = self.v.n; D = np.zeros(n)
+        for f in range(n): self.step_to(f); D[f] = self.deficit()
+        self.h, self.loose, self.c = keep[0], keep[1], keep[2]; self.r.setstate(keep[3])
+        self.barpos = [None, None]; self.sim_i = -1; self.taken = 0.0; self.dropped = False; self.poured = 0.0
+        peak = int(np.argmax(D)); worst = max(float(D[peak]), 1e-6)
+        p = 1 - D / worst; p[peak:] = np.maximum.accumulate(p[peak:])
+        self.pct = np.where(p >= 0.995, 100, np.minimum(99, np.floor(100 * p + 0.5))).astype(int)
+        self.peak = peak; self.left = float(D[-1] / worst)
+        full = np.nonzero(self.pct[peak:] >= 100)[0]
+        self.full_at = (peak + int(full[0])) if len(full) else None
 
     # -- the plan of the hand-held tool
     def _tool_plan(self):
@@ -516,7 +625,7 @@ class Groove:
                               (tb - 0.13, (E[0], E[1], LEVEL - 25, hand)), (tb + 0.2, (X[0], X[1], LEVEL - 24, hand)),
                               (tb + 0.45, (X[0] + 20 * ux, X[1] + 20 * uy, 75, hand)),
                               (td - 0.12, (P2[0], P2[1], 62, hand + dh)), (td + 0.18, (P2[0], P2[1], 44, hand + dh)),
-                              (td + 1.25, (exit_[0], exit_[1], 150, hand + dh))], T)
+                              (td + 1.25, (exit_[0], exit_[1], 150, hand + dh))], T if not self.counter else 1e9)
             self.carve = (tb - 0.13, tb + 0.2)
         elif self.disturb == 'swirl':
             self.loop_r = r.uniform(105, 140); self.turns = r.choice([1.75, 2.25])
@@ -528,13 +637,13 @@ class Groove:
             self.tool = Tool([(min(tb - 1.5, -0.25), (far[0], far[1], 160, hand)), (tb - 0.3, (start[0], start[1], 50, hand)),
                               (tb, (start[0], start[1], LEVEL - 18, hand)), (tb + dur, (end[0], end[1], LEVEL - 18, hand)),
                               (tb + dur + 0.25, (end[0], end[1], 70, hand)),
-                              (tb + dur + 1.3, (end[0] + 900 * ux, end[1] + 900 * uy, 160, hand))], T)
+                              (tb + dur + 1.3, (end[0] + 900 * ux, end[1] + 900 * uy, 160, hand))], T if not self.counter else 1e9)
         else:   # pour
             dur = max(2 * self.v.spb, 1.0)
             self.pour = (tb, tb + dur)
             self.tool = Tool([(min(tb - 1.5, -0.25), (far[0], far[1], 160, hand)), (tb - 0.25, (P1[0], P1[1], 110, hand)),
                               (tb + dur, (P1[0] - 30 * uy, P1[1] + 30 * ux, 105, hand)),
-                              (tb + dur + 1.3, (P1[0] + 900 * ux, P1[1] + 900 * uy, 160, hand))], T)
+                              (tb + dur + 1.3, (P1[0] + 900 * ux, P1[1] + 900 * uy, 160, hand))], T if not self.counter else 1e9)
             self.load = 0.0
 
     def swirl_pt(self, u):
@@ -603,7 +712,10 @@ class Groove:
         cph, sph = math.cos(-phi), math.sin(-phi)
         return X * cph - Y * sph, X * sph + Y * cph
 
-    def phi(self, t): return self.phi0 + self.omega * t
+    def phi(self, t):
+        if self.counter and t > self.t_slow:                                 # the turn eases to a stop, then the finished dish is held
+            u = min(t - self.t_slow, SLOW); t = self.t_slow + u - u * u / (2 * SLOW)
+        return self.phi0 + self.omega * t
 
     def tool_at(self, t):
         """The tool's state; while the spoon is in the material (and after) it rides round with the dish, so the scoop
@@ -642,7 +754,10 @@ class Groove:
             self.barpos[k] = pos
             if prev is None: continue
             j0 = int(math.floor(prev)); j1 = int(math.floor(pos))
-            if j0 > j1: _sweep(self.h, self.loose, self.c[k], self.prof, j0 % NT, j0 - j1, self.rr, self.settle)
+            if j0 > j1 and self.counter:
+                st_ = self.settle_at(t)
+                _sweep_keep(self.h, self.loose, self.c[k], self.prof, j0 % NT, j0 - j1, self.rr, st_, st_ if self.disturb == 'pour' else 0.0)
+            elif j0 > j1: _sweep(self.h, self.loose, self.c[k], self.prof, j0 % NT, j0 - j1, self.rr, self.settle)
         st, tt = self.tool_at(t)
         if st is None: return
         x, y, z, a = st
@@ -832,8 +947,12 @@ class Groove:
         return self.particles(out, i)
 
     def plan(self):
-        return dict(material=self.mat_name, bar=self.bar, disturb=self.disturb, turn_s=round(self.rev, 3),
-                    disturb_at=round(self.tb, 3), settle=round(self.settle, 3), turns=round(self.T / self.rev, 2), taken=round(self.taken), poured=round(self.poured))
+        d = dict(material=self.mat_name, bar=self.bar, disturb=self.disturb, turn_s=round(self.rev, 3),
+                 disturb_at=round(self.tb, 3), settle=round(self.settle, 3), turns=round(self.T / self.rev, 2), taken=round(self.taken), poured=round(self.poured))
+        if self.counter:
+            d.update(seconds=round(self.T, 2), worst_at=round(self.peak / FPS, 2), full_at=None if self.full_at is None else round(self.full_at / FPS, 2),
+                     hold_from=round(self.t_stop, 2), left_at_end=round(self.left, 4))
+        return d
 
 
 # ---------------------------------------------------------------------------------------------------- the video
@@ -848,9 +967,24 @@ class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.seed = seed
         self.slug = os.path.basename(os.path.normpath(song_dir))
-        t1 = min(t1, t0 + 24.0)
         r = random.Random(seed); self.r = r
         self.scene_name = K.pick('scene', SCENES, r, weights=SCENE_ODDS)
+        # the progress device and its length (groove only), on their own dice so every other knob comes out as before
+        r4 = random.Random(seed * 17 + 9)
+        self.progress = K.pick('progress', ['counter', 'none'], r4, weights=[5, 1])
+        self.length = K.pick('length', ['short', 'long'], r4, weights=[2, 1])
+        if self.scene_name != 'groove': K.drop('progress'); K.drop('length'); self.progress = 'none'
+        elif self.progress == 'none': K.drop('length')                    # the old loop has one length
+        if self.progress == 'counter':
+            # the clip's length is the knob's, not the section's: it runs on into the song as far as it needs (as
+            # illusion_video.py does), so a 12-14 s or 35-45 s arc does not depend on nightly's cut or `join`
+            end = song_seconds(song_dir)
+            if self.length == 'long' and end - t0 < LENGTHS['long'][0]:
+                print('satisfy: %.0f s of song left from %.1f s, too little for a long arc; made short' % (end - t0, t0), file=sys.stderr)
+                self.length = 'short'; K.CHOSEN['length'] = 'short'       # recorded as what was made
+            t1 = min(t0 + LENGTHS[self.length][1] + 0.05, end)
+        else:
+            t1 = min(t1, t0 + 24.0)
         a = audio.load(self.slug, t0, t1); self.n = a['n']
         self.spb = a['spb']
         self.beat_frames = sorted(f for _, f in a['beats'] if f >= -0.5)
@@ -870,6 +1004,16 @@ class Video:
         self.f_line = font('Figtree.ttf', 46); self.f_credit = font('DejaVuSansMono-Bold.ttf', 28)
         try: self.f_line.set_variation_by_axes([600])
         except Exception: pass
+        self.question = ''
+        if self.progress == 'counter':
+            # the question takes the top line's place (the `line` knob has no say, so it is not recorded)
+            K.drop('line'); self.says = ''
+            qb = linebank.load(QUESTIONS_FILE)
+            self.question = linebank.fresh(qb.get('*', []) + qb.get(self.scene.disturb, []), 'petri_dish', 'question', random.Random(seed * 19 + 2))
+            self.f_q, self.q_size = fit_line(self.question, 'Figtree.ttf', 67, 1000)      # ~3.5% of the frame's height
+            self.f_num = font('Montserrat-ExtraBold.ttf', 124); self.f_lab = font('Figtree.ttf', 40)
+            try: self.f_lab.set_variation_by_axes([600])
+            except Exception: pass
         self._first = None
         yy, xx = np.mgrid[0:H // 4, 0:W // 4].astype(np.float32)
         glow = np.exp(-(((xx * 4 - 470) / 720) ** 2 + ((yy * 4 - CY + 80) / 820) ** 2))
@@ -880,19 +1024,37 @@ class Video:
         t = time.time()
         pic = self.scene.picture(i)
         out = np.repeat(self.bg, 3, 2).copy()
-        y0 = CY - S // 2
-        out[y0:y0 + S] = np.maximum(out[y0:y0 + S], pic)
+        if self.progress == 'counter':                                     # the dish at 90%, higher: room for the counter under it
+            k = int(S * DISH_K); pic = cv2.resize(pic, (k, k), interpolation=cv2.INTER_AREA)
+            x0 = (W - k) // 2; out[Q_DISH_TOP:Q_DISH_TOP + k, x0:x0 + k] = np.maximum(out[Q_DISH_TOP:Q_DISH_TOP + k, x0:x0 + k], pic)
+        else:
+            y0 = CY - S // 2
+            out[y0:y0 + S] = np.maximum(out[y0:y0 + S], pic)
         out += np.random.default_rng(self.seed * 7919 + i).standard_normal((H, W, 1)).astype(np.float32) * 0.006   # a whisper of grain: no banding on the black
         img = (np.clip(tonemap(out), 0, 1) * 255 + 0.5).astype(np.uint8)
         im = Image.fromarray(img); d = ImageDraw.Draw(im)
         if self.says:
             d.multiline_text((W / 2, 292), self.says, font=self.f_line, fill=(246, 246, 244), anchor='mm', align='center', spacing=10)
+        if self.progress == 'counter': self.device(d, i)
         d.text((W / 2, 1476), self.credit, font=self.f_credit, fill=(170, 170, 172), anchor='mm')
         self.times.append(time.time() - t)
         return np.asarray(im)
 
+    def device(self, d, i):
+        """The progress device, on every frame: the question top-centre, the measured counter bottom-centre."""
+        g = self.scene; f = min(i, len(g.pct) - 1); pct = int(g.pct[f])
+        d.text((W / 2, Q_LINE_Y), self.question, font=self.f_q, fill=(246, 246, 244), anchor='mm')
+        label = 'intact' if f < g.peak else 'repaired'
+        fnt = self.f_num
+        if g.full_at is not None and 0 <= f - g.full_at < 12:              # the number lands: a small swell over 0.4 s, nothing else moves
+            fnt = font('Montserrat-ExtraBold.ttf', int(124 * (1 + 0.10 * math.sin(math.pi * (f - g.full_at) / 12))))
+        done = pct >= 100 and f >= g.peak                                # green only for the finished repair, not the intact start
+        d.text((W / 2, Q_NUM_Y), '%d%%' % pct, font=fnt, fill=(190, 255, 170) if done else (250, 250, 248), anchor='mm')
+        d.text((W / 2, Q_LAB_Y), label, font=self.f_lab, fill=(200, 200, 202), anchor='mm')
+
     def frame(self, i):
         o = self.draw(i)
+        if self.progress == 'counter': return o                            # no loop fade: it ends on the finished dish, held
         if i == 0: self._first = o.copy()
         if i >= self.n - LOOP and self._first is not None:
             a = (i - (self.n - LOOP) + 1) / (LOOP + 1)
@@ -926,7 +1088,9 @@ class Video:
         os.remove(tmp); os.remove(aud)
         if r.returncode: sys.exit('mux failed')
         rec = K.record(); rec['pictures'] = 'simulated and lit in code (heightfield)'; rec['plan'] = self.scene.plan()
-        rec['plan']['line'] = self.says; rec['plan']['s_per_frame'] = round((time.time() - t_start) / max(self.n, 1), 3)
+        rec['plan']['line'] = self.says
+        if self.question: rec['plan']['question'] = self.question          # studio/linebank.py reads it back: no line twice in 60 days
+        rec['plan']['s_per_frame'] = round((time.time() - t_start) / max(self.n, 1), 3)
         json.dump(rec, open(out[:-4] + '.json', 'w')); print('done', out, rec['knobs'], rec['plan'])
 
 
@@ -1116,6 +1280,16 @@ class Sisyphus:
 import opener as _opener
 _opener.attach(Video, 'satisfy', lambda v: dict(scene=v.scene_name))      # the `opener` knob: what moves in the first 1.2 s (studio/opener.py)
 _credit.attach(Video, 'satisfy')      # the `credit` knob: the song named on screen, small, at the end, both or not (studio/credit.py)
+
+
+def _static_camera(init):
+    """With the progress device the camera never moves and nothing is laid over frame one: no opener (punch is a
+    zoom, sweep a glint across the question), and the knob is left out of the record."""
+    def __init__(self, *a, **k):
+        init(self, *a, **k)
+        if self.progress == 'counter': self.opener = None; K.drop('opener')
+    return __init__
+Video.__init__ = _static_camera(Video.__init__)
 
 if __name__ == '__main__':
     w = os.environ.get('CQ_WINDOW'); t0, t1 = (float(x) for x in w.split(',')) if w else (30.0, 46.0)
