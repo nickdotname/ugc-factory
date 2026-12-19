@@ -452,7 +452,7 @@ function bubble(icon = 'flame') { const d = el('bubble', `<svg viewBox="0 0 232 
 const T1 = 1.75, T2 = 4.6, T3 = 7.4, T4 = 9.6, TE = 3.1;      // onset, geometry, breakthrough, hyperspace; the absurd moment
 // 2026-12-19: the plotted trip (moment_video plot_voices) comes down at SPEC.comedown and shows its lines as captions
 const CD = SPEC.comedown || 0, comedown = (t) => CD ? 1 - smooth(CD, CD + 1.8, t) : 1;
-const subEl = (() => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:70px;right:70px;top:1330px;text-align:center;font:600 54px/1.22 Poppins,sans-serif;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.65),0 0 18px rgba(0,0,0,.7);opacity:0'; document.getElementById('root').appendChild(d); return d; })();
+const subEl = (() => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:70px;right:70px;top:1470px;text-align:center;font:600 54px/1.22 Poppins,sans-serif;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.65),0 0 18px rgba(0,0,0,.7);opacity:0'; document.getElementById('root').appendChild(d); return d; })();
 function subsAt(t) { const s_ = (SPEC.subs || []).find((x) => t >= x.t0 && t < x.t1 + .25); if (!s_) { subEl.style.opacity = 0; return; }
   const inner = s_.who === 'INNER', who = inner || s_.who === 'OUTER' ? '' : '<span style="color:#ffd84a;font-size:40px;letter-spacing:.08em">' + s_.who + '</span><br>';
   subEl.innerHTML = who + (inner ? '<i style="color:#e8e0ff">' : '') + s_.text + (inner ? '</i>' : ''); subEl.style.opacity = Math.min(1, (t - s_.t0) / .12, (s_.t1 + .25 - t) / .2).toFixed(2); }

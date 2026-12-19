@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T10:40:50.118388Z",
+  "generated_at": "2026-12-19T11:43:01.922823Z",
   "items": [
     {
       "id": "e1200a9d-9c47-4872-83d7-84d12b771c5c",
@@ -40,10 +40,10 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: style lofi is dropped (per_night 0 in studio/nightly.yaml)",
           "scheduled_for": null
         }
       ],
@@ -51,7 +51,7 @@
         "instagram": "the song you didn't know you needed today\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Won't Be the Same Again"
       },
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -95,10 +95,10 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: style lofi is dropped (per_night 0 in studio/nightly.yaml)",
           "scheduled_for": null
         }
       ],
@@ -106,7 +106,7 @@
         "instagram": "the line at the end is the point\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nFull Ride is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -150,10 +150,10 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: style lofi is dropped (per_night 0 in studio/nightly.yaml)",
           "scheduled_for": null
         }
       ],
@@ -161,7 +161,7 @@
         "instagram": "lyrics first, questions later\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -205,10 +205,10 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: style lofi is dropped (per_night 0 in studio/nightly.yaml)",
           "scheduled_for": null
         }
       ],
@@ -216,7 +216,7 @@
         "instagram": "the line at the end is the point\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Fixation"
       },
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -260,10 +260,10 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: style lofi is dropped (per_night 0 in studio/nightly.yaml)",
           "scheduled_for": null
         }
       ],
@@ -271,7 +271,7 @@
         "instagram": "windows 98 had feelings too\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -315,10 +315,10 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: style lofi is dropped (per_night 0 in studio/nightly.yaml)",
           "scheduled_for": null
         }
       ],
@@ -326,7 +326,7 @@
         "instagram": "the whole album is a school day\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -370,10 +370,10 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: style lofi is dropped (per_night 0 in studio/nightly.yaml)",
           "scheduled_for": null
         }
       ],
@@ -381,7 +381,7 @@
         "instagram": "for whoever needed this today\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nFixation is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -425,10 +425,10 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: style lofi is dropped (per_night 0 in studio/nightly.yaml)",
           "scheduled_for": null
         }
       ],
@@ -436,7 +436,7 @@
         "instagram": "read it like a note passed in class\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nlink in bio to stream Won't Be the Same Again"
       },
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -480,10 +480,10 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: style lofi is dropped (per_night 0 in studio/nightly.yaml)",
           "scheduled_for": null
         }
       ],
@@ -491,62 +491,7 @@
         "instagram": "the lyrics are the video. turn the sound on.\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Won't Be the Same Again: link in bio"
       },
       "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "7cd2e36c-5689-4ba5-8235-90f296f416dd",
-      "scheduled_for": "2026-12-18T12:50:00-05:00",
-      "rendered_at": "2026-12-18T09:34:42.918113Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-18/7cd2e36c-5689-4ba5-8235-90f296f416dd.mp4",
-      "caption": "first listen? wait for the chorus\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
-      "title": null,
-      "parts": {
-        "hook": "hook_20.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.313,
-        "anchor_y": 0.67,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "fixation",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "Fixation, from EDUCATION. save the album (linked in our bio) so it comes back around",
-      "caption_knobs": {},
-      "cover_at_ms": 3000,
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-404ac818-df2c-4f0e-9e2c-6eb8567f3ebc",
-          "last_error": null,
-          "scheduled_for": "2026-12-19T18:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "first listen? wait for the chorus\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nstream Fixation: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -590,10 +535,10 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: style lofi is dropped (per_night 0 in studio/nightly.yaml)",
           "scheduled_for": null
         }
       ],
@@ -601,7 +546,62 @@
         "instagram": "the line at the end is the one\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "2f4afd0e-a6d3-446d-9306-aeae8fe7d38a",
+      "scheduled_for": "2026-12-19T18:20:00-05:00",
+      "rendered_at": "2026-12-19T10:20:49.139964Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-19/2f4afd0e-a6d3-446d-9306-aeae8fe7d38a.mp4",
+      "caption": "this one's better at night\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "title": null,
+      "parts": {
+        "hook": "hook_26.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.356,
+        "anchor_y": 0.309,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "Won't Be the Same Again is on EDUCATION, our album about college at NYU — out now. save it so it finds you later 🎧",
+      "caption_knobs": {},
+      "cover_at_ms": 9500,
+      "posts": [
+        {
+          "account": "close_quarters_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-d46315c6-69c5-453c-ad7f-3c5d3a70b84b",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T18:20:00-05:00"
+        }
+      ],
+      "captions": {
+        "instagram": "this one's better at night\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\n🎧 Won't Be the Same Again — Close Quarters · EDUCATION"
+      },
+      "titles": {},
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

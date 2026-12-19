@@ -34,6 +34,10 @@
     "none",
     "hit",
     "punch"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "oddone": {
@@ -59,6 +63,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {
@@ -2416,6 +2424,170 @@
    },
    "lyrics_proven": true,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "prologue",
+   "file": "prologue_s03_tests8_64579.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "tests8",
+   "seed": 64579,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "pause",
+    "world": "forest",
+    "crt": "true",
+    "opener": "none",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_tests8_614976.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "tests8",
+   "seed": 614976,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "count",
+    "world": "forest",
+    "crt": "false",
+    "opener": "hit",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_tests8_566423.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "tests8",
+   "seed": 566423,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "memory",
+    "world": "city",
+    "crt": "false",
+    "opener": "punch",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "fixation",
+   "file": "fixation_s03_oddone_412808.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "oddone",
+   "seed": 412808,
+   "window": [
+    101.9,
+    114.77
+   ],
+   "plan": {
+    "caption": "one arrow spins the wrong way",
+    "answer": "G5"
+   },
+   "knobs": {
+    "kind": "arrows",
+    "field": "rows",
+    "palette": "arcade",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.84,
+    "bass": 0.74,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "talk",
+   "file": "talk_s05_oddone_63732.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "oddone",
+   "seed": 63732,
+   "window": [
+    102.3,
+    117.04
+   ],
+   "plan": {
+    "caption": "one clock runs backwards",
+    "answer": "C7"
+   },
+   "knobs": {
+    "kind": "clocks",
+    "field": "scatter",
+    "palette": "paper",
+    "credit": "both",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.85,
+    "bass": 0.77,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -2479,6 +2651,10 @@
     "none",
     "hit",
     "punch"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "oddone": {
@@ -2504,6 +2680,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {

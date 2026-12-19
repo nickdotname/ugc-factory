@@ -22866,6 +22866,269 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_producer_905704.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "producer",
+   "seed": 905704,
+   "window": [
+    133.41,
+    148.84
+   ],
+   "plan": {
+    "story": "strip",
+    "first": "Vocals",
+    "steps": [
+     [
+      133.41,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "FULL MIX"
+     ],
+     [
+      136.839,
+      [
+       "Vocals"
+      ],
+      "VOCAL ONLY"
+     ],
+     [
+      140.267,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "ALL BACK IN"
+     ]
+    ],
+    "drop": 140.267,
+    "line": "full mix. then just the vocal",
+    "pal": [
+     [
+      255,
+      196,
+      92
+     ],
+     [
+      255,
+      92,
+      120
+     ],
+     [
+      110,
+      170,
+      255
+     ],
+     [
+      90,
+      225,
+      170
+     ]
+    ],
+    "bg": [
+     12,
+     13,
+     17
+    ],
+    "punch": 0.015,
+    "caption": "inter",
+    "segs": [
+     [
+      133.41,
+      [
+       null,
+       110
+      ],
+      0,
+      []
+     ]
+    ],
+    "hook": "",
+    "hook_angle": "none",
+    "hook_mode": "story",
+    "faces": true,
+    "face_block": 5
+   },
+   "knobs": {
+    "story": "strip",
+    "colours": "0",
+    "first": "Vocals",
+    "punch": "0.015",
+    "caption": "inter",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.69,
+    "bass": 0.67,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "prologue",
+   "file": "prologue_s03_sides_446625.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "sides",
+   "seed": 446625,
+   "window": [
+    73.93,
+    84.84
+   ],
+   "plan": {
+    "caption": "Prologue: Before: pick a side.",
+    "window": [
+     86.73,
+     115.1
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      65
+     ],
+     [
+      "left",
+      65,
+      196
+     ],
+     [
+      "right",
+      196,
+      327
+     ],
+     [
+      "swap2",
+      327,
+      458
+     ],
+     [
+      "swap1",
+      458,
+      524
+     ],
+     [
+      "count",
+      524,
+      589
+     ],
+     [
+      "all",
+      589,
+      850
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "project",
+    "lift_db": {
+     "drums": 2.0,
+     "bass": 1.1
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "tape",
+    "palette": "disco",
+    "egg": "right",
+    "script": "choose",
+    "game": "parts",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.63,
+    "bass": 0.72,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_breakdown_369843.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "breakdown",
+   "seed": 369843,
+   "window": [
+    3.3,
+    25.83
+   ],
+   "plan": {
+    "caption": "Hair of the Dog through a filter, low to high.",
+    "window": [
+     10.07,
+     28.66
+    ],
+    "parts": [
+     "BASS",
+     "VOCALS"
+    ],
+    "hits": "project",
+    "mode": "filter",
+    "sections": [
+     [
+      "FULL MIX",
+      0.0,
+      1.7
+     ],
+     [
+      "LOW-PASS",
+      1.7,
+      8.47
+     ],
+     [
+      "HIGH-PASS",
+      8.47,
+      13.53
+     ],
+     [
+      "FULL MIX",
+      13.53,
+      18.6
+     ]
+    ],
+    "lift_db": {}
+   },
+   "knobs": {
+    "ask": "nod",
+    "accent": "coral",
+    "look": "garage",
+    "order": "drums-bass-vocals",
+    "mode": "filter",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
@@ -22917,6 +23180,10 @@
    "first": [
     "Vocals",
     "Drums"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "mv": {
@@ -22979,7 +23246,10 @@
     "gold",
     "dusk",
     "neon",
-    "stage"
+    "stage",
+    "avocado",
+    "disco",
+    "harvest"
    ],
    "egg": [
     "right",
@@ -22991,6 +23261,10 @@
    ],
    "game": [
     "parts"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "breakdown": {
@@ -23077,6 +23351,10 @@
     "inter",
     "anton",
     "montserrat"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "mv": {
@@ -23134,9 +23412,9 @@
     "sprouts"
    ],
    "palette": [
-    "dusk",
-    "neon",
-    "stage"
+    "avocado",
+    "disco",
+    "harvest"
    ],
    "egg": [
     "right",
@@ -23148,6 +23426,10 @@
    ],
    "game": [
     "parts"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "breakdown": {

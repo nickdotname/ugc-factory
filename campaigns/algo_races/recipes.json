@@ -66,6 +66,10 @@
     "none",
     "typed",
     "punch"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {
@@ -155,6 +159,10 @@
    "lanes": [
     "shuffled",
     "fixed"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "cs": {
@@ -2521,6 +2529,185 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_race2_926141.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "race2",
+   "seed": 926141,
+   "window": [
+    25.8,
+    48.27
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "primes",
+    "beats": "24",
+    "theme": "chalk",
+    "font": "poppins",
+    "grid": "dots",
+    "shake": "1.0",
+    "glow": "0.6",
+    "chip": "pill",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.91,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "prologue",
+   "file": "prologue_s09_cs_421708.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "cs",
+   "seed": 421708,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": {
+    "t0": 191.4593,
+    "t1": 208.9139,
+    "beats": 32
+   },
+   "knobs": {
+    "topic": "bigo",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_race_799106.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "race",
+   "seed": 799106,
+   "window": [
+    99.48,
+    119.15
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "paths",
+    "beats": "24",
+    "theme": "midnight",
+    "font": "montserrat",
+    "grid": "none",
+    "shake": "1.3",
+    "glow": "0.6",
+    "chip": "pill",
+    "maze": "bfs-dfs-astar",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_race_923612.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "race",
+   "seed": 923612,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "paths",
+    "beats": "24",
+    "theme": "paper",
+    "font": "inter",
+    "grid": "dots",
+    "shake": "1.3",
+    "glow": "0.6",
+    "chip": "tag",
+    "maze": "dfs-greedy-astar",
+    "opener": "none",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_race_836452.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "race",
+   "seed": 836452,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "sorts",
+    "beats": "44",
+    "theme": "paper",
+    "font": "montserrat",
+    "grid": "none",
+    "shake": "1.3",
+    "glow": "1.0",
+    "chip": "pill",
+    "lineup": "fast",
+    "bars": "64",
+    "bars_look": "bars",
+    "opener": "punch",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -2636,6 +2823,10 @@
     "none",
     "typed",
     "punch"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {
@@ -2725,6 +2916,10 @@
    "lanes": [
     "shuffled",
     "fixed"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "cs": {

@@ -155,6 +155,16 @@
     "card",
     "poster",
     "block"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ],
+   "paper": [
+    "white",
+    "black",
+    "tint",
+    "lime"
    ]
   }
  },
@@ -2222,6 +2232,79 @@
    },
    "lyrics_proven": true,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "suspended",
+   "file": "suspended_s01_notes_him_833640.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "notes_him",
+   "seed": 833640,
+   "window": [
+    7.04,
+    29.53
+   ],
+   "plan": {
+    "caption": "\"just push\" is the most dangerous advice a skater can give you",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m072",
+    "kind": "self",
+    "look": "cobalt",
+    "ink": "white",
+    "face": "strong",
+    "set": "card",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.76,
+    "bass": 0.32,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "prologue",
+   "file": "prologue_s03_notes_him_415658.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "notes_him",
+   "seed": 415658,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": {
+    "caption": "woke up feeling like the main character and then stubbed my toe",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m037",
+    "kind": "self",
+    "look": "cobalt",
+    "ink": "white",
+    "face": "strong",
+    "set": "block",
+    "paper": "white",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "offers": {
@@ -2267,7 +2350,6 @@
     "m090",
     "m097",
     "m100",
-    "m102",
     "m103",
     "m108",
     "m113"
@@ -2302,6 +2384,16 @@
     "card",
     "poster",
     "block"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ],
+   "paper": [
+    "white",
+    "black",
+    "tint",
+    "lime"
    ]
   }
  },
@@ -2330,6 +2422,12 @@
     "card": 1.0,
     "poster": 0.0,
     "block": 2.0
+   },
+   "paper": {
+    "white": 3.0,
+    "black": 1.0,
+    "tint": 1.0,
+    "lime": 2.0
    }
   }
  }

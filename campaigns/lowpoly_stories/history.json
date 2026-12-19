@@ -1874,6 +1874,117 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-19T10:23:29.947494Z",
+      "item_id": "96388017-ec0f-4f33-8c9d-1ab385f2eb82",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "what if every pre-save showed up in person\nthe music industry, explained by a very small town\n🎧 Subway Maintenance – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif",
+      "title": null,
+      "creative": "subway_maintenance",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.413,
+        "anchor_y": 0.585,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-5bfbeb63-68cf-4b8c-a197-456552a23174",
+      "post_ids": {
+        "lowpoly_ig": "igo-5bfbeb63-68cf-4b8c-a197-456552a23174"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-19T10:23:29.947494Z",
+      "item_id": "289996f4-18d9-4c76-b6c8-4acd25ec3339",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "what if gravity turned off every time the beat dropped\nevery musician has lived at least one of these\n🎧 Suspended – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif",
+      "title": null,
+      "creative": "suspended",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.526,
+        "anchor_y": 0.707,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-bb150a6b-9304-48fb-b5af-dc8fd2a858d4",
+      "post_ids": {
+        "lowpoly_ig": "igo-bb150a6b-9304-48fb-b5af-dc8fd2a858d4"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-19T11:42:43.894125Z",
+      "item_id": "c0f1de64-4fda-42fe-9a7e-3d159928d730",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "what if your streams went up every time you refreshed\nthe music industry, explained by a very small town\n🎧 Full Ride – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif",
+      "title": null,
+      "creative": "full_ride",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.689,
+        "anchor_y": 0.254,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-fd8f74c3-c55f-40f1-b8f5-4ea5e164f23d",
+      "post_ids": {
+        "lowpoly_ig": "igo-fd8f74c3-c55f-40f1-b8f5-4ea5e164f23d"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
     }
   ]
 }

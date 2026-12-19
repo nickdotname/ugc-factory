@@ -52,29 +52,104 @@ def npc_fx(wav, t, out):
     return out if r.returncode == 0 else wav
 
 
+PLOT_SPEEDS = (1.1, 1.18, 1.25)                 # Kokoro speeds: the normal one, then faster when a line that must play doesn't fit
+PLOT_MAX_DUR = 24.0                             # a comedown that runs long may stretch the video this far (nightly.yaml: join 24)
+PLOT_GAP = 0.1                                  # between two lines
+PEAK_SLIDE = 1.5                                # the peak line may start this late when the escalation runs long
+
+
+def plan_plot(plot, length, dur, cd=17.0, speeds=PLOT_SPEEDS, max_dur=PLOT_MAX_DUR):
+    """Where every line of a trip's plot goes. plot: [(t, who, text)]; length(k, speed, at) -> seconds of speech of line k
+    read at `speed` and starting at `at`. Two kinds of line always play: the peak line (the first with 11 <= t < cd) and
+    the comedown's lines (t >= cd: the twist). Everything else is fitted around them, read faster if that saves it and
+    left out if not; the comedown is read faster, then the video grows (to max_dur), then the comedown starts at cd.
+    Nothing overlaps. -> ([(k, at, speed, seconds)], dur)"""
+    lead = lambda k: 0.5 if plot[k][1] == 'OUTER' else 0.0
+    finals = [k for k, b in enumerate(plot) if b[0] >= cd]
+    body = [k for k in range(len(plot)) if k not in finals]
+    peak = next((k for k in body if plot[k][0] >= 11.0), None)
+    pre = [k for k in body if peak is None or k < peak]; post = [k for k in body if peak is not None and k > peak]
+    limit = cd - 0.2                                           # the trip's lines are over by here
+
+    def lay(ks, free, deadline, speed):
+        """In order, each at its beat or right after the one before; a line that would pass the deadline is left out."""
+        out = []
+        for k in ks:
+            at = max(plot[k][0] + lead(k), free + PLOT_GAP if out or free else free)
+            for sp_ in [x for x in speeds if x >= speed]:
+                n = length(k, sp_, at)
+                if at + n <= deadline: out.append((k, at, sp_, n)); free = at + n; break
+        return out, free
+
+    placed, free = [], 0.0
+    if peak is None:
+        placed, free = lay(pre, 0.0, limit, speeds[0])
+    else:
+        t_pk = plot[peak][0] + lead(peak); best = None
+        for vp, vk in sorted(((a, b) for a in speeds for b in speeds), key=lambda x: (max(x), sum(x))):
+            n = length(peak, vk, t_pk)
+            start_max = min(t_pk + PEAK_SLIDE, limit - n)          # the latest the peak line may start
+            fits = start_max >= t_pk
+            if not fits: start_max = max(11.0, limit - n)          # too long even so: it starts early, in the silence
+            got, end = lay(pre, 0.0, start_max - PLOT_GAP, vp)
+            at = max(min(t_pk, start_max), end + PLOT_GAP if got else 0.0)
+            cand = (got, (peak, at, vk, length(peak, vk, at)))
+            score = (fits, len(got))
+            if best is None or score > best[0]: best = (score, cand)
+            if fits and len(got) == len(pre): break
+        placed = best[1][0] + [best[1][1]]; free = best[1][1][1] + best[1][1][3]
+        more, free = lay(post, free, limit, speeds[0]); placed += more
+    if finals:
+        floor = free + PLOT_GAP if placed else 0.0
+
+        def tail(speed, pull=0.0):
+            out, f = [], floor - PLOT_GAP
+            for j, k in enumerate(finals):
+                at = max(plot[k][0] + lead(k) - (pull if j == 0 else 0.0), f + PLOT_GAP)
+                n = length(k, speed, at); out.append((k, at, speed, n)); f = at + n
+            return out, f
+        for v in speeds:
+            out, end = tail(v)
+            if end <= dur - 0.3: break
+        if end > dur - 0.3:
+            over = end + 0.3 - max_dur
+            if over > 0: out, end = tail(speeds[-1], min(over, max(0.0, plot[finals[0]][0] + lead(finals[0]) - cd)))
+            dur = min(max_dur, max(dur, round(end + 0.3 + 0.049, 1)))
+        placed += out
+    return placed, dur
+
+
 def plot_voices(sp, tmp):
     """The trip's plot (specs.TRIP_PLOT): every line spoken in its voice, placed at its beat (OUTER half a second late,
-    nothing overlapping), and the captions for muted viewing. The comedown's lines (the last two: the twist) always
-    play, on time; a line before them that would run into the comedown is left out instead (the first sample run,
-    2026-12-19, lost the twist when the early lines ran long). -> ([(wav, at)], subs)"""
+    nothing overlapping), and the captions for muted viewing. The peak line and the comedown's lines (the twist) always
+    play (plan_plot): the lines around them are read faster or left out, and sp['dur'] grows up to PLOT_MAX_DUR when the
+    last line needs it (the first sample runs, 2026-12-19, lost the twist, then Question 14's peak and last line).
+    -> ([(wav, at)], subs)"""
     import voice
-    plot = sp.get('plot') or []
-    said = []
-    for k, (t, who, text) in enumerate(plot):
-        v = VOICE if who in ('INNER', 'OUTER') else specs.NPC_VOICE.get(who, 'af_sarah')
-        said.append(voice.speak(text, voice=v, speed=1.1)[0])
+    plot = [tuple(b) for b in (sp.get('plot') or [])]
     cd = sp.get('comedown') or 17.0
-    lines, subs, free = [], [], 0.0
-    for k, ((t, who, text), w) in enumerate(zip(plot, said)):
-        final = k >= len(plot) - 2 and t >= cd - 0.5
-        at = max(t + (0.5 if who == 'OUTER' else 0.0), free + 0.1)
+    said = {}
+
+    def say(k, speed):
+        if (k, speed) not in said:
+            t, who, text = plot[k]
+            v = VOICE if who in ('INNER', 'OUTER') else specs.NPC_VOICE.get(who, 'af_sarah')
+            said[(k, speed)] = voice.speak(text, voice=v, speed=speed)[:2]
+        return said[(k, speed)]
+
+    def length(k, speed, at):                     # the peak's INNER is tape-slowed (inner_fx: asetrate 23040 of 24000)
+        return say(k, speed)[1] * (24000 / 23040.0 if plot[k][1] == 'INNER' and 11 <= at < 17 else 1.0)
+
+    placed, sp['dur'] = plan_plot(plot, length, sp['dur'], cd)
+    placed.sort(key=lambda x: x[1])
+    lines, subs = [], []
+    for j, (k, at, speed, n) in enumerate(placed):
+        t, who, text = plot[k]; w = say(k, speed)[0]
         if who == 'INNER': w = inner_fx(w, at, os.path.join(tmp, 'in%d.wav' % k))
         elif who != 'OUTER': w = npc_fx(w, at, os.path.join(tmp, 'npc%d.wav' % k))
-        d = dur(w); spoken = d - (1.4 if who == 'INNER' and 11 <= at < 17 else 0.8 if who not in ('INNER', 'OUTER') and 3 <= at < 17 else 0.0)
-        if not final and at + spoken > cd - 0.2: continue                # would run into the comedown: left out
-        if at + min(spoken, 2.5) > sp['dur'] - 0.3: break
-        lines.append((w, at)); subs.append(dict(t0=round(at, 2), t1=round(at + max(1.0, spoken), 2), who=who, text=text))
-        free = at + spoken
+        nxt = placed[j + 1][1] if j + 1 < len(placed) else sp['dur']
+        t1 = max(at + n, min(at + 1.0, nxt - 0.05))               # a caption stays a second at least, never into the next
+        lines.append((w, at)); subs.append(dict(t0=round(at, 2), t1=round(t1, 2), who=who, text=text, speed=speed))
     return lines, subs
 
 

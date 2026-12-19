@@ -106,20 +106,23 @@ targets:
   # One a night a page, a trial reel where the page has a trial lane. `game`: drums against bass, or lows against highs.
   - campaign: physics_sims
     style: sides
-    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
-    per_night: 1
+    # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only. Paused kept the
+    # stock booking (cli._retired_clips: a paused target keeps its clips), 6 still queued on 12-19; per_night 0 retires it.
+    per_night: 0
     join: 20
     trial: true
   - campaign: algo_races
     style: sides
-    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
-    per_night: 1
+    # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only. Paused kept the
+    # stock booking (cli._retired_clips: a paused target keeps its clips), 6 still queued on 12-19; per_night 0 retires it.
+    per_night: 0
     join: 20
     trial: true
   - campaign: ascii_cinema
     style: sides
-    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
-    per_night: 1
+    # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only. Paused kept the
+    # stock booking (cli._retired_clips: a paused target keeps its clips), 6 still queued on 12-19; per_night 0 retires it.
+    per_night: 0
     join: 20
     trial: true
   - campaign: cq_producer
@@ -129,27 +132,31 @@ targets:
     trial: true
   - campaign: petri_dish
     style: sides
-    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
-    per_night: 1
+    # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only. Paused kept the
+    # stock booking (cli._retired_clips: a paused target keeps its clips), 6 still queued on 12-19; per_night 0 retires it.
+    per_night: 0
     join: 20
     trial: true
   - campaign: illusions
     style: sides
-    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
-    per_night: 1
+    # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only. Paused kept the
+    # stock booking (cli._retired_clips: a paused target keeps its clips), 6 still queued on 12-19; per_night 0 retires it.
+    per_night: 0
     join: 20
     trial: true
   - campaign: earth_data
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: sides
-    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
-    per_night: 1
+    # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only. Paused kept the
+    # stock booking (cli._retired_clips: a paused target keeps its clips), 6 still queued on 12-19; per_night 0 retires it.
+    per_night: 0
     join: 20
     trial: true
   - campaign: glitch_archive
     style: sides
-    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
-    per_night: 1
+    # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only. Paused kept the
+    # stock booking (cli._retired_clips: a paused target keeps its clips), 6 still queued on 12-19; per_night 0 retires it.
+    per_night: 0
     join: 20
     trial: true
   - campaign: cq_band
@@ -160,15 +167,17 @@ targets:
     trial: true
   - campaign: pixel_tests
     style: sides
-    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
-    per_night: 1
+    # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only. Paused kept the
+    # stock booking (cli._retired_clips: a paused target keeps its clips), 6 still queued on 12-19; per_night 0 retires it.
+    per_night: 0
     join: 20
     trial: true
   - campaign: psy_station
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: sides
-    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
-    per_night: 1
+    # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only. Paused kept the
+    # stock booking (cli._retired_clips: a paused target keeps its clips), 6 still queued on 12-19; per_night 0 retires it.
+    per_night: 0
     join: 20
     trial: true
   - campaign: nyc_daily
@@ -180,21 +189,24 @@ targets:
     trial: true
   - campaign: ascii_art
     style: sides
-    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
-    per_night: 1
+    # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only. Paused kept the
+    # stock booking (cli._retired_clips: a paused target keeps its clips), 6 still queued on 12-19; per_night 0 retires it.
+    per_night: 0
     join: 20
     trial: true
   - campaign: tiny_code
     style: sides
-    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
-    per_night: 1
+    # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only. Paused kept the
+    # stock booking (cli._retired_clips: a paused target keeps its clips), 6 still queued on 12-19; per_night 0 retires it.
+    per_night: 0
     join: 20
     trial: true
   - campaign: nostalgia
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: sides
-    paused: true             # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only
-    per_night: 1
+    # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only. Paused kept the
+    # stock booking (cli._retired_clips: a paused target keeps its clips), 6 still queued on 12-19; per_night 0 retires it.
+    per_night: 0
     join: 20
     trial: true
   - campaign: cq_producer   # dylancantor23, 2026-12-16 (review of the trial reels): the breakdown here too. The page's producer
@@ -206,6 +218,11 @@ targets:
     mix: {order: {drums-bass-vocals: 1}}   # 2026-12-16: the new takes and rooms live (Dylan saw the room and build samples: "These are good")
   # 2026-12-16: new formats from Dylan's references and the breakout search; he saw every sample ("All looks good").
   # Each is an experiment (studio/EXPERIMENTS.md compares it with the page's other styles), a trial where the page has a lane.
+  - campaign: physics_sims     # studio/tubes_video.py (2026-12-19, after @marblemusic4d; Dylan saw v2: "yes good", no piano): the marble plays the song's melody on lit tubes
+    style: tubes
+    trial: true
+    per_night: 1
+    join: 16
   - campaign: physics_sims     # studio/strings_video.py: a ball through a string field, its weight doubling on the beat
     style: strings
     trial: true
@@ -229,7 +246,7 @@ targets:
     style: tripintro           # chrysanthemum breakthrough, a neon dome with jester entities). Live 2026-12-18 (Dylan: "amazing and ready to be posted").
     experiment: true
     per_night: 3   # 2026-12-18: + the visualiser slot (Muse: the sims situation is the first format with a character and a place)
-    join: 23                   # 2026-12-19: a plotted trip (talk on, 3 in 4) runs 22.5 s: sober, onset, escalation, peak, comedown (Muse Story Formats); 13 before
+    join: 24                   # 2026-12-19: a plotted trip (talk on, 3 in 4) runs 22.5 s, up to 24 when the last line needs it (moment_video.PLOT_MAX_DUR): sober, onset, escalation, peak, comedown (Muse Story Formats); 13 before
   - campaign: psy_station     # studio/harmo_video.py: a harmonograph drawn by damped pendulums on the beat
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: harmo
@@ -387,12 +404,15 @@ targets:
   - campaign: physics_sims  # satisfying physics sims: every collision lands on a hit from the song
     style: physics
     trial_share: 0.34          # 2026-12-16 (Dylan): some of the proven posts go to non-followers as trials too
-    retire: {scene: [square, pendulum]}              # docs/brain/reviews/2026-11-26: circle and rings stay
+    retire: {scene: [square, pendulum, escape]}      # docs/brain/reviews/2026-11-26: circle and rings stay; escape 2026-12-19
     # 2026-12-02: the ring escape (PR #217/#218, Dylan's pick) came up once in a week at 1 a night across 3 scenes, so
     # one slot a night is now always the escape (its eq and mode knobs still learn) and the other is circle or rings.
     # 2026-12-15 review (docs/brain/reviews/2026-12-15.md): rings 3,225 median (n=4) and circle 1,793 (n=3) against the escape's 197 (n=3):
     # two of three a night are rings or circle, the third is the learner's (the escape stays available to it).
-    mix: {scene: {'circle|rings': 2}}
+    # 2026-12-19 (Muse builder run): since 12-01 rings 2,222 median (n=5) against circle 201 (n=6) and the escape 166
+    # (n=6, never over 228). Three of five a night are rings; escape retired; circle stays the learner's fresh pick.
+    # (With two live scenes, freshen + this mix make 4 a night: rings 3, circle 1; was 3: rings/circle 2 + escape 1.)
+    mix: {scene: {rings: 3}}
     per_night: 5   # 2026-12-18 Muse audit: the ball that lands on every drum hit is the account (6,940 / 4,246 / 2,438); was 3
     join: 30
   - campaign: physics_sims  # wind-tunnel fluid sims (studio/fluid_video.py): the song title, a guitar or a wing in real Navier-Stokes flow

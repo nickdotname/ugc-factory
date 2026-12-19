@@ -40,6 +40,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "hose": {
@@ -61,6 +65,77 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ]
+  },
+  "math": {
+   "topic": [
+    "integral",
+    "fourier",
+    "derivative",
+    "zeta",
+    "fold",
+    "sci8"
+   ],
+   "beats": [
+    "44",
+    "24"
+   ],
+   "theme": [
+    "chalk",
+    "midnight",
+    "mono",
+    "paper",
+    "synth"
+   ],
+   "font": [
+    "inter",
+    "montserrat",
+    "poppins"
+   ],
+   "grid": [
+    "grid",
+    "dots",
+    "none"
+   ],
+   "shake": [
+    "0.6",
+    "1.0",
+    "1.3"
+   ],
+   "glow": [
+    "0.6",
+    "1.0"
+   ],
+   "chip": [
+    "pill",
+    "tag"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ],
+   "target": [
+    "moon",
+    "sun"
+   ],
+   "room": [
+    "night",
+    "day"
+   ],
+   "subject": [
+    "brain",
+    "heart",
+    "eyes",
+    "fission"
+   ],
+   "sky": [
+    "violet",
+    "navy",
+    "plum"
    ]
   }
  },
@@ -5170,6 +5245,728 @@
    },
    "lyrics_proven": false,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02-s03_math_561267.mp4",
+   "song": "notta-problem",
+   "section": "s02-s03",
+   "style": "math",
+   "seed": 561267,
+   "window": [
+    47.66,
+    82.67
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "integral",
+    "beats": "24",
+    "theme": "paper",
+    "font": "inter",
+    "grid": "dots",
+    "shake": "0.6",
+    "glow": "0.6",
+    "chip": "pill",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.61,
+    "bass": 0.47,
+    "other": 0.48
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05-s06_math_345147.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05-s06",
+   "style": "math",
+   "seed": 345147,
+   "window": [
+    130.4,
+    164.83
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "zeta",
+    "beats": "24",
+    "theme": "paper",
+    "font": "poppins",
+    "grid": "none",
+    "shake": "1.3",
+    "glow": "0.6",
+    "chip": "pill",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.74,
+    "bass": 0.6,
+    "other": 0.34
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_hose_37697.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "hose",
+   "seed": 37697,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": {
+    "seconds": 18.0
+   },
+   "knobs": {
+    "tint": "mono",
+    "stage": "theatre",
+    "lead": "horn",
+    "credit": "both",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05-s06_math_662061.mp4",
+   "song": "notta-problem",
+   "section": "s05-s06",
+   "style": "math",
+   "seed": 662061,
+   "window": [
+    101.28,
+    137.59
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "topic": "fourier",
+    "beats": "24",
+    "theme": "paper",
+    "font": "montserrat",
+    "grid": "dots",
+    "shake": "1.0",
+    "glow": "1.0",
+    "chip": "pill",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.77,
+    "bass": 0.46,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10-s11_math_10088.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10-s11",
+   "style": "math",
+   "seed": 10088,
+   "window": [
+    205.82,
+    236.81
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "topic": "fold",
+    "beats": "44",
+    "target": "moon",
+    "room": "night",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.62,
+    "bass": 0.75,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "talk",
+   "file": "talk_s02-s03_math_197263.mp4",
+   "song": "talk",
+   "section": "s02-s03",
+   "style": "math",
+   "seed": 197263,
+   "window": [
+    45.76,
+    78.35
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "sci8",
+    "beats": "24",
+    "subject": "brain",
+    "sky": "navy",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.86,
+    "bass": 0.77,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "fixation",
+   "file": "fixation_s03_toon_390409.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "toon",
+   "seed": 390409,
+   "window": [
+    102.19,
+    114.17
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat",
+    "punch": "kick",
+    "stutter": "off",
+    "wash": "ink",
+    "frame": "card",
+    "caption": "words",
+    "opener": "hit",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.82,
+    "bass": 0.76,
+    "other": 0.57
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:HotDog1930Talkartoon",
+    "silent:shoo-fly-don-t-bhotdher-her"
+   ],
+   "segments": [
+    [
+     "silent:HotDog1930Talkartoon",
+     273.57,
+     274.9
+    ],
+    [
+     "silent:shoo-fly-don-t-bhotdher-her",
+     14.97,
+     15.87
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     175.57,
+     176.43
+    ],
+    [
+     "silent:shoo-fly-don-t-bhotdher-her",
+     4.33,
+     5.27
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     74.53,
+     75.43
+    ],
+    [
+     "silent:shoo-fly-don-t-bhotdher-her",
+     4.37,
+     5.27
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     177.73,
+     178.6
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     175.57,
+     176.5
+    ],
+    [
+     "silent:shoo-fly-don-t-bhotdher-her",
+     14.93,
+     15.83
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     74.57,
+     75.47
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     175.53,
+     176.43
+    ],
+    [
+     "silent:shoo-fly-don-t-bhotdher-her",
+     14.97,
+     15.87
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     175.57,
+     176.43
+    ],
+    [
+     "silent:shoo-fly-don-t-bhotdher-her",
+     14.83,
+     15.77
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     273.57,
+     274.47
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     177.7,
+     178.6
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     175.57,
+     176.47
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     273.97,
+     274.9
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     273.67,
+     274.53
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     177.7,
+     178.57
+    ],
+    [
+     "silent:shoo-fly-don-t-bhotdher-her",
+     14.9,
+     15.83
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     273.57,
+     274.47
+    ],
+    [
+     "silent:HotDog1930Talkartoon",
+     273.57,
+     274.5
+    ]
+   ],
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "suspended",
+   "file": "suspended_s04_toon_276095.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "toon",
+   "seed": 276095,
+   "window": [
+    76.37,
+    93.29
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "cut",
+    "stutter": "off",
+    "wash": "pop",
+    "frame": "card",
+    "caption": "hook",
+    "opener": "hit",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.67,
+    "bass": 0.48,
+    "other": 0.65
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:jazz-rhythm-1930"
+   ],
+   "segments": [
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.63
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.8
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.8
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.8
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.8
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.8
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.8
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.83
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.8
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.8
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.8
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.8
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.8
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.8
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.8
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.8
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.8
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.8
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.8
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.8
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.83
+    ],
+    [
+     "silent:jazz-rhythm-1930",
+     91.63,
+     92.97
+    ]
+   ],
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "full_ride",
+   "file": "full-ride_s02_toon_375157.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "toon",
+   "seed": 375157,
+   "window": [
+    31.47,
+    37.59
+   ],
+   "plan": null,
+   "knobs": {
+    "pace": "beat2",
+    "punch": "kick",
+    "stutter": "off",
+    "wash": "pop",
+    "frame": "full",
+    "caption": "words",
+    "opener": "hit",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.97,
+    "drums": 0.6,
+    "bass": 0.69,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+    "silent:die-abenteuer-des-prinzen-achmed"
+   ],
+   "segments": [
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     241.07,
+     242.53
+    ],
+    [
+     "silent:die-abenteuer-des-prinzen-achmed",
+     1677.9,
+     1679.07
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     153.2,
+     154.37
+    ],
+    [
+     "silent:die-abenteuer-des-prinzen-achmed",
+     720.7,
+     721.87
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     66.27,
+     67.43
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     240.9,
+     242.07
+    ],
+    [
+     "silent:die-abenteuer-des-prinzen-achmed",
+     721.07,
+     722.2
+    ],
+    [
+     "silent:LittleOrphanWillie1930FlipTheFrogSoundCartoon",
+     152.83,
+     153.73
+    ]
+   ],
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "prologue",
+   "file": "prologue_s09_toon_639654.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "toon",
+   "seed": 639654,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "pace": "beat2",
+    "punch": "cut",
+    "stutter": "on",
+    "wash": "pop",
+    "frame": "full",
+    "caption": "words",
+    "opener": "hit",
+    "credit": "none",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "silent:TheMuseum1930TobyThePupSoundCartoon",
+    "silent:flip-the-frog-4x-04-bulloney"
+   ],
+   "segments": [
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     164.27,
+     165.2
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     59.7,
+     61.2
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     251.5,
+     253.0
+    ],
+    [
+     "silent:TheMuseum1930TobyThePupSoundCartoon",
+     217.97,
+     219.47
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     164.27,
+     165.73
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     164.27,
+     165.77
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     164.27,
+     165.77
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     164.27,
+     165.77
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     164.27,
+     165.73
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     164.27,
+     165.77
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     164.27,
+     165.77
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     164.27,
+     165.73
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     164.27,
+     165.77
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     164.27,
+     165.77
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     164.27,
+     165.77
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     164.27,
+     165.73
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     164.27,
+     165.77
+    ],
+    [
+     "silent:flip-the-frog-4x-04-bulloney",
+     162.83,
+     164.67
+    ]
+   ],
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -5212,6 +6009,30 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   }
+  },
+  "math": {
+   "topic": {
+    "integral": 1.0,
+    "fourier": 3.0,
+    "derivative": 0.0,
+    "zeta": 3.0,
+    "fold": 2.0,
+    "sci8": 1.0
+   },
+   "beats": {
+    "44": 1.0,
+    "24": 2.0
+   },
+   "target": {
+    "moon": 3.0,
+    "sun": 1.0
+   },
+   "subject": {
+    "brain": 2.0,
+    "heart": 0.0,
+    "eyes": 1.0,
+    "fission": 1.0
    }
   }
  },
@@ -5256,6 +6077,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "hose": {
@@ -5277,6 +6102,77 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ]
+  },
+  "math": {
+   "topic": [
+    "integral",
+    "fourier",
+    "derivative",
+    "zeta",
+    "fold",
+    "sci8"
+   ],
+   "beats": [
+    "44",
+    "24"
+   ],
+   "theme": [
+    "chalk",
+    "midnight",
+    "mono",
+    "paper",
+    "synth"
+   ],
+   "font": [
+    "inter",
+    "montserrat",
+    "poppins"
+   ],
+   "grid": [
+    "grid",
+    "dots",
+    "none"
+   ],
+   "shake": [
+    "0.6",
+    "1.0",
+    "1.3"
+   ],
+   "glow": [
+    "0.6",
+    "1.0"
+   ],
+   "chip": [
+    "pill",
+    "tag"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ],
+   "target": [
+    "moon",
+    "sun"
+   ],
+   "room": [
+    "night",
+    "day"
+   ],
+   "subject": [
+    "brain",
+    "heart",
+    "eyes",
+    "fission"
+   ],
+   "sky": [
+    "violet",
+    "navy",
+    "plum"
    ]
   }
  }

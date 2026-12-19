@@ -259,6 +259,52 @@
    "format": [
     "montage"
    ]
+  },
+  "nycroute": {
+   "skill": [
+    "map-route"
+   ],
+   "area": [
+    "brooklyn",
+    "east-village",
+    "midtown",
+    "williamsburg"
+   ],
+   "place": [
+    "Bryant Park",
+    "Grand Central",
+    "Central Park",
+    "Times Square"
+   ],
+   "hook": [
+    "pov: you're {m} min from {d}",
+    "your walk to {d}",
+    "{d}, {m} minutes",
+    "new york in {m} minutes",
+    ""
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ]
+  },
+  "postcard": {
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ]
   }
  },
  "nightly": [
@@ -2860,6 +2906,119 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_nycroute_933403.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "nycroute",
+   "seed": 933403,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "t0": 53.01,
+    "t1": 60.01
+   },
+   "knobs": {
+    "skill": "map-route",
+    "area": "midtown",
+    "place": "Times Square",
+    "hook": "your walk to {d}",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s02_postcard_427089.mp4",
+   "song": "recess-rewind",
+   "section": "s02",
+   "style": "postcard",
+   "seed": 427089,
+   "window": [
+    17.83,
+    35.57
+   ],
+   "plan": {
+    "caption": "how nyc must feel like...",
+    "moments": [
+     "train7",
+     "coffee",
+     "busker",
+     "rooftop"
+    ]
+   },
+   "knobs": {
+    "format": "postcard",
+    "lead": "train7",
+    "shots": 4,
+    "line": "how nyc must feel like...",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.66
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_postcard_602278.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "postcard",
+   "seed": 602278,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": {
+    "caption": "how new york must feel like...",
+    "moments": [
+     "dominoes",
+     "train7",
+     "busker",
+     "coffee"
+    ]
+   },
+   "knobs": {
+    "format": "postcard",
+    "lead": "dominoes",
+    "shots": 4,
+    "line": "how new york must feel like...",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false
   }
  ],
  "odds": {
@@ -3081,6 +3240,52 @@
    ],
    "format": [
     "montage"
+   ]
+  },
+  "nycroute": {
+   "skill": [
+    "map-route"
+   ],
+   "area": [
+    "brooklyn",
+    "east-village",
+    "midtown",
+    "williamsburg"
+   ],
+   "place": [
+    "Bryant Park",
+    "Grand Central",
+    "Central Park",
+    "Times Square"
+   ],
+   "hook": [
+    "pov: you're {m} min from {d}",
+    "your walk to {d}",
+    "{d}, {m} minutes",
+    "new york in {m} minutes",
+    ""
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ]
+  },
+  "postcard": {
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  }

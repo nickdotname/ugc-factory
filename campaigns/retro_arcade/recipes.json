@@ -75,6 +75,16 @@
     "end",
     "both",
     "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "listen": {
@@ -123,6 +133,16 @@
     "end",
     "both",
     "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "familiar": {
@@ -141,6 +161,92 @@
     "it was always summer here...",
     "some places only exist in memory...",
     "it felt like this forever..."
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ]
+  },
+  "arcade3d": {
+   "skill": [
+    "ps2",
+    "sims"
+   ],
+   "title": [
+    "LEVEL CLEARED",
+    "CHASE COMPLETE",
+    "JOB DONE",
+    "YOU ESCAPED",
+    "HEAT LOST",
+    "NOT TODAY",
+    "STUNT BONUS",
+    "NEW RECORD",
+    "CLEAN GETAWAY",
+    "RESPECT +100"
+   ],
+   "joke": [
+    "home before bingo",
+    "the casserole survived",
+    "made it to church",
+    "back for wheel of fortune",
+    "groceries still cold",
+    "didn't spill the soup",
+    "early bird special secured",
+    "pharmacy closes at 6",
+    "the grandkids never knew",
+    "she still has it",
+    "the pie is still warm",
+    "library books returned",
+    "made her hair appointment",
+    "beat the 4pm dinner rush"
+   ],
+   "prompt": [
+    "Press \u2715 to drift",
+    "Hold \u25cb to floor it",
+    "Press \u25b3 to honk",
+    "Press \u25a1 to knit",
+    "Hold \u2715 to e-brake",
+    "Press \u25cb to call Gramps",
+    "Hold \u25b3 for coupons"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ],
+   "message": [
+    "New skill: Cooking / level 0",
+    "Toast attempt #4 / still no toast",
+    "Mood: Inspired / kitchen: on fire",
+    "Breakfast unlocked / fire also unlocked",
+    "Chef mode: ON / smoke alarm: ON",
+    "Hunger restored / by absolutely nothing",
+    "Cooking +1 / kitchen -1",
+    "Wants: breakfast / gets: a fire",
+    "Fun +10 / house -10",
+    "Life skill: Toast / failed successfully"
+   ],
+   "wallpaper": [
+    "teal",
+    "mustard",
+    "rose",
+    "sky"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
    ]
   }
  },
@@ -1133,6 +1239,217 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_arcade3d_378434.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "arcade3d",
+   "seed": 378434,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": {
+    "t0": 64.72,
+    "t1": 71.72
+   },
+   "knobs": {
+    "skill": "ps2",
+    "title": "LEVEL CLEARED",
+    "joke": "home before bingo",
+    "prompt": "Hold \u2715 to e-brake",
+    "audio": "instrumental",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "talk",
+   "file": "talk_s07_arcade3d_357589.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "arcade3d",
+   "seed": 357589,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "t0": 139.48,
+    "t1": 146.48
+   },
+   "knobs": {
+    "skill": "sims",
+    "message": "Life skill: Toast / failed successfully",
+    "wallpaper": "mustard",
+    "duo": "none",
+    "audio": "instrumental",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_familiar_372657.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "familiar",
+   "seed": 372657,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": {
+    "caption": "remember this?",
+    "place": ""
+   },
+   "knobs": {
+    "set": "rooftop",
+    "light": "night",
+    "line": "remember this?",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_brick_448493.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "brick",
+   "seed": 448493,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 28,
+    "seconds": 14.13
+   },
+   "knobs": {
+    "palette": "neon",
+    "order": "zigzag",
+    "credit": "end",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "talk",
+   "file": "talk_s06_listen_866635.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "listen",
+   "seed": 866635,
+   "window": [
+    117.82,
+    140.08
+   ],
+   "plan": null,
+   "knobs": {
+    "mode": "decades",
+    "bars": "2",
+    "hud": "eq",
+    "count": "6",
+    "light": "night",
+    "grade": "sa",
+    "title": "speakers",
+    "credit": "both",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.88,
+    "bass": 0.78,
+    "other": 0.41
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_listen_298772.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "listen",
+   "seed": 298772,
+   "window": [
+    99.48,
+    119.15
+   ],
+   "plan": null,
+   "knobs": {
+    "mode": "decades",
+    "bars": "2",
+    "hud": "eq",
+    "count": "4",
+    "light": "night",
+    "grade": "sa",
+    "title": "speakers",
+    "credit": "persistent",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
@@ -1152,6 +1469,16 @@
     "end",
     "both",
     "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "listen": {
@@ -1200,6 +1527,16 @@
     "end",
     "both",
     "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "retro": {
@@ -1268,6 +1605,92 @@
     "it was always summer here...",
     "some places only exist in memory...",
     "it felt like this forever..."
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ]
+  },
+  "arcade3d": {
+   "skill": [
+    "ps2",
+    "sims"
+   ],
+   "title": [
+    "LEVEL CLEARED",
+    "CHASE COMPLETE",
+    "JOB DONE",
+    "YOU ESCAPED",
+    "HEAT LOST",
+    "NOT TODAY",
+    "STUNT BONUS",
+    "NEW RECORD",
+    "CLEAN GETAWAY",
+    "RESPECT +100"
+   ],
+   "joke": [
+    "home before bingo",
+    "the casserole survived",
+    "made it to church",
+    "back for wheel of fortune",
+    "groceries still cold",
+    "didn't spill the soup",
+    "early bird special secured",
+    "pharmacy closes at 6",
+    "the grandkids never knew",
+    "she still has it",
+    "the pie is still warm",
+    "library books returned",
+    "made her hair appointment",
+    "beat the 4pm dinner rush"
+   ],
+   "prompt": [
+    "Press \u2715 to drift",
+    "Hold \u25cb to floor it",
+    "Press \u25b3 to honk",
+    "Press \u25a1 to knit",
+    "Hold \u2715 to e-brake",
+    "Press \u25cb to call Gramps",
+    "Hold \u25b3 for coupons"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ],
+   "message": [
+    "New skill: Cooking / level 0",
+    "Toast attempt #4 / still no toast",
+    "Mood: Inspired / kitchen: on fire",
+    "Breakfast unlocked / fire also unlocked",
+    "Chef mode: ON / smoke alarm: ON",
+    "Hunger restored / by absolutely nothing",
+    "Cooking +1 / kitchen -1",
+    "Wants: breakfast / gets: a fire",
+    "Fun +10 / house -10",
+    "Life skill: Toast / failed successfully"
+   ],
+   "wallpaper": [
+    "teal",
+    "mustard",
+    "rose",
+    "sky"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
    ]
   }
  },

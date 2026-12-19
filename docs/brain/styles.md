@@ -964,3 +964,7 @@ Short 3D game-style scenes from open-source templates (MIT, artemnovitckii/claud
 
 ## the duo (studio/duo.py, 2026-12-18)
 Two drawn characters after the EDUCATION cover art: red shirt + floppy Santa hat, blue shirt + pointed elf hat (light-blue band, white pompom), both open over a white shirt. Dylan: use them in most content across the accounts, each in that format's own style. Characters, not the band: no photo faces, no likeness, so they may appear on niche pages. `duo.hat(c, x, y, r, tilt, 'santa'|'elf', line=..)` for any cairo style; palette RED/BLUE/FUR. Live in: feel (accent `duo`), bassspot (chibis), the sims kit (trip, moment, nostalgia kid: spec/knob `duo`, makeSim `hat`).
+
+
+## tubes (physics.bounce.lab, 2026-12-19)
+`studio/tubes_video.py` + `studio/animkit/skills/marble/tubes.html`. After @marblemusic4d's First Note Challenge. A red-and-white marble bounces down and back and forth through dark metal tubes; each hit lights a tube (rainbow, neon or warm) on a melody note of the song, read from the vocal stem (else the lead stem) with pyin, octave slips folded; a beat fills rests over 1.5 beats. Sound: the song alone (no piano, Dylan). Frame one: 'This marble plays “<song>”'; a note counter; the credit. Knobs: palette, turns (zigzag | wander). 12-18 s, trial lane.

@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-18T10:42:00.245872Z",
+  "generated_at": "2026-12-19T13:35:58.809302Z",
   "items": [
     {
-      "id": "4d8c2814-ed8c-44dc-8d60-f229a4623540",
-      "scheduled_for": "2026-12-18T12:38:00-05:00",
-      "rendered_at": "2026-12-18T09:35:45.258917Z",
-      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-18/4d8c2814-ed8c-44dc-8d60-f229a4623540.mp4",
-      "caption": "NASA's footage or our own, melted on the cut\n🎧 Talk – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
+      "id": "682a1903-3180-4ebe-a8f9-c2fc43bbc938",
+      "scheduled_for": "2026-12-19T12:38:00-05:00",
+      "rendered_at": "2026-12-19T13:35:58.809302Z",
+      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-19/682a1903-3180-4ebe-a8f9-c2fc43bbc938.mp4",
+      "caption": "space footage or our own clips, cut to the music\n[datamosh] [nasa footage] [space] [glitch art]\n🎧 Full Ride – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
       "title": null,
       "parts": {
         "hook": "hook_03.mp4",
@@ -16,12 +16,67 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.426,
-        "anchor_y": 0.301,
+        "anchor_x": 0.352,
+        "anchor_y": 0.507,
         "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "full_ride",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Full Ride by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 4500,
+      "posts": [
+        {
+          "account": "glitch_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-2bcbb04c-54cd-4d3f-8f23-2072fc93e2d7",
+          "last_error": null,
+          "scheduled_for": "2026-12-19T12:38:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7d776c16-5b0d-426e-a25f-a0ee7bc42df1",
+      "scheduled_for": "2026-12-19T18:08:00-05:00",
+      "rendered_at": "2026-12-19T13:35:58.809302Z",
+      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-19/7d776c16-5b0d-426e-a25f-a0ee7bc42df1.mp4",
+      "caption": "pixels dragged across the cut\ndatamosh · nasa footage · space · glitch art\n🎧 Talk – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.536,
+        "anchor_y": 0.409,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -34,77 +89,22 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "track: Talk. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {},
-      "cover_at_ms": 9000,
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 1500,
       "posts": [
         {
           "account": "glitch_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-00fd957c-555f-4187-a12b-d57f138f8088",
+          "buffer_post_id": "igo-f4abc300-7d47-44e6-ae7b-e95d662624d0",
           "last_error": null,
-          "scheduled_for": "2026-12-18T12:38:00-05:00"
+          "scheduled_for": "2026-12-19T18:08:00-05:00"
         }
       ],
-      "captions": {
-        "instagram": "NASA's footage or our own, melted on the cut\n🎧 Talk – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nstream Talk: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "625ad9e2-e0cd-44d9-a1f7-907fdbafafa1",
-      "scheduled_for": "2026-12-18T18:08:00-05:00",
-      "rendered_at": "2026-12-18T09:35:45.258917Z",
-      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-18/625ad9e2-e0cd-44d9-a1f7-907fdbafafa1.mp4",
-      "caption": "the file is fine. the picture isn't.\n🎧 Evil Close Quarters – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.446,
-        "anchor_y": 0.26,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 3500,
-      "posts": [
-        {
-          "account": "glitch_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-bf4150cc-67c6-4634-97e8-53c1ead3589d",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T18:08:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the file is fine. the picture isn't.\n🎧 Evil Close Quarters – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo\n\nEvil Close Quarters is out now. link in bio to stream it"
-      },
+      "captions": {},
       "titles": {},
       "status": "pushed",
       "attempts": 0,

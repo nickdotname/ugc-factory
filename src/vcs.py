@@ -117,38 +117,61 @@ class GitVcs(Vcs):
         self._log.info("vcs_committed", message=message, files=len(paths))
         return True
 
+    def _fetch(self, timeout: float = 60) -> tuple[bool, str]:
+        """Fetch the upstream branch; (ok, why-not). Never raises on a hang.
+
+        A plain ``git fetch``, not ``git pull``: when a timeout kills a pull,
+        only the pull process dies and the ``git fetch`` it started keeps
+        running and writing FETCH_HEAD, so the retry's pull read two merge
+        heads and failed with "Cannot rebase onto multiple branches" (every
+        publish failure on 2026-12-19 after #444). The rebase goes onto
+        ``@{upstream}`` and never reads FETCH_HEAD. ``--no-tags``: the repo has
+        hundreds of release tags and none of these jobs needs them locally.
+        """
+        try:
+            fetch = self._git("fetch", "--no-tags", check=False, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            return False, f"timed out after {timeout:.0f} s"
+        if fetch.returncode != 0:
+            return False, (fetch.stderr or fetch.stdout)[-300:]
+        return True, ""
+
+    def _rebase(self, *extra: str) -> subprocess.CompletedProcess[str]:
+        return self._git("rebase", "--autostash", *extra, "@{upstream}", check=False)
+
     def sync(self, attempts: int = 3, timeout: float = 60) -> None:
         """Bring the working copy up to date before a run reads the queue.
 
-        A pull that hangs (GitHub slow to answer, seen most nights in Dec 2026
+        A fetch that hangs (GitHub slow to answer, seen most nights in Dec 2026
         and not only while merges land) is killed after ``timeout`` seconds and
         tried again, instead of crashing the run with a TimeoutExpired that the
-        workflow reports as "publishing to Instagram is failing".
+        workflow reports as "publishing to Instagram is failing". A fetch that
+        fails outright (say a ref lock left by the killed one) is tried again too.
         """
         if not self._push:
             return
+        why = ""
         for attempt in range(1, attempts + 1):
-            try:
-                pull = self._git(
-                    "pull", "--rebase", "--autostash", check=False, timeout=timeout
-                )
-            except subprocess.TimeoutExpired:
-                self._log.warning("vcs_sync_timeout", attempt=attempt, timeout=timeout)
-                self._git("rebase", "--abort", check=False)
+            ok, why = self._fetch(timeout)
+            if not ok:
+                self._log.warning("vcs_sync_timeout", attempt=attempt, timeout=timeout, why=why[:200])
                 if attempt < attempts:
                     self._sleep(2.0 * attempt + random.random())
                 continue
-            if pull.returncode != 0:
+            rebase = self._rebase()
+            if rebase.returncode != 0:
                 self._git("rebase", "--abort", check=False)
                 raise VcsError(
                     f"could not bring the working copy up to date: "
-                    f"{(pull.stderr or pull.stdout)[-300:]}"
+                    f"{(rebase.stderr or rebase.stdout)[-300:]}"
                 )
             return
-        raise VcsError(
-            f"could not bring the working copy up to date: git pull timed out "
-            f"{attempts}x after {timeout:.0f} s"
-        )
+        if why.startswith("timed out"):
+            raise VcsError(
+                f"could not bring the working copy up to date: git fetch timed out "
+                f"{attempts}x after {timeout:.0f} s"
+            )
+        raise VcsError(f"could not bring the working copy up to date: git fetch failed {attempts}x: {why}")
 
     def record(self, paths: Sequence[Path], message: str, attempts: int = 5) -> bool:
         """Commit a fact that has already happened, so it cannot be refused.
@@ -170,8 +193,11 @@ class GitVcs(Vcs):
             self._git("rebase", "--abort", check=False)
             # Replay our commit on top of the branch; where both changed the
             # same lines, ours are kept ("theirs" is the commit being replayed).
-            pull = self._git("pull", "--rebase", "--autostash", "-X", "theirs", check=False)
-            if pull.returncode != 0:
+            fetched, why = self._fetch(60)
+            if not fetched:
+                self._log.warning("vcs_pull_timeout", attempt=attempt, message=message, why=why[:200])
+            pulled = fetched and self._rebase("-X", "theirs").returncode == 0
+            if not pulled:
                 self._git("rebase", "--abort", check=False)
                 self._git("fetch", check=False)
                 self._git("reset", "--hard", "@{upstream}")
@@ -218,7 +244,14 @@ class GitVcs(Vcs):
             # --autostash: a job may hold files it saved but has not committed yet
             # (fan-out writes queue.json before the quota commit), and a plain
             # rebase refuses to start over them ("You have unstaged changes").
-            rebase = self._git("pull", "--rebase", "--autostash", check=False)
+            fetched, why = self._fetch(60)
+            if not fetched:
+                # A hung or failed fetch (GitHub slow to answer) is not a
+                # conflict: let the next attempt push/fetch again, as sync()
+                # does, instead of crashing the whole top-up job.
+                self._log.warning("vcs_pull_timeout", attempt=attempt, message=message, why=why[:200])
+                continue
+            rebase = self._rebase()
             if rebase.returncode != 0:
                 # A genuine conflict means two jobs touched one file, which
                 # should be impossible given the per-campaign split. Abort the
