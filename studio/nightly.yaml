@@ -229,7 +229,7 @@ targets:
     style: tripintro           # chrysanthemum breakthrough, a neon dome with jester entities). Live 2026-12-18 (Dylan: "amazing and ready to be posted").
     experiment: true
     per_night: 3   # 2026-12-18: + the visualiser slot (Muse: the sims situation is the first format with a character and a place)
-    join: 13                   # one 11-15 s scene; the song muffled until the hit
+    join: 18                   # 13 until 2026-12-19: with `talk` on (3 in 4) the trip runs 16-19 s, the place's people speaking through it
   - campaign: psy_station     # studio/harmo_video.py: a harmonograph drawn by damped pendulums on the beat
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: harmo
