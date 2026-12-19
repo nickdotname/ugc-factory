@@ -260,9 +260,9 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d8128d3e-a13b-4589-914a-651f0b8ee97d",
           "last_error": null,
           "scheduled_for": "2026-12-19T18:05:00-05:00"
         }
@@ -271,7 +271,7 @@
         "instagram": "nothing here is made up except the soundtrack\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
