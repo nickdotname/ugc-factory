@@ -1,0 +1,21 @@
+# The point-light walker's question and closing line (studio/illusion_video.py, kind walker; 2026-12-19), as pairs:
+#   question | closer        (' / ' is a line break; two short lines each, they are drawn at 70 px)
+# The question is on screen from frame 0, while nothing tells towards from away; the closer comes when the hint is gone
+# again. Both must be true of every walker video: 15 dots, walking on the spot, the same dots throughout, and only the
+# far side's size and brightness ever changed. No asks of the viewer ("comment", "tag", "follow", "guess in the...").
+# studio/linebank.py never shows a pair twice inside 60 days while the bank allows.
+which way / is it walking? | same dots. / you choose.
+walking towards you / or away? | same 15 dots. / you choose
+is it coming / or going? | it never turned round. / your brain did
+facing you / or facing away? | 15 dots. / both answers fit
+towards you / or away from you? | nothing changed / but the hint
+coming closer / or leaving? | same walk the whole time. / you pick
+can you tell / which way it faces? | there was never / a right answer
+front or back? | same dots, / two people
+is this walker / coming or going? | no dot moved differently. / only the hint did
+do you see its face / or its back? | 15 dots. / the rest is you
+which way / is it headed? | the dots never changed. / you did
+approaching / or walking off? | same steps. / your call
+is it walking / at you or away? | 15 dots, no depth. / you add the rest
+arriving / or leaving? | one walk, / two ways to see it
+which way / does it face? | the dots do not say. / you decide
