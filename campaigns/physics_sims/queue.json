@@ -1455,9 +1455,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-02f97d35-9a56-432d-a2da-0ae9de6c64c6",
           "last_error": null,
           "scheduled_for": "2026-12-20T14:15:00-05:00"
         }
@@ -1466,7 +1466,7 @@
         "instagram": "pressure builds under a blocked flue, then a blast\n🎧 Evil Close Quarters – @close__quarters #navierstokes #fluidsimulation #physics #christmas #simulation\n\nlink in bio to stream Evil Close Quarters"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
