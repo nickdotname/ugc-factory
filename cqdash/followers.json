@@ -386,6 +386,11 @@
 "followers": 65,
 "follows": 75,
 "media": 42
+},
+"2026-12-19": {
+"followers": 155,
+"follows": 96,
+"media": 43
 }
 },
 "date_ig": {
@@ -482,6 +487,11 @@
 "2026-12-18": {
 "followers": 86,
 "follows": 95,
+"media": 6
+},
+"2026-12-19": {
+"followers": 243,
+"follows": 125,
 "media": 6
 }
 },
@@ -1350,6 +1360,11 @@
 "2026-12-18": {
 "followers": 264,
 "follows": 290,
+"media": 45
+},
+"2026-12-19": {
+"followers": 297,
+"follows": 303,
 "media": 45
 }
 },
@@ -2637,6 +2652,11 @@
 "followers": 20,
 "follows": 31,
 "media": 43
+},
+"2026-12-19": {
+"followers": 20,
+"follows": 31,
+"media": 1
 }
 },
 "vintage_ig": {
@@ -2836,8 +2856,13 @@
 "followers": 46,
 "follows": 58,
 "media": 49
+},
+"2026-12-19": {
+"followers": 62,
+"follows": 65,
+"media": 53
 }
 }
 },
-"updated": "2026-12-18T22:48:59.811292Z"
+"updated": "2026-12-19T01:04:10.766342Z"
 }
