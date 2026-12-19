@@ -150,9 +150,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6a75dc7f-f98b-4d9c-92b6-d80c00446efd",
           "last_error": null,
           "scheduled_for": "2026-12-21T19:50:00-05:00"
         }
@@ -161,7 +161,7 @@
         "instagram": "Talk, one part at a time\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
