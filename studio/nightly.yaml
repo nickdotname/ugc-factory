@@ -206,6 +206,11 @@ targets:
     mix: {order: {drums-bass-vocals: 1}}   # 2026-12-16: the new takes and rooms live (Dylan saw the room and build samples: "These are good")
   # 2026-12-16: new formats from Dylan's references and the breakout search; he saw every sample ("All looks good").
   # Each is an experiment (studio/EXPERIMENTS.md compares it with the page's other styles), a trial where the page has a lane.
+  - campaign: physics_sims     # studio/tubes_video.py (2026-12-19, after @marblemusic4d; Dylan saw v2: "yes good", no piano): the marble plays the song's melody on lit tubes
+    style: tubes
+    trial: true
+    per_night: 1
+    join: 16
   - campaign: physics_sims     # studio/strings_video.py: a ball through a string field, its weight doubling on the beat
     style: strings
     trial: true

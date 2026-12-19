@@ -82,7 +82,7 @@ jobs:
       - name: Install the animation kit
         continue-on-error: true
         run: |
-          if grep -qE "style: (arcade3d|nycroute|tripintro|memory)" studio/nightly.yaml; then
+          if grep -qE "style: (arcade3d|nycroute|tripintro|memory|tubes)" studio/nightly.yaml; then
             bash studio/animkit/setup.sh && echo "HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
           else echo "no animkit page tonight"; fi
 
