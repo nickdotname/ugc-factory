@@ -7,7 +7,8 @@
 The stories are ours (studio/lowpoly/stories.txt). Each shot of a story starts on a beat and its caption chunks land
 one per beat (two per beat when the song is slow), so the words keep time with the song; the shots are rendered in
 Blender (studio/lowpoly/scene.py, run as a separate process: bpy is heavy) and the words drawn on top here.
-Knobs (studio/knobs.py): story (which one; nightly.py's FRESH rule keeps it from repeating), caption (yellow or
+Knobs (studio/knobs.py): look (town | blox, the Roblox-like look, 2026-12-19), duo (santa | elf | none: the network's two
+characters star, studio/duo.py), story (which one; nightly.py's FRESH rule keeps it from repeating), caption (yellow or
 white-pink word style), pace (a chunk every beat or every half beat), voice (on: the story is read aloud by
 studio/voice.py, the caption chunks land on the spoken words, a shot lasts at least as long as its narration, the
 song ducks under the voice and its singer is muted; off, or no narrator on this host: silent words on the beat).
@@ -69,6 +70,9 @@ class Video:
         self.song_dir = song_dir
         self.voice = K.pick('voice', ['on', 'off'], r, weights=[3, 1])   # read aloud or silent: the learner compares
         self.voices, self.vdir = [], None                                  # [(wav, offset_s, dur_s)] of the narration
+        # 2026-12-19 Dylan: "use the Roblox style for some videos" and the network's two characters (studio/duo.py) in most
+        self.look = K.pick('look', ['town', 'blox'], r)                    # town: the low-poly town; blox: Roblox-like avatars and baseplate world
+        self.duo = K.pick('duo', ['santa', 'elf', 'santa', 'elf', 'none'], r)   # the hero is the red Santa-hat guy or the blue elf-hat guy, the other at his side
         story = bank[self.story]
         shots, captions = self.plan_spoken(story, beats, n) if self.voice == 'on' else (None, None)
         if shots is None:
@@ -152,7 +156,7 @@ class Video:
         import fetch; fetch.pull()                                       # the CC0 kits (houses, cars); box houses if they are missing
         tmp = tempfile.mkdtemp(prefix='lowpoly-')
         shots = [s for s in self.shots if only is None or any(s['start'] <= f < s['end'] for f in only)]
-        plan = dict(w=RW, h=RH, fps=FPS, seed=self.seed, shots=[dict(start=s['start'], end=s['end'], kind=s['kind'], place=s['place'], setting=s['setting'],
+        plan = dict(w=RW, h=RH, fps=FPS, seed=self.seed, look=self.look, duo=self.duo, shots=[dict(start=s['start'], end=s['end'], kind=s['kind'], place=s['place'], setting=s['setting'],
                                                                      effect=s['effect'], beats=s['beats'], only=sorted(only) if only else None) for s in shots])
         json.dump(plan, open(os.path.join(tmp, 'plan.json'), 'w'))
         r = subprocess.run([sys.executable, os.path.join(HERE, 'lowpoly', 'scene.py'), os.path.join(tmp, 'plan.json'), tmp], capture_output=True, text=True)
