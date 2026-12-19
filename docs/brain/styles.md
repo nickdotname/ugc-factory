@@ -963,7 +963,18 @@ Short 3D game-style scenes from open-source templates (MIT, artemnovitckii/claud
 
 
 ## the duo (studio/duo.py, 2026-12-18)
-Two drawn characters after the EDUCATION cover art: red shirt + floppy Santa hat, blue shirt + pointed elf hat (light-blue band, white pompom), both open over a white shirt. Dylan: use them in most content across the accounts, each in that format's own style. Characters, not the band: no photo faces, no likeness, so they may appear on niche pages. `duo.hat(c, x, y, r, tilt, 'santa'|'elf', line=..)` for any cairo style; palette RED/BLUE/FUR. Live in: feel (accent `duo`), bassspot (chibis), the sims kit (trip, moment, nostalgia kid: spec/knob `duo`, makeSim `hat`).
+Two drawn characters after the EDUCATION cover art: red shirt + floppy Santa hat, blue shirt + pointed elf hat (light-blue band, white pompom), both open over a white shirt. Dylan: use them in most content across the accounts, each in that format's own style. Characters, not the band: no photo faces, no likeness, so they may appear on niche pages. `duo.hat(c, x, y, r, tilt, 'santa'|'elf', line=..)` for any cairo style; palette RED/BLUE/FUR. Live in: feel (accent `duo`), bassspot (chibis), the sims kit (trip, moment, nostalgia kid: spec/knob `duo`, makeSim `hat`), lowpoly (what.if.town: hero and buddy).
+
+Since 2026-12-19 a knob `duo` in each of these (`K.pick('duo', duo.PICK, rng, weights=duo.ODDS)`: santa 2, elf 2, none 1, so on four videos in five; the value says who leads; its own dice, so a style's other knobs come out as before; recorded, so the learner compares):
+- **physics** (circle, rings): the ball is his colour and wears his hat (drawn crisp over the bloom, the hat leans against the motion); two balls are one each; past 16 balls the hats come off; a grown ball keeps a small hat on top. Not the ring escape (9 px ball: knob dropped).
+- **stopit**: the two as box people (`duo.box_person`) at the road's edge a dozen metres past the thing, on the side it does not fly to; they hop when it is hit.
+- **strings**: the ball as his ball and hat, over the glow. **tubes**: the marble in his colour and white with a 3D hat that rides on top and does not roll (spec `duo`).
+- **race** paths: one of them runs the maze (the cell being looked at), the other waits at the exit. sorts, and **race2** pi and primes: the podium, one beside `1st`, the other beside `2nd` (`kit.duo_pick`, `kit.duo_place`).
+- **cs** bsearch: one is the probe that drops on the middle, the other walks the one-by-one bar. memory and bigo have no pair to be: not asked there.
+- **notes pages** (notes, notes_her, notes_him, notes_date, notes_college; `duo`: sticker 4 in 5 | none): one small sticker of the two (`duo.sticker`), a little turned, under the thought (gradient card) or at the block's lower right corner; left off (and the knob dropped) when the text fills the band, and on the poster setting. To switch it off on a page: `retire: {duo: [sticker]}`.
+
+Helpers for styles that do not draw with cairo: `duo.hat_cv / ball_cv / head_cv(img, x, y, r, ..)` on an RGB array (uint8 or float, antialiased, cached), `duo.head` (cairo), `duo.avatar(kind, size)` and `duo.sticker(size)` (PIL RGBA), `duo.box_person(kind)` (boxes), `duo.kinds(pick, n)`.
+Looked at and left alone: marble (8,192 one-cell marbles), smoke (already has its Santa; seasonal), fluid (off), the breakdown's line-art people (rooms2d/stage2d: band pages, the band's own stage), illusion's point-light walker and psy's portal walker (the dots are the illusion), cursor/lofi/lyric (band cut-outs, band pages only).
 
 
 ## tubes (physics.bounce.lab, 2026-12-19)

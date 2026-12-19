@@ -43,6 +43,7 @@ import beat as audio
 import knobs as K
 import credit as _credit
 import polish as _polish
+import duo as _duo
 
 W, H = 1080, 1920
 # 60 fps: half the timing error of 30 (a collision lands within 8 ms of its hit) and smoother flight; Reels keep 60
@@ -295,6 +296,10 @@ class Video:
         # ask = the scene's question in frame 0; song = that every bounce is from the song; none = the picture alone
         self.hook = K.pick('hook', ['ask', 'song', 'none'], r, weights=[3, 1, 1])
         self.rule = K.pick('rule', ['grow', 'lines', 'multiply'], r) if self.scene == 'circle' else None
+        # the duo (studio/duo.py): the ball is the red one in his Santa hat or the blue one in his elf hat (two balls: one
+        # each). Its own dice, so the other knobs come out as before. The ring escape's 9 px ball is too small for a hat.
+        self.duo = K.pick('duo', _duo.PICK, random.Random(seed * 7919 + 19), weights=_duo.ODDS)
+        if self.scene == 'escape': K.drop('duo'); self.duo = 'none'
         a = audio.load(self.slug, t0, t1); self.n = n = a['n']; self.spb = a['spb']
         P = audio.project(self.slug, t0, t1)
         if P is None: sys.exit('no project hits for %s: run studio/als_hits.py on its Ableton project, then studio/project_sync.py' % self.slug)
@@ -1042,7 +1047,8 @@ class Video:
                     a = nrm + rr.uniform(-1.2, 1.2); d = rr.uniform(380, 900) * st * age
                     cv2.circle(layer, P(wx + d * math.cos(a), wy + d * math.sin(a) + 0.5 * G * 0.4 * age * age), int(max(1.0, 6 * (1 - u)) * 16), C(col, 1 - u), -1, cv2.LINE_AA, 4)
 
-        cover = None
+        cover = None; duos = []
+        who = _duo.kinds(self.duo, max(1, len(balls)))
         small = self.R0 if len(balls) <= 4 else 17 if len(balls) <= 16 else 14
         for b, (pp, (x, y)) in enumerate(zip(live, balls)):
             rad = self.radius(i) if self.rule == 'grow' else small
@@ -1052,7 +1058,12 @@ class Video:
             if math.hypot(x - px, y - py) < 400:                                   # the trail: one stroke from where it was
                 cv2.line(self.trail_img, P(px, py), P(x, y), C(bc, 0.75 if self.trail != 'ribbon' else 1.1), max(2, int(tw)), cv2.LINE_AA, 4)
             self.prev[b] = (x, y)
-            if self.rule == 'grow' and rad >= 40:                                  # a big ball is its colour with a bright rim
+            if who:                                                                # the duo: his ball, drawn over the glow below
+                vx = pp.seg(i).vel(i)[0]
+                duos.append((x, y, rad, who[b], max(-16.0, min(16.0, -vx * 0.012)), len(balls) <= 16))
+                if rad >= 40: cover = (x, y, rad)
+                cv2.circle(layer, P(x, y), int((rad + 5) * 16), C(_duo.WHO[who[b]]['main'], 0.8), -1, cv2.LINE_AA, 4)
+            elif self.rule == 'grow' and rad >= 40:                                # a big ball is its colour with a bright rim
                 cover = (x, y, rad)                                                # and hides the trail under it
                 cv2.circle(layer, P(x, y), int(rad * 16), C(col, 0.4 + 0.25 * fl), -1, cv2.LINE_AA, 4)
                 cv2.circle(layer, P(x, y), int(rad * 16), (255, 255, 255), 6, cv2.LINE_AA, 4)
@@ -1068,6 +1079,9 @@ class Video:
         sm = cv2.resize(lit, (W // 4, H // 4), interpolation=cv2.INTER_AREA)       # bloom, worked out at a quarter size
         bloom = cv2.GaussianBlur(sm, (0, 0), 2.0) * 0.6 + cv2.GaussianBlur(sm, (0, 0), 7) * (0.5 + 0.4 * fl)
         img = self.bg + lit + cv2.resize(bloom, (W, H), interpolation=cv2.INTER_LINEAR)
+        for x, y, rad, kind, tilt, hat in duos:                                    # crisp, over the bloom: the ball, then its hat
+            _duo.ball_cv(img, x, y, rad, kind, tilt, hat=hat and rad <= 60)        # (a grown ball keeps a hat of the size it
+            if hat and rad > 60: _duo.hat_cv(img, x, y - rad + 52, 60, tilt, kind)   # started near, sitting on top of it)
         if shake != (0.0, 0.0): img = np.roll(img, (int(shake[1]), int(shake[0])), axis=(0, 1))
         img = np.clip(img, 0, 255).astype(np.uint8)
         im = Image.fromarray(img); self.text(ImageDraw.Draw(im), i, t, hitk, live, kc)

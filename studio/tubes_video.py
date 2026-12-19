@@ -12,7 +12,8 @@ after Dylan's notes on the first cut: one song a video, our own ("it should only
 The notes are the song's melody read off its vocal stem (else the lead stem) with pyin, octave slips folded back; a
 beat fills any rest longer than a beat and a half. On screen from frame one: "This marble plays “<song>”", a note
 counter, the credit. The picture is three.js through HyperFrames (studio/animkit/skills/marble/tubes.html).
-Knobs: palette (tube colours), turns (zigzag | wander)."""
+Knobs: palette (tube colours), turns (zigzag | wander), duo (the marble as one of the network's two characters,
+studio/duo.py: red in a Santa hat, blue in an elf hat, or the plain marble)."""
 import json, math, os, random, shutil, subprocess, sys, tempfile
 import numpy as np
 import soundfile as sf
@@ -20,6 +21,7 @@ import soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, 'mathviz'))
 import knobs as K
+import duo as _duo
 import beat as audio
 
 SR = 44100
@@ -65,6 +67,7 @@ def plan(song_dir, seed, t0, span=16.0):
     r = random.Random(seed * 7919 + 61)
     pal = K.pick('palette', PALETTES, r)
     turn = K.pick('turns', ['zigzag', 'wander'], r)
+    who = K.pick('duo', _duo.PICK, random.Random(seed * 7919 + 19), weights=_duo.ODDS)   # the duo (studio/duo.py): the red marble in a Santa hat, a blue one in an elf hat, or the plain marble
     song = json.load(open(os.path.join(song_dir, 'song.json')))
     title = song.get('title', os.path.basename(os.path.normpath(song_dir)))
     mel, ts = hook_melody(song_dir, t0, span)
@@ -83,7 +86,7 @@ def plan(song_dir, seed, t0, span=16.0):
         if all(abs(b - n['t']) > 0.7 for n in notes): filled.append(dict(t=round(b, 3), midi=None, beat=1))
     notes = sorted(notes + filled, key=lambda n: n['t'])
     drop = next((b for b in beats if b >= 2.4), 2.6)   # the song opens up on a beat after ~2.5 s
-    return dict(notes=notes, slots=[], song_start=0.0, song_t0=round(ts, 3), drop=round(drop, 3), dur=round(span, 2), palette=pal, turns=turn,
+    return dict(notes=notes, slots=[], song_start=0.0, song_t0=round(ts, 3), drop=round(drop, 3), dur=round(span, 2), palette=pal, turns=turn, duo=who,
                 title=title, artist=song.get('artist', 'Close Quarters'))
 
 

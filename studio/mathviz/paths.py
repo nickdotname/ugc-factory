@@ -25,6 +25,7 @@ def mix(c1, c2, t): return tuple(int(a * (1 - t) + b * t) for a, b in zip(c1, c2
 
 MAZE = K.pick('maze', ['bfs-dfs-astar', 'dijkstra-greedy-astar', 'dfs-greedy-astar'], random.Random(SEED))
 NAMES = MAZE.split('-')
+DUO = duo_pick(SEED)                          # the duo (studio/duo.py): one of them runs the maze, the other waits at the exit
 LABEL = {'bfs': 'breadth-first', 'dfs': 'depth-first', 'astar': 'A*', 'greedy': 'greedy best-first', 'dijkstra': "Dijkstra"}
 COLS, ROWS = Q(47, 31), Q(15, 11)             # odd: walls on even cells, rooms on odd (short: a smaller maze, bigger cells)
 
@@ -109,6 +110,12 @@ def lane(c, k, nm, kb, kick):
     img[START] = np.array(ST.a, np.float32); img[GOAL] = np.array(ST.a, np.float32)
     big = cv2.resize(img, (int(COLS * CELL), int(ROWS * CELL)), interpolation=cv2.INTER_NEAREST)
     yy, xx = int(my0), int(x0); c[yy:yy + big.shape[0], xx:xx + big.shape[1]] = big
+    if DUO != 'none':                                         # the runner on the cell being looked at, his friend at the exit
+        import duo as _duo
+        cw = big.shape[1] / COLS; rr = max(18.0, cw * 0.8); at = lambda p, dx=0.0: (xx + (p[1] + 0.5 + dx) * cw, yy + (p[0] + 0.5) * cw)
+        here = order[n - 1] if n else START; met = here == GOAL
+        duo_head(c, _duo.other(DUO), *at(GOAL, 0.8 if met else 0.0), rr, 6)
+        duo_head(c, DUO, *at(here, -0.8 if met else 0.0), rr, -6 + 5 * math.sin(kb * math.pi))
     lab = text(LABEL[nm], F(FONT, 40), ST.fg); paste(c, lab, 80 + lab.shape[1] / 4, y0 + 28)
     s = text('%d cells checked' % n, F(MONO, 28), ST.muted); paste(c, s, W - 80 - s.shape[1] / 4, y0 + 28)
     if done:
