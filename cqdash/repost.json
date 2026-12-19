@@ -14,6 +14,18 @@
    "saves": 1
   },
   {
+   "handle": "ascii.terminal.dreams",
+   "song": "Won't Be the Same Again",
+   "style": "ascii",
+   "what": "galaxy",
+   "posted": "2026-12-18T02:27:56.134343Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-14/5a05ec7f-a631-47f9-99f7-460640ae613b.mp4",
+   "score": 100.5,
+   "views": 1254,
+   "shares": 4,
+   "saves": 14
+  },
+  {
    "handle": "tiny.code.loops",
    "song": "Notta Problem",
    "style": "tinycode",
@@ -24,18 +36,6 @@
    "views": 1239,
    "shares": 3,
    "saves": 15
-  },
-  {
-   "handle": "ascii.terminal.dreams",
-   "song": "Won't Be the Same Again",
-   "style": "ascii",
-   "what": "galaxy",
-   "posted": "2026-12-18T02:27:56.134343Z",
-   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-14/5a05ec7f-a631-47f9-99f7-460640ae613b.mp4",
-   "score": 89.7,
-   "views": 969,
-   "shares": 4,
-   "saves": 12
   },
   {
    "handle": "tiny.code.loops",
@@ -80,8 +80,8 @@
    "what": "spill",
    "posted": "2026-12-17T19:17:02.616465Z",
    "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-16/e28762fd-eabf-4694-acc5-8af5e5113f75.mp4",
-   "score": 45.8,
-   "views": 1776,
+   "score": 46.0,
+   "views": 1804,
    "shares": 1,
    "saves": 5
   },
