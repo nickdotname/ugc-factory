@@ -100,7 +100,7 @@ def test_a_long_escalation_is_left_out_for_the_peak():
 
 def test_the_join_covers_the_longest_trip():
     yaml = pytest.importorskip('yaml')
-    cfg = yaml.safe_load(open(os.path.join(ROOT, 'studio', 'nightly.yaml')))
+    with open(os.path.join(ROOT, 'studio', 'nightly.yaml'), encoding='utf-8') as fh: cfg = yaml.safe_load(fh)
     joins = []
 
     def walk(x):
