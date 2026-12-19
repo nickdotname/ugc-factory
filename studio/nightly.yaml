@@ -753,7 +753,7 @@ targets:
     # day one (SUBJECT story: none twice in a row while others are fresh); more are added to STORIES as they are written.
     trial_share: 0.5
     per_night: 2              # ~25 min of software GL each at 0.75 scale; the old low-poly look keeps one slot until the story bank is deeper
-    join: 36                  # the renderer sets its own length (26-33 s) from where its window starts
+    join: 44                  # the renderer sets its own length (25-45 s) from where its window starts
     retire: {voice: ['off']}  # no narrator, no video
   - campaign: lowpoly_stories     # @what.if.town, 2026-12-14 (after a reel Dylan sent): "choose a planet", then one tiny low-poly world and its
     style: planet                 # creatures up close (studio/planet_video.py, studio/planet/world.py and scenes.py; Cycles at 270 x 480, hard pixels)
