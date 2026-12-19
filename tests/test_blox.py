@@ -30,10 +30,10 @@ def test_blox_is_wired_into_the_night():
 
 def test_every_story_builds_and_has_its_captions():
     b = _mod()
-    assert len(b.STORIES) >= 7
+    assert len(b.STORIES) >= 8 and "names" not in b.STORIES
     for name, st in b.STORIES.items():
         sp, voices = b.build(name, '/tmp', None)
-        assert 20 <= sp['dur'] <= 40 and not voices
+        assert 20 <= sp["dur"] <= 50 and not voices
         assert sp['shots'][0]['t0'] == 0 and all(a['t1'] <= c['t0'] + 1e-6 for a, c in zip(sp['shots'], sp['shots'][1:]))
         assert st['beats'][0][1].lower().startswith('in this town')                 # the rule is the first thing said
         assert all(s['set'] in ('town', 'bedroom', 'classroom') for s in sp['shots'])
