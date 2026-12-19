@@ -1,0 +1,33 @@
+# The question held top-centre for the whole of a satisfying-dish video that carries the progress device
+# (studio/satisfy_video.py, knob progress=counter; 2026-12-19). One short line that the counter under the dish answers:
+# it must be true of every video its key can land on, fit one line at ~67 px (30 characters or so), and ask nothing OF
+# the viewer (no "comment", "tag", "follow", "guess"). A bare line is for every disturbance; `scoop:` / `swirl:` /
+# `pour:` only for that one. studio/linebank.py never shows a line twice inside 60 days while the bank allows.
+can it repair itself?
+will it be whole again?
+how long until it is perfect?
+can the comb fix all of it?
+will every groove come back?
+does it get back to 100%?
+can one bar undo the damage?
+will the rings line up again?
+does it heal before the end?
+is the damage permanent?
+can it be put back exactly?
+will the pattern survive this?
+back to perfect, or not quite?
+does the comb ever give up?
+can it repair itself in time?
+scoop: will the hole close up?
+scoop: can it fill the crater back in?
+scoop: one spoonful gone. fixable?
+scoop: will the crater disappear?
+scoop: does the dent ever fill in?
+swirl: can it erase the scribble?
+swirl: will the spiral smooth out?
+swirl: can the comb undo a swirl?
+swirl: does the scratch ever fade?
+pour: can it level the pile?
+pour: will the ridge flatten out?
+pour: too much sand. fixable?
+pour: can the comb spread it flat?

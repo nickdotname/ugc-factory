@@ -591,6 +591,11 @@ targets:
     # 2026-12-14 audit (21 days): every groove cell 2,259-12,603 median (scoop/sand 12,603, n=2), sisyphus 2,181-2,265,
     # ferro 450 (n=3, 58% skipped): ferro is off, so the fourth slot is groove or sisyphus.
     retire: {cut: [short], scene: [ferro]}           # a 6-9 s cut is under one healing arc (the renderer needs 8 s of whole turns)
+    # 2026-12-19: groove carries the progress device (knob `progress` counter 5 : none 1): a question top-centre and a measured
+    # "N% repaired" counter under the dish from frame one, no opener, ending on the finished dish held 2 s. Knob `length`:
+    # short 12-14 s (2) or long 35-45 s (1). The renderer takes those seconds from the song itself, starting at the
+    # section's start (as illusion_video.py does), so `join` stays 30: it only bounds where a video may START, and a
+    # long video is not a 45 s section. campaigns/petri_dish/config.yaml max_duration_sec is 60.
     per_night: 8               # 2026-12-19 experiments: still winning (2,565 vs 796, 3.22x, n=51; 4 posts since the raise, recent days 2,200-3,200), +1. 7 from 2026-12-18 experiments: still winning (2,565 vs 198, 12.95x, n=47), +1. 5 from 2026-12-17 experiments: winning (2,564 median vs the page's other styles 198, n=42), +1. 4 from 12-06; 2 from 2026-12-02 to 12-06
     join: 30
   # 2026-12-14 (Dylan: more formats per account, the way sand garden lifted this one): two finished renderers that were
@@ -646,7 +651,10 @@ targets:
     # measured flow) until it has ten posts; then the learner decides.
     # 2026-12-15 (Dylan: the motion illusion is trending, make it the priority): three a night, made first so a short
     # night still has them; cloud/shadow and ames keep their slots, and the page goes from 8 to 9 a day.
-    mix: {kind: {'cloud|shadow': 3, ames: 1}}
+    # 2026-12-19: the walker (point-light, towards you or away) is the page's lead format by the reference standard measured
+    # from the niche's top reels, rebuilt to it (12-17 s, question at 0 s, a flip on a beat 4-5 s in, a closing line;
+    # captions/illusion-walker.txt). One slot a night is a walker; one stays the learner's. Take `walker: 1` out to undo.
+    mix: {kind: {'cloud|shadow': 3, ames: 1, walker: 1}}
     # 2026-12-02 (docs/brain/research/rotation-illusions.md): four new kinds as trials (axis, feet, pinna, binding, weight 2
     # each), ames up to 2 (2 of 2 posts over 1,600), shadow drawn crisp, a dancer shape. Nothing new retired: the two
     # flops since 11-29 (cloud·helix 488, shadow·heart 216) are one post each.
