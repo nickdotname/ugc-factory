@@ -32,10 +32,10 @@
    "what": "saturn",
    "posted": "2026-12-18T23:58:04.029475Z",
    "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-18/f3b851fd-8491-4e6a-a31a-789ddabf528b.mp4",
-   "score": 98.5,
-   "views": 1449,
+   "score": 102.7,
+   "views": 1472,
    "shares": 5,
-   "saves": 11
+   "saves": 12
   },
   {
    "handle": "nostalgia.hub.vhs",
@@ -48,6 +48,18 @@
    "views": 198,
    "shares": 9,
    "saves": 0
+  },
+  {
+   "handle": "ascii.terminal.dreams",
+   "song": "Prologue: Before",
+   "style": "cover_ascii",
+   "what": "tunnel",
+   "posted": "2026-12-18T21:34:32.415398Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-18/93892a3e-c8cd-40f8-8c43-75b7ee920aa1.mp4",
+   "score": 69.2,
+   "views": 1317,
+   "shares": 1,
+   "saves": 12
   },
   {
    "handle": "psychedelic.station",
@@ -84,18 +96,6 @@
    "views": 1056,
    "shares": 2,
    "saves": 8
-  },
-  {
-   "handle": "ascii.terminal.dreams",
-   "song": "Talk",
-   "style": "cover_ascii",
-   "what": "station",
-   "posted": "2026-12-19T01:18:02.476840Z",
-   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-18/50b5773d-801f-425b-bf79-89427815f4e9.mp4",
-   "score": 56.1,
-   "views": 1608,
-   "shares": 3,
-   "saves": 4
   }
  ]
 }

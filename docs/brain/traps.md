@@ -292,6 +292,7 @@ The token Actions gives a job (`GITHUB_TOKEN`) gets 1,000 API requests an hour f
 - A pull request, and the push that merges it, now check only the campaigns the change touches (`scripts/preflight_scope.py`; none for a renderer-only change, all for `src/`, `accounts.yaml` or the workflow). A run started by hand still checks all 40, so starting one costs about 600 requests.
 - Don't merge between 05:30 and 09:15 UTC (the hour before the studio starts until topup has run), and leave an hour between two merges that each touch `src/`, `accounts.yaml` or the workflow.
 - `studio/art.py` waits for the second the allowance comes back (`_wait`) instead of a fixed ten minutes.
+- 2026-12-19: the night's studio spent the hour at 09:46 UTC and every ingest after it failed, so petri_dish, illusions, ascii_art, nick_studio and toon_edits rendered and recorded their videos and lost them with the runner (recipes.json says 12-19, the `assets-*` releases don't). `studio/nightly.py` `rate_wait()` now waits for the reset after a failed ingest and tries once more, as long as the run has the time (budget + 30 min). To spot it: a campaign with `nightly` entries for today but no asset uploaded today.
 - A refused request says so only in its headers (`x-ratelimit-remaining: 0`, `x-ratelimit-reset`); gh prints "API rate limit exceeded for installation".
 - The "release not found" answers from `gh release view` / `gh release upload` that evening came inside the same spent hour and were most likely this, not the runner image (fact reels upload with `gh release upload` every day and work). `studio/art.py` was moved to plain REST anyway; `studio/footage.py`, `earthdata.py` and the fact-reel poster still use gh and need no change.
 
@@ -435,3 +436,6 @@ was lost the other way: the dispatch got `API rate limit exceeded for installati
 Usually an expired token." alert though Instagram and the token were fine (eleven runs while merges landed, then four
 more on a quiet morning, 04:55 to 07:35). Each post went out 5-10 min late on the next run, none missed. Now `sync()`
 kills a hung pull after 60 s and tries up to 3 times; if all three hang it raises a plain VcsError.
+The same hang hit the pull inside `_push_with_rebase` (a commit rejected because another campaign pushed first):
+12:03 top-up, `topup (museum_zoom)` crashed with TimeoutExpired. That pull (and the one in `record()`) now also has a
+60 s limit, and a hung pull counts as one failed attempt of the push loop (8 tries), not a crash.

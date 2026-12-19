@@ -1,23 +1,76 @@
 {
-  "generated_at": "2026-12-18T10:39:52.726216Z",
+  "generated_at": "2026-12-19T11:44:55.067122Z",
   "items": [
     {
-      "id": "0bc879ff-6067-4ca7-bb90-2926d8842556",
-      "scheduled_for": "2026-12-18T18:10:00-05:00",
-      "rendered_at": "2026-12-18T10:39:52.726216Z",
-      "video_url": "https://factory.nickbenak.com/v/render-vintage_archive-2026-12-18/0bc879ff-6067-4ca7-bb90-2926d8842556.mp4",
-      "caption": "one film for every year, in order\n🎧 Won't Be the Same Again – @close__quarters #silentfilm #earlycinema #filmhistory #vintagefilm #publicdomain",
+      "id": "8dfa1821-87c3-40d5-b819-3d8fe9d606e0",
+      "scheduled_for": "2026-12-19T12:40:00-05:00",
+      "rendered_at": "2026-12-19T10:20:17.755620Z",
+      "video_url": "https://factory.nickbenak.com/v/render-vintage_archive-2026-12-19/8dfa1821-87c3-40d5-b819-3d8fe9d606e0.mp4",
+      "caption": "count it out loud and you'll feel the switch\n🎧 Notta Problem – @close__quarters #musictheory #drums #producer #beats",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_06.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.552,
-        "anchor_y": 0.462,
+        "anchor_x": 0.67,
+        "anchor_y": 0.65,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 9500,
+      "posts": [
+        {
+          "account": "vintage_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-e397c40e-16bf-4ec2-81fd-162818a27192",
+          "last_error": null,
+          "scheduled_for": "2026-12-19T12:40:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "4d0f72f0-5dd1-4128-83c2-acc334b37e10",
+      "scheduled_for": "2026-12-19T16:20:00-05:00",
+      "rendered_at": "2026-12-19T10:20:17.755620Z",
+      "video_url": "https://factory.nickbenak.com/v/render-vintage_archive-2026-12-19/4d0f72f0-5dd1-4128-83c2-acc334b37e10.mp4",
+      "caption": "one of these is how you walk to it\n🎧 Talk – @close__quarters #rhythm #musicproducer #groove #bpm",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.593,
+        "anchor_y": 0.505,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -28,15 +81,66 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "wont_be_the_same_again",
+      "creative": "talk",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Won't Be the Same Again – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "none"
+      "first_comment": "music: Talk · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {},
+      "cover_at_ms": 8500,
+      "posts": [
+        {
+          "account": "vintage_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "757d7a13-5066-4782-aef6-89d6d78d5d07",
+      "scheduled_for": "2026-12-19T20:00:00-05:00",
+      "rendered_at": "2026-12-19T10:20:17.755620Z",
+      "video_url": "https://factory.nickbenak.com/v/render-vintage_archive-2026-12-19/757d7a13-5066-4782-aef6-89d6d78d5d07.mp4",
+      "caption": "same song, different spot, different song\n🎧 Notta Problem – @close__quarters #sounddesign #bass #physics #musicproducer",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
       },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.258,
+        "anchor_y": 0.523,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
       "cover_at_ms": 9500,
       "posts": [
         {
@@ -44,14 +148,12 @@
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-9e76057d-84f9-48f6-8de0-2de4ff90ebfd",
+          "buffer_post_id": "igo-0a84299a-4e66-4f7c-98e7-e0bc717e0fe1",
           "last_error": null,
-          "scheduled_for": "2026-12-19T18:10:00-05:00"
+          "scheduled_for": "2026-12-19T20:00:00-05:00"
         }
       ],
-      "captions": {
-        "instagram": "one film for every year, in order\n🎧 Won't Be the Same Again – @close__quarters #silentfilm #earlycinema #filmhistory #vintagefilm #publicdomain\n\nstream Won't Be the Same Again: link in bio"
-      },
+      "captions": {},
       "titles": {},
       "status": "pushed",
       "attempts": 0,

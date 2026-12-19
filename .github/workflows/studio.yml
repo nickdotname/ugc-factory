@@ -33,7 +33,7 @@ concurrency:
 jobs:
   studio:
     runs-on: ubuntu-latest
-    timeout-minutes: 210   # 170 until 2026-12-16: the night ran 117 min before the breakdown (stems + up to ~40 min of 3D) was in it
+    timeout-minutes: 330   # 210 until 2026-12-19 (the 12-18 night hit it and was cancelled mid-render); renders stop starting at CQ_BUDGET_MIN. 170 until 2026-12-16
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -41,6 +41,7 @@ jobs:
       CAMPAIGN: ${{ inputs.campaign }}
       COUNT: ${{ inputs.count }}
       SET: ${{ inputs.set }}
+      CQ_BUDGET_MIN: '285'   # nightly.py starts no render after this many minutes, so the run ends before timeout-minutes
     steps:
       - uses: actions/checkout@v4
 
@@ -82,7 +83,7 @@ jobs:
       - name: Install the animation kit
         continue-on-error: true
         run: |
-          if grep -qE "style: (arcade3d|nycroute|tripintro|memory)" studio/nightly.yaml; then
+          if grep -qE "style: (arcade3d|nycroute|tripintro|memory|tubes)" studio/nightly.yaml; then
             bash studio/animkit/setup.sh && echo "HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
           else echo "no animkit page tonight"; fi
 

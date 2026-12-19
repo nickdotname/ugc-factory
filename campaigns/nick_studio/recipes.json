@@ -3157,6 +3157,123 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "talk",
+   "file": "talk_s04_sides_1511.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "sides",
+   "seed": 1511,
+   "window": [
+    77.99,
+    93.73
+   ],
+   "plan": {
+    "caption": "Talk: pick a side.",
+    "window": [
+     78.07,
+     103.65
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      59
+     ],
+     [
+      "left",
+      59,
+      177
+     ],
+     [
+      "right",
+      177,
+      295
+     ],
+     [
+      "swap2",
+      295,
+      413
+     ],
+     [
+      "swap1",
+      413,
+      472
+     ],
+     [
+      "count",
+      472,
+      531
+     ],
+     [
+      "all",
+      531,
+      766
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "left",
+    "hits": "project",
+    "lift_db": {
+     "drums": -1.2,
+     "bass": 7.7
+    }
+   },
+   "knobs": {
+    "skin": "rooftop",
+    "palette": "neon",
+    "egg": "left",
+    "script": "go",
+    "game": "parts",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.68,
+    "other": 0.69
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_type_822330.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "type",
+   "seed": 822330,
+   "window": [
+    136.79,
+    147.08
+   ],
+   "plan": null,
+   "knobs": {
+    "layout": "block",
+    "palette": "violet",
+    "font": "fraunces",
+    "motion": "wipe",
+    "texture": "clean",
+    "echo": "outline",
+    "flip": "line",
+    "opener": "punch",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.62,
+    "bass": 0.72,
+    "other": 0.4
+   },
+   "lyrics_proven": true
   }
  ],
  "since": "2026-11-22T20:42:47.589548+00:00",
@@ -3271,7 +3388,11 @@
     "kraft",
     "mint",
     "news",
-    "night"
+    "night",
+    "flame",
+    "lime",
+    "magenta",
+    "violet"
    ],
    "font": [
     "anton",
@@ -3345,7 +3466,10 @@
     "siren",
     "dusk",
     "mint",
-    "sodium"
+    "sodium",
+    "amber",
+    "lime",
+    "neon"
    ],
    "egg": [
     "right",
@@ -3357,6 +3481,10 @@
    ],
    "game": [
     "parts"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  },
@@ -3377,12 +3505,12 @@
     "scroll"
    ],
    "palette": [
+    "flame",
     "hazard",
-    "kraft",
-    "mint",
-    "news",
+    "lime",
+    "magenta",
     "night",
-    "riso"
+    "violet"
    ],
    "font": [
     "anton",
@@ -3443,10 +3571,9 @@
     "sprouts"
    ],
    "palette": [
-    "candy",
-    "ember",
-    "royal",
-    "siren"
+    "amber",
+    "lime",
+    "neon"
    ],
    "egg": [
     "right",
@@ -3458,6 +3585,10 @@
    ],
    "game": [
     "parts"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  }

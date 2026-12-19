@@ -72,6 +72,38 @@
     "both",
     "none"
    ]
+  },
+  "feel": {
+   "ask": [
+    "feel",
+    "nod",
+    "move",
+    "count"
+   ],
+   "moves": [
+    "shuffle",
+    "pump",
+    "twostep",
+    "rock"
+   ],
+   "accent": [
+    "duo",
+    "neon",
+    "acid",
+    "sunset"
+   ]
+  },
+  "bassspot": {
+   "room": [
+    "club",
+    "basement",
+    "hall"
+   ],
+   "ask": [
+    "spot",
+    "stand",
+    "hits"
+   ]
   }
  },
  "nightly": [
@@ -1045,6 +1077,105 @@
     ]
    ],
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "talk",
+   "file": "talk_s01_feel_583196.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "feel",
+   "seed": 583196,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "t0": 24.9579,
+    "t1": 40.6956,
+    "beats": 32
+   },
+   "knobs": {
+    "ask": "feel",
+    "moves": "twostep",
+    "accent": "duo",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_feel_283027.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "feel",
+   "seed": 283027,
+   "window": [
+    101.28,
+    123.57
+   ],
+   "plan": {
+    "t0": 103.25619365928189,
+    "t1": 119.298974407945,
+    "beats": 28
+   },
+   "knobs": {
+    "ask": "feel",
+    "moves": "pump",
+    "accent": "duo",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.75,
+    "bass": 0.55,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_bassspot_392149.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "bassspot",
+   "seed": 392149,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "t0": 139.92540679908328,
+    "t1": 155.96818754774637,
+    "beats": 28,
+    "hz": 52.31895446777344
+   },
+   "knobs": {
+    "room": "club",
+    "ask": "spot",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "offers": {
@@ -1064,6 +1195,38 @@
     "both",
     "none"
    ]
+  },
+  "feel": {
+   "ask": [
+    "feel",
+    "nod",
+    "move",
+    "count"
+   ],
+   "moves": [
+    "shuffle",
+    "pump",
+    "twostep",
+    "rock"
+   ],
+   "accent": [
+    "duo",
+    "neon",
+    "acid",
+    "sunset"
+   ]
+  },
+  "bassspot": {
+   "room": [
+    "club",
+    "basement",
+    "hall"
+   ],
+   "ask": [
+    "spot",
+    "stand",
+    "hits"
+   ]
   }
  },
  "odds": {
@@ -1073,6 +1236,32 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   }
+  },
+  "feel": {
+   "ask": {
+    "feel": 3.0,
+    "nod": 1.0,
+    "move": 1.0,
+    "count": 1.0
+   },
+   "accent": {
+    "duo": 6.0,
+    "neon": 2.0,
+    "acid": 1.0,
+    "sunset": 1.0
+   }
+  },
+  "bassspot": {
+   "room": {
+    "club": 2.0,
+    "basement": 1.0,
+    "hall": 1.0
+   },
+   "ask": {
+    "spot": 3.0,
+    "stand": 1.0,
+    "hits": 1.0
    }
   }
  }

@@ -131,6 +131,16 @@
     "card",
     "poster",
     "block"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ],
+   "paper": [
+    "white",
+    "black",
+    "tint",
+    "lime"
    ]
   }
  },
@@ -2228,6 +2238,79 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "prologue",
+   "file": "prologue_s07_notes_515075.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "notes",
+   "seed": 515075,
+   "window": [
+    149.87,
+    167.32
+   ],
+   "plan": {
+    "caption": "i need a nap, a hug, and $4,000",
+    "kind": "two-beat"
+   },
+   "knobs": {
+    "line": "n018",
+    "kind": "two-beat",
+    "look": "orchid",
+    "ink": "white",
+    "face": "tall",
+    "set": "card",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.66,
+    "bass": 0.63,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "full_ride",
+   "file": "full-ride_s03_notes_427349.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "notes",
+   "seed": 427349,
+   "window": [
+    56.17,
+    63.81
+   ],
+   "plan": {
+    "caption": "forget heartbreak",
+    "kind": "two-beat"
+   },
+   "knobs": {
+    "line": "n035",
+    "kind": "two-beat",
+    "look": "orchid",
+    "ink": "white",
+    "face": "tall",
+    "set": "block",
+    "paper": "lime",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.7,
+    "bass": 0.87,
+    "other": 0.54
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -2253,7 +2336,13 @@
    "set": {
     "card": 1.0,
     "poster": 0.0,
-    "block": 0.0
+    "block": 2.0
+   },
+   "paper": {
+    "white": 3.0,
+    "black": 1.0,
+    "tint": 1.0,
+    "lime": 2.0
    }
   }
  },
@@ -2283,11 +2372,9 @@
     "n062",
     "n063",
     "n067",
-    "n072",
     "n077",
     "n078",
     "n080",
-    "n085",
     "n087",
     "n088",
     "n092",
@@ -2324,6 +2411,16 @@
     "card",
     "poster",
     "block"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ],
+   "paper": [
+    "white",
+    "black",
+    "tint",
+    "lime"
    ]
   }
  }

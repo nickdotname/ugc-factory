@@ -77,7 +77,7 @@ NEEDS_PROJECT = {'physics'}
 SHOWS_FOOTAGE = {'glitch', 'cinema', 'nyc', 'toon', 'zoom', 'artplay', 'rocket', 'retro', 'lofi', 'mv', 'spot', 'years', 'nycfeel'}             # styles whose hits come from the song's Ableton project (project_hits.json)
 VISUAL['collage'] = 'collage_video.py'
 STORY = {'lowpoly'}   # a premise, 3-5 steps and a payoff need 10-20 s: never the 6-9 s loop (2026-12-01: 2 of 4 posted stories were cut before their payoff)
-WHOLE = {'memory', 'postcard', 'sandart', 'soapfilm', 'math', 'race', 'race2', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'defrag', 'harmo', 'track', 'morph', 'brick', 'duel', 'hose', 'spot', 'years', 'listen', 'familiar', 'cs', 'arcade3d', 'nycroute', 'tripintro', 'feel', 'bassspot'}      # styles choreographed to a fixed number of beats: never cut shorter
+WHOLE = {'memory', 'postcard', 'sandart', 'soapfilm', 'math', 'race', 'race2', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'defrag', 'harmo', 'track', 'morph', 'brick', 'duel', 'hose', 'spot', 'years', 'listen', 'familiar', 'cs', 'arcade3d', 'nycroute', 'tripintro', 'feel', 'bassspot', 'tubes'}      # styles choreographed to a fixed number of beats: never cut shorter
 EXPLORE = 0.1         # share of videos whose look is left entirely to chance (0.2 until 2026-11-26: with retirement now automatic, less re-testing of known losers)
 # Cosmetic knobs held at one value so the posts go to what can be learned at 2-5 posts a night: subject x cut x hook.
 # Set 2026-11-26 for two weeks (the review found 1,565 option weights all within 0.87-1.13: a dozen knobs varying at once
@@ -171,6 +171,7 @@ VISUAL['brick'] = 'brick_video.py'    # retro.vibes.arcade (paused page): a pixe
 # 2026-12-16 (branch more-formats): new formats, paused targets until Dylan has seen the samples.
 VISUAL['feel'] = 'feel_video.py'      # sonic.dancer (2026-12-18): which beat do you feel? two neon dancers, every beat vs every other beat
 VISUAL['bassspot'] = 'bassspot_video.py'  # sonic.dancer (2026-12-18): where's the best spot for bass? the song's bass note as a room heat map, the bass rising as they walk
+VISUAL['tubes'] = 'tubes_video.py'   # physics.bounce.lab (2026-12-19): the marble plays the song's melody on lit tubes (after @marblemusic4d)
 VISUAL['cs'] = 'cs_video.py'  # algorithm.races (live 2026-12-17): CS explainers drawn with cairo (studio/csviz/)
 VISUAL['race2'] = 'race2_video.py'  # algorithm.races: two newer races, pi (4 ways to 3.14159) and primes (trial division vs the sieve)
 VISUAL['hose'] = 'hose_video.py'    # rubberhose.radio: our own 1930s rubber-hose band (a drum and a horn player), drawn in code, on the beat
@@ -225,7 +226,7 @@ def thompson(options, stats, r, retired=()):
 # The knob that says what a video is about, for each style. The learner would happily show a winning subject night
 # after night (math posted Fourier four times running), so whatever the knobs come out as, a video's subject is never
 # one the account showed in its last REPEAT_NIGHTS nights (see freshen).
-SUBJECT = {'feel': 'ask', 'bassspot': 'room', 'memory': 'script', 'tripintro': 'message', 'arcade3d': 'skill', 'nycroute': 'place', 'cs': 'topic', 'postcard': 'lead', 'spot': 'work', 'race2': 'topic', 'hose': 'stage', 'harmo': 'ratio', 'morph': 'country', 'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
+SUBJECT = {'tubes': 'palette', 'feel': 'ask', 'bassspot': 'room', 'memory': 'script', 'tripintro': 'message', 'arcade3d': 'skill', 'nycroute': 'place', 'cs': 'topic', 'postcard': 'lead', 'spot': 'work', 'race2': 'topic', 'hose': 'stage', 'harmo': 'ratio', 'morph': 'country', 'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
            'retro': 'theme', 'cursor': 'world', 'fluid': 'obstacle', 'growth': 'look',
            'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'familiar': 'line', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'marble': 'animal', 'planet': 'world', 'escalate': 'story', 'nycfeel': 'format', 'sides': 'script', 'breakdown': 'ask', 'ghost': 'script', 'still': 'cast', 'lift': 'palette', 'oddone': 'kind', 'smoke': 'palette', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern', 'cover': 'scene', 'cover_band': 'scene', 'cover_ascii': 'scene', 'dream': 'scene', 'artplay': 'play', 'strings': 'palette', 'bauhaus': 'look', 'sandart': 'scene', 'listen': 'first', 'arcade3d': 'skill', 'nycroute': 'place', 'tripintro': 'message'}
 REPEAT_NIGHTS = 3                                     # a subject is not shown again on an account for this many nights
@@ -314,12 +315,19 @@ def drew_other(asked, got, sub, recent):
     return ''
 
 
+# 2026-12-19 Dylan: "why aren't all the accounts posting trial reels? the accounts that can". Every target without its
+# own `trial:`/`trial_share:` sends about this share of its videos out as trials. A trial only goes out as one on an
+# account with accounts.yaml `trial_lane` (now every niche page); where Instagram has not given that page trial reels
+# yet, the publisher's refusal path posts it as a normal reel (src/publishers/instagram.py, trial_optional).
+DEFAULT_TRIAL_SHARE = 0.3
+
+
 def lane(t, plan, kn):
     """The trial lane (nightly.yaml `trial:` on a target): `true` sends every video of the target out as a trial reel,
     `{knob: [options]}` only the ones that drew one of those options. A trial reel is shown to people who do not follow
     the account and joins the profile by itself if it does well (accounts.yaml trial_graduation), so an experiment
     costs the page nothing. The mark is the recipe's plan.trial, which src/cli.py `_trial_clips` reads when it posts."""
-    want = t.get('trial'); share = t.get('trial_share')
+    want = t.get('trial'); share = t.get('trial_share', 0 if want is False else DEFAULT_TRIAL_SHARE)
     hit = want is True or (isinstance(want, dict) and any((kn or {}).get(k) in v for k, v in want.items()))
     # `trial_share: 0.3` on a proven style: about that share of its videos go out as trials too, to reach people who do not
     # follow the page yet (2026-12-16, Dylan: "occasionally do some of our successful formats ... in front of more people
@@ -613,8 +621,17 @@ def vocal_or_not(out, song_dir, seed, forced=None):
         except (ValueError, OSError): pass
 
 
+_STARTED = __import__('time').time()
+
+
 def render(job, solo=False):
     song_dir, style, seed, out, (t0, t1) = job[:5]
+    # 2026-12-19: the 12-18 night ran into the job's time limit (210 min) and was cancelled mid-render. Past the budget
+    # (CQ_BUDGET_MIN, set by studio.yml under its timeout) a render is skipped, so the run ends on its own and every
+    # finished video is recorded and ingested; the skipped ones come back the next night.
+    budget = float(os.environ.get('CQ_BUDGET_MIN') or 0)
+    if budget and (__import__('time').time() - _STARTED) / 60.0 > budget:
+        print('   skip %s: past the night\'s %d-minute budget' % (os.path.basename(out), budget), flush=True); return None
     # Moving colour fields fall apart into blocks at a low bitrate, and Instagram re-encodes whatever it is given,
     # so they get the most room; the flat-colour desktop and waveform styles need less.
     crf, cap, buf = ('23', '6M', '12M') if style in VISUAL else ('24', '4M', '8M')
@@ -670,6 +687,35 @@ def sibling_scenes(camp, today, back=1):
         except Exception: continue
         out += [(e.get('knobs') or {}).get('scene') for e in night if e.get('date') in days]
     return [s for s in out if s]
+
+
+def rate_wait(now=None, fetch=None, sleep=None):
+    """After a failed ingest: if the repo's GitHub API hour is spent, sleep until it resets and return True (try again).
+    2026-12-19: the night's studio ran the hour dry at 09:46 UTC and every ingest after it failed on "rate limit
+    exhausted", so petri_dish, illusions, ascii_art, nick_studio and toon_edits rendered and recorded their videos and
+    then lost them with the runner (digital.petri.dish, the network's best page, had 1 post left for the day). A render
+    is worth an hour's wait. Waits only while the run has the time: never past CQ_BUDGET_MIN + 30 min (studio.yml's
+    timeout is 330 at budget 285, leaving room for "Record what was made"). /rate_limit itself costs no quota."""
+    import time
+    now = now or time.time()
+    try:
+        if fetch is None:
+            import requests
+            tok = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN') or ''
+            fetch = lambda: requests.get('https://api.github.com/rate_limit', timeout=20,
+                                         headers={'Authorization': 'Bearer ' + tok} if tok else {}).json()
+        core = (fetch().get('resources') or {}).get('core') or {}
+        if int(core.get('remaining', 1)) > 0: return False      # not the rate limit: a real failure
+        wait = max(0.0, float(core.get('reset', now)) - now) + 20
+    except Exception as e:
+        print('rate_wait: could not read the rate limit (%s)' % e, flush=True); return False
+    budget = float(os.environ.get('CQ_BUDGET_MIN') or 0)
+    if budget and (now + wait - _STARTED) / 60.0 > budget + 30:
+        print('rate_wait: the GitHub hour resets in %d min, past this run\'s time; not waiting' % (wait // 60), flush=True)
+        return False
+    print('rate_wait: GitHub API hour spent; waiting %d min for the reset, then ingesting again' % (wait // 60 + 1), flush=True)
+    (sleep or time.sleep)(wait)
+    return True
 
 
 def run_target(t):
@@ -837,6 +883,8 @@ def run_target(t):
         for cr in sorted(done):
             rep = os.path.join(REPO, 'work', 'ingest-%s-%s.json' % (camp, cr)); os.makedirs(os.path.dirname(rep), exist_ok=True)
             r = subprocess.run([sys.executable, '-m', 'src.cli', 'ingest', '--campaign', camp, '--creative', cr, '--report', rep], cwd=REPO)
+            if r.returncode != 0 and rate_wait():               # the repo's GitHub hour ran out: wait for the reset, then once more
+                r = subprocess.run([sys.executable, '-m', 'src.cli', 'ingest', '--campaign', camp, '--creative', cr, '--report', rep], cwd=REPO)
             if r.returncode != 0: failed = True; print('::error::ingest failed for %s / %s' % (camp, cr))
             if os.path.exists(rep):                         # which library name each video was given: that name is what a post records
                 named = {row['asset'].split('__', 1)[-1]: row.get('target') for row in json.load(open(rep))}

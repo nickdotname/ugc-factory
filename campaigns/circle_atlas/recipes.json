@@ -66,6 +66,16 @@
     "end",
     "both",
     "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "morph": {
@@ -106,6 +116,16 @@
     "end",
     "both",
     "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  },
@@ -1483,6 +1503,165 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_morph_307057.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "morph",
+   "seed": 307057,
+   "window": [
+    181.34,
+    224.45
+   ],
+   "plan": {
+    "caption": "the same 60 circles draw every country",
+    "countries": [
+     "Chile",
+     "Sweden",
+     "Turkey",
+     "Portugal"
+    ],
+    "window": [
+     181.472,
+     195.506
+    ],
+    "seconds": 14.03
+   },
+   "knobs": {
+    "country": "Chile",
+    "palette": "night",
+    "credit": "none",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.11,
+    "drums": 0.1,
+    "bass": 0.42,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_morph_519928.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "morph",
+   "seed": 519928,
+   "window": [
+    33.78,
+    56.16
+   ],
+   "plan": {
+    "caption": "the same 60 circles draw every country",
+    "countries": [
+     "Portugal",
+     "Thailand",
+     "Mexico",
+     "Chile"
+    ],
+    "window": [
+     33.936,
+     45.803
+    ],
+    "seconds": 11.87,
+    "trial": true
+   },
+   "knobs": {
+    "country": "Portugal",
+    "palette": "night",
+    "credit": "end",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_reveal_772127.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "reveal",
+   "seed": 772127,
+   "window": [
+    23.73,
+    34.43
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "country": "Iran",
+    "palette": "chalk",
+    "ask": "name",
+    "finish": "flood",
+    "opener": "none",
+    "credit": "none",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.65,
+    "bass": 0.8,
+    "other": 0.68
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "suspended",
+   "file": "suspended_s03_reveal_53231.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "reveal",
+   "seed": 53231,
+   "window": [
+    60.07,
+    67.76
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Chile",
+    "palette": "chalk",
+    "ask": "early",
+    "finish": "flood",
+    "opener": "none",
+    "credit": "none",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.59,
+    "bass": 0.46,
+    "other": 0.57
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "offers": {
@@ -1551,6 +1730,16 @@
     "end",
     "both",
     "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "morph": {
@@ -1591,49 +1780,59 @@
     "end",
     "both",
     "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  },
  "odds": {
   "reveal": {
    "country": {
-    "Argentina": 6.0,
-    "Australia": 6.0,
+    "Argentina": 3.0,
+    "Australia": 3.0,
     "Bolivia": 1.0,
-    "Brazil": 6.0,
-    "Canada": 6.0,
-    "Chile": 6.0,
+    "Brazil": 3.0,
+    "Canada": 3.0,
+    "Chile": 3.0,
     "Colombia": 1.0,
-    "Cuba": 6.0,
-    "Finland": 6.0,
-    "France": 6.0,
+    "Cuba": 3.0,
+    "Finland": 3.0,
+    "France": 3.0,
     "Germany": 1.0,
-    "Great Britain": 6.0,
-    "Greenland": 6.0,
+    "Great Britain": 3.0,
+    "Greenland": 3.0,
     "Iran": 1.0,
-    "Italy": 6.0,
-    "Japan": 6.0,
+    "Italy": 3.0,
+    "Japan": 3.0,
     "Kenya": 1.0,
     "Libya": 1.0,
-    "Madagascar": 6.0,
-    "Mexico": 6.0,
+    "Madagascar": 3.0,
+    "Mexico": 3.0,
     "Mongolia": 1.0,
-    "New Zealand (South Island)": 6.0,
+    "New Zealand (South Island)": 3.0,
     "Nigeria": 1.0,
-    "Norway": 6.0,
+    "Norway": 3.0,
     "Peru": 1.0,
     "Poland": 1.0,
-    "Portugal": 6.0,
+    "Portugal": 3.0,
     "Saudi Arabia": 1.0,
     "Somalia": 1.0,
-    "South Africa": 6.0,
-    "Spain": 6.0,
-    "Sweden": 6.0,
-    "Thailand": 6.0,
-    "Turkey": 6.0,
+    "South Africa": 3.0,
+    "Spain": 3.0,
+    "Sweden": 3.0,
+    "Thailand": 3.0,
+    "Turkey": 3.0,
     "Venezuela": 1.0,
-    "Vietnam": 6.0,
-    "the USA": 6.0
+    "Vietnam": 3.0,
+    "the USA": 3.0
    },
    "credit": {
     "persistent": 2.0,

@@ -51,6 +51,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {
@@ -119,6 +123,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  },
@@ -3776,6 +3784,280 @@
    },
    "lyrics_proven": true,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_bauhaus_659586.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "bauhaus",
+   "seed": 659586,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": {
+    "look": "cylinders",
+    "palette": "neon",
+    "chars": 115,
+    "lines": 4,
+    "beats": [
+     0.997,
+     52.871
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "look": "cylinders",
+    "palette": "neon",
+    "credit": "both",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_tinycode_430871.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "tinycode",
+   "seed": 430871,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "plasma",
+    "palette": "sunset",
+    "glow": "1.0",
+    "trail": "0.0",
+    "opener": "none",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_tinycode_40840.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "tinycode",
+   "seed": 40840,
+   "window": [
+    38.31,
+    45.19
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "seeds",
+    "palette": "ice",
+    "glow": "0.6",
+    "trail": "0.55",
+    "opener": "peek",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.29,
+    "bass": 0.16,
+    "other": 0.56
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_tinycode_212745.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "tinycode",
+   "seed": 212745,
+   "window": [
+    168.55,
+    177.12
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "julia",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "peek",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.76,
+    "bass": 0.61,
+    "other": 0.37
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "talk",
+   "file": "talk_s07_tinycode_436279.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "tinycode",
+   "seed": 436279,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "heart",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "fast",
+    "credit": "both",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "suspended",
+   "file": "suspended_s05_tinycode_487207.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "tinycode",
+   "seed": 487207,
+   "window": [
+    98.79,
+    106.48
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "kaleido",
+    "palette": "neon",
+    "glow": "0.6",
+    "trail": "0.8",
+    "opener": "peek",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.57,
+    "bass": 0.26,
+    "other": 0.68
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_tinycode_372729.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "tinycode",
+   "seed": 372729,
+   "window": [
+    123.21,
+    132.1
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "sunflower",
+    "palette": "ice",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "fast",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.76,
+    "bass": 0.87,
+    "other": 0.68
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "prologue",
+   "file": "prologue_s09_tinycode_632628.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "tinycode",
+   "seed": 632628,
+   "window": [
+    191.79,
+    198.34
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "knot",
+    "palette": "ice",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "none",
+    "credit": "none",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.72,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true
   }
  ],
  "odds": {
@@ -3890,6 +4172,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {
@@ -3958,6 +4244,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  }

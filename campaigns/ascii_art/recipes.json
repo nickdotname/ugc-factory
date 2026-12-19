@@ -83,6 +83,10 @@
     "none",
     "end",
     "both"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "cover_ascii": {
@@ -105,6 +109,10 @@
     "none",
     "print",
     "typed"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {
@@ -5777,6 +5785,396 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_ascii_495185.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "ascii",
+   "seed": 495185,
+   "window": [
+    144.37,
+    162.15
+   ],
+   "plan": {
+    "looks": {
+     "subway_band": "red",
+     "subway_stripe": "purple",
+     "pixel_camera": "left",
+     "pixel_zoom": "near"
+    },
+    "trial": true
+   },
+   "knobs": {
+    "scene": "subway",
+    "pixel_cuts": "none",
+    "pixel_sky": "night",
+    "pixel_weather": "snow",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.91,
+    "drums": 0.79,
+    "bass": 0.56,
+    "other": 0.54
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_cover_ascii_564380.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "cover_ascii",
+   "seed": 564380,
+   "window": [
+    55.87,
+    76.61
+   ],
+   "plan": {
+    "window": [
+     55.87,
+     70.68
+    ],
+    "piece": "crossing",
+    "band": false,
+    "trial": true,
+    "title": "Crossing",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "crossing",
+    "opener": "print",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.68,
+    "other": 0.63
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_cover_ascii_424030.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "cover_ascii",
+   "seed": 424030,
+   "window": [
+    156.03,
+    162.89
+   ],
+   "plan": {
+    "window": [
+     156.03,
+     162.89
+    ],
+    "piece": "rally",
+    "band": false,
+    "trial": true,
+    "title": "Night rally",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "rally",
+    "opener": "print",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.78,
+    "bass": 0.52,
+    "other": 0.27
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_cover_ascii_901971.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "cover_ascii",
+   "seed": 901971,
+   "window": [
+    125.03,
+    134.2
+   ],
+   "plan": {
+    "window": [
+     125.03,
+     134.2
+    ],
+    "piece": "dragon",
+    "band": false,
+    "trial": false,
+    "title": "Dragon curve",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "dragon",
+    "opener": "print",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.84,
+    "bass": 0.24,
+    "other": 0.32
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_cover_ascii_555067.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "cover_ascii",
+   "seed": 555067,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "window": [
+     35.57,
+     50.26
+    ],
+    "piece": "wave",
+    "band": false,
+    "trial": false,
+    "title": "The Great Wave off Kanagawa",
+    "artist": "Katsushika Hokusai",
+    "year": "c. 1831"
+   },
+   "knobs": {
+    "scene": "wave",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_cover_ascii_753934.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 753934,
+   "window": [
+    39.07,
+    49.93
+   ],
+   "plan": {
+    "window": [
+     39.07,
+     49.93
+    ],
+    "piece": "nighttrain",
+    "band": false,
+    "trial": true,
+    "title": "Night Train",
+    "artist": "Close Quarters",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "nighttrain",
+    "opener": "typed",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.59,
+    "bass": 0.51,
+    "other": 0.74
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "prologue",
+   "file": "prologue_s09_cover_ascii_706619.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "cover_ascii",
+   "seed": 706619,
+   "window": [
+    191.79,
+    200.52
+   ],
+   "plan": {
+    "window": [
+     191.79,
+     200.52
+    ],
+    "piece": "spill",
+    "band": false,
+    "trial": true,
+    "title": "Spill",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "spill",
+    "opener": "print",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.73,
+    "bass": 0.6,
+    "other": 0.29
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_cover_ascii_212795.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "cover_ascii",
+   "seed": 212795,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "window": [
+     88.56,
+     102.68
+    ],
+    "piece": "lighthouse",
+    "band": false,
+    "trial": true,
+    "title": "Lighthouse",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "lighthouse",
+    "opener": "print",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "full_ride",
+   "file": "full-ride_s02_cover_ascii_302298.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "cover_ascii",
+   "seed": 302298,
+   "window": [
+    33.59,
+    50.41
+   ],
+   "plan": {
+    "window": [
+     33.59,
+     48.88
+    ],
+    "piece": "record",
+    "band": false,
+    "trial": true,
+    "title": "Side A",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "record",
+    "opener": "print",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.68,
+    "bass": 0.66,
+    "other": 0.5
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_cover_ascii_470199.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "cover_ascii",
+   "seed": 470199,
+   "window": [
+    181.63,
+    197.42
+   ],
+   "plan": {
+    "window": [
+     181.63,
+     195.67
+    ],
+    "piece": "starry",
+    "band": false,
+    "trial": false,
+    "title": "The Starry Night",
+    "artist": "Vincent van Gogh",
+    "year": "1889"
+   },
+   "knobs": {
+    "scene": "starry",
+    "opener": "print",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.21,
+    "drums": 0.19,
+    "bass": 0.47,
+    "other": 0.68
+   },
+   "lyrics_proven": false
   }
  ],
  "odds": {
@@ -5839,6 +6237,8 @@
    },
    "credit": {
     "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
     "none": 1.0
    }
   },
@@ -5940,7 +6340,13 @@
    ],
    "credit": [
     "persistent",
+    "end",
+    "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "cover_ascii": {
@@ -5963,6 +6369,10 @@
     "none",
     "print",
     "typed"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {

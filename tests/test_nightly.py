@@ -307,3 +307,26 @@ def test_knobs_says_when_a_forced_option_is_not_on_the_menu(capsys, monkeypatch)
     assert v in ('galaxy', 'court') and 'fireworks is not on the menu' in capsys.readouterr().err
     monkeypatch.setattr(knobs, 'FORCED', {'scene': 'court'})
     assert knobs.pick('scene', ['galaxy', 'court'], random.Random(1)) == 'court'
+
+
+# 2026-12-19: the night's studio spent the repo's GitHub hour and every later ingest failed, losing five campaigns' videos.
+def test_rate_wait_waits_for_the_reset_when_the_hour_is_spent(monkeypatch):
+    monkeypatch.setenv('CQ_BUDGET_MIN', '285')
+    now = N['_STARTED'] + 60 * 200                      # 200 min into the run
+    slept = []
+    ok = N['rate_wait'](now=now, fetch=lambda: {'resources': {'core': {'remaining': 0, 'reset': now + 600}}},
+                        sleep=slept.append)
+    assert ok is True and slept and 600 <= slept[0] <= 700
+
+
+def test_rate_wait_does_not_wait_for_other_failures_or_past_the_run(monkeypatch):
+    monkeypatch.setenv('CQ_BUDGET_MIN', '285')
+    now = N['_STARTED'] + 60 * 200
+    slept = []
+    assert N['rate_wait'](now=now, fetch=lambda: {'resources': {'core': {'remaining': 412, 'reset': now + 600}}},
+                          sleep=slept.append) is False
+    late = N['_STARTED'] + 60 * 300                     # 300 min in: a 30-min wait would run past the job's timeout
+    assert N['rate_wait'](now=late, fetch=lambda: {'resources': {'core': {'remaining': 0, 'reset': late + 1800}}},
+                          sleep=slept.append) is False
+    assert N['rate_wait'](now=now, fetch=lambda: (_ for _ in ()).throw(OSError('offline')), sleep=slept.append) is False
+    assert slept == []

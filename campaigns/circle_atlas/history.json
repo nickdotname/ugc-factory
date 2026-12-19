@@ -1650,6 +1650,115 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-19T10:19:49.394211Z",
+      "item_id": "3d38b11d-a115-432f-b7de-9cb39cd3b5d4",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "every outline is just circles turning inside circles\n🎧 Myth of Sisyphus – @close__quarters #geography #maps #fourier #mathart #countries",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.336,
+        "anchor_y": 0.742,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-a27fcf20-67c2-48fa-9cb0-124a601bd7da",
+      "post_ids": {
+        "fourier_ig": "igo-a27fcf20-67c2-48fa-9cb0-124a601bd7da"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-19T11:43:59.820975Z",
+      "item_id": "2424eb4e-7c49-46f3-9faa-1ecd9565e4c4",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "Fourier said any closed shape is a sum of circles. here is a country to prove it\n🎧 Evil Close Quarters – @close__quarters #geography #maps #fourier #mathart #countries",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.726,
+        "anchor_y": 0.703,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-c5764aed-8fdb-448c-82b2-1016be267432",
+      "post_ids": {
+        "fourier_ig": "igo-c5764aed-8fdb-448c-82b2-1016be267432"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-19T11:43:59.820975Z",
+      "item_id": "11458b8b-bd84-434a-b9d6-6ee743c60a19",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the real border, traced by nothing but spinning circles\n🎧 Suspended – @close__quarters #geography #maps #fourier #mathart #countries",
+      "title": null,
+      "creative": "suspended",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.389,
+        "anchor_y": 0.323,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-3816f852-ab95-4127-8acf-ee8d81112e58",
+      "post_ids": {
+        "fourier_ig": "igo-3816f852-ab95-4127-8acf-ee8d81112e58"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
     }
   ]
 }

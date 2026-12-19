@@ -56,6 +56,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "fluid": {
@@ -148,6 +152,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "marble": {
@@ -167,6 +175,10 @@
     "forest",
     "navy",
     "slate"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "smoke": {
@@ -178,6 +190,10 @@
    "snow": [
     "calm",
     "blizzard"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {
@@ -223,6 +239,10 @@
    "game": [
     "parts",
     "filter"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "strings": {
@@ -247,6 +267,25 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ]
+  },
+  "tubes": {
+   "palette": [
+    "rainbow",
+    "neon",
+    "warm"
+   ],
+   "turns": [
+    "zigzag",
+    "wander"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  },
@@ -6459,6 +6498,670 @@
    },
    "lyrics_proven": true,
    "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_strings_456385.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "strings",
+   "seed": 456385,
+   "window": [
+    31.99,
+    38.87
+   ],
+   "plan": {
+    "land": 23,
+    "doubles": [
+     40,
+     57,
+     91,
+     126,
+     161
+    ],
+    "counts": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32
+    ],
+    "strings": 979,
+    "layers": [
+     23,
+     78,
+     82,
+     82,
+     114,
+     600
+    ],
+    "snaps": 392,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "abyss",
+    "ask": "deep",
+    "start": "left",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.3,
+    "bass": 0.14,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "talk",
+   "file": "talk_s03-s04_physics_920954.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "physics",
+   "seed": 920954,
+   "window": [
+    70.15,
+    79.99
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "circle",
+    "hits": "melody",
+    "palette": "neon",
+    "trail": "ribbon",
+    "hook": "none",
+    "rule": "multiply",
+    "opener": "typed",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.77,
+    "bass": 0.73,
+    "other": 0.45
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_stopit_782937.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "stopit",
+   "seed": 782937,
+   "window": [
+    55.87,
+    70.68
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "thing": "cone",
+    "sky": "overcast",
+    "ask": "pause",
+    "opener": "punch",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.76,
+    "bass": 0.73,
+    "other": 0.7
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_stopit_553400.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "stopit",
+   "seed": 553400,
+   "window": [
+    133.41,
+    145.41
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "thing": "car",
+    "sky": "golden",
+    "ask": "pause",
+    "opener": "punch",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.67,
+    "bass": 0.72,
+    "other": 0.37
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "full_ride",
+   "file": "full-ride_s01_stopit_512725.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "stopit",
+   "seed": 512725,
+   "window": [
+    10.49,
+    16.61
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "thing": "bollard",
+    "sky": "golden",
+    "ask": "pause",
+    "opener": "none",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.68,
+    "bass": 0.79,
+    "other": 0.55
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_marble_577656.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "marble",
+   "seed": 577656,
+   "window": [
+    86.65,
+    95.22
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "animal": "penguin",
+    "board": "slate",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_smoke_754592.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "smoke",
+   "seed": 754592,
+   "window": [
+    168.97,
+    174.9
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "palette": "warm",
+    "snow": "blizzard",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.93,
+    "drums": 0.69,
+    "bass": 0.7,
+    "other": 0.67
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_sides_752475.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "sides",
+   "seed": 752475,
+   "window": [
+    114.39,
+    129.82
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again: pick a side.",
+    "window": [
+     115.07,
+     142.49
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      51
+     ],
+     [
+      "left",
+      51,
+      206
+     ],
+     [
+      "right",
+      206,
+      360
+     ],
+     [
+      "swap2",
+      360,
+      463
+     ],
+     [
+      "swap1",
+      463,
+      514
+     ],
+     [
+      "count",
+      514,
+      566
+     ],
+     [
+      "all",
+      566,
+      822
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "left",
+    "hits": "stems",
+    "lift_db": {
+     "drums": -1.1,
+     "bass": 3.7
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "balls",
+    "palette": "siren",
+    "egg": "left",
+    "script": "choose",
+    "game": "parts",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_tubes_30888.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "tubes",
+   "seed": 30888,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": {
+    "t0": 64.923,
+    "t1": 82.923,
+    "notes": 33,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "neon",
+    "turns": "wander",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_strings_114978.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "strings",
+   "seed": 114978,
+   "window": [
+    33.71,
+    40.73
+   ],
+   "plan": {
+    "land": 27,
+    "doubles": [
+     37,
+     52,
+     91,
+     118,
+     144
+    ],
+    "counts": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32
+    ],
+    "strings": 1010,
+    "layers": [
+     20,
+     95,
+     56,
+     53,
+     186,
+     600
+    ],
+    "snaps": 428,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "ember",
+    "ask": "none",
+    "start": "left",
+    "credit": "none",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.28,
+    "drums": 0.15,
+    "bass": 0.12,
+    "other": 0.7
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "talk",
+   "file": "talk_s01_physics_29655.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "physics",
+   "seed": 29655,
+   "window": [
+    23.69,
+    31.56
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "circle",
+    "hits": "kick",
+    "palette": "neon",
+    "trail": "ribbon",
+    "hook": "song",
+    "rule": "grow",
+    "opener": "none",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.94,
+    "bass": 0.79,
+    "other": 0.61
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "full_ride",
+   "file": "full-ride_s04_physics_511865.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "physics",
+   "seed": 511865,
+   "window": [
+    74.57,
+    82.21
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "rings",
+    "hits": "melody",
+    "palette": "neon",
+    "trail": "short",
+    "hook": "song",
+    "opener": "typed",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.78,
+    "bass": 0.65,
+    "other": 0.67
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_stopit_297970.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "stopit",
+   "seed": 297970,
+   "window": [
+    85.87,
+    97.33
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "thing": "cone",
+    "sky": "golden",
+    "ask": "pause",
+    "opener": "count",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.27,
+    "bass": 0.33,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_stopit_16283.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "stopit",
+   "seed": 16283,
+   "window": [
+    69.19,
+    76.21
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "thing": "car",
+    "sky": "overcast",
+    "ask": "pause",
+    "opener": "punch",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_stopit_648611.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "stopit",
+   "seed": 648611,
+   "window": [
+    157.93,
+    164.79
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "thing": "crate",
+    "sky": "golden",
+    "ask": "pause",
+    "opener": "none",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.8,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_marble_601610.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "marble",
+   "seed": 601610,
+   "window": [
+    55.25,
+    66.71
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "animal": "fish",
+    "board": "slate",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.85,
+    "bass": 0.3,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_smoke_481485.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "smoke",
+   "seed": 481485,
+   "window": [
+    44.67,
+    60.1
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "palette": "ember",
+    "snow": "blizzard",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.42,
+    "bass": 0.82,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_22.mp4"
   }
  ],
  "odds": {
@@ -6650,6 +7353,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "fluid": {
@@ -6738,6 +7445,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "marble": {
@@ -6757,6 +7468,10 @@
     "forest",
     "navy",
     "slate"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "smoke": {
@@ -6768,6 +7483,10 @@
    "snow": [
     "calm",
     "blizzard"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {
@@ -6813,6 +7532,10 @@
    "game": [
     "parts",
     "filter"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "strings": {
@@ -6837,6 +7560,25 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ]
+  },
+  "tubes": {
+   "palette": [
+    "rainbow",
+    "neon",
+    "warm"
+   ],
+   "turns": [
+    "zigzag",
+    "wander"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  }
