@@ -27,13 +27,13 @@ against trials). A verdict needs 5 posts: winning is 1.3x the others or better, 
 | earth_data | sides (new) | normal | 2 | 157.5 | 174.0 | 0.91x | 0.0 | **running** |
 | glitch_archive | glitch | normal | 42 | 88.0 | None | - | 1.94 | **running** |
 | glitch_archive | sides (new) | normal | 1 | 35.0 | 88.0 | 0.40x | 0.0 | **running** |
-| illusions | angle (new) | normal | 3 | 251.0 | 1505.75 | 0.17x | 0.0 | **running** |
-| illusions | depth (new) | normal | 2 | 1650.5 | 1087.5 | 1.52x | 0.0 | **running** |
-| illusions | ghost (new) | normal | 2 | 814.0 | 1505.75 | 0.54x | 0.0 | **running** |
-| illusions | illusion | normal | 115 | 1757.0 | 1087.5 | 1.62x | 0.24 | **winning** |
-| illusions | lift (new) | normal | 1 | 1674.0 | 1361.0 | 1.23x | 0.0 | **running** |
-| illusions | sides (new) | normal | 1 | 176.0 | 1361.0 | 0.13x | 0.0 | **running** |
-| illusions | still (new) | normal | 2 | 1361.0 | 1232.25 | 1.10x | 0.47 | **running** |
+| illusions | angle (new) | normal | 3 | 251.0 | 1650.5 | 0.15x | 0.0 | **running** |
+| illusions | depth (new) | normal | 2 | 1650.5 | 1361.0 | 1.21x | 0.0 | **running** |
+| illusions | ghost (new) | normal | 2 | 814.0 | 1650.5 | 0.49x | 0.0 | **running** |
+| illusions | illusion | normal | 115 | 1757.0 | 1361.0 | 1.29x | 0.24 | **level** |
+| illusions | lift (new) | normal | 2 | 1710.0 | 1361.0 | 1.26x | 0.0 | **running** |
+| illusions | sides (new) | normal | 1 | 176.0 | 1505.75 | 0.12x | 0.0 | **running** |
+| illusions | still (new) | normal | 2 | 1361.0 | 1650.5 | 0.82x | 0.47 | **running** |
 | nick_studio | type | normal | 33 | 25.0 | None | - | 1.01 | **running** |
 | nostalgia | defrag (new) | normal | 1 | 205.0 | 37.5 | 5.47x | 0.0 | **running** |
 | nostalgia | dream (new) | normal | 10 | 46.0 | 29.0 | 1.59x | 0.0 | **winning** |
