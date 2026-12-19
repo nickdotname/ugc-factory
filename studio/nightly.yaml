@@ -245,7 +245,8 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: tripintro           # chrysanthemum breakthrough, a neon dome with jester entities). Live 2026-12-18 (Dylan: "amazing and ready to be posted").
     experiment: true
-    per_night: 3   # 2026-12-18: + the visualiser slot (Muse: the sims situation is the first format with a character and a place)
+    per_night: 4   # 2026-12-19 Dylan: "the tripping at grandma's funeral was psychedelic's best post ... these psychedelic stories should become our main content format": 4 of the page's 5 a day (harmo keeps 1), every one a plotted, voiced story. 3 from 2026-12-18
+    retire: {voice: ['off']}   # the story is the format: no silent trips
     join: 24                   # 2026-12-19: a plotted trip (talk on, 3 in 4) runs 22.5 s, up to 24 when the last line needs it (moment_video.PLOT_MAX_DUR): sober, onset, escalation, peak, comedown (Muse Story Formats); 13 before
   - campaign: psy_station     # studio/harmo_video.py: a harmonograph drawn by damped pendulums on the beat
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)

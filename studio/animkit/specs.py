@@ -84,6 +84,71 @@ TRIP_PLOT = {
         (17.6, 'INNER', 'see? fine.')]),
 }
 NPC_VOICE = {'AUNT': 'af_sarah', 'TEACHER': 'bm_george', 'MOM': 'af_nicole', 'DAD': 'am_adam'}
+
+# 2026-12-19 Dylan: "The tripping at grandma's funeral was psychedelic's best post. I think these psychedelic stories
+# should become our main content format for that." Four plots were four videos; more plots per place, written to the same
+# five beats (sober 0-3 s, onset, escalation, the peak line at 12.2 after a silence, the comedown from 17.4 with a last
+# line that re-reads the first). TRIP_PLOT's own plot is each place's first; knob `plot` picks one.
+MORE_PLOTS = {
+    'funeral': [
+        dict(name='casket', npc=('AUNT', 'af_sarah'), beats=[
+            (0.4, 'INNER', 'walk up. look sad. walk back. three steps.'),
+            (3.6, 'AUNT', 'go on. say goodbye to her.'), (5.0, 'OUTER', 'bye. i mean. goodbye.'),
+            (6.8, 'INNER', "she winked. she did not wink. she is winking with her whole face."),
+            (12.2, 'INNER', "she's not gone. she's just ahead of us."), (14.6, 'OUTER', 'save me a seat.'),
+            (17.4, 'AUNT', 'that was lovely, honey.'), (19.6, 'INNER', 'she said she would.')]),
+        dict(name='hymn', npc=('AUNT', 'af_sarah'), beats=[
+            (0.4, 'INNER', 'page forty. everyone sings. just move your mouth.'),
+            (3.6, 'AUNT', 'louder, dear. she loved your voice.'), (5.0, 'OUTER', 'so loud. yep.'),
+            (6.8, 'INNER', "the organ is breathing. the notes have colors. don't sing the colors."),
+            (12.2, 'INNER', "we're all one song in different coats."), (14.6, 'OUTER', 'amen. again.'),
+            (17.4, 'AUNT', 'you sang her part.'), (19.6, 'INNER', "i don't know her part.")]),
+    ],
+    'classroom': [
+        dict(name='slides', npc=('TEACHER', 'bm_george'), beats=[
+            (0.4, 'INNER', 'five slides. read them. sit down.'),
+            (3.6, 'TEACHER', "whenever you're ready."), (5.0, 'OUTER', 'born ready. so ready.'),
+            (6.8, 'INNER', 'slide two is looking back at me. do not make eye contact with slide two.'),
+            (12.2, 'INNER', 'there is no report. there is only the volcano.'), (14.6, 'OUTER', 'any... questions?'),
+            (17.4, 'TEACHER', 'best one this year. a plus.'), (19.8, 'INNER', 'i never changed the slide.')]),
+        dict(name='attendance', npc=('TEACHER', 'bm_george'), beats=[
+            (0.4, 'INNER', 'he says your name. you say here. one word.'),
+            (3.6, 'TEACHER', 'attendance. answer when called.'), (5.0, 'OUTER', 'here. not yet. sorry.'),
+            (6.8, 'INNER', "what if he calls my name and i don't recognize it."),
+            (12.2, 'INNER', 'here. what a thing to say. as if anyone knows.'),
+            (17.4, 'TEACHER', "that's everyone. all present."), (19.8, 'INNER', 'he never called my name.')]),
+    ],
+    'dinner': [
+        dict(name='grace', npc=('MOM', 'af_nicole'), beats=[
+            (0.4, 'INNER', 'hold hands. close eyes. say amen at the end.'),
+            (3.6, 'MOM', "why don't you say grace tonight."), (5.4, 'OUTER', 'love to. huge fan of grace.'),
+            (6.8, 'INNER', 'thank you for the food. the food can hear this. thank the food directly.'),
+            (12.2, 'MOM', 'that was... very specific.'), (14.4, 'OUTER', 'the potatoes earned it.'),
+            (17.4, 'DAD', "amen. best one we've had."), (19.2, 'INNER', 'the potatoes said amen first.')]),
+        dict(name='seconds', npc=('MOM', 'af_nicole'), beats=[
+            (0.4, 'INNER', 'one plate. clear it. leave.'),
+            (3.6, 'MOM', 'more potatoes?'), (5.4, 'OUTER', "yes. no. what's the normal amount."),
+            (6.8, 'INNER', 'she keeps scooping. the spoon has no bottom. the bowl goes all the way down.'),
+            (12.2, 'MOM', "you've barely touched it."), (14.4, 'OUTER', "i've touched all of it."),
+            (17.4, 'DAD', 'leave him be. he cleaned his plate.'), (19.2, 'INNER', 'it was never my plate.')]),
+    ],
+    'home': [
+        dict(name='doorbell', npc=(None, None), beats=[
+            (0.4, 'INNER', "pizza's coming. open door. take pizza. close door."),
+            (3.8, 'INNER', 'that was the doorbell. or the microwave. or me.'),
+            (6.8, 'INNER', 'he can see the whole apartment from there. stand like a person who owns a couch.'),
+            (12.2, 'INNER', 'we are both just delivering something.'),
+            (17.6, 'INNER', 'i tipped him forty dollars. worth it.')]),
+        dict(name='mirror', npc=(None, None), beats=[
+            (0.4, 'INNER', 'brush teeth. go to bed. two tasks.'),
+            (3.8, 'INNER', "don't look in the mirror. everyone says don't look in the mirror."),
+            (6.8, 'INNER', 'i looked. he looked first.'),
+            (12.2, 'INNER', "it's just a guy. be nice to him."),
+            (17.6, 'INNER', 'goodnight. both of us.')]),
+    ],
+}
+FIRST_PLOT = {'funeral': 'eulogy', 'classroom': 'question14', 'dinner': 'gravy', 'home': 'breathing'}
+TRIP_PLOTS = {pl: [dict(TRIP_PLOT[pl], name=FIRST_PLOT[pl])] + MORE_PLOTS[pl] for pl in TRIP_PLOT}
 # 2026-12-19 Dylan: the trips get longer "with more story during the trip based on where they are, with trippy voices from
 # the characters like grandma or the teacher ... delayed, with time modulation". Who speaks in each place (Kokoro voice,
 # pitch factor for the warp) and what they say during the trip, after the absurd moment; three are picked a video.
@@ -133,12 +198,13 @@ def spec(kind, seed, pick=None):
         return dict(objective=pk('objective', HOME_OBJECTIVE, r), title=pk('title', HOME_TITLE, r), sub=pk('joke', HOME_SUB, r), shirt=r.choice(HOME_SHIRT), cap=r.choice(HOME_SHIRT))
     if kind == 'trip':
         place = pk('place', sorted(TRIP_PLACES), r); own, say = TRIP_PLACES[place]
+        plots = TRIP_PLOTS[place]; plot = plots[[x['name'] for x in plots].index(pk('plot', [x['name'] for x in plots], random.Random('plot:%d' % seed)))]
         bank = own or TRIP_LINES
         line = pk('message', [a + ' / ' + b for a, b in bank], r).split(' / ')
         return dict(mode=kind, place=place, say=say, lines=line, needs=MOMENT_NEEDS[kind], wallpaper=pk('wallpaper', SIMS_PAPER, r), shirt=r.choice(SIMS_SHIRT), gem=False,
                     flavor=pk('flavor', TRIP_FLAVOR, r), cam=pk('angle', TRIP_CAM, r), words=r.sample(TRIP_WORDS[place], 4),
                     people=pk('entities', ['place', 'jesters'], r) if place != 'home' else 'jesters', shots=trip_shots(r), wedges=r.choice([6, 8, 12]), hue0=round(r.random(), 2), duo=pk('duo', DUO, r),
-                    talk=r.sample(TRIP_TALK[place], 3), plot=TRIP_PLOT[place]['beats'])
+                    talk=r.sample(TRIP_TALK[place], 3), plot=plot['beats'])
     if kind in ('trip', 'memory'):
         bank = TRIP_LINES if kind == 'trip' else MEMORY_LINES
         line = pk('message', [a + ' / ' + b for a, b in bank], r).split(' / ')
