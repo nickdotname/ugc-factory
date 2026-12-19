@@ -31,6 +31,45 @@ def trippy(wav, pitch, out):
     return out
 
 
+def inner_fx(wav, t, out):
+    """The tripper's inner voice: dry when sober, an echo that grows with the trip, a long decay and a slight drift at the
+    peak, one echo left over at the comedown (Muse, Voices 2026-12-19: the inner voice's reverb is the trip meter)."""
+    if t < 3: return wav
+    if t < 6: af = 'aecho=0.8:0.5:180:0.32'
+    elif t < 11: af = 'aecho=0.8:0.55:180|360:0.4|0.22,vibrato=f=0.7:d=0.12'
+    elif t < 17: af = 'asetrate=23040,aresample=24000,aecho=0.8:0.7:220|520|900|1400:0.5|0.36|0.24|0.14,apad=pad_dur=1.4'
+    else: af = 'aecho=0.8:0.4:260:0.25'
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', af, out], capture_output=True, text=True)
+    return out if r.returncode == 0 else wav
+
+
+def npc_fx(wav, t, out):
+    """A person of the place: plain and normal when sober and at the comedown; heard through the trip in between, a
+    slow wobble and a trailing delay (Dylan: trippy voices from the characters, "delayed with time modulation")."""
+    if t < 3 or t >= 17: return wav
+    af = 'vibrato=f=0.9:d=0.3,aecho=0.8:0.55:240|480:0.42|0.24,apad=pad_dur=0.8'
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', af, out], capture_output=True, text=True)
+    return out if r.returncode == 0 else wav
+
+
+def plot_voices(sp, tmp):
+    """The trip's plot (specs.TRIP_PLOT): every line spoken in its voice, placed at its beat (OUTER half a second late,
+    nothing overlapping), and the captions for muted viewing. -> ([(wav, at)], subs)"""
+    import voice
+    lines, subs, free = [], [], 0.0
+    for k, (t, who, text) in enumerate(sp.get('plot') or []):
+        v = VOICE if who in ('INNER', 'OUTER') else specs.NPC_VOICE.get(who, 'af_sarah')
+        w = voice.speak(text, voice=v)[0]
+        at = max(t + (0.5 if who == 'OUTER' else 0.0), free + 0.15)
+        if who == 'INNER': w = inner_fx(w, at, os.path.join(tmp, 'in%d.wav' % k))
+        elif who != 'OUTER': w = npc_fx(w, at, os.path.join(tmp, 'npc%d.wav' % k))
+        d = dur(w)
+        if at + min(d, 2.5) > sp['dur'] - 0.4: break
+        lines.append((w, at)); subs.append(dict(t0=round(at, 2), t1=round(at + max(1.0, d - 0.3), 2), who=who, text=text))
+        free = at + d - (0.6 if who == 'INNER' and 11 <= at < 17 else 0.0)       # a peak echo may tail under the next line
+    return lines, subs
+
+
 def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)
 
 
@@ -40,8 +79,16 @@ def main():
     sp = specs.spec('home' if mode == 'memory' else mode, seed, K.pick)
     w = os.environ.get('CQ_WINDOW'); t0 = float(w.split(',')[0]) if w else 23.0; t1 = float(w.split(',')[1]) if w else t0 + 13
     talk = mode == 'trip' and K.pick('talk', ['on', 'on', 'on', 'off'], rng) == 'on'      # 2026-12-19: the place's people speak during the trip
-    sp['dur'] = (round(max(16.0, min(19.0, t1 - t0)), 2) if talk else round(max(11.0, min(15.0, t1 - t0)), 2)) if mode == 'trip' else round(max(9.0, min(12.0, t1 - t0)), 2)   # one scene is the whole video
+    sp['dur'] = (22.5 if talk else round(max(11.0, min(15.0, t1 - t0)), 2)) if mode == 'trip' else round(max(9.0, min(12.0, t1 - t0)), 2)   # one scene is the whole video
     tmp = tempfile.mkdtemp(prefix='mo-'); intro = os.path.join(tmp, 'intro.mp4'); sp['out'] = intro
+    plotted = None
+    if talk and sp.get('plot') and K.pick('voice', ['on', 'off'], rng) == 'on':
+        # 2026-12-19 (Dylan: "more plot and different voices"; Muse's Story Formats doc): the 5-beat trip, voiced, captioned
+        try:
+            plotted = plot_voices(sp, tmp); sp['subs'] = plotted[1]; sp['comedown'] = 17.0
+        except Exception as exc:
+            print('moment: no plot voices (%s)' % exc, file=sys.stderr); K.CHOSEN['voice'] = 'off'; plotted = None
+    if talk and not plotted: sp['dur'] = round(max(13.0, min(15.0, t1 - t0)), 2)
     sj = os.path.join(tmp, 'intro.json'); json.dump(sp, open(sj, 'w'), ensure_ascii=False)
     env = dict(os.environ)
     if not env.get('HYPERFRAMES_BROWSER_PATH') and shutil.which('google-chrome'): env['HYPERFRAMES_BROWSER_PATH'] = shutil.which('google-chrome')
@@ -55,18 +102,18 @@ def main():
         r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % t0, '-t', '%.3f' % dur(intro), '-i', os.path.join(song_dir, 'master.ogg'), '-af', af, song_wav], capture_output=True, text=True)
         if r.returncode: sys.exit('song clip failed: ' + r.stderr[-800:])
         audio = song_wav
-        if mode == 'trip' and sp.get('say') and K.pick('voice', ['on', 'off'], rng) == 'on':
+        if plotted:
+            import voice
+            quiet = os.path.join(tmp, 'song_q.wav')                    # the peak's one-second silence (Muse: the silence beat)
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', song_wav, '-af', "volume=0:enable='between(t,11.0,12.0)'", quiet], capture_output=True)
+            try: audio = voice.mix(quiet if os.path.exists(quiet) else song_wav, plotted[0], os.path.join(tmp, 'mix.m4a'), stems=voice.stems_of(song_dir), t0=t0)
+            except Exception as exc: print('moment: plot mix failed (%s)' % exc, file=sys.stderr); K.CHOSEN['voice'] = 'off'
+        elif mode == 'trip' and sp.get('say') and not talk and K.pick('voice', ['on', 'off'], rng) == 'on':
             # the narrator: the setup over the muffled start, the absurd moment as it happens (3.1 s)
             try:
                 import voice
                 said = [voice.speak(line, voice=VOICE)[0] for line in sp['say']]
                 lines = [(said[0], .25), (said[1], 3.1)]
-                if talk:                                  # the place's people, warped, one after another through the trip
-                    at = 6.0
-                    for k, (who, pitch, line) in enumerate(sp.get('talk') or []):
-                        w = trippy(voice.speak(line, voice=who)[0], pitch, os.path.join(tmp, 'talk%d.wav' % k))
-                        if at + dur(w) > sp['dur'] - 0.8: break
-                        lines.append((w, at)); at += dur(w) + 0.9
                 audio = voice.mix(song_wav, lines, os.path.join(tmp, 'mix.m4a'), stems=voice.stems_of(song_dir), t0=t0)
             except Exception as exc:                      # no voice tonight: the music-only version
                 print('moment: no narration (%s)' % exc, file=sys.stderr); K.CHOSEN['voice'] = 'off'
