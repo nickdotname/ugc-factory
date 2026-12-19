@@ -170,8 +170,16 @@ class GitVcs(Vcs):
             self._git("rebase", "--abort", check=False)
             # Replay our commit on top of the branch; where both changed the
             # same lines, ours are kept ("theirs" is the commit being replayed).
-            pull = self._git("pull", "--rebase", "--autostash", "-X", "theirs", check=False)
-            if pull.returncode != 0:
+            try:
+                pull = self._git(
+                    "pull", "--rebase", "--autostash", "-X", "theirs",
+                    check=False, timeout=60,
+                )
+                pulled = pull.returncode == 0
+            except subprocess.TimeoutExpired:
+                self._log.warning("vcs_pull_timeout", attempt=attempt, message=message)
+                pulled = False
+            if not pulled:
                 self._git("rebase", "--abort", check=False)
                 self._git("fetch", check=False)
                 self._git("reset", "--hard", "@{upstream}")
@@ -218,7 +226,17 @@ class GitVcs(Vcs):
             # --autostash: a job may hold files it saved but has not committed yet
             # (fan-out writes queue.json before the quota commit), and a plain
             # rebase refuses to start over them ("You have unstaged changes").
-            rebase = self._git("pull", "--rebase", "--autostash", check=False)
+            try:
+                rebase = self._git(
+                    "pull", "--rebase", "--autostash", check=False, timeout=60
+                )
+            except subprocess.TimeoutExpired:
+                # A hung pull (GitHub slow to answer) is not a conflict: abort
+                # whatever it started and let the next attempt push/pull again,
+                # as sync() does, instead of crashing the whole top-up job.
+                self._log.warning("vcs_pull_timeout", attempt=attempt, message=message)
+                self._git("rebase", "--abort", check=False)
+                continue
             if rebase.returncode != 0:
                 # A genuine conflict means two jobs touched one file, which
                 # should be impossible given the per-campaign split. Abort the

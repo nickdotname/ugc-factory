@@ -435,3 +435,6 @@ was lost the other way: the dispatch got `API rate limit exceeded for installati
 Usually an expired token." alert though Instagram and the token were fine (eleven runs while merges landed, then four
 more on a quiet morning, 04:55 to 07:35). Each post went out 5-10 min late on the next run, none missed. Now `sync()`
 kills a hung pull after 60 s and tries up to 3 times; if all three hang it raises a plain VcsError.
+The same hang hit the pull inside `_push_with_rebase` (a commit rejected because another campaign pushed first):
+12:03 top-up, `topup (museum_zoom)` crashed with TimeoutExpired. That pull (and the one in `record()`) now also has a
+60 s limit, and a hung pull counts as one failed attempt of the push loop (8 tries), not a crash.
