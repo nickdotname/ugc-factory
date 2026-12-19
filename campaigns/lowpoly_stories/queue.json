@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T10:23:29.947494Z",
+  "generated_at": "2026-12-19T11:42:43.894125Z",
   "items": [
     {
       "id": "96388017-ec0f-4f33-8c9d-1ab385f2eb82",
@@ -83,6 +83,51 @@
         "kw": "brackets"
       },
       "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c0f1de64-4fda-42fe-9a7e-3d159928d730",
+      "scheduled_for": "2026-12-19T19:49:00-05:00",
+      "rendered_at": "2026-12-19T11:42:43.894125Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-19/c0f1de64-4fda-42fe-9a7e-3d159928d730.mp4",
+      "caption": "what if your streams went up every time you refreshed\nthe music industry, explained by a very small town\nbedroom producer · independent musician · music industry jokes · what if\n🎧 Full Ride – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nvoice: ai narration",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.689,
+        "anchor_y": 0.254,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "full_ride",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Full Ride — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 6500,
       "posts": [],
       "captions": {},
       "titles": {},
