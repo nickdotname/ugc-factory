@@ -960,3 +960,7 @@ Short 3D game-style scenes from open-source templates (MIT, artemnovitckii/claud
 
 ## bassspot (sonic.dancer, 2026-12-18)
 `studio/bassspot_video.py` (not `spot`, which is zoom.into.art's spot-the-difference). After @thebasstheory.co "WHERE'S THE BEST SPOT FOR BASS?": two speakers and a DJ box over a floor heat map, two chibi dancers walk from a cold spot (A / WEAKER BASS) to the hottest (B / FOUND IT.), ten-step meter. The map is the song's own bass note (strongest 30-160 Hz peak of the stretch) from two speakers with one bounce off each wall (2D image sources); the label gives note and Hz. The sound follows the lead dancer: the master split at 150 Hz, the low part turned down by up to 14 dB where the field is weak, so the bass audibly arrives at B. Knobs: room (club, basement, hall), ask.
+
+
+## the duo (studio/duo.py, 2026-12-18)
+Two drawn characters after the EDUCATION cover art: red shirt + floppy Santa hat, blue shirt + pointed elf hat (light-blue band, white pompom), both open over a white shirt. Dylan: use them in most content across the accounts, each in that format's own style. Characters, not the band: no photo faces, no likeness, so they may appear on niche pages. `duo.hat(c, x, y, r, tilt, 'santa'|'elf', line=..)` for any cairo style; palette RED/BLUE/FUR. Live in: feel (accent `duo`), bassspot (chibis).
