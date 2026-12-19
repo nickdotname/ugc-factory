@@ -16,6 +16,11 @@ SONG = os.path.join(REPO, 'studio', 'songs', 'talk')
 
 
 # ------------------------------------------------------------------------------------------------ the banks (no heavy deps)
+
+def _rd(p):
+    with open(p, encoding='utf-8') as f:
+        return f.read()
+
 def test_a_line_is_not_shown_twice_inside_sixty_days():
     import linebank
     today = datetime.date(2026, 12, 19); bank = ['a', 'b', 'c', 'd']
@@ -57,7 +62,7 @@ def test_the_walker_bank_has_twelve_pairs_that_ask_nothing_of_the_viewer():
 @pytest.mark.parametrize('path, tag', [('campaigns/petri_dish/captions/satisfy-counter.txt', '#satisfying'),
                                        ('campaigns/illusions/captions/illusion-walker.txt', '#opticalillusion')])
 def test_the_new_caption_banks_keep_the_two_line_format(path, tag):
-    blocks = [b.strip() for b in open(os.path.join(REPO, path), encoding='utf-8').read().split('\n---\n')]
+    blocks = [b.strip() for b in _rd(os.path.join(REPO, path)).split('\n---\n')]
     assert len(blocks) >= 15
     hooks = []
     for b in blocks:
@@ -69,11 +74,11 @@ def test_the_new_caption_banks_keep_the_two_line_format(path, tag):
 
 
 def test_captions_about_the_counter_only_go_to_videos_that_have_one():
-    src = open(os.path.join(REPO, 'src', 'cli.py'), encoding='utf-8').read()
+    src = _rd(os.path.join(REPO, 'src', 'cli.py'))
     m = re.search(r'^BANK_KNOBS = \(([^)]*)\)', src, re.M)
     knobs = [k.strip().strip('"') for k in m.group(1).split(',')]
     assert knobs.index('progress') < knobs.index('scene') and 'kind' in knobs
-    groove = open(os.path.join(REPO, 'campaigns', 'petri_dish', 'captions', 'satisfy-groove.txt'), encoding='utf-8').read()
+    groove = _rd(os.path.join(REPO, 'campaigns', 'petri_dish', 'captions', 'satisfy-groove.txt'))
     assert 'counter' not in groove and 'number' not in groove and 'percentage' not in groove
 
 

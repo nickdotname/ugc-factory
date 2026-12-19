@@ -17,11 +17,16 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DAYS = 60
 
 
+def _rd(p):
+    with open(p, encoding='utf-8') as f:
+        return f.read()
+
+
 def load(path):
     """`key: line` for one key (a scene, a disturbance), a bare line for every key ('*'). '#' starts a comment."""
     out = {}
     if os.path.exists(path):
-        for raw in open(path, encoding='utf-8'):
+        for raw in _rd(path).splitlines():
             s = raw.strip()
             if not s or s.startswith('#'): continue
             head = s.split(' ')[0]
