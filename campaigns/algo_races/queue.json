@@ -42,9 +42,9 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9a620a43-ad4e-4e7b-a549-54056651c543",
           "last_error": null,
           "scheduled_for": "2026-12-19T12:26:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "the gap at the end is the whole lesson\n🎧 Full Ride – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Full Ride: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
