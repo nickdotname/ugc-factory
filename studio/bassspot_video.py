@@ -31,6 +31,7 @@ for p in (HERE, os.path.join(HERE, 'mathviz'), os.path.join(HERE, 'csviz')): sys
 import knobs as K
 import beat as audio
 import core
+import duo
 from core import W, H, FPS, text, text_w, rrect, rgb, clamp, out_cubic, smooth, smoother, lerp, mixc
 
 core.FONT['jb'] = os.path.join(core.REPO, 'fonts', 'JetBrainsMono-Bold.ttf')
@@ -195,6 +196,7 @@ class Run:
             c.move_to(sgn * 7 * sc, -22 * sc + lift); c.line_to(sgn * (8 + 4 * step * sgn) * sc, -2 * sc); c.stroke()
         # body
         rrect(c, -14 * sc, -50 * sc + lift, 28 * sc, 32 * sc, 9 * sc); c.set_source_rgba(*rgb(col, a)); c.fill()
+        c.rectangle(-3 * sc, -49 * sc + lift, 6 * sc, 30 * sc); c.set_source_rgba(*rgb(duo.FUR, a)); c.fill()   # white shirt under
         # arms
         c.set_line_width(5 * sc)
         for sgn in (-1, 1):
@@ -203,7 +205,8 @@ class Run:
         hy = -72 * sc + lift
         c.arc(0, hy, 19 * sc, 0, 2 * math.pi); c.set_source_rgba(*rgb((246, 238, 236), a)); c.fill_preserve()
         c.set_source_rgba(*rgb(col, a)); c.set_line_width(2.5 * sc); c.stroke()
-        c.arc(0, hy - 8 * sc, 19 * sc, math.pi * 1.05, math.pi * 1.95); c.set_line_width(7 * sc); c.stroke()   # hair
+        c.arc(0, hy - 8 * sc, 19 * sc, math.pi * 1.05, math.pi * 1.95); c.set_source_rgba(*rgb((70, 50, 40), a)); c.set_line_width(7 * sc); c.stroke()   # hair
+        duo.hat(c, 0, hy, 19 * sc, 8 * flip, 'santa' if col == duo.RED else 'elf', alpha=a)
         c.set_source_rgba(0.1, 0.1, 0.14, a)
         for sgn in (-1, 1): c.arc(sgn * 6.5 * sc, hy - 1 * sc, 2.3 * sc, 0, 2 * math.pi); c.fill()
         c.set_line_width(2.2 * sc)
@@ -260,8 +263,8 @@ class Run:
         fo = np.array([0.065, 0.015]) if phase != 'B' else np.array([0.07, 0.02])
         if phase == 'B': bob = abs(math.sin(math.pi * b)) * (0.6 + 0.6 * kick)
         x2, y2 = self.fxy(lead - fo)
-        self.chibi(c, x2, y2, PINK, happy, abs(math.sin(math.pi * (b + 0.5))) if phase == 'B' else bob, -step, a, -1)
-        self.chibi(c, x, y, CYAN, happy, bob, step, a)
+        self.chibi(c, x2, y2, duo.RED, happy, abs(math.sin(math.pi * (b + 0.5))) if phase == 'B' else bob, -step, a, -1)
+        self.chibi(c, x, y, duo.BLUE, happy, bob, step, a)
         if b > nb * 0.12: self.tag(c, self.A, 'A', CYAN, a)
         if phase == 'B' or b > nb * 0.6: self.tag(c, self.B, 'B', PINK, a * smooth((b - nb * 0.6) / 1.0))
         # legend, status, meter

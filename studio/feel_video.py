@@ -27,6 +27,7 @@ for p in (HERE, os.path.join(HERE, 'mathviz'), os.path.join(HERE, 'csviz')): sys
 import knobs as K
 import beat as audio
 import core
+import duo
 from core import W, H, FPS, text, text_w, rrect, rgb, clamp, out_cubic, smooth, lerp, mixc
 
 core.FONT['jb'] = os.path.join(core.REPO, 'fonts', 'JetBrainsMono-Bold.ttf')
@@ -35,7 +36,7 @@ S = W / 720.0                                     # the reference is laid out at
 BRAND = 'SONIC DANCER'
 ASKS = {'feel': ('WHICH BEAT', 'DO YOU FEEL?'), 'nod': ('WHERE DOES', 'YOUR HEAD NOD?'),
         'move': ('WHICH ONE', 'MOVES YOU?'), 'count': ('WHAT ARE YOU', 'COUNTING?')}
-ACCENTS = {'neon': ((62, 222, 236), (255, 62, 142)), 'acid': ((170, 255, 70), (176, 96, 255)),
+ACCENTS = {'duo': (duo.BLUE, duo.RED), 'neon': ((62, 222, 236), (255, 62, 142)), 'acid': ((170, 255, 70), (176, 96, 255)),
            'sunset': ((255, 170, 50), (70, 140, 255))}
 BG = (9, 10, 18)
 WHITE, GREY = (238, 240, 246), (128, 132, 150)
@@ -130,7 +131,7 @@ class Run:
         r = random.Random(seed * 7919 + 23)
         self.ask = K.pick('ask', list(ASKS), r, weights=[3, 1, 1, 1])
         self.moves = K.pick('moves', list(MOVES), r)
-        self.accent = K.pick('accent', list(ACCENTS), r, weights=[3, 1, 1])
+        self.accent = K.pick('accent', list(ACCENTS), r, weights=[6, 2, 1, 1])   # duo: the network's two characters (studio/duo.py)
         self.ca, self.cb = ACCENTS[self.accent]
         self.num = 1 + seed % 97
         song = self.song = json.load(open(os.path.join(song_dir, 'song.json')))
@@ -207,6 +208,8 @@ class Run:
             for n in chain[1:]: c.line_to(*up(n))
             c.stroke()
         hx, hy = up('headc'); c.arc(hx, hy, j['r'] * 0.95, 0, 2 * math.pi); c.stroke()
+        if self.accent == 'duo':
+            duo.hat(c, hx, hy, j['r'] * 0.95, p['lean'] + p['head'], 'elf' if col == self.ca else 'santa', line=col, alpha=a)
         c.set_source_rgba(*rgb(WHITE, a))
         for n in ('chest', 'hip'):
             x_, y_ = up(n); c.arc(x_, y_, 4.2 * S, 0, 2 * math.pi); c.fill()
