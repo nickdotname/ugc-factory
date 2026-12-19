@@ -435,9 +435,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-bdec66c7-b12d-486f-8953-4b11c2356013",
           "last_error": null,
           "scheduled_for": "2026-12-19T16:35:00-05:00"
         }
@@ -446,7 +446,7 @@
         "instagram": "short enough to read before the drop\n🎧 Epilogue: Dismissal – @close__quarters #creativecoding #generativeart #mathart #python\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
