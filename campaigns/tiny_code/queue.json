@@ -211,9 +211,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-0cc61d14-48a4-4d8a-93f2-da041fd43717",
           "last_error": null,
           "scheduled_for": "2026-12-19T14:08:20-05:00"
         }
@@ -222,7 +222,7 @@
         "instagram": "every frame is this program, run again\ncreative coding · generative art · python · numpy\n🎧 Passage (Waiting) – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nPassage (Waiting) is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
