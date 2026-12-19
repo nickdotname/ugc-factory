@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-18T12:58:19.568029Z",
+  "generated_at": "2026-12-19T10:23:29.947494Z",
   "items": [
     {
-      "id": "e8163d3e-1cf9-4e85-a608-23a21cc42d76",
-      "scheduled_for": "2026-12-18T12:29:00-05:00",
-      "rendered_at": "2026-12-18T12:58:19.568029Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-18/e8163d3e-1cf9-4e85-a608-23a21cc42d76.mp4",
-      "caption": "a whole world you could walk around in a minute\n🎧 Hair of the Dog – @close__quarters #lowpoly #tinyplanet #retrogames #cozy #3dart",
+      "id": "96388017-ec0f-4f33-8c9d-1ab385f2eb82",
+      "scheduled_for": "2026-12-19T12:29:00-05:00",
+      "rendered_at": "2026-12-19T10:23:29.947494Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-19/96388017-ec0f-4f33-8c9d-1ab385f2eb82.mp4",
+      "caption": "what if every pre-save showed up in person\nthe music industry, explained by a very small town\n🎧 Subway Maintenance – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nvoice: ai narration",
       "title": null,
       "parts": {
-        "hook": "hook_01.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.285,
-        "anchor_y": 0.634,
+        "anchor_x": 0.413,
+        "anchor_y": 0.585,
         "rotate_deg": -0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -28,30 +28,65 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "hair_of_the_dog",
+      "creative": "subway_maintenance",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Hair of the Dog — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 11500,
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-91796ca7-4c3a-4c2e-a1f8-514711336883",
-          "last_error": null,
-          "scheduled_for": "2026-12-18T12:29:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "a whole world you could walk around in a minute\n🎧 Hair of the Dog – @close__quarters #lowpoly #tinyplanet #retrogames #cozy #3dart\n\nlink in bio to stream Hair of the Dog"
+      "first_comment": "🎧 the song is Subway Maintenance by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
       },
+      "cover_at_ms": 7000,
+      "posts": [],
+      "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "289996f4-18d9-4c76-b6c8-4acd25ec3339",
+      "scheduled_for": "2026-12-19T16:09:00-05:00",
+      "rendered_at": "2026-12-19T10:23:29.947494Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-19/289996f4-18d9-4c76-b6c8-4acd25ec3339.mp4",
+      "caption": "what if gravity turned off every time the beat dropped\nevery musician has lived at least one of these\n[bedroom producer] [independent musician] [music industry jokes] [what if]\n🎧 Suspended – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nvoice: ai narration",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.526,
+        "anchor_y": 0.707,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Suspended by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
