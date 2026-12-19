@@ -2,6 +2,18 @@
  "day": "2026-12-18",
  "posts": [
   {
+   "handle": "ascii.terminal.dreams",
+   "song": "Recess (Rewind)",
+   "style": "cover_ascii",
+   "what": "saturn",
+   "posted": "2026-12-18T23:58:04.029475Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-18/f3b851fd-8491-4e6a-a31a-789ddabf528b.mp4",
+   "score": 98.5,
+   "views": 1449,
+   "shares": 5,
+   "saves": 11
+  },
+  {
    "handle": "digital.petri.dish",
    "song": "Epilogue: Dismissal",
    "style": "satisfy",
@@ -38,6 +50,30 @@
    "saves": 8
   },
   {
+   "handle": "ascii.terminal.dreams",
+   "song": "Talk",
+   "style": "cover_ascii",
+   "what": "station",
+   "posted": "2026-12-19T01:18:02.476840Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-18/50b5773d-801f-425b-bf79-89427815f4e9.mp4",
+   "score": 56.1,
+   "views": 1608,
+   "shares": 3,
+   "saves": 4
+  },
+  {
+   "handle": "ascii.terminal.dreams",
+   "song": "Prologue: Before",
+   "style": "cover_ascii",
+   "what": "tunnel",
+   "posted": "2026-12-18T21:34:32.415398Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-18/93892a3e-c8cd-40f8-8c43-75b7ee920aa1.mp4",
+   "score": 54.2,
+   "views": 1023,
+   "shares": 1,
+   "saves": 9
+  },
+  {
    "handle": "digital.petri.dish",
    "song": "Talk",
    "style": "satisfy",
@@ -60,42 +96,6 @@
    "views": 2269,
    "shares": 1,
    "saves": 1
-  },
-  {
-   "handle": "earth.data.live",
-   "song": "Notta Problem",
-   "style": "track",
-   "what": "night · single",
-   "posted": "2026-12-18T17:39:05.090007Z",
-   "video": "https://factory.nickbenak.com/v/render-earth_data-2026-12-17/09f8c9ec-8621-4a5d-b4c6-ea3a901a52b4.mp4",
-   "score": 23.7,
-   "views": 1573,
-   "shares": 0,
-   "saves": 2
-  },
-  {
-   "handle": "digital.petri.dish",
-   "song": "Myth of Sisyphus",
-   "style": "satisfy",
-   "what": "sisyphus · azure",
-   "posted": "2026-12-18T22:59:20.474090Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-18/84a1fee2-f3c3-4e9d-9724-e5aaf0e002f8.mp4",
-   "score": 23.2,
-   "views": 2323,
-   "shares": 0,
-   "saves": 0
-  },
-  {
-   "handle": "tiny.code.loops",
-   "song": "Epilogue: Dismissal",
-   "style": "tinycode",
-   "what": "sort",
-   "posted": "2026-12-18T22:52:58.483085Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-18/7cb276f9-d1ed-4bad-805f-7b62b17debe1.mp4",
-   "score": 23.1,
-   "views": 310,
-   "shares": 0,
-   "saves": 5
   }
  ]
 }
