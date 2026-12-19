@@ -40,6 +40,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      # The daily-jobs step below reads the clock from here, not when it runs: on 2026-12-18 the 21:30 run reached
+      # that step at 21:35, outside its quarter-hour, and that slot's metrics never started.
+      - name: Note when this run started
+        run: echo "RUN_STARTED=$(date -u +%s)" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
@@ -192,9 +197,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          m=$(( 10#$(date -u +%M) ))
+          t=${RUN_STARTED:-$(date -u +%s)}   # the run's start, so a slow publish step does not push it past its quarter-hour
+          m=$(( 10#$(date -u -d "@$t" +%M) ))
           [ $(( m % 15 )) -lt 5 ] || exit 0
-          slot=$(date -u +%H:)$(printf '%02d' $(( m / 15 * 15 )))
+          slot=$(date -u -d "@$t" +%H:)$(printf '%02d' $(( m / 15 * 15 )))
           # GitHub's dispatch API sometimes answers 500 (2026-11-25 06:45: the night's studio never ran). Retry it.
           # GitHub's backup cron also runs late (2026-12-15: the :23 run started at 08:31, inside the 08:30 slot, and
           # started a second render, whose jobs then failed to push). And a dispatch that answers 500 may still have
