@@ -165,9 +165,12 @@ def test_no_stems_no_video_and_the_nightly_can_ask(SV, monkeypatch, tmp_path):
     assert SV.usable(str(REPO / "studio" / "songs" / "talk"))
     import yaml
     cfg = yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))
-    live = {t['campaign'] for t in cfg['targets'] if t['style'] == 'sides' and t.get('per_night', 0) > 0}
+    live = {t['campaign'] for t in cfg['targets'] if t['style'] == 'sides' and t.get('per_night', 0) > 0 and not t.get('paused')}
     owners = {c for m in SV.SKINS.values() for c in (getattr(m, 'CAMPAIGNS', None) or (m.CAMPAIGN,))}
-    assert live == owners | {'cq_band'}                                     # every page with a skin of its own plays, and only those (Dylan saw them all, 2026-12-16)
+    assert live <= owners | {'cq_band'}                                     # only pages with a skin of their own play (Dylan saw them all, 2026-12-16)
+    # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side on the band pages only; the niche pages' targets
+    # are per_night 0, so their old stock is retired too (a paused target kept booking it).
+    assert live <= {'cq_band', 'cq_producer', 'nick_studio'}, live
     for c in live:
         conf = yaml.safe_load((REPO / "campaigns" / c / "config.yaml").read_text(encoding="utf-8"))['posting']
         if conf.get('style_quota'): assert conf['style_quota'].get('sides') == 1, c
