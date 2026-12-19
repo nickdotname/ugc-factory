@@ -58,6 +58,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {
@@ -2503,14 +2507,67 @@
     ]
    ],
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "talk",
+   "file": "talk_s06_glitch_534762.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "glitch",
+   "seed": 534762,
+   "window": [
+    118.11,
+    131.88
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "full",
+    "accent": "none",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "main": "mosh",
+    "opener": "none",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.94,
+    "drums": 0.88,
+    "bass": 0.78,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "commons:File:Launch of NOAA-M aboard Titan II rocket.webm"
+   ],
+   "segments": [
+    [
+     "commons:File:Launch of NOAA-M aboard Titan II rocket.webm",
+     34.33,
+     38.27
+    ],
+    [
+     "commons:File:Launch of NOAA-M aboard Titan II rocket.webm",
+     35.03,
+     38.97
+    ],
+    [
+     "commons:File:Launch of NOAA-M aboard Titan II rocket.webm",
+     35.03,
+     41.63
+    ]
+   ]
   }
  ],
  "odds": {
   "glitch": {
    "source": {
     "space": 3.0,
-    "rocket": 2.0,
-    "nyc": 2.0,
     "band": 1.0
    },
    "mode": {
@@ -2552,8 +2609,6 @@
   "glitch": {
    "source": [
     "space",
-    "rocket",
-    "nyc",
     "band"
    ],
    "mode": [
@@ -2599,6 +2654,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {

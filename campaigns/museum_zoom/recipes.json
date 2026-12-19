@@ -305,6 +305,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "artplay": {
@@ -587,6 +591,10 @@
     "none",
     "punch",
     "sweep"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "spot": {
@@ -717,6 +725,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  },
@@ -3020,6 +3032,174 @@
     "aic:14586"
    ],
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "prologue",
+   "file": "prologue_s10_spot_963587.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "spot",
+   "seed": 963587,
+   "window": [
+    226.24,
+    243.87
+   ],
+   "plan": {
+    "work": "cleveland:151555",
+    "changes": [
+     [
+      216,
+      133,
+      64,
+      "flip"
+     ],
+     [
+      256,
+      359,
+      64,
+      "clone"
+     ],
+     [
+      77,
+      312,
+      64,
+      "flip"
+     ]
+    ],
+    "seconds": 17.63
+   },
+   "knobs": {
+    "count": "3",
+    "frame": "gilt",
+    "work": "cleveland:151555",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.64,
+    "bass": 0.56,
+    "other": 0.89
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "cleveland:151555"
+   ],
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_zoom_240558.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "zoom",
+   "seed": 240558,
+   "window": [
+    30.35,
+    45.56
+   ],
+   "plan": null,
+   "knobs": {
+    "work": "aic:181777",
+    "dive": "glide",
+    "mark": "none",
+    "wall": "gallery",
+    "tour": "two",
+    "build": "none",
+    "hook": "where",
+    "opener": "punch",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.92,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "aic:181777"
+   ],
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "fixation",
+   "file": "fixation_s01_artplay_76812.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "artplay",
+   "seed": 76812,
+   "window": [
+    12.37,
+    20.36
+   ],
+   "plan": {
+    "play": "puzzle",
+    "hook": "which painting is this?"
+   },
+   "knobs": {
+    "play": "puzzle",
+    "work": "nga:46653",
+    "opener": "none",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.02,
+    "drums": 0.05,
+    "bass": 0.03,
+    "other": 0.42
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "nga:46653"
+   ],
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "prologue",
+   "file": "prologue_s08_artplay_292101.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "artplay",
+   "seed": 292101,
+   "window": [
+    176.13,
+    189.22
+   ],
+   "plan": {
+    "play": "reveal",
+    "hook": "six levels. which painting?"
+   },
+   "knobs": {
+    "play": "reveal",
+    "work": "nga:46090",
+    "opener": "punch",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "nga:46090"
+   ],
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -3340,9 +3520,7 @@
     "two"
    ],
    "hook": [
-    "where",
-    "who",
-    "age"
+    "where"
    ],
    "build": [
     "none",
@@ -3358,6 +3536,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "artplay": {
@@ -3640,6 +3822,10 @@
     "none",
     "punch",
     "sweep"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "spot": {
@@ -3657,7 +3843,6 @@
     "aic:11050",
     "aic:111436",
     "aic:13095",
-    "aic:14586",
     "aic:14598",
     "aic:14620",
     "aic:16544",
@@ -3765,6 +3950,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  }

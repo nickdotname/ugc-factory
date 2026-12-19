@@ -119,6 +119,16 @@
     "end",
     "both",
     "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "duel": {
@@ -147,6 +157,16 @@
     "end",
     "both",
     "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  },
@@ -4673,6 +4693,85 @@
    },
    "lyrics_proven": true,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "talk",
+   "file": "talk_s07_track_464461.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "track",
+   "seed": 464461,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "caption": "the ISS, one full day, every lap",
+    "lon0": -6.43,
+    "lap_frames": 14.75,
+    "seconds": 9.5
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "rainbow",
+    "credit": "end",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_duel_124999.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "duel",
+   "seed": 124999,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": {
+    "pair": "big_box",
+    "mode": "duel",
+    "reveal": 533,
+    "winner": "walmart",
+    "tally": [
+     42,
+     9
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "big_box",
+    "palette": "paper",
+    "order": "suspense",
+    "credit": "end",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
   }
  ],
  "odds": {
@@ -4827,6 +4926,16 @@
     "end",
     "both",
     "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "duel": {
@@ -4855,6 +4964,16 @@
     "end",
     "both",
     "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  }

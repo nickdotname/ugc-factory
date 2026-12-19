@@ -81,6 +81,10 @@
     "cat",
     "wolf",
     "fox"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "depth": {
@@ -125,6 +129,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "angle": {
@@ -162,6 +170,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "ghost": {
@@ -182,6 +194,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "still": {
@@ -203,6 +219,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "lift": {
@@ -226,6 +246,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {
@@ -5512,6 +5536,370 @@
    },
    "lyrics_proven": false,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_illusion_421427.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 421427,
+   "window": [
+    114.39,
+    122.96
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "shadow",
+    "shape": "star",
+    "palette": "ember",
+    "ask": "dare",
+    "phase": "secs",
+    "level": "hard",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.5,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_illusion_975099.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "illusion",
+   "seed": 975099,
+   "window": [
+    114.07,
+    120.95
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "stair",
+    "palette": "ember",
+    "ask": "sure",
+    "phase": "pct",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.58,
+    "bass": 1.01,
+    "other": 0.36
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_illusion_59210.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "illusion",
+   "seed": 59210,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "fish",
+    "palette": "ember",
+    "ask": "which",
+    "phase": "secs",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_illusion_728455.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "illusion",
+   "seed": 728455,
+   "window": [
+    161.07,
+    169.84
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "ames",
+    "palette": "candy",
+    "phase": "pct",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.67,
+    "bass": 0.33,
+    "other": 0.5
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "prologue",
+   "file": "prologue_s02_illusion_798074.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 798074,
+   "window": [
+    27.33,
+    33.88
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "note",
+    "palette": "bone",
+    "ask": "sure",
+    "phase": "pct",
+    "credit": "none",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.04,
+    "drums": 0.05,
+    "bass": 0.01,
+    "other": 0.19
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "talk",
+   "file": "talk_s04_illusion_396059.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 396059,
+   "window": [
+    77.99,
+    87.83
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "ice",
+    "phase": "pct",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.36,
+    "drums": 0.8,
+    "bass": 0.63,
+    "other": 0.79
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_depth_270906.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "depth",
+   "seed": 270906,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "shape": "5",
+    "kind": "mesa",
+    "texture": "confetti",
+    "repeat": "128",
+    "pulse": "off",
+    "credit": "end",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_angle_14425.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "angle",
+   "seed": 14425,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "triangle",
+    "orient": "b",
+    "palette": "slate",
+    "turn": "right",
+    "size": "4",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_ghost_398585.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "ghost",
+   "seed": 398585,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": {
+    "caption": "words you can only read while it plays. pause and they are gone",
+    "words": [
+     "THIS IS / NOT HERE",
+     "PAUSE / AND SEE",
+     "TOLD / YOU",
+     "RECESS / REWIND"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "script": "ghost",
+    "tone": "mint",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_still_123551.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "still",
+   "seed": 123551,
+   "window": [
+    130.4,
+    149.97
+   ],
+   "plan": {
+    "caption": "nothing in this video moves. only the colours change"
+   },
+   "knobs": {
+    "cast": "cats",
+    "tone": "candy",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.38
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_lift_48763.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "lift",
+   "seed": 48763,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "mint",
+    "floor": "grid",
+    "way": "right",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false
   }
  ],
  "odds": {
@@ -5673,6 +6061,10 @@
     "cat",
     "wolf",
     "fox"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "depth": {
@@ -5715,6 +6107,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "angle": {
@@ -5751,6 +6147,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "ghost": {
@@ -5771,6 +6171,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "still": {
@@ -5792,6 +6196,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "lift": {
@@ -5815,6 +6223,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {

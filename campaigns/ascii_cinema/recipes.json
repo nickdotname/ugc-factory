@@ -153,6 +153,10 @@
     "none",
     "print",
     "typed"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {
@@ -3329,6 +3333,90 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_cover_578704.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "cover",
+   "seed": 578704,
+   "window": [
+    65.57,
+    77.42
+   ],
+   "plan": {
+    "window": [
+     65.57,
+     77.42
+    ],
+    "piece": "education",
+    "band": true,
+    "trial": false,
+    "title": "EDUCATION",
+    "artist": "Close Quarters",
+    "year": "2026",
+    "source": "Close Quarters (own artwork, via Spotify)",
+    "licence": "Own work (Close Quarters)",
+    "page": "https://open.spotify.com/album/79He5pOQsqaCvkb3B4il9Z"
+   },
+   "knobs": {
+    "scene": "education",
+    "opener": "print",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.92,
+    "bass": 0.66,
+    "other": 0.6
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_cover_726977.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "cover",
+   "seed": 726977,
+   "window": [
+    79.53,
+    91.81
+   ],
+   "plan": {
+    "window": [
+     79.53,
+     91.81
+    ],
+    "piece": "awa",
+    "band": false,
+    "trial": false,
+    "title": "The Whirlpools of Awa",
+    "artist": "Utagawa Hiroshige",
+    "year": "1857",
+    "source": "The Cleveland Museum of Art",
+    "licence": "CC0 (Cleveland Museum of Art Open Access)",
+    "page": "https://clevelandart.org/art/1930.183.c"
+   },
+   "knobs": {
+    "scene": "awa",
+    "opener": "none",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.65,
+    "other": 0.5
+   },
+   "lyrics_proven": false
   }
  ],
  "odds": {
@@ -3489,6 +3577,10 @@
     "none",
     "print",
     "typed"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {

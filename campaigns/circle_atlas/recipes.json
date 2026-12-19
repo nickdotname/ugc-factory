@@ -106,6 +106,16 @@
     "end",
     "both",
     "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  },
@@ -1483,6 +1493,50 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_morph_307057.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "morph",
+   "seed": 307057,
+   "window": [
+    181.34,
+    224.45
+   ],
+   "plan": {
+    "caption": "the same 60 circles draw every country",
+    "countries": [
+     "Chile",
+     "Sweden",
+     "Turkey",
+     "Portugal"
+    ],
+    "window": [
+     181.472,
+     195.506
+    ],
+    "seconds": 14.03
+   },
+   "knobs": {
+    "country": "Chile",
+    "palette": "night",
+    "credit": "none",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.11,
+    "drums": 0.1,
+    "bass": 0.42,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "offers": {
@@ -1591,6 +1645,16 @@
     "end",
     "both",
     "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  },

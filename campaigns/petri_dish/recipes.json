@@ -97,6 +97,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "turing": {
@@ -118,6 +122,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "ebru": {
@@ -147,6 +155,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {
@@ -218,6 +230,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "soapfilm": {
@@ -243,6 +259,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  },
@@ -4542,6 +4562,465 @@
    },
    "lyrics_proven": true,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_satisfy_994917.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "satisfy",
+   "seed": 994917,
+   "window": [
+    133.41,
+    148.84
+   ],
+   "plan": {
+    "material": "sand",
+    "bar": "comb",
+    "disturb": "scoop",
+    "turn_s": 3.429,
+    "disturb_at": 1.799,
+    "settle": 0.525,
+    "turns": 4.0,
+    "taken": 244055,
+    "poured": 0,
+    "line": "a visual representation of the healing power of time",
+    "s_per_frame": 0.669
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "sand",
+    "bar": "comb",
+    "disturb": "scoop",
+    "line": "top",
+    "opener": "none",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.69,
+    "bass": 0.67,
+    "other": 0.38
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_satisfy_903811.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "satisfy",
+   "seed": 903811,
+   "window": [
+    188.39,
+    203.2
+   ],
+   "plan": {
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "swirl",
+    "turn_s": 5.926,
+    "disturb_at": 1.102,
+    "settle": 0.2,
+    "turns": 2.0,
+    "taken": 0,
+    "poured": 0,
+    "line": "a visual representation of the healing power of time",
+    "s_per_frame": 0.612
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "swirl",
+    "line": "top",
+    "opener": "none",
+    "credit": "none",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.68,
+    "bass": 0.79,
+    "other": 0.62
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_satisfy_999096.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "satisfy",
+   "seed": 999096,
+   "window": [
+    97.71,
+    111.79
+   ],
+   "plan": {
+    "material": "sand",
+    "bar": "comb",
+    "disturb": "swirl",
+    "turn_s": 4.024,
+    "disturb_at": 1.265,
+    "settle": 0.342,
+    "turns": 3.0,
+    "taken": 0,
+    "poured": 0,
+    "line": "give it a few turns",
+    "s_per_frame": 0.65
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "sand",
+    "bar": "comb",
+    "disturb": "swirl",
+    "line": "top",
+    "opener": "sweep",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.54,
+    "bass": 0.56,
+    "other": 0.64
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_satisfy_840249.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "satisfy",
+   "seed": 840249,
+   "window": [
+    67.41,
+    81.16
+   ],
+   "plan": {
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "scoop",
+    "turn_s": 4.584,
+    "disturb_at": 1.24,
+    "settle": 0.2,
+    "turns": 2.0,
+    "taken": 244013,
+    "poured": 0,
+    "line": "slowly, then all at once",
+    "s_per_frame": 0.62
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "scoop",
+    "line": "top",
+    "opener": "sweep",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.51,
+    "drums": 0.5,
+    "bass": 0.76,
+    "other": 0.56
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "prologue",
+   "file": "prologue_s06_satisfy_660408.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "satisfy",
+   "seed": 660408,
+   "window": [
+    126.49,
+    143.94
+   ],
+   "plan": {
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "scoop",
+    "turn_s": 4.364,
+    "disturb_at": 1.697,
+    "settle": 0.342,
+    "turns": 3.0,
+    "taken": 244471,
+    "poured": 0,
+    "line": "nothing stays out of place for long",
+    "s_per_frame": 0.549
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "scoop",
+    "line": "top",
+    "opener": "sweep",
+    "credit": "both",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.94,
+    "drums": 0.64,
+    "bass": 0.61,
+    "other": 0.21
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "talk",
+   "file": "talk_s07_satisfy_182443.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "satisfy",
+   "seed": 182443,
+   "window": [
+    139.77,
+    153.54
+   ],
+   "plan": {
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "scoop",
+    "turn_s": 3.934,
+    "disturb_at": 1.254,
+    "settle": 0.342,
+    "turns": 3.0,
+    "taken": 244762,
+    "poured": 0,
+    "line": "a visual representation of the healing power of time",
+    "s_per_frame": 0.526
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "scoop",
+    "line": "top",
+    "opener": "none",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.34,
+    "drums": 0.84,
+    "bass": 0.66,
+    "other": 0.58
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_satisfy_147950.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "satisfy",
+   "seed": 147950,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "scoop",
+    "turn_s": 5.34,
+    "disturb_at": 1.46,
+    "settle": 0.447,
+    "turns": 3.0,
+    "taken": 244508,
+    "poured": 0,
+    "line": "",
+    "s_per_frame": 0.44
+   },
+   "knobs": {
+    "scene": "groove",
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "scoop",
+    "line": "none",
+    "opener": "punch",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_turing_289360.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "turing",
+   "seed": 289360,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "pattern": "maze",
+    "palette": "reef",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_ebru_422005.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "ebru",
+   "seed": 422005,
+   "window": [
+    141.4,
+    163.05
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "pattern": "wave",
+    "palette": "classic",
+    "bath": "cream",
+    "credit": "none",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.8,
+    "bass": 0.58,
+    "other": 0.55
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_sandart_189916.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "sandart",
+   "seed": 189916,
+   "window": [
+    162.4,
+    184.87
+   ],
+   "plan": {
+    "palette": "desert",
+    "pitch": 80.0,
+    "drag": 78,
+    "strokes": 4,
+    "beats_a_stroke": 8,
+    "first_stroke": -1.56,
+    "done": 11.773,
+    "line": "",
+    "s_per_frame": 0.42,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rake",
+    "palette": "desert",
+    "line": "none",
+    "opener": "sweep",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.66,
+    "bass": 0.72,
+    "other": 0.61
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_soapfilm_304244.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "soapfilm",
+   "seed": 304244,
+   "window": [
+    77.14,
+    100.13
+   ],
+   "plan": {
+    "puff": "beat",
+    "drain": "fast",
+    "puffs": 19,
+    "pop_at_s": 14.665,
+    "line": "a few hundred nanometres of soap",
+    "s_per_frame": 0.278,
+    "trial": true
+   },
+   "knobs": {
+    "puff": "beat",
+    "drain": "fast",
+    "line": "top",
+    "opener": "none",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.57,
+    "other": 0.56
+   },
+   "lyrics_proven": true
   }
  ],
  "odds": {
@@ -4756,6 +5235,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "turing": {
@@ -4777,6 +5260,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "ebru": {
@@ -4806,6 +5293,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {
@@ -4877,6 +5368,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "soapfilm": {
@@ -4902,6 +5397,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  }

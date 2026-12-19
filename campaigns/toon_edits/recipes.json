@@ -62,6 +62,54 @@
     "both",
     "none"
    ]
+  },
+  "math": {
+   "topic": [
+    "integral",
+    "fourier",
+    "derivative",
+    "zeta",
+    "fold",
+    "sci8"
+   ],
+   "beats": [
+    "44",
+    "24"
+   ],
+   "theme": [
+    "chalk",
+    "midnight",
+    "mono",
+    "paper",
+    "synth"
+   ],
+   "font": [
+    "inter",
+    "montserrat",
+    "poppins"
+   ],
+   "grid": [
+    "grid",
+    "dots",
+    "none"
+   ],
+   "shake": [
+    "0.6",
+    "1.0",
+    "1.3"
+   ],
+   "glow": [
+    "0.6",
+    "1.0"
+   ],
+   "chip": [
+    "pill",
+    "tag"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ]
   }
  },
  "nightly": [
@@ -5170,6 +5218,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02-s03_math_561267.mp4",
+   "song": "notta-problem",
+   "section": "s02-s03",
+   "style": "math",
+   "seed": 561267,
+   "window": [
+    47.66,
+    82.67
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "integral",
+    "beats": "24",
+    "theme": "paper",
+    "font": "inter",
+    "grid": "dots",
+    "shake": "0.6",
+    "glow": "0.6",
+    "chip": "pill",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.61,
+    "bass": 0.47,
+    "other": 0.48
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05-s06_math_345147.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05-s06",
+   "style": "math",
+   "seed": 345147,
+   "window": [
+    130.4,
+    164.83
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "zeta",
+    "beats": "24",
+    "theme": "paper",
+    "font": "poppins",
+    "grid": "none",
+    "shake": "1.3",
+    "glow": "0.6",
+    "chip": "pill",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.74,
+    "bass": 0.6,
+    "other": 0.34
+   },
+   "lyrics_proven": false
   }
  ],
  "odds": {
@@ -5212,6 +5328,20 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   }
+  },
+  "math": {
+   "topic": {
+    "integral": 1.0,
+    "fourier": 3.0,
+    "derivative": 0.0,
+    "zeta": 3.0,
+    "fold": 2.0,
+    "sci8": 1.0
+   },
+   "beats": {
+    "44": 1.0,
+    "24": 2.0
    }
   }
  },
@@ -5277,6 +5407,54 @@
     "end",
     "both",
     "none"
+   ]
+  },
+  "math": {
+   "topic": [
+    "integral",
+    "fourier",
+    "derivative",
+    "zeta",
+    "fold",
+    "sci8"
+   ],
+   "beats": [
+    "44",
+    "24"
+   ],
+   "theme": [
+    "chalk",
+    "midnight",
+    "mono",
+    "paper",
+    "synth"
+   ],
+   "font": [
+    "inter",
+    "montserrat",
+    "poppins"
+   ],
+   "grid": [
+    "grid",
+    "dots",
+    "none"
+   ],
+   "shake": [
+    "0.6",
+    "1.0",
+    "1.3"
+   ],
+   "glow": [
+    "0.6",
+    "1.0"
+   ],
+   "chip": [
+    "pill",
+    "tag"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  }

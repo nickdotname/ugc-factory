@@ -2560,6 +2560,144 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_defrag_366529.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "defrag",
+   "seed": 366529,
+   "window": [
+    149.34,
+    172.11
+   ],
+   "plan": {
+    "caption": "sunday afternoon on the family computer",
+    "moves": 786,
+    "files": 26,
+    "done_s": 14.48,
+    "seconds": 16.17
+   },
+   "knobs": {
+    "look": "classic",
+    "files": "few",
+    "words": "line",
+    "credit": "both",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.66,
+    "bass": 0.32,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "full_ride",
+   "file": "full-ride_s01_memory_46814.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "memory",
+   "seed": 46814,
+   "window": [
+    7.58,
+    29.27
+   ],
+   "plan": {
+    "t0": 7.58,
+    "t1": 31.58
+   },
+   "knobs": {
+    "format": "nap",
+    "script": "4A",
+    "credit": "end",
+    "duo": "santa",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.67,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_memory_102351.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "memory",
+   "seed": 102351,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": {
+    "t0": 75.82,
+    "t1": 99.82
+   },
+   "knobs": {
+    "format": "dayarc",
+    "script": "3A",
+    "credit": "end",
+    "duo": "santa",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_dream_113223.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "dream",
+   "seed": 113223,
+   "window": [
+    41.11,
+    55.92
+   ],
+   "plan": {
+    "scene": "hill",
+    "push": 1.14,
+    "line": ""
+   },
+   "knobs": {
+    "scene": "hill",
+    "words": "none",
+    "opener": "none",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.63,
+    "bass": 0.75,
+    "other": 0.67
+   },
+   "lyrics_proven": true
   }
  ],
  "menu": {
@@ -2615,6 +2753,16 @@
     "none",
     "sweep",
     "punch"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {
@@ -2680,6 +2828,42 @@
     "end",
     "both",
     "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ]
+  },
+  "memory": {
+   "format": [
+    "nap",
+    "dayarc"
+   ],
+   "script": [
+    "4A",
+    "4B",
+    "3A"
+   ],
+   "credit": [
+    "end",
+    "none"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
    ]
   }
  },
@@ -2698,6 +2882,16 @@
     "none",
     "sweep",
     "punch"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {
@@ -2796,6 +2990,40 @@
     "end",
     "both",
     "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ]
+  },
+  "memory": {
+   "format": [
+    "nap",
+    "dayarc"
+   ],
+   "script": [
+    "3A"
+   ],
+   "credit": [
+    "end",
+    "none"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
    ]
   }
  },

@@ -8417,6 +8417,169 @@
    },
    "lyrics_proven": false,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s02_tripintro_700869.mp4",
+   "song": "recess-rewind",
+   "section": "s02",
+   "style": "tripintro",
+   "seed": 700869,
+   "window": [
+    17.83,
+    35.57
+   ],
+   "plan": {
+    "t0": 17.83,
+    "t1": 35.596667
+   },
+   "knobs": {
+    "place": "home",
+    "message": "Third eye: OPEN / please do not disturb",
+    "wallpaper": "sky",
+    "flavor": "mandala",
+    "angle": "game",
+    "duo": "elf",
+    "talk": "on",
+    "voice": "off",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_tripintro_874008.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "tripintro",
+   "seed": 874008,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "t0": 39.81,
+    "t1": 58.142993000000004
+   },
+   "knobs": {
+    "place": "funeral",
+    "message": "Mood: Inappropriate / grandma: awake?",
+    "wallpaper": "sky",
+    "flavor": "realm",
+    "angle": "low",
+    "entities": "jesters",
+    "duo": "santa",
+    "talk": "on",
+    "voice": "off",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_tripintro_689085.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "tripintro",
+   "seed": 689085,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "t0": 123.35,
+    "t1": 140.916667
+   },
+   "knobs": {
+    "place": "funeral",
+    "message": "You take a huge hit / at grandma's funeral",
+    "wallpaper": "mustard",
+    "flavor": "tunnel",
+    "angle": "close",
+    "entities": "place",
+    "duo": "elf",
+    "talk": "on",
+    "voice": "on",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_harmo_422469.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "harmo",
+   "seed": 422469,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "caption": "pendulums drawing the song",
+    "freqs": [
+     0.75691,
+     2.27074,
+     0.75936,
+     2.30007
+    ],
+    "phases": [
+     0.0,
+     3.822,
+     1.571,
+     2.251
+    ],
+    "damping": 0.005127,
+    "seconds": 13.7
+   },
+   "knobs": {
+    "ratio": "1:3",
+    "palette": "acid",
+    "credit": "end",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -8625,6 +8788,76 @@
     "end",
     "both",
     "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ]
+  },
+  "tripintro": {
+   "place": [
+    "classroom",
+    "dinner",
+    "funeral",
+    "home"
+   ],
+   "message": [
+    "You take a huge hit / off to the DMT realm",
+    "Fun +1000 / reality: loading...",
+    "Third eye: OPEN / please do not disturb",
+    "You close your eyes / and the room melts",
+    "You hear colours / Fun: maxed out",
+    "Reality -50 / vibes +500",
+    "The walls breathe / just a little",
+    "Leaving the body / back in 3 minutes",
+    "Mind: expanding / please wait...",
+    "Ego: deleted / vibes: immaculate",
+    "You take a huge hit / at grandma's funeral",
+    "Mood: Inappropriate / grandma: awake?",
+    "Respect -100 / vibes +100"
+   ],
+   "wallpaper": [
+    "teal",
+    "mustard",
+    "rose",
+    "sky"
+   ],
+   "flavor": [
+    "realm",
+    "tunnel",
+    "mandala"
+   ],
+   "angle": [
+    "game",
+    "low",
+    "close"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
+   ],
+   "talk": [
+    "on",
+    "off"
+   ],
+   "voice": [
+    "on",
+    "off"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ],
+   "entities": [
+    "place",
+    "jesters"
    ]
   }
  },
@@ -8872,6 +9105,66 @@
     "end",
     "both",
     "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ]
+  },
+  "tripintro": {
+   "place": [
+    "classroom",
+    "dinner",
+    "funeral",
+    "home"
+   ],
+   "message": [
+    "You take a huge hit / at grandma's funeral",
+    "Mood: Inappropriate / grandma: awake?",
+    "Respect -100 / vibes +100"
+   ],
+   "wallpaper": [
+    "teal",
+    "mustard",
+    "rose",
+    "sky"
+   ],
+   "flavor": [
+    "realm",
+    "tunnel",
+    "mandala"
+   ],
+   "angle": [
+    "game",
+    "low",
+    "close"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
+   ],
+   "talk": [
+    "on",
+    "off"
+   ],
+   "voice": [
+    "on",
+    "off"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ],
+   "entities": [
+    "place",
+    "jesters"
    ]
   }
  }

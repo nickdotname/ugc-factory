@@ -56,6 +56,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "fluid": {
@@ -148,6 +152,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "marble": {
@@ -167,6 +175,10 @@
     "forest",
     "navy",
     "slate"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "smoke": {
@@ -178,6 +190,10 @@
    "snow": [
     "calm",
     "blizzard"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {
@@ -247,6 +263,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  },
@@ -6459,6 +6479,258 @@
    },
    "lyrics_proven": true,
    "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_strings_456385.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "strings",
+   "seed": 456385,
+   "window": [
+    31.99,
+    38.87
+   ],
+   "plan": {
+    "land": 23,
+    "doubles": [
+     40,
+     57,
+     91,
+     126,
+     161
+    ],
+    "counts": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32
+    ],
+    "strings": 979,
+    "layers": [
+     23,
+     78,
+     82,
+     82,
+     114,
+     600
+    ],
+    "snaps": 392,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "abyss",
+    "ask": "deep",
+    "start": "left",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.3,
+    "bass": 0.14,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "talk",
+   "file": "talk_s03-s04_physics_920954.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "physics",
+   "seed": 920954,
+   "window": [
+    70.15,
+    79.99
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "circle",
+    "hits": "melody",
+    "palette": "neon",
+    "trail": "ribbon",
+    "hook": "none",
+    "rule": "multiply",
+    "opener": "typed",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.77,
+    "bass": 0.73,
+    "other": 0.45
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_stopit_782937.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "stopit",
+   "seed": 782937,
+   "window": [
+    55.87,
+    70.68
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "thing": "cone",
+    "sky": "overcast",
+    "ask": "pause",
+    "opener": "punch",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.76,
+    "bass": 0.73,
+    "other": 0.7
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_stopit_553400.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "stopit",
+   "seed": 553400,
+   "window": [
+    133.41,
+    145.41
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "thing": "car",
+    "sky": "golden",
+    "ask": "pause",
+    "opener": "punch",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.67,
+    "bass": 0.72,
+    "other": 0.37
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "full_ride",
+   "file": "full-ride_s01_stopit_512725.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "stopit",
+   "seed": 512725,
+   "window": [
+    10.49,
+    16.61
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "thing": "bollard",
+    "sky": "golden",
+    "ask": "pause",
+    "opener": "none",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.68,
+    "bass": 0.79,
+    "other": 0.55
+   },
+   "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_marble_577656.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "marble",
+   "seed": 577656,
+   "window": [
+    86.65,
+    95.22
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "animal": "penguin",
+    "board": "slate",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_smoke_754592.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "smoke",
+   "seed": 754592,
+   "window": [
+    168.97,
+    174.9
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "palette": "warm",
+    "snow": "blizzard",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.93,
+    "drums": 0.69,
+    "bass": 0.7,
+    "other": 0.67
+   },
+   "lyrics_proven": true
   }
  ],
  "odds": {
@@ -6650,6 +6922,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "fluid": {
@@ -6738,6 +7014,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "marble": {
@@ -6757,6 +7037,10 @@
     "forest",
     "navy",
     "slate"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "smoke": {
@@ -6768,6 +7052,10 @@
    "snow": [
     "calm",
     "blizzard"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "sides": {
@@ -6837,6 +7125,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  }

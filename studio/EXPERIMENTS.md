@@ -6,9 +6,9 @@ against trials). A verdict needs 5 posts: winning is 1.3x the others or better, 
 
 | page | style | lane | posts | median views | others | ratio | sends/1k | verdict |
 |---|---|---|---|---|---|---|---|---|
-| ascii_art | ascii | normal | 80 | 211.5 | 406.0 | 0.52x | 2.33 | **losing** |
-| ascii_art | cover_ascii (new) | normal | 25 | 406.0 | 211.5 | 1.92x | 1.75 | **winning** |
-| ascii_art | sides (new) | normal | 1 | 412.0 | 308.75 | 1.33x | 0.0 | **running** |
+| ascii_art | ascii | normal | 80 | 211.5 | 409.0 | 0.52x | 2.33 | **losing** |
+| ascii_art | cover_ascii (new) | normal | 25 | 409.0 | 211.5 | 1.93x | 1.74 | **winning** |
+| ascii_art | sides (new) | normal | 1 | 412.0 | 310.25 | 1.33x | 0.0 | **running** |
 | ascii_cinema | cinema | normal | 37 | 91.0 | 129.0 | 0.71x | 0.45 | **level** |
 | ascii_cinema | cover (new) | normal | 17 | 129.0 | 91.0 | 1.42x | 0.0 | **winning** |
 | ascii_cinema | sides (new) | normal | 1 | 128.0 | 110.0 | 1.16x | 0.0 | **running** |

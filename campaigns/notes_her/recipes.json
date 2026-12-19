@@ -116,6 +116,16 @@
     "card",
     "poster",
     "block"
+   ],
+   "paper": [
+    "white",
+    "black",
+    "tint",
+    "lime"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  },
@@ -2186,6 +2196,80 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_notes_her_431509.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "notes_her",
+   "seed": 431509,
+   "window": [
+    152.95,
+    163.05
+   ],
+   "plan": {
+    "caption": "i don't need a man i need someone to hold the bag while i try things on",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h003",
+    "kind": "self",
+    "look": "rainbow",
+    "ink": "black",
+    "face": "round",
+    "set": "block",
+    "paper": "tint",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.69,
+    "bass": 0.7,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "prologue",
+   "file": "prologue_s05_notes_her_652048.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "notes_her",
+   "seed": 652048,
+   "window": [
+    110.53,
+    125.8
+   ],
+   "plan": {
+    "caption": "i need a friend who says \"let's go\" before i finish the sentence",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "h031",
+    "kind": "friend",
+    "look": "sorbet",
+    "ink": "white",
+    "face": "strong",
+    "set": "block",
+    "paper": "black",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.77,
+    "bass": 0.58,
+    "other": 0.19
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -2212,6 +2296,12 @@
     "card": 1.0,
     "poster": 0.0,
     "block": 2.0
+   },
+   "paper": {
+    "white": 3.0,
+    "black": 1.0,
+    "tint": 1.0,
+    "lime": 2.0
    }
   }
  },
@@ -2241,7 +2331,7 @@
     "h074",
     "h039",
     "h020",
-    "h045"
+    "h076"
    ],
    "kind": [
     "song",
@@ -2272,6 +2362,16 @@
     "card",
     "poster",
     "block"
+   ],
+   "paper": [
+    "white",
+    "black",
+    "tint",
+    "lime"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  }
