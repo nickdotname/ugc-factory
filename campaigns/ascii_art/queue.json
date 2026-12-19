@@ -1168,9 +1168,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-cd7e380b-0e87-4b3a-9e52-61a7875aa480",
           "last_error": null,
           "scheduled_for": "2026-12-19T22:44:00-05:00"
         }
@@ -1179,7 +1179,7 @@
         "instagram": "the brighter the spot, the heavier the letter\nascii art · galaxy · generative art · creative coding\n🎧 Notta Problem – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nstream Notta Problem: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
