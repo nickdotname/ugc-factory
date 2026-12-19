@@ -1819,6 +1819,11 @@
 "followers": 23,
 "follows": 9,
 "media": 47
+},
+"2026-12-19": {
+"followers": 23,
+"follows": 9,
+"media": 49
 }
 },
 "petri_ig": {
@@ -2839,6 +2844,11 @@
 "followers": 69,
 "follows": 74,
 "media": 18
+},
+"2026-12-19": {
+"followers": 93,
+"follows": 74,
+"media": 0
 }
 },
 "zoom_ig": {
@@ -2944,5 +2954,5 @@
 }
 }
 },
-"updated": "2026-12-19T04:47:15.167779Z"
+"updated": "2026-12-19T06:56:40.578626Z"
 }
