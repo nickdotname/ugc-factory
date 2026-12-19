@@ -73,7 +73,12 @@ def prepare(template, spec, dur, work, three=False):
     if three:
         t = KIT / 'node_modules' / 'three'
         link(t / 'build' / 'three.module.js', work / 'vendor' / 'three' / 'three.module.js')
-        for rel in ['environments/RoomEnvironment.js', 'geometries/RoundedBoxGeometry.js', 'utils/BufferGeometryUtils.js']:
+        for rel in ['environments/RoomEnvironment.js', 'geometries/RoundedBoxGeometry.js', 'utils/BufferGeometryUtils.js',
+                    # post-processing for the blox story kit (2026-12-19): ambient occlusion, bloom, depth of field
+                    'postprocessing/EffectComposer.js', 'postprocessing/RenderPass.js', 'postprocessing/ShaderPass.js', 'postprocessing/MaskPass.js',
+                    'postprocessing/Pass.js', 'postprocessing/OutputPass.js', 'postprocessing/UnrealBloomPass.js', 'postprocessing/GTAOPass.js',
+                    'postprocessing/BokehPass.js', 'shaders/CopyShader.js', 'shaders/LuminosityHighPassShader.js', 'shaders/OutputShader.js',
+                    'shaders/GTAOShader.js', 'shaders/PoissonDenoiseShader.js', 'shaders/BokehShader.js', 'math/SimplexNoise.js']:
             link(t / 'examples' / 'jsm' / rel, work / 'vendor' / 'three' / 'addons' / rel)
 
 
