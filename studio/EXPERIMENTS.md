@@ -29,13 +29,13 @@ against trials). A verdict needs 5 posts: winning is 1.3x the others or better, 
 | earth_data | track (new) | normal | 1 | 1593.0 | 167.0 | 9.54x | 0.0 | **running** |
 | glitch_archive | glitch | normal | 42 | 88.0 | 23.5 | 3.74x | 1.94 | **winning** |
 | glitch_archive | sides (new) | normal | 2 | 23.5 | 88.0 | 0.27x | 0.0 | **running** |
-| illusions | angle (new) | normal | 4 | 437.0 | 1650.5 | 0.26x | 0.0 | **running** |
-| illusions | depth (new) | normal | 2 | 1650.5 | 1361.0 | 1.21x | 0.0 | **running** |
-| illusions | ghost (new) | normal | 2 | 814.0 | 1650.5 | 0.49x | 0.0 | **running** |
-| illusions | illusion | normal | 115 | 1757.0 | 1361.0 | 1.29x | 0.24 | **level** |
-| illusions | lift (new) | normal | 2 | 1710.0 | 1361.0 | 1.26x | 0.0 | **running** |
-| illusions | sides (new) | normal | 1 | 176.0 | 1505.75 | 0.12x | 0.0 | **running** |
-| illusions | still (new) | normal | 2 | 1361.0 | 1650.5 | 0.82x | 0.47 | **running** |
+| illusions | angle (new) | normal | 4 | 437.0 | 1505.75 | 0.29x | 0.0 | **running** |
+| illusions | depth (new) | normal | 2 | 1650.5 | 1087.5 | 1.52x | 0.0 | **running** |
+| illusions | ghost (new) | normal | 2 | 814.0 | 1505.75 | 0.54x | 0.0 | **running** |
+| illusions | illusion | normal | 115 | 1757.0 | 1087.5 | 1.62x | 0.24 | **winning** |
+| illusions | lift (new) | normal | 2 | 1710.0 | 1087.5 | 1.57x | 0.0 | **running** |
+| illusions | sides (new) | normal | 2 | 755.0 | 1505.75 | 0.50x | 0.0 | **running** |
+| illusions | still (new) | normal | 2 | 1361.0 | 1232.25 | 1.10x | 0.47 | **running** |
 | nick_studio | type | normal | 33 | 25.0 | None | - | 1.01 | **running** |
 | nostalgia | defrag (new) | normal | 1 | 205.0 | 46.0 | 4.46x | 0.0 | **running** |
 | nostalgia | dream (new) | normal | 10 | 46.0 | 42.5 | 1.08x | 0.0 | **level** |
@@ -65,9 +65,9 @@ against trials). A verdict needs 5 posts: winning is 1.3x the others or better, 
 | retro_arcade | listen (new) | normal | 2 | 74.0 | 103.0 | 0.72x | 18.07 | **running** |
 | retro_arcade | retro | normal | 19 | 56.0 | 112.0 | 0.50x | 0.0 | **losing** |
 | rocket_league | rocket | normal | 29 | 143.0 | None | - | 3.64 | **running** |
-| stare_lab | hue (new) | normal | 19 | 1572.0 | 848.0 | 1.85x | 0.2 | **winning** |
-| stare_lab | measure (new) | normal | 3 | 1491.0 | 888.5 | 1.68x | 0.0 | **running** |
-| stare_lab | stare | normal | 41 | 205.0 | 1531.5 | 0.13x | 0.11 | **losing** |
+| stare_lab | hue (new) | normal | 19 | 1572.0 | 940.25 | 1.67x | 0.2 | **winning** |
+| stare_lab | measure (new) | normal | 3 | 1491.0 | 980.75 | 1.52x | 0.0 | **running** |
+| stare_lab | stare | normal | 42 | 389.5 | 1531.5 | 0.25x | 0.11 | **losing** |
 | tiny_code | bauhaus (new) | normal | 1 | 870.0 | 807.75 | 1.08x | 0.0 | **running** |
 | tiny_code | sides (new) | normal | 2 | 575.0 | 1040.5 | 0.55x | 0.0 | **running** |
 | tiny_code | tinycode | normal | 86 | 1040.5 | 575.0 | 1.81x | 1.77 | **winning** |
