@@ -3,7 +3,7 @@
 name: anim-try
 on:
   push:
-    branches: [anim-try, moments, trip-vary]
+    branches: [anim-try, moments, trip-vary, plot-try]
     paths: ['.github/workflows/anim_try.yml', 'studio/animkit/**', 'studio/animkit_video.py', 'studio/moment_video.py']
 permissions:
   contents: write
@@ -16,10 +16,10 @@ jobs:
       fail-fast: false
       matrix:
         include:     # trip samples with the knobs forced: place, flavor (realm/tunnel/mandala), angle, entities, voice
-          - {mode: trip, seeds: '31', song: talk, knobs: '{"place":"funeral","flavor":"mandala","entities":"place","voice":"on"}'}
-          - {mode: trip, seeds: '32', song: talk, knobs: '{"place":"classroom","flavor":"tunnel","entities":"place","voice":"off"}'}
-          - {mode: trip, seeds: '33', song: talk, knobs: '{"place":"dinner","flavor":"realm","entities":"place","voice":"on"}'}
-          - {mode: trip, seeds: '34', song: talk, knobs: '{"place":"home","flavor":"tunnel","voice":"off"}'}
+          - {mode: trip, seeds: '41', song: fixation, knobs: '{"place":"funeral","talk":"on","voice":"on","duo":"santa"}'}
+          - {mode: trip, seeds: '42', song: suspended, knobs: '{"place":"classroom","talk":"on","voice":"on","duo":"elf"}'}
+          - {mode: trip, seeds: '43', song: hair-of-the-dog, knobs: '{"place":"dinner","talk":"on","voice":"on","duo":"santa"}'}
+          - {mode: trip, seeds: '44', song: talk, knobs: '{"place":"home","talk":"on","voice":"on","duo":"elf"}'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,7 +34,7 @@ jobs:
       - name: render
         run: |
           mkdir -p out
-          CQ_KNOBS='${{ matrix.knobs }}' CQ_MOMENT=${{ matrix.mode }} CQ_WINDOW=23,36 timeout 1500 python studio/moment_video.py studio/songs/${{ matrix.song }} ${{ matrix.seeds }} out/${{ matrix.mode }}_${{ matrix.seeds }}.mp4 2>&1 | tail -5 || true
+          CQ_KNOBS='${{ matrix.knobs }}' CQ_MOMENT=${{ matrix.mode }} CQ_WINDOW=40,64 timeout 1500 python studio/moment_video.py studio/songs/${{ matrix.song }} ${{ matrix.seeds }} out/${{ matrix.mode }}_${{ matrix.seeds }}.mp4 2>&1 | tail -5 || true
           ls -la out
       - name: publish to the anim-try-out branch
         run: |
