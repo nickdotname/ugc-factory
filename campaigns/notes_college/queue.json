@@ -1,4 +1,48 @@
 {
-  "generated_at": "2026-12-19T10:24:26.193470Z",
-  "items": []
+  "generated_at": "2026-12-19T11:42:20.622532Z",
+  "items": [
+    {
+      "id": "8810109d-d149-4908-bef3-711cbd7dc83f",
+      "scheduled_for": "2026-12-19T12:22:00-05:00",
+      "rendered_at": "2026-12-19T11:42:20.622532Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-19/8810109d-d149-4908-bef3-711cbd7dc83f.mp4",
+      "caption": "the library 3rd floor is not for studying and everyone knows it\n🎧 Prologue: Before – @close__quarters #college #relatable #studentlife",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.572,
+        "anchor_y": 0.391,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Prologue: Before · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {},
+      "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }
