@@ -1974,8 +1974,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-f4abc300-7d47-44e6-ae7b-e95d662624d0",
+      "post_ids": {
+        "glitch_ig": "igo-f4abc300-7d47-44e6-ae7b-e95d662624d0"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
