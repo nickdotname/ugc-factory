@@ -89,7 +89,8 @@ targets:
     # 2026-12-16 (Dylan: "the text is still very AI, base it off of Mackey's text style and format more"): the 3D look sits
     # in the page's panel like the line art (`look: gig`; it was `sprouts`, full frame under big condensed type) and the
     # captions are rewritten. Clips made as `sprouts` carry the old type: retired, and the one booked was cancelled.
-    per_night: 0   # 2026-12-18 Muse audit: 73% of the account was the desktop player (median 110, 0-view trials); one post a day, the cutout
+    per_night: 1
+    paused: true   # 2026-12-18 Muse audit: close__quarters to one post a day (the cutout); paused keeps its stock
     retire: {look: [sprouts]}
     join: 20                  # only where the renderer starts looking: it cuts its own 17-26 s of whole bars (its reference runs 27 s and is watched for 24)
     # 2026-12-16 (Dylan: "all of these Mackey styled posts need to be varying and experiment as well"): six more takes on
