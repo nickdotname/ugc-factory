@@ -62,7 +62,8 @@ def test_nightly_yaml_caps_band_pieces_on_both_niche_pages():
     (band,) = _targets("cq_band", "cover_band")
     assert band["per_night"] >= 1
     # 2026-12-08: Dylan saw the samples and said yes: on, under the cap
-    assert not band.get("paused") and not (set((cover.get("retire") or {}).get("scene", ())) & CV.BAND) and "band" not in glitch["retire"]["source"]
+    # 2026-12-18: close__quarters went to one post a day (the cutout, Muse audit, Dylan approved): cover_band paused, stock kept
+    assert band.get("paused") and not (set((cover.get("retire") or {}).get("scene", ())) & CV.BAND) and "band" not in glitch["retire"]["source"]
 
 
 def test_knobs_exclude_redraws_from_the_rest():

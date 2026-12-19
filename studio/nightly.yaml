@@ -76,7 +76,8 @@ targets:
     join: 20
   - campaign: cq_band       # close__quarters: ASCII cover art from the band's own cover and footage (studio/cover_band_video.py), every one a trial reel
     style: cover_band
-    per_night: 0   # 2026-12-18 Muse audit: 73% of the account was the desktop player (median 110, 0-view trials); one post a day, the cutout
+    per_night: 1
+    paused: true   # 2026-12-18 Muse audit: close__quarters to one post a day (the cutout); paused keeps its stock
     join: 16
   - campaign: cq_band       # close__quarters, 2026-12-15: the breakdown (studio/breakdown_video.py). The song taken apart in front of a
     style: breakdown          # crowd: full mix, drums alone, bass alone, the voice alone, everything back; each part really heard alone
@@ -152,7 +153,8 @@ targets:
     trial: true
   - campaign: cq_band
     style: sides
-    per_night: 0   # 2026-12-18 Muse audit: close__quarters to one post a day (the cutout)
+    per_night: 1
+    paused: true   # 2026-12-18 Muse audit: close__quarters to one post a day (the cutout); paused keeps its stock
     join: 20
     trial: true
   - campaign: pixel_tests
@@ -312,13 +314,18 @@ targets:
     # the libraries' tape stock from being booked (src/cli.py _retired_clips).
     per_night: 0               # 1 until 2026-11-29, 3 until 2026-11-27 (4 before, 7 before that)
     join: 40
+  - campaign: nostalgia     # nostalgia.hub.vhs, 2026-12-18 (Dylan: "go for it"): Muse's formats in the PS2-look suburb: "POV: you wake up from a nap" (loops) and the POV day arc with camcorder stamps (studio/nostalgia_video.py)
+    style: memory
+    audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
+    per_night: 2
+    join: 20
   - campaign: nostalgia     # nostalgia.hub.vhs, 2026-12-08: bright liminal places built in Blender, a slow push toward the one thing in them
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: dream            # studio/dream_video.py + studio/dream/scenes.py (doorway, hill, pool); docs/brain/reviews/2026-12-08.md
     # 2026-12-17 experiments: winning (44 median vs liminal 29, 1.52x, n=7), +1 a night. pool did 8 (n=3) against doorway 85
     # and hill 85.5 (n=2 each): one of the two a night is doorway or hill, the other the learner's.
     mix: {scene: {'doorway|hill': 1}}
-    per_night: 2            # 1 until 2026-12-17. One Cycles still a video (minutes on the runner's CPU); the two fact reels a day go on as before
+    per_night: 1   # 2026-12-18: 2 -> 1, the other slot to `memory` (Muse: liminal stills need a line in frame one)
     join: 15
   - campaign: nick_studio   # 2026-12-16 (Dylan): the 3D pick a side here too (nightly.py sides_skins: sprouts, garage, rooftop)
     style: sides
