@@ -1,0 +1,45 @@
+"""what.if.town's rebuilt stories (style blox, 2026-12-19): the wiring and the story bank."""
+import importlib.util, os, re, sys
+import pytest
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _rd(*p):
+    with open(os.path.join(REPO, *p), encoding='utf-8') as f:
+        return f.read()
+
+
+def _mod():
+    sys.path.insert(0, os.path.join(REPO, 'studio'))
+    spec = importlib.util.spec_from_file_location('blox_video', os.path.join(REPO, 'studio', 'blox_video.py'))
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
+
+
+def test_blox_is_wired_into_the_night():
+    n = _rd('studio', 'nightly.py')
+    assert "VISUAL['blox'] = 'blox_video.py'" in n
+    for name in ('STORY', 'WHOLE', 'SPEAKS', 'OWN_CREDIT'):
+        assert "'blox'" in re.search(r'^%s = \{[^\n]*' % name, n, re.M).group(0)
+    yaml = pytest.importorskip('yaml')
+    t = [x for x in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if x.get('style') == 'blox']
+    assert len(t) == 1 and t[0]['campaign'] == 'lowpoly_stories' and t[0]['retire'] == {'voice': ['off']}
+    q = yaml.safe_load(_rd('campaigns', 'lowpoly_stories', 'config.yaml'))
+    assert q['selection']['style_quota'].get('blox') == t[0]['per_night']
+    assert sum(q['selection']['style_quota'].values()) == q['posting']['posts_per_day']
+
+
+def test_every_story_builds_and_has_its_captions():
+    b = _mod()
+    assert len(b.STORIES) >= 8 and "names" not in b.STORIES
+    for name, st in b.STORIES.items():
+        sp, voices = b.build(name, '/tmp', None)
+        assert 20 <= sp["dur"] <= 50 and not voices
+        assert sp['shots'][0]['t0'] == 0 and all(a['t1'] <= c['t0'] + 1e-6 for a, c in zip(sp['shots'], sp['shots'][1:]))
+        assert st['beats'][0][1].lower().startswith('in this town')                 # the rule is the first thing said
+        assert all(s['set'] in ('town', 'bedroom', 'classroom') for s in sp['shots'])
+        blocks = [x.strip() for x in _rd('campaigns', 'lowpoly_stories', 'captions', 'blox-%s.txt' % name).split('\n---\n')]
+        for blk in blocks:
+            hook, credit = blk.split('\n')
+            assert '{name}' in credit and '@close__quarters' in credit
+            assert not re.search(r'comment|tag a|follow|like if|share this', hook, re.I)
+    assert "'story'" in _rd('src', 'cli.py').split('BANK_KNOBS = ')[1].split('\n')[0].replace('"', "'")

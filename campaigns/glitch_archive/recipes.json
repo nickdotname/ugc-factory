@@ -107,6 +107,10 @@
    "game": [
     "parts",
     "filter"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  },
@@ -2562,12 +2566,202 @@
      41.63
     ]
    ]
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "talk",
+   "file": "talk_s02_sides_75512.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "sides",
+   "seed": 75512,
+   "window": [
+    53.85,
+    61.72
+   ],
+   "plan": {
+    "caption": "Talk: pick a side.",
+    "window": [
+     62.34,
+     87.91
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      59
+     ],
+     [
+      "left",
+      59,
+      177
+     ],
+     [
+      "right",
+      177,
+      295
+     ],
+     [
+      "swap2",
+      295,
+      413
+     ],
+     [
+      "swap1",
+      413,
+      472
+     ],
+     [
+      "count",
+      472,
+      531
+     ],
+     [
+      "all",
+      531,
+      766
+     ]
+    ],
+    "sides": [
+     "lows",
+     "highs"
+    ],
+    "egg": "left",
+    "hits": "project",
+    "lift_db": {
+     "lows": -0.8,
+     "highs": 6.4
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "glitch",
+    "palette": "drift",
+    "egg": "left",
+    "script": "go",
+    "game": "filter",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.85,
+    "bass": 0.78,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "talk",
+   "file": "talk_s05_glitch_443137.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "glitch",
+   "seed": 443137,
+   "window": [
+    105.01,
+    110.91
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "full",
+    "accent": "none",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "main": "mosh",
+    "opener": "none",
+    "credit": "none",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.83,
+    "bass": 0.8,
+    "other": 0.45
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "commons:File:Earth rotation during Galileo flyby (PIA00114).webm",
+    "nasa:Ultimate Saturn V Launch w Enhanced Sound"
+   ],
+   "segments": [
+    [
+     "commons:File:Earth rotation during Galileo flyby (PIA00114).webm",
+     9.07,
+     12.0
+    ],
+    [
+     "nasa:Ultimate Saturn V Launch w Enhanced Sound",
+     33.1,
+     36.43
+    ]
+   ],
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "full_ride",
+   "file": "full-ride_s01_glitch_85713.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "glitch",
+   "seed": 85713,
+   "window": [
+    10.49,
+    18.13
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "full",
+    "accent": "none",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "main": "mosh",
+    "opener": "none",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.66,
+    "bass": 0.7,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "commons:File:Earth rotation during Galileo flyby (PIA00114) (color-adjusted).webm"
+   ],
+   "segments": [
+    [
+     "commons:File:Earth rotation during Galileo flyby (PIA00114) (color-adjusted).webm",
+     6.73,
+     9.4
+    ],
+    [
+     "commons:File:Earth rotation during Galileo flyby (PIA00114) (color-adjusted).webm",
+     7.23,
+     12.7
+    ]
+   ],
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
   "glitch": {
    "source": {
     "space": 3.0,
+    "rocket": 2.0,
     "band": 1.0
    },
    "mode": {
@@ -2609,6 +2803,7 @@
   "glitch": {
    "source": [
     "space",
+    "rocket",
     "band"
    ],
    "mode": [
@@ -2703,6 +2898,10 @@
    "game": [
     "parts",
     "filter"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  }

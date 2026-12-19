@@ -117,6 +117,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "cover": {
@@ -202,6 +206,10 @@
    "game": [
     "parts",
     "filter"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  },
@@ -3417,6 +3425,403 @@
     "other": 0.5
    },
    "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_sides_384620.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "sides",
+   "seed": 384620,
+   "window": [
+    129.87,
+    141.72
+   ],
+   "plan": {
+    "caption": "Evil Close Quarters: pick a side.",
+    "window": [
+     48.75,
+     73.94
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      89
+     ],
+     [
+      "left",
+      89,
+      222
+     ],
+     [
+      "right",
+      222,
+      356
+     ],
+     [
+      "swap2",
+      356,
+      444
+     ],
+     [
+      "swap1",
+      444,
+      489
+     ],
+     [
+      "count",
+      489,
+      533
+     ],
+     [
+      "all",
+      533,
+      756
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": 3.4,
+     "bass": -1.9
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "cinema",
+    "palette": "editor",
+    "egg": "right",
+    "script": "go",
+    "game": "parts",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.78,
+    "bass": 0.69,
+    "other": 0.76
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_cinema_81708.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "cinema",
+   "seed": 81708,
+   "window": [
+    184.79,
+    202.57
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "reel": "orbit",
+    "look": "duo",
+    "crt": "on",
+    "glyph": "shape",
+    "cell": "small",
+    "film": "spacewalk",
+    "opener": "none",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.67,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "nasa:jsc2023m000116_Russian_Spacewalk_57_Animation",
+    "commons:File:Earth rotation during Galileo flyby (PIA00114).webm",
+    "nasa:A Spacewalk Outside The International Space Station on This Week @NASA \u2013 March 22, 2019",
+    "commons:File:Earth rotation during Galileo flyby (PIA00114) (color-adjusted).webm"
+   ],
+   "segments": [
+    [
+     "nasa:jsc2023m000116_Russian_Spacewalk_57_Animation",
+     43.47,
+     46.7
+    ],
+    [
+     "commons:File:Earth rotation during Galileo flyby (PIA00114).webm",
+     6.8,
+     9.77
+    ],
+    [
+     "nasa:A Spacewalk Outside The International Space Station on This Week @NASA \u2013 March 22, 2019",
+     143.0,
+     145.93
+    ],
+    [
+     "commons:File:Earth rotation during Galileo flyby (PIA00114) (color-adjusted).webm",
+     14.73,
+     17.7
+    ],
+    [
+     "nasa:jsc2023m000116_Russian_Spacewalk_57_Animation",
+     156.53,
+     159.5
+    ],
+    [
+     "nasa:jsc2023m000116_Russian_Spacewalk_57_Animation",
+     43.47,
+     46.17
+    ]
+   ],
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_cinema_995593.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "cinema",
+   "seed": 995593,
+   "window": [
+    65.01,
+    71.87
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "reel": "orbit",
+    "look": "amber",
+    "crt": "on",
+    "glyph": "shape",
+    "cell": "small",
+    "film": "gemini_xii_1966",
+    "opener": "none",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.91,
+    "drums": 0.6,
+    "bass": 0.65,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "commons:File:Gemini XII Mission (1966).webm",
+    "nasa:jsc2022m000172_Earth_in_4K_Expedition_65_Edition"
+   ],
+   "segments": [
+    [
+     "commons:File:Gemini XII Mission (1966).webm",
+     1298.4,
+     1302.17
+    ],
+    [
+     "nasa:jsc2022m000172_Earth_in_4K_Expedition_65_Edition",
+     1261.3,
+     1264.4
+    ]
+   ],
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_cinema_616526.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "cinema",
+   "seed": 616526,
+   "window": [
+    26.09,
+    34.54
+   ],
+   "plan": null,
+   "knobs": {
+    "reel": "orbit",
+    "look": "duo",
+    "crt": "on",
+    "glyph": "ink",
+    "film": "earth_from_orbit",
+    "opener": "typed",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.91,
+    "bass": 0.93,
+    "other": 0.19
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "commons:File:Earth Views from the International Space Station.webm"
+   ],
+   "segments": [
+    [
+     "commons:File:Earth Views from the International Space Station.webm",
+     136.27,
+     138.83
+    ],
+    [
+     "commons:File:Earth Views from the International Space Station.webm",
+     136.27,
+     139.67
+    ],
+    [
+     "commons:File:Earth Views from the International Space Station.webm",
+     133.8,
+     136.27
+    ]
+   ],
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_cover_834657.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "cover",
+   "seed": 834657,
+   "window": [
+    59.25,
+    66.01
+   ],
+   "plan": {
+    "window": [
+     59.25,
+     66.01
+    ],
+    "piece": "great_wave",
+    "band": false,
+    "trial": false,
+    "title": "The Great Wave off Kanagawa",
+    "artist": "Katsushika Hokusai",
+    "year": "c. 1831",
+    "source": "Wikimedia Commons",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg"
+   },
+   "knobs": {
+    "scene": "great_wave",
+    "opener": "typed",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.99,
+    "drums": 0.89,
+    "bass": 0.88,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_cover_32996.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "cover",
+   "seed": 32996,
+   "window": [
+    62.51,
+    69.02
+   ],
+   "plan": {
+    "window": [
+     62.51,
+     69.02
+    ],
+    "piece": "starry_night",
+    "band": false,
+    "trial": true,
+    "title": "The Starry Night",
+    "artist": "Vincent van Gogh",
+    "year": "1889",
+    "source": "Wikimedia Commons",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+   },
+   "knobs": {
+    "scene": "starry_night",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.52,
+    "bass": 0.89,
+    "other": 0.46
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_cover_125811.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "cover",
+   "seed": 125811,
+   "window": [
+    114.39,
+    128.1
+   ],
+   "plan": {
+    "window": [
+     114.39,
+     128.1
+    ],
+    "piece": "ryogoku",
+    "band": false,
+    "trial": false,
+    "title": "Fireworks at Ry\u014dgoku",
+    "artist": "Utagawa Hiroshige",
+    "year": "1858",
+    "source": "The Cleveland Museum of Art",
+    "licence": "CC0 (Cleveland Museum of Art Open Access)",
+    "page": "https://clevelandart.org/art/1940.986"
+   },
+   "knobs": {
+    "scene": "ryogoku",
+    "opener": "typed",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -3513,19 +3918,16 @@
     "off"
    ],
    "film": [
-    "2_a_m_in_the_subway_1905",
-    "easy_street_1917",
-    "seven_chances_1925",
-    "sherlock_jr_1924",
-    "speedy_1928",
-    "steamboat_bill_jr_1928",
-    "the_adventurer_1917",
-    "the_cameraman_1928",
-    "the_floorwalker_1916",
-    "the_freshman_1925",
-    "the_immigrant_1917",
-    "the_navigator_1924",
-    "west_of_hot_dog_1924"
+    "earth_at_night_seen_from_space_vid",
+    "earth_from_orbit",
+    "earth_from_space_expedition_65_edi",
+    "earth_rotation_during_galileo_flyb",
+    "gemini_xii_1966",
+    "perseverance_landing_2021",
+    "space_shuttle_landing",
+    "spacewalk",
+    "testing_our_mega_moon_rocket_and_g_2022",
+    "the_earth_from_outer_space"
    ],
    "glyph": [
     "ink",
@@ -3541,6 +3943,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "cover": {
@@ -3626,6 +4032,10 @@
    "game": [
     "parts",
     "filter"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  }

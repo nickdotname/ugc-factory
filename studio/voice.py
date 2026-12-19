@@ -23,7 +23,8 @@ import os, re, subprocess, tempfile
 
 SR = 24000                                       # Kokoro's rate
 REPO_ID = 'hexgrad/Kokoro-82M'
-VOICES = {'lowpoly_stories': 'af_heart'}         # one voice per account; the page should be recognisable
+VOICES = {'lowpoly_stories': 'af_heart',        # one voice per account; the page should be recognisable
+          'stare_lab': 'af_heart'}               # eye.trick.lab's hue (knob `voice`, off by default): the voice the studio job already caches
 DISCLOSURE = 'voice: ai narration'
 VOICE_LUFS = -16.0
 LOUDNORM_MAX = -14.5                             # a louder target is reached by measured gain into a limiter, not loudnorm

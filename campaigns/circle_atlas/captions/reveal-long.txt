@@ -1,0 +1,58 @@
+starts with one circle. the count doubles every few seconds, up to 256. how early did you know?
+🎧 {name} – @close__quarters #geography #maps #fourier #mathart #guessthecountry
+
+---
+the faint line behind the drawing is the real outline. the circles have to earn it
+🎧 {name} – @close__quarters #geography #maps #fourier #mathart #guessthecountry
+
+---
+1, 2, 4, 8, 16, 32, 64, 128, 256 circles. the error on screen is measured at every step
+🎧 {name} – @close__quarters #geography #maps #fourier #mathart #guessthecountry
+
+---
+one circle draws a circle. 256 of them draw a border you can find on a map
+🎧 {name} – @close__quarters #geography #maps #fourier #mathart #guessthecountry
+
+---
+the number at the bottom is how far the drawing still is from the real outline, as a share of its size
+🎧 {name} – @close__quarters #geography #maps #fourier #mathart #guessthecountry
+
+---
+every stage has twice the circles of the last one, and the error drops every time. watch the number
+🎧 {name} – @close__quarters #geography #maps #fourier #mathart #guessthecountry
+
+---
+nine stages. the first is a plain circle, the last is off by a fraction of a percent
+🎧 {name} – @close__quarters #geography #maps #fourier #mathart #guessthecountry
+
+---
+the name only shows once the shape is filled. everything before that is the same outline, drawn with fewer circles
+🎧 {name} – @close__quarters #geography #maps #fourier #mathart #guessthecountry
+
+---
+N is the number of circles. it doubles eight times before the answer
+🎧 {name} – @close__quarters #geography #maps #fourier #mathart #guessthecountry
+
+---
+the same outline nine times, each with twice as many circles as before
+🎧 {name} – @close__quarters #geography #maps #fourier #mathart #guessthecountry
+
+---
+no tricks: the pen is the tip of a chain of circles, each turning at its own speed. more circles, less error
+🎧 {name} – @close__quarters #geography #maps #fourier #mathart #guessthecountry
+
+---
+at N = 1 it is a circle. at N = 256 it is a border. the answer is somewhere in between
+🎧 {name} – @close__quarters #geography #maps #fourier #mathart #guessthecountry
+
+---
+each number in the series is a different place, drawn by nothing but circles, 1 to 256 of them
+🎧 {name} – @close__quarters #geography #maps #fourier #mathart #guessthecountry
+
+---
+the error shrinks at every doubling and ends under a tenth of a percent. the name comes after
+🎧 {name} – @close__quarters #geography #maps #fourier #mathart #guessthecountry
+
+---
+a Fourier series, 1 term to 256, on a real outline from Natural Earth. filled and named at the end
+🎧 {name} – @close__quarters #geography #maps #fourier #mathart #guessthecountry

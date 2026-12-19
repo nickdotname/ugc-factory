@@ -35,6 +35,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import beat as audio
 import knobs as K
+import duo as _duo
 import polish as _polish
 import credit as _credit
 
@@ -99,6 +100,7 @@ class Video:
         self.palette = K.pick('palette', sorted(PALETTES), r, weights=[3, 1, 2, 1])
         self.ask = K.pick('ask', sorted(ASKS), r, weights=[2, 1, 1])
         self.start = K.pick('start', ['left', 'middle', 'right'], r)
+        self.duo = K.pick('duo', _duo.PICK, random.Random(seed * 7919 + 19), weights=_duo.ODDS)   # the duo (studio/duo.py): the ball is the red one in his Santa hat or the blue one in his elf hat; its own dice
         a = audio.load(self.slug, t0, t1); self.n = n = a['n']; self.spb = a['spb']
         self.beat_frames = [int(round(f)) for _, f in a['beats'] if 0 <= f < n]
         self.land, self.doubles, ivs = schedule(a['beats'], n, a['spb'])
@@ -360,7 +362,10 @@ class Video:
         k = float(self.kick[min(i, self.n - 1)])
         img = 1 - np.exp(-acc * (1.25 + 0.25 * k))
         img = img * 0.97 + np.array([0.02, 0.02, 0.035], np.float32)
-        im = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+        img = (np.clip(img, 0, 1) * 255).astype(np.uint8)
+        if self.duo in _duo.WHO and -80 < sy < H + 80:               # over the glow: his ball and hat, leaning against the fall
+            _duo.ball_cv(img, sx, sy, BALL_R * 2.4, self.duo, max(-18.0, min(18.0, -self.vx * 0.03)))
+        im = Image.fromarray(img); d = ImageDraw.Draw(im)
         # the number: the ball's weight, popping on each doubling
         num = self.counts[min(self.stage, len(self.counts) - 1)]
         since = i - (self.doubles[self.stage - 1] if self.stage else self.land)
