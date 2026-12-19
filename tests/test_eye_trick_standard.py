@@ -11,14 +11,19 @@ STUDIO = os.path.join(REPO, 'studio')
 SONG = os.path.join(STUDIO, 'songs', 'suspended')
 
 
+
+def _rd(p):
+    with open(p, encoding='utf-8') as f:
+        return f.read()
+
 def targets():
-    cfg = yaml.safe_load(open(os.path.join(STUDIO, 'nightly.yaml')))
+    cfg = yaml.safe_load(_rd(os.path.join(STUDIO, 'nightly.yaml')))
     return [t for t in cfg['targets'] if t.get('campaign') == 'stare_lab']
 
 
 def nightly_defs(*names):
     """The named top-level definitions of studio/nightly.py (a script: it cannot be imported)."""
-    tree = ast.parse(open(os.path.join(STUDIO, 'nightly.py'), encoding='utf-8').read()); ns = {}
+    tree = ast.parse(_rd(os.path.join(STUDIO, 'nightly.py'))); ns = {}
     for node in tree.body:
         got = [t.id for t in getattr(node, 'targets', []) if isinstance(t, ast.Name)] + [getattr(node, 'name', None)]
         if any(n in names for n in got): exec(compile(ast.Module([node], []), 'nightly.py', 'exec'), ns)
@@ -28,7 +33,7 @@ def nightly_defs(*names):
 def test_stare_is_at_most_one_in_five_and_its_join_fits_the_long_form():
     per = {t['style']: t.get('per_night', 0) for t in targets()}
     assert per['stare'] * 5 <= sum(per.values()), per                 # 2026-12-19: 1 of 6 a night
-    cfg = yaml.safe_load(open(os.path.join(REPO, 'campaigns', 'stare_lab', 'config.yaml')))
+    cfg = yaml.safe_load(_rd(os.path.join(REPO, 'campaigns', 'stare_lab', 'config.yaml')))
     q = cfg['selection']['style_quota']
     assert q['stare'] * 5 <= sum(q.values()), q                       # and of the day's posts: 1 of 6
     stare = next(t for t in targets() if t['style'] == 'stare')
@@ -42,14 +47,14 @@ def test_stare_makes_its_own_sound_and_lines_turn():
     assert 'stare' in ns['OWN_SOUND'] and 'stare' in ns['OWN_CREDIT']
     assert ns['turn_env']('hue', 40, 2) == {'CQ_TURN': '42'} and ns['turn_env']('stare', 3, 0) == {'CQ_TURN': '3'}
     assert ns['turn_env']('fluid', 9, 1) == {}
-    src = open(os.path.join(STUDIO, 'nightly.py'), encoding='utf-8').read()
+    src = _rd(os.path.join(STUDIO, 'nightly.py'))
     assert "style not in OWN_SOUND: vocal_or_not" in src
 
 
 def test_no_bank_line_repeats_or_baits():
     bait = ('comment', 'tag a', 'like if', 'follow', 'share this', 'link in bio')
     for rel in ('captions.txt', os.path.join('captions', 'hue.txt')):
-        blocks = [b.strip() for b in open(os.path.join(REPO, 'campaigns', 'stare_lab', rel), encoding='utf-8').read().split('\n---\n') if b.strip()]
+        blocks = [b.strip() for b in _rd(os.path.join(REPO, 'campaigns', 'stare_lab', rel)).split('\n---\n') if b.strip()]
         hooks = [b.split('\n')[0].strip().lower() for b in blocks]
         assert len(hooks) == len(set(hooks)), rel
         assert len(hooks) >= 24, (rel, len(hooks))
