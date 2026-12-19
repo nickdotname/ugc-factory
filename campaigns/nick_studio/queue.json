@@ -95,18 +95,18 @@
         {
           "account": "nickdotname_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-20T18:00:00-05:00"
         }
       ],
       "captions": {
         "instagram": "watch the freeze twice. one of them keeps going\nWon't Be the Same Again – @close__quarters · EDUCATION out now #newmusic #jam #rhythm #indiemusic #animation\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
