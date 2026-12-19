@@ -545,6 +545,19 @@ SOLO = {k: '1' for k in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THR
 # by the song's Drums + Bass + Other stems over the same stretch (the renderer's own window, from its plan), levelled.
 # Styles that speak over the music keep their own mix.
 SPEAKS = {'tripintro', 'lowpoly', 'zd'}
+# 2026-12-19: styles that make their own sound, whatever their target says. stare is ALWAYS instrumental (its renderer
+# mixes the stems itself, drums held low until the switch: the page's stare winner sat on a calm continuous sound, its
+# losers had a rap vocal under "hold still"), so the vocals/instrumental dice below never touch it.
+OWN_SOUND = {'stare'}
+# Styles whose on-screen wording turns with each video instead of being learned: the renderer gets CQ_TURN (how many
+# videos of the style the account has made, tonight's included) and takes the next line of its bank, so a headline
+# comes round again only after every other one has been out (hue's question and payoff, stare's instruction).
+TURNS = {'hue', 'stare'}
+
+
+def turn_env(style, made, tonight):
+    """{'CQ_TURN': n} for a style whose lines turn: n counts the account's videos of the style so far."""
+    return {'CQ_TURN': str(int(made) + int(tonight))} if style in TURNS else {}
 
 
 def instrumental(out, song_dir):
@@ -565,7 +578,8 @@ def instrumental(out, song_dir):
 
 
 # Styles that already put the song on screen at the end (or all through): end_credit leaves them alone.
-OWN_CREDIT = {'feel', 'bassspot', 'memory', 'lowpoly', 'cs', 'breakdown', 'cutout', 'lyric', 'type', 'mv'}
+# stare (2026-12-19): the card's band (y 36-56 %) would sit on the dot for the last 2.2 s, right where the afterimage is.
+OWN_CREDIT = {'feel', 'bassspot', 'memory', 'lowpoly', 'cs', 'breakdown', 'cutout', 'lyric', 'type', 'mv', 'stare', 'hue'}   # hue (Dylan 2026-12-19): the card covered its payoff
 
 
 def end_credit(out, song_dir, seed, forced=None):
@@ -610,6 +624,9 @@ def vocal_or_not(out, song_dir, seed, forced=None):
     "way better"). So `audio: instrumental` is now an experiment, not a rule: one video in four loses the vocal, and the
     choice is recorded as the knob `audio` (vocals | instrumental) so learn.py can settle it from the posts."""
     import random as _r
+    try:                                                         # a narrated clip (hue's `voice` knob) keeps its own mix
+        if (json.load(open(out[:-4] + '.json')).get('knobs') or {}).get('voice') == 'on': return
+    except (OSError, ValueError): pass
     pick = (forced or {}).get('audio') or _r.Random('audio:%s' % seed).choice(['vocals', 'vocals', 'vocals', 'instrumental'])
     done = pick == 'instrumental' and instrumental(out, song_dir)
     meta = out[:-4] + '.json'
@@ -648,7 +665,7 @@ def render(job, solo=False):
     if r.returncode == SKIP:                       # the renderer judged the stretch unusable (a ball with nothing to hit): not a failure
         print('skip ' + os.path.basename(out) + '  ' + (r.stdout.strip().splitlines() or [''])[-1], flush=True); return None
     if os.path.exists(out[:-4] + '.wav'): os.remove(out[:-4] + '.wav')
-    if ok and env.get('CQ_AUDIO') == 'instrumental': vocal_or_not(out, song_dir, seed, kn)
+    if ok and env.get('CQ_AUDIO') == 'instrumental' and style not in OWN_SOUND: vocal_or_not(out, song_dir, seed, kn)
     if ok and style not in OWN_CREDIT: end_credit(out, song_dir, seed, kn)
     sig = {-9: 'killed: out of memory?', -11: 'crashed: segmentation fault', -6: 'aborted'}.get(r.returncode, 'signal %d' % -r.returncode if r.returncode < 0 else '')
     why = '' if ok else '\n   exit %s%s  knobs %s %s\n%s' % (r.returncode, ' (%s)' % sig if sig else '', json.dumps(kn), json.dumps(extra), (r.stderr.strip()[:2000] if r.returncode < 0 else (r.stderr.strip() or r.stdout.strip())[-600:]))
@@ -805,6 +822,7 @@ def run_target(t):
         kn, extra, how = choose(style, menu, L, seed, frozen_for(style, t, today), odds=(rec.get('odds') or {}).get(style))
         extra = dict(extra, CQ_USED=used_path)
         if t.get('audio') == 'instrumental' and style not in SPEAKS: extra = dict(extra, CQ_AUDIO='instrumental')
+        extra = dict(extra, **turn_env(style, sum(1 for e in rec.get('nightly', []) if e.get('style') == style), len(jobs)))
         sub = SUBJECT.get(style)
         past = [(e.get('knobs') or {}).get(sub) for e in rec.get('nightly', []) if e.get('style') == style]
         window = window_of(t, menu, L, sub)                      # never so wide that nothing is left fresh for a whole night
