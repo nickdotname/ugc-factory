@@ -75,13 +75,15 @@ class GitVcs(Vcs):
         self._push = push
         self._sleep = sleep
 
-    def _git(self, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+    def _git(
+        self, *args: str, check: bool = True, timeout: float = 120
+    ) -> subprocess.CompletedProcess[str]:
         proc = subprocess.run(
             ["git", *args],
             cwd=str(self._root),
             capture_output=True,
             text=True,
-            timeout=120,
+            timeout=timeout,
             check=False,
         )
         if check and proc.returncode != 0:
@@ -115,16 +117,38 @@ class GitVcs(Vcs):
         self._log.info("vcs_committed", message=message, files=len(paths))
         return True
 
-    def sync(self) -> None:
+    def sync(self, attempts: int = 3, timeout: float = 60) -> None:
+        """Bring the working copy up to date before a run reads the queue.
+
+        A pull that hangs (GitHub slow to answer, seen most nights in Dec 2026
+        and not only while merges land) is killed after ``timeout`` seconds and
+        tried again, instead of crashing the run with a TimeoutExpired that the
+        workflow reports as "publishing to Instagram is failing".
+        """
         if not self._push:
             return
-        pull = self._git("pull", "--rebase", "--autostash", check=False)
-        if pull.returncode != 0:
-            self._git("rebase", "--abort", check=False)
-            raise VcsError(
-                f"could not bring the working copy up to date: "
-                f"{(pull.stderr or pull.stdout)[-300:]}"
-            )
+        for attempt in range(1, attempts + 1):
+            try:
+                pull = self._git(
+                    "pull", "--rebase", "--autostash", check=False, timeout=timeout
+                )
+            except subprocess.TimeoutExpired:
+                self._log.warning("vcs_sync_timeout", attempt=attempt, timeout=timeout)
+                self._git("rebase", "--abort", check=False)
+                if attempt < attempts:
+                    self._sleep(2.0 * attempt + random.random())
+                continue
+            if pull.returncode != 0:
+                self._git("rebase", "--abort", check=False)
+                raise VcsError(
+                    f"could not bring the working copy up to date: "
+                    f"{(pull.stderr or pull.stdout)[-300:]}"
+                )
+            return
+        raise VcsError(
+            f"could not bring the working copy up to date: git pull timed out "
+            f"{attempts}x after {timeout:.0f} s"
+        )
 
     def record(self, paths: Sequence[Path], message: str, attempts: int = 5) -> bool:
         """Commit a fact that has already happened, so it cannot be refused.

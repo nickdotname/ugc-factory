@@ -428,3 +428,10 @@ publish.yml starts studio, render, topup and metrics from the run in the first 5
 at 21:35 and started nothing, so that slot's metrics never ran (the same delay at 06:45 or 08:30 would skip the night's
 studio or render). The run now notes its start time in its first step and the slot is taken from that. (The 18:30 slot
 was lost the other way: the dispatch got `API rate limit exceeded for installation` five times; see "Parallel studio runs".)
+
+## The publisher's opening `git pull` hung and crashed the run (2026-12-19)
+`GitVcs.sync()` pulls before a publish run reads the outbox. From 2026-12-18 23:40 the pull often hung until its
+120 s timeout, and `subprocess.TimeoutExpired` crashed the run, which then sent the "publishing to Instagram is failing.
+Usually an expired token." alert though Instagram and the token were fine (eleven runs while merges landed, then four
+more on a quiet morning, 04:55 to 07:35). Each post went out 5-10 min late on the next run, none missed. Now `sync()`
+kills a hung pull after 60 s and tries up to 3 times; if all three hang it raises a plain VcsError.

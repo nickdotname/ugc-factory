@@ -80,3 +80,35 @@ def test_a_result_lands_even_when_the_same_file_changed_first(tmp_path):
     assert json.loads((a / "outbox" / "two.json").read_text()) == {"id": "two", "status": "published", "media_id": "m3"}
     assert json.loads((a / "outbox" / "one.json").read_text())["status"] == "published"
     assert git(b, "status", "--porcelain").strip() == ""
+
+
+def test_a_hung_pull_is_retried_not_crashed(tmp_path, monkeypatch):
+    a, b = repos(tmp_path)
+    vcs(a).commit([write(a, "one", status="published", media_id="m1")], "publish one")
+    real = subprocess.run
+    hung = {"n": 0}
+
+    def flaky(cmd, *args, **kwargs):
+        if cmd[:2] == ["git", "pull"] and hung["n"] < 2:
+            hung["n"] += 1
+            raise subprocess.TimeoutExpired(cmd, kwargs.get("timeout"))
+        return real(cmd, *args, **kwargs)
+
+    monkeypatch.setattr(subprocess, "run", flaky)
+    vcs(b).sync()
+    assert hung["n"] == 2
+    assert json.loads((b / "outbox" / "one.json").read_text())["status"] == "published"
+
+
+def test_a_pull_that_never_answers_is_a_vcs_error(tmp_path, monkeypatch):
+    a, b = repos(tmp_path)
+    real = subprocess.run
+
+    def hang(cmd, *args, **kwargs):
+        if cmd[:2] == ["git", "pull"]:
+            raise subprocess.TimeoutExpired(cmd, kwargs.get("timeout"))
+        return real(cmd, *args, **kwargs)
+
+    monkeypatch.setattr(subprocess, "run", hang)
+    with pytest.raises(VcsError, match="timed out 3x"):
+        vcs(b).sync()
