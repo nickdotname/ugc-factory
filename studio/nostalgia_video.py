@@ -53,6 +53,7 @@ def main():
         shots[-1]['text'] = S['end'][0]
         sp = dict(mode='dayarc', title=S['title'], date=DATES.get(sid, 'AUG 31 2003'), shots=shots)
     sp['dur'] = T[-1]; sp['song'] = meta.get('title', '') if K.pick('credit', ['end', 'none'], rng) == 'end' else ''
+    sp['duo'] = K.pick('duo', ['santa', 'elf', 'santa', 'elf', 'none'], rng)   # studio/duo.py: the kid is one of the network's two characters
     tmp = tempfile.mkdtemp(prefix='nos-'); vid = os.path.join(tmp, 'v.mp4'); sp['out'] = vid
     sj = os.path.join(tmp, 'v.json'); json.dump(sp, open(sj, 'w'), ensure_ascii=False)
     env = dict(os.environ)
