@@ -122,7 +122,7 @@ funnel:
 
 selection:
   dedupe_on: [hook, caption]
-  caption_cooldown_days: 0
+  caption_cooldown_days: 60      # 2026-12-18 Muse audit: a reused line did 7-70x worse; held back 60 days, LRU after that
   hook_cooldown_days: 0
   min_runway_days: 7
   performance_weight: 0.5

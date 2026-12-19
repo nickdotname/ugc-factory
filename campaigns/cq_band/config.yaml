@@ -55,7 +55,7 @@ accounts:
   names: [close_quarters_ig]
 
 posting:
-  posts_per_day: 4 # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-15: + the breakdown (lofi 1, cover_band 1, breakdown 1). 2026-12-08 (Dylan, after the samples): + 1 ASCII cover-art trial reel a day (cover_band). 1 from the 2026-12-06 review: every style ~110 views; one automated post a day (Dylan adds filmed posts). 4 until 12-06: lofi 1 + cutout 1 + cursor 1 + mv 1 a day (2026-11-28 review; mv posts as trial reels); 3 from 11-26, 8 before
+  posts_per_day: 1 # 2026-12-18 Muse audit (Dylan approved): 4-5 a day of near-identical posts competed with each other; one a day, the cutout. 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-15: + the breakdown (lofi 1, cover_band 1, breakdown 1). 2026-12-08 (Dylan, after the samples): + 1 ASCII cover-art trial reel a day (cover_band). 1 from the 2026-12-06 review: every style ~110 views; one automated post a day (Dylan adds filmed posts). 4 until 12-06: lofi 1 + cutout 1 + cursor 1 + mv 1 a day (2026-11-28 review; mv posts as trial reels); 3 from 11-26, 8 before
   cover_at_sec: 0          # the grid cover: frame 0 is a face by design (docs/brain/styles.md, band styles); the auto pick (src/cover.py) is for the niche pages
   start_hour: 12           # 9 until 2026-12-16: the 9 am slot's trials got a median 63 views against 108-117 later (n=11; docs/brain/reviews/2026-12-16-trials.md)
   end_hour: 23
@@ -164,10 +164,10 @@ selection:
   # 2026-12-06 (1 a day): the day is lofi, the band's own dance footage (studio makes one a night). When lofi is short,
   # the slot falls to the cursor/cutout/mv stock already made (keep_stock in studio/nightly.yaml); band stays out.
   # Was {lofi: 1, cutout: 1, cursor: 1, mv: 1} from 2026-11-28.
-  style_quota: {sides: 1, lofi: 1, cover_band: 1, breakdown: 1}     # cover_band on since 2026-12-08 (trial reels: plan.trial)
+  style_quota: {cutout: 1}     # cover_band on since 2026-12-08 (trial reels: plan.trial)
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
-  caption_cooldown_days: 0
+  caption_cooldown_days: 60      # 2026-12-18 Muse audit: a reused line did 7-70x worse; held back 60 days, LRU after that
   hook_cooldown_days: 4      # a video is not posted again for four days; raise as the library grows
   min_runway_days: 7
   performance_weight: 0.5

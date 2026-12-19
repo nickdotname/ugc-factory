@@ -147,7 +147,7 @@ funnel:
 
 selection:
   dedupe_on: [hook, music, caption]
-  caption_cooldown_days: 0
+  caption_cooldown_days: 60      # 2026-12-18 Muse audit: a reused line did 7-70x worse; held back 60 days, LRU after that
   # A clip rests 21 days on the account, across EVERY song: the six songs share
   # one pool of clips (shared_videos), and until 2026-11-24 each song kept its own
   # cooldown, so hook_05 went out 11 times in a week, three times in one day.

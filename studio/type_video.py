@@ -44,13 +44,14 @@ LINE_CONF = 0.5          # a line the aligner was less sure of than this is not 
 SPLIT_GAP = 1.6          # seconds between two words of one line that split it in two
 LEAD = 0.04              # words ink this much before they are sung: late reads as wrong, early does not
 
-STOCKS = {               # paper, main ink, spot ink
-    'riso':   ((244, 239, 227), (22, 50, 140), (255, 72, 150)),
-    'kraft':  ((206, 178, 136), (30, 24, 20), (214, 48, 28)),
-    'night':  ((17, 17, 21), (240, 236, 226), (196, 255, 36)),
-    'mint':   ((192, 229, 210), (22, 34, 60), (255, 98, 48)),
-    'news':   ((233, 230, 223), (16, 16, 16), (212, 34, 34)),
+STOCKS = {               # field, main ink, spot ink. 2026-12-18 Muse audit (the.loose.change): the saturated lyric field
+    # won (257 views) and the muted paper stocks lost (9); paper stocks (riso, kraft, news, mint) are retired.
     'hazard': ((255, 210, 0), (18, 18, 18), (226, 0, 108)),
+    'flame':  ((255, 84, 18), (16, 12, 10), (255, 236, 90)),
+    'violet': ((112, 36, 232), (250, 246, 238), (255, 214, 0)),
+    'magenta': ((236, 18, 130), (255, 248, 240), (20, 20, 24)),
+    'lime':   ((168, 255, 36), (16, 16, 18), (120, 30, 230)),
+    'night':  ((17, 17, 21), (240, 236, 226), (196, 255, 36)),
 }
 # file, variation axes (in the font's own order), whether the face is set in capitals
 FACES = {
@@ -389,10 +390,7 @@ class Video:
         """A typeset header (the album, the track's number, the song's clock) and the credit: real numbers only."""
         col = tuple(int(c) for c in ink)
         tr, tot = self.song.get('track'), self.song.get('tracks_total') or 15
-        d.text((SAFE_L, SAFE_T - 14), ('EDUCATION  %02d/%02d' % (tr, tot)) if tr else 'EDUCATION', font=self.f_mono, fill=col, anchor='ls')
-        m, s = divmod(max(0.0, T), 60)
-        d.text((SAFE_R, SAFE_T - 14), '%d:%04.1f' % (m, s), font=self.f_mono, fill=col, anchor='rs')
-        d.line([(SAFE_L, SAFE_T), (SAFE_R, SAFE_T)], fill=col, width=3)
+        # (the album/track header and the running clock are gone: Muse audit 2026-12-18, metadata-led frames lost)
         d.line([(SAFE_L, SAFE_B - 6), (SAFE_R, SAFE_B - 6)], fill=col, width=3)
         d.text((SAFE_L, SAFE_B + 34), '♪ %s — %s' % (self.title.lower(), self.artist.lower()), font=self.f_credit, fill=col, anchor='ls')
 

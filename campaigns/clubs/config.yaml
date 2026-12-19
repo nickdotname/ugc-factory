@@ -88,7 +88,7 @@ selection:
   # Hook cooldown 0 does not mean hooks repeat back to back; full-tuple dedupe
   # still applies. It means the selector will not additionally space them out.
   # Raise both as the hook library grows.
-  caption_cooldown_days: 2
+  caption_cooldown_days: 60      # 2026-12-18 Muse audit: a reused line did 7-70x worse; held back 60 days, LRU after that
   hook_cooldown_days: 0
   min_runway_days: 90         # preflight fails under this many days of combos
 

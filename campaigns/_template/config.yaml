@@ -58,7 +58,7 @@ composition:
 
 selection:
   dedupe_on: [hook, body, music, caption]
-  caption_cooldown_days: 14
+  caption_cooldown_days: 60      # 2026-12-18 Muse audit: a reused line did 7-70x worse; held back 60 days, LRU after that
   hook_cooldown_days: 3
   # auto_fill: false          # post ONLY what lineup.yaml spells out
 
