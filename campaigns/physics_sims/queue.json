@@ -382,9 +382,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2ac7a461-8b85-41e3-b8b9-c0d25573aa7a",
           "last_error": null,
           "scheduled_for": "2026-12-19T17:55:00-05:00"
         }
@@ -393,7 +393,7 @@
         "instagram": "every collision is in the song\n🎧 Hair of the Dog – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Hair of the Dog: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
