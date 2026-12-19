@@ -744,9 +744,17 @@ targets:
   - campaign: lowpoly_stories     # @what.if.town
     style: lowpoly
     trial_share: 0.5          # 2026-12-16: what.if.town has trial reels (200 followers); half the stories go to non-followers first
-    per_night: 3              # 2 until 2026-12-19 (the planet slot comes back to stories)
+    per_night: 1              # 2026-12-19: 2 of the 3 slots go to the rebuilt `blox` stories below; 3 until then
     join: 12
     retire: {voice: ['off']}       # 2026-12-02 Dylan: every what.if.town video has the voice-over (a night without the narrator books none)
+  - campaign: lowpoly_stories     # @what.if.town, rebuilt 2026-12-19 (studio/blox_video.py): 'in this town' stories in a Roblox-like world,
+    style: blox                   # narrated by Red, Blue in his own voice, one caption word at a time. Dylan on the old look: "not nearly
+    # high quality enough"; on these samples: "very good ... more than ready to be posted to Instagram". Seven stories on
+    # day one (SUBJECT story: none twice in a row while others are fresh); more are added to STORIES as they are written.
+    trial_share: 0.5
+    per_night: 2              # ~25 min of software GL each at 0.75 scale; the old low-poly look keeps one slot until the story bank is deeper
+    join: 36                  # the renderer sets its own length (26-33 s) from where its window starts
+    retire: {voice: ['off']}  # no narrator, no video
   - campaign: lowpoly_stories     # @what.if.town, 2026-12-14 (after a reel Dylan sent): "choose a planet", then one tiny low-poly world and its
     style: planet                 # creatures up close (studio/planet_video.py, studio/planet/world.py and scenes.py; Cycles at 270 x 480, hard pixels)
     trial: true                   # 2026-12-15: trial lane (a new format goes to non-followers first; joins the profile if it does well)

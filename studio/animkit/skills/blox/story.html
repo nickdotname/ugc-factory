@@ -37,7 +37,7 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import { BokehPass } from "three/addons/postprocessing/BokehPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 const SPEC = __SPEC__;
-const W = 1080, H = 1920;
+const SC = SPEC.scale || 1, W = Math.round(1080 * SC), H = Math.round(1920 * SC);   // the 3D picture is drawn at SC and stretched by CSS (the words stay full size): software GL pays per pixel
 let seed = SPEC.seed || 7;
 const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const rr = (a, b) => a + rnd() * (b - a);
@@ -146,14 +146,14 @@ addSet('town', 0, (g) => {
   const gr = new THREE.Mesh(new THREE.PlaneGeometry(220, 220), M('#8a9a5c', { map: grassT })); gr.rotation.x = -Math.PI / 2; gr.receiveShadow = true; g.add(gr);
   const path = new THREE.Mesh(new THREE.PlaneGeometry(7, 220), M('#b9a98c', { map: plaster('#b9a98c', 6) })); path.rotation.x = -Math.PI / 2; path.position.set(0, .01, -40); path.receiveShadow = true; g.add(path);
   let k = 0; for (let z = -8; z > -90; z -= 13) { house(g, -10, z, k, k === 2 ? 'BAKERY' : ''); k++; house(g, 10, z - 5, k); k++; }
-  for (let i = 0; i < 22; i++) tree(g, (rnd() < .5 ? -1 : 1) * rr(4.8, 7.5), rr(-90, 6), rr(.8, 1.15));
+  for (let i = 0; i < 22; i++) { const sd = rnd() < .5 ? -1 : 1; tree(g, sd * rr(4.8, 7.5), sd > 0 ? rr(-90, -8) : rr(-90, 6), rr(.8, 1.15)); }   // none on the board's side near it: one stood in front of the writing
   const wood = M('#8a5a36'); const sw = new THREE.Group(); sw.position.set(-5.5, 0, -2); g.add(sw);
   for (const x of [-3, 3]) for (const zz of [-.9, .9]) { const p = box(.3, 5.4, .3, wood, x, 2.5, zz, sw); p.rotation.x = zz > 0 ? -.18 : .18; }
   box(6.6, .35, .35, wood, 0, 5.1, 0, sw); for (const x of [-1, 1]) box(.05, 3.4, .05, M('#444'), x * .8, 3.3, 0, sw); box(2.0, .15, .8, wood, 0, 1.6, 0, sw);
   const b = board(6, 3.4, 'chalk'); const nb = new THREE.Group(); nb.position.set(4.6, 0, -1.5); nb.rotation.y = -.35; g.add(nb);
   box(.25, 5.4, .25, wood, -3.1, 2.7, 0, nb); box(.25, 5.4, .25, wood, 3.1, 2.7, 0, nb); box(6.6, 3.8, .3, wood, 0, 3.6, -.05, nb);
   const bm = new THREE.Mesh(new THREE.PlaneGeometry(6, 3.4), M('#fff', { map: b.tex, roughness: .95 })); bm.position.set(0, 3.6, .12); nb.add(bm);
-  return { board: b, sky: [0xc9dbe8, 0x1a2238], fog: [0xd8e2e6, 0x1c2336], spots: { a: V(-.95, 0, 4), b: V(.95, 0, 4.3), board: V(4.6, 3.6, -1.5), boardN: V(-6.2, -.2, 16.5), crowd: V(0, 0, -6) } };
+  return { board: b, sky: [0xc9dbe8, 0x1a2238], fog: [0xd8e2e6, 0x1c2336], spots: { a: V(-.95, 0, 4), b: V(.95, 0, 4.3), board: V(4.6, 3.6, -1.5), boardN: V(-6.6, -.2, 18.6), crowd: V(0, 0, -6) } };
 });
 addSet('bedroom', 300, (g) => {
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), M('#a77a52', { map: planks('#a77a52') })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; g.add(fl);
@@ -193,8 +193,8 @@ function framing(set, cam, who) {
   const s = SETS[set], o = V(s.x, 0, 0), A = s.spots.a.clone().add(o), B = s.spots.b.clone().add(o), mid = A.clone().add(B).multiplyScalar(.5);
   const P = who === 'blue' ? B : A;
   switch (cam) {
-    case 'close': return { from: P.clone().add(V(-.25, 2.95, 4.0)), to: P.clone().add(V(0, 2.75, 0)), push: .45, focus: 4.0, ap: .0018 };
-    case 'close2': return { from: P.clone().add(V(1.6, 2.6, 3.6)), to: P.clone().add(V(0, 2.8, 0)), push: .35, focus: 4.0, ap: .0018 };
+    case 'close': return { from: P.clone().add(V(-.25, 3.15, 5.4)), to: P.clone().add(V(0, 2.95, 0)), push: .45, focus: 5.4, ap: .0018 };
+    case 'close2': return { from: P.clone().add(V(2.0, 2.9, 4.9)), to: P.clone().add(V(0, 2.95, 0)), push: .35, focus: 5.2, ap: .0018 };
     case 'two': return { from: mid.clone().add(V(.3, 3.3, 12.5)), to: mid.clone().add(V(0, 2.2, 0)), push: .9, focus: 12.5, ap: .0008 };
     case 'top': return { from: mid.clone().add(V(7, 11, 8)), to: mid.clone().add(V(-2, .5, -2.5)), push: .6, focus: 16, ap: .0004 };
     case 'board': { const b = s.spots.board.clone().add(o), n = s.spots.boardN; return { from: b.clone().add(n), to: b, push: .3, focus: n.length(), ap: .0008 }; }
@@ -205,7 +205,7 @@ function framing(set, cam, who) {
 }
 // ---- post
 const comp = new EffectComposer(renderer); comp.setSize(W, H); comp.addPass(new RenderPass(scene, camera));
-const ao = new GTAOPass(scene, camera, W, H); ao.output = GTAOPass.OUTPUT.Default; ao.blendIntensity = .9; ao.updateGtaoMaterial({ radius: .9, distanceExponent: 1.6, thickness: 1.2, scale: 1.2, samples: 16 }); comp.addPass(ao);
+const ao = new GTAOPass(scene, camera, W, H); ao.output = GTAOPass.OUTPUT.Default; ao.blendIntensity = .9; ao.updateGtaoMaterial({ radius: .9, distanceExponent: 1.6, thickness: 1.2, scale: 1.2, samples: SC < 1 ? 10 : 16 }); comp.addPass(ao);
 comp.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), .26, .6, .9));
 const bokeh = new BokehPass(scene, camera, { focus: 10, aperture: .0008, maxblur: .006 }); comp.addPass(bokeh);
 comp.addPass(new OutputPass());
@@ -234,6 +234,7 @@ function renderAt(t) {
     if (act === 'sleep') { a.root.position.copy(s.spots.bed).add(o).add(V(0, .45, 1.4)); a.root.rotation.set(-Math.PI / 2, 0, 0); }
     if (sh.fx === 'shrink' && name === (sh.fxwho || 'red')) a.root.scale.setScalar(lerp(1, .35, smooth(0, .7, u)));
     if (sh.fx === 'grow' && name === (sh.fxwho || 'red')) a.root.scale.setScalar(lerp(1, 2.6, smooth(0, .7, u)));
+    if (sh.sz && sh.sz[name] != null) { const z = sh.sz[name]; a.root.scale.setScalar(Array.isArray(z) ? lerp(z[0], z[1], smooth(.15, .75, u)) : z); }   // sz: {red: .6} or {red: [1, .6]}: a size that lasts across shots
     a.mood(moods[name] || 'smile'); a.pose(t, act === 'sleep' ? 'idle' : act); }
   const nx = sh.extras || 0; extras.forEach((e, i) => { const on = i < nx; e.root.visible = on; if (!on) return; const crowd = (s.spots.crowd || V(0, 0, -6)).clone().add(o);
     if (sh.set === 'classroom') { e.root.position.copy(o).add(V(((i % 3) - 1) * 4, 0, -3.5 + Math.floor(i / 3) * 3.4 + 1.0)); e.root.rotation.set(0, Math.PI, 0); }
@@ -242,6 +243,8 @@ function renderAt(t) {
   falling.forEach((m, i) => { const on = sh.fx === 'fall' && i < 6 + Math.floor(u * 24); m.visible = on; if (!on) return; const ph = ((t * .9 + i * .37) % 1.6) / 1.6;
     m.position.set(o.x + (((i * 53) % 17) - 8), Math.max(.6, 26 - ph * 28), ((i * 29) % 13) - 9); m.rotation.set(t * (1 + i % 3), t * .7, i); });
   const f = framing(sh.set, sh.cam, sh.focusOn || (sh.who && sh.who.length === 1 ? sh.who[0] : 'red'));
+  if ((sh.cam === 'close' || sh.cam === 'close2') && sh.sz) { const fo = sh.focusOn || (sh.who && sh.who.length === 1 ? sh.who[0] : 'red'), z = sh.sz[fo];
+    if (z != null) { const k = Array.isArray(z) ? z[1] : z, P = cast[fo].root.position; f.from = P.clone().add(f.from.clone().sub(P).multiplyScalar(k)); f.to = P.clone().add(f.to.clone().sub(P).multiplyScalar(k)); f.focus *= k; } }
   const dir = f.to.clone().sub(f.from).normalize(), shake = sh.fx === 'shake' || sh.fx === 'fall' ? .08 : 0;
   camera.position.copy(f.from).addScaledVector(dir, f.push * smooth(0, 1, u)).add(V(Math.sin(t * 31) * shake, Math.cos(t * 27) * shake, 0));
   camera.lookAt(f.to); bokeh.uniforms.focus.value = f.focus - f.push * u; bokeh.uniforms.aperture.value = f.ap;

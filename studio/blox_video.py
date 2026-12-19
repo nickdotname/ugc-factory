@@ -63,7 +63,88 @@ STORIES = {
         ('n', "A house fell on the house.", [S('town', 'sky', fx='fall'), S('town', 'two', fx='shake', moods={'red': 'shock', 'blue': 'blank'})], {}),
         ('blue', "...bro.", [S('town', 'close', who=['blue'], focusOn='blue', moods={'blue': 'blank'}, fx='fall')], {'n': 4385}),
     ]),
-}
+    # the plant is the band he lied about; the twist is the one time the lie is true (and the song playing is "his new song")
+    'lies': dict(counter='MY HEIGHT (INCHES)', beats=[
+        ('n', "In this town, every *lie* makes you an inch shorter.",
+         [S('town', 'wide', extras=6, acts={'red': 'look'}), S('town', 'board', who=[], card='ONE LIE|ONE INCH')], {'n': 70}),
+        ('n', "I used to be tall. Then I told Blue I loved his *band*.",
+         [S('town', 'two', acts={'blue': 'talk'}, moods={'red': 'worried', 'blue': 'grin'}, sz={'red': [1, .8]})], {'n': 58}),
+        ('n', "And his haircut. And his soup.", [S('town', 'two', moods={'red': 'shock', 'blue': 'grin'}, sz={'red': [.8, .62]})], {'n': 49}),
+        ('blue', "You're the only one who's *honest* with me.", [S('town', 'close', who=['blue'], focusOn='blue', acts={'blue': 'talk'}, moods={'blue': 'smile'})], {}),
+        ('n', "He's six foot one. He has never lied. It's *annoying*.", [S('town', 'two', moods={'red': 'blank', 'blue': 'grin'}, sz={'red': .62})], {}),
+        ('n', "Last night he played me his new song.", [S('town', 'two', night=True, acts={'blue': 'talk', 'red': 'look'}, sz={'red': .62})], {}),
+        ('blue', "Tell me the *truth*.", [S('town', 'close', night=True, who=['blue'], focusOn='blue', acts={'blue': 'talk'}, moods={'blue': 'worried'})], {}),
+        ('n', "I checked my legs. I had maybe *one* lie left.", [S('town', 'close', night=True, who=['red'], moods={'red': 'worried'}, sz={'red': .62})], {}),
+        ('red', "It's the *best* thing I've ever heard.", [S('town', 'close2', night=True, who=['red'], acts={'red': 'talk'}, moods={'red': 'worried'}, sz={'red': .62})], {}),
+        ('n', "I didn't shrink.", [S('town', 'two', night=True, moods={'red': 'shock', 'blue': 'grin'}, acts={'blue': 'cheer'}, sz={'red': .62})], {'n': 49}),
+        ('n', "It was actually *good*. Now he plays it every single day.",
+         [S('town', 'wide', extras=4, crowdact='cheer', acts={'blue': 'cheer', 'red': 'down'}, moods={'blue': 'grin', 'red': 'blank'}, sz={'red': .62}),
+          S('town', 'close', who=['red'], moods={'red': 'blank'}, sz={'red': .62})], {}),
+    ]),
+    # the cost of being loved lands on the top bunk; the twist is that the insult is the kind thing
+    'grow': dict(counter="BLUE'S HEIGHT (FEET)", beats=[
+        ('n', "In this town, every *compliment* makes you grow.",
+         [S('town', 'wide', extras=6, crowdact='wave', acts={'blue': 'wave'}), S('town', 'board', who=[], card='BE NICE|GET BIG')], {'n': 6}),
+        ('n', "And everyone loves my brother Blue.", [S('town', 'two', extras=4, crowdact='cheer', moods={'blue': 'grin'}, sz={'blue': [1, 1.5]})], {'n': 9}),
+        ('n', "Nice hat. Great guy. *Love* that guy.", [S('town', 'wide', extras=6, crowdact='cheer', moods={'blue': 'worried', 'red': 'shock'}, sz={'blue': [1.5, 2.1]})], {'n': 14}),
+        ('n', "He stopped fitting in the classroom.", [S('classroom', 'board', who=[], extras=6, card='BLUE: PLEASE|SIT OUTSIDE')], {}),
+        ('n', "Then in our *room*.", [S('bedroom', 'bed', night=True, who=['red'], acts={'red': 'sleep'}, moods={'red': 'sad'})], {}),
+        ('blue', "I miss the top *bunk*.", [S('town', 'close', who=['blue'], focusOn='blue', acts={'blue': 'talk'}, moods={'blue': 'sad'}, sz={'blue': 2.1})], {}),
+        ('n', "So I did the only thing a brother can do.", [S('town', 'close', who=['red'], moods={'red': 'blank'})], {}),
+        ('red', "Your hat is *stupid*.", [S('town', 'two', acts={'red': 'point'}, moods={'red': 'blank', 'blue': 'shock'}, sz={'blue': [2.1, 1.6]})], {'n': 10}),
+        ('red', "You snore. Your band is *mid*.", [S('town', 'two', acts={'red': 'talk'}, moods={'red': 'blank', 'blue': 'shock'}, sz={'blue': [1.6, 1]})], {'n': 6}),
+        ('blue', "...thank you.", [S('town', 'close', who=['blue'], focusOn='blue', acts={'blue': 'talk'}, moods={'blue': 'smile'})], {}),
+        ('n', "He's home now. I insult him every morning. It's how we say *I love you*.",
+         [S('bedroom', 'bed', night=True, acts={'blue': 'sleep', 'red': 'talk'}, moods={'blue': 'smile'}), S('bedroom', 'top', night=True, acts={'blue': 'sleep', 'red': 'talk'})], {}),
+    ]),
+    # the plant is "bro"; the twist is how he gets the one name right
+    'names': dict(counter='PEOPLE IN TOWN', beats=[
+        ('n', "In this town, if you forget someone's *name*, they vanish.",
+         [S('town', 'wide', extras=6, acts={'red': 'look'}), S('town', 'board', who=[], card='REMEMBER|EVERYONE')], {'n': 412}),
+        ('n', "I am *terrible* with names.", [S('town', 'close', who=['red'], moods={'red': 'worried'})], {}),
+        ('n', "The mailman. My dentist. A whole *choir*.", [S('town', 'wide', extras=2, crowdact='run', crowdmood='shock', moods={'red': 'shock', 'blue': 'worried'})], {'n': 371}),
+        ('n', "So I call everybody the same thing.", [S('town', 'two', acts={'red': 'wave'}, moods={'red': 'grin'})], {}),
+        ('red', "Hey... *bro*.", [S('town', 'close2', who=['red'], acts={'red': 'talk'}, moods={'red': 'grin'})], {}),
+        ('n', "It works. Nobody vanishes if you never try.", [S('classroom', 'board', who=[], card='NAMES RED|KNOWS: 0')], {}),
+        ('n', "Then one day Blue stopped walking.", [S('town', 'two', acts={'blue': 'look'}, moods={'blue': 'blank', 'red': 'smile'})], {}),
+        ('blue', "Say my *name*.", [S('town', 'close', who=['blue'], focusOn='blue', acts={'blue': 'talk'}, moods={'blue': 'worried'})], {}),
+        ('n', "Twelve years. Same room. I had *nothing*.", [S('town', 'close', who=['red'], moods={'red': 'shock'})], {}),
+        ('red', "...*Blue*?", [S('town', 'close2', who=['red'], acts={'red': 'talk'}, moods={'red': 'worried'})], {}),
+        ('n', "He didn't vanish.", [S('town', 'two', moods={'red': 'shock', 'blue': 'blank'})], {'n': 371}),
+        ('blue', "You just read my *shirt*.", [S('town', 'close', who=['blue'], focusOn='blue', acts={'blue': 'talk'}, moods={'blue': 'blank'})], {}),
+        ('n', "It still counts. I checked.", [S('town', 'board', who=[], card='READING|THE SHIRT|COUNTS')], {}),
+    ]),
+    # the plant is the sleep-talking; the twist is what he said the one night nobody was listening
+    'sleep': dict(counter='NIGHTS I STAYED UP', beats=[
+        ('n', "In this town, whatever you say in your *sleep* comes true by morning.",
+         [S('town', 'wide', night=True, acts={'red': 'look'}), S('town', 'board', night=True, who=[], card='SLEEP|QUIETLY')], {'n': 0}),
+        ('n', "My brother Blue *talks* in his sleep.", [S('bedroom', 'bed', night=True, acts={'blue': 'sleep', 'red': 'look'}, moods={'red': 'worried'})], {}),
+        ('blue', "...pianos...", [S('bedroom', 'top', night=True, acts={'blue': 'sleep', 'red': 'look'}, moods={'red': 'shock'})], {}),
+        ('n', "Tuesday, it rained *pianos*.", [S('town', 'sky', fx='fall', extras=6, crowdact='run', crowdmood='shock')], {}),
+        ('n', "So every night I stay up, and I *undo* it.", [S('bedroom', 'bed', night=True, acts={'blue': 'sleep', 'red': 'talk'}, moods={'red': 'worried'})], {'n': 1}),
+        ('red', "No pianos. No sharks. No *Mondays*.", [S('bedroom', 'close2', night=True, who=['red'], acts={'red': 'talk'}, moods={'red': 'worried'})], {'n': 87}),
+        ('n', "Two hundred nights. I have not slept.", [S('classroom', 'two', acts={'red': 'down', 'blue': 'look'}, moods={'red': 'blank', 'blue': 'worried'})], {'n': 200}),
+        ('n', "Last night I closed my eyes for *one* second.", [S('bedroom', 'bed', night=True, who=['red'], acts={'red': 'sleep'}, moods={'red': 'blank'})], {}),
+        ('n', "Morning. I ran outside.", [S('town', 'wide', acts={'red': 'run'}, moods={'red': 'shock'}, who=['red'])], {}),
+        ('n', "Nothing. No pianos. Just *quiet*.", [S('town', 'two', moods={'red': 'shock', 'blue': 'smile'})], {}),
+        ('n', "So I asked what he said.", [S('town', 'close', who=['red'], moods={'red': 'worried'})], {}),
+        ('blue', "...let Red... *sleep*.", [S('bedroom', 'top', night=True, who=['blue'], acts={'blue': 'sleep'}, moods={'blue': 'smile'})], {}),
+    ]),
+    # the plant is the soup; the twist is why future him sent the warning
+    'soup': dict(counter=None, beats=[
+        ('n', "In this town, everyone gets *one* text from their future self.",
+         [S('town', 'wide', extras=6, acts={'red': 'look'}), S('town', 'board', who=[], card='ONE TEXT|PER LIFE')], {}),
+        ('n', "Mine said: do not eat the *soup*.", [S('classroom', 'board', who=[], card='DO NOT|EAT THE|SOUP')], {}),
+        ('n', "So for nine years, no soup. Not once.", [S('town', 'close', who=['red'], moods={'red': 'blank'})], {}),
+        ('n', "Then Blue cooked for my birthday.", [S('town', 'two', acts={'blue': 'cheer'}, moods={'blue': 'grin', 'red': 'worried'})], {}),
+        ('blue', "I made *soup*.", [S('town', 'close', who=['blue'], focusOn='blue', acts={'blue': 'talk'}, moods={'blue': 'grin'})], {}),
+        ('n', "He looked so proud. Then he showed me *his* text.",
+         [S('town', 'two', acts={'blue': 'point'}, moods={'blue': 'grin', 'red': 'worried'}), S('classroom', 'board', who=[], card='HE EATS IT|ANYWAY')], {}),
+        ('n', "So I ate it.", [S('town', 'close2', who=['red'], moods={'red': 'shock'})], {}),
+        ('n', "I was sick for a *week*.", [S('bedroom', 'bed', night=True, who=['red'], acts={'red': 'sleep'}, moods={'red': 'sad'})], {}),
+        ('n', "No school. No chores. Blue read to me every night.", [S('bedroom', 'bed', night=True, acts={'red': 'sleep', 'blue': 'talk'}, moods={'red': 'smile'})], {}),
+        ('n', "Future me wasn't warning me. He was *jealous*.", [S('bedroom', 'top', night=True, acts={'red': 'sleep', 'blue': 'talk'}, moods={'red': 'grin'})], {}),
+    ]),}
 
 
 def clean(text): return text.replace('*', '')
@@ -116,7 +197,7 @@ def main():
             if os.environ.get('CQ_NEED_VOICE'): sys.exit('blox: no voice (%s)' % exc)
             print('blox: no voice (%s): a silent preview' % exc, file=sys.stderr); K.CHOSEN['voice'] = 'off'
     sp, voices = build(story, tmp, speak)
-    sp['seed'] = seed; sp['credit'] = '\u266a %s \u2014 %s' % (song.get('title', ''), song.get('artist', 'Close Quarters'))
+    sp['seed'] = seed; sp['scale'] = float(os.environ.get('CQ_BLOX_SCALE') or 0.75); sp['credit'] = '\u266a %s \u2014 %s' % (song.get('title', ''), song.get('artist', 'Close Quarters'))
     vid = os.path.join(tmp, 'v.mp4'); sp['out'] = vid; sj = os.path.join(tmp, 'v.json'); json.dump(sp, open(sj, 'w'), ensure_ascii=False)
     env = dict(os.environ)
     if not env.get('HYPERFRAMES_BROWSER_PATH') and shutil.which('google-chrome'): env['HYPERFRAMES_BROWSER_PATH'] = shutil.which('google-chrome')
