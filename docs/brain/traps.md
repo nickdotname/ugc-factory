@@ -421,3 +421,10 @@ most ~6 pages at a time, and remember `--count` also makes a page's paused and z
   from GitHub); the first runner render (2026-12-17) failed with FileNotFoundError base.obj. postcard_render.py now
   pulls it when missing.
 - 2026-12-17: one nyc `postcard` video took 67 min on the Actions runner (540x960, 12 samples, ~170 frames). Dropped to 432x768 at 8 samples (the pixel look hides it). If the night still runs long, cache rendered moments instead of rendering every one per video.
+
+## The daily-jobs clock read the time when its step ran, not when the run started (2026-12-18)
+publish.yml starts studio, render, topup and metrics from the run in the first 5 minutes of each quarter-hour. It read
+`date` at that step, after publishing, replies and the dashboard refresh: on 2026-12-18 the 21:30 run reached the step
+at 21:35 and started nothing, so that slot's metrics never ran (the same delay at 06:45 or 08:30 would skip the night's
+studio or render). The run now notes its start time in its first step and the slot is taken from that. (The 18:30 slot
+was lost the other way: the dispatch got `API rate limit exceeded for installation` five times; see "Parallel studio runs".)
