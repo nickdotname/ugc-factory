@@ -1056,18 +1056,18 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-19T21:38:00-05:00"
         }
       ],
       "captions": {
         "instagram": "code with gravity, in ASCII\nthe heap at the bottom is the source, in the order it fell\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
