@@ -2905,7 +2905,7 @@ def _trial_lanes(campaign: str) -> dict[str, Any]:
 #: Knobs a style bank can be split by: `captions/<style>-<value>.txt` beats `captions/<style>.txt` for a clip whose
 #: recipe has that value. earth.data.live posted "this many things are orbiting us" on an earthquake video and "the
 #: dots are real flights" on quakes (2026-11-29 review): one style, four pictures.
-BANK_KNOBS = ("scene", "field")      # field: psy-mandala / psy-pour (2026-12-02)
+BANK_KNOBS = ("scene", "field", "length")      # field: psy-mandala / psy-pour (2026-12-02); length: reveal-long (2026-12-19: its lines promise what only the long video shows)
 
 
 def _clip_banks(config: CampaignConfig, campaign_dir: Path) -> dict[str, dict[str, str]]:

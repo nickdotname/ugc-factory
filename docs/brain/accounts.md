@@ -94,3 +94,5 @@ through connect.closequarters.vip (tester invite + "Continue with Instagram"), I
   formats: **eye.trick.lab → campaign stare_lab** (stare-at-the-dot illusions, studio/stare_video.py) and
   **fourier.reveal → campaign circle_atlas** (countries drawn by Fourier circles, studio/reveal_video.py). eye_tricks
   and fourier_reveal are paused.
+- 2026-12-19: fourier.reveal's lead format (`reveal`) has a long variant, 3 in 4 videos: 30-45 s, circles doubling 1 to
+  256, ghost outline, error %, a series number; US states join the countries; no subject twice in 60 days ([[styles]]).
