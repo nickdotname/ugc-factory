@@ -716,7 +716,7 @@ targets:
   - campaign: lowpoly_stories     # @what.if.town
     style: lowpoly
     trial_share: 0.5          # 2026-12-16: what.if.town has trial reels (200 followers); half the stories go to non-followers first
-    per_night: 2
+    per_night: 3              # 2 until 2026-12-19 (the planet slot comes back to stories)
     join: 12
     retire: {voice: ['off']}       # 2026-12-02 Dylan: every what.if.town video has the voice-over (a night without the narrator books none)
   - campaign: lowpoly_stories     # @what.if.town, 2026-12-14 (after a reel Dylan sent): "choose a planet", then one tiny low-poly world and its
@@ -724,7 +724,7 @@ targets:
     trial: true                   # 2026-12-15: trial lane (a new format goes to non-followers first; joins the profile if it does well)
     # 2026-12-15: live (Dylan saw the samples: "that one planet looks great", then "I want to start getting these new
     # styles up and live": the illusion, planets). One a night beside the two stories; style_quota {lowpoly: 2, planet: 1}.
-    per_night: 1
+    per_night: 0                  # 2026-12-19 Muse what.if.town overhaul: tiny-planet tours are the page's worst (median 119 views, 61-80% skip; scored 1/10 and 2/10); retired, the slot to stories
     join: 26                      # 15 until 2026-12-16: the story now visits all four worlds (~24 s)
   - campaign: notes_college     # @dining.hall.philosopher
     style: notes_college
