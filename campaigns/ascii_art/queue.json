@@ -156,9 +156,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-fbacbdd8-0bc6-4f2f-902e-7bf808d122ec",
           "last_error": null,
           "scheduled_for": "2026-12-19T16:08:00-05:00"
         }
@@ -167,7 +167,7 @@
         "instagram": "every shot is struck on a kick or a snare\n🎧 Evil Close Quarters – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
