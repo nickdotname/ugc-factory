@@ -1,5 +1,6 @@
 # @eye.trick.lab: the one eye-tricks page (docs/brain/reviews/2026-11-26), three studio styles (2026-11-28: stare 2 + hue 1 a night, measure off for now):
-#   stare    illusions that happen in your own eyes after you hold them still (studio/stare_video.py): a landscape in
+#   stare    (at most ~1 in 5 of the page's posts; ~60 s or ~14 s, always instrumental, since 2026-12-19)
+#            illusions that happen in your own eyes after you hold them still (studio/stare_video.py): a landscape in
 #            opposite colours that turns grey (afterimage), a turning spiral then a still picture (motion aftereffect),
 #            and the lilac chaser. Captions: captions.txt (the shared bank).
 #   hue      one colour that looks like two, proven with hex codes read off the frame (studio/hue_video.py).
@@ -63,7 +64,7 @@ video:
   crf: 21
   preset: veryfast
   min_duration_sec: 5
-  max_duration_sec: 60
+  max_duration_sec: 75         # 60 until 2026-12-19: stare's long form runs 60-63 s (Instagram Reels take 90)
   max_file_mb: 100
 
 composition:

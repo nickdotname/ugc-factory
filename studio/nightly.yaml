@@ -246,7 +246,7 @@ targets:
     style: tripintro           # chrysanthemum breakthrough, a neon dome with jester entities). Live 2026-12-18 (Dylan: "amazing and ready to be posted").
     experiment: true
     per_night: 3   # 2026-12-18: + the visualiser slot (Muse: the sims situation is the first format with a character and a place)
-    join: 18                   # 13 until 2026-12-19: with `talk` on (3 in 4) the trip runs 16-19 s, the place's people speaking through it
+    join: 24                   # 2026-12-19: a plotted trip (talk on, 3 in 4) runs 22.5 s, up to 24 when the last line needs it (moment_video.PLOT_MAX_DUR): sober, onset, escalation, peak, comedown (Muse Story Formats); 13 before
   - campaign: psy_station     # studio/harmo_video.py: a harmonograph drawn by damped pendulums on the beat
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: harmo
@@ -766,23 +766,31 @@ targets:
     retire: {look: [asphalt], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no dark asphalt look, no beat reveal, no Remotion page)
   - campaign: circle_atlas     # @fourier.reveal (from 2026-11-26): countries drawn by Fourier circles (studio/reveal_video.py)
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
-    style: reveal              # 2026-11-27 to 2026-12-18: easy countries 6 : 1 over hard (reveal_video.py re-draws a hard pick), then 3 : 1
-    per_night: 2               # stage one is 3 circles for one bar, so the shape shows inside ~2 s
-    join: 24
+    style: reveal              # 2026-12-19: knob `length` long 3 : short 1. long = 30-45 s, circles doubling 1..256, ghost outline, error %, "No. 045"; hard subjects 3 : 1; countries and US states take turns; no subject twice in 60 days (nightly.py REPEAT_DAYS)
+    per_night: 2               # short (the format until 2026-12-19): 3 circles for one bar, ~8-12 s
+    join: 45                   # 24 until 2026-12-19. A long video needs 30-45 s; the renderer takes them from the stretch's start (reveal_video.py long_window), so a shorter stretch still makes one
   # @eye.trick.lab (from 2026-11-26) is the one eye-tricks page (docs/brain/reviews/2026-11-26). 2026-11-28: both posts so far
   # (stare, colour kind) did ~1,580 views and 9.5 s of watch, so stare takes two of the three a night; hue (the review's
   # pick of the two unproven ones) the third; measure waits until stare and hue have five posts each. posts_per_day 3.
   - campaign: stare_lab        # stare-at-the-dot illusions (studio/stare_video.py)
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: stare
-    retire: {kind: [chaser, spiral], hold: [long]}   # 2026-12-17 experiments: stare losing (198.5 vs hue 1,582.5, 0.13x, n=38); hold long n=18 median 182 against short n=15 1,371. 2026-12-06 review: chaser n=6 median 191, spiral n=5 155, against colour n=8 1,405
-    per_night: 1               # 2026-12-18 experiments: losing (198.5 vs hue 1,595, 0.16x, n=40), a slot to hue. 2 from 2026-11-28, 1 from 2026-11-27
-    join: 24
+    # 2026-12-19: rebuilt to the niche's standard (docs/brain/styles.md): knob `length` long (~60 s, weight 2) or short
+    # (~14 s, weight 1), one calm instruction, 150 px countdown, the switch on a bar line, ALWAYS instrumental (the
+    # renderer's own mix: nightly.py OWN_SOUND, so `audio:` above changes nothing for it). The old `hold` knob
+    # (8-11 s against 11-14 s; long n=18 median 182, short n=15 1,371, retired 12-17) is gone with the old layout.
+    retire: {kind: [chaser, spiral]}   # 2026-12-06 review: chaser n=6 median 191, spiral n=5 155, against colour n=8 1,405. 2026-12-17 experiments: stare losing (198.5 vs hue 1,582.5, 0.13x, n=38)
+    per_night: 1               # at most ~1 in 5 of the page's posts: 1 of 6 a night. 2026-12-18 experiments: losing (198.5 vs hue 1,595, 0.16x, n=40), a slot to hue. 2 from 2026-11-28, 1 from 2026-11-27
+    join: 64                   # 24 until 2026-12-19: the long form takes 64 s from the stretch's start (the renderer reads on past a shorter stretch)
   - campaign: stare_lab        # colour illusions proven with hex codes read off the frame (studio/hue_video.py); captions/hue.txt
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: hue
     # 2026-12-06 review: munker 1,896 and confetti 1,690 (bezold 180, n=1, stays in rotation): one of the two a night is
     # munker or confetti, the other the learner's. 2 a night (1 until 12-06); posts_per_day 4 = stare 2 + hue 2.
+    # 2026-12-19: to the niche's standard: the question alone ~4.4 s (its wording turns, nightly.py TURNS), a proof bar
+    # held ~3 s (two patches, the hex codes with '=' between), one payoff sentence; new knobs stripe, grid, a square
+    # shape, six more colour sets. `voice` (Kokoro reads the question and the payoff) is off: to try it, add
+    # `voice: {on: 1}` to mix: below once a narrated sample from Actions has been heard.
     mix: {kind: {'munker|confetti': 1}}
     per_night: 4               # 2026-12-18 experiments: stare's slot (hue 1,595 vs 567 for the page's others, 2.81x, n=17). 3 from 2026-12-17 experiments: winning (1,582.5 median vs stare 198.5, n=16), +1. 2 from 12-06
     join: 24

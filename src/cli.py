@@ -2907,7 +2907,8 @@ def _trial_lanes(campaign: str) -> dict[str, Any]:
 #: dots are real flights" on quakes (2026-11-29 review): one style, four pictures.
 # 2026-12-19: `progress` first (satisfy-counter.txt: lines about the counter are only true of a video that has one; it beats
 # the scene's bank) and `kind` last (illusion-walker.txt). A value with no captions/<style>-<value>.txt changes nothing.
-BANK_KNOBS = ("progress", "scene", "field", "kind")      # field: psy-mandala / psy-pour (2026-12-02)
+# field: psy-mandala / psy-pour (2026-12-02); length: reveal-long (2026-12-19: its lines promise what only the long video shows)
+BANK_KNOBS = ("progress", "scene", "field", "length", "kind")
 
 
 def _clip_banks(config: CampaignConfig, campaign_dir: Path) -> dict[str, dict[str, str]]:
