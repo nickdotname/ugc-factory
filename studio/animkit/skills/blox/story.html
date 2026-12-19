@@ -8,7 +8,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 #root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
 #c{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
 #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 52%,rgba(10,6,0,.36) 100%)}
-#word{position:absolute;left:0;right:0;top:1060px;text-align:center;font:800 104px/1 'Montserrat';color:#fff;letter-spacing:-.01em;
+#word{position:absolute;left:0;right:0;top:1340px;text-align:center;font:800 104px/1 'Montserrat';color:#fff;letter-spacing:-.01em;
   -webkit-text-stroke:16px #111;paint-order:stroke fill;text-shadow:0 7px 0 rgba(0,0,0,.35)}
 #word .k{color:#ffd83b} #word .red{color:#ff6b5e} #word .blue{color:#7cc4ff}
 #hud{position:absolute;left:0;right:0;top:250px;text-align:center;font:800 86px/1 'Montserrat';color:#ffe14a;-webkit-text-stroke:13px #111;paint-order:stroke fill}
@@ -153,7 +153,7 @@ addSet('town', 0, (g) => {
   const b = board(6, 3.4, 'chalk'); const nb = new THREE.Group(); nb.position.set(4.6, 0, -1.5); nb.rotation.y = -.35; g.add(nb);
   box(.25, 5.4, .25, wood, -3.1, 2.7, 0, nb); box(.25, 5.4, .25, wood, 3.1, 2.7, 0, nb); box(6.6, 3.8, .3, wood, 0, 3.6, -.05, nb);
   const bm = new THREE.Mesh(new THREE.PlaneGeometry(6, 3.4), M('#fff', { map: b.tex, roughness: .95 })); bm.position.set(0, 3.6, .12); nb.add(bm);
-  return { board: b, sky: [0xc9dbe8, 0x1a2238], fog: [0xd8e2e6, 0x1c2336], spots: { a: V(-.95, 0, 4), b: V(.95, 0, 4.3), board: V(4.6, 3.6, -1.5), boardN: V(-7, -.6, 19), crowd: V(0, 0, -6) } };
+  return { board: b, sky: [0xc9dbe8, 0x1a2238], fog: [0xd8e2e6, 0x1c2336], spots: { a: V(-.95, 0, 4), b: V(.95, 0, 4.3), board: V(4.6, 3.6, -1.5), boardN: V(-6.2, -.2, 16.5), crowd: V(0, 0, -6) } };
 });
 addSet('bedroom', 300, (g) => {
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), M('#a77a52', { map: planks('#a77a52') })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; g.add(fl);
@@ -196,7 +196,7 @@ function framing(set, cam, who) {
     case 'close': return { from: P.clone().add(V(-.25, 2.95, 4.0)), to: P.clone().add(V(0, 2.75, 0)), push: .45, focus: 4.0, ap: .0018 };
     case 'close2': return { from: P.clone().add(V(1.6, 2.6, 3.6)), to: P.clone().add(V(0, 2.8, 0)), push: .35, focus: 4.0, ap: .0018 };
     case 'two': return { from: mid.clone().add(V(.3, 3.3, 12.5)), to: mid.clone().add(V(0, 2.2, 0)), push: .9, focus: 12.5, ap: .0008 };
-    case 'top': return { from: mid.clone().add(V(9, 14, 9)), to: mid.clone().add(V(-1, 0, -1.5)), push: .6, focus: 19, ap: .0004 };
+    case 'top': return { from: mid.clone().add(V(7, 11, 8)), to: mid.clone().add(V(-2, .5, -2.5)), push: .6, focus: 16, ap: .0004 };
     case 'board': { const b = s.spots.board.clone().add(o), n = s.spots.boardN; return { from: b.clone().add(n), to: b, push: .3, focus: n.length(), ap: .0008 }; }
     case 'bed': { const b = s.spots.bed.clone().add(o); return { from: b.clone().add(V(5.5, 8.5, 6.5)), to: b.clone().add(V(0, .2, .2)), push: .4, focus: 12, ap: .0008 }; }
     case 'sky': return { from: mid.clone().add(V(0, 1.4, 10)), to: mid.clone().add(V(0, 12, -8)), push: .5, focus: 14, ap: .0004 };
@@ -217,7 +217,7 @@ function showSet(name, night) {
   const s = SETS[name];
   scene.background = new THREE.Color(s.sky[night ? 1 : 0]); scene.fog = s.inside ? null : new THREE.Fog(s.fog[night ? 1 : 0], 32, 95);
   sun.position.set(s.x - 18, 30, 14); sun.target.position.set(s.x, 0, 0);
-  sun.intensity = night ? .14 : s.inside ? 1.4 : 2.4; sun.color.set(night ? 0x8aa0d8 : 0xfff0d6); hemi.intensity = night ? .1 : .55; scene.environmentIntensity = night ? .07 : .35;
+  sun.intensity = night ? .35 : s.inside ? 1.4 : 2.4; sun.color.set(night ? 0x8aa0d8 : 0xfff0d6); hemi.intensity = night ? .2 : .55; scene.environmentIntensity = night ? .12 : .35;
   if (s.lamp) { s.lamp.intensity = night ? 60 : 6; s.lampM.emissiveIntensity = night ? 6 : 1.2; }
 }
 function renderAt(t) {
