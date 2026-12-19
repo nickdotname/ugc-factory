@@ -89,7 +89,7 @@ def test_a_hung_pull_is_retried_not_crashed(tmp_path, monkeypatch):
     hung = {"n": 0}
 
     def flaky(cmd, *args, **kwargs):
-        if cmd[:2] == ["git", "pull"] and hung["n"] < 2:
+        if cmd[:2] in (["git", "pull"], ["git", "fetch"]) and hung["n"] < 2:
             hung["n"] += 1
             raise subprocess.TimeoutExpired(cmd, kwargs.get("timeout"))
         return real(cmd, *args, **kwargs)
@@ -105,7 +105,7 @@ def test_a_pull_that_never_answers_is_a_vcs_error(tmp_path, monkeypatch):
     real = subprocess.run
 
     def hang(cmd, *args, **kwargs):
-        if cmd[:2] == ["git", "pull"]:
+        if cmd[:2] in (["git", "pull"], ["git", "fetch"]):
             raise subprocess.TimeoutExpired(cmd, kwargs.get("timeout"))
         return real(cmd, *args, **kwargs)
 
@@ -127,7 +127,7 @@ def test_a_hung_pull_while_pushing_is_retried_not_crashed(tmp_path, monkeypatch)
     hung = {"n": 0}
 
     def flaky(cmd, *args, **kwargs):
-        if cmd[:2] == ["git", "pull"] and hung["n"] < 2:
+        if cmd[:2] in (["git", "pull"], ["git", "fetch"]) and hung["n"] < 2:
             hung["n"] += 1
             raise subprocess.TimeoutExpired(cmd, kwargs.get("timeout"))
         return real(cmd, *args, **kwargs)
@@ -137,3 +137,43 @@ def test_a_hung_pull_while_pushing_is_retried_not_crashed(tmp_path, monkeypatch)
     assert hung["n"] == 2
     git(a, "pull", "-q")
     assert json.loads((a / "outbox" / "two.json").read_text())["status"] == "published"
+
+
+def test_a_retry_ignores_a_fetch_head_left_by_a_killed_pull(tmp_path, monkeypatch):
+    # 2026-12-19: after a timed-out pull, its orphaned `git fetch` kept writing
+    # FETCH_HEAD and the retry failed "Cannot rebase onto multiple branches".
+    # The update must not read FETCH_HEAD at all: scribble on it after every
+    # fetch, as the orphan did, and the sync still lands.
+    a, b = repos(tmp_path)
+    vcs(a).commit([write(a, "one", status="published", media_id="m1")], "publish one")
+    sha = git(b, "rev-parse", "HEAD").strip()
+    real = subprocess.run
+
+    def orphan(cmd, *args, **kwargs):
+        out = real(cmd, *args, **kwargs)
+        if cmd[:2] == ["git", "fetch"]:
+            (b / ".git" / "FETCH_HEAD").write_text(
+                f"{sha}\t\tbranch 'main' of x\n{sha}\t\tbranch 'other' of x\n"
+            )
+        return out
+
+    monkeypatch.setattr(subprocess, "run", orphan)
+    vcs(b).sync()
+    assert json.loads((b / "outbox" / "one.json").read_text())["status"] == "published"
+
+
+def test_a_fetch_that_fails_is_retried(tmp_path, monkeypatch):
+    a, b = repos(tmp_path)
+    vcs(a).commit([write(a, "one", status="published", media_id="m1")], "publish one")
+    real = subprocess.run
+    n = {"n": 0}
+
+    def locked(cmd, *args, **kwargs):
+        if cmd[:2] == ["git", "fetch"] and n["n"] < 1:
+            n["n"] += 1
+            return subprocess.CompletedProcess(cmd, 1, "", "cannot lock ref 'refs/remotes/origin/main'")
+        return real(cmd, *args, **kwargs)
+
+    monkeypatch.setattr(subprocess, "run", locked)
+    vcs(b).sync()
+    assert json.loads((b / "outbox" / "one.json").read_text())["status"] == "published"
