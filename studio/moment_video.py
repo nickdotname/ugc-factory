@@ -54,19 +54,27 @@ def npc_fx(wav, t, out):
 
 def plot_voices(sp, tmp):
     """The trip's plot (specs.TRIP_PLOT): every line spoken in its voice, placed at its beat (OUTER half a second late,
-    nothing overlapping), and the captions for muted viewing. -> ([(wav, at)], subs)"""
+    nothing overlapping), and the captions for muted viewing. The comedown's lines (the last two: the twist) always
+    play, on time; a line before them that would run into the comedown is left out instead (the first sample run,
+    2026-12-19, lost the twist when the early lines ran long). -> ([(wav, at)], subs)"""
     import voice
-    lines, subs, free = [], [], 0.0
-    for k, (t, who, text) in enumerate(sp.get('plot') or []):
+    plot = sp.get('plot') or []
+    said = []
+    for k, (t, who, text) in enumerate(plot):
         v = VOICE if who in ('INNER', 'OUTER') else specs.NPC_VOICE.get(who, 'af_sarah')
-        w = voice.speak(text, voice=v)[0]
-        at = max(t + (0.5 if who == 'OUTER' else 0.0), free + 0.15)
+        said.append(voice.speak(text, voice=v, speed=1.1)[0])
+    cd = sp.get('comedown') or 17.0
+    lines, subs, free = [], [], 0.0
+    for k, ((t, who, text), w) in enumerate(zip(plot, said)):
+        final = k >= len(plot) - 2 and t >= cd - 0.5
+        at = max(t + (0.5 if who == 'OUTER' else 0.0), free + 0.1)
         if who == 'INNER': w = inner_fx(w, at, os.path.join(tmp, 'in%d.wav' % k))
         elif who != 'OUTER': w = npc_fx(w, at, os.path.join(tmp, 'npc%d.wav' % k))
-        d = dur(w)
-        if at + min(d, 2.5) > sp['dur'] - 0.4: break
-        lines.append((w, at)); subs.append(dict(t0=round(at, 2), t1=round(at + max(1.0, d - 0.3), 2), who=who, text=text))
-        free = at + d - (0.6 if who == 'INNER' and 11 <= at < 17 else 0.0)       # a peak echo may tail under the next line
+        d = dur(w); spoken = d - (1.4 if who == 'INNER' and 11 <= at < 17 else 0.8 if who not in ('INNER', 'OUTER') and 3 <= at < 17 else 0.0)
+        if not final and at + spoken > cd - 0.2: continue                # would run into the comedown: left out
+        if at + min(spoken, 2.5) > sp['dur'] - 0.3: break
+        lines.append((w, at)); subs.append(dict(t0=round(at, 2), t1=round(at + max(1.0, spoken), 2), who=who, text=text))
+        free = at + spoken
     return lines, subs
 
 
