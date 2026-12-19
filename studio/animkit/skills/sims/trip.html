@@ -450,6 +450,12 @@ function bubble(icon = 'flame') { const d = el('bubble', `<svg viewBox="0 0 232 
 // #  entities around him. A full-screen pass does the perception effects; the breakthrough is real geometry.      #
 // ############################################################################################
 const T1 = 1.75, T2 = 4.6, T3 = 7.4, T4 = 9.6, TE = 3.1;      // onset, geometry, breakthrough, hyperspace; the absurd moment
+// 2026-12-19: the plotted trip (moment_video plot_voices) comes down at SPEC.comedown and shows its lines as captions
+const CD = SPEC.comedown || 0, comedown = (t) => CD ? 1 - smooth(CD, CD + 1.8, t) : 1;
+const subEl = (() => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:70px;right:70px;top:1330px;text-align:center;font:600 54px/1.22 Poppins,sans-serif;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.65),0 0 18px rgba(0,0,0,.7);opacity:0'; document.getElementById('root').appendChild(d); return d; })();
+function subsAt(t) { const s_ = (SPEC.subs || []).find((x) => t >= x.t0 && t < x.t1 + .25); if (!s_) { subEl.style.opacity = 0; return; }
+  const inner = s_.who === 'INNER', who = inner || s_.who === 'OUTER' ? '' : '<span style="color:#ffd84a;font-size:40px;letter-spacing:.08em">' + s_.who + '</span><br>';
+  subEl.innerHTML = who + (inner ? '<i style="color:#e8e0ff">' : '') + s_.text + (inner ? '</i>' : ''); subEl.style.opacity = Math.min(1, (t - s_.t0) / .12, (s_.t1 + .25 - t) / .2).toFixed(2); }
 const PAPER = SPEC.wallpaper;
 const X0 = -5.3, XM = -1.9, X1 = 1.6, Z0 = -4.3, ZB = -1.5, Z1 = 1.95;
 const before = new Set(scene.children);
@@ -607,7 +613,7 @@ const post = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMater
 const postScene = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); postScene.add(post);
 
 function act(t) {   // a hand up to his mouth, a long breath in, then he looks up, sways, and finally floats, arms out
-  const br = Math.sin(t * 2.2) * .02, up = smooth(.35, .7, t) * (1 - smooth(1.2, 1.5, t)), look = smooth(1.5, 2.1, t), fl = smooth(T3, T4, t);
+  const br = Math.sin(t * 2.2) * .02, up = smooth(.35, .7, t) * (1 - smooth(1.2, 1.5, t)), look = smooth(1.5, 2.1, t) * (CD ? .4 + .6 * comedown(t) : 1), fl = smooth(T3, T4, t) * comedown(t);
   const P = { ...BASE, spine: [.04 - .12 * look, 0, br + .08 * look * Math.sin(t * 2.6)], chest: [.04 + .1 * up - .12 * look, 0, 0], head: [.08 - .35 * look, .12 * look * Math.sin(t * 2.2), .08 * look * Math.sin(t * 3)],
     handR: [lerp(-.24, -.04, up), lerp(.96, 1.58, up), lerp(.14, .2, up)], elbowR: [-.9, -.3, -.4], curlR: .9, handL: [.26, .96, .14], elbowL: [.9, -.3, -.4], curlL: .7 };
   if (fl > 0) { P.pos = [SPOT[0], 1.2 * fl + .08 * Math.sin(t * 1.7) * fl, SPOT[2]]; P.handL = [lerp(.26, .78, fl), lerp(.96, 1.45, fl), .1]; P.handR = [lerp(-.24, -.78, fl), lerp(.96, 1.45, fl), .1]; P.curlL = P.curlR = .1; P.head = [-.25, .1 * Math.sin(t), 0]; P.yaw = YAW + (t - T3) * .4; }
@@ -647,7 +653,8 @@ function shotCam(t, on) {
   if (name === 'dutch') { camera.rotateZ(.22); camera.updateMatrixWorld(); }
 }
 function update(t) {
-  const on = smooth(T1, T1 + 1.2, t), geo = smooth(T2 - .4, T2 + 1.0, t), br = smooth(T3, T3 + .9, t), sp = smooth(T4 - .4, T4 + .6, t);
+  const cdk = comedown(t);   // the plotted trip comes down: the room flies back together, the dome goes
+  const on = smooth(T1, T1 + 1.2, t), geo = smooth(T2 - .4, T2 + 1.0, t), br = smooth(T3, T3 + .9, t) * cdk, sp = smooth(T4 - .4, T4 + .6, t) * cdk;
   // the room breathes, then flies apart
   house.forEach((o, k) => { const p0 = o.userData.p0, s0 = o.userData.s0; const b = 1 + .025 * on * Math.sin(t * 2.1 + k * .3) * (1 - br);
     const dir = new THREE.Vector3(p0.x - SPOT[0], .3 + hash2(k, 1, 2), p0.z - SPOT[2]).normalize(), fly = br * br * (12 + 10 * hash2(k, 5, 1));
@@ -687,7 +694,7 @@ function update(t) {
     else { const a = u * 6.2831853 + t * .5, d = lerp(9, 2.9 + .4 * Math.sin(t + k), cin), y = .7 * Math.sin(a * 2 + t); w.position.set(Math.cos(a) * d, y, Math.sin(a) * d); w.rotation.set(t * .6 + k, t * .8 + k * 2, t * .3); w.scale.setScalar(.75); } });
   cbG.position.set(...hc); if (FLAV === 'mandala') cbG.quaternion.copy(camera.quaternion); else cbG.rotation.set(.25 * Math.sin(t * .3), 0, .15);
   // the place's people come along, small and floating (grandma waving, teacher spinning, the family's heads turning)
-  folk.forEach((n, k) => { const a = k / folk.length * 6.2831853 - t * .55, d = 2.1 + .3 * Math.sin(t * 1.2 + k), sc = .42 * smooth(T4 - .2 + k * .15, T4 + .4 + k * .15, t);
+  folk.forEach((n, k) => { const a = k / folk.length * 6.2831853 - t * .55, d = 2.1 + .3 * Math.sin(t * 1.2 + k), sc = .42 * smooth(T4 - .2 + k * .15, T4 + .4 + k * .15, t) * comedown(t);
     n.root.visible = sc > .01; n.root.scale.setScalar(Math.max(sc, .001));
     const P = { ...STAND, pos: [hc[0] + Math.cos(a) * d, hc[1] - .6 + .3 * Math.sin(t * 2 + k), hc[2] + Math.sin(a) * d], yaw: -a - Math.PI / 2 + (PLACE === 'classroom' ? t * 4 : 0),
       head: [0, PLACE === 'dinner' ? t * 8 + k : .3 * Math.sin(t * 3 + k), 0], handL: [.5, 1.5 + .15 * Math.sin(t * 7 + k), .15], handR: [-.5, 1.5 + .15 * Math.sin(t * 7 + k + 2), .15], elbowL: [1, -.2, .2], elbowR: [-1, -.2, .2], curlL: 0, curlR: 0 };
@@ -700,7 +707,7 @@ function update(t) {
     const p = camera.position.clone().addScaledVector(f, pz).addScaledVector(rt, side * Math.max(0, vw - ww * w.material.map.userData.fr) * .35).addScaledVector(upv, vh * ((k % 3 - 1) * .18 + .06));
     w.position.copy(p); w.scale.set(ww, ww / 4, 1); w.material.opacity = smooth(0, .3, a) * (1 - smooth(1.7, 2.2, a)); w.material.rotation = side * .12 * Math.sin(t * 2); });
   crystals.forEach((o, k) => { const u = o.userData, a = u.a + t * .3 * (k % 2 ? 1 : -1); o.position.set(hc[0] + Math.cos(a) * u.d, hc[1] + u.h + .3 * Math.sin(t + k), hc[2] + Math.sin(a) * u.d); o.rotation.set(t * u.s, t * u.s * 1.3, 0); o.scale.setScalar(sp * (1 + .2 * Math.sin(t * 3 + k))); o.visible = sp > .01; });
-  ents.forEach((g, k) => { if (g.userData.off) { g.visible = false; return; } const a = k / ents.length * 6.2831853 + t * .45, d = 1.7 + .25 * Math.sin(t * 1.3 + k); g.position.set(hc[0] + Math.cos(a) * d, hc[1] - .2 + .35 * Math.sin(t * 2.2 + k * 1.7), hc[2] + Math.sin(a) * d); g.lookAt(...hc); g.scale.setScalar(smooth(T4 + k * .18, T4 + .5 + k * .18, t)); g.visible = t > T4; g.rotation.z = .25 * Math.sin(t * 3 + k); });
+  ents.forEach((g, k) => { if (g.userData.off) { g.visible = false; return; } const a = k / ents.length * 6.2831853 + t * .45, d = 1.7 + .25 * Math.sin(t * 1.3 + k); g.position.set(hc[0] + Math.cos(a) * d, hc[1] - .2 + .35 * Math.sin(t * 2.2 + k * 1.7), hc[2] + Math.sin(a) * d); g.lookAt(...hc); g.scale.setScalar(smooth(T4 + k * .18, T4 + .5 + k * .18, t) * comedown(t)); g.visible = t > T4 && comedown(t) > .02; g.rotation.z = .25 * Math.sin(t * 3 + k); });
   scene.background = new THREE.Color().setHSL(.75 + .1 * Math.sin(t), .5 * br, .1 + .12 * (1 - br)); scene.fog.far = lerp(46, 300, br);
   hemi.color.setHSL((t * .15) % 1, .4 * on, .8); hemi.intensity = 1.6 + .6 * on;
   // camera: the game view pushing in, then close on him, circling, once the room is gone
@@ -713,9 +720,10 @@ function update(t) {
   else if (FLAV === 'tunnel') { const a = 1.0 + .15 * Math.sin(t * .7), d = lerp(3.4, 2.4, sp); camera.position.set(hc[0] + Math.sin(a) * d, hc[1] + .35, hc[2] + Math.cos(a) * d); camera.lookAt(hc[0], hc[1] + .1, hc[2]); camera.rotateZ(.35 * Math.sin(t * .6) + (t - T3) * .22); camera.updateMatrixWorld(); }
   else if (FLAV === 'mandala') { const a = YAW + .1 * Math.sin(t * .5), d = lerp(4.2, 6.4, sp); camera.position.set(hc[0] + Math.sin(a) * d, hc[1] + .1, hc[2] + Math.cos(a) * d); camera.lookAt(hc[0], hc[1], hc[2]); camera.rotateZ((t - T3) * .3); camera.updateMatrixWorld(); }
   else { const a = (t - T3) * .5 + 1.0, d = lerp(3.4, 4.6, sp); camera.position.set(hc[0] + Math.sin(a) * d, hc[1] + .3 + .4 * Math.sin(t * .8), hc[2] + Math.cos(a) * d); camera.lookAt(hc[0], hc[1], hc[2]); camera.updateMatrixWorld(); }
-  U.uT.value = t; U.uOn.value = on; U.uGeo.value = geo * (1 - .5 * sp); U.uKal.value = smooth(T3 + .2, T3 + .8, t) * (1 - smooth(T4, T4 + .8, t)) * .9 + sp * .25; U.uTun.value = on * (1 - .7 * br); U.uFlash.value = .9 * Math.exp(-Math.max(0, t - T3) * 7) * (t >= T3 ? 1 : 0);
+  U.uT.value = t; U.uOn.value = on * cdk; U.uGeo.value = geo * (1 - .5 * sp) * cdk; U.uKal.value = (smooth(T3 + .2, T3 + .8, t) * (1 - smooth(T4, T4 + .8, t)) * .9 + sp * .25) * cdk; U.uTun.value = on * (1 - .7 * br) * cdk; U.uFlash.value = .9 * Math.exp(-Math.max(0, t - T3) * 7) * (t >= T3 ? 1 : 0);
 }
 function renderAt(t) {
+  subsAt(t);
   update(Math.max(0, t - .14)); renderer.setRenderTarget(rtB); renderer.render(scene, camera);      // a moment ago, for the tracers
   update(t); renderer.setRenderTarget(rtA); renderer.render(scene, camera);
   renderer.setRenderTarget(null); renderer.render(postScene, postCam);
