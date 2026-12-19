@@ -35,7 +35,7 @@ from core import W, H, FPS, text, text_w, rrect, rgb, clamp, out_cubic, smooth, 
 
 core.FONT['jb'] = os.path.join(core.REPO, 'fonts', 'JetBrainsMono-Bold.ttf')
 S = W / 720.0
-BRAND = 'LOW END LOGIC'
+BRAND = 'SONIC DANCER'
 CYAN, PINK, WHITE, GREY = (78, 214, 226), (244, 64, 140), (240, 242, 246), (150, 154, 170)
 BG = (22, 24, 34)
 ROOMS = {'club': (8.0, 8.0, 0.45), 'basement': (6.0, 6.0, 0.6), 'hall': (11.0, 11.0, 0.35)}   # width, depth (m), wall reflection

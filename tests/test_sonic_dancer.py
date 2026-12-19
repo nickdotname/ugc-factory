@@ -1,4 +1,4 @@
-"""low.end.logic (campaign vintage_archive, 2026-12-18): `feel` and `bassspot` show true numbers."""
+"""sonic.dancer (campaign vintage_archive, 2026-12-18): `feel` and `bassspot` show true numbers."""
 import sys
 from pathlib import Path
 import pytest

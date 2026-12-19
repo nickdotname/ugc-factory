@@ -169,8 +169,8 @@ VISUAL['track'] = 'track_video.py'    # earth.data.live: one day of the ISS, its
 VISUAL['morph'] = 'morph_video.py'    # fourier.reveal: the same 60 Fourier circles morph one country into the next, a seamless loop
 VISUAL['brick'] = 'brick_video.py'    # retro.vibes.arcade (paused page): a pixel brick breaker, one brick a beat, the song's title behind the wall
 # 2026-12-16 (branch more-formats): new formats, paused targets until Dylan has seen the samples.
-VISUAL['feel'] = 'feel_video.py'      # low.end.logic (2026-12-18): which beat do you feel? two neon dancers, every beat vs every other beat
-VISUAL['bassspot'] = 'bassspot_video.py'  # low.end.logic (2026-12-18): where's the best spot for bass? the song's bass note as a room heat map, the bass rising as they walk
+VISUAL['feel'] = 'feel_video.py'      # sonic.dancer (2026-12-18): which beat do you feel? two neon dancers, every beat vs every other beat
+VISUAL['bassspot'] = 'bassspot_video.py'  # sonic.dancer (2026-12-18): where's the best spot for bass? the song's bass note as a room heat map, the bass rising as they walk
 VISUAL['cs'] = 'cs_video.py'  # algorithm.races (live 2026-12-17): CS explainers drawn with cairo (studio/csviz/)
 VISUAL['race2'] = 'race2_video.py'  # algorithm.races: two newer races, pi (4 ways to 3.14159) and primes (trial division vs the sieve)
 VISUAL['hose'] = 'hose_video.py'    # rubberhose.radio: our own 1930s rubber-hose band (a drum and a horn player), drawn in code, on the beat

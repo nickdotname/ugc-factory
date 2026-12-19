@@ -32,7 +32,7 @@ from core import W, H, FPS, text, text_w, rrect, rgb, clamp, out_cubic, smooth, 
 core.FONT['jb'] = os.path.join(core.REPO, 'fonts', 'JetBrainsMono-Bold.ttf')
 S = W / 720.0                                     # the reference is laid out at 720 wide; we draw at 1080
 
-BRAND = 'LOW END LOGIC'
+BRAND = 'SONIC DANCER'
 ASKS = {'feel': ('WHICH BEAT', 'DO YOU FEEL?'), 'nod': ('WHERE DOES', 'YOUR HEAD NOD?'),
         'move': ('WHICH ONE', 'MOVES YOU?'), 'count': ('WHAT ARE YOU', 'COUNTING?')}
 ACCENTS = {'neon': ((62, 222, 236), (255, 62, 142)), 'acid': ((170, 255, 70), (176, 96, 255)),
