@@ -281,7 +281,7 @@ const mixPose = (a, b, k) => k <= 0 ? a : k >= 1 ? b : Object.fromEntries(Object
 const STAND = { pos: [0, 0, 0], yaw: 0, hips: [0, 0, 0], drop: 0, sway: [0, 0], spine: [0, 0, 0], chest: [0, 0, 0], neck: [0, 0, 0], head: [0, 0, 0],
   handL: [.25, .84, .06], handR: [-.25, .84, .06], elbowL: [.5, 0, -1], elbowR: [-.5, 0, -1], bendL: 0, bendR: 0, curlL: .5, curlR: .5,
   footL: [.1, 0, .02], footR: [-.1, 0, .02], toeL: [.14, 0], toeR: [-.14, 0] };   // toe = [turn, pitch]
-function makeSim({ shirt = '#6a5136', trim = '#d8c49a', jeans = '#6f8fab', skin = '#e8b48c', hair = '#7b3a17', shoes = '#efece4' } = {}) {
+function makeSim({ shirt = '#6a5136', trim = '#d8c49a', jeans = '#6f8fab', skin = '#e8b48c', hair = '#7b3a17', shoes = '#efece4', hat = '' } = {}) {
   const root = new THREE.Group(); scene.add(root);
   const B = {}, bones = [], mk = (n, p, x, y, z) => { const b = new THREE.Bone(); b.name = n; b.rotation.order = 'YXZ'; b.position.set(x, y, z); (p ? B[p] : root).add(b); B[n] = b; b.userData.i = bones.length; bones.push(b); };
   mk('hips', null, 0, .93, 0); mk('spine', 'hips', 0, .12, -.005); mk('chest', 'spine', 0, .17, 0); mk('neck', 'chest', 0, .255, 0); mk('head', 'neck', 0, .062, .008);
@@ -330,6 +330,26 @@ function makeSim({ shirt = '#6a5136', trim = '#d8c49a', jeans = '#6f8fab', skin 
   const line = (a) => { const b = Math.abs(a); return b < .95 ? lerp(.82, .74, b / .95) : b < 1.35 ? lerp(.74, .42, (b - .95) / .4) : b < 1.75 ? lerp(.42, .6, smooth(1.35, 1.75, b)) : lerp(.6, .14, smooth(1.75, 2.4, b)); };
   add(hg, tube(72, 30, (u, v) => { const a = (u - .5) * 2 * Math.PI, l = line(a), k = smooth(0, .12, v), q = l + (1 - l) * v, tuft = .008 * Math.abs(Math.sin(a * 5.5 + q * 5)) + .006 * vnoise(a * 4 + 9, q * 9, 7), quiff = .022 * Math.exp(-Math.pow(a / .75, 2)) * smooth(.8, .92, q); const p = headAt(a, q, -.004 + k * (.013 + tuft + quiff * .6)); p[1] += quiff * k + .006 * k + .02 * smooth(.8, 1, q); const cap = Math.sqrt(Math.max(0, 1 - Math.pow(Math.max(0, v - .86) / .14, 2))); p[0] *= cap; p[2] = -.01 + (p[2] + .01) * cap; return p; }, (u, v) => [u * 2, 1 - v]), hairM);
   for (let i = 0; i < 15; i++) { const a = (i / 15 - .5) * 2.6, t = add(hg, new THREE.ConeGeometry(.017, .052, 5), hairM, Math.sin(a) * .05, .247 - Math.abs(a) * .012, Math.cos(a) * .046 - .004); t.rotation.set(.9 + .25 * Math.sin(i * 4), a * .5, .5 * Math.sin(i * 7)); }
+
+  // the duo's hats (studio/duo.py): a floppy Santa hat or a pointed elf hat, on the head group so it follows every move
+  if (hat) {
+    const furM = matte({ color: '#f4f2ee' }), hp = new THREE.Group(); hp.position.set(0, .2, -.03); hg.add(hp);
+    const brim = new THREE.Mesh(new THREE.TorusGeometry(.094, .019, 10, 28), furM); brim.rotation.x = Math.PI / 2; brim.scale.set(1, 1.1, 1); hp.add(brim);
+    if (hat === 'santa') {
+      const redM = matte({ color: '#d0322a' });
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(.05, .1, .12, 22), redM); base.position.y = .065; base.rotation.x = -.12; hp.add(base);
+      const flop = new THREE.Group(); flop.position.set(0, .12, -.012); flop.rotation.set(-.35, 0, -1.05); hp.add(flop);
+      const tip = new THREE.Mesh(new THREE.ConeGeometry(.05, .15, 18), redM); tip.position.y = .07; flop.add(tip);
+      const pom = new THREE.Mesh(new THREE.SphereGeometry(.03, 14, 10), furM); pom.position.y = .15; flop.add(pom);
+    } else {
+      const blueM = matte({ color: '#2f8ee6' }), bandM = matte({ color: '#96d6ff' });
+      const cone = new THREE.Group(); cone.rotation.x = -.28; hp.add(cone);
+      const c = new THREE.Mesh(new THREE.ConeGeometry(.1, .34, 22), blueM); c.position.y = .17; cone.add(c);
+      const band = new THREE.Mesh(new THREE.TorusGeometry(.078, .016, 8, 24), bandM); band.rotation.x = Math.PI / 2; band.position.y = .07; cone.add(band);
+      const pom = new THREE.Mesh(new THREE.SphereGeometry(.028, 14, 10), furM); pom.position.y = .35; cone.add(pom);
+    }
+    hp.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  }
 
   const q = new THREE.Quaternion(), M = new THREE.Matrix4(), X = new THREE.Vector3(), Yv = new THREE.Vector3(), Z = new THREE.Vector3(), rq = new THREE.Quaternion();
   const aim = (b, dir, fwd) => { Yv.copy(dir).negate().normalize(); Z.copy(fwd).addScaledVector(Yv, -fwd.dot(Yv)).normalize(); X.crossVectors(Yv, Z); M.makeBasis(X, Yv, Z); q.setFromRotationMatrix(M); b.parent.getWorldQuaternion(rq); b.quaternion.copy(rq.invert().multiply(q)); b.updateWorldMatrix(false, true); };
@@ -462,7 +482,8 @@ function drawScreen(t) {
   scrTex.needsUpdate = true;
 }
 
-const sim = makeSim({ shirt: SPEC.shirt }), gem = crystal(scene, .9), ringG = footRing(), feet = blob(scene, .8, .62, 0, 0, .55, .016);
+const DUO = { santa: { shirt: '#c8302a', trim: '#f2f0ea', jeans: '#3c4a66', hat: 'santa' }, elf: { shirt: '#2f8ee6', trim: '#f2f0ea', jeans: '#3c4a66', hat: 'elf' } };   // studio/duo.py
+const sim = makeSim(DUO[SPEC.duo] || { shirt: SPEC.shirt }), gem = crystal(scene, .9), ringG = footRing(), feet = blob(scene, .8, .62, 0, 0, .55, .016);
 gem.g.visible = false;
 const SPOT = MODE === 'memory' ? [-3.4, 0, .55] : [-3.3, 0, .35], YAW = MODE === 'memory' ? Math.PI : .35;
 const BASE = { ...STAND, pos: SPOT, yaw: YAW };
