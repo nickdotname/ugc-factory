@@ -314,12 +314,19 @@ def drew_other(asked, got, sub, recent):
     return ''
 
 
+# 2026-12-19 Dylan: "why aren't all the accounts posting trial reels? the accounts that can". Every target without its
+# own `trial:`/`trial_share:` sends about this share of its videos out as trials. A trial only goes out as one on an
+# account with accounts.yaml `trial_lane` (now every niche page); where Instagram has not given that page trial reels
+# yet, the publisher's refusal path posts it as a normal reel (src/publishers/instagram.py, trial_optional).
+DEFAULT_TRIAL_SHARE = 0.3
+
+
 def lane(t, plan, kn):
     """The trial lane (nightly.yaml `trial:` on a target): `true` sends every video of the target out as a trial reel,
     `{knob: [options]}` only the ones that drew one of those options. A trial reel is shown to people who do not follow
     the account and joins the profile by itself if it does well (accounts.yaml trial_graduation), so an experiment
     costs the page nothing. The mark is the recipe's plan.trial, which src/cli.py `_trial_clips` reads when it posts."""
-    want = t.get('trial'); share = t.get('trial_share')
+    want = t.get('trial'); share = t.get('trial_share', 0 if want is False else DEFAULT_TRIAL_SHARE)
     hit = want is True or (isinstance(want, dict) and any((kn or {}).get(k) in v for k, v in want.items()))
     # `trial_share: 0.3` on a proven style: about that share of its videos go out as trials too, to reach people who do not
     # follow the page yet (2026-12-16, Dylan: "occasionally do some of our successful formats ... in front of more people
