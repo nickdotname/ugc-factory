@@ -838,9 +838,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ff276715-3972-43fb-aef4-9354f98c059f",
           "last_error": null,
           "scheduled_for": "2026-12-19T21:35:00-05:00"
         }
@@ -849,7 +849,7 @@
         "instagram": "timing game. the song keeps the time.\n🎧 Myth of Sisyphus – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nlink in bio to stream Myth of Sisyphus"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
