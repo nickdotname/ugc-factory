@@ -1313,8 +1313,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-746c9ac7-ec67-42a4-8950-48e9e515106b",
+      "post_ids": {
+        "retro_ig": "igo-746c9ac7-ec67-42a4-8950-48e9e515106b"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
