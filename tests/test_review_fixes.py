@@ -136,7 +136,8 @@ class TestRetiredStock:
                              ("cq_band", "style band")):
             config = cli.load_campaign(cli.CAMPAIGNS_DIR, slug)
             whys = {w for clips in cli._retired_clips(config).values() for w in clips.values()}
-            assert any(needle in w for w in whys), (slug, needle)
+            alt = "style psy is dropped" if needle == "field=spiral" else needle      # 2026-12-18: the visualiser is dropped whole
+            assert any(needle in w or alt in w for w in whys), (slug, needle)
         config = cli.load_campaign(cli.CAMPAIGNS_DIR, "nostalgia")
         assert cli._retired_clips(config)                             # liminal is per_night 0: no tape is booked
 
