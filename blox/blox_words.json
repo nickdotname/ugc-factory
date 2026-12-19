@@ -1,1 +1,1 @@
-{"knobs": {"story": "words", "voice": "on"}, "menu": {"story": ["bro", "words"], "voice": ["on"]}, "weights": {}, "plan": {"t0": 40.0, "t1": 67.55, "story": "words", "words": 79}}
+{"knobs": {"story": "words", "voice": "on"}, "menu": {"story": ["bro", "chalk", "dream", "grow", "lies", "sleep", "soup", "words"], "voice": ["on"]}, "weights": {}, "plan": {"t0": 40.0, "t1": 74.72999999999999, "story": "words", "words": 103}}
