@@ -2275,6 +2275,111 @@
       "caption_knobs": {
         "kw": "brackets"
       }
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-19T13:37:11.960119Z",
+      "item_id": "6d6ab0e6-dc29-4b7d-9bbb-7276a016f4bd",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a picture made of letters, and the code that draws it\n🎧 Silver and Gold – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "creative": "silver_and_gold",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.513,
+        "anchor_y": 0.548,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-7276a61f-4a99-4584-b155-a82ba492b075",
+      "post_ids": {
+        "cinema_ig": "igo-7276a61f-4a99-4584-b155-a82ba492b075"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-19T13:37:11.960119Z",
+      "item_id": "ed5f7007-7b54-4845-92be-1ba63aee6bd8",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "nothing here lights up at random. it is all the song\n🎧 Evil Close Quarters – @close__quarters #asciiart #textart #creativecoding #generativeart #rhythm",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.485,
+        "anchor_y": 0.27,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-19T13:37:11.960119Z",
+      "item_id": "11795433-2ac2-42a2-8165-e9ec0824b7aa",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "The Great Wave off Kanagawa (c. 1831), Katsushika Hokusai, in ASCII\nthe print set in letters by code, the code is underneath\n🎧 Hair of the Dog – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "creative": "hair_of_the_dog",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.264,
+        "anchor_y": 0.36,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
     }
   ]
 }

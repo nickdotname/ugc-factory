@@ -45,7 +45,9 @@
   "toon": 2
  },
  "2026-12-19": {
+  "ascii": 1,
   "date": 1,
+  "direct": 1,
   "other": 2,
   "petri": 1
  },
@@ -55,8 +57,8 @@
    "at": "2026-12-17T10:07:28.976Z"
   },
   "ascii": {
-   "app": "browser",
-   "at": "2026-12-18T03:49:27.170Z"
+   "app": "instagram",
+   "at": "2026-12-19T13:08:26.331Z"
   },
   "cinema": {
    "app": "browser",
@@ -80,7 +82,7 @@
   },
   "direct": {
    "app": "browser",
-   "at": "2026-12-18T19:29:44.591Z"
+   "at": "2026-12-19T13:18:42.847Z"
   },
   "earth": {
    "app": "browser",
@@ -146,12 +148,12 @@
  "out": {},
  "week": {
   "8bit": 1,
-  "ascii": 5,
+  "ascii": 6,
   "cinema": 2,
   "cq": 1,
   "date": 2,
   "dc": 1,
-  "direct": 31,
+  "direct": 32,
   "earth": 1,
   "glitch": 1,
   "him": 1,

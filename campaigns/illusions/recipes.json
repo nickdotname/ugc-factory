@@ -295,6 +295,10 @@
    "game": [
     "parts",
     "filter"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  },
@@ -5900,6 +5904,465 @@
     "other": 0.72
    },
    "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_sides_235592.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "sides",
+   "seed": 235592,
+   "window": [
+    165.37,
+    172.23
+   ],
+   "plan": {
+    "caption": "Won't Be the Same Again: pick a side.",
+    "window": [
+     171.64,
+     199.07
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      51
+     ],
+     [
+      "left",
+      51,
+      206
+     ],
+     [
+      "right",
+      206,
+      360
+     ],
+     [
+      "swap2",
+      360,
+      463
+     ],
+     [
+      "swap1",
+      463,
+      514
+     ],
+     [
+      "count",
+      514,
+      566
+     ],
+     [
+      "all",
+      566,
+      822
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": -1.3,
+     "bass": 6.3
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "dots",
+    "palette": "ember",
+    "egg": "right",
+    "script": "choose",
+    "game": "parts",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.69,
+    "bass": 0.61,
+    "other": 0.4
+   },
+   "lyrics_proven": true,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_illusion_996118.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "illusion",
+   "seed": 996118,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "cube",
+    "palette": "ember",
+    "ask": "sure",
+    "phase": "pct",
+    "credit": "end",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "full_ride",
+   "file": "full-ride_s03_illusion_469745.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 469745,
+   "window": [
+    58.83,
+    66.47
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "shadow",
+    "shape": "umbrella",
+    "palette": "ember",
+    "ask": "which",
+    "phase": "pct",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.67,
+    "bass": 0.82,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_illusion_849391.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 849391,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "helix",
+    "palette": "acid",
+    "ask": "which",
+    "phase": "pct",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_illusion_760993.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 760993,
+   "window": [
+    42.95,
+    49.46
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "ember",
+    "phase": "pct",
+    "credit": "none",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.51,
+    "drums": 0.61,
+    "bass": 0.49,
+    "other": 0.72
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_illusion_510850.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "illusion",
+   "seed": 510850,
+   "window": [
+    217.23,
+    223.16
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "walker",
+    "palette": "ember",
+    "phase": "pct",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.6,
+    "bass": 0.77,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "suspended",
+   "file": "suspended_s06_illusion_338416.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "illusion",
+   "seed": 338416,
+   "window": [
+    108.45,
+    114.6
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "key",
+    "palette": "ember",
+    "ask": "dare",
+    "phase": "pct",
+    "level": "hard",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.73,
+    "bass": 0.45,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_depth_854250.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "depth",
+   "seed": 854250,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "shape": "fish",
+    "kind": "mesa",
+    "texture": "confetti",
+    "repeat": "120",
+    "pulse": "on",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_angle_676875.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "angle",
+   "seed": 676875,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "triangle",
+    "orient": "a",
+    "palette": "slate",
+    "turn": "right",
+    "size": "4",
+    "credit": "both",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_ghost_739740.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "ghost",
+   "seed": 739740,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "caption": "words you can only read while it plays. pause and they are gone",
+    "words": [
+     "CAN YOU / READ THIS",
+     "NOW / PAUSE",
+     "IT IS / GONE",
+     "EPILOGUE / DISMISSAL"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "script": "read",
+    "tone": "rose",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_still_897858.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "still",
+   "seed": 897858,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "caption": "nothing in this video moves. only the colours change",
+    "trial": true
+   },
+   "knobs": {
+    "cast": "hounds",
+    "tone": "fair",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_lift_518787.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "lift",
+   "seed": 518787,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes",
+    "trial": true
+   },
+   "knobs": {
+    "palette": "stone",
+    "floor": "grid",
+    "way": "left",
+    "credit": "end",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
   }
  ],
  "odds": {
@@ -6272,6 +6735,10 @@
    "game": [
     "parts",
     "filter"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  }

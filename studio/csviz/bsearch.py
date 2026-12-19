@@ -1,9 +1,12 @@
 """One number in a sorted list of a million: binary search checks the middle, throws half away, and the camera zooms
 into what is left, once a beat, until the cells are big enough to read. Under it, a linear scan on the same clock
 (one check a beat) has barely started. The list is 1 .. 1,000,000, the target is drawn from the seed, every step is
-the real algorithm's."""
-import math
+the real algorithm's. The `duo` knob (studio/duo.py): one of the network's two characters is the probe that drops on the
+middle, the other walks the one-by-one bar (or none: the white dot and the plain bar)."""
+import math, random
 from core import *
+import knobs as K
+import duo as _duo
 
 N = 1_000_000
 X0, X1, YS = 70, 1010, 760          # the strip
@@ -31,6 +34,7 @@ class Scene:
             if v == 'up': lo = mid + 1
             else: hi = mid - 1
         self.end = STEP0 + len(self.steps)
+        self.duo = K.pick('duo', _duo.PICK, random.Random(self.target * 7919 + 19), weights=_duo.ODDS)   # its own dice
 
     def view(self, b):
         """The visible range at beat b: the live interval of the current step, padded, eased in log width."""
@@ -104,7 +108,8 @@ class Scene:
             mid, v = self.steps[k][2:]
             drop = out_back(ramp(phase, 0.0, 0.3)); mx = X(mid)
             c.move_to(mx, YS - 160 + 110 * drop); c.line_to(mx, YS + 44); stroke(c, C['white'], 4, drop)
-            c.arc(mx, YS - 160 + 110 * drop, 10 + 4 * kick, 0, 2 * math.pi); fill(c, C['white'], drop)
+            if self.duo in _duo.WHO: _duo.head(c, mx, YS - 160 + 110 * drop - 14, 26 + 3 * kick, 0, self.duo, alpha=min(1.0, max(0.0, drop)))
+            else: c.arc(mx, YS - 160 + 110 * drop, 10 + 4 * kick, 0, 2 * math.pi); fill(c, C['white'], drop)
             word = 'too small \u2192' if v == 'up' else '\u2190 too big'
             text(c, 'middle: {:,}'.format(mid), W / 2, YS - 230, 'semi', 42, C['white'], drop)
             text(c, word, W / 2, YS - 180, 'bold', 38, C['orange'] if v == 'up' else C['pink'], smooth(ramp(phase, 0.15, 0.35)))
@@ -124,10 +129,11 @@ class Scene:
                 c.arc(x, y, 14, 0, 2 * math.pi); stroke(c, C['dim'], 2.5)
         # the linear scan on the same clock: one check a beat
         ly = 1300
-        text(c, 'checking one by one, same speed:', 70, ly - 60, 'semi', 34, C['white'], 0.9, 'l')
+        text(c, 'checking one by one, same speed:', 70, ly - (88 if self.duo in _duo.WHO else 60), 'semi', 34, C['white'], 0.9, 'l')
         rrect(c, 70, ly - 14, 940, 28, 14); fill(c, C['dim'], 0.6)
         px = 70 + 940 * checks / N
         rrect(c, 70, ly - 14, max(28, px - 70), 28, 14); fill(c, C['red'], 1)
+        if self.duo in _duo.WHO: _duo.head(c, 70 + max(28, px - 70), ly - 6, 24, 4 * math.sin(b * math.pi), _duo.other(self.duo))
         tx2 = 70 + 940 * self.target / N
         poly(c, [(tx2, ly - 22), (tx2 - 11, ly - 40), (tx2 + 11, ly - 40)]); fill(c, C['yellow'], 0.9)
         text(c, 'checked {:,} of 1,000,000'.format(checks), 70, ly + 56, 'mono', 30, C['grey'], 1, 'l')

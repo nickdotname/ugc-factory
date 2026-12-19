@@ -61,6 +61,7 @@ LANE_Y0, LANE_H, GAP = 470, 325, 20
 CELL = (W - 160) / COLS
 COL = {nm: c for nm, c in zip(NAMES, (ST.c, ST.b, ST.a))}
 STATES = {}
+DUO = duo_pick(SEED)                          # the duo (studio/duo.py) on the podium: one beside 1st, the other beside 2nd
 
 
 def state(nm, n):
@@ -104,6 +105,7 @@ def lane(c, j, nm, kb, kick):
     if FIN[nm] is not None and kb >= FIN[nm]:
         e = float(ease_back((kb - FIN[nm]) / 0.4)); p = PLACE[nm]
         paste(c, text({1: '1st', 2: '2nd'}[p], F(FONT, 96), ST.a if p == 1 else ST.fg, stroke=5), W - 170, y0 + LANE_H / 2 + 40, e * (1 + 0.04 * kick), min(1, e))
+        duo_place(c, DUO, p, W - 335, y0 + LANE_H / 2 + 52, 30, e)
 
 
 def frame(i):
