@@ -22,32 +22,32 @@ against trials). A verdict needs 5 posts: winning is 1.3x the others or better, 
 | cq_band | sides (new) | normal | 1 | 140.0 | 110.0 | 1.27x | 0.0 | **running** |
 | cq_producer | mv (new) | normal | 8 | 41.0 | 56.5 | 0.73x | 0.0 | **level** |
 | cq_producer | producer | normal | 66 | 56.5 | 41.0 | 1.38x | 0.36 | **winning** |
-| cq_producer | sides (new) | normal | 1 | 81.0 | 48.75 | 1.66x | 0.0 | **running** |
-| earth_data | earth | normal | 113 | 174.0 | 156.0 | 1.12x | 0.44 | **level** |
-| earth_data | sides (new) | normal | 2 | 156.0 | 174.0 | 0.90x | 0.0 | **running** |
+| cq_producer | sides (new) | normal | 1 | 82.0 | 48.75 | 1.68x | 0.0 | **running** |
+| earth_data | earth | normal | 113 | 174.0 | 157.5 | 1.10x | 0.44 | **level** |
+| earth_data | sides (new) | normal | 2 | 157.5 | 174.0 | 0.91x | 0.0 | **running** |
 | glitch_archive | glitch | normal | 42 | 88.0 | None | - | 1.94 | **running** |
 | glitch_archive | sides (new) | normal | 1 | 35.0 | 88.0 | 0.40x | 0.0 | **running** |
-| illusions | angle (new) | normal | 3 | 251.0 | 1505.25 | 0.17x | 0.0 | **running** |
-| illusions | depth (new) | normal | 2 | 1650.0 | 1087.25 | 1.52x | 0.0 | **running** |
-| illusions | ghost (new) | normal | 2 | 814.0 | 1505.25 | 0.54x | 0.0 | **running** |
-| illusions | illusion | normal | 115 | 1757.0 | 1087.25 | 1.62x | 0.24 | **winning** |
-| illusions | lift (new) | normal | 1 | 1674.0 | 1360.5 | 1.23x | 0.0 | **running** |
-| illusions | sides (new) | normal | 1 | 176.0 | 1360.5 | 0.13x | 0.0 | **running** |
-| illusions | still (new) | normal | 2 | 1360.5 | 1232.0 | 1.10x | 0.47 | **running** |
-| nick_studio | type | normal | 31 | 25.0 | None | - | 1.08 | **running** |
+| illusions | angle (new) | normal | 3 | 251.0 | 1505.75 | 0.17x | 0.0 | **running** |
+| illusions | depth (new) | normal | 2 | 1650.5 | 1087.5 | 1.52x | 0.0 | **running** |
+| illusions | ghost (new) | normal | 2 | 814.0 | 1505.75 | 0.54x | 0.0 | **running** |
+| illusions | illusion | normal | 115 | 1757.0 | 1087.5 | 1.62x | 0.24 | **winning** |
+| illusions | lift (new) | normal | 1 | 1674.0 | 1361.0 | 1.23x | 0.0 | **running** |
+| illusions | sides (new) | normal | 1 | 176.0 | 1361.0 | 0.13x | 0.0 | **running** |
+| illusions | still (new) | normal | 2 | 1361.0 | 1232.25 | 1.10x | 0.47 | **running** |
+| nick_studio | type | normal | 33 | 25.0 | None | - | 1.01 | **running** |
 | nostalgia | defrag (new) | normal | 1 | 205.0 | 37.5 | 5.47x | 0.0 | **running** |
 | nostalgia | dream (new) | normal | 10 | 46.0 | 29.0 | 1.59x | 0.0 | **winning** |
 | nostalgia | liminal | normal | 39 | 29.0 | 46.0 | 0.63x | 0.14 | **level** |
 | nostalgia | sides (new) | normal | 1 | 109.0 | 37.5 | 2.91x | 0.0 | **running** |
 | nyc_daily | nyc | normal | 44 | 90.0 | None | - | 0.76 | **running** |
-| nyc_daily | postcard (new) | normal | 1 | 101.0 | 90.0 | 1.12x | 17.7 | **running** |
+| nyc_daily | postcard (new) | normal | 1 | 102.0 | 90.0 | 1.13x | 17.7 | **running** |
 | petri_dish | alife | normal | 33 | 198.0 | 1377.5 | 0.14x | 0.95 | **losing** |
-| petri_dish | ebru (new) | normal | 2 | 784.0 | 1377.5 | 0.57x | 0.0 | **running** |
-| petri_dish | sandart (new) | normal | 1 | 1591.0 | 1080.75 | 1.47x | 0.0 | **running** |
-| petri_dish | satisfy (new) | normal | 50 | 2564.5 | 784.0 | 3.27x | 0.01 | **winning** |
-| petri_dish | sides (new) | normal | 1 | 999.0 | 1080.75 | 0.92x | 0.0 | **running** |
-| petri_dish | soapfilm (new) | normal | 1 | 293.0 | 1080.75 | 0.27x | 0.0 | **running** |
-| petri_dish | turing (new) | normal | 2 | 1377.5 | 784.0 | 1.76x | 0.0 | **running** |
+| petri_dish | ebru (new) | normal | 2 | 796.0 | 1377.5 | 0.58x | 0.0 | **running** |
+| petri_dish | sandart (new) | normal | 1 | 1601.0 | 1086.75 | 1.47x | 0.0 | **running** |
+| petri_dish | satisfy (new) | normal | 50 | 2565.0 | 796.0 | 3.22x | 0.01 | **winning** |
+| petri_dish | sides (new) | normal | 1 | 1068.0 | 1086.75 | 0.98x | 0.0 | **running** |
+| petri_dish | soapfilm (new) | normal | 1 | 293.0 | 1086.75 | 0.27x | 0.0 | **running** |
+| petri_dish | turing (new) | normal | 2 | 1377.5 | 796.0 | 1.73x | 0.0 | **running** |
 | physics_sims | fluid | normal | 66 | 165.0 | 167.0 | 0.99x | 0.9 | **level** |
 | physics_sims | marble (new) | normal | 3 | 152.0 | 173.5 | 0.88x | 0.0 | **running** |
 | physics_sims | physics | normal | 35 | 182.0 | 158.5 | 1.15x | 1.28 | **level** |
@@ -65,11 +65,9 @@ against trials). A verdict needs 5 posts: winning is 1.3x the others or better, 
 | stare_lab | hue (new) | normal | 19 | 1572.0 | 848.0 | 1.85x | 0.2 | **winning** |
 | stare_lab | measure (new) | normal | 3 | 1491.0 | 888.5 | 1.68x | 0.0 | **running** |
 | stare_lab | stare | normal | 41 | 205.0 | 1531.5 | 0.13x | 0.11 | **losing** |
-| tiny_code | bauhaus (new) | normal | 1 | 848.0 | 1119.0 | 0.76x | 0.0 | **running** |
-| tiny_code | sides (new) | normal | 1 | 595.0 | 1119.0 | 0.53x | 0.0 | **running** |
-| tiny_code | tinycode | normal | 85 | 1119.0 | None | - | 1.73 | **running** |
-| vintage_archive | vintage | normal | 17 | 54.0 | None | - | 3.92 | **running** |
-| vintage_archive | years (new) | normal | 1 | 69.0 | 54.0 | 1.28x | 0.0 | **running** |
+| tiny_code | bauhaus (new) | normal | 1 | 870.0 | 1119.0 | 0.78x | 0.0 | **running** |
+| tiny_code | sides (new) | normal | 1 | 597.0 | 1119.0 | 0.53x | 0.0 | **running** |
+| tiny_code | tinycode | normal | 85 | 1119.0 | None | - | 1.72 | **running** |
 
 ## Knobs inside the experiments
 
