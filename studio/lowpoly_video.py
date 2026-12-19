@@ -31,12 +31,22 @@ SAFE_TOP, SAFE_BOTTOM = 250, H - 420
 STYLES = {'yellow': ((255, 236, 60), (255, 236, 60)), 'pop': ((255, 255, 255), (255, 92, 170))}
 
 
+COUNTERS = {}                               # story -> (label, from, to): the persistent counter (Muse what.if.town overhaul)
+SPEAKERS = {'red': ((255, 86, 72), 'am_puck'), 'blue': ((96, 176, 255), 'am_eric')}   # the duo's lines: their colour, their voice
+
+
 def stories():
     out, cur = {}, None
     for line in open(os.path.join(HERE, 'lowpoly', 'stories.txt'), encoding='utf-8'):
         line = line.rstrip('\n')
         if line.startswith('#') or not line.strip(): continue
-        if line.startswith('==='): cur = line[3:].strip(); out[cur] = []; continue
+        if line.startswith('==='):                       # "=== name" or "=== name | count LABEL FROM TO" (a counter on screen)
+            head, *rest = [x.strip() for x in line[3:].split('|')]
+            cur = head; out[cur] = []
+            for x in rest:
+                w = x.split()
+                if w and w[0] == 'count' and len(w) >= 4: COUNTERS[cur] = (' '.join(w[1:-2]), float(w[-2]), float(w[-1]))
+            continue
         if line.startswith('@') and cur:
             head, *chunks = [x.strip() for x in line[1:].split('|')]
             words = head.split(); kind = words[0]
@@ -74,6 +84,9 @@ class Video:
         self.look = K.pick('look', ['town', 'blox'], r)                    # town: the low-poly town; blox: Roblox-like avatars and baseplate world
         self.duo = K.pick('duo', ['santa', 'elf', 'santa', 'elf', 'none'], r)   # the hero is the red Santa-hat guy or the blue elf-hat guy, the other at his side
         story = bank[self.story]
+        self.counter = COUNTERS.get(self.story)
+        if self.duo == 'none' and any(c.split(':', 1)[0].strip().lower() in SPEAKERS for st in story for c in st['chunks'] if ':' in c):
+            self.duo = K.CHOSEN['duo'] = 'santa'                       # a story where the duo talks needs the duo on screen
         shots, captions = self.plan_spoken(story, beats, n) if self.voice == 'on' else (None, None)
         if shots is None:
             if self.voice == 'on': self.voice = K.CHOSEN['voice'] = 'off'   # no narrator here: recorded as it really went out
@@ -91,7 +104,7 @@ class Video:
         self.f_credit = ImageFont.truetype(sans, 30) if os.path.exists(sans) else font(30)
         # 2026-11-28: the posted covers said only "WHAT IF" (the chunks come one or two words a beat), so frame 0 asked
         # nothing. The first shot's words, whole, sit at the top while it plays.
-        self.premise = ' '.join(self.shots[0]['chunks']).lower() if self.shots else ''
+        self.premise = ' '.join(c.split(':', 1)[1].strip() if c.split(':', 1)[0].strip().lower() in SPEAKERS else c for c in self.shots[0]['chunks']).lower() if self.shots else ''
         self.f_premise = font(60); self.premise_rows = []
         for w in self.premise.split():
             t = (self.premise_rows[-1] + ' ' + w) if self.premise_rows else w
@@ -124,8 +137,7 @@ class Video:
         self.vdir = self.vdir or tempfile.mkdtemp(prefix='lowpoly-voice-')
         story = [s for s in story if s['chunks']]
         try:
-            spoken = [narr.speak(' '.join(s['chunks']), voice=narr.VOICES['lowpoly_stories'], speed=speed, out_wav=os.path.join(self.vdir, 'v%02d.wav' % j))
-                      for j, s in enumerate(story)]
+            spoken = [self.speak_shot(narr, s, speed, j) for j, s in enumerate(story)]
         except narr.VoiceUnavailable as exc:
             print('no voice tonight: %s' % exc, flush=True); self.cleanup(); return None, None
         need = sum(d for _w, d, _t in spoken) + gap * len(spoken) + 0.5 * len(spoken)   # the half second: waiting for a beat
@@ -146,6 +158,29 @@ class Video:
         if not shots: self.cleanup(); self.voices = []; return None, None
         if len(shots) < len(story): print('voice: %d of %d shots fit the clip at %.2fx' % (len(shots), len(story), speed), flush=True)
         return shots, captions
+
+    def speak_shot(self, narr, s, speed, j):
+        """One shot read aloud. Chunks starting "red:" or "blue:" are the duo's own lines in their voices (Muse, Story
+        Formats: the narrator carries the story, the other character gets a few lines); the rest is the narrator. The
+        pieces are joined in order. -> (wav, dur, [(word, t)])"""
+        groups = []
+        for c in s['chunks']:
+            who = c.split(':', 1)[0].strip().lower() if ':' in c else ''
+            who = who if who in SPEAKERS else ''
+            text = c.split(':', 1)[1].strip() if who else c
+            if groups and groups[-1][0] == who: groups[-1][1].append(text)
+            else: groups.append((who, [text]))
+        if len(groups) == 1 and not groups[0][0]:
+            return narr.speak(' '.join(groups[0][1]), voice=narr.VOICES['lowpoly_stories'], speed=speed, out_wav=os.path.join(self.vdir, 'v%02d.wav' % j))
+        import soundfile as sf
+        parts, words, t = [], [], 0.0
+        for g, (who, texts) in enumerate(groups):
+            v = SPEAKERS[who][1] if who else narr.VOICES['lowpoly_stories']
+            wav, d, ws = narr.speak(' '.join(texts), voice=v, speed=speed, out_wav=os.path.join(self.vdir, 'v%02d_%d.wav' % (j, g)))
+            y, sr = sf.read(wav, dtype='float32', always_2d=True); parts.append(y); parts.append(np.zeros((int(0.12 * sr), y.shape[1]), np.float32))
+            words += [(w, t + wt) for w, wt in ws]; t += d + 0.12
+        out = os.path.join(self.vdir, 'v%02d.wav' % j); sf.write(out, np.concatenate(parts[:-1]), sr)
+        return out, t - 0.12, words
 
     def cleanup(self):
         if self.vdir: shutil.rmtree(self.vdir, ignore_errors=True); self.vdir = None
@@ -183,6 +218,8 @@ class Video:
         if cur:
             f, c = cur[-1]; age = i - f
             s = 1.0 + 0.18 * max(0.0, 1 - age / 4)
+            who = c.split(':', 1)[0].strip().lower() if ':' in c else ''
+            if who in SPEAKERS: c = c.split(':', 1)[1].strip()
             words = c.upper().split()
             fnt = font(int(118 * s))
             while fnt.getlength(' '.join(words)) > W - 160 and fnt.size > 64: fnt = font(fnt.size - 6)
@@ -195,8 +232,15 @@ class Video:
             main, accent = STYLES[self.cap]
             y = H * 0.58 - (len(lines) - 1) * fnt.size * 0.55
             for j, ln in enumerate(lines):
-                fill = accent if (self.cap == 'pop' and j == len(lines) - 1 and len(lines) > 1) else main
+                fill = SPEAKERS[who][0] if who in SPEAKERS else accent if (self.cap == 'pop' and j == len(lines) - 1 and len(lines) > 1) else main
                 d.text((W / 2, y), ln, font=fnt, fill=fill, anchor='mm', stroke_width=12, stroke_fill=(0, 0, 0)); y += fnt.size * 1.1
+        if self.counter:                                     # the counter, on screen from frame 0, climbing shot by shot
+            label, a, b = self.counter; k = sum(1 for s in self.shots if s['start'] <= i) - 1
+            u = (k + min(1.0, (i - self.shots[k]['start']) / max(1, self.shots[k]['end'] - self.shots[k]['start']))) / max(1, len(self.shots))
+            v = a * (b / a) ** u if a > 0 and b > a * 4 else a + (b - a) * u
+            num = '{:,}'.format(int(round(v)))
+            fnum = font(96); d.text((W / 2, SAFE_BOTTOM - 120), num, font=fnum, fill=(255, 236, 60), anchor='mm', stroke_width=10, stroke_fill=(0, 0, 0))
+            d.text((W / 2, SAFE_BOTTOM - 190), label.upper(), font=font(40), fill=(255, 255, 255), anchor='mm', stroke_width=6, stroke_fill=(0, 0, 0))
         d.text((W / 2, SAFE_BOTTOM - 24), self.credit, font=self.f_credit, fill=(255, 255, 255), anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0))
         return np.asarray(im)
 

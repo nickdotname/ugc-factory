@@ -129,3 +129,67 @@
 @ face shrink | one chip
 @ room kitchen shrink | the whole bag
 @ house shrink | you live | in the bag | now
+
+
+# ---- "in this town" (2026-12-19, Dylan: "what if town should try some in this town videos"; Muse 'Story Formats'):
+# the rule in frame one, a counter that climbs, the duo talking (red: / blue: are their own lines, in their voices),
+# a twist at the end. "=== name | count LABEL FROM TO" puts the counter on screen.
+
+=== town sky | count things fallen 1 10000
+@ walk | in this town | something falls | from the sky | every time | you say "bro"
+@ face | red: bro
+@ town blast | a fridge
+@ face | blue: don't | say it
+@ crowd blast | red: bro | what did i do
+@ town night blast | a whole | house
+
+=== town knock | count nights 1 4380
+@ house | in this town | a wall | splits the street | in half
+@ walk | blue knocks | three times | every night
+@ face | and every night | someone | knocks back
+@ town | twelve years later | the wall | comes down
+@ crowd | blue: so who | was knocking
+@ face shake | red: i thought | it was you
+
+=== town lies | count people left 900 2
+@ town | in this town | every lie | makes someone | disappear
+@ crowd | nine hundred | people | on monday
+@ face | red: i love | your cooking
+@ town night | eleven | by friday
+@ walk | blue: we have | to talk
+@ house | two left | and nobody | is talking
+
+=== town phone | count height in cm 180 3
+@ walk | in this town | you shrink | an inch | every time | you check your phone
+@ face shrink | red: one sec
+@ crowd shrink | the whole town | is tiny
+@ room bedroom shrink | blue: put it | down
+@ town | the tallest man | in town | has a flip phone
+
+=== town echo | count echoes 1 512
+@ walk | in this town | everything you say | comes back | twice as loud
+@ face | blue: hey
+@ town shake | hey | HEY
+@ crowd shake | red: why | would you | do that
+@ town night shake | the whole town | still hears it
+
+=== town laugh | count red's age 24 90
+@ walk | in this town | you age | a year | every time | you laugh
+@ face | red is | twenty four
+@ crowd | blue: knock knock
+@ face old | red: who's | there
+@ room bedroom old | red is ninety | and still | laughing
+
+=== town rain | count dollars 1 1000000
+@ walk | in this town | it rains money | whenever | it rains
+@ crowd | red: finally
+@ town night | it hasn't rained | in four years
+@ face | blue: i just | opened | an umbrella shop
+@ town blast | then | it poured
+
+=== town snow | count snowmen 1 300
+@ walk | in this town | every snowman | you build | comes to life
+@ face | blue: just one
+@ crowd many | red: we made | three hundred
+@ town night many | they want | a vote
+@ house | blue: they won
