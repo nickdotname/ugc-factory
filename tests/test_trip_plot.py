@@ -11,7 +11,12 @@ mv = pytest.importorskip('moment_video')
 specs = pytest.importorskip('specs')
 
 CD = 17.0
-PLACES = sorted(specs.TRIP_PLOT)
+PLACES = ['%s/%s' % (pl, x['name']) for pl in sorted(specs.TRIP_PLOTS) for x in specs.TRIP_PLOTS[pl]]     # every plot of every place
+
+
+def BEATS(key):
+    pl, name = key.split('/')
+    return [x for x in specs.TRIP_PLOTS[pl] if x['name'] == name][0]['beats']
 # seconds a word at speed 1.1, seconds a pause after a sentence: the brief's estimate, what the CI samples measured, slower still
 PACES = [(0.38, 0.0), (0.38, 0.3), (0.5, 0.0), (0.45, 0.35), (0.55, 0.0)]
 
@@ -32,15 +37,15 @@ def fake_voice(monkeypatch, per_word, pause):
 
 def run(monkeypatch, place, per_word, pause):
     fake_voice(monkeypatch, per_word, pause)
-    sp = dict(plot=specs.TRIP_PLOT[place]['beats'], dur=22.5)
+    sp = dict(plot=BEATS(place), dur=22.5)
     lines, subs = mv.plot_voices(sp, '/nowhere')
     return sp, lines, subs
 
 
 def test_every_place_has_a_peak_and_a_comedown():
-    assert len(PLACES) == 4
+    assert len(PLACES) == 12
     for place in PLACES:
-        ts = [b[0] for b in specs.TRIP_PLOT[place]['beats']]
+        ts = [b[0] for b in BEATS(place)]
         assert ts == sorted(ts)
         assert any(11 <= t < CD for t in ts), place
         assert any(t >= CD for t in ts), place
@@ -50,7 +55,7 @@ def test_every_place_has_a_peak_and_a_comedown():
 @pytest.mark.parametrize('place', PLACES)
 def test_peak_and_comedown_play_and_nothing_overlaps(monkeypatch, place, pace):
     sp, lines, subs = run(monkeypatch, place, *pace)
-    beats = [tuple(b) for b in specs.TRIP_PLOT[place]['beats']]
+    beats = [tuple(b) for b in BEATS(place)]
     said = {s['text']: s for s in subs}
     assert len(lines) == len(subs) and [at for _, at in lines] == pytest.approx([s['t0'] for s in subs], abs=0.006)
     # (a) the comedown's lines all play, after the comedown starts, and are over before the video is
@@ -78,7 +83,7 @@ def test_peak_and_comedown_play_and_nothing_overlaps(monkeypatch, place, pace):
 def test_at_the_measured_pace_the_video_keeps_its_length_and_most_lines(monkeypatch, place):
     sp, lines, subs = run(monkeypatch, place, 0.38, 0.0)
     assert sp['dur'] == 22.5
-    assert len(subs) >= len(specs.TRIP_PLOT[place]['beats']) - 1
+    assert len(subs) >= len(BEATS(place)) - 1
 
 
 def test_a_long_comedown_stretches_the_video_not_past_the_cap():
