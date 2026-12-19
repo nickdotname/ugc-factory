@@ -2860,7 +2860,7 @@
     "other": 0.67
    },
    "lyrics_proven": false,
-   "clip": "hook_04.mp4"
+   "clip": "hook_05.mp4"
   },
   {
    "date": "2026-12-19",
@@ -2927,7 +2927,7 @@
     "other": 0.58
    },
    "lyrics_proven": false,
-   "clip": "hook_02.mp4"
+   "clip": "hook_03.mp4"
   },
   {
    "date": "2026-12-19",
@@ -2957,7 +2957,8 @@
     "bass": 0.38,
     "other": 0.39
    },
-   "lyrics_proven": true
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   },
   {
    "date": "2026-12-19",
@@ -2987,7 +2988,8 @@
     "bass": 0.65,
     "other": 0.23
    },
-   "lyrics_proven": true
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
