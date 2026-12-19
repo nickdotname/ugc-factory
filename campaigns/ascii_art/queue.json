@@ -1001,9 +1001,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-3750c61c-b3c5-4e56-b950-ccc0331ce26f",
           "last_error": null,
           "scheduled_for": "2026-12-19T20:32:00-05:00"
         }
@@ -1012,7 +1012,7 @@
         "instagram": "The Great Wave off Kanagawa (c. 1831), Katsushika Hokusai, in ASCII\nredrawn in about sixty lines of numpy, the code is underneath\n🎧 Subway Maintenance – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nlink in bio to stream Subway Maintenance"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
