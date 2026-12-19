@@ -384,9 +384,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-169f0ee3-0760-418b-acf5-19bae5329d2c",
           "last_error": null,
           "scheduled_for": "2026-12-19T14:27:00-05:00"
         }
@@ -395,7 +395,7 @@
         "instagram": "your eyes get tired of what they're looking at and, for a few seconds, show you the opposite\nnegative afterimage · color afterimage · afterimage illusion · optical illusion\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nEpilogue: Dismissal is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
