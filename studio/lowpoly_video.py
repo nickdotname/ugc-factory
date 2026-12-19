@@ -178,7 +178,7 @@ class Video:
             v = SPEAKERS[who][1] if who else narr.VOICES['lowpoly_stories']
             wav, d, ws = narr.speak(' '.join(texts), voice=v, speed=speed, out_wav=os.path.join(self.vdir, 'v%02d_%d.wav' % (j, g)))
             y, sr = sf.read(wav, dtype='float32', always_2d=True); parts.append(y); parts.append(np.zeros((int(0.12 * sr), y.shape[1]), np.float32))
-            words += [(w, t + wt) for w, wt in ws]; t += d + 0.12
+            words += [(x[0],) + tuple(t + v for v in x[1:]) for x in ws]; t += d + 0.12
         out = os.path.join(self.vdir, 'v%02d.wav' % j); sf.write(out, np.concatenate(parts[:-1]), sr)
         return out, t - 0.12, words
 
