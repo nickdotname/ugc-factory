@@ -891,9 +891,9 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-853089e3-63ee-49ea-a75a-2f294701d4e0",
           "last_error": null,
           "scheduled_for": "2026-12-19T18:20:00-05:00"
         }
@@ -902,7 +902,7 @@
         "instagram": "The Starry Night (1889), Vincent van Gogh, in ASCII\nevery brush stroke is a slash that follows the wind\n🎧 Myth of Sisyphus – @close__quarters #asciiart #creativecoding #generativeart #python #textart\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
