@@ -77,7 +77,7 @@ NEEDS_PROJECT = {'physics'}
 SHOWS_FOOTAGE = {'glitch', 'cinema', 'nyc', 'toon', 'zoom', 'artplay', 'rocket', 'retro', 'lofi', 'mv', 'spot', 'years', 'nycfeel'}             # styles whose hits come from the song's Ableton project (project_hits.json)
 VISUAL['collage'] = 'collage_video.py'
 STORY = {'lowpoly'}   # a premise, 3-5 steps and a payoff need 10-20 s: never the 6-9 s loop (2026-12-01: 2 of 4 posted stories were cut before their payoff)
-WHOLE = {'memory', 'postcard', 'sandart', 'soapfilm', 'math', 'race', 'race2', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'defrag', 'harmo', 'track', 'morph', 'brick', 'duel', 'hose', 'spot', 'years', 'listen', 'familiar', 'cs', 'arcade3d', 'nycroute', 'tripintro', 'feel', 'bassspot', 'tubes'}      # styles choreographed to a fixed number of beats: never cut shorter
+WHOLE = {'memory', 'postcard', 'sandart', 'soapfilm', 'math', 'race', 'race2', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'reveal', 'defrag', 'harmo', 'track', 'morph', 'brick', 'duel', 'hose', 'spot', 'years', 'listen', 'familiar', 'cs', 'arcade3d', 'nycroute', 'tripintro', 'feel', 'bassspot', 'tubes'}      # styles choreographed to a fixed number of beats: never cut shorter
 EXPLORE = 0.1         # share of videos whose look is left entirely to chance (0.2 until 2026-11-26: with retirement now automatic, less re-testing of known losers)
 # Cosmetic knobs held at one value so the posts go to what can be learned at 2-5 posts a night: subject x cut x hook.
 # Set 2026-11-26 for two weeks (the review found 1,565 option weights all within 0.87-1.13: a dozen knobs varying at once
@@ -267,6 +267,35 @@ def fresh_line(style, recent, r):
         left = sorted(ids, key=lambda i: last.get(i, -1))[:max(1, len(ids) // 2)]
         left = [i for i in left if i not in recent[-len(ids) // 2:]] or left
     return r.choice(left)
+
+
+# 2026-12-19, fourier.reveal: "never repeat a subject within 60 days" (the 12-18 audit: reused subjects fell from 1,346
+# views to 133). REPEAT_NIGHTS is a count of videos; these styles also keep every subject of the last N days out, and
+# when none is left the video is skipped (freshen alone would bring back the one shown longest ago).
+REPEAT_DAYS = {'reveal': 60}
+
+
+def shown_within(entries, style, sub, today, days):
+    """The subjects a style's videos showed in the last `days` days, oldest first (entries: recipes.json `nightly`)."""
+    since = (datetime.date.fromisoformat(today) - datetime.timedelta(days=days)).isoformat()
+    return [(e.get('knobs') or {}).get(sub) for e in entries
+            if e.get('style') == style and str(e.get('date') or '') > since and (e.get('knobs') or {}).get(sub)]
+
+
+def reveal_shapes():
+    """{subject: kind} for every outline reveal_video.py may draw (studio/reveal/shapes.json, less its `drop` list)."""
+    try: d = json.load(open(os.path.join(HERE, 'reveal', 'shapes.json')))
+    except (OSError, ValueError): return {}
+    return {n: v.get('kind', 'country') for n, v in d['shapes'].items() if n not in set(d.get('drop') or ())}
+
+
+def same_kind(kinds, opts, recent):
+    """Rotating subject classes (countries, US states): the still-fresh subjects of the class the page showed last,
+    which are kept out too as long as another class has a fresh subject. [] when it has not."""
+    last = next((kinds[v] for v in reversed(recent) if v in kinds), None)
+    fresh = [o for o in opts if o in kinds and o not in recent]
+    if last is None or not any(kinds[o] != last for o in fresh): return []
+    return [o for o in fresh if kinds[o] == last]
 
 
 def freshen(style, menu, kn, recent, learned, r, first=True):
@@ -575,6 +604,9 @@ def end_credit(out, song_dir, seed, forced=None):
     import random as _r, tempfile as _tf
     pick = (forced or {}).get('endcard') or _r.Random('endcard:%s' % seed).choice(['on', 'off'])
     meta = out[:-4] + '.json'; done = False
+    try:
+        if os.path.exists(meta) and json.load(open(meta)).get('own_credit'): return     # the video credits the song all through and ends on a frame to keep clean (reveal, long)
+    except (ValueError, OSError): pass
     if pick == 'on':
         try:
             song = json.load(open(os.path.join(song_dir, 'song.json')))
@@ -773,6 +805,7 @@ def run_target(t):
     cw = {c['name']: float(c.get('weight', 1.0)) for c in ccfg}
     wsong = {cr: W.get('song', {}).get(cr, 1.0) * cw.get(cr, 1.0) for cr in creatives}
     menu = offered(rec, style)                                # every knob this style's renderer offers now (not ones it dropped)
+    if style == 'reveal' and reveal_shapes(): menu = dict(menu, country=sorted(reveal_shapes()))   # every outline in shapes.json, before the renderer has recorded its new menu
     # fewest videos first, but a song or section that gets watched counts as having fewer (so it gets more), and vice versa
     # ... and in the footage styles, where only a few songs have footage and every stretch is new, the song with the
     # fewest videos of this style goes first (Notta Problem lost the same coin toss in every style, every run of a day)
@@ -809,6 +842,11 @@ def run_target(t):
         past = [(e.get('knobs') or {}).get(sub) for e in rec.get('nightly', []) if e.get('style') == style]
         window = window_of(t, menu, L, sub)                      # never so wide that nothing is left fresh for a whole night
         recent = (past[-window:] if window else []) + tonight + sib_scenes
+        if style in REPEAT_DAYS:                                 # nothing shown in the last 60 days, and the class takes turns
+            recent = shown_within(rec.get('nightly', []), style, sub, today, REPEAT_DAYS[style]) + recent
+            if not [o for o in (menu.get(sub) or []) if o not in recent]:
+                print('   %s: every %s was shown in the last %d days: one video fewer, not a repeat' % (style, sub, REPEAT_DAYS[style]), flush=True); continue
+            if style == 'reveal': recent = recent + same_kind(reveal_shapes(), menu.get(sub) or [], recent)
         kn = freshen(style, menu, kn, recent, L, random.Random(seed + 2), first=not tonight)
         if kn is None: continue                                 # nothing fresh left tonight: one video fewer, not a repeat
         if style in BANKED: kn = dict(kn, **{sub: fresh_line(style, recent, random.Random(seed + 3))})
@@ -826,6 +864,9 @@ def run_target(t):
             # a knob left to the renderer's dice may still come out as a capped option: count it as one (safe side)
             tonight_knobs.append(dict({k: [str(o) for o in c.get('options') or ()][0] for k, c in t['cap'].items() if k not in kn and c.get('options')}, **kn))
         if sub in kn: tonight.append(kn[sub])
+        if style == 'reveal':                                    # "No. 045" on screen: one past every drawing the page has made
+            done_n = [e for e in rec.get('nightly', []) if e.get('style') == style]
+            extra = dict(extra, CQ_SERIES=str(max([len(done_n)] + [int(e.get('series') or 0) for e in done_n]) + len(jobs) + 1))
         cut = choose_cut(style, how, L, rng, seed)              # how much of the stretch: the whole of it, 10-20s from its strongest line, or a 6-9s loop
         if cut != 'full': win = tighten(os.path.join(HERE, 'songs', slug), win, random.Random(seed), short=cut == 'short')
         if cut == 'short' and style in FOOTAGE: lyr, extra = False, dict(extra, CQ_LOOP='1')   # a 6-9 s loop of the band: no words on it (CQ_LYRICS=none), its last 9 frames fade into frame 0
@@ -878,7 +919,7 @@ def run_target(t):
             rec.setdefault('offers', {}).setdefault(style, {})[name] = list(opts)
         for name, w in (r.get('weights') or {}).items():                  # the renderer's own odds, latest wins (choose() starts from them)
             rec.setdefault('odds', {}).setdefault(style, {})[name] = w
-        rec.setdefault('nightly', []).append(dict(date=today, creative=cr, file=os.path.basename(out), song=slug, section=sid, style=style, seed=job[2], window=list(job[4]), plan=lane(t, r.get('plan'), kn), knobs=kn, chosen=how, playing=playing(LV.get(slug, {}), job[4]), lyrics_proven=bool(job[6]), **_used.of_recipe(r))); done.add(cr)
+        rec.setdefault('nightly', []).append(dict(date=today, creative=cr, file=os.path.basename(out), song=slug, section=sid, style=style, seed=job[2], window=list(job[4]), plan=lane(t, r.get('plan'), kn), knobs=kn, chosen=how, playing=playing(LV.get(slug, {}), job[4]), lyrics_proven=bool(job[6]), **({'series': r['series']} if r.get('series') else {}), **_used.of_recipe(r))); done.add(cr)
     if not a.no_ingest:
         for cr in sorted(done):
             rep = os.path.join(REPO, 'work', 'ingest-%s-%s.json' % (camp, cr)); os.makedirs(os.path.dirname(rep), exist_ok=True)

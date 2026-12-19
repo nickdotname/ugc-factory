@@ -758,9 +758,9 @@ targets:
     retire: {look: [asphalt], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no dark asphalt look, no beat reveal, no Remotion page)
   - campaign: circle_atlas     # @fourier.reveal (from 2026-11-26): countries drawn by Fourier circles (studio/reveal_video.py)
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
-    style: reveal              # 2026-11-27 to 2026-12-18: easy countries 6 : 1 over hard (reveal_video.py re-draws a hard pick), then 3 : 1
-    per_night: 2               # stage one is 3 circles for one bar, so the shape shows inside ~2 s
-    join: 24
+    style: reveal              # 2026-12-19: knob `length` long 3 : short 1. long = 30-45 s, circles doubling 1..256, ghost outline, error %, "No. 045"; hard subjects 3 : 1; countries and US states take turns; no subject twice in 60 days (nightly.py REPEAT_DAYS)
+    per_night: 2               # short (the format until 2026-12-19): 3 circles for one bar, ~8-12 s
+    join: 45                   # 24 until 2026-12-19. A long video needs 30-45 s; the renderer takes them from the stretch's start (reveal_video.py long_window), so a shorter stretch still makes one
   # @eye.trick.lab (from 2026-11-26) is the one eye-tricks page (docs/brain/reviews/2026-11-26). 2026-11-28: both posts so far
   # (stare, colour kind) did ~1,580 views and 9.5 s of watch, so stare takes two of the three a night; hue (the review's
   # pick of the two unproven ones) the third; measure waits until stare and hue have five posts each. posts_per_day 3.
