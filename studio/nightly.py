@@ -689,6 +689,35 @@ def sibling_scenes(camp, today, back=1):
     return [s for s in out if s]
 
 
+def rate_wait(now=None, fetch=None, sleep=None):
+    """After a failed ingest: if the repo's GitHub API hour is spent, sleep until it resets and return True (try again).
+    2026-12-19: the night's studio ran the hour dry at 09:46 UTC and every ingest after it failed on "rate limit
+    exhausted", so petri_dish, illusions, ascii_art, nick_studio and toon_edits rendered and recorded their videos and
+    then lost them with the runner (digital.petri.dish, the network's best page, had 1 post left for the day). A render
+    is worth an hour's wait. Waits only while the run has the time: never past CQ_BUDGET_MIN + 30 min (studio.yml's
+    timeout is 330 at budget 285, leaving room for "Record what was made"). /rate_limit itself costs no quota."""
+    import time
+    now = now or time.time()
+    try:
+        if fetch is None:
+            import requests
+            tok = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN') or ''
+            fetch = lambda: requests.get('https://api.github.com/rate_limit', timeout=20,
+                                         headers={'Authorization': 'Bearer ' + tok} if tok else {}).json()
+        core = (fetch().get('resources') or {}).get('core') or {}
+        if int(core.get('remaining', 1)) > 0: return False      # not the rate limit: a real failure
+        wait = max(0.0, float(core.get('reset', now)) - now) + 20
+    except Exception as e:
+        print('rate_wait: could not read the rate limit (%s)' % e, flush=True); return False
+    budget = float(os.environ.get('CQ_BUDGET_MIN') or 0)
+    if budget and (now + wait - _STARTED) / 60.0 > budget + 30:
+        print('rate_wait: the GitHub hour resets in %d min, past this run\'s time; not waiting' % (wait // 60), flush=True)
+        return False
+    print('rate_wait: GitHub API hour spent; waiting %d min for the reset, then ingesting again' % (wait // 60 + 1), flush=True)
+    (sleep or time.sleep)(wait)
+    return True
+
+
 def run_target(t):
     """Render one nightly.yaml target's videos and ingest them into their libraries."""
     global failed
@@ -854,6 +883,8 @@ def run_target(t):
         for cr in sorted(done):
             rep = os.path.join(REPO, 'work', 'ingest-%s-%s.json' % (camp, cr)); os.makedirs(os.path.dirname(rep), exist_ok=True)
             r = subprocess.run([sys.executable, '-m', 'src.cli', 'ingest', '--campaign', camp, '--creative', cr, '--report', rep], cwd=REPO)
+            if r.returncode != 0 and rate_wait():               # the repo's GitHub hour ran out: wait for the reset, then once more
+                r = subprocess.run([sys.executable, '-m', 'src.cli', 'ingest', '--campaign', camp, '--creative', cr, '--report', rep], cwd=REPO)
             if r.returncode != 0: failed = True; print('::error::ingest failed for %s / %s' % (camp, cr))
             if os.path.exists(rep):                         # which library name each video was given: that name is what a post records
                 named = {row['asset'].split('__', 1)[-1]: row.get('target') for row in json.load(open(rep))}
