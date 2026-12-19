@@ -3563,7 +3563,7 @@
      ],
      "with": [
       38,
-      21.99,
+      21.98,
       0.975
      ]
     },
@@ -14888,7 +14888,7 @@
      ],
      "none": [
       15,
-      11.36,
+      11.35,
       0.993
      ],
      "brackets": [
@@ -17356,7 +17356,7 @@
     "knob:phase": {
      "pct": [
       55,
-      38.57,
+      38.56,
       0.958
      ],
      "secs": [
@@ -19643,7 +19643,7 @@
      "the planet's shakes, timed to the kicks. the dates are real.": [
       1,
       0.71,
-      0.963
+      0.962
      ],
      "earthquake data you can listen to": [
       1,
@@ -29297,7 +29297,7 @@
      "notta_problem/s03": [
       1,
       0.75,
-      0.979
+      0.978
      ],
      "notta_problem/s02": [
       1,
@@ -29327,7 +29327,7 @@
      "notta_problem/s06": [
       1,
       0.92,
-      0.81
+      0.811
      ],
      "wont_be_the_same_again/s04": [
       1,
@@ -29531,7 +29531,7 @@
      "you're on a tape nobody labelled": [
       1,
       0.75,
-      0.979
+      0.978
      ],
      "the door was not here yesterday": [
       1,
@@ -29556,7 +29556,7 @@
      "you know this room. you just can't say when you were in it": [
       1,
       0.92,
-      0.81
+      0.811
      ],
      "left gets one part of the song, right gets another. then they trade": [
       1,
@@ -29657,7 +29657,7 @@
      "none": [
       1,
       0.92,
-      0.81
+      0.811
      ]
     },
     "knob:pace": {
@@ -30571,7 +30571,7 @@
      "talk/s06": [
       1,
       0.68,
-      0.958
+      0.957
      ],
      "wont_be_the_same_again/s02": [
       1,

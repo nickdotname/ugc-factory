@@ -107,6 +107,10 @@
    "game": [
     "parts",
     "filter"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  },
@@ -2562,12 +2566,209 @@
      41.63
     ]
    ]
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "talk",
+   "file": "talk_s02_sides_75512.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "sides",
+   "seed": 75512,
+   "window": [
+    53.85,
+    61.72
+   ],
+   "plan": {
+    "caption": "Talk: pick a side.",
+    "window": [
+     62.34,
+     87.91
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      59
+     ],
+     [
+      "left",
+      59,
+      177
+     ],
+     [
+      "right",
+      177,
+      295
+     ],
+     [
+      "swap2",
+      295,
+      413
+     ],
+     [
+      "swap1",
+      413,
+      472
+     ],
+     [
+      "count",
+      472,
+      531
+     ],
+     [
+      "all",
+      531,
+      766
+     ]
+    ],
+    "sides": [
+     "lows",
+     "highs"
+    ],
+    "egg": "left",
+    "hits": "project",
+    "lift_db": {
+     "lows": -0.8,
+     "highs": 6.4
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "glitch",
+    "palette": "drift",
+    "egg": "left",
+    "script": "go",
+    "game": "filter",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.85,
+    "bass": 0.78,
+    "other": 0.35
+   },
+   "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "talk",
+   "file": "talk_s05_glitch_443137.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "glitch",
+   "seed": 443137,
+   "window": [
+    105.01,
+    110.91
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "band",
+    "mode": "bed",
+    "accent": "blocks",
+    "tone": "thermal",
+    "pace": "1",
+    "label": "none",
+    "main": "mosh",
+    "opener": "progress",
+    "credit": "none",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.83,
+    "bass": 0.8,
+    "other": 0.45
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "band:montage:112"
+   ],
+   "segments": [
+    [
+     "band:montage:112",
+     0.9,
+     7.17
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_glitch_655820.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "glitch",
+   "seed": 655820,
+   "window": [
+    101.28,
+    123.57
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "source": "band",
+    "mode": "bed",
+    "accent": "blocks",
+    "tone": "xray",
+    "pace": "2",
+    "label": "none",
+    "main": "mosh",
+    "opener": "typed",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.75,
+    "bass": 0.55,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "band:montage:138",
+    "band:montage:34"
+   ],
+   "segments": [
+    [
+     "band:montage:138",
+     1.53,
+     6.07
+    ],
+    [
+     "band:montage:34",
+     0.23,
+     4.83
+    ],
+    [
+     "band:montage:138",
+     1.8,
+     6.37
+    ],
+    [
+     "band:montage:138",
+     1.8,
+     6.4
+    ],
+    [
+     "band:montage:138",
+     1.8,
+     6.07
+    ]
+   ]
   }
  ],
  "odds": {
   "glitch": {
    "source": {
-    "space": 3.0,
     "band": 1.0
    },
    "mode": {
@@ -2608,7 +2809,6 @@
  "offers": {
   "glitch": {
    "source": [
-    "space",
     "band"
    ],
    "mode": [
@@ -2703,6 +2903,10 @@
    "game": [
     "parts",
     "filter"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   }
  }
