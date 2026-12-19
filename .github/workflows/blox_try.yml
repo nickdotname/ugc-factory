@@ -15,7 +15,7 @@ jobs:
       matrix:
         include:
           - {seed: '61', song: fixation, story: words}
-          - {seed: '62', song: hair-of-the-dog, story: bro}
+          - {seed: '62', song: hair-of-the-dog, story: chalk}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
