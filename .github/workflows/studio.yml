@@ -94,6 +94,10 @@ jobs:
           if grep -qE "style: (lowpoly|tripintro)" studio/nightly.yaml; then
             pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
             pip install -q "kokoro>=0.9"
+            # 2026-12-17/18: misaki now pulls spacy-curated-transformers, whose spaCy entry point imports
+            # curated_transformers -> torch.jit.script at load and breaks KPipeline ("torch.jit has no attribute
+            # script"), so no story was booked two nights running. The narrator uses en_core_web_sm only.
+            pip uninstall -y -q spacy-curated-transformers curated-transformers curated-tokenizers || true
             echo "version=$(pip show kokoro | awk '/^Version/{print $2}')" >> "$GITHUB_OUTPUT"
           else echo "no narrated page tonight"; fi
 
