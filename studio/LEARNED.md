@@ -9,7 +9,7 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **style**
 - retro: weight 1.43 — 19 posts, 56 views, 3.4s watched, 0 shares+saves per 1,000 views
-- brick: weight 1.25 — 2 posts, 150 views, 6.8s watched, 0 shares+saves per 1,000 views
+- brick: weight 1.26 — 2 posts, 150 views, 6.8s watched, 0 shares+saves per 1,000 views
 - listen: weight 1.23 — 2 posts, 74 views, 5.1s watched, 20 shares+saves per 1,000 views
 
 **song**
@@ -307,7 +307,7 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **style**
 - retro: weight 1.43 — 19 posts, 56 views, 3.4s watched, 0 shares+saves per 1,000 views
-- brick: weight 1.25 — 2 posts, 150 views, 6.8s watched, 0 shares+saves per 1,000 views
+- brick: weight 1.26 — 2 posts, 150 views, 6.8s watched, 0 shares+saves per 1,000 views
 - listen: weight 1.23 — 2 posts, 74 views, 5.1s watched, 20 shares+saves per 1,000 views
 
 **song**
@@ -6943,7 +6943,7 @@ No posts with numbers yet.
 
 **style**
 - retro: weight 1.43 — 19 posts, 56 views, 3.4s watched, 0 shares+saves per 1,000 views
-- brick: weight 1.25 — 2 posts, 150 views, 6.8s watched, 0 shares+saves per 1,000 views
+- brick: weight 1.26 — 2 posts, 150 views, 6.8s watched, 0 shares+saves per 1,000 views
 - listen: weight 1.23 — 2 posts, 74 views, 5.1s watched, 20 shares+saves per 1,000 views
 
 **song**
@@ -7073,7 +7073,7 @@ No posts with numbers yet.
 
 **style**
 - retro: weight 1.43 — 19 posts, 56 views, 3.4s watched, 0 shares+saves per 1,000 views
-- brick: weight 1.25 — 2 posts, 150 views, 6.8s watched, 0 shares+saves per 1,000 views
+- brick: weight 1.26 — 2 posts, 150 views, 6.8s watched, 0 shares+saves per 1,000 views
 - listen: weight 1.23 — 2 posts, 74 views, 5.1s watched, 20 shares+saves per 1,000 views
 
 **song**
@@ -10258,7 +10258,7 @@ No posts with numbers yet.
 
 **style**
 - retro: weight 1.43 — 19 posts, 56 views, 3.4s watched, 0 shares+saves per 1,000 views
-- brick: weight 1.25 — 2 posts, 150 views, 6.8s watched, 0 shares+saves per 1,000 views
+- brick: weight 1.26 — 2 posts, 150 views, 6.8s watched, 0 shares+saves per 1,000 views
 - listen: weight 1.23 — 2 posts, 74 views, 5.1s watched, 20 shares+saves per 1,000 views
 
 **song**
