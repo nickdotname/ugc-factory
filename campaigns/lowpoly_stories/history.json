@@ -1975,8 +1975,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-fd8f74c3-c55f-40f1-b8f5-4ea5e164f23d",
+      "post_ids": {
+        "lowpoly_ig": "igo-fd8f74c3-c55f-40f1-b8f5-4ea5e164f23d"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
