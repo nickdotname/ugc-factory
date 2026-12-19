@@ -1243,8 +1243,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-e249d758-6a7b-4266-b91a-cbb94a95cb2a",
+      "post_ids": {
+        "retro_ig": "igo-e249d758-6a7b-4266-b91a-cbb94a95cb2a"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
