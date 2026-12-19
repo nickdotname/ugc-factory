@@ -438,3 +438,9 @@ kills a hung pull after 60 s and tries up to 3 times; if all three hang it raise
 The same hang hit the pull inside `_push_with_rebase` (a commit rejected because another campaign pushed first):
 12:03 top-up, `topup (museum_zoom)` crashed with TimeoutExpired. That pull (and the one in `record()`) now also has a
 60 s limit, and a hung pull counts as one failed attempt of the push loop (8 tries), not a crash.
+**But the retry itself failed (2026-12-19, 12 publish runs 04:00-16:00):** a timeout kills the `git pull` process
+only; the `git fetch` it started keeps running and writes FETCH_HEAD, so the retry's pull saw two merge heads and died
+with "fatal: Cannot rebase onto multiple branches" (VcsError, same false alert, posts 5 min late). All three places now
+run `git fetch --no-tags` (its own process, killed cleanly; skips the hundreds of release tags) and then
+`git rebase --autostash @{upstream}`, which never reads FETCH_HEAD; a fetch that fails (a ref lock) is retried too.
+Never go back to `git pull` with a timeout in `src/vcs.py`.
