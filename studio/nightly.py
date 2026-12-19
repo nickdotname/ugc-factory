@@ -614,8 +614,17 @@ def vocal_or_not(out, song_dir, seed, forced=None):
         except (ValueError, OSError): pass
 
 
+_STARTED = __import__('time').time()
+
+
 def render(job, solo=False):
     song_dir, style, seed, out, (t0, t1) = job[:5]
+    # 2026-12-19: the 12-18 night ran into the job's time limit (210 min) and was cancelled mid-render. Past the budget
+    # (CQ_BUDGET_MIN, set by studio.yml under its timeout) a render is skipped, so the run ends on its own and every
+    # finished video is recorded and ingested; the skipped ones come back the next night.
+    budget = float(os.environ.get('CQ_BUDGET_MIN') or 0)
+    if budget and (__import__('time').time() - _STARTED) / 60.0 > budget:
+        print('   skip %s: past the night\'s %d-minute budget' % (os.path.basename(out), budget), flush=True); return None
     # Moving colour fields fall apart into blocks at a low bitrate, and Instagram re-encodes whatever it is given,
     # so they get the most room; the flat-colour desktop and waveform styles need less.
     crf, cap, buf = ('23', '6M', '12M') if style in VISUAL else ('24', '4M', '8M')
