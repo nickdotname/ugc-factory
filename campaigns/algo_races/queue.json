@@ -42,18 +42,18 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-19T12:26:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the gap at the end is the whole lesson\n🎧 Full Ride – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Full Ride: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
