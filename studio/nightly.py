@@ -556,6 +556,63 @@ def instrumental(out, song_dir):
     os.replace(tmp, out); return True
 
 
+# Styles that already put the song on screen at the end (or all through): end_credit leaves them alone.
+OWN_CREDIT = {'feel', 'bassspot', 'memory', 'lowpoly', 'cs', 'breakdown', 'cutout', 'lyric', 'type', 'mv'}
+
+
+def end_credit(out, song_dir, seed, forced=None):
+    """2026-12-19 Dylan: "for all of these accounts we should experiment with putting on screen at the end the song name".
+    Knob `endcard` (on | off, even odds until learn.py has numbers): the last 2.2 s carry the song title, big, and
+    "Close Quarters · EDUCATION" under it, faded in over a dark band. Burned in with ffmpeg after the render."""
+    import random as _r, tempfile as _tf
+    pick = (forced or {}).get('endcard') or _r.Random('endcard:%s' % seed).choice(['on', 'off'])
+    meta = out[:-4] + '.json'; done = False
+    if pick == 'on':
+        try:
+            song = json.load(open(os.path.join(song_dir, 'song.json')))
+            d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out], capture_output=True, text=True).stdout or 0)
+            if d > 4:
+                fd, t1 = _tf.mkstemp(suffix='.txt'); os.write(fd, song.get('title', '').encode()); os.close(fd)
+                fd, t2 = _tf.mkstemp(suffix='.txt'); os.write(fd, ('%s \u00b7 EDUCATION' % song.get('artist', 'Close Quarters')).encode('utf-8')); os.close(fd)
+                fd, t3 = _tf.mkstemp(suffix='.txt'); os.write(fd, b'SONG'); os.close(fd)
+                fb = os.path.join(REPO, 'fonts', 'Montserrat-ExtraBold.ttf'); fm = os.path.join(REPO, 'fonts', 'JetBrainsMono-Bold.ttf')
+                st = d - 2.2; a = "alpha='min(1,max(0,(t-%.2f)/0.3))'" % st
+                vf = ("drawbox=x=0:y=ih*0.36:w=iw:h=ih*0.2:color=black@0.55:t=fill:enable='gte(t,%.2f)',"
+                      "drawtext=fontfile=%s:textfile=%s:fontcolor=0xb8bcc8:fontsize=h*0.022:x=(w-tw)/2:y=h*0.385:%s,"
+                      "drawtext=fontfile=%s:textfile=%s:fontcolor=white:fontsize=h*0.05:x=(w-tw)/2:y=h*0.42:%s,"
+                      "drawtext=fontfile=%s:textfile=%s:fontcolor=0xffd84a:fontsize=h*0.022:x=(w-tw)/2:y=h*0.505:%s"
+                      ) % (st, fm, t3, a, fb, t1, a, fm, t2, a)
+                tmp = out[:-4] + '.card.mp4'
+                r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-vf', vf, '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '21'), '-preset', 'veryfast',
+                                    '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', tmp], capture_output=True, text=True)
+                for f in (t1, t2, t3): os.remove(f)
+                if r.returncode == 0 and os.path.exists(tmp): os.replace(tmp, out); done = True
+                else: print('   end card failed: ' + r.stderr.strip()[-300:], flush=True)
+        except (OSError, ValueError) as exc: print('   end card failed: %s' % exc, flush=True)
+    if os.path.exists(meta):
+        try:
+            m = json.load(open(meta)); m.setdefault('knobs', {})['endcard'] = 'on' if done else 'off'
+            m.setdefault('menu', {})['endcard'] = ['on', 'off']
+            json.dump(m, open(meta, 'w'), ensure_ascii=False)
+        except (ValueError, OSError): pass
+
+
+def vocal_or_not(out, song_dir, seed, forced=None):
+    """2026-12-19 Dylan: "these new formats should almost always have vocal layers" (the trip with the singer in it was
+    "way better"). So `audio: instrumental` is now an experiment, not a rule: one video in four loses the vocal, and the
+    choice is recorded as the knob `audio` (vocals | instrumental) so learn.py can settle it from the posts."""
+    import random as _r
+    pick = (forced or {}).get('audio') or _r.Random('audio:%s' % seed).choice(['vocals', 'vocals', 'vocals', 'instrumental'])
+    done = pick == 'instrumental' and instrumental(out, song_dir)
+    meta = out[:-4] + '.json'
+    if os.path.exists(meta):
+        try:
+            m = json.load(open(meta)); m.setdefault('knobs', {})['audio'] = 'instrumental' if done else 'vocals'
+            m.setdefault('menu', {})['audio'] = ['vocals', 'vocals', 'vocals', 'instrumental']
+            json.dump(m, open(meta, 'w'), ensure_ascii=False)
+        except (ValueError, OSError): pass
+
+
 def render(job, solo=False):
     song_dir, style, seed, out, (t0, t1) = job[:5]
     # Moving colour fields fall apart into blocks at a low bitrate, and Instagram re-encodes whatever it is given,
@@ -574,7 +631,8 @@ def render(job, solo=False):
     if r.returncode == SKIP:                       # the renderer judged the stretch unusable (a ball with nothing to hit): not a failure
         print('skip ' + os.path.basename(out) + '  ' + (r.stdout.strip().splitlines() or [''])[-1], flush=True); return None
     if os.path.exists(out[:-4] + '.wav'): os.remove(out[:-4] + '.wav')
-    if ok and env.get('CQ_AUDIO') == 'instrumental': instrumental(out, song_dir)
+    if ok and env.get('CQ_AUDIO') == 'instrumental': vocal_or_not(out, song_dir, seed, kn)
+    if ok and style not in OWN_CREDIT: end_credit(out, song_dir, seed, kn)
     sig = {-9: 'killed: out of memory?', -11: 'crashed: segmentation fault', -6: 'aborted'}.get(r.returncode, 'signal %d' % -r.returncode if r.returncode < 0 else '')
     why = '' if ok else '\n   exit %s%s  knobs %s %s\n%s' % (r.returncode, ' (%s)' % sig if sig else '', json.dumps(kn), json.dumps(extra), (r.stderr.strip()[:2000] if r.returncode < 0 else (r.stderr.strip() or r.stdout.strip())[-600:]))
     print(('ok   ' if ok else 'FAIL ') + os.path.basename(out) + why, flush=True)

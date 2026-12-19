@@ -53,6 +53,19 @@ TRIP_WORDS = {'home': ['breathe', 'the walls', 'lava', 'is the couch alive', 'ok
               'funeral': ['hi sweetie', 'R.I.P.', 'she looks great', 'grandma??', 'eat something'],
               'classroom': ['x² + 2x − 8 = 0', 'x = ?', 'π', 'show your work', 'pencils down'],
               'dinner': ['pass the salt', 'how is school', 'more roast?', 'elbows off the table', 'say grace']}
+# 2026-12-19 Dylan: the trips get longer "with more story during the trip based on where they are, with trippy voices from
+# the characters like grandma or the teacher ... delayed, with time modulation". Who speaks in each place (Kokoro voice,
+# pitch factor for the warp) and what they say during the trip, after the absurd moment; three are picked a video.
+TRIP_TALK = {
+    'home': [('am_onyx', .72, "we have always been breathing."), ('am_onyx', .72, 'the couch remembers you.'), ('af_bella', .8, 'you left the stove on in nineteen ninety eight.'),
+             ('am_onyx', .7, 'turn it up. we like this part.'), ('af_bella', .82, 'the lava lamp is your mother now.')],
+    'funeral': [('af_sarah', .84, "sweetie, you look so tall."), ('af_sarah', .84, "eat something. you're skin and bones."), ('af_sarah', .82, "don't tell your mother i'm up."),
+                ('af_sarah', .8, 'is that the music you kids listen to? i love it.'), ('af_sarah', .84, "i'm not dead, i'm just resting my eyes.")],
+    'classroom': [('bm_george', .8, 'show. your. work.'), ('bm_george', .78, 'pencils down. forever.'), ('bm_george', .8, 'x equals... you.'),
+                  ('bm_george', .78, 'this will be on the test of your life.'), ('bf_emma', .84, 'can i copy your answers? all of them? forever?')],
+    'dinner': [('af_nicole', .84, 'so... how is school?'), ('am_adam', .8, 'pass the salt. pass it. pass it.'), ('am_adam', .78, 'the roast says hi.'),
+               ('af_nicole', .82, "elbows off the table. off the planet."), ('am_adam', .8, 'we need to talk about your grades. and your aura.')],
+}
 TRIP_FLAVOR = ['realm', 'tunnel', 'mandala']        # dome + entities; an endless tunnel ride; a mirrored mandala of the place
 TRIP_CAM = ['game', 'low', 'close']                  # the classic game view; a low wide angle; tight on his face, pulling out at the absurd moment
 DUO = ['santa', 'elf', 'santa', 'elf', 'none']   # studio/duo.py: the network's two characters in most videos (Dylan, 2026-12-18); 'none' keeps the plain Sim now and then
@@ -93,7 +106,8 @@ def spec(kind, seed, pick=None):
         line = pk('message', [a + ' / ' + b for a, b in bank], r).split(' / ')
         return dict(mode=kind, place=place, say=say, lines=line, needs=MOMENT_NEEDS[kind], wallpaper=pk('wallpaper', SIMS_PAPER, r), shirt=r.choice(SIMS_SHIRT), gem=False,
                     flavor=pk('flavor', TRIP_FLAVOR, r), cam=pk('angle', TRIP_CAM, r), words=r.sample(TRIP_WORDS[place], 4),
-                    people=pk('entities', ['place', 'jesters'], r) if place != 'home' else 'jesters', shots=trip_shots(r), wedges=r.choice([6, 8, 12]), hue0=round(r.random(), 2), duo=pk('duo', DUO, r))
+                    people=pk('entities', ['place', 'jesters'], r) if place != 'home' else 'jesters', shots=trip_shots(r), wedges=r.choice([6, 8, 12]), hue0=round(r.random(), 2), duo=pk('duo', DUO, r),
+                    talk=r.sample(TRIP_TALK[place], 3))
     if kind in ('trip', 'memory'):
         bank = TRIP_LINES if kind == 'trip' else MEMORY_LINES
         line = pk('message', [a + ' / ' + b for a, b in bank], r).split(' / ')

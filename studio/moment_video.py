@@ -20,6 +20,17 @@ VOICE = 'am_michael'                            # psychedelic.station's narrator
 XF = 0.3                                      # the white flash between the two halves
 
 
+def trippy(wav, pitch, out):
+    """A character's line, heard through the trip: slowed and dropped by `pitch` (tape-speed), a slow wow in the pitch,
+    and a delay that trails it (the "time modulation" Dylan asked for)."""
+    sr = 24000
+    af = ('asetrate=%d,aresample=%d,vibrato=f=0.9:d=0.55,aecho=0.8:0.6:240|480|720:0.5|0.32|0.18,'
+          'flanger=delay=2:depth=3:speed=0.25,apad=pad_dur=1.2' % (int(sr * pitch), sr))
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', af, out], capture_output=True, text=True)
+    if r.returncode: raise RuntimeError('trippy failed: ' + r.stderr[-300:])
+    return out
+
+
 def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)
 
 
@@ -28,7 +39,8 @@ def main():
     mode = os.environ.get('CQ_MOMENT', 'trip'); rng = random.Random(seed * 13 + 5)
     sp = specs.spec('home' if mode == 'memory' else mode, seed, K.pick)
     w = os.environ.get('CQ_WINDOW'); t0 = float(w.split(',')[0]) if w else 23.0; t1 = float(w.split(',')[1]) if w else t0 + 13
-    sp['dur'] = round(max(11.0, min(15.0, t1 - t0)), 2) if mode == 'trip' else round(max(9.0, min(12.0, t1 - t0)), 2)   # one scene is the whole video
+    talk = mode == 'trip' and K.pick('talk', ['on', 'on', 'on', 'off'], rng) == 'on'      # 2026-12-19: the place's people speak during the trip
+    sp['dur'] = (round(max(16.0, min(19.0, t1 - t0)), 2) if talk else round(max(11.0, min(15.0, t1 - t0)), 2)) if mode == 'trip' else round(max(9.0, min(12.0, t1 - t0)), 2)   # one scene is the whole video
     tmp = tempfile.mkdtemp(prefix='mo-'); intro = os.path.join(tmp, 'intro.mp4'); sp['out'] = intro
     sj = os.path.join(tmp, 'intro.json'); json.dump(sp, open(sj, 'w'), ensure_ascii=False)
     env = dict(os.environ)
@@ -48,7 +60,14 @@ def main():
             try:
                 import voice
                 said = [voice.speak(line, voice=VOICE)[0] for line in sp['say']]
-                audio = voice.mix(song_wav, [(said[0], .25), (said[1], 3.1)], os.path.join(tmp, 'mix.m4a'), stems=voice.stems_of(song_dir), t0=t0)
+                lines = [(said[0], .25), (said[1], 3.1)]
+                if talk:                                  # the place's people, warped, one after another through the trip
+                    at = 6.0
+                    for k, (who, pitch, line) in enumerate(sp.get('talk') or []):
+                        w = trippy(voice.speak(line, voice=who)[0], pitch, os.path.join(tmp, 'talk%d.wav' % k))
+                        if at + dur(w) > sp['dur'] - 0.8: break
+                        lines.append((w, at)); at += dur(w) + 0.9
+                audio = voice.mix(song_wav, lines, os.path.join(tmp, 'mix.m4a'), stems=voice.stems_of(song_dir), t0=t0)
             except Exception as exc:                      # no voice tonight: the music-only version
                 print('moment: no narration (%s)' % exc, file=sys.stderr); K.CHOSEN['voice'] = 'off'
         r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', intro, '-i', audio, '-map', '0:v', '-map', '1:a',
