@@ -12,11 +12,11 @@ STUDIO = REPO / "studio"
 def test_dream_is_wired_for_one_video_a_day():
     plan = yaml.safe_load((STUDIO / "nightly.yaml").read_text(encoding="utf-8"))
     (t,) = [x for x in plan["targets"] if x["campaign"] == "nostalgia" and x["style"] == "dream"]
-    assert t["per_night"] == 2                                             # 1 until the 2026-12-17 experiments run (dream winning)
+    assert t["per_night"] == 1                                             # 2 from 12-17; 1 since 2026-12-18 (the other slot to `memory`, Muse audit)
     (old,) = [x for x in plan["targets"] if x["campaign"] == "nostalgia" and x["style"] == "liminal"]
     assert old["per_night"] == 0                                             # the old tapes stay unbooked now auto_fill is on again
     cfg = yaml.safe_load((REPO / "campaigns" / "nostalgia" / "config.yaml").read_text(encoding="utf-8"))
-    assert cfg["selection"]["auto_fill"] is True and cfg["posting"]["posts_per_day"] == 4      # dream 2 + pick a side 1 + defrag 1 (2026-12-17)
+    assert cfg["selection"]["auto_fill"] is True and cfg["posting"]["posts_per_day"] == 5      # dream 1 + memory 2 + pick a side 1 + defrag 1 (2026-12-18)
     src = (STUDIO / "nightly.py").read_text(encoding="utf-8")
     assert "VISUAL['dream'] = 'dream_video.py'" in src and "'dream': 'scene'" in src
 

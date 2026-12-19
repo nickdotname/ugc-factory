@@ -208,7 +208,7 @@ class Video:
             if self.sat is not None: self.passes = iss_passes(self.sat, max(epoch, taken_of('tle.txt') or epoch), cities())
             if self.passes: scenes.append('iss')
         if not scenes: sys.exit('no earth data (run: python studio/earthdata.py pull)')
-        self.scene = K.pick('scene', scenes, r, weights=[{'flights': 4, 'quakes': 2, 'satellites': 1, 'iss': 2}[s] for s in scenes])   # review 2026-11-26: the flights dive is the proven part
+        self.scene = K.pick('scene', scenes, r, weights=[{'flights': 1, 'quakes': 3, 'satellites': 3, 'iss': 1}[s] for s in scenes])   # 2026-12-18 Muse audit + our stats: quake and satellite counters beat the city flight dives (1,582 / 1,393 vs 86-110); was flights 4
         marble = all(usable(self.files.get(n)) for n in ('map_day.jpg', 'map_night.jpg'))
         # paper has had the most watched posts (4 of 10, small sample); marble only once NASA's maps are in the release
         looks = ['paper', 'paper', 'night', 'ember', 'ember'] + (['marble', 'marble'] if marble else [])   # blueprint dropped, ember x2 (review 2026-11-26)
