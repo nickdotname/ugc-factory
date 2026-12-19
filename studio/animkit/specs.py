@@ -55,6 +55,9 @@ TRIP_WORDS = {'home': ['breathe', 'the walls', 'lava', 'is the couch alive', 'ok
               'dinner': ['pass the salt', 'how is school', 'more roast?', 'elbows off the table', 'say grace']}
 TRIP_FLAVOR = ['realm', 'tunnel', 'mandala']        # dome + entities; an endless tunnel ride; a mirrored mandala of the place
 TRIP_CAM = ['game', 'low', 'close']                  # the classic game view; a low wide angle; tight on his face, pulling out at the absurd moment
+DUO = ['santa', 'elf', 'santa', 'elf', 'none']   # studio/duo.py: the network's two characters in most videos (Dylan, 2026-12-18); 'none' keeps the plain Sim now and then
+
+
 def trip_shots(r):
     """Four shots with hard cuts: setup, onset, the absurd moment from his eyes (or a reaction), his reaction; no shot twice in a row."""
     a = r.choice(['wide', 'low', 'top']); b = r.choice([x for x in ['face', 'face', 'dutch', 'low'] if x != a])
@@ -90,17 +93,17 @@ def spec(kind, seed, pick=None):
         line = pk('message', [a + ' / ' + b for a, b in bank], r).split(' / ')
         return dict(mode=kind, place=place, say=say, lines=line, needs=MOMENT_NEEDS[kind], wallpaper=pk('wallpaper', SIMS_PAPER, r), shirt=r.choice(SIMS_SHIRT), gem=False,
                     flavor=pk('flavor', TRIP_FLAVOR, r), cam=pk('angle', TRIP_CAM, r), words=r.sample(TRIP_WORDS[place], 4),
-                    people=pk('entities', ['place', 'jesters'], r) if place != 'home' else 'jesters', shots=trip_shots(r), wedges=r.choice([6, 8, 12]), hue0=round(r.random(), 2))
+                    people=pk('entities', ['place', 'jesters'], r) if place != 'home' else 'jesters', shots=trip_shots(r), wedges=r.choice([6, 8, 12]), hue0=round(r.random(), 2), duo=pk('duo', DUO, r))
     if kind in ('trip', 'memory'):
         bank = TRIP_LINES if kind == 'trip' else MEMORY_LINES
         line = pk('message', [a + ' / ' + b for a, b in bank], r).split(' / ')
-        return dict(mode=kind, lines=line, needs=MOMENT_NEEDS[kind], wallpaper=pk('wallpaper', SIMS_PAPER, r), shirt=r.choice(SIMS_SHIRT), gem=False)
+        return dict(mode=kind, lines=line, needs=MOMENT_NEEDS[kind], wallpaper=pk('wallpaper', SIMS_PAPER, r), shirt=r.choice(SIMS_SHIRT), gem=False, duo=pk('duo', DUO, r))
     if kind == 'ps2':
         return dict(title=pk('title', PS2_TITLE, r), sub=pk('joke', PS2_SUB, r), prompt=pk('prompt', PS2_PROMPT, r), plate=r.choice(PS2_PLATE),
                     car=r.choice(PS2_CAR), cardigan=r.choice(PS2_CARDIGAN), stars=r.randint(3, 5))
     if kind == 'sims':
         line = pk('message', [a + ' / ' + b for a, b in SIMS_LINES], r).split(' / ')
-        return dict(lines=line, needs=r.choice(SIMS_NEEDS), wallpaper=pk('wallpaper', SIMS_PAPER, r), shirt=r.choice(SIMS_SHIRT), gem=False)
+        return dict(lines=line, needs=r.choice(SIMS_NEEDS), wallpaper=pk('wallpaper', SIMS_PAPER, r), shirt=r.choice(SIMS_SHIRT), gem=False, duo=pk('duo', DUO, r))
     area = pk('area', sorted(NYC_AREAS), r); places, dests = NYC_AREAS[area]
     d, m, mi = dests[[x[0] for x in dests].index(pk('place', [x[0] for x in dests], r))]
     return dict(destination=d, minutes=m, distance=mi, unit='mi', places=places, accent=r.choice(ACCENT), seed=r.randint(1, 999))
