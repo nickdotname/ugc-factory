@@ -604,18 +604,18 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-19T17:48:20-05:00"
         }
       ],
       "captions": {
         "instagram": "the k in the code is the kick drum\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
