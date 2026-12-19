@@ -31,6 +31,128 @@ def trippy(wav, pitch, out):
     return out
 
 
+def inner_fx(wav, t, out):
+    """The tripper's inner voice: dry when sober, an echo that grows with the trip, a long decay and a slight drift at the
+    peak, one echo left over at the comedown (Muse, Voices 2026-12-19: the inner voice's reverb is the trip meter)."""
+    if t < 3: return wav
+    if t < 6: af = 'aecho=0.8:0.5:180:0.32'
+    elif t < 11: af = 'aecho=0.8:0.55:180|360:0.4|0.22,vibrato=f=0.7:d=0.12'
+    elif t < 17: af = 'asetrate=23040,aresample=24000,aecho=0.8:0.7:220|520|900|1400:0.5|0.36|0.24|0.14,apad=pad_dur=1.4'
+    else: af = 'aecho=0.8:0.4:260:0.25'
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', af, out], capture_output=True, text=True)
+    return out if r.returncode == 0 else wav
+
+
+def npc_fx(wav, t, out):
+    """A person of the place: plain and normal when sober and at the comedown; heard through the trip in between, a
+    slow wobble and a trailing delay (Dylan: trippy voices from the characters, "delayed with time modulation")."""
+    if t < 3 or t >= 17: return wav
+    af = 'vibrato=f=0.9:d=0.3,aecho=0.8:0.55:240|480:0.42|0.24,apad=pad_dur=0.8'
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', af, out], capture_output=True, text=True)
+    return out if r.returncode == 0 else wav
+
+
+PLOT_SPEEDS = (1.1, 1.18, 1.25)                 # Kokoro speeds: the normal one, then faster when a line that must play doesn't fit
+PLOT_MAX_DUR = 24.0                             # a comedown that runs long may stretch the video this far (nightly.yaml: join 24)
+PLOT_GAP = 0.1                                  # between two lines
+PEAK_SLIDE = 1.5                                # the peak line may start this late when the escalation runs long
+
+
+def plan_plot(plot, length, dur, cd=17.0, speeds=PLOT_SPEEDS, max_dur=PLOT_MAX_DUR):
+    """Where every line of a trip's plot goes. plot: [(t, who, text)]; length(k, speed, at) -> seconds of speech of line k
+    read at `speed` and starting at `at`. Two kinds of line always play: the peak line (the first with 11 <= t < cd) and
+    the comedown's lines (t >= cd: the twist). Everything else is fitted around them, read faster if that saves it and
+    left out if not; the comedown is read faster, then the video grows (to max_dur), then the comedown starts at cd.
+    Nothing overlaps. -> ([(k, at, speed, seconds)], dur)"""
+    lead = lambda k: 0.5 if plot[k][1] == 'OUTER' else 0.0
+    finals = [k for k, b in enumerate(plot) if b[0] >= cd]
+    body = [k for k in range(len(plot)) if k not in finals]
+    peak = next((k for k in body if plot[k][0] >= 11.0), None)
+    pre = [k for k in body if peak is None or k < peak]; post = [k for k in body if peak is not None and k > peak]
+    limit = cd - 0.2                                           # the trip's lines are over by here
+
+    def lay(ks, free, deadline, speed):
+        """In order, each at its beat or right after the one before; a line that would pass the deadline is left out."""
+        out = []
+        for k in ks:
+            at = max(plot[k][0] + lead(k), free + PLOT_GAP if out or free else free)
+            for sp_ in [x for x in speeds if x >= speed]:
+                n = length(k, sp_, at)
+                if at + n <= deadline: out.append((k, at, sp_, n)); free = at + n; break
+        return out, free
+
+    placed, free = [], 0.0
+    if peak is None:
+        placed, free = lay(pre, 0.0, limit, speeds[0])
+    else:
+        t_pk = plot[peak][0] + lead(peak); best = None
+        for vp, vk in sorted(((a, b) for a in speeds for b in speeds), key=lambda x: (max(x), sum(x))):
+            n = length(peak, vk, t_pk)
+            start_max = min(t_pk + PEAK_SLIDE, limit - n)          # the latest the peak line may start
+            fits = start_max >= t_pk
+            if not fits: start_max = max(11.0, limit - n)          # too long even so: it starts early, in the silence
+            got, end = lay(pre, 0.0, start_max - PLOT_GAP, vp)
+            at = max(min(t_pk, start_max), end + PLOT_GAP if got else 0.0)
+            cand = (got, (peak, at, vk, length(peak, vk, at)))
+            score = (fits, len(got))
+            if best is None or score > best[0]: best = (score, cand)
+            if fits and len(got) == len(pre): break
+        placed = best[1][0] + [best[1][1]]; free = best[1][1][1] + best[1][1][3]
+        more, free = lay(post, free, limit, speeds[0]); placed += more
+    if finals:
+        floor = free + PLOT_GAP if placed else 0.0
+
+        def tail(speed, pull=0.0):
+            out, f = [], floor - PLOT_GAP
+            for j, k in enumerate(finals):
+                at = max(plot[k][0] + lead(k) - (pull if j == 0 else 0.0), f + PLOT_GAP)
+                n = length(k, speed, at); out.append((k, at, speed, n)); f = at + n
+            return out, f
+        for v in speeds:
+            out, end = tail(v)
+            if end <= dur - 0.3: break
+        if end > dur - 0.3:
+            over = end + 0.3 - max_dur
+            if over > 0: out, end = tail(speeds[-1], min(over, max(0.0, plot[finals[0]][0] + lead(finals[0]) - cd)))
+            dur = min(max_dur, max(dur, round(end + 0.3 + 0.049, 1)))
+        placed += out
+    return placed, dur
+
+
+def plot_voices(sp, tmp):
+    """The trip's plot (specs.TRIP_PLOT): every line spoken in its voice, placed at its beat (OUTER half a second late,
+    nothing overlapping), and the captions for muted viewing. The peak line and the comedown's lines (the twist) always
+    play (plan_plot): the lines around them are read faster or left out, and sp['dur'] grows up to PLOT_MAX_DUR when the
+    last line needs it (the first sample runs, 2026-12-19, lost the twist, then Question 14's peak and last line).
+    -> ([(wav, at)], subs)"""
+    import voice
+    plot = [tuple(b) for b in (sp.get('plot') or [])]
+    cd = sp.get('comedown') or 17.0
+    said = {}
+
+    def say(k, speed):
+        if (k, speed) not in said:
+            t, who, text = plot[k]
+            v = VOICE if who in ('INNER', 'OUTER') else specs.NPC_VOICE.get(who, 'af_sarah')
+            said[(k, speed)] = voice.speak(text, voice=v, speed=speed)[:2]
+        return said[(k, speed)]
+
+    def length(k, speed, at):                     # the peak's INNER is tape-slowed (inner_fx: asetrate 23040 of 24000)
+        return say(k, speed)[1] * (24000 / 23040.0 if plot[k][1] == 'INNER' and 11 <= at < 17 else 1.0)
+
+    placed, sp['dur'] = plan_plot(plot, length, sp['dur'], cd)
+    placed.sort(key=lambda x: x[1])
+    lines, subs = [], []
+    for j, (k, at, speed, n) in enumerate(placed):
+        t, who, text = plot[k]; w = say(k, speed)[0]
+        if who == 'INNER': w = inner_fx(w, at, os.path.join(tmp, 'in%d.wav' % k))
+        elif who != 'OUTER': w = npc_fx(w, at, os.path.join(tmp, 'npc%d.wav' % k))
+        nxt = placed[j + 1][1] if j + 1 < len(placed) else sp['dur']
+        t1 = max(at + n, min(at + 1.0, nxt - 0.05))               # a caption stays a second at least, never into the next
+        lines.append((w, at)); subs.append(dict(t0=round(at, 2), t1=round(t1, 2), who=who, text=text, speed=speed))
+    return lines, subs
+
+
 def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)
 
 
@@ -40,8 +162,16 @@ def main():
     sp = specs.spec('home' if mode == 'memory' else mode, seed, K.pick)
     w = os.environ.get('CQ_WINDOW'); t0 = float(w.split(',')[0]) if w else 23.0; t1 = float(w.split(',')[1]) if w else t0 + 13
     talk = mode == 'trip' and K.pick('talk', ['on', 'on', 'on', 'off'], rng) == 'on'      # 2026-12-19: the place's people speak during the trip
-    sp['dur'] = (round(max(16.0, min(19.0, t1 - t0)), 2) if talk else round(max(11.0, min(15.0, t1 - t0)), 2)) if mode == 'trip' else round(max(9.0, min(12.0, t1 - t0)), 2)   # one scene is the whole video
+    sp['dur'] = (22.5 if talk else round(max(11.0, min(15.0, t1 - t0)), 2)) if mode == 'trip' else round(max(9.0, min(12.0, t1 - t0)), 2)   # one scene is the whole video
     tmp = tempfile.mkdtemp(prefix='mo-'); intro = os.path.join(tmp, 'intro.mp4'); sp['out'] = intro
+    plotted = None
+    if talk and sp.get('plot') and K.pick('voice', ['on', 'off'], rng) == 'on':
+        # 2026-12-19 (Dylan: "more plot and different voices"; Muse's Story Formats doc): the 5-beat trip, voiced, captioned
+        try:
+            plotted = plot_voices(sp, tmp); sp['subs'] = plotted[1]; sp['comedown'] = 17.0
+        except Exception as exc:
+            print('moment: no plot voices (%s)' % exc, file=sys.stderr); K.CHOSEN['voice'] = 'off'; plotted = None
+    if talk and not plotted: sp['dur'] = round(max(13.0, min(15.0, t1 - t0)), 2)
     sj = os.path.join(tmp, 'intro.json'); json.dump(sp, open(sj, 'w'), ensure_ascii=False)
     env = dict(os.environ)
     if not env.get('HYPERFRAMES_BROWSER_PATH') and shutil.which('google-chrome'): env['HYPERFRAMES_BROWSER_PATH'] = shutil.which('google-chrome')
@@ -55,18 +185,18 @@ def main():
         r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % t0, '-t', '%.3f' % dur(intro), '-i', os.path.join(song_dir, 'master.ogg'), '-af', af, song_wav], capture_output=True, text=True)
         if r.returncode: sys.exit('song clip failed: ' + r.stderr[-800:])
         audio = song_wav
-        if mode == 'trip' and sp.get('say') and K.pick('voice', ['on', 'off'], rng) == 'on':
+        if plotted:
+            import voice
+            quiet = os.path.join(tmp, 'song_q.wav')                    # the peak's one-second silence (Muse: the silence beat)
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', song_wav, '-af', "volume=0:enable='between(t,11.0,12.0)'", quiet], capture_output=True)
+            try: audio = voice.mix(quiet if os.path.exists(quiet) else song_wav, plotted[0], os.path.join(tmp, 'mix.m4a'), stems=voice.stems_of(song_dir), t0=t0)
+            except Exception as exc: print('moment: plot mix failed (%s)' % exc, file=sys.stderr); K.CHOSEN['voice'] = 'off'
+        elif mode == 'trip' and sp.get('say') and not talk and K.pick('voice', ['on', 'off'], rng) == 'on':
             # the narrator: the setup over the muffled start, the absurd moment as it happens (3.1 s)
             try:
                 import voice
                 said = [voice.speak(line, voice=VOICE)[0] for line in sp['say']]
                 lines = [(said[0], .25), (said[1], 3.1)]
-                if talk:                                  # the place's people, warped, one after another through the trip
-                    at = 6.0
-                    for k, (who, pitch, line) in enumerate(sp.get('talk') or []):
-                        w = trippy(voice.speak(line, voice=who)[0], pitch, os.path.join(tmp, 'talk%d.wav' % k))
-                        if at + dur(w) > sp['dur'] - 0.8: break
-                        lines.append((w, at)); at += dur(w) + 0.9
                 audio = voice.mix(song_wav, lines, os.path.join(tmp, 'mix.m4a'), stems=voice.stems_of(song_dir), t0=t0)
             except Exception as exc:                      # no voice tonight: the music-only version
                 print('moment: no narration (%s)' % exc, file=sys.stderr); K.CHOSEN['voice'] = 'off'
