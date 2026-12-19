@@ -119,6 +119,9 @@ def test_a_hung_pull_while_pushing_is_retried_not_crashed(tmp_path, monkeypatch)
     # inside _push_with_rebase after another campaign's commit landed first.
     a, b = repos(tmp_path)
     git(b, "pull", "-q")
+    # The rebase rewrites b's commit, so b needs an identity (the workflows set one).
+    git(b, "config", "user.name", "t")
+    git(b, "config", "user.email", "t@example.test")
     vcs(a).commit([write(a, "one", status="published", media_id="m1")], "publish one")
     real = subprocess.run
     hung = {"n": 0}
