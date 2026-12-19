@@ -270,11 +270,19 @@ targets:
     experiment: true
     per_night: 1
     join: 20
-  - campaign: vintage_archive     # studio/years_video.py: pre-1931 film, one year a cut, our own frame and type (the page's only live style from 2026-12-16)
+  - campaign: vintage_archive     # studio/years_video.py: pre-1931 film, one year a cut. 2026-12-18: the page became low.end.logic (music theory); retired, stock kept
     style: years
     experiment: true
-    per_night: 1
+    per_night: 0
     join: 18
+  - campaign: vintage_archive     # @low.end.logic (was vintage.media.archive, 2026-12-18 Dylan: "turn vintage media archive into a music theory based one"):
+    style: feel                   # which beat do you feel? (studio/feel_video.py, after @thebasstheory.co)
+    per_night: 2
+    join: 16
+  - campaign: vintage_archive     # @low.end.logic: where's the best spot for bass? (studio/bassspot_video.py, after @thebasstheory.co)
+    style: bassspot
+    per_night: 1
+    join: 16
   - campaign: earth_data     # studio/duel_video.py: "does your state have more X or Y?", a US map filling in on the beats
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: duel
