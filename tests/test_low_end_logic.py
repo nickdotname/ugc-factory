@@ -1,7 +1,7 @@
 """low.end.logic (campaign vintage_archive, 2026-12-18): `feel` and `bassspot` show true numbers."""
 import sys
 from pathlib import Path
-import numpy as np
+import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 for p in ('studio', 'studio/mathviz', 'studio/csviz'): sys.path.insert(0, str(REPO / p))
@@ -17,6 +17,7 @@ def test_the_page_posts_the_two_theory_styles_only():
 
 
 def test_the_bass_field_beam_runs_down_the_middle():
+    np = pytest.importorskip('numpy'); pytest.importorskip('cairocffi'); pytest.importorskip('scipy')
     import bassspot_video as B
     F = B.field(55.0, 8.0, 8.0, 0.45)
     assert F.shape == (B.GRID, B.GRID)
@@ -25,6 +26,7 @@ def test_the_bass_field_beam_runs_down_the_middle():
 
 
 def test_bass_note_finds_a_sine():
+    np = pytest.importorskip('numpy'); pytest.importorskip('cairocffi'); pytest.importorskip('scipy')
     import bassspot_video as B
     sr = 22050; t = np.arange(sr * 4) / sr
     y = (0.5 * np.sin(2 * np.pi * 61.7 * t) + 0.1 * np.sin(2 * np.pi * 900 * t)).astype(np.float32)
@@ -33,6 +35,7 @@ def test_bass_note_finds_a_sine():
 
 
 def test_feel_pairs_are_real_tempos():
+    np = pytest.importorskip('numpy'); pytest.importorskip('cairocffi')
     import feel_video as F
     p = F.fk(F.MOVES['shuffle'][0], 1.0)
     lens = np.hypot(*(p['le'] - p['ls'])); assert abs(lens - F.L['ua']) < 1e-6     # limbs keep their length in every pose
