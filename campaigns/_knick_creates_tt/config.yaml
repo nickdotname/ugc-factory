@@ -50,7 +50,7 @@ selection:
   dedupe_on: [hook, body, music, caption]
   # A cooldown of N days at P posts/day needs N x P distinct assets, or the
   # selector relaxes and alerts daily. Raise these as the library grows.
-  caption_cooldown_days: 60      # 2026-12-18 Muse audit: a reused line did 7-70x worse; held back 60 days, LRU after that
+  caption_cooldown_days: 2
   hook_cooldown_days: 0
   min_runway_days: 90
 

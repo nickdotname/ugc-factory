@@ -136,7 +136,7 @@ funnel:
 selection:
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
-  caption_cooldown_days: 60      # 2026-12-18 Muse audit: a reused line did 7-70x worse; held back 60 days, LRU after that
+  caption_cooldown_days: 0
   hook_cooldown_days: 10     # a video is not reposted for ten days
   min_runway_days: 7
   performance_weight: 0.5
