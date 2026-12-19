@@ -1,4 +1,91 @@
 {
-  "generated_at": "2026-11-28T13:16:00.688173Z",
-  "items": []
+  "generated_at": "2026-12-19T10:22:10.938840Z",
+  "items": [
+    {
+      "id": "10aabf0d-b4c9-4e4f-92d5-55cf6504f6a0",
+      "scheduled_for": "2026-12-19T12:04:00-05:00",
+      "rendered_at": "2026-12-19T10:22:10.938840Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_date-2026-12-19/10aabf0d-b4c9-4e4f-92d5-55cf6504f6a0.mp4",
+      "caption": "date idea: you pay, i look good, we both win\n🎧 Evil Close Quarters – @close__quarters #situationship #talkingstage #relatable",
+      "title": null,
+      "parts": {
+        "hook": "hook_01.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.346,
+        "anchor_y": 0.346,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 3500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "638d457d-a57d-47bb-a60a-9851ba9300d6",
+      "scheduled_for": "2026-12-19T17:34:00-05:00",
+      "rendered_at": "2026-12-19T10:22:10.938840Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_date-2026-12-19/638d457d-a57d-47bb-a60a-9851ba9300d6.mp4",
+      "caption": "he likes my posts like he hasn't seen everything already\n🎧 Won't Be the Same Again – @close__quarters #situationship #datinghumor #relatable #mixedsignals",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.679,
+        "anchor_y": 0.258,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Won't Be the Same Again – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }
