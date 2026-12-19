@@ -112,3 +112,25 @@ def test_a_pull_that_never_answers_is_a_vcs_error(tmp_path, monkeypatch):
     monkeypatch.setattr(subprocess, "run", hang)
     with pytest.raises(VcsError, match="timed out 3x"):
         vcs(b).sync()
+
+
+def test_a_hung_pull_while_pushing_is_retried_not_crashed(tmp_path, monkeypatch):
+    # 2026-12-19: topup (museum_zoom) died on TimeoutExpired from the pull
+    # inside _push_with_rebase after another campaign's commit landed first.
+    a, b = repos(tmp_path)
+    git(b, "pull", "-q")
+    vcs(a).commit([write(a, "one", status="published", media_id="m1")], "publish one")
+    real = subprocess.run
+    hung = {"n": 0}
+
+    def flaky(cmd, *args, **kwargs):
+        if cmd[:2] == ["git", "pull"] and hung["n"] < 2:
+            hung["n"] += 1
+            raise subprocess.TimeoutExpired(cmd, kwargs.get("timeout"))
+        return real(cmd, *args, **kwargs)
+
+    monkeypatch.setattr(subprocess, "run", flaky)
+    assert vcs(b).commit([write(b, "two", status="published", media_id="m2")], "publish two")
+    assert hung["n"] == 2
+    git(a, "pull", "-q")
+    assert json.loads((a / "outbox" / "two.json").read_text())["status"] == "published"
