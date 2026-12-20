@@ -3402,6 +3402,43 @@
       "caption_knobs": {
         "kw": "none"
       }
+    },
+    {
+      "tuple_hash": "6a2902bc00affd6f778b56897859c235544b7fa047de71f137712a1d6e6d8def",
+      "timestamp": "2026-12-20T17:46:59.068360Z",
+      "item_id": "969d1bb5-8e68-4f66-8c72-96c8ec85f8ec",
+      "hook": "hook_22.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "measured off this video's own frame. same number both times\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #perception #brain #geometry",
+      "title": null,
+      "creative": "prologue",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.252,
+        "anchor_y": 0.672,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-411d493c-a565-4a81-8924-91a5778021f4",
+      "post_ids": {
+        "eyetrick_ig": "igo-411d493c-a565-4a81-8924-91a5778021f4"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
     }
   ]
 }

@@ -2217,6 +2217,111 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-20T17:43:34.053395Z",
+      "item_id": "e7414f95-22a6-4122-82d2-8cc56e4ca770",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the drive, put back in order, one block at a time\n🎧 Evil Close Quarters – @close__quarters #liminalspaces #dreamcore #liminal #nostalgiacore #weirdcore",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.299,
+        "anchor_y": 0.579,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-e2f805c3-93b8-48eb-b9fd-05137a2aab72",
+      "post_ids": {
+        "nostalgia_ig": "igo-e2f805c3-93b8-48eb-b9fd-05137a2aab72"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-20T17:43:34.053395Z",
+      "item_id": "f600c822-d393-4d9c-af67-73eecffa4424",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "made it home before the lights came on. barely\n🎧 Fixation – @close__quarters #childhood #2000s #liminal #nostalgia",
+      "title": null,
+      "creative": "fixation",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.748,
+        "anchor_y": 0.272,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-9c86b3e8-2e5b-4b33-9bd1-33c2f1f1a541",
+      "post_ids": {
+        "nostalgia_ig": "igo-9c86b3e8-2e5b-4b33-9bd1-33c2f1f1a541"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-20T17:43:34.053395Z",
+      "item_id": "57dd340e-8f1a-4f66-99bc-e4452a7c1ef1",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the streetlights were the only clock we had\n🎧 Evil Close Quarters – @close__quarters #childhood #2000s #liminal #nostalgia",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.646,
+        "anchor_y": 0.534,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-55bbe8d4-09f2-44a5-ab80-14ae62c52564",
+      "post_ids": {
+        "nostalgia_ig": "igo-55bbe8d4-09f2-44a5-ab80-14ae62c52564"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

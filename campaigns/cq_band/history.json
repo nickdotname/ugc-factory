@@ -5712,6 +5712,43 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "3c0304390fa4ceef14409bd66065b3762a93937bf5cf1849ad50b220bf178b51",
+      "timestamp": "2026-12-20T17:43:59.943074Z",
+      "item_id": "01470518-ceca-4cce-988c-3182f4d082d4",
+      "hook": "hook_23.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "your family computer in 2001 if it had taste\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "your family computer in 2001 if it had taste\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\n🎧 Won't Be the Same Again — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.385,
+        "anchor_y": 0.358,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-42c35070-db33-4451-abc3-a61681491eea",
+      "post_ids": {
+        "close_quarters_ig": "igo-42c35070-db33-4451-abc3-a61681491eea"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
