@@ -4238,8 +4238,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-4ffeba38-756f-4f4c-92e0-a5d26e421541",
+      "post_ids": {
+        "petri_ig": "igo-4ffeba38-756f-4f4c-92e0-a5d26e421541"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
