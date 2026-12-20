@@ -454,4 +454,5 @@ branches, each with its full history behind the shallow tip, out of a 2.7 GB rep
 1.5 h late, two ascii.terminal.dreams posts missed their slot, and the publish run's daily-jobs step never reached
 the 21:00/03:00/09:00 top-ups or the night's studio. `vcs.py` (and the web panel) now fetch only the upstream branch
 (`origin +refs/heads/main:refs/remotes/origin/main`); `tests/test_vcs_record.py` checks a PR branch is not fetched.
-Never add a bare `git fetch`/`git pull` to a job that runs on a shallow checkout: name the branch.
+Never add a bare `git fetch`/`git pull` to a job that runs on a shallow checkout: name the branch. The same outage showed the daily-jobs step in `publish.yml` was skipped whenever the publish step failed; it now
+runs unless the run was cancelled (`!cancelled()`), so a broken publisher no longer also starves the queue.
