@@ -110,6 +110,7 @@ PRIOR = {'ascii': {'layout': {'code': [0, 3, 0.7], 'clean': [0, 3, 0.35]}},
 sys.path.insert(0, HERE); import hook as _hook
 import mv_lib as _mv               # the band's own posted videos, whole (the mv style only plays where one covers the stretch)
 import used as _used                    # footage an account has already shown: never twice (studio/used.py)
+import math_topics as _mt          # the math style's topics as plain data: the fresh-subject rule sees a topic the night it is added
 import sync_check as _sync          # the lyric sync gate: a stretch carries lyrics only where its words measure as on time
 VISUAL['retro'] = 'retro_video.py'
 VISUAL['fluid'] = 'fluid_video.py'    # wind-tunnel sims for the physics account (lattice Boltzmann; every gust a kick)
@@ -318,6 +319,27 @@ def freshen(style, menu, kn, recent, learned, r, first=True):
     if kn.get(name) in fresh: return kn
     st, ret = learned.get('stats') or {}, learned.get('retired') or {}
     return dict(kn, **{name: thompson(fresh, st.get('knob:' + name) or {}, r, ret.get('knob:' + name) or ())})
+
+def math_menu(menu, odds=None):
+    """The math style's menu and renderer odds with every live topic of studio/math_topics.py on them. recipes.json
+    only learns an option once a video with it is recorded, and nightly forces `topic` from that menu, so a topic
+    added to the renderer was never asked for (2026-12-19: 14 six-bar topics; the page's menu had 5)."""
+    topics = [t for t in list(menu.get('topic') or []) if t in _mt.TOPICS] + [t for t in _mt.LIVE if t not in (menu.get('topic') or [])]
+    return dict(menu, topic=topics), dict(odds or {}, topic={t: float(w) for t, w in _mt.TOPICS.items()})
+
+
+def own_fresh(menu, kn, entries, learned, r):
+    """kn with the math topic's own knob (which number, which curve, which place: math_topics.OWN) moved off the values
+    that topic's latest videos on this account used, so the same topic comes back as a different video. Left alone
+    when the renderer has not recorded that knob's menu yet (its own seeded draw decides) or it has one option."""
+    own = _mt.OWN.get(kn.get('topic')); opts = list(menu.get(own) or []) if own else []
+    if len(opts) < 2: return kn
+    used = [str((e.get('knobs') or {}).get(own)) for e in entries if e.get('style') == 'math' and (e.get('knobs') or {}).get('topic') == kn.get('topic') and (e.get('knobs') or {}).get(own) is not None]
+    used = used[-(len(opts) - 1):]
+    fresh = [o for o in opts if o not in used]
+    if not fresh or kn.get(own) in fresh: return kn
+    return dict(kn, **{own: thompson(fresh, (learned.get('stats') or {}).get('knob:' + own) or {}, r, (learned.get('retired') or {}).get('knob:' + own) or ())})
+
 
 def offered(rec, style):
     """The style's knob menu cut to what its renderer offers now. recipes.json's `menu` only ever grows, so it kept
@@ -824,6 +846,8 @@ def run_target(t):
     cw = {c['name']: float(c.get('weight', 1.0)) for c in ccfg}
     wsong = {cr: W.get('song', {}).get(cr, 1.0) * cw.get(cr, 1.0) for cr in creatives}
     menu = offered(rec, style)                                # every knob this style's renderer offers now (not ones it dropped)
+    odds = (rec.get('odds') or {}).get(style)
+    if style == 'math': menu, odds = math_menu(menu, odds)   # every live topic of studio/math_topics.py, before its first render
     if style == 'reveal' and reveal_shapes(): menu = dict(menu, country=sorted(reveal_shapes()))   # every outline in shapes.json, before the renderer has recorded its new menu
     # fewest videos first, but a song or section that gets watched counts as having fewer (so it gets more), and vice versa
     # ... and in the footage styles, where only a few songs have footage and every stretch is new, the song with the
@@ -854,7 +878,7 @@ def run_target(t):
     for slug, cr, sid, win, lyr in picked:
         seed = rng.randrange(1000, 10 ** 6)
         while seed in seeds: seed = rng.randrange(1000, 10 ** 6)
-        kn, extra, how = choose(style, menu, L, seed, frozen_for(style, t, today), odds=(rec.get('odds') or {}).get(style))
+        kn, extra, how = choose(style, menu, L, seed, frozen_for(style, t, today), odds=odds)
         extra = dict(extra, CQ_USED=used_path)
         if t.get('audio') == 'instrumental' and style not in SPEAKS: extra = dict(extra, CQ_AUDIO='instrumental')
         extra = dict(extra, **turn_env(style, sum(1 for e in rec.get('nightly', []) if e.get('style') == style), len(jobs)))
@@ -869,6 +893,7 @@ def run_target(t):
             if style == 'reveal': recent = recent + same_kind(reveal_shapes(), menu.get(sub) or [], recent)
         kn = freshen(style, menu, kn, recent, L, random.Random(seed + 2), first=not tonight)
         if kn is None: continue                                 # nothing fresh left tonight: one video fewer, not a repeat
+        if style == 'math': kn = own_fresh(menu, kn, rec.get('nightly', []) + [dict(style='math', knobs=k) for k in tonight_knobs], L, random.Random(seed + 3))
         if style in BANKED: kn = dict(kn, **{sub: fresh_line(style, recent, random.Random(seed + 3))})
         kn = dict(kn, **mix_for(t.get('mix'), len(jobs), L, random.Random(seed + 4), sub, recent, tonight))   # the night's fixed share of a knob (nightly.yaml `mix:`)
         if style == 'sides':                                     # pick a side: each page only ever draws in its own skins (studio/sideskins/ CAMPAIGN)

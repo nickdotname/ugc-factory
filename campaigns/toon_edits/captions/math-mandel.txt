@@ -1,0 +1,14 @@
+the Mandelbrot set is one rule: z → z² + c
+🎧 {name} – @close__quarters #math #mathematics #mathvisualization #learnmath #stem
+
+---
+zooming 1,024× into the Mandelbrot set. the detail does not run out
+🎧 {name} – @close__quarters #math #mathematics #mathvisualization #learnmath #stem
+
+---
+one short rule, tested on every pixel
+🎧 {name} – @close__quarters #math #mathematics #mathvisualization #learnmath #stem
+
+---
+square it, add c, repeat. that is the whole picture
+🎧 {name} – @close__quarters #math #mathematics #mathvisualization #learnmath #stem

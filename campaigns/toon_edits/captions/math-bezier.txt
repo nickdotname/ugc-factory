@@ -1,0 +1,14 @@
+how computers draw smooth curves out of straight lines
+🎧 {name} – @close__quarters #math #mathematics #mathvisualization #learnmath #stem
+
+---
+a Bézier curve, built the way de Casteljau built it
+🎧 {name} – @close__quarters #math #mathematics #mathvisualization #learnmath #stem
+
+---
+slide a dot along each line, join the dots, repeat
+🎧 {name} – @close__quarters #math #mathematics #mathvisualization #learnmath #stem
+
+---
+the curves in the letters you are reading are drawn this way
+🎧 {name} – @close__quarters #math #mathematics #mathvisualization #learnmath #stem
