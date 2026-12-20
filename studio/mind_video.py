@@ -8,10 +8,14 @@ After three reels by @getbrainwake (idea only: our scripts, sources, characters 
 
 Scripts: studio/mind/scripts.py (kind `mind` = no drug, `drug` = psychedelic science, education only). Page:
 studio/animkit/skills/sims/mind.html on the shared sims kit (build_mind.py takes the kit out of trip.html). The song is
-the bed; there is no voice-over (the captions carry it).
+the bed; with voice on a narrator reads the captions over it (ducked).
 
-Knobs: kind (mind 3 : drug 1; nightly.yaml `dice:` sets the share by hand, 0 turns the drug kind off), topic (a script of
-that kind; a forced topic of the other kind is redrawn), pace (snap: shorter beats, calm).
+Knobs: kind (mind 3 : drug 1 : mystery 2; nightly.yaml `dice:` sets the share by hand, 0 turns a kind off), topic (a script
+of that kind; a forced topic of another kind is redrawn), pace (snap: shorter beats, calm), voice (on: Kokoro reads every
+caption; off), look (sims 2 : stick 1: the duo in the sims rooms, or as big-eyed stick figures on flat sets with a crowd
+and light beams, the 3D inserts shown in a circle). kind `mystery` (2026-12-20): "why does X happen" told as a case with
+three steps along the top that tick to SOLVED (or stay a HYPOTHESIS), molecules that snap together, an enzyme blob, a
+twist card and a hypothesis stamp.
 
     python studio/mind_video.py SONG_DIR SEED OUT.mp4 [--snap 1.5,8,20]      (CQ_WINDOW="t0,t1": t0 is where the song starts)
 """
@@ -27,7 +31,7 @@ FONT = os.path.join(REPO, 'fonts', 'Montserrat-ExtraBold.ttf')
 CAP_W, CAP_MAX, CAP_MIN = 900, 74, 48            # the caption: inside x 90-990, never bigger than 74 px
 BIG_W, BIG_MAX = 880, 230                         # a stat card's big figure
 EXTRA = {'stat': .35, 'meters': .55, 'notes': .8, 'receptor': .55, 'molecule': .45, 'brain': .3, 'popout': .7,
-         'magnets': .45, 'layout': .55, 'pattern': .6, 'eeg': .35, 'room': 0.0}
+         'magnets': .45, 'layout': .55, 'pattern': .6, 'eeg': .35, 'room': 0.0, 'enzyme': .6, 'twist': .5, 'stamp': .45}
 DUR_MIN, DUR_MAX = 2.0, 4.0                       # every beat is one cut of 2-4 s
 TOTAL = (70.0, 88.0)                              # the whole video (Instagram's ceiling here is 90 s: src/platforms.py, video.max_duration_sec)
 VOICE = 'am_michael'                              # the page's narrator (moment_video.VOICE): calm, read slightly fast
@@ -36,7 +40,11 @@ LEAD, TAIL = 0.15, 0.3                            # the voice starts this long a
 DUCK_DB, VOICE_LUFS = -15.0, -14.0                # the song under the voice (Dylan: the voice louder than the music)
 SAY = [(r'5-HT2A', 'five H T two A'), (r'5-HT2B', 'five H T two B'), (r'CO₂', 'C O two'), (r'(\d+) Hz', r'\1 hertz'), (r'~', 'about '),
        (r'→', ' to '), (r'≠', ' is not '), (r'\bV1\b', 'V one'), (r'\b2s\b', 'twos'), (r'\b5s\b', 'fives'), (r'\?\?+', '?'), (r'"', ''),
-       (r'NBOMes', 'N-bomes'), (r'\bREM\b', 'rem'), (r'\bD2\b', 'D two'), (r'\bLSD\b', 'L S D'), (r'\b30s\b', 'thirties'), (r'\bDNA\b', 'D N A')]
+       (r'NBOMes', 'N-bomes'), (r'\bREM\b', 'rem'), (r'\bD2\b', 'D two'), (r'\bLSD\b', 'L S D'), (r'\b30s\b', 'thirties'), (r'\bDNA\b', 'D N A'),
+       (r'O₂', 'O two'), (r' ?°C', ' degrees'), (r'\s*\+\s*', ' plus '), (r'\s*=\s*', ' equals '), (r'\bTRPV1\b', 'T R P V one'), (r'\bPPO\b', 'P P O'),
+       (r'\bATP\b', 'A T P'), (r'S-oxide', 'S oxide'), (r'\bACHOO\b', 'achoo')]
+LOOKS = ('sims', 'stick')                         # 2026-12-20: the duo in the sims rooms, or drawn as big-eyed stick figures (2 : 1)
+STEP_OK, STEP_HYP = 'ok', 'hyp'                   # a mystery's three steps: '?' until solved (or left a hypothesis)
 
 
 def fit_px(text, width, top, low=10):
@@ -114,7 +122,7 @@ def narrate(beats, speed, cache):
 
 def choose(rng):
     """kind, then a topic of that kind (a forced topic of the other kind is redrawn), then pace."""
-    kind = K.pick('kind', list(S.KINDS), rng, weights=[3, 1])
+    kind = K.pick('kind', list(S.KINDS), rng, weights=[3, 1, 2])        # mind 3 : drug 1 : mystery 2 (2026-12-20)
     names = list(S.TOPICS)
     # every topic on the menu with even odds (a weight of 0 would tell nightly never to choose it); one of the other kind
     # is redrawn within this kind
@@ -148,6 +156,7 @@ def spec_for(topic, pace, grid, t0, credit='', speech=None):
     T = S.TOPICS[topic]
     beats = [dict(b) for b in T['beats']]
     cuts = plan(beats, pace, grid, t0, speech)
+    if T.get('steps'): step_states(T, beats)
     lead = next((b['who'] for b in beats if b.get('who') in ('red', 'blue')), 'red')
     order = [n for n in S.TOPICS if S.TOPICS[n]['kind'] == T['kind']]
     nxt = S.TOPICS.get(T.get('next')) or {}
@@ -159,8 +168,22 @@ def spec_for(topic, pace, grid, t0, credit='', speech=None):
         b['px'] = fit_px(max(l1, l2, key=len), CAP_W, CAP_MAX, CAP_MIN)
         if b.get('big'): b['bigpx'] = fit_px(b['big'], BIG_W, BIG_MAX, 60)
     return dict(beats=beats, dur=cuts[-1], accent=T['accent'], lead=lead, topic=topic, kind=T['kind'],
-                series=('MIND STATES' if T['kind'] == 'mind' else 'BRAIN SCIENCE') + ' · PART %d' % (order.index(topic) + 1),
-                next_title=nxt.get('title', ''), credit=credit, wallpaper=random.Random(topic).choice(['teal', 'rose', 'sky', 'mustard']))
+                series={'mind': 'MIND STATES', 'drug': 'BRAIN SCIENCE', 'mystery': 'SCIENCE MYSTERY'}[T['kind']] + ' · PART %d' % (order.index(topic) + 1),
+                next_title=nxt.get('title', ''), credit=credit, wallpaper=random.Random(topic).choice(['teal', 'rose', 'sky', 'mustard']),
+                question=T.get('question', ''), steps=list(T.get('steps') or []), look='sims')
+
+
+def step_states(T, beats):
+    """A mystery's progress bar per beat: every beat gets `steps` (one of '?', 'ok', 'hyp' per step, carried forward)
+    and `tick` (the step that changed on this beat, or -1)."""
+    st = ['?'] * len(T.get('steps') or [])
+    for b in beats:
+        b['tick'] = -1
+        for key, val in (('solve', STEP_OK), ('hyp', STEP_HYP)):
+            k = b.get(key)
+            if k and 1 <= k <= len(st) and st[k - 1] != val: st[k - 1] = val; b['tick'] = k - 1
+        b['steps'] = list(st)
+    return beats
 
 
 def main():
@@ -172,6 +195,7 @@ def main():
     rng = random.Random(seed * 7919 + 13)
     kind, topic, pace = choose(rng)
     vo = K.pick('voice', ['on', 'off'], rng)                 # 2026-12-20 (Dylan: "let's do some w voiceovers to see what perform better")
+    look = K.pick('look', list(LOOKS), rng, weights=[2, 1])  # 2026-12-20: sims rooms, or the minimal stick-figure look (after a Brainwake reel)
     song, n = song_info(song_dir)
     w = os.environ.get('CQ_WINDOW'); t0 = float(w.split(',')[0]) if w else 20.0
     grid = song.get('beat_times') or []
@@ -190,6 +214,7 @@ def main():
             got = voiced(topic, pace, grid, t0, credit)
         if got: sp, lines = got
         else: K.CHOSEN['voice'] = 'off'                         # never a `voice: on` video without a voice
+    sp['look'] = look
     tmp = tempfile.mkdtemp(prefix='mind-')
     sj = os.path.join(tmp, 'mind.json'); sp['out'] = os.path.join(tmp, 'mind.mp4')
     json.dump(sp, open(sj, 'w'), ensure_ascii=False)
@@ -224,7 +249,7 @@ def main():
                         '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], capture_output=True, text=True)
     if r.returncode: sys.exit('mux failed: ' + r.stderr[-800:])
     rec = K.record()
-    rec['spec'] = dict(topic=topic, kind=kind, beats=len(sp['beats']), dur=dur, series=sp['series'], voice=sp.get('voice'))
+    rec['spec'] = dict(topic=topic, kind=kind, beats=len(sp['beats']), dur=dur, series=sp['series'], voice=sp.get('voice'), look=look)
     json.dump(dict(rec, plan=dict(t0=round(t0, 3), t1=round(t0 + dur, 3), topic=topic, kind=kind,
                                   sources=sorted({b['src'] for b in sp['beats'] if b.get('src')}))), open(out[:-4] + '.json', 'w'), ensure_ascii=False)
     shutil.rmtree(tmp, ignore_errors=True)

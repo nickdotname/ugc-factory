@@ -280,7 +280,8 @@ targets:
     per_night: 1              # Live 2026-12-20 (Dylan saw anim-try-out/mind/: "These are strong but let's do some w voiceovers to see what perform better"):
                               # knob voice on/off (Kokoro narrator am_michael, song -15 dB under it). One 70-88 s HyperFrames render (20-30 min).
                               # Vocals in (Dylan prefers vocal layers in new formats); the singer is muted only under the narration.
-    dice: {kind: {mind: 3, drug: 1}}   # Instagram limits reach on drug content (studio/post_factreel.py DRUGS): drug 0 turns those topics off
+    dice: {kind: {mind: 3, drug: 1, mystery: 2}}   # Instagram limits reach on drug content (studio/post_factreel.py DRUGS): drug 0 turns those topics off; mystery (2026-12-20): everyday "why does X happen" cases
+                              # knob look (sims 2 : stick 1, 2026-12-20): the duo in sims rooms or as big-eyed stick figures
     join: 100
   - campaign: earth_data     # studio/track_video.py: one day of the ISS ground track, a lap a beat
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
