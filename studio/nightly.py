@@ -800,7 +800,8 @@ def run_target(t):
     global failed
     camp, style = t['campaign'], t['style']
     if a.only and a.only != camp: return
-    if t.get('paused') and a.only != camp: print('skip', camp, '(paused: a ready page waiting for its account)'); return
+    if t.get('paused') and (a.only != camp or camp in set(cfg.get('own_runner') or [])):   # own-runner nights pass --only too (2026-12-20: they rendered paused targets)
+        print('skip', camp, style, '(paused)'); return
     if not a.only and camp in set(cfg.get('own_runner') or []):          # 2026-12-20: the heavy 3D pages render on their own runners
         print('skip', camp, '(own runner: publish.yml starts studio.yml with campaign=%s at 06:45)' % camp); return
     cdir = os.path.join(REPO, 'campaigns', camp)
