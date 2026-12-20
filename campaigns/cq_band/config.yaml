@@ -145,7 +145,6 @@ funnel:
   # Buffer's free plan refuses posts that carry one). Rotates; no asks for likes or tags.
   first_comment:
     - "{name} is on EDUCATION, our album about college at NYU — out now. save it so it finds you later 🎧"
-    - "{name}, from EDUCATION. save the album (linked in our bio) so it comes back around"
     - "EDUCATION is out now — {name} is one of 15. save it, link in bio"
   # What each reel's sound is called on Instagram instead of "Original audio".
   audio_name: "{name} – Close Quarters"

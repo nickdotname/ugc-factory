@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-20 · Muse's public review found "link in bio to stream" on most posts still going out (74 of 118 published since 12-19), from queue entries rendered before the 12-18 caption fix, and a first comment asking people to save the reel. src/captions.py `strip_asks` now drops any line asking for a bio click or a save from every caption and first comment at publish (cap_hashtags / cap_post); the save-ask and 'linked in our bio' first comments are gone from the configs.
 - 2026-12-19: the five notes pages get no song card at the end (Dylan: "too much ... doesn't look like the actual content"): their styles are in nightly.py OWN_CREDIT, so `end_credit` skips them; the caption still credits the song.
 - 2026-12-19: slots moved to what is watched (Dylan: every page posts its best): earth.data.live track 2 + duel 2 + globe 4 (track 1,728 and duel 1,361 median against 209); physics.bounce.lab stopit 6 + balls 3 (1,183 against 218).
 - 2026-12-19: **psychedelic.station: the story trips are the main format** (Dylan: the funeral trip was the page's best post): tripintro 4 a night of 5, voice never off, and eight new plots (two more per place: funeral casket / hymn, classroom slides / attendance, dinner grace / seconds, home doorbell / mirror; `specs.TRIP_PLOTS`, knob `plot`), so twelve stories instead of four.

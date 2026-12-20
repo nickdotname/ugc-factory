@@ -156,7 +156,7 @@ funnel:
   # Posted by the account itself under each reel right after it goes out (Instagram only;
   # Buffer's free plan refuses posts that carry one). Rotates; no asks for likes or tags.
   first_comment:
-    - "song: {name} by @close__quarters. the full album EDUCATION is linked in our bio"
+    - "song: {name} by @close__quarters, off the album EDUCATION"
     - "🎧 {name} – @close__quarters (EDUCATION, out now)"
     - "this one is set to {name} by @close__quarters, off EDUCATION"
   # What each reel's sound is called on Instagram instead of "Original audio".
