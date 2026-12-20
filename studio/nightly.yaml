@@ -83,6 +83,11 @@ targets:
     per_night: 1
     paused: true   # 2026-12-18 Muse audit: close__quarters to one post a day (the cutout); paused keeps its stock
     join: 16
+  - campaign: cq_band       # close__quarters, 2026-12-19: the lyrics built into the blox town (studio/lyricworld_video.py; see the
+    style: lyricworld       # lowpoly_stories target). Paused until Dylan has seen the sample; the page stays at one post a day (the cutout).
+    paused: true
+    per_night: 1
+    join: 12
   - campaign: cq_band       # close__quarters, 2026-12-19: the one-take music video (studio/onetake_video.py). One camera move through
     style: onetake            # a chain of 3D worlds (the seed picks 5-6 of ten), a camera stunt landing on every downbeat, the duo
     # of the cover (Red in the Santa hat, Blue in the elf hat) performing in each; the song's title and the band's name as
@@ -782,6 +787,14 @@ targets:
     per_night: 2              # ~25 min of software GL each at 0.75 scale; the old low-poly look keeps one slot until the story bank is deeper
     join: 44                  # the renderer sets its own length (25-45 s) from where its window starts
     retire: {voice: ['off']}  # no narrator, no video
+  - campaign: lowpoly_stories     # @what.if.town, 2026-12-19 (after a reel Dylan sent): the song's lyrics BUILT INTO the blox town, one
+    style: lyricworld             # phrase a shot on the line starts: lit windows, a neon sign, the chalk board, a speech bubble, block letters
+    # in the road, flowers on a hill, stars, a falling crate, then a pull-back over the town with every line still lit
+    # (studio/lyricworld_video.py). The song itself, vocals in. Paused: a new format goes live only after Dylan has seen
+    # the sample; going live also needs a slot in campaigns/lowpoly_stories/config.yaml style_quota.
+    paused: true
+    per_night: 1
+    join: 12                      # the renderer sets its own length (18-35 s) from where its window starts
   - campaign: lowpoly_stories     # @what.if.town, 2026-12-14 (after a reel Dylan sent): "choose a planet", then one tiny low-poly world and its
     style: planet                 # creatures up close (studio/planet_video.py, studio/planet/world.py and scenes.py; Cycles at 270 x 480, hard pixels)
     trial: true                   # 2026-12-15: trial lane (a new format goes to non-followers first; joins the profile if it does well)

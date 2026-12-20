@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Montserrat';font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,rgba(0,0,0,0) 54%,rgba(10,6,0,.34) 100%)}
+#credit{position:absolute;left:0;right:0;top:1452px;text-align:center;font:600 30px/1 'Poppins';color:#fff;letter-spacing:.01em;text-shadow:0 2px 0 rgba(0,0,0,.65),0 0 12px rgba(0,0,0,.7)}
+#warm{position:absolute;left:-4000px;top:0;font:800 20px 'Montserrat'}
+#dbg{position:absolute;inset:0;pointer-events:none}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
+<canvas id="c" width="1080" height="1920"></canvas><div id="vig"></div><div id="credit"></div><div id="warm">Aa</div><svg id="dbg" viewBox="0 0 1080 1920"></svg>
+<script type="module">
+// lyricworld (2026-12-19): the song's lyrics built INTO the blox town, one phrase a shot, cut on the line starts.
+// After a reel Dylan sent (lyrics as objects in a block city, a new staging every line); our own world and look: the
+// what.if.town kit (the block below is copied from story.html by build_lyrics.py), our own fonts, no game's assets.
+// SPEC (studio/lyricworld_video.py): shots [{t0, t1, st, slot, rows: [[{w, k, t}]], who}], fin {t0, title: [rows]},
+// pal {key, neon, lit, letters, flowers}, light 'noon'|'golden', credit, dur, scale, seed, debug.
+// Every staging has two places in the town (slots). A line stays where it was built, so the last shot, a pull-back
+// over the town at night, shows the earlier lines still lit.
+/*__BLOX_KIT__*/
+
+const PAL = Object.assign({ key: '#ffd83b', neon: '#ff5fa2', lit: '#fff0c2', letters: ['#e8483f', '#3f8fe8', '#49b06a', '#f08a3c'], flowers: ['#ff6b8b', '#ffffff', '#b78cff', '#ff9d3c'] }, SPEC.pal || {});
+const col = (h, m = 1) => new THREE.Color(h).multiplyScalar(m);
+const world = new THREE.Group(); scene.add(world);
+const plane = (w, h, mat, x, y, z, parent) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(x, y, z); parent.add(m); return m; };
+
+// ---- a 5 x 7 dot face of our own for words made of things (windows, flowers, stars)
+const F5 = {}; { const G = { A: '.###.|#...#|#...#|#####|#...#|#...#|#...#', B: '####.|#...#|#...#|####.|#...#|#...#|####.', C: '.###.|#...#|#....|#....|#....|#...#|.###.',
+  D: '####.|#...#|#...#|#...#|#...#|#...#|####.', E: '#####|#....|#....|####.|#....|#....|#####', F: '#####|#....|#....|####.|#....|#....|#....',
+  G: '.###.|#...#|#....|#.###|#...#|#...#|.###.', H: '#...#|#...#|#...#|#####|#...#|#...#|#...#', I: '###|.#.|.#.|.#.|.#.|.#.|###',
+  J: '..###|...#.|...#.|...#.|...#.|#..#.|.##..', K: '#...#|#..#.|#.#..|##...|#.#..|#..#.|#...#', L: '#....|#....|#....|#....|#....|#....|#####',
+  M: '#...#|##.##|#.#.#|#.#.#|#...#|#...#|#...#', N: '#...#|##..#|#.#.#|#..##|#...#|#...#|#...#', O: '.###.|#...#|#...#|#...#|#...#|#...#|.###.',
+  P: '####.|#...#|#...#|####.|#....|#....|#....', Q: '.###.|#...#|#...#|#...#|#.#.#|#..#.|.##.#', R: '####.|#...#|#...#|####.|#.#..|#..#.|#...#',
+  S: '.####|#....|#....|.###.|....#|....#|####.', T: '#####|..#..|..#..|..#..|..#..|..#..|..#..', U: '#...#|#...#|#...#|#...#|#...#|#...#|.###.',
+  V: '#...#|#...#|#...#|#...#|#...#|.#.#.|..#..', W: '#...#|#...#|#...#|#.#.#|#.#.#|##.##|#...#', X: '#...#|#...#|.#.#.|..#..|.#.#.|#...#|#...#',
+  Y: '#...#|#...#|.#.#.|..#..|..#..|..#..|..#..', Z: '#####|....#|...#.|..#..|.#...|#....|#####',
+  0: '.###.|#...#|#..##|#.#.#|##..#|#...#|.###.', 1: '.#.|##.|.#.|.#.|.#.|.#.|###', 2: '.###.|#...#|....#|...#.|..#..|.#...|#####',
+  3: '####.|....#|....#|.###.|....#|....#|####.', 4: '...#.|..##.|.#.#.|#..#.|#####|...#.|...#.', 5: '#####|#....|####.|....#|....#|#...#|.###.',
+  6: '.###.|#....|#....|####.|#...#|#...#|.###.', 7: '#####|....#|...#.|..#..|..#..|..#..|..#..', 8: '.###.|#...#|#...#|.###.|#...#|#...#|.###.',
+  9: '.###.|#...#|#...#|.####|....#|....#|.###.', "'": '#|#|.|.|.|.|.', '!': '#|#|#|#|#|.|#', '?': '.###.|#...#|....#|...#.|..#..|.....|..#..',
+  '-': '...|...|...|###|...|...|...', '&': '.##..|#..#.|#.#..|.#...|#.#.#|#..#.|.##.#' }; for (const k in G) F5[k] = G[k].split('|'); }
+function dotLayout(rows) {                                   // rows of words -> cells {x, y, wi} in dot units, centred row by row
+  let wi = 0; const lines = [];
+  rows.forEach((row, ri) => { let x = 0; const cells = []; row.forEach((wd, j) => { if (j) x += 3;
+    for (const ch of wd.w) { const g = F5[ch] || F5['-']; for (let r = 0; r < 7; r++) for (let c = 0; c < g[0].length; c++) if (g[r][c] === '#') cells.push({ x: x + c, y: ri * 9 + r, wi }); x += g[0].length + 1; }
+    wi++; }); lines.push({ cells, w: x - 1 }); });
+  const cols = Math.max(...lines.map((l) => l.w)), out = [];
+  for (const l of lines) { const dx = Math.floor((cols - l.w) / 2); for (const c of l.cells) { c.x += dx; out.push(c); } }
+  return { cells: out, cols, rws: rows.length * 9 - 2 };
+}
+const inst = (geo, mat, cap, parent, shadow) => { const m = new THREE.InstancedMesh(geo, mat, cap); m.count = 0; m.frustumCulled = false; m.castShadow = !!shadow; m.receiveShadow = !!shadow; parent.add(m); return m; };
+const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color();
+const put = (m, i, x, y, z, sx, sy, sz) => { _m4.compose(_p.set(x, y, z), _q.identity(), _s.set(sx, sy, sz)); m.setMatrixAt(i, _m4); };
+const flush = (m) => { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; };
+
+// ---- words painted on a flat thing (sign, board, bubble, crate): rows centred, the face sized to fit
+function paintRows(g, W_, H_, rows, A, o) {
+  const fam = "800 FSpx Montserrat", wide = (fs) => { g.font = fam.replace('FS', fs); return Math.max(...rows.map((r) => g.measureText(r.map((w) => w.w).join(' ')).width)); };
+  let fs = Math.min(o.max || 240, (H_ - 2 * o.pad) / (rows.length * 1.0)); const w0 = wide(fs), room = W_ - 2 * (o.padx || o.pad); if (w0 > room) fs *= room / w0;
+  g.font = fam.replace('FS', fs); g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.lineJoin = 'round';
+  const sp = g.measureText(' ').width, lh = fs * 1.02, cy = o.cy || H_ / 2; let n = 0;
+  rows.forEach((row, ri) => { const ww = row.map((w) => g.measureText(w.w).width); let x = (W_ - (ww.reduce((a, b) => a + b, 0) + sp * (row.length - 1))) / 2;
+    const y = cy + (ri - (rows.length - 1) / 2) * lh + fs * .355;
+    row.forEach((w, j) => { o.draw(g, w, A[n++], x, y, fs); x += ww[j] + sp; }); });
+}
+function panel(w, h, px, basic, opts = {}) {                 // a canvas on a plane; paint(key, fn) redraws only when key changes
+  const c = document.createElement('canvas'); c.width = px; c.height = Math.round(px * h / w); const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const mat = basic ? new THREE.MeshBasicMaterial(Object.assign({ map: tex }, opts)) : M('#fff', Object.assign({ map: tex, roughness: .95 }, opts));
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); let last = null;
+  return { mesh, mat, c, paint(key, fn) { if (key === last) return; last = key; const g = c.getContext('2d'); g.save(); fn(g, c.width, c.height); g.restore(); tex.needsUpdate = true; } };
+}
+const keyOf = (rows, A, x = '') => rows.map((r) => r.map((w) => w.w).join(' ')).join('|') + '#' + A.map((a) => Math.round(a * 12)).join('') + x;
+
+// ---- the town
+grassT.repeat.set(56, 56);
+{ const gr = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), M('#8a9a5c', { map: grassT })); gr.rotation.x = -Math.PI / 2; gr.receiveShadow = true; world.add(gr);
+  const path = new THREE.Mesh(new THREE.PlaneGeometry(7, 118), M('#b9a98c', { map: plaster('#b9a98c', 6) })); path.rotation.x = -Math.PI / 2; path.position.set(0, .02, -36); path.receiveShadow = true; world.add(path); }
+let hk = 0; for (const z of [-14, -40, -53, -66, -79]) house(world, -11, z, hk++, z === -40 ? 'BAKERY' : ''); for (const z of [-22, -35, -48, -61, -74, -87]) house(world, 11, z, hk++, z === -48 ? 'RECORDS' : '');
+for (const [x, z, s] of [[-8.2, -7.5, 1], [8.2, -15, .95], [-14, -24, 1], [8, -41.5, 1.05], [-8.2, -59.5, 1], [8, -67.5, .9], [-19, 8, 1.2], [20, 6, 1.1], [-22, -20, 1.1], [22, -30, 1.2], [-21, -47, 1], [21, -55, 1.1], [-20, -72, 1.2], [22, -80, 1],
+  [-15, -97, 1.1], [14, -100, 1.2], [-52, -100, 1.3], [52, -104, 1.3], [-56, -128, 1.2], [57, -126, 1.2], [-30, 14, 1.2], [31, 16, 1.3]]) tree(world, x, z, s);
+const glass = []; world.traverse((o) => { if (o.isMesh && o.material.color && o.material.color.getHexString() === '9bb6c4') { o.material = o.material.clone(); o.material.emissive = new THREE.Color('#ffc66e'); o.material.emissiveIntensity = 0; glass.push(o.material); } });
+const lampM = new THREE.MeshStandardMaterial({ color: 0xfff1c9, emissive: 0xffc46a, emissiveIntensity: 0 }), lamps = [];
+for (const [x, z] of [[4.4, -30], [-4.4, -52], [4.4, -74]]) { box(.28, 5.6, .28, M('#3b3f48'), x, 2.8, z, world); box(.9, .5, .9, lampM, x, 5.8, z, world, .12).castShadow = false;
+  if (lamps.length < 3) { const pl = new THREE.PointLight(0xffc27a, 0, 40, 1.6); pl.position.set(x * .7, 5.4, z); world.add(pl); lamps.push(pl); } }
+const cloudM = new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false }), clouds = new THREE.Group(); world.add(clouds);
+for (let i = 0; i < 16; i++) { const g = new THREE.Group(); g.position.set(rr(-260, 260), rr(95, 170), rr(-420, -230)); clouds.add(g); for (let j = 0; j < 4; j++) box(rr(18, 40), rr(6, 11), rr(12, 22), cloudM, rr(-16, 16), rr(-3, 3), rr(-6, 6), g, 2.5).castShadow = false; }
+// skies: a gradient dome each for noon, golden hour and night; the night one carries the small stars
+function dome(top, bottom, glow) { const geo = new THREE.SphereGeometry(1200, 32, 24), n = geo.attributes.position.count, cs = new Float32Array(n * 3), a = new THREE.Color(top), b = new THREE.Color(bottom), g2 = new THREE.Color(glow || bottom);
+  for (let i = 0; i < n; i++) { const y = geo.attributes.position.getY(i) / 1200, k = clamp(y * 1.6 + .08, 0, 1), c = b.clone().lerp(a, Math.pow(k, .6)); if (y < .1) c.lerp(g2, clamp(1 - Math.abs(y) * 9, 0, 1) * .8); cs.set([c.r, c.g, c.b], i * 3); }
+  geo.setAttribute('color', new THREE.BufferAttribute(cs, 3)); const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false })); m.renderOrder = -10; scene.add(m); return m; }
+const SKY = { noon: dome('#3f8fe0', '#bfe2f5'), golden: dome('#4a6fc0', '#ffc98f', '#ffb070'), night: dome('#070b1e', '#1b2550', '#33407a') };
+const FOGC = { noon: 0xc5e0ee, golden: 0xf2c79a, night: 0x18203f };
+{ const n = 1500, p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const a = rnd() * Math.PI * 2, e = Math.asin(rr(.03, 1)); p.set([Math.cos(e) * Math.cos(a) * 1100, Math.sin(e) * 1100, Math.cos(e) * Math.sin(a) * 1100], i * 3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); SKY.night.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xcfd8ff, size: 2.4 * SC, sizeAttenuation: false, fog: false }))); }
+
+let FINB = false;                                            // the last shot: far away, so the lit things burn brighter
+const SLOTS = {};                                            // 'windows0' ... : {set(rows), draw(A, t, live), box() -> {c, n, up, w, h}, hide()}
+const words = (rows) => rows.flat();
+
+// 1. windows: two blocks of towers behind the town; the lit windows spell the line
+function towers(cx, key) {
+  const g = new THREE.Group(); world.add(g); const Z = -150, CW = 1.0, RH = 1.3, COLS = 48, ROWS = 46, Y0 = 62;       // the grid's top row is at Y0
+  const bodyM = M('#3d4a6b', { roughness: .7 }), hs = [72, 86, 66, 78], ws = [13, 11, 12, 12], zs = [0, -2.5, 1.2, -1]; let x = cx - 24; const front = [];
+  hs.forEach((h, i) => { box(ws[i], h, 16, bodyM, x + ws[i] / 2, h / 2, Z - 8 + zs[i], g).castShadow = false; box(ws[i] - 3, 2.4, 10, M('#2c3550'), x + ws[i] / 2, h + 1.2, Z - 8 + zs[i], g).castShadow = false;
+    for (let c = 0; c < ws[i]; c++) front.push({ z: Z + zs[i] + .06, top: h }); x += ws[i]; });
+  for (const [dx, h, w, dz] of [[-34, 44, 12, -14], [33, 52, 11, -16], [-8, 100, 10, -24], [12, 92, 12, -26]]) box(w, h, 12, M('#2f3a58', { roughness: .8 }), cx + dx, h / 2, Z + dz, g).castShadow = false;   // neighbours behind and beside, unlit
+  const mesh = inst(new THREE.PlaneGeometry(.62, .86), new THREE.MeshBasicMaterial({ color: 0xffffff }), COLS * ROWS, g), base = [], pos = [], rowOf = [];
+  let n = 0; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const f = front[c], y = Y0 - r * RH; if (y > f.top - 2.2 || y < 3) { pos.push(-1); continue; }
+    put(mesh, n, cx - 24 + c + .5, y, f.z, 1, 1, 1); base.push(rnd() < .07 ? [.34, .27, .15] : rnd() < .5 ? [.045, .06, .11] : [.03, .04, .075]); rowOf.push(r); pos.push(n++); }
+  mesh.count = n; let lay = null, rows = null, r0 = 0, c0 = 0;
+  SLOTS[key] = { set(rws) { rows = rws; lay = rws && dotLayout(rws); if (lay) { r0 = Math.round((27 - lay.rws) / 2) + 8; c0 = Math.floor((COLS - lay.cols) / 2); } },
+    draw(A, t, live, night) { const d = night ? 1 : 2.2; for (let i = 0; i < n; i++) { const inText = lay && rowOf[i] >= r0 - 2 && rowOf[i] < r0 + lay.rws + 2, b = inText && base[i][0] > .2 ? [.03, .04, .075] : base[i];   // no stray lit window among the letters
+        mesh.setColorAt(i, _c.setRGB(b[0] * d + (night ? 0 : .05), b[1] * d + (night ? 0 : .07), b[2] * d + (night ? 0 : .1))); }
+      if (lay) { const on = col(PAL.lit, FINB ? 2.3 : 1.55), k = col(PAL.key, FINB ? 2.5 : 1.7), off = new THREE.Color(.3, .25, .17); for (const cell of lay.cells) { const i = pos[(r0 + cell.y) * COLS + c0 + cell.x]; if (i == null || i < 0) continue;
+        const w = words(rows)[cell.wi], a = A[cell.wi]; mesh.setColorAt(i, _c.copy(off).lerp(w.k ? k : on, a * a * a)); } }
+      flush(mesh); },
+    box() { const w = Math.max(lay ? lay.cols : 30, 30) * CW, h = (lay ? lay.rws : 20) * RH; return { c: V(cx, Y0 - (r0 + (lay ? lay.rws : 20) / 2) * RH, Z), n: V(0, 0, 1), up: V(0, 1, 0), w, h }; } };
+}
+towers(-26, 'windows0'); towers(26, 'windows1');
+
+// 2. neon: a sign over a shop
+const stripes = canvasTex(256, 64, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#f4efe2' : PAL.letters[0]; g.fillRect(i * 32, 0, 32, h); } });
+function shop(x, z, ry, key, name) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; world.add(g); const c = ['#d8c3a5', '#c9d3c0'][key.endsWith('0') ? 0 : 1];
+  box(10, 6.4, 7, M(c, { map: plaster(c) }), 0, 3.2, 0, g); box(10.4, .5, 7.4, M('#5b4a3e'), 0, 6.6, 0, g);
+  const win = new THREE.MeshStandardMaterial({ color: 0xbfd6e0, roughness: .2, emissive: 0xffc46a, emissiveIntensity: 0 }); glass.push(win);
+  box(5.2, 2.6, .12, win, -1.6, 2.5, 3.52, g); box(1.7, 3.3, .14, M('#6b3d2a'), 3.2, 1.65, 3.52, g, .05);
+  const aw = box(10.2, .22, 2.4, M('#fff', { map: stripes }), 0, 4.55, 4.4, g); aw.rotation.x = .32;
+  const nm = board(4.2, .8, 'sign'); nm.draw(name); plane(4.2, .8, M('#fff', { map: nm.tex }), 0, 5.5, 3.53, g);
+  for (const sx of [-4.2, 4.2]) box(.3, 3.4, .3, M('#33363d'), sx, 8.2, 2.3, g); box(10.0, 5.3, .35, M('#191420', { roughness: .6 }), 0, 9.9, 2.5, g, .12);
+  const P = panel(9.4, 4.8, 1024, true); P.mesh.position.set(0, 9.9, 2.69); g.add(P.mesh);
+  const glow = new THREE.PointLight(col(PAL.neon), 0, 26, 1.5); glow.position.set(0, 8.5, 6); g.add(glow);
+  let rows = null;
+  SLOTS[key] = { set(r) { rows = r; }, glow,
+    draw(A, t, live, night) { P.mat.color.setScalar(night ? 1.3 : 1.1); glow.intensity = night && rows ? 45 : 0;
+      P.paint(rows ? keyOf(rows, A, night) : '-', (g2, w, h) => { g2.fillStyle = '#15101c'; g2.fillRect(0, 0, w, h); g2.strokeStyle = 'rgba(255,255,255,.035)'; g2.lineWidth = 2; for (let y = 20; y < h; y += 26) { g2.beginPath(); g2.moveTo(0, y); g2.lineTo(w, y); g2.stroke(); }
+        g2.strokeStyle = PAL.neon; g2.globalAlpha = .55; g2.lineWidth = 7; g2.shadowColor = PAL.neon; g2.shadowBlur = 18; g2.strokeRect(22, 22, w - 44, h - 44); g2.globalAlpha = 1; g2.shadowBlur = 0;
+        if (rows) paintRows(g2, w, h, rows, A, { pad: 62, padx: 64, draw(g3, wd, a, x, y, fs) { const hue = wd.k ? PAL.key : PAL.neon;
+          g3.shadowBlur = 0; g3.lineWidth = fs * .05; g3.strokeStyle = '#4a4356'; g3.fillStyle = '#2b2533'; g3.fillText(wd.w, x, y); g3.strokeText(wd.w, x, y);          // the tubes, off
+          if (a > .02) { g3.globalAlpha = a; g3.shadowColor = hue; g3.shadowBlur = fs * .32; g3.fillStyle = hue; g3.fillText(wd.w, x, y); g3.fillText(wd.w, x, y); g3.shadowBlur = 0;
+            g3.strokeStyle = 'rgba(255,255,255,.9)'; g3.lineWidth = fs * .022; g3.strokeText(wd.w, x, y); g3.globalAlpha = 1; } } }); }); },
+    box() { const n = V(Math.sin(ry), 0, Math.cos(ry)); return { c: V(x, 9.9, z).addScaledVector(n, 2.7), n, up: V(0, 1, 0), w: 9.8, h: 5.2, foot: V(x, 0, z).addScaledVector(n, 7.5) }; } };
+}
+shop(-11.5, .5, .45, 'neon0', 'DINER'); shop(11.5, -8, -.45, 'neon1', 'ARCADE');
+
+// 3. chalk: the town's boards
+function chalkboard(x, z, ry, key) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; world.add(g); const wood = M('#8a5a36');
+  box(.28, 5.9, .28, wood, -3.3, 2.95, 0, g); box(.28, 5.9, .28, wood, 3.3, 2.95, 0, g); box(7.0, 4.2, .3, wood, 0, 3.8, -.05, g); box(6.6, .14, .5, wood, 0, 1.86, .22, g);
+  const P = panel(6.4, 3.6, 1024, false); P.mesh.position.set(0, 3.8, .12); g.add(P.mesh); let rows = null;
+  SLOTS[key] = { set(r) { rows = r; },
+    draw(A) { P.paint(rows ? keyOf(rows, A) : '-', (g2, w, h) => { g2.fillStyle = '#3c4a43'; g2.fillRect(0, 0, w, h); let s = 99; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 60; i++) { g2.fillStyle = `rgba(255,255,255,${.015 + r() * .02})`; g2.beginPath(); g2.ellipse(r() * w, r() * h, 40 + r() * 160, 10 + r() * 30, r() * 3, 0, 7); g2.fill(); }
+      if (rows) paintRows(g2, w, h, rows, A, { pad: 44, draw(g3, wd, a, x2, y, fs) { g3.fillStyle = wd.k ? PAL.key : '#f6f4e8'; g3.globalAlpha = .2 + .76 * a; g3.fillText(wd.w, x2, y); g3.globalAlpha = 1; } }); }); },
+    box() { const n = V(Math.sin(ry), 0, Math.cos(ry)), side = V(Math.cos(ry), 0, -Math.sin(ry)), sg = 1;                 // room beside the board for whoever points at it
+      return { c: V(x, 3.8, z).addScaledVector(side, sg * .95), n, up: V(0, 1, 0), w: 8.8, h: 3.9, side, mid: V(x, 0, z) }; } };
+}
+chalkboard(22, 26, -.5, 'chalk0'); chalkboard(-7.6, -31, .3, 'chalk1');
+
+// 4. bubble: Red or Blue says it
+function bubble(x, z, key) {
+  const P = panel(5.8, 4.2, 1024, true, { alphaTest: .5 }); P.mesh.visible = false; world.add(P.mesh); let rows = null, who = 'red';
+  SLOTS[key] = { set(r, sh) { rows = r; if (sh && sh.who) who = sh.who; }, spot: V(x, 0, z), get who() { return who; },
+    draw(A, t, live, night, pop = 1) { P.mesh.visible = !!rows; if (!rows) return; P.mesh.position.set(x, 6.25, z); P.mesh.quaternion.copy(camera.quaternion); P.mesh.scale.setScalar(pop);
+      const ink = who === 'blue' ? '#2f86e0' : '#d8342c';
+      P.paint(keyOf(rows, A, who), (g2, w, h) => { g2.clearRect(0, 0, w, h); const bh = h * .84, r = 90; g2.beginPath(); g2.roundRect(14, 14, w - 28, bh - 14, r); g2.moveTo(w * .42, bh - 4); g2.lineTo(w * .5, h - 10); g2.lineTo(w * .6, bh - 4); g2.closePath();
+        g2.fillStyle = '#16120f'; g2.fill(); g2.beginPath(); g2.roundRect(30, 30, w - 60, bh - 46, r - 14); g2.moveTo(w * .455, bh - 20); g2.lineTo(w * .505, h - 44); g2.lineTo(w * .565, bh - 20); g2.closePath(); g2.fillStyle = '#fffdf6'; g2.fill();
+        paintRows(g2, w, h, rows, A, { pad: 70, padx: 74, cy: bh / 2 + 4, draw(g3, wd, a, x2, y, fs) { g3.fillStyle = '#cfcabf'; g3.fillText(wd.w, x2, y); if (a > .02) { g3.globalAlpha = a; g3.fillStyle = wd.k ? ink : '#1d1a17'; g3.fillText(wd.w, x2, y); g3.globalAlpha = 1; } } }); }); },
+    box() { return { c: V(x, 5.3, z), n: V(0, 0, 1), up: V(0, 1, 0), w: 6.0, h: 5.8 }; } };
+}
+bubble(1.0, 8, 'bubble0'); bubble(1.6, -96, 'bubble1');
+
+// 5. street: block letters standing in the road (our own face, sliced into blocks)
+const maskC = document.createElement('canvas'); maskC.width = 1400; maskC.height = 96;
+function blocksOf(word) { const g = maskC.getContext('2d', { willReadFrequently: true }); g.clearRect(0, 0, 1400, 96); g.font = '800 64px Montserrat'; g.textBaseline = 'alphabetic'; g.fillStyle = '#fff'; g.fillText(word, 4, 70);
+  const w = Math.ceil(g.measureText(word).width) + 8, d = g.getImageData(0, 0, w, 96).data, runs = [];
+  for (let y = 2; y < 94; y += 2) { let x0 = -1; for (let x = 0; x <= w; x++) { const on = x < w && d[(y * w + x) * 4 + 3] > 110; if (on && x0 < 0) x0 = x; if (!on && x0 >= 0) { runs.push([x0 - 4, x - 4, 70 - y - 2]); x0 = -1; } } }
+  return { runs, w: g.measureText(word).width }; }
+function street(z, key, face) {
+  const mesh = inst(new THREE.BoxGeometry(1, 1, 1), M('#fff', { roughness: .45 }), 5000, world, true), edge = inst(new THREE.BoxGeometry(1, 1, 1), M('#1b1714', { roughness: .8 }), 5000, world, true); let rows = null, parts = [], W_ = 6, H_ = 3, f = 1;
+  SLOTS[key] = { set(r) { rows = r; parts = []; if (!r) { mesh.count = edge.count = 0; return; } const g = maskC.getContext('2d'); g.font = '800 64px Montserrat'; const sp = g.measureText(' ').width * .8, K0 = 2.5 / 46; let wi = 0, wmax = 0; const lines = [];
+      r.forEach((row) => { let x = 0; const ws = row.map((wd, j) => { const b = blocksOf(wd.w), o = { b, x, wi: wi++, wd }; x += b.w + sp; return o; }); lines.push({ ws, w: x - sp }); wmax = Math.max(wmax, x - sp); });
+      f = Math.min(1, 10.4 / (wmax * K0)); const k = K0 * f; W_ = Math.max(wmax * k, 6.5); H_ = r.length * 54 * k;
+      lines.forEach((l, li) => { const y0 = (r.length - 1 - li) * 54 * k; for (const o of l.ws) for (const [a, b, y] of o.b.runs) parts.push({ wi: o.wi, wd: o.wd, x: ((l.w ? -l.w / 2 : 0) + o.x + (a + b) / 2) * k, y: y0 + (y + 1) * k, sx: (b - a) * k, sy: 2 * k * 1.02 }); });
+      mesh.count = edge.count = Math.min(parts.length, 5000); },
+    draw(A, t) { if (!rows) return; const off = col('#bdb7ab'); parts.forEach((p, i) => { if (i >= 5000) return; const a = A[p.wi], hop = Math.sin(clamp(a, 0, 1) * Math.PI) * .7;
+        put(mesh, i, p.x * face, p.y + hop + .14, z, p.sx, p.sy, 1.3 * f); put(edge, i, p.x * face, p.y + hop + .14, z - .25 * f, p.sx + .26 * f, p.sy + .26 * f, 1.3 * f); mesh.setColorAt(i, _c.copy(off).lerp(col(p.wd.k ? PAL.key : PAL.letters[p.wi % PAL.letters.length]), smooth(.3, 1, a))); }); flush(mesh); edge.instanceMatrix.needsUpdate = true; },
+    show(v) { mesh.visible = edge.visible = v; },
+    box() { return { c: V(0, H_ / 2 + .14, z), n: V(0, 0, face), up: V(0, 1, 0), w: W_ + .3, h: H_ + .3 }; } };
+}
+street(-40, 'street0', 1); street(-70, 'street1', 1);
+
+// 6. hill: the words as flowers, from above
+function hill(hx, hz, key) {
+  const R = 44, Y = -35; const m = new THREE.Mesh(new THREE.SphereGeometry(R, 64, 32), M('#86a455', { map: grassT.clone(), roughness: .95 })); m.material.map.repeat.set(26, 13); m.position.set(hx, Y, hz); m.receiveShadow = true; world.add(m);
+  const sy = (x, z) => Y + Math.sqrt(Math.max(0, R * R - (x - hx) ** 2 - (z - hz) ** 2));
+  const tuft = inst(new THREE.ConeGeometry(.22, .7, 5), M('#5f8238', { flatShading: true }), 420, world, true), wild = inst(new THREE.IcosahedronGeometry(.16, 0), M('#f4f1e6'), 120, world);
+  let nt = 0, nw = 0; for (let i = 0; i < 700 && nt < 420; i++) { const x = hx + rr(-24, 24), z = hz + rr(-24, 24), inText = Math.abs(x - hx) < 15.5 && Math.abs(z - hz) < 10; if ((x - hx) ** 2 + (z - hz) ** 2 > 560) continue;
+    if (!inText || rnd() < .1) put(tuft, nt++, x, sy(x, z) + .3, z, 1, rr(.7, 1.4), 1); if (!inText && nw < 120 && rnd() < .3) put(wild, nw++, x + .5, sy(x + .5, z) + .22, z, 1, .6, 1); }
+  tuft.count = nt; wild.count = nw; flush(tuft); flush(wild);
+  const head = inst(new THREE.IcosahedronGeometry(.5, 1), M('#fff', { roughness: .6 }), 1400, world, true), eye = inst(new THREE.SphereGeometry(.2, 8, 6), M('#ffcf3a', { roughness: .6 }), 1400, world);
+  let rows = null, lay = null, s = .6;
+  SLOTS[key] = { set(r) { rows = r; lay = r && dotLayout(r); if (lay) s = Math.min(.64, 29 / lay.cols, 18 / lay.rws); head.count = eye.count = lay ? Math.min(1400, lay.cells.length) : 0; }, sy, at: V(hx, 0, hz),
+    draw(A, t) { if (!lay) return; const bud = col('#6d9440'); lay.cells.forEach((c, i) => { if (i >= 1400) return; const x = hx + (c.x - (lay.cols - 1) / 2) * s, z = hz + (c.y - (lay.rws - 1) / 2) * s, a = A[c.wi], w = words(rows)[c.wi];
+        const k = (.38 + .62 * a + Math.sin(clamp(a, 0, 1) * Math.PI) * .35) * s / .6, y = sy(x, z) + .32; put(head, i, x, y, z, k, k * .5, k); put(eye, i, x, y + .2 * k, z, k * a, k * a * .7, k * a);
+        head.setColorAt(i, _c.copy(bud).lerp(col(w.k ? PAL.key : PAL.flowers[c.wi % PAL.flowers.length]), smooth(.1, .8, a))); }); flush(head); flush(eye); },
+    box() { const w = Math.max((lay ? lay.cols : 30) * s, 15), h = (lay ? lay.rws : 16) * s; return { c: V(hx, sy(hx, hz) + .3, hz), n: V(0, 1, 0), up: V(0, 0, -1), w, h }; } };
+}
+hill(-27, -118, 'hill0'); hill(27, -118, 'hill1');
+
+// 7. stars: the line written across the night sky
+function starText(key) {
+  const g = new THREE.Group(); scene.add(g); const mesh = inst(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false }), 1400, g); let rows = null, lay = null, s = 2.4;
+  const HOME = V(0, 262, -292);
+  SLOTS[key] = { g, set(r) { rows = r; lay = r && dotLayout(r); if (lay) s = Math.min(2.7, 102 / lay.cols, 70 / lay.rws); mesh.count = lay ? Math.min(1400, lay.cells.length) : 0; },
+    place(p, toward, k) { g.position.copy(p); g.lookAt(toward); g.scale.setScalar(k); },
+    draw(A, t, live, night) { g.visible = !!(lay && night); if (!g.visible) return; const off = new THREE.Color(.3, .36, .6), on = new THREE.Color(2.4, 2.3, 2.0), k = col(PAL.key, 2.6);
+      lay.cells.forEach((c, i) => { if (i >= 1400) return; const a = A[c.wi], w = words(rows)[c.wi], tw = 1 + .16 * Math.sin(t * 7 + i * 1.7), r = (.42 + .5 * a) * tw * s / 2.4;
+        put(mesh, i, (c.x - (lay.cols - 1) / 2) * s, -(c.y - (lay.rws - 1) / 2) * s, 0, r, r, r); mesh.setColorAt(i, _c.copy(off).lerp(w.k ? k : on, a)); }); flush(mesh); },
+    box() { const w = Math.max((lay ? lay.cols : 30) * s, 60), h = (lay ? lay.rws : 16) * s; return { c: HOME.clone(), w, h, up: V(0, 1, 0) }; }, HOME };
+}
+starText('stars0'); starText('stars1');
+
+// 8. crate: the line comes down on a crate
+const crateT = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#c99a5c'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 51) { g.fillStyle = `rgba(60,30,10,${.05 + rnd() * .08})`; g.fillRect(0, y, w, 51); g.fillStyle = 'rgba(60,34,12,.5)'; g.fillRect(0, y, w, 3); } noise(g, w, h, .06, 4000); });
+function crate(x, z, key) {
+  const ry = x > 0 ? -.2 : .2, g = new THREE.Group(); g.position.set(x, -40, z); g.rotation.y = ry; world.add(g); const S_ = 4.6, wood = M('#fff', { map: crateT, roughness: .8 }), dark = M('#8a6034', { roughness: .8 });
+  box(S_, S_, S_, wood, 0, 0, 0, g); for (const a of [-1, 1]) for (const b of [-1, 1]) { box(.5, S_ + .2, .5, dark, a * S_ / 2, 0, b * S_ / 2, g); box(S_ + .2, .5, .5, dark, 0, a * S_ / 2, b * S_ / 2, g); box(.5, .5, S_ + .2, dark, a * S_ / 2, b * S_ / 2, 0, g); }
+  const P = panel(3.9, 3.9, 768, false, { transparent: true }); P.mesh.position.set(0, 0, S_ / 2 + .02); g.add(P.mesh);
+  const P2 = new THREE.Mesh(new THREE.PlaneGeometry(3.9, 3.9), P.mat); P2.rotation.x = -Math.PI / 2; P2.position.y = S_ / 2 + .02; g.add(P2);
+  const dust = inst(new THREE.IcosahedronGeometry(1, 1), M('#d9cdb4', { roughness: 1, transparent: true, opacity: .8 }), 10, world); let rows = null;
+  SLOTS[key] = { set(r) { rows = r; }, at: V(x, S_ / 2, z),
+    draw(A, t, live, night, fall) {                          // fall: seconds since the shot began (null once the shot is over)
+      if (!rows) { g.position.y = -40; dust.count = 0; return; } const tf = fall == null ? 0 : fall.tf, x1 = fall == null ? 9 : fall.t - tf; let y = S_ / 2, sq = 1;
+      if (fall != null && fall.t < tf) y += 16 * (1 - (fall.t / tf) ** 2); else sq = 1 - .2 * Math.exp(-9 * x1) * Math.cos(20 * x1);
+      g.position.set(x, y - (1 - sq) * S_ / 2, z); g.scale.set(1 + (1 - sq) * .5, sq, 1 + (1 - sq) * .5); g.rotation.set(0, ry, fall != null && fall.t < tf ? .1 * Math.sin(fall.t * 9) : 0);
+      dust.count = x1 > 0 && x1 < .7 ? 10 : 0; for (let i = 0; i < dust.count; i++) { const an = i * .63 + .3, r = 2.8 + x1 * 7; const k = .75 * (1 - x1 / .7); put(dust, i, x + Math.cos(an) * r, .35 + x1 * .9, z + Math.sin(an) * r * .8 + 1, k, k * .6, k); } dust.instanceMatrix.needsUpdate = true;
+      P.paint(keyOf(rows, A), (g2, w, h) => { g2.clearRect(0, 0, w, h); paintRows(g2, w, h, rows, A, { pad: 36, draw(g3, wd, a, x2, y2, fs) { g3.fillStyle = wd.k ? '#a3241c' : '#2b1a10'; g3.globalAlpha = .93; g3.fillText(wd.w, x2, y2); g3.globalAlpha = 1; } }); }); },
+    box() { return { c: V(x, S_ / 2, z).addScaledVector(V(Math.sin(ry), 0, Math.cos(ry)), S_ / 2), n: V(Math.sin(ry), 0, Math.cos(ry)), up: V(0, 1, 0), w: 5.3, h: 4.6 }; } };
+}
+crate(16, 12, 'crate0'); crate(-3, -101, 'crate1');
+
+// the last shot's sign: the song and the band, over the towers
+const TITLE = panel(80, 33.3, 1600, true); TITLE.mesh.position.set(0, 85, -143); TITLE.mesh.visible = false; scene.add(TITLE.mesh); TITLE.mat.fog = false;
+
+// ---- light, cast, camera, post
+const sun = new THREE.DirectionalLight(0xfff0d6, 2.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
+Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 140 }); scene.add(sun); scene.add(sun.target);
+const hemi = new THREE.HemisphereLight(0xfff4e0, 0x6b5a44, .55); scene.add(hemi);
+const cast = { red: avatar(LOOKS.red), blue: avatar(LOOKS.blue) };
+const camera = new THREE.PerspectiveCamera(32, W / H, .5, 2600);
+const comp = new EffectComposer(renderer); comp.setSize(W, H); comp.addPass(new RenderPass(scene, camera));
+const ao = new GTAOPass(scene, camera, W, H); ao.output = GTAOPass.OUTPUT.Default; ao.blendIntensity = .9; ao.updateGtaoMaterial({ radius: .9, distanceExponent: 1.6, thickness: 1.2, scale: 1.2, samples: SC < 1 ? 10 : 16 }); comp.addPass(ao);
+const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), .3, .6, .9); comp.addPass(bloom);
+const bokeh = new BokehPass(scene, camera, { focus: 10, aperture: .0004, maxblur: .005 }); comp.addPass(bokeh);
+comp.addPass(new OutputPass());
+
+const VH = 2 * Math.tan(THREE.MathUtils.degToRad(16)), VW = VH * 1080 / 1920, RAISE = .083;      // the words sit at y 800 of 1920, clear of Instagram's caption
+// a camera that ends with the words filling `fill` of the frame's width (never taller than half the frame): {from, to, d}
+function fit(b, o = {}) { const fill = o.fill || .78, d = Math.max(b.w / (VW * fill), b.h / (VH * .5)), right = new THREE.Vector3().crossVectors(b.up, b.n).normalize();
+  const dir = (yaw, pitch) => b.n.clone().multiplyScalar(Math.cos(yaw) * Math.cos(pitch)).addScaledVector(right, Math.sin(yaw) * Math.cos(pitch)).addScaledVector(b.up, Math.sin(pitch));
+  const d1 = d;
+  return { from: b.c.clone().addScaledVector(dir(o.yaw0 || 0, o.pitch0 || 0), d1 * (o.far || 1.3)), to: b.c.clone().addScaledVector(dir(o.yaw1 || 0, o.pitch1 || 0), d1), d: d1, up: b.up }; }
+const shots = SPEC.shots || [], FIN = SPEC.fin || { t0: 1e9 };
+const uses = {}; shots.forEach((s, i) => { (uses[s.st + s.slot] = uses[s.st + s.slot] || []).push(i); });
+const current = {};                                          // slot -> the shot index it now shows
+
+function light(mode, target) {
+  const night = mode === 'night'; for (const k in SKY) SKY[k].visible = k === mode; clouds.visible = !night;
+  scene.fog = new THREE.Fog(FOGC[mode], night ? 260 : 170, night ? 1400 : 900);
+  sun.target.position.copy(target); sun.position.copy(target).add(mode === 'golden' ? V(-34, 17, 12) : V(-18, 30, 14));
+  sun.intensity = night ? .5 : mode === 'golden' ? 2.7 : 2.5; sun.color.set(night ? 0x8fa6e6 : mode === 'golden' ? 0xffc38a : 0xfff0d6);
+  hemi.intensity = night ? .34 : .55; hemi.color.set(night ? 0x9fb2ff : mode === 'golden' ? 0xffe2c0 : 0xfff4e0); scene.environmentIntensity = night ? .16 : .35;
+  for (const m of glass) m.emissiveIntensity = night ? .7 : 0; lampM.emissiveIntensity = night ? 3 : 0; for (const l of lamps) l.intensity = night ? 30 : 0;
+  bloom.strength = night ? .46 : .3; renderer.toneMappingExposure = 1.0;
+}
+const NIGHT = { windows: 1, neon: 1, stars: 1 };
+function stand(a, p, face, act, mood, t) { a.root.visible = true; a.root.position.copy(p); a.root.rotation.set(0, Math.atan2(face.x - p.x, face.z - p.z), 0); a.root.scale.setScalar(1); a.mood(mood); a.pose(t, act); }
+
+function renderAt(t) {
+  const fin = t >= FIN.t0; let k = shots.findIndex((s) => t >= s.t0 && t < s.t1); if (k < 0) k = t < (shots[0] || { t0: 0 }).t0 ? 0 : shots.length - 1;
+  const sh = shots[k] || { st: 'windows', slot: 0, rows: [[{ w: 'LYRICS', k: 0, t: 0 }]], t0: 0, t1: 1 }, id = sh.st + sh.slot, tau = t - sh.t0, mode = fin || NIGHT[sh.st] ? 'night' : (SPEC.light || 'noon'), night = mode === 'night';
+  // every slot shows the latest line built on it, lit; the current one lights word by word
+  FINB = fin;
+  for (const key in SLOTS) { const us = uses[key] || []; let j = -1; for (const i of us) if (i <= k) j = i; const S = SLOTS[key];
+    if (current[key] !== j) { current[key] = j; S.set(j < 0 ? null : shots[j].rows, j < 0 ? null : shots[j]); }
+    const live = j === k && !fin, rows = j < 0 ? [] : shots[j].rows, A = words(rows).map((w) => live ? Math.max(k === 0 ? .6 : 0, smooth(w.t - .06, w.t + .1, t)) : 1);   // the first line is half lit from frame 0: the cover reads
+    if (S.show) S.show(fin || live || !(sh.st === 'street' && key.startsWith('street')));       // the far letters are seen through where the near ones stand
+    if (key.startsWith('crate')) S.draw(A, t, live, night, live ? { t: tau, tf: Math.min(.55, (sh.t1 - sh.t0) * .42) } : null);
+    else if (key.startsWith('bubble')) S.draw(live || fin ? A : A, t, live, night, live ? Math.min(1, .6 + smooth(0, .14, tau + (k === 0 ? 1 : 0)) * .4) : 1);
+    else S.draw(A, t, live, night); }
+  for (const key of ['bubble0', 'bubble1']) if (!(key === id && !fin)) SLOTS[key].draw([], t, false, night, 0), SLOTS[key].set(null), current[key] = -2;     // a bubble lasts as long as its line
+  for (const key of ['stars0', 'stars1']) { const S = SLOTS[key]; if (fin) S.place(V(key === 'stars0' ? -19 : 19, 113, -160), V(0, 230, 170), .3); else { S.place(S.HOME, V(0, 4, 12), 1); if (key !== id) S.g.visible = false; } }
+  cast.red.root.visible = cast.blue.root.visible = false; TITLE.mesh.visible = fin; camera.fov = fin ? 46 : 32; camera.updateProjectionMatrix();
+  let cam, focus = 30;
+  if (fin) {
+    const u = clamp((t - FIN.t0) / Math.max(.5, (SPEC.dur || 30) - FIN.t0), 0, 1), e = 1 - Math.pow(1 - u, 2.2);
+    light('night', V(0, 0, -30)); const A = words(FIN.title).map((w, i) => smooth(.35 + i * .12, .5 + i * .12, t - FIN.t0) * (.82 + .18 * Math.sign(Math.sin(t * 47 + i)) * (t - FIN.t0 < 1.1 ? 1 : 0)));
+    TITLE.mat.color.setScalar(1.8); TITLE.paint(keyOf(FIN.title, A, 'T'), (g, w, h) => { g.fillStyle = '#0d0f1f'; g.fillRect(0, 0, w, h); g.strokeStyle = PAL.neon; g.lineWidth = 10; g.shadowColor = PAL.neon; g.shadowBlur = 26; g.strokeRect(24, 24, w - 48, h - 48); g.shadowBlur = 0;
+      const top = FIN.title.slice(0, -1), n = top.length, h1 = h * (n > 1 ? .7 : .58), Atop = A.slice(0, words(top).length), Abot = A.slice(words(top).length);
+      const neon = (c0) => (g3, wd, a, x, y, fs) => { g3.fillStyle = '#2a2738'; g3.fillText(wd.w, x, y); g3.globalAlpha = a; g3.shadowColor = c0; g3.shadowBlur = fs * .3; g3.fillStyle = c0; g3.fillText(wd.w, x, y); g3.fillText(wd.w, x, y); g3.shadowBlur = 0; g3.strokeStyle = 'rgba(255,255,255,.85)'; g3.lineWidth = fs * .02; g3.strokeText(wd.w, x, y); g3.globalAlpha = 1; };
+      paintRows(g, w, h1, top, Atop, { pad: 70, padx: 90, cy: 40 + h1 / 2, draw: neon(PAL.key) }); paintRows(g, w, h, [FIN.title[n]], Abot, { pad: 60, padx: 300, max: h * .15, cy: h1 + (h - h1) / 2 - 6, draw: neon(PAL.neon) }); });
+    cam = { pos: V(0, 70, 30).lerp(V(0, 207.6, 136.8), e), look: V(0, 44, -150).lerp(V(0, 26, -150), e), up: V(0, 1, 0) }; focus = 400;
+  } else {
+    const S = SLOTS[id], b = S.box(), dur = sh.t1 - sh.t0, ease = 1 - Math.exp(-3.4 * tau), sgn = sh.slot ? -1 : 1; let f;
+    light(mode, b.c.clone().setY(0));
+    if (sh.st === 'windows') { f = fit(b, { far: 1.22 }); f.from.add(V(-sgn * 18, -26, 0)); f.to.add(V(0, -8, 0)); }
+    else if (sh.st === 'neon') { f = fit(b, { yaw0: -sgn * .5, pitch0: -.26, yaw1: -sgn * .12, pitch1: -.17, far: 1.25 }); stand(cast[sh.who || 'red'], b.foot, f.to.clone().setY(0), 'look', 'grin', t); }
+    else if (sh.st === 'chalk') { f = fit(b, { yaw0: sgn > 0 ? .42 : .05, yaw1: sgn > 0 ? .1 : .02, pitch0: .04, far: 1.3 }); const a = cast[sh.who || 'blue'];
+      stand(a, b.mid.clone().addScaledVector(b.side, 4.25).addScaledVector(b.n, 1.2), b.mid.clone().addScaledVector(b.n, 12), 'point', 'grin', t); a.la.rotation.x = -1.5; a.ra.rotation.x = 0; }
+    else if (sh.st === 'bubble') { f = fit(b, { yaw0: sgn * .34, yaw1: sgn * .06, far: 1.16 }); const sung = words(sh.rows).some((w) => t >= w.t - .05 && t < w.t + .22);
+      stand(cast[S.who], S.spot, f.to.clone().setY(0), 'talk', sung && Math.sin(t * 30) > -.3 ? 'grin' : 'smile', t); }
+    else if (sh.st === 'street') { f = fit(b, { far: 1.7, yaw0: sgn * .03, yaw1: -sgn * .04, pitch1: .15 }); f.from.y = Math.max(1.6, f.from.y - b.h * .35);
+      stand(cast.red, V(-b.w / 2 - 1.7, 0, b.c.z + 1.5), f.to.clone().setY(0), 'cheer', 'grin', t); stand(cast.blue, V(b.w / 2 + 1.7, 0, b.c.z + 1.5), f.to.clone().setY(0), 'wave', 'smile', t); }
+    else if (sh.st === 'hill') { f = fit(b, { pitch0: -.5, pitch1: -.3, far: 1.28 }); const zf = b.c.z + b.h / 2 + 3.2;
+      for (const [nm, dx] of [['red', -2.2], ['blue', 2.2]]) { const a = cast[nm]; a.root.visible = true; a.root.position.set(b.c.x + dx, S.sy(b.c.x + dx, zf) + .5, zf); a.root.rotation.set(-Math.PI / 2, 0, 0); a.root.scale.setScalar(1.25); a.mood('grin'); a.pose(t, nm === 'red' ? 'cheer' : 'idle'); } }
+    else if (sh.st === 'stars') { const eye = V(5, 4, 12); b.n = eye.clone().sub(b.c).normalize(); b.up = V(0, 1, 0).addScaledVector(b.n, -b.n.y).normalize(); f = fit(b, { far: 1.0 }); f.from = eye.clone().add(V(sgn * 7, 0, 4)); f.to = eye; f.fixed = true; }
+    else { f = fit(b, { yaw0: -.14, pitch0: .3, yaw1: .03, pitch1: .16, far: 1.22 }); const C = S.at; stand(cast[sh.slot ? 'blue' : 'red'], V(C.x - sgn * 5.2, 0, C.z + 2.2), V(C.x, 0, C.z + 4), tau > .5 ? 'shrug' : 'look', 'shock', t); }
+    const pos = f.to.clone().add(f.from.clone().sub(f.to).multiplyScalar(1 - ease)).addScaledVector(b.n, -Math.min(tau, 4) * .012 * f.d);
+    let look = b.c.clone().addScaledVector(f.up, -RAISE * VH * f.d);
+    if (sh.st === 'crate') { const live = SLOTS[id], gy = Math.min(14, Math.max(0, tau < Math.min(.55, dur * .42) ? 16 * (1 - (tau / Math.min(.55, dur * .42)) ** 2) : 0)); look.y += gy * .62; if (tau > Math.min(.55, dur * .42) && tau < Math.min(.55, dur * .42) + .3) pos.y += Math.sin(t * 60) * .12; }
+    if (sh.st === 'stars') { const dir = b.c.clone().sub(pos).normalize(), upS = V(0, 1, 0).addScaledVector(dir, -dir.y).normalize(); look = b.c.clone().addScaledVector(upS, -RAISE * VH * f.d); }
+    cam = { pos, look, up: f.up, roll: sh.st === 'hill' ? sgn * (.1 - .1 * ease) : 0 }; focus = pos.distanceTo(b.c);
+  }
+  camera.up.copy(cam.up); camera.position.copy(cam.pos); camera.lookAt(cam.look); if (cam.roll) camera.rotateZ(cam.roll); camera.updateMatrixWorld();
+  for (const key of ['bubble0', 'bubble1']) if (key === id && !fin) SLOTS[key].draw(words(sh.rows).map((w) => Math.max(k === 0 ? .6 : 0, smooth(w.t - .06, w.t + .1, t))), t, true, night, Math.min(1, .6 + smooth(0, .14, tau + (k === 0 ? 1 : 0)) * .4));   // again, now that the camera is placed (it faces it)
+  bokeh.uniforms.focus.value = focus; bokeh.uniforms.aperture.value = fin || focus > 60 ? .00002 : .0004;
+  comp.render();
+  document.getElementById('credit').textContent = SPEC.credit || '';
+  if (SPEC.debug) { const b = fin ? null : SLOTS[id].box(); let s = '<rect x="90" y="250" width="900" height="1250" fill="none" stroke="#f33" stroke-width="3"/>';
+    if (b) { const r = b.n ? new THREE.Vector3().crossVectors(b.up, b.n).normalize() : V(1, 0, 0), up = b.n ? b.up : V(0, 1, 0), pts = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => { const p = b.c.clone().addScaledVector(r, x * b.w / 2).addScaledVector(up, y * b.h / 2).project(camera); return [(p.x + 1) * 540, (1 - p.y) * 960]; });
+      s += '<polygon points="' + pts.map((p) => p.join(',')).join(' ') + '" fill="none" stroke="#3f3" stroke-width="3"/>'; }
+    document.getElementById('dbg').innerHTML = s; }
+}
+let ready = false, pend = window.__hfThreeTime || 0;
+window.addEventListener('hf-seek', (e) => { pend = e.detail.time; if (ready) renderAt(pend); });
+const go = () => { if (ready) return; ready = true; renderAt(pend); };
+Promise.all([document.fonts.load("800 64px Montserrat"), document.fonts.load("600 30px Poppins")]).then(go, go); setTimeout(go, 3000);
+</script>
+</div>
+</body></html>

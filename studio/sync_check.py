@@ -34,6 +34,11 @@ gives an untrusted line every word at its first word's time, so it is shown whol
 import argparse, json, os, sys
 import numpy as np
 
+
+def _load(path):
+    """json.load that closes its file (tests turn an unclosed one into a failure)."""
+    with open(path, encoding='utf-8') as f: return json.load(f)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR, HOP = 22050, 128
 LEAD = 0.04            # lines.json times are shown this much before the word (studio/force_align.py)
@@ -100,7 +105,7 @@ def voiced(v, s):
 
 def words(song_dir, path=None):
     """-> list of (line index, word, shown time) from lines.json (or another lines file of the song, like studio/lofi/lines/)."""
-    try: L = json.load(open(path or os.path.join(song_dir, 'lines.json')))
+    try: L = _load(path or os.path.join(song_dir, 'lines.json'))
     except (OSError, ValueError): return []
     return [(i, w, float(t)) for i, (_, ws) in enumerate(L) for w, t in ws]
 
@@ -159,9 +164,9 @@ def line_ok(st, conf=None):
 def report(song_dir, with_stem=False, path=None):
     """Everything about one song. -> dict(song, sections[...], lines[...], ...). With `path` (a lines file of its own, which
     has no line_conf and no sections), the whole file is measured as one section."""
-    song = json.load(open(os.path.join(song_dir, 'song.json'))); W = words(song_dir, path); v = vocal(song_dir)
+    song = _load(os.path.join(song_dir, 'song.json')); W = words(song_dir, path); v = vocal(song_dir)
     if path:
-        n = len(json.load(open(path))); song = dict(song, line_conf=None, sections=[dict(id='own', start=0, end=0, lines=[0, n - 1], confidence=None)] if n else [])
+        n = len(_load(path)); song = dict(song, line_conf=None, sections=[dict(id='own', start=0, end=0, lines=[0, n - 1], confidence=None)] if n else [])
     out = dict(slug=song.get('slug') or os.path.basename(os.path.normpath(song_dir)), aligned=song.get('aligned'), words=len(W))
     if not W or v is None:
         out.update(song=stats(v, []) if v else None, sections=[], lines=[]); return out
@@ -222,7 +227,7 @@ def load_lines(song_dir, path=None):
     as it starts and never word by word on times nobody stands behind; words past the end of the vocal stem (where
     nothing was heard, so their times are guesses) are dropped."""
     p = path or os.path.join(song_dir, 'lines.json')
-    try: raw = json.load(open(p))
+    try: raw = _load(p)
     except (OSError, ValueError): return []
     ok = trusted_lines(song_dir, path); v = vocal(song_dir); end = v['dur'] - 0.3 if v else 1e9
     out = []
