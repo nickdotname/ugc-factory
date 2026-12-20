@@ -4310,8 +4310,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-9db3b7bb-85d0-40cd-871f-6fb2a6ef8e2a",
+      "post_ids": {
+        "petri_ig": "igo-9db3b7bb-85d0-40cd-871f-6fb2a6ef8e2a"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
