@@ -1,165 +1,45 @@
 {
-  "generated_at": "2026-12-19T11:43:59.820975Z",
+  "generated_at": "2026-12-20T10:16:16.032809Z",
   "items": [
     {
-      "id": "3d38b11d-a115-432f-b7de-9cb39cd3b5d4",
-      "scheduled_for": "2026-12-19T12:52:00-05:00",
-      "rendered_at": "2026-12-19T10:19:49.394211Z",
-      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-19/3d38b11d-a115-432f-b7de-9cb39cd3b5d4.mp4",
-      "caption": "every outline is just circles turning inside circles\n🎧 Myth of Sisyphus – @close__quarters #geography #maps #fourier #mathart #countries",
+      "id": "638dc1a3-c951-49c8-b3e9-60430a2c925c",
+      "scheduled_for": "2026-12-20T12:52:00-05:00",
+      "rendered_at": "2026-12-20T10:16:16.032809Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-20/638dc1a3-c951-49c8-b3e9-60430a2c925c.mp4",
+      "caption": "the same 60 circles draw every country. only their sizes change\n🎧 Evil Close Quarters – @close__quarters #geography #maps #fourier #mathart #countries",
       "title": null,
       "parts": {
-        "hook": "hook_06.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.336,
-        "anchor_y": 0.742,
+        "anchor_x": 0.338,
+        "anchor_y": 0.628,
         "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Myth of Sisyphus by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 7500,
-      "posts": [
-        {
-          "account": "fourier_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-a27fcf20-67c2-48fa-9cb0-124a601bd7da",
-          "last_error": null,
-          "scheduled_for": "2026-12-19T12:52:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "2424eb4e-7c49-46f3-9faa-1ecd9565e4c4",
-      "scheduled_for": "2026-12-19T16:32:00-05:00",
-      "rendered_at": "2026-12-19T11:43:59.820975Z",
-      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-19/2424eb4e-7c49-46f3-9faa-1ecd9565e4c4.mp4",
-      "caption": "Fourier said any closed shape is a sum of circles. here is a country to prove it\nfourier series · epicycles · math animation · maps\n🎧 Evil Close Quarters – @close__quarters #geography #maps #fourier #mathart #countries",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.726,
-        "anchor_y": 0.703,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "fourier_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c5764aed-8fdb-448c-82b2-1016be267432",
-          "last_error": null,
-          "scheduled_for": "2026-12-19T16:32:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "11458b8b-bd84-434a-b9d6-6ee743c60a19",
-      "scheduled_for": "2026-12-19T20:12:00-05:00",
-      "rendered_at": "2026-12-19T11:43:59.820975Z",
-      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-19/11458b8b-bd84-434a-b9d6-6ee743c60a19.mp4",
-      "caption": "the real border, traced by nothing but spinning circles\nfourier series · country outline · math art · epicycle drawing\n🎧 Suspended – @close__quarters #geography #maps #fourier #mathart #countries",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.389,
-        "anchor_y": 0.323,
-        "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "suspended",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Suspended — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "fourier_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-3816f852-ab95-4127-8acf-ee8d81112e58",
-          "last_error": null,
-          "scheduled_for": "2026-12-19T20:12:00-05:00"
-        }
-      ],
+      "first_comment": "🎧 the song is Evil Close Quarters by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 6000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
