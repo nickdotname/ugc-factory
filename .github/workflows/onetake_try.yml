@@ -1,0 +1,46 @@
+# Samples of the one-take music video (studio/onetake_video.py) for review. Runs on pushes to the onetake-try branch;
+# videos go to the anim-try-out branch (onetake/).
+name: onetake-try
+on:
+  push:
+    branches: [onetake-try]
+permissions:
+  contents: write
+jobs:
+  onetake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {seed: '11', song: fixation, win: '60,95', knobs: '{"palette":"acid"}'}
+          - {seed: '23', song: hair-of-the-dog, win: '50,85', knobs: '{"palette":"ember"}'}
+          - {seed: '37', song: wont-be-the-same-again, win: '40,75', knobs: '{"open":"reef"}'}
+          - {seed: '52', song: evil-close-quarters, win: '55,90', knobs: '{"open":"desert"}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1
+          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          bash studio/animkit/setup.sh
+      - name: render
+        run: |
+          mkdir -p out
+          start=$(date +%s)
+          CQ_KNOBS='${{ matrix.knobs }}' CQ_WINDOW=${{ matrix.win }} timeout 6600 python studio/onetake_video.py studio/songs/${{ matrix.song }} ${{ matrix.seed }} out/onetake_${{ matrix.song }}.mp4 2>&1 | tail -20
+          echo "render seconds: $(( $(date +%s) - start ))"
+          ls -la out
+      - name: publish to the anim-try-out branch
+        run: |
+          ls out/*.mp4 >/dev/null 2>&1 || exit 1
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8; do
+            rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
+            mkdir -p "$RUNNER_TEMP/o/onetake" && cp out/*.mp4 out/*.json "$RUNNER_TEMP/o/onetake/" 2>/dev/null; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "onetake samples (${{ matrix.song }})" && git push -q origin anim-try-out) && break
+            sleep $((i * 7))
+          done
