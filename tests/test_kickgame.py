@@ -65,7 +65,7 @@ def test_wired_and_no_bait():
         assert "'kickgame'" in line, name
     cfg = yaml.safe_load(open(REPO / 'studio' / 'nightly.yaml'))
     t = [x for x in cfg['targets'] if x['style'] == 'kickgame']
-    assert len(t) == 1 and t[0]['campaign'] == 'pixel_tests' and t[0]['paused'] and t[0]['per_night'] == 1
+    assert len(t) == 1 and t[0]['campaign'] == 'pixel_tests' and not t[0].get('paused') and t[0]['per_night'] == 1
     bank = (REPO / 'campaigns' / 'pixel_tests' / 'captions' / 'kickgame.txt').read_text()
     hooks = [b.strip().splitlines()[0] for b in bank.split('---') if b.strip()]
     assert len(hooks) >= 6 and not any(BAIT.search(h) for h in hooks)
