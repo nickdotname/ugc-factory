@@ -2,6 +2,18 @@
  "day": "2026-12-19",
  "posts": [
   {
+   "handle": "psychedelic.station",
+   "song": "Epilogue: Dismissal",
+   "style": "tripintro",
+   "what": "You take a huge hit / at grandma's funeral · mustard",
+   "posted": "2026-12-20T00:13:32.803889Z",
+   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-19/bc2c2cd4-c728-4cfe-a4d1-f21d0810fefc.mp4",
+   "score": 63.3,
+   "views": 333,
+   "shares": 7,
+   "saves": 1
+  },
+  {
    "handle": "tiny.code.loops",
    "song": "Epilogue: Dismissal",
    "style": "tinycode",
@@ -12,6 +24,18 @@
    "views": 1893,
    "shares": 0,
    "saves": 11
+  },
+  {
+   "handle": "earth.data.live",
+   "song": "Won't Be the Same Again",
+   "style": "duel",
+   "what": "big_box · suspense",
+   "posted": "2026-12-20T02:04:53.795610Z",
+   "video": "https://factory.nickbenak.com/v/render-earth_data-2026-12-19/8806496f-6149-4402-bf41-1bed6c2110c3.mp4",
+   "score": 56.4,
+   "views": 3236,
+   "shares": 2,
+   "saves": 2
   },
   {
    "handle": "ascii.terminal.dreams",
@@ -62,39 +86,15 @@
    "saves": 5
   },
   {
-   "handle": "psychedelic.station",
-   "song": "Epilogue: Dismissal",
-   "style": "tripintro",
-   "what": "You take a huge hit / at grandma's funeral · mustard",
-   "posted": "2026-12-20T00:13:32.803889Z",
-   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-19/bc2c2cd4-c728-4cfe-a4d1-f21d0810fefc.mp4",
-   "score": 37.9,
-   "views": 193,
-   "shares": 4,
-   "saves": 1
-  },
-  {
-   "handle": "ascii.terminal.dreams",
-   "song": "Myth of Sisyphus",
-   "style": "cover_ascii",
-   "what": "starry",
-   "posted": "2026-12-20T00:51:52.409208Z",
-   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-17/3720a3d0-b00c-4175-a998-a8f3ef8bcfbb.mp4",
-   "score": 32.7,
-   "views": 472,
-   "shares": 1,
-   "saves": 5
-  },
-  {
-   "handle": "eye.trick.lab",
-   "song": "Epilogue: Dismissal",
-   "style": "stare",
-   "what": "colour · autumn",
-   "posted": "2026-12-19T19:39:34.382139Z",
-   "video": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-17/34dc0f92-2ef4-473e-a589-4c1c535cf672.mp4",
-   "score": 31.9,
-   "views": 1586,
-   "shares": 2,
+   "handle": "earth.data.live",
+   "song": "Prologue: Before",
+   "style": "track",
+   "what": "paper · rainbow",
+   "posted": "2026-12-19T19:18:57.608753Z",
+   "video": "https://factory.nickbenak.com/v/render-earth_data-2026-12-18/b3c991e5-79c2-4b92-9304-9047a6885a4c.mp4",
+   "score": 33.9,
+   "views": 3389,
+   "shares": 0,
    "saves": 0
   }
  ]
