@@ -40,18 +40,18 @@
         {
           "account": "nickdotname_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-22T12:30:00-05:00"
         }
       ],
       "captions": {
         "instagram": "read it before you hear it.\nPrologue: Before by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -146,7 +146,17 @@
       "first_comment": "Notta Problem — off EDUCATION by @close__quarters. save the album in bio so it comes back",
       "caption_knobs": {},
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nickdotname_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "keep up with the verse.\nNotta Problem by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\n🎧 Notta Problem — Close Quarters · EDUCATION"
       },
