@@ -31,8 +31,11 @@ def test_onetake_is_wired_but_not_live():
     assert "'objects/Reflector.js'" in _rd('studio', 'animkit', 'kit', 'anim.py')            # the wet ground's mirror is copied into the render folder
     yaml = pytest.importorskip('yaml')
     t = {x['campaign']: x for x in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if x.get('style') == 'onetake'}
-    assert set(t) == {'cq_band', 'nick_studio'}
-    assert all(x.get('paused') is True and x['per_night'] == 1 for x in t.values())         # live only after Dylan has seen the sample
+    assert set(t) == {'cq_band', 'nick_studio', 'lowpoly_stories'}
+    assert all(t[c].get('paused') is True and t[c]['per_night'] == 1 for c in ('cq_band', 'nick_studio'))   # live only after Dylan has seen a sample there
+    assert not t['lowpoly_stories'].get('paused') and t['lowpoly_stories']['per_night'] == 1                # what.if.town: Dylan 2026-12-20
+    q = yaml.safe_load(_rd('campaigns', 'lowpoly_stories', 'config.yaml'))['selection']['style_quota']
+    assert q.get('onetake') == 1 and 'lowpoly' not in q
     assert t['cq_band'].get('trial') is True                                                # close__quarters posts trial reels only
 
 
@@ -81,7 +84,7 @@ def test_a_song_without_a_beat_grid_and_a_window_near_the_end_still_plan():
 
 
 def test_the_captions_are_a_hook_and_the_credit_with_no_bait():
-    for camp, who in (('cq_band', 'Close Quarters'), ('nick_studio', '@close__quarters')):
+    for camp, who in (('cq_band', 'Close Quarters'), ('nick_studio', '@close__quarters'), ('lowpoly_stories', '@close__quarters')):
         blocks = [x.strip() for x in _rd('campaigns', camp, 'captions', 'onetake.txt').split('\n---\n')]
         assert len(blocks) >= 5
         for blk in blocks:
