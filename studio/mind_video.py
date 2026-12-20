@@ -215,6 +215,8 @@ def main():
         try:
             import voice
             audio = voice.mix(song_wav, lines, os.path.join(tmp, 'mix.m4a'), duck_db=DUCK_DB, stems=voice.stems_of(song_dir), t0=t0, lufs=VOICE_LUFS)
+            lifted = os.path.join(tmp, 'mix_up.m4a')              # the whole mix back up near the page's other posts (it lands ~-15 LUFS; the unvoiced ones ~-8.5)
+            if subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', audio, '-af', 'loudnorm=I=-11:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', lifted], capture_output=True).returncode == 0: audio = lifted
         except Exception as exc:                                  # no mix: the video goes out unvoiced and says so
             print('mind: voice mix failed (%s): voice off' % str(exc)[:300], file=sys.stderr); K.CHOSEN['voice'] = 'off'; sp.pop('voice', None)
     r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sp['out'], '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264',
