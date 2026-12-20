@@ -1321,6 +1321,41 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-20T10:17:25.615385Z",
+      "item_id": "20678b04-b8e2-453e-9940-916471df95ca",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "this feels familiar...\n🎧 Prologue: Before – @close__quarters #ps2aesthetic #ps2 #nostalgia #liminal #retro",
+      "title": null,
+      "creative": "prologue",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.654,
+        "anchor_y": 0.415,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-f2783b9d-8d37-429f-950d-6f7398ec39ca",
+      "post_ids": {
+        "retro_ig": "igo-f2783b9d-8d37-429f-950d-6f7398ec39ca"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

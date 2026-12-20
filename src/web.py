@@ -1939,7 +1939,7 @@ class WebApp:
         now = time.monotonic()
         if now - self._last_fetch > self.FETCH_EVERY_SEC:
             self._last_fetch = now
-            vcs._git("fetch", "--quiet", check=False)
+            vcs._git("fetch", "--quiet", "--no-tags", *vcs._upstream_refspec(), check=False)
         result = vcs._git(
             "rev-list", "--count", "HEAD..@{upstream}", check=False
         )

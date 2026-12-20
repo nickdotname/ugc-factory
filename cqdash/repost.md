@@ -1,16 +1,16 @@
 # Repost by hand
 
-Yesterday's (2026-12-18, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
+Yesterday's (2026-12-19, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
 
 For each one you want: download the video (the link), post it from @close__quarters or @dylancantor23 as a **trial reel**, turn the clip's own sound to 0 and add the song from Instagram's music at the same part, so the reel carries the real track and its audio page. Caption: the song credit and up to 5 hashtags, no asks.
 
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | digital.petri.dish | Talk | 11467 | 1 | 1 | - | satisfy groove · scoop · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-18/0cf4bee3-5411-4195-8ddd-38ef5da67823.mp4) |
-| 2 | tiny.code.loops | Epilogue: Dismissal | 1197 | 5 | 18 | - | tinycode sort | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-18/7cb276f9-d1ed-4bad-805f-7b62b17debe1.mp4) |
-| 3 | digital.petri.dish | Epilogue: Dismissal | 11169 | 0 | 2 | - | satisfy groove · swirl · pink | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-17/5d630d5b-3492-4bca-bec1-db2a01d92847.mp4) |
-| 4 | ascii.terminal.dreams | Recess (Rewind) | 1480 | 5 | 12 | - | cover_ascii saturn | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-18/f3b851fd-8491-4e6a-a31a-789ddabf528b.mp4) |
-| 5 | tiny.code.loops | Won't Be the Same Again | 1428 | 2 | 13 | - | tinycode flow | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-18/bf07335e-6d7c-4d89-86e7-b563f6322d6f.mp4) |
-| 6 | psychedelic.station | Talk | 368 | 9 | 0 | - |  | [mp4](https://factory.nickbenak.com/v/render-tries-2026-12-18/f61a20c9-3814-42d4-972e-2ace3717a962.mp4) |
-| 7 | nostalgia.hub.vhs | Talk | 201 | 9 | 0 | - | defrag rainbow | [mp4](https://factory.nickbenak.com/v/render-nostalgia-2026-12-18/c906f471-f6a0-41e5-8f40-72c68812f5ee.mp4) |
-| 8 | ascii.terminal.dreams | Prologue: Before | 1321 | 1 | 12 | - | cover_ascii tunnel | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-18/93892a3e-c8cd-40f8-8c43-75b7ee920aa1.mp4) |
+| 1 | tiny.code.loops | Epilogue: Dismissal | 1893 | 0 | 11 | - | tinycode plasma | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-16/3066645e-12b3-4fdc-ab17-bfc260a8804e.mp4) |
+| 2 | tiny.code.loops | Passage (Waiting) | 840 | 1 | 8 | - | tinycode seeds | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/e6f36f06-80ff-4982-8cfc-b75866cba8f4.mp4) |
+| 3 | tiny.code.loops | Epilogue: Dismissal | 1850 | 0 | 7 | - | tinycode metaballs | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/e007671e-12ac-4f36-9463-20249e68f439.mp4) |
+| 4 | tiny.code.loops | Epilogue: Dismissal | 1233 | 1 | 5 | - | tinycode tiles | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-15/aa7b340d-e24e-4b92-a3c1-731723d90c03.mp4) |
+| 5 | psychedelic.station | Epilogue: Dismissal | 193 | 4 | 1 | - | tripintro You take a huge hit / at grandma's funeral · mustard | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-19/bc2c2cd4-c728-4cfe-a4d1-f21d0810fefc.mp4) |
+| 6 | eye.trick.lab | Epilogue: Dismissal | 1586 | 2 | 0 | - | stare colour · autumn | [mp4](https://factory.nickbenak.com/v/render-stare_lab-2026-12-17/34dc0f92-2ef4-473e-a589-4c1c535cf672.mp4) |
+| 7 | ascii.terminal.dreams | Notta Problem | 548 | 0 | 6 | - | cover_ascii lighthouse | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-18/0f8ce2b6-d488-4357-b9fe-9aaf3ec4efa1.mp4) |
+| 8 | glitch.archive.exe | Talk | 139 | 3 | 0 | - | glitch space | [mp4](https://factory.nickbenak.com/v/render-glitch_archive-2026-12-19/7d776c16-5b0d-426e-a25f-a0ee7bc42df1.mp4) |

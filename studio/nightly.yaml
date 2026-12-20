@@ -239,7 +239,7 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: defrag
     experiment: true
-    per_night: 1
+    per_night: 2   # 2026-12-20 Muse builder: defrag 202 median (n=3) against dream 47 (n=12) since 12-01: dream's slot comes here. Was 1.
     join: 20
   - campaign: psy_station      # studio/tripintro_video.py: a whole trip in the life-sim look (breathing room, tracers, form constants, a
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
@@ -258,7 +258,7 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: track
     experiment: true
-    per_night: 1
+    per_night: 3   # 2026-12-20 Muse builder: track 1,907 median (paper, n=3) and 1,661 (night) against flights 154 (n=48): flights' slot comes here. 2 from 2026-12-19 Dylan: every page posts its best. track 1,728 median (n=3) and duel 1,361 (n=2) against 209 for the globe scenes (n=66): two each. Was 1.
     join: 20
   - campaign: circle_atlas     # studio/morph_video.py: the same 60 Fourier circles morphing country to country
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
@@ -305,7 +305,7 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: duel
     experiment: true
-    per_night: 1
+    per_night: 2   # 2026-12-19 Dylan: every page posts its best. see track. Was 1.
     join: 22
   - campaign: retro_arcade     # studio/brick_video.py: a pixel brick breaker, one brick a beat
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
@@ -351,8 +351,8 @@ targets:
     style: dream            # studio/dream_video.py + studio/dream/scenes.py (doorway, hill, pool); docs/brain/reviews/2026-12-08.md
     # 2026-12-17 experiments: winning (44 median vs liminal 29, 1.52x, n=7), +1 a night. pool did 8 (n=3) against doorway 85
     # and hill 85.5 (n=2 each): one of the two a night is doorway or hill, the other the learner's.
-    mix: {scene: {'doorway|hill': 1}}
-    per_night: 1   # 2026-12-18: 2 -> 1, the other slot to `memory` (Muse: liminal stills need a line in frame one)
+    # mix: {scene: {'doorway|hill': 1}}   # off with per_night 0 (a mix may not ask for more than per_night)
+    per_night: 0   # 2026-12-20 Muse builder: 47 median (n=12) since 12-01, the floor of the page after the fact reels: off, its slot to defrag (202). 1 from 2026-12-18: 2 -> 1, the other slot to `memory` (Muse: liminal stills need a line in frame one)
     join: 15
   - campaign: nick_studio   # 2026-12-16 (Dylan): the 3D pick a side here too (nightly.py sides_skins: sprouts, garage, rooftop)
     style: sides
@@ -414,7 +414,7 @@ targets:
     # (n=6, never over 228). Three of five a night are rings; escape retired; circle stays the learner's fresh pick.
     # (With two live scenes, freshen + this mix make 4 a night: rings 3, circle 1; was 3: rings/circle 2 + escape 1.)
     mix: {scene: {rings: 3}}
-    per_night: 5   # 2026-12-18 Muse audit: the ball that lands on every drum hit is the account (6,940 / 4,246 / 2,438); was 3
+    per_night: 3   # 2026-12-19 Dylan: every page posts its best. two slots to stopit. Was 5.   ; 2026-12-18 Muse audit: the ball that lands on every drum hit is the account (6,940 / 4,246 / 2,438); was 3
     join: 30
   - campaign: physics_sims  # wind-tunnel fluid sims (studio/fluid_video.py): the song title, a guitar or a wing in real Navier-Stokes flow
     style: fluid
@@ -431,7 +431,7 @@ targets:
     style: stopit
     trial: true                # 2026-12-16 (Dylan: "trial reels are incredibly important to our network"): every post of this style goes to non-followers first
     retire: {thing: [car]}     # 2026-12-06 review: car n=3 median 177 against bollard 745
-    per_night: 4               # 2026-12-17 experiments: winning (217 median vs fluid 160, 1.36x, n=18), +1; still every video a trial. 2 from the 2026-12-14 audit: bollard/crate/cone 753-1,211 median (n=7) against fluid 280-633 outside the guitar; 1 until 12-14, 2 until 2026-11-26
+    per_night: 6   # 2026-12-19 Dylan: every page posts its best. stopit 1,183 median (n=13) against 218 for the bouncing balls (n=14). Was 4.               ; 2026-12-17 experiments: winning (217 median vs fluid 160, 1.36x, n=18), +1; still every video a trial. 2 from the 2026-12-14 audit: bollard/cra
     join: 30
   - campaign: physics_sims  # 2026-12-13 trial (studio/marble_video.py): marbles rain into a hidden animal, a 2048 number doubling to 8,192
     style: marble
@@ -454,7 +454,7 @@ targets:
     # 2026-12-06 review: jelly (n=6, median 179) and goldfish (n=4, 170, already retired by learn.py) join them; subway 612,
     # court 549, galaxy 479, bridge 308 carry the account, hoops stays.
     retire: {scene: [aurora, daisies, planet, wild, boulder, jelly, goldfish], cut: [short], palette: [mono], ramp: [texture]}   # mono: jelly as a grey statue (144). texture: 2026-12-18 experiments, ascii losing (213 vs cover_ascii 398, 0.54x, n=77); ramp texture n=9 median 155 against classic 208
-    per_night: 1               # 2026-12-14 audit: cover_ascii median 450 (tunnel 1,767, saturn 1,417) against 226-432 for these; 2 until 12-14, 5 until 2026-12-08, 3 until 12-09
+    per_night: 0               # 2026-12-20 Muse builder: 209 median (n=15 since 12-10) against cover_ascii 366 (n=32): its last slot to cover_ascii. 1 from 2026-12-14 audit: cover_ascii median 450 (tunnel 1,767, saturn 1,417) against 226-432 for these; 2 until 12-14, 5 until 2026-12-08, 3 until 12-09
     join: 30
   - campaign: ascii_art     # ascii.terminal.dreams, 2026-12-08: lit 3D scenes in 120 x 60 letters with their code (studio/cover_ascii_video.py)
     style: cover_ascii      # the format of the reference pages (docs/brain/research/ascii.md, third pass); campaigns/ascii_art style_quota
@@ -468,7 +468,7 @@ targets:
     # nighttrain back 2026-12-16 evening, rebuilt on the new ASCII engine (studio/coverviz/shade.py); Dylan saw it: "Yes all of this is good".
     mix: {scene: {'nighttrain|rally|record|lighthouse|earthrise|crossing': 2}}
     trial: {scene: [nighttrain, rally, record, lighthouse, earthrise, crossing]}
-    per_night: 9               # 2026-12-18 experiments: winning wider (398 vs ascii 213, 1.87x, n=21), +1; trial_share stays 0.25. 7 from 2026-12-17 experiments: winning (277 median vs ascii 210, 1.32x, n=17), +1; trial_share stays 0.25. 6 from 2026-12-15: 4 + the trial lane's 2. 4 from the 2026-12-14 audit (3 until 12-14, 2 until 2026-12-09)
+    per_night: 10              # 2026-12-20 Muse builder: ascii's last slot (209 vs 366 median since 12-10). 9 from 2026-12-18 experiments: winning wider (398 vs ascii 213, 1.87x, n=21), +1; trial_share stays 0.25. 7 from 2026-12-17 experiments: winning (277 median vs ascii 210, 1.32x, n=17), +1; trial_share stays 0.25. 6 from 2026-12-15: 4 + the trial lane's 2. 4 from the 2026-12-14 audit (3 until 12-14, 2 until 2026-12-09)
     join: 16
   - campaign: earth_data    # the real planet on the beat: satellites, airliners, earthquakes (studio/earthdata.py fetches them daily)
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
@@ -478,9 +478,11 @@ targets:
     # 2026-12-15 review (docs/brain/reviews/2026-12-15.md): satellites 493 median (4 of its last 7 over 890) and quakes 282 (5 of 14 over 750)
     # against flights 167 (n=36, 3 of the last 14 over 600): two, two and one a night (was flights 3, quakes 1, satellites 1).
     # Satellites did 493 turning slowly and 161 fast, and the others do not care: slow only.
-    mix: {scene: {satellites: 2, quakes: 2, flights: 1}}
-    retire: {cut: [full], spin: [fast]}
-    per_night: 5
+    # 2026-12-20 Muse builder: flights 154 median (n=48 since 12-01) against satellites 242 and quakes 230, and track
+    # 1,907: flights retired, its slot to track.
+    mix: {scene: {satellites: 2, quakes: 1}}
+    retire: {cut: [full], spin: [fast], scene: [flights]}
+    per_night: 3   # 2026-12-20: 4 -> 3 (flights to track). 4 from 2026-12-19 Dylan: every page posts its best. the globe scenes give two slots to track and duel. Was 5.
     join: 30
   - campaign: retro_arcade  # retro.vibes.arcade: PS2-era game levels made on Kaggle (studio/retro_gen.py), cut on the bar
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)

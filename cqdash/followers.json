@@ -202,6 +202,11 @@
 "followers": 117,
 "follows": 99,
 "media": 58
+},
+"2026-12-20": {
+"followers": 154,
+"follows": 98,
+"media": 59
 }
 },
 "close_quarters_ig": {
@@ -406,6 +411,11 @@
 "followers": 155,
 "follows": 96,
 "media": 43
+},
+"2026-12-20": {
+"followers": 216,
+"follows": 95,
+"media": 44
 }
 },
 "date_ig": {
@@ -508,6 +518,11 @@
 "followers": 243,
 "follows": 125,
 "media": 6
+},
+"2026-12-20": {
+"followers": 406,
+"follows": 125,
+"media": 7
 }
 },
 "dylancantor23_ig": {
@@ -814,6 +829,11 @@
 "followers": 56,
 "follows": 25,
 "media": 64
+},
+"2026-12-19": {
+"followers": 62,
+"follows": 25,
+"media": 68
 }
 },
 "fourier_ig": {
@@ -1212,6 +1232,11 @@
 "followers": 54,
 "follows": 52,
 "media": 59
+},
+"2026-12-20": {
+"followers": 57,
+"follows": 51,
+"media": 61
 }
 },
 "illusions_ig": {
@@ -1416,6 +1441,11 @@
 "followers": 297,
 "follows": 303,
 "media": 45
+},
+"2026-12-20": {
+"followers": 344,
+"follows": 303,
+"media": 48
 }
 },
 "nickdotname_ig": {
@@ -1722,6 +1752,11 @@
 "followers": 56,
 "follows": 50,
 "media": 60
+},
+"2026-12-19": {
+"followers": 81,
+"follows": 50,
+"media": 62
 }
 },
 "nyc_ig": {
@@ -1931,6 +1966,11 @@
 "followers": 364,
 "follows": 278,
 "media": 98
+},
+"2026-12-20": {
+"followers": 491,
+"follows": 278,
+"media": 99
 }
 },
 "physics_ig": {
@@ -2548,6 +2588,11 @@
 "followers": 123,
 "follows": 81,
 "media": 60
+},
+"2026-12-19": {
+"followers": 184,
+"follows": 88,
+"media": 64
 }
 },
 "tinycode_ig": {
@@ -2650,6 +2695,11 @@
 "followers": 268,
 "follows": 270,
 "media": 81
+},
+"2026-12-19": {
+"followers": 285,
+"follows": 267,
+"media": 85
 }
 },
 "toon_ig": {
@@ -2750,6 +2800,11 @@
 },
 "2026-12-19": {
 "followers": 20,
+"follows": 31,
+"media": 1
+},
+"2026-12-20": {
+"followers": 21,
 "follows": 31,
 "media": 1
 }
@@ -2961,8 +3016,13 @@
 "followers": 62,
 "follows": 65,
 "media": 53
+},
+"2026-12-20": {
+"followers": 87,
+"follows": 64,
+"media": 56
 }
 }
 },
-"updated": "2026-12-19T18:42:38.041268Z"
+"updated": "2026-12-20T10:57:44.847821Z"
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T11:42:35.639949Z",
+  "generated_at": "2026-12-20T10:19:29.732010Z",
   "items": [
     {
       "id": "0e2a6731-675b-4d4b-8584-18103a843036",
@@ -42,18 +42,18 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f8501230-1716-4fbd-9c6c-ad133f05c9f6",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-20T12:50:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the brighter the spot, the heavier the letter\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #codeart #python\n\nstream Evil Close Quarters: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -99,18 +99,18 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-24a64f59-6a63-4f35-baef-435d2b905e6b",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-20T13:56:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the whole world hops a pixel on every kick\n[basketball] [pixel art] [isometric art] [creative coding]\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nlink in bio to stream Notta Problem"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -270,18 +270,18 @@
         {
           "account": "ascii_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-6598c994-afb0-4188-92a8-c365891711db",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-20T15:02:00-05:00"
         }
       ],
       "captions": {
         "instagram": "a subway platform, cut open and built block by block\n[subway] [pixel art] [isometric art] [creative coding]\n🎧 Notta Problem – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python\n\nNotta Problem is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
