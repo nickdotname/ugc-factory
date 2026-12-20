@@ -14,9 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {seed: '11', song: wont-be-the-same-again, win: '42,140', knobs: '{"kind":"mind","topic":"schizophrenia","pace":"calm"}', name: schizophrenia}
-          - {seed: '23', song: fixation, win: '12,110', knobs: '{"kind":"mind","topic":"sleepdep","pace":"calm"}', name: sleepdep}
-          - {seed: '37', song: talk, win: '23,110', knobs: '{"kind":"drug","topic":"psilocybin","pace":"calm"}', name: psilocybin}
+          - {seed: '41', song: talk, win: '23,110', knobs: '{"kind":"mind","topic":"synesthesia","pace":"calm","voice":"on"}', name: synesthesia_voice}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,6 +25,9 @@ jobs:
           sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
           pip install -q -r requirements.txt -r studio/requirements.txt
           bash studio/animkit/setup.sh
+          pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro>=0.9"
+          pip uninstall -y -q spacy-curated-transformers curated-transformers curated-tokenizers || true
           echo "HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
       - name: render
         run: |
