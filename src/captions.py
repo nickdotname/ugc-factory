@@ -39,7 +39,7 @@ def count_hashtags(text: str | None) -> int:
 
 # 2026-12-20 (Muse's public review): "link in bio to stream" asks were still going out on ~60% of posts, from queue
 # entries rendered before the 12-18 fix, and one first comment asked people to save the post. Any line asking for a
-# bio click or a save is dropped from captions and first comments at the last step, whatever made the text.
+# bio click or a save is dropped from captions and first comments by the publisher (src/publishers/instagram.py), whatever made the text; render keeps a campaign's own CTA lines.
 ASK_LINE = re.compile(r"link in (?:our |the )?bio|linked in (?:our |the )?bio|\bsave (?:it|this)\b", re.I)
 
 
@@ -55,7 +55,6 @@ def strip_asks(text: str | None) -> str:
 def cap_hashtags(caption: str, limit: int = MAX_HASHTAGS) -> str:
     """The caption with only its first ``limit`` hashtags: the rest are dropped,
     and the spaces they leave are tidied, so a post is never refused for them."""
-    caption = strip_asks(caption)
     seen = 0
 
     def keep(match: re.Match[str]) -> str:
@@ -75,7 +74,6 @@ def cap_post(
     """(caption, first comment) with at most ``limit`` hashtags between them: the caption keeps its first ``limit``,
     the comment gets what is left. A comment that was only hashtags is dropped (None)."""
     capped = cap_hashtags(caption, limit)
-    first_comment = strip_asks(first_comment) or None
     if not first_comment:
         return capped, first_comment
     room = max(limit - count_hashtags(capped), 0)
