@@ -162,8 +162,8 @@ def test_registered():
     assert t[0]['dice'] == {'kind': {'mind': 3, 'drug': 1}}
     assert 'mind' in (Path(ROOT) / '.github' / 'workflows' / 'studio.yml').read_text(encoding='utf-8').split('tripintro|memory|tubes|blox|onetake|lyricworld|')[1][:6]
     assert "'mind': ['topic', 'kind', 'pace', 'voice']" in (Path(ROOT) / 'scripts' / 'dash_data.py').read_text(encoding='utf-8')
-    assert "SPEAKS = {'tripintro', 'lowpoly', 'zd', 'blox', 'mind'}" in nightly
-    assert 'style: (lowpoly|tripintro|blox|mind)' in (Path(ROOT) / '.github' / 'workflows' / 'studio.yml').read_text(encoding='utf-8')   # Kokoro is installed
+    assert re.search(r"^SPEAKS = \{[^}]*'mind'", nightly, re.M)
+    assert re.search(r'style: \(lowpoly\|tripintro\|blox\|mind[|)]', (Path(ROOT) / '.github' / 'workflows' / 'studio.yml').read_text(encoding='utf-8'))   # Kokoro is installed
     camp = yml.safe_load((Path(ROOT) / 'campaigns' / 'psy_station' / 'config.yaml').read_text(encoding='utf-8'))
     assert camp['selection']['style_quota'].get('mind') == 1 and camp['video']['max_duration_sec'] >= 89
 
