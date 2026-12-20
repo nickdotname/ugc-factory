@@ -271,8 +271,9 @@ targets:
   - campaign: psy_station     # studio/mind_video.py (2026-12-20): a captioned brain-science explainer told as a day with a clock
     style: mind               # (synesthesia, 3 days awake, lucid dreams, sleep paralysis, deja vu, flow, anaesthesia, schizophrenia,
     experiment: true          # panic; LSD and psilocybin as the `drug` kind), the duo in the sims look, every claim with its source chip.
-    paused: true              # Until Dylan has seen the samples (anim-try-out/mind/). Vocals in (the task's call); add `audio: instrumental` to match the page.
-    per_night: 1              # One 75-100 s HyperFrames render a night (the whole video is the song's bed).
+    per_night: 1              # Live 2026-12-20 (Dylan saw anim-try-out/mind/: "These are strong but let's do some w voiceovers to see what perform better"):
+                              # knob voice on/off (Kokoro narrator am_michael, song -15 dB under it). One 70-88 s HyperFrames render (20-30 min).
+                              # Vocals in (Dylan prefers vocal layers in new formats); the singer is muted only under the narration.
     dice: {kind: {mind: 3, drug: 1}}   # Instagram limits reach on drug content (studio/post_factreel.py DRUGS): drug 0 turns those topics off
     join: 100
   - campaign: earth_data     # studio/track_video.py: one day of the ISS ground track, a lap a beat

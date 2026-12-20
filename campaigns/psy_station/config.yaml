@@ -64,7 +64,7 @@ accounts:
   names: [psychedelic_station_ig]
 
 posting:
-  posts_per_day: 5 # 2026-12-18: + 2 tripintro (Dylan: "psych trip is amazing and ready to be posted"). 2026-12-16: + 1 harmo (new format, Dylan saw the sample). # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").               # visualisers; with 2 fact reels the account posts 3 a day (2 until 2026-11-27, 4 until 2026-11-25, 8 before)
+  posts_per_day: 6 # 2026-12-20: + 1 mind (the brain-science explainers, selection.style_quota mind 1). 2026-12-18: + 2 tripintro (Dylan: "psych trip is amazing and ready to be posted"). 2026-12-16: + 1 harmo (new format, Dylan saw the sample). # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").               # visualisers; with 2 fact reels the account posts 3 a day (2 until 2026-11-27, 4 until 2026-11-25, 8 before)
   cover_at_sec: 0          # the grid cover: frame 0 is drawn as the cover (no lyric on it, docs/brain/styles.md psy)
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
@@ -86,7 +86,7 @@ video:
   crf: 21
   preset: veryfast
   min_duration_sec: 5
-  max_duration_sec: 60
+  max_duration_sec: 90     # 2026-12-20: the mind explainers run 70-88 s (Instagram's ceiling is 90, src/platforms.py). Was 60
   max_file_mb: 100
 
 composition:
@@ -171,6 +171,7 @@ selection:
   performance_statistic: mean
   # false = post ONLY what lineup.yaml spells out.
   auto_fill: true
+  style_quota: {mind: 1}     # 2026-12-20: one slot a day for the mind explainer (a reservation and a cap); the other styles fill the rest
 
 # Legacy single-channel binding. Fan-out posts through accounts.yaml; this
 # only decides which network's limits captions are checked against first.

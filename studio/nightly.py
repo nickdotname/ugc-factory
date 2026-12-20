@@ -189,7 +189,7 @@ VISUAL['tripintro'] = 'tripintro_video.py'  # psychedelic.station (2026-12-18, D
 VISUAL['arcade3d'] = 'arcade3d_video.py'  # retro.vibes.arcade (2026-12-18, Dylan: "these are all great"): PS2-era game scenes from the vendored MIT templates (studio/animkit/), our own jokes
 VISUAL['nycroute'] = 'nycroute_video.py'  # nyc.daily.aesthetic (2026-12-18): a 3D map, a route to a New York spot, a hook line (studio/animkit/)
 VISUAL['listen'] = 'listen_video.py'  # retro.vibes.arcade (2026-12-16, paused target until Dylan has seen the sample): the song on every retro device, PS2 sets in Blender, the audio processed per device
-VISUAL['mind'] = 'mind_video.py'   # psychedelic.station (2026-12-20, paused target until Dylan has seen the samples): captioned brain-science explainers told as a day with a clock, the duo in the sims look (studio/animkit/skills/sims/mind.html); kind mind (no drug) 3 : drug 1, target `dice:`
+VISUAL['mind'] = 'mind_video.py'   # psychedelic.station (live 2026-12-20, Dylan: "These are strong but let's do some w voiceovers"; knob voice on/off): captioned brain-science explainers told as a day with a clock, the duo in the sims look (studio/animkit/skills/sims/mind.html); kind mind (no drug) 3 : drug 1, target `dice:`
 
 def lofi_cover(slug, win):
     """How much of a stretch the band's dance footage covers (0..1)."""
@@ -600,7 +600,7 @@ SOLO = {k: '1' for k in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THR
 # target with `audio: instrumental` gets its song with the vocal taken out: after the render, its sound is replaced
 # by the song's Drums + Bass + Other stems over the same stretch (the renderer's own window, from its plan), levelled.
 # Styles that speak over the music keep their own mix.
-SPEAKS = {'tripintro', 'lowpoly', 'zd', 'blox'}
+SPEAKS = {'tripintro', 'lowpoly', 'zd', 'blox', 'mind'}   # mind: its narrated half (knob voice)
 # 2026-12-19: styles that make their own sound, whatever their target says. stare is ALWAYS instrumental (its renderer
 # mixes the stems itself, drums held low until the switch: the page's stare winner sat on a calm continuous sound, its
 # losers had a rap vocal under "hold still"), so the vocals/instrumental dice below never touch it.
