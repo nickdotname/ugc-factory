@@ -37,6 +37,21 @@ def count_hashtags(text: str | None) -> int:
     return len(HASHTAG.findall(text or ""))
 
 
+# 2026-12-20 (Muse's public review): "link in bio to stream" asks were still going out on ~60% of posts, from queue
+# entries rendered before the 12-18 fix, and one first comment asked people to save the post. Any line asking for a
+# bio click or a save is dropped from captions and first comments by the publisher (src/publishers/instagram.py), whatever made the text; render keeps a campaign's own CTA lines.
+ASK_LINE = re.compile(r"link in (?:our |the )?bio|linked in (?:our |the )?bio|\bsave (?:it|this)\b", re.I)
+
+
+def strip_asks(text: str | None) -> str:
+    """The text without any line that asks for a bio click or a save."""
+    if not text:
+        return text or ""
+    lines = [l for l in text.split("\n") if not ASK_LINE.search(l)]
+    out = "\n".join(lines)
+    return re.sub(r"\n{3,}", "\n\n", out).strip()
+
+
 def cap_hashtags(caption: str, limit: int = MAX_HASHTAGS) -> str:
     """The caption with only its first ``limit`` hashtags: the rest are dropped,
     and the spaces they leave are tidied, so a post is never refused for them."""
