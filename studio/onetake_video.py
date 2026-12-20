@@ -75,22 +75,24 @@ def route(n, opening, rng, pool=None):
     return r
 
 
-def stunts_for(r, rng):
+def stunts_for(r, rng, worlds=None, stunts=None):
     """One stunt into each world after the first: all five kinds before any repeats, never an orbit out of a tight
-    world, never the same stunt twice running."""
+    world, never the same stunt twice running. worlds / stunts: another kit's (studio/pagetake.py), default this file's."""
+    worlds = worlds or WORLDS; stunts = stunts or STUNTS
     out = []; bag = []
     for i in range(1, len(r)):
-        if not bag: bag = sorted(STUNTS); rng.shuffle(bag)
-        ok = [s for s in bag if not (s == 'orbit' and WORLDS[r[i - 1]].get('tight')) and (not out or s != out[-1])]
-        s = ok[0] if ok else next(x for x in sorted(STUNTS) if x != 'orbit' and (not out or x != out[-1]))
+        if not bag: bag = sorted(stunts); rng.shuffle(bag)
+        ok = [s for s in bag if not (s == 'orbit' and worlds[r[i - 1]].get('tight')) and (not out or s != out[-1])]
+        s = ok[0] if ok else next(x for x in sorted(stunts) if x != 'orbit' and (not out or x != out[-1]))
         if s in bag: bag.remove(s)
         out.append(s)
     return out
 
 
-def plan(song, t0, n, rng, opening, forced_route=None, forced_stunts=None, pool=None):
+def plan(song, t0, n, rng, opening, forced_route=None, forced_stunts=None, pool=None, worlds=None, stunts=None):
     """-> dict(start, dur, beats (seconds into the video), scenes [{name, t0, t1, stunt, sd, side}]). Scene k's t0 is a
-    downbeat; the stunt into it occupies [t0 - sd, t0]."""
+    downbeat; the stunt into it occupies [t0 - sd, t0]. worlds / stunts: another kit's (studio/pagetake.py)."""
+    stunts = stunts or STUNTS
     bt = beat_grid(song)
     b0 = next((i for i in range(0, len(bt), 4) if bt[i] >= t0 - 0.02), 0)
     bar = (bt[min(b0 + 4, len(bt) - 1)] - bt[b0]) or 2.0
@@ -101,14 +103,14 @@ def plan(song, t0, n, rng, opening, forced_route=None, forced_stunts=None, pool=
     while total() > MAX_S and max(bars) > 1: bars[bars.index(max(bars))] -= 1
     while total() < MIN_S: bars[k % n] += 1; k += 1
     while b0 + 4 * sum(bars) >= len(bt) and b0 >= 4: b0 -= 4          # too near the end of the song: start earlier
-    st = stunts_for(r, rng)
+    st = stunts_for(r, rng, worlds, stunts)
     if forced_stunts: st = [forced_stunts[i % len(forced_stunts)] for i in range(n - 1)]
     at = lambda i: bt[min(i, len(bt) - 1)] - bt[b0]
     scenes = []; b = b0
     for i, name in enumerate(r):
         e = b + 4 * bars[i]
         sc = dict(name=name, t0=round(at(b), 3), t1=round(at(e), 3))
-        if i: sc.update(stunt=st[i - 1], sd=min(STUNTS[st[i - 1]], 0.45 * (scenes[-1]['t1'] - scenes[-1]['t0'])), side=rng.choice([-1, 1]))
+        if i: sc.update(stunt=st[i - 1], sd=min(stunts[st[i - 1]], 0.45 * (scenes[-1]['t1'] - scenes[-1]['t0'])), side=rng.choice([-1, 1]))
         scenes.append(sc); b = e
     dur = scenes[-1]['t1']
     return dict(start=bt[b0], dur=round(dur, 3), beats=[round(x - bt[b0], 3) for x in bt[b0:] if x - bt[b0] <= dur + 1.0], scenes=scenes)
