@@ -209,6 +209,11 @@ SUBJECTS: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = {
         "quakes": (("earth-quakes",), ("earthquake", "usgs", "seism")),
         "satellites": (("earth-satellites", "earth-iss"), ("satellite", "orbit", "space")),
         "iss": (("earth-iss",), ("iss", "space station")),
+        "fires": (("earth-fires",), ("wildfire", "fire map", "active fire", "firms", "modis")),
+        "aurora": (("earth-aurora",), ("aurora", "northern lights", "geomagnetic")),
+        "fireballs": (("earth-fireballs",), ("fireball", "meteor", "bolide", "asteroid")),
+        "storms": (("earth-storms",), ("hurricane", "storm", "typhoon", "cyclone")),
+        "daylight": (("earth-daylight",), ("daylight", "sunrise", "day length", "length of day")),
     },
     "ascii_art": {
         "letters": (("ascii-wild", "ascii-goldfish", "ascii-galaxy", "ascii-aurora", "ascii-daisies",

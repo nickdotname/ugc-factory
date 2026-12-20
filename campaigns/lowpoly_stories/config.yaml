@@ -161,7 +161,7 @@ funnel:
   end_card_sec: 2.0
 
 selection:
-  style_quota: {blox: 2, lowpoly: 1}   # 2026-12-19: the rebuilt blox stories take two of three. Before: 2026-12-19: planet retired (Muse overhaul: the page's worst format); 2 stories + 1 planet 2026-12-15 to 12-18
+  style_quota: {blox: 2, onetake: 1}   # 2026-12-20: onetake takes the old lowpoly slot. Before: 2026-12-19: the rebuilt blox stories take two of three. Before: 2026-12-19: planet retired (Muse overhaul: the page's worst format); 2 stories + 1 planet 2026-12-15 to 12-18
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0

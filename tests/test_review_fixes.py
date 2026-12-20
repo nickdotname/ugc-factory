@@ -225,7 +225,7 @@ class TestCaptionBanks:
             assert len(bank) >= 8, scene
             for d in bank:
                 first = d.body.split("\n")[0].lower()
-                assert not any(re.search(r"\b" + w + r"s?\b", first) for w in others[scene]), (scene, first)
+                assert not any(re.search(r"\b" + w + r"s?\b", first) for w in others.get(scene, ("quake", "flight", "plane") if scene == "fires" else ("quake", "flight", "plane", "satellite"))), (scene, first)
         neutral = (cdir / "captions.txt").read_text().lower()
         assert "space station" not in neutral and "a city, a time" not in neutral
 

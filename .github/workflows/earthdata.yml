@@ -1,5 +1,7 @@
 # Download the newest open data about the planet for the earth-data account (studio/earthdata.py): every active
-# satellite's orbit, every aircraft in the air, the last month's earthquakes. Runs before the nightly studio job.
+# satellite's orbit, every aircraft in the air, the last month's earthquakes, the last day's fire detections (NASA
+# FIRMS), the aurora forecast (NOAA SWPC), every reported fireball (NASA/JPL CNEOS) and the tropical cyclone tracks
+# (NOAA IBTrACS). Runs before the nightly studio job.
 name: earthdata
 
 on:
