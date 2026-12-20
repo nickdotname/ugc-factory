@@ -763,6 +763,11 @@ targets:
     style: oddone           # (@looppuzzle, @mglitchlab). The answer is never shown and the video loops without a seam (his call); no
     per_night: 2            # "comment the square" line (no engagement bait). He saw the sample.
     join: 16
+  - campaign: pixel_tests   # 2026-12-20: PAUSE ON THE KICK (studio/kickgame_video.py), after a reel Dylan sent: the party only has sound
+    style: kickgame         # on the song's real kicks; levels every bar / faster / traps; the win held on the last downbeat, loops.
+    per_night: 1            # Paused until Dylan has seen the samples.
+    # live 2026-12-20 (Dylan: "the 8bit tests are good for posting")
+    join: 16
   - campaign: notes_app     # moth.ate.my.notes: one thought on a gradient (studio/text_video.py); short, so nothing is joined
     style: notes
     per_night: 2               # 5 until 2026-11-26: every notes page at 2 while its numbers are still blind
