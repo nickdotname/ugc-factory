@@ -36,10 +36,20 @@
       "first_comment": "track: Talk. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 2000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-4dc49225-81fd-4b7a-a701-bbeedc2439ec",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T14:40:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -79,7 +89,17 @@
       "first_comment": "♪ Myth of Sisyphus — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 11000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -122,10 +142,20 @@
       "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-f709d92c-e4ae-48d1-99f7-4980f7bf3e7a",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T18:20:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -165,10 +195,20 @@
       "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-c087c0f8-6d25-49de-9644-0dda9ec755d4",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T20:10:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -208,7 +248,17 @@
       "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -251,7 +301,17 @@
       "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",

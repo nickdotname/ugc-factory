@@ -36,10 +36,20 @@
       "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "fourier_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-4deee65c-b17e-47cd-bb60-6d429922e21a",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T16:32:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

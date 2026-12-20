@@ -36,10 +36,20 @@
       "first_comment": "song: Prologue: Before by @close__quarters, off the album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-b56af6cf-1565-4b4b-8155-8decd86563b0",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T13:57:30-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -81,10 +91,20 @@
         "kw": "line"
       },
       "cover_at_ms": 2000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-448bad8a-5814-48da-9fbc-e78733a3f9ca",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T15:20:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -126,10 +146,20 @@
         "kw": "none"
       },
       "cover_at_ms": 10500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-27564da9-63b0-4b72-9095-010213db599b",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T16:42:30-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -169,10 +199,20 @@
       "first_comment": "song: Notta Problem by @close__quarters, off the album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-212dd90c-8129-4909-8d98-23e0b5493d84",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T18:05:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -214,10 +254,20 @@
         "kw": "brackets"
       },
       "cover_at_ms": 3000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-282a324b-80ce-4683-86ec-9b3a6efb4383",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T19:27:30-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -259,10 +309,20 @@
         "kw": "brackets"
       },
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-bdf6830f-abff-48e6-9d82-62295c87167a",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T20:50:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -304,10 +364,20 @@
         "kw": "line"
       },
       "cover_at_ms": 12500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-1e46a303-ae45-4bb1-ac4a-b78976b78c71",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T22:12:30-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

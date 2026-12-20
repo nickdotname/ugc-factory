@@ -36,10 +36,20 @@
       "first_comment": "♪ Fixation — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 6500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "toon_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-bab5caba-81d6-426e-8631-ddcc11d46b27",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T15:48:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -79,10 +89,20 @@
       "first_comment": "🎧 the song is Talk by @close__quarters, from their album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "toon_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-9d8abd68-1f5c-4fd7-a3d4-33a925ed8557",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T19:28:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -122,10 +142,20 @@
       "first_comment": "track: Talk. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "toon_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-3ea67250-a14d-49d5-8949-7859b9dce0b0",
+          "last_error": null,
+          "scheduled_for": "2026-12-21T12:08:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

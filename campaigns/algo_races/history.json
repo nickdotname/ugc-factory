@@ -2485,8 +2485,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-0ad22e21-e4db-4c7e-baf6-1c7e73d25a6a",
+      "post_ids": {
+        "races_ig": "igo-0ad22e21-e4db-4c7e-baf6-1c7e73d25a6a"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -2518,8 +2520,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-3dfca620-701a-47b2-b86d-fe0869abb411",
+      "post_ids": {
+        "races_ig": "igo-3dfca620-701a-47b2-b86d-fe0869abb411"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},

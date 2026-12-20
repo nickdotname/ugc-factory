@@ -419,10 +419,20 @@
         "kw": "none"
       },
       "cover_at_ms": 12000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "zoom_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-ada241e0-367e-4899-b164-144abc7bc8c3",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T17:42:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

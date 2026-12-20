@@ -4299,8 +4299,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-8a2295aa-80b2-4cf3-a1cf-12c50dd317fe",
+      "post_ids": {
+        "psychedelic_station_ig": "igo-8a2295aa-80b2-4cf3-a1cf-12c50dd317fe"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -4332,8 +4334,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-505ea75d-1e4f-466a-ab6c-646de95625b7",
+      "post_ids": {
+        "psychedelic_station_ig": "igo-505ea75d-1e4f-466a-ab6c-646de95625b7"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -4365,8 +4369,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-0aee2abd-00ac-4247-8f0c-60a34b96876b",
+      "post_ids": {
+        "psychedelic_station_ig": "igo-0aee2abd-00ac-4247-8f0c-60a34b96876b"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
