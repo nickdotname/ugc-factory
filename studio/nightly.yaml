@@ -47,6 +47,10 @@ targets:
   # (109, 62, 0 shares; two of three opened with no face): one a night with the renderer's new opener. band 0: its
   # three best opened on the old question hooks, and four unposted band clips in the libraries still carry them
   # ("...agree?", "pick one"), which the quota's never-posted-first rule would post next. One look per slot, 3 a day.
+  - campaign: lowpoly_stories     # @what.if.town (2026-12-20 Dylan on the first one-take sample: "that sample should be for what if
+    style: onetake                # town"): Red and Blue performing the song through 5-6 worlds in one camera move, in the page's own blox look
+    per_night: 1
+    trial_share: 0.5
   - campaign: cq_band       # close__quarters: retro desktop lyric videos
     style: band
     per_night: 0               # 1 until 2026-11-28, 6 until 2026-11-26
@@ -79,6 +83,16 @@ targets:
     per_night: 1
     paused: true   # 2026-12-18 Muse audit: close__quarters to one post a day (the cutout); paused keeps its stock
     join: 16
+  - campaign: cq_band       # close__quarters, 2026-12-19: the one-take music video (studio/onetake_video.py). One camera move through
+    style: onetake            # a chain of 3D worlds (the seed picks 5-6 of ten), a camera stunt landing on every downbeat, the duo
+    # of the cover (Red in the Santa hat, Blue in the elf hat) performing in each; the song's title and the band's name as
+    # signs inside the worlds. After the one-shot clip Dylan sent ("3D but also through any cool sort of scene. And it
+    # should be the elf characters"). PAUSED: a new format goes live only after Dylan has seen the sample. A trial reel
+    # like everything on this account.
+    per_night: 1
+    paused: true
+    trial: true
+    join: 20
   - campaign: cq_band       # close__quarters, 2026-12-15: the breakdown (studio/breakdown_video.py). The song taken apart in front of a
     style: breakdown          # crowd: full mix, drums alone, bass alone, the voice alone, everything back; each part really heard alone
     # (full-quality stems separated for the video's own stretch, studio/hifi.py: the studio job installs the separator in
@@ -357,6 +371,11 @@ targets:
   - campaign: nick_studio   # 2026-12-16 (Dylan): the 3D pick a side here too (nightly.py sides_skins: sprouts, garage, rooftop)
     style: sides
     per_night: 1
+    join: 20
+  - campaign: nick_studio   # the.loose.change, 2026-12-19: the one-take music video (see cq_band's). PAUSED until Dylan has seen the sample.
+    style: onetake
+    per_night: 1
+    paused: true
     join: 20
   - campaign: nick_studio   # Loose Change (formerly nickdotname, through Buffer): kinetic type, its own look, unlike close__quarters and dylancantor23
     style: type
@@ -747,7 +766,7 @@ targets:
   - campaign: lowpoly_stories     # @what.if.town
     style: lowpoly
     trial_share: 0.5          # 2026-12-16: what.if.town has trial reels (200 followers); half the stories go to non-followers first
-    per_night: 1              # 2026-12-19: 2 of the 3 slots go to the rebuilt `blox` stories below; 3 until then
+    per_night: 0   # 2026-12-20: the old low-poly look gives its slot to `onetake` (Dylan: "that sample should be for what if town"); 1 until then
     join: 12
     retire: {voice: ['off']}       # 2026-12-02 Dylan: every what.if.town video has the voice-over (a night without the narrator books none)
   - campaign: lowpoly_stories     # @what.if.town, rebuilt 2026-12-19 (studio/blox_video.py): 'in this town' stories in a Roblox-like world,
