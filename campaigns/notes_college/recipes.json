@@ -1821,7 +1821,7 @@
     "other": 0.45
    },
    "lyrics_proven": true,
-   "clip": "hook_06.mp4"
+   "clip": "hook_07.mp4"
   },
   {
    "date": "2026-12-20",
@@ -1858,7 +1858,82 @@
     "other": 0.62
    },
    "lyrics_proven": true,
-   "clip": "hook_03.mp4"
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "full_ride",
+   "file": "full-ride_s01_notes_college_847174.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "notes_college",
+   "seed": 847174,
+   "window": [
+    7.87,
+    15.51
+   ],
+   "plan": {
+    "caption": "what the dining hall food does to me is honestly worse than any guy",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "c017",
+    "kind": "self",
+    "look": "tangerine",
+    "ink": "white",
+    "face": "round",
+    "set": "block",
+    "duo": "none",
+    "paper": "black",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.7,
+    "bass": 0.83,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "suspended",
+   "file": "suspended_s05_notes_college_472817.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "notes_college",
+   "seed": 472817,
+   "window": [
+    93.56,
+    108.81
+   ],
+   "plan": {
+    "caption": "my budget: rent, ramen, and $40 a week on drinks for guys who don't text back",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c028",
+    "kind": "self",
+    "look": "mint",
+    "ink": "white",
+    "face": "round",
+    "set": "block",
+    "duo": "none",
+    "paper": "lime",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.51,
+    "bass": 0.23,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
