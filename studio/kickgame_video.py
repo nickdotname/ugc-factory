@@ -53,6 +53,11 @@ REACH = 92                                        # pivot to the tip of the jack
 MISS_DEG = 5.0                                    # a trap stops this far short (~6 art pixels at the tip)
 
 
+
+def _jload(p, **kw):
+    with open(p, **kw) as f:
+        return json.load(f)
+
 def plan(kicks, snares, gspb, nb, speed, start=1.0):
     """The game, in seconds from the clip's start. kicks / snares: the song's hits (s). gspb: a game beat (s). nb: bars of
     levels. The clip starts `start` game beats before the first bar line. Returns (events, final, levels):
@@ -158,7 +163,7 @@ class Video:
         self.device = K.pick('device', DEVICES, r); self.crowd_look = K.pick('crowd', CROWDS, r)
         self.speed = K.pick('speed', sorted(SPEEDS), r); self.palette = K.pick('palette', sorted(PALETTES), r)
         self.who = K.pick('duo', duo.PICK, random.Random(seed * 7919 + 19), weights=duo.ODDS)
-        song = json.load(open(os.path.join(song_dir, 'song.json'))); self.songj = song
+        song = _jload(os.path.join(song_dir, 'song.json')); self.songj = song
         import soundfile as sf
         master = next(os.path.join(song_dir, 'master' + e) for e in ('.ogg', '.flac', '.wav') if os.path.exists(os.path.join(song_dir, 'master' + e)))
         self.master = master; end = sf.info(master).duration
@@ -539,7 +544,8 @@ class Video:
                            traps=sorted(int(round(t * FPS)) for t, k, _l, _d in self.events if k == 'trap'),
                            levels=[round(x, 3) for x in self.level_at], half_time=self.mult == 2)
         rec['own_credit'] = True
-        json.dump(rec, open(out[:-4] + '.json', 'w')); print('done', out, rec['knobs'])
+        with open(out[:-4] + '.json', 'w') as f: json.dump(rec, f)
+        print('done', out, rec['knobs'])
 
 
 if __name__ == '__main__':
