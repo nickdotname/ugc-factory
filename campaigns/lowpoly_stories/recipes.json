@@ -132,6 +132,76 @@
     "teal",
     "violet"
    ]
+  },
+  "onetake": {
+   "open": [
+    "clouds",
+    "desert",
+    "globe",
+    "moon",
+    "reef",
+    "rooftop",
+    "shrooms",
+    "stage",
+    "street",
+    "subway"
+   ],
+   "palette": [
+    "acid",
+    "ember",
+    "neon"
+   ],
+   "pace": [
+    "five",
+    "six"
+   ]
+  },
+  "blox": {
+   "story": [
+    "bro",
+    "chalk",
+    "dream",
+    "grow",
+    "lies",
+    "sleep",
+    "soup",
+    "words"
+   ],
+   "voice": [
+    "on"
+   ]
+  },
+  "lyricworld": {
+   "palette": [
+    "candy",
+    "ember",
+    "mint",
+    "toy"
+   ],
+   "light": [
+    "noon",
+    "golden"
+   ],
+   "open": [
+    "windows",
+    "neon",
+    "chalk",
+    "bubble",
+    "street",
+    "hill",
+    "stars",
+    "crate"
+   ],
+   "route": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "speaker": [
+    "red",
+    "blue"
+   ]
   }
  },
  "nightly": [
@@ -3183,6 +3253,201 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_onetake_647210.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "onetake",
+   "seed": 647210,
+   "window": [
+    99.48,
+    119.15
+   ],
+   "plan": {
+    "t0": 1.3438,
+    "t1": 23.565800000000003,
+    "route": [
+     "rooftop",
+     "subway",
+     "desert",
+     "shrooms",
+     "clouds"
+    ],
+    "stunts": [
+     "push",
+     "roll",
+     "orbit",
+     "loop"
+    ]
+   },
+   "knobs": {
+    "open": "rooftop",
+    "palette": "ember",
+    "pace": "five",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06-s07_blox_943954.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06-s07",
+   "style": "blox",
+   "seed": 943954,
+   "window": [
+    150.76,
+    182.04
+   ],
+   "plan": {
+    "t0": 150.76,
+    "t1": 179.98,
+    "story": "dream",
+    "words": 92,
+    "trial": true
+   },
+   "knobs": {
+    "story": "dream",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.77,
+    "bass": 0.55,
+    "other": 0.33
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03-s04_blox_176916.mp4",
+   "song": "notta-problem",
+   "section": "s03-s04",
+   "style": "blox",
+   "seed": 176916,
+   "window": [
+    67.12,
+    97.95
+   ],
+   "plan": {
+    "t0": 67.12,
+    "t1": 93.73,
+    "story": "soup",
+    "words": 85,
+    "trial": true
+   },
+   "knobs": {
+    "story": "soup",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.38,
+    "bass": 0.51,
+    "other": 0.75
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "suspended",
+   "file": "suspended_s03_lyricworld_163293.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "lyricworld",
+   "seed": 163293,
+   "window": [
+    50.1,
+    73.09
+   ],
+   "plan": {
+    "t0": 50.2,
+    "t1": 78.509,
+    "stagings": [
+     "chalk",
+     "stars",
+     "neon",
+     "bubble",
+     "windows",
+     "hill",
+     "bubble",
+     "chalk",
+     "stars",
+     "neon",
+     "bubble",
+     "chalk",
+     "street",
+     "crate",
+     "windows",
+     "hill",
+     "neon",
+     "bubble",
+     "street",
+     "windows",
+     "stars",
+     "neon"
+    ],
+    "lines": [
+     "WHY WOULD I PUT",
+     "YOU ON A PEDESTAL",
+     "GOTTA DRINK IN MY",
+     "RIGHT HAND FUCK BEING",
+     "SENSIBLE GOTTA",
+     "BEER I MIGHT SLAM",
+     "SO FRIED I'M",
+     "FEELING LIKE A VEGETABLE",
+     "CLOSE QUARTERS ITS",
+     "THE RIGHT BAND LIVE",
+     "NYC ITS INEFFABLE",
+     "INEVITABLY",
+     "YOUR THINKIN OF ME",
+     "YOU'RE EASY TO READ",
+     "LIKE POISON ON",
+     "WEEDS YOU MAKE MY HEED",
+     "LIKE MIDAS I'LL BLEED",
+     "ALL GOLD NONE OF",
+     "THAT SILVER SHIT",
+     "YOURE SOCIALLY INEPT",
+     "YOU NEVER LEARNED TO TAKE",
+     "A HINT AND ONE MORE THING"
+    ]
+   },
+   "knobs": {
+    "palette": "toy",
+    "light": "noon",
+    "open": "chalk",
+    "route": "b",
+    "speaker": "blue",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.66,
+    "bass": 0.3,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -3209,6 +3474,13 @@
    "intro": {
     "town": 1.0,
     "none": 2.0
+   }
+  },
+  "onetake": {
+   "palette": {
+    "acid": 1.0,
+    "ember": 1.0,
+    "neon": 2.0
    }
   }
  },
@@ -3292,6 +3564,76 @@
     "dusk",
     "teal",
     "violet"
+   ]
+  },
+  "onetake": {
+   "open": [
+    "clouds",
+    "desert",
+    "globe",
+    "moon",
+    "reef",
+    "rooftop",
+    "shrooms",
+    "stage",
+    "street",
+    "subway"
+   ],
+   "palette": [
+    "acid",
+    "ember",
+    "neon"
+   ],
+   "pace": [
+    "five",
+    "six"
+   ]
+  },
+  "blox": {
+   "story": [
+    "bro",
+    "chalk",
+    "dream",
+    "grow",
+    "lies",
+    "sleep",
+    "soup",
+    "words"
+   ],
+   "voice": [
+    "on"
+   ]
+  },
+  "lyricworld": {
+   "palette": [
+    "candy",
+    "ember",
+    "mint",
+    "toy"
+   ],
+   "light": [
+    "noon",
+    "golden"
+   ],
+   "open": [
+    "windows",
+    "neon",
+    "chalk",
+    "bubble",
+    "street",
+    "hill",
+    "stars",
+    "crate"
+   ],
+   "route": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "speaker": [
+    "red",
+    "blue"
    ]
   }
  }
