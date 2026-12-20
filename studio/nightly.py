@@ -849,6 +849,9 @@ def run_target(t):
     odds = (rec.get('odds') or {}).get(style)
     if style == 'math': menu, odds = math_menu(menu, odds)   # every live topic of studio/math_topics.py, before its first render
     if style == 'reveal' and reveal_shapes(): menu = dict(menu, country=sorted(reveal_shapes()))   # every outline in shapes.json, before the renderer has recorded its new menu
+    if style == 'postcard':                                   # every moment that may lead, before the renderer has recorded its menu (2026-12-19: the menu had no `lead`, so nothing kept leads fresh)
+        import postcard_plan as _pp
+        menu = dict(menu, lead=_pp.leads()); pc_hist = _pp.history_of(rec.get('nightly', []))
     # fewest videos first, but a song or section that gets watched counts as having fewer (so it gets more), and vice versa
     # ... and in the footage styles, where only a few songs have footage and every stretch is new, the song with the
     # fewest videos of this style goes first (Notta Problem lost the same coin toss in every style, every run of a day)
@@ -908,6 +911,12 @@ def run_target(t):
                 extra = dict(extra, CQ_EXCLUDE=json.dumps(off))
             # a knob left to the renderer's dice may still come out as a capped option: count it as one (safe side)
             tonight_knobs.append(dict({k: [str(o) for o in c.get('options') or ()][0] for k, c in t['cap'].items() if k not in kn and c.get('options')}, **kn))
+        if style == 'postcard':                                  # what the page's earlier videos showed, tonight's included: the renderer keeps off it (studio/postcard_plan.py)
+            pc_path = os.path.join(tempfile.gettempdir(), 'cq_pc_past_%s_%d.json' % (camp, seed))
+            with open(pc_path, 'w') as fh: json.dump(pc_hist, fh)
+            extra = dict(extra, CQ_PC_PAST=pc_path)
+            pc_plan = _pp.plan(seed, kn, pc_hist); kn = dict(kn, lead=pc_plan['lead'])
+            pc_hist = pc_hist + [['tonight', pc_plan['shots']]]
         if sub in kn: tonight.append(kn[sub])
         if style == 'reveal':                                    # "No. 045" on screen: one past every drawing the page has made
             done_n = [e for e in rec.get('nightly', []) if e.get('style') == style]
