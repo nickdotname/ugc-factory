@@ -184,7 +184,7 @@ def main():
     except Exception as exc:
         print('spirit: voice mix failed (%s): nothing made' % str(exc)[:300], file=sys.stderr); shutil.rmtree(tmp, ignore_errors=True); sys.exit(3)
     r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sp['out'], '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264',
-                        '-crf', os.environ.get('CQ_CRF', '20'), '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-pix_fmt', 'yuv420p',
+                        '-crf', os.environ.get('CQ_CRF', '20'), '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-maxrate', '9M', '-bufsize', '18M', '-pix_fmt', 'yuv420p',
                         '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], capture_output=True, text=True)
     if r.returncode: sys.exit('mux failed: ' + r.stderr[-800:])
     rec = K.record()

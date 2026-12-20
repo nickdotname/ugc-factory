@@ -365,7 +365,7 @@ postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMate
     c += max(b - .55, 0.) * .6;                                         // a little glow on the bright strands
     c = mix(c, c * vec3(.92, 1.03, 1.0), .5);                           // night grade, a touch of the spirit's green
     c *= 1. - .55 * pow(length(d * vec2(1., .8)) * 1.3, 2.4);           // vignette
-    c += (h(vUv * 911. + uT) - .5) * .035;                              // grain
+    c += (h(vUv * 911. + uT) - .5) * .018;                              // grain
     gl_FragColor = vec4(c, 1.); }` })));
 function renderAt(t) {
   update(t); setCam(t);
