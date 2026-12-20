@@ -303,6 +303,7 @@ class Video(X.Scenes):
         opts = ['all'] + [g for g, (k, _) in FOCUS.items() if self.counts[k] >= 20]; old = X.recent('group', 2); fresh = [o for o in opts if o == 'all' or o not in old]
         self.group = K.pick('group', fresh, self.r, weights=[3 if o == 'all' else 1 for o in fresh])
         self.focus = FOCUS[self.group][0] if self.group in FOCUS else None
+        if self.focus in (2, 3): self.scale = {2: 0.66, 3: 0.58}[self.focus]    # navigation (~20,000 km) and the geostationary belt (35,786 km) fit in the frame
         if self.focus is not None: self.count, self.what = self.counts[self.focus], '%s satellites' % FOCUS[self.group][1]
         else: self.count, self.what = self.total, 'active satellites'
 
@@ -550,6 +551,10 @@ class Video(X.Scenes):
             if self.focus is not None: hl = None; cols *= 0.16; cols[self.grp == self.focus] = ink[2] * (1.25 + 0.9 * self.kick[i])   # only this group is lit
             if hl is not None: cols *= 0.3; cols[self.grp == hl] = ink[2] * (1.4 + 1.2 * fl) + 70 * fl   # in the label's colour
             self.splat(layer, sx[vis], sy[vis], cols[vis], 2.6)
+            if self.focus is not None and self.counts[self.focus] < 3000:          # a small group: each of its satellites a dot you can see on a phone
+                m = np.nonzero(vis & (self.grp == self.focus))[0]; rr = 4 * (2.5 if self.counts[self.focus] > 400 else 4.5)
+                c = tuple(float(v) for v in ink[2] * (1.0 + 0.5 * self.kick[i]))
+                for k in m: cv2.circle(layer, (int(sx[k] * 4), int(sy[k] * 4)), int(rr), c, -1, cv2.LINE_AA, 2)
             if self.iss >= 0 and vis[self.iss]:
                 labels.append((sx[self.iss], sy[self.iss], 'ISS'))
             info = ('%s ACTIVE SATELLITES' % format(self.total, ','), when)
