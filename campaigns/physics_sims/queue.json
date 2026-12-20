@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T11:45:46.020170Z",
+  "generated_at": "2026-12-20T10:17:10.920846Z",
   "items": [
     {
       "id": "1f275a75-4fa0-4604-a563-69e859d16500",
@@ -795,112 +795,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "de8f8f6e-cd1f-4e24-9134-db23feed2440",
-      "scheduled_for": "2026-12-19T12:25:00-05:00",
-      "rendered_at": "2026-12-19T10:20:33.662774Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-19/de8f8f6e-cd1f-4e24-9134-db23feed2440.mp4",
-      "caption": "the snapped halves swing back and hang from the walls\n🎧 Notta Problem – @close__quarters #satisfying #physics #simulation #oddlysatisfying #strings",
-      "title": null,
-      "parts": {
-        "hook": "hook_20.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.632,
-        "anchor_y": 0.326,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Notta Problem by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-6b42b91b-ff6b-4824-803b-116ed03e0628",
-          "last_error": null,
-          "scheduled_for": "2026-12-20T15:48:04.615384-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "716c9041-803d-4b9f-a684-37e9fb376595",
-      "scheduled_for": "2026-12-19T13:15:46.153846-05:00",
-      "rendered_at": "2026-12-19T11:45:46.020170Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-19/716c9041-803d-4b9f-a684-37e9fb376595.mp4",
-      "caption": "the melody, played by a marble\n🎧 Won't Be the Same Again – @close__quarters #marblemusic #satisfying #simulation #music",
-      "title": null,
-      "parts": {
-        "hook": "hook_20.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.534,
-        "anchor_y": 0.746,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Won't Be the Same Again – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-80af3ff3-405b-4faa-84a9-3836bff334dd",
-          "last_error": null,
-          "scheduled_for": "2026-12-20T17:29:36.923076-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
