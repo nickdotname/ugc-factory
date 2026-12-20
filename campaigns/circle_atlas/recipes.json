@@ -1662,6 +1662,51 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_morph_153704.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "morph",
+   "seed": 153704,
+   "window": [
+    119.28,
+    141.91
+   ],
+   "plan": {
+    "caption": "the same 60 circles draw every country",
+    "countries": [
+     "Italy",
+     "Turkey",
+     "Argentina",
+     "Sweden"
+    ],
+    "window": [
+     119.492,
+     131.359
+    ],
+    "seconds": 11.87,
+    "trial": true
+   },
+   "knobs": {
+    "country": "Italy",
+    "palette": "chalk",
+    "credit": "none",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.76,
+    "bass": 0.77,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {

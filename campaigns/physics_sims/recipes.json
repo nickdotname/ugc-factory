@@ -60,6 +60,11 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
    ]
   },
   "fluid": {
@@ -156,6 +161,11 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
    ]
   },
   "marble": {
@@ -271,6 +281,11 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
    ]
   },
   "tubes": {
@@ -286,6 +301,11 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
    ]
   }
  },
@@ -7162,6 +7182,382 @@
    },
    "lyrics_proven": true,
    "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_tubes_640731.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "tubes",
+   "seed": 640731,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": {
+    "t0": 123.31,
+    "t1": 137.6,
+    "notes": 23,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "warm",
+    "turns": "zigzag",
+    "duo": "elf",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_strings_13249.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "strings",
+   "seed": 13249,
+   "window": [
+    140.29,
+    156.33
+   ],
+   "plan": {
+    "land": 23,
+    "doubles": [
+     41,
+     58,
+     92,
+     127,
+     161,
+     264,
+     333,
+     402
+    ],
+    "counts": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32,
+     64,
+     128,
+     256
+    ],
+    "strings": 1773,
+    "layers": [
+     23,
+     78,
+     82,
+     78,
+     303,
+     192,
+     192,
+     225,
+     600
+    ],
+    "snaps": 1190,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "mint",
+    "ask": "weight",
+    "start": "left",
+    "duo": "elf",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.72,
+    "bass": 0.69,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "suspended",
+   "file": "suspended_s06_physics_281393.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "physics",
+   "seed": 281393,
+   "window": [
+    108.45,
+    116.14
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "rings",
+    "hits": "kick",
+    "palette": "neon",
+    "trail": "short",
+    "hook": "none",
+    "duo": "elf",
+    "opener": "punch",
+    "credit": "end",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.36,
+    "drums": 0.74,
+    "bass": 0.47,
+    "other": 0.83
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "talk",
+   "file": "talk_s05_physics_348258.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "physics",
+   "seed": 348258,
+   "window": [
+    105.01,
+    116.81
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "rings",
+    "hits": "drums",
+    "palette": "rainbow",
+    "trail": "short",
+    "hook": "none",
+    "duo": "santa",
+    "opener": "typed",
+    "credit": "both",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.84,
+    "bass": 0.74,
+    "other": 0.57
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_stopit_596999.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "stopit",
+   "seed": 596999,
+   "window": [
+    165.37,
+    179.08
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "thing": "cone",
+    "sky": "overcast",
+    "ask": "pause",
+    "duo": "elf",
+    "opener": "none",
+    "credit": "end",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.62,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_stopit_708389.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "stopit",
+   "seed": 708389,
+   "window": [
+    23.73,
+    29.66
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "thing": "cone",
+    "sky": "golden",
+    "ask": "pause",
+    "duo": "elf",
+    "opener": "punch",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.67,
+    "bass": 0.76,
+    "other": 0.72
+   },
+   "lyrics_proven": true,
+   "clip": "hook_28.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "full_ride",
+   "file": "full-ride_s02_stopit_670188.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "stopit",
+   "seed": 670188,
+   "window": [
+    31.47,
+    39.11
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "thing": "cone",
+    "sky": "golden",
+    "ask": "pause",
+    "duo": "santa",
+    "opener": "punch",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.69,
+    "bass": 0.67,
+    "other": 0.42
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "fixation",
+   "file": "fixation_s02_stopit_365105.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "stopit",
+   "seed": 365105,
+   "window": [
+    86.97,
+    100.95
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "thing": "bollard",
+    "sky": "noon",
+    "ask": "timing",
+    "duo": "elf",
+    "opener": "punch",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.99,
+    "drums": 0.9,
+    "bass": 0.58,
+    "other": 0.5
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_marble_246715.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "marble",
+   "seed": 246715,
+   "window": [
+    74.23,
+    84.29
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "animal": "bear",
+    "board": "slate",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.77,
+    "bass": 0.29,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_smoke_298406.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "smoke",
+   "seed": 298406,
+   "window": [
+    74.45,
+    81.33
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "palette": "ash",
+    "snow": "calm",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.39,
+    "bass": 0.5,
+    "other": 0.79
+   },
+   "lyrics_proven": false,
+   "clip": "hook_25.mp4"
   }
  ],
  "odds": {
@@ -7224,6 +7620,11 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   },
+   "duo": {
+    "santa": 2.0,
+    "elf": 2.0,
+    "none": 1.0
    }
   },
   "physics": {
@@ -7254,6 +7655,11 @@
     "persistent": 2.0,
     "end": 2.0,
     "both": 2.0,
+    "none": 1.0
+   },
+   "duo": {
+    "santa": 2.0,
+    "elf": 2.0,
     "none": 1.0
    }
   },
@@ -7297,6 +7703,18 @@
     "persistent": 2.0,
     "end": 2.0,
     "both": 2.0,
+    "none": 1.0
+   },
+   "duo": {
+    "santa": 2.0,
+    "elf": 2.0,
+    "none": 1.0
+   }
+  },
+  "tubes": {
+   "duo": {
+    "santa": 2.0,
+    "elf": 2.0,
     "none": 1.0
    }
   }
@@ -7357,6 +7775,11 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
    ]
   },
   "fluid": {
@@ -7449,6 +7872,11 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
    ]
   },
   "marble": {
@@ -7564,6 +7992,11 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
    ]
   },
   "tubes": {
@@ -7579,6 +8012,11 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
    ]
   }
  }

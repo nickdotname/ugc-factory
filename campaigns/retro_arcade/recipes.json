@@ -1450,6 +1450,223 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "prologue",
+   "file": "prologue_s05_arcade3d_477102.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "arcade3d",
+   "seed": 477102,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": {
+    "t0": 104.64,
+    "t1": 111.64
+   },
+   "knobs": {
+    "skill": "ps2",
+    "title": "JOB DONE",
+    "joke": "home before bingo",
+    "prompt": "Hold \u25cb to floor it",
+    "audio": "instrumental",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "talk",
+   "file": "talk_s02_arcade3d_22646.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "arcade3d",
+   "seed": 22646,
+   "window": [
+    45.76,
+    68.23
+   ],
+   "plan": {
+    "t0": 45.76,
+    "t1": 52.76,
+    "trial": true
+   },
+   "knobs": {
+    "skill": "sims",
+    "message": "Life skill: Toast / failed successfully",
+    "wallpaper": "mustard",
+    "duo": "elf",
+    "audio": "instrumental",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.87,
+    "bass": 0.77,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "prologue",
+   "file": "prologue_s02_familiar_53995.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "familiar",
+   "seed": 53995,
+   "window": [
+    27.04,
+    58.37
+   ],
+   "plan": {
+    "caption": "it felt like this forever...",
+    "place": ""
+   },
+   "knobs": {
+    "set": "rooftop",
+    "light": "golden",
+    "line": "it felt like this forever...",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.46,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "talk",
+   "file": "talk_s05_brick_485754.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "brick",
+   "seed": 485754,
+   "window": [
+    102.3,
+    117.04
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 21,
+    "seconds": 12.4,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "neon",
+    "order": "scatter",
+    "credit": "both",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.85,
+    "bass": 0.77,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_listen_477649.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "listen",
+   "seed": 477649,
+   "window": [
+    184.5,
+    206.47
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "mode": "tour",
+    "bars": "2",
+    "hud": "eq",
+    "count": "6",
+    "light": "night",
+    "grade": "sa",
+    "title": "every",
+    "first": "walkman",
+    "credit": "persistent",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.66,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_listen_194840.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "listen",
+   "seed": 194840,
+   "window": [
+    77.14,
+    100.07
+   ],
+   "plan": null,
+   "knobs": {
+    "mode": "tour",
+    "bars": "2",
+    "hud": "eq",
+    "count": "6",
+    "light": "night",
+    "grade": "sa",
+    "title": "every",
+    "first": "vinyl",
+    "credit": "none",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "offers": {

@@ -3200,6 +3200,75 @@
     "nga:46090"
    ],
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_spot_548611.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "spot",
+   "seed": 548611,
+   "window": [
+    184.5,
+    206.47
+   ],
+   "plan": {
+    "work": "cleveland:132618",
+    "changes": [
+     [
+      312,
+      266,
+      64,
+      "clone"
+     ],
+     [
+      475,
+      350,
+      64,
+      "clone"
+     ],
+     [
+      163,
+      324,
+      64,
+      "flip"
+     ],
+     [
+      431,
+      190,
+      64,
+      "clone"
+     ],
+     [
+      289,
+      102,
+      64,
+      "flip"
+     ]
+    ],
+    "seconds": 20.0
+   },
+   "knobs": {
+    "count": "5",
+    "frame": "plain",
+    "work": "cleveland:132618",
+    "credit": "both",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.66,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "cleveland:132618"
+   ],
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
@@ -3912,7 +3981,6 @@
     "cleveland:150140",
     "cleveland:150353",
     "cleveland:150389",
-    "cleveland:151555",
     "cleveland:152006",
     "cleveland:152490",
     "cleveland:152493",

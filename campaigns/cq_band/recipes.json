@@ -21811,6 +21811,70 @@
     ]
    ],
    "clip": "hook_48.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_cutout_891460.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "cutout",
+   "seed": 891460,
+   "window": [
+    111.87,
+    123.33
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     111.87,
+     123.33
+    ],
+    "scenes": [
+     "big",
+     "big",
+     "echo",
+     "big",
+     "big",
+     "big"
+    ],
+    "people": [
+     "a"
+    ],
+    "footage": [
+     "notta_a1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "stage": "big",
+    "palette": "acid",
+    "trip": "glitch",
+    "outline": "14",
+    "words": "big",
+    "bg": "space",
+    "tone": "duo",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.65,
+    "bass": 0.85,
+    "other": 0.35
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "notta_a1"
+   ],
+   "segments": [
+    [
+     "notta_a1",
+     111.87,
+     123.37
+    ]
+   ],
+   "clip": "hook_35.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",

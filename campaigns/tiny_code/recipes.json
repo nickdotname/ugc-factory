@@ -4058,6 +4058,46 @@
     "other": 0.27
    },
    "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_bauhaus_795652.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "bauhaus",
+   "seed": 795652,
+   "window": [
+    123.59,
+    130.47
+   ],
+   "plan": {
+    "look": "blocks",
+    "palette": "bauhaus",
+    "chars": 140,
+    "lines": 5,
+    "beats": [
+     0.489,
+     12.416
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "look": "blocks",
+    "palette": "bauhaus",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.72,
+    "bass": 0.49,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {

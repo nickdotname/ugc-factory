@@ -274,7 +274,11 @@
     "Bryant Park",
     "Grand Central",
     "Central Park",
-    "Times Square"
+    "Times Square",
+    "Tompkins Square Park",
+    "Washington Square Park",
+    "Union Square",
+    "Astor Place"
    ],
    "hook": [
     "pov: you're {m} min from {d}",
@@ -3019,6 +3023,125 @@
     "other": 0.51
    },
    "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_nycroute_997280.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "nycroute",
+   "seed": 997280,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "t0": 138.54,
+    "t1": 145.54
+   },
+   "knobs": {
+    "skill": "map-route",
+    "area": "east-village",
+    "place": "Astor Place",
+    "hook": "",
+    "audio": "instrumental",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_postcard_183109.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "postcard",
+   "seed": 183109,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "caption": "pov: you grew up in new york",
+    "moments": [
+     "train7",
+     "dominoes",
+     "coffee",
+     "busker",
+     "rooftop"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "format": "postcard",
+    "lead": "train7",
+    "shots": 5,
+    "line": "pov: you grew up in new york",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_postcard_935798.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "postcard",
+   "seed": 935798,
+   "window": [
+    50.6,
+    75.35
+   ],
+   "plan": {
+    "caption": "how new york must feel like...",
+    "moments": [
+     "dominoes",
+     "busker",
+     "coffee",
+     "train7",
+     "rooftop"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "format": "postcard",
+    "lead": "dominoes",
+    "shots": 5,
+    "line": "how new york must feel like...",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.55,
+    "bass": 0.84,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {
@@ -3253,10 +3376,10 @@
     "williamsburg"
    ],
    "place": [
-    "Bryant Park",
-    "Grand Central",
-    "Central Park",
-    "Times Square"
+    "Tompkins Square Park",
+    "Washington Square Park",
+    "Union Square",
+    "Astor Place"
    ],
    "hook": [
     "pov: you're {m} min from {d}",

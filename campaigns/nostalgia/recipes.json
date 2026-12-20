@@ -2698,6 +2698,147 @@
     "other": 0.67
    },
    "lyrics_proven": true
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_defrag_231536.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "defrag",
+   "seed": 231536,
+   "window": [
+    11.6,
+    34.43
+   ],
+   "plan": {
+    "caption": "defragmenting drive C",
+    "moves": 782,
+    "files": 24,
+    "done_s": 13.22,
+    "seconds": 14.93
+   },
+   "knobs": {
+    "look": "classic",
+    "files": "few",
+    "words": "none",
+    "credit": "persistent",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.67,
+    "bass": 0.78,
+    "other": 0.69
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_memory_479750.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "memory",
+   "seed": 479750,
+   "window": [
+    77.14,
+    100.13
+   ],
+   "plan": {
+    "t0": 77.14,
+    "t1": 101.14
+   },
+   "knobs": {
+    "format": "dayarc",
+    "script": "3A",
+    "credit": "end",
+    "duo": "elf",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.57,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "fixation",
+   "file": "fixation_s02_memory_19407.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "memory",
+   "seed": 19407,
+   "window": [
+    80.3,
+    102.55
+   ],
+   "plan": {
+    "t0": 80.3,
+    "t1": 104.3
+   },
+   "knobs": {
+    "format": "dayarc",
+    "script": "3A",
+    "credit": "none",
+    "duo": "santa",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.97,
+    "drums": 0.89,
+    "bass": 0.58,
+    "other": 0.44
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_dream_388475.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "dream",
+   "seed": 388475,
+   "window": [
+    152.95,
+    158.88
+   ],
+   "plan": {
+    "scene": "hill",
+    "push": 1.14,
+    "line": ""
+   },
+   "knobs": {
+    "scene": "hill",
+    "words": "none",
+    "opener": "sweep",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.91,
+    "drums": 0.75,
+    "bass": 0.6,
+    "other": 0.58
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "menu": {
