@@ -517,7 +517,8 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: postcard         # hero.py, act.py): the 7 at sunset, bodega coffee, a busker, dominoes, rooftop fireworks... cut on beats under
     # "how new york must feel like..." (after Dylan's reference reels). Dylan saw the first one: "It's good enough for now to post but let's
-    # continue to improve". Only moments that passed a frame check are drawn (READY in postcard_render.py). ~40 min a video on a runner.
+    # continue to improve". Only moments that passed a frame check are drawn (READY in postcard_plan.py; 11 since 2026-12-20, each with its own
+    # cameras, hours and outfits). ~35-40 min a video on a runner: 3 a night would pass 90 min, so still 2.
     require: [format]
     experiment: true
     per_night: 2
