@@ -85,6 +85,11 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "flipto": [
+    "away",
+    "both",
+    "towards"
    ]
   },
   "depth": {
@@ -6363,6 +6368,417 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_illusion_710944.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 710944,
+   "window": [
+    44.67,
+    51.53
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "teapot",
+    "palette": "ember",
+    "ask": "which",
+    "phase": "pct",
+    "credit": "none",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.39,
+    "bass": 0.84,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_illusion_12840.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "illusion",
+   "seed": 12840,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "mug",
+    "palette": "ember",
+    "ask": "sure",
+    "phase": "pct",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_illusion_134451.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "illusion",
+   "seed": 134451,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "cloud",
+    "shape": "dancer",
+    "palette": "ember",
+    "ask": "dare",
+    "phase": "pct",
+    "level": "extreme",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_illusion_882350.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 882350,
+   "window": [
+    56.89,
+    63.77
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "ames",
+    "palette": "ember",
+    "phase": "secs",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.91,
+    "bass": 0.15,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_illusion_840473.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "illusion",
+   "seed": 840473,
+   "window": [
+    181.63,
+    188.65
+   ],
+   "plan": {
+    "question": "coming closer / or leaving? | same walk the whole time. / you pick",
+    "flipto": "both",
+    "seconds": 15.8,
+    "flip_at": 4.67,
+    "second_flip_at": 8.27,
+    "closer_at": 11.73,
+    "trial": true
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "candy",
+    "flipto": "both",
+    "credit": "end",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.35,
+    "drums": 0.35,
+    "bass": 0.38,
+    "other": 0.7
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_illusion_920171.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 920171,
+   "window": [
+    59.53,
+    65.57
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "candy",
+    "phase": "pct",
+    "credit": "end",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.68,
+    "bass": 0.39,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "talk",
+   "file": "talk_s01_illusion_505852.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 505852,
+   "window": [
+    38.23,
+    46.1
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "feet",
+    "phase": "pct",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.86,
+    "bass": 0.77,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_depth_249631.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "depth",
+   "seed": 249631,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "shape": "bolt",
+    "kind": "mesa",
+    "texture": "reef",
+    "repeat": "120",
+    "pulse": "on",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_angle_33214.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "angle",
+   "seed": 33214,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "cubes",
+    "orient": "e",
+    "palette": "mint",
+    "turn": "right",
+    "size": "5",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_ghost_569088.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "ghost",
+   "seed": 569088,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "caption": "words you can only read while it plays. pause and they are gone",
+    "words": [
+     "THERE IS / A WORD",
+     "IN THE / NOISE",
+     "PAUSE / IT",
+     "RECESS / REWIND"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "script": "secret",
+    "tone": "paper",
+    "credit": "end",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_still_876754.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "still",
+   "seed": 876754,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "caption": "nothing in this video moves. only the colours change"
+   },
+   "knobs": {
+    "cast": "woods",
+    "tone": "candy",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_lift_508330.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "lift",
+   "seed": 508330,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "paper",
+    "floor": "checker",
+    "way": "right",
+    "credit": "end",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_23.mp4"
   }
  ],
  "odds": {
@@ -6375,7 +6791,7 @@
     "group": 2.0,
     "stripes": 1.0,
     "necker": 1.0,
-    "walker": 1.0,
+    "walker": 3.0,
     "ames": 2.0,
     "axis": 2.0,
     "feet": 2.0,
@@ -6394,6 +6810,11 @@
     "flip": 1.0,
     "sure": 1.0,
     "which": 1.0
+   },
+   "flipto": {
+    "away": 2.0,
+    "both": 2.0,
+    "towards": 1.0
    }
   },
   "depth": {
@@ -6528,6 +6949,11 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "flipto": [
+    "away",
+    "both",
+    "towards"
    ]
   },
   "depth": {
@@ -6600,10 +7026,9 @@
     "right"
    ],
    "size": [
-    "4",
     "5",
     "6",
-    "7"
+    "8"
    ],
    "credit": [
     "persistent",

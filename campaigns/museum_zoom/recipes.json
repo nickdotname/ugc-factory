@@ -3269,6 +3269,191 @@
     "cleveland:132618"
    ],
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "suspended",
+   "file": "suspended_s04_spot_820802.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "spot",
+   "seed": 820802,
+   "window": [
+    72.44,
+    94.21
+   ],
+   "plan": {
+    "work": "aic:30901",
+    "changes": [
+     [
+      316,
+      387,
+      64,
+      "flip"
+     ],
+     [
+      461,
+      83,
+      64,
+      "clone"
+     ],
+     [
+      342,
+      170,
+      64,
+      "clone"
+     ],
+     [
+      481,
+      314,
+      64,
+      "clone"
+     ],
+     [
+      94,
+      292,
+      64,
+      "flip"
+     ]
+    ],
+    "seconds": 20.0,
+    "trial": true
+   },
+   "knobs": {
+    "count": "5",
+    "frame": "plain",
+    "work": "aic:30901",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.67,
+    "bass": 0.49,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "aic:30901"
+   ],
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "suspended",
+   "file": "suspended_s03_zoom_398194.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "zoom",
+   "seed": 398194,
+   "window": [
+    61.41,
+    72.18
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "work": "cleveland:141639",
+    "dive": "snap",
+    "mark": "none",
+    "wall": "gallery",
+    "tour": "one",
+    "build": "tiles",
+    "hook": "who",
+    "opener": "none",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.63,
+    "bass": 0.26,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "cleveland:141639"
+   ],
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_artplay_345306.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "artplay",
+   "seed": 345306,
+   "window": [
+    165.25,
+    172.11
+   ],
+   "plan": {
+    "play": "restyle",
+    "hook": "the same painting, redrawn five times",
+    "trial": true
+   },
+   "knobs": {
+    "play": "restyle",
+    "work": "aic:86912",
+    "opener": "sweep",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.75,
+    "bass": 0.24,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "aic:86912"
+   ],
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "full_ride",
+   "file": "full-ride_s02_artplay_318735.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "artplay",
+   "seed": 318735,
+   "window": [
+    35.25,
+    42.89
+   ],
+   "plan": {
+    "play": "swap",
+    "hook": "same drawing, the other one's colours"
+   },
+   "knobs": {
+    "play": "swap",
+    "work": "nga:46578",
+    "opener": "sweep",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.72,
+    "bass": 0.65,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "nga:46578",
+    "nga:39759"
+   ],
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -3589,7 +3774,9 @@
     "two"
    ],
    "hook": [
-    "where"
+    "where",
+    "who",
+    "age"
    ],
    "build": [
     "none",
@@ -3959,7 +4146,6 @@
     "cleveland:126086",
     "cleveland:129803",
     "cleveland:129805",
-    "cleveland:132618",
     "cleveland:132646",
     "cleveland:135323",
     "cleveland:136510",

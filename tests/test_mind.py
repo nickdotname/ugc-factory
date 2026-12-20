@@ -151,7 +151,7 @@ def test_page_shares_the_sims_kit(tmp_path):
 
 def test_registered():
     nightly = (Path(ROOT) / 'studio' / 'nightly.py').read_text(encoding='utf-8')
-    assert "VISUAL['mind'] = 'mind_video.py'" in nightly and "'mind'}      # styles choreographed" in nightly
+    assert "VISUAL['mind'] = 'mind_video.py'" in nightly and "WHOLE = {'mind', " in nightly
     assert "OWN_CREDIT = {'mind'," in nightly and "SUBJECT = {'mind': 'topic'," in nightly
     yml = pytest.importorskip('yaml')
     cfg = yml.safe_load((Path(ROOT) / 'studio' / 'nightly.yaml').read_text(encoding='utf-8'))

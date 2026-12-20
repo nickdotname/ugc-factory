@@ -4396,6 +4396,41 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "5b729c43aa10886906271dee4c9c6a7e420746d2eecfd2202c5514d032345754",
+      "timestamp": "2026-12-20T20:28:09.110840Z",
+      "item_id": "89c11885-7d80-4844-846f-7931b6123cc4",
+      "hook": "hook_15.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "what is actually making you move in Prologue: Before. one part at a time\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "what is actually making you move in Prologue: Before. one part at a time\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.607,
+        "anchor_y": 0.585,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

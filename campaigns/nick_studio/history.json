@@ -1734,6 +1734,41 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-20T20:24:45.655332Z",
+      "item_id": "aad85358-29f5-4aea-ba3e-bd3641ffdb4b",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "left gets one part of the song, right gets another. then they trade\nTalk – @close__quarters · EDUCATION out now #newmusic #jam #rhythm #indiemusic #animation",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "left gets one part of the song, right gets another. then they trade\nTalk – @close__quarters · EDUCATION out now #newmusic #jam #rhythm #indiemusic #animation\n\n🎧 Talk — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.74,
+        "anchor_y": 0.395,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

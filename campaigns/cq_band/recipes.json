@@ -21875,6 +21875,68 @@
     ]
    ],
    "clip": "hook_35.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "full_ride",
+   "file": "full-ride_fullride_b1-0_cutout_556976.mp4",
+   "song": "full-ride",
+   "section": "fullride_b1-0",
+   "style": "cutout",
+   "seed": 556976,
+   "window": [
+    13.95,
+    20.07
+   ],
+   "plan": {
+    "hook": "",
+    "window": [
+     13.95,
+     20.07
+    ],
+    "scenes": [
+     "big",
+     "grid",
+     "grid",
+     "grid",
+     "echo"
+    ],
+    "people": [
+     "b"
+    ],
+    "footage": [
+     "fullride_b1"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "stage": "grid",
+    "palette": "acid",
+    "trip": "none",
+    "outline": "0",
+    "bg": "space",
+    "tone": "duo",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.72,
+    "bass": 0.55,
+    "other": 0.74
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "fullride_b1"
+   ],
+   "segments": [
+    [
+     "fullride_b1",
+     13.95,
+     20.12
+    ]
+   ],
+   "clip": "hook_29.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",

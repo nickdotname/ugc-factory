@@ -141,6 +141,10 @@
     "black",
     "tint",
     "lime"
+   ],
+   "duo": [
+    "sticker",
+    "none"
    ]
   }
  },
@@ -2311,6 +2315,81 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "suspended",
+   "file": "suspended_s04_notes_715348.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "notes",
+   "seed": 715348,
+   "window": [
+    79.47,
+    85.62
+   ],
+   "plan": {
+    "caption": "my ex watching my story from their friend's account like i can't count",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "n009",
+    "kind": "friend",
+    "look": "dusk",
+    "ink": "white",
+    "face": "tall",
+    "set": "block",
+    "duo": "none",
+    "paper": "white",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.8,
+    "bass": 0.66,
+    "other": 0.68
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_notes_949859.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "notes",
+   "seed": 949859,
+   "window": [
+    52.75,
+    61.2
+   ],
+   "plan": {
+    "caption": "things i said i'd do this semester: - sleep - go to office hours - not text them",
+    "kind": "list",
+    "trial": true
+   },
+   "knobs": {
+    "line": "n030",
+    "kind": "list",
+    "look": "orchid",
+    "ink": "white",
+    "face": "round",
+    "set": "block",
+    "duo": "none",
+    "paper": "white",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -2343,6 +2422,10 @@
     "black": 1.0,
     "tint": 1.0,
     "lime": 2.0
+   },
+   "duo": {
+    "sticker": 0.0,
+    "none": 1.0
    }
   }
  },
@@ -2353,7 +2436,6 @@
     "n009",
     "n013",
     "n016",
-    "n018",
     "n020",
     "n023",
     "n025",
@@ -2361,7 +2443,6 @@
     "n030",
     "n031",
     "n032",
-    "n035",
     "n037",
     "n040",
     "n042",
@@ -2421,6 +2502,10 @@
     "black",
     "tint",
     "lime"
+   ],
+   "duo": [
+    "sticker",
+    "none"
    ]
   }
  }

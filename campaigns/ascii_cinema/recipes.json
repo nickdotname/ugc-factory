@@ -3822,6 +3822,49 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_cover_647758.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "cover",
+   "seed": 647758,
+   "window": [
+    157.93,
+    164.79
+   ],
+   "plan": {
+    "window": [
+     157.93,
+     164.79
+    ],
+    "piece": "blue_marble",
+    "band": false,
+    "trial": false,
+    "title": "The Blue Marble",
+    "artist": "Apollo 17 crew, NASA",
+    "year": "1972",
+    "source": "NASA Image and Video Library",
+    "licence": "Public Domain (NASA)",
+    "page": "https://images.nasa.gov/details/as17-148-22727"
+   },
+   "knobs": {
+    "scene": "blue_marble",
+    "opener": "print",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.8,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {

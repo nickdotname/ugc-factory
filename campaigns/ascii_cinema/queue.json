@@ -1,4 +1,50 @@
 {
-  "generated_at": "2026-12-20T17:43:19.694772Z",
-  "items": []
+  "generated_at": "2026-12-20T20:24:53.510349Z",
+  "items": [
+    {
+      "id": "e50495a4-d61e-40f0-bf6b-91de79121723",
+      "scheduled_for": "2026-12-20T15:45:00-05:00",
+      "rendered_at": "2026-12-20T20:24:53.510349Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-20/e50495a4-d61e-40f0-bf6b-91de79121723.mp4",
+      "caption": "The Blue Marble (1972), Apollo 17, in ASCII\nNASA's photograph set in letters by code, the code is underneath\nblue marble · apollo 17 · ascii art · creative coding\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_12.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.338,
+        "anchor_y": 0.423,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Won't Be the Same Again – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }

@@ -2865,6 +2865,63 @@
     ]
    ],
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_glitch_561085.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "glitch",
+   "seed": 561085,
+   "window": [
+    21.65,
+    30.54
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "full",
+    "accent": "none",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "main": "mosh",
+    "opener": "none",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.67,
+    "bass": 0.76,
+    "other": 0.73
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "nasa:NASA Remembers Apollo Astronaut Michael Collins",
+    "svs:5677"
+   ],
+   "segments": [
+    [
+     "nasa:NASA Remembers Apollo Astronaut Michael Collins",
+     44.33,
+     46.57
+    ],
+    [
+     "svs:5677",
+     42.2,
+     45.17
+    ],
+    [
+     "nasa:NASA Remembers Apollo Astronaut Michael Collins",
+     44.67,
+     48.7
+    ]
+   ],
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {

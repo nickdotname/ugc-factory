@@ -1667,6 +1667,218 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_arcade3d_568657.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "arcade3d",
+   "seed": 568657,
+   "window": [
+    55.58,
+    77.49
+   ],
+   "plan": {
+    "t0": 55.58,
+    "t1": 62.58
+   },
+   "knobs": {
+    "skill": "sims",
+    "message": "Breakfast unlocked / fire also unlocked",
+    "wallpaper": "teal",
+    "duo": "none",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "suspended",
+   "file": "suspended_s02_arcade3d_143441.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "arcade3d",
+   "seed": 143441,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": {
+    "t0": 28.88,
+    "t1": 35.879999999999995
+   },
+   "knobs": {
+    "skill": "ps2",
+    "title": "CHASE COMPLETE",
+    "joke": "the pie is still warm",
+    "prompt": "Hold \u25cb to floor it",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_familiar_430944.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "familiar",
+   "seed": 430944,
+   "window": [
+    119.28,
+    141.91
+   ],
+   "plan": {
+    "caption": "it was always summer here...",
+    "place": "",
+    "trial": true
+   },
+   "knobs": {
+    "set": "rooftop",
+    "light": "snow",
+    "line": "it was always summer here...",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.76,
+    "bass": 0.77,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_brick_535745.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "brick",
+   "seed": 535745,
+   "window": [
+    141.4,
+    163.05
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 35,
+    "seconds": 15.0
+   },
+   "knobs": {
+    "palette": "neon",
+    "order": "sweep",
+    "credit": "both",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.8,
+    "bass": 0.58,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_listen_256133.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "listen",
+   "seed": 256133,
+   "window": [
+    162.4,
+    184.87
+   ],
+   "plan": null,
+   "knobs": {
+    "mode": "decades",
+    "bars": "2",
+    "hud": "eq",
+    "count": "6",
+    "light": "night",
+    "grade": "sa",
+    "title": "year",
+    "credit": "end",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.66,
+    "bass": 0.72,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "suspended",
+   "file": "suspended_s05_listen_44623.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "listen",
+   "seed": 44623,
+   "window": [
+    93.56,
+    108.81
+   ],
+   "plan": null,
+   "knobs": {
+    "mode": "decades",
+    "bars": "2",
+    "hud": "eq",
+    "count": "4",
+    "light": "night",
+    "grade": "sa",
+    "title": "every",
+    "credit": "end",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.51,
+    "bass": 0.23,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {

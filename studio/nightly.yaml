@@ -299,6 +299,11 @@ targets:
     experiment: true
     per_night: 1
     join: 20
+  - campaign: algo_races     # studio/fight_video.py (2026-12-20, after a reel Dylan sent): algorithms fight for one arena,
+    style: fight               # same speed, own strategy (studio/fight_sim.py). Live 2026-12-20 after Dylan saw the samples
+    experiment: true           # ("These are strong"); no narration on this page (Dylan).
+    per_night: 2   # 2026-12-20: fills the retired pick-a-side slot too, so the page's 7 a day are all made
+    join: 20
   - campaign: toon_edits     # studio/hose_video.py: our own rubber-hose cartoon band, drawn in code
     style: hose
     paused: true               # 2026-12-18: the page is becoming a 3D math explainer account (Dylan)

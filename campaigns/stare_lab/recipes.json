@@ -44,6 +44,10 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "length": [
+    "long",
+    "short"
    ]
   },
   "hue": {
@@ -68,7 +72,13 @@
     "yb_red",
     "gm_grey",
     "rc_grey",
-    "yb_grey"
+    "yb_grey",
+    "ob_grey",
+    "rg_grey",
+    "om_teal",
+    "rb_violet",
+    "rg_gold",
+    "yb_green"
    ],
    "page": [
     "dark",
@@ -80,7 +90,8 @@
    ],
    "shape": [
     "sphere",
-    "disc"
+    "disc",
+    "square"
    ],
    "credit": [
     "persistent",
@@ -97,6 +108,20 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "stripe": [
+    "12",
+    "14",
+    "16"
+   ],
+   "voice": [
+    "off",
+    "on"
+   ],
+   "grid": [
+    "six",
+    "four",
+    "two"
    ]
   },
   "measure": {
@@ -2941,6 +2966,181 @@
    },
    "lyrics_proven": true,
    "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01-s03_stare_457455.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01-s03",
+   "style": "stare",
+   "seed": 457455,
+   "window": [
+    0.36,
+    52.98
+   ],
+   "plan": {
+    "t0": 0.36,
+    "t1": 13.493,
+    "switch": 8.63,
+    "trial": true
+   },
+   "knobs": {
+    "kind": "colour",
+    "scene": "autumn",
+    "length": "short",
+    "credit": "end",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.38,
+    "bass": 0.69,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_hue_667434.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "hue",
+   "seed": 667434,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "confetti",
+    "set": "gm_grey",
+    "page": "dark",
+    "flip": "true",
+    "stripe": "16",
+    "voice": "off",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "prologue",
+   "file": "prologue_s04_hue_20908.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "hue",
+   "seed": 20908,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "munker",
+    "set": "yb_red",
+    "page": "dark",
+    "flip": "true",
+    "stripe": "16",
+    "shape": "sphere",
+    "grid": "six",
+    "voice": "off",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_hue_640553.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "hue",
+   "seed": 640553,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "bezold",
+    "set": "emerald",
+    "page": "light",
+    "flip": "false",
+    "voice": "off",
+    "credit": "none",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_measure_112238.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "measure",
+   "seed": 112238,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "hering",
+    "palette": "chalk",
+    "flip": "true",
+    "credit": "both",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_26.mp4"
   }
  ],
  "odds": {
@@ -2955,14 +3155,29 @@
     "false": 0.5
    },
    "shape": {
-    "sphere": 2.0,
-    "disc": 1.0
+    "sphere": 3.0,
+    "disc": 2.0,
+    "square": 2.0
    },
    "credit": {
     "persistent": 2.0,
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   },
+   "stripe": {
+    "12": 3.0,
+    "14": 2.0,
+    "16": 2.0
+   },
+   "voice": {
+    "off": 1.0,
+    "on": 0.0
+   },
+   "grid": {
+    "six": 3.0,
+    "four": 2.0,
+    "two": 2.0
    }
   },
   "stare": {
@@ -2971,6 +3186,10 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   },
+   "length": {
+    "long": 1.0,
+    "short": 1.0
    }
   },
   "measure": {
@@ -3022,14 +3241,15 @@
     "none"
    ],
    "audio": [
-    "vocals",
-    "vocals",
-    "vocals",
     "instrumental"
    ],
    "endcard": [
     "on",
     "off"
+   ],
+   "length": [
+    "long",
+    "short"
    ]
   },
   "hue": {
@@ -3039,9 +3259,9 @@
     "munker"
    ],
    "set": [
-    "gm_grey",
-    "rc_grey",
-    "yb_grey"
+    "cobalt",
+    "crimson",
+    "emerald"
    ],
    "page": [
     "dark",
@@ -3053,7 +3273,8 @@
    ],
    "shape": [
     "sphere",
-    "disc"
+    "disc",
+    "square"
    ],
    "credit": [
     "persistent",
@@ -3070,6 +3291,20 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "stripe": [
+    "12",
+    "14",
+    "16"
+   ],
+   "voice": [
+    "off",
+    "on"
+   ],
+   "grid": [
+    "six",
+    "four",
+    "two"
    ]
   },
   "measure": {

@@ -72,6 +72,32 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "group": [
+    "all",
+    "starlink",
+    "oneweb",
+    "nav",
+    "geo"
+   ],
+   "region": [
+    "world",
+    "Tokyo",
+    "Los Angeles",
+    "Anchorage",
+    "San Juan",
+    "Jakarta",
+    "Athens",
+    "Istanbul",
+    "Santiago",
+    "Lima",
+    "Mexico City",
+    "Wellington",
+    "Port Moresby"
+   ],
+   "span": [
+    "all",
+    "decade"
    ]
   },
   "sides": {
@@ -5086,14 +5112,319 @@
    },
    "lyrics_proven": true,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_track_18848.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "track",
+   "seed": 18848,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": {
+    "caption": "the ISS, one full day, every lap",
+    "lon0": 58.25,
+    "lap_frames": 25.71,
+    "seconds": 15.5
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "single",
+    "credit": "both",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "prologue",
+   "file": "prologue_s05_track_935137.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "track",
+   "seed": 935137,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": {
+    "caption": "the ISS, one full day, every lap",
+    "lon0": -23.92,
+    "lap_frames": 16.36,
+    "seconds": 10.37,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "single",
+    "credit": "end",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_track_102144.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "track",
+   "seed": 102144,
+   "window": [
+    47.66,
+    67.67
+   ],
+   "plan": {
+    "caption": "where the space station goes in 24 hours",
+    "lon0": 96.66,
+    "lap_frames": 17.19,
+    "seconds": 11.3
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "single",
+    "credit": "end",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.71,
+    "bass": 0.28,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_duel_598012.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "duel",
+   "seed": 598012,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": {
+    "pair": "pizza",
+    "mode": "duel",
+    "reveal": 501,
+    "winner": "dominos",
+    "tally": [
+     36,
+     13
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "pizza",
+    "palette": "paper",
+    "order": "sweep",
+    "credit": "persistent",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "talk",
+   "file": "talk_s05_duel_580958.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "duel",
+   "seed": 580958,
+   "window": [
+    102.3,
+    117.04
+   ],
+   "plan": {
+    "pair": "dollar",
+    "mode": "duel",
+    "reveal": 335,
+    "winner": "dollar_general",
+    "tally": [
+     36,
+     13
+    ],
+    "seconds": 14.73,
+    "source": "store locators via github.com/stiles/locations, 2024"
+   },
+   "knobs": {
+    "pair": "dollar",
+    "palette": "paper",
+    "order": "sweep",
+    "credit": "none",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.85,
+    "bass": 0.77,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_earth_651762.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "earth",
+   "seed": 651762,
+   "window": [
+    83.11,
+    92.28
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "satellites",
+    "palette": "ember",
+    "spin": "slow",
+    "hook": "question",
+    "group": "all",
+    "opener": "typed",
+    "credit": "end",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.29,
+    "bass": 0.28,
+    "other": 0.94
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_earth_289208.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "earth",
+   "seed": 289208,
+   "window": [
+    33.71,
+    40.73
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "quakes",
+    "palette": "ember",
+    "spin": "slow",
+    "hook": "question",
+    "region": "San Juan",
+    "opener": "none",
+    "credit": "end",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.28,
+    "drums": 0.15,
+    "bass": 0.12,
+    "other": 0.7
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "prologue",
+   "file": "prologue_s02_earth_825449.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "earth",
+   "seed": 825449,
+   "window": [
+    27.33,
+    36.06
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "fireballs",
+    "palette": "marble",
+    "spin": "fast",
+    "hook": "fact",
+    "span": "decade",
+    "opener": "ticker",
+    "credit": "persistent",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.04,
+    "drums": 0.06,
+    "bass": 0.11,
+    "other": 0.21
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
   }
  ],
  "odds": {
   "earth": {
    "scene": {
     "satellites": 3.0,
-    "flights": 1.0,
+    "flights": 0.0,
     "quakes": 3.0,
+    "fires": 2.0,
+    "aurora": 2.0,
+    "fireballs": 2.0,
+    "storms": 2.0,
+    "daylight": 2.0,
     "iss": 1.0
    },
    "hook": {
@@ -5113,6 +5444,32 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   },
+   "group": {
+    "all": 3.0,
+    "starlink": 1.0,
+    "oneweb": 1.0,
+    "nav": 1.0,
+    "geo": 1.0
+   },
+   "region": {
+    "world": 12.0,
+    "Tokyo": 1.0,
+    "Los Angeles": 1.0,
+    "Anchorage": 1.0,
+    "San Juan": 1.0,
+    "Jakarta": 1.0,
+    "Athens": 1.0,
+    "Istanbul": 1.0,
+    "Santiago": 1.0,
+    "Lima": 1.0,
+    "Mexico City": 1.0,
+    "Wellington": 1.0,
+    "Port Moresby": 1.0
+   },
+   "span": {
+    "all": 2.0,
+    "decade": 1.0
    }
   },
   "sides": {
@@ -5144,6 +5501,11 @@
     "satellites",
     "flights",
     "quakes",
+    "fires",
+    "aurora",
+    "fireballs",
+    "storms",
+    "daylight",
     "iss"
    ],
    "palette": [
@@ -5188,6 +5550,32 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "group": [
+    "all",
+    "starlink",
+    "oneweb",
+    "nav",
+    "geo"
+   ],
+   "region": [
+    "world",
+    "Tokyo",
+    "Los Angeles",
+    "Anchorage",
+    "San Juan",
+    "Jakarta",
+    "Athens",
+    "Istanbul",
+    "Santiago",
+    "Lima",
+    "Mexico City",
+    "Wellington",
+    "Port Moresby"
+   ],
+   "span": [
+    "all",
+    "decade"
    ]
   },
   "sides": {

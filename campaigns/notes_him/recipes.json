@@ -165,6 +165,10 @@
     "black",
     "tint",
     "lime"
+   ],
+   "duo": [
+    "sticker",
+    "none"
    ]
   }
  },
@@ -2305,6 +2309,79 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "full_ride",
+   "file": "full-ride_s03_notes_him_93437.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "notes_him",
+   "seed": 93437,
+   "window": [
+    51.26,
+    73.75
+   ],
+   "plan": {
+    "caption": "my girl: \"you'll get hurt\"",
+    "kind": "two-beat"
+   },
+   "knobs": {
+    "line": "m103",
+    "kind": "two-beat",
+    "look": "reef",
+    "ink": "white",
+    "face": "strong",
+    "set": "card",
+    "duo": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.69,
+    "bass": 0.69,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_notes_him_435968.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "notes_him",
+   "seed": 435968,
+   "window": [
+    30.35,
+    38.8
+   ],
+   "plan": {
+    "caption": "every guy has one jacket that makes him feel unstoppable",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "m010",
+    "kind": "friend",
+    "look": "meadow",
+    "ink": "white",
+    "face": "strong",
+    "set": "block",
+    "duo": "none",
+    "paper": "white",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.92,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "offers": {
@@ -2325,7 +2402,6 @@
     "m033",
     "m034",
     "m036",
-    "m037",
     "m038",
     "m042",
     "m043",
@@ -2341,7 +2417,6 @@
     "m063",
     "m068",
     "m071",
-    "m072",
     "m075",
     "m077",
     "m079",
@@ -2394,6 +2469,10 @@
     "black",
     "tint",
     "lime"
+   ],
+   "duo": [
+    "sticker",
+    "none"
    ]
   }
  },
@@ -2428,6 +2507,10 @@
     "black": 1.0,
     "tint": 1.0,
     "lime": 2.0
+   },
+   "duo": {
+    "sticker": 0.0,
+    "none": 1.0
    }
   }
  }
