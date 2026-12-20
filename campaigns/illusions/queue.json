@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T15:57:28.016849Z",
+  "generated_at": "2026-12-20T10:19:56.466373Z",
   "items": [
     {
       "id": "a0e8aa35-37b9-49ab-a71d-860da421d2d9",
@@ -40,18 +40,18 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7e0014ea-2715-4904-ba0e-b78f1109b35d",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-20T12:20:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the pattern repeats every few centimetres, except where the shape is. that one difference is what your eyes turn into depth\n🎧 Full Ride – @close__quarters #magiceye #stereogram #opticalillusion #hiddenimage #3dart\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -150,10 +150,10 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: style sides is dropped (per_night 0 in studio/nightly.yaml)",
           "scheduled_for": null
         }
       ],
@@ -161,7 +161,7 @@
         "instagram": "it starts slow. by the end it switches on every beat\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #rhythm #brainteaser #creativecoding\n\nWon't Be the Same Again is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -201,7 +201,17 @@
       "first_comment": "the sound is Talk, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -246,10 +256,20 @@
         "kw": "none"
       },
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-f8388d4d-2a72-445f-92d1-6a51a589b158",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T14:10:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -291,10 +311,20 @@
         "kw": "none"
       },
       "cover_at_ms": 4500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-46240ef1-5a43-48f9-875d-f7a98394cbda",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T16:00:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -336,10 +366,20 @@
         "kw": "brackets"
       },
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-0b556745-8cc2-4c54-be25-4a4b81bfbbd2",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T17:50:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -381,10 +421,20 @@
         "kw": "line"
       },
       "cover_at_ms": 1500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-456a810f-857f-4895-ac22-af787497fed4",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T19:40:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -426,10 +476,20 @@
         "kw": "brackets"
       },
       "cover_at_ms": 1500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-9862dae0-59f8-4f1c-a600-f386f8501af7",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T21:30:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -471,10 +531,20 @@
         "kw": "none"
       },
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-218cdd22-d9b4-4f77-a102-ddd700a776a8",
+          "last_error": null,
+          "scheduled_for": "2026-12-21T12:20:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -514,10 +584,20 @@
       "first_comment": "song: Recess (Rewind) by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {},
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-19fac320-ce66-48bf-a2de-71a40e84071d",
+          "last_error": null,
+          "scheduled_for": "2026-12-21T14:10:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -557,7 +637,17 @@
       "first_comment": "♪ Recess (Rewind) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -600,7 +690,17 @@
       "first_comment": "the sound is Epilogue: Dismissal, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -643,7 +743,17 @@
       "first_comment": "song: Epilogue: Dismissal by @close__quarters. the full album EDUCATION is linked in our bio",
       "caption_knobs": {},
       "cover_at_ms": 8500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -686,10 +796,20 @@
       "first_comment": "♪ Epilogue: Dismissal — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-7e16ee8c-d15a-4288-b18e-afe82a97c653",
+          "last_error": null,
+          "scheduled_for": "2026-12-21T16:00:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

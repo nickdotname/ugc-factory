@@ -62,7 +62,7 @@ CITY_KM = 200.0                           # "N planes over <city>": every plane 
 DAY_SECS, SHORT_SECS = 86400, 10.0       # a quakes video this short (a 6-9 s cut) shows the last day of the feed, not the month
 REGION_KM = 2000.0                        # ... or, with no busy hub, over a whole region (18 degrees round its middle)
 EXTRA = {'fires': 'fires.json', 'aurora': 'aurora.json', 'fireballs': 'fireballs.json', 'storms': 'storms.json'}   # earth_scenes.py: scene -> its file
-SCENE_ODDS = {'flights': 1, 'quakes': 3, 'satellites': 3, 'iss': 1, 'fires': 2, 'aurora': 2, 'fireballs': 2, 'storms': 2, 'daylight': 2}
+SCENE_ODDS = {'flights': 0, 'quakes': 3, 'satellites': 3, 'iss': 1, 'fires': 2, 'aurora': 2, 'fireballs': 2, 'storms': 2, 'daylight': 2}   # flights 0: retired 2026-12-20 (nightly.yaml), never drawn by chance; CQ_KNOBS can still force it
 FOCUS = {'starlink': (0, 'Starlink'), 'oneweb': (1, 'OneWeb'), 'nav': (2, 'navigation'), 'geo': (3, 'geostationary')}   # satellites about one group: its index in GROUPS, its name
 QUAKE_KM = 1000.0                         # a quakes video about one city: every quake within this of it
 # Cities a quakes video can be about (Natural Earth positions, studio/earthdata/places.json) and the magnitude counted

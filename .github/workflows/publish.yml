@@ -192,8 +192,10 @@ jobs:
       # The timer's other runs (:05, :10), GitHub's backup runs (:08, :23, :38, :53)
       # and runs started by hand later in the quarter-hour start nothing, so a job
       # is not started twice.
+      # !cancelled(): a failed publish step must not also skip tonight's studio or a top-up (2026-12-20: 15 h of
+      # failed publish runs skipped the 21:00/03:00/09:00 top-ups and the 06:45 studio, and the queues ran dry).
       - name: Start the daily jobs when their time comes
-        if: inputs.dry_run != true && inputs.now != true
+        if: ${{ !cancelled() && inputs.dry_run != true && inputs.now != true }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
