@@ -36,12 +36,22 @@
       "first_comment": "EDUCATION is out now — Won't Be the Same Again is one of 15. save it, link in bio",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "close_quarters_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-22T18:20:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "your family computer in 2001 if it had taste\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\n🎧 Won't Be the Same Again — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
