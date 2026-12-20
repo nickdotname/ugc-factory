@@ -35,7 +35,7 @@ PLACES = {
     'store':   dict(set='vinyl', place='store', duo=[(-0.55, -0.1), (0.55, -0.1)], cam=((0.35, -4.2, 1.75), (0.15, -3.6, 1.65), (0.0, 2.0, 1.25)), neon=(0.0, 1.97, 1.6, 0.8), name='RECORD STORE'),
     'bedroom': dict(set='vinyl', place='', duo=[(-0.42, 0.2), (0.45, 0.2)], cam=((-0.2, -3.6, 1.7), (-0.1, -3.1, 1.62), (0.0, 2.0, 1.1)), neon=None, name='MY ROOM'),
     'diner':   dict(set='jukebox', place='', duo=[(0.05, 0.25), (0.9, 0.25)], cam=((0.6, -3.9, 1.6), (0.5, -3.4, 1.55), (0.5, 2.4, 1.15)), neon=(0.7, 2.43, 1.42, 1.3), name='THE DINER'),
-    'stoop':   dict(set='boombox', place='', duo=[(-0.2, -0.45), (-0.2, -1.4)], cam=((-4.3, -0.6, 1.62), (-3.8, -0.75, 1.55), (1.5, -0.9, 1.15)), neon=None, name='THE STOOP'),
+    'stoop':   dict(set='boombox', place='', duo=[(-0.1, -0.2), (-0.1, -1.05)], cam=((-4.3, 0.0, 1.62), (-3.8, -0.1, 1.55), (1.5, -0.6, 1.15)), neon=None, name='THE STOOP'),
     'court':   dict(set='boombox', place='court', duo=[(-0.9, 2.0), (0.0, 2.0)], cam=((0.55, -3.0, 1.75), (0.3, -2.35, 1.65), (-0.45, 7.0, 1.45)), neon=None, name='THE COURT'),
     'park':    dict(set='walkman', place='park', duo=[(0.15, -0.75), (1.1, -0.75)], cam=((1.1, -4.9, 1.55), (0.9, -4.3, 1.5), (0.6, 2.5, 1.1)), neon=None, name='THE PARK'),
     'rooftop': dict(set='rooftop', place='', duo=[(-0.5, 1.7), (0.5, 1.7)], cam=((0.8, -2.6, 1.7), (0.45, -2.0, 1.6), (0.0, 4.5, 1.25)), neon=(-3.4, 3.78, 1.25, 2.6), name='THE ROOFTOP'),

@@ -286,7 +286,7 @@ function setState(t) {
     const w = loc(c, pp); P.pos = [w.x, w.y, w.z]; n.pose(P); if (role === 'gran') n.root.rotation.set(0, 0, Math.PI / 2 * (1 - up));
     n.face(k > .45 ? (kk % 2 ? 'curious' : 'panic') : 'calm'); });
   if (S.tick) S.tick(t, bp, k, lt);
-  dome.position.copy(camera.position); dome.rotation.set(t * .05, t * .08, 0); dome.material.opacity = .12 + .88 * smooth(.35, .9, k) * (night ? .8 : 1) + .4 * cm.heat; scene.fog.far = lerp(46, 140, smooth(.3, .9, k));
+  dome.position.copy(camera.position); dome.rotation.set(t * .05, t * .08, 0); dome.material.opacity = .04 + .96 * smooth(.35, .9, k) * (night ? .8 : 1) + .4 * cm.heat; scene.fog.far = lerp(46, 140, smooth(.3, .9, k));
   // things in the room breathe once it comes on
   S.g.scale.setScalar(1 + .02 * k * Math.sin(t * 2.1));
   return { cm, k, bp };
