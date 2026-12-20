@@ -262,6 +262,12 @@ targets:
     per_night: 4   # 2026-12-19 Dylan: "the tripping at grandma's funeral was psychedelic's best post ... these psychedelic stories should become our main content format": 4 of the page's 5 a day (harmo keeps 1), every one a plotted, voiced story. 3 from 2026-12-18
     retire: {voice: ['off']}   # the story is the format: no silent trips
     join: 24                   # 2026-12-19: a plotted trip (talk on, 3 in 4) runs 22.5 s, up to 24 when the last line needs it (moment_video.PLOT_MAX_DUR): sober, onset, escalation, peak, comedown (Muse Story Formats); 13 before
+  - campaign: psy_station      # studio/triptake_video.py (2026-12-20): the one-take music video in the page's own sims trip kit, the duo
+    audio: instrumental        # dancing through 5-6 of its places (living room, funeral home, classroom, dinner, bedroom, street), a stunt on
+    style: triptake            # every downbeat, the perception pass coming on place by place. Paused until Dylan has seen the sample.
+    paused: true
+    per_night: 1
+    join: 25                   # the renderer cuts its own 15-25 s of whole bars from the window's start
   - campaign: psy_station     # studio/harmo_video.py: a harmonograph drawn by damped pendulums on the beat
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: harmo
@@ -334,6 +340,13 @@ targets:
     per_night: 2               # 2026-12-17, Dylan: "raise to 2 a day"
     join: 26                   # four to six devices of two bars each; under four the renderer exits 3
     mix: {grade: {sa: 2}, light: {night: 2}}   # 2026-12-17, Dylan: "the vibe of the ps2 graphics should be consistent for retro vibe arcade": one look (the approved sample's); devices, places, order and cameras still vary
+  - campaign: retro_arcade     # studio/arcadetake_video.py (2026-12-20): the one-take music video through the listen/familiar PS2 sets in Blender
+    audio: instrumental        # (record store, bedroom, diner, stoop, court, park, rooftop), the duo as PS2 people, a stunt on every downbeat.
+    style: arcadetake          # Paused until Dylan has seen the sample.
+    paused: true
+    per_night: 1
+    join: 25
+    mix: {grade: {sa: 2}, light: {night: 2}}   # the page's one PS2 look (Dylan 2026-12-17, as listen)
   - campaign: cq_producer   # dylancantor23: the same music-video clips (band footage is allowed here), as trial reels
     style: mv
     per_night: 0               # 1 from 2026-11-28 to 12-06; dylancantor23 is 1 a day now (producer), this stock stays bookable
@@ -360,6 +373,12 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     per_night: 2
     join: 20
+  - campaign: nostalgia        # studio/memorytake_video.py (2026-12-20): a childhood day in one camera move through the page's PS2-sims suburb
+    audio: instrumental        # (bedroom, hall, kitchen, TV, backyard, the street at dusk, the mall), a stunt on every downbeat, the kid dancing,
+    style: memorytake          # the camcorder stamp and 15-bit dither; no pool, no school. Paused until Dylan has seen the sample.
+    paused: true
+    per_night: 1
+    join: 25
   - campaign: nostalgia     # nostalgia.hub.vhs, 2026-12-08: bright liminal places built in Blender, a slow push toward the one thing in them
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: dream            # studio/dream_video.py + studio/dream/scenes.py (doorway, hill, pool); docs/brain/reviews/2026-12-08.md

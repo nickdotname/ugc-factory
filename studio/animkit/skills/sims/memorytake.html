@@ -1,0 +1,246 @@
+/*__NOSTALGIA_KIT__*/
+// ############################################################################################
+// #  SCENE (ugc-factory): "memorytake" (nostalgia.hub.vhs, 2026-12-20). The one-take music video in the page's own    #
+// #  PS2-sims suburb (nostalgia.html's house, street, kid and sky, copied in above by build_memorytake.py): ONE        #
+// #  camera move through a childhood day, bedroom in the morning, the hall, the kitchen at noon, the living-room TV,  #
+// #  the backyard at golden hour, the street when the lamps come on, the mall at night, each change of place a stunt  #
+// #  (whip, push through the doorway, barrel roll, crane up over the roof, orbit round the kid) landing on a downbeat. #
+// #  The sun moves with the take; the kid dances on the beat in every place; the page's finish: drawn at 360 x 640,  #
+// #  15-bit colour with an ordered dither, hard pixels, a light tape pass, the camcorder stamp and ▶ PLAY.             #
+// ############################################################################################
+const V = (x, y, z) => new THREE.Vector3(x, y, z), UPV = V(0, 1, 0);
+const io = (s) => s < .5 ? 4 * s * s * s : 1 - Math.pow(-2 * s + 2, 3) / 2;
+const TITLE = String(SPEC.title || ''), BAND = String(SPEC.artist || 'Close Quarters'), ALBUM = String(SPEC.album || 'EDUCATION');
+const beats = SPEC.beats || [];
+function beatPos(t) { if (beats.length < 2) return t * 2; let i = 0; while (i < beats.length - 2 && beats[i + 1] <= t) i++; return i + (t - beats[i]) / (beats[i + 1] - beats[i]); }
+function signTex(lines, { w = 512, h = 256, bg = '#2a1a4a', frame = null, glow = null } = {}) {
+  return paint(w, h, (g) => { if (bg) { g.fillStyle = bg; g.fillRect(0, 0, w, h); } else g.clearRect(0, 0, w, h); if (frame) { g.strokeStyle = frame; g.lineWidth = 12; g.strokeRect(6, 6, w - 12, h - 12); }
+    const tot = lines.reduce((a, l) => a + l[1], 0) * 1.12; let y = (h - tot) / 2;
+    for (const [txt, size, col] of lines) { let s = size; g.font = `700 ${s}px Poppins, sans-serif`; while (g.measureText(txt).width > w * .88 && s > 12) { s -= 2; g.font = `700 ${s}px Poppins, sans-serif`; }
+      y += size * 1.12; g.textAlign = 'center'; if (glow) { g.shadowColor = glow; g.shadowBlur = 22; } g.fillStyle = col; g.fillText(txt, w / 2, y - size * .2); if (glow) g.fillText(txt, w / 2, y - size * .2); g.shadowBlur = 0; } });
+}
+function sign(p, tex, w, h, x, y, z, ry = 0, lit = false) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), lit ? new THREE.MeshBasicMaterial({ map: tex, transparent: true }) : matte({ map: tex })); m.position.set(x, y, z); m.rotation.y = ry; p.add(m); return m; }
+// the band's poster in the kid's room, the title on the TV (drawn into the TV's own picture below)
+sign(wBL, signTex([[BAND.toUpperCase(), 54, '#ffd23e'], [TITLE.toUpperCase(), 84, '#ffffff'], [ALBUM, 34, '#ff7ab8']], { w: 384, h: 512, frame: '#111' }), .55, .74, 1.0, 1.55, WT / 2 + .03);
+const drawTV0 = drawTV;
+function drawTVT(t, on) { drawTV0(t, on); if (!on) return; const g = tvC.getContext('2d'); g.fillStyle = 'rgba(0,0,40,.55)'; g.fillRect(0, 70, 128, 22); g.fillStyle = '#ffe060'; g.font = '700 13px Poppins, sans-serif'; g.textAlign = 'center'; g.fillText(TITLE.toUpperCase(), 64, 86); tvT.needsUpdate = true; }
+
+// ---- the backyard (behind the house): a swing set, a sandbox, a ball, a doghouse, a fence; no pool (the liminal review: pools did badly here)
+const YZ = HZ0 - .2;
+const swing = group(null, -4.2, 0, YZ - 3.2), tubeM = gloss({ color: 0x3a7ac8 }, 50);
+for (const s of [-1, 1]) for (const q of [-1, 1]) { const leg = cyl(swing, .04, .04, 2.3, tubeM, s * 1.25 + q * .25, 1.1, 0); leg.rotation.z = -q * .22; }
+{ const bar = cyl(swing, .045, .045, 2.7, tubeM, 0, 2.2, 0); bar.rotation.z = Math.PI / 2; }
+const seats = []; for (const x of [-.55, .55]) { const sg = group(swing, x, 2.2, 0); for (const s of [-1, 1]) cyl(sg, .008, .008, 1.6, matte({ color: 0x222222 }), s * .18, -.8, 0); box(sg, .45, .04, .18, matte({ color: 0xc83030 }), 0, -1.6, 0); seats.push(sg); }
+const sand = group(null, -1.0, 0, YZ - 4.4); for (const [x, z, w, d] of [[0, -.9, 1.9, .1], [0, .9, 1.9, .1], [-.9, 0, .1, 1.9], [.9, 0, .1, 1.9]]) box(sand, w, .18, d, matte({ map: woodTex('#b8844a') }), x, .09, z);
+add(sand, new THREE.PlaneGeometry(1.75, 1.75), matte({ color: 0xe8d29a }), 0, .12, 0, { r: [-Math.PI / 2, 0, 0], cast: false });
+const ballY = add(scene, new THREE.SphereGeometry(.16, 16, 12), gloss({ color: 0xe84a3a }, 60), .4, .16, YZ - 2.4);
+const dog = group(null, 1.5, 0, YZ - 4.0, -.5); box(dog, .9, .7, 1.0, matte({ map: woodTex('#a8582a') }), 0, .35, 0); for (const s of [-1, 1]) { const r = box(dog, .62, .05, 1.1, matte({ color: 0x5a3a2a }), s * .26, .86, 0); r.rotation.z = -s * .62; }
+box(dog, .36, .42, .02, BLACK, 0, .25, .51);
+for (let i = 0; i < 24; i++) { const x = -8 + i * .7; box(scene, .1, .9, .05, matte({ color: 0xeeeae0 }), x, .45, YZ - 6.8); } box(scene, 16.8, .07, .05, matte({ color: 0xeeeae0 }), .05, .7, YZ - 6.78); box(scene, 16.8, .07, .05, matte({ color: 0xeeeae0 }), .05, .3, YZ - 6.78);
+tree(-6.8, YZ - 5.2, 1.1); tree(3.4, YZ - 6.0, .9);
+
+// ---- the mall, far down the road (fog hides it until the camera comes down through its skylight)
+const MX = 70, MZ = 0, MH = 6.2;
+const mall = group(null, MX, 0, MZ);
+add(mall, new THREE.PlaneGeometry(22, 26), matte({ map: floorTex(22, 26, '#d8cfbe', 'tile', [.5, .5]) }), 0, .004, 0, { r: [-Math.PI / 2, 0, 0], cast: false });
+for (const [x, w] of [[-7, 8], [7, 8]]) add(mall, new THREE.PlaneGeometry(w, 26), matte({ color: 0xcfc8b8 }), x, MH, 0, { r: [Math.PI / 2, 0, 0], cast: false });
+for (let z = -12; z <= 12; z += 3) box(mall, 6, .25, .25, matte({ color: 0xdedad0 }), 0, MH, z);         // the skylight's ribs
+const STORES = [['ARCADE', '#ff4ab0', '#2a1a4a'], ['PRETZELS', '#ffd23e', '#5a2a1a'], ['MUSIC', '#5ae8ff', '#1a2a4a'], ['SHOES', '#7aff6a', '#1a3a2a'], ['VIDEO', '#ff8a3a', '#3a1a1a']];
+const storeLights = [];
+STORES.forEach(([nm, col, bg], i) => { const side = i % 2 ? 1 : -1, z = -9 + i * 4.2, sg = group(mall, side * 6.2, 0, z, -side * Math.PI / 2);
+  box(sg, 3.8, MH, .3, matte({ color: 0xbab2a2 }), 0, MH / 2, -.15); box(sg, 3.2, 2.3, .05, new THREE.MeshBasicMaterial({ color: new THREE.Color(col).lerp(new THREE.Color('#fff4dc'), .7) }), 0, 1.25, .02, { cast: false });
+  sign(sg, signTex([[nm, 120, col]], { w: 512, h: 160, bg, glow: col }), 2.8, .8, 0, 3.0, .06, 0, true);
+  if (nm === 'MUSIC') sign(sg, signTex([[BAND.toUpperCase(), 44, '#ffd23e'], [TITLE.toUpperCase(), 92, '#ffffff'], ['OUT NOW · ' + ALBUM, 28, '#ff7ab8']], { w: 384, h: 384, bg: '#1a1030', frame: '#ffd23e' }), 1.15, 1.15, -.8, 1.25, .06, 0, true);
+  const l = new THREE.PointLight(new THREE.Color(col).getHex(), 3, 6, 1.4); l.position.set(0, 2.2, 1.6); sg.add(l); storeLights.push(l); });
+const fountain = group(mall, 0, 0, -1.5); cyl(fountain, 1.5, 1.6, .45, matte({ color: 0xa8a090 }), 0, .22, 0, { n: 28 });
+const water = add(fountain, new THREE.CircleGeometry(1.4, 28), new THREE.MeshBasicMaterial({ color: 0x6ac8e8 }), 0, .4, 0, { r: [-Math.PI / 2, 0, 0], cast: false }); cyl(fountain, .12, .16, 1.1, matte({ color: 0xb8b0a0 }), 0, .7, 0);
+const jets = []; for (let i = 0; i < 6; i++) { const s = halo(.5, 0xcfefff, .5); fountain.add(s); jets.push(s); }
+for (const [x, z] of [[-3.2, 3.5], [3.2, 3.5], [-3.2, -6.5], [3.2, -6.5]]) { plant(mall, x, 0, z, 2.2); }
+for (const z of [1.8, -4.8]) for (const s of [-1, 1]) { const b = group(mall, s * 3.4, 0, z, s * Math.PI / 2); box(b, 1.6, .08, .45, matte({ map: woodTex('#9a6a3a') }), 0, .45, 0); box(b, 1.6, .5, .06, matte({ map: woodTex('#9a6a3a') }), 0, .72, -.2); }
+const mallL = [new THREE.PointLight(0xfff0d8, 10, 18, 1.2), new THREE.PointLight(0xfff0d8, 10, 18, 1.2)]; mallL[0].position.set(0, 4.5, 2); mallL[1].position.set(0, 4.5, -7); mallL.forEach((l) => mall.add(l));
+const mallSky = add(mall, new THREE.PlaneGeometry(6, 26), new THREE.MeshBasicMaterial({ color: 0x1a2240 }), 0, MH + 1.2, 0, { r: [Math.PI / 2, 0, 0], cast: false });
+
+// ---- the places of the day: where the kid is, the camera's slow move, the time of day, the stamp's time, and the point the camera leaves / enters by
+const J = [-1.5, 1.3, -1.5];
+const PL = {
+  bedroom: { kid: [-4.0, 0, -2.3], cam: [[-1.7, 1.55, -1.7], [-1.95, 1.42, -1.85]], look: [[-4.0, .78, -2.65], [-4.0, .76, -2.7]], tod: 'morning', stamp: '7:31 AM', door: [-1.5, 1.25, -3.35] },
+  hallway: { kid: [1.0, 0, -4.0], cam: [[-1.0, 1.45, -2.1], [-.55, 1.4, -2.5]], look: [[1.0, .82, -4.1], [1.05, .8, -4.15]], tod: 'morning', stamp: '8:12 AM', door: [-.7, 1.25, -1.55] },
+  kitchen: { kid: [.0, 0, .15], cam: [[2.05, 1.5, 1.65], [1.7, 1.42, 1.35]], look: [[.0, .8, -.15], [.0, .78, -.2]], tod: 'noon', stamp: '12:20 PM', door: [-.7, 1.25, -1.4] },
+  living: { kid: [-4.1, 0, .55], cam: [[-1.95, 1.5, 1.75], [-2.25, 1.4, 1.5]], look: [[-3.95, .8, -.15], [-3.95, .8, -.2]], tod: 'afternoon', stamp: '3:47 PM', door: [-1.55, 1.3, .3], tv: 1 },
+  backyard: { kid: [-2.0, 0, YZ - 2.6], cam: [[-.1, 1.45, YZ - .5], [-.5, 1.35, YZ - .95]], look: [[-2.7, .75, YZ - 3.7], [-2.7, .75, YZ - 3.75]], tod: 'golden', stamp: '6:28 PM', out: [-3.8, 1.45, HZ0] },
+  street: { kid: [1.3, 0, 5.6], cam: [[3.5, 1.3, 8.7], [3.0, 1.2, 8.1]], look: [[1.0, 1.0, 5.3], [1.0, .98, 5.35]], tod: 'dusk', stamp: '8:05 PM', out: [1.5, 1.1, HZ1] },
+  mall: { kid: [MX - 1.6, 0, MZ + .7], cam: [[MX + 2.4, 1.75, MZ + 3.0], [MX + 1.7, 1.6, MZ + 2.4]], look: [[MX - 4.2, 1.2, MZ - .7], [MX - 4.2, 1.15, MZ - .8]], tod: 'mall', stamp: '9:14 PM' },
+};
+TOD.mall = ['#060818', '#1a2240', '#8090c0', .12, [-60, 40], 1.25, '#3a3444', 1];
+const IN = { bedroom: 1, hallway: 1, kitchen: 1, living: 1 };
+const chain = (SPEC.scenes || [{ name: 'bedroom', t0: 0, t1: SPEC.dur || 4 }]).map((sc, i) => Object.assign({}, PL[sc.name] || PL.bedroom, sc, { i }));
+const MOVES = ['groove', 'jump', 'wave', 'run', 'spin', 'guitar'];
+chain.forEach((c, i) => { c.move = MOVES[(i * 3 + (SPEC.seed || 0)) % MOVES.length]; });
+
+// ---- the camera
+const m4 = new THREE.Matrix4(), qx = new THREE.Quaternion(), XA = V(1, 0, 0), ZA = V(0, 0, 1);
+const lookQ = (from, to) => new THREE.Quaternion().setFromRotationMatrix(m4.lookAt(from, to, UPV));
+const holdEnd = (c) => { const n = chain[c.i + 1]; return n ? n.t0 - n.sd : c.t1; };
+function holdPose(c, t) {
+  const u = clamp((t - c.t0) / Math.max(.2, holdEnd(c) - c.t0), 0, 1), e = 1 - Math.pow(1 - u, 1.6);
+  const f = [0, 1, 2].map((k) => lerp(c.cam[0][k], c.cam[1][k], e)), l = [0, 1, 2].map((k) => lerp(c.look[0][k], c.look[1][k], e));
+  f[0] += .03 * Math.sin(t * 2.3) + .015 * Math.sin(t * 5.1); f[1] += .025 * Math.sin(t * 1.9 + 1);       // a kid's camcorder: never quite still
+  const from = V(...f); return { pos: from, q: lookQ(from, V(...l)), fov: 50 - 3 * e };
+}
+// the way from one place to the next: through doorways inside the house, out the bedroom window to the yard, out of the front door to the street, up over the roof otherwise
+function via(a, b) {
+  const P = (p) => V(...p), pts = [];
+  if (b.name === 'mall') return null;                                        // always the crane up and down through the skylight
+  if (IN[a.name] && IN[b.name]) { pts.push(P(a.door)); if (a.name !== 'kitchen' || b.name !== 'living') pts.push(P(J)); pts.push(P(b.door)); }
+  else if (IN[a.name] && b.name === 'backyard') { pts.push(P(a.door), P([-2.3, 1.3, -1.6]), P([-3.8, 1.45, HZ0 + .5]), P([-3.8, 1.45, HZ0 - .6])); }
+  else if (IN[a.name] && b.name === 'street') { pts.push(P(a.door), P([1.5, 1.2, HZ1 - .6]), P([1.5, 1.15, HZ1 + .7])); }
+  else return null;
+  return pts;
+}
+function camAt(t) {
+  let k = 0; for (let i = 0; i < chain.length; i++) if (t >= chain[i].t0 - (chain[i].sd || 0)) k = i;
+  const c = chain[k];
+  if (!k || t >= c.t0) { const h = holdPose(c, t), dt = t - c.t0; if (k && dt < .4) { const d = Math.exp(-9 * dt); h.fov += 5 * d * Math.cos(dt * 30); h.pos.y -= .08 * d * Math.sin(dt * 24); }
+    return Object.assign(h, { a: k, b: k, mix: 1, heat: 0, land: k ? dt : 9 }); }
+  const a = chain[k - 1], s = clamp((t - (c.t0 - c.sd)) / c.sd, 0, 1), e = io(s), A = holdPose(a, c.t0 - c.sd), B = holdPose(c, c.t0), side = c.side || 1;
+  let pos, q, mid = via(a, c), st = c.stunt;
+  if (st === 'whip') { const w = mid ? [A.pos, ...mid, B.pos] : [A.pos, A.pos.clone().lerp(B.pos, .5).setY(6.5), B.pos]; pos = new THREE.CatmullRomCurve3(w, false, 'centripetal').getPoint(e);
+    q = A.q.clone().slerp(B.q, smooth(.15, .85, s)); q.multiply(qx.setFromAxisAngle(UPV, side * Math.sin(Math.PI * s) * 1.1)).multiply(qx.setFromAxisAngle(ZA, -side * Math.sin(Math.PI * s) * .35)); }
+  else if (st === 'orbit') { const kid = V(...a.kid).add(V(0, .7, 0)), e1 = io(clamp(s / .6, 0, 1)), e2 = io(clamp((s - .45) / .55, 0, 1));
+    const rel = A.pos.clone().sub(kid).applyAxisAngle(UPV, Math.PI * e1 * side); const op = kid.clone().add(rel); op.y += Math.sin(Math.PI * e1) * .5;
+    const w = mid ? [op, ...mid, B.pos] : [op, op.clone().lerp(B.pos, .5).setY(6.5), B.pos]; pos = e2 > 0 ? new THREE.CatmullRomCurve3(w, false, 'centripetal').getPoint(e2) : op;
+    q = lookQ(op, kid).slerp(B.q, smooth(0, .8, e2)); }
+  else {
+    let w;
+    if (!mid || st === 'loop') { const hi = c.name === 'mall' ? 11 : 6.5, top = A.pos.clone().lerp(B.pos, .5);
+      w = c.name === 'mall' ? [A.pos, A.pos.clone().add(V(0, 5, 0)), A.pos.clone().add(V(4, 12, 0)), V(MX - 3, 14, MZ), V(MX, MH + 2, MZ + 1), V(MX + .5, 3, MZ + 2.5), B.pos]
+        : [A.pos, A.pos.clone().add(V(0, 3, 0)), V(top.x, hi, top.z), B.pos.clone().add(V(0, 3, 0)), B.pos]; }
+    else w = [A.pos, ...mid, B.pos];
+    const cv = new THREE.CatmullRomCurve3(w, false, 'centripetal'); pos = cv.getPoint(e);
+    const ahead = cv.getPoint(Math.min(1, e + .04)), tq = ahead.distanceTo(pos) > 1e-4 ? lookQ(pos, ahead) : B.q;
+    q = A.q.clone().slerp(tq, smooth(0, .3, s)).slerp(B.q, smooth(.72, 1, s));
+    if (st === 'roll') q.multiply(qx.setFromAxisAngle(ZA, 2 * Math.PI * e * side));
+    if (st === 'loop') q.multiply(qx.setFromAxisAngle(XA, .9 * Math.sin(Math.PI * e))); }
+  return { pos, q, fov: lerp(A.fov, B.fov, e) + 14 * Math.sin(Math.PI * s), a: k - 1, b: k, mix: smooth(.25, .75, s), heat: Math.sin(Math.PI * s), land: 9 };
+}
+
+// ---- the time of day, blended between two places as the camera travels
+const tc1 = new THREE.Color(), tc2 = new THREE.Color();
+function todMix(na, nb, m) {
+  const A = TOD[na] || TOD.golden, B = TOD[nb] || TOD.golden, L = (i) => lerp(A[i], B[i], m), Cc = (i) => '#' + tc1.set(A[i]).lerp(tc2.set(B[i]), m).getHexString();
+  skyU.top.value.set(Cc(0)); skyU.bot.value.set(Cc(1)); sun.color.set(Cc(2)); sun.intensity = L(3);
+  const az = lerp(A[4][0], B[4][0], m) * D2R, el = lerp(A[4][1], B[4][1], m) * D2R, dir = V(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
+  sun.position.copy(dir).multiplyScalar(20).add(camera.position.clone().setY(0)); sun.target.position.copy(camera.position).setY(0);
+  hemi.intensity = L(5); hemi.color.set(Cc(0)).lerp(new THREE.Color('#ffffff'), .6); hemi.groundColor.set('#6a5a48'); fill.intensity = L(3) * .35;
+  scene.fog.color.set(Cc(6)); scene.fog.near = 25; scene.fog.far = lerp(na === 'night' || na === 'mall' ? 60 : 75, nb === 'night' || nb === 'mall' ? 60 : 75, m); scene.background = new THREE.Color(Cc(1));
+  sunDisc.material.opacity = lerp(A[4][1] > -2 ? .9 : 0, B[4][1] > -2 ? .9 : 0, m) * (1 - smooth(.5, 1, Math.max(A[7], B[7]))); sunDisc.position.copy(dir).multiplyScalar(70).add(camera.position); sunDisc.material.color.set(Cc(2));
+  const nightish = L(7); moonDisc.visible = nightish > .6; moonDisc.position.set(-30, 30, -55).add(camera.position); moonDisc.lookAt(camera.position);
+  stars.material.opacity = smooth(.6, 1, nightish) * .9; stars.position.copy(camera.position).setY(0); sky.position.copy(camera.position).setY(0);
+  ROOMS.forEach((l) => { l.intensity = 4 * nightish + 1.5; });
+  WINS.forEach((w) => { w.outG.color.set(nightish > .5 ? '#ffc870' : '#9ab4c8'); w.outG.opacity = nightish > .5 ? .92 : .5; });
+  NWIN.forEach((mm, i) => mm.color.set(nightish > .5 && (i % 3) ? '#ffcf78' : '#3a4a5a'));
+  return nightish;
+}
+
+// ---- the kid on the beat (kid = nostalgia.html's makeSim at .72, the network's duo hat on)
+function kidDance(move, bp, at, yaw) {
+  const f = bp - Math.floor(bp), hit = Math.exp(-6 * f), sw = Math.sin(Math.PI * bp), bob = Math.abs(sw);
+  const P = { ...STAND, pos: [...at], yaw, handL: [.26, .95, .12], handR: [-.26, .95, .12], elbowL: [.9, -.3, -.4], elbowR: [-.9, -.3, -.4], curlL: .6, curlR: .6 };
+  P.drop = .04 * bob; P.spine = [.05, .1 * sw, .05 * sw]; P.head = [.1 * hit - .05, .15 * sw, .06 * sw];
+  if (move === 'groove') { P.handL = [.32, 1.0 + .12 * sw, .28]; P.handR = [-.32, 1.0 - .12 * sw, .28]; P.sway = [.05 * sw, 0]; }
+  if (move === 'jump') { const j = Math.max(0, Math.sin(Math.PI * bp * .5)); P.pos[1] += .22 * j * j; P.handL = [.45, 1.55 + .3 * j, .2]; P.handR = [-.45, 1.55 + .3 * j, .2]; P.curlL = P.curlR = .1; }
+  if (move === 'wave') { P.handR = [-.35, 1.75, .2 + .12 * sw]; P.elbowR = [-1, -.2, .2]; P.curlR = 0; P.handL = [.28, .95, .2]; }
+  if (move === 'run') { const ph = bp * Math.PI; P.footL = [.1, Math.max(0, Math.sin(ph)) * .2, .25 * Math.sin(ph - 1.2)]; P.footR = [-.1, Math.max(0, -Math.sin(ph)) * .2, -.25 * Math.sin(ph - 1.2)];
+    P.handL = [.24, .95, -.25 * Math.sin(ph - 1.2)]; P.handR = [-.24, .95, .25 * Math.sin(ph - 1.2)]; P.spine = [.12, 0, 0]; P.curlL = P.curlR = .8; }
+  if (move === 'spin') { P.yaw += Math.PI * 2 * smooth(0, .5, f) * (Math.floor(bp) % 4 === 0 ? 1 : 0); P.handL = [.55, 1.2, 0]; P.handR = [-.55, 1.2, 0]; P.curlL = P.curlR = .2; }
+  if (move === 'guitar') { P.handL = [.42, 1.15, .32]; P.elbowL = [1, -.3, .1]; P.handR = [-.05, .9 + .08 * hit, .3]; P.curlR = 1; P.curlL = .9; P.spine = [.15 * hit, 0, .08 * sw]; P.head = [.3 * hit, 0, 0]; }
+  return P;
+}
+
+// ---- drawing: the page's PS2 finish (nostalgia.html's dither), a sub-frame motion blur in the stunts, a light tape pass
+const LW = 360, LH = 640, NEAR = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter };
+const rtLow = new THREE.WebGLRenderTarget(LW, LH, NEAR); rtLow.texture.colorSpace = THREE.SRGBColorSpace;
+const rtS = new THREE.WebGLRenderTarget(LW, LH, NEAR); rtS.texture.colorSpace = THREE.SRGBColorSpace;
+const rtAcc = new THREE.WebGLRenderTarget(LW, LH, Object.assign({ type: THREE.HalfFloatType }, NEAR));
+const quad = (mat) => { const s = new THREE.Scene(); s.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat)); return s; };
+const addMat = new THREE.ShaderMaterial({ uniforms: { tD: { value: rtS.texture }, k: { value: 1 } }, depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation,
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: 'uniform sampler2D tD; uniform float k; varying vec2 vUv; void main(){ gl_FragColor = vec4(texture2D(tD, vUv).rgb * k, 1.); }' });
+const addScene = quad(addMat);
+const PU = { tLow: { value: rtLow.texture }, uRes: { value: new THREE.Vector2(LW, LH) }, uT: { value: 0 }, uFade: { value: 0 }, uTrack: { value: -1 }, uTape: { value: SPEC.tape == null ? 1 : SPEC.tape } };
+const ps2S = quad(new THREE.ShaderMaterial({ uniforms: PU, depthTest: false, depthWrite: false,
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+  fragmentShader: `uniform sampler2D tLow; uniform vec2 uRes; uniform float uT, uFade, uTrack, uTape; varying vec2 vUv;
+  float bayer(vec2 p){ int x = int(mod(p.x, 4.)), y = int(mod(p.y, 4.)); int i = x + y * 4; float m[16]; m[0]=0.;m[1]=8.;m[2]=2.;m[3]=10.;m[4]=12.;m[5]=4.;m[6]=14.;m[7]=6.;m[8]=3.;m[9]=11.;m[10]=1.;m[11]=9.;m[12]=15.;m[13]=7.;m[14]=13.;m[15]=5.;
+    for (int k = 0; k < 16; k++) if (k == i) return m[k] / 16.; return 0.; }
+  float h1(float n){ return fract(sin(n) * 43758.5453); }
+  void main(){ vec2 px = floor(vUv * uRes);
+    // the tape: a tracking band rolling down as the camera lands, the head-switch tear along the bottom, a little chroma bleed
+    float band = uTrack < 0. ? 0. : smoothstep(.06, 0., abs(vUv.y - (1. - uTrack))) * uTape;
+    float tear = smoothstep(.035, 0., vUv.y) * uTape;
+    float sh = (band * (h1(px.y + floor(uT * 30.)) - .5) * 18. + tear * (6. + 4. * sin(px.y * .9 + uT * 40.)));
+    vec2 q = (px + vec2(sh, 0.) + .5) / uRes;
+    vec3 c = texture2D(tLow, q).rgb; float bl = 1.2 * uTape; c.r = mix(c.r, texture2D(tLow, q + vec2(bl / uRes.x, 0.)).r, .6); c.b = mix(c.b, texture2D(tLow, q - vec2(bl / uRes.x, 0.)).b, .6);
+    c += band * (h1(px.x * 7. + px.y + floor(uT * 30.)) - .4) * .35;
+    c += (bayer(px) - .5) / 31.; c = floor(c * 31. + .5) / 31.;
+    vec2 d = vUv - .5; c *= 1. - .35 * dot(d, d) * 2.; c *= 1. - uFade;
+    gl_FragColor = vec4(c, 1.);
+    #include <colorspace_fragment>
+  }` }));
+const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+// ---- text: the POV line at the top, the camcorder stamp, ▶ PLAY, the song at the end (nostalgia.html's styles)
+const css = document.createElement('style'); css.textContent = `
+.tt{position:absolute;left:70px;right:70px;top:300px;text-align:center;font:600 64px/1.1 'Poppins';color:#fff;letter-spacing:-.01em;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 5px 0 rgba(0,0,0,.55)}
+.st{position:absolute;left:84px;bottom:330px;font:700 54px/1.1 'DejaVu Sans Mono','Courier New',monospace;color:#f4f0e0;text-shadow:3px 3px 0 rgba(0,0,0,.65);letter-spacing:.04em}
+.song{position:absolute;left:0;right:0;top:1360px;text-align:center;font:600 52px 'Poppins';color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.6);opacity:0}
+.rec{position:absolute;right:84px;bottom:390px;font:700 46px 'DejaVu Sans Mono',monospace;color:#f4f0e0;text-shadow:3px 3px 0 rgba(0,0,0,.6)}`;
+document.head.appendChild(css);
+const uiEl = document.getElementById('ui'), mk = (c) => { const d = document.createElement('div'); d.className = c; uiEl.appendChild(d); return d; };
+const TT = mk('tt'), STAMP = mk('st'), REC = mk('rec'), SONG = mk('song');
+TT.textContent = SPEC.line || ''; SONG.textContent = SPEC.song ? 'song – ' + SPEC.song : '';
+function minutes(s) { const m = /(\d+):(\d+) (AM|PM)/.exec(s); if (!m) return 0; return (+m[1] % 12) * 60 + +m[2] + (m[3] === 'PM' ? 720 : 0); }
+function clockTxt(mins) { mins = Math.round(mins); const h = Math.floor(mins / 60) % 24, mm = mins % 60; return ((h + 11) % 12 + 1) + ':' + String(mm).padStart(2, '0') + (h < 12 ? ' AM' : ' PM'); }
+
+function setState(t) {
+  const cm = camAt(t), bp = beatPos(t), A = chain[cm.a], B = chain[cm.b];
+  camera.position.copy(cm.pos); camera.quaternion.copy(cm.q); camera.fov = cm.fov; camera.near = .05; camera.far = 200; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  const lit = todMix(A.tod, B.tod, cm.mix);
+  setLamps(lit > .5 ? -9 : null, t);
+  const pr = lit > .5; porchHalo.material.opacity = pr ? .8 : 0; porchL.intensity = pr ? 6 : 0; porchLamp.material.color.set(pr ? '#fff0c0' : '#a8a090');
+  const tvOn = A.tv || B.tv; drawTVT(t, !!tvOn); tvGlow.intensity = tvOn ? 2.2 + .6 * Math.sin(t * 13) : 0;
+  blades.rotation.y = t * 1.6; bike.visible = false; bars.visible = false;
+  handM.rotation.z = -t * .3; handH.rotation.z = -t * .025 - 1.1;
+  seats.forEach((sg, j) => { sg.rotation.x = .5 * Math.sin(t * 2.4 + j * 1.3); });
+  jets.forEach((s, j) => { const a = mod(t * .9 + j / jets.length, 1), ang = j / jets.length * 6.28; s.position.set(Math.cos(ang) * .6 * a, 1.2 + 1.2 * a - 2.2 * a * a, Math.sin(ang) * .6 * a); s.material.opacity = .45 * (1 - a); });
+  water.material.color.setHSL(.53, .6, .62 + .04 * Math.sin(t * 3));
+  storeLights.forEach((l, j) => { l.intensity = 3 + 1.5 * Math.exp(-5 * (bp - Math.floor(bp))) * (j % 2 ? 1 : .5); });
+  mall.visible = A.name === 'mall' || B.name === 'mall' || camera.position.x > 30;
+  // the kid: in the place the camera is in (the place it is leaving until halfway), facing the camera a three-quarter turn
+  const S = cm.mix < .5 ? A : B; const at = S.kid, yaw = Math.atan2(S.cam[1][0] - at[0], S.cam[1][2] - at[2]) + .35;
+  kid.root.visible = true; kid.root.rotation.set(0, 0, 0); kid.pose(kidDance(S.move, bp, at, yaw)); kid.face(Math.floor(bp / 4) % 3 === 2 ? 'curious' : 'calm');
+  return cm;
+}
+const MB = SPEC.mb == null ? 6 : SPEC.mb;
+function renderAt(t) {
+  const heat = camAt(t).heat, n = heat > .02 && MB > 1 ? MB : 1; let cm;
+  if (n > 1) { renderer.setRenderTarget(rtAcc); renderer.setClearColor(0x000000, 1); renderer.clear();
+    for (let i = 0; i < n; i++) { setState(Math.max(0, t + ((i + .5) / n - .5) * .85 / 30)); renderer.setRenderTarget(rtS); renderer.render(scene, camera);
+      addMat.uniforms.k.value = 1 / n; renderer.setRenderTarget(rtAcc); renderer.autoClear = false; renderer.render(addScene, postCam); renderer.autoClear = true; }
+    cm = setState(t); PU.tLow.value = rtAcc.texture; }
+  else { cm = setState(t); renderer.setRenderTarget(rtLow); renderer.render(scene, camera); PU.tLow.value = rtLow.texture; }
+  PU.uT.value = t; PU.uTrack.value = cm.land < .5 ? cm.land / .5 : (heat > .5 ? .5 + .3 * Math.sin(t * 9) : -1);
+  PU.uFade.value = 1 - smooth(0, .2, t) * (1 - smooth((SPEC.dur || 20) - .35, SPEC.dur || 20, t));
+  renderer.setRenderTarget(null); renderer.render(ps2S, postCam);
+  // the stamp runs on a few minutes a second in a place and jumps ahead through each stunt
+  const A = chain[cm.a], B = chain[cm.b], ma = minutes(A.stamp), mb = minutes(B.stamp);
+  const mins = cm.a === cm.b ? ma + (t - A.t0) * 2 : lerp(ma + (B.t0 - B.sd - A.t0) * 2, mb, cm.mix);
+  STAMP.innerHTML = clockTxt(mins) + '<br>' + (SPEC.date || 'AUG 31 2003');
+  REC.textContent = '▶ PLAY'; REC.style.opacity = mod(t, 1.2) < .8 ? '1' : '0';
+  TT.style.opacity = SPEC.line ? (1 - .35 * smooth(chain[1] ? chain[1].t0 : 3, (chain[1] ? chain[1].t0 : 3) + .5, t)).toFixed(2) : 0;
+  SONG.style.opacity = SPEC.song ? smooth((SPEC.dur || 20) - 2.4, (SPEC.dur || 20) - 1.9, t).toFixed(2) : 0;
+}
+window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
+renderAt(window.__hfThreeTime || 0);
+</script>
+</div>
+</body></html>
