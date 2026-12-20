@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T11:43:04.151904Z",
+  "generated_at": "2026-12-20T10:16:53.920428Z",
   "items": [
     {
       "id": "2267f71f-de6a-44dd-afce-60565981d6d0",
@@ -624,61 +624,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "d94f9aac-0fca-4882-a5fa-4498d6f29012",
-      "scheduled_for": "2026-12-19T12:37:00-05:00",
-      "rendered_at": "2026-12-19T10:20:07.522738Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-19/d94f9aac-0fca-4882-a5fa-4498d6f29012.mp4",
-      "caption": "your eyes guessed. the numbers didn't\nhering illusion · geometric illusion · optical illusion · perception\n🎧 Epilogue: Dismissal – @close__quarters #opticalillusion #illusion #perception #brain #geometry",
-      "title": null,
-      "parts": {
-        "hook": "hook_22.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.717,
-        "anchor_y": 0.648,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Epilogue: Dismissal by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-adf7a4f1-51b6-4a9e-ab7e-30b817b962e1",
-          "last_error": null,
-          "scheduled_for": "2026-12-19T16:17:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
