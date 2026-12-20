@@ -6010,8 +6010,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-19fac320-ce66-48bf-a2de-71a40e84071d",
+      "post_ids": {
+        "illusions_ig": "igo-19fac320-ce66-48bf-a2de-71a40e84071d"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
