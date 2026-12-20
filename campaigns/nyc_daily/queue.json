@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T17:46:37.697886Z",
+  "generated_at": "2026-12-20T20:30:30.914509Z",
   "items": [
     {
       "id": "2fa5e253-510e-4da9-9ac4-961b56c88adf",
@@ -103,59 +103,6 @@
       "captions": {},
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "2995e047-ff37-470d-9de0-74efc3e0be00",
-      "scheduled_for": "2026-12-21T12:45:00-05:00",
-      "rendered_at": "2026-12-20T17:46:37.697886Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-20/2995e047-ff37-470d-9de0-74efc3e0be00.mp4",
-      "caption": "the best part of the day is the walk\n🎧 Recess (Rewind) – @close__quarters #nyc #newyork #nycwalks #newyorkcity",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.303,
-        "anchor_y": 0.623,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Recess (Rewind), by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "nyc_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-19126be0-3f65-4817-ad8d-64c86bde529e",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T12:45:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
