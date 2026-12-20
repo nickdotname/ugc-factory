@@ -1,0 +1,45 @@
+# Samples of the page one-takes (studio/triptake_video.py, memorytake_video.py, arcadetake_video.py) for review. Runs on
+# pushes to the pagetake-try branch; videos go to the anim-try-out branch (pagetake/).
+name: pagetake-try
+on:
+  push:
+    branches: [pagetake-try]
+permissions:
+  contents: write
+jobs:
+  take:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {style: triptake, seed: '11', song: fixation, win: '60,95', knobs: '{"open":"funeral","pace":"six"}'}
+          - {style: memorytake, seed: '23', song: hair-of-the-dog, win: '50,85', knobs: '{"open":"bedroom","pace":"six"}'}
+          - {style: arcadetake, seed: '37', song: wont-be-the-same-again, win: '40,75', knobs: '{"open":"store","pace":"six"}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1
+          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          if [ "${{ matrix.style }}" = arcadetake ]; then pip install -q "bpy>=4.2,<5"; else bash studio/animkit/setup.sh; fi
+      - name: render
+        run: |
+          mkdir -p out
+          start=$(date +%s)
+          CQ_KNOBS='${{ matrix.knobs }}' CQ_WINDOW=${{ matrix.win }} timeout 8400 python studio/${{ matrix.style }}_video.py studio/songs/${{ matrix.song }} ${{ matrix.seed }} out/${{ matrix.style }}_${{ matrix.song }}.mp4 2>&1 | tail -20
+          echo "render seconds: $(( $(date +%s) - start ))"
+          ls -la out
+      - name: publish to the anim-try-out branch
+        run: |
+          ls out/*.mp4 >/dev/null 2>&1 || exit 1
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8; do
+            rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
+            mkdir -p "$RUNNER_TEMP/o/pagetake" && cp out/*.mp4 out/*.json "$RUNNER_TEMP/o/pagetake/" 2>/dev/null; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "pagetake samples (${{ matrix.style }})" && git push -q origin anim-try-out) && break
+            sleep $((i * 7))
+          done
