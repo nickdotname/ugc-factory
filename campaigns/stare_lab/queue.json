@@ -213,9 +213,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-8050c887-48a6-4067-ad5c-97a82845f8e7",
           "last_error": null,
           "scheduled_for": "2026-12-20T12:37:00-05:00"
         }
@@ -224,7 +224,7 @@
         "instagram": "knowing it's the same colour doesn't switch it off\nconfetti illusion · color illusion · same color illusion · optical illusion\n🎧 Silver and Gold – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Silver and Gold: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
