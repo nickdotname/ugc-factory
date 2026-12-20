@@ -103,7 +103,7 @@ def test_plan_lengths():
         sp = mv.spec_for(name, 'calm', grid, 20.0)
         durs = [b['t1'] - b['t0'] for b in sp['beats']]
         assert all(1.8 <= d <= 4.4 for d in durs), (name, durs)
-        assert 70 <= sp['dur'] <= 105, (name, sp['dur'])
+        assert 70 <= sp['dur'] <= 89, (name, sp['dur'])                         # Instagram's ceiling here is 90 s
         assert sp['beats'][-1]['t1'] == pytest.approx(sp['dur'])
         assert all(b['clock'] for b in sp['beats'])                            # the clock carries forward
         assert sp['kind'] == S.TOPICS[name]['kind'] and sp['series'].endswith('PART %d' % (1 + [n for n in S.TOPICS if S.TOPICS[n]['kind'] == sp['kind']].index(name)))
@@ -156,7 +156,56 @@ def test_registered():
     yml = pytest.importorskip('yaml')
     cfg = yml.safe_load((Path(ROOT) / 'studio' / 'nightly.yaml').read_text(encoding='utf-8'))
     t = [x for x in cfg['targets'] if x.get('style') == 'mind']
-    assert len(t) == 1 and t[0]['campaign'] == 'psy_station' and t[0]['paused'] is True and t[0]['per_night'] == 1
+    assert len(t) == 1 and t[0]['campaign'] == 'psy_station' and not t[0].get('paused') and t[0]['per_night'] == 1   # live 2026-12-20
     assert t[0]['dice'] == {'kind': {'mind': 3, 'drug': 1}}
     assert 'mind' in (Path(ROOT) / '.github' / 'workflows' / 'studio.yml').read_text(encoding='utf-8').split('tripintro|memory|tubes|blox|onetake|lyricworld|')[1][:6]
-    assert "'mind': ['topic', 'kind', 'pace']" in (Path(ROOT) / 'scripts' / 'dash_data.py').read_text(encoding='utf-8')
+    assert "'mind': ['topic', 'kind', 'pace', 'voice']" in (Path(ROOT) / 'scripts' / 'dash_data.py').read_text(encoding='utf-8')
+    assert "SPEAKS = {'tripintro', 'lowpoly', 'zd', 'blox', 'mind'}" in nightly
+    assert 'style: (lowpoly|tripintro|blox|mind)' in (Path(ROOT) / '.github' / 'workflows' / 'studio.yml').read_text(encoding='utf-8')   # Kokoro is installed
+    camp = yml.safe_load((Path(ROOT) / 'campaigns' / 'psy_station' / 'config.yaml').read_text(encoding='utf-8'))
+    assert camp['selection']['style_quota'] == {'mind': 1} and camp['video']['max_duration_sec'] >= 89
+
+
+def fake_speak(per_char):
+    """Kokoro stand-in: a read lasts per_char seconds a character at speed 1.1, less when faster."""
+    def speak(beats, speed):
+        mv = pytest.importorskip('mind_video')
+        return [('beat%d.wav' % i, round(len(mv.say_text(b)) * per_char * 1.1 / speed, 3)) for i, b in enumerate(beats)]
+    return speak
+
+
+@pytest.mark.parametrize('name', sorted(S.TOPICS))
+def test_voiced_plan_keeps_every_read_whole(name):
+    mv = pytest.importorskip('mind_video')
+    grid = [round(0.5 * k, 3) for k in range(600)]
+    got = mv.voiced(name, 'calm', grid, 20.0, 'Talk — Close Quarters', fake_speak(0.062))
+    assert got, name
+    sp, lines = got
+    assert sp['dur'] <= mv.TOTAL[1] + 0.5 and len(lines) == len(sp['beats'])
+    secs = fake_speak(0.062)(S.TOPICS[name]['beats'], sp['voice']['speed'])
+    for (wav, at), b, (_, n) in zip(lines, sp['beats'], secs):
+        assert at == pytest.approx(b['t0'] + mv.LEAD) and at + n <= b['t1'] - 0.1, (name, b['cap'], at, n, b['t1'])
+    assert [b['cap'] for b in sp['beats']] == [b['cap'] for b in S.TOPICS[name]['beats']]           # captions unchanged
+
+
+def test_voiced_reads_faster_then_gives_up():
+    mv = pytest.importorskip('mind_video')
+    grid = [round(0.5 * k, 3) for k in range(600)]
+    sp, _ = mv.voiced('schizophrenia', 'calm', grid, 20.0, '', fake_speak(0.08))
+    assert sp['voice']['speed'] > mv.SPEEDS[0]
+    assert mv.voiced('schizophrenia', 'calm', grid, 20.0, '', fake_speak(0.2)) is None                # cannot fit: voice off
+
+    def broken(beats, speed): raise RuntimeError('kokoro could not speak')
+    assert mv.voiced('flow', 'calm', grid, 20.0, '', broken) is None                                   # no narrator: voice off
+
+
+def test_voice_knob_and_say_text():
+    mv = pytest.importorskip('mind_video')
+    src = Path(mv.__file__).read_text(encoding='utf-8')
+    assert "K.pick('voice', ['on', 'off'], rng)" in src and "K.CHOSEN['voice'] = 'off'" in src
+    assert mv.say_text({'cap': ['It switches on', '5-HT2A receptors']}) == 'It switches on five H T two A receptors.'
+    assert mv.say_text({'cap': ['Fast 40 Hz waves', 'show up in front']}) == 'Fast 40 hertz waves show up in front.'
+    assert mv.say_text({'cap': ['"It\'s 1:30??"', 'Felt like 20 minutes']}) == "It's 1:30? Felt like 20 minutes."
+    for t in S.TOPICS.values():
+        for b in t['beats']:
+            assert not re.search(r'[~→≠₂"]', mv.say_text(b)), mv.say_text(b)

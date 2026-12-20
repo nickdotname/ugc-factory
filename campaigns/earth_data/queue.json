@@ -1,4 +1,386 @@
 {
-  "generated_at": "2026-12-20T10:16:59.925573Z",
-  "items": []
+  "generated_at": "2026-12-20T17:43:39.571536Z",
+  "items": [
+    {
+      "id": "fe959a4b-5966-40c9-85e5-69e3bf9b0c02",
+      "scheduled_for": "2026-12-20T13:57:30-05:00",
+      "rendered_at": "2026-12-20T17:43:39.571536Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-20/fe959a4b-5966-40c9-85e5-69e3bf9b0c02.mp4",
+      "caption": "each lap crosses the equator about 23 degrees further west\n🎧 Prologue: Before – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_14.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.358,
+        "anchor_y": 0.609,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Prologue: Before by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 6000,
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-b56af6cf-1565-4b4b-8155-8decd86563b0",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T13:57:30-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "3c249038-621a-44f1-b4b5-490cb44d79d9",
+      "scheduled_for": "2026-12-20T15:20:00-05:00",
+      "rendered_at": "2026-12-20T17:43:39.571536Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-20/3c249038-621a-44f1-b4b5-490cb44d79d9.mp4",
+      "caption": "every active satellite, where it was when this was made\nsatellites in orbit · celestrak · orbital mechanics · data visualization\n🎧 Talk – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_13.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.626,
+        "anchor_y": 0.611,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Talk. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 2000,
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-448bad8a-5814-48da-9fbc-e78733a3f9ca",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T15:20:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "16199a40-3268-4612-9224-078512df1ce3",
+      "scheduled_for": "2026-12-20T16:42:30-05:00",
+      "rendered_at": "2026-12-20T17:43:39.571536Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-20/16199a40-3268-4612-9224-078512df1ce3.mp4",
+      "caption": "was your state the one you expected?\n🎧 Prologue: Before – @close__quarters #dataviz #maps #usa #mapping #datavisualization",
+      "title": null,
+      "parts": {
+        "hook": "hook_15.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.599,
+        "anchor_y": 0.707,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 10500,
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-27564da9-63b0-4b72-9095-010213db599b",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T16:42:30-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "d6a9f0af-7c4c-418d-9c4e-2be2d9ebaebf",
+      "scheduled_for": "2026-12-20T18:05:00-05:00",
+      "rendered_at": "2026-12-20T17:43:39.571536Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-20/d6a9f0af-7c4c-418d-9c4e-2be2d9ebaebf.mp4",
+      "caption": "24 hours of the ISS, worked out from its orbit\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_16.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.458,
+        "anchor_y": 0.411,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Notta Problem by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 6000,
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-212dd90c-8129-4909-8d98-23e0b5493d84",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T18:05:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "084625c8-c994-4f59-b9d4-2cc49292b2fa",
+      "scheduled_for": "2026-12-20T19:27:30-05:00",
+      "rendered_at": "2026-12-20T17:43:39.571536Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-20/084625c8-c994-4f59-b9d4-2cc49292b2fa.mp4",
+      "caption": "the quiet places stay quiet. the edges never do\n[earthquakes] [usgs] [earthquake map] [seismology]\n🎧 Won't Be the Same Again – @close__quarters #dataviz #datavisualization #earth #earthquake #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_17.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.458,
+        "anchor_y": 0.317,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Won't Be the Same Again. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 3000,
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-282a324b-80ce-4683-86ec-9b3a6efb4383",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T19:27:30-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "94d075ff-942f-415d-b0d1-0483d40986d8",
+      "scheduled_for": "2026-12-20T20:50:00-05:00",
+      "rendered_at": "2026-12-20T17:43:39.571536Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-20/94d075ff-942f-415d-b0d1-0483d40986d8.mp4",
+      "caption": "satellites, sorted by who flies them\n[satellites] [satellite tracking] [orbits] [space]\n🎧 Notta Problem – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_18.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.313,
+        "anchor_y": 0.672,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 4000,
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-bdf6830f-abff-48e6-9d82-62295c87167a",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T20:50:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "5fd082a8-f41c-4ac4-bae9-7592ab259be1",
+      "scheduled_for": "2026-12-20T22:12:30-05:00",
+      "rendered_at": "2026-12-20T17:43:39.571536Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-20/5fd082a8-f41c-4ac4-bae9-7592ab259be1.mp4",
+      "caption": "was your state the one you expected?\nus map · states · map of the united states · data visualization\n🎧 Notta Problem – @close__quarters #dataviz #maps #usa #mapping #datavisualization",
+      "title": null,
+      "parts": {
+        "hook": "hook_17.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.27,
+        "anchor_y": 0.656,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Notta Problem by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 12500,
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-1e46a303-ae45-4bb1-ac4a-b78976b78c71",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T22:12:30-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }

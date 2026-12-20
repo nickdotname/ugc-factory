@@ -7,6 +7,7 @@ name: earthdata
 on:
   workflow_dispatch:
   push:
+    branches: [main]          # 2026-12-20: on any branch it committed onto PR branches mid-merge ("head branch was modified")
     paths: ["studio/earthdata.py", ".github/workflows/earthdata.yml"]
   schedule:
     - cron: "52 5 * * *"

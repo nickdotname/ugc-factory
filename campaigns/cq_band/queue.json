@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-20T10:16:27.045661Z",
+  "generated_at": "2026-12-20T17:43:59.943074Z",
   "items": [
     {
-      "id": "c64bd180-e799-4315-ab32-9a4d4f92f846",
+      "id": "01470518-ceca-4cce-988c-3182f4d082d4",
       "scheduled_for": "2026-12-20T18:20:00-05:00",
-      "rendered_at": "2026-12-20T10:16:27.045661Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-20/c64bd180-e799-4315-ab32-9a4d4f92f846.mp4",
-      "caption": "pov: you found this on limewire in 2003\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "rendered_at": "2026-12-20T17:43:59.943074Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-20/01470518-ceca-4cce-988c-3182f4d082d4.mp4",
+      "caption": "your family computer in 2001 if it had taste\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
       "title": null,
       "parts": {
-        "hook": "hook_19.mp4",
+        "hook": "hook_23.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.63,
-        "anchor_y": 0.291,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.385,
+        "anchor_y": 0.358,
+        "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -26,29 +26,29 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "notta_problem",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "Notta Problem, from EDUCATION. save the album (linked in our bio) so it comes back around",
+      "first_comment": "EDUCATION is out now — Won't Be the Same Again is one of 15. save it, link in bio",
       "caption_knobs": {},
-      "cover_at_ms": 7000,
+      "cover_at_ms": 4000,
       "posts": [
         {
           "account": "close_quarters_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-e41dc4d5-983d-479c-99f5-7ec30791d4e2",
+          "buffer_post_id": "igo-42c35070-db33-4451-abc3-a61681491eea",
           "last_error": null,
-          "scheduled_for": "2026-12-21T18:20:00-05:00"
+          "scheduled_for": "2026-12-22T18:20:00-05:00"
         }
       ],
       "captions": {
-        "instagram": "pov: you found this on limewire in 2003\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\n🎧 Notta Problem — Close Quarters · EDUCATION"
+        "instagram": "your family computer in 2001 if it had taste\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\n🎧 Won't Be the Same Again — Close Quarters · EDUCATION"
       },
       "titles": {},
       "status": "pushed",

@@ -26,17 +26,15 @@ def test_onetake_is_wired_but_not_live():
     for name in ('WHOLE', 'OWN_CREDIT', 'SUBJECT'):
         assert "'onetake'" in re.search(r'^%s = \{[^\n]*' % name, n, re.M).group(0)
     assert "'onetake'" not in re.search(r'^SPEAKS = \{[^\n]*', n, re.M).group(0)          # the song is the only voice
-    assert "'onetake': ['open', 'palette', 'pace']" in _rd('scripts', 'dash_data.py')
+    assert "'onetake': ['open', 'palette', 'pace', 'look']" in _rd('scripts', 'dash_data.py')
     assert re.search(r'style: \([^)]*\bonetake\b[^)]*\)" studio/nightly.yaml; then\n\s+bash studio/animkit/setup.sh', _rd('.github', 'workflows', 'studio.yml'))
     assert "'objects/Reflector.js'" in _rd('studio', 'animkit', 'kit', 'anim.py')            # the wet ground's mirror is copied into the render folder
     yaml = pytest.importorskip('yaml')
     t = {x['campaign']: x for x in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if x.get('style') == 'onetake'}
-    assert set(t) == {'cq_band', 'nick_studio', 'lowpoly_stories'}
-    assert all(t[c].get('paused') is True and t[c]['per_night'] == 1 for c in ('cq_band', 'nick_studio'))   # live only after Dylan has seen a sample there
+    assert set(t) == {'lowpoly_stories'}                     # 2026-12-20 Dylan: the blox avatars are what.if.town's only
     assert not t['lowpoly_stories'].get('paused') and t['lowpoly_stories']['per_night'] == 1                # what.if.town: Dylan 2026-12-20
     q = yaml.safe_load(_rd('campaigns', 'lowpoly_stories', 'config.yaml'))['selection']['style_quota']
     assert q.get('onetake') == 1 and 'lowpoly' not in q
-    assert t['cq_band'].get('trial') is True                                                # close__quarters posts trial reels only
 
 
 def test_every_world_named_in_the_plan_is_built_by_the_page():
@@ -84,7 +82,7 @@ def test_a_song_without_a_beat_grid_and_a_window_near_the_end_still_plan():
 
 
 def test_the_captions_are_a_hook_and_the_credit_with_no_bait():
-    for camp, who in (('cq_band', 'Close Quarters'), ('nick_studio', '@close__quarters'), ('lowpoly_stories', None)):
+    for camp, who in (('lowpoly_stories', None),):
         blocks = [x.strip() for x in _rd('campaigns', camp, 'captions', 'onetake.txt').split('\n---\n')]
         assert len(blocks) >= 5
         for blk in blocks:
@@ -103,3 +101,60 @@ def test_the_sheet_closes_what_it_opens(tmp_path):
         f = str(tmp_path / ('f%d.png' % i)); im = Image.new('RGB', (108, 192), (40 * i, 0, 0)); im.save(f); im.close(); fs.append(f)
     out = str(tmp_path / 'sheet.png'); o.sheet(fs, ['a', 'b', 'c'], out, cols=2)
     with Image.open(out) as im: assert im.size == (540, 960)
+
+
+# ---- the looks (2026-12-20): the same flight on other pages, in their own style
+
+def _looks():
+    sys.path.insert(0, os.path.join(REPO, 'studio'))
+    spec = importlib.util.spec_from_file_location('onetake_looks', os.path.join(REPO, 'studio', 'onetake_looks.py'))
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
+
+
+def test_every_look_is_a_what_if_town_variant():
+    yaml = pytest.importorskip('yaml')
+    L = _looks()
+    assert set(L.PAGE) == {'blox', 'ps2', 'vhs', 'trip', 'ascii', 'glitch'} and L.POST <= set(L.PAGE)
+    t = [x for x in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if x.get('style') == 'onetake']
+    assert [x['campaign'] for x in t] == ['lowpoly_stories'] and not t[0].get('mix')
+    src = _rd('studio', 'onetake_video.py')
+    assert "LOOK_ODDS = {'blox': 4" in src and "random.Random(seed * 31 + 7)" in src
+
+
+def test_a_looks_worlds_exist():
+    o = _mod(); L = _looks(); page = _rd('studio', 'animkit', 'skills', 'blox', 'onetake.html')
+    src = _rd('studio', 'onetake_video.py')
+    assert "K.FORCED.get('look')" in src                                                    # a look can still be forced
+    for look, ws in L.WORLDS.items():
+        assert set(ws) <= set(o.WORLDS) and len(ws) >= 6, look
+    assert not [w for w in o.pool_for('blox') if o.WORLDS[w].get('liminal')]               # what.if.town's routes are unchanged
+    assert set(L.LIMINAL) == {w for w in o.WORLDS if o.WORLDS[w].get('liminal')}
+    for k in ('aspect', 'fogk', 'snap', 'lens'): assert 'SPEC.' + k in page, k
+    assert "LOOK === 'trip'" in page and 'uKal' in page                                     # trip.html's perception pass
+    song = _song()
+    for seed in range(20):
+        r = random.Random(seed); pool = o.pool_for('vhs'); opening = r.choice(pool)
+        p = o.plan(song, 40.0, r.choice([5, 6]), r, opening, pool=pool)
+        assert all(s['name'] in pool for s in p['scenes'])
+
+
+def _plan():
+    return dict(start=40.0, dur=1.0, scenes=[dict(name='mall', t0=0.0, t1=0.5), dict(name='pool', t0=0.5, t1=1.0, stunt='push', sd=0.3, side=1)])
+
+
+@pytest.mark.parametrize('look', ['ps2', 'vhs', 'glitch'])
+def test_the_frame_passes_keep_the_screen_size(look):
+    np = pytest.importorskip('numpy'); pytest.importorskip('cv2'); pytest.importorskip('PIL')
+    L = _looks(); fin = L.finisher(look, _plan(), dict(credit_text='\u266a Talk \u2014 Close Quarters'), 5, None)
+    rng = np.random.default_rng(1); a = (rng.random((1920, 1080, 3)) * 255).astype(np.uint8)
+    outs = [fin(a, i) for i in range(0, 30, 3)]                                             # holds, the stunt, the landing
+    for o in outs: assert o.shape == (1920, 1080, 3) and o.dtype == np.uint8
+    assert L.heat(_plan(), 0.35) > 0.5 and L.heat(_plan(), 0.1) == 0 and L.landing(_plan(), 0.52) is not None
+    if look == 'vhs': assert fin.stamp(0.1).endswith(' PM') and fin.clock[1] > fin.clock[0]           # the camcorder clock moves on at every world
+
+
+def test_the_ascii_look_is_the_terminal_pages_own_layout():
+    src = _rd('studio', 'coverviz', 'flight.py')
+    assert 'from shade import letters' in src and '# ---' in src and 'CELL, GRID = (9, 16), (60, 120)' in src
+    assert "'@ascii.terminal.dreams'" in _rd('studio', 'onetake_looks.py')
+    assert "sat=1.1, contrast=1.05, haze=((255, 190, 120), 0.10)" in _rd('studio', 'listen_video.py')  # the ps2 look copies the retro page's `sa` grade
