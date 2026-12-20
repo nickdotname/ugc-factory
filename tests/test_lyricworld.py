@@ -28,6 +28,7 @@ def test_wired_but_not_live():
     for name in ('WHOLE', 'OWN_CREDIT'):
         assert "'lyricworld'" in re.search(r'^%s = \{[^\n]*' % name, n, re.M).group(0)
     assert "'lyricworld'" not in re.search(r'^SPEAKS = \{[^\n]*', n, re.M).group(0)      # the song is the sound: no voice-over
+    assert "'lyricworld'" in re.search(r'^OWN_SOUND = \{[^\n]*', n, re.M).group(0)    # never made instrumental: the words are the sung ones
     yaml = pytest.importorskip('yaml')
     ts = [x for x in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if x.get('style') == 'lyricworld']
     assert {t['campaign'] for t in ts} == {'lowpoly_stories', 'cq_band'}

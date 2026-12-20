@@ -193,7 +193,7 @@ def clean_title(title):
 def sheet(snaps, labels, out):
     """One row of frames with what each is; the red frame is where words may sit (x 90-990, y 250-1500)."""
     from PIL import Image, ImageDraw, ImageFont
-    tw, th = 360, 640; cols = min(5 if len(snaps) <= 10 else 8, len(snaps)); rows = (len(snaps) + cols - 1) // cols
+    tw, th = 360, 640; cols = min(5 if len(snaps) <= 10 else 6, len(snaps)); rows = (len(snaps) + cols - 1) // cols
     im = Image.new('RGB', (cols * tw, rows * (th + 30)), '#111'); d = ImageDraw.Draw(im)
     try: font = ImageFont.truetype(os.path.join(REPO, 'fonts', 'Montserrat-ExtraBold.ttf'), 18)
     except OSError: font = ImageFont.load_default()
