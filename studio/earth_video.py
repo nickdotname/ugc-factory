@@ -18,8 +18,12 @@ that morning by studio/earthdata.py:
               one in the 24 hours up to the data (so it is always in the past), the camera dives to the city and the
               ground track is drawn with the pass's UTC time, how far and how high, and whether it could be seen
               (the ISS in sunlight while the city's sun is 6+ degrees down). The city is the knob `place`.
+  fires, aurora, fireballs, storms, daylight   studio/earth_scenes.py (2026-12-19): NASA FIRMS fire detections, NOAA's
+              aurora forecast, NASA/JPL's fireball reports, NOAA's tropical storm tracks, and the length of the day
+              in cities from north to south. Satellites can be about one constellation (knob `group`), quakes about
+              the 1,000 km round one city or only M4.5+ (knobs `region`, `floor`).
 The globe is drawn from Natural Earth outlines, lit by the real sun at the moment shown (the night side is dark).
-Knobs: scene, palette, spin, hook, place (studio/knobs.py learns which get watched).
+Knobs: scene, palette, spin, hook, place, group, region, floor, pole, span, basin (studio/knobs.py learns which get watched).
 """
 import datetime as dt, json, math, os, random, subprocess, sys
 import numpy as np, cv2
@@ -31,6 +35,7 @@ import beat as audio
 import knobs as K
 import credit as _credit
 import earthdata
+import earth_scenes as X
 
 W, H, FPS = 1080, 1920, 30
 CX, CY = W / 2, 862.0                     # the globe sits between the opening line and the numbers
@@ -56,6 +61,15 @@ PALETTES = {
 CITY_KM = 200.0                           # "N planes over <city>": every plane within this of the city centre, along the ground
 DAY_SECS, SHORT_SECS = 86400, 10.0       # a quakes video this short (a 6-9 s cut) shows the last day of the feed, not the month
 REGION_KM = 2000.0                        # ... or, with no busy hub, over a whole region (18 degrees round its middle)
+EXTRA = {'fires': 'fires.json', 'aurora': 'aurora.json', 'fireballs': 'fireballs.json', 'storms': 'storms.json'}   # earth_scenes.py: scene -> its file
+SCENE_ODDS = {'flights': 1, 'quakes': 3, 'satellites': 3, 'iss': 1, 'fires': 2, 'aurora': 2, 'fireballs': 2, 'storms': 2, 'daylight': 2}
+FOCUS = {'starlink': (0, 'Starlink'), 'oneweb': (1, 'OneWeb'), 'nav': (2, 'navigation'), 'geo': (3, 'geostationary')}   # satellites about one group: its index in GROUPS, its name
+QUAKE_KM = 1000.0                         # a quakes video about one city: every quake within this of it
+# Cities a quakes video can be about (Natural Earth positions, studio/earthdata/places.json) and the magnitude counted
+# there: 2.5 where the USGS network itself listens, 4.5 elsewhere (its catalogue is complete worldwide only from there).
+QUAKE_CITIES = [('Tokyo', 4.5), ('Los Angeles', 2.5), ('Anchorage', 2.5), ('Honolulu', 2.5), ('San Juan', 2.5), ('Jakarta', 4.5), ('Manila', 4.5), ('Taipei', 4.5),
+                ('Athens', 4.5), ('Istanbul', 4.5), ('Santiago', 4.5), ('Lima', 4.5), ('Mexico City', 4.5), ('Wellington', 4.5), ('Kathmandu', 4.5), ('Tehran', 4.5), ('Port Moresby', 4.5)]
+QUAKE_MIN = 8                             # ... when it has had at least this many
 GROUPS = [('STARLINK', 'Starlink'), ('ONEWEB', 'OneWeb'), ('NAV', 'navigation (GPS & co.)'), ('GEO', 'geostationary'), ('OTHER', 'science, weather & the rest')]
 
 
@@ -196,25 +210,31 @@ def usable(path):
     return True
 
 
-class Video:
+class Video(X.Scenes):
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
         r = random.Random(seed); self.r = r
         self.files = earthdata.pull()
         scenes = [s for s, f in (('satellites', 'tle.txt'), ('flights', 'flights.json'), ('quakes', 'quakes.json')) if usable(self.files.get(f))]
+        if os.environ.get('CQ_EARTH_SAMPLE'):                                       # contact sheets and tests with no network: the repo's real copies
+            for name in earthdata.EXTRA:
+                if not usable(self.files.get(name)): self.files[name] = earthdata.sample(name)
+        scenes += [sc for sc, f in EXTRA.items() if usable(self.files.get(f))] + (['daylight'] if len(X.places()) > 100 else [])
         self.passes = []
         if 'satellites' in scenes:                                                  # the ISS over a city: only when it passed one in the data's last day
             self.sat, epoch = iss_sat(self.files['tle.txt'])
             if self.sat is not None: self.passes = iss_passes(self.sat, max(epoch, taken_of('tle.txt') or epoch), cities())
             if self.passes: scenes.append('iss')
         if not scenes: sys.exit('no earth data (run: python studio/earthdata.py pull)')
-        self.scene = K.pick('scene', scenes, r, weights=[{'flights': 1, 'quakes': 3, 'satellites': 3, 'iss': 1}[s] for s in scenes])   # 2026-12-18 Muse audit + our stats: quake and satellite counters beat the city flight dives (1,582 / 1,393 vs 86-110); was flights 4
+        self.scene = K.pick('scene', scenes, r, weights=[SCENE_ODDS[s] for s in scenes])   # 2026-12-18 Muse audit + our stats: quake and satellite counters beat the city flight dives (1,582 / 1,393 vs 86-110); was flights 4
         marble = all(usable(self.files.get(n)) for n in ('map_day.jpg', 'map_night.jpg'))
         # paper has had the most watched posts (4 of 10, small sample); marble only once NASA's maps are in the release
         looks = ['paper', 'paper', 'night', 'ember', 'ember'] + (['marble', 'marble'] if marble else [])   # blueprint dropped, ember x2 (review 2026-11-26)
+        if self.scene == 'aurora': looks = ['night', 'night'] + (['marble', 'marble'] if marble else [])   # light on a dark planet
         self.pname = K.pick('palette', looks, r); self.pal = PALETTES[self.pname]
         self.spin = K.pick('spin', ['slow', 'fast'], r)
         self.hook = K.pick('hook', ['fact', 'question'], r, weights=[1, 2])   # the question opener made the 1112-view post
+        self.ask = r.randrange(2)                                                   # which of a scene's two questions (earth_scenes.py)
         a = audio.load(self.slug, t0, t1); self.n = n = a['n']
         # the camera's dive onto the city takes 70% of the video, but never more than 4.5 s (2026-11-28): the 1,113-view
         # flights post was a 7.7 s cut, already closing in at 1 s; the same data in a 22 s cut (128 views) and a 12 s cut
@@ -238,14 +258,16 @@ class Video:
             self.tex = nasa_map(self.files['map_day.jpg'], *size); self.tex_night = nasa_map(self.files['map_night.jpg'], *size, night=True)
             if self.tex is None or self.tex_night is None: self.tex = texture(PALETTES['night'], *size); self.tex_night = None
         else: self.tex = texture(self.pal, *size)
-        self.trail = np.zeros((H, W, 3), np.float32); self.keep = {'satellites': 0.22, 'flights': 0.15, 'quakes': 0.2, 'iss': 0.0}[self.scene]
+        self.trail = np.zeros((H, W, 3), np.float32); self.keep = {'satellites': 0.22, 'flights': 0.15, 'quakes': 0.2, 'iss': 0.0}.get(self.scene, 0.2)
         yy = np.arange(H, dtype=np.float32)[:, None, None]
         ss = lambda v: v * v * (3 - 2 * v)                                          # smooth edges: no hard bars on the close-ups
         ramp = lambda a, b: ss(np.clip((yy - a) / (b - a), 0, 1))
         self.band = 0.78 * ramp(1240, 1300) * (1 - ramp(1500, 1640))              # behind the numbers
         self.band = self.band + 0.5 * ramp(150, 270) * (1 - ramp(400, 540))       # and, lightly, behind the opening line
         rs = np.random.default_rng(7); self.stars = (rs.uniform(0, W, 260), rs.uniform(0, H, 260), rs.uniform(0.2, 1, 260))
-        self.taken = taken_of({'satellites': 'tle.txt', 'flights': 'flights.json', 'quakes': 'quakes.json', 'iss': 'tle.txt'}[self.scene]) or dt.datetime.now(dt.timezone.utc)
+        self.taken = taken_of(dict({'satellites': 'tle.txt', 'flights': 'flights.json', 'quakes': 'quakes.json', 'iss': 'tle.txt'}, **EXTRA).get(self.scene)) or dt.datetime.now(dt.timezone.utc)
+        self.diving = self.scene in ('flights', 'iss')                             # the camera comes down on one place
+        self.way, self.scale, self.over, self.over_gain, self.src, self.count, self.what = [], 1.0, None, 1.0, None, None, None
         self.place, self.zoom, self.ring, self.ring_top = None, R0 + 735, None, None   # the city named on screen, how close the dive gets, its ring
         getattr(self, 'setup_' + self.scene)()
 
@@ -277,6 +299,12 @@ class Video:
         order = [0, 3, 1, 2, 4]; self.highlight = {f: order[j % 5] for j, f in enumerate(self.snares)}
         self.counts = {g: int((grp == g).sum()) for g in range(5)}
         self.total = len(sats)
+        # 2026-12-19: one video in a few is about ONE group (only it is lit and counted), so the page asks a new question
+        opts = ['all'] + [g for g, (k, _) in FOCUS.items() if self.counts[k] >= 20]; old = X.recent('group', 2); fresh = [o for o in opts if o == 'all' or o not in old]
+        self.group = K.pick('group', fresh, self.r, weights=[3 if o == 'all' else 1 for o in fresh])
+        self.focus = FOCUS[self.group][0] if self.group in FOCUS else None
+        if self.focus is not None: self.count, self.what = self.counts[self.focus], '%s satellites' % FOCUS[self.group][1]
+        else: self.count, self.what = self.total, 'active satellites'
 
     def sat_positions(self, i):
         when = self.taken + dt.timedelta(seconds=float(self.sim[i]))
@@ -361,15 +389,30 @@ class Video:
         gen = (j.get('metadata') or {}).get('generated')                            # when USGS made the feed: the end of its window
         if gen: self.taken = dt.datetime.fromtimestamp(gen / 1000, dt.timezone.utc)
         q = sorted(((x['properties']['time'] / 1000, x['properties']['mag'] or 0, x['geometry']['coordinates'], x['properties'].get('place') or '') for x in f), key=lambda z: z[0])
+        self.days = max(1, round((q[-1][0] - q[0][0]) / 86400))
+        # 2026-12-19: a video can be about the 1,000 km round one city (knob `region`: the camera comes down on it, the ring
+        # is drawn, the count is that ring's), or about the whole planet's M4.5+ only (knob `floor`)
+        P = {p['name']: p for p in reversed(X.places())}; near = {}
+        for name, mag in QUAKE_CITIES:
+            if name not in P: continue
+            m = within([z[2][1] for z in q], [z[2][0] for z in q], P[name]['lat'], P[name]['lon'], QUAKE_KM) & (np.array([z[1] for z in q]) >= mag)
+            if int(m.sum()) >= QUAKE_MIN: near[name] = (mag, m)
+        old = X.recent('region'); opts = ['world'] + ([c for c in near if c not in old] or list(near))
+        self.region = K.pick('region', opts, self.r, weights=[max(3, len(opts) - 1) if o == 'world' else 1 for o in opts])
+        self.floor = K.pick('floor', ['2.5', '4.5'], self.r, weights=[2, 1])
+        if self.region != 'world':
+            mag, m = near[self.region]; K.drop('floor'); self.floor = '%g' % mag; q = [z for z, ok in zip(q, m) if ok]
+            c = P[self.region]; self.ring = (c['lat'], c['lon'], QUAKE_KM); self.diving = True; self.zoom = R0 + 900
+        elif self.floor == '4.5': q = [z for z in q if z[1] >= 4.5]
         # a short cut replays only the 24 hours up to the feed when they hold 5+ quakes ("live" beat "30 days", review 2026-11-26)
         day = self.taken.timestamp() - DAY_SECS
-        self.day = self.n <= SHORT_SECS * FPS and sum(z[0] >= day for z in q) >= 5
+        self.day = self.region == 'world' and self.n <= SHORT_SECS * FPS and sum(z[0] >= day for z in q) >= 5
         if self.day: q = [z for z in q if z[0] >= day]
         self.qt = np.array([z[0] for z in q]); self.qm = np.array([z[1] for z in q], float)
         self.qU = unit(np.array([z[2][1] for z in q]), np.array([z[2][0] for z in q])); self.qd = np.array([z[2][2] for z in q], float); self.qplace = [z[3] for z in q]
         n = self.n; start, end = (day, self.taken.timestamp()) if self.day else (self.qt.min(), self.qt.max() + 3600)
         # bend the clock: the biggest quakes on the kicks (M5+ of a month, M4+ of a day), in the order they happened
-        m = min(len(self.kicks), int((self.qm >= (4.0 if self.day else 5.0)).sum()))
+        m = min(len(self.kicks), int((self.qm >= (4.0 if self.day else 4.5 if self.region != 'world' else 5.0)).sum()))
         big = sorted(np.argsort(-self.qm)[:m]) if m else []
         ks = [self.kicks[int(round(j))] for j in np.linspace(0, len(self.kicks) - 1, m)] if m else []
         start = start + 0.08 * (end - start)                                       # the first hours or days already on the globe at the first frame
@@ -392,13 +435,14 @@ class Video:
                 lat, lon = np.degrees(np.arcsin(self.qU[self.big[f], 2])), np.degrees(np.arctan2(self.qU[self.big[f], 1], self.qU[self.big[f], 0]))
                 way.append((f, float(np.clip(lat, -35, 35)), float(lon)))
         self.way = [(0, float(self.lat0), float(self.lon0))] + sorted(way)
+        if self.region != 'world': self.way = []; self.lat0, self.lon0 = self.ring[0], self.ring[1]; self.place = self.region
 
     # ---------------------------------------------------------------- drawing
     def view(self, i):
-        if self.scene in ('flights', 'iss'):                                        # swing in and settle over the busy sky (or the city)
+        if self.diving:                                                             # swing in and settle over the busy sky (or the city)
             p = 0.5 - 0.5 * math.cos(math.pi * min(1, i / self.dive))
             lon0 = math.radians(self.lon0 - (1 - p) * (20 if self.spin == 'slow' else 40)); lat0 = math.radians(self.lat0 - (1 - p) * 10)
-        elif self.scene == 'quakes' and len(self.way) > 1:
+        elif len(self.way) > 1:
             k = max(j for j, w in enumerate(self.way) if w[0] <= i)
             (fa, la, oa), (fb, lb, ob) = self.way[k], self.way[min(k + 1, len(self.way) - 1)]
             p = 1.0 if fb <= fa else min(1.0, max(0.0, (i - fa) / max(1, fb - fa - 8)))
@@ -413,8 +457,8 @@ class Video:
         return e, nn, c
 
     def radius(self, i):
-        R = R0
-        if self.scene in ('flights', 'iss'): R = R0 + (self.zoom - R0) * (0.5 - 0.5 * math.cos(math.pi * min(1, i / self.dive)))   # in close to the busy sky
+        R = R0 * self.scale
+        if self.diving: R = R0 + (self.zoom - R0) * (0.5 - 0.5 * math.cos(math.pi * min(1, i / self.dive)))   # in close to the busy sky
         return R * (1 + 0.035 * self.snare[i])
 
     def globe(self, img, i, view, R, sun):
@@ -436,6 +480,9 @@ class Video:
         else:
             lo = 0.82 if self.pname == 'paper' else 0.42
             col *= (lo + (1 - lo) * day)[..., None]
+        if self.over is not None:                                                  # what a scene painted on the planet (earth_scenes.py): light, or ink on paper
+            ov = cv2.remap(self.over, mx * (self.over.shape[1] / tw), my * (self.over.shape[0] / th), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP).astype(np.float32) * self.over_gain
+            col = col - ov if self.pname == 'paper' else col + ov
         col *= (1 - 0.25 * rr[..., None] ** 2)
         a = np.clip((1 - np.sqrt(rr)) * R + 0.5, 0, 1)[..., None]
         rim = np.exp(-np.maximum(np.sqrt(rr) - 1, 0) * R / 22.0)[..., None] * (np.sqrt(rr) > 1)[..., None]
@@ -500,11 +547,15 @@ class Video:
             last = [f for f in self.highlight if f <= i]; hl = self.highlight[max(last)] if last else None
             fl = self.snare[i]
             cols = ink[self.grp] * (0.85 + 0.6 * self.kick[i])
+            if self.focus is not None: hl = None; cols *= 0.16; cols[self.grp == self.focus] = ink[2] * (1.25 + 0.9 * self.kick[i])   # only this group is lit
             if hl is not None: cols *= 0.3; cols[self.grp == hl] = ink[2] * (1.4 + 1.2 * fl) + 70 * fl   # in the label's colour
             self.splat(layer, sx[vis], sy[vis], cols[vis], 2.6)
             if self.iss >= 0 and vis[self.iss]:
                 labels.append((sx[self.iss], sy[self.iss], 'ISS'))
             info = ('%s ACTIVE SATELLITES' % format(self.total, ','), when)
+            if self.focus is not None:
+                n = self.counts[self.focus]; info = ('%s %s SATELLITES' % (format(n, ','), FOCUS[self.group][1].upper()), when)
+                labels.append((None, None, '%d%% of the %s active satellites' % (round(100 * n / self.total), format(self.total, ','))))
             if hl is not None: labels.append((None, None, '%s · %s' % (dict(GROUPS)[GROUPS[hl][0]], format(self.counts[hl], ','))))
         elif self.scene == 'flights':
             tau = float(self.sim[i]); when = self.taken + dt.timedelta(seconds=tau); sun = sun_dir(when)
@@ -543,6 +594,8 @@ class Video:
             km = math.acos(min(1.0, float(u @ unit(np.array(self.lat0), np.array(self.lon0))))) * 6371
             info = ('ISS %d KM UP · %s KM FROM %s' % (round(np.linalg.norm(p) - 6371), format(int(round(km)), ','), self.place.upper()), when)
             labels.append((None, None, self.seen))
+        elif self.scene != 'quakes':                                                # fires, aurora, fireballs, storms, daylight (earth_scenes.py)
+            sun, info = getattr(self, 'draw_' + self.scene)(i, view, R, ink, layer, marks, labels)
         else:
             when = dt.datetime.fromtimestamp(float(self.clock[i]), dt.timezone.utc); sun = sun_dir(when)
             shown = self.qframe <= i
@@ -558,14 +611,15 @@ class Video:
                 if 0 <= a < life and m >= 4.3:                                      # the ripple: wide for the big ones, a blip for the rest
                     rr = ((4 + 30 * a) * (10 ** (0.3 * (m - 5))) if m >= 5 else 3 + 14 * a) * R / 380
                     cv2.circle(layer, (int(sx[k] * 4), int(sy[k] * 4)), int(rr * 4), tuple(float(v) * (1 - a / life) * (1.3 if m >= 5 else 0.6) for v in col), 2 + int(m >= 6), cv2.LINE_AA, 2)
-            k = int(shown.sum()); info = ('%s QUAKE%s OF M2.5+' % (format(k, ','), '' if k == 1 else 'S'), when)
+            k = int(shown.sum()); info = ('%s QUAKE%s OF M%s+' % (format(k, ','), '' if k == 1 else 'S', self.floor), when)
+            if self.ring: self.ring_mark(marks, view, R, ink[2], float(np.clip((R - 500) / 300, 0, 1)))
             near = [f for f in self.big if 0 <= i - f < FPS * 1.4]
             if near:
                 k = self.big[max(near)]
                 if vis[k]:                                                          # named only when it is on our side of the globe
                     labels.append((sx[k], sy[k], 'M%.1f' % self.qm[k])); labels.append((None, None, 'M%.1f · %s' % (self.qm[k], self.qplace[k][:46])))
         self.globe(img, i, view, R, sun)
-        moving = self.scene in ('flights', 'iss') and i < self.dive                     # no streaks smeared across the screen while the camera dives in
+        moving = self.diving and i < self.dive                     # no streaks smeared across the screen while the camera dives in
         self.trail *= 0.35 if moving else 0.8; self.trail += layer * self.keep                      # crisp points now, a fainter streak behind them
         lit = layer + self.trail; glow = cv2.GaussianBlur(lit, (0, 0), 5); lit = lit + marks
         img = (img - (lit + glow * 0.6)) if paper else (img + lit + glow * (0.6 + 0.5 * self.kick[i]))
@@ -577,7 +631,7 @@ class Video:
         hk = self.hook_text(); f = self.fit(hk, 64, 840)
         d.multiline_text((TX, SAFE_TOP + 66), hk, font=f, fill=txt, anchor='mm', align='center', spacing=12, **stroke)
         if info:
-            when = info[1].strftime('%d %b %Y  %H:%M:%S UTC') if self.scene != 'quakes' else info[1].strftime('%d %b %Y  %H:%M UTC')
+            when = info[1] if isinstance(info[1], str) else info[1].strftime('%d %b %Y  %H:%M:%S UTC' if self.scene in ('satellites', 'flights', 'iss') else '%d %b %Y  %H:%M UTC')
             d.text((TX, 1325), info[0], font=self.fit(info[0], 58, 840), fill=txt, anchor='mm', **stroke)
             d.text((TX, 1375), when.upper(), font=self.f_mono, fill=dim, anchor='mm', **stroke)
         if self.ring and float(np.clip((R - 500) / 300, 0, 1)) > 0.5 and self.ring_top:   # the city's name over its ring (under it, if the ISS is above)
@@ -585,17 +639,32 @@ class Video:
             y, anchor = ((bot + 12, 'mt') if ys and ys[0] < bot + 70 else (top - 14, 'ms'))      # its label sits above it
             if SAFE_TOP + 170 < y < SAFE_BOTTOM - 200: d.text((x, y), self.place, font=self.f_lab, fill=txt, anchor=anchor, **stroke)
         for x, y, s in labels:
-            if x is None: d.text((TX, 1418), s, font=self.fit(s, 36, 840), fill=tuple(pal['ink'][2]), anchor='mm', **stroke)
+            if x is None and isinstance(s, list):                                   # a key: [(words, which ink or None)], each part in its own colour
+                whole = ''.join(t for t, _ in s); f = self.fit(whole, 34, 840); cx = TX - d.textlength(whole, font=f) / 2
+                for t, c in s:
+                    d.text((cx, 1418), t, font=f, fill=dim if c is None else tuple(pal['ink'][c]), anchor='lm', **stroke); cx += d.textlength(t, font=f)
+            elif x is None: d.text((TX, 1418), s, font=self.fit(s, 36, 840), fill=tuple(pal['ink'][2]), anchor='mm', **stroke)
             else:
                 f = self.f_lab; tw = d.textlength(s, font=f); left = x + 46 + tw > W - 160      # flip to the left near the buttons
                 if y - 44 < SAFE_TOP + 150 or y > SAFE_BOTTOM - 140: continue                   # never over the words
                 if left: d.line([(x - 8, y - 8), (x - 40, y - 40)], fill=txt, width=2); d.text((x - 46, y - 44), s, font=f, fill=txt, anchor='rs', **stroke)
                 else: d.line([(x + 8, y - 8), (x + 40, y - 40)], fill=txt, width=2); d.text((x + 46, y - 44), s, font=f, fill=txt, anchor='ls', **stroke)
-        src = {'satellites': 'orbits: CelesTrak', 'flights': 'ADSB.lol (ODbL) at %s UTC, flown on by heading%s' % (self.taken.strftime('%H:%M'), ', ring %d km' % CITY_KM if self.ring else ''),
-               'quakes': 'data: USGS', 'iss': 'orbit: CelesTrak, propagated with SGP4'}[self.scene] + (' · map: NASA' if self.tex_night is not None else ' · map: Natural Earth')
+        src = self.src or {'satellites': 'orbits: CelesTrak', 'flights': 'ADSB.lol (ODbL) at %s UTC, flown on by heading%s' % (self.taken.strftime('%H:%M'), ', ring %d km' % CITY_KM if self.ring else ''),
+               'quakes': 'data: USGS%s' % (', ring %s km' % format(int(QUAKE_KM), ',') if self.ring else ''), 'iss': 'orbit: CelesTrak, propagated with SGP4'}[self.scene] + (' · map: NASA' if self.tex_night is not None else ' · map: Natural Earth')
         d.text((TX, 1455), self.credit, font=self.f_small, fill=dim, anchor='mm', **stroke)
-        d.text((TX, 1486), src, font=self.f_tiny, fill=dim, anchor='mm', **stroke)
+        d.text((TX, 1486), src, font=self.fit_small(src), fill=dim, anchor='mm', **stroke)
         return np.asarray(im)
+
+    def sun_at(self, when): return sun_dir(when)
+
+    def fit_small(self, text, maxw=840):
+        """The source line's face, a little smaller when the line is long."""
+        key = ('small', text)
+        if key not in self._fits:
+            f = self.f_tiny; size = getattr(f, 'size', 23)
+            while size > 17 and ImageDraw.Draw(Image.new('L', (1, 1))).textlength(text, font=f) > maxw: size -= 1; f = f.font_variant(size=size)
+            self._fits[key] = f
+        return self._fits[key]
 
     def fit(self, text, size, maxw):
         """The bold face at the largest size up to `size` whose widest line fits in maxw."""
@@ -608,9 +677,16 @@ class Video:
 
     def hook_text(self):
         """The opening line: on screen from frame 0 to the end, and true of this video's own data."""
+        own = getattr(self, 'hook_' + self.scene, None)
+        if own: return own()
         at = '%s, %s UTC' % (self.taken.strftime('%-d %b'), self.taken.strftime('%H:%M'))
         if self.scene == 'satellites':
-            return {'fact': 'every active satellite\n%s' % at, 'question': 'how crowded is\nlow Earth orbit?'}[self.hook]
+            if self.focus is not None:                                              # one group: its count is the answer
+                g = self.group; n = format(self.counts[self.focus], ',')
+                q = {'starlink': 'how many Starlink satellites\nare in orbit?', 'oneweb': 'how many OneWeb satellites\nare in orbit?',
+                     'nav': 'how many navigation satellites\nare up there?', 'geo': 'how many satellites sit\nin the geostationary belt?'}[g]
+                return {'fact': '%s %s satellites\n%s' % (n, FOCUS[g][1], at), 'question': q}[self.hook]
+            return {'fact': 'every active satellite\n%s' % at, 'question': ('how crowded is\nlow Earth orbit?', 'how many satellites\nare up there?')[self.ask]}[self.hook]
         if self.scene == 'flights':                                                 # ADSB.lol hears most planes, not all: "tracked"
             return '%s planes over %s,\n%s' % (format(self.count, ','), self.place, {'fact': 'tracked %s' % at,
                     'question': 'tracked at %s UTC. which ones?' % self.taken.strftime('%H:%M')}[self.hook])
@@ -618,18 +694,25 @@ class Video:
             over = 'crossed over' if self.ps['km'] < 250 else 'crossed the sky over'
             at = '%s UTC on %s' % (self.taken.strftime('%H:%M'), self.taken.strftime('%-d %b'))
             return {'fact': 'the ISS %s %s\nat %s' % (over, self.place, at), 'question': 'what crossed the sky over %s\nat %s?' % (self.place, at)}[self.hook]
+        if self.region != 'world':
+            n = '%d earthquake%s' % (self.total, '' if self.total == 1 else 's'); km = format(int(QUAKE_KM), ',')
+            return {'fact': '%s of M%s+ within\n%s km of %s in %d days' % (n, self.floor, km, self.region, self.days),
+                    'question': 'how often did the ground shake\nnear %s in %d days?' % (self.region, self.days)}[self.hook]
         if self.day:
             at = '%s, %s UTC' % (self.taken.strftime('%-d %b'), self.taken.strftime('%H:%M'))
-            return {'fact': '%d earthquakes of M2.5+\nin the 24 hours to %s' % (self.total, at),
+            return {'fact': '%d earthquakes of M%s+\nin the 24 hours to %s' % (self.total, self.floor, at),
                     'question': 'how often did the Earth shake\nin the 24 hours to %s?' % at}[self.hook]
         days = max(1, round((self.qt.max() - self.qt.min()) / 86400))
+        if self.floor != '2.5':
+            return {'fact': '%s earthquakes of M%s+\nin %d days' % (format(self.total, ','), self.floor, days),
+                    'question': 'how many big earthquakes\nin %d days? (M%s+)' % (days, self.floor)}[self.hook]
         return {'fact': '%d days of earthquakes\nin %d seconds' % (days, max(1, round(self.n / FPS))),
                 'question': 'how often does\nthe Earth shake?'}[self.hook]
 
     def render(self, out):
         if '--frames' in sys.argv:
             fs = [int(x) for x in sys.argv[sys.argv.index('--frames') + 1].split(',')]; want = set(fs); ims = []
-            for i in range(max(fs) + 1):
+            for i in (sorted(want) if os.environ.get('CQ_SHEET_FAST') else range(max(fs) + 1)):   # CQ_SHEET_FAST=1: only the frames asked for (no trails behind the points)
                 fr = self.frame(i)
                 if i in want: ims.append(Image.fromarray(fr).resize((360, 640)))
             sheet = Image.new('RGB', (360 * len(ims), 640))
@@ -651,7 +734,7 @@ class Video:
 
 
 import opener as _opener
-_opener.attach(Video, 'earth', lambda v: dict(scene=v.scene, count=v.total if v.scene in ('satellites', 'flights') else None, what={'satellites': 'active satellites', 'flights': 'airliners tracked'}.get(v.scene)))      # the `opener` knob: what moves in the first 1.2 s (studio/opener.py)
+_opener.attach(Video, 'earth', lambda v: dict(scene=v.scene, count=v.count if v.count is not None and v.what else v.total if v.scene == 'flights' else None, what=v.what or {'flights': 'airliners tracked'}.get(v.scene)))      # the `opener` knob: what moves in the first 1.2 s (studio/opener.py)
 _credit.attach(Video, 'earth')      # the `credit` knob: the song named on screen, small, at the end, both or not (studio/credit.py)
 
 if __name__ == '__main__':

@@ -6,7 +6,12 @@
     "satellites",
     "flights",
     "quakes",
-    "iss"
+    "iss",
+    "fires",
+    "aurora",
+    "fireballs",
+    "storms",
+    "daylight"
    ],
    "palette": [
     "blueprint",
