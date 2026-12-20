@@ -489,7 +489,7 @@ function enterBeat(i) {
   capEl.querySelector('.l1').textContent = B.cap[0]; capEl.querySelector('.l2').textContent = B.cap[1]; capEl.style.fontSize = (B.px || 70) + 'px';
   srcEl.textContent = B.src || ''; partEl.textContent = SPEC.series || ''; labEl.textContent = B.label || '';
   if (B.clock) { const m = /^(.*?)\s*·\s*(.*)$/.exec(B.clock); clockEl.querySelector('i').textContent = m ? m[1] : ''; clockEl.querySelector('b').textContent = m ? m[2] : B.clock; clockEl.querySelector('i').style.display = m ? '' : 'none'; }
-  statEl.querySelector('.big').textContent = B.big || ''; statEl.querySelector('.big').style.fontSize = (B.bigpx || 180) + 'px'; statEl.querySelector('.big').style.color = ACC; statEl.querySelector('.big').style.textShadow = `0 0 40px ${ACC}88, 0 6px 0 rgba(0,0,0,.35)`; statEl.querySelector('.sub').textContent = B.sub || '';
+  statEl.querySelector('.big').textContent = B.big || ''; statEl.querySelector('.big').style.fontSize = (B.bigpx || 180) + 'px'; statEl.querySelector('.big').style.color = '#' + ACCC.clone().lerp(new THREE.Color(0xffffff), .38).getHexString(); statEl.querySelector('.big').style.textShadow = `0 0 40px ${ACC}88, 0 6px 0 rgba(0,0,0,.35)`; statEl.querySelector('.sub').textContent = B.sub || '';
   metEl.innerHTML = (B.bars || []).map(([l, a, b_]) => `<div class="meter"><div class="ml"><span>${l}</span><span style="color:${ACC}">${b_ > a + .02 ? '↑' : b_ < a - .02 ? '↓' : '='}</span></div><div class="tr"><div class="fl" style="background:linear-gradient(90deg,${ACC}aa,${ACC})"></div></div></div>`).join('');
   endEl.querySelector('.nt').textContent = SPEC.next_title || B.cap[1];
   if (B.scene === 'room') roomSetup(B);
