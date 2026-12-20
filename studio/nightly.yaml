@@ -9,6 +9,11 @@ min_confidence: 0.8
 # Until a fresh library holds this many videos, the night makes enough to reach it (capped by first_fill_cap).
 first_fill: 14
 first_fill_cap: 16
+# 2026-12-20: the 12-20 run spent its whole 285-minute budget before it reached what.if.town, the notes pages, fourier,
+# eye.trick and others (nick_studio 57 min, nyc_daily 53, physics_sims 52, psy_station 51, and lowpoly_stories needs
+# ~2 h for its blox stories and one-take). These campaigns get a studio run of their own each night, side by side
+# (publish.yml starts studio.yml with campaign=<c> at 06:45, beside the plain nightly), so a slow page can't starve the rest.
+own_runner: [lowpoly_stories, nick_studio, nyc_daily, physics_sims, psy_station]
 targets:
   - campaign: retro_arcade     # studio/arcade3d_video.py: PS2-era game scenes (a getaway car chase, a life-sim kitchen fire) from the vendored
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
