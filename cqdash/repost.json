@@ -2,6 +2,18 @@
  "day": "2026-12-19",
  "posts": [
   {
+   "handle": "psychedelic.station",
+   "song": "Epilogue: Dismissal",
+   "style": "tripintro",
+   "what": "You take a huge hit / at grandma's funeral · mustard",
+   "posted": "2026-12-20T00:13:32.803889Z",
+   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-19/bc2c2cd4-c728-4cfe-a4d1-f21d0810fefc.mp4",
+   "score": 63.3,
+   "views": 333,
+   "shares": 7,
+   "saves": 1
+  },
+  {
    "handle": "tiny.code.loops",
    "song": "Epilogue: Dismissal",
    "style": "tinycode",
@@ -72,18 +84,6 @@
    "views": 1233,
    "shares": 1,
    "saves": 5
-  },
-  {
-   "handle": "psychedelic.station",
-   "song": "Epilogue: Dismissal",
-   "style": "tripintro",
-   "what": "You take a huge hit / at grandma's funeral · mustard",
-   "posted": "2026-12-20T00:13:32.803889Z",
-   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-19/bc2c2cd4-c728-4cfe-a4d1-f21d0810fefc.mp4",
-   "score": 37.9,
-   "views": 193,
-   "shares": 4,
-   "saves": 1
   },
   {
    "handle": "earth.data.live",
