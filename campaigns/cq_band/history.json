@@ -5675,6 +5675,41 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "6b27cbc55b5bae082e1e1c003ce0f157db5f3cf09884f323059a9b4ac285ffcd",
+      "timestamp": "2026-12-20T10:16:27.045661Z",
+      "item_id": "c64bd180-e799-4315-ab32-9a4d4f92f846",
+      "hook": "hook_19.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "pov: you found this on limewire in 2003\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "pov: you found this on limewire in 2003\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\n🎧 Notta Problem — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.63,
+        "anchor_y": 0.291,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
