@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T10:16:53.920428Z",
+  "generated_at": "2026-12-20T17:46:59.068360Z",
   "items": [
     {
       "id": "2267f71f-de6a-44dd-afce-60565981d6d0",
@@ -173,63 +173,6 @@
       "last_error": null
     },
     {
-      "id": "4ef0a053-18e6-4741-b567-0ffc883f0889",
-      "scheduled_for": "2026-12-15T21:25:00-05:00",
-      "rendered_at": "2026-12-16T00:35:46.716926Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-16/4ef0a053-18e6-4741-b567-0ffc883f0889.mp4",
-      "caption": "knowing it's the same colour doesn't switch it off\nconfetti illusion · color illusion · same color illusion · optical illusion\n🎧 Silver and Gold – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.434,
-        "anchor_y": 0.56,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "silver_and_gold",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Silver and Gold by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 5500,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-8050c887-48a6-4067-ad5c-97a82845f8e7",
-          "last_error": null,
-          "scheduled_for": "2026-12-20T12:37:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "knowing it's the same colour doesn't switch it off\nconfetti illusion · color illusion · same color illusion · optical illusion\n🎧 Silver and Gold – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Silver and Gold: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "cd2e1550-5283-4407-b221-93bd8a8362d0",
       "scheduled_for": "2026-12-16T19:13:00-05:00",
       "rendered_at": "2026-12-16T12:11:22.115216Z",
@@ -287,63 +230,6 @@
       "last_error": null
     },
     {
-      "id": "2ee4793a-ff55-488f-a90a-aeee29084750",
-      "scheduled_for": "2026-12-17T17:01:00-05:00",
-      "rendered_at": "2026-12-17T11:06:19.270575Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-17/2ee4793a-ff55-488f-a90a-aeee29084750.mp4",
-      "caption": "the colour around a thing changes the colour you see. not the colour it is\nbezold effect · color illusion · color assimilation · optical illusion\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
-      "title": null,
-      "parts": {
-        "hook": "hook_20.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.707,
-        "anchor_y": 0.615,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d488d3d7-c37d-49d0-bc16-855418c6d89e",
-          "last_error": null,
-          "scheduled_for": "2026-12-20T14:27:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the colour around a thing changes the colour you see. not the colour it is\nbezold effect · color illusion · color assimilation · optical illusion\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nlink in bio to stream Prologue: Before"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "33b1e28e-a024-425a-b517-140a5c10443c",
       "scheduled_for": "2026-12-17T19:13:00-05:00",
       "rendered_at": "2026-12-17T11:06:19.270575Z",
@@ -396,63 +282,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "4d5c03d8-6a0f-49c8-a5c0-fba52e8b6376",
-      "scheduled_for": "2026-12-18T12:37:00-05:00",
-      "rendered_at": "2026-12-18T13:00:24.732328Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-18/4d5c03d8-6a0f-49c8-a5c0-fba52e8b6376.mp4",
-      "caption": "stare long enough and your eyes start filling in what isn't there\n🎧 Suspended – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
-      "title": null,
-      "parts": {
-        "hook": "hook_12.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.558,
-        "anchor_y": 0.67,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "suspended",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Suspended by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-0020387c-195c-426f-8991-abb2ae6d3e60",
-          "last_error": null,
-          "scheduled_for": "2026-12-20T16:17:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "stare long enough and your eyes start filling in what isn't there\n🎧 Suspended – @close__quarters #illusion #opticalillusion #afterimage #perception #brain\n\nlink in bio to stream Suspended"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -841,6 +670,51 @@
           "scheduled_for": null
         }
       ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "969d1bb5-8e68-4f66-8c72-96c8ec85f8ec",
+      "scheduled_for": "2026-12-20T14:27:00-05:00",
+      "rendered_at": "2026-12-20T17:46:59.068360Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-20/969d1bb5-8e68-4f66-8c72-96c8ec85f8ec.mp4",
+      "caption": "measured off this video's own frame. same number both times\nmuller lyer illusion · geometric illusion · optical illusion · perception\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #perception #brain #geometry",
+      "title": null,
+      "parts": {
+        "hook": "hook_22.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.252,
+        "anchor_y": 0.672,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Prologue: Before · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 3500,
+      "posts": [],
       "captions": {},
       "titles": {},
       "status": "pending",

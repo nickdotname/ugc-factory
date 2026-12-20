@@ -2755,6 +2755,116 @@
     ]
    ],
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_glitch_635676.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "glitch",
+   "seed": 635676,
+   "window": [
+    88.75,
+    97.64
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "source": "space",
+    "mode": "full",
+    "accent": "none",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "main": "mosh",
+    "opener": "none",
+    "credit": "both",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.58
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "commons:File:Gemini XII Mission (1966).webm",
+    "nasa:Ultimate Saturn V Launch w Enhanced Sound",
+    "nasa:jsc2022m000172_Earth_in_4K_Expedition_65_Edition"
+   ],
+   "segments": [
+    [
+     "commons:File:Gemini XII Mission (1966).webm",
+     1020.8,
+     1024.13
+    ],
+    [
+     "nasa:Ultimate Saturn V Launch w Enhanced Sound",
+     37.77,
+     40.73
+    ],
+    [
+     "nasa:jsc2022m000172_Earth_in_4K_Expedition_65_Edition",
+     1983.93,
+     1986.9
+    ]
+   ],
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "full_ride",
+   "file": "full-ride_s02_glitch_205239.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "glitch",
+   "seed": 205239,
+   "window": [
+    33.59,
+    41.23
+   ],
+   "plan": null,
+   "knobs": {
+    "source": "space",
+    "mode": "transition",
+    "accent": "none",
+    "tone": "natural",
+    "pace": "2",
+    "label": "rec",
+    "opener": "progress",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.65,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "nasa:Olympics on the International Space Station"
+   ],
+   "segments": [
+    [
+     "nasa:Olympics on the International Space Station",
+     89.23,
+     93.03
+    ],
+    [
+     "nasa:Olympics on the International Space Station",
+     89.5,
+     93.6
+    ]
+   ],
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -2762,6 +2872,7 @@
    "source": {
     "space": 3.0,
     "rocket": 2.0,
+    "nyc": 2.0,
     "band": 1.0
    },
    "mode": {
@@ -2804,6 +2915,7 @@
    "source": [
     "space",
     "rocket",
+    "nyc",
     "band"
    ],
    "mode": [

@@ -8580,6 +8580,173 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_tripintro_562227.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "tripintro",
+   "seed": 562227,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "t0": 94.33,
+    "t1": 116.83,
+    "trial": true
+   },
+   "knobs": {
+    "place": "home",
+    "plot": "breathing",
+    "message": "You hear colours / Fun: maxed out",
+    "wallpaper": "mustard",
+    "flavor": "tunnel",
+    "angle": "close",
+    "duo": "santa",
+    "talk": "on",
+    "voice": "on",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_tripintro_362316.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "tripintro",
+   "seed": 362316,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "t0": 0.36,
+    "t1": 15.36
+   },
+   "knobs": {
+    "place": "home",
+    "plot": "breathing",
+    "message": "The walls breathe / just a little",
+    "wallpaper": "teal",
+    "flavor": "mandala",
+    "angle": "game",
+    "duo": "santa",
+    "talk": "on",
+    "voice": "off",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_tripintro_566932.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "tripintro",
+   "seed": 566932,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": {
+    "t0": 150.76,
+    "t1": 173.26,
+    "trial": true
+   },
+   "knobs": {
+    "place": "classroom",
+    "plot": "attendance",
+    "message": "Pop quiz: NOW / reality: optional",
+    "wallpaper": "sky",
+    "flavor": "tunnel",
+    "angle": "low",
+    "entities": "place",
+    "duo": "none",
+    "talk": "on",
+    "voice": "on",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_harmo_342351.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "harmo",
+   "seed": 342351,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "caption": "a harmonograph, three swings a beat",
+    "freqs": [
+     0.75691,
+     0.75691,
+     0.74974,
+     0.72821
+    ],
+    "phases": [
+     0.0,
+     0.826,
+     1.571,
+     2.397
+    ],
+    "damping": 0.005127,
+    "seconds": 13.7
+   },
+   "knobs": {
+    "ratio": "1:1",
+    "palette": "sunset",
+    "credit": "persistent",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -8820,7 +8987,10 @@
     "Ego: deleted / vibes: immaculate",
     "You take a huge hit / at grandma's funeral",
     "Mood: Inappropriate / grandma: awake?",
-    "Respect -100 / vibes +100"
+    "Respect -100 / vibes +100",
+    "You take a huge hit / before the math test",
+    "Focus -100 / the board is breathing",
+    "Pop quiz: NOW / reality: optional"
    ],
    "wallpaper": [
     "teal",
@@ -8858,6 +9028,14 @@
    "entities": [
     "place",
     "jesters"
+   ],
+   "plot": [
+    "breathing",
+    "doorbell",
+    "mirror",
+    "question14",
+    "slides",
+    "attendance"
    ]
   }
  },
@@ -9125,9 +9303,9 @@
     "home"
    ],
    "message": [
-    "You take a huge hit / at grandma's funeral",
-    "Mood: Inappropriate / grandma: awake?",
-    "Respect -100 / vibes +100"
+    "You take a huge hit / before the math test",
+    "Focus -100 / the board is breathing",
+    "Pop quiz: NOW / reality: optional"
    ],
    "wallpaper": [
     "teal",
@@ -9165,6 +9343,11 @@
    "entities": [
     "place",
     "jesters"
+   ],
+   "plot": [
+    "question14",
+    "slides",
+    "attendance"
    ]
   }
  }

@@ -343,6 +343,44 @@ def eye_light(cam_p, target, power=2.0):
     return PC.area(tuple(Vector(cam_p) + Vector((0.15, 0.0, 0.25))), tuple(target), power, (1, 0.96, 0.9), 0.25)
 
 
+# ------------------------------------------------------------------------------------------------ variation
+# 2026-12-19, Dylan: "content that's different everyday". Every moment draws its picture from a few axes: the camera
+# (another side or height), the hour or weather where the place allows, how many people, and what they wear.
+# `turn` (how many times the page has shown this moment, counted by studio/postcard_plan.py from recipes.json) walks
+# the camera and the hour in order, so two showings in a row never share them; without it the seed rolls them. Clothes
+# always come from the seed. A knob named like the axis (`cam`, `time`, ...) forces it. What was drawn goes to
+# shot.json (`variant`).
+WEAR = [(170, 60, 50), (60, 70, 90), (240, 240, 236), (40, 60, 100), (150, 110, 60), (52, 70, 58), (200, 190, 160), (120, 30, 40), (36, 38, 44),
+        (230, 170, 60), (110, 140, 170), (200, 120, 140), (90, 110, 80), (220, 200, 205), (30, 90, 110), (150, 150, 155)]
+CAPS = [(20, 22, 28), (140, 30, 30), (24, 30, 60), (230, 228, 220), (30, 70, 50), (90, 60, 30)]
+
+
+def vary(k, name, opts, step=1):
+    """The option of axis `name` for this render: a forced knob, else the page's turn (in order), else the seed."""
+    v = k.get(name)
+    if v not in opts:
+        if k.get('turn') is not None: v = opts[(int(k['turn']) * step) % len(opts)]
+        elif k.get('seed') is not None: v = random.Random('%s/%s' % (k['seed'], name)).choice(opts)
+        else: v = opts[0]
+    k.setdefault('variant', {})[name] = v; return v
+
+
+def wear(k, slot, base, pal=None):
+    """A piece of clothing's colour: the seed's pick from the wardrobe (the built colour without a seed)."""
+    if k.get('seed') is None or k.get('wardrobe') == 'base': return base
+    return random.Random('%s/wear/%s' % (k['seed'], slot)).choice(pal or WEAR)
+
+
+def cams_of(S, k, cam, shots, dur=None, focus=None, drift=0.006):
+    """Register a moment's cameras (name -> (p0, p1, l0, l1, lens[, focus])) and make the drawn one 'a', the one
+    rendered. Every camera stays reachable by its own name (`--cam`), for frame checks."""
+    name = vary(k, 'cam', list(shots))
+    for n, c in shots.items():
+        p0, p1, l0, l1, lens = c[:5]; fo = c[5] if len(c) > 5 else focus
+        S.cams[n] = move(cam, p0, p1, l0, l1, focus=fo, lens=lens, dur=dur or S.dur, drift=drift, seed=3 + len(S.cams))
+    S.cams['a'] = S.cams[name]; return name
+
+
 # ------------------------------------------------------------------------------------------------ the moments
 MOMENTS = {}
 
@@ -361,7 +399,7 @@ def pizza(k):
     S = Shot(dur=k.get('dur', 2.8))
     c = dict(name='kid', male=1, age=19, skin='brown', weight=0.42, hair='short', hairc=(14, 12, 10), top='tank', topc=(40, 40, 46),
              legs='jeans', legc=(40, 50, 80), shoes='sneaker', beard=False, eyec=(50, 34, 22), dressed=True)
-    h = HR.person(c, 'kid'); HR.garment(h, 'hoodie', (52, 70, 58), sleeve='long'); PC.cap(h, (20, 22, 28))
+    h = HR.person(c, 'kid'); HR.garment(h, 'hoodie', wear(k, 'kid', (52, 70, 58)), sleeve='long'); PC.cap(h, wear(k, 'kidcap', (20, 22, 28), CAPS))
     h.rig.rotation_euler = (0, 0, math.radians(-14))
     bpy.context.view_layer.update()
     R = A.Hand(h, 'R', grip='fold'); Lh = A.Hand(h, 'L', grip='plate')
@@ -454,7 +492,10 @@ def pizza(k):
     p0 = face + fwd * 1.5 - side * 0.12 - V(0, 0, 0.1); p1 = face + fwd * 1.36 - side * 0.1 - V(0, 0, 0.095)
     look = face - V(0, 0, 0.2) + side * 0.13 + fwd * 0.05                   # chest up: the face, the hand and the slice
     PC.area(tuple(face + fwd * 0.9 - V(0, 0, 0.55)), tuple(face), 38, (1.0, 0.8, 0.6), 0.9)      # bounce off the counter: eyes under the brim
-    S.cams['a'] = move(cam, p0, p1, look, look + V(0, 0, 0.01), focus=lambda t: face_of(h) + fwd * 0.06, dur=S.dur)
+    cams_of(S, k, cam, {'counter': (face + fwd * 2.3 + side * 0.8 - V(0, 0, 0.12), face + fwd * 2.15 + side * 0.75 - V(0, 0, 0.12), face - V(0, 0, 0.22) + side * 0.05, face - V(0, 0, 0.21) + side * 0.05, 34),   # 2026-12-19: back from the bite (the close-up showed the slice edge-on): him, the pies, the counterman
+                        'side': (face + fwd * 1.5 - side * 1.25 - V(0, 0, 0.05), face + fwd * 1.4 - side * 1.15 - V(0, 0, 0.05), face - V(0, 0, 0.14) + fwd * 0.1, face - V(0, 0, 0.13) + fwd * 0.1, 38),
+                        },                                                      # (the old close-up showed the slice edge-on: out)
+            focus=lambda t: face_of(h) + fwd * 0.06)
     def hand_cam(t):                                                            # a check camera: the hand, the slice and the mouth from the side
         p = face_of(h) + side * 0.55 + fwd * 0.35 - V(0, 0, 0.08); l = mouth_of(h) + fwd * 0.12
         cam.location = p; cam.rotation_quaternion = (l - p).to_track_quat('-Z', 'Y'); cam.data.dof.focus_distance = (l - p).length
@@ -473,7 +514,7 @@ def coffee(k):
     S = Shot(dur=k.get('dur', 2.8))
     c = dict(name='regular', male=1, age=58, skin='olive', weight=0.62, hair='short', hairc=(52, 48, 46), top='tank', topc=(142, 150, 120),
              legs='slacks', legc=(48, 46, 50), shoes='leather', beard=True, eyec=(70, 48, 30), dressed=True)
-    h = HR.person(c, 'regular'); HR.garment(h, 'shirt', (92, 112, 140), sleeve='short'); PC.glasses(h)
+    h = HR.person(c, 'regular'); HR.garment(h, 'shirt', wear(k, 'regular', (92, 112, 140)), sleeve='short'); PC.glasses(h)
     h.rig.rotation_euler = (0, 0, math.radians(18)); bpy.context.view_layer.update()
     R = A.Hand(h, 'R', grip='cup'); Lh = A.Hand(h, 'L', grip='flat')
     S.hero(h)
@@ -535,7 +576,7 @@ def coffee(k):
         PC.quad((x0, -3.79, 2.62), (x0 + 0.98, -3.79, 2.62), (x0 + 0.98, -3.79, 2.9), (x0, -3.79, 2.9), PC.mat('sign%d' % kk, tex=PC.sign_tex(txt, fg, bg), rough=0.5, emit_k=0.9),
                 uv=((1, 0), (0, 0), (0, 1), (1, 1)), name='sign')
     clerk = extra(dict(age=33, skin='brown', weight=0.48, hair='short', hairc=(16, 14, 12), beard=True), 'clerk', (-1.3, ry - 0.75, 0.0), heading=math.radians(-8), top='tee', topc=(36, 38, 44))
-    custm = extra(dict(male=0, age=40, skin='dark', weight=0.6, hair='bun', hairc=(14, 12, 10)), 'custw', (-1.05, ry + 0.95, 0.0), heading=math.radians(195), top='hoodie', topc=(150, 110, 70), sleeve='long')
+    custm = extra(dict(male=0, age=40, skin='dark', weight=0.6, hair='bun', hairc=(14, 12, 10)), 'custw', (-1.05, ry + 0.95, 0.0), heading=math.radians(195), top='hoodie', topc=wear(k, 'custw', (150, 110, 70)), sleeve='long')
     bagR = A.Hand(clerk, 'R', grip='pinch'); bagL = A.Hand(clerk, 'L', grip='flat'); wR = A.Hand(custm, 'R', grip='relax')
     bag = PC.box((-0.09, -0.06, -0.2), (0.09, 0.06, 0.02), PC.mat('bag', color=(0.62, 0.48, 0.3), rough=0.9), name='bag')
     S.hero(clerk); S.hero(custm)
@@ -559,7 +600,9 @@ def coffee(k):
     face = face_of(h)
     p0 = face + fwd * 1.3 - side * 0.5 - V(0, 0, 0.08); p1 = face + fwd * 1.15 - side * 0.45 - V(0, 0, 0.08)
     look = face - V(0, 0, 0.24) - side * 0.05
-    S.cams['a'] = move(cam, p0, p1, look, look + V(0, 0, 0.01), focus=lambda t: face_of(h) + fwd * 0.06, dur=S.dur)
+    cams_of(S, k, cam, {'near': (p0, p1, look, look + V(0, 0, 0.01), 40),
+                        'shop': (face + fwd * 1.75 + side * 0.62 - V(0, 0, 0.06), face + fwd * 1.6 + side * 0.58 - V(0, 0, 0.06), face - V(0, 0, 0.1) - side * 0.22, face - V(0, 0, 0.09) - side * 0.22, 34)},   # from his other side, a step back: him, the shelves, the woman at the counter
+            focus=lambda t: face_of(h) + fwd * 0.06)
     eye_light(p0, head, 2.5)
     S.caption = 'the first coffee on Myrtle'
     return S
@@ -668,7 +711,8 @@ def dominoes(k):
     """Dusk on St. Nicholas Av: four men at a card table on the sidewalk under the street lamp; one slaps his tile down
     with a crack, the tiles jump, the man across throws his head back laughing; the bodega and the farmacia lit behind,
     people passing, the sky going from orange to blue."""
-    sc = PC.setup(k.get('samples', 24)); sky(k.get('time', 'dusk'), 1.0, sun_az=250); sc.view_settings.exposure = 0.4
+    hour = vary(k, 'time', ['dusk', 'golden', 'night'])
+    sc = PC.setup(k.get('samples', 24)); sky(hour, 1.0, sun_az=250); sc.view_settings.exposure = {'dusk': 0.4, 'golden': 0.0, 'night': 0.7}[hour]
     S = Shot(dur=k.get('dur', 2.8))
     tz = 0.76 + 0.15
     for lx in (-0.4, 0.4):
@@ -681,7 +725,7 @@ def dominoes(k):
         x = -0.36 + i * 0.075; o = PC.box((-0.035, -0.018, 0), (0.035, 0.018, 0.009), tile_m, name='dtile'); o.location = (x, 0.02 * math.sin(i), tz); o.rotation_euler = (0, 0, rs.uniform(-0.05, 0.05) + (math.pi / 2 if i in (0, 8) else 0)); tiles_.append(o)
     cast = [dict(age=64, skin='tan', weight=0.62, hair='short', hairc=(200, 196, 190), beard=True), dict(age=52, skin='brown', weight=0.7, hair='short', hairc=(22, 20, 18), beard=True),
             dict(age=58, skin='olive', weight=0.5, hair='short', hairc=(120, 116, 110)), dict(age=45, skin='dark', weight=0.55, hair='short', hairc=(14, 12, 10), beard=True)]
-    tops = [('shirt', (200, 190, 160)), ('tee', (190, 40, 40)), ('shirt', (110, 140, 170)), ('tee', (240, 240, 236))]
+    tops = [('shirt', wear(k, 'dom0', (200, 190, 160))), ('tee', wear(k, 'dom1', (190, 40, 40))), ('shirt', wear(k, 'dom2', (110, 140, 170))), ('tee', wear(k, 'dom3', (240, 240, 236)))]
     men = []
     for i, (ang, c) in enumerate(zip((0, 90, 180, 270), cast)):
         a = math.radians(ang); px, py = 0.72 * math.sin(a), -0.72 * math.cos(a)
@@ -753,8 +797,9 @@ def dominoes(k):
         A.walker(pas[1], (8, 7.6, 0.15), (-8, 7.6, 0.15), t, wc[3], off=3.0)
     S.on(walkers)
     cam = camera_rig(lens=22, fstop=5.0)
-    p0 = V(-1.7, -2.75, 1.3); p1 = V(-1.5, -2.45, 1.27)                        # from the deli's door, out to the street and the sky
-    S.cams['a'] = move(cam, p0, p1, V(0.5, 2.0, 2.15), V(0.5, 2.0, 2.1), focus=V(0.1, 0.1, 1.0), dur=S.dur)
+    cams_of(S, k, cam, {'door': (V(-1.7, -2.75, 1.3), V(-1.5, -2.45, 1.27), V(0.5, 2.0, 2.15), V(0.5, 2.0, 2.1), 22),        # from the deli's door, out to the street and the sky
+                        'kerb': (V(2.1, 2.3, 1.25), V(1.85, 2.1, 1.25), V(-0.2, -1.2, 1.25), V(-0.2, -1.2, 1.22), 24)},        # from the kerb, back at the table and the deli's window
+            focus=V(0.1, 0.1, 1.0))
     S.caption = 'dominoes on St. Nicholas Av'
     return S
 
@@ -862,17 +907,20 @@ def train7(k):
     gold across the rooftops."""
     sc = PC.setup(k.get('samples', 24)); sc.view_settings.exposure = 0.0
     S = Shot(dur=k.get('dur', 2.8))
-    w = bpy.data.worlds.new('w'); w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (0.9, 0.55, 0.3, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 0.6; sc.world = w
-    L_, W_, H_ = subway_car(night=False)
-    scroll = outside_scroll(W_ / 2 + 2.5, -30, 30, -1.0, 5.0, skyline_img('sunset'), speed=0.55, emit=1.6, name='outR')
-    scroll2 = outside_scroll(-W_ / 2 - 2.5, 30, -30, -1.0, 5.0, skyline_img('sunset', seed=9), speed=-0.55, emit=1.2, name='outL')
-    sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 6.0; sun.color = (1.0, 0.62, 0.32); sun.angle = math.radians(1.0)
+    hour = vary(k, 'time', ['sunset', 'day', 'dusk'])                         # the hour out of the windows: gold, a white noon, the blue after
+    wcol, wk, scol, sk, em = {'sunset': ((0.9, 0.55, 0.3), 0.6, (1.0, 0.62, 0.32), 6.0, 1.6), 'day': ((0.75, 0.85, 1.0), 0.9, (1.0, 0.96, 0.9), 5.0, 2.2),
+                              'dusk': ((0.35, 0.3, 0.55), 0.45, (1.0, 0.5, 0.45), 1.6, 1.3)}[hour]
+    w = bpy.data.worlds.new('w'); w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (*wcol, 1); w.node_tree.nodes['Background'].inputs[1].default_value = wk; sc.world = w
+    L_, W_, H_ = subway_car(night=hour == 'dusk')
+    scroll = outside_scroll(W_ / 2 + 2.5, -30, 30, -1.0, 5.0, skyline_img(hour), speed=0.55, emit=em, name='outR')
+    scroll2 = outside_scroll(-W_ / 2 - 2.5, 30, -30, -1.0, 5.0, skyline_img(hour, seed=9), speed=-0.55, emit=em * 0.75, name='outL')
+    sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = sk; sun.color = scol; sun.angle = math.radians(1.0)
     so = bpy.data.objects.new('sun', sun); sc.collection.objects.link(so); so.rotation_euler = (math.radians(78), 0, math.radians(200))
     S.on(lambda t: (scroll(t), scroll2(t), setattr(so, 'rotation_euler', (math.radians(78), 0, math.radians(200 + 6 * math.sin(t * 0.9))))))
     yR = W_ / 2 - 0.3
-    wman = seated(dict(male=0, age=31, skin='tan', hair='long', hairc=(40, 26, 18), weight=0.45), 'rider1', (0.2, yR, 0.0), math.pi, seat=0.45, top='hoodie', topc=(170, 60, 50), sleeve='long')
-    sleeper = seated(dict(age=46, skin='brown', hair='short', hairc=(20, 18, 16), weight=0.6, beard=True), 'rider2', (1.15, yR, 0.0), math.pi, seat=0.45, top='shirt', topc=(60, 70, 90))
-    kid = extra(dict(age=15, skin='olive', weight=0.4, hair='short', hairc=(16, 14, 12)), 'kid7', (2.25, 0.25, 0.0), heading=math.radians(120), top='tee', topc=(240, 240, 236))
+    wman = seated(dict(male=0, age=31, skin='tan', hair='long', hairc=(40, 26, 18), weight=0.45), 'rider1', (0.2, yR, 0.0), math.pi, seat=0.45, top='hoodie', topc=wear(k, 'rider1', (170, 60, 50)), sleeve='long')
+    sleeper = seated(dict(age=46, skin='brown', hair='short', hairc=(20, 18, 16), weight=0.6, beard=True), 'rider2', (1.15, yR, 0.0), math.pi, seat=0.45, top='shirt', topc=wear(k, 'rider2', (60, 70, 90)))
+    kid = extra(dict(age=15, skin='olive', weight=0.4, hair='short', hairc=(16, 14, 12)), 'kid7', (2.25, 0.25, 0.0), heading=math.radians(120), top='tee', topc=wear(k, 'kid7', (240, 240, 236)))
     kid.rig.scale = (0.94,) * 3
     for hh in (wman, sleeper): relax(hh, 0.6)
     kR = A.Hand(kid, 'R', grip='rod'); kL = A.Hand(kid, 'L', grip='relax')
@@ -894,7 +942,9 @@ def train7(k):
         for hh in (wman, sleeper): hh.rig.location.z = hh.rig.location.z  # (seated: they ride the car)
     S.on(act_)
     cam = camera_rig(lens=30, fstop=4.0)
-    S.cams['a'] = move(cam, V(-1.9, -0.35, 1.3), V(-1.6, -0.3, 1.28), V(1.0, 0.75, 1.05), V(1.0, 0.75, 1.03), focus=V(0.4, 1.1, 1.0), dur=S.dur, drift=0.008, seed=4)
+    cams_of(S, k, cam, {'aisle': (V(-1.9, -0.35, 1.3), V(-1.6, -0.3, 1.28), V(1.0, 0.75, 1.05), V(1.0, 0.75, 1.03), 30),
+                        'across': (V(0.2, -1.05, 1.0), V(0.45, -1.05, 1.0), V(0.7, 1.4, 1.12), V(0.75, 1.4, 1.12), 22)},      # from the bench opposite: the two riders against the windows
+            focus=V(0.4, 1.1, 1.0), drift=0.008)
     S.caption = 'the 7 over Roosevelt Av'
     return S
 
@@ -909,11 +959,11 @@ def busker(k):
     sc1 = outside_scroll(W_ / 2 + 0.8, -30, 30, -1.0, 4.0, skyline_img('tunnel'), speed=2.8, emit=2.0, name='tunR')
     sc2 = outside_scroll(-W_ / 2 - 0.8, 30, -30, -1.0, 4.0, skyline_img('tunnel'), speed=-2.8, emit=2.0, name='tunL')
     S.on(lambda t: (sc1(t), sc2(t)))
-    bus = extra(dict(age=27, skin='dark', hair='short', hairc=(12, 10, 10), weight=0.48, beard=True), 'busk', (0.3, 0.1, 0.0), heading=facing((0.3, 0.1, 0), (-2.6, -0.6, 0)) + 0.35, top='hoodie', topc=(110, 84, 60), sleeve='long', cap_=(140, 30, 30))
+    bus = extra(dict(age=27, skin='dark', hair='short', hairc=(12, 10, 10), weight=0.48, beard=True), 'busk', (0.3, 0.1, 0.0), heading=facing((0.3, 0.1, 0), (-2.6, -0.6, 0)) + 0.35, top='hoodie', topc=wear(k, 'busk', (110, 84, 60)), sleeve='long', cap_=wear(k, 'buskcap', (140, 30, 30), CAPS))
     gR = A.Hand(bus, 'R', grip='relax'); gL = A.Hand(bus, 'L', grip='rod')
     gtr = _guitar()
     yR = W_ / 2 - 0.3
-    lis = seated(dict(male=0, age=38, skin='light', hair='bun', hairc=(150, 100, 60)), 'lis', (2.2, -yR, 0.0), 0.0, seat=0.45, top='hoodie', topc=(40, 60, 100), sleeve='long')
+    lis = seated(dict(male=0, age=38, skin='light', hair='bun', hairc=(150, 100, 60)), 'lis', (2.2, -yR, 0.0), 0.0, seat=0.45, top='hoodie', topc=wear(k, 'lis', (40, 60, 100)), sleeve='long')
     slp = seated(dict(age=55, skin='tan', hair='short', hairc=(90, 86, 80), weight=0.72, beard=True), 'slp', (-1.2, yR, 0.0), math.pi, seat=0.45, top='shirt', topc=(150, 110, 60))
     relax(lis, 0.6); relax(slp, 0.6)
     for hh in (bus, lis, slp): S.hero(hh)
@@ -935,7 +985,10 @@ def busker(k):
         A.live(slp, t, seed=43, head=0.2, look=(0.2, -0.45)); slp.lids = 1.0
     S.on(act_)
     cam = camera_rig(lens=32, fstop=3.5)
-    S.cams['a'] = move(cam, V(-2.8, -0.8, 1.4), V(-2.5, -0.7, 1.4), V(0.4, 0.2, 1.3), V(0.4, 0.2, 1.28), focus=V(0.3, 0.1, 1.35), dur=S.dur, drift=0.01, seed=6)
+    cams_of(S, k, cam, {'aisle': (V(-2.8, -0.8, 1.4), V(-2.5, -0.7, 1.4), V(0.4, 0.2, 1.3), V(0.4, 0.2, 1.28), 32),
+                        'low': (V(-1.9, 0.75, 0.82), V(-1.7, 0.7, 0.84), V(0.3, 0.05, 1.3), V(0.3, 0.05, 1.3), 26),             # from a seat, looking up at him
+                        'listener': (V(-2.6, 0.55, 1.5), V(-2.35, 0.5, 1.48), V(1.1, -0.45, 1.1), V(1.1, -0.45, 1.1), 38)},     # past his shoulder to the woman smiling
+            focus=V(0.3, 0.1, 1.35), drift=0.01)
     S.caption = 'the A train at 1am'
     return S
 
@@ -980,11 +1033,14 @@ def rooftop(k):
     sky_city(0, 700, dist=40, n=46, seed=5, lit=0.55, h=(50, 200), width=900, face=1)
     for i in range(10): building(-60 + i * 12, -50 + i * 12, 40, -12 + random.Random(i).uniform(8, 14), 'tenement2', 200 + i, lit=0.4, face='+y', emit=1.8)
     bursts = [(V(-40, 520, 170), 0.15, (1.0, 0.25, 0.2)), (V(60, 560, 210), 0.9, (1.0, 0.85, 0.5)), (V(-5, 480, 140), 1.55, (0.85, 0.9, 1.0)), (V(100, 600, 180), 2.1, (1.0, 0.3, 0.6))]
+    if k.get('seed') is not None:                                              # each night's show is its own: where, when and what colour
+        rb = random.Random('%s/bursts' % k['seed']); cols = [(1.0, 0.25, 0.2), (1.0, 0.85, 0.5), (0.85, 0.9, 1.0), (1.0, 0.3, 0.6), (0.4, 1.0, 0.5), (0.5, 0.6, 1.0), (1.0, 0.55, 0.15)]
+        bursts = [(V(rb.uniform(-60, 80), rb.uniform(470, 600), rb.uniform(130, 215)), t_ + rb.uniform(-0.12, 0.12), rb.choice(cols)) for t_ in (0.15, 0.7, 1.25, 1.75, 2.2)[:rb.choice((4, 5))]]
     sparks = _fireworks(bursts)
     S.on(sparks)
-    ppl = [extra(dict(age=26, skin='light', hair='short', hairc=(160, 110, 60)), 'r1', (-0.6, 1.55, 0), heading=math.radians(-12), top='tee', topc=(30, 40, 90)),
-           extra(dict(age=25, male=0, skin='brown', hair='bun', hairc=(14, 12, 10)), 'r2', (0.05, 1.6, 0), heading=math.radians(28), top='tee', topc=(240, 240, 236)),
-           extra(dict(age=29, skin='olive', hair='short', hairc=(16, 14, 12), beard=True), 'r3', (0.85, 1.4, 0), heading=math.radians(8), top='hoodie', topc=(120, 30, 30), sleeve='long', cap_=(20, 20, 24))]
+    ppl = [extra(dict(age=26, skin='light', hair='short', hairc=(160, 110, 60)), 'r1', (-0.6, 1.55, 0), heading=math.radians(-12), top='tee', topc=wear(k, 'r1', (30, 40, 90))),
+           extra(dict(age=25, male=0, skin='brown', hair='bun', hairc=(14, 12, 10)), 'r2', (0.05, 1.6, 0), heading=math.radians(28), top='tee', topc=wear(k, 'r2', (240, 240, 236))),
+           extra(dict(age=29, skin='olive', hair='short', hairc=(16, 14, 12), beard=True), 'r3', (0.85, 1.4, 0), heading=math.radians(8), top='hoodie', topc=wear(k, 'r3', (120, 30, 30)), sleeve='long', cap_=wear(k, 'r3cap', (20, 20, 24), CAPS))]
     relax(ppl[0]); relax(ppl[1], 0.8)
     pR = A.Hand(ppl[2], 'R', grip='phone'); pL = A.Hand(ppl[2], 'L', grip='relax')
     phone = PC.box((-0.035, -0.075, -0.004), (0.035, 0.075, 0.004), PC.mat('phone', color=(0.02, 0.02, 0.025), rough=0.2), name='phone')
@@ -999,7 +1055,9 @@ def rooftop(k):
         A.add(ppl[0], 'upperarm01.L', dx=0.0)
     S.on(act_)
     cam = camera_rig(lens=26, fstop=5.6)
-    S.cams['a'] = move(cam, V(-1.4, -1.6, 1.05), V(-1.25, -1.2, 1.05), V(0.3, 6, 3.2), V(0.3, 6, 3.4), focus=V(0.1, 1.5, 1.5), dur=S.dur, drift=0.006, seed=7)
+    cams_of(S, k, cam, {'left': (V(-1.4, -1.6, 1.05), V(-1.25, -1.2, 1.05), V(0.3, 6, 3.2), V(0.3, 6, 3.4), 26),
+                        'close': (V(0.25, -0.35, 1.5), V(0.25, -0.1, 1.5), V(0.2, 6, 3.0), V(0.2, 6, 3.3), 35)},               # right behind their shoulders: heads against the bursts
+            focus=V(0.1, 1.5, 1.5))
     S.caption = 'the 4th from a roof in Greenpoint'
     return S
 
@@ -1035,7 +1093,44 @@ def _fireworks(bursts, n=70):
     return f
 
 
-def spray(origin, dirn, n=260, seed=1, speed=7.0, spread=0.12, col=(0.85, 0.92, 1.0), life=0.9):
+def steam_volume(at, r0=0.3, r1=3.0, h=9.0, dens=2.6, col=(1.0, 0.93, 0.86), lean=1.5, seed=1, axis=(0, 0, 1), rise=1.6, scale=0.55):
+    """A plume of steam as a real volume: a widening cone leaning downwind, its density a noise that rises and thins
+    out towards the top and the rim. Lit by whatever is around (street lamps, headlights). Returns f(t)."""
+    o = PC.cylinder((0, 0, 0), r0, h, None, n=20, r2=r1, name='plume')           # built along +z, then turned to `axis` (a jet of spray is the same cloud lying down)
+    for v in o.data.vertices: v.co.x += lean * (v.co.z / h) ** 1.5
+    o.location = at; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(Vector(axis).normalized())
+    m = bpy.data.materials.new('plume'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = nt.nodes.new; L = nt.links.new
+    out = N('ShaderNodeOutputMaterial'); tc = N('ShaderNodeTexCoord'); mp = N('ShaderNodeMapping'); L(tc.outputs['Object'], mp.inputs['Vector'])
+    nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = scale; nz.inputs['Detail'].default_value = 5.0; nz.inputs['Roughness'].default_value = 0.6; L(mp.outputs['Vector'], nz.inputs['Vector'])
+    cr = N('ShaderNodeMapRange'); cr.inputs['From Min'].default_value = 0.42; cr.inputs['From Max'].default_value = 0.7; L(nz.outputs['Fac'], cr.inputs['Value'])
+    sep = N('ShaderNodeSeparateXYZ'); L(tc.outputs['Generated'], sep.inputs['Vector'])
+    fz = N('ShaderNodeMapRange'); fz.inputs['From Min'].default_value = 1.0; fz.inputs['From Max'].default_value = 0.25; L(sep.outputs['Z'], fz.inputs['Value'])   # thins out upward
+    foot = N('ShaderNodeMapRange'); foot.inputs['From Min'].default_value = 0.0; foot.inputs['From Max'].default_value = 0.12; foot.inputs['To Min'].default_value = 3.0; foot.inputs['To Max'].default_value = 0.0; L(sep.outputs['Z'], foot.inputs['Value'])   # thick and solid right at the pipe
+    a1 = N('ShaderNodeMath'); a1.operation = 'MULTIPLY'; L(cr.outputs['Result'], a1.inputs[0]); L(fz.outputs['Result'], a1.inputs[1])
+    a2 = N('ShaderNodeMath'); a2.operation = 'ADD'; L(a1.outputs[0], a2.inputs[0]); L(foot.outputs['Result'], a2.inputs[1])
+    # 2026-12-19: soft all round. The distance from the plume's (leaning) axis over its radius at that height, faded
+    # from half way out to the mesh: without it the cone's surface showed as a hard funnel in the frame check.
+    so = N('ShaderNodeSeparateXYZ'); L(tc.outputs['Object'], so.inputs['Vector'])
+    zh = N('ShaderNodeMath'); zh.operation = 'DIVIDE'; zh.inputs[1].default_value = h; zh.use_clamp = True; L(so.outputs['Z'], zh.inputs[0])
+    lp = N('ShaderNodeMath'); lp.operation = 'POWER'; lp.inputs[1].default_value = 1.5; L(zh.outputs[0], lp.inputs[0])
+    lx = N('ShaderNodeMath'); lx.operation = 'MULTIPLY'; lx.inputs[1].default_value = lean; L(lp.outputs[0], lx.inputs[0])
+    dx = N('ShaderNodeMath'); dx.operation = 'SUBTRACT'; L(so.outputs['X'], dx.inputs[0]); L(lx.outputs[0], dx.inputs[1])
+    cmb = N('ShaderNodeCombineXYZ'); L(dx.outputs[0], cmb.inputs['X']); L(so.outputs['Y'], cmb.inputs['Y'])
+    ln = N('ShaderNodeVectorMath'); ln.operation = 'LENGTH'; L(cmb.outputs[0], ln.inputs[0])
+    rz = N('ShaderNodeMapRange'); rz.inputs['To Min'].default_value = r0; rz.inputs['To Max'].default_value = r1; L(zh.outputs[0], rz.inputs['Value'])
+    rr = N('ShaderNodeMath'); rr.operation = 'DIVIDE'; L(ln.outputs['Value'], rr.inputs[0]); L(rz.outputs['Result'], rr.inputs[1])
+    rf = N('ShaderNodeMapRange'); rf.interpolation_type = 'SMOOTHSTEP'; rf.inputs['From Min'].default_value = 0.85; rf.inputs['From Max'].default_value = 0.15; L(rr.outputs[0], rf.inputs['Value'])
+    a2b = N('ShaderNodeMath'); a2b.operation = 'MULTIPLY'; L(a2.outputs[0], a2b.inputs[0]); L(rf.outputs['Result'], a2b.inputs[1])
+    a3 = N('ShaderNodeMath'); a3.operation = 'MULTIPLY'; a3.inputs[1].default_value = dens; L(a2b.outputs[0], a3.inputs[0])
+    vs = N('ShaderNodeVolumeScatter'); vs.inputs['Color'].default_value = (*col, 1); vs.inputs['Anisotropy'].default_value = 0.3; L(a3.outputs[0], vs.inputs['Density'])
+    L(vs.outputs[0], out.inputs['Volume']); o.data.materials.clear(); o.data.materials.append(m)
+    try: o.visible_shadow = False
+    except AttributeError: pass
+    def f(t): mp.inputs['Location'].default_value = (seed * 3.1 - t * 0.5, 0.0, -t * rise)
+    return f
+
+
+def spray(origin, dirn, n=260, seed=1, speed=7.0, spread=0.12, col=(0.85, 0.92, 1.0), life=0.9, size=1.0):
     """Water from an opened hydrant: droplets as short bright streaks, fired along `dirn` with a spread, falling under
     gravity; each droplet loops on its own life so the arc is always full. Returns f(t)."""
     m = bpy.data.materials.new('water'); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
@@ -1048,12 +1143,12 @@ def spray(origin, dirn, n=260, seed=1, speed=7.0, spread=0.12, col=(0.85, 0.92, 
     for i in range(n):
         o = bpy.data.objects.new('drop', me); bpy.context.scene.collection.objects.link(o); o.rotation_mode = 'QUATERNION'
         jit = Vector((rs.gauss(0, spread), rs.gauss(0, spread), rs.gauss(0, spread * 0.6)))
-        drops.append((o, (d0 + jit).normalized() * speed * rs.uniform(0.8, 1.1), rs.random() * life, rs.uniform(0.006, 0.014)))
+        drops.append((o, (d0 + jit).normalized() * speed * rs.uniform(0.8, 1.1), rs.random() * life, rs.uniform(0.006, 0.014) * size))
     def f(t):
         for o, v, ph, r in drops:
             u = (t + ph) % life; p = o0 + v * u + Vector((0, 0, -4.9 * u * u)); vel = v + Vector((0, 0, -9.8 * u))
             if p.z < 0.02: o.hide_render = True; continue
-            o.hide_render = False; L = 0.05 + vel.length * 0.012
+            o.hide_render = False; L = (0.05 + vel.length * 0.012) * (0.6 + 0.4 * size)
             o.location = p - vel.normalized() * L; o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(vel.normalized()); o.scale = (r, r, L)
     return f
 
@@ -1062,7 +1157,8 @@ def spray(origin, dirn, n=260, seed=1, speed=7.0, spread=0.12, col=(0.85, 0.92, 
 def hydrant(k):
     """July on a Bed-Stuy block: somebody opened the hydrant, its spray arcs across the street catching the late sun;
     kids run through it shrieking, the brownstones' stoops full, an abuela with a paper fan watching."""
-    sc = PC.setup(k.get('samples', 24)); sun = sky('golden', 1.0, sun_el=24, sun_az=290); sc.view_settings.exposure = 0.0
+    hour = vary(k, 'time', ['golden', 'day'])                                  # the sun from behind the camera, down the block: the far stoops and the spray lit
+    sc = PC.setup(k.get('samples', 24)); sun = sky(hour, 1.0, sun_el={'golden': 20, 'day': 48}[hour], sun_az=135); sc.view_settings.exposure = {'golden': 0.5, 'day': 0.0}[hour]
     S = Shot(dur=k.get('dur', 2.8))
     street(9.5, -9.5, wet=True, walk=4.0)
     block(9.5, -40, 40, ['brownstone'], seed=12, face=-1, night=False, lit=0.15, hmin=11, hmax=13, depth=14)
@@ -1072,19 +1168,19 @@ def hydrant(k):
         for st in range(7): PC.box((x - 0.8, 7.2 + st * 0.32, 0.15 + st * 0.2), (x + 0.8, 7.5 + st * 0.32, 0.35 + st * 0.2), PC.mat('step', color=(0.5, 0.32, 0.22), rough=0.8), name='step')
     for x in np.arange(-20, 24, 9.0):
         PC.cylinder((x + 3, 6.3, 0.15), 0.12, 3.2, PC.mat('trunk', color=(0.2, 0.15, 0.1), rough=0.9), n=8, name='trunk')
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=2.2, location=(x + 3, 6.3, 5.0)); c_ = bpy.context.active_object
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=2.2, location=(x + 3, 6.3, 5.0)); c_ = bpy.context.active_object
         c_.scale = (1.0, 1.0, 0.8); c_.data.materials.append(PC.mat('leaves', tex=TX.leaves(3)[..., :3], rough=0.9)); c_.select_set(False)
+        for p_ in c_.data.polygons: p_.use_smooth = True
     hx, hy = 1.2, -5.6
     PC.cylinder((hx, hy, 0.15), 0.12, 0.6, PC.mat('hydr', color=(0.8, 0.12, 0.08), rough=0.45, metal=0.2), n=14, name='hydrant')
     PC.cylinder((hx, hy, 0.75), 0.13, 0.08, PC.mat('hydr', color=(0.8, 0.12, 0.08), rough=0.45, metal=0.2), n=14, r2=0.06, name='hydtop')
     PC.cylinder_between(V(hx, hy, 0.5), V(hx, hy + 0.2, 0.5), 0.06, PC.mat('hydr2', color=(0.75, 0.75, 0.72), metal=0.8, rough=0.3))
-    sp = spray((hx, hy + 0.22, 0.5), (0.05, 1.0, 0.55), n=320, seed=3, speed=7.5, spread=0.1)
-    sp2 = spray((hx, hy + 0.22, 0.5), (0.0, 1.0, 0.75), n=160, seed=4, speed=5.5, spread=0.2, life=1.0)
-    S.on(lambda t: (sp(t), sp2(t)))
-    mist = steam_anim((hx, hy + 5.5, 0.0), n=4, seed=5, k=0.12, w=4.5, hgt=2.2, col=(1.0, 0.92, 0.8))
-    S.on(mist[1])
-    kids = [extra(dict(age=11, skin='brown', hair='short', hairc=(14, 12, 10), weight=0.4), 'k1', (0, 0, 0), top='tee', topc=(250, 210, 40)),
-            extra(dict(age=10, male=0, skin='dark', hair='bun', hairc=(14, 12, 10), weight=0.4), 'k2', (0, 0, 0), top='tee', topc=(230, 80, 150)),
+    sp = spray((hx, hy + 0.22, 0.5), (0.05, 1.0, 0.55), n=240, seed=3, speed=7.5, spread=0.1, size=1.1)
+    sp2 = spray((hx, hy + 0.22, 0.5), (0.0, 1.0, 0.75), n=120, seed=4, speed=5.5, spread=0.2, life=1.0, size=1.0)
+    jet = steam_volume((hx, hy + 0.2, 0.5), r0=0.07, r1=1.5, h=6.6, dens=1.5, col=(0.95, 0.97, 1.0), lean=0.0, axis=(0.03, 1.0, 0.2), rise=6.0, scale=1.6)   # the fan of water itself: a cloud of spray
+    S.on(lambda t: (sp(t), sp2(t), jet(t)))                                    # (the mist sheets read as cloth in the frame check: off)
+    kids = [extra(dict(age=11, skin='brown', hair='short', hairc=(14, 12, 10), weight=0.4), 'k1', (0, 0, 0), top='tee', topc=wear(k, 'k1', (250, 210, 40))),
+            extra(dict(age=10, male=0, skin='dark', hair='bun', hairc=(14, 12, 10), weight=0.4), 'k2', (0, 0, 0), top='tee', topc=wear(k, 'k2', (230, 80, 150))),
             extra(dict(age=12, skin='tan', hair='short', hairc=(30, 22, 16), weight=0.45), 'k3', (0, 0, 0), top=None)]
     for kk in kids: kk.rig.scale = (0.74,) * 3; S.hero(kk)
     ab = seated(dict(male=0, age=72, skin='tan', hair='bun', hairc=(200, 196, 190), weight=0.7), 'abuela', (-3.2, 7.0, 0.15 + 0.6), math.pi, seat=0.45, top='shirt', topc=(220, 160, 170))
@@ -1092,9 +1188,9 @@ def hydrant(k):
     S.hero(ab)
     wc = A.clips('walk')
     def act_(t):
-        A.walker(kids[0], (-6, -0.5, 0.0), (6, 2.5, 0.0), t, 'walk_quick', speed=3.4, off=4.0)
-        A.walker(kids[1], (6, 1.0, 0.0), (-6, -1.0, 0.0), t, 'walk_quick', speed=3.0, off=5.5)
-        A.walker(kids[2], (-5, 3.0, 0.0), (5, 0.5, 0.0), t, 'walk_quick', speed=3.6, off=1.0)
+        A.walker(kids[0], (-6, -1.5, 0.0), (6, 0.5, 0.0), t, 'walk_quick', speed=3.4, off=3.0)        # through where the water comes down
+        A.walker(kids[1], (6, 0.0, 0.0), (-6, -2.0, 0.0), t, 'walk_quick', speed=3.0, off=0.5)
+        A.walker(kids[2], (-5, 1.0, 0.0), (5, -0.5, 0.0), t, 'walk_quick', speed=3.6, off=0.0)
         for i, kk in enumerate(kids):
             for s_, sx in (('L', -1), ('R', 1)): A.add(kk, 'upperarm01.' + s_, dz=0.0)
             kb = kk.mesh.data.shape_keys.key_blocks; kb['smile'].value = 0.8; kb['open'].value = 0.4 + 0.1 * math.sin(t * 9 + i)
@@ -1104,7 +1200,9 @@ def hydrant(k):
         A.live(ab, t, seed=61, blinks=(1.2,), look=(0.2, 0.15))
     S.on(act_)
     cam = camera_rig(lens=28, fstop=5.6)
-    S.cams['a'] = move(cam, V(-2.6, -4.6, 0.85), V(-2.3, -4.1, 0.9), V(0.6, 1.5, 1.4), V(0.7, 1.5, 1.45), focus=V(0.0, 0.8, 1.0), dur=S.dur, drift=0.008, seed=8)
+    cams_of(S, k, cam, {'kerb': (V(-0.6, -8.8, 1.2), V(-0.5, -8.5, 1.2), V(1.6, -2.5, 0.9), V(1.6, -2.5, 0.95), 28),           # the hydrant in front, its fan out over the street, the kids, the stoops
+                        'low': (V(2.9, -8.8, 0.6), V(2.8, -8.5, 0.62), V(0.6, -2.5, 1.0), V(0.6, -2.5, 1.05), 26)},            # from the other side, low on the sidewalk
+            focus=V(0.6, -1.0, 1.0), drift=0.008)
     S.caption = 'an open hydrant on Hancock St'
     return S
 
@@ -1118,6 +1216,12 @@ def dimsum(k):
     PC.box((-9, -9, -0.05), (9, 6, 0.0), PC.mat('carpet', tex=tiles((0.5, 0.08, 0.08), (0.62, 0.42, 0.1), cells=16, seed=3, grout=(0.4, 0.06, 0.06), dirt=0.2), rough=0.95), uv_scale=10.0, name='carpet')
     wallm = PC.mat('hallwall', tex=PC.grime(np.ones((128, 128, 3), np.float32) * np.array((0.72, 0.16, 0.12)), 4, 0.3), rough=0.6)
     PC.box((-9, -9.1, 0), (9, -9.0, 4.2), wallm, name='hallwall'); PC.box((-9.1, -9, 0), (-9.0, 6, 4.2), wallm, name='hallwall2')
+    PC.box((-9, 6.0, 0), (9, 6.1, 4.2), wallm, name='hallwall3'); PC.box((9.0, -9, 0), (9.1, 6, 4.2), wallm, name='hallwall4')      # 2026-12-19: the room was open on two sides
+    PC.box((-5, 5.9, 1.4), (5, 5.98, 3.8), PC.mat('gold', color=(0.85, 0.6, 0.2), rough=0.3, metal=1.0), name='backpanel2')
+    for x in (-3.4, 0, 3.4): PC.cylinder((x, 5.88, 2.6), 0.75, 0.04, PC.mat('roundel', color=(0.75, 0.12, 0.08), rough=0.4), n=32, name='roundel').rotation_euler = (math.pi / 2, 0, 0)
+    for y in (-6, -2.5, 1, 4.5):                                               # gold pilasters down the side wall, red lanterns between
+        PC.box((8.9, y - 0.25, 0), (9.0, y + 0.25, 4.2), PC.mat('gold', color=(0.85, 0.6, 0.2), rough=0.3, metal=1.0), name='pilaster')
+        PC.cylinder((8.6, y + 1.7, 2.6), 0.22, 0.45, PC.mat('lanternr', color=(0.8, 0.1, 0.06), emit=(1.0, 0.25, 0.1), emit_k=1.5), n=14, name='lantern')
     gold = PC.mat('gold', color=(0.85, 0.6, 0.2), rough=0.3, metal=1.0)
     PC.box((-4, -8.98, 1.6), (4, -8.9, 3.8), gold, name='backpanel')
     for x in (-3, 0, 3):                                                       # a dragon-and-phoenix panel stand-in: gold roundels
@@ -1132,6 +1236,7 @@ def dimsum(k):
         PC.cylinder((cx, cy, 0.76), 0.45, 0.02, PC.mat('lazy', color=(0.95, 0.95, 0.95), rough=0.2), n=32, name='lazysusan')
         for a in np.linspace(0, 2 * math.pi, 9)[:-1]:
             PC.box((cx + 1.05 * math.cos(a) - 0.2, cy + 1.05 * math.sin(a) - 0.2, 0.0), (cx + 1.05 * math.cos(a) + 0.2, cy + 1.05 * math.sin(a) + 0.2, 0.46), chair, name='hchair')
+            cb = PC.box((-0.21, -0.025, 0.0), (0.21, 0.025, 0.52), chair, name='hchairback'); cb.location = (cx + 1.27 * math.cos(a), cy + 1.27 * math.sin(a), 0.46); cb.rotation_euler = (0, 0, a + math.pi / 2)
         for a in np.linspace(0, 2 * math.pi, 5)[:-1]:                         # teacups, plates and baskets on each table
             PC.cylinder((cx + 0.3 * math.cos(a + 0.4), cy + 0.3 * math.sin(a + 0.4), 0.78), 0.075, 0.05, PC.mat('basket', tex=wood_panel(seed=21, base=(0.75, 0.6, 0.35)), rough=0.8), n=20, name='bask')
             PC.cylinder((cx + 0.66 * math.cos(a), cy + 0.66 * math.sin(a), 0.76), 0.1, 0.01, PC.mat('dplate', color=(0.95, 0.95, 0.93), rough=0.25), n=20, name='dplate')
@@ -1148,11 +1253,11 @@ def dimsum(k):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=0.03, location=(cx + 0.04 * math.cos(a), cy + 0.25 + 0.04 * math.sin(a), 0.93)); d_ = bpy.context.active_object; d_.scale = (1, 1, 0.8); d_.data.materials.append(dumpl); d_.select_set(False)
     lid = PC.cylinder((0, 0, 0), 0.115, 0.03, bam, n=20, r2=0.1, name='lid')
     st, stf = steam_anim((cx, cy + 0.25, 0.97), n=4, seed=7, k=0.35, w=0.18, hgt=0.4); S.on(stf)
-    lady = extra(dict(male=0, age=60, skin='olive', hair='bun', hairc=(40, 36, 34), weight=0.6), 'cartlady', (cx + 0.75, cy + 0.15, 0), heading=facing((cx + 0.75, cy + 0.15, 0), (cx, cy, 0)), top='shirt', topc=(230, 226, 214))
+    lady = extra(dict(male=0, age=60, skin='olive', hair='bun', hairc=(40, 36, 34), weight=0.6), 'cartlady', (cx + 0.75, cy + 0.15, 0), heading=facing((cx + 0.75, cy + 0.15, 0), (cx, cy, 0)), top='shirt', topc=wear(k, 'cartlady', (230, 226, 214)))
     lR = A.Hand(lady, 'R', grip='pinch'); lL = A.Hand(lady, 'L', grip='flat')
     fam = [seated(dict(age=70, skin='olive', hair='short', hairc=(210, 208, 204), weight=0.5), 'gpa', (0.0 + 1.05 * math.cos(0.3), 1.05 * math.sin(0.3), 0), facing((1.0, 0.3, 0), (0, 0, 0)), seat=0.46, top='shirt', topc=(90, 100, 110)),
-           seated(dict(male=0, age=38, skin='olive', hair='long', hairc=(20, 16, 14), weight=0.45), 'mom', (1.05 * math.cos(1.2), 1.05 * math.sin(1.2), 0), facing((0.38, 1.0, 0), (0, 0, 0)), seat=0.46, top='tee', topc=(240, 200, 60)),
-           seated(dict(age=9, skin='olive', hair='short', hairc=(16, 14, 12), weight=0.4), 'boy', (1.05 * math.cos(2.2), 1.05 * math.sin(2.2), 0), facing((-0.6, 0.85, 0), (0, 0, 0)), seat=0.46, top='tee', topc=(40, 120, 200))]
+           seated(dict(male=0, age=38, skin='olive', hair='long', hairc=(20, 16, 14), weight=0.45), 'mom', (1.05 * math.cos(1.2), 1.05 * math.sin(1.2), 0), facing((0.38, 1.0, 0), (0, 0, 0)), seat=0.46, top='tee', topc=wear(k, 'mom', (240, 200, 60))),
+           seated(dict(age=9, skin='olive', hair='short', hairc=(16, 14, 12), weight=0.4), 'boy', (1.05 * math.cos(2.2), 1.05 * math.sin(2.2), 0), facing((-0.6, 0.85, 0), (0, 0, 0)), seat=0.46, top='tee', topc=wear(k, 'boy', (40, 120, 200)))]
     fam[2].rig.scale = (0.8,) * 3
     gR = A.Hand(fam[0], 'R', grip='pinch'); chop = PC.cylinder_between(V(0, 0, -0.02), V(0, 0.24, 0.0), 0.004, PC.mat('chop', color=(0.2, 0.1, 0.05), rough=0.5), n=6)
     chop2 = PC.cylinder_between(V(0.012, 0, -0.02), V(0.008, 0.24, 0.0), 0.004, PC.mat('chop', color=(0.2, 0.1, 0.05), rough=0.5), n=6); chop2.parent = chop
@@ -1177,7 +1282,9 @@ def dimsum(k):
                                                    ((-0.2, -6.2 + 1.05, 0), (-0.2, -6.2, 0), (240, 240, 236)), ((-0.2 + 1.05, -6.2, 0), (-0.2, -6.2, 0), (60, 110, 160))))]
     for hh in extras_: relax(hh, 0.6); S.hero(hh)
     cam = camera_rig(lens=30, fstop=3.5)
-    S.cams['a'] = move(cam, V(-0.9, 2.9, 1.55), V(-0.75, 2.55, 1.5), V(1.0, 0.3, 1.0), V(1.0, 0.3, 1.02), focus=V(cx, cy + 0.2, 1.0), dur=S.dur, drift=0.006, seed=9)
+    cams_of(S, k, cam, {'table': (V(-1.55, -1.25, 1.42), V(-1.35, -1.1, 1.4), V(0.9, 0.55, 1.02), V(0.9, 0.55, 1.03), 30),      # across the table: the family's faces, the lid lifting behind them
+                        'cart': (V(2.9, -1.9, 2.05), V(2.75, -1.75, 2.0), V(0.6, 0.55, 0.95), V(0.6, 0.55, 0.95), 30)},          # from the cart's side, high: the steamers, the lid, the family leaning in
+            focus=V(cx, cy + 0.2, 1.0))
     S.caption = 'dim sum on Elizabeth St'
     return S
 
@@ -1196,17 +1303,17 @@ def steamstack(k):
     stripes = np.zeros((64, 64, 3), np.float32)
     for y in range(64): stripes[y] = (0.93, 0.42, 0.1) if (y // 10) % 2 else (0.92, 0.9, 0.86)
     PC.cylinder((sx_, sy_, 0.0), 0.32, 2.6, PC.mat('stack', tex=PC.grime(stripes, 3, 0.25), rough=0.6), n=24, r2=0.3, name='stack')
-    clouds = []
-    for i in range(3):
-        st, stf = steam_anim((sx_ + (i - 1) * 0.3, sy_, 2.3 + i * 0.4), n=5, seed=31 + i, k=0.45, w=2.4 + i, hgt=5.0 + i * 1.5, col=(1.0, 0.88, 0.75)); S.on(stf); clouds += st
+    S.on(steam_volume((sx_, sy_, 2.45), r0=0.3, r1=3.6, h=11.0, lean=2.2, dens=5.0))     # 2026-12-19: a volume (the crossed sheets read as hair in the frame check)
     lp = [lamp_post(x, -6.9, 0.15, arm=(0, 1), power=900) for x in (-9, 6)] + [lamp_post(x, 6.9, 0.15, arm=(0, -1), power=900) for x in (-2,)]
     PC.point((sx_, sy_ + 1.0, 1.0), 300, (1.0, 0.6, 0.3), 1.0)                  # the steam glows amber from the lamps
     taxi = cab((0, 0, 0), heading=-math.pi / 2)
-    S.on(lambda t: setattr(taxi, 'location', (-14 + 9.0 * t, -2.8, 0.0)))
+    S.on(lambda t: setattr(taxi, 'location', (-9 + 6.5 * t, 3.0, 0.0)))          # 2026-12-19: in the far lane, through the cloud (in the near lane it filled the frame)
     man = extra(dict(age=44, skin='light', hair='short', hairc=(60, 50, 40), weight=0.55), 'coatman', (0, 0, 0), top='hoodie', topc=(30, 32, 36), sleeve='long'); S.hero(man)
     S.on(lambda t: A.walker(man, (5.5, -8.0, 0.15), (-5.5, -8.5, 0.15), t, 'walk_normal', off=4.0))
     cam = camera_rig(lens=28, fstop=4.5)
-    S.cams['a'] = move(cam, V(-2.5, -9.8, 0.9), V(-2.2, -9.2, 0.95), V(0.6, 1.0, 2.6), V(0.6, 1.0, 2.8), focus=V(0.6, 1.0, 1.5), dur=S.dur, drift=0.006, seed=10)
+    cams_of(S, k, cam, {'across': (V(-2.5, -9.8, 0.9), V(-2.2, -9.2, 0.95), V(0.6, 1.0, 2.6), V(0.6, 1.0, 2.8), 28),
+                        'avenue': (V(-9.5, -4.6, 1.5), V(-9.0, -4.5, 1.5), V(0.9, 1.0, 3.6), V(0.9, 1.0, 3.7), 30)},           # down the avenue: the stack in the road, the cab coming through
+            focus=V(0.6, 1.0, 1.5))
     S.caption = 'a steam stack on 7th Av'
     return S
 
@@ -1215,7 +1322,8 @@ def steamstack(k):
 def coney(k):
     """Late afternoon on the Coney Island boardwalk: a couple at the rail, he finishes a hot dog, she laughs; the big
     wheel turning slowly against the low sun, the beach and the Atlantic behind, people strolling the planks."""
-    sc = PC.setup(k.get('samples', 24)); sky('golden', 1.0, sun_az=255); sc.view_settings.exposure = 0.1
+    hour = vary(k, 'time', ['golden', 'day'])
+    sc = PC.setup(k.get('samples', 24)); sky(hour, 1.0, sun_el={'golden': 9, 'day': 40}[hour], sun_az=255); sc.view_settings.exposure = {'golden': 0.3, 'day': -0.6}[hour]
     S = Shot(dur=k.get('dur', 2.8))
     pl = PC.mat('planks', tex=TX.planks(3)[..., :3], rough=0.8)
     PC.box((-60, -6, -0.2), (60, 6, 0.0), pl, uv_scale=30.0, name='boardwalk')
@@ -1228,7 +1336,7 @@ def coney(k):
     PC.cylinder_between(V(-60, 5.8, 1.05), V(60, 5.8, 1.05), 0.035, rail, n=8); PC.cylinder_between(V(-60, 5.8, 0.55), V(60, 5.8, 0.55), 0.025, rail, n=8)
     for x in np.arange(-30, 30, 1.8): PC.cylinder((x, 5.8, 0), 0.03, 1.05, rail, n=6, name='baluster')
     # the wheel, turning
-    wc_, wr = V(-16, 46, 20), 19.0
+    wc_, wr = V(-5, 46, 20), 19.0
     wheel = A.empty('wheel'); wheel.location = wc_; wheel.rotation_mode = 'XYZ'
     wmat = PC.mat('wheelm', color=(0.85, 0.85, 0.82), rough=0.4, metal=0.6)
     for ring in (wr, wr * 0.62):
@@ -1252,8 +1360,8 @@ def coney(k):
         building(x0, x0 + 8.5, -6.0, 6.5, 'tenement3', 300 + i, lit=0.2, face='+y', emit=0.3)
     shopfront(-12, -3.5, -6.0, 'HOT DOGS  CLAMS  BEER', (255, 255, 255), (30, 110, 60), face=1, night=False, seed=4, awning=(0.85, 0.2, 0.15))
     shopfront(6, 14, -6.0, 'SOUVENIRS  T-SHIRTS', (30, 30, 30), (250, 210, 40), face=1, night=False, seed=5, awning=(0.15, 0.35, 0.75))
-    he = extra(dict(age=28, skin='brown', hair='short', hairc=(16, 14, 12), weight=0.55, beard=True), 'hotdog', (0.0, 5.3, 0), heading=math.radians(-150), top='tee', topc=(240, 240, 236))
-    she = extra(dict(male=0, age=26, skin='tan', hair='long', hairc=(40, 26, 18), weight=0.42), 'girl', (0.75, 5.35, 0), heading=math.radians(150), top='tee', topc=(200, 70, 60))
+    he = extra(dict(age=28, skin='brown', hair='short', hairc=(16, 14, 12), weight=0.55, beard=True), 'hotdog', (0.0, 5.32, 0), heading=math.radians(-14), top='tee', topc=wear(k, 'hotdog', (240, 240, 236)))     # 2026-12-19: both at the rail facing the sea (they stood with their backs to it, arms bent behind them)
+    she = extra(dict(male=0, age=26, skin='tan', hair='long', hairc=(40, 26, 18), weight=0.42), 'girl', (0.8, 5.34, 0), heading=math.radians(22), top='tee', topc=wear(k, 'girl', (200, 70, 60)))
     hR = A.Hand(he, 'R', grip='pinch'); hL = A.Hand(he, 'L', grip='relax'); sR = A.Hand(she, 'R', grip='relax'); sL = A.Hand(she, 'L', grip='flat')
     dog = A.empty('dog')
     bun = PC.cylinder((0, 0, 0), 0.025, 0.16, PC.mat('bun', color=(0.85, 0.6, 0.32), rough=0.7), n=12, name='bun'); bun.rotation_euler = (math.pi / 2, 0, 0); bun.location = (0, 0.08, 0); bun.parent = dog
@@ -1271,17 +1379,421 @@ def coney(k):
         bpy.context.view_layer.update(); hR.hold(dog)
         dog.rotation_mode = 'QUATERNION'
         kb = he.mesh.data.shape_keys.key_blocks; kb['open'].value = 0.4 * seg(t, 0.75, 1.0) - 0.35 * seg(t, 1.1, 1.3)
-        hL.set(V(b.translation.x, 5.72, 1.07) - sd * 0.15, (sd * -1 + V(0, 1, 0) * 0.3).normalized(), V(0, 0, -1))
+        hL.set(V(b.translation.x - 0.22, 5.74, 1.09), V(0, 1, 0), V(0, 0, -1))
         bs = she.rig.matrix_world
-        sL.set(V(bs.translation.x, 5.72, 1.07), V(0, 1, 0), V(0, 0, -1)); sR.set(V(bs.translation.x, 5.72, 1.07) + (bs.to_3x3() @ V(1, 0, 0)) * 0.2, V(0, 1, 0), V(0, 0, -1))
+        sL.set(V(bs.translation.x - 0.2, 5.74, 1.09), V(0, 1, 0), V(0, 0, -1)); sR.set(V(bs.translation.x + 0.2, 5.74, 1.09), V(0, 1, 0), V(0, 0, -1))
         kb2 = she.mesh.data.shape_keys.key_blocks; kb2['smile'].value = 0.3 + 0.4 * seg(t, 1.3, 1.8); kb2['open'].value = 0.2 * seg(t, 1.3, 1.6)
         A.walker(walkers_[0], (-14, -1.0, 0), (14, -0.5, 0), t, 'walk_slow', off=11.0)
         A.walker(walkers_[1], (12, 1.5, 0), (-12, 1.2, 0), t, 'walk_a', off=8.0)
         A.walker(walkers_[2], (-14, 2.6, 0), (14, 3.0, 0), t, 'walk_b', off=4.0)
     S.on(act_)
     cam = camera_rig(lens=30, fstop=4.0)
-    S.cams['a'] = move(cam, V(1.6, 1.9, 1.45), V(1.4, 2.4, 1.45), V(-0.6, 8.0, 2.2), V(-0.7, 8.0, 2.3), focus=V(0.3, 5.3, 1.5), dur=S.dur, drift=0.006, seed=11)
+    cams_of(S, k, cam, {'rail': (V(0.9, 2.5, 1.55), V(0.8, 2.8, 1.55), V(0.2, 8.0, 2.5), V(0.2, 8.0, 2.6), 24),                 # behind them at the rail: the wheel, the beach, the sea
+                        'along': (V(3.3, 4.9, 1.5), V(3.1, 4.95, 1.5), V(0.3, 5.6, 1.42), V(0.3, 5.6, 1.42), 40)},             # along the rail: the two in profile, the planks running off
+            focus=V(0.3, 5.3, 1.5))
     S.caption = 'the Coney Island boardwalk'
+    return S
+
+
+# ------------------------------------------------------------------------------------------------ 2026-12-19: more moments
+def water(x0, x1, y0, y1, z, col=(0.02, 0.04, 0.07), rough=0.1, scale=0.35, bump=0.6, speed=(3.0, 0.4)):
+    """Open water: a dark glossy sheet whose swell (a noise bump) drifts by. Returns f(t)."""
+    wm = bpy.data.materials.new('water2'); wm.use_nodes = True; nt = wm.node_tree; wb = nt.nodes['Principled BSDF']
+    wb.inputs['Base Color'].default_value = (*col, 1); wb.inputs['Roughness'].default_value = rough
+    tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+    mp.inputs['Scale'].default_value = (1.0, 0.35, 1.0)
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = scale; nz.inputs['Detail'].default_value = 4.0; nt.links.new(mp.outputs['Vector'], nz.inputs['Vector'])
+    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump; bp.inputs['Distance'].default_value = 0.6
+    nt.links.new(nz.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], wb.inputs['Normal'])
+    PC.box((x0, y0, z - 0.1), (x1, y1, z), wm, name='water')
+    def f(t): mp.inputs['Location'].default_value = (t * speed[0], t * speed[1], t * 0.3)
+    return f
+
+
+def gulls(n, box, seed=1, col=(0.9, 0.9, 0.88)):
+    """A few gulls gliding through `box` ((x0, y0, z0), (x1, y1, z1)): two wings each, beating slowly. Returns f(t)."""
+    rs = random.Random(seed); m = PC.mat('gull', color=col, rough=0.8); birds = []
+    for i in range(n):
+        root = A.empty('gull%d' % i); wings = []
+        for sx in (-1, 1):
+            me = bpy.data.meshes.new('wing'); me.from_pydata([(0, 0.12, 0), (0, -0.14, 0), (sx * 0.62, -0.06, 0), (sx * 0.3, 0.1, 0)], [], [(0, 1, 2, 3)]); me.materials.append(m)
+            o = bpy.data.objects.new('wing', me); bpy.context.scene.collection.objects.link(o); o.parent = root; wings.append((o, sx))
+        b = PC.cylinder((0, -0.2, -0.03), 0.045, 0.06, m, n=6, name='gullbody'); b.parent = root
+        p = Vector([rs.uniform(box[0][j], box[1][j]) for j in range(3)]); v = Vector((rs.choice((-1, 1)) * rs.uniform(5, 8), rs.uniform(-1, 1), rs.uniform(-0.3, 0.3)))
+        birds.append((root, wings, p, v, rs.uniform(0, 6), rs.uniform(1.5, 3.0)))
+    def f(t):
+        for root, wings, p, v, ph, sc_ in birds:
+            root.location = p + v * t; root.rotation_euler = (0, 0, math.atan2(-v.x, v.y)); root.scale = (sc_,) * 3
+            for o, sx in wings: o.rotation_euler = (0, -sx * 0.5 * math.sin(t * 5.0 + ph), 0)
+    return f
+
+
+@moment('ferry', 'the Staten Island ferry, out in the harbor', 'dusk')
+def ferry(k):
+    """The free boat home at the end of the day: three people at the rail of the lower deck, one filming, the water
+    sliding by, gulls keeping up, downtown's towers lit across the harbor."""
+    hour = vary(k, 'time', ['dusk', 'sunset', 'night'])
+    sc = PC.setup(k.get('samples', 24)); sky(hour, 1.0, sun_az=205); sc.view_settings.exposure = {'dusk': 0.9, 'sunset': 0.3, 'night': 0.5}[hour]
+    S = Shot(dur=k.get('dur', 2.8))
+    hull = PC.mat('ferrypaint', color=wear(k, 'hull', (0.82, 0.36, 0.06), [(0.82, 0.36, 0.06), (0.12, 0.3, 0.42), (0.75, 0.74, 0.7)]), rough=0.5)   # a boat of our own: plain paint, no marks
+    steel = PC.mat('decksteel', tex=PC.grime(np.ones((128, 128, 3), np.float32) * np.array((0.2, 0.26, 0.24)), 6, 0.5), rough=0.55)
+    PC.box((-30, -5, -0.2), (30, 1.25, 0.0), steel, uv_scale=10.0, name='deck')
+    PC.box((-30, -5, 2.55), (30, -2.2, 2.8), hull, name='upperdeck')            # 2026-12-19: a short overhang (a full one filled the top of the frame)
+    PC.box((-30, -3.2, 0.0), (30, -3.0, 2.55), hull, name='cabinwall')
+    PC.box((-30, 1.2, -4.5), (30, 1.3, 0.12), hull, name='hullside')
+    for x in np.arange(-28, 29, 3.2):                                           # the cabin's windows, lit; the posts that carry the deck above
+        PC.quad((x - 1.1, -2.99, 1.0), (x + 1.1, -2.99, 1.0), (x + 1.1, -2.99, 2.0), (x - 1.1, -2.99, 2.0), PC.mat('cabwin', emit=(1.0, 0.82, 0.55), emit_k=2.5), name='cabwin')
+        PC.quad((x - 0.3, -2.6, 2.54), (x + 0.3, -2.6, 2.54), (x + 0.3, -2.4, 2.54), (x - 0.3, -2.4, 2.54), PC.mat('decklamp', emit=(1.0, 0.85, 0.6), emit_k=10.0), name='decklamp')
+    rail = PC.mat('ferryrail', color=(0.75, 0.74, 0.7), rough=0.4, metal=0.5)
+    for z_ in (1.1, 0.75, 0.4): PC.cylinder_between(V(-30, 1.05, z_), V(30, 1.05, z_), 0.03 if z_ > 1 else 0.018, rail, n=8)
+    for x in np.arange(-29, 30, 1.6): PC.cylinder((x, 1.05, 0), 0.022, 1.1, rail, n=6, name='stanchion')
+    PC.box((-2.6, -2.95, 0.42), (2.6, -2.5, 0.48), PC.mat('ferrybench', tex=wood_panel(seed=15, base=(0.5, 0.34, 0.2)), rough=0.5), name='bench')
+    for x in (-2.4, 0, 2.4): PC.box((x - 0.04, -2.9, 0), (x + 0.04, -2.55, 0.42), rail, name='benchleg')
+    ring = PC.cylinder((0, 0, 0), 0.32, 0.09, PC.mat('lifering', color=(0.9, 0.3, 0.1), rough=0.6), n=20, name='lifering'); ring.rotation_euler = (math.pi / 2, 0, 0); ring.location = (-3.4, -2.92, 1.5)
+    PC.area((0.2, -0.9, 2.45), (0.2, 0.6, 1.2), {'dusk': 90, 'sunset': 60, 'night': 160}[hour], (1.0, 0.82, 0.58), 2.5, size_y=0.5)      # the deck's lamps on their backs
+    S.on(water(-20000, 20000, 1.3, 30000, -4.4, col=(0.02, 0.045, 0.07) if hour != 'sunset' else (0.05, 0.06, 0.08)))
+    sky_city(0, 620, dist=40, n=34, seed=11, lit=0.6 if hour != 'sunset' else 0.35, h=(60, 230), width=900, face=1)
+    S.on(gulls(3, ((-18, 25, 5.0), (18, 60, 12.0)), seed=k.get('seed') or 2))
+    ppl = [extra(dict(age=34, male=0, skin='tan', hair='long', hairc=(40, 28, 20), weight=0.45), 'f1', (-0.55, 0.58, 0), heading=math.radians(8), top='hoodie', topc=wear(k, 'f1', (170, 60, 50)), sleeve='long'),
+           extra(dict(age=41, skin='dark', hair='short', hairc=(14, 12, 10), weight=0.6, beard=True), 'f2', (0.3, 0.62, 0), heading=math.radians(-6), top='shirt', topc=wear(k, 'f2', (60, 70, 90))),
+           extra(dict(age=23, skin='olive', hair='short', hairc=(18, 16, 14), weight=0.45), 'f3', (1.35, 0.5, 0), heading=math.radians(-18), top='hoodie', topc=wear(k, 'f3', (230, 228, 220)), sleeve='long', cap_=wear(k, 'f3cap', (24, 30, 60), CAPS))]
+    hands = [(A.Hand(h, 'L', grip='flat'), A.Hand(h, 'R', grip='flat')) for h in ppl[:2]]
+    pR = A.Hand(ppl[2], 'R', grip='phone'); pL = A.Hand(ppl[2], 'L', grip='flat')
+    phone = PC.box((-0.035, -0.075, -0.004), (0.035, 0.075, 0.004), PC.mat('phone', color=(0.02, 0.02, 0.025), rough=0.2), name='phone')
+    scr = PC.quad((-0.03, -0.068, -0.0045), (0.03, -0.068, -0.0045), (0.03, 0.068, -0.0045), (-0.03, 0.068, -0.0045), PC.mat('screen', emit=(0.6, 0.7, 0.9), emit_k=3.0), name='scr'); scr.parent = phone
+    for hh in ppl: S.hero(hh)
+    def act_(t):
+        for hh, (Lh, Rh) in zip(ppl[:2], hands):                                # forearms on the rail
+            x = hh.rig.location.x
+            Lh.set(V(x - 0.2, 1.02, 1.14), V(0, 1, 0), V(0, 0, -1)); Rh.set(V(x + 0.2, 1.02, 1.14), V(0, 1, 0), V(0, 0, -1))
+            A.add(hh, 'spine05', dx=0.14)
+        b = ppl[2].rig.matrix_world; fw = b.to_3x3() @ V(0, 1, 0); hp = b.translation
+        pR.set(V(hp.x, hp.y, 1.6) + fw * 0.38 + V(0, 0, 0.02 * math.sin(t * 1.3)), V(0, 0, 1), -fw); pL.set(V(hp.x - 0.2, 1.02, 1.14), V(0, 1, 0), V(0, 0, -1))
+        bpy.context.view_layer.update(); pR.hold(phone)
+        A.live(ppl[0], t, seed=101, blinks=(1.1,), look=(0.25 * seg(t, 0.8, 1.8), 0.1)); A.live(ppl[1], t, seed=102, blinks=(2.0,), look=(-0.15, 0.12)); A.live(ppl[2], t, seed=103, blinks=(0.7,), look=(0.0, 0.2))
+        ppl[0].mesh.data.shape_keys.key_blocks['smile'].value = 0.4 * seg(t, 0.9, 1.7)
+    S.on(act_)
+    cam = camera_rig(lens=28, fstop=5.6)
+    roll = lambda f: (lambda t: (f(t), setattr(cam, 'rotation_quaternion', cam.rotation_quaternion @ Quaternion((0, 0, 1), 0.012 * math.sin(t * 1.4)))))   # the boat's slow roll
+    cams_of(S, k, cam, {'deck': (V(0.2, -2.6, 1.6), V(0.3, -2.3, 1.6), V(0.4, 6, 1.9), V(0.4, 6, 2.0), 18),                # from the bench: their backs, the harbor, the towers
+                        'rail': (V(-2.7, 0.2, 1.55), V(-2.5, 0.2, 1.55), V(0.6, 0.9, 1.45), V(0.6, 0.9, 1.45), 30),           # along the rail: three profiles, the water going by
+                        'wide': (V(3.4, -2.4, 1.3), V(3.1, -2.2, 1.3), V(0.0, 5, 1.5), V(0.0, 5, 1.6), 22)},
+            focus=V(0.3, 0.6, 1.5))
+    for n_ in list(S.cams): S.cams[n_] = roll(S.cams[n_])
+    S.caption = 'the ferry home'
+    return S
+
+
+@moment('laundromat', 'a laundromat on Nostrand Av, 1am', 'night')
+def laundromat(k):
+    """One in the morning at the laundromat: the dryers turning, someone on the bench with a phone waiting them out,
+    someone folding at the table, the tube lights humming, the street dark in the window."""
+    sc = PC.setup(k.get('samples', 24)); PC.world((0.02, 0.025, 0.04), 0.3); sc.view_settings.exposure = -0.2
+    S = Shot(dur=k.get('dur', 2.8))
+    wallc = vary(k, 'walls', ['mint', 'butter', 'pink', 'blue']); wc_ = {'mint': (0.55, 0.74, 0.66), 'butter': (0.86, 0.78, 0.5), 'pink': (0.84, 0.6, 0.62), 'blue': (0.5, 0.64, 0.8)}[wallc]
+    wallm = PC.mat('lwall', tex=PC.grime(np.ones((128, 128, 3), np.float32) * np.array(wc_), 5, 0.3), rough=0.6)
+    PC.box((-4, -3.7, 0), (4, -3.6, 3.0), wallm, name='lback'); PC.box((-4.1, -3.7, 0), (-4.0, 3.0, 3.0), wallm, name='lside')
+    PC.box((-4, -3.7, -0.05), (4, 3.0, 0.0), PC.mat('lfloor', tex=tiles((0.82, 0.8, 0.74), (0.3, 0.42, 0.46), cells=8, seed=6, dirt=0.4), rough=0.3), uv_scale=7.0, name='lfloor')
+    PC.box((-4, -3.7, 3.0), (4, 3.0, 3.1), PC.mat('lceil', tex=tiles((0.8, 0.79, 0.74), cells=6, seed=8, grout=(0.55, 0.54, 0.5), dirt=0.5), rough=0.9), uv_scale=4.0, name='lceil')
+    PC.box((4.0, -3.7, 0), (4.1, 3.0, 0.9), wallm, name='lfront'); PC.box((4.0, -3.7, 2.5), (4.1, 3.0, 3.0), wallm, name='lfront2')       # the street side: a wall under and over the glass
+    PC.quad((4.3, -3.7, 0.9), (4.3, 3.0, 0.9), (4.3, 3.0, 2.5), (4.3, -3.7, 2.5), fac_mat('tenement', 44, 0.35, bays=3, floors=2, emit=1.2), name='acrossstreet')
+    PC.point((5.5, 0.5, 2.3), 150, (1.0, 0.6, 0.3), 0.3)                         # the street lamp outside
+    white = PC.mat('enamel', color=(0.86, 0.86, 0.83), rough=0.3); dark = PC.mat('drumdark', color=(0.02, 0.02, 0.03), rough=0.3)
+    chrome = PC.mat('chrome', color=(0.8, 0.8, 0.8), metal=1.0, rough=0.15); glass = bpy.data.materials.new('doorglass'); glass.use_nodes = True
+    gb = glass.node_tree.nodes['Principled BSDF']; gb.inputs['Roughness'].default_value = 0.05; gb.inputs['Alpha'].default_value = 0.15
+    rs = random.Random(k.get('seed') or 5); drums = []
+    for row, (z0, hgt) in enumerate(((0.0, 0.95), (0.98, 0.95))):               # washers below, dryers stacked on them, along the back wall
+        for i in range(9):
+            x = -3.55 + i * 0.8
+            PC.box((x, -3.6, z0), (x + 0.76, -2.95, z0 + hgt), white, name='machine')
+            PC.box((x + 0.05, -2.95, z0 + hgt - 0.14), (x + 0.71, -2.94, z0 + hgt - 0.03), PC.mat('panel', color=(0.2, 0.22, 0.25), rough=0.4), name='panel')
+            run = rs.random() < (0.55 if row else 0.3)
+            PC.box((x + 0.52, -2.94, z0 + hgt - 0.12), (x + 0.66, -2.935, z0 + hgt - 0.06), PC.mat(('led', run), emit=(1.0, 0.25, 0.1) if run else (0.1, 0.5, 0.2), emit_k=4.0 if run else 0.6), name='led')
+            cz = z0 + hgt * 0.45
+            for r_, m_, y_ in ((0.27, chrome, -2.945), (0.225, dark, -2.94)):
+                o = PC.cylinder((0, 0, 0), r_, 0.02, m_, n=28, name='door'); o.rotation_euler = (math.pi / 2, 0, 0); o.location = (x + 0.38, y_, cz)
+            if run or rs.random() < 0.4:                                        # a load behind the glass; a running one tumbles
+                load = PC.cylinder((0, 0, 0), 0.21, 0.01, PC.mat(('load', row, i), tex=TX.clothes(row * 9 + i, 64)[..., :3], rough=0.9, emit_k=0.5 if row else 0.0), n=24, name='load')
+                load.rotation_euler = (math.pi / 2, 0, 0); load.location = (x + 0.38, -2.915, cz)
+                if run: drums.append((load, (1.0 if row else -2.2) * rs.uniform(0.8, 1.2), rs.uniform(0, 6)))
+            # (no glass over the door: in the frame check it mirrored the room and hid the loads)
+    S.on(lambda t: [setattr(o, 'rotation_euler', (math.pi / 2, ph + t * w * 2 * math.pi, 0)) for o, w, ph in drums])
+    for kk, (txt, fg, bg) in enumerate((('WASH 3.50   DRY .25 / 6 MIN', (250, 250, 240), (30, 60, 120)), ('LAST WASH 12 AM', (250, 220, 60), (150, 30, 30)), ('NOT RESPONSIBLE FOR LOST SOCKS', (30, 30, 30), (240, 236, 220)))):
+        PC.quad((-3.4 + kk * 2.35, -3.59, 2.2), (-1.2 + kk * 2.35, -3.59, 2.2), (-1.2 + kk * 2.35, -3.59, 2.6), (-3.4 + kk * 2.35, -3.59, 2.6), sign_mat(txt, fg, bg, 0.5), uv=((1, 0), (0, 0), (0, 1), (1, 1)), name='lsign')
+    PC.box((-3.95, -0.6, 0.86), (-3.1, 1.6, 0.9), PC.mat('foldtop', color=(0.9, 0.88, 0.8), rough=0.4), name='foldtable')        # the folding table on the side wall
+    for y in (-0.5, 1.5): PC.box((-3.2, y - 0.03, 0), (-3.14, y + 0.03, 0.86), chrome, name='tableleg')
+    for i, c_ in enumerate(((0.8, 0.2, 0.2), (0.9, 0.9, 0.86), (0.2, 0.35, 0.7), (0.9, 0.75, 0.3))):                         # folded stacks
+        PC.box((-3.8, -0.35 + i * 0.22, 0.9), (-3.45, -0.17 + i * 0.22, 0.9 + 0.035 * (2 + i % 3)), PC.mat(('fold', i), color=c_, rough=0.9), name='folded')
+    PC.box((-0.9, -1.2, 0.4), (1.1, -0.75, 0.46), PC.mat('lbench', tex=wood_panel(seed=17, base=(0.55, 0.4, 0.25)), rough=0.5), name='lbench')
+    for x in (-0.8, 1.0): PC.box((x - 0.03, -1.15, 0), (x + 0.03, -0.8, 0.4), chrome, name='benchleg')
+    cart = PC.mat('cartwire', color=(0.75, 0.75, 0.76), metal=0.9, rough=0.3)                                                  # a rolling basket, a hamper in it
+    for x0, x1, y0, y1 in ((1.9, 2.5, -1.6, -1.57), (1.9, 2.5, -0.83, -0.8), (1.9, 1.93, -1.6, -0.8), (2.47, 2.5, -1.6, -0.8)): PC.box((x0, y0, 0.35), (x1, y1, 0.85), cart, name='basket')
+    PC.box((1.93, -1.57, 0.36), (2.47, -0.83, 0.7), PC.mat('hamper', color=wear(k, 'hamper', (0.25, 0.4, 0.7), [(0.25, 0.4, 0.7), (0.8, 0.3, 0.3), (0.9, 0.85, 0.75)]), rough=0.9), name='hamper')
+    PC.cylinder((2.2, -1.2, 0.85), 0.012, 0.9, cart, n=6, name='cartpole')
+    clock = PC.cylinder((0, 0, 0), 0.22, 0.03, PC.mat('clockface', color=(0.95, 0.94, 0.9), rough=0.4), n=28, name='clock'); clock.rotation_euler = (math.pi / 2, 0, 0); clock.location = (3.2, -3.57, 2.45)
+    for ang, ln in ((math.radians(-32), 0.11), (math.radians(-36), 0.17)):       # five past one
+        PC.cylinder_between(V(3.2, -3.535, 2.45), V(3.2 + ln * math.sin(-ang), -3.535, 2.45 + ln * math.cos(ang)), 0.008, dark, n=4)
+    for yy in (-2.2, 0.2):
+        PC.quad((-2.6, yy - 0.12, 2.98), (2.6, yy - 0.12, 2.98), (2.6, yy + 0.12, 2.98), (-2.6, yy + 0.12, 2.98), PC.mat('ltube', emit=(0.9, 1.0, 0.95), emit_k=5.0), name='tube')
+    PC.area((0, -1.0, 2.9), (0, -1.0, 0), 330, (0.9, 1.0, 0.94), 3.0, size_y=2.5)
+    sit_ = seated(dict(age=27, male=0, skin='brown', hair='bun', hairc=(16, 14, 12), weight=0.48), 'waiter', (0.25, -0.97, 0.0), math.pi, seat=0.46, top='hoodie', topc=wear(k, 'waiter', (200, 120, 140)), sleeve='long')
+    wR = A.Hand(sit_, 'R', grip='phone'); wL = A.Hand(sit_, 'L', grip='relax')
+    phone = PC.box((-0.035, -0.075, -0.004), (0.035, 0.075, 0.004), PC.mat('phone', color=(0.02, 0.02, 0.025), rough=0.2), name='phone')
+    PC.point((0.25, -1.35, 0.95), 1.5, (0.7, 0.8, 1.0), 0.05)                      # the screen on her face
+    two = vary(k, 'people', [2, 1, 2]) == 2
+    S.hero(sit_); folder = None
+    if two:
+        folder = extra(dict(age=52, skin='tan', hair='short', hairc=(110, 106, 100), weight=0.66, beard=True), 'folder', (-2.75, 0.5, 0), heading=math.radians(90), top='tee', topc=wear(k, 'folder', (240, 240, 236)))
+        fR = A.Hand(folder, 'R', grip='flat'); fL = A.Hand(folder, 'L', grip='flat'); S.hero(folder)
+        towel = PC.box((-0.2, -0.14, 0), (0.2, 0.14, 0.03), PC.mat('towel', color=(0.3, 0.6, 0.55), rough=0.95), name='towel'); towel.location = (-3.3, 0.5, 0.9)
+    def act_(t):
+        b = sit_.rig.matrix_world; fw = b.to_3x3() @ V(0, 1, 0); sd = b.to_3x3() @ V(1, 0, 0); hp = b.translation
+        up = seg(t, 1.3, 1.9)                                                    # she looks up from the phone at her dryer
+        wR.set(V(hp.x, hp.y, 0) + fw * 0.32 + sd * 0.06 + V(0, 0, 0.74), fw + V(0, 0, 0.6), -fw + V(0, 0, 0.5)); wL.set(V(hp.x, hp.y, 0) + fw * 0.3 - sd * 0.14 + V(0, 0, 0.6), fw, V(0, 0, -1))
+        bpy.context.view_layer.update(); wR.hold(phone)
+        A.live(sit_, t, seed=111, blinks=(0.6, 2.2), look=(0.0, -0.4 + 0.5 * up))
+        if two:
+            u = 0.5 + 0.5 * math.sin(t * 2.2)                                    # smoothing a towel flat, over and over
+            fR.set(V(-3.3, 0.36 - 0.1 * u, 0.95), V(-1, 0, 0), V(0, 0, -1)); fL.set(V(-3.3, 0.64 + 0.1 * u, 0.95), V(-1, 0, 0), V(0, 0, -1))
+            A.live(folder, t, seed=112, blinks=(1.5,), look=(0.0, -0.35)); A.add(folder, 'spine05', dx=0.1)
+    S.on(act_)
+    cam = camera_rig(lens=26, fstop=4.0)
+    cams_of(S, k, cam, {'door': (V(2.9, 2.3, 1.45), V(2.65, 2.05, 1.43), V(-0.9, -1.6, 0.95), V(-0.9, -1.6, 0.95), 24),          # from the door: the whole room, her on the bench, the wall of machines
+                        'bench': (V(-1.3, -2.6, 1.15), V(-1.15, -2.55, 1.15), V(1.3, 0.1, 0.95), V(1.3, 0.1, 0.95), 26),          # from the machines' side: her face in the phone's light, the street window behind
+                        'row': (V(3.3, -2.2, 1.1), V(3.0, -2.2, 1.1), V(-2.5, -2.75, 1.0), V(-2.5, -2.75, 1.0), 30)},           # down the row of doors, the loads turning
+            focus=V(0.25, -1.0, 1.0))
+    S.caption = 'the laundromat at 1am'
+    return S
+
+
+@moment('bodegacat', 'a bodega window on Knickerbocker Av, Bushwick', 'night')
+def bodegacat(k):
+    """Late, the gate still up: the bodega's cat loafed in the window between the plants and the lotto sign, tail
+    flicking, watching the sidewalk; somebody walks by; the shop's light on the wet pavement."""
+    wet = vary(k, 'weather', ['dry', 'rain']) == 'rain'
+    sc = PC.setup(k.get('samples', 24)); sky('night', 1.0); sc.view_settings.exposure = 0.0
+    S = Shot(dur=k.get('dur', 2.8))
+    building(-12, -2.6, 0.0, 14, 'redbrick', 61, lit=0.3, face='+y', emit=1.8); building(2.6, 12, 0.0, 14, 'redbrick', 62, lit=0.3, face='+y', emit=1.8)
+    PC.box((-2.6, -10, 3.55), (2.6, 0.0, 14), PC.mat(('side', 'redbrick'), color=(0.35, 0.28, 0.24), rough=0.9), name='bld')       # over the shop (a whole building's box hid the shop inside it)
+    PC.quad((-2.6, 0.02, 3.55), (2.6, 0.02, 3.55), (2.6, 0.02, 14), (-2.6, 0.02, 14), fac_mat('tenement', 63, 0.3, bays=2, floors=3, emit=1.8), name='facade')
+    PC.box((-30, 0.0, 0.0), (30, 4.2, 0.15), PC.mat(('bwalk', wet), tex=TX.sidewalk(5)[..., :3], rough=0.22 if wet else 0.85), uv_scale=12.0, name='walk')
+    ground(-30, 30, 4.2, 16, 'asphalt', 7, z=0.0, uvs=8.0, wet=wet)
+    look_ = vary(k, 'awning', ['red', 'green', 'blue', 'yellow'], step=3)
+    fg, bg = {'red': ((255, 236, 60), (170, 28, 28)), 'green': ((250, 250, 240), (20, 100, 55)), 'blue': ((250, 250, 240), (25, 60, 140)), 'yellow': ((30, 30, 30), (240, 200, 50))}[look_]
+    frame = PC.mat('shopframe', color=(0.07, 0.07, 0.08), rough=0.4, metal=0.5)
+    PC.box((-2.6, 0.0, 0.15), (2.6, 0.1, 0.85), PC.mat('kick', tex=tiles((0.75, 0.2, 0.15), (0.9, 0.88, 0.8), cells=8, seed=3, dirt=0.4), rough=0.5), uv_scale=1.5, name='kickwall')
+    PC.box((-2.6, 0.0, 2.75), (2.6, 0.14, 3.55), sign_mat('DELI  GROCERY  ATM  24 HRS', fg, bg, 1.3, w=1024, h=160), name='fascia')
+    PC.quad((-2.6, 0.16, 2.75), (2.6, 0.16, 2.75), (2.6, 0.16, 3.55), (-2.6, 0.16, 3.55), sign_mat('DELI  GROCERY  ATM  24 HRS', fg, bg, 1.3, w=1024, h=160), uv=((1, 0), (0, 0), (0, 1), (1, 1)), name='fasciasign')
+    for x in (-2.6, 0.9, 1.05, 2.6): PC.box((x - 0.04, 0.0, 0.85), (x + 0.04, 0.12, 2.75), frame, name='mullion')
+    # behind the glass: the sill with the cat and the plants, the shop's shelves glowing further in
+    room = PC.mat('shopwall', color=(0.62, 0.56, 0.44), rough=0.8)
+    PC.box((-2.6, -3.2, 0.15), (2.6, -3.1, 3.6), room, name='shopback'); PC.box((-2.6, -3.2, 0.1), (2.6, 0.0, 0.15), PC.mat('shopfloor', color=(0.4, 0.38, 0.34), rough=0.5), name='shopfloor')
+    PC.box((-2.6, -3.2, 2.75), (2.6, 0.0, 2.8), PC.mat('shopceil', color=(0.7, 0.68, 0.62), rough=0.9), name='shopceil')
+    for x in (-2.65, 2.6): PC.box((x, -3.2, 0.15), (x + 0.05, 0.0, 2.8), room, name='shopside')
+    PC.box((-2.56, -0.5, 0.82), (0.86, 0.0, 0.86), PC.mat('sill', tex=wood_panel(seed=19, base=(0.45, 0.32, 0.2)), rough=0.5), name='sill')
+    goods_shelf(-2.5, 0.8, -2.2, 0.15, 2.4, levels=5, depth=0.4, seed=k.get('seed') or 4, face=1)
+    goods_shelf(-2.5, 0.8, -1.0, 0.15, 1.5, levels=3, depth=0.35, seed=9, face=1)
+    for yy in (-2.2, -0.9): PC.quad((-1.9, yy - 0.12, 2.74), (0.3, yy - 0.12, 2.74), (0.3, yy + 0.12, 2.74), (-1.9, yy + 0.12, 2.74), PC.mat('shoptube', emit=(1.0, 0.95, 0.85), emit_k=1.5), name='tube')
+    PC.area((-0.8, -1.2, 2.7), (-0.8, -0.6, 0.5), 45, (1.0, 0.88, 0.7), 2.2, size_y=1.5)           # 2026-12-19: dimmer (at 260 the shop blew out white)
+    PC.area((-0.8, -0.3, 2.3), (-0.8, 2.6, 0.0), 90, (1.0, 0.86, 0.62), 2.6, size_y=0.6)                                       # the window's light out on the sidewalk
+    catc = vary(k, 'cat', ['orange', 'grey', 'black', 'cream'], step=1); cx_ = -0.75
+    parts = PC.bodega_cat((cx_, -0.2, 0.86), heading=math.radians(-62), col={'orange': (0.78, 0.45, 0.18), 'grey': (0.42, 0.42, 0.44), 'black': (0.07, 0.065, 0.06), 'cream': (0.86, 0.78, 0.62)}[catc])
+    tail = [o for o in parts if o.name.startswith('tail')]; head = [o for o in parts if o.name.startswith('cathead')]
+    for o in parts: o.scale = tuple(v * 1.5 for v in o.scale)
+    for ex in (-1, 1):                                                           # its eyes catch the light
+        e = PC.cylinder((0, 0, 0), 0.011, 0.004, PC.mat('cateye', emit=(0.75, 1.0, 0.35), emit_k=3.0), n=10, name='cateye'); e.rotation_euler = (math.pi / 2, 0, math.radians(-62))
+        hp_ = head[0].location; e.location = (hp_.x + 0.062 * math.sin(math.radians(62)) + ex * 0.028 * math.cos(math.radians(62)), hp_.y + 0.062 * math.cos(math.radians(62)) - ex * 0.028 * math.sin(math.radians(62)) * -1, hp_.z + 0.012)
+        e.parent = head[0]; e.matrix_parent_inverse = head[0].matrix_world.inverted()
+    pot = PC.mat('pot', color=(0.6, 0.3, 0.18), rough=0.8); leaf = PC.mat('leaves', tex=TX.leaves(3)[..., :3], rough=0.9)
+    for px in (-2.2, 0.45):
+        PC.cylinder((px, -0.25, 0.86), 0.09, 0.16, pot, n=12, r2=0.12, name='pot')
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.24, location=(px, -0.25, 1.22)); c_ = bpy.context.active_object; c_.scale = (1, 0.8, 1.2); c_.data.materials.append(leaf); c_.select_set(False)
+    neon = PC.mat('openneon', emit=(1.0, 0.12, 0.2), emit_k=9.0); neon2 = PC.mat('openneon2', emit=(0.2, 0.5, 1.0), emit_k=9.0)
+    PC.box((-0.5, -0.04, 2.25), (0.5, -0.02, 2.29), neon2, name='neonframe'); PC.box((-0.5, -0.04, 1.93), (0.5, -0.02, 1.97), neon2, name='neonframe')
+    for x in (-0.5, 0.46): PC.box((x, -0.04, 1.93), (x + 0.04, -0.02, 2.29), neon2, name='neonframe')
+    PC.quad((-0.42, -0.03, 1.99), (0.42, -0.03, 1.99), (0.42, -0.03, 2.23), (-0.42, -0.03, 2.23), PC.mat('opentxt', tex=PC.sign_tex('OPEN', (255, 60, 80), (10, 6, 8), 256, 80), rough=0.5, emit_k=5.0), uv=((1, 0), (0, 0), (0, 1), (1, 1)), name='open')
+    PC.quad((-2.4, -0.03, 1.9), (-1.5, -0.03, 1.9), (-1.5, -0.03, 2.3), (-2.4, -0.03, 2.3), sign_mat('LOTTO', (250, 240, 60), (20, 90, 50), 1.2, w=256, h=128), uv=((1, 0), (0, 0), (0, 1), (1, 1)), name='lotto')
+    wg = bpy.data.materials.new('winglass'); wg.use_nodes = True; wgb = wg.node_tree.nodes['Principled BSDF']; wgb.inputs['Roughness'].default_value = 0.03; wgb.inputs['Alpha'].default_value = 0.1
+    PC.box((-2.56, 0.05, 0.85), (0.86, 0.06, 2.75), wg, name='winglass')
+    PC.quad((1.1, 0.06, 0.15), (2.56, 0.06, 0.15), (2.56, 0.06, 2.75), (1.1, 0.06, 2.75), PC.mat('shopdoor', color=(0.1, 0.09, 0.08), rough=0.2, emit=(1.0, 0.85, 0.6), emit_k=0.8), name='door')
+    PC.cylinder_between(V(1.25, 0.1, 0.9), V(1.25, 0.1, 1.5), 0.02, PC.mat('chrome', color=(0.8, 0.8, 0.8), metal=1.0, rough=0.15), n=8)
+    PC.box((-4.6, 0.1, 0.15), (-3.0, 1.0, 1.9), PC.mat('icebox', color=(0.86, 0.87, 0.9), rough=0.35, metal=0.3), name='icebox')                 # the ice chest by the door, our own
+    PC.quad((-4.5, 1.01, 1.2), (-3.1, 1.01, 1.2), (-3.1, 1.01, 1.75), (-4.5, 1.01, 1.75), sign_mat('ICE', (40, 90, 200), (235, 240, 248), 0.5, w=256, h=100), uv=((1, 0), (0, 0), (0, 1), (1, 1)), name='icesign')
+    for i in range(3): PC.box((3.0, 0.15, 0.15 + i * 0.34), (3.4, 0.55, 0.47 + i * 0.34), PC.mat(('crate', i), tex=_crate_tex([(30, 70, 160), (190, 40, 40), (40, 40, 44)][i]), rough=0.5), name='crate')
+    lamp_post(4.6, 3.9, 0.15, arm=(0, -1), power=500)
+    walker_ = extra(dict(age=31, male=vary(k, 'passer', [1, 0]), skin='tan', hair='short', hairc=(30, 22, 16), weight=0.5), 'passer', (0, 0, 0), top='hoodie', topc=wear(k, 'passer', (40, 60, 100)), sleeve='long'); S.hero(walker_)
+    if wet:
+        rain = spray((0, 0, 0), (0, 0, -1), n=1, seed=1)                       # (unused: keeps the material)
+        m = PC.mat('rain', color=(0.75, 0.8, 0.9), rough=0.1, emit=(0.6, 0.7, 0.9), emit_k=0.5); rs = random.Random(12); drops = []
+        base = PC.cylinder((0, 0, 0), 0.004, 0.32, m, n=4, name='raindrop'); me = base.data; bpy.data.objects.remove(base)
+        for i in range(380):
+            o = bpy.data.objects.new('raindrop', me); bpy.context.scene.collection.objects.link(o); o.rotation_euler = (0, 0.1, 0)
+            drops.append((o, rs.uniform(-4.5, 4.5), rs.uniform(0.4, 5.5), rs.uniform(0, 4.0)))
+        S.on(lambda t: [setattr(o, 'location', (x - 0.3 * ((ph + t * 9.0) % 4.0) / 4.0, y, 4.0 - ((ph + t * 9.0) % 4.0))) for o, x, y, ph in drops])
+    def act_(t):
+        for o in tail: o.rotation_euler = (0, 0, math.radians(-62) + 0.3 * math.sin(t * 3.2))
+        for o in head: o.rotation_euler = (0, 0, math.radians(-62) + 0.45 * seg(t, 0.9, 1.5) - 0.2 * seg(t, 2.1, 2.6))      # it follows whoever passes
+        A.walker(walker_, (-5.5, 2.35, 0.15), (5.5, 2.5, 0.15), t, 'walk_normal', off=2.6)
+    S.on(act_)
+    cam = camera_rig(lens=40, fstop=2.8)
+    cams_of(S, k, cam, {'front': (V(-0.2, 6.2, 1.35), V(-0.25, 5.8, 1.35), V(-0.4, 0.0, 1.75), V(-0.4, 0.0, 1.73), 30),          # from across the sidewalk: the whole shop front, the sign, the sidewalk
+                        'near': (V(-0.3, 3.4, 1.3), V(-0.35, 3.1, 1.3), V(-0.75, -0.2, 1.3), V(-0.75, -0.2, 1.28), 38),       # a step closer: the cat in the window (right up at the glass it blew out)
+                        'side': (V(-3.3, 2.9, 1.35), V(-3.0, 2.8, 1.35), V(0.1, 0.0, 1.5), V(0.1, 0.0, 1.5), 28)},             # along the sidewalk
+            focus=V(-0.75, -0.1, 1.1))
+    S.caption = 'the bodega cat on Knickerbocker'
+    return S
+
+
+@moment('stoop', 'a stoop on Macon St, Bed-Stuy', 'golden')
+def stoop(k):
+    """A summer evening on a Bed-Stuy stoop: two neighbours on the steps, an iced coffee, a story being told with the
+    hands; a kid bouncing a ball on the sidewalk; brownstones in the low sun, the tree's leaves moving."""
+    hour = vary(k, 'time', ['golden', 'day', 'dusk'])
+    night = hour == 'dusk'
+    sc = PC.setup(k.get('samples', 24)); sky(hour, 1.0, sun_el={'golden': 13, 'day': 46, 'dusk': -2.5}[hour], sun_az=28); sc.view_settings.exposure = {'golden': 0.3, 'day': -0.1, 'dusk': 1.2}[hour]
+    S = Shot(dur=k.get('dur', 2.8))
+    block(0.0, -32, 32, ['brownstone'], seed=k.get('row') or 16, face=1, night=night, lit=0.45 if night else 0.12, hmin=12, hmax=13.5, depth=12)
+    PC.box((-32, 0.0, 0.0), (32, 5.0, 0.15), PC.mat('swalk2', tex=TX.sidewalk(6)[..., :3], rough=0.85), uv_scale=12.0, name='walk')
+    ground(-32, 32, 5.0, 16, 'asphalt', 8, z=0.0, uvs=8.0, wet=False)
+    stone = PC.mat('stoopstone', tex=PC.grime(np.ones((64, 64, 3), np.float32) * np.array((0.42, 0.27, 0.2)), 4, 0.35), rough=0.85)
+    iron = PC.mat('iron', color=(0.04, 0.04, 0.045), rough=0.5, metal=0.6)
+    def stoop_at(x, n=8, w=1.7, door=(0.2, 0.12, 0.08)):
+        for st in range(n):                                                     # step st: top at 0.35 + 0.2 st, its front edge at y = 2.7 - 0.3 st
+            PC.box((x - w / 2, 0.0, 0.15), (x + w / 2, 2.7 - 0.3 * st, 0.35 + 0.2 * st), stone, name='step')
+        for sx in (-1, 1):                                                      # cheek walls, the newel posts and the iron rail
+            PC.box((x + sx * w / 2 - (0.24 if sx < 0 else 0), 0.0, 0.15), (x + sx * w / 2 + (0.24 if sx > 0 else 0), 2.9, 0.75), stone, name='cheek')
+            PC.box((x + sx * (w / 2 + 0.12) - 0.16, 2.6, 0.15), (x + sx * (w / 2 + 0.12) + 0.16, 2.92, 1.15), stone, name='newel')
+            PC.cylinder_between(V(x + sx * (w / 2 + 0.12), 2.7, 1.5), V(x + sx * (w / 2 + 0.12), 0.3, 0.35 + 0.2 * n + 0.85), 0.025, iron, n=6)
+            for st in range(0, n, 2): PC.cylinder((x + sx * (w / 2 + 0.12), 2.6 - 0.3 * st, 0.75), 0.012, 0.75 + 0.2 * st - 0.2, iron, n=5, name='baluster')
+        top = 0.35 + 0.2 * (n - 1)
+        PC.box((x - 0.62, 0.0, top), (x + 0.62, 0.12, top + 2.5), PC.mat(('sdoor', door), color=door, rough=0.4), name='door')       # in front of the building's ground-floor quad
+        PC.box((x - 0.75, -0.02, top), (x + 0.75, 0.09, top + 2.7), stone, name='doorframe') if False else None
+        PC.quad((x - 0.42, 0.13, top + 1.3), (x + 0.42, 0.13, top + 1.3), (x + 0.42, 0.13, top + 2.2), (x - 0.42, 0.13, top + 2.2), PC.mat(('doorglass', night), color=(0.05, 0.05, 0.06), rough=0.1, emit=(1.0, 0.8, 0.5), emit_k=2.5 if night else 0.3), name='doorglass')
+        return top
+    stoop_at(0.0); stoop_at(-7.6, door=(0.35, 0.08, 0.06)); stoop_at(7.6, door=(0.08, 0.16, 0.12))
+    for x in (-4.4, 3.4, 11.5, -12.5):                                          # areaway fences, bins, the street trees
+        PC.cylinder_between(V(x - 1.3, 2.9, 1.0), V(x + 1.3, 2.9, 1.0), 0.02, iron, n=6)
+        for xx in np.arange(x - 1.3, x + 1.31, 0.2): PC.cylinder((xx, 2.9, 0.15), 0.01, 0.9, iron, n=4, name='picket')
+        PC.cylinder((x + 0.6, 2.2, 0.15), 0.26, 0.8, PC.mat('bin', color=(0.3, 0.32, 0.34), rough=0.4, metal=0.7), n=14, name='bin')
+    for x in (-5.5, 4.6):
+        PC.cylinder((x, 4.3, 0.15), 0.13, 3.4, PC.mat('trunk', color=(0.2, 0.15, 0.1), rough=0.9), n=8, name='trunk')
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=2.3, location=(x, 4.3, 5.2)); c_ = bpy.context.active_object
+        c_.scale = (1.0, 1.0, 0.8); c_.data.materials.append(PC.mat('leaves', tex=TX.leaves(3)[..., :3], rough=0.9)); c_.select_set(False)
+    if night:
+        lamp_post(2.6, 4.6, 0.15, arm=(0, -1), power=700); PC.area((0, 0.4, 3.6), (0, 1.6, 0.8), 120, (1.0, 0.8, 0.55), 1.2)    # the light over the door
+    # two on the steps (step 2 and step 4), the kid on the sidewalk
+    yz = lambda st: (2.7 - 0.3 * st - 0.16, 0.35 + 0.2 * st)
+    y2, z2 = yz(2); y4, z4 = yz(4)
+    a_ = seated(dict(age=36, male=0, skin='brown', hair='bun', hairc=(16, 14, 12), weight=0.52), 'st1', (-0.38, y2, z2 - 0.4), math.radians(-14), seat=0.4, top='tee', topc=wear(k, 'st1', (230, 170, 60)))
+    b_ = seated(dict(age=63, skin='dark', hair='short', hairc=(150, 146, 140), weight=0.62, beard=True), 'st2', (0.36, y4, z4 - 0.4), math.radians(16), seat=0.4, top='shirt', topc=wear(k, 'st2', (200, 190, 160)))
+    aR = A.Hand(a_, 'R', grip='cup'); aL = A.Hand(a_, 'L', grip='relax'); bR = A.Hand(b_, 'R', grip='relax'); bL = A.Hand(b_, 'L', grip='relax')
+    cup = PC.cylinder((0, 0, -0.06), 0.034, 0.13, PC.mat('icedcup', color=(0.55, 0.36, 0.2), rough=0.15), r2=0.043, name='icedcup')
+    straw = PC.cylinder((0.01, 0, 0.05), 0.004, 0.1, PC.mat('straw', color=(0.85, 0.15, 0.15), rough=0.4), n=5, name='straw'); straw.parent = cup
+    S.hero(a_); S.hero(b_)
+    kids = vary(k, 'people', [3, 2, 3]) == 3
+    if kids:
+        kid = extra(dict(age=11, skin='brown', hair='short', hairc=(14, 12, 10), weight=0.42), 'ballkid', (2.25, 3.55, 0.15), heading=math.radians(70), top='tee', topc=wear(k, 'ballkid', (40, 120, 200)))
+        kid.rig.scale = (0.76,) * 3; kR = A.Hand(kid, 'R', grip='flat'); S.hero(kid)
+        ball = PC.cylinder((0, 0, 0), 0.01, 0.01, None, n=4, name='ballroot'); bpy.data.objects.remove(ball)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, radius=0.115, location=(0, 0, 0)); ball = bpy.context.active_object
+        ball.data.materials.append(PC.mat('ball', color=(0.8, 0.32, 0.1), rough=0.6)); ball.select_set(False)
+        for p_ in ball.data.polygons: p_.use_smooth = True
+    def act_(t):
+        for hh, sd_ in ((a_, 121), (b_, 122)): pass
+        ba = a_.rig.matrix_world; fa = ba.to_3x3() @ V(0, 1, 0); sa = ba.to_3x3() @ V(1, 0, 0); pa = ba.translation
+        bb = b_.rig.matrix_world; fb = bb.to_3x3() @ V(0, 1, 0); sb = bb.to_3x3() @ V(1, 0, 0); pb_ = bb.translation
+        A.live(a_, t, seed=121, blinks=(0.8, 2.3), look=(0.4, 0.0)); A.live(b_, t, seed=122, blinks=(1.5,), look=(-0.35, -0.1))
+        ka = a_.mesh.data.shape_keys.key_blocks; kb_ = b_.mesh.data.shape_keys.key_blocks
+        ka['smile'].value = 0.3 + 0.4 * seg(t, 1.2, 1.8); ka['open'].value = 0.25 * seg(t, 1.4, 1.8)
+        kb_['open'].value = 0.14 + 0.14 * math.sin(t * 15) ** 2; kb_['browup'].value = 0.3
+        za = pa.z + 0.4; zb = pb_.z + 0.4                                        # their seats' height
+        aR.set(V(pa.x, pa.y, za) + fa * 0.42 + sa * 0.1 + V(0, 0, 0.16 + 0.05 * seg(t, 0.6, 1.2)), fa, -sa); aL.set(V(pa.x, pa.y, za) + fa * 0.36 - sa * 0.14 + V(0, 0, 0.14), fa, V(0, 0, -1))
+        g = 0.5 + 0.5 * math.sin(t * 4.2)                                        # he tells it with his hands
+        bR.set(V(pb_.x, pb_.y, zb) + fb * 0.4 + sb * 0.2 + V(0, 0, 0.3 + 0.12 * g), (fb + V(0, 0, 0.5)).normalized(), (-sb + V(0, 0, -0.4)).normalized())
+        bL.set(V(pb_.x, pb_.y, zb) + fb * 0.36 - sb * 0.16 + V(0, 0, 0.14), fb, V(0, 0, -1))
+        bpy.context.view_layer.update(); aR.hold(cup)
+        if kids:
+            ph = (t * 1.7) % 1.0; hgt = 4 * ph * (1 - ph)                         # the ball: down, up into the hand
+            bx = V(2.0, 3.7, 0.15 + 0.115 + 0.62 * hgt); ball.location = bx
+            kR.set(V(2.0, 3.7, 0.15 + 0.82 + 0.06 * hgt), V(-1, 0.3, 0).normalized(), V(0, 0, -1))
+            A.live(kid, t, seed=123, blinks=(1.0,), look=(0.0, -0.3))
+    S.on(act_)
+    cam = camera_rig(lens=30, fstop=4.5)
+    cams_of(S, k, cam, {'walk': (V(-3.6, 7.2, 1.6), V(-3.35, 6.95, 1.6), V(0.0, 1.6, 1.5), V(0.0, 1.6, 1.5), 30),              # from across the sidewalk at an angle: the steps, the row running off
+                        'front': (V(0.9, 6.6, 1.05), V(0.8, 6.2, 1.05), V(0.1, 1.2, 1.6), V(0.1, 1.2, 1.62), 35),              # square on from the kerb, looking up the stoop to the door
+                        'close': (V(-1.9, 3.7, 1.45), V(-1.75, 3.55, 1.45), V(0.15, 1.6, 1.38), V(0.15, 1.6, 1.38), 42)},      # the two of them
+            focus=V(0.0, 1.8, 1.3))
+    S.caption = 'a stoop on Macon St'
+    return S
+
+
+@moment('halal', 'a halal cart on 6th Av, Midtown', 'night')
+def halal(k):
+    """Midnight on 6th Av: the cart's lights the brightest thing on the block, the griddle steaming, the cook working
+    the chicken with his spatula, two people waiting in its glow, cabs going by behind."""
+    wet = vary(k, 'weather', ['dry', 'rain']) == 'rain'
+    sc = PC.setup(k.get('samples', 24)); sky('night', 1.0); sc.view_settings.exposure = 0.0
+    S = Shot(dur=k.get('dur', 2.8))
+    street(11, -11, wet=wet, walk=4.5)
+    block(11, -60, 60, ['office', 'prewar2', 'darkbrick'], seed=27, face=-1, night=True, lit=0.55, hmin=40, hmax=80, depth=20,
+          shops=[None, ('DELI', (255, 255, 255), (180, 30, 30)), None, ('PHARMACY 24 HRS', (255, 255, 255), (30, 90, 170)), ('NEWS  CANDY  LOTTO', (255, 230, 60), (30, 30, 30)), None, ('PIZZA', (255, 230, 60), (150, 30, 30))])
+    block(-11, -60, 60, ['office', 'prewar2'], seed=28, face=1, night=True, lit=0.5, hmin=40, hmax=70, depth=20)
+    steel = PC.mat('cartsteel', color=(0.78, 0.78, 0.8), rough=0.22, metal=0.9)
+    cy0, cy1 = -8.1, -7.0                                                       # the cart: its serving side faces the buildings (-y), the cook behind it at the kerb
+    PC.box((-1.2, cy0, 0.45), (1.2, cy1, 1.0), steel, name='cartbody')
+    PC.box((-1.25, cy0 - 0.28, 0.98), (1.25, cy0, 1.02), steel, name='shelf')
+    for sx in (-0.85, 0.85):
+        w_ = PC.cylinder((0, 0, 0), 0.24, 0.1, PC.mat('cwheel', color=(0.05, 0.05, 0.05)), n=14, name='cartwheel'); w_.rotation_euler = (math.pi / 2, 0, 0); w_.location = (sx, cy0 + 0.02, 0.39)
+    canopy = vary(k, 'canopy', ['yellow', 'red', 'green', 'blue'], step=3)
+    c1 = {'yellow': (0.95, 0.75, 0.1), 'red': (0.8, 0.14, 0.1), 'green': (0.1, 0.5, 0.25), 'blue': (0.12, 0.3, 0.7)}[canopy]
+    stripes = np.zeros((64, 64, 3), np.float32)
+    for x in range(64): stripes[:, x] = c1 if (x // 8) % 2 else (0.95, 0.94, 0.9)
+    for sx in (-1.15, 1.15):
+        for sy in (cy0 + 0.05, cy1 - 0.05): PC.cylinder((sx, sy, 1.0), 0.02, 1.15, steel, n=6, name='canopypost')
+    PC.box((-1.35, cy0 - 0.45, 2.15), (1.35, cy1 + 0.1, 2.22), PC.mat(('canopy', canopy), tex=stripes, rough=0.8), uv_scale=1.0, name='canopy')
+    fg = (255, 255, 255) if canopy != 'yellow' else (30, 30, 30); bg = tuple(int(v * 255) for v in c1)
+    PC.quad((-1.35, cy0 - 0.46, 1.86), (1.35, cy0 - 0.46, 1.86), (1.35, cy0 - 0.46, 2.15), (-1.35, cy0 - 0.46, 2.15), sign_mat('HALAL FOOD   GYRO   CHICKEN   FALAFEL', fg, bg, 1.6, w=1024, h=110), name='cartsign')
+    for kk, txt in enumerate(('CHICKEN OVER RICE  8', 'LAMB GYRO  7', 'FALAFEL  6', 'HOT DOG  3')):                              # the menu down the cart's front
+        PC.quad((-1.1 + kk * 0.56, cy0 - 0.005, 0.52), (-0.6 + kk * 0.56, cy0 - 0.005, 0.52), (-0.6 + kk * 0.56, cy0 - 0.005, 0.94), (-1.1 + kk * 0.56, cy0 - 0.005, 0.94),
+                PC.mat(('menuc', kk), tex=PC.sign_tex(txt, (250, 240, 200), [(150, 40, 30), (30, 80, 50), (160, 110, 20), (40, 50, 110)][kk], 160, 128), rough=0.5, emit_k=0.9), name='menucard')
+    PC.quad((-1.25, cy0 - 0.3, 2.14), (1.25, cy0 - 0.3, 2.14), (1.25, cy0 + 0.9, 2.14), (-1.25, cy0 + 0.9, 2.14), PC.mat('cartled', emit=(1.0, 0.97, 0.9), emit_k=7.0), name='cartled')
+    PC.area((0, cy0 - 0.1, 2.1), (0, cy0 - 0.5, 0.9), 240, (1.0, 0.96, 0.88), 2.2, size_y=1.0)                                  # the cart's light on the line
+    PC.area((0, cy1 - 0.3, 2.1), (0, cy1 + 0.1, 1.2), 90, (1.0, 0.96, 0.88), 1.6, size_y=0.6)                                   # and on the cook
+    PC.box((-0.9, cy0 + 0.15, 1.0), (0.2, cy1 - 0.15, 1.03), PC.mat('griddle', color=(0.06, 0.06, 0.065), rough=0.35, metal=0.6), name='griddle')
+    rs = random.Random(8)
+    for i in range(26):                                                         # chicken and onions on the flat-top
+        x, y = rs.uniform(-0.8, 0.1), rs.uniform(cy0 + 0.25, cy1 - 0.25)
+        PC.box((x - 0.03, y - 0.025, 1.03), (x + 0.03, y + 0.025, 1.05 + rs.uniform(0, 0.02)), PC.mat(('meat', i % 3), color=[(0.75, 0.5, 0.22), (0.6, 0.34, 0.14), (0.9, 0.82, 0.6)][i % 3], rough=0.6), name='meat')
+    for i, c_ in enumerate(((0.9, 0.9, 0.88), (0.8, 0.12, 0.08), (0.9, 0.9, 0.88), (0.3, 0.6, 0.2))):                            # white sauce, hot sauce
+        PC.cylinder((0.45 + i * 0.13, cy0 - 0.14, 1.02), 0.03, 0.17, PC.mat(('sauce', i), color=c_, rough=0.4), n=10, r2=0.022, name='sauce')
+    for i in range(5): PC.cylinder((0.75, cy0 + 0.35, 1.0 + i * 0.012), 0.11, 0.01, PC.mat('foil', color=(0.85, 0.85, 0.86), metal=1.0, rough=0.3), n=16, name='foilstack')
+    st, stf = steam_anim((-0.35, (cy0 + cy1) / 2, 1.06), n=4, seed=6, k=0.3, w=0.5, hgt=0.75); S.on(stf)
+    cook = extra(dict(age=44, skin='olive', hair='short', hairc=(20, 18, 16), weight=0.62, beard=True), 'cook', (-0.3, cy1 + 0.38, 0.15), heading=math.pi, top='hoodie', topc=wear(k, 'cook', (36, 38, 44)), sleeve='long', cap_=wear(k, 'cookcap', (20, 22, 28), CAPS))
+    cR = A.Hand(cook, 'R', grip='rod'); cL = A.Hand(cook, 'L', grip='flat')
+    spat = PC.box((-0.045, 0.0, -0.004), (0.045, 0.3, 0.004), PC.mat('spatula', color=(0.8, 0.8, 0.82), metal=1.0, rough=0.25), name='spatula')
+    line = [extra(dict(age=29, male=0, skin='tan', hair='pony', hairc=(60, 40, 24), weight=0.45), 'ln1', (0.25, cy0 - 0.95, 0.15), heading=math.radians(6), top='hoodie', topc=wear(k, 'ln1', (120, 30, 40)), sleeve='long'),
+            extra(dict(age=35, skin='dark', hair='short', hairc=(14, 12, 10), weight=0.58), 'ln2', (1.05, cy0 - 1.25, 0.15), heading=math.radians(28), top='shirt', topc=wear(k, 'ln2', (110, 140, 170)))]
+    n_line = vary(k, 'people', [2, 1])
+    if n_line == 1: bpy.data.objects.remove(line[1].mesh) if False else None
+    for hh in line: relax(hh, 0.8)
+    for hh in [cook] + line: S.hero(hh)
+    if n_line == 1: line[1].rig.location = (40, -40, 0.15)                      # (out of sight: a short line tonight)
+    taxi = cab((0, 0, 0), heading=-math.pi / 2); taxi2 = cab((0, 0, 0), heading=math.pi / 2)
+    S.on(lambda t: (setattr(taxi, 'location', (-16 + 10.0 * t, -2.6, 0.0)), setattr(taxi2, 'location', (22 - 8.0 * t, 3.2, 0.0))))
+    def act_(t):
+        s_ = math.sin(t * 5.5)
+        cR.set(V(-0.45 + 0.16 * s_, cy1 - 0.18, 1.2), V(0, -1, -0.55).normalized(), V(0, -0.5, -1).normalized()); cL.set(V(0.25, cy1 - 0.05, 1.06), V(0, -1, 0), V(0, 0, -1))
+        bpy.context.view_layer.update(); cR.hold(spat)
+        A.live(cook, t, seed=131, blinks=(1.2,), look=(0.0, -0.4)); A.add(cook, 'spine05', dx=0.12)
+        A.live(line[0], t, seed=132, blinks=(0.6, 2.4), look=(-0.1, -0.05)); A.live(line[1], t, seed=133, blinks=(1.7,), look=(0.3 * seg(t, 0.6, 1.4), 0.0))
+        line[0].mesh.data.shape_keys.key_blocks['smile'].value = 0.3 * seg(t, 1.0, 1.8)
+    S.on(act_)
+    cam = camera_rig(lens=30, fstop=4.0)
+    cams_of(S, k, cam, {'line': (V(2.3, -10.4, 1.5), V(2.05, -10.1, 1.5), V(-0.1, -7.5, 1.4), V(-0.1, -7.5, 1.42), 28),          # from the back of the line: the cart lit, the avenue behind it
+                        'corner': (V(-3.6, -9.6, 1.25), V(-3.3, -9.45, 1.25), V(0.2, -7.6, 1.5), V(0.2, -7.6, 1.5), 32),        # from the corner, three-quarters on
+                        'low': (V(0.3, -10.7, 0.75), V(0.3, -10.35, 0.78), V(0.0, -7.5, 1.6), V(0.0, -7.5, 1.65), 26)},         # low on the sidewalk: the cart against the towers
+            focus=V(0.0, -7.8, 1.3))
+    S.caption = 'chicken over rice on 6th Av'
     return S
 
 
@@ -1405,7 +1917,8 @@ def render(name, out, fps=12, dur=None, only=None, cam='a', knobs=None, grade=Tr
         t1 = time.time(); bpy.ops.render.render(write_still=True)
         if grade: PC.grade(p, seed=i + 1)
         print('frame %d  %.1fs' % (i, time.time() - t1), flush=True)
-    json.dump(dict(moment=name, place=M['place'], time=M['time'], fps=fps, frames=n, dur=S.dur, caption=S.caption, cam=cam, knobs=k, beats=beats),
+    json.dump(dict(moment=name, place=M['place'], time=M['time'], fps=fps, frames=n, dur=S.dur, caption=S.caption, cam=cam, knobs={a: b for a, b in k.items() if a != 'variant'},
+                   variant=k.get('variant') or {}, beats=beats),
               open(os.path.join(out, 'shot.json'), 'w'), indent=1)
 
 

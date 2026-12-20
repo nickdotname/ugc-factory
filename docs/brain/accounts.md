@@ -13,7 +13,7 @@ Back to [[README]]. Source of truth: `accounts.yaml` (channels) and `campaigns/*
 | @glitch.archive.exe | glitch_ig | glitch_archive | glitch (since 2026-12-07 also `source: band`: the Paris video moshed into big blocks, at most 1 in 4, face-checked) | **1** since 2026-12-06 (2 before) | 12–23 |
 | @ascii.terminal.dreams | ascii_ig | ascii_art | **cover_ascii 3** (lit 3D scenes in 120 x 60 letters with their code, studio/cover_ascii_video.py; 2 since 2026-12-08, 3 since 12-09) + ascii 2 (the pixel worlds and the galaxy) | 5 | 12–23 |
 | @physics.bounce.lab | physics_ig | physics_sims | physics (needs the song's Ableton hits), + marble trial | 5 (nightly: fluid 4, stopit 1, physics 1 since 2026-11-29; + marble 1 trial, + smoke 1 seasonal from 2026-12-13; both post as trial reels since 2026-12-15) | 12–23 |
-| @earth.data.live | earth_ig | earth_data | earth (captions by scene: captions/earth-<scene>.txt) | 5 (flights 3, quakes 1, satellites 1; short or tight cuts) | 12–23 |
+| @earth.data.live | earth_ig | earth_data | earth (captions by scene: captions/earth-<scene>.txt) | 3 since 2026-12-20, three different scenes (satellites 1, quakes 1, one of fires / aurora / fireballs / storms / daylight 1; flights retired; short or tight cuts) + track 3 + duel 2 | 12–23 |
 | @retro.vibes.arcade | retro_ig | retro_arcade | brick (pixel brick breaker) + **listen** (the song on every retro device, PS2 3D, since 2026-12-16) + **familiar** (one held PS2 vista, "this feels familiar...", since 2026-12-17); the Kaggle PS2 clips stay off | **4** since 2026-12-17 (style_quota brick 1, listen 2, familiar 1) | 12-23 |
 | @rocket.league.lit | rocket_ig | rocket_league | rocket (our own clips) | 3 | 12–23 |
 | @sonic.dancer (was @vintage.media.archive) | vintage_ig | vintage_archive | feel 2 + bassspot 1 (music theory on our songs, after @thebasstheory.co); years retired 2026-12-18 | live 2026-12-18 | — |
@@ -69,7 +69,7 @@ Each campaign's `brand/profile.jpg` is the account picture; the dashboard shows 
 - @rubberhose.radio: toon_edits (toon), IG_TOKEN_7
 - @zoom.into.art: museum_zoom (zoom), IG_TOKEN_8
 - @situationship.notes: notes_date (notes_date), IG_TOKEN_9
-- @what.if.town: lowpoly_stories (lowpoly 2 a day + planet 1 a day since 2026-12-15), IG_TOKEN_11. Niche since 2026-12-06: music-industry "what if" stories (making and
+- @what.if.town: lowpoly_stories (lowpoly 2 a day + planet 1 a day since 2026-12-15), IG_TOKEN_11. Niche since 2026-12-06: music-industry "what if" stories (making and Paused target since 2026-12-19: `lyricworld` (lyrics built into the blox town; also paused on close__quarters) until Dylan has seen the sample.
   marketing music: streaming pay, mixes, gear, labels, the algorithm) for musicians, producers and fans; tags
   #producerlife #musicproducer #indieartist #musicindustry #whatif
 - @dining.hall.philosopher: notes_college (notes_college), IG_TOKEN_10

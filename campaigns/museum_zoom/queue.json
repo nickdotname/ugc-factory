@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T10:18:45.494697Z",
+  "generated_at": "2026-12-20T17:44:10.361344Z",
   "items": [
     {
       "id": "aee46e4d-f0ba-474d-8dd4-98e7f6192a47",
@@ -52,61 +52,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "5e91c698-dd66-4308-9664-36ef4ecd90a0",
-      "scheduled_for": "2026-12-16T15:52:00-05:00",
-      "rendered_at": "2026-12-16T00:33:28.456390Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-16/5e91c698-dd66-4308-9664-36ef4ecd90a0.mp4",
-      "caption": "old paintings, new tricks\n🎧 Myth of Sisyphus – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.64,
-        "anchor_y": 0.291,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Myth of Sisyphus, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 2000,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-8047b459-8543-48a8-85dc-159966d389ec",
-          "last_error": null,
-          "scheduled_for": "2026-12-20T12:12:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "old paintings, new tricks\n🎧 Myth of Sisyphus – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nMyth of Sisyphus is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -217,61 +162,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "70574c3b-4e65-4143-b4d8-795bde988d30",
-      "scheduled_for": "2026-12-17T17:42:00-05:00",
-      "rendered_at": "2026-12-17T01:59:37.186076Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-17/70574c3b-4e65-4143-b4d8-795bde988d30.mp4",
-      "caption": "the name is at the end\n🎧 Suspended – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.579,
-        "anchor_y": 0.613,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "suspended",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Suspended – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-1f89863d-508b-40e5-bd14-4adad8bdb62f",
-          "last_error": null,
-          "scheduled_for": "2026-12-20T14:57:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the name is at the end\n🎧 Suspended – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nstream Suspended: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -485,6 +375,51 @@
           "scheduled_for": null
         }
       ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "fff824fb-f12a-4a94-8604-0703c4dcd774",
+      "scheduled_for": "2026-12-20T14:57:00-05:00",
+      "rendered_at": "2026-12-20T17:44:10.361344Z",
+      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-20/fff824fb-f12a-4a94-8604-0703c4dcd774.mp4",
+      "caption": "an old painting, small changes, one song\n🎧 Evil Close Quarters – @close__quarters #arthistory #spotthedifference #museum #paintings #publicdomain",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.426,
+        "anchor_y": 0.711,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Evil Close Quarters by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 12000,
+      "posts": [],
       "captions": {},
       "titles": {},
       "status": "pending",

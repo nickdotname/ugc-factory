@@ -140,7 +140,13 @@ def main():
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3])
     w = os.environ.get('CQ_WINDOW'); t0 = float(w.split(',')[0]) if w else 40.0
     r = random.Random(seed * 7919 + 131)
-    look = K.FORCED.get('look') or os.environ.get('CQ_ONETAKE_LOOK') or 'blox'      # never dice: the page's own (see the docstring)
+    # 2026-12-20 Dylan: the looks "all work for what if town but Roblox characters are only for what if town": every look is a
+    # what.if.town variant (blox most nights), drawn on its own dice so a seed's route is the same whichever look it gets.
+    LOOK_ODDS = {'blox': 4, 'trip': 1, 'vhs': 1, 'ps2': 1, 'glitch': 1, 'ascii': 1}
+    look = K.FORCED.get('look') or os.environ.get('CQ_ONETAKE_LOOK')
+    if not look:
+        names = [k for k in sorted(LOOK_ODDS) if k in LK.PAGE]
+        look = random.Random(seed * 31 + 7).choices(names, weights=[LOOK_ODDS[k] for k in names])[0]
     if look not in LK.PAGE: print('onetake: no look %r, drawing blox' % look, file=sys.stderr); look = 'blox'
     opening = K.pick('open', pool_for(look), r)
     palette = K.pick('palette', sorted(PALETTES), r, weights=[1, 1, 2])            # neon is the look the worlds were lit for
@@ -149,7 +155,7 @@ def main():
     fr_ = [x for x in (os.environ.get('CQ_ONETAKE_ROUTE') or '').split(',') if x]
     fs_ = [x for x in (os.environ.get('CQ_ONETAKE_STUNTS') or '').split(',') if x]
     p = plan(song, t0, PACES[pace], r, opening, fr_, fs_, pool_for(look))
-    K.pick('look', [look], r)                                                    # recorded with a one-option menu: the learner leaves it alone
+    K.MENU['look'] = sorted(LOOK_ODDS); K.CHOSEN['look'] = look; K.WEIGHTS['look'] = dict(LOOK_ODDS)   # recorded with its menu and odds
     title = song.get('title', ''); artist = song.get('artist', 'Close Quarters')
     sp = dict(scenes=p['scenes'], beats=p['beats'], dur=p['dur'], seed=seed, hue=PALETTES[palette], title=title, artist=artist, album=song.get('album') or 'EDUCATION',
               credit='\u266a %s \u2014 %s' % (title, artist), scale=0.6, mb=8)

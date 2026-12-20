@@ -1,0 +1,30 @@
+the same date in different cities: sunrise to sunset, shortest first
+🎧 {name} – @close__quarters #dataviz #datavisualization #earth #daylight #sun
+
+---
+how long the sun is up depends on how far north or south you are
+🎧 {name} – @close__quarters #dataviz #datavisualization #earth #daylight #sun
+
+---
+one date, a handful of cities, and how many hours of daylight each one gets
+🎧 {name} – @close__quarters #dataviz #datavisualization #earth #daylight #sun
+
+---
+hours and minutes from sunrise to sunset, computed for each city on screen
+🎧 {name} – @close__quarters #dataviz #datavisualization #earth #daylight #sun
+
+---
+the day is not the same length everywhere. the same date, city by city
+🎧 {name} – @close__quarters #dataviz #datavisualization #earth #daylight #sun
+
+---
+from the far north to the far south: the length of the same day
+🎧 {name} – @close__quarters #dataviz #datavisualization #earth #daylight #sun
+
+---
+the planet's tilt, measured in hours and minutes of daylight
+🎧 {name} – @close__quarters #dataviz #datavisualization #earth #daylight #sun
+
+---
+each city's daylight on the date shown, from the sun's real position
+🎧 {name} – @close__quarters #dataviz #datavisualization #earth #daylight #sun

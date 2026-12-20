@@ -27,6 +27,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 // 1-2 s between wides, close-ups, cutaway rooms and inserts with writing in the world, one big word of caption at a
 // time. SPEC (studio/blox_video.py): shots [{t0, t1, set, night, cam, who, acts, moods, card, fx}], words [{t0, t1, w,
 // k, c}], counter {label, values: [[t, n]]}, credit.
+// ---- kit:begin  (from here to kit:end is shared with lyrics.html: build_lyrics.py copies it in; keep it free of story-only state)
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -142,6 +143,7 @@ function house(p, x, z, k, sign) { const h = new THREE.Group(); h.position.set(x
   if (sign) { const b = board(5, 1.1, 'sign'); b.draw(sign); const m = new THREE.Mesh(new THREE.PlaneGeometry(5, 1.1), M('#fff', { map: b.tex })); m.position.set(0, 5.3, 3.67); h.add(m); } }
 function tree(p, x, z, s) { const t = new THREE.Group(); t.position.set(x, 0, z); p.add(t); box(.9 * s, 4 * s, .9 * s, M('#6e4a2e'), 0, 2 * s, 0, t);
   const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(3.2 * s, 0), M('#5f7a3d', { flatShading: true })); crown.position.y = 5.6 * s; crown.castShadow = crown.receiveShadow = true; t.add(crown); }
+// ---- kit:end
 addSet('town', 0, (g) => {
   const gr = new THREE.Mesh(new THREE.PlaneGeometry(220, 220), M('#8a9a5c', { map: grassT })); gr.rotation.x = -Math.PI / 2; gr.receiveShadow = true; g.add(gr);
   const path = new THREE.Mesh(new THREE.PlaneGeometry(7, 220), M('#b9a98c', { map: plaster('#b9a98c', 6) })); path.rotation.x = -Math.PI / 2; path.position.set(0, .01, -40); path.receiveShadow = true; g.add(path);

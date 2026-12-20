@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-20T10:16:16.032809Z",
+  "generated_at": "2026-12-20T17:43:24.189122Z",
   "items": [
     {
-      "id": "638dc1a3-c951-49c8-b3e9-60430a2c925c",
-      "scheduled_for": "2026-12-20T12:52:00-05:00",
-      "rendered_at": "2026-12-20T10:16:16.032809Z",
-      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-20/638dc1a3-c951-49c8-b3e9-60430a2c925c.mp4",
-      "caption": "the same 60 circles draw every country. only their sizes change\n🎧 Evil Close Quarters – @close__quarters #geography #maps #fourier #mathart #countries",
+      "id": "94d8e7bb-7631-45fa-95b3-2559f77eeacd",
+      "scheduled_for": "2026-12-20T16:32:00-05:00",
+      "rendered_at": "2026-12-20T17:43:24.189122Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-20/94d8e7bb-7631-45fa-95b3-2559f77eeacd.mp4",
+      "caption": "name each one before it turns into the next\n🎧 Evil Close Quarters – @close__quarters #geography #maps #fourier #mathart #countries",
       "title": null,
       "parts": {
-        "hook": "hook_03.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.338,
-        "anchor_y": 0.628,
+        "anchor_x": 0.336,
+        "anchor_y": 0.534,
         "rotate_deg": -0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -33,23 +33,13 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Evil Close Quarters by @close__quarters, from their album EDUCATION",
+      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "fourier_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-556a355e-63fd-4acb-bdcb-a7d281b6b672",
-          "last_error": null,
-          "scheduled_for": "2026-12-20T12:52:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

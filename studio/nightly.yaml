@@ -9,18 +9,12 @@ min_confidence: 0.8
 # Until a fresh library holds this many videos, the night makes enough to reach it (capped by first_fill_cap).
 first_fill: 14
 first_fill_cap: 16
+# 2026-12-20: the 12-20 run spent its whole 285-minute budget before it reached what.if.town, the notes pages, fourier,
+# eye.trick and others (nick_studio 57 min, nyc_daily 53, physics_sims 52, psy_station 51, and lowpoly_stories needs
+# ~2 h for its blox stories and one-take). These campaigns get a studio run of their own each night, side by side
+# (publish.yml starts studio.yml with campaign=<c> at 06:45, beside the plain nightly), so a slow page can't starve the rest.
+own_runner: [lowpoly_stories, nick_studio, nyc_daily, physics_sims, psy_station]
 targets:
-  - campaign: retro_arcade   # @retro.vibes.arcade, 2026-12-20: the one-take music video (studio/onetake_video.py) in the page's own style,
-    style: onetake           # look `ps2` (studio/onetake_looks.py): the page's PS2 look (432 x 768, no anti-aliasing, snapped
-    # vertices, thick fog, listen/familiar's ps2look pass with the `sa` grade) through liminal places: mall, pool, school hallway,
-    # suburb at dusk, arcade, rooftop, street, subway.
-    # Dylan: "we can occasionally post this type of content for all the different accounts that make sense for this and
-    # keep their own style." PAUSED until he has seen the sample; at most one a night; no style_quota slot until he approves.
-    per_night: 1
-    paused: true
-    mix: {look: {ps2: 1}}       # the page's look, always (a one-option knob: the learner never moves it)
-    audio: instrumental   # like every other target on this page (2026-12-18 Muse audit)
-    join: 20
   - campaign: retro_arcade     # studio/arcade3d_video.py: PS2-era game scenes (a getaway car chase, a life-sim kitchen fire) from the vendored
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: arcade3d            # MIT templates in studio/animkit (HyperFrames + three.js in Chrome), our own jokes from studio/animkit/specs.py.
@@ -94,16 +88,11 @@ targets:
     per_night: 1
     paused: true   # 2026-12-18 Muse audit: close__quarters to one post a day (the cutout); paused keeps its stock
     join: 16
-  - campaign: cq_band       # close__quarters, 2026-12-19: the one-take music video (studio/onetake_video.py). One camera move through
-    style: onetake            # a chain of 3D worlds (the seed picks 5-6 of ten), a camera stunt landing on every downbeat, the duo
-    # of the cover (Red in the Santa hat, Blue in the elf hat) performing in each; the song's title and the band's name as
-    # signs inside the worlds. After the one-shot clip Dylan sent ("3D but also through any cool sort of scene. And it
-    # should be the elf characters"). PAUSED: a new format goes live only after Dylan has seen the sample. A trial reel
-    # like everything on this account.
-    per_night: 1
+  - campaign: cq_band       # close__quarters, 2026-12-19: the lyrics built into the blox town (studio/lyricworld_video.py; see the
+    style: lyricworld       # lowpoly_stories target). Paused until Dylan has seen the sample; the page stays at one post a day (the cutout).
     paused: true
-    trial: true
-    join: 20
+    per_night: 1
+    join: 12
   - campaign: cq_band       # close__quarters, 2026-12-15: the breakdown (studio/breakdown_video.py). The song taken apart in front of a
     style: breakdown          # crowd: full mix, drums alone, bass alone, the voice alone, everything back; each part really heard alone
     # (full-quality stems separated for the video's own stretch, studio/hifi.py: the studio job installs the separator in
@@ -260,31 +249,11 @@ targets:
     experiment: true
     per_night: 1
     join: 26
-  - campaign: nostalgia   # @nostalgia.hub.vhs, 2026-12-20: the one-take music video (studio/onetake_video.py) in the page's own style,
-    style: onetake           # look `vhs` (studio/onetake_looks.py): the page's `memory` finish (360 x 640, 15-bit dither, hard pixels, the camcorder
-    # stamp and PLAY) plus a light tape pass, through liminal places (mall, pool, school hallway, suburb, arcade, rooftop, subway, clouds).
-    # Dylan: "we can occasionally post this type of content for all the different accounts that make sense for this and
-    # keep their own style." PAUSED until he has seen the sample; at most one a night; no style_quota slot until he approves.
-    per_night: 1
-    paused: true
-    mix: {look: {vhs: 1}}       # the page's look, always (a one-option knob: the learner never moves it)
-    audio: instrumental   # like every other target on this page (2026-12-18 Muse audit)
-    join: 20
   - campaign: nostalgia     # studio/defrag_video.py: a 90s defrag window sorting a drive into a rainbow
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: defrag
     experiment: true
     per_night: 2   # 2026-12-20 Muse builder: defrag 202 median (n=3) against dream 47 (n=12) since 12-01: dream's slot comes here. Was 1.
-    join: 20
-  - campaign: psy_station   # @psychedelic.station, 2026-12-20: the one-take music video (studio/onetake_video.py) in the page's own style,
-    style: onetake           # look `trip` (studio/onetake_looks.py): the trip page's perception pass (breathing, tracers, a colour step on every beat,
-    # form constants, a kaleidoscope while the camera is thrown and as each world lands).
-    # Dylan: "we can occasionally post this type of content for all the different accounts that make sense for this and
-    # keep their own style." PAUSED until he has seen the sample; at most one a night; no style_quota slot until he approves.
-    per_night: 1
-    paused: true
-    mix: {look: {trip: 1}}       # the page's look, always (a one-option knob: the learner never moves it)
-    audio: instrumental   # like every other target on this page (2026-12-18 Muse audit)
     join: 20
   - campaign: psy_station      # studio/tripintro_video.py: a whole trip in the life-sim look (breathing room, tracers, form constants, a
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
@@ -403,11 +372,6 @@ targets:
     style: sides
     per_night: 1
     join: 20
-  - campaign: nick_studio   # the.loose.change, 2026-12-19: the one-take music video (see cq_band's). PAUSED until Dylan has seen the sample.
-    style: onetake
-    per_night: 1
-    paused: true
-    join: 20
   - campaign: nick_studio   # Loose Change (formerly nickdotname, through Buffer): kinetic type, its own look, unlike close__quarters and dylancantor23
     style: type
     per_night: 1               # 4 until 2026-11-25: type videos median ~20; one a day while the account is checked
@@ -422,7 +386,7 @@ targets:
     style: math               # but we ultimately want ... higher quality 3D"): the 2D math renderer until math3d (studio/zd/ep_sphere.py) renders nightly
     experiment: true
     retire: {topic: [derivative]}
-    per_night: 2
+    per_night: 3               # 2026-12-19 (was 2): 19 live topics (studio/math_topics.py), so 3 a night never repeats one inside the 3-night window
     join: 40
   - campaign: math_time     # Math In Time: math explainers moving to the music (topic and look are knobs)
     style: math
@@ -430,15 +394,6 @@ targets:
     retire: {topic: [derivative]}                    # the weakest topic in the 2026-11-26 review (fourier 3 / zeta 3 / fold 2 / sci8 1 is the renderer's menu weight)
     per_night: 5
     join: 40
-  - campaign: glitch_archive   # @glitch.archive.exe, 2026-12-20: the one-take music video (studio/onetake_video.py) in the page's own style,
-    style: onetake           # look `glitch` (studio/onetake_looks.py): clean holds, a datamosh through every stunt (glitch_video's melt: the last clean frame
-    # dragged by the flight's motion), the key frame back on the downbeat. The duo are drawn characters, not band footage.
-    # Dylan: "we can occasionally post this type of content for all the different accounts that make sense for this and
-    # keep their own style." PAUSED until he has seen the sample; at most one a night; no style_quota slot until he approves.
-    per_night: 1
-    paused: true
-    mix: {look: {glitch: 1}}       # the page's look, always (a one-option knob: the learner never moves it)
-    join: 20
   - campaign: glitch_archive  # glitch.archive: NASA footage and our own (Rocket League, Nick's NYC), a plain shot then one long datamosh (mode full, 2026-12-08; studio/glitch_video.py)
     style: glitch
     # 2026-11-27 (docs/brain/reviews/2026-11-26, archive.md 3): the renderer offers only space / rocket / nyc now; the old
@@ -502,15 +457,6 @@ targets:
     trial: true                # 2026-12-15: trial lane, like marble
     per_night: 1
     join: 30
-  - campaign: ascii_art   # @ascii.terminal.dreams, 2026-12-20: the one-take music video (studio/onetake_video.py) in the page's own style,
-    style: onetake           # look `ascii` (studio/onetake_looks.py): drawn at 9:8 and set in 120 x 60 letters by the page's own shader and layout
-    # (studio/coverviz/page.py + flight.py: HUD with bar and beat, the code that sets the letters running underneath).
-    # Dylan: "we can occasionally post this type of content for all the different accounts that make sense for this and
-    # keep their own style." PAUSED until he has seen the sample; at most one a night; no style_quota slot until he approves.
-    per_night: 1
-    paused: true
-    mix: {look: {ascii: 1}}       # the page's look, always (a one-option knob: the learner never moves it)
-    join: 20
   - campaign: ascii_art     # the ASCII account: 3D scenes drawn in letters, with their code (scene and look are knobs)
     style: ascii
     trial: true                # 2026-12-16 (Dylan: "trial reels are incredibly important to our network")
@@ -548,7 +494,11 @@ targets:
     # Satellites did 493 turning slowly and 161 fast, and the others do not care: slow only.
     # 2026-12-20 Muse builder: flights 154 median (n=48 since 12-01) against satellites 242 and quakes 230, and track
     # 1,907: flights retired, its slot to track.
-    mix: {scene: {satellites: 2, quakes: 1}}
+    # 2026-12-20 (Dylan: "making content that's different everyday"): five new scenes (studio/earth_scenes.py: fires, aurora,
+    # fireballs, storms, daylight). The page's 8 stay track 3 + duel 2 + these 3, and the 3 are three different things:
+    # one satellites (now also by constellation, knob `group`), one quakes (also by city or M4.5+, `region` / `floor`),
+    # one of the new five (the learner's pick among them; with no posts yet they come out about evenly). Was satellites 2, quakes 1.
+    mix: {scene: {satellites: 1, quakes: 1, 'fires|aurora|fireballs|storms|daylight': 1}}
     retire: {cut: [full], spin: [fast], scene: [flights]}
     per_night: 3   # 2026-12-20: 4 -> 3 (flights to track). 4 from 2026-12-19 Dylan: every page posts its best. the globe scenes give two slots to track and duel. Was 5.
     join: 30
@@ -587,7 +537,8 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: postcard         # hero.py, act.py): the 7 at sunset, bodega coffee, a busker, dominoes, rooftop fireworks... cut on beats under
     # "how new york must feel like..." (after Dylan's reference reels). Dylan saw the first one: "It's good enough for now to post but let's
-    # continue to improve". Only moments that passed a frame check are drawn (READY in postcard_render.py). ~40 min a video on a runner.
+    # continue to improve". Only moments that passed a frame check are drawn (READY in postcard_plan.py; 11 since 2026-12-20, each with its own
+    # cameras, hours and outfits). ~35-40 min a video on a runner: 3 a night would pass 90 min, so still 2.
     require: [format]
     experiment: true
     per_night: 2
@@ -826,6 +777,14 @@ targets:
     per_night: 2              # ~25 min of software GL each at 0.75 scale; the old low-poly look keeps one slot until the story bank is deeper
     join: 44                  # the renderer sets its own length (25-45 s) from where its window starts
     retire: {voice: ['off']}  # no narrator, no video
+  - campaign: lowpoly_stories     # @what.if.town, 2026-12-19 (after a reel Dylan sent): the song's lyrics BUILT INTO the blox town, one
+    style: lyricworld             # phrase a shot on the line starts: lit windows, a neon sign, the chalk board, a speech bubble, block letters
+    # in the road, flowers on a hill, stars, a falling crate, then a pull-back over the town with every line still lit
+    # (studio/lyricworld_video.py). The song itself, vocals in. Paused: a new format goes live only after Dylan has seen
+    # the sample; going live also needs a slot in campaigns/lowpoly_stories/config.yaml style_quota.
+    paused: true
+    per_night: 1
+    join: 12                      # the renderer sets its own length (18-35 s) from where its window starts
   - campaign: lowpoly_stories     # @what.if.town, 2026-12-14 (after a reel Dylan sent): "choose a planet", then one tiny low-poly world and its
     style: planet                 # creatures up close (studio/planet_video.py, studio/planet/world.py and scenes.py; Cycles at 270 x 480, hard pixels)
     trial: true                   # 2026-12-15: trial lane (a new format goes to non-followers first; joins the profile if it does well)

@@ -1,63 +1,6 @@
 {
-  "generated_at": "2026-12-20T10:16:11.366437Z",
+  "generated_at": "2026-12-20T17:44:36.775720Z",
   "items": [
-    {
-      "id": "07ba2b37-904b-4af7-b71c-104a96ed1cd3",
-      "scheduled_for": "2026-12-17T12:26:00-05:00",
-      "rendered_at": "2026-12-17T11:05:28.257347Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-17/07ba2b37-904b-4af7-b71c-104a96ed1cd3.mp4",
-      "caption": "rewatch and follow a different one\nmaze algorithm · pathfinding visualization · computer science · algorithms\n🎧 Fixation – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.377,
-        "anchor_y": 0.579,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "fixation",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Fixation, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 12500,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-2e54aab8-c715-447b-b370-d3c4699333d9",
-          "last_error": null,
-          "scheduled_for": "2026-12-20T12:26:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "rewatch and follow a different one\nmaze algorithm · pathfinding visualization · computer science · algorithms\n🎧 Fixation – @close__quarters #algorithms #computerscience #coding #programming #datastructures\n\nstream Fixation: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "d1b085ef-7ca8-4622-89e9-28e5e336d79f",
       "scheduled_for": "2026-12-17T14:38:00-05:00",
@@ -218,6 +161,94 @@
           "scheduled_for": null
         }
       ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c8581a6a-9c15-451d-97e5-3d6f62de71b4",
+      "scheduled_for": "2026-12-20T14:16:00-05:00",
+      "rendered_at": "2026-12-20T17:44:36.775720Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-20/c8581a6a-9c15-451d-97e5-3d6f62de71b4.mp4",
+      "caption": "pick one before it starts\n🎧 Evil Close Quarters – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.479,
+        "anchor_y": 0.256,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Evil Close Quarters by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 7000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "4cf20881-cd1c-45c1-8ce7-2188c30f68d7",
+      "scheduled_for": "2026-12-20T16:06:00-05:00",
+      "rendered_at": "2026-12-20T17:44:36.775720Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-20/4cf20881-cd1c-45c1-8ce7-2188c30f68d7.mp4",
+      "caption": "the oldest one wins\n[digits of pi] [pi approximation] [infinite series] [math]\n🎧 Prologue: Before – @close__quarters #algorithms #math #computerscience #coding #programming",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.556,
+        "anchor_y": 0.387,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 14000,
+      "posts": [],
       "captions": {},
       "titles": {},
       "status": "pending",

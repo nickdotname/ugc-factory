@@ -6175,6 +6175,408 @@
     "other": 0.68
    },
    "lyrics_proven": false
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_ascii_5730.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "ascii",
+   "seed": 5730,
+   "window": [
+    87.95,
+    101.66
+   ],
+   "plan": {
+    "looks": {
+     "court_surface": "grass",
+     "court_rally": "volley",
+     "court_kit": "5",
+     "court_crowd": "2",
+     "pixel_camera": "left",
+     "pixel_zoom": "wide"
+    },
+    "trial": true
+   },
+   "knobs": {
+    "scene": "court",
+    "pixel_cuts": "none",
+    "pixel_sky": "dawn",
+    "pixel_weather": "clear",
+    "credit": "end",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.83,
+    "bass": 0.47,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "prologue",
+   "file": "prologue_s06_cover_ascii_128445.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "cover_ascii",
+   "seed": 128445,
+   "window": [
+    130.83,
+    137.38
+   ],
+   "plan": {
+    "window": [
+     130.83,
+     137.38
+    ],
+    "piece": "crossing",
+    "band": false,
+    "trial": true,
+    "title": "Crossing",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "crossing",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 1.09,
+    "drums": 0.6,
+    "bass": 0.58,
+    "other": 0.21
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_cover_ascii_955286.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "cover_ascii",
+   "seed": 955286,
+   "window": [
+    65.23,
+    78.94
+   ],
+   "plan": {
+    "window": [
+     65.23,
+     78.94
+    ],
+    "piece": "earthrise",
+    "band": false,
+    "trial": true,
+    "title": "Earthrise",
+    "artist": "William Anders, Apollo 8",
+    "year": "1968"
+   },
+   "knobs": {
+    "scene": "earthrise",
+    "opener": "print",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.67,
+    "bass": 0.61,
+    "other": 0.45
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_cover_ascii_864940.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "cover_ascii",
+   "seed": 864940,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": {
+    "window": [
+     104.43,
+     119.12
+    ],
+    "piece": "rally",
+    "band": false,
+    "trial": true,
+    "title": "Night rally",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "rally",
+    "opener": "typed",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "talk",
+   "file": "talk_s01_cover_ascii_57362.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 57362,
+   "window": [
+    23.69,
+    31.56
+   ],
+   "plan": {
+    "window": [
+     23.69,
+     31.56
+    ],
+    "piece": "saturn",
+    "band": false,
+    "trial": true,
+    "title": "Ringed planet",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "saturn",
+    "opener": "typed",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.94,
+    "bass": 0.79,
+    "other": 0.61
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_cover_ascii_587543.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "cover_ascii",
+   "seed": 587543,
+   "window": [
+    62.51,
+    73.37
+   ],
+   "plan": {
+    "window": [
+     62.51,
+     73.37
+    ],
+    "piece": "wave",
+    "band": false,
+    "trial": false,
+    "title": "The Great Wave off Kanagawa",
+    "artist": "Katsushika Hokusai",
+    "year": "c. 1831"
+   },
+   "knobs": {
+    "scene": "wave",
+    "opener": "print",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.59,
+    "bass": 0.91,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_cover_ascii_866024.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "cover_ascii",
+   "seed": 866024,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "window": [
+     52.98,
+     67.1
+    ],
+    "piece": "station",
+    "band": false,
+    "trial": false,
+    "title": "Platform",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "station",
+    "opener": "print",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_cover_ascii_163129.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "cover_ascii",
+   "seed": 163129,
+   "window": [
+    213.49,
+    219.42
+   ],
+   "plan": {
+    "window": [
+     213.49,
+     219.42
+    ],
+    "piece": "dragon",
+    "band": false,
+    "trial": false,
+    "title": "Dragon curve",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "dragon",
+    "opener": "none",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.57,
+    "bass": 0.75,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "full_ride",
+   "file": "full-ride_s04_cover_ascii_632627.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "cover_ascii",
+   "seed": 632627,
+   "window": [
+    83.35,
+    89.47
+   ],
+   "plan": {
+    "window": [
+     83.35,
+     89.47
+    ],
+    "piece": "tunnel",
+    "band": false,
+    "trial": true,
+    "title": "Tunnel",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "tunnel",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.71,
+    "bass": 0.63,
+    "other": 0.47
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "fixation",
+   "file": "fixation_s03_cover_ascii_806984.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "cover_ascii",
+   "seed": 806984,
+   "window": [
+    102.19,
+    114.17
+   ],
+   "plan": {
+    "window": [
+     102.19,
+     114.17
+    ],
+    "piece": "nighttrain",
+    "band": false,
+    "trial": true,
+    "title": "Night Train",
+    "artist": "Close Quarters",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "nighttrain",
+    "opener": "print",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.82,
+    "bass": 0.76,
+    "other": 0.57
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
