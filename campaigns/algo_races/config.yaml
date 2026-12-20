@@ -66,7 +66,7 @@ accounts:
   names: [races_ig]
 
 posting:
-  posts_per_day: 6 # 2026-12-17: + 1 cs (CS explainers; Dylan: "this all looks ready"). 2026-12-16: + 1 race2 (pi / primes; Dylan saw the samples). # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 5 until docs/brain/reviews/2026-11-26
+  posts_per_day: 7 # 2026-12-20: + 1 fight (algorithms fight for one arena; Dylan saw the samples: "These are strong"), its slot reserved by selection.style_quota. 2026-12-17: + 1 cs (CS explainers; Dylan: "this all looks ready"). 2026-12-16: + 1 race2 (pi / primes; Dylan saw the samples). # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 5 until docs/brain/reviews/2026-11-26
   cover_at_sec: 3          # the grid cover: the race with its title on, not the empty first frame
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
@@ -173,6 +173,8 @@ selection:
   performance_statistic: mean
   # false = post ONLY what lineup.yaml spells out.
   auto_fill: true
+  # 2026-12-20: fight goes live with one slot a day of its own (and no more); the ordinary selector fills the rest.
+  style_quota: {fight: 1}
 
 # Legacy single-channel binding. Fan-out posts through accounts.yaml; this
 # only decides which network's limits captions are checked against first.
