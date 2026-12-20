@@ -23394,6 +23394,271 @@
    },
    "lyrics_proven": false,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_producer_614435.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "producer",
+   "seed": 614435,
+   "window": [
+    16.59,
+    31.4
+   ],
+   "plan": {
+    "story": "strip",
+    "first": "Drums",
+    "steps": [
+     [
+      16.59,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "FULL MIX"
+     ],
+     [
+      19.553,
+      [
+       "Drums"
+      ],
+      "DRUMS ONLY"
+     ],
+     [
+      22.516,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "ALL BACK IN"
+     ]
+    ],
+    "drop": 22.516,
+    "line": "the drum track on its own, then back in",
+    "pal": [
+     [
+      150,
+      255,
+      180
+     ],
+     [
+      255,
+      150,
+      80
+     ],
+     [
+      120,
+      190,
+      255
+     ],
+     [
+      240,
+      230,
+      120
+     ]
+    ],
+    "bg": [
+     12,
+     13,
+     17
+    ],
+    "punch": 0.015,
+    "caption": "inter",
+    "segs": [
+     [
+      16.59,
+      [
+       null,
+       110
+      ],
+      0,
+      []
+     ]
+    ],
+    "hook": "the drum track on its own, then back in",
+    "hook_angle": "story",
+    "hook_mode": "story",
+    "faces": true,
+    "face_block": 5
+   },
+   "knobs": {
+    "story": "strip",
+    "colours": "2",
+    "first": "Drums",
+    "punch": "0.015",
+    "caption": "inter",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.69,
+    "bass": 0.76,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "full_ride",
+   "file": "full-ride_s02_sides_182904.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "sides",
+   "seed": 182904,
+   "window": [
+    33.59,
+    50.41
+   ],
+   "plan": {
+    "caption": "Full Ride: pick a side.",
+    "window": [
+     34.06,
+     60.05
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      92
+     ],
+     [
+      "left",
+      92,
+      229
+     ],
+     [
+      "right",
+      229,
+      367
+     ],
+     [
+      "swap2",
+      367,
+      459
+     ],
+     [
+      "swap1",
+      459,
+      504
+     ],
+     [
+      "count",
+      504,
+      550
+     ],
+     [
+      "all",
+      550,
+      780
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "project",
+    "lift_db": {
+     "drums": 3.6,
+     "bass": 0.3
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "daw",
+    "palette": "gold",
+    "egg": "right",
+    "script": "choose",
+    "game": "parts",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.68,
+    "bass": 0.66,
+    "other": 0.5
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "talk",
+   "file": "talk_s07_breakdown_279517.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "breakdown",
+   "seed": 279517,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "caption": "Talk in five rooms.",
+    "window": [
+     142.99,
+     164.63
+    ],
+    "parts": [],
+    "hits": "project",
+    "mode": "room",
+    "sections": [
+     [
+      "THROUGH THE WALL",
+      0.0,
+      3.93
+     ],
+     [
+      "PHONE SPEAKER",
+      3.93,
+      7.87
+     ],
+     [
+      "IN THE CAR",
+      7.87,
+      11.8
+     ],
+     [
+      "CLUB SYSTEM",
+      11.8,
+      15.73
+     ],
+     [
+      "AS MIXED",
+      15.73,
+      21.6
+     ]
+    ],
+    "lift_db": {},
+    "trial": true
+   },
+   "knobs": {
+    "ask": "moving",
+    "accent": "ice",
+    "order": "drums-bass-vocals",
+    "mode": "room",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
@@ -23677,9 +23942,9 @@
     "sprouts"
    ],
    "palette": [
-    "dusk",
-    "neon",
-    "stage"
+    "coral",
+    "ember",
+    "gold"
    ],
    "egg": [
     "right",

@@ -2588,6 +2588,204 @@
    },
    "lyrics_proven": true,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_tests8_247235.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "tests8",
+   "seed": 247235,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "pause",
+    "world": "cave",
+    "crt": "true",
+    "opener": "punch",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "prologue",
+   "file": "prologue_s04_tests8_665718.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "tests8",
+   "seed": 665718,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "topic": "tests8",
+    "test": "tap",
+    "world": "forest",
+    "crt": "true",
+    "opener": "hit",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_tests8_650072.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "tests8",
+   "seed": 650072,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "count",
+    "world": "forest",
+    "crt": "false",
+    "opener": "none",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_tests8_381306.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "tests8",
+   "seed": 381306,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "memory",
+    "world": "forest",
+    "crt": "true",
+    "opener": "none",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_oddone_604872.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "oddone",
+   "seed": 604872,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": {
+    "caption": "one of these is off the beat",
+    "answer": "E5"
+   },
+   "knobs": {
+    "kind": "bars",
+    "field": "swirl",
+    "palette": "paper",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_oddone_183553.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "oddone",
+   "seed": 183553,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "caption": "one arrow spins the wrong way",
+    "answer": "D5"
+   },
+   "knobs": {
+    "kind": "arrows",
+    "field": "wave",
+    "palette": "forest",
+    "credit": "both",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
