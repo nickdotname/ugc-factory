@@ -151,8 +151,10 @@ def test_page_shares_the_sims_kit(tmp_path):
 
 def test_registered():
     nightly = (Path(ROOT) / 'studio' / 'nightly.py').read_text(encoding='utf-8')
-    assert "VISUAL['mind'] = 'mind_video.py'" in nightly and "WHOLE = {'mind', " in nightly
-    assert "OWN_CREDIT = {'mind'," in nightly and "SUBJECT = {'mind': 'topic'," in nightly
+    import re
+    line = lambda n: re.search(r'^%s = \{[^\n]*' % n, nightly, re.M).group(0)
+    assert "VISUAL['mind'] = 'mind_video.py'" in nightly and "'mind'" in line('WHOLE')
+    assert "'mind'" in line('OWN_CREDIT') and "'mind': 'topic'" in line('SUBJECT')
     yml = pytest.importorskip('yaml')
     cfg = yml.safe_load((Path(ROOT) / 'studio' / 'nightly.yaml').read_text(encoding='utf-8'))
     t = [x for x in cfg['targets'] if x.get('style') == 'mind']
@@ -163,7 +165,7 @@ def test_registered():
     assert "SPEAKS = {'tripintro', 'lowpoly', 'zd', 'blox', 'mind'}" in nightly
     assert 'style: (lowpoly|tripintro|blox|mind)' in (Path(ROOT) / '.github' / 'workflows' / 'studio.yml').read_text(encoding='utf-8')   # Kokoro is installed
     camp = yml.safe_load((Path(ROOT) / 'campaigns' / 'psy_station' / 'config.yaml').read_text(encoding='utf-8'))
-    assert camp['selection']['style_quota'] == {'mind': 1} and camp['video']['max_duration_sec'] >= 89
+    assert camp['selection']['style_quota'].get('mind') == 1 and camp['video']['max_duration_sec'] >= 89
 
 
 def fake_speak(per_char):
