@@ -282,6 +282,17 @@ targets:
                               # Vocals in (Dylan prefers vocal layers in new formats); the singer is muted only under the narration.
     dice: {kind: {mind: 3, drug: 1}}   # Instagram limits reach on drug content (studio/post_factreel.py DRUGS): drug 0 turns those topics off
     join: 100
+  - campaign: psy_station     # studio/spirit_video.py (2026-12-20): the duo on their couch talk with a huge spirit face that has
+    style: spirit             # appeared on their trip (strand mane, eyes that look and blink, a mouth on the word timings), every
+    paused: true              # line voiced by Kokoro (one voice each; the song -15 dB under it, the singer muted under the words).
+    per_night: 1              # 45-90 s, 10 scripts in studio/spirit/scripts.py. Paused until Dylan has seen the sample.
+    join: 95
+  - campaign: psy_station     # studio/holo_video.py (2026-12-20): an iridescent ornate figure (sage, caduceus, the duo as statues),
+    audio: instrumental       # thin-film + contour-line surface, worlds dissolving behind it on the bars, colours stepping on the
+    style: holo               # beat. 15-30 s of whole bars. Paused until Dylan has seen the sample.
+    paused: true
+    per_night: 1
+    join: 30
   - campaign: earth_data     # studio/track_video.py: one day of the ISS ground track, a lap a beat
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: track
