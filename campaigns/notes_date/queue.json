@@ -40,16 +40,16 @@
         {
           "account": "date_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f3a854dc-543a-4f50-8c93-d42f54bfe851",
           "last_error": null,
           "scheduled_for": "2026-12-20T12:04:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
