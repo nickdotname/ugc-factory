@@ -40,9 +40,9 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7e0014ea-2715-4904-ba0e-b78f1109b35d",
           "last_error": null,
           "scheduled_for": "2026-12-20T12:20:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "the pattern repeats every few centimetres, except where the shape is. that one difference is what your eyes turn into depth\n🎧 Full Ride – @close__quarters #magiceye #stereogram #opticalillusion #hiddenimage #3dart\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
