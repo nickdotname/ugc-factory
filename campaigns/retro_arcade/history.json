@@ -1418,8 +1418,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-9c47c28a-142b-46d1-98c0-a28b6b02c23b",
+      "post_ids": {
+        "retro_ig": "igo-9c47c28a-142b-46d1-98c0-a28b6b02c23b"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
