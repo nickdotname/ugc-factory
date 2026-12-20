@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T10:19:57.475825Z",
+  "generated_at": "2026-12-20T17:43:56.535426Z",
   "items": [
     {
       "id": "9fd70201-4983-488d-acf9-1b9ab39598d0",
@@ -447,6 +447,49 @@
       "captions": {
         "instagram": "a picture you could fit in a tweet\n🎧 Notta Problem – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nstream Notta Problem: link in bio"
       },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "d8a44018-6ff6-44c6-8837-527d185c8d98",
+      "scheduled_for": "2026-12-20T12:55:00-05:00",
+      "rendered_at": "2026-12-20T17:43:56.535426Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/d8a44018-6ff6-44c6-8837-527d185c8d98.mp4",
+      "caption": "bauhaus colours, python loops\n🎧 Notta Problem – @close__quarters #creativecoding #generativeart #python #bauhaus #motiondesign",
+      "title": null,
+      "parts": {
+        "hook": "hook_12.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.438,
+        "anchor_y": 0.525,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {},
       "titles": {},
       "status": "pending",
       "attempts": 0,
