@@ -48,7 +48,7 @@
   "petri": 1
  },
  "2026-12-20": {
-  "direct": 1
+  "direct": 5
  },
  "last": {
   "8bit": {
@@ -81,7 +81,7 @@
   },
   "direct": {
    "app": "browser",
-   "at": "2026-12-20T03:31:28.372Z"
+   "at": "2026-12-20T19:22:35.497Z"
   },
   "earth": {
    "app": "browser",
@@ -151,7 +151,7 @@
   "cinema": 2,
   "date": 1,
   "dc": 1,
-  "direct": 34,
+  "direct": 38,
   "earth": 1,
   "glitch": 1,
   "her": 1,

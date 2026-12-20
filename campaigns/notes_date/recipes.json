@@ -111,6 +111,10 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "duo": [
+    "sticker",
+    "none"
    ]
   }
  },
@@ -525,6 +529,155 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "talk",
+   "file": "talk_s07_notes_date_806344.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "notes_date",
+   "seed": 806344,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "caption": "i'd ghost him but he's the only one who knows how i like it",
+    "kind": "friend",
+    "trial": true
+   },
+   "knobs": {
+    "line": "d053",
+    "kind": "friend",
+    "look": "ember",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "duo": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_notes_date_720330.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "notes_date",
+   "seed": 720330,
+   "window": [
+    77.14,
+    100.07
+   ],
+   "plan": {
+    "caption": "wearing the matching set for absolutely no one is self care",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "d057",
+    "kind": "self",
+    "look": "mauve",
+    "ink": "white",
+    "face": "strong",
+    "set": "block",
+    "duo": "none",
+    "paper": "lime",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_notes_date_166164.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "notes_date",
+   "seed": 166164,
+   "window": [
+    45.85,
+    51.78
+   ],
+   "plan": {
+    "caption": "he's not my type but it's 1:30 and i'm not picky",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "d035",
+    "kind": "friend",
+    "look": "sunset",
+    "ink": "white",
+    "face": "strong",
+    "set": "block",
+    "duo": "none",
+    "paper": "lime",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.61,
+    "bass": 0.75,
+    "other": 0.69
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_notes_date_75644.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "notes_date",
+   "seed": 75644,
+   "window": [
+    66.99,
+    75.56
+   ],
+   "plan": {
+    "caption": "the link was mid but the breakfast after was 10/10",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "d010",
+    "kind": "self",
+    "look": "flamingo",
+    "ink": "white",
+    "face": "strong",
+    "set": "card",
+    "duo": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.66,
+    "bass": 0.58,
+    "other": 0.46
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "offers": {
@@ -548,7 +701,6 @@
     "d021",
     "d022",
     "d023",
-    "d024",
     "d025",
     "d026",
     "d027",
@@ -567,7 +719,6 @@
     "d053",
     "d054",
     "d055",
-    "d056",
     "d057",
     "d058",
     "d059",
@@ -618,6 +769,10 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "duo": [
+    "sticker",
+    "none"
    ]
   }
  },
@@ -647,6 +802,10 @@
     "black": 1.0,
     "tint": 1.0,
     "lime": 2.0
+   },
+   "duo": {
+    "sticker": 0.0,
+    "none": 1.0
    }
   }
  }
