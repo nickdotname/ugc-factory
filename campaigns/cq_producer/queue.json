@@ -36,12 +36,22 @@
       "first_comment": "🎧 Prologue: Before by @close__quarters, off EDUCATION — save the full album in bio so it comes back",
       "caption_knobs": {},
       "cover_at_ms": 11000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-23T16:10:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "pick a half before it starts switching\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -81,7 +91,17 @@
       "first_comment": "Evil Close Quarters – @close__quarters. EDUCATION is out now — save it, link in bio",
       "caption_knobs": {},
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "nothing here lights up at random. it is all the song\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic\n\n🎧 Evil Close Quarters — Close Quarters · EDUCATION"
       },
@@ -126,7 +146,17 @@
       "first_comment": "🎧 Hair of the Dog by @close__quarters, off EDUCATION — save the full album in bio so it comes back",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "take Hair of the Dog apart and put it back together in 20 seconds\nHair of the Dog – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Hair of the Dog — Close Quarters · EDUCATION"
       },
@@ -171,7 +201,17 @@
       "first_comment": "Prologue: Before – @close__quarters. EDUCATION is out now — save it, link in bio",
       "caption_knobs": {},
       "cover_at_ms": 14000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "what is actually making you move in Prologue: Before. one part at a time\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
       },
