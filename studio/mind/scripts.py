@@ -25,8 +25,13 @@ Scenes (drawn by mind.html):
     layout    two room plans with the same layout (deja vu)
     pattern   what you see vs how V1 is laid out (Bressloff 2001)
     end       "next in the series"
+    enzyme    (kind mystery) a soft wobbling blob with a pocket: mol docks; cut=True snips its leaving part off, make='x'
+              turns out molecule x, else it lights up; label
+    twist     a PLOT TWIST card: big, sub
+    stamp     a NOT PROVEN stamp where the science is unsettled: big, sub
+    molecule  also snap=True (atoms fly in and click together), chain=N, tint='#rrggbb' (linked copies changing colour)
 
-kind: 'mind' (no drug) or 'drug' (psychedelic science, education only: no doses or amounts, no way to get or prepare
+kind: 'mind' (no drug), 'mystery' ("why does X happen": question, steps, solve=k / hyp=k; see below) or 'drug' (psychedelic science, education only: no doses or amounts, no way to get or prepare
 anything, no "try it"; the real risks are in every one). tests/test_mind.py holds the word rules.
 """
 
@@ -325,7 +330,197 @@ TOPICS['psilocybin'] = dict(kind='drug', title='What psilocybin does to the brai
     b(None, 'end', 'Next in the series:', 'what LSD does'),
 ])
 
-KINDS = ('mind', 'drug')
+# ------------------------------------------------------------------------------------------------ science mysteries
+# kind 'mystery' (2026-12-20, after a go.micro reel: the shape only): "why does X happen", told as a case with three
+# steps along the top (`steps`) that tick to SOLVED (`solve=k`) or stay an honest HYPOTHESIS (`hyp=k`), molecules
+# that assemble with a snap (molecule snap=True), an enzyme as a soft blob (scene enzyme), a twist card (scene
+# twist), a hypothesis stamp where the science is unsettled (scene stamp) and a callback at the end. No drug kind:
+# everyday chemistry and biology. The mushroom one is the chemistry of bluing only (no use, no species, no
+# finding or eating them; tests/test_mind.py holds its word rules). Claims I was not sure of were left out.
+TOPICS['onion'] = dict(kind='mystery', title='Why onions make you cry', accent='#c98cff', next='apple',
+                       question='WHY DO ONIONS MAKE YOU CRY?', steps=['THE CUT', 'TWO ENZYMES', 'THE TEARS'], beats=[
+    b('6:00 PM', 'room', 'Why onions', 'make you cry', place='kitchen', act='stand', who='red', title=True),
+    b(None, 'room', '6 PM. Chopping an onion.', 'Eyes start to sting', place='kitchen', act='stand', who='red', cam='close'),
+    b(None, 'room', 'Your friend walks in.', "Now they're tearing up", place='kitchen', act='talk', who='both'),
+    b(None, 'stat', 'A whole onion keeps', 'its chemicals apart', src='IMAI 2002 · NATURE', big='KEPT APART', sub='sulfur compounds here, an enzyme there'),
+    b(None, 'room', 'The knife breaks cells', 'and they mix', src='IMAI 2002 · NATURE', place='kitchen', act='stand', who='red', cam='close', solve=1),
+    b(None, 'enzyme', 'Enzyme 1 cuts up', 'a sulfur molecule', src='ALLIINASE · IMAI 2002 · NATURE', label='ALLIINASE', cut=True),
+    b(None, 'enzyme', 'Enzyme 2 turns the piece', 'into a tear gas', src='LF SYNTHASE · IMAI 2002 · NATURE', label='LF SYNTHASE', make='propanethial', solve=2),
+    b(None, 'molecule', 'Meet the gas:', 'propanethial S-oxide', src='IMAI 2002 · NATURE', mol='propanethial', snap=True, label='SYN-PROPANETHIAL S-OXIDE'),
+    b('6:02 PM', 'room', 'It drifts up', 'into your eyes', src='IMAI 2002 · NATURE', place='kitchen', act='stand', who='red', fx=['blur'], cam='face'),
+    b(None, 'brain', 'Eye nerves fire and', 'switch the tears on', src="REFLEX TEARS · ADLER'S PHYSIOLOGY OF THE EYE", region='brainstem', label='TEAR REFLEX', solve=3),
+    b(None, 'meters', 'Tears dilute and', 'wash the gas away', src="ADLER'S PHYSIOLOGY OF THE EYE", bars=[['GAS ON THE EYE', .9, .25], ['TEARS', .15, .9]]),
+    b(None, 'twist', 'Twist: the tear gas', 'has its own enzyme', src='IMAI 2002 · NATURE', big='ENZYME 2', sub='found in 2002'),
+    b(None, 'stat', 'Before 2002, chemists', 'thought it just happened', src='IMAI 2002 · NATURE', big='2002'),
+    b('6:10 PM', 'room', 'Garlic skips enzyme 2,', "so it doesn't sting", src='IMAI 2002 · NATURE', place='kitchen', act='talk', who='both'),
+    b(None, 'molecule', 'Garlic makes', 'allicin instead', src='CAVALLITO & BAILEY 1944 · JACS', mol='allicin', snap=True, label='ALLICIN'),
+    b(None, 'stat', 'Switch enzyme 2 off', 'and the tears stop', src='EADY 2008 · PLANT PHYSIOLOGY', big='TEARLESS', sub='a lab onion with that gene silenced'),
+    b(None, 'stamp', 'Why onions do this?', 'Most likely defence', src='BLOCK 2010 · GARLIC AND OTHER ALLIUMS', big='HYPOTHESIS', sub='a chemical defence against animals'),
+    b('6:20 PM', 'room', '6:20. Onion done.', 'Eyes clearing up', place='kitchen', act='sit', who='both'),
+    b(None, 'room', 'Your friend:', '"so it fights back?"', place='kitchen', act='talk', who='both', cam='close'),
+    b('7:00 PM', 'room', '7 PM. Dinner.', 'Worth every tear', place='kitchen', act='sit', who='both', fx=['glow']),
+    b(None, 'stat', 'Cut, enzymes, gas,', 'tears. Solved', big='SOLVED'),
+    b(None, 'end', 'Next in the series:', 'why cut apples go brown'),
+])
+
+TOPICS['apple'] = dict(kind='mystery', title='Why cut apples go brown', accent='#ffb347', next='pepper',
+                       question='WHY DO CUT APPLES GO BROWN?', steps=['THE CUT', 'THE ENZYME', 'THE BROWN'], beats=[
+    b('12:30 PM', 'room', 'Why cut apples', 'go brown', place='kitchen', act='sit', who='blue', title=True),
+    b(None, 'room', '12:30. Half an apple', 'left on the table', place='kitchen', act='sit', who='blue'),
+    b('12:50 PM', 'room', '20 minutes later:', "it's going brown", place='kitchen', act='talk', who='both', cam='close'),
+    b(None, 'stat', 'Not rot, not mould.', 'Chemistry', src='MAYER 2006 · PHYTOCHEMISTRY', big='NOT ROT'),
+    b(None, 'room', 'Cutting breaks open', "the apple's cells", src='MAYER 2006 · PHYTOCHEMISTRY', place='kitchen', act='sit', who='blue', cam='close', solve=1),
+    b(None, 'molecule', 'Apples hold polyphenols', '(here, the simplest)', src='MAYER 2006 · PHYTOCHEMISTRY', mol='catechol', snap=True, label='CATECHOL · A SIMPLE POLYPHENOL'),
+    b(None, 'enzyme', 'An enzyme, PPO,', 'grabs them', src='MAYER 2006 · PHYTOCHEMISTRY', mol='catechol', label='POLYPHENOL OXIDASE'),
+    b(None, 'meters', 'It needs oxygen', 'from the air', src="FENNEMA'S FOOD CHEMISTRY", bars=[['OXYGEN', .15, .9], ['BROWNING', .1, .8]], solve=2),
+    b(None, 'molecule', 'Oxygen turns them', 'into quinones', src="FENNEMA'S FOOD CHEMISTRY", mol='catechol>quinone', label='O-QUINONE'),
+    b(None, 'molecule', 'Quinones link up', 'into brown pigment', src="FENNEMA'S FOOD CHEMISTRY", mol='quinone', chain=6, tint='#8a5a2a', label='BROWN PIGMENT', solve=3),
+    b(None, 'stat', 'The enzyme has', 'copper at its heart', src='MAYER 2006 · PHYTOCHEMISTRY', big='Cu'),
+    b('1:00 PM', 'room', 'Your friend squeezes', 'lemon on the other half', place='kitchen', act='talk', who='both'),
+    b(None, 'meters', 'Acid slows the enzyme.', 'Vitamin C undoes it', src="FENNEMA'S FOOD CHEMISTRY", bars=[['ENZYME SPEED', .9, .25], ['QUINONES', .8, .15]]),
+    b(None, 'room', 'Water works too:', 'it keeps oxygen out', src="FENNEMA'S FOOD CHEMISTRY", place='kitchen', act='sit', who='blue'),
+    b(None, 'twist', 'Twist: tea makers', 'want this reaction', src='HARBOWY & BALENTINE 1997', big='BLACK TEA', sub='its colour comes from the same kind of enzyme'),
+    b(None, 'stat', 'The same trick browns', 'bananas and avocados', src='MAYER 2006 · PHYTOCHEMISTRY', big='PPO'),
+    b(None, 'stat', 'An apple bred not', 'to brown: approved 2015', src='NON-BROWNING APPLE · USDA 2015', big='2015', sub='its PPO genes turned down'),
+    b(None, 'stamp', 'Why plants make PPO?', 'Still being worked out', src='MAYER 2006 · PHYTOCHEMISTRY', big='HYPOTHESIS', sub='maybe a defence against insects and germs'),
+    b('1:30 PM', 'room', 'The lemon half:', 'still pale', place='kitchen', act='sit', who='both', cam='close'),
+    b(None, 'room', 'The other half: brown,', 'but fine to eat', src="FENNEMA'S FOOD CHEMISTRY", place='kitchen', act='sit', who='blue'),
+    b(None, 'stat', 'Cut, enzyme, oxygen,', 'brown. Solved', big='SOLVED'),
+    b(None, 'end', 'Next in the series:', 'why hot peppers burn'),
+])
+
+TOPICS['pepper'] = dict(kind='mystery', title='Why hot peppers burn', accent='#ff5a3c', next='firefly',
+                        question='WHY DO HOT PEPPERS BURN?', steps=['THE MOLECULE', 'THE SENSOR', 'THE TRICK'], beats=[
+    b('7:30 PM', 'room', 'Why hot peppers', 'burn', place='kitchen', act='sit', who='blue', title=True),
+    b(None, 'room', '7:30. Taco night.', 'One bite of chilli', place='kitchen', act='sit', who='blue'),
+    b(None, 'room', 'Your mouth is on fire.', 'Nothing is hot', place='kitchen', act='panic', who='blue', cam='face'),
+    b(None, 'molecule', 'The culprit:', 'capsaicin', src='NELSON 1919 · JACS', mol='capsaicin', snap=True, label='CAPSAICIN', solve=1),
+    b(None, 'stat', 'Not the seeds: most', 'is in the pale ribs', src='BOSLAND & VOTAVA · PEPPERS', big='THE RIBS'),
+    b(None, 'receptor', 'It docks on TRPV1,', 'a heat sensor', src='CATERINA 1997 · NATURE', kind='channel', mol='capsaicin', open=True, label='TRPV1', solve=2),
+    b(None, 'meters', 'TRPV1 normally opens', 'above about 43 °C', src='CATERINA 1997 · NATURE', bars=[['TEMPERATURE', .3, .85], ['TRPV1 OPEN', .05, .9]]),
+    b(None, 'brain', 'So your brain reads', '"burning"', src='CATERINA 1997 · NATURE', region='touch', label='HEAT + PAIN SIGNAL', solve=3),
+    b(None, 'stat', 'The fire is a', 'false heat alarm', src='CATERINA 1997 · NATURE', big='NO FLAME'),
+    b(None, 'stat', 'Measured since 1912:', 'the Scoville scale', src='SCOVILLE 1912', big='SHU'),
+    b('7:40 PM', 'room', 'Gulps water.', 'Barely helps', src='NOLDEN 2019 · PHYSIOL BEHAV', place='kitchen', act='panic', who='blue', fx=['pulse']),
+    b(None, 'meters', 'In a test, milk', 'cooled it best', src='NOLDEN 2019 · PHYSIOL BEHAV', bars=[['MILK', .1, .85], ['WATER', .1, .3]]),
+    b(None, 'room', 'Your friend hands', 'over some milk', place='kitchen', act='comfort', who='both'),
+    b(None, 'twist', "Twist: birds can't", 'feel it at all', src='JORDT & JULIUS 2002 · CELL', big='BIRDS: 0', sub='their TRPV1 ignores capsaicin'),
+    b(None, 'stat', 'Birds spread chilli', 'seeds far and wide', src='TEWKSBURY & NABHAN 2001 · NATURE', big='SEEDS'),
+    b(None, 'stamp', 'Or the burn fights fungi.', 'Maybe both', src='TEWKSBURY 2008 · PNAS', big='HYPOTHESIS', sub='why peppers evolved it is still debated'),
+    b(None, 'stat', 'Doctors use it too:', 'patches for nerve pain', src='CAPSAICIN PATCH · FDA 2009', big='PATCH'),
+    b(None, 'stat', 'Finding the sensor won', 'a Nobel Prize', src='NOBEL PRIZE 2021 · DAVID JULIUS', big='2021'),
+    b('7:50 PM', 'room', '7:50. The fire', 'fades on its own', place='kitchen', act='sit', who='both'),
+    b('8:00 PM', 'room', 'Second taco?', 'Obviously', place='kitchen', act='sit', who='blue', fx=['glow']),
+    b(None, 'stat', 'Capsaicin + TRPV1', '= fake heat. Solved', big='SOLVED'),
+    b(None, 'end', 'Next in the series:', 'how fireflies glow'),
+])
+
+TOPICS['firefly'] = dict(kind='mystery', title='How fireflies make light', accent='#c6ff4a', next='sunsneeze',
+                         question='HOW DO FIREFLIES MAKE LIGHT?', steps=['THE FUEL', 'THE SPARK', 'THE SWITCH'], beats=[
+    b('9:00 PM', 'room', 'How fireflies', 'make light', place='street', act='walk', who='both', fx=['fireflies'], title=True),
+    b(None, 'room', '9 PM. A summer field.', 'Tiny lights blink', place='street', act='stand', who='both', fx=['fireflies']),
+    b(None, 'stat', "They're beetles,", 'not flies', src='SMITHSONIAN · LAMPYRIDAE', big='BEETLES'),
+    b(None, 'molecule', 'The fuel:', 'luciferin', src='WHITE, MCCAPRA & FIELD 1961 · JACS', mol='luciferin', snap=True, label='D-LUCIFERIN', solve=1),
+    b(None, 'enzyme', 'The enzyme,', 'luciferase, grabs it', src='DUBOIS 1885', mol='luciferin', label='LUCIFERASE'),
+    b(None, 'meters', 'Add ATP and oxygen:', 'light comes out', src='MCELROY 1947 · PNAS', bars=[['ATP', .1, .8], ['OXYGEN', .1, .8], ['LIGHT', 0, .95]], solve=2),
+    b(None, 'stat', 'Almost no heat:', '"cold light"', src='ANDO 2008 · NATURE PHOTONICS', big='COLD LIGHT'),
+    b(None, 'twist', 'Twist: the textbook', 'number was wrong', src='SELIGER & MCELROY 1960', big='88%?', sub='the old figure for photons per reaction'),
+    b(None, 'stat', 'Measured again in 2008:', 'about 41%', src='ANDO 2008 · NATURE PHOTONICS', big='41%', sub='of reactions give off a photon'),
+    b('9:20 PM', 'room', 'Each blink pattern', "is a species' code", src='LLOYD 1966', place='street', act='stand', who='both', fx=['fireflies']),
+    b(None, 'notes', 'Males flash, females', 'answer after a pause', src='LLOYD 1966', text=['male: flash . . . flash', 'female: (pause) flash', '= same species']),
+    b(None, 'stat', 'How does it switch', 'on and off so fast?', big='?'),
+    b(None, 'meters', 'Nitric oxide opens', 'the oxygen supply', src='TRIMMER 2001 · SCIENCE', bars=[['NITRIC OXIDE', .1, .85], ['OXYGEN TO LANTERN', .1, .85], ['FLASH', 0, .95]], hyp=3),
+    b(None, 'stamp', 'The flash switch:', 'a leading model', src='TRIMMER 2001 · SCIENCE', big='HYPOTHESIS', sub='the details are still argued over'),
+    b(None, 'stat', 'Some females copy', "another species' code", src='LLOYD 1965 · SCIENCE', big='FAKE SIGNAL', sub='then eat the males who answer'),
+    b('9:40 PM', 'room', 'Some kinds blink', 'all in sync', src='MOISEFF & COPELAND 2010 · SCIENCE', place='street', act='stand', who='both', fx=['fireflies'], cam='close'),
+    b(None, 'stat', 'Labs borrow the gene', 'to make cells glow', src='DE WET 1987 · MOL CELL BIOL', big='LUC'),
+    b('10:00 PM', 'room', '10 PM. The field', 'goes quiet', place='street', act='stand', who='both', fx=['fireflies', 'dim']),
+    b(None, 'room', 'Street lights drown', 'out their signals', src='LEWIS 2020 · BIOSCIENCE', place='street', act='walk', who='both'),
+    b(None, 'room', 'Your friend:', '"chemistry, but cute"', place='street', act='talk', who='both', cam='close'),
+    b(None, 'stat', 'Fuel + enzyme + O₂', '= light. Solved', big='SOLVED'),
+    b(None, 'end', 'Next in the series:', 'why some sneeze at the sun'),
+])
+
+TOPICS['sunsneeze'] = dict(kind='mystery', title='Why some people sneeze at the sun', accent='#ffd23f', next='brainfreeze',
+                           question='WHY DO SOME PEOPLE SNEEZE AT THE SUN?', steps=['THE LIGHT', 'THE WIRING', 'THE GENES'], beats=[
+    b('8:00 AM', 'room', 'Why some people', 'sneeze at the sun', place='street', act='walk', who='red', title=True),
+    b('8:01 AM', 'room', '8 AM. Out the door,', 'into bright sun', place='street', act='walk', who='red'),
+    b(None, 'room', 'Achoo.', 'Then achoo again', place='street', act='sneeze', who='red', cam='close'),
+    b(None, 'room', 'Not a cold.', 'It happens every time', place='street', act='think', who='red'),
+    b(None, 'stat', 'It even has', 'a joke name', src='COLLIE 1978', big='ACHOO', sub='"autosomal dominant compelling helio-ophthalmic outburst"'),
+    b(None, 'stat', 'Ancient Greeks', 'asked about it', src='ARISTOTELIAN PROBLEMS', big='~300 BC'),
+    b(None, 'room', 'In 1627, Bacon shut', 'his eyes in the sun', src='BACON · SYLVA SYLVARUM', place='street', act='stand', who='red', cam='face'),
+    b(None, 'stat', 'No sneeze. So it', 'starts at the eyes', src='BACON · SYLVA SYLVARUM', big='THE EYES', solve=1),
+    b(None, 'meters', 'A sudden change', 'sets it off', src='SONGU & CINGI 2009', bars=[['DARK → BRIGHT', .1, .95], ['SNEEZE CHANCE', .1, .8]]),
+    b(None, 'brain', 'Light travels in', 'by the optic nerve', src='SONGU & CINGI 2009', region='visual', label='OPTIC NERVE → VISION'),
+    b(None, 'brain', 'Sneezes travel on', 'the trigeminal nerve', src='SONGU & CINGI 2009', region='brainstem', label='TRIGEMINAL → SNEEZE CENTRE'),
+    b(None, 'brain', 'The idea: the signals', 'cross in the brainstem', src='SONGU & CINGI 2009', region='brainstem', net=True, label='CROSSED WIRES?', hyp=2),
+    b(None, 'stamp', 'Crossed wires:', 'still a hypothesis', src='SONGU & CINGI 2009', big='HYPOTHESIS', sub='nobody has traced the exact path'),
+    b(None, 'eeg', "Sneezers' visual cortex", 'reacts more to light', src='LANGER 2010 · PLOS ONE', wave='gamma', label='VISUAL CORTEX'),
+    b('8:05 AM', 'room', 'Your friend:', '"never happens to me"', place='street', act='talk', who='both'),
+    b(None, 'stat', 'It runs in families:', 'one parent can pass it', src='COLLIE 1978', big='FAMILIES', solve=3),
+    b(None, 'stat', 'A 2010 study tied it', 'to spots in our DNA', src='ERIKSSON 2010 · PLOS GENETICS', big='DNA'),
+    b(None, 'twist', 'Twist: it worries', 'fighter pilots', src='BREITENBACH 1993 · MIL MED', big='PILOTS', sub='a sneeze at the wrong moment'),
+    b('8:10 AM', 'room', 'Sunglasses on.', 'Walk resumes', place='street', act='walk', who='both'),
+    b(None, 'room', 'A harmless quirk.', 'Just bright light', src='SONGU & CINGI 2009', place='street', act='stand', who='both', cam='close'),
+    b(None, 'stat', 'Light, crossed wires?', 'Mostly solved', big='MOSTLY SOLVED'),
+    b(None, 'end', 'Next in the series:', 'why we get brain freeze'),
+])
+
+TOPICS['brainfreeze'] = dict(kind='mystery', title='Why we get brain freeze', accent='#7fe3ff', next='bluing',
+                             question='WHAT IS BRAIN FREEZE?', steps=['THE COLD', 'THE ARTERY', 'THE NERVE'], beats=[
+    b('3:00 PM', 'room', 'Why we get', 'brain freeze', place='street', act='walk', who='red', title=True),
+    b(None, 'room', '3 PM. Ice cream.', 'Big, fast bites', place='street', act='walk', who='red'),
+    b(None, 'room', 'A stab of pain', 'behind the forehead', place='street', act='panic', who='red', cam='face'),
+    b(None, 'room', 'Your friend laughs.', 'Then it hits them too', place='street', act='talk', who='both'),
+    b(None, 'stat', 'Doctors call it a', '"cold-stimulus headache"', src='ICHD-3 · IHS 2018', big='BRAIN FREEZE'),
+    b(None, 'room', 'Cold hits the roof of', 'your mouth and throat', src='ICHD-3 · IHS 2018', place='street', act='stand', who='red', cam='close', solve=1),
+    b(None, 'meters', 'In one study, an artery', 'widened fast', src='SERRADOR 2012 · FASEB J', bars=[['ANTERIOR CEREBRAL ARTERY', .3, .9], ['PAIN', .1, .85]]),
+    b(None, 'brain', 'More blood rushes', 'to the front', src='SERRADOR 2012 · FASEB J', region='mpfc', label='ANTERIOR CEREBRAL ARTERY', hyp=2),
+    b(None, 'meters', 'As the artery narrowed', 'again, pain faded', src='SERRADOR 2012 · FASEB J', bars=[['ARTERY WIDTH', .9, .4], ['PAIN', .85, .1]]),
+    b(None, 'stamp', 'The artery idea:', 'small studies so far', src='SERRADOR 2012 · FASEB J', big='HYPOTHESIS', sub='a handful of volunteers'),
+    b(None, 'brain', 'One nerve serves your', 'palate and forehead', src="GRAY'S ANATOMY", region='brainstem', label='TRIGEMINAL NERVE'),
+    b(None, 'stat', 'So the pain gets', 'filed under forehead', src="REFERRED PAIN · GRAY'S ANATOMY", big='REFERRED PAIN', solve=3),
+    b(None, 'twist', "Twist: the brain can't", 'feel pain itself', src='RAY & WOLFF 1940 · ARCH SURG', big='NO PAIN SENSORS', sub='the ache comes from vessels and linings'),
+    b('3:05 PM', 'room', 'It fades once', 'the cold is gone', src='ICHD-3 · IHS 2018', place='street', act='stand', who='both'),
+    b(None, 'meters', 'In a trial, fast eaters', 'got it more often', src='KACZOROWSKI 2002 · BMJ', bars=[['FAST EATERS', .05, .27], ['SLOW EATERS', .05, .13]]),
+    b(None, 'stat', 'More common in people', 'with migraine', src='MATTSSON 2001 · CEPHALALGIA', big='MIGRAINE'),
+    b('3:10 PM', 'room', 'Second cone.', 'Slower this time', place='street', act='walk', who='both'),
+    b(None, 'stat', 'By definition it', 'goes away by itself', src='ICHD-3 · IHS 2018', big='SHORT'),
+    b('3:20 PM', 'room', '3:20. Cone done.', 'No freeze', place='street', act='stand', who='both', fx=['glow']),
+    b(None, 'room', 'Your friend:', '"so, eat slower"', place='street', act='talk', who='both', cam='close'),
+    b(None, 'stat', 'Cold palate, nerve', 'alarm. Mostly solved', big='MOSTLY SOLVED'),
+    b(None, 'end', 'Next in the series:', 'why some mushrooms go blue'),
+])
+
+# The chemistry of bluing only: no names that sell it, no use, no species, nothing about finding or eating them.
+TOPICS['bluing'] = dict(kind='mystery', title='Why some mushrooms bruise blue', accent='#4a8cff', next='onion',
+                        question='WHY DO SOME MUSHROOMS BRUISE BLUE?', steps=['THE SNIP', 'THE LINK', 'THE BLUE'], beats=[
+    b('4:00 PM', 'room', 'Why some mushrooms', 'bruise blue', place='desk', act='laptop', who='blue', title=True),
+    b(None, 'room', '4 PM. A chemistry paper', 'with a blue photo', place='desk', act='laptop', who='blue', cam='close'),
+    b(None, 'stat', 'Some mushrooms turn', 'blue when damaged', src='LENZ 2020 · ANGEW CHEM', big='BLUE', sub='after a bruise or a cut'),
+    b(None, 'stat', 'The enzymes behind it:', 'shown in 2020', src='LENZ 2020 · ANGEW CHEM', big='2020'),
+    b(None, 'room', "The paper's from a", 'lab in Jena, Germany', src='LENZ 2020 · ANGEW CHEM', place='desk', act='read', who='blue'),
+    b(None, 'molecule', 'The cells store', 'psilocybin', src='LENZ 2020 · ANGEW CHEM', mol='psilocybin', snap=True, label='PSILOCYBIN · WITH A PHOSPHATE'),
+    b('4:10 PM', 'room', 'A bruise breaks', 'the cells open', src='LENZ 2020 · ANGEW CHEM', place='desk', act='laptop', who='blue'),
+    b(None, 'enzyme', 'Enzyme 1 snips off', 'the phosphate', src='PSIP · LENZ 2020 · ANGEW CHEM', mol='psilocybin', cut=True, label='PHOSPHATASE (PSIP)', solve=1),
+    b(None, 'molecule', 'Left behind:', 'psilocin', src='LENZ 2020 · ANGEW CHEM', mol='psilocybin>psilocin', label='PSILOCIN'),
+    b(None, 'enzyme', 'Enzyme 2 uses oxygen', 'to link them up', src='PSIL · LENZ 2020 · ANGEW CHEM', mol='psilocin', label='LACCASE (PSIL)', solve=2),
+    b(None, 'molecule', 'They join into', 'long chains', src='LENZ 2020 · ANGEW CHEM', mol='psilocin', chain=6, tint='#2f5bff', label='LINKED CHAINS'),
+    b(None, 'stat', 'The chains look', 'deep blue', src='LENZ 2020 · ANGEW CHEM', big='BLUE', solve=3),
+    b(None, 'room', 'Your friend:', '"like a bruised apple?"', place='desk', act='talk', who='both'),
+    b(None, 'twist', 'Twist: kind of. Injury,', 'enzyme, oxygen, colour', src='MAYER 2006 · PHYTOCHEMISTRY', big='SAME IDEA', sub='apples go brown, these go blue'),
+    b(None, 'stat', 'Other blue-bruising', 'fungi use other chemistry', src='GILL & STEGLICH 1987', big='NOT ALL THE SAME', sub='a different molecule, variegatic acid'),
+    b(None, 'stamp', 'Why do it at all?', 'Maybe a defence', src='LENZ 2020 · ANGEW CHEM', big='HYPOTHESIS', sub='nobody has shown what the blue is for'),
+    b(None, 'notes', 'Lab notes:', 'three steps to blue', src='LENZ 2020 · ANGEW CHEM', text=['1. phosphate snipped off', '2. oxygen links them', '3. chains = blue']),
+    b('4:30 PM', 'room', 'Colour never tells', 'you what a mushroom is', place='desk', act='talk', who='both', cam='close'),
+    b(None, 'room', 'Some wild mushrooms', 'are deadly', place='desk', act='think', who='blue'),
+    b('5:00 PM', 'room', 'Paper closed.', 'One mystery down', place='desk', act='laptop', who='blue', fx=['glow']),
+    b(None, 'stat', 'Snip, link, oxygen,', 'blue. Solved', big='SOLVED'),
+    b(None, 'end', 'Next in the series:', 'why onions make you cry'),
+])
+
+KINDS = ('mind', 'drug', 'mystery')
 
 
 def of_kind(kind):

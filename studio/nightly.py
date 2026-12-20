@@ -196,6 +196,7 @@ VISUAL['listen'] = 'listen_video.py'  # retro.vibes.arcade (2026-12-16, paused t
 VISUAL['triptake'] = 'triptake_video.py'      # psychedelic.station: the duo through the page's places in the sims trip kit, the perception pass coming on place by place
 VISUAL['memorytake'] = 'memorytake_video.py'  # nostalgia.hub.vhs: a childhood day in one move through the PS2-sims suburb, camcorder stamp, 15-bit dither
 VISUAL['arcadetake'] = 'arcadetake_video.py'  # retro.vibes.arcade: the duo through the listen/familiar PS2 sets in Blender (needs bpy), ps2look finish
+VISUAL['mind'] = 'mind_video.py'   # psychedelic.station (live 2026-12-20, Dylan: "These are strong but let's do some w voiceovers"; knob voice on/off): captioned brain-science explainers told as a day with a clock, the duo in the sims look (studio/animkit/skills/sims/mind.html); kind mind (no drug) 3 : drug 1 : mystery 2, target `dice:`; knob look sims 2 : stick 1 (2026-12-20)
 VISUAL['kickgame'] = 'kickgame_video.py'  # 8bit.tests (2026-12-20, paused target until Dylan has seen the samples): PAUSE ON THE KICK, a party with sound only on the song's real kicks (the mix muffled between them), levels bar / faster / traps
 VISUAL['mind'] = 'mind_video.py'   # psychedelic.station (live 2026-12-20, Dylan: "These are strong but let's do some w voiceovers"; knob voice on/off): captioned brain-science explainers told as a day with a clock, the duo in the sims look (studio/animkit/skills/sims/mind.html); kind mind (no drug) 3 : drug 1, target `dice:`
 

@@ -43,6 +43,26 @@ svg.lead{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visi
 .end .ft{margin-top:46px;font:500 34px/1.3 'Poppins';color:rgba(255,255,255,.7)}
 .end .cr{margin-top:90px;display:inline-flex;align-items:center;gap:18px;font:600 38px/1 'Poppins';color:#fff}
 .end .cr svg{width:54px;height:54px}
+/* ---- kind `mystery` (2026-12-20): the case's question and three steps that tick to SOLVED; a twist card; a hypothesis stamp ---- */
+.qhd{position:absolute;left:90px;width:900px;top:222px;text-align:center;font:600 25px/1 'Poppins';letter-spacing:.16em;color:rgba(255,255,255,.86);white-space:nowrap}
+.steps{position:absolute;left:90px;width:900px;top:262px;display:flex;gap:16px}
+.steps .st{flex:1;height:104px;border-radius:20px;background:rgba(14,9,34,.84);border:3px solid rgba(255,255,255,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.steps .st .k{font:600 20px/1 'Poppins';letter-spacing:.14em;color:rgba(255,255,255,.62);white-space:nowrap}
+.steps .st .v{font-family:'Montserrat',sans-serif;font-weight:800;font-size:40px;line-height:1;color:#fff;white-space:nowrap}
+.steps .st.ok{border-color:#6dffa8}.steps .st.ok .v{color:#6dffa8;font-size:34px}.steps .st.ok .k{color:#fff}
+.steps .st.hyp{border-color:#ffc94a}.steps .st.hyp .v{color:#ffc94a;font-size:27px}.steps .st.hyp .k{color:#fff}
+.mys .src{top:398px}.mys .tag{display:none}.mys .notes{top:480px}
+.clock.low{right:auto;left:90px;top:1170px}
+.twist{position:absolute;left:90px;width:900px;top:500px;height:660px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.twist .kk{padding:14px 30px;border-radius:34px;font:800 34px/1 'Montserrat';letter-spacing:.08em;color:#120a26}
+.twist .big{margin-top:44px;font-family:'Montserrat',sans-serif;font-weight:800;line-height:1;white-space:nowrap;color:#fff}
+.twist .sub{margin-top:30px;font:500 38px/1.25 'Poppins';color:rgba(255,255,255,.82);max-width:820px}
+.stamp{position:absolute;left:540px;top:820px;padding:34px 48px 30px;border:10px solid #ffc94a;border-radius:26px;text-align:center;color:#ffc94a;background:rgba(20,12,4,.55);box-shadow:0 0 0 4px rgba(20,12,4,.5),0 20px 50px rgba(0,0,0,.5)}
+.stamp .big{font-family:'Montserrat',sans-serif;font-weight:800;line-height:1;white-space:nowrap;letter-spacing:.02em}
+.stamp .sub{margin-top:16px;font:600 30px/1.2 'Poppins';letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.stamp .top{font:600 24px/1 'Poppins';letter-spacing:.3em;margin-bottom:16px;opacity:.85}
+.pop{position:absolute;left:540px;top:600px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:120px;line-height:1;white-space:nowrap;color:#fff;-webkit-text-stroke:4px rgba(10,6,26,.6)}
+#root.stick{background:#120726}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
@@ -172,7 +192,8 @@ const FX = {
   tetris: [...Array(9)].map((_, k) => { const g = new THREE.Group(), sh = [[[0, 0], [1, 0], [2, 0], [3, 0]], [[0, 0], [1, 0], [0, 1], [1, 1]], [[0, 0], [1, 0], [2, 0], [1, 1]], [[0, 0], [1, 0], [1, 1], [2, 1]], [[0, 0], [0, 1], [1, 0], [2, 0]]][k % 5], m = new THREE.MeshBasicMaterial({ color: new THREE.Color(HUES[k % 7]), transparent: true, opacity: .85, depthWrite: false });
     for (const [i, j] of sh) { const b_ = new THREE.Mesh(new THREE.BoxGeometry(.11, .11, .11), m); b_.position.set(i * .12, j * .12, 0); g.add(b_); } g.renderOrder = 19; scene.add(g); return g; }),
 };
-const fxAll = [...FX.colour, ...FX.letters, ...FX.notes, ...FX.zzz, ...FX.voice, ...FX.shapes, ...FX.tetris];
+FX.fireflies = [...Array(16)].map(() => { const s = halo(.28, 0xd6ff5a, .9); s.renderOrder = 19; scene.add(s); return s; });
+const fxAll = [...FX.fireflies, ...FX.colour, ...FX.letters, ...FX.notes, ...FX.zzz, ...FX.voice, ...FX.shapes, ...FX.tetris];
 
 // ------------------------------------------------------------ poses (points in metres in front of the Sim, +x his left)
 const SIT = { drop: .34, sway: [0, -.05], spine: [.04, 0, 0], footL: [.13, 0, .47], footR: [-.13, 0, .47], toeL: [.12, 0], toeR: [-.12, 0], handL: [.17, .63, .3], handR: [-.17, .63, .3], elbowL: [.7, 0, -.3], elbowR: [-.7, 0, -.3], curlL: .55, curlR: .55 };
@@ -191,6 +212,9 @@ function poseOf(who, act, pos, yaw, t, u, role) {
   if (act === 'wake') { const s = smooth(.15, .45, u) * (1 - smooth(.75, .95, u)); P.handL = [lerp(.17, .32, s), lerp(.63, 1.95, s), lerp(.3, .05, s)]; P.handR = [lerp(-.17, -.32, s), lerp(.63, 1.95, s), lerp(.3, .05, s)]; P.curlL = P.curlR = lerp(.55, .1, s); P.head = [-.25 * s, 0, 0]; P.spine = [.04 - .1 * s, 0, 0]; }
   if (act === 'flinch') { const s = smooth(.1, .3, u); P.handR = [lerp(-.25, .2, s), lerp(.86, 1.22, s), lerp(.06, .12, s)]; P.elbowR = [-.8, -.3, .3]; P.curlR = .9; P.head = [.15 * s, .55 * s, .1 * s]; P.spine = [.03, .2 * s, .06 * s]; }
   if (act === 'comfort') { P.head = [.08, .4, 0]; }
+  if (act === 'sneeze') { const pre = smooth(.1, .4, u) * (1 - smooth(.44, .5, u)), j = Math.exp(-Math.pow((u - .47) / .05, 2)), hk = smooth(.3, .42, u) * (1 - smooth(.62, .78, u));
+    P.handL = [lerp(.25, .05, hk), lerp(.86, 1.45, hk), lerp(.06, .2, hk)]; P.handR = [lerp(-.25, -.05, hk), lerp(.86, 1.45, hk), lerp(.06, .2, hk)]; P.elbowL = [.9, -.3, .1]; P.elbowR = [-.9, -.3, .1]; P.curlL = P.curlR = lerp(.7, .85, hk);
+    P.head = [-.28 * pre + .5 * j, 0, 0]; P.spine = [.03 - .08 * pre + .28 * j, 0, 0]; }
   if (act === 'fly') { const s = smooth(0, .35, u); P.pos = [pos[0], 1.1 * s + .08 * Math.sin(t * 1.8), pos[2]]; P.handL = [lerp(.25, .8, s), lerp(.86, 1.45, s), .1]; P.handR = [lerp(-.25, -.8, s), lerp(.86, 1.45, s), .1]; P.curlL = P.curlR = .1; P.head = [-.2, 0, 0]; P.footL = [.1, -.02, -.12]; P.footR = [-.1, .05, .1]; }
   if (act === 'walk') { const ph = t * 6.2 + k, sw = Math.sin(ph); P.footL = [.1, .07 * Math.max(0, Math.cos(ph)), .2 * sw]; P.footR = [-.1, .07 * Math.max(0, -Math.cos(ph)), -.2 * sw]; P.toeL = [.08, -.25 * Math.max(0, Math.cos(ph))]; P.toeR = [-.08, -.25 * Math.max(0, -Math.cos(ph))]; P.handL = [.24, .86, -.14 * sw]; P.handR = [-.24, .86, .14 * sw]; P.sway = [0, 0]; P.drop = .02 + .015 * Math.abs(Math.cos(ph)); P.head = [.05, .2 * Math.sin(t * .7 + k), 0]; }
   if (act === 'jerk') { const j = Math.exp(-Math.pow((u - .42) / .05, 2)); P.handL = [.3 + .25 * j, .86 + .35 * j, .06 + .2 * j]; P.handR = [-.3 - .25 * j, .86 + .35 * j, .06 + .2 * j]; P.footL = [.1, .1 * j, .02]; P.head = [-.3 * j, 0, 0]; P._jolt = j; }
@@ -301,34 +325,76 @@ const MOLS = {
     b: [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1], [5, 0, 2], [0, 6, 1], [6, 7, 1], [7, 8, 2], [8, 5, 1], [1, 9, 2], [3, 10, 2], [2, 11, 1], [4, 12, 1], [6, 13, 1]] },
   propofol: { a: [...BENZ.map((x, i) => x), ['O', 0, 2], ['C', -1.732, 1], ['C', -2.598, .5], ['C', -1.732, 2], ['C', 1.732, 1], ['C', 2.598, .5], ['C', 1.732, 2]],
     b: [...BENZB, [1, 6, 1], [2, 7, 1], [7, 8, 1], [7, 9, 1], [0, 10, 1], [10, 11, 1], [10, 12, 1]] },
+  // kind `mystery` (2026-12-20): the onion's tear gas (CH3CH2CH=S=O), garlic's allicin, catechol and its o-quinone,
+  // capsaicin (8-methyl-N-vanillyl-6-nonenamide) and firefly D-luciferin (a benzothiazole joined to a thiazoline acid)
+  propanethial: { a: [['C', 0, 0], ['C', .866, .5], ['C', 1.732, 0], ['S', 2.598, .5], ['O', 3.464, 0]], b: [[0, 1, 1], [1, 2, 1], [2, 3, 2], [3, 4, 2]] },
+  allicin: { a: [['C', 0, 0], ['C', .866, .5], ['C', 1.732, 0], ['S', 2.598, .5], ['O', 2.598, 1.5], ['S', 3.464, 0], ['C', 4.33, .5], ['C', 5.196, 0], ['C', 6.062, .5]],
+    b: [[0, 1, 2], [1, 2, 1], [2, 3, 1], [3, 4, 2], [3, 5, 1], [5, 6, 1], [6, 7, 1], [7, 8, 2]] },
+  catechol: { a: [...BENZ, ['O', -1.732, 1], ['O', -1.732, -1]], b: [...BENZB, [2, 6, 1], [3, 7, 1]] },
+  quinone: { a: [...BENZ, ['O', -1.732, 1], ['O', -1.732, -1]], b: [[0, 1, 2], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 2], [5, 0, 1], [2, 6, 2], [3, 7, 2]] },
+  capsaicin: { a: [...BENZ, ['O', -1.732, 1], ['C', -2.598, .5], ['O', -1.732, -1], ['C', 1.732, 1], ['N', 2.598, .5], ['C', 3.464, 1], ['O', 3.464, 2], ['C', 4.33, .5], ['C', 5.196, 1],
+      ['C', 6.062, .5], ['C', 6.928, 1], ['C', 7.794, .5], ['C', 8.66, 1], ['C', 9.526, .5], ['C', 10.392, 1], ['C', 9.526, -.5]],
+    b: [...BENZB, [2, 6, 1], [6, 7, 1], [3, 8, 1], [0, 9, 1], [9, 10, 1], [10, 11, 1], [11, 12, 2], [11, 13, 1], [13, 14, 1], [14, 15, 1], [15, 16, 1], [16, 17, 1], [17, 18, 2], [18, 19, 1], [19, 20, 1], [19, 21, 1]] },
+  luciferin: { a: [...IND.slice(0, 6), ['S', 1.817, .809], ['C', 2.405, 0], ['N', 1.817, -.809], ['O', -1.732, 1], ['C', 3.405, 0], ['N', 3.993, -.809], ['C', 4.944, -.5], ['C', 4.944, .5], ['S', 3.993, .809],
+      ['C', 5.753, -1.088], ['O', 5.753, -2.088], ['O', 6.62, -.588]],
+    b: [[5, 0, 2], [0, 1, 1], [1, 2, 2], [2, 3, 1], [3, 4, 2], [4, 5, 1], [5, 6, 1], [6, 7, 1], [7, 8, 2], [8, 4, 1], [1, 9, 1], [7, 10, 1], [10, 11, 2], [11, 12, 1], [12, 13, 1], [13, 14, 1], [14, 10, 1], [12, 15, 1], [15, 16, 2], [15, 17, 1]] },
 };
-const ELC = { C: 0x8f97a3, N: 0x4f7dff, O: 0xff4a55, P: 0xff9a2a }, ELR = { C: .26, N: .29, O: .29, P: .34 };
-const elTex = {}; for (const e of ['N', 'O', 'P']) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.font = 'bold 86px "DejaVu Sans", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText(e, 64, 70); elTex[e] = new THREE.CanvasTexture(c); }
-function molecule(name, s = 1, fitW = 0, fitH = 0) {
+const ELC = { C: 0x8f97a3, N: 0x4f7dff, O: 0xff4a55, P: 0xff9a2a, S: 0xffd23a }, ELR = { C: .26, N: .29, O: .29, P: .34, S: .34 };
+const elTex = {}; for (const e of ['N', 'O', 'P', 'S']) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.font = 'bold 86px "DejaVu Sans", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText(e, 64, 70); elTex[e] = new THREE.CanvasTexture(c); }
+function molecule(name, s = 1, fitW = 0, fitH = 0, smax = 9) {
   const M = MOLS[name], g = new THREE.Group(); if (!M) return g;
-  if (fitW) { const xs = M.a.map((q) => q[1]), ys = M.a.map((q) => q[2]); s = Math.min(fitW / (Math.max(...xs) - Math.min(...xs) + .7), fitH / (Math.max(...ys) - Math.min(...ys) + .7)); } const cx = M.a.reduce((a, x) => a + x[1], 0) / M.a.length, cy = M.a.reduce((a, x) => a + x[2], 0) / M.a.length, go = [];
+  if (fitW) { const xs = M.a.map((q) => q[1]), ys = M.a.map((q) => q[2]); s = Math.min(fitW / (Math.max(...xs) - Math.min(...xs) + .7), fitH / (Math.max(...ys) - Math.min(...ys) + .7), smax); } const cx = M.a.reduce((a, x) => a + x[1], 0) / M.a.length, cy = M.a.reduce((a, x) => a + x[2], 0) / M.a.length, go = [];
   const P = M.a.map(([, x, y]) => new THREE.Vector3((x - cx) * s, (y - cy) * s, 0));
   M.a.forEach(([e, , , tag], i) => { const m = add(g, new THREE.SphereGeometry(ELR[e] * s, 24, 16), new THREE.MeshStandardMaterial({ color: ELC[e], roughness: .3, metalness: .1, emissive: ELC[e], emissiveIntensity: .18, transparent: true }), P[i].x, P[i].y, P[i].z);
-    if (elTex[e]) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: elTex[e], transparent: true, depthTest: false })); sp.scale.setScalar(.38 * s); sp.position.copy(P[i]).add(new THREE.Vector3(0, 0, .32 * s)); sp.renderOrder = 5; g.add(sp); m.userData.label = sp; }
+    m.userData.atom = true;
+    if (elTex[e]) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: elTex[e], transparent: true, depthTest: false })); sp.scale.setScalar(.38 * s); sp.position.copy(P[i]).add(new THREE.Vector3(0, 0, .32 * s)); sp.renderOrder = 5; g.add(sp); m.userData.label = sp; sp.userData.atom = true; }
     if (tag === 'go') go.push(m, m.userData.label); });
   const bm = new THREE.MeshStandardMaterial({ color: 0xd8dce4, roughness: .4, transparent: true });
   M.b.forEach(([i, j, o]) => { const a = P[i], b_ = P[j], d = b_.clone().sub(a), L = d.length(), n = new THREE.Vector3(-d.y, d.x, 0).normalize().multiplyScalar(.09 * s);
-    for (const off of o === 2 ? [n, n.clone().negate()] : [new THREE.Vector3()]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(.06 * s, .06 * s, L, 10), bm.clone()); c.position.copy(a).add(b_).multiplyScalar(.5).add(off); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()); g.add(c);
+    for (const off of o === 2 ? [n, n.clone().negate()] : [new THREE.Vector3()]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(.06 * s, .06 * s, L, 10), bm.clone()); c.position.copy(a).add(b_).multiplyScalar(.5).add(off); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()); c.userData.bond = true; g.add(c);
       if (M.a[i][3] === 'go' || M.a[j][3] === 'go') go.push(c); } });
   g.userData.go = go; return g;
 }
 const MOLG = new THREE.Group(); ins.add(MOLG); const molCache = {};
-function molSetup(B) {
-  MOLG.clear(); const [a, b_] = String(B.mol).split(/[>|]/), two = String(B.mol).includes('|');
-  const m1 = molecule(a, 1, 3.3, two ? 1.6 : 2.7); MOLG.add(m1); m1.userData.name = a; m1.position.set(0, .4, 0);
-  if (two) { const m2 = molecule(b_, 1, 3.3, 1.6); MOLG.add(m2); m1.position.set(0, 1.0, 0); m2.position.set(0, -.78, 0); }
-  MOLG.userData = { morph: String(B.mol).includes('>'), m1 };
+const snapFlash = halo(2.4, 0xffffff, 0); ins.add(snapFlash);
+function snapPrep(g, sd) {        // atoms scattered, to fly in and snap together (kind mystery): each piece remembers where it belongs
+  seed = sd; g.traverse((o) => { if (o === g) return; o.userData.p0 = o.position.clone(); if (o.userData.atom && !o.isSprite) { const d = new THREE.Vector3(rr(-1, 1), rr(-1, 1), rr(-.6, .6)).normalize().multiplyScalar(rr(1.6, 3.2)); o.userData.off = d; if (o.userData.label) o.userData.label.userData.off = d; } });
 }
+function snapAt(g, u, at = .42) {  // pieces fly in until `at`, then the bonds click in
+  const k = ease(u / at), kb = smooth(at - .04, at + .06, u);
+  g.traverse((o) => { if (o === g || !o.userData.p0) return;
+    if (o.userData.off) o.position.copy(o.userData.p0).addScaledVector(o.userData.off, 1 - k);
+    if (o.userData.bond) { o.visible = kb > .01; o.scale.setScalar(Math.max(.01, kb)); } });
+}
+function molSetup(B) {
+  MOLG.clear(); const [a, b_] = String(B.mol).split(/[>|]/), two = String(B.mol).includes('|'), morph = String(B.mol).includes('>');
+  MOLG.userData = { morph, m1: null, cross: null, chain: null };
+  if (B.chain) {                   // the molecule over and over, linked into a chain that changes colour (apple brown, bluing)
+    const n = B.chain, ch = [], links = [], lm = new THREE.MeshStandardMaterial({ color: 0xd8dce4, roughness: .4, transparent: true });
+    for (let k = 0; k < n; k++) { const m = molecule(a, 1, .95, .95), x = -1.55 + 3.1 * k / (n - 1), y = .35 + .55 * Math.sin(k * 1.25); m.position.set(x, y, 0); m.rotation.z = k * .9; MOLG.add(m); ch.push(m);
+      m.traverse((o) => { if (o.isMesh && o.userData.atom) o.userData.c0 = o.material.color.clone(); }); }
+    for (let k = 0; k < n - 1; k++) { const p = ch[k].position, q = ch[k + 1].position, d = q.clone().sub(p), c = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, d.length() * .55, 8), lm.clone()); c.position.copy(p).add(q).multiplyScalar(.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); MOLG.add(c); links.push(c); }
+    MOLG.userData.chain = { ch, links, tint: new THREE.Color(B.tint || ACC) }; return;
+  }
+  const m1 = molecule(a, 1, 3.3, two ? 1.6 : 2.7, .8); MOLG.add(m1); m1.userData.name = a; m1.position.set(0, .4, 0); MOLG.userData.m1 = m1;
+  if (two) { const m2 = molecule(b_, 1, 3.3, 1.6); MOLG.add(m2); m1.position.set(0, 1.0, 0); m2.position.set(0, -.78, 0); }
+  if (morph && !(m1.userData.go || []).length && MOLS[b_]) { const m2 = molecule(b_, 1, 3.3, 2.7, .8); m2.position.copy(m1.position); MOLG.add(m2); MOLG.userData.cross = m2; }   // no part leaves: a crossfade
+  if (B.snap) snapPrep(m1, 71 + Math.round(B.t0 * 10));
+}
+const fadeAll = (g, k) => g.traverse((o) => { if (o.material) { o.material.transparent = true; o.material.opacity = k; } });
 function molFrame(B, t, u) {
   camera.fov = 40; camera.updateProjectionMatrix(); camera.position.set(0, -.2, 9.5); camera.lookAt(0, -.2, 0);
   MOLG.rotation.set(.15 * Math.sin(t * .7), .45 * Math.sin(t * .55), 0);
   MOLG.children.forEach((m, k) => { m.rotation.z = .05 * Math.sin(t + k); });
-  if (MOLG.userData.morph) { const k = smooth(.45, .8, u); (MOLG.userData.m1.userData.go || []).forEach((o) => { if (!o) return; o.material.opacity = 1 - k; if (o.userData.p0 === undefined) o.userData.p0 = o.position.clone(); o.position.copy(o.userData.p0).add(new THREE.Vector3(-2.2 * k, 1.4 * k, 0)); }); }
+  const C = MOLG.userData.chain;
+  if (C) { const kt = smooth(.35, .85, u);
+    C.ch.forEach((m, k) => { const s = ease((u - .04 - k * .065) / .14); m.scale.setScalar(Math.max(.01, s)); m.visible = s > .01;
+      m.traverse((o) => { if (o.userData.c0) { o.material.color.copy(o.userData.c0).lerp(C.tint, kt); o.material.emissive.copy(o.material.color); o.material.emissiveIntensity = .18 + .5 * kt; } }); });
+    C.links.forEach((c, k) => { c.visible = u > .04 + (k + 1) * .065 + .08; }); return; }
+  if (MOLG.userData.morph && !MOLG.userData.cross) { const k = smooth(.45, .8, u); (MOLG.userData.m1.userData.go || []).forEach((o) => { if (!o) return; o.material.opacity = 1 - k; if (o.userData.p0 === undefined) o.userData.p0 = o.position.clone(); o.position.copy(o.userData.p0).add(new THREE.Vector3(-2.2 * k, 1.4 * k, 0)); }); }
+  if (MOLG.userData.cross) { const k = smooth(.45, .75, u); fadeAll(MOLG.userData.m1, 1 - k); fadeAll(MOLG.userData.cross, k); }
+  if (B.snap && MOLG.userData.m1) snapAt(MOLG.userData.m1, u);
+  snapFlash.visible = !!B.snap; if (B.snap) { snapFlash.position.set(0, .4, 1); snapFlash.material.opacity = .7 * Math.exp(-Math.pow((u - .43) / .05, 2)); }
 }
 
 // ---- a receptor in its membrane: a GPCR (seven helices) or a channel (five subunits around a pore)
@@ -348,7 +414,7 @@ function blobMol(g, color, n = 7, s = .5) { g.clear(); seed = n * 13; const P = 
   const h = halo(.6, color, .5); g.add(h); }
 function rcSetup(B) {
   GP.visible = B.kind !== 'channel'; CHN.visible = B.kind === 'channel';
-  ligand.clear(); const molMade = MOLS[B.mol] ? molecule(B.mol, .16) : null; if (molMade) { ligand.add(molMade); ligand.add(halo(.8, ACCC.getHex(), .45)); } else blobMol(ligand, ACCC.getHex(), 8, .5);
+  ligand.clear(); const molW = MOLS[B.mol] ? Math.max(...MOLS[B.mol].a.map((q) => q[1])) - Math.min(...MOLS[B.mol].a.map((q) => q[1])) : 1, molMade = MOLS[B.mol] ? molecule(B.mol, Math.min(.16, 1.1 / (molW + .7))) : null; if (molMade) { ligand.add(molMade); ligand.add(halo(.8, ACCC.getHex(), .45)); } else blobMol(ligand, ACCC.getHex(), 8, .5);
   blocker.visible = !!B.block; if (B.block) blobMol(blocker, 0x9a9aa8, 6, .45);
   ions.forEach((m) => { m.visible = !!B.open; }); lid.visible = !!B.lid && GP.visible;
 }
@@ -361,6 +427,39 @@ function rcFrame(B, t, u) {
   lid.rotation.z = B.lid ? lerp(1.9, 0, ease((u - .5) / .3)) : 1.9;
   ions.forEach((m, i) => { const q = ((t * .55 + i / ions.length) % 1); m.position.set(.05 * Math.sin(i * 7), 1.6 - 3.2 * q, .05 * Math.cos(i * 5)); });
   RC.rotation.y = .1 * Math.sin(t * .4);
+}
+
+// ---- an enzyme (kind mystery): a soft, wobbling blob with a pocket; the molecule drifts in, docks, and is snipped (cut),
+// turned into another molecule (make), or lit up
+const ENZ = new THREE.Group(); ins.add(ENZ);
+const enzGeo = new THREE.SphereGeometry(1, 96, 64), enzP0 = enzGeo.attributes.position.array.slice();
+const enzMat = new THREE.MeshStandardMaterial({ color: 0x8a6bff, roughness: .22, metalness: 0, emissive: 0x3a1a90, emissiveIntensity: .55, transparent: true, opacity: .88 });
+const enzMesh = new THREE.Mesh(enzGeo, enzMat); ENZ.add(enzMesh); const enzHalo = halo(3.2, 0x8a6bff, .35); ENZ.add(enzHalo);
+const enzSub = new THREE.Group(), enzProd = new THREE.Group(); ins.add(enzSub, enzProd);
+const POCKET = new THREE.Vector3(.72, .55, .45).normalize();
+function enzSetup(B) {
+  const c = new THREE.Color(B.color || ACC).lerp(new THREE.Color(0x8a6bff), .45); enzMat.color.copy(c); enzMat.emissive.copy(c).multiplyScalar(.4); enzHalo.material.color.copy(c);
+  enzSub.clear(); enzProd.clear();
+  if (MOLS[B.mol]) { const m = molecule(B.mol, 1, 1.9, 1.5); enzSub.add(m); enzSub.userData = { m, go: m.userData.go || [] }; }
+  else { const a = new THREE.Group(), b2 = new THREE.Group(); blobMol(a, ACCC.getHex(), 5, .55); blobMol(b2, 0xffd23a, 4, .5); b2.position.set(.42, -.1, 0); enzSub.add(a, b2); enzSub.userData = { m: a, go: [b2] }; }
+  enzSub.userData.go.forEach((o) => { if (o) o.userData.p0 = o.position.clone(); });
+  if (B.make && MOLS[B.make]) { const m = molecule(B.make, 1, 1.8, 1.4); enzProd.add(m); snapPrep(m, 17); }
+}
+function enzFrame(B, t, u) {
+  camera.fov = 40; camera.updateProjectionMatrix(); camera.position.set(0, .15, 8.2); camera.lookAt(0, .15, 0);
+  ENZ.position.set(-.45, .25, 0); ENZ.scale.setScalar(.95); ENZ.rotation.set(.1 * Math.sin(t * .6), .25 * Math.sin(t * .4), 0);
+  const p = enzGeo.attributes.position.array, v = new THREE.Vector3(), grip = smooth(.3, .45, u) * (1 - smooth(.62, .8, u));
+  for (let i = 0; i < p.length; i += 3) { v.set(enzP0[i], enzP0[i + 1], enzP0[i + 2]);
+    const w = .07 * Math.sin(3.1 * v.x + t * 1.6) * Math.sin(2.7 * v.y + t * 1.2) + .05 * Math.sin(4.3 * v.z - t * 1.9), dent = Math.exp(-v.distanceToSquared(POCKET) / .16) * (.42 - .12 * grip);
+    v.multiplyScalar(1 + w - dent); p[i] = v.x; p[i + 1] = v.y; p[i + 2] = v.z; }
+  enzGeo.attributes.position.needsUpdate = true; enzGeo.computeVertexNormals();
+  const dock = POCKET.clone().multiplyScalar(.95 * .8).add(ENZ.position), k = ease(u / .34), cut = B.cut && u > .55, made = B.make && u > .52;
+  enzSub.position.set(lerp(2.3, dock.x + .35, k), lerp(2.2, dock.y + .2, k), lerp(.6, dock.z, k)); enzSub.rotation.set(.3 * Math.sin(t), t * .5 * (1 - k) + .2, 0);
+  fadeAll(enzSub, made ? 1 - smooth(.52, .62, u) : 1);
+  enzSub.userData.go.forEach((o) => { if (!o || !o.userData.p0) return; const q = cut ? ease((u - .55) / .35) : 0; o.position.copy(o.userData.p0).add(new THREE.Vector3(2.4 * q, -1.6 * q, .5 * q)); if (o.material) { o.material.transparent = true; o.material.opacity = 1 - .7 * q; } });
+  enzProd.visible = !!B.make; if (B.make) { enzProd.position.set(.95, -1.0, .9); enzProd.rotation.set(0, .3 * Math.sin(t * .7), 0); const m = enzProd.children[0]; if (m) { fadeAll(m, made ? 1 : 0); snapAt(m, clamp((u - .5) / .5, 0, 1)); } }
+  enzMat.emissiveIntensity = .55 + (B.cut || B.make ? 0 : .9 * Math.exp(-Math.pow((u - .6) / .1, 2))) + .4 * grip;
+  enzHalo.material.opacity = .3 + .25 * grip;
 }
 
 // ------------------------------------------------------------ the full-screen pass: breathing, tracers, blur, dim, pulse
@@ -426,7 +525,7 @@ function roomFrame(B, t, a, u, idx) {
     if ((pn === 'bedroom' || pn === 'ward') && act === 'stand') { const Pz = poseOf(lead, 'lie', [0, 0, 0], 0, t, u); Pz._t = t; lieDown(L, Pz, sp.lie); lpos = [sp.lie[0], .8, sp.lie[1] - .5]; }
     else { L.pose(poseOf(lead, ac, [lpos[0], 0, lpos[2]], lyaw, t, u, role)); L.root.rotation.x = 0; L.root.updateMatrixWorld(true); }
   }
-  L.face(B.face || ({ panic: 'panic', flinch: 'panic', jerk: 'panic', think: 'curious', fly: 'curious' }[act]) || (fx.includes('figure') ? 'panic' : 'calm'));
+  L.face(B.face || ({ panic: 'panic', flinch: 'panic', jerk: 'panic', think: 'curious', fly: 'curious', sneeze: 'curious' }[act]) || (fx.includes('figure') ? 'panic' : 'calm'));
   // the other one
   if (both) {
     const O = SIM[other]; let s = sp.b, oact = 'sit', role = 'sit';
@@ -466,10 +565,216 @@ function roomFrame(B, t, a, u, idx) {
   FX.zzz.forEach((s, k) => { s.visible = fx.includes('zzz'); if (!s.visible) return; const q = ((t * .35 + k / 3) % 1); s.position.set(hd.x + .25 + q * .5, hd.y + .1 + q * .6, hd.z); s.scale.setScalar(.18 + q * .2); s.material.opacity = Math.sin(q * Math.PI); });
   FX.voice.forEach((m, k) => { m.visible = fx.includes('voice'); if (!m.visible) return; const q = ((t * .6 + k / 4) % 1); m.position.set(hd.x + .25, hd.y - .12, hd.z); m.scale.setScalar(.5 + q * 2); m.material.opacity = (1 - q) * .9; m.lookAt(camera.position); m.rotateZ(-.9); });
   FX.shapes.forEach((m, k) => { m.visible = fx.includes('shapes'); if (!m.visible) return; const ang = k * .52 + t * .25; const big = ['lie', 'jerk'].includes(act) ? 2.2 : 1; m.position.set(hd.x + Math.cos(ang) * 1.1 * big * .8, hd.y - .5 + .9 * Math.sin(k * 1.3 + t * .4) + (big > 1 ? .9 : 0), hd.z + Math.sin(ang) * .9); m.lookAt(camera.position); m.rotateZ(t * (k % 2 ? .6 : -.6)); m.scale.setScalar(big * (1 + .3 * Math.sin(t * 2 + k))); m.material.opacity = .85 * smooth(0, .4, a); });
+  FX.fireflies.forEach((s, k) => { s.visible = fx.includes('fireflies'); if (!s.visible) return; s.position.set(hd.x + 2.6 * Math.sin(k * 2.39 + t * .15), .35 + 1.7 * hash2(k, 3, 5) + .15 * Math.sin(t * .7 + k), hd.z - 1.2 + 2.2 * hash2(k, 4, 5)); s.material.opacity = Math.pow(Math.max(0, Math.sin(t * (1.3 + hash2(k, 5, 5)) + k * 1.7)), 6); });
   FX.tetris.forEach((g, k) => { g.visible = fx.includes('tetris'); if (!g.visible) return; const q = ((t * .28 + k / 9) % 1); g.position.set(hd.x - .9 + (k % 5) * .4, hd.y + 1.2 - q * 1.9, hd.z + .5 + (k % 3) * .2); g.rotation.z = Math.floor(q * 4 + k) * Math.PI / 2; g.children.forEach((c) => { c.material.opacity = .9 * Math.sin(q * Math.PI); }); });
   U.uOn.value = fx.includes('breathe') ? smooth(0, .6, a) : 0; U.uTrail.value = fx.includes('trail') ? 1 : 0; U.uBlur.value = fx.includes('blur') ? .6 + .4 * Math.sin(t * 1.7) : 0;
   U.uDim.value = fx.includes('dim') ? .8 : 0; U.uPulse.value = fx.includes('pulse') ? .8 : 0; U.uFade.value = fx.includes('fade') ? smooth(.2, 1, u) * .92 : 0;
   U.uSat.value = fx.includes('colour') || fx.includes('shapes') ? .6 : 0; U.uGlow.value = fx.includes('glow') ? 1 : 0;
+}
+
+// ------------------------------------------------------------ look `stick` (2026-12-20): the duo as big-eyed stick figures on flat
+// sets, drawn in 2D on the c2 canvas: a party with a crowd and light beams on the street at night, minimal rooms indoors,
+// the picture above y 1240 and a dark band under it for the caption. The 3D inserts are shown through a round lens.
+const LOOK = SPEC.look === 'stick' ? 'stick' : 'sims', MYS = SPEC.kind === 'mystery';
+const PANEL = 1240, FLOOR = 1150, HR = 100;
+const SKC = { red: { spine: '#ff5a4a', hat: 'santa' }, blue: { spine: '#4ab0ff', hat: 'elf' } };
+const CROWD = (() => { const o = []; seed = 4242; for (let i = 0; i < 24; i++) o.push({ x: rr(-50, 1130), y: rnd(), s: rr(.8, 1.2), arms: rnd() < .6 ? (rnd() < .5 ? 2 : 1) : 0, c: HUES[Math.floor(rnd() * HUES.length)], ph: rr(0, 6.28) }); return o.sort((a, b) => a.y - b.y); })();
+const BEAMS = [...Array(12)].map((_, k) => ({ a: -1.15 + k * .21, c: HUES[k % HUES.length], sp: .45 + (k % 3) * .2, ph: k * 1.3 }));
+const FLIES = [...Array(24)].map((_, k) => ({ x: hash2(k, 1, 7) * 1080, y: 420 + hash2(k, 2, 7) * 700, ph: hash2(k, 3, 7) * 6.28, sp: 1.1 + hash2(k, 4, 7) * 1.4 }));
+const skLine = (x0, y0, x1, y1) => { g2.beginPath(); g2.moveTo(x0, y0); g2.lineTo(x1, y1); g2.stroke(); };
+const skBox = (x, y, w, h, c, r = 10, edge = 'rgba(0,0,0,.35)') => { rrect(x, y, w, h, r); g2.fillStyle = c; g2.fill(); if (edge) { g2.lineWidth = 4; g2.strokeStyle = edge; g2.stroke(); } };
+const skDot = (x, y, r, c) => { g2.beginPath(); g2.arc(x, y, r, 0, 7); g2.fillStyle = c; g2.fill(); };
+function skGlow(x, y, r, c, a) { const G = g2.createRadialGradient(x, y, 0, x, y, r); G.addColorStop(0, c); G.addColorStop(1, 'rgba(0,0,0,0)'); g2.globalAlpha = a; g2.fillStyle = G; g2.fillRect(x - r, y - r, 2 * r, 2 * r); g2.globalAlpha = 1; }
+function skParty(t, a = 1) {
+  const G = g2.createRadialGradient(540, 760, 40, 540, 760, 950); G.addColorStop(0, '#7a2fbf'); G.addColorStop(.45, '#38156c'); G.addColorStop(1, '#120726');
+  g2.fillStyle = G; g2.fillRect(-500, -500, 2080, 2200);
+  g2.save(); g2.globalCompositeOperation = 'lighter'; g2.lineCap = 'round';
+  for (const b of BEAMS) { const ang = b.a + .2 * Math.sin(t * b.sp + b.ph), x1 = 540 + Math.sin(ang) * 1700, y1 = 990 - Math.cos(ang) * 1700;
+    g2.strokeStyle = b.c; g2.globalAlpha = .1 * a; g2.lineWidth = 22; skLine(540, 990, x1, y1); g2.globalAlpha = .6 * a; g2.lineWidth = 3.5; skLine(540, 990, x1, y1); }
+  g2.restore();
+  for (let i = 0; i < 9; i++) { g2.globalAlpha = (.45 + .55 * Math.max(0, Math.sin(t * 3 + i * 1.7))) * a; skDot(140 + i * 100, 845, 8, '#ffffff'); } g2.globalAlpha = 1;
+}
+function skCrowd(t, y0 = 1015, a = 1) {
+  g2.lineJoin = 'round';
+  for (const p of CROWD) { const s = p.s * 64, x = p.x, y = y0 + p.y * 130 + 5 * Math.sin(t * 4.4 + p.ph);
+    g2.beginPath(); g2.arc(x, y - s * 1.05, s * .34, 0, 7); g2.moveTo(x - s * .58, y + s * 2); g2.lineTo(x - s * .58, y - s * .35); g2.quadraticCurveTo(x - s * .58, y - s * .68, x - s * .2, y - s * .68); g2.lineTo(x + s * .2, y - s * .68); g2.quadraticCurveTo(x + s * .58, y - s * .68, x + s * .58, y - s * .35); g2.lineTo(x + s * .58, y + s * 2); g2.closePath();
+    g2.fillStyle = '#0c0820'; g2.globalAlpha = a; g2.fill(); g2.strokeStyle = p.c; g2.lineWidth = 3; g2.globalAlpha = .75 * a; g2.stroke();
+    if (p.arms) { g2.lineWidth = s * .2; g2.lineCap = 'round'; g2.strokeStyle = '#0c0820'; g2.globalAlpha = a; const wv = .15 * Math.sin(t * 4.4 + p.ph);
+      for (const sg of p.arms === 2 ? [-1, 1] : [1]) { skLine(x + sg * s * .42, y - s * .5, x + sg * s * (.72 + wv), y - s * 1.75); } }
+    g2.globalAlpha = 1; }
+}
+function skWindow(x, y, w, h, lt, t) {
+  skBox(x - 12, y - 12, w + 24, h + 24, '#1a1428', 8, null);
+  const sky = { day: ['#7fb2e8', '#bcd8f2'], dusk: ['#e0805e', '#f4c27a'], night: ['#0a1130', '#1b2550'] }[lt], G = g2.createLinearGradient(0, y, 0, y + h); G.addColorStop(0, sky[0]); G.addColorStop(1, sky[1]);
+  g2.fillStyle = G; g2.fillRect(x, y, w, h);
+  if (lt === 'night') { skDot(x + w * .68, y + h * .3, 26, '#f4f0d0'); skDot(x + w * .68 + 12, y + h * .3 - 8, 24, sky[0]); for (let i = 0; i < 9; i++) { g2.globalAlpha = .4 + .4 * Math.sin(t * 2 + i); skDot(x + hash2(i, 1, 3) * w, y + hash2(i, 2, 3) * h * .8, 2.5, '#fff'); } g2.globalAlpha = 1; }
+  else skDot(x + w * .7, y + h * .32, 30, lt === 'day' ? '#fff3b0' : '#ffd27a');
+  g2.strokeStyle = '#1a1428'; g2.lineWidth = 10; skLine(x + w / 2, y, x + w / 2, y + h); skLine(x, y + h / 2, x + w, y + h / 2);
+}
+function skClock(x, y, r, clock) {
+  const h = hourOf(clock); skDot(x, y, r + 6, '#1a1428'); skDot(x, y, r, '#f4efe4'); g2.strokeStyle = '#1a1428'; g2.lineCap = 'round';
+  const ah = (h % 12) / 12 * 6.283, am = (h % 1) * 6.283; g2.lineWidth = 7; skLine(x, y, x + Math.sin(ah) * r * .5, y - Math.cos(ah) * r * .5); g2.lineWidth = 4; skLine(x, y, x + Math.sin(am) * r * .8, y - Math.cos(am) * r * .8);
+}
+const FIELD = BEATS.some((b) => (b.fx || []).includes('fireflies'));
+function skRoom(pn, lt, t, clock) {           // the back of the set (things behind the figures)
+  if (pn === 'street') {
+    if (lt !== 'day' && FIELD) { const G = g2.createLinearGradient(0, 0, 0, FLOOR); G.addColorStop(0, '#060a24'); G.addColorStop(1, '#1d2a4a'); g2.fillStyle = G; g2.fillRect(-500, -500, 2080, FLOOR + 500);
+      for (let i = 0; i < 40; i++) { g2.globalAlpha = .3 + .4 * Math.sin(t * 1.5 + i); skDot(hash2(i, 1, 4) * 1080, hash2(i, 2, 4) * 600, 2.5, '#fff'); } g2.globalAlpha = 1; skDot(850, 300, 44, '#f4f0d0');
+      g2.fillStyle = '#0e1a20'; g2.beginPath(); g2.moveTo(-500, 980); for (let x = -500; x <= 1580; x += 60) g2.lineTo(x, 960 + 30 * Math.sin(x * .01)); g2.lineTo(1580, 2000); g2.lineTo(-500, 2000); g2.fill();
+      g2.strokeStyle = '#183026'; g2.lineWidth = 6; g2.lineCap = 'round'; for (let i = 0; i < 70; i++) { const x = hash2(i, 5, 4) * 1180 - 50, y = FLOOR + 60 + hash2(i, 6, 4) * 60; skLine(x, y, x + 20 * Math.sin(t + i), y - 90 - 60 * hash2(i, 7, 4)); } return; }
+    if (lt !== 'day') { skParty(t); skCrowd(t); return; }
+    const G = g2.createLinearGradient(0, 0, 0, FLOOR); G.addColorStop(0, '#4f78c4'); G.addColorStop(1, '#a9c6ea'); g2.fillStyle = G; g2.fillRect(-500, -500, 2080, FLOOR + 500);
+    skDot(820, 330, 60, '#fff1b0'); skGlow(820, 330, 220, 'rgba(255,240,170,.7)', .6);
+    [[-60, 520, '#5a6a8e'], [180, 610, '#6d5a7e'], [420, 470, '#4e6688'], [700, 590, '#76607a'], [930, 500, '#56688a']].forEach(([x, top, c]) => { skBox(x, top, 230, FLOOR - top, c, 6, null); for (let j = 0; j < 6; j++) for (let i = 0; i < 3; i++) if (hash2(i + x, j, 2) > .35) skBox(x + 30 + i * 62, top + 40 + j * 80, 34, 44, 'rgba(255,240,200,.35)', 4, null); });
+    g2.fillStyle = '#3a3f52'; g2.fillRect(-500, FLOOR, 2080, 600); g2.fillStyle = '#8a8fa0'; g2.fillRect(-500, FLOOR - 8, 2080, 12); return;
+  }
+  const wall = { day: ['#3a4766', '#2c3650'], dusk: ['#4a3556', '#33263f'], night: ['#221b3e', '#15112a'] }[lt], ward = pn === 'ward';
+  const G = g2.createLinearGradient(0, 0, 0, FLOOR); G.addColorStop(0, ward ? '#46566e' : wall[0]); G.addColorStop(1, ward ? '#34425a' : wall[1]); g2.fillStyle = G; g2.fillRect(-500, -500, 2080, FLOOR + 500);
+  g2.fillStyle = { day: '#232b40', dusk: '#281d31', night: '#0f0b1d' }[lt]; g2.fillRect(-500, FLOOR, 2080, 600);
+  g2.strokeStyle = 'rgba(255,255,255,.1)'; g2.lineWidth = 4; skLine(-500, FLOOR, 1580, FLOOR);
+  if (pn === 'couch') { skWindow(110, 330, 230, 300, lt, t); skBox(640, 360, 250, 170, '#d9694a', 6, '#1a1428'); skDot(700, 420, 22, '#ffe7a0');
+    g2.strokeStyle = '#1a1428'; g2.lineWidth = 8; skLine(960, 1150, 960, 690); skBox(900, 600, 120, 100, lt === 'day' ? '#e8d6b0' : '#ffe0a0', 14); if (lt !== 'day') skGlow(960, 700, 300, 'rgba(255,214,150,.8)', .45);
+    skBox(170, 780, 740, 230, '#8e2733', 40); skBox(150, 930, 780, 150, '#a8323e', 30); skBox(120, 860, 100, 220, '#7c2230', 30); skBox(860, 860, 100, 220, '#7c2230', 30); }
+  if (pn === 'bedroom' || ward) {
+    skWindow(ward ? 120 : 690, 320, 230, 290, lt, t); if (!ward) skClock(880, 720, 60, clock);
+    if (ward) { g2.strokeStyle = '#c8ccd0'; g2.lineWidth = 7; skLine(760, 1150, 760, 520); skBox(730, 520, 70, 110, 'rgba(200,230,255,.7)', 12); skBox(840, 400, 190, 140, '#20252c', 12); g2.strokeStyle = '#4dff8a'; g2.lineWidth = 4; g2.beginPath(); for (let x = 0; x <= 160; x += 3) { const ph = ((x + t * 120) % 80) / 80, y = ph > .4 && ph < .46 ? -36 : ph > .46 && ph < .5 ? 16 : 0; x ? g2.lineTo(855 + x, 470 + y) : g2.moveTo(855 + x, 470 + y); } g2.stroke(); }
+    skBox(80, 760, 44, 330, ward ? '#c8ccd0' : '#5f3a2a', 10); skBox(80, 940, 620, 110, ward ? '#e4ecf2' : '#f2ece0', 18);
+    if (!ward) { skBox(720, 960, 120, 190, '#5f3a2a', 8); g2.strokeStyle = '#1a1428'; g2.lineWidth = 6; skLine(780, 960, 780, 880); skBox(740, 830, 80, 60, '#ffe0a0', 10); if (lt !== 'day') skGlow(780, 870, 240, 'rgba(255,214,150,.8)', .4); }
+    skBox(130, 900, 160, 56, '#ffffff', 26); }
+  if (pn === 'desk') { skWindow(110, 330, 230, 290, lt, t); skBox(620, 380, 220, 150, '#3a6a3a', 6, '#1a1428'); skBox(380, 820, 320, 340, '#5a3a2a', 12); skBox(410, 700, 260, 130, '#4a2e22', 30); }
+  if (pn === 'kitchen') { skBox(60, 330, 680, 170, '#c9b48a', 8); for (let i = 0; i < 4; i++) skBox(80 + i * 165, 350, 145, 130, '#d8c49a', 6);
+    skBox(60, 800, 680, 350, '#c9b48a', 8); skBox(40, 780, 720, 34, '#e9e3d6', 6); for (let i = 0; i < 4; i++) skBox(80 + i * 165, 840, 145, 280, '#d8c49a', 6);
+    skBox(780, 380, 240, 770, '#e8ecef', 22); g2.strokeStyle = 'rgba(0,0,0,.35)'; g2.lineWidth = 4; skLine(780, 640, 1020, 640); skBox(800, 560, 16, 60, '#9aa0a6', 6, null); skBox(800, 680, 16, 80, '#9aa0a6', 6, null); }
+}
+function skFront(pn, seated, lead, t, act) {  // the parts of the set in front of the figures
+  if (pn === 'desk') { skBox(230, 935, 620, 32, '#b88a4a', 8); g2.fillStyle = '#7a5a32'; g2.fillRect(260, 967, 24, 190); g2.fillRect(796, 967, 24, 190);
+    skBox(450, 815, 180, 120, '#9aa3ab', 10); skDot(540, 873, 12, '#c8d0d8'); if (act === 'laptop') skGlow(540, 760, 260, 'rgba(160,215,255,.9)', .35); }
+  if (pn === 'kitchen' && seated) { skBox(170, 975, 740, 30, '#9a5a2a', 8); g2.fillStyle = '#6a3a1a'; g2.fillRect(210, 1005, 24, 160); g2.fillRect(846, 1005, 24, 160); skBox(500, 935, 50, 42, '#f2eee6', 8); }
+  if ((pn === 'bedroom' || pn === 'ward') && lead.lie) { skBox(300, 905, 420, 125, pn === 'ward' ? '#bcd0de' : '#3f63c8', 26); g2.strokeStyle = 'rgba(255,255,255,.18)'; g2.lineWidth = 4; skLine(320, 940, 700, 940); }
+}
+function skPose(act, seated, t, u, k, other) {
+  // arms and legs as absolute angles from straight down (+ = outward); front view
+  const br = .03 * Math.sin(t * 2.1 + k);
+  const P = { aL: [.28 + br, .18 + br], aR: [.28 - br, .18 - br], lL: [.13, .05], lR: [.13, .05], lean: 0, bob: 0, dx: 0, lift: 0, tilt: .05 * Math.sin(t * .7 + k), headDy: 0, look: [0, 0], prop: null, spray: 0 };
+  if (seated) { P.aL = [.16, -.22]; P.aR = [.16, -.22]; P.lL = [.95, .08]; P.lR = [.95, .08]; P.sit = true; }
+  if (other) { if (act === 'talk') { P.aL = [.3, .2]; P.tilt = .12 * Math.sin(t * 2); } else if (act === 'comfort') { P.aL = [1.42, 1.52]; } return P; }
+  if (act === 'talk') { P.aR = [1.0 + .25 * Math.sin(t * 4), 2.25 + .3 * Math.sin(t * 5.3)]; P.tilt = .08 * Math.sin(t * 6); }
+  if (act === 'read') { P.aL = [.5, -.9]; P.aR = [.5, -.9]; P.look = [0, .5]; P.prop = 'book'; }
+  if (act === 'laptop') { const ty = (s) => .06 * Math.max(0, Math.sin(t * 19 + s)); P.aL = [.36, -.55 + ty(0)]; P.aR = [.36, -.55 + ty(2)]; P.look = [0, .45]; }
+  if (act === 'phone') { P.aR = [.3, 3.5]; P.look = [.15, .55]; P.prop = 'phone'; }
+  if (act === 'panic') { const j = .05 * Math.sin(t * 31); P.aL = [2.5 + j, 3.95 + j]; P.aR = [2.5 - j, 3.95 - j]; P.dx = 4 * Math.sin(t * 43); P.look = [.3 * Math.sin(t * 5), 0]; }
+  if (act === 'wave') { P.aR = [2.35 + .25 * Math.sin(t * 8), 2.9 + .45 * Math.sin(t * 8)]; }
+  if (act === 'think') { P.aR = [.4, 3.45]; P.look = [.35, -.6]; P.tilt = .14; }
+  if (act === 'wake') { const s = smooth(.15, .45, u) * (1 - smooth(.75, .95, u)); P.aL = [lerp(.16, 2.8, s), lerp(-.22, 2.95, s)]; P.aR = [lerp(.16, 2.8, s), lerp(-.22, 2.95, s)]; P.tilt = -.1 * s; }
+  if (act === 'fly') { const s = smooth(0, .35, u); P.aL = [lerp(.28, 1.6, s), lerp(.18, 1.7, s)]; P.aR = [lerp(.28, 1.6, s), lerp(.18, 1.7, s)]; P.lL = [.05, .1]; P.lR = [.05, .1]; P.lift = 220 * s + 14 * Math.sin(t * 1.8); P.look = [0, -.5]; }
+  if (act === 'flinch') { const s = smooth(.1, .3, u); P.lean = -.22 * s; P.aR = [lerp(.28, 1.9, s), lerp(.18, 3.7, s)]; P.dx = -30 * s; }
+  if (act === 'sneeze') { const pre = smooth(.1, .4, u) * (1 - smooth(.44, .5, u)), j = Math.exp(-Math.pow((u - .47) / .05, 2)), hk = smooth(.3, .42, u) * (1 - smooth(.62, .78, u));
+    P.aL = [lerp(.28, .45, hk), lerp(.18, 3.55, hk)]; P.aR = [lerp(.28, .45, hk), lerp(.18, 3.55, hk)]; P.headDy = -14 * pre + 26 * j; P.lean = 0; P.tilt = -.18 * pre + .2 * j; P.spray = j; P.shut = pre > .3 || j > .2; }
+  if (act === 'walk') { const ph = t * 6.5 + k, sL = Math.max(0, Math.sin(ph)), sR = Math.max(0, -Math.sin(ph)); P.lL = [.13 + .45 * sL, .13 - .2 * sL]; P.lR = [.13 + .45 * sR, .13 - .2 * sR]; P.aL = [.28 + .22 * Math.sin(ph), .2 + .2 * Math.sin(ph)]; P.aR = [.28 - .22 * Math.sin(ph), .2 - .2 * Math.sin(ph)]; P.bob = 7 * Math.abs(Math.cos(ph)); }
+  if (act === 'jerk') { const j = Math.exp(-Math.pow((u - .42) / .05, 2)); P.aL = [.12 + 1.1 * j, .1 + 1.3 * j]; P.aR = [.12 + 1.1 * j, .1 + 1.3 * j]; P.lift = 40 * j; }
+  return P;
+}
+function skHead(cx, cy, who, face, look, tilt, shut) {
+  g2.save(); g2.translate(cx, cy); g2.rotate(tilt);
+  skDot(0, 0, HR + 7, '#120c22'); skDot(0, 0, HR, '#f7efdc');
+  const panic = face === 'panic', er = HR * (panic ? .34 : .3), pr = HR * (panic ? .09 : .14), ex = HR * .38, ey = -HR * .08;
+  for (const sg of [-1, 1]) { const x = sg * ex;
+    if (shut) { g2.strokeStyle = '#120c22'; g2.lineWidth = 7; g2.lineCap = 'round'; g2.beginPath(); g2.arc(x, ey + 4, er * .7, .2, Math.PI - .2); g2.stroke(); continue; }
+    skDot(x, ey, er + 6, '#120c22'); skDot(x, ey, er, '#ffffff'); skDot(x + look[0] * er * .45, ey + look[1] * er * .45, pr, '#120c22'); skDot(x + look[0] * er * .45 - pr * .35, ey + look[1] * er * .45 - pr * .35, pr * .3, '#ffffff'); }
+  g2.strokeStyle = '#120c22'; g2.lineWidth = 7; g2.lineCap = 'round';
+  if (panic) { rrect(-HR * .36, HR * .3, HR * .72, HR * .27, 12); g2.fillStyle = '#ffffff'; g2.fill(); g2.stroke(); g2.lineWidth = 4; for (let i = 1; i < 4; i++) skLine(-HR * .36 + i * HR * .18, HR * .3, -HR * .36 + i * HR * .18, HR * .57); skLine(-HR * .36, HR * .435, HR * .36, HR * .435); }
+  else if (face === 'curious') { g2.beginPath(); g2.arc(0, HR * .45, HR * .09, 0, 7); g2.stroke(); }
+  else if (face === 'happy') { g2.beginPath(); g2.arc(0, HR * .26, HR * .3, .15, Math.PI - .15); g2.closePath(); g2.fillStyle = '#120c22'; g2.fill(); }
+  else { g2.beginPath(); g2.arc(0, HR * .2, HR * .3, .5, Math.PI - .5); g2.stroke(); }
+  // the hat: Red's floppy Santa hat, Blue's pointed elf hat (studio/duo.py)
+  if (SKC[who].hat === 'santa') {
+    g2.beginPath(); g2.moveTo(-HR * .86, -HR * .6); g2.bezierCurveTo(-HR * .7, -HR * 1.5, HR * .5, -HR * 1.85, HR * 1.12, -HR * 1.0); g2.lineTo(HR * .95, -HR * .9); g2.bezierCurveTo(HR * .7, -HR * 1.2, HR * .5, -HR * 1.0, HR * .86, -HR * .6); g2.closePath();
+    g2.fillStyle = '#d0322a'; g2.fill(); g2.lineWidth = 6; g2.strokeStyle = '#120c22'; g2.stroke(); skDot(HR * 1.12, -HR * .95, HR * .19, '#120c22'); skDot(HR * 1.12, -HR * .95, HR * .15, '#f4f2ee');
+  } else {
+    g2.beginPath(); g2.moveTo(-HR * .82, -HR * .62); g2.quadraticCurveTo(-HR * .1, -HR * 1.5, HR * .42, -HR * 2.05); g2.quadraticCurveTo(HR * .5, -HR * 1.3, HR * .82, -HR * .62); g2.closePath();
+    g2.fillStyle = '#2f8ee6'; g2.fill(); g2.lineWidth = 6; g2.strokeStyle = '#120c22'; g2.stroke(); skDot(HR * .42, -HR * 2.05, HR * .17, '#120c22'); skDot(HR * .42, -HR * 2.05, HR * .13, '#f4f2ee');
+  }
+  rrect(-HR * .95, -HR * .8, HR * 1.9, HR * .3, HR * .15); g2.fillStyle = SKC[who].hat === 'santa' ? '#f4f2ee' : '#96d6ff'; g2.fill(); g2.lineWidth = 6; g2.strokeStyle = '#120c22'; g2.stroke();
+  g2.restore();
+}
+function skFigure(who, x, gy, P, face, ghost = 0) {
+  // joints from the hip; returns the head centre (for fx) and the near shoulder
+  const hip = [x + P.dx, gy - (P.sit ? 165 : 228) - P.lift + P.bob], ln = P.lean, nk = [hip[0] + Math.sin(ln) * 190, hip[1] - Math.cos(ln) * 190], sh = [nk[0] + Math.sin(ln) * -26, nk[1] + Math.cos(ln) * 26];
+  const limb = (o, sg, [a1, a2], l1, l2) => { const e = [o[0] + sg * Math.sin(a1) * l1, o[1] + Math.cos(a1) * l1], h = [e[0] + sg * Math.sin(a2) * l2, e[1] + Math.cos(a2) * l2]; return [o, e, h]; };
+  const sit = P.sit, arms = [limb(sh, -1, P.aL, 105, 100), limb(sh, 1, P.aR, 105, 100)], legs = [limb([hip[0] - 12, hip[1]], -1, P.lL, sit ? 52 : 118, 112), limb([hip[0] + 12, hip[1]], 1, P.lR, sit ? 52 : 118, 112)];
+  const head = [nk[0] + Math.sin(ln) * (HR + 6), nk[1] - Math.cos(ln) * (HR + 6) + P.headDy];
+  g2.save(); if (ghost) g2.globalAlpha = ghost;
+  g2.lineCap = 'round'; g2.lineJoin = 'round';
+  const path = (pts) => { g2.beginPath(); g2.moveTo(...pts[0]); for (const p of pts.slice(1)) g2.lineTo(...p); g2.stroke(); };
+  g2.strokeStyle = '#120c22'; g2.lineWidth = 22; legs.forEach(path); arms.forEach(path); path([hip, nk]);
+  g2.strokeStyle = '#f4f0ff'; g2.lineWidth = 12; legs.forEach(path); arms.forEach(path); path([hip, nk]);
+  g2.strokeStyle = SKC[who].spine; g2.lineWidth = 9; path([[hip[0] * .96 + nk[0] * .04, hip[1] * .96 + nk[1] * .04], [nk[0] * .9 + hip[0] * .1, nk[1] * .9 + hip[1] * .1]]);
+  if (P.prop === 'book') { const m = [(arms[0][2][0] + arms[1][2][0]) / 2, (arms[0][2][1] + arms[1][2][1]) / 2]; skBox(m[0] - 70, m[1] - 70, 140, 100, '#8a2f3c', 8, '#120c22'); skBox(m[0] - 60, m[1] - 62, 120, 84, '#f2ecdc', 4, null); }
+  if (P.prop === 'phone') { const h = arms[1][2]; skGlow(h[0] - 30, h[1] - 50, 200, 'rgba(160,210,255,.9)', .45); skBox(h[0] - 22, h[1] - 52, 44, 80, '#15161a', 8, '#120c22'); skBox(h[0] - 17, h[1] - 46, 34, 64, '#9fd0ff', 4, null); }
+  skHead(head[0], head[1], who, face, P.look, P.tilt, P.shut);
+  g2.restore();
+  return { head, sh, hip };
+}
+function skDrawRoom(B, t, a, u, idx) {
+  const pn = B.place || 'couch', lt = lightOf(B.clock), who = B.who || LEAD, lead = who === 'both' ? LEAD : who, other = lead === 'red' ? 'blue' : 'red', both = who === 'both', act = B.act || 'sit', fx = B.fx || [];
+  const lie = (pn === 'bedroom' || pn === 'ward') && ['lie', 'jerk', 'stand'].includes(act);
+  const seated = !lie && (['couch', 'desk'].includes(pn) || (pn === 'kitchen' && act !== 'stand') || ((pn === 'bedroom' || pn === 'ward') && act !== 'walk'));
+  // where the two stand (wide shot)
+  let lx = both ? 400 : 540, ox = 690, gy = FLOOR + 30, ogy = gy, oSeat = seated;
+  if (pn === 'desk') { lx = 540; ox = 870; oSeat = false; }
+  if (pn === 'bedroom' || pn === 'ward') { lx = 400; ox = 800; oSeat = false; }
+  if (pn === 'street' && act === 'walk') { lx = (both ? 300 : 400) + 200 * u; ox = lx + 290; }
+  if (act === 'comfort') ox = lx + 215;
+  const P = skPose(act, seated, t, u, lead === 'red' ? 0 : 1.7, false), face = B.face || ({ panic: 'panic', flinch: 'panic', jerk: 'panic', think: 'curious', fly: 'curious' }[act]) || (fx.includes('figure') ? 'panic' : fx.includes('glow') ? 'happy' : 'calm');
+  if (both) P.look = [P.look[0] + (ox > lx ? .5 : -.5), P.look[1]];
+  const OP = both ? skPose(act === 'walk' ? 'walk' : act, oSeat, t + 1.3, u, 2.4, act !== 'walk') : null;
+  if (OP) { OP.look = [-.55, 0]; if (act === 'walk') { OP.look = [-.4, 0]; } }
+  // the camera: wide, close (chest up) or the face; a slow push and a small punch on the cut
+  const cam = B.cam || 'wide', zk = { wide: 1.1, close: 1.55, face: 2.35 }[cam] * lerp(1, 1.06, u) * (1 + .05 * Math.exp(-a * 9));
+  const headY = lie ? 880 : gy - (seated ? 165 : 228) - 190 - HR;
+  const fxx = cam === 'wide' ? 540 : lie ? 220 : lx, fyy = cam === 'wide' ? 800 : cam === 'close' ? headY + 150 : headY + 10;
+  g2.save(); g2.beginPath(); g2.rect(0, 0, W, PANEL); g2.clip();
+  const br = fx.includes('breathe') ? .018 * Math.sin(t * 2.1) : 0;
+  g2.translate(540, cam === 'wide' ? 760 : cam === 'close' ? 830 : 790); g2.scale(zk * (1 + br), zk * (1 - br)); g2.translate(-fxx, -fyy);
+  skRoom(pn, lt, t, B.clock);
+  if (fx.includes('glow')) skGlow(lx, headY + 120, 520, ACC, .35);
+  if (fx.includes('figure')) { g2.save(); g2.globalAlpha = .92; g2.fillStyle = '#05030c'; const X = pn === 'bedroom' ? 640 : lx + 330; rrect(X - 48, FLOOR - 470, 96, 490, 48); g2.fill(); skDot(X, FLOOR - 540, 92, '#05030c'); skDot(X - 30, FLOOR - 548, 7, 'rgba(255,90,90,.8)'); skDot(X + 30, FLOOR - 548, 7, 'rgba(255,90,90,.8)'); g2.restore(); }
+  let L;
+  const drawLead = (tt, gh) => {
+    if (lie) { g2.save(); g2.translate(506, 905 - (P.lift || 0)); g2.rotate(-Math.PI / 2); const r = skFigure(lead, 0, 228, P, face, gh); g2.restore(); return { head: [506 + r.head[1], 905 - r.head[0]], hip: [506, 905] }; }
+    return skFigure(lead, lx, gy, tt === t ? P : skPose(act, seated, tt, u, lead === 'red' ? 0 : 1.7, false), face, gh);
+  };
+  if (fx.includes('trail')) for (const [dt, al] of [[.24, .18], [.12, .32]]) { g2.save(); g2.filter = `hue-rotate(${dt * 900}deg)`; drawLead(t - dt, al); g2.restore(); }
+  if (OP) skFigure(other, ox, ogy, OP, act === 'talk' ? 'curious' : fx.includes('glow') ? 'happy' : 'calm');
+  L = drawLead(t, 0);
+  skFront(pn, seated, { lie }, t, act);
+  const hd = L.head;
+  // fx around the lead's head
+  if (fx.includes('colour')) { g2.save(); g2.globalCompositeOperation = 'lighter'; for (let k = 0; k < 10; k++) { const ang = k * 2.4 + t * (.5 + k * .04); skGlow(hd[0] + Math.cos(ang) * 190, hd[1] + 40 + Math.sin(ang * .7 + k) * 150, 70 + 20 * Math.sin(t * 3 + k), HUES[k % 7], .75); } g2.restore(); }
+  const floatText = (chs, n, sp, size, col) => { g2.font = `800 ${size}px Montserrat, sans-serif`; g2.textAlign = 'center'; g2.textBaseline = 'middle'; for (let k = 0; k < n; k++) { const q = ((t * sp + k / n) % 1); g2.globalAlpha = Math.sin(q * Math.PI); g2.fillStyle = col(k); g2.fillText(chs[k % chs.length], hd[0] + 230 * Math.cos(k * 1.9) * (1 + q * .3), hd[1] + 160 - q * 360); } g2.globalAlpha = 1; g2.textAlign = 'left'; g2.textBaseline = 'alphabetic'; };
+  if (fx.includes('letters')) floatText(['A', 'B', '7', 'K', 'R', '3', 'M', 'E'], 8, .25, 84, (k) => HUES[k % 7]);
+  if (fx.includes('notes')) floatText(['♪', '♫', '♪', '♬'], 6, .3, 76, (k) => HUES[(k * 2 + 1) % 7]);
+  if (fx.includes('zzz')) { g2.font = '800 70px Montserrat, sans-serif'; for (let k = 0; k < 3; k++) { const q = ((t * .35 + k / 3) % 1); g2.globalAlpha = Math.sin(q * Math.PI); g2.fillStyle = '#cfe2ff'; g2.font = `800 ${50 + q * 50}px Montserrat, sans-serif`; g2.fillText('Z', hd[0] + 80 + q * 160, hd[1] - 60 - q * 200); } g2.globalAlpha = 1; }
+  if (fx.includes('voice')) { g2.strokeStyle = '#c8a8ff'; g2.lineCap = 'round'; for (let k = 0; k < 4; k++) { const q = ((t * .6 + k / 4) % 1); g2.globalAlpha = 1 - q; g2.lineWidth = 8; g2.beginPath(); g2.arc(hd[0] + 60, hd[1], 120 + q * 220, -.7, .7); g2.stroke(); } g2.globalAlpha = 1; }
+  if (fx.includes('shapes')) { g2.save(); g2.globalCompositeOperation = 'lighter'; g2.lineWidth = 6; for (let k = 0; k < 12; k++) { const n = [3, 6, 4, 6][k % 4], ang = k * .52 + t * .25, cx = hd[0] + Math.cos(ang) * 330, cy = hd[1] + 120 + Math.sin(k * 1.3 + t * .4) * 260, r = 46 * (1 + .3 * Math.sin(t * 2 + k)); g2.strokeStyle = HUES[k % 7]; g2.beginPath(); for (let i = 0; i <= n; i++) { const th = i / n * 6.283 + t * (k % 2 ? .6 : -.6); i ? g2.lineTo(cx + Math.cos(th) * r, cy + Math.sin(th) * r) : g2.moveTo(cx + Math.cos(th) * r, cy + Math.sin(th) * r); } g2.stroke(); } g2.restore(); }
+  if (fx.includes('tetris')) { const SH = [[[0, 0], [1, 0], [2, 0], [3, 0]], [[0, 0], [1, 0], [0, 1], [1, 1]], [[0, 0], [1, 0], [2, 0], [1, 1]], [[0, 0], [1, 0], [1, 1], [2, 1]], [[0, 0], [0, 1], [1, 0], [2, 0]]]; for (let k = 0; k < 9; k++) { const q = ((t * .28 + k / 9) % 1); g2.globalAlpha = .9 * Math.sin(q * Math.PI); for (const [i, j] of SH[k % 5]) skBox(hd[0] - 380 + (k % 5) * 170 + i * 36, hd[1] - 340 + q * 700 + j * 36, 34, 34, HUES[k % 7], 4, 'rgba(0,0,0,.4)'); } g2.globalAlpha = 1; }
+  if (fx.includes('fireflies')) { g2.save(); g2.globalCompositeOperation = 'lighter'; for (const f of FLIES) { const on = Math.pow(Math.max(0, Math.sin(t * f.sp + f.ph)), 6); if (on < .02) continue; const x = f.x + 30 * Math.sin(t * .4 + f.ph), y = f.y + 20 * Math.sin(t * .6 + f.ph * 2); skGlow(x, y, 46, 'rgba(214,255,90,1)', on); skDot(x, y, 6, `rgba(240,255,190,${on})`); } g2.restore(); }
+  if (P.spray > .05) { for (let k = 0; k < 26; k++) { const ang = -.6 + 1.2 * hash2(k, 1, 9), d = (60 + 260 * hash2(k, 2, 9)) * (1 - P.spray * .3); g2.globalAlpha = P.spray; skDot(hd[0] + 60 + Math.cos(ang) * d * .8, hd[1] + 60 + Math.sin(ang) * d * .5, 4 + 4 * hash2(k, 3, 9), '#dff3ff'); } g2.globalAlpha = 1; }
+  if (act === 'panic') { for (const sg of [-1, 1]) { const q = ((t * .9 + (sg + 1) * .25) % 1); g2.globalAlpha = 1 - q; skDot(hd[0] + sg * 120, hd[1] - 40 + q * 90, 10, '#9fd8ff'); } g2.globalAlpha = 1; }
+  g2.restore();
+  // screen overlays inside the picture: dim, pulse, fade, a vignette
+  const V = g2.createRadialGradient(540, 700, 300, 540, 700, 1000); V.addColorStop(0, 'rgba(0,0,0,0)'); V.addColorStop(1, `rgba(4,2,12,${fx.includes('dim') ? .8 : .35})`); g2.fillStyle = V; g2.fillRect(0, 0, W, PANEL);
+  if (fx.includes('dim')) { g2.fillStyle = 'rgba(8,6,30,.38)'; g2.fillRect(0, 0, W, PANEL); }
+  if (fx.includes('pulse')) { const R2 = g2.createRadialGradient(540, 700, 250, 540, 700, 900); R2.addColorStop(0, 'rgba(0,0,0,0)'); R2.addColorStop(1, `rgba(220,20,40,${.55 * (.5 + .5 * Math.sin(t * 9))})`); g2.fillStyle = R2; g2.fillRect(0, 0, W, PANEL); }
+  if (fx.includes('fade')) { g2.fillStyle = `rgba(0,0,0,${smooth(.2, 1, u) * .92})`; g2.fillRect(0, 0, W, PANEL); }
+}
+function skBand() { const G = g2.createLinearGradient(0, PANEL - 40, 0, PANEL + 30); G.addColorStop(0, 'rgba(10,6,22,0)'); G.addColorStop(1, '#0a0616'); g2.fillStyle = G; g2.fillRect(0, PANEL - 40, W, 70); g2.fillStyle = '#0a0616'; g2.fillRect(0, PANEL + 30, W, H - PANEL); }
+const LENS = [540, 800, 400];
+function skBackdrop(t, hole) {     // stick look behind the inserts: the party, dimmed, a dark band, and (3D inserts) a round lens
+  g2.save(); g2.beginPath(); g2.rect(0, 0, W, PANEL); g2.clip(); if (FIELD) skRoom('street', 'night', t, ''); else { skParty(t, .55); skCrowd(t, 1060, .9); } g2.fillStyle = 'rgba(10,6,24,.45)'; g2.fillRect(0, 0, W, PANEL); g2.restore();
+  skBand();
+  if (hole) { const [x, y, r] = LENS; g2.save(); g2.globalCompositeOperation = 'destination-out'; skDot(x, y, r, '#000'); g2.restore();
+    g2.save(); g2.shadowColor = ACC; g2.shadowBlur = 40; g2.strokeStyle = '#ffffff'; g2.lineWidth = 8; g2.beginPath(); g2.arc(x, y, r + 4, 0, 7); g2.stroke(); g2.restore(); }
 }
 
 // ------------------------------------------------------------ the interface
@@ -481,6 +786,11 @@ const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.s
 const labEl = mk('lab'), statEl = mk('stat', '<div class="big"></div><div class="sub"></div>'), metEl = mk('meters'), notesEl = mk('notes', '<div class="hd">‹ Notes</div><div class="tx"></div>'), endEl = mk('end', '<div class="ch">NEXT IN THE SERIES</div><div class="nt"></div><div class="ft">every claim on screen carries its source</div><div class="cr"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><rect x="2.5" y="13" width="5" height="8" rx="2" fill="#fff"/><rect x="16.5" y="13" width="5" height="8" rx="2" fill="#fff"/></svg><span></span></div>');
 endEl.querySelector('.cr span').textContent = SPEC.credit || ''; endEl.querySelector('.cr').style.display = SPEC.credit ? '' : 'none';
 const capEl = mk('cap', '<div class="l1"></div><div class="l2"></div>');
+const twistEl = mk('twist', '<div class="kk">PLOT TWIST</div><div class="big"></div><div class="sub"></div>'), stampEl = mk('stamp', '<div class="top">STATUS</div><div class="big"></div><div class="sub"></div>'), popEl = mk('pop');
+const qEl = mk('qhd'), stepsEl = mk('steps'), stepEls = (SPEC.steps || []).map((_, k) => mk('st', '<div class="k"></div><div class="v"></div>', stepsEl));
+qEl.textContent = SPEC.question || ''; twistEl.querySelector('.kk').style.background = ACC;
+if (MYS) R.classList.add('mys'); if (LOOK === 'stick') R.classList.add('stick');
+const cEl = document.getElementById('c');
 capEl.querySelector('.l2').style.color = ACC; labEl.style.border = `3px solid ${ACC}`; srcEl.style.borderColor = 'rgba(255,255,255,.4)';
 tagEl.innerHTML = '<em>' + (SPEC.kind === 'drug' ? 'BRAIN SCIENCE' : 'MIND STATES') + '</em>';
 const SIGN = { '↑': 1, '↓': -1 };
@@ -493,10 +803,21 @@ function enterBeat(i) {
   metEl.innerHTML = (B.bars || []).map(([l, a, b_]) => `<div class="meter"><div class="ml"><span>${l}</span><span style="color:${ACC}">${b_ > a + .02 ? '↑' : b_ < a - .02 ? '↓' : '='}</span></div><div class="tr"><div class="fl" style="background:linear-gradient(90deg,${ACC}aa,${ACC})"></div></div></div>`).join('');
   endEl.querySelector('.nt').textContent = SPEC.next_title || B.cap[1];
   if (B.scene === 'room') roomSetup(B);
-  if (B.scene === 'brain' || ['stat', 'meters', 'notes', 'end', 'eeg', 'popout', 'magnets', 'layout', 'pattern'].includes(B.scene)) brainSetup(B.scene === 'brain' ? B : { region: 'none' });
+  if (B.scene === 'brain' || ['stat', 'meters', 'notes', 'end', 'eeg', 'popout', 'magnets', 'layout', 'pattern', 'twist', 'stamp'].includes(B.scene)) brainSetup(B.scene === 'brain' ? B : { region: 'none' });
   if (B.scene === 'molecule') molSetup(B);
   if (B.scene === 'receptor') rcSetup(B);
-  BRAIN.visible = B.scene !== 'molecule' && B.scene !== 'receptor'; MOLG.visible = B.scene === 'molecule'; RC.visible = B.scene === 'receptor';
+  if (B.scene === 'enzyme') enzSetup(B);
+  const own = ['molecule', 'receptor', 'enzyme'].includes(B.scene);
+  BRAIN.visible = !own; MOLG.visible = B.scene === 'molecule'; RC.visible = B.scene === 'receptor'; ENZ.visible = enzSub.visible = B.scene === 'enzyme'; enzProd.visible = B.scene === 'enzyme' && !!B.make; snapFlash.visible = false;
+  // the twist card and the stamp
+  twistEl.querySelector('.big').textContent = B.big || ''; twistEl.querySelector('.big').style.fontSize = Math.min(150, B.bigpx || 150) + 'px'; twistEl.querySelector('.big').style.color = '#' + ACCC.clone().lerp(new THREE.Color(0xffffff), .3).getHexString(); twistEl.querySelector('.sub').textContent = B.sub || '';
+  stampEl.querySelector('.big').textContent = B.big || ''; stampEl.querySelector('.big').style.fontSize = Math.min(118, B.bigpx || 118) + 'px'; stampEl.querySelector('.sub').textContent = B.sub || ''; stampEl.querySelector('.top').textContent = 'STATUS · NOT PROVEN';
+  // the case's steps (kind mystery)
+  (B.steps || []).forEach((st, k) => { const el = stepEls[k]; if (!el) return; el.className = 'st' + (st === 'ok' ? ' ok' : st === 'hyp' ? ' hyp' : '');
+    el.querySelector('.k').textContent = st === '?' ? 'STEP ' + (k + 1) : SPEC.steps[k]; el.querySelector('.v').textContent = st === 'ok' ? 'SOLVED ✓' : st === 'hyp' ? 'HYPOTHESIS' : '?'; });
+  // the stick look: which canvas shows what
+  if (LOOK === 'stick') cEl.style.visibility = own || B.scene === 'brain' ? 'visible' : 'hidden';
+  c2.style.filter = LOOK === 'stick' && B.scene === 'room' && (B.fx || []).includes('blur') ? 'blur(5px)' : 'none';
 }
 function domFrame(B, t, a, u, i) {
   const s = B.scene;
@@ -505,7 +826,14 @@ function domFrame(B, t, a, u, i) {
   shadeEl.style.opacity = s === 'end' ? 0 : 1;
   srcEl.style.display = B.src ? '' : 'none'; if (B.src) pop(srcEl, .5);
   partEl.style.display = B.title ? '' : 'none'; if (B.title) pop(partEl);
-  clockEl.style.display = s === 'end' || !B.clock ? 'none' : 'flex';
+  clockEl.style.display = s === 'end' || !B.clock || (MYS && B.title) ? 'none' : 'flex'; clockEl.classList.toggle('low', MYS);
+  const hud = MYS && s !== 'end'; qEl.style.display = stepsEl.style.display = hud ? '' : 'none';
+  if (hud) stepEls.forEach((el, k) => { const on = B.tick === k, p = on ? Math.min(1, a / .45) : 1; el.style.transform = on ? `scale(${(1 + .14 * Math.sin(p * Math.PI)).toFixed(3)})` : ''; el.style.boxShadow = on ? `0 0 ${(40 * (1 - p)).toFixed(0)}px ${B.steps[k] === 'hyp' ? '#ffc94a' : '#6dffa8'}` : ''; });
+  twistEl.style.display = s === 'twist' ? 'flex' : 'none'; if (s === 'twist') { const p = Math.min(1, a / .3); twistEl.style.opacity = Math.min(1, a / .12).toFixed(2); twistEl.style.transform = `rotate(${lerp(-7, -1.5, ease(p)).toFixed(2)}deg) scale(${(.75 + .25 * pop_(a)).toFixed(3)})`; }
+  stampEl.style.display = s === 'stamp' ? '' : 'none'; if (s === 'stamp') { const p = Math.min(1, a / .2), sh = a > .2 && a < .45 ? 6 * Math.sin(a * 80) * (1 - (a - .2) / .25) : 0; stampEl.style.opacity = Math.min(1, a / .1).toFixed(2); stampEl.style.transform = `translate(-50%,-50%) translate(${sh.toFixed(1)}px,0) rotate(-7deg) scale(${lerp(2.1, 1, ease(p)).toFixed(3)})`; }
+  const popTxt = s === 'molecule' && B.snap ? 'SNAP!' : s === 'enzyme' && B.cut ? 'SNIP!' : s === 'enzyme' && B.make ? 'SNAP!' : '', popAt = s === 'enzyme' ? (B.cut ? .55 : .62) : .42;
+  popEl.style.display = popTxt && u > popAt && u < popAt + .38 ? '' : 'none';
+  if (popTxt) { const q = clamp((u - popAt) / .38, 0, 1); popEl.textContent = popTxt; popEl.style.color = '#' + ACCC.clone().lerp(new THREE.Color(0xffffff), .25).getHexString(); popEl.style.top = (s === 'enzyme' ? 560 : 520) + 'px'; popEl.style.opacity = (1 - smooth(.7, 1, q)).toFixed(2); popEl.style.transform = `translate(-50%,0) rotate(-6deg) scale(${(.6 + .5 * pop_(q * .9) - .1 * q).toFixed(3)})`; }
   const prev = BEATS[i - 1]; if (prev && prev.clock !== B.clock) { const k = Math.min(1, a / .25); clockEl.style.transform = `scale(${(1 + .18 * Math.sin(k * Math.PI)).toFixed(3)})`; } else clockEl.style.transform = '';
   tagEl.style.display = s === 'end' ? 'none' : '';
   statEl.style.display = s === 'stat' ? 'flex' : 'none'; if (s === 'stat') { const p = pop_(a); statEl.style.transform = `scale(${(.7 + .3 * p).toFixed(3)})`; statEl.style.opacity = Math.min(1, a / .15).toFixed(2); }
@@ -519,10 +847,11 @@ function domFrame(B, t, a, u, i) {
   if (s === 'brain' && (REG[B.region] || []).length) { const r = REG[B.region][0]; anchor = onScreen(new THREE.Vector3(r[0], r[1], r[2]).applyMatrix4(BRAIN.matrixWorld)); }
   if (s === 'brain' && B.region === 'all') anchor = [540, 760];
   if (s === 'receptor') anchor = onScreen(new THREE.Vector3(0, .8, 0).applyMatrix4(RC.matrixWorld));
-  if (s === 'molecule') anchor = [540, 1175];
+  if (s === 'molecule') anchor = [540, MYS ? 1090 : 1175];
+  if (s === 'enzyme') anchor = onScreen(new THREE.Vector3(0, 0, 0).applyMatrix4(enzMesh.matrixWorld));
   const showLab = !!(B.label && anchor);
   labEl.style.display = showLab ? '' : 'none'; svg.style.display = showLab && s !== 'molecule' && B.region !== 'all' ? '' : 'none';
-  if (showLab) { const lx = clamp(anchor[0], 280, 800), ly = s === 'molecule' ? 1175 : clamp(anchor[1] - 210, 470, 1120); labEl.style.left = lx + 'px'; labEl.style.top = ly + 'px'; labEl.style.opacity = Math.min(1, a / .25).toFixed(2);
+  if (showLab) { const lx = clamp(anchor[0], 280, 800), ly = s === 'molecule' ? anchor[1] : clamp(anchor[1] - 210, 470, 1120); labEl.style.left = lx + 'px'; labEl.style.top = ly + 'px'; labEl.style.opacity = Math.min(1, a / .25).toFixed(2);
     leadLn.setAttribute('d', `M${lx},${ly + 26} L${anchor[0].toFixed(1)},${anchor[1].toFixed(1)}`); leadDot.setAttribute('cx', anchor[0].toFixed(1)); leadDot.setAttribute('cy', anchor[1].toFixed(1)); }
 }
 const pop_ = (a) => pop(a, .32);
@@ -542,8 +871,9 @@ function wave(kind, ch, x, t, u) {
   if (kind === 'return') { const k = smooth(.2, .9, u); return lerp(w(1.4, .9, ch), w(18, .14) + n(0) * .35, k); }
   return w(10, .4);
 }
-function draw2d(B, t, a, u) {
+function draw2d(B, t, a, u, i) {
   g2.clearRect(0, 0, W, H); const s = B.scene, inA = Math.min(1, a / .25);
+  if (LOOK === 'stick') { if (s === 'room') { skDrawRoom(B, t, a, u, i); skBand(); return; } skBackdrop(t, ['molecule', 'receptor', 'enzyme', 'brain'].includes(s)); }
   if (s === 'eeg') {
     panel2(90, 470, 900, 640); const names = ['F3', 'C4', 'O1'];
     for (let ch = 0; ch < 3; ch++) { const y0 = 600 + ch * 190; g2.fillStyle = 'rgba(255,255,255,.55)'; g2.font = '600 30px Poppins, sans-serif'; g2.fillText(names[ch], 120, y0 + 10);
@@ -599,17 +929,20 @@ function renderAt(t) {
   t = clamp(t, 0, DUR - 1e-3);
   const i = beatAt(t), B = BEATS[i], a = t - B.t0, u = clamp(a / Math.max(.1, B.t1 - B.t0), 0, 1);
   if (i !== cur) { enterBeat(i); cur = i; }
-  if (B.scene === 'room') {
+  const flat = LOOK === 'stick' && !['molecule', 'receptor', 'enzyme', 'brain'].includes(B.scene);   // stick: 2D only, the 3D canvas is hidden
+  if (flat) { /* nothing to render in 3D */ }
+  else if (B.scene === 'room') {
     renderer.shadowMap.enabled = true; U.uT.value = t;
     if ((B.fx || []).includes('trail')) { const tp = Math.max(B.t0, t - .16); roomFrame(B, tp, tp - B.t0, clamp((tp - B.t0) / (B.t1 - B.t0), 0, 1), i); renderer.setRenderTarget(rtB); renderer.render(scene, camera); }
     roomFrame(B, t, a, u, i); renderer.setRenderTarget(rtA); renderer.render(scene, camera);
   } else {
     ['uOn', 'uTrail', 'uBlur', 'uPulse', 'uFade', 'uSat', 'uGlow'].forEach((k) => { U[k].value = 0; }); U.uDim.value = .15;
-    if (B.scene === 'molecule') molFrame(B, t, u); else if (B.scene === 'receptor') rcFrame(B, t, u); else brainFrame(B, t, u, B.scene === 'brain' ? 1 : .32);
+    if (B.scene === 'molecule') molFrame(B, t, u); else if (B.scene === 'receptor') rcFrame(B, t, u); else if (B.scene === 'enzyme') enzFrame(B, t, u); else brainFrame(B, t, u, B.scene === 'brain' ? 1 : .32);
+    if (LOOK === 'stick') { camera.position.multiplyScalar(1.42); camera.setViewOffset(W, H, 0, 960 - LENS[1], W, H); } else camera.clearViewOffset();
     renderer.setRenderTarget(rtA); renderer.render(ins, camera);
   }
-  renderer.setRenderTarget(null); renderer.render(postScene, postCam);
-  draw2d(B, t, a, u); domFrame(B, t, a, u, i);
+  if (!flat) { renderer.setRenderTarget(null); renderer.render(postScene, postCam); }
+  draw2d(B, t, a, u, i); domFrame(B, t, a, u, i);
 }
 window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
 renderAt(window.__hfThreeTime || 0);
