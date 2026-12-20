@@ -146,16 +146,16 @@
         {
           "account": "psychedelic_station_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-0aee2abd-00ac-4247-8f0c-60a34b96876b",
           "last_error": null,
           "scheduled_for": "2026-12-21T16:47:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
