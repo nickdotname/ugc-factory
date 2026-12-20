@@ -1749,6 +1749,111 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-20T17:47:40.530235Z",
+      "item_id": "52b7504c-a2f6-4055-ab91-2dba392180ec",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the picture is the explanation\n🎧 Fixation – @close__quarters #math #mathematics #mathvisualization #learnmath #stem",
+      "title": null,
+      "creative": "fixation",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.425,
+        "anchor_y": 0.468,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-bab5caba-81d6-426e-8631-ddcc11d46b27",
+      "post_ids": {
+        "toon_ig": "igo-bab5caba-81d6-426e-8631-ddcc11d46b27"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
+      "timestamp": "2026-12-20T17:47:40.530235Z",
+      "item_id": "d2693f26-0fa2-4cc4-b212-ffcd0661a9c3",
+      "hook": "hook_07.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "you've seen the formula. this is what it looks like\n🎧 Talk – @close__quarters #math #mathematics #mathvisualization #learnmath #stem",
+      "title": null,
+      "creative": "talk",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.734,
+        "anchor_y": 0.279,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-9d8abd68-1f5c-4fd7-a3d4-33a925ed8557",
+      "post_ids": {
+        "toon_ig": "igo-9d8abd68-1f5c-4fd7-a3d4-33a925ed8557"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-20T17:47:40.530235Z",
+      "item_id": "55b68345-eafd-4762-b540-d3e6fe275073",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "math, set to a song from EDUCATION\n🎧 Talk – @close__quarters #math #mathematics #mathvisualization #learnmath #stem",
+      "title": null,
+      "creative": "talk",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.552,
+        "anchor_y": 0.36,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-3ea67250-a14d-49d5-8949-7859b9dce0b0",
+      "post_ids": {
+        "toon_ig": "igo-3ea67250-a14d-49d5-8949-7859b9dce0b0"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
