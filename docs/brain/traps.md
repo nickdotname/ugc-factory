@@ -445,3 +445,13 @@ with "fatal: Cannot rebase onto multiple branches" (VcsError, same false alert, 
 run `git fetch --no-tags` (its own process, killed cleanly; skips the hundreds of release tags) and then
 `git rebase --autostash @{upstream}`, which never reads FETCH_HEAD; a fetch that fails (a ref lock) is retried too.
 Never go back to `git pull` with a timeout in `src/vcs.py`.
+
+## A bare `git fetch` on a shallow checkout fetches every branch (2026-12-20)
+The workflows check out with `fetch-depth: 1`, and `actions/checkout` leaves the default refspec
+(`+refs/heads/*:refs/remotes/origin/*`). #444's `git fetch --no-tags` in `src/vcs.py` therefore asked for all ~480
+branches, each with its full history behind the shallow tip, out of a 2.7 GB repo: it never finished in 60 s. From
+12-19 17:00 most publish runs died in `sync()` (04:00-10:00 UTC on 12-20: none got through), posts went out up to
+1.5 h late, two ascii.terminal.dreams posts missed their slot, and the publish run's daily-jobs step never reached
+the 21:00/03:00/09:00 top-ups or the night's studio. `vcs.py` (and the web panel) now fetch only the upstream branch
+(`origin +refs/heads/main:refs/remotes/origin/main`); `tests/test_vcs_record.py` checks a PR branch is not fetched.
+Never add a bare `git fetch`/`git pull` to a job that runs on a shallow checkout: name the branch.

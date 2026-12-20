@@ -127,14 +127,37 @@ class GitVcs(Vcs):
         publish failure on 2026-12-19 after #444). The rebase goes onto
         ``@{upstream}`` and never reads FETCH_HEAD. ``--no-tags``: the repo has
         hundreds of release tags and none of these jobs needs them locally.
+
+        Only the upstream branch is fetched (2026-12-20). The workflows check
+        out with ``fetch-depth: 1``, and a bare ``git fetch`` follows the
+        default refspec: every one of the ~480 branches, each with its full
+        history behind the shallow tip, out of a 2.7 GB repo. That never
+        finishes in 60 s, so from 12-19 17:00 most publish runs died in
+        ``sync()`` and posts went out late or not at all.
         """
         try:
-            fetch = self._git("fetch", "--no-tags", check=False, timeout=timeout)
+            fetch = self._git("fetch", "--no-tags", *self._upstream_refspec(), check=False, timeout=timeout)
         except subprocess.TimeoutExpired:
             return False, f"timed out after {timeout:.0f} s"
         if fetch.returncode != 0:
             return False, (fetch.stderr or fetch.stdout)[-300:]
         return True, ""
+
+    def _upstream_refspec(self) -> list[str]:
+        """``[remote, +refs/heads/<b>:refs/remotes/<remote>/<b>]`` for the
+        current branch's upstream, or ``[]`` (plain fetch) if there is none."""
+        try:
+            proc = self._git(
+                "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{upstream}",
+                check=False, timeout=30,
+            )
+        except subprocess.TimeoutExpired:
+            return []
+        name = (proc.stdout or "").strip()
+        if proc.returncode != 0 or "/" not in name:
+            return []
+        remote, branch = name.split("/", 1)
+        return [remote, f"+refs/heads/{branch}:refs/remotes/{remote}/{branch}"]
 
     def _rebase(self, *extra: str) -> subprocess.CompletedProcess[str]:
         return self._git("rebase", "--autostash", *extra, "@{upstream}", check=False)
@@ -199,7 +222,10 @@ class GitVcs(Vcs):
             pulled = fetched and self._rebase("-X", "theirs").returncode == 0
             if not pulled:
                 self._git("rebase", "--abort", check=False)
-                self._git("fetch", check=False)
+                try:
+                    self._git("fetch", "--no-tags", *self._upstream_refspec(), check=False, timeout=60)
+                except subprocess.TimeoutExpired:
+                    pass
                 self._git("reset", "--hard", "@{upstream}")
             for path, data in keep.items():
                 path.parent.mkdir(parents=True, exist_ok=True)
