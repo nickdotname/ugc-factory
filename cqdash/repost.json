@@ -14,6 +14,18 @@
    "saves": 11
   },
   {
+   "handle": "ascii.terminal.dreams",
+   "song": "Notta Problem",
+   "style": "cover_ascii",
+   "what": "lighthouse",
+   "posted": "2026-12-19T18:12:17.916409Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-18/0f8ce2b6-d488-4357-b9fe-9aaf3ec4efa1.mp4",
+   "score": 50.8,
+   "views": 1080,
+   "shares": 0,
+   "saves": 10
+  },
+  {
    "handle": "tiny.code.loops",
    "song": "Passage (Waiting)",
    "style": "tinycode",
@@ -62,6 +74,18 @@
    "saves": 1
   },
   {
+   "handle": "ascii.terminal.dreams",
+   "song": "Myth of Sisyphus",
+   "style": "cover_ascii",
+   "what": "starry",
+   "posted": "2026-12-20T00:51:52.409208Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-17/3720a3d0-b00c-4175-a998-a8f3ef8bcfbb.mp4",
+   "score": 32.7,
+   "views": 472,
+   "shares": 1,
+   "saves": 5
+  },
+  {
    "handle": "eye.trick.lab",
    "song": "Epilogue: Dismissal",
    "style": "stare",
@@ -71,30 +95,6 @@
    "score": 31.9,
    "views": 1586,
    "shares": 2,
-   "saves": 0
-  },
-  {
-   "handle": "ascii.terminal.dreams",
-   "song": "Notta Problem",
-   "style": "cover_ascii",
-   "what": "lighthouse",
-   "posted": "2026-12-19T18:12:17.916409Z",
-   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-18/0f8ce2b6-d488-4357-b9fe-9aaf3ec4efa1.mp4",
-   "score": 29.5,
-   "views": 548,
-   "shares": 0,
-   "saves": 6
-  },
-  {
-   "handle": "glitch.archive.exe",
-   "song": "Talk",
-   "style": "glitch",
-   "what": "space",
-   "posted": "2026-12-19T23:52:34.477120Z",
-   "video": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-19/7d776c16-5b0d-426e-a25f-a0ee7bc42df1.mp4",
-   "score": 25.4,
-   "views": 139,
-   "shares": 3,
    "saves": 0
   }
  ]
