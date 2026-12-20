@@ -327,9 +327,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d488d3d7-c37d-49d0-bc16-855418c6d89e",
           "last_error": null,
           "scheduled_for": "2026-12-20T14:27:00-05:00"
         }
@@ -338,7 +338,7 @@
         "instagram": "the colour around a thing changes the colour you see. not the colour it is\nbezold effect · color illusion · color assimilation · optical illusion\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
