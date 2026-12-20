@@ -210,7 +210,7 @@ class Video:
         # OFF (weight 0) until he has seen the samples.
         # 2026-12-17: 'block' (the brat look) ON, two of every three cards (Dylan: "I haven't seen any of the new brat style
         # font... I want to start seeing all the new stuff being posted"); 'lime' is the brat cover's own green.
-        self.set = K.pick('set', ['card', 'poster', 'block'], random.Random(seed * 31 + 7), weights=[1, 0, 2])
+        self.set = K.pick('set', ['card', 'poster', 'block'], random.Random(seed * 31 + 7), weights=[2, 0, 1])   # 2026-12-20 Dylan: brat is an experiment, not a replacement: 1 in 3 (2 in 3 since 12-17)
         # the duo (studio/duo.py, 2026-12-19): the network's two drawn characters as one small sticker under the thought,
         # the only picture on the card. Its own dice; four cards in five. Not on the poster setting (its words fill the band).
         self.duo = K.pick('duo', ['sticker', 'none'], random.Random(seed * 7919 + 19), weights=[0, 1])   # off (Dylan 2026-12-01: plain cards, no extras); CQ_KNOBS can still draw it
