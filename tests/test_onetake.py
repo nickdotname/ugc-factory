@@ -84,12 +84,15 @@ def test_a_song_without_a_beat_grid_and_a_window_near_the_end_still_plan():
 
 
 def test_the_captions_are_a_hook_and_the_credit_with_no_bait():
-    for camp, who in (('cq_band', 'Close Quarters'), ('nick_studio', '@close__quarters'), ('lowpoly_stories', '@close__quarters')):
+    for camp, who in (('cq_band', 'Close Quarters'), ('nick_studio', '@close__quarters'), ('lowpoly_stories', None)):
         blocks = [x.strip() for x in _rd('campaigns', camp, 'captions', 'onetake.txt').split('\n---\n')]
         assert len(blocks) >= 5
         for blk in blocks:
             hook, credit = blk.split('\n')
-            assert credit.startswith('{name} \u2013 ' + who + ' \u00b7 EDUCATION out now')
+            if who:
+                assert credit.startswith('{name} \u2013 ' + who + ' \u00b7 EDUCATION out now')
+            else:                                                                            # what.if.town's own credit form
+                assert credit.startswith('\U0001f3a7 {name} \u2013 @close__quarters')
             assert not re.search(r'comment|tag a|follow|like if|share this|\?$', hook, re.I)
 
 
