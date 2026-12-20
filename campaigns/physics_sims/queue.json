@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T11:45:46.020170Z",
+  "generated_at": "2026-12-20T10:17:10.920846Z",
   "items": [
     {
       "id": "1f275a75-4fa0-4604-a563-69e859d16500",
@@ -42,10 +42,10 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: physics scene=escape is retired in studio/nightly.yaml",
           "scheduled_for": null
         }
       ],
@@ -53,7 +53,7 @@
         "instagram": "the song opens up as the rings break. by the last ring you hear all of it\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -99,10 +99,10 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: physics scene=escape is retired in studio/nightly.yaml",
           "scheduled_for": null
         }
       ],
@@ -110,7 +110,7 @@
         "instagram": "every escape lands on a hit from the song\nring escape · ball escape · bouncing ball · physics simulation\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -213,10 +213,10 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: physics scene=escape is retired in studio/nightly.yaml",
           "scheduled_for": null
         }
       ],
@@ -224,7 +224,7 @@
         "instagram": "every escape lands on a hit from the song\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Suspended"
       },
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -441,10 +441,10 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: physics scene=escape is retired in studio/nightly.yaml",
           "scheduled_for": null
         }
       ],
@@ -452,7 +452,7 @@
         "instagram": "the song opens up as the rings break. by the last ring you hear all of it\n[ring escape] [ball escape] [bouncing ball] [physics simulation]\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nTalk is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -783,122 +783,16 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-3d9b1e6f-99f4-461e-a730-18d59f4033c6",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-20T19:11:09.230768-05:00"
         }
       ],
       "captions": {
         "instagram": "it fits the line once. for one frame.\n[low poly] [3d animation] [satisfying loop] [perfect timing]\n🎧 Evil Close Quarters – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nstream Evil Close Quarters: link in bio"
       },
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "de8f8f6e-cd1f-4e24-9134-db23feed2440",
-      "scheduled_for": "2026-12-19T12:25:00-05:00",
-      "rendered_at": "2026-12-19T10:20:33.662774Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-19/de8f8f6e-cd1f-4e24-9134-db23feed2440.mp4",
-      "caption": "the snapped halves swing back and hang from the walls\n🎧 Notta Problem – @close__quarters #satisfying #physics #simulation #oddlysatisfying #strings",
-      "title": null,
-      "parts": {
-        "hook": "hook_20.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.632,
-        "anchor_y": 0.326,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Notta Problem by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-6b42b91b-ff6b-4824-803b-116ed03e0628",
-          "last_error": null,
-          "scheduled_for": "2026-12-20T15:48:04.615384-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "716c9041-803d-4b9f-a684-37e9fb376595",
-      "scheduled_for": "2026-12-19T13:15:46.153846-05:00",
-      "rendered_at": "2026-12-19T11:45:46.020170Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-19/716c9041-803d-4b9f-a684-37e9fb376595.mp4",
-      "caption": "the melody, played by a marble\n🎧 Won't Be the Same Again – @close__quarters #marblemusic #satisfying #simulation #music",
-      "title": null,
-      "parts": {
-        "hook": "hook_20.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.534,
-        "anchor_y": 0.746,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Won't Be the Same Again – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-80af3ff3-405b-4faa-84a9-3836bff334dd",
-          "last_error": null,
-          "scheduled_for": "2026-12-20T17:29:36.923076-05:00"
-        }
-      ],
-      "captions": {},
       "titles": {},
       "status": "pushed",
       "attempts": 0,
@@ -944,16 +838,16 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f9e53006-9c64-4758-9872-c6a254179ef6",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-20T20:52:41.538460-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -1217,16 +1111,16 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b20e3c02-bedd-4094-a3d5-f162251e4a5b",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-20T22:34:13.846152-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

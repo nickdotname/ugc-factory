@@ -177,3 +177,17 @@ def test_a_fetch_that_fails_is_retried(tmp_path, monkeypatch):
     monkeypatch.setattr(subprocess, "run", locked)
     vcs(b).sync()
     assert json.loads((b / "outbox" / "one.json").read_text())["status"] == "published"
+
+
+def test_sync_fetches_only_the_upstream_branch(tmp_path):
+    # 2026-12-20: on a fetch-depth 1 checkout a bare `git fetch` pulled every
+    # one of ~480 branches with full history and timed out in every publish run.
+    a, b = repos(tmp_path)
+    git(a, "checkout", "-q", "-b", "some-pr-branch")
+    write(a, "pr", status="queued"); git(a, "add", "."); git(a, "commit", "-q", "-m", "pr")
+    git(a, "push", "-q", "origin", "some-pr-branch")
+    git(a, "checkout", "-q", "main")
+    vcs(a).commit([write(a, "one", status="published", media_id="m1")], "publish one")
+    vcs(b).sync()
+    assert json.loads((b / "outbox" / "one.json").read_text())["status"] == "published"
+    assert "some-pr-branch" not in git(b, "branch", "-r")
