@@ -271,7 +271,7 @@ function brainSetup(B) {
   flowPts.visible = !!B.flow;
 }
 function brainFrame(B, t, u, dim = 1) {
-  const az = (VIEW[B.region] ?? 75) * D2R + (u - .5) * .35, d = 3.9;
+  const az = (VIEW[B.region] ?? 75) * D2R + (u - .5) * .35, d = 3.9 * (1 - .05 * Math.exp(-(t - B.t0) * 9));
   camera.fov = 40; camera.updateProjectionMatrix(); camera.position.set(Math.sin(az) * d, .28, Math.cos(az) * d); camera.lookAt(0, -.12, 0);
   BRAIN.rotation.set(0, .08 * Math.sin(t * .5), 0); brainPts.material.uniforms.uA.value = dim * (.9 + .1 * Math.sin(t * 3));
   fibM.opacity = .14 * dim + .05 * Math.sin(t * 2);
@@ -450,7 +450,7 @@ function roomFrame(B, t, a, u, idx) {
   book.visible = act === 'read'; if (book.visible) { const hl = L.B.handL.getWorldPosition(new THREE.Vector3()), hr = L.B.handR.getWorldPosition(new THREE.Vector3()); book.position.copy(hl).add(hr).multiplyScalar(.5).add(new THREE.Vector3(0, .07, 0)); book.rotation.set(-.9, lyaw, 0); }
   // the camera: one shot per beat, a slow push in, a different angle beat to beat
   const cam = B.cam || 'wide', side = (idx % 2 ? 1 : -1) * 7, foc = cam === 'face' ? L.top(-.2) : cam === 'close' ? L.top(-.48) : new THREE.Vector3(...(pn === 'street' ? [lpos[0] + .3, .95, lpos[2] - .3] : P.focus));
-  const zoom = { wide: 330, close: 470, face: 760 }[cam] * lerp(1, 1.07, u);
+  const zoom = { wide: 330, close: 470, face: 760 }[cam] * lerp(1, 1.07, u) * (1 + .06 * Math.exp(-a * 9));   // a small punch on the cut
   const pitch = cam === 'face' ? 8 : cam === 'close' ? 14 : P.pitch;
   let az = P.az + side + 4 * u;
   if ((act === 'lie' || act === 'jerk') && cam !== 'wide') az = P.az + 35;
