@@ -77,7 +77,7 @@ NEEDS_PROJECT = {'physics'}
 SHOWS_FOOTAGE = {'glitch', 'cinema', 'nyc', 'toon', 'zoom', 'artplay', 'rocket', 'retro', 'lofi', 'mv', 'spot', 'years', 'nycfeel'}             # styles whose hits come from the song's Ableton project (project_hits.json)
 VISUAL['collage'] = 'collage_video.py'
 STORY = {'lowpoly', 'blox'}   # a premise, 3-5 steps and a payoff need 10-20 s: never the 6-9 s loop (2026-12-01: 2 of 4 posted stories were cut before their payoff)
-WHOLE = {'blox', 'lyricworld', 'memory', 'postcard', 'sandart', 'soapfilm', 'math', 'race', 'race2', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'reveal', 'defrag', 'harmo', 'track', 'morph', 'brick', 'duel', 'hose', 'spot', 'years', 'listen', 'familiar', 'cs', 'arcade3d', 'nycroute', 'tripintro', 'feel', 'bassspot', 'tubes'}      # styles choreographed to a fixed number of beats: never cut shorter
+WHOLE = {'lyricworld', 'onetake', 'blox', 'memory', 'postcard', 'sandart', 'soapfilm', 'math', 'race', 'race2', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'reveal', 'defrag', 'harmo', 'track', 'morph', 'brick', 'duel', 'hose', 'spot', 'years', 'listen', 'familiar', 'cs', 'arcade3d', 'nycroute', 'tripintro', 'feel', 'bassspot', 'tubes'}      # styles choreographed to a fixed number of beats: never cut shorter
 EXPLORE = 0.1         # share of videos whose look is left entirely to chance (0.2 until 2026-11-26: with retirement now automatic, less re-testing of known losers)
 # Cosmetic knobs held at one value so the posts go to what can be learned at 2-5 posts a night: subject x cut x hook.
 # Set 2026-11-26 for two weeks (the review found 1,565 option weights all within 0.87-1.13: a dozen knobs varying at once
@@ -110,6 +110,7 @@ PRIOR = {'ascii': {'layout': {'code': [0, 3, 0.7], 'clean': [0, 3, 0.35]}},
 sys.path.insert(0, HERE); import hook as _hook
 import mv_lib as _mv               # the band's own posted videos, whole (the mv style only plays where one covers the stretch)
 import used as _used                    # footage an account has already shown: never twice (studio/used.py)
+import math_topics as _mt          # the math style's topics as plain data: the fresh-subject rule sees a topic the night it is added
 import sync_check as _sync          # the lyric sync gate: a stretch carries lyrics only where its words measure as on time
 VISUAL['retro'] = 'retro_video.py'
 VISUAL['fluid'] = 'fluid_video.py'    # wind-tunnel sims for the physics account (lattice Boltzmann; every gust a kick)
@@ -174,6 +175,7 @@ VISUAL['bassspot'] = 'bassspot_video.py'  # sonic.dancer (2026-12-18): where's t
 VISUAL['blox'] = 'blox_video.py'    # what.if.town, rebuilt (2026-12-19): an 'in this town' story in a Roblox-like world (three.js, studio/animkit/skills/blox), voiced by Kokoro
 VISUAL['lyricworld'] = 'lyricworld_video.py'   # what.if.town / the band page (2026-12-19, paused target until Dylan has seen the sample): the song's lyrics built into the blox town, a new staging every line (studio/animkit/skills/blox/lyrics.html)
 NEEDS_WORDS = {'lyricworld'}   # a picture style made of the lyrics: only stretches whose timing is proven (its renderer exits 3 on any other)
+VISUAL['onetake'] = 'onetake_video.py'   # close__quarters (trial reels) + the.loose.change (2026-12-19, paused until Dylan has seen the sample): one camera move through a chain of 3D worlds, a stunt on every downbeat, the duo performing in each (three.js, studio/animkit/skills/blox/onetake.html)
 VISUAL['tubes'] = 'tubes_video.py'   # physics.bounce.lab (2026-12-19): the marble plays the song's melody on lit tubes (after @marblemusic4d)
 VISUAL['cs'] = 'cs_video.py'  # algorithm.races (live 2026-12-17): CS explainers drawn with cairo (studio/csviz/)
 VISUAL['race2'] = 'race2_video.py'  # algorithm.races: two newer races, pi (4 ways to 3.14159) and primes (trial division vs the sieve)
@@ -229,7 +231,7 @@ def thompson(options, stats, r, retired=()):
 # The knob that says what a video is about, for each style. The learner would happily show a winning subject night
 # after night (math posted Fourier four times running), so whatever the knobs come out as, a video's subject is never
 # one the account showed in its last REPEAT_NIGHTS nights (see freshen).
-SUBJECT = {'blox': 'story', 'lyricworld': 'open', 'tubes': 'palette', 'feel': 'ask', 'bassspot': 'room', 'memory': 'script', 'tripintro': 'message', 'arcade3d': 'skill', 'nycroute': 'place', 'cs': 'topic', 'postcard': 'lead', 'spot': 'work', 'race2': 'topic', 'hose': 'stage', 'harmo': 'ratio', 'morph': 'country', 'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
+SUBJECT = {'lyricworld': 'open', 'onetake': 'open', 'blox': 'story', 'tubes': 'palette', 'feel': 'ask', 'bassspot': 'room', 'memory': 'script', 'tripintro': 'message', 'arcade3d': 'skill', 'nycroute': 'place', 'cs': 'topic', 'postcard': 'lead', 'spot': 'work', 'race2': 'topic', 'hose': 'stage', 'harmo': 'ratio', 'morph': 'country', 'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
            'retro': 'theme', 'cursor': 'world', 'fluid': 'obstacle', 'growth': 'look',
            'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'familiar': 'line', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'marble': 'animal', 'planet': 'world', 'escalate': 'story', 'nycfeel': 'format', 'sides': 'script', 'breakdown': 'ask', 'ghost': 'script', 'still': 'cast', 'lift': 'palette', 'oddone': 'kind', 'smoke': 'palette', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern', 'cover': 'scene', 'cover_band': 'scene', 'cover_ascii': 'scene', 'dream': 'scene', 'artplay': 'play', 'strings': 'palette', 'bauhaus': 'look', 'sandart': 'scene', 'listen': 'first', 'arcade3d': 'skill', 'nycroute': 'place', 'tripintro': 'message'}
 REPEAT_NIGHTS = 3                                     # a subject is not shown again on an account for this many nights
@@ -319,6 +321,27 @@ def freshen(style, menu, kn, recent, learned, r, first=True):
     if kn.get(name) in fresh: return kn
     st, ret = learned.get('stats') or {}, learned.get('retired') or {}
     return dict(kn, **{name: thompson(fresh, st.get('knob:' + name) or {}, r, ret.get('knob:' + name) or ())})
+
+def math_menu(menu, odds=None):
+    """The math style's menu and renderer odds with every live topic of studio/math_topics.py on them. recipes.json
+    only learns an option once a video with it is recorded, and nightly forces `topic` from that menu, so a topic
+    added to the renderer was never asked for (2026-12-19: 14 six-bar topics; the page's menu had 5)."""
+    topics = [t for t in list(menu.get('topic') or []) if t in _mt.TOPICS] + [t for t in _mt.LIVE if t not in (menu.get('topic') or [])]
+    return dict(menu, topic=topics), dict(odds or {}, topic={t: float(w) for t, w in _mt.TOPICS.items()})
+
+
+def own_fresh(menu, kn, entries, learned, r):
+    """kn with the math topic's own knob (which number, which curve, which place: math_topics.OWN) moved off the values
+    that topic's latest videos on this account used, so the same topic comes back as a different video. Left alone
+    when the renderer has not recorded that knob's menu yet (its own seeded draw decides) or it has one option."""
+    own = _mt.OWN.get(kn.get('topic')); opts = list(menu.get(own) or []) if own else []
+    if len(opts) < 2: return kn
+    used = [str((e.get('knobs') or {}).get(own)) for e in entries if e.get('style') == 'math' and (e.get('knobs') or {}).get('topic') == kn.get('topic') and (e.get('knobs') or {}).get(own) is not None]
+    used = used[-(len(opts) - 1):]
+    fresh = [o for o in opts if o not in used]
+    if not fresh or kn.get(own) in fresh: return kn
+    return dict(kn, **{own: thompson(fresh, (learned.get('stats') or {}).get('knob:' + own) or {}, r, (learned.get('retired') or {}).get('knob:' + own) or ())})
+
 
 def offered(rec, style):
     """The style's knob menu cut to what its renderer offers now. recipes.json's `menu` only ever grows, so it kept
@@ -611,7 +634,7 @@ def instrumental(out, song_dir):
 
 # Styles that already put the song on screen at the end (or all through): end_credit leaves them alone.
 # stare (2026-12-19): the card's band (y 36-56 %) would sit on the dot for the last 2.2 s, right where the afterimage is.
-OWN_CREDIT = {'blox', 'lyricworld', 'feel', 'bassspot', 'memory', 'lowpoly', 'cs', 'breakdown', 'cutout', 'lyric', 'type', 'mv', 'stare', 'hue'}   # hue (Dylan 2026-12-19): the card covered its payoff
+OWN_CREDIT = {'lyricworld', 'onetake', 'notes', 'notes_her', 'notes_him', 'notes_date', 'notes_college', 'blox', 'feel', 'bassspot', 'memory', 'lowpoly', 'cs', 'breakdown', 'cutout', 'lyric', 'type', 'mv', 'stare', 'hue'}   # hue (Dylan 2026-12-19): the card covered its payoff   # notes pages (Dylan 2026-12-19): no song card at the end, "too much ... doesn't look like the actual content"
 
 
 def end_credit(out, song_dir, seed, forced=None):
@@ -826,6 +849,8 @@ def run_target(t):
     cw = {c['name']: float(c.get('weight', 1.0)) for c in ccfg}
     wsong = {cr: W.get('song', {}).get(cr, 1.0) * cw.get(cr, 1.0) for cr in creatives}
     menu = offered(rec, style)                                # every knob this style's renderer offers now (not ones it dropped)
+    odds = (rec.get('odds') or {}).get(style)
+    if style == 'math': menu, odds = math_menu(menu, odds)   # every live topic of studio/math_topics.py, before its first render
     if style == 'reveal' and reveal_shapes(): menu = dict(menu, country=sorted(reveal_shapes()))   # every outline in shapes.json, before the renderer has recorded its new menu
     # fewest videos first, but a song or section that gets watched counts as having fewer (so it gets more), and vice versa
     # ... and in the footage styles, where only a few songs have footage and every stretch is new, the song with the
@@ -856,7 +881,7 @@ def run_target(t):
     for slug, cr, sid, win, lyr in picked:
         seed = rng.randrange(1000, 10 ** 6)
         while seed in seeds: seed = rng.randrange(1000, 10 ** 6)
-        kn, extra, how = choose(style, menu, L, seed, frozen_for(style, t, today), odds=(rec.get('odds') or {}).get(style))
+        kn, extra, how = choose(style, menu, L, seed, frozen_for(style, t, today), odds=odds)
         extra = dict(extra, CQ_USED=used_path)
         if t.get('audio') == 'instrumental' and style not in SPEAKS: extra = dict(extra, CQ_AUDIO='instrumental')
         extra = dict(extra, **turn_env(style, sum(1 for e in rec.get('nightly', []) if e.get('style') == style), len(jobs)))
@@ -871,6 +896,7 @@ def run_target(t):
             if style == 'reveal': recent = recent + same_kind(reveal_shapes(), menu.get(sub) or [], recent)
         kn = freshen(style, menu, kn, recent, L, random.Random(seed + 2), first=not tonight)
         if kn is None: continue                                 # nothing fresh left tonight: one video fewer, not a repeat
+        if style == 'math': kn = own_fresh(menu, kn, rec.get('nightly', []) + [dict(style='math', knobs=k) for k in tonight_knobs], L, random.Random(seed + 3))
         if style in BANKED: kn = dict(kn, **{sub: fresh_line(style, recent, random.Random(seed + 3))})
         kn = dict(kn, **mix_for(t.get('mix'), len(jobs), L, random.Random(seed + 4), sub, recent, tonight))   # the night's fixed share of a knob (nightly.yaml `mix:`)
         if style == 'sides':                                     # pick a side: each page only ever draws in its own skins (studio/sideskins/ CAMPAIGN)

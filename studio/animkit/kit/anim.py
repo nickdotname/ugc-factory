@@ -78,7 +78,8 @@ def prepare(template, spec, dur, work, three=False):
                     'postprocessing/EffectComposer.js', 'postprocessing/RenderPass.js', 'postprocessing/ShaderPass.js', 'postprocessing/MaskPass.js',
                     'postprocessing/Pass.js', 'postprocessing/OutputPass.js', 'postprocessing/UnrealBloomPass.js', 'postprocessing/GTAOPass.js',
                     'postprocessing/BokehPass.js', 'shaders/CopyShader.js', 'shaders/LuminosityHighPassShader.js', 'shaders/OutputShader.js',
-                    'shaders/GTAOShader.js', 'shaders/PoissonDenoiseShader.js', 'shaders/BokehShader.js', 'math/SimplexNoise.js']:
+                    'shaders/GTAOShader.js', 'shaders/PoissonDenoiseShader.js', 'shaders/BokehShader.js', 'math/SimplexNoise.js',
+                    'objects/Reflector.js']:                # the one-take music video's wet ground (2026-12-19)
             link(t / 'examples' / 'jsm' / rel, work / 'vendor' / 'three' / 'addons' / rel)
 
 

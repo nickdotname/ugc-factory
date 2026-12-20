@@ -43,7 +43,7 @@ from typing import Any, Callable, Mapping
 import requests
 
 # The hashtag cap lives in src/captions.py (render applies it too); re-exported here for older imports.
-from src.captions import MAX_HASHTAGS, cap_hashtags, cap_post  # noqa: F401
+from src.captions import MAX_HASHTAGS, cap_hashtags, cap_post, strip_asks  # noqa: F401
 from src.errors import (
     AuthError,
     InvalidPostError,
@@ -388,7 +388,7 @@ class InstagramPublisher(Publisher):
                 return PublishedPost(post_id=str(held.get("id")), scheduled_for=when, will_publish_automatically=True)
         post_id = f"{ID_PREFIX}{uuid.uuid4()}"
         # Five hashtags between the caption and the first comment (src/captions.py).
-        caption, first_comment = cap_post(request.text, request.first_comment)
+        caption, first_comment = cap_post(strip_asks(request.text), strip_asks(request.first_comment) or None)
         item: dict[str, Any] = {
             "id": post_id,
             "channel_id": request.channel_id,
@@ -454,7 +454,7 @@ class InstagramPublisher(Publisher):
         params: dict[str, Any] = {
             "media_type": "REELS",
             "video_url": item["video_url"],
-            "caption": cap_hashtags(item.get("caption") or ""),
+            "caption": cap_hashtags(strip_asks(item.get("caption") or "")),
         }
         if item.get("cover_at_ms") is not None:
             # The frame shown on the profile grid; without it, the first frame.
@@ -524,7 +524,7 @@ class InstagramPublisher(Publisher):
             carousel: dict[str, Any] = {
                 "media_type": "CAROUSEL",
                 "children": ",".join(children),
-                "caption": cap_hashtags(item.get("caption") or ""),
+                "caption": cap_hashtags(strip_asks(item.get("caption") or "")),
             }
             if _collaborators(item):
                 carousel["collaborators"] = _collaborators(item)
@@ -630,7 +630,7 @@ class InstagramPublisher(Publisher):
                 self._log.exception("instagram_sent_not_recorded", exc, post_id=item["id"])
 
         # The comment shares the caption's five hashtags (held posts made before the cap moved here included).
-        _, comment = cap_post(str(item.get("caption") or ""), item.get("first_comment"))
+        _, comment = cap_post(strip_asks(str(item.get("caption") or "")), strip_asks(item.get("first_comment")) or None)
         if comment and item.get("media_id"):
             try:
                 self._call("POST", f"{item['media_id']}/comments", {"message": comment})

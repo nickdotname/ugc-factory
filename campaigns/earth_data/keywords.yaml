@@ -16,6 +16,21 @@ earth-satellites:
 earth-iss:
   - [iss, international space station, iss tracker, satellite tracking]
   - [space station, iss pass, orbit, data visualization]
+earth-fires:
+  - [wildfires, fire map, nasa firms, earth data]
+  - [active fires, wildfire map, modis, data visualization]
+earth-aurora:
+  - [aurora forecast, northern lights, aurora borealis, noaa]
+  - [aurora, northern lights forecast, geomagnetic, data visualization]
+earth-fireballs:
+  - [fireballs, meteors, bolide, nasa cneos]
+  - [meteor map, fireball data, asteroids, data visualization]
+earth-storms:
+  - [hurricane tracks, tropical storms, typhoons, noaa]
+  - [storm tracks, hurricane season, cyclones, data visualization]
+earth-daylight:
+  - [daylight hours, sunrise and sunset, day length, sun]
+  - [length of day, sunrise sunset, earth tilt, data visualization]
 duel:
   - [us map, states, map of the united states, data visualization]
   - [united states map, every state, maps, data map]

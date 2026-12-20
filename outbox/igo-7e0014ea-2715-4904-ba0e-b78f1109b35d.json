@@ -1,0 +1,21 @@
+{
+  "attempts": 1,
+  "audio_id": null,
+  "audio_name": "Full Ride \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "the pattern repeats every few centimetres, except where the shape is. that one difference is what your eyes turn into depth\n\ud83c\udfa7 Full Ride \u2013 @close__quarters #magiceye #stereogram #opticalillusion #hiddenimage #3dart\n\nlink in bio to stream Full Ride",
+  "channel_id": "17841449601538478",
+  "cover_at_ms": 5500,
+  "created_at": "2026-12-20T12:30:20.384793+00:00",
+  "error": "Instagram rejected the access token: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons. (HTTP 401, code 190, subcode 460). Tokens last 60 days; issue a new one and store it in the account's slot.",
+  "first_comment": "\u266a Full Ride \u2014 @close__quarters. fifteen songs on EDUCATION; this is one of them",
+  "id": "igo-7e0014ea-2715-4904-ba0e-b78f1109b35d",
+  "scheduled_for": "2026-12-20T12:20:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-17/a0e8aa35-37b9-49ab-a71d-860da421d2d9.mp4",
+  "video_volume": null
+}
