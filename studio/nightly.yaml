@@ -265,7 +265,7 @@ targets:
   - campaign: psy_station      # studio/triptake_video.py (2026-12-20): the one-take music video in the page's own sims trip kit, the duo
     audio: instrumental        # dancing through 5-6 of its places (living room, funeral home, classroom, dinner, bedroom, street), a stunt on
     style: triptake            # every downbeat, the perception pass coming on place by place. Paused until Dylan has seen the sample.
-    paused: true
+    # live 2026-12-20 (Dylan: "all these new formats are great let's get them going")
     per_night: 1
     join: 25                   # the renderer cuts its own 15-25 s of whole bars from the window's start
   - campaign: psy_station     # studio/harmo_video.py: a harmonograph drawn by damped pendulums on the beat
@@ -274,6 +274,14 @@ targets:
     experiment: true
     per_night: 1
     join: 20
+  - campaign: psy_station     # studio/mind_video.py (2026-12-20): a captioned brain-science explainer told as a day with a clock
+    style: mind               # (synesthesia, 3 days awake, lucid dreams, sleep paralysis, deja vu, flow, anaesthesia, schizophrenia,
+    experiment: true          # panic; LSD and psilocybin as the `drug` kind), the duo in the sims look, every claim with its source chip.
+    per_night: 1              # Live 2026-12-20 (Dylan saw anim-try-out/mind/: "These are strong but let's do some w voiceovers to see what perform better"):
+                              # knob voice on/off (Kokoro narrator am_michael, song -15 dB under it). One 70-88 s HyperFrames render (20-30 min).
+                              # Vocals in (Dylan prefers vocal layers in new formats); the singer is muted only under the narration.
+    dice: {kind: {mind: 3, drug: 1}}   # Instagram limits reach on drug content (studio/post_factreel.py DRUGS): drug 0 turns those topics off
+    join: 100
   - campaign: earth_data     # studio/track_video.py: one day of the ISS ground track, a lap a beat
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: track
@@ -296,6 +304,11 @@ targets:
     style: cs                  # live 2026-12-17 (Dylan saw the samples: "this all looks ready")
     experiment: true
     per_night: 1
+    join: 20
+  - campaign: algo_races     # studio/fight_video.py (2026-12-20, after a reel Dylan sent): algorithms fight for one arena,
+    style: fight               # same speed, own strategy (studio/fight_sim.py). Live 2026-12-20 after Dylan saw the samples
+    experiment: true           # ("These are strong"); no narration on this page (Dylan).
+    per_night: 2   # 2026-12-20: fills the retired pick-a-side slot too, so the page's 7 a day are all made
     join: 20
   - campaign: toon_edits     # studio/hose_video.py: our own rubber-hose cartoon band, drawn in code
     style: hose
@@ -343,7 +356,7 @@ targets:
   - campaign: retro_arcade     # studio/arcadetake_video.py (2026-12-20): the one-take music video through the listen/familiar PS2 sets in Blender
     audio: instrumental        # (record store, bedroom, diner, stoop, court, park, rooftop), the duo as PS2 people, a stunt on every downbeat.
     style: arcadetake          # Paused until Dylan has seen the sample.
-    paused: true
+    # live 2026-12-20 (Dylan: "all these new formats are great let's get them going")
     per_night: 1
     join: 25
     mix: {grade: {sa: 2}, light: {night: 2}}   # the page's one PS2 look (Dylan 2026-12-17, as listen)
@@ -376,7 +389,7 @@ targets:
   - campaign: nostalgia        # studio/memorytake_video.py (2026-12-20): a childhood day in one camera move through the page's PS2-sims suburb
     audio: instrumental        # (bedroom, hall, kitchen, TV, backyard, the street at dusk, the mall), a stunt on every downbeat, the kid dancing,
     style: memorytake          # the camcorder stamp and 15-bit dither; no pool, no school. Paused until Dylan has seen the sample.
-    paused: true
+    # live 2026-12-20 (Dylan: "all these new formats are great let's get them going")
     per_night: 1
     join: 25
   - campaign: nostalgia     # nostalgia.hub.vhs, 2026-12-08: bright liminal places built in Blender, a slow push toward the one thing in them

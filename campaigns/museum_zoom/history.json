@@ -2514,6 +2514,146 @@
       "caption_knobs": {
         "kw": "none"
       }
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-20T20:29:00.754310Z",
+      "item_id": "2c182409-6a43-47b1-ad4c-b68d369e4029",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "look closer\n🎧 Suspended – @close__quarters #arthistory #museum #artdetails #oldart #closerlook",
+      "title": null,
+      "creative": "suspended",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.383,
+        "anchor_y": 0.707,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-3c937e6e-9419-4f9f-bfd3-8dde9e3d27e9",
+      "post_ids": {
+        "zoom_ig": "igo-3c937e6e-9419-4f9f-bfd3-8dde9e3d27e9"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-20T20:29:00.754310Z",
+      "item_id": "36030dc0-175d-40a3-a7f9-42290d61303a",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "old paintings, new tricks\n🎧 Myth of Sisyphus – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.628,
+        "anchor_y": 0.409,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-20T20:29:00.754310Z",
+      "item_id": "b843531e-a638-43fa-adc7-95fd613956bc",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the name is at the end\n🎧 Full Ride – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
+      "title": null,
+      "creative": "full_ride",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.297,
+        "anchor_y": 0.452,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-20T20:29:00.754310Z",
+      "item_id": "036e4aca-3172-4fd8-b515-b6b726029973",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "how many did you get before the circles?\n🎧 Suspended – @close__quarters #arthistory #spotthedifference #museum #paintings #publicdomain",
+      "title": null,
+      "creative": "suspended",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.511,
+        "anchor_y": 0.34,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-c4e32ea0-3b20-44cc-9817-90f005603c55",
+      "post_ids": {
+        "zoom_ig": "igo-c4e32ea0-3b20-44cc-9817-90f005603c55"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
     }
   ]
 }

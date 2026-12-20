@@ -1829,6 +1829,115 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-20T20:24:10.512854Z",
+      "item_id": "3a1964e7-7e59-48ef-9751-f81d261e8b78",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "starts with one circle. the count doubles every few seconds, up to 256. how early did you know?\n🎧 Notta Problem – @close__quarters #geography #maps #fourier #mathart #guessthecountry",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.652,
+        "anchor_y": 0.419,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-9b892d69-a674-47b3-a5fb-870c5ebc6dc1",
+      "post_ids": {
+        "fourier_ig": "igo-9b892d69-a674-47b3-a5fb-870c5ebc6dc1"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-20T20:24:10.512854Z",
+      "item_id": "fab37f1e-2536-4948-b5d7-c35ff3ffca67",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "starts with one circle. the count doubles every few seconds, up to 256. how early did you know?\n🎧 Won't Be the Same Again – @close__quarters #geography #maps #fourier #mathart #guessthecountry",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.483,
+        "anchor_y": 0.554,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-23f70e63-17a4-4d44-9deb-c6f8445b8fe7",
+      "post_ids": {
+        "fourier_ig": "igo-23f70e63-17a4-4d44-9deb-c6f8445b8fe7"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-20T20:24:10.512854Z",
+      "item_id": "c7e56ee0-2aff-4c2c-8173-99f49459b882",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "one pen, one set of circles, every coastline\n🎧 Evil Close Quarters – @close__quarters #geography #maps #fourier #mathart #countries",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.65,
+        "anchor_y": 0.517,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-f14a3e26-57c3-4f59-b54f-12c07acb01d7",
+      "post_ids": {
+        "fourier_ig": "igo-f14a3e26-57c3-4f59-b54f-12c07acb01d7"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

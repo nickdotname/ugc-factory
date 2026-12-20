@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T17:46:28.795238Z",
+  "generated_at": "2026-12-20T20:23:59.554448Z",
   "items": [
     {
       "id": "4d0f72f0-5dd1-4128-83c2-acc334b37e10",
@@ -55,11 +55,11 @@
       "last_error": null
     },
     {
-      "id": "c2f2a2d9-45c2-460e-90a5-2debcee12523",
+      "id": "b8c971b7-7005-44b6-b69c-2d11d9488aee",
       "scheduled_for": "2026-12-20T16:20:00-05:00",
-      "rendered_at": "2026-12-20T17:46:28.795238Z",
-      "video_url": "https://factory.nickbenak.com/v/render-vintage_archive-2026-12-20/c2f2a2d9-45c2-460e-90a5-2debcee12523.mp4",
-      "caption": "one of these is how you walk to it\n🎧 Evil Close Quarters – @close__quarters #rhythm #musicproducer #groove #bpm",
+      "rendered_at": "2026-12-20T20:23:59.554448Z",
+      "video_url": "https://factory.nickbenak.com/v/render-vintage_archive-2026-12-20/b8c971b7-7005-44b6-b69c-2d11d9488aee.mp4",
+      "caption": "one of these is how you walk to it\n🎧 Silver and Gold – @close__quarters #rhythm #musicproducer #groove #bpm",
       "title": null,
       "parts": {
         "hook": "hook_01.mp4",
@@ -69,35 +69,35 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.693,
-        "anchor_y": 0.53,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.462,
+        "anchor_y": 0.621,
+        "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "silver_and_gold",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "track: Silver and Gold. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
-      "cover_at_ms": 8500,
+      "cover_at_ms": 8000,
       "posts": [
         {
           "account": "vintage_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-8af140a3-e3dd-4802-9faf-391c7705e38a",
+          "buffer_post_id": "igo-2008ad72-8fb6-4ab4-b371-37ab4da62e6c",
           "last_error": null,
-          "scheduled_for": "2026-12-20T16:20:00-05:00"
+          "scheduled_for": "2026-12-21T16:20:00-05:00"
         }
       ],
       "captions": {},
@@ -108,64 +108,64 @@
       "last_error": null
     },
     {
-      "id": "52a2d03b-ccd4-493a-b49b-06247c33e8bf",
+      "id": "60cfcaa5-98e3-46c5-b104-ee26eae83a61",
       "scheduled_for": "2026-12-20T20:00:00-05:00",
-      "rendered_at": "2026-12-20T17:46:28.795238Z",
-      "video_url": "https://factory.nickbenak.com/v/render-vintage_archive-2026-12-20/52a2d03b-ccd4-493a-b49b-06247c33e8bf.mp4",
-      "caption": "the pocket is where you stop thinking about it\n🎧 Talk – @close__quarters #rhythm #musicproducer #groove #bpm",
+      "rendered_at": "2026-12-20T20:23:59.554448Z",
+      "video_url": "https://factory.nickbenak.com/v/render-vintage_archive-2026-12-20/60cfcaa5-98e3-46c5-b104-ee26eae83a61.mp4",
+      "caption": "watch A, then watch B, then listen again\n🎧 Won't Be the Same Again – @close__quarters #musictheory #drums #producer #beats",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.652,
-        "anchor_y": 0.605,
+        "anchor_x": 0.54,
+        "anchor_y": 0.738,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "talk",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "music: Talk · @close__quarters · EDUCATION (2026)",
+      "first_comment": "music: Won't Be the Same Again · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
-      "cover_at_ms": 8500,
+      "cover_at_ms": 9000,
       "posts": [
         {
           "account": "vintage_ig",
           "network": "instagram",
-          "status": "pushed",
+          "status": "pending",
           "attempts": 0,
-          "buffer_post_id": "igo-b3c35cf3-6386-48c2-b14d-200a3599ca76",
+          "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": "2026-12-20T20:00:00-05:00"
+          "scheduled_for": null
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "99605bed-1368-48f5-968c-4ca90e5528c3",
+      "id": "b579259f-c90a-44c6-a291-c75a521f24bb",
       "scheduled_for": "2026-12-21T12:40:00-05:00",
-      "rendered_at": "2026-12-20T17:46:28.795238Z",
-      "video_url": "https://factory.nickbenak.com/v/render-vintage_archive-2026-12-20/99605bed-1368-48f5-968c-4ca90e5528c3.mp4",
-      "caption": "find B before the drop\n🎧 Evil Close Quarters – @close__quarters #sounddesign #bass #physics #musicproducer",
+      "rendered_at": "2026-12-20T20:23:59.554448Z",
+      "video_url": "https://factory.nickbenak.com/v/render-vintage_archive-2026-12-20/b579259f-c90a-44c6-a291-c75a521f24bb.mp4",
+      "caption": "find B before the drop\n🎧 Silver and Gold – @close__quarters #sounddesign #bass #physics #musicproducer",
       "title": null,
       "parts": {
         "hook": "hook_02.mp4",
@@ -175,35 +175,35 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.566,
-        "anchor_y": 0.262,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "anchor_x": 0.311,
+        "anchor_y": 0.575,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "silver_and_gold",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Evil Close Quarters – @close__quarters (EDUCATION, out now)",
+      "first_comment": "🎧 Silver and Gold – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
-      "cover_at_ms": 7000,
+      "cover_at_ms": 9000,
       "posts": [
         {
           "account": "vintage_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-5754faec-19bc-4847-9432-9fb07cdfd1da",
+          "buffer_post_id": "igo-2a35199c-2f58-4640-bc1f-b78702d82be6",
           "last_error": null,
-          "scheduled_for": "2026-12-21T12:40:00-05:00"
+          "scheduled_for": "2026-12-21T20:00:00-05:00"
         }
       ],
       "captions": {},

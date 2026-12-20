@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T17:44:36.775720Z",
+  "generated_at": "2026-12-20T20:24:16.344563Z",
   "items": [
     {
       "id": "d1b085ef-7ca8-4622-89e9-28e5e336d79f",
@@ -169,49 +169,51 @@
       "last_error": null
     },
     {
-      "id": "c8581a6a-9c15-451d-97e5-3d6f62de71b4",
-      "scheduled_for": "2026-12-20T14:16:00-05:00",
-      "rendered_at": "2026-12-20T17:44:36.775720Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-20/c8581a6a-9c15-451d-97e5-3d6f62de71b4.mp4",
-      "caption": "pick one before it starts\n🎧 Evil Close Quarters – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "id": "cf15967e-124d-4d37-ac3a-74f0899f0f9c",
+      "scheduled_for": "2026-12-20T15:34:34.285714-05:00",
+      "rendered_at": "2026-12-20T20:24:16.344563Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-20/cf15967e-124d-4d37-ac3a-74f0899f0f9c.mp4",
+      "caption": "same problem. same start. different plans\n🎧 Suspended – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
       "title": null,
       "parts": {
-        "hook": "hook_09.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.479,
-        "anchor_y": 0.256,
+        "anchor_x": 0.297,
+        "anchor_y": 0.583,
         "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "suspended",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Evil Close Quarters by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 7000,
+      "first_comment": "the sound is Suspended, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 5500,
       "posts": [
         {
           "account": "races_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-0ad22e21-e4db-4c7e-baf6-1c7e73d25a6a",
+          "buffer_post_id": "igo-4955f6a5-2ccd-43f4-b5cf-fd0067feb15a",
           "last_error": null,
-          "scheduled_for": "2026-12-20T14:16:00-05:00"
+          "scheduled_for": "2026-12-20T17:08:51.428571-05:00"
         }
       ],
       "captions": {},
@@ -222,24 +224,187 @@
       "last_error": null
     },
     {
-      "id": "4cf20881-cd1c-45c1-8ce7-2188c30f68d7",
-      "scheduled_for": "2026-12-20T16:06:00-05:00",
-      "rendered_at": "2026-12-20T17:44:36.775720Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-20/4cf20881-cd1c-45c1-8ce7-2188c30f68d7.mp4",
-      "caption": "the oldest one wins\n[digits of pi] [pi approximation] [infinite series] [math]\n🎧 Prologue: Before – @close__quarters #algorithms #math #computerscience #coding #programming",
+      "id": "f0549aaa-cb9b-4551-9232-c3e3297299e6",
+      "scheduled_for": "2026-12-20T17:08:51.428571-05:00",
+      "rendered_at": "2026-12-20T20:24:16.344563Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-20/f0549aaa-cb9b-4551-9232-c3e3297299e6.mp4",
+      "caption": "one of these is about to be embarrassed\n🎧 Myth of Sisyphus – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
       "title": null,
       "parts": {
-        "hook": "hook_07.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.556,
-        "anchor_y": 0.387,
+        "anchor_x": 0.452,
+        "anchor_y": 0.446,
         "rotate_deg": -0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Myth of Sisyphus by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 6000,
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-672ce3b7-4a8b-4d1f-b5bf-da95cda26d11",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T18:43:08.571428-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "3707d30d-d706-405c-98b2-3118eff310fb",
+      "scheduled_for": "2026-12-20T18:43:08.571428-05:00",
+      "rendered_at": "2026-12-20T20:24:16.344563Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-20/3707d30d-d706-405c-98b2-3118eff310fb.mp4",
+      "caption": "how computers actually decide things\n[pathfinding] [maze solving] [a star search] [breadth first search] [depth first search]\n🎧 Evil Close Quarters – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.356,
+        "anchor_y": 0.748,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 9500,
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e2820551-7a85-4408-a006-89836ccef2e0",
+      "scheduled_for": "2026-12-20T20:17:25.714285-05:00",
+      "rendered_at": "2026-12-20T20:24:16.344563Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-20/e2820551-7a85-4408-a006-89836ccef2e0.mp4",
+      "caption": "big O, but you can hear it\n[maze algorithm] [pathfinding visualization] [computer science] [algorithms]\n🎧 Prologue: Before – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.56,
+        "anchor_y": 0.446,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 7500,
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "db0ad0be-719c-4ab6-8f7c-799264e4842b",
+      "scheduled_for": "2026-12-20T21:51:42.857142-05:00",
+      "rendered_at": "2026-12-20T20:24:16.344563Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-20/db0ad0be-719c-4ab6-8f7c-799264e4842b.mp4",
+      "caption": "which one would you have bet on?\nprimes · trial division · computer science · algorithm visualization\n🎧 Prologue: Before – @close__quarters #algorithms #math #computerscience #coding #programming",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.444,
+        "anchor_y": 0.521,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -253,9 +418,9 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "line"
       },
       "cover_at_ms": 14000,
       "posts": [
@@ -264,9 +429,9 @@
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-3dfca620-701a-47b2-b86d-fe0869abb411",
+          "buffer_post_id": "igo-c741fbfb-1bf7-44ee-9021-04c35eb8e25e",
           "last_error": null,
-          "scheduled_for": "2026-12-20T16:06:00-05:00"
+          "scheduled_for": "2026-12-20T21:51:42.857142-05:00"
         }
       ],
       "captions": {},

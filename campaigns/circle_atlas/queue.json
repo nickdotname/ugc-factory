@@ -1,27 +1,137 @@
 {
-  "generated_at": "2026-12-20T17:43:24.189122Z",
+  "generated_at": "2026-12-20T20:24:10.512854Z",
   "items": [
     {
-      "id": "94d8e7bb-7631-45fa-95b3-2559f77eeacd",
+      "id": "3a1964e7-7e59-48ef-9751-f81d261e8b78",
       "scheduled_for": "2026-12-20T16:32:00-05:00",
-      "rendered_at": "2026-12-20T17:43:24.189122Z",
-      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-20/94d8e7bb-7631-45fa-95b3-2559f77eeacd.mp4",
-      "caption": "name each one before it turns into the next\n🎧 Evil Close Quarters – @close__quarters #geography #maps #fourier #mathart #countries",
+      "rendered_at": "2026-12-20T20:24:10.512854Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-20/3a1964e7-7e59-48ef-9751-f81d261e8b78.mp4",
+      "caption": "starts with one circle. the count doubles every few seconds, up to 256. how early did you know?\n🎧 Notta Problem – @close__quarters #geography #maps #fourier #mathart #guessthecountry",
       "title": null,
       "parts": {
-        "hook": "hook_05.mp4",
+        "hook": "hook_08.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.336,
-        "anchor_y": 0.534,
+        "anchor_x": 0.652,
+        "anchor_y": 0.419,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 19000,
+      "posts": [
+        {
+          "account": "fourier_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-9b892d69-a674-47b3-a5fb-870c5ebc6dc1",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T20:12:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "fab37f1e-2536-4948-b5d7-c35ff3ffca67",
+      "scheduled_for": "2026-12-20T20:12:00-05:00",
+      "rendered_at": "2026-12-20T20:24:10.512854Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-20/fab37f1e-2536-4948-b5d7-c35ff3ffca67.mp4",
+      "caption": "starts with one circle. the count doubles every few seconds, up to 256. how early did you know?\nfourier series · country outline · math art · epicycle drawing\n🎧 Won't Be the Same Again – @close__quarters #geography #maps #fourier #mathart #guessthecountry",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.483,
+        "anchor_y": 0.554,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Won't Be the Same Again by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 19000,
+      "posts": [
+        {
+          "account": "fourier_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-23f70e63-17a4-4d44-9deb-c6f8445b8fe7",
+          "last_error": null,
+          "scheduled_for": "2026-12-21T12:52:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c7e56ee0-2aff-4c2c-8173-99f49459b882",
+      "scheduled_for": "2026-12-21T12:52:00-05:00",
+      "rendered_at": "2026-12-20T20:24:10.512854Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-20/c7e56ee0-2aff-4c2c-8173-99f49459b882.mp4",
+      "caption": "one pen, one set of circles, every coastline\n🎧 Evil Close Quarters – @close__quarters #geography #maps #fourier #mathart #countries",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.65,
+        "anchor_y": 0.517,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -42,9 +152,9 @@
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-4deee65c-b17e-47cd-bb60-6d429922e21a",
+          "buffer_post_id": "igo-f14a3e26-57c3-4f59-b54f-12c07acb01d7",
           "last_error": null,
-          "scheduled_for": "2026-12-20T16:32:00-05:00"
+          "scheduled_for": "2026-12-21T16:32:00-05:00"
         }
       ],
       "captions": {},

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T17:48:20.476272Z",
+  "generated_at": "2026-12-20T20:29:41.739667Z",
   "items": [
     {
       "id": "46de1621-4ed9-4a2a-806b-b16f67df175f",
@@ -735,112 +735,6 @@
       "last_error": null
     },
     {
-      "id": "f37a0ad7-e473-4785-8237-8367fcfcaf8f",
-      "scheduled_for": "2026-12-20T13:15:46.153846-05:00",
-      "rendered_at": "2026-12-20T17:48:20.476272Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-20/f37a0ad7-e473-4785-8237-8367fcfcaf8f.mp4",
-      "caption": "count the notes with it\n🎧 Notta Problem – @close__quarters #physicssimulation #satisfyingvideo #3danimation #marble",
-      "title": null,
-      "parts": {
-        "hook": "hook_23.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.57,
-        "anchor_y": 0.387,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Notta Problem by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e5d1e0c4-866d-4049-b2c2-82ec1ed0f4ac",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T12:25:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "ef7e1e1d-741a-457b-ada5-0c91edbd6a7b",
-      "scheduled_for": "2026-12-20T14:06:32.307692-05:00",
-      "rendered_at": "2026-12-20T17:48:20.476272Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-20/ef7e1e1d-741a-457b-ada5-0c91edbd6a7b.mp4",
-      "caption": "hundreds of strings, each one simulated, snapping where the ball goes through\n🎧 Notta Problem – @close__quarters #satisfying #physics #simulation #oddlysatisfying #strings",
-      "title": null,
-      "parts": {
-        "hook": "hook_24.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.64,
-        "anchor_y": 0.636,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Notta Problem by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-991d4e18-611c-436c-8a97-cd1090b1ccc9",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T14:06:32.307692-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "cd11fbe7-3395-429a-ab45-6b30897715d6",
       "scheduled_for": "2026-12-20T14:57:18.461538-05:00",
       "rendered_at": "2026-12-20T17:48:20.476272Z",
@@ -1171,54 +1065,44 @@
       "last_error": null
     },
     {
-      "id": "4288fcc5-3bcd-4df2-9850-04b64394d40d",
+      "id": "d1dae75b-e3f7-4684-b9a3-bde22292fe92",
       "scheduled_for": "2026-12-20T20:01:55.384614-05:00",
-      "rendered_at": "2026-12-20T17:48:20.476272Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-20/4288fcc5-3bcd-4df2-9850-04b64394d40d.mp4",
-      "caption": "low density to high: the animal resolves as it fills to 8,192\n🎧 Subway Maintenance – @close__quarters #satisfying #marbles #2048 #pixelart #oddlysatisfying",
+      "rendered_at": "2026-12-20T20:29:41.739667Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-20/d1dae75b-e3f7-4684-b9a3-bde22292fe92.mp4",
+      "caption": "warm air rises because it is lighter: buoyant Navier-Stokes\n🎧 Won't Be the Same Again – @close__quarters #navierstokes #fluidsimulation #physics #christmas #simulation",
       "title": null,
       "parts": {
-        "hook": "hook_10.mp4",
+        "hook": "hook_22.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.687,
-        "anchor_y": 0.642,
+        "anchor_x": 0.252,
+        "anchor_y": 0.691,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "subway_maintenance",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Subway Maintenance – @close__quarters (EDUCATION, out now)",
+      "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 5500,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d94253b0-2b40-4ab6-b0cb-1d7585a393e8",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T15:48:04.615384-05:00"
-        }
-      ],
+      "cover_at_ms": 9000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

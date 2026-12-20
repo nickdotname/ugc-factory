@@ -4098,6 +4098,316 @@
    },
    "lyrics_proven": false,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_bauhaus_816053.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "bauhaus",
+   "seed": 816053,
+   "window": [
+    85.87,
+    95.04
+   ],
+   "plan": {
+    "look": "symbols",
+    "palette": "neon",
+    "chars": 135,
+    "lines": 4,
+    "beats": [
+     0.645,
+     16.596
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "look": "symbols",
+    "palette": "neon",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.27,
+    "bass": 0.33,
+    "other": 0.95
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "talk",
+   "file": "talk_s06_tinycode_628167.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "tinycode",
+   "seed": 628167,
+   "window": [
+    130.19,
+    138.06
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "tiles",
+    "palette": "neon",
+    "glow": "0.6",
+    "trail": "0.8",
+    "opener": "fast",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.88,
+    "bass": 0.75,
+    "other": 0.43
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_tinycode_835658.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "tinycode",
+   "seed": 835658,
+   "window": [
+    157.93,
+    164.79
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "plasma",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "fast",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.8,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_tinycode_934787.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "tinycode",
+   "seed": 934787,
+   "window": [
+    59.95,
+    66.83
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "sort",
+    "palette": "sunset",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "fast",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.79,
+    "bass": 0.39,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "prologue",
+   "file": "prologue_s08_tinycode_651306.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "tinycode",
+   "seed": 651306,
+   "window": [
+    176.13,
+    187.04
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "flow",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "fast",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.68,
+    "bass": 0.55,
+    "other": 0.29
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_tinycode_542282.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "tinycode",
+   "seed": 542282,
+   "window": [
+    47.51,
+    53.44
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "attractor",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "fast",
+    "credit": "end",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.59,
+    "bass": 0.79,
+    "other": 0.67
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "suspended",
+   "file": "suspended_s03_tinycode_968976.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "tinycode",
+   "seed": 968976,
+   "window": [
+    60.07,
+    72.38
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "rose",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "none",
+    "credit": "both",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.63,
+    "bass": 0.36,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_tinycode_37474.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "tinycode",
+   "seed": 37474,
+   "window": [
+    78.57,
+    84.61
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "metaballs",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "fast",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.91,
+    "drums": 0.79,
+    "bass": 0.28,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_tinycode_854024.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "tinycode",
+   "seed": 854024,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "voronoi",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.8",
+    "opener": "fast",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {

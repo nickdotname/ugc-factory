@@ -1,59 +1,6 @@
 {
-  "generated_at": "2026-12-20T17:46:03.170437Z",
+  "generated_at": "2026-12-20T20:28:16.723011Z",
   "items": [
-    {
-      "id": "e00e3fde-2200-4945-9348-954ea84d6c51",
-      "scheduled_for": "2026-12-20T14:40:00-05:00",
-      "rendered_at": "2026-12-20T17:46:03.170437Z",
-      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-20/e00e3fde-2200-4945-9348-954ea84d6c51.mp4",
-      "caption": "one brick every beat\n🎧 Talk – @close__quarters #ps2aesthetic #ps2 #retrogaming #liminalspaces #y2k",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.691,
-        "anchor_y": 0.352,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Talk. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {},
-      "cover_at_ms": 2000,
-      "posts": [
-        {
-          "account": "retro_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-4dc49225-81fd-4b7a-a701-bbeedc2439ec",
-          "last_error": null,
-          "scheduled_for": "2026-12-20T14:40:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "4c2593d7-3b82-4d25-8118-4fdd64929182",
       "scheduled_for": "2026-12-20T16:30:00-05:00",
@@ -93,64 +40,11 @@
         {
           "account": "retro_ig",
           "network": "instagram",
-          "status": "pending",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": null,
-          "scheduled_for": null
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "da1f08e0-d181-43e8-b6e1-52c9ab9b2d4d",
-      "scheduled_for": "2026-12-20T18:20:00-05:00",
-      "rendered_at": "2026-12-20T17:46:03.170437Z",
-      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-20/da1f08e0-d181-43e8-b6e1-52c9ab9b2d4d.mp4",
-      "caption": "how it sounds on each one, actually processed: the crackle, the hiss, the tiny speaker\n🎧 Evil Close Quarters – @close__quarters #ps2aesthetic #retrogaming #retro #vinyl #cassette",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.477,
-        "anchor_y": 0.664,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "retro_ig",
-          "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-f709d92c-e4ae-48d1-99f7-4980f7bf3e7a",
+          "buffer_post_id": "igo-9c47c28a-142b-46d1-98c0-a28b6b02c23b",
           "last_error": null,
-          "scheduled_for": "2026-12-20T18:20:00-05:00"
+          "scheduled_for": "2026-12-21T12:50:00-05:00"
         }
       ],
       "captions": {},
@@ -161,11 +55,11 @@
       "last_error": null
     },
     {
-      "id": "70c0392d-f8df-4e5b-9279-64d0f91f2856",
-      "scheduled_for": "2026-12-20T20:10:00-05:00",
-      "rendered_at": "2026-12-20T17:46:03.170437Z",
-      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-20/70c0392d-f8df-4e5b-9279-64d0f91f2856.mp4",
-      "caption": "you've been here before\n🎧 Prologue: Before – @close__quarters #ps2aesthetic #nostalgia #y2k #retro",
+      "id": "b609830a-f4f9-4681-b605-18541346de35",
+      "scheduled_for": "2026-12-20T18:20:00-05:00",
+      "rendered_at": "2026-12-20T20:28:16.723011Z",
+      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-20/b609830a-f4f9-4681-b605-18541346de35.mp4",
+      "caption": "one brick every beat\n🎧 Evil Close Quarters – @close__quarters #ps2aesthetic #ps2 #retrogaming #liminalspaces #y2k",
       "title": null,
       "parts": {
         "hook": "hook_09.mp4",
@@ -175,35 +69,88 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.299,
-        "anchor_y": 0.493,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
+        "anchor_x": 0.448,
+        "anchor_y": 0.57,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "prologue",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
-      "cover_at_ms": 9000,
+      "cover_at_ms": 2500,
       "posts": [
         {
           "account": "retro_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-c087c0f8-6d25-49de-9644-0dda9ec755d4",
+          "buffer_post_id": "igo-119ae38e-b65f-4143-bcd1-e0f596abd757",
           "last_error": null,
-          "scheduled_for": "2026-12-20T20:10:00-05:00"
+          "scheduled_for": "2026-12-20T16:30:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "6f1c5a0e-7d65-4095-9818-82c0ac88a08b",
+      "scheduled_for": "2026-12-20T20:10:00-05:00",
+      "rendered_at": "2026-12-20T20:28:16.723011Z",
+      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-20/6f1c5a0e-7d65-4095-9818-82c0ac88a08b.mp4",
+      "caption": "the EQ of every old way to listen\n🎧 Suspended – @close__quarters #ps2aesthetic #ps2 #retro #hifi #vintageaudio",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.495,
+        "anchor_y": 0.705,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Suspended — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 2000,
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-ee21df54-2369-4bd8-b8a8-22323299223f",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T22:00:00-05:00"
         }
       ],
       "captions": {},
@@ -299,6 +246,218 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 4000,
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "3d39cdef-7a51-4fca-9147-350c217e6267",
+      "scheduled_for": "2026-12-21T14:40:00-05:00",
+      "rendered_at": "2026-12-20T20:28:16.723011Z",
+      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-20/3d39cdef-7a51-4fca-9147-350c217e6267.mp4",
+      "caption": "how it sounds on each one, actually processed: the crackle, the hiss, the tiny speaker\n🎧 Evil Close Quarters – @close__quarters #ps2aesthetic #retrogaming #retro #vinyl #cassette",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.387,
+        "anchor_y": 0.434,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 10500,
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-c61ad4ef-eccc-4585-9239-f5ace35dc829",
+          "last_error": null,
+          "scheduled_for": "2026-12-21T14:40:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7f6e9cdc-9752-4f5a-bc03-1ed9d5a034ca",
+      "scheduled_for": "2026-12-21T16:30:00-05:00",
+      "rendered_at": "2026-12-20T20:28:16.723011Z",
+      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-20/7f6e9cdc-9752-4f5a-bc03-1ed9d5a034ca.mp4",
+      "caption": "this feels familiar...\n🎧 Evil Close Quarters – @close__quarters #ps2aesthetic #ps2 #nostalgia #liminal #retro",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.595,
+        "anchor_y": 0.613,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 8000,
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-057041b5-9cd6-43f7-80f4-9794ee0c0578",
+          "last_error": null,
+          "scheduled_for": "2026-12-21T16:30:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "f8e4ad0f-3071-4f2a-b570-00e83dd114be",
+      "scheduled_for": "2026-12-21T18:20:00-05:00",
+      "rendered_at": "2026-12-20T20:28:16.723011Z",
+      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-20/f8e4ad0f-3071-4f2a-b570-00e83dd114be.mp4",
+      "caption": "every sim's first day in a new house\n🎧 Suspended – @close__quarters #ps2 #y2k #retro #2000s",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.454,
+        "anchor_y": 0.483,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Suspended — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 4000,
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "67fa102a-6e07-4a23-8d19-d9622d1375de",
+      "scheduled_for": "2026-12-21T20:10:00-05:00",
+      "rendered_at": "2026-12-20T20:28:16.723011Z",
+      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-20/67fa102a-6e07-4a23-8d19-d9622d1375de.mp4",
+      "caption": "she was never going to miss bingo\n🎧 Evil Close Quarters – @close__quarters #ps2 #ps2aesthetic #retrogaming #nostalgia",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.585,
+        "anchor_y": 0.695,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 4000,
       "posts": [

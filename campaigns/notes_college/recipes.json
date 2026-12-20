@@ -110,6 +110,10 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "duo": [
+    "sticker",
+    "none"
    ]
   }
  },
@@ -1781,6 +1785,155 @@
    },
    "lyrics_proven": true,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "talk",
+   "file": "talk_s05_notes_college_59995.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "notes_college",
+   "seed": 59995,
+   "window": [
+    105.01,
+    110.91
+   ],
+   "plan": {
+    "caption": "he lives in the dorm across the quad and i know exactly how many steps it is at 3am",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "c037",
+    "kind": "friend",
+    "look": "tangerine",
+    "ink": "white",
+    "face": "round",
+    "set": "block",
+    "duo": "none",
+    "paper": "white",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.83,
+    "bass": 0.8,
+    "other": 0.45
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_notes_college_260324.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "notes_college",
+   "seed": 260324,
+   "window": [
+    28.0,
+    51.13
+   ],
+   "plan": {
+    "caption": "the parking ticket was the most committed thing anyone did for me this semester",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c034",
+    "kind": "self",
+    "look": "mint",
+    "ink": "white",
+    "face": "round",
+    "set": "block",
+    "duo": "none",
+    "paper": "lime",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.55,
+    "bass": 0.48,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "full_ride",
+   "file": "full-ride_s01_notes_college_847174.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "notes_college",
+   "seed": 847174,
+   "window": [
+    7.87,
+    15.51
+   ],
+   "plan": {
+    "caption": "what the dining hall food does to me is honestly worse than any guy",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "c017",
+    "kind": "self",
+    "look": "tangerine",
+    "ink": "white",
+    "face": "round",
+    "set": "block",
+    "duo": "none",
+    "paper": "black",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.7,
+    "bass": 0.83,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "suspended",
+   "file": "suspended_s05_notes_college_472817.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "notes_college",
+   "seed": 472817,
+   "window": [
+    93.56,
+    108.81
+   ],
+   "plan": {
+    "caption": "my budget: rent, ramen, and $40 a week on drinks for guys who don't text back",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c028",
+    "kind": "self",
+    "look": "mint",
+    "ink": "white",
+    "face": "round",
+    "set": "block",
+    "duo": "none",
+    "paper": "lime",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.51,
+    "bass": 0.23,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -1814,6 +1967,10 @@
     "black": 1.0,
     "tint": 1.0,
     "lime": 2.0
+   },
+   "duo": {
+    "sticker": 0.0,
+    "none": 1.0
    }
   }
  },
@@ -1821,7 +1978,6 @@
   "notes_college": {
    "line": [
     "c017",
-    "c027",
     "c028",
     "c034",
     "c037",
@@ -1870,6 +2026,10 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "duo": [
+    "sticker",
+    "none"
    ]
   }
  }

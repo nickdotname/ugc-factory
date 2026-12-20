@@ -6577,6 +6577,406 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "prologue",
+   "file": "prologue_s04_cover_ascii_717337.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "cover_ascii",
+   "seed": 717337,
+   "window": [
+    87.15,
+    93.7
+   ],
+   "plan": {
+    "window": [
+     87.15,
+     93.7
+    ],
+    "piece": "crossing",
+    "band": false,
+    "trial": true,
+    "title": "Crossing",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "crossing",
+    "opener": "typed",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.68,
+    "bass": 0.82,
+    "other": 0.25
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s02_cover_ascii_561167.mp4",
+   "song": "recess-rewind",
+   "section": "s02",
+   "style": "cover_ascii",
+   "seed": 561167,
+   "window": [
+    17.83,
+    35.57
+   ],
+   "plan": {
+    "window": [
+     17.83,
+     32.52
+    ],
+    "piece": "rally",
+    "band": false,
+    "trial": true,
+    "title": "Night rally",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "rally",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "talk",
+   "file": "talk_s04_cover_ascii_305075.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "cover_ascii",
+   "seed": 305075,
+   "window": [
+    77.99,
+    85.86
+   ],
+   "plan": {
+    "window": [
+     77.99,
+     85.86
+    ],
+    "piece": "station",
+    "band": false,
+    "trial": false,
+    "title": "Platform",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "station",
+    "opener": "print",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.41,
+    "drums": 0.77,
+    "bass": 0.58,
+    "other": 0.81
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_cover_ascii_67023.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "cover_ascii",
+   "seed": 67023,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "window": [
+     105.89,
+     120.01
+    ],
+    "piece": "wave",
+    "band": false,
+    "trial": false,
+    "title": "The Great Wave off Kanagawa",
+    "artist": "Katsushika Hokusai",
+    "year": "c. 1831"
+   },
+   "knobs": {
+    "scene": "wave",
+    "opener": "typed",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_cover_ascii_237957.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "cover_ascii",
+   "seed": 237957,
+   "window": [
+    116.89,
+    125.46
+   ],
+   "plan": {
+    "window": [
+     116.89,
+     125.46
+    ],
+    "piece": "spill",
+    "band": false,
+    "trial": true,
+    "title": "Spill",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "spill",
+    "opener": "print",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.8,
+    "bass": 0.53,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "full_ride",
+   "file": "full-ride_s03_cover_ascii_129998.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "cover_ascii",
+   "seed": 129998,
+   "window": [
+    58.83,
+    72.59
+   ],
+   "plan": {
+    "window": [
+     58.83,
+     72.59
+    ],
+    "piece": "starry",
+    "band": false,
+    "trial": false,
+    "title": "The Starry Night",
+    "artist": "Vincent van Gogh",
+    "year": "1889"
+   },
+   "knobs": {
+    "scene": "starry",
+    "opener": "print",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.7,
+    "bass": 0.71,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_cover_ascii_3783.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "cover_ascii",
+   "seed": 3783,
+   "window": [
+    53.37,
+    65.2
+   ],
+   "plan": {
+    "window": [
+     53.37,
+     65.2
+    ],
+    "piece": "record",
+    "band": false,
+    "trial": true,
+    "title": "Side A",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "record",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.88,
+    "bass": 0.9,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "suspended",
+   "file": "suspended_s02_cover_ascii_730396.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "cover_ascii",
+   "seed": 730396,
+   "window": [
+    30.71,
+    38.4
+   ],
+   "plan": {
+    "window": [
+     30.71,
+     38.4
+    ],
+    "piece": "earthrise",
+    "band": false,
+    "trial": true,
+    "title": "Earthrise",
+    "artist": "William Anders, Apollo 8",
+    "year": "1968"
+   },
+   "knobs": {
+    "scene": "earthrise",
+    "opener": "print",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.87,
+    "bass": 0.53,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_cover_ascii_959670.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "cover_ascii",
+   "seed": 959670,
+   "window": [
+    47.51,
+    53.44
+   ],
+   "plan": {
+    "window": [
+     47.51,
+     53.44
+    ],
+    "piece": "lighthouse",
+    "band": false,
+    "trial": true,
+    "title": "Lighthouse",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "lighthouse",
+    "opener": "none",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.59,
+    "bass": 0.79,
+    "other": 0.67
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_cover_ascii_203461.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "cover_ascii",
+   "seed": 203461,
+   "window": [
+    114.07,
+    120.95
+   ],
+   "plan": {
+    "window": [
+     114.07,
+     120.95
+    ],
+    "piece": "saturn",
+    "band": false,
+    "trial": false,
+    "title": "Ringed planet",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "saturn",
+    "opener": "print",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.58,
+    "bass": 1.01,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
   }
  ],
  "odds": {

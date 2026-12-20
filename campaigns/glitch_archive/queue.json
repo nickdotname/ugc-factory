@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-20T17:43:19.298674Z",
+  "generated_at": "2026-12-20T20:27:53.521862Z",
   "items": [
     {
-      "id": "1d3d7c84-de75-4f4d-806d-b448bc6cfb29",
+      "id": "397822f8-02c2-493e-a1a0-ab6c57bb23a4",
       "scheduled_for": "2026-12-20T18:08:00-05:00",
-      "rendered_at": "2026-12-20T17:43:19.298674Z",
-      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-20/1d3d7c84-de75-4f4d-806d-b448bc6cfb29.mp4",
-      "caption": "every cut loses its keyframe, and the picture comes back on the beat\n🎧 Evil Close Quarters – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
+      "rendered_at": "2026-12-20T20:27:53.521862Z",
+      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-20/397822f8-02c2-493e-a1a0-ab6c57bb23a4.mp4",
+      "caption": "the footage is real. the damage is new.\n[datamosh] [nasa footage] [space] [glitch art]\n🎧 Evil Close Quarters – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
       "title": null,
       "parts": {
-        "hook": "hook_03.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.728,
-        "anchor_y": 0.705,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
+        "anchor_x": 0.264,
+        "anchor_y": 0.658,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -33,75 +33,20 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
+      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "brackets"
       },
-      "cover_at_ms": 5000,
+      "cover_at_ms": 4000,
       "posts": [
         {
           "account": "glitch_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-cb460dc8-a022-41dc-9827-3e74ae1e92dd",
+          "buffer_post_id": "igo-416eb739-d832-4a05-9bc7-961bae6c5c98",
           "last_error": null,
-          "scheduled_for": "2026-12-20T18:08:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "b5a9a642-7765-4a87-95f9-fc0269d4a49b",
-      "scheduled_for": "2026-12-21T12:38:00-05:00",
-      "rendered_at": "2026-12-20T17:43:19.298674Z",
-      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-20/b5a9a642-7765-4a87-95f9-fc0269d4a49b.mp4",
-      "caption": "real footage, broken on the beat\ndatamosh · nasa footage · space · glitch art\n🎧 Full Ride – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.601,
-        "anchor_y": 0.615,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "full_ride",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Full Ride by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 2500,
-      "posts": [
-        {
-          "account": "glitch_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-914e7fdd-8e8d-4787-922b-e22a04f9dcfe",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T12:38:00-05:00"
+          "scheduled_for": "2026-12-21T18:08:00-05:00"
         }
       ],
       "captions": {},

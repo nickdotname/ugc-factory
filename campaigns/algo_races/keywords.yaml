@@ -10,6 +10,9 @@ race-sorts:
 race-paths:
   - [pathfinding, maze solving, a star search, breadth first search, depth first search]
   - [maze algorithm, pathfinding visualization, computer science, algorithms]
+fight:
+  - [algorithm visualization, territory simulation, computer science, algorithms]
+  - [grid simulation, strategy algorithms, computer science, coding]
 race2-pi:
   - [pi, calculating pi, archimedes, math visualization]
   - [digits of pi, pi approximation, infinite series, math]

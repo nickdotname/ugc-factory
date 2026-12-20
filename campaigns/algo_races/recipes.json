@@ -70,6 +70,11 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
    ]
   },
   "sides": {
@@ -175,6 +180,11 @@
     "memory",
     "bigo",
     "bsearch"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
    ]
   }
  },
@@ -2783,6 +2793,189 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "prologue",
+   "file": "prologue_s07_race2_567707.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "race2",
+   "seed": 567707,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "primes",
+    "beats": "44",
+    "theme": "mono",
+    "font": "inter",
+    "grid": "dots",
+    "shake": "1.0",
+    "glow": "1.0",
+    "chip": "pill",
+    "duo": "none",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_cs_556027.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "cs",
+   "seed": 556027,
+   "window": [
+    149.34,
+    172.11
+   ],
+   "plan": {
+    "t0": 150.5917,
+    "t1": 164.5229,
+    "beats": 32
+   },
+   "knobs": {
+    "topic": "bsearch",
+    "duo": "santa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.66,
+    "bass": 0.32,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "prologue",
+   "file": "prologue_s03_race_896222.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "race",
+   "seed": 896222,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "paths",
+    "beats": "24",
+    "theme": "paper",
+    "font": "inter",
+    "grid": "dots",
+    "shake": "0.6",
+    "glow": "0.6",
+    "chip": "tag",
+    "maze": "dfs-greedy-astar",
+    "duo": "santa",
+    "opener": "none",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_race_174360.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "race",
+   "seed": 174360,
+   "window": [
+    77.14,
+    100.13
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "paths",
+    "beats": "44",
+    "theme": "paper",
+    "font": "montserrat",
+    "grid": "grid",
+    "shake": "0.6",
+    "glow": "1.0",
+    "chip": "pill",
+    "maze": "dfs-greedy-astar",
+    "duo": "santa",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.57,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "suspended",
+   "file": "suspended_s05_race_226304.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "race",
+   "seed": 226304,
+   "window": [
+    93.56,
+    108.81
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "sorts",
+    "beats": "24",
+    "theme": "synth",
+    "font": "poppins",
+    "grid": "none",
+    "shake": "0.6",
+    "glow": "0.6",
+    "chip": "pill",
+    "lineup": "mixed",
+    "bars_look": "dots",
+    "duo": "santa",
+    "opener": "punch",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.51,
+    "bass": 0.23,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -2806,6 +2999,11 @@
     "32": 2.0,
     "48": 3.0,
     "64": 1.0
+   },
+   "duo": {
+    "santa": 2.0,
+    "elf": 2.0,
+    "none": 1.0
    }
   },
   "sides": {
@@ -2834,6 +3032,11 @@
     "memory": 1.0,
     "bigo": 1.0,
     "bsearch": 1.0
+   },
+   "duo": {
+    "santa": 2.0,
+    "elf": 2.0,
+    "none": 1.0
    }
   }
  },
@@ -2907,6 +3110,11 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
    ]
   },
   "sides": {
@@ -3012,6 +3220,11 @@
     "memory",
     "bigo",
     "bsearch"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
    ]
   }
  }
