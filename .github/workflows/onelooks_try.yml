@@ -1,0 +1,47 @@
+# Samples of the one-take music video's page looks (studio/onetake_looks.py: ps2, vhs, trip, ascii, glitch) for review.
+# Runs on pushes to the onelooks-try branch; videos go to the anim-try-out branch (onelooks/).
+name: onelooks-try
+on:
+  push:
+    branches: [onelooks-try]
+permissions:
+  contents: write
+jobs:
+  onelooks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {look: ps2, seed: '11', song: fixation, win: '60,95'}
+          - {look: vhs, seed: '23', song: hair-of-the-dog, win: '50,85'}
+          - {look: trip, seed: '37', song: wont-be-the-same-again, win: '40,75'}
+          - {look: ascii, seed: '52', song: talk, win: '40,75'}
+          - {look: glitch, seed: '64', song: evil-close-quarters, win: '55,90'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1
+          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          bash studio/animkit/setup.sh
+      - name: render
+        run: |
+          mkdir -p out
+          start=$(date +%s)
+          CQ_KNOBS='{"look":"${{ matrix.look }}"}' CQ_WINDOW=${{ matrix.win }} timeout 8400 python studio/onetake_video.py studio/songs/${{ matrix.song }} ${{ matrix.seed }} out/${{ matrix.look }}.mp4 2>&1 | grep -v '^look ' | tail -20
+          echo "render seconds: $(( $(date +%s) - start ))"
+          ls -la out
+      - name: publish to the anim-try-out branch
+        run: |
+          ls out/*.mp4 >/dev/null 2>&1 || exit 1
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8; do
+            rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
+            mkdir -p "$RUNNER_TEMP/o/onelooks" && cp out/*.mp4 out/*.json "$RUNNER_TEMP/o/onelooks/" 2>/dev/null; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "onelooks sample (${{ matrix.look }})" && git push -q origin anim-try-out) && break
+            sleep $((i * 7))
+          done
