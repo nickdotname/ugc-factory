@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T15:59:24.959634Z",
+  "generated_at": "2026-12-20T10:18:50.512408Z",
   "items": [
     {
       "id": "9b0ae637-3200-4e24-8624-35894c1d76d1",
@@ -38,10 +38,20 @@
         "kw": "line"
       },
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-3f0ff742-c800-4926-a1bc-d797875b3e1f",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T12:24:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -83,10 +93,20 @@
         "kw": "none"
       },
       "cover_at_ms": 8500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-5d7ee6e2-8312-435e-b006-fafb5766bbc8",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T14:14:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -128,10 +148,20 @@
         "kw": "none"
       },
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-47c2a872-21f5-4aa5-90da-732a251b7594",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T16:04:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -173,10 +203,20 @@
         "kw": "none"
       },
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-2603683a-5677-407f-827a-40a390f51013",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T17:54:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -218,10 +258,20 @@
         "kw": "line"
       },
       "cover_at_ms": 6000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-1e7b97c8-27cf-421b-89da-f200ffe4c40d",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T19:44:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -263,10 +313,20 @@
         "kw": "brackets"
       },
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-c2ef93be-c130-47bb-8009-2bf1c741c9f4",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T21:34:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -308,10 +368,20 @@
         "kw": "line"
       },
       "cover_at_ms": 4500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-36347230-9305-4d96-9cfb-76480f74e0ce",
+          "last_error": null,
+          "scheduled_for": "2026-12-21T12:24:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -353,10 +423,20 @@
         "kw": "line"
       },
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-4ffeba38-756f-4f4c-92e0-a5d26e421541",
+          "last_error": null,
+          "scheduled_for": "2026-12-21T14:14:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -396,10 +476,20 @@
       "first_comment": "🎧 the song is Evil Close Quarters by @close__quarters, from their album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 8500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-9481cf9a-c3af-4b7b-8a0b-9692a6272e87",
+          "last_error": null,
+          "scheduled_for": "2026-12-21T16:04:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -439,10 +529,20 @@
       "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "petri_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-9db3b7bb-85d0-40cd-871f-6fb2a6ef8e2a",
+          "last_error": null,
+          "scheduled_for": "2026-12-21T17:54:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

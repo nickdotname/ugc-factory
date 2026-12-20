@@ -1759,6 +1759,41 @@
       "caption_knobs": {
         "kw": "line"
       }
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-20T10:16:16.032809Z",
+      "item_id": "638dc1a3-c951-49c8-b3e9-60430a2c925c",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the same 60 circles draw every country. only their sizes change\n🎧 Evil Close Quarters – @close__quarters #geography #maps #fourier #mathart #countries",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.338,
+        "anchor_y": 0.628,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-556a355e-63fd-4acb-bdcb-a7d281b6b672",
+      "post_ids": {
+        "fourier_ig": "igo-556a355e-63fd-4acb-bdcb-a7d281b6b672"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

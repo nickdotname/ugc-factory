@@ -6201,8 +6201,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-3d9b1e6f-99f4-461e-a730-18d59f4033c6",
+      "post_ids": {
+        "physics_ig": "igo-3d9b1e6f-99f4-461e-a730-18d59f4033c6"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -6380,8 +6382,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-f9e53006-9c64-4758-9872-c6a254179ef6",
+      "post_ids": {
+        "physics_ig": "igo-f9e53006-9c64-4758-9872-c6a254179ef6"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -6553,8 +6557,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-b20e3c02-bedd-4094-a3d5-f162251e4a5b",
+      "post_ids": {
+        "physics_ig": "igo-b20e3c02-bedd-4094-a3d5-f162251e4a5b"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},

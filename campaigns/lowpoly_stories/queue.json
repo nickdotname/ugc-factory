@@ -1,67 +1,12 @@
 {
-  "generated_at": "2026-12-19T11:42:43.894125Z",
+  "generated_at": "2026-12-20T10:16:04.256942Z",
   "items": [
     {
-      "id": "96388017-ec0f-4f33-8c9d-1ab385f2eb82",
-      "scheduled_for": "2026-12-19T12:29:00-05:00",
-      "rendered_at": "2026-12-19T10:23:29.947494Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-19/96388017-ec0f-4f33-8c9d-1ab385f2eb82.mp4",
-      "caption": "what if every pre-save showed up in person\nthe music industry, explained by a very small town\n🎧 Subway Maintenance – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nvoice: ai narration",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.413,
-        "anchor_y": 0.585,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "subway_maintenance",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Subway Maintenance by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5bfbeb63-68cf-4b8c-a197-456552a23174",
-          "last_error": null,
-          "scheduled_for": "2026-12-19T12:29:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "289996f4-18d9-4c76-b6c8-4acd25ec3339",
-      "scheduled_for": "2026-12-19T16:09:00-05:00",
-      "rendered_at": "2026-12-19T10:23:29.947494Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-19/289996f4-18d9-4c76-b6c8-4acd25ec3339.mp4",
-      "caption": "what if gravity turned off every time the beat dropped\nevery musician has lived at least one of these\n[bedroom producer] [independent musician] [music industry jokes] [what if]\n🎧 Suspended – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nvoice: ai narration",
+      "id": "cbc132ca-53ad-4389-8ceb-a7adc7e99c2a",
+      "scheduled_for": "2026-12-20T12:29:00-05:00",
+      "rendered_at": "2026-12-20T10:16:04.256942Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-20/cbc132ca-53ad-4389-8ceb-a7adc7e99c2a.mp4",
+      "caption": "what if every \"we should collab\" turned into a real person\nproducer problems, one little town at a time\nproducer life · indie artist · music marketing · 3d animation\n🎧 Myth of Sisyphus – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nvoice: ai narration",
       "title": null,
       "parts": {
         "hook": "hook_05.mp4",
@@ -71,9 +16,9 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.526,
-        "anchor_y": 0.707,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.291,
+        "anchor_y": 0.672,
+        "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
@@ -81,69 +26,14 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "suspended",
+      "creative": "myth_of_sisyphus",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Suspended by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-bb150a6b-9304-48fb-b5af-dc8fd2a858d4",
-          "last_error": null,
-          "scheduled_for": "2026-12-19T16:09:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "c0f1de64-4fda-42fe-9a7e-3d159928d730",
-      "scheduled_for": "2026-12-19T19:49:00-05:00",
-      "rendered_at": "2026-12-19T11:42:43.894125Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-19/c0f1de64-4fda-42fe-9a7e-3d159928d730.mp4",
-      "caption": "what if your streams went up every time you refreshed\nthe music industry, explained by a very small town\nbedroom producer · independent musician · music industry jokes · what if\n🎧 Full Ride – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif\n\nvoice: ai narration",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.689,
-        "anchor_y": 0.254,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "full_ride",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Full Ride — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "first_comment": "🎧 the song is Myth of Sisyphus by @close__quarters, from their album EDUCATION",
       "caption_knobs": {
         "kw": "line"
       },
@@ -154,9 +44,115 @@
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-fd8f74c3-c55f-40f1-b8f5-4ea5e164f23d",
+          "buffer_post_id": "igo-87a91ac1-b18d-4d2f-b8ee-af58ab5559d1",
           "last_error": null,
-          "scheduled_for": "2026-12-19T19:49:00-05:00"
+          "scheduled_for": "2026-12-20T12:29:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "1bc4a6ef-b31b-4145-9618-3eb582c6a9a3",
+      "scheduled_for": "2026-12-20T16:09:00-05:00",
+      "rendered_at": "2026-12-20T10:16:04.256942Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-20/1bc4a6ef-b31b-4145-9618-3eb582c6a9a3.mp4",
+      "caption": "producer problems, one little town at a time\n🎧 Subway Maintenance – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.425,
+        "anchor_y": 0.266,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Subway Maintenance by @close__quarters. the full album EDUCATION is linked in our bio",
+      "caption_knobs": {},
+      "cover_at_ms": 7000,
+      "posts": [
+        {
+          "account": "lowpoly_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-aa19dace-e4d5-4a71-81f8-8fde53c3cebf",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T16:09:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "431536b0-7696-4f30-ab64-c952e5e04b28",
+      "scheduled_for": "2026-12-20T19:49:00-05:00",
+      "rendered_at": "2026-12-20T10:16:04.256942Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-20/431536b0-7696-4f30-ab64-c952e5e04b28.mp4",
+      "caption": "every musician has lived at least one of these\n🎧 Suspended – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.662,
+        "anchor_y": 0.362,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Suspended — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 5000,
+      "posts": [
+        {
+          "account": "lowpoly_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-83eb723e-466e-4d68-97f8-a3e87825b810",
+          "last_error": null,
+          "scheduled_for": "2026-12-20T19:49:00-05:00"
         }
       ],
       "captions": {},

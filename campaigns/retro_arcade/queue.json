@@ -1,65 +1,12 @@
 {
-  "generated_at": "2026-12-19T11:45:00.883309Z",
+  "generated_at": "2026-12-20T10:17:25.615385Z",
   "items": [
     {
-      "id": "f07534ab-a484-4c5f-8227-af9a730bb683",
-      "scheduled_for": "2026-12-19T12:50:00-05:00",
-      "rendered_at": "2026-12-19T10:20:38.422863Z",
-      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-19/f07534ab-a484-4c5f-8227-af9a730bb683.mp4",
-      "caption": "every hit lands on the beat\n🎧 Won't Be the Same Again – @close__quarters #ps2aesthetic #ps2 #retrogaming #liminalspaces #y2k",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.677,
-        "anchor_y": 0.558,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Won't Be the Same Again, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 2500,
-      "posts": [
-        {
-          "account": "retro_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-0cd0b3c3-f20d-47ca-9a5d-4a00df5c4b3b",
-          "last_error": null,
-          "scheduled_for": "2026-12-19T12:50:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "adfdd882-0d9b-4803-89cd-0820fd8ca76a",
-      "scheduled_for": "2026-12-19T14:40:00-05:00",
-      "rendered_at": "2026-12-19T10:20:38.422863Z",
-      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-19/adfdd882-0d9b-4803-89cd-0820fd8ca76a.mp4",
-      "caption": "the same song on everything we used to own\n🎧 Evil Close Quarters – @close__quarters #ps2aesthetic #retrogaming #retro #boombox #cassette",
+      "id": "20678b04-b8e2-453e-9940-916471df95ca",
+      "scheduled_for": "2026-12-20T12:50:00-05:00",
+      "rendered_at": "2026-12-20T10:17:25.615385Z",
+      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-20/20678b04-b8e2-453e-9940-916471df95ca.mp4",
+      "caption": "this feels familiar...\n🎧 Prologue: Before – @close__quarters #ps2aesthetic #ps2 #nostalgia #liminal #retro",
       "title": null,
       "parts": {
         "hook": "hook_05.mp4",
@@ -69,61 +16,8 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.303,
-        "anchor_y": 0.701,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {},
-      "cover_at_ms": 2000,
-      "posts": [
-        {
-          "account": "retro_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c0828693-c2ec-43f7-9d2d-ccdf0f89554a",
-          "last_error": null,
-          "scheduled_for": "2026-12-19T14:40:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "6aadbe26-31af-41fc-ac2e-182a2dfdc258",
-      "scheduled_for": "2026-12-19T16:30:00-05:00",
-      "rendered_at": "2026-12-19T10:20:38.422863Z",
-      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-19/6aadbe26-31af-41fc-ac2e-182a2dfdc258.mp4",
-      "caption": "how it sounds on each one, actually processed: the crackle, the hiss, the tiny speaker\n🎧 Talk – @close__quarters #ps2aesthetic #retrogaming #retro #vinyl #cassette",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.421,
-        "anchor_y": 0.493,
+        "anchor_x": 0.654,
+        "anchor_y": 0.415,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -134,65 +28,12 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "talk",
+      "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 3000,
-      "posts": [
-        {
-          "account": "retro_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c7e6a253-02dd-4eb6-86fd-8a8fa5d9a5db",
-          "last_error": null,
-          "scheduled_for": "2026-12-19T16:30:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "9eab3380-6f87-4713-b5a3-2d3749a71fc7",
-      "scheduled_for": "2026-12-19T18:20:00-05:00",
-      "rendered_at": "2026-12-19T10:20:38.422863Z",
-      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-19/9eab3380-6f87-4713-b5a3-2d3749a71fc7.mp4",
-      "caption": "this feels familiar...\n🎧 Won't Be the Same Again – @close__quarters #ps2aesthetic #ps2 #nostalgia #liminal #retro",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.379,
-        "anchor_y": 0.705,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Won't Be the Same Again, by @close__quarters. album: EDUCATION",
+      "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 9000,
       "posts": [
@@ -201,115 +42,9 @@
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-e249d758-6a7b-4266-b91a-cbb94a95cb2a",
+          "buffer_post_id": "igo-f2783b9d-8d37-429f-950d-6f7398ec39ca",
           "last_error": null,
-          "scheduled_for": "2026-12-19T18:20:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "6b0ff042-a69d-405f-b871-f2703c03be04",
-      "scheduled_for": "2026-12-19T20:10:00-05:00",
-      "rendered_at": "2026-12-19T10:20:38.422863Z",
-      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-19/6b0ff042-a69d-405f-b871-f2703c03be04.mp4",
-      "caption": "nobody outdrives nana\n🎧 Talk – @close__quarters #y2k #2000s #retro #ps2",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.279,
-        "anchor_y": 0.705,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Talk. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {},
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "retro_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c587b9fa-83ef-4101-b42b-bf9d98363cad",
-          "last_error": null,
-          "scheduled_for": "2026-12-19T20:10:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "2b3d09f4-aa57-4658-ae9b-862712fec7c4",
-      "scheduled_for": "2026-12-19T22:00:00-05:00",
-      "rendered_at": "2026-12-19T10:20:38.422863Z",
-      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-19/2b3d09f4-aa57-4658-ae9b-862712fec7c4.mp4",
-      "caption": "the soundtrack made this level\n🎧 Won't Be the Same Again – @close__quarters #retrogaming #nostalgia #ps2aesthetic #gaming",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.268,
-        "anchor_y": 0.609,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Won't Be the Same Again — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "retro_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-746c9ac7-ec67-42a4-8950-48e9e515106b",
-          "last_error": null,
-          "scheduled_for": "2026-12-19T22:00:00-05:00"
+          "scheduled_for": "2026-12-20T12:50:00-05:00"
         }
       ],
       "captions": {},
