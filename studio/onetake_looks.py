@@ -26,8 +26,11 @@ their own credit, the page's own is turned off so the pass cannot smear it); WOR
 """
 import os, random, subprocess, sys
 from types import SimpleNamespace
-import numpy as np, cv2
-from PIL import Image, ImageDraw, ImageFont
+try:                                   # the frame passes need these; the page settings (PAGE, WORLDS, ...) do not, so the
+    import numpy as np, cv2            # planner and CI's light test job can import this file without them
+    from PIL import Image, ImageDraw, ImageFont
+except ImportError:                    # pragma: no cover
+    np = cv2 = Image = ImageDraw = ImageFont = None
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 W, H, FPS = 1080, 1920, 30
@@ -100,7 +103,7 @@ class Ps2:
         return credit(self.L.to_screen(small, W, H), self.text)
 
 
-BAYER4 = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], np.float32)) / 16.0
+BAYER4 = (np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], np.float32)) / 16.0 if np is not None else None
 
 
 class Vhs:
