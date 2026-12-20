@@ -126,6 +126,10 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "duo": [
+    "sticker",
+    "none"
    ]
   }
  },
@@ -2270,6 +2274,153 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_notes_her_548595.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "notes_her",
+   "seed": 548595,
+   "window": [
+    59.71,
+    77.49
+   ],
+   "plan": {
+    "caption": "he's not the one, he's the lesson. i'm just taking the class twice",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "h020",
+    "kind": "friend",
+    "look": "rainbow",
+    "ink": "white",
+    "face": "strong",
+    "set": "card",
+    "duo": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.87,
+    "bass": 0.64,
+    "other": 0.65
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_notes_her_275805.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "notes_her",
+   "seed": 275805,
+   "window": [
+    137.81,
+    144.83
+   ],
+   "plan": {
+    "caption": "i bought a planner and now i plan to use the planner",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "h027",
+    "kind": "self",
+    "look": "blush",
+    "ink": "black",
+    "face": "strong",
+    "set": "block",
+    "duo": "none",
+    "paper": "black",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.8,
+    "bass": 0.2,
+    "other": 0.49
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "prologue",
+   "file": "prologue_s04_notes_her_573773.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "notes_her",
+   "seed": 573773,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": {
+    "caption": "the outfit was a 10 until i saw myself in a store window",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h029",
+    "kind": "self",
+    "look": "citrus",
+    "ink": "black",
+    "face": "strong",
+    "set": "card",
+    "duo": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_notes_her_750335.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "notes_her",
+   "seed": 750335,
+   "window": [
+    72.77,
+    80.82
+   ],
+   "plan": {
+    "caption": "i will cancel plans to stay home and then get sad that i'm home",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h022",
+    "kind": "self",
+    "look": "citrus",
+    "ink": "white",
+    "face": "round",
+    "set": "block",
+    "duo": "none",
+    "paper": "lime",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.78,
+    "bass": 0.28,
+    "other": 0.54
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -2302,6 +2453,10 @@
     "black": 1.0,
     "tint": 1.0,
     "lime": 2.0
+   },
+   "duo": {
+    "sticker": 0.0,
+    "none": 1.0
    }
   }
  },
@@ -2315,7 +2470,6 @@
     "h005",
     "h023",
     "h022",
-    "h031",
     "h015",
     "h041",
     "h021",
@@ -2327,11 +2481,12 @@
     "h079",
     "h017",
     "h073",
-    "h003",
     "h074",
     "h039",
     "h020",
-    "h076"
+    "h076",
+    "h035",
+    "h007"
    ],
    "kind": [
     "song",
@@ -2372,6 +2527,10 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "duo": [
+    "sticker",
+    "none"
    ]
   }
  }
