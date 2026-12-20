@@ -40,9 +40,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-53492c32-313c-4ed3-a554-55625600eaea",
           "last_error": null,
           "scheduled_for": "2026-12-23T16:10:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "pick a half before it starts switching\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

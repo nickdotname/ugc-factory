@@ -4320,8 +4320,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-53492c32-313c-4ed3-a554-55625600eaea",
+      "post_ids": {
+        "dylancantor23_ig": "igo-53492c32-313c-4ed3-a554-55625600eaea"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
