@@ -15,8 +15,6 @@ jobs:
       matrix:
         include:
           - {style: spirit, seed: '11', song: talk, win: '30,120', knobs: '{"script":"ficus","spirit":"jade","spiritvoice":"fable"}'}
-          - {style: holo, seed: '23', song: fixation, win: '60,95', knobs: '{"figure":"sage","grade":"acid"}'}
-          - {style: holo, seed: '37', song: hair-of-the-dog, win: '50,85', knobs: '{"figure":"caduceus","grade":"pearl","pace":"bar"}'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
