@@ -18,6 +18,14 @@ each pair (STUNTS, each once before any repeats), and when (every landing on a d
 the stunt taking the STUNTS[..] seconds before it). The song's title, the band's name and the album are signs, paint
 and marquees inside the worlds; the credit is small from the first frame; the audio is the song itself with its vocals.
 
+Looks (2026-12-20, knob `look`, studio/onetake_looks.py): Dylan, "we can occasionally post this type of content for all
+the different accounts that make sense for this and keep their own style". The same flight goes out on other pages in
+their own style: ps2 (retro.vibes.arcade), vhs (nostalgia.hub.vhs), trip (psychedelic.station), ascii
+(ascii.terminal.dreams), glitch (glitch.archive.exe); blox is what.if.town's own. A look is never drawn by dice: it is
+whatever nightly.yaml's `mix:` forces for the page (CQ_KNOBS look=...), blox otherwise, and its menu is recorded as that
+one option, so the learner never moves a page off its own look. ps2 and vhs route through liminal places (mall, pool,
+school hallway, suburb at dusk, arcade; onetake_looks.WORLDS); `--frames` snapshots get the look too.
+
 Cost: software GL pays per pixel; the 3D is drawn at CQ_ONETAKE_SCALE (0.6) and stretched, the stunt frames are drawn
 CQ_ONETAKE_MB (8) times each for the motion blur. See docs/brain/styles.md for the measured time."""
 import json, os, random, shutil, subprocess, sys, tempfile
@@ -25,10 +33,20 @@ import json, os, random, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import knobs as K
+import onetake_looks as LK
 
 # every world in onetake.html. tight: no room to swing round the duo (no orbit out of it). last: a good place to end.
 WORLDS = {'subway': dict(tight=True), 'street': {}, 'rooftop': {}, 'stage': dict(last=True), 'reef': {}, 'desert': {}, 'moon': {},
-          'shrooms': {}, 'globe': dict(tight=True), 'clouds': dict(tight=True)}
+          'shrooms': {}, 'globe': dict(tight=True), 'clouds': dict(tight=True),
+          # the liminal places (2026-12-20), only on the looks that route through them (onetake_looks.WORLDS: ps2, vhs)
+          'mall': dict(liminal=True), 'pool': dict(liminal=True), 'hallway': dict(tight=True, liminal=True), 'suburb': dict(liminal=True),
+          'arcade': dict(tight=True, liminal=True)}
+LOOKS = sorted(LK.PAGE)
+
+
+def pool_for(look):
+    """The worlds a look's route is drawn from: the page's own list, or every world that is not a liminal place."""
+    return sorted(LK.WORLDS.get(look) or [w for w in WORLDS if not WORLDS[w].get('liminal')])
 # stunt -> seconds it takes; it ends on the downbeat. whip: a 90 degree pan thrown sideways; push: through a lit door at
 # the back of the world; roll: the same with a full barrel roll; loop: up over the top (sky, the world upside down,
 # straight down onto the next one); orbit: half way round the duo, then off over their heads.
@@ -47,9 +65,10 @@ def beat_grid(song):
     return bt
 
 
-def route(n, opening, rng):
-    """n different worlds: the opening one first; a `last` world, if drawn, goes to the end."""
-    rest = [w for w in sorted(WORLDS) if w != opening]; rng.shuffle(rest)
+def route(n, opening, rng, pool=None):
+    """n different worlds (from `pool`, default the non-liminal ones): the opening one first; a `last` world, if drawn,
+    goes to the end."""
+    rest = [w for w in sorted(pool or pool_for('blox')) if w != opening]; rng.shuffle(rest)
     r = [opening] + rest[:n - 1]
     ends = [w for w in r[1:] if WORLDS[w].get('last')]
     if ends: r.remove(ends[0]); r.append(ends[0])
@@ -69,13 +88,13 @@ def stunts_for(r, rng):
     return out
 
 
-def plan(song, t0, n, rng, opening, forced_route=None, forced_stunts=None):
+def plan(song, t0, n, rng, opening, forced_route=None, forced_stunts=None, pool=None):
     """-> dict(start, dur, beats (seconds into the video), scenes [{name, t0, t1, stunt, sd, side}]). Scene k's t0 is a
     downbeat; the stunt into it occupies [t0 - sd, t0]."""
     bt = beat_grid(song)
     b0 = next((i for i in range(0, len(bt), 4) if bt[i] >= t0 - 0.02), 0)
     bar = (bt[min(b0 + 4, len(bt) - 1)] - bt[b0]) or 2.0
-    r = list(forced_route) if forced_route else route(n, opening, rng); n = len(r)
+    r = list(forced_route) if forced_route else route(n, opening, rng, pool); n = len(r)
     bars = [max(1, round(AIM_S / n / bar))] * n
     total = lambda: sum(bars) * bar
     k = 0
@@ -121,34 +140,48 @@ def main():
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3])
     w = os.environ.get('CQ_WINDOW'); t0 = float(w.split(',')[0]) if w else 40.0
     r = random.Random(seed * 7919 + 131)
-    opening = K.pick('open', sorted(WORLDS), r)
+    look = K.FORCED.get('look') or os.environ.get('CQ_ONETAKE_LOOK') or 'blox'      # never dice: the page's own (see the docstring)
+    if look not in LK.PAGE: print('onetake: no look %r, drawing blox' % look, file=sys.stderr); look = 'blox'
+    opening = K.pick('open', pool_for(look), r)
     palette = K.pick('palette', sorted(PALETTES), r, weights=[1, 1, 2])            # neon is the look the worlds were lit for
     pace = K.pick('pace', sorted(PACES), r)
     with open(os.path.join(song_dir, 'song.json')) as f: song = json.load(f)
     fr_ = [x for x in (os.environ.get('CQ_ONETAKE_ROUTE') or '').split(',') if x]
     fs_ = [x for x in (os.environ.get('CQ_ONETAKE_STUNTS') or '').split(',') if x]
-    p = plan(song, t0, PACES[pace], r, opening, fr_, fs_)
+    p = plan(song, t0, PACES[pace], r, opening, fr_, fs_, pool_for(look))
+    K.pick('look', [look], r)                                                    # recorded with a one-option menu: the learner leaves it alone
     title = song.get('title', ''); artist = song.get('artist', 'Close Quarters')
     sp = dict(scenes=p['scenes'], beats=p['beats'], dur=p['dur'], seed=seed, hue=PALETTES[palette], title=title, artist=artist, album=song.get('album') or 'EDUCATION',
-              credit='\u266a %s \u2014 %s' % (title, artist), scale=float(os.environ.get('CQ_ONETAKE_SCALE') or 0.6), mb=int(os.environ.get('CQ_ONETAKE_MB') or 8))
+              credit='\u266a %s \u2014 %s' % (title, artist), scale=0.6, mb=8)
+    sp.update(LK.PAGE[look], look=look)
+    if os.environ.get('CQ_ONETAKE_SCALE'): sp['scale'] = float(os.environ['CQ_ONETAKE_SCALE'])
+    if os.environ.get('CQ_ONETAKE_MB'): sp['mb'] = int(os.environ['CQ_ONETAKE_MB'])
+    if look in LK.POST: sp['credit_text'], sp['credit'] = sp['credit'], ''         # the pass draws the credit after itself
     tmp = tempfile.mkdtemp(prefix='onetake-')
     vid = os.path.join(tmp, 'v.mp4'); sp['out'] = vid; sj = os.path.join(tmp, 'v.json')
     with open(sj, 'w') as f: json.dump(sp, f, ensure_ascii=False)
     env = dict(os.environ)
     if not env.get('HYPERFRAMES_BROWSER_PATH') and shutil.which('google-chrome'): env['HYPERFRAMES_BROWSER_PATH'] = shutil.which('google-chrome')
     builder = os.path.join(HERE, 'animkit', 'skills', 'blox', 'build_onetake.py')
-    print('onetake:', ' > '.join('%s%s' % ('(%s) ' % s['stunt'] if 'stunt' in s else '', s['name']) for s in p['scenes']), '| %.1f s from %.2f' % (p['dur'], p['start']), flush=True)
+    print('onetake [%s]:' % look, ' > '.join('%s%s' % ('(%s) ' % s['stunt'] if 'stunt' in s else '', s['name']) for s in p['scenes']), '| %.1f s from %.2f' % (p['dur'], p['start']), flush=True)
     if '--frames' in sys.argv:
         ts = sys.argv[sys.argv.index('--frames') + 1]
         times = snap_times(p, ts == 'dense') if ts in ('auto', 'dense') else [float(x) for x in ts.split(',')]
         rr = subprocess.run([sys.executable, builder, sj, '--snap', ','.join('%g' % x for x in times)], env=env, capture_output=True, text=True)
         print(rr.stdout[-400:], rr.stderr[-800:]); snaps = sj[:-5] + '.snaps'; print('snaps in', snaps, 'at', times)
-        if '--sheet' in sys.argv and os.path.isdir(snaps):
-            files = sorted(os.path.join(snaps, f) for f in os.listdir(snaps) if f.endswith('.png'))
+        files = sorted(os.path.join(snaps, f) for f in os.listdir(snaps) if f.endswith('.png')) if os.path.isdir(snaps) else []
+        if os.environ.get('CQ_ONETAKE_RAW') and files:                          # keep the page's own frames too (to tune a look)
+            os.makedirs(os.environ['CQ_ONETAKE_RAW'], exist_ok=True); [shutil.copy(f, os.environ['CQ_ONETAKE_RAW']) for f in files]
+        if look in LK.POST and files:
+            LK.finish_stills(look, files, [float(os.path.basename(f).split('-at-')[-1][:-5]) for f in files], p, sp, seed, song_dir)
+        if '--sheet' in sys.argv and files:
             sheet(files, [os.path.basename(f).split('-at-')[-1][:-4] for f in files], sys.argv[sys.argv.index('--sheet') + 1]); print('sheet', sys.argv[sys.argv.index('--sheet') + 1])
         return
     rr = subprocess.run([sys.executable, builder, sj], env=env, capture_output=True, text=True)
     if not os.path.exists(vid): sys.exit('onetake scene failed:\n' + rr.stdout[-2000:] + rr.stderr[-2000:])
+    if look in LK.POST:
+        import time; t_ = time.time(); fin = os.path.join(tmp, 'look.mp4')
+        LK.finish(look, vid, fin, p, sp, seed, song_dir); vid = fin; print('look %s pass: %.0f s' % (look, time.time() - t_), flush=True)
     master = next(os.path.join(song_dir, 'master' + e) for e in ('.ogg', '.flac', '.wav') if os.path.exists(os.path.join(song_dir, 'master' + e)))
     rr = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-ss', '%.3f' % p['start'], '-t', '%.3f' % p['dur'], '-i', master, '-map', '0:v', '-map', '1:a',
                          '-af', 'afade=t=in:d=0.03,afade=t=out:st=%.2f:d=0.5' % (p['dur'] - 0.5), '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '19'), '-preset', 'veryfast',
