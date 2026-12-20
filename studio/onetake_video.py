@@ -184,7 +184,7 @@ def main():
         LK.finish(look, vid, fin, p, sp, seed, song_dir); vid = fin; print('look %s pass: %.0f s' % (look, time.time() - t_), flush=True)
     master = next(os.path.join(song_dir, 'master' + e) for e in ('.ogg', '.flac', '.wav') if os.path.exists(os.path.join(song_dir, 'master' + e)))
     rr = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-ss', '%.3f' % p['start'], '-t', '%.3f' % p['dur'], '-i', master, '-map', '0:v', '-map', '1:a',
-                         '-af', 'afade=t=in:d=0.03,afade=t=out:st=%.2f:d=0.5' % (p['dur'] - 0.5), '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '19'), '-preset', 'veryfast',
+                         '-af', 'afade=t=in:d=0.03,afade=t=out:st=%.2f:d=0.5' % (p['dur'] - 0.5), '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '19'), '-preset', 'veryfast', '-maxrate', '12M', '-bufsize', '24M',   # the tape grain alone made 22 Mbit/s
                          '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], capture_output=True, text=True)
     if rr.returncode: sys.exit('mux failed: ' + rr.stderr[-800:])
     rec = K.record()

@@ -432,7 +432,7 @@ const WORLDS = {
   },
   pool(g) {         // an indoor pool after hours: white tile, the water lit from below, high windows at dusk
     const tileT = (base, line, rep) => canvasTex(128, 128, (q, w, h) => { q.fillStyle = base; q.fillRect(0, 0, w, h); q.strokeStyle = line; q.lineWidth = 3; for (let i = 0; i <= 8; i++) { q.beginPath(); q.moveTo(i * 16, 0); q.lineTo(i * 16, h); q.stroke(); q.beginPath(); q.moveTo(0, i * 16); q.lineTo(w, i * 16); q.stroke(); } noise(q, w, h, .05, 1500); }, rep);
-    const deckM = M('#ffffff', { roughness: .3, map: tileT('#e9eef0', 'rgba(120,140,150,.5)', [6, 6]) }), wallM = M('#ffffff', { roughness: .5, map: tileT('#f2f4f2', 'rgba(150,160,165,.45)', [10, 4]) });
+    const deckM = M('#ffffff', { roughness: .3, map: tileT('#b9c2c6', 'rgba(90,110,120,.5)', [6, 6]) }), wallM = M('#ffffff', { roughness: .5, map: tileT('#c9cfcc', 'rgba(120,130,135,.45)', [10, 4]) });   // greyed: white tile blew out under the PS2 bloom (CI sample 12-20)
     const blueM = M('#ffffff', { roughness: .4, map: tileT('#3fa6d8', 'rgba(20,60,90,.6)', [8, 2]) });
     box(22, .4, 13, deckM, 0, -.2, 3.5, g); for (const s of [-1, 1]) box(5.5, .4, 21, deckM, s * 8.25, -.2, -13.5, g); box(22, .4, 4, deckM, 0, -.2, -26, g);
     for (const s of [-1, 1]) box(.3, 3, 21, blueM, s * 5.45, -1.6, -13.5, g); box(11, 3, .3, blueM, 0, -1.6, -23.9, g); box(11, 3, .3, blueM, 0, -1.6, -3.1, g); box(11, .2, 21, blueM, 0, -3, -13.5, g);
