@@ -499,7 +499,11 @@ targets:
     # Satellites did 493 turning slowly and 161 fast, and the others do not care: slow only.
     # 2026-12-20 Muse builder: flights 154 median (n=48 since 12-01) against satellites 242 and quakes 230, and track
     # 1,907: flights retired, its slot to track.
-    mix: {scene: {satellites: 2, quakes: 1}}
+    # 2026-12-20 (Dylan: "making content that's different everyday"): five new scenes (studio/earth_scenes.py: fires, aurora,
+    # fireballs, storms, daylight). The page's 8 stay track 3 + duel 2 + these 3, and the 3 are three different things:
+    # one satellites (now also by constellation, knob `group`), one quakes (also by city or M4.5+, `region` / `floor`),
+    # one of the new five (the learner's pick among them; with no posts yet they come out about evenly). Was satellites 2, quakes 1.
+    mix: {scene: {satellites: 1, quakes: 1, 'fires|aurora|fireballs|storms|daylight': 1}}
     retire: {cut: [full], spin: [fast], scene: [flights]}
     per_night: 3   # 2026-12-20: 4 -> 3 (flights to track). 4 from 2026-12-19 Dylan: every page posts its best. the globe scenes give two slots to track and duel. Was 5.
     join: 30
