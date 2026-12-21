@@ -318,7 +318,7 @@
      ],
      "talk": [
       4,
-      3.74,
+      3.73,
       0.916
      ]
     },
@@ -6935,7 +6935,7 @@
      ],
      "full_ride/fullride_b1-4": [
       3,
-      2.18,
+      2.17,
       0.916
      ],
      "notta_problem/notta_a1-0": [
@@ -11012,7 +11012,7 @@
      ],
      "bolt": [
       4,
-      2.68,
+      2.67,
       0.892
      ],
      "rocket": [
@@ -11051,7 +11051,7 @@
      ],
      "neon": [
       6,
-      4.38,
+      4.37,
       0.967
      ],
      "candy": [
@@ -11068,7 +11068,7 @@
     "knob:palette": {
      "ice": [
       5,
-      2.69,
+      2.68,
       0.961
      ],
      "rainbow": [
@@ -13883,7 +13883,7 @@
      ],
      "pick a half before it starts switching": [
       1,
-      0.9,
+      0.89,
       1.071
      ],
      "scratch a hole in it and the same rule fills it back in. nothing remembers the old pattern": [
@@ -13929,7 +13929,7 @@
      ],
      "persistent": [
       17,
-      13.19,
+      13.18,
       0.972
      ],
      "end": [
@@ -14025,7 +14025,7 @@
     "knob:kw": {
      "line": [
       26,
-      19.02,
+      19.01,
       0.966
      ],
      "none": [
@@ -14263,7 +14263,7 @@
     "knob:script": {
      "go": [
       1,
-      0.9,
+      0.89,
       1.071
      ],
      "choose": [
@@ -15602,7 +15602,7 @@
     "style": {
      "illusion": [
       120,
-      78.22,
+      78.21,
       0.936
      ],
      "depth": [
@@ -15639,7 +15639,7 @@
     "opening line": {
      "without": [
       140,
-      96.28,
+      96.27,
       0.923
      ]
     },
@@ -16409,7 +16409,7 @@
      ],
      "which": [
       35,
-      20.05,
+      20.04,
       0.939
      ],
      "dare": [
@@ -16860,7 +16860,7 @@
      ],
      "bike": [
       4,
-      2.8,
+      2.79,
       0.992
      ],
      "fish": [
@@ -18601,7 +18601,7 @@
     "opening line": {
      "without": [
       131,
-      88.08,
+      88.07,
       0.932
      ]
     },
@@ -18613,7 +18613,7 @@
      ],
      "myth_of_sisyphus": [
       8,
-      5.3,
+      5.29,
       0.896
      ],
      "wont_be_the_same_again": [
@@ -18965,7 +18965,7 @@
      ],
      "silver_and_gold/s03": [
       1,
-      0.63,
+      0.62,
       0.841
      ],
      "evil_close_quarters/s01": [
@@ -19157,7 +19157,7 @@
      ],
      "under 10s": [
       54,
-      38.18,
+      38.17,
       0.971
      ]
     },
@@ -19394,7 +19394,7 @@
      ],
      "maps, but they move": [
       2,
-      1.54,
+      1.53,
       0.921
      ],
      "the planet's shakes, timed to the kicks. the dates are real.": [
@@ -19498,7 +19498,7 @@
     "knob:credit": {
      "none": [
       9,
-      7.6,
+      7.59,
       0.957
      ],
      "persistent": [
@@ -19748,7 +19748,7 @@
      "Beijing": [
       1,
       0.56,
-      0.982
+      0.983
      ],
      "Frankfurt": [
       3,
@@ -22646,7 +22646,7 @@
      ],
      "hair_of_the_dog": [
       5,
-      2.11,
+      2.1,
       1.029
      ],
      "fixation": [
@@ -23648,7 +23648,7 @@
     "knob:feedback": {
      "true": [
       27,
-      13.08,
+      13.07,
       0.93
      ],
      "false": [
@@ -25636,7 +25636,7 @@
      ],
      "evil_close_quarters": [
       14,
-      10.94,
+      10.93,
       0.936
      ],
      "wont_be_the_same_again": [
@@ -26140,7 +26140,7 @@
      ],
      "under 20s": [
       88,
-      59.61,
+      59.6,
       0.939
      ],
      "over 35s": [
@@ -26578,7 +26578,7 @@
      ],
      "tight": [
       69,
-      48.06,
+      48.05,
       0.953
      ]
     },
@@ -26804,7 +26804,7 @@
      ],
      "bridge": [
       12,
-      7.47,
+      7.46,
       0.938
      ],
      "galaxy": [
@@ -28062,7 +28062,7 @@
      ],
      "suspended": [
       6,
-      4.54,
+      4.53,
       0.949
      ],
      "epilogue_dismissal": [
@@ -28077,7 +28077,7 @@
      ],
      "wont_be_the_same_again": [
       14,
-      11.06,
+      11.05,
       0.995
      ],
      "notta_problem": [
@@ -28551,7 +28551,7 @@
      ],
      "under 10s": [
       41,
-      30.59,
+      30.58,
       1.026
      ]
     },
@@ -28930,7 +28930,7 @@
      ],
      "seeds": [
       8,
-      6.1,
+      6.09,
       1.0
      ],
      "tiles": [
@@ -31896,12 +31896,12 @@
      ],
      "the circles never see the map. they only know how fast to spin": [
       5,
-      3.31,
+      3.3,
       0.977
      ],
      "two circles make a blob. a hundred and fifty make a country": [
       9,
-      6.31,
+      6.3,
       0.814
      ],
      "every outline is just circles turning inside circles": [
@@ -32132,7 +32132,7 @@
      ],
      "brackets": [
       9,
-      6.46,
+      6.45,
       0.889
      ],
      "line": [
@@ -33498,7 +33498,7 @@
      ],
      "anton": [
       10,
-      6.69,
+      6.68,
       0.833
      ],
      "poppins": [
@@ -34429,7 +34429,7 @@
      "hair_of_the_dog/s03": [
       1,
       0.41,
-      0.988
+      0.987
      ],
      "wont_be_the_same_again/s03": [
       1,
@@ -34593,7 +34593,7 @@
      "this is why we queue at 2am": [
       1,
       0.41,
-      0.988
+      0.987
      ],
      "wait for it": [
       2,
@@ -35573,7 +35573,7 @@
     "knob:page": {
      "dark": [
       12,
-      8.69,
+      8.68,
       0.96
      ],
      "light": [

@@ -154,6 +154,14 @@
    "pace": [
     "five",
     "six"
+   ],
+   "look": [
+    "ascii",
+    "blox",
+    "glitch",
+    "ps2",
+    "trip",
+    "vhs"
    ]
   },
   "blox": {
@@ -3448,6 +3456,122 @@
    },
    "lyrics_proven": true,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_onetake_671767.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "onetake",
+   "seed": 671767,
+   "window": [
+    11.6,
+    34.43
+   ],
+   "plan": {
+    "t0": 11.7142,
+    "t1": 29.492199999999997,
+    "route": [
+     "clouds",
+     "globe",
+     "subway",
+     "street",
+     "reef",
+     "desert"
+    ],
+    "stunts": [
+     "whip",
+     "roll",
+     "push",
+     "loop",
+     "orbit"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "open": "clouds",
+    "palette": "neon",
+    "pace": "six",
+    "look": "blox",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.67,
+    "bass": 0.78,
+    "other": 0.69
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01-s02_blox_182552.mp4",
+   "song": "notta-problem",
+   "section": "s01-s02",
+   "style": "blox",
+   "seed": 182552,
+   "window": [
+    25.72,
+    67.67
+   ],
+   "plan": {
+    "t0": 25.72,
+    "t1": 56.769999999999996,
+    "story": "chalk",
+    "words": 94
+   },
+   "knobs": {
+    "story": "chalk",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.5,
+    "bass": 0.21,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04-s05_blox_973410.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04-s05",
+   "style": "blox",
+   "seed": 973410,
+   "window": [
+    108.66,
+    149.97
+   ],
+   "plan": {
+    "t0": 108.66,
+    "t1": 144.25,
+    "story": "sleep",
+    "words": 104,
+    "trial": true
+   },
+   "knobs": {
+    "story": "sleep",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -3481,6 +3605,14 @@
     "acid": 1.0,
     "ember": 1.0,
     "neon": 2.0
+   },
+   "look": {
+    "blox": 4,
+    "trip": 1,
+    "vhs": 1,
+    "ps2": 1,
+    "glitch": 1,
+    "ascii": 1
    }
   }
  },
@@ -3587,6 +3719,14 @@
    "pace": [
     "five",
     "six"
+   ],
+   "look": [
+    "ascii",
+    "blox",
+    "glitch",
+    "ps2",
+    "trip",
+    "vhs"
    ]
   },
   "blox": {
