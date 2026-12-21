@@ -1,0 +1,25 @@
+# The `learn` review's samples. Runs on pushes to learn-try only (never on main); files go to anim-try-out (learn/).
+name: learn-try
+on:
+  push:
+    branches: [learn-try]
+permissions:
+  contents: write
+jobs:
+  art:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q numpy opencv-python-headless
+      - run: mkdir -p out/art && python studio/detail/fetch.py out/art 2>&1 | tee out/art/log.txt
+      - name: publish
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8; do
+            rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
+            mkdir -p "$RUNNER_TEMP/o/learn/art" && cp out/art/* "$RUNNER_TEMP/o/learn/art/"; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "learn art" && git push -q origin anim-try-out) && break
+            sleep $((i * 7))
+          done

@@ -1,0 +1,76 @@
+{
+ "works": [
+  {
+   "key": "ambassadors",
+   "title": "The Ambassadors",
+   "artist": "Hans Holbein the Younger",
+   "date": "1533",
+   "museum": "National Gallery, London",
+   "file": "Hans Holbein the Younger - The Ambassadors - Google Art Project.jpg"
+  },
+  {
+   "key": "arnolfini",
+   "title": "The Arnolfini Portrait",
+   "artist": "Jan van Eyck",
+   "date": "1434",
+   "museum": "National Gallery, London",
+   "file": "Van Eyck - Arnolfini Portrait.jpg"
+  },
+  {
+   "key": "bar",
+   "title": "A Bar at the Folies-Bergère",
+   "artist": "Édouard Manet",
+   "date": "1882",
+   "museum": "The Courtauld, London",
+   "file": "Edouard Manet, A Bar at the Folies-Bergère.jpg"
+  },
+  {
+   "key": "icarus",
+   "title": "Landscape with the Fall of Icarus",
+   "artist": "after Pieter Bruegel the Elder",
+   "date": "c. 1560",
+   "museum": "Royal Museums of Fine Arts, Brussels",
+   "file": "Pieter Bruegel de Oude - De val van Icarus.jpg"
+  },
+  {
+   "key": "pearl",
+   "title": "Girl with a Pearl Earring",
+   "artist": "Johannes Vermeer",
+   "date": "c. 1665",
+   "museum": "Mauritshuis, The Hague",
+   "file": "1665 Girl with a Pearl Earring.jpg"
+  },
+  {
+   "key": "meninas",
+   "title": "Las Meninas",
+   "artist": "Diego Velázquez",
+   "date": "1656",
+   "museum": "Museo del Prado, Madrid",
+   "file": "Las Meninas, by Diego Velázquez, from Prado in Google Earth.jpg"
+  },
+  {
+   "key": "nightwatch",
+   "title": "The Night Watch",
+   "artist": "Rembrandt van Rijn",
+   "date": "1642",
+   "museum": "Rijksmuseum, Amsterdam",
+   "file": "The Night Watch - HD.jpg"
+  },
+  {
+   "key": "jatte",
+   "title": "A Sunday on La Grande Jatte",
+   "artist": "Georges Seurat",
+   "date": "1884–86",
+   "museum": "Art Institute of Chicago",
+   "file": "A Sunday on La Grande Jatte, Georges Seurat, 1884.jpg"
+  },
+  {
+   "key": "proverbs",
+   "title": "Netherlandish Proverbs",
+   "artist": "Pieter Bruegel the Elder",
+   "date": "1559",
+   "museum": "Gemäldegalerie, Berlin",
+   "file": "Pieter Brueghel the Elder - The Dutch Proverbs - Google Art Project.jpg"
+  }
+ ]
+}
