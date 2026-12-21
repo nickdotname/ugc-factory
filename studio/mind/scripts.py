@@ -31,6 +31,9 @@ Scenes (drawn by mind.html):
     stamp     a NOT PROVEN stamp where the science is unsettled: big, sub
     molecule  also snap=True (atoms fly in and click together), chain=N, tint='#rrggbb' (linked copies changing colour)
 
+The first beat (title=True) is the hook, a question since 2026-12-21 (Dylan: "big heavy questions off the bat"): what the
+topic's own science really asks ("What does your brain show you when there's nothing?"), never a claim.
+
 kind: 'mind' (no drug), 'mystery' ("why does X happen": question, steps, solve=k / hyp=k; see below) or 'drug' (psychedelic science, education only: no doses or amounts, no way to get or prepare
 anything, no "try it"; the real risks are in every one). tests/test_mind.py holds the word rules.
 """
@@ -44,7 +47,7 @@ TOPICS = {}
 
 # ------------------------------------------------------------------------------------------------ no drug
 TOPICS['synesthesia'] = dict(kind='mind', title='What synesthesia feels like', accent='#ff6fb5', next='dejavu', beats=[
-    b('7:00 AM', 'room', 'What synesthesia', 'feels like', place='bedroom', act='wake', who='red', fx=['colour'], title=True),
+    b('7:00 AM', 'room', 'Is your red the same', 'as my red?', place='bedroom', act='wake', who='red', fx=['colour'], title=True),
     b(None, 'room', '7 AM. The alarm', 'sounds orange', place='bedroom', act='wake', who='red', fx=['colour'], cam='close'),
     b(None, 'stat', 'About 4 in 100 people', 'blend two senses', src='PREVALENCE · SIMNER 2006', big='~4%', sub='of people have a synesthesia'),
     b('8:10 AM', 'room', '8 AM. Every letter', 'has its own colour', place='desk', act='read', who='red', fx=['letters']),
@@ -71,7 +74,7 @@ TOPICS['synesthesia'] = dict(kind='mind', title='What synesthesia feels like', a
 ])
 
 TOPICS['sleepdep'] = dict(kind='mind', title='What 3 days without sleep does to you', accent='#6fe3ff', next='lucid', beats=[
-    b('DAY 1 · 7:00 AM', 'room', 'What 3 days without', 'sleep does to you', place='bedroom', act='wake', who='red', title=True),
+    b('DAY 1 · 7:00 AM', 'room', 'How long can you stay', 'awake and still be you?', place='bedroom', act='wake', who='red', title=True),
     b('DAY 1 · 9:00 AM', 'room', 'Day 1. Coffee.', 'Feeling fine', place='kitchen', act='sit', who='red'),
     b('DAY 1 · 4:00 PM', 'receptor', 'All day, adenosine', 'piles up in the brain', src='PORKKA-HEISKANEN 1997 · SCIENCE', kind='gpcr', mol='adenosine', label='ADENOSINE RECEPTOR'),
     b(None, 'molecule', 'Caffeine works by', 'blocking its receptor', src='FREDHOLM 1999 · PHARMACOL REV', mol='caffeine', label='CAFFEINE'),
@@ -99,7 +102,7 @@ TOPICS['sleepdep'] = dict(kind='mind', title='What 3 days without sleep does to 
 ])
 
 TOPICS['lucid'] = dict(kind='mind', title='What a lucid dream feels like', accent='#b48cff', next='paralysis', beats=[
-    b('11:30 PM', 'room', 'What a lucid dream', 'feels like', place='bedroom', act='lie', who='blue', fx=['zzz'], title=True),
+    b('11:30 PM', 'room', 'How do you know you', 'are awake right now?', place='bedroom', act='lie', who='blue', fx=['zzz'], title=True),
     b('1:10 AM', 'eeg', '1 AM. REM sleep:', 'dreams get vivid', src='ASERINSKY & KLEITMAN 1953', wave='rem', label='REM SLEEP'),
     b(None, 'room', 'Your muscles are', 'switched off', src='REM ATONIA · JOUVET 1959', place='bedroom', act='lie', who='blue', cam='close'),
     b('3:40 AM', 'room', '3:40 AM. A street.', 'Something feels off', place='street', act='walk', who='blue', fx=['breathe', 'shapes']),
@@ -124,7 +127,7 @@ TOPICS['lucid'] = dict(kind='mind', title='What a lucid dream feels like', accen
 ])
 
 TOPICS['paralysis'] = dict(kind='mind', title='What sleep paralysis feels like', accent='#ff8a5c', next='dejavu', beats=[
-    b('3:12 AM', 'room', 'What sleep paralysis', 'feels like', place='bedroom', act='lie', who='red', fx=['dim'], title=True),
+    b('3:12 AM', 'room', 'What if you woke up', "and your body didn't?", place='bedroom', act='lie', who='red', fx=['dim'], title=True),
     b('11:40 PM', 'room', '11:40 PM. Drifting off,', 'pictures flicker in', place='bedroom', act='lie', who='red', fx=['shapes']),
     b(None, 'stat', 'Over a third of people', 'see things falling asleep', src='OHAYON 1996 · SLEEP', big='37%', sub='hypnagogic hallucinations'),
     b(None, 'room', 'Played a game all day?', 'It replays', src='STICKGOLD 2000 · SCIENCE', place='bedroom', act='lie', who='red', fx=['tetris']),
@@ -150,7 +153,7 @@ TOPICS['paralysis'] = dict(kind='mind', title='What sleep paralysis feels like',
 ])
 
 TOPICS['dejavu'] = dict(kind='mind', title='What déjà vu actually is', accent='#ffd84a', next='flow', beats=[
-    b('4:15 PM', 'room', 'What déjà vu', 'actually is', place='street', act='walk', who='both', title=True),
+    b('4:15 PM', 'room', 'Are you remembering this,', 'or living it?', place='street', act='walk', who='both', title=True),
     b(None, 'room', '4:15 PM. A new street.', 'It feels replayed', place='street', act='stand', who='red', fx=['trail'], cam='close'),
     b('4:16 PM', 'room', 'Your friend:', '"you okay?"', place='street', act='talk', who='both'),
     b(None, 'stat', 'About 2 in 3 people', 'have felt it', src='REVIEW · BROWN 2003', big='~2/3'),
@@ -175,7 +178,7 @@ TOPICS['dejavu'] = dict(kind='mind', title='What déjà vu actually is', accent=
 ])
 
 TOPICS['flow'] = dict(kind='mind', title='What a flow state does to your brain', accent='#5cf2a0', next='anesthesia', beats=[
-    b('8:00 PM', 'room', 'What a flow state', 'does to your brain', place='desk', act='laptop', who='red', fx=['notes'], title=True),
+    b('8:00 PM', 'room', 'Where do you go when', 'you lose track of time?', place='desk', act='laptop', who='red', fx=['notes'], title=True),
     b(None, 'room', '8 PM. Making a beat.', 'One more loop', place='desk', act='laptop', who='red', fx=['notes']),
     b(None, 'meters', 'Flow shows up when', 'skill meets challenge', src='CSIKSZENTMIHALYI 1990', bars=[['CHALLENGE', .3, .75], ['SKILL', .3, .75]]),
     b(None, 'meters', 'Too hard: anxious.', 'Too easy: bored', src='CSIKSZENTMIHALYI 1990', bars=[['CHALLENGE', .75, .95], ['SKILL', .75, .3]]),
@@ -200,7 +203,7 @@ TOPICS['flow'] = dict(kind='mind', title='What a flow state does to your brain',
 ])
 
 TOPICS['anesthesia'] = dict(kind='mind', title='What anaesthesia does to your brain', accent='#7fd1ff', next='panic', beats=[
-    b('7:30 AM', 'room', 'What anaesthesia', 'does to your brain', place='ward', act='lie', who='blue', title=True),
+    b('7:30 AM', 'room', 'Where do you go', 'when you go under?', place='ward', act='lie', who='blue', title=True),
     b(None, 'room', '7:30 AM. Surgery day.', 'Count back from 10', place='ward', act='lie', who='blue', cam='face'),
     b(None, 'stat', 'First shown in public', 'in 1846', src='ETHER · MORTON, MASS GENERAL 1846', big='1846'),
     b(None, 'molecule', 'A common one today:', 'propofol', src='FRANKS 2008 · NAT REV NEUROSCI', mol='propofol', label='PROPOFOL'),
@@ -225,7 +228,7 @@ TOPICS['anesthesia'] = dict(kind='mind', title='What anaesthesia does to your br
 ])
 
 TOPICS['schizophrenia'] = dict(kind='mind', title='Inside the mind of someone with schizophrenia', accent='#9d8cff', next='panic', beats=[
-    b('7:00 AM', 'room', 'Inside a mind with', 'schizophrenia', place='bedroom', act='sit', who='blue', title=True),
+    b('7:00 AM', 'room', 'How do you know your', 'thoughts are your own?', place='bedroom', act='sit', who='blue', title=True),
     b(None, 'stat', 'About 1 in 300', 'people worldwide', src='WHO 2022', big='24 MILLION'),
     b(None, 'stat', 'It is not a', '"split personality"', src='DSM-5 · APA 2013', big='NOT SPLIT'),
     b(None, 'room', '7 AM. A voice comments', 'on what you do', place='bedroom', act='sit', who='blue', fx=['voice']),
@@ -252,7 +255,7 @@ TOPICS['schizophrenia'] = dict(kind='mind', title='Inside the mind of someone wi
 ])
 
 TOPICS['panic'] = dict(kind='mind', title='What a panic attack does to your body', accent='#ff5f6d', next='schizophrenia', beats=[
-    b('2:00 PM', 'room', 'What a panic attack', 'does to your body', place='street', act='walk', who='red', title=True),
+    b('2:00 PM', 'room', 'Why does your body feel', "danger that isn't there?", place='street', act='walk', who='red', title=True),
     b(None, 'room', '2 PM. Out of nowhere,', 'your heart pounds', place='street', act='panic', who='red', fx=['pulse']),
     b(None, 'stat', 'Over 1 in 4 people', 'have one at some point', src='NCS-R · KESSLER 2006', big='28%'),
     b(None, 'brain', 'An alarm fires', 'in the amygdala', src='LEDOUX 2000', region='amygdala', label='AMYGDALA'),
@@ -279,7 +282,7 @@ TOPICS['panic'] = dict(kind='mind', title='What a panic attack does to your body
 # ------------------------------------------------------------------------------------------------ psychedelic science
 # Education only. No doses, amounts, sources, preparation or "try it"; the risks are in every one.
 TOPICS['lsd'] = dict(kind='drug', title='What LSD does to the brain', accent='#ff5fd2', next='psilocybin', beats=[
-    b('7:00 PM', 'room', 'What LSD does', 'to the brain', place='couch', act='sit', who='both', fx=['glow'], title=True),
+    b('7:00 PM', 'room', 'Why can one molecule', 'change what feels real?', place='couch', act='sit', who='both', fx=['glow'], title=True),
     b(None, 'stat', 'Discovered by accident', 'in 1943', src='ALBERT HOFMANN · BASEL 1943', big='1943'),
     b('8:00 PM', 'room', '8 PM. Colours', 'get louder', place='couch', act='sit', who='red', fx=['colour', 'breathe']),
     b(None, 'receptor', 'It acts on one serotonin', 'receptor: 5-HT2A', src='PRELLER 2017 · CURRENT BIOLOGY', kind='gpcr', mol='lsd', label='5-HT2A RECEPTOR'),
@@ -306,7 +309,7 @@ TOPICS['lsd'] = dict(kind='drug', title='What LSD does to the brain', accent='#f
 ])
 
 TOPICS['psilocybin'] = dict(kind='drug', title='What psilocybin does to the brain', accent='#ffb14a', next='lsd', beats=[
-    b('6:00 PM', 'room', 'What psilocybin does', 'to the brain', place='couch', act='sit', who='both', title=True),
+    b('6:00 PM', 'room', 'Can a mushroom quiet', 'your sense of self?', place='couch', act='sit', who='both', title=True),
     b(None, 'molecule', 'The body turns psilocybin', 'into psilocin', src='PASSIE 2002 · ADDICTION BIOLOGY', mol='psilocybin>psilocin', label='PSILOCYBIN → PSILOCIN'),
     b(None, 'molecule', 'Psilocin looks a lot', 'like serotonin', src='NICHOLS 2016 · PHARMACOL REV', mol='psilocin|serotonin', label='PSILOCIN · SEROTONIN'),
     b(None, 'receptor', 'It switches on', '5-HT2A receptors', src='VOLLENWEIDER 1998 · NEUROREPORT', kind='gpcr', mol='psilocin', label='5-HT2A RECEPTOR'),
@@ -334,7 +337,7 @@ TOPICS['psilocybin'] = dict(kind='drug', title='What psilocybin does to the brai
 # Dylan: "I want these to also be about actual trippy subjects as well." trippy=True topics are drawn twice as often as
 # the ordinary ones within their kind (studio/mind_video.py choose).
 TOPICS['ganzfeld'] = dict(kind='mind', trippy=True, title='What the Ganzfeld effect does to you', accent='#ff7a5c', next='flicker', beats=[
-    b('8:00 PM', 'room', 'What the Ganzfeld', 'effect does to you', place='bedroom', act='sit', who='blue', title=True),
+    b('8:00 PM', 'room', 'What does your brain show', "you when there's nothing?", place='bedroom', act='sit', who='blue', title=True),
     b(None, 'room', '8 PM. Ping-pong ball', 'halves over the eyes', place='bedroom', act='sit', who='blue', cam='face'),
     b(None, 'stat', 'Plus a soft red light', 'and static in the ears', src='WACKERMANN 2008 · CORTEX', big='RED + STATIC'),
     b(None, 'stat', '"Ganzfeld" is German', 'for "whole field"', src='METZGER 1930', big='GANZFELD'),
@@ -359,7 +362,7 @@ TOPICS['ganzfeld'] = dict(kind='mind', trippy=True, title='What the Ganzfeld eff
 ])
 
 TOPICS['flicker'] = dict(kind='mind', trippy=True, title='What flickering light does to your brain', accent='#ffcf4a', next='alice', beats=[
-    b('6:00 PM', 'room', 'What flickering light', 'does to your brain', place='street', act='walk', who='both', title=True),
+    b('6:00 PM', 'room', 'Can light alone make', "you see what isn't there?", place='street', act='walk', who='both', title=True),
     b(None, 'stat', 'In 1958, Brion Gysin', 'rode a bus in France', src='GEIGER 2003 · CHAPEL OF EXTREME EXPERIENCE', big='1958'),
     b(None, 'room', 'Sun flickered through', 'trees. Eyes closed', src='GEIGER 2003 · CHAPEL OF EXTREME EXPERIENCE', place='street', act='walk', who='red', fx=['shapes', 'colour']),
     b(None, 'room', 'He saw blazing', 'patterns and colours', src='GEIGER 2003 · CHAPEL OF EXTREME EXPERIENCE', place='street', act='stand', who='red', cam='face', fx=['shapes']),
@@ -384,7 +387,7 @@ TOPICS['flicker'] = dict(kind='mind', trippy=True, title='What flickering light 
 ])
 
 TOPICS['alice'] = dict(kind='mind', trippy=True, title='What Alice in Wonderland syndrome feels like', accent='#ff8ad8', next='bonnet', beats=[
-    b('7:00 AM', 'room', 'What Alice in Wonderland', 'syndrome feels like', place='bedroom', act='wake', who='red', title=True),
+    b('7:00 AM', 'room', 'How do you know the size', 'of anything is real?', place='bedroom', act='wake', who='red', title=True),
     b(None, 'room', '7 AM. Your hands look', 'huge. Or tiny', place='bedroom', act='sit', who='red', cam='close', fx=['breathe']),
     b(None, 'room', 'The room stretches', 'like a tunnel', place='bedroom', act='sit', who='red', fx=['breathe', 'blur']),
     b(None, 'stat', 'A real condition,', 'named in 1955', src='TODD 1955 · CMAJ', big='1955'),
@@ -409,7 +412,7 @@ TOPICS['alice'] = dict(kind='mind', trippy=True, title='What Alice in Wonderland
 ])
 
 TOPICS['bonnet'] = dict(kind='mind', trippy=True, title='What Charles Bonnet syndrome is', accent='#9bd1ff', next='nde', beats=[
-    b('10:00 AM', 'room', 'What Charles Bonnet', 'syndrome is', place='couch', act='sit', who='blue', title=True),
+    b('10:00 AM', 'room', 'What does a brain see', 'when the eyes go dark?', place='couch', act='sit', who='blue', title=True),
     b(None, 'stat', 'In 1760, Charles Bonnet', 'wrote about his grandpa', src='BONNET 1760', big='1760'),
     b(None, 'room', 'Going blind, he saw', 'people, birds, buildings', src='BONNET 1760', place='couch', act='sit', who='blue', fx=['shapes']),
     b(None, 'stat', 'And he knew', "they weren't real", src='BONNET 1760', big='NOT REAL'),
@@ -434,7 +437,7 @@ TOPICS['bonnet'] = dict(kind='mind', trippy=True, title='What Charles Bonnet syn
 ])
 
 TOPICS['nde'] = dict(kind='mind', trippy=True, title='What a near-death experience is', accent='#ffe98a', next='visualsnow', beats=[
-    b('3:00 AM', 'room', 'What a near-death', 'experience is', place='ward', act='lie', who='blue', title=True),
+    b('3:00 AM', 'room', 'What do people see', 'at the edge of death?', place='ward', act='lie', who='blue', title=True),
     b(None, 'room', '3 AM. A heart stops.', 'The team works fast', place='ward', act='lie', who='both', fx=['pulse']),
     b('3:01 AM', 'room', 'The patient is', 'unconscious', place='ward', act='lie', who='blue', fx=['dim']),
     b(None, 'stat', 'The term dates', 'from 1975', src='MOODY 1975 · LIFE AFTER LIFE', big='1975'),
@@ -459,7 +462,7 @@ TOPICS['nde'] = dict(kind='mind', trippy=True, title='What a near-death experien
 ])
 
 TOPICS['visualsnow'] = dict(kind='mind', trippy=True, title='What visual snow looks like', accent='#c9d2ff', next='ganzfeld', beats=[
-    b('8:00 AM', 'room', 'What visual snow', 'looks like', place='street', act='walk', who='red', fx=['snow'], title=True),
+    b('8:00 AM', 'room', 'What if the static', 'never switched off?', place='street', act='walk', who='red', fx=['snow'], title=True),
     b(None, 'room', '8 AM. The whole sky', 'fizzes like static', place='street', act='stand', who='red', fx=['snow'], cam='close'),
     b(None, 'stat', 'It has a name:', 'visual snow syndrome', src='SCHANKIN 2014 · BRAIN', big='VSS'),
     b(None, 'stat', 'About 2 in 100', 'people may have it', src='KONDZIELLA 2020 · EUR J NEUROL', big='~2%'),
@@ -570,7 +573,7 @@ TOPICS['mathgod'] = dict(kind='mind', trippy=True, title='Why does maths fit the
 # Same hard rules as lsd/psilocybin: education only, no doses or amounts, nothing on getting or preparing anything, no
 # "try it"; psychosis and the law are in every one (tests/test_mind.py).
 TOPICS['dmt'] = dict(kind='drug', title='Why DMT is so short and so intense', accent='#7af0ff', next='mescaline', beats=[
-    b('10:00 PM', 'room', 'Why DMT is so short', 'and so intense', place='couch', act='sit', who='both', fx=['glow'], title=True),
+    b('10:00 PM', 'room', 'Why does DMT feel', 'like a whole other place?', place='couch', act='sit', who='both', fx=['glow'], title=True),
     b(None, 'stat', 'DMT is found in many', 'plants, and in us', src='BARKER 2018 · FRONT NEUROSCI', big='DMT'),
     b(None, 'molecule', 'A small molecule,', 'close to serotonin', src='BARKER 2018 · FRONT NEUROSCI', mol='serotonin|dmt', label='SEROTONIN · DMT'),
     b('10:05 PM', 'room', 'In 1990s lab studies,', 'volunteers lay in bed', src='STRASSMAN 1994 · ARCH GEN PSYCHIATRY', place='ward', act='lie', who='blue'),
@@ -597,7 +600,7 @@ TOPICS['dmt'] = dict(kind='drug', title='Why DMT is so short and so intense', ac
 ])
 
 TOPICS['mescaline'] = dict(kind='drug', title='What mescaline does to the brain', accent='#9cff6a', next='ketamine', beats=[
-    b('10:00 AM', 'room', 'What mescaline', 'does to the brain', place='couch', act='sit', who='both', title=True),
+    b('10:00 AM', 'room', 'What made one cactus', 'sacred for millennia?', place='couch', act='sit', who='both', title=True),
     b(None, 'stat', 'A cactus compound,', 'used for millennia', src='EL-SEEDI 2005 · J ETHNOPHARMACOL', big='5,700 YEARS', sub='radiocarbon-dated peyote from Texas'),
     b(None, 'room', 'Sacred to many', 'Indigenous peoples', src='EL-SEEDI 2005 · J ETHNOPHARMACOL', place='couch', act='talk', who='both'),
     b(None, 'stat', 'Isolated in 1897', 'by Arthur Heffter', src='HEFFTER 1897', big='1897'),
@@ -624,7 +627,7 @@ TOPICS['mescaline'] = dict(kind='drug', title='What mescaline does to the brain'
 ])
 
 TOPICS['ketamine'] = dict(kind='drug', title='What ketamine does to the brain', accent='#a0a8ff', next='patterns', beats=[
-    b('8:00 AM', 'room', 'What ketamine', 'does to the brain', place='ward', act='lie', who='blue', title=True),
+    b('8:00 AM', 'room', 'Why does ketamine make', 'you feel outside yourself?', place='ward', act='lie', who='blue', title=True),
     b(None, 'stat', 'First used in people', 'in 1964', src='DOMINO 1965 · CLIN PHARMACOL THER', big='1964'),
     b(None, 'stat', 'Still a key anaesthetic', 'worldwide', src='WHO ESSENTIAL MEDICINES LIST', big='WHO LIST'),
     b('8:15 AM', 'room', 'Eyes open, but', '"somewhere else"', src='DOMINO 1965 · CLIN PHARMACOL THER', place='ward', act='lie', who='blue', cam='face'),
@@ -652,7 +655,7 @@ TOPICS['ketamine'] = dict(kind='drug', title='What ketamine does to the brain', 
 ])
 
 TOPICS['patterns'] = dict(kind='drug', title='Why trips share the same patterns', accent='#ff9de2', next='dmt', beats=[
-    b('9:00 PM', 'room', 'Why trips share', 'the same patterns', place='couch', act='sit', who='red', fx=['shapes'], title=True),
+    b('9:00 PM', 'room', 'Why does everyone see', 'the same shapes?', place='couch', act='sit', who='red', fx=['shapes'], title=True),
     b(None, 'room', 'Eyes closed. Tunnels,', 'spirals, honeycombs', place='couch', act='sit', who='red', fx=['shapes', 'breathe'], cam='close'),
     b(None, 'stat', 'In the 1920s, Klüver', 'catalogued them', src='KLÜVER 1928 · MESCAL', big='1928'),
     b(None, 'notes', 'He found four', '"form constants"', src='KLÜVER 1928 · MESCAL', text=['1. lattices, honeycombs', '2. cobwebs', '3. tunnels, funnels', '4. spirals']),
@@ -680,7 +683,7 @@ TOPICS['patterns'] = dict(kind='drug', title='Why trips share the same patterns'
 # REBUS (2026-12-21, Math is God / REBUS set): psychedelic science, so the drug kind's hard rules hold (no doses or
 # amounts, nothing on getting or preparing anything, no "try it"; psychosis and the law are in).
 TOPICS['rebus'] = dict(kind='drug', title='Why psychedelics loosen your beliefs', accent='#e08cff', next='patterns', beats=[
-    b('9:00 PM', 'room', 'Why psychedelics', 'loosen your beliefs', place='couch', act='think', who='both', title=True),
+    b('9:00 PM', 'room', 'What if your beliefs', 'are only guesses?', place='couch', act='think', who='both', title=True),
     b(None, 'room', 'Your brain is always', 'guessing what comes next', src='FREE ENERGY · FRISTON 2010 · NAT REV NEUROSCI', place='couch', act='sit', who='red', cam='close'),
     b(None, 'brain', 'Guesses flow down,', 'signals flow up', src='FRISTON 2010 · NAT REV NEUROSCI', region='prefrontal', net=True, label='GUESSES ↓  SIGNALS ↑'),
     b(None, 'meters', 'Each guess has a', 'confidence: "precision"', src='FRISTON 2010 · NAT REV NEUROSCI', bars=[['CONFIDENCE IN THE GUESS', .2, .85], ['WEIGHT OF NEW SIGNALS', .6, .3]]),

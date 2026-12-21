@@ -184,3 +184,80 @@ def test_tokens_resolve_everywhere():
     # the room-only words are gone from the bank: the lines work anywhere
     src = _rd('studio', 'spirit', 'scripts.py')
     assert not re.search(r"'[^'\n]*\b(couch|wall|living room|apartment)\b[^'\n]*'", src.split('SCRIPTS = {', 1)[1].split('WHO = ')[0])
+
+
+def test_every_script_opens_on_a_question():
+    """Dylan 2026-12-21: "big heavy questions off the bat that draw the user in to stay": the first line of every script
+    (said in the first seconds, in every being and place) is a question, and the deep ones come back to it at the end."""
+    S = _load('spirit_scripts', 'studio', 'spirit', 'scripts.py')
+    v = _load('spirit_video', 'studio', 'spirit_video.py')
+    for key, s in S.SCRIPTS.items():
+        for b in v.BEINGS:
+            for p in v.PLACES:
+                first = S.spoken(S.fill(s, b, p)['lines'][0][1])
+                assert first.endswith('?'), (key, first)
+        assert len(s['lines'][0][1].split()) <= 16, key                       # a hook, not a speech
+    new = [k for k, s in S.SCRIPTS.items() if s.get('depth') == 'deep' and k not in ('mathgod', 'valve', 'precision', 'coldgod', 'prophet')]
+    assert len(new) >= 12
+    for key in new:                                                          # the callback: the question asked again near the end
+        tail = ' '.join(t for _w, t, _m in S.SCRIPTS[key]['lines'][-4:])
+        assert '?' in tail, key
+
+
+def test_deep_scripts_are_drawn_four_to_one():
+    S = _load('spirit_scripts', 'studio', 'spirit', 'scripts.py')
+    assert S.DEPTH_WEIGHT == {'deep': 4, 'light': 1}
+    assert all(s.get('depth') in S.DEPTH_WEIGHT for s in S.SCRIPTS.values())
+    for k in ('mathgod', 'valve', 'precision', 'coldgod', 'prophet'): assert S.SCRIPTS[k]['depth'] == 'deep'
+    for k in ('ficus', 'gary', 'groupchat', 'moon', 'hats', 'first', 'socks', 'nice', 'time', 'soup'): assert S.SCRIPTS[k]['depth'] == 'light'
+    keys = sorted(S.SCRIPTS); w = S.weights(keys)
+    assert all(x == (4 if S.SCRIPTS[k]['depth'] == 'deep' else 1) for k, x in zip(keys, w))
+    src = _rd('studio', 'spirit_video.py')
+    assert "K.pick('script', sorted(S.SCRIPTS), rng, weights=S.weights())" in src
+    import random
+    rng = random.Random(7); draws = rng.choices(keys, weights=w, k=20000)
+    light = sum(S.SCRIPTS[k]['depth'] == 'light' for k in draws) / len(draws)
+    n_l = sum(1 for s in S.SCRIPTS.values() if s['depth'] == 'light'); n_d = len(S.SCRIPTS) - n_l
+    assert abs(light - n_l / (n_l + 4 * n_d)) < 0.02
+
+
+def test_nightly_offers_every_script_with_its_depth():
+    """nightly asks for a script before its first render (spirit_menu, as math_menu) and its fresh pick starts from the
+    renderer's odds, so the 4 : 1 holds when nightly chooses the script, not only on the renderer's own dice."""
+    import ast, random
+    src = _rd('studio', 'nightly.py')
+    sys.path.insert(0, os.path.join(REPO, 'studio'))
+    ns = {'__name__': 'nightly_defs'}                       # only the pieces under test: no imports, no files opened
+    want = {'spirit_menu', 'freshen', 'thompson', 'odds_prior', 'SUBJECT', 'REPEAT_NIGHTS'}
+    for node in ast.parse(src).body:
+        name = node.name if isinstance(node, ast.FunctionDef) else (node.targets[0].id if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name) else None)
+        if name in want: exec(compile(ast.Module([node], []), 'nightly.py', 'exec'), ns)
+    S = _load('spirit_scripts', 'studio', 'spirit', 'scripts.py')
+    menu, odds = ns['spirit_menu']({'script': ['ficus', 'gary'], 'being': ['face', 'moon']}, {'being': {'face': 1.0}})
+    assert menu['script'] == sorted(S.SCRIPTS) and menu['being'] == ['face', 'moon'] and odds['being'] == {'face': 1.0}
+    assert odds['script']['replay'] == 4.0 and odds['script']['ficus'] == 1.0
+    assert "if style == 'spirit': menu, odds = spirit_menu(menu, odds)" in src and 'first=not tonight, odds=odds)' in src
+    got = [ns['freshen']('spirit', menu, {}, ['mathgod'], {}, random.Random(s), odds=odds)['script'] for s in range(400)]
+    deep = sum(S.SCRIPTS[k]['depth'] == 'deep' for k in got) / len(got)
+    assert deep > 0.8 and 'mathgod' not in got
+
+
+def test_holo_and_triptake_open_on_a_question():
+    """2026-12-21: holo has no words, so knob q (on / none, even odds) puts one question over its first ~2.5 s; triptake's
+    opening game box draws a question twice as often as its old lines (knob message)."""
+    h = _rd('studio', 'holo_video.py')
+    assert "K.pick('q', ['none', 'on'], rng)" in h and "K.pick('ask', ASKS, rng)" in h and 'ask=ask' in h
+    hv = _load('holo_video', 'studio', 'holo_video.py')
+    assert len(hv.ASKS) >= 6 and all(q.endswith('?') and len(q) <= 52 for q in hv.ASKS)
+    page = _rd('studio', 'animkit', 'skills', 'sims', 'holo.html')
+    assert "el('ask')" in page and 'smooth(2.2, 2.6, t)' in page
+    t = _rd('studio', 'triptake_video.py')
+    assert "weights=MESSAGE_WEIGHTS" in t
+    ns = {}
+    exec(re.search(r'^LINES = .*?^MESSAGE_WEIGHTS = [^\n]*', t, re.M | re.S).group(0), ns)
+    assert all(a.endswith('?') and len(a) <= 17 and len(b) <= 22 for a, b in ns['QUESTIONS'])
+    w = dict(zip(ns['MESSAGES'], ns['MESSAGE_WEIGHTS']))
+    q = sum(w[x] for x in ns['QUESTIONS']); old = sum(w[x] for x in ns['LINES'])
+    assert 1.8 <= q / old <= 2.2
+    BAIT = re.compile(r'\b(comment|tag|follow|link in bio|save|like)\b', re.I)
+    assert not any(BAIT.search(x) for x in hv.ASKS + [a + ' ' + b for a, b in ns['QUESTIONS']])

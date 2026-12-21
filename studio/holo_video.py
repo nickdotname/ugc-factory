@@ -8,10 +8,11 @@ After two reference reels Dylan sent (a meditating statue, a skeleton with a cad
 built in the page (studio/animkit/skills/sims/holo.html) from simple solids, no scanned or third-party models: `sage`
 (a seated meditating figure on a lotus under an arch, halo and aura discs), `caduceus` (an anatomical figure kneeling,
 looking up at a winged staff with two snakes) and `duo` (Red and Blue, the kit's own Sims with their hats, meditating as
-statues). No text but a small credit line (OWN_CREDIT). 15-30 s of whole bars of the song.
+statues). No text but a small credit line (OWN_CREDIT) and, with knob q, a question over the opening. 15-30 s of whole bars of the song.
 
 Knobs: figure (SUBJECT), grade (acid: a strong gradient map; pearl: light; solar: solarised), pace (a new world every
-bar, every two bars, or every two beats), open (the first world).
+bar, every two bars, or every two beats), open (the first world), q (on / none, even odds: one heavy question, ASKS, over
+the first ~2.5 s; `ask` records which).
 
     python studio/holo_video.py SONG_DIR SEED OUT.mp4 [--snap 1.5,8,20]      (CQ_WINDOW="t0,t1": where to start looking)
 """
@@ -26,6 +27,13 @@ WORLDS = ['ocean', 'temple', 'pyramid', 'space', 'eye', 'rainbow', 'burst']
 PACES = {'bar': 4, 'twobar': 8, 'beat2': 2}
 TARGET, LO, HI = 22.0, 15.0, 30.0
 FPS = 30
+# knob q (2026-12-21, Dylan: "big heavy questions off the bat that draw the user in to stay"): on = one of these questions
+# over the first ~2.5 s (small, readable, then gone); none = the old silent open. Even odds, so learning can test it.
+ASKS = ['Is consciousness computable?', 'What if reality is just a projection of numbers?',
+        'What if your mind is a guess your brain is making?', 'Why is there something instead of nothing?',
+        'What if there is no self, only a model of one?', 'What if you are the universe looking at itself?',
+        'What if you appeared one second ago?', 'Could a machine ever feel anything?',
+        'What if we already died and this is the replay?', 'How does a mind come out of matter?']
 CAMERA = {'sage': dict(d0=5.8, d1=4.3, az=0.0), 'caduceus': dict(d0=5.6, d1=4.0, az=-.12), 'duo': dict(d0=6.2, d1=4.6, az=0.0)}
 
 
@@ -101,6 +109,7 @@ def main():
     grade = K.pick('grade', ['acid', 'acid', 'pearl', 'solar'], rng)
     pace = K.pick('pace', ['bar', 'bar', 'twobar', 'beat2'], rng)
     first = K.pick('open', WORLDS, rng)
+    ask = K.pick('ask', ASKS, rng) if K.pick('q', ['none', 'on'], rng) == 'on' else ''
     order = [w for w in WORLDS if w != first]; rng.shuffle(order); order = [first] + order
     try: song = json.load(open(os.path.join(song_dir, 'song.json')))
     except (OSError, ValueError): song = {}
@@ -108,7 +117,7 @@ def main():
     n = song_len(song_dir)
     start, dur, beats, downs, cuts = plan(song, t0, n, pace)
     credit = '%s – Close Quarters' % (song.get('title') or os.path.basename(song_dir.rstrip('/')).replace('-', ' ').title())
-    sp = dict(dur=dur, beats=beats, down=downs, cuts=cuts, worlds=[WORLDS.index(x) for x in order], figure=figure, grade=grade, credit=credit,
+    sp = dict(dur=dur, beats=beats, down=downs, cuts=cuts, worlds=[WORLDS.index(x) for x in order], figure=figure, grade=grade, credit=credit, ask=ask,
               seed=seed, hue0=round(rng.random(), 3), env=envelope(song_dir, start, dur, float(song.get('stems_start_sec') or 0.0)), **CAMERA[figure])
     tmp = tempfile.mkdtemp(prefix='holo-')
     sj = os.path.join(tmp, 'holo.json'); sp['out'] = os.path.join(tmp, 'holo.mp4')

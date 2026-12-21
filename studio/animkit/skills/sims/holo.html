@@ -7,6 +7,7 @@
 html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 #root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Poppins',sans-serif}
 #c,#ui{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+.ask{position:absolute;left:90px;right:90px;top:300px;text-align:center;font:600 60px/1.2 'Poppins',sans-serif;color:#fff;letter-spacing:-.01em;text-shadow:0 3px 10px rgba(0,0,0,.75),0 0 28px rgba(0,0,0,.55);opacity:0}
 .credit{position:absolute;left:0;right:0;top:1396px;text-align:center;font:500 34px/1 'Poppins',sans-serif;color:rgba(255,255,255,.86);letter-spacing:.03em;text-shadow:0 2px 8px rgba(0,0,0,.7)}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
@@ -285,6 +286,9 @@ const postScene = new THREE.Scene(); postScene.add(new THREE.Mesh(new THREE.Plan
     c += (h(vUv * 811. + uT) - .5) * .03;
     gl_FragColor = vec4(c, 1.); }` })));
 const credit = el('credit'); credit.textContent = SPEC.credit || '';
+// 2026-12-21 (knob q, Dylan: "big heavy questions off the bat"): one question over the opening, gone by ~2.6 s
+const ask = el('ask'); ask.textContent = SPEC.ask || '';
+const askAt = (t) => SPEC.ask ? Math.min(smooth(.05, .3, t), 1 - smooth(2.2, 2.6, t)) : 0;
 
 // ------------------------------------------------------------ the frame at time t
 function worldAt(t) { let i = 0, t0 = 0; for (let k = 0; k < CUTS.length; k++) if (t >= CUTS[k]) { i = k + 1; t0 = CUTS[k]; } return [i, t0]; }
@@ -310,6 +314,7 @@ function renderAt(t) {
   let fl = 0; for (const c of CUTS) if (t >= c && t < c + .15) fl = 1 - (t - c) / .15; PU.uF.value = .35 * fl * fl;
   renderer.setRenderTarget(null); renderer.render(postScene, postCam);
   document.getElementById('c').style.opacity = clamp((DUR - t) / .35, 0, 1).toFixed(3);
+  ask.style.opacity = askAt(t).toFixed(3); ask.style.transform = `translateY(${(14 * (1 - smooth(.05, .5, t))).toFixed(1)}px)`;
 }
 window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
 renderAt(window.__hfThreeTime || 0);
