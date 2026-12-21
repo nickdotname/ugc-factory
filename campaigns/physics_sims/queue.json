@@ -1,63 +1,6 @@
 {
-  "generated_at": "2026-12-20T20:29:41.739667Z",
+  "generated_at": "2026-12-21T09:39:50.904175Z",
   "items": [
-    {
-      "id": "46de1621-4ed9-4a2a-806b-b16f67df175f",
-      "scheduled_for": "2026-12-11T14:37:00-05:00",
-      "rendered_at": "2026-12-11T08:34:31.244511Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-11/46de1621-4ed9-4a2a-806b-b16f67df175f.mp4",
-      "caption": "a ball, a wall and the kick drum of Suspended\n[ball escape] [rotating rings] [bouncing ball] [physics simulation]\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
-      "title": null,
-      "parts": {
-        "hook": "hook_10.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.456,
-        "anchor_y": 0.54,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "suspended",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Suspended by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 3500,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-f49b3724-9e53-43c9-aff2-40a4129b825e",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T17:29:36.923076-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "a ball, a wall and the kick drum of Suspended\n[ball escape] [rotating rings] [bouncing ball] [physics simulation]\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nlink in bio to stream Suspended"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "e18e167e-329b-4db0-ab48-84173ae4f942",
       "scheduled_for": "2026-12-15T12:25:00-05:00",
@@ -168,63 +111,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "f2158cf3-4203-4cf5-accb-5531b80330ef",
-      "scheduled_for": "2026-12-16T13:38:20-05:00",
-      "rendered_at": "2026-12-16T15:31:44.993652Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-16/f2158cf3-4203-4cf5-accb-5531b80330ef.mp4",
-      "caption": "watch the last bounce\n[ball in a circle] [bouncing ball] [physics simulation] [satisfying physics]\n🎧 Prologue: Before – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
-      "title": null,
-      "parts": {
-        "hook": "hook_19.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.426,
-        "anchor_y": 0.679,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 3000,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-9872aa42-0d53-4395-93fc-6002025f3bf1",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T19:11:09.230768-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "watch the last bounce\n[ball in a circle] [bouncing ball] [physics simulation] [satisfying physics]\n🎧 Prologue: Before – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Prologue: Before: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -453,63 +339,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "bb04eb0f-1665-4173-89d9-01083c9dceb6",
-      "scheduled_for": "2026-12-18T18:50:00-05:00",
-      "rendered_at": "2026-12-18T10:40:45.276706Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-18/bb04eb0f-1665-4173-89d9-01083c9dceb6.mp4",
-      "caption": "a street made of boxes, something in the air, one red outline\nsatisfying animation · low poly · loop · procedural animation\n🎧 Subway Maintenance – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.554,
-        "anchor_y": 0.354,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "subway_maintenance",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Subway Maintenance by @close__quarters. the full album EDUCATION is linked in our bio",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-57a6f9d5-bcaa-4a00-a013-696e2e285497",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T20:52:41.538460-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "a street made of boxes, something in the air, one red outline\nsatisfying animation · low poly · loop · procedural animation\n🎧 Subway Maintenance – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nlink in bio to stream Subway Maintenance"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -900,61 +729,6 @@
       "last_error": null
     },
     {
-      "id": "21562039-1c56-495e-8d64-00528a5c4efb",
-      "scheduled_for": "2026-12-20T17:29:36.923076-05:00",
-      "rendered_at": "2026-12-20T17:48:20.476272Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-20/21562039-1c56-495e-8d64-00528a5c4efb.mp4",
-      "caption": "nothing here is footage: the street, the thing and the line are drawn\n[satisfying animation] [low poly] [loop] [procedural animation]\n🎧 Fixation – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.705,
-        "anchor_y": 0.36,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "fixation",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Fixation – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 7500,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-3940e52e-0a07-4731-85f4-21d41a600e7d",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T22:34:13.846152-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "fa91788d-a5ac-4dbf-829a-80f8f5da6989",
       "scheduled_for": "2026-12-20T18:20:23.076922-05:00",
       "rendered_at": "2026-12-20T17:48:20.476272Z",
@@ -1163,6 +937,358 @@
           "scheduled_for": null
         }
       ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c898c741-df7e-4fd8-b9a9-5923af400307",
+      "scheduled_for": "2026-12-21T12:25:00-05:00",
+      "rendered_at": "2026-12-21T09:39:50.904175Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-21/c898c741-df7e-4fd8-b9a9-5923af400307.mp4",
+      "caption": "it follows the singer, note for note\n🎧 Subway Maintenance – @close__quarters #satisfying #physics #marble #musicvisualizer",
+      "title": null,
+      "parts": {
+        "hook": "hook_11.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.603,
+        "anchor_y": 0.746,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Subway Maintenance – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "add971d0-01ab-4c19-8371-c3de542c56e9",
+      "scheduled_for": "2026-12-21T13:15:46.153846-05:00",
+      "rendered_at": "2026-12-21T09:39:50.904175Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-21/add971d0-01ab-4c19-8371-c3de542c56e9.mp4",
+      "caption": "the number is the ball's weight. it doubles on the beat\n🎧 Full Ride – @close__quarters #satisfying #physics #simulation #oddlysatisfying #strings",
+      "title": null,
+      "parts": {
+        "hook": "hook_11.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.515,
+        "anchor_y": 0.501,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "full_ride",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Full Ride by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "598ddc5c-254a-468f-846f-1a1f51d34832",
+      "scheduled_for": "2026-12-21T14:06:32.307692-05:00",
+      "rendered_at": "2026-12-21T09:39:50.904175Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-21/598ddc5c-254a-468f-846f-1a1f51d34832.mp4",
+      "caption": "the numbers on screen are counted from the simulation\nball escape · rotating rings · bouncing ball · physics simulation\n🎧 Fixation – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.503,
+        "anchor_y": 0.709,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "fixation",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Fixation by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "d3fc0699-dc78-4464-b0a9-06791b96b45e",
+      "scheduled_for": "2026-12-21T14:57:18.461538-05:00",
+      "rendered_at": "2026-12-21T09:39:50.904175Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-21/d3fc0699-dc78-4464-b0a9-06791b96b45e.mp4",
+      "caption": "the song decides where it lands\nball escape · rotating rings · bouncing ball · physics simulation\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "parts": {
+        "hook": "hook_16.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.538,
+        "anchor_y": 0.711,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Suspended – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 5500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "91676e3f-63a5-44eb-8a16-c76f4a8c531d",
+      "scheduled_for": "2026-12-21T15:48:04.615384-05:00",
+      "rendered_at": "2026-12-21T09:39:50.904175Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-21/91676e3f-63a5-44eb-8a16-c76f4a8c531d.mp4",
+      "caption": "the outline is traced from one frame of the throw\n[satisfying animation] [low poly] [loop] [procedural animation]\n🎧 Prologue: Before – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "parts": {
+        "hook": "hook_24.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.591,
+        "anchor_y": 0.732,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Prologue: Before by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 2000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "5c212f38-1b49-49df-8ad2-f170f54f8fa1",
+      "scheduled_for": "2026-12-21T16:38:50.769230-05:00",
+      "rendered_at": "2026-12-21T09:39:50.904175Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-21/5c212f38-1b49-49df-8ad2-f170f54f8fa1.mp4",
+      "caption": "nothing here is footage: the street, the thing and the line are drawn\nsatisfying animation · low poly · loop · procedural animation\n🎧 Evil Close Quarters – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "parts": {
+        "hook": "hook_29.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.615,
+        "anchor_y": 0.525,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Evil Close Quarters by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "657c7dee-382c-49bc-bb64-32ac11c48efc",
+      "scheduled_for": "2026-12-21T17:29:36.923076-05:00",
+      "rendered_at": "2026-12-21T09:39:50.904175Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-21/657c7dee-382c-49bc-bb64-32ac11c48efc.mp4",
+      "caption": "every marble takes its colour from a hidden picture\n🎧 Subway Maintenance – @close__quarters #satisfying #marbles #2048 #pixelart #oddlysatisfying",
+      "title": null,
+      "parts": {
+        "hook": "hook_12.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.679,
+        "anchor_y": 0.67,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Subway Maintenance – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "1d3df081-fe2b-4d5d-84c6-3570be2e2f3c",
+      "scheduled_for": "2026-12-21T18:20:23.076922-05:00",
+      "rendered_at": "2026-12-21T09:39:50.904175Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-21/1d3df081-fe2b-4d5d-84c6-3570be2e2f3c.mp4",
+      "caption": "a stable-fluids solver on a snowy roof, with the equations\n🎧 Evil Close Quarters – @close__quarters #navierstokes #fluidsimulation #physics #christmas #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_30.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.74,
+        "anchor_y": 0.383,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Evil Close Quarters by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 5000,
+      "posts": [],
       "captions": {},
       "titles": {},
       "status": "pending",
