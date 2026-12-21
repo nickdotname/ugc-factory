@@ -36,10 +36,20 @@
       "first_comment": "♪ Full Ride — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "toon_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-88f813de-279d-46ba-9ad1-6202c75328cf",
+          "last_error": null,
+          "scheduled_for": "2026-12-22T15:48:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -79,10 +89,20 @@
       "first_comment": "🎧 the song is Suspended by @close__quarters, from their album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "toon_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-4096221f-21db-4d8f-a079-477f4db9873d",
+          "last_error": null,
+          "scheduled_for": "2026-12-22T19:28:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -122,10 +142,20 @@
       "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 4500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "toon_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-6ff7207a-d58d-45fe-ab31-8d268aae0cd0",
+          "last_error": null,
+          "scheduled_for": "2026-12-23T12:08:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

@@ -525,10 +525,20 @@
         "kw": "none"
       },
       "cover_at_ms": 13000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "zoom_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-38b3d5be-96b9-4932-a82c-93e332340cb0",
+          "last_error": null,
+          "scheduled_for": "2026-12-21T12:12:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -568,7 +578,17 @@
       "first_comment": "🎧 the song is Recess (Rewind) by @close__quarters, from their album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 10500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "zoom_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -611,7 +631,17 @@
       "first_comment": "🎧 Prologue: Before – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "zoom_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -656,10 +686,20 @@
         "kw": "none"
       },
       "cover_at_ms": 12000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "zoom_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-67709692-fc7a-466e-a08b-6df0e6711d31",
+          "last_error": null,
+          "scheduled_for": "2026-12-22T12:12:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

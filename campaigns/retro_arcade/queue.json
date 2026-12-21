@@ -142,7 +142,17 @@
       "first_comment": "track: Hair of the Dog. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -185,10 +195,20 @@
       "first_comment": "♪ Myth of Sisyphus — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-2c5446ab-8181-47fe-b116-33f04fb47d90",
+          "last_error": null,
+          "scheduled_for": "2026-12-21T17:32:51.428571-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -228,10 +248,20 @@
       "first_comment": "the sound is Myth of Sisyphus, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 2500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-92e1578f-b879-4ce2-9f09-4dc5abe380ec",
+          "last_error": null,
+          "scheduled_for": "2026-12-21T19:07:08.571428-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -324,10 +354,20 @@
       "first_comment": "track: Fixation. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 3000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-dc0cc955-517a-4004-8bf8-299610f4455e",
+          "last_error": null,
+          "scheduled_for": "2026-12-21T20:41:25.714285-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -420,10 +460,20 @@
       "first_comment": "♪ Myth of Sisyphus — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 3000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-283d13fe-dc36-4387-b186-16e0b7fa8b21",
+          "last_error": null,
+          "scheduled_for": "2026-12-21T22:15:42.857142-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -463,7 +513,17 @@
       "first_comment": "the sound is Notta Problem, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -506,7 +566,17 @@
       "first_comment": "track: Suspended. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",

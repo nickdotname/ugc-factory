@@ -241,7 +241,7 @@ targets:
     style: strings
     trial: true
     experiment: true
-    per_night: 1
+    per_night: 0               # 2026-12-21 Muse builder: 128-233 views (n=5 since 12-17) against stopit ~1,300 and rings ~1,800: off, its slot to rings. 1 from 2026-12-16
     join: 26
   - campaign: tiny_code     # studio/bauhaus_video.py: okazzsp-style motion graphics with the program shown
     style: bauhaus
@@ -297,7 +297,7 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: track
     experiment: true
-    per_night: 3   # 2026-12-20 Muse builder: track 1,907 median (paper, n=3) and 1,661 (night) against flights 154 (n=48): flights' slot comes here. 2 from 2026-12-19 Dylan: every page posts its best. track 1,728 median (n=3) and duel 1,361 (n=2) against 209 for the globe scenes (n=66): two each. Was 1.
+    per_night: 4   # 2026-12-21 experiments: winning 8.78x (1,764 vs 201, n=5; all six posts 12-18..12-20 1,644-3,414): +1, posts_per_day 8 -> 9. 3 from 2026-12-20 Muse builder: track 1,907 median (paper, n=3) and 1,661 (night) against flights 154 (n=48): flights' slot comes here. 2 from 2026-12-19 Dylan: every page posts its best. track 1,728 median (n=3) and duel 1,361 (n=2) against 209 for the globe scenes (n=66): two each. Was 1.
     join: 20
   - campaign: circle_atlas     # studio/morph_video.py: the same 60 Fourier circles morphing country to country
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
@@ -470,8 +470,11 @@ targets:
     # 2026-12-19 (Muse builder run): since 12-01 rings 2,222 median (n=5) against circle 201 (n=6) and the escape 166
     # (n=6, never over 228). Three of five a night are rings; escape retired; circle stays the learner's fresh pick.
     # (With two live scenes, freshen + this mix make 4 a night: rings 3, circle 1; was 3: rings/circle 2 + escape 1.)
-    mix: {scene: {rings: 3}}
-    per_night: 3   # 2026-12-19 Dylan: every page posts its best. two slots to stopit. Was 5.   ; 2026-12-18 Muse audit: the ball that lands on every drum hit is the account (6,940 / 4,246 / 2,438); was 3
+    # 2026-12-21 (Muse builder): rings 1,352-1,867 views on every post since 12-14 (n=3) but only one booked every ~3 days
+    # (the same-subject hold counted the page's other styles; fixed per style in src/cli.py the same day). Marble, smoke
+    # and strings retired the same day (never over 233); two of their three slots come here: rings 4, circle 1.
+    mix: {scene: {rings: 4}}
+    per_night: 5   # 2026-12-21: 3 -> 5 (marble/smoke/strings slots). 2026-12-19 Dylan: every page posts its best. two slots to stopit. Was 5.   ; 2026-12-18 Muse audit: the ball that lands on every drum hit is the account (6,940 / 4,246 / 2,438); was 3
     join: 30
   - campaign: physics_sims  # wind-tunnel fluid sims (studio/fluid_video.py): the song title, a guitar or a wing in real Navier-Stokes flow
     style: fluid
@@ -493,12 +496,12 @@ targets:
   - campaign: physics_sims  # 2026-12-13 trial (studio/marble_video.py): marbles rain into a hidden animal, a 2048 number doubling to 8,192
     style: marble
     trial: true                # 2026-12-15: the page's trial lane (nightly.py `lane`): an experiment goes to non-followers first
-    per_night: 1               # one a night to start; read a week of watch/saves, then dial up or drop
+    per_night: 0               # 2026-12-21 Muse builder: the week is read: 0-166 views (n=7 since 12-15, 2.3-6.6 s watch): dropped, its slot to rings. 1 from 2026-12-13
     join: 30
   - campaign: physics_sims  # 2026-12-13 seasonal (studio/smoke_video.py): Santa & Navier-Stokes, a blocked-flue smoke sim. Retire after the holidays.
     style: smoke
     trial: true                # 2026-12-15: trial lane, like marble
-    per_night: 1
+    per_night: 0               # 2026-12-21 Muse builder: 114-143 views (n=5, 2.4-2.9 s watch, the page's shortest): retired early, before the holidays end. 1 from 2026-12-13
     join: 30
   - campaign: ascii_art     # the ASCII account: 3D scenes drawn in letters, with their code (scene and look are knobs)
     style: ascii
@@ -866,7 +869,7 @@ targets:
     # renderer's own mix: nightly.py OWN_SOUND, so `audio:` above changes nothing for it). The old `hold` knob
     # (8-11 s against 11-14 s; long n=18 median 182, short n=15 1,371, retired 12-17) is gone with the old layout.
     retire: {kind: [chaser, spiral]}   # 2026-12-06 review: chaser n=6 median 191, spiral n=5 155, against colour n=8 1,405. 2026-12-17 experiments: stare losing (198.5 vs hue 1,582.5, 0.13x, n=38)
-    per_night: 1               # at most ~1 in 5 of the page's posts: 1 of 6 a night. 2026-12-18 experiments: losing (198.5 vs hue 1,595, 0.16x, n=40), a slot to hue. 2 from 2026-11-28, 1 from 2026-11-27
+    per_night: 2               # 2026-12-21 Muse builder: since 12-15 the colour stare did 1,462-1,642 on 5 of 8 posts (median ~1,464) against hue's 149-243 on 6 of its last 7 (median 162): a hue slot comes here. Was 1: at most ~1 in 5 of the page's posts: 1 of 6 a night. 2026-12-18 experiments: losing (198.5 vs hue 1,595, 0.16x, n=40), a slot to hue. 2 from 2026-11-28, 1 from 2026-11-27
     join: 64                   # 24 until 2026-12-19: the long form takes 64 s from the stretch's start (the renderer reads on past a shorter stretch)
   - campaign: stare_lab        # colour illusions proven with hex codes read off the frame (studio/hue_video.py); captions/hue.txt
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
@@ -878,7 +881,7 @@ targets:
     # shape, six more colour sets. `voice` (Kokoro reads the question and the payoff) is off: to try it, add
     # `voice: {on: 1}` to mix: below once a narrated sample from Actions has been heard.
     mix: {kind: {'munker|confetti': 1}}
-    per_night: 4               # 2026-12-18 experiments: stare's slot (hue 1,595 vs 567 for the page's others, 2.81x, n=17). 3 from 2026-12-17 experiments: winning (1,582.5 median vs stare 198.5, n=16), +1. 2 from 12-06
+    per_night: 2               # 2026-12-21 Muse builder: 4 -> 2 (median 162 on its last 7 since 12-15, five in a row under 250; the experiments' 1,595 is the 12-06..12-16 posts): one slot each to stare and measure. 4 from 2026-12-18 experiments: stare's slot (hue 1,595 vs 567 for the page's others, 2.81x, n=17). 3 from 2026-12-17 experiments: winning (1,582.5 median vs stare 198.5, n=16), +1. 2 from 12-06
     join: 24
     # 2026-11-30: rebuilt (Munker field with no gaps, 12 px stripes; docs/brain/research/munker.md). Every set before it
     # was renamed, so the old look (black gaps, nobody saw the colour) is never booked again; contrast left rotation.
@@ -887,7 +890,7 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: measure
     trial: true                # 2026-12-15: trial lane
-    per_night: 1               # 2026-12-14 audit: back on (stare n=23, hue n=17 with numbers; both ~1,500 median). 0 from 2026-11-28 to 12-14
+    per_night: 2               # 2026-12-21 Muse builder: 1,502-1,774 on 4 of 6 since 12-16 (a hue slot). 1 from 2026-12-14 audit: back on (stare n=23, hue n=17 with numbers; both ~1,500 median). 0 from 2026-11-28 to 12-14
     join: 24
   - campaign: ink_marbling     # marbled.by.math (planned): paper marbling by exact equations (studio/ebru_video.py). Ready page:
     style: ebru                # paused until the Instagram account exists (docs/brain/ready-pages.md); campaign=ink_marbling still renders it

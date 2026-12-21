@@ -36,10 +36,20 @@
       "first_comment": "♪ Full Ride — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "him_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-3bacf09b-f91a-4cb0-b852-44f2dd51fb18",
+          "last_error": null,
+          "scheduled_for": "2026-12-21T20:23:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -79,10 +89,20 @@
       "first_comment": "song: Silver and Gold by @close__quarters, off the album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "him_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-42e5d8db-4e34-49f5-95df-a0ca8c165f9e",
+          "last_error": null,
+          "scheduled_for": "2026-12-22T15:23:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

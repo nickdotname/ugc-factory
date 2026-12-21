@@ -1935,17 +1935,40 @@ def _without_repeats(
     # Only subjects the account can still be booked count: retired clips (nightly.yaml `retire:`) stay in recipes.json
     # for ever, and counting them stretched the hold to 3 days while only 2 subjects were still made (2026-12-01:
     # glitch.archive.exe's space and rocket, 8bit.tests' 5 live tests counted as 7: both held every clip, 0 booked).
+    # Per style (2026-12-21): a subject only comes round with the other subjects of ITS style, at that style's share of
+    # the page's posts. Counted across the campaign, physics.bounce.lab's 2 live ring/circle scenes sat among ~20 stopit,
+    # marble, smoke, strings and tube subjects, so rings (1,350-1,870 views every post) waited the full 3 days while 10
+    # rendered ring videos piled up and the losers took their slots; the same held stopit's 3 things and eye.trick.lab's
+    # 3 hue kinds. A one-style campaign (text pages, ascii) comes out exactly as before.
     retired = _retired_clips(config)
-    distinct = len({v for creative, hooks in subjects.items() for clip, v in hooks.items()
-                    if clip not in (retired.get(creative) or {})})
+
+    def _style_of(subj: str) -> str:                # 'physics scene=rings' -> 'physics' (a bare subject: one group)
+        return subj.split(" ", 1)[0] if " " in subj else ""
+
+    live: dict[str, set[str]] = {}
+    for creative, hooks in subjects.items():
+        for clip, v in hooks.items():
+            if clip not in (retired.get(creative) or {}):
+                live.setdefault(_style_of(v), set()).add(v)
     per_day = max(1, int(getattr(config.posting, "posts_per_day", 1) or 1))
-    days = min(float(nights), max(distinct - 1, 0) / per_day)
-    window = timedelta(days=days)
-    last = _held_subjects(history, account, subjects, now - window, outbox_dir or REPO_ROOT / OUTBOX_DIR,
-                          with_times=True) if days > 0 else {}
-    gap = max(distinct - 1, 0)                     # inside one batch: the same subject waits this many items
+    share = _style_shares(config.slug)
+
+    everyone = len({v for vs in live.values() for v in vs})
+    campaign_days = min(float(nights), max(everyone - 1, 0) / per_day)
+
+    def _days(style: str) -> float:
+        distinct = len(live.get(style) or ())
+        if distinct <= 1:               # one subject so far (a new style): it waits as the whole page's would, as before
+            return campaign_days
+        style_per_day = max(1.0, per_day * share.get(style, 1.0)) if share else float(per_day)
+        return min(float(nights), max(distinct - 1, 0) / style_per_day)
+
+    days_by_style = {st: _days(st) for st in live}
+    widest = max(days_by_style.values(), default=0.0)
+    last = _held_subjects(history, account, subjects, now - timedelta(days=widest), outbox_dir or REPO_ROOT / OUTBOX_DIR,
+                          with_times=True) if widest > 0 else {}
     out: list[QueueItem] = []
-    order: list[str] = []
+    order: dict[str, list[str]] = {}
     for item in ready:
         if len(out) >= need:
             break
@@ -1953,18 +1976,39 @@ def _without_repeats(
         hook = (variant.parts.get("hook") if variant else None) or item.parts.get("hook", "")
         subj = (subjects.get(item.creative) or {}).get(hook)
         at = slots[len(out)] if slots and len(out) < len(slots) else None
-        prior = last.get(subj) if subj else None
+        style = _style_of(subj) if subj else ""
+        days = days_by_style.get(style, 0.0)
+        window = timedelta(days=days)
+        prior = last.get(subj) if subj and days > 0 else None
         blocked = prior is not None and (
-            at is None or prior[1] is None or prior[1] > at - window + _HOLD_GRACE)
-        if subj and (blocked or (gap and subj in order[-gap:])):
+            prior[1] is None
+            or (prior[1] >= now - window if at is None else prior[1] > at - window + _HOLD_GRACE))
+        mine = len(live.get(style) or ())               # inside one batch: the same subject waits this many of its style
+        gap = max((mine if mine > 1 else everyone) - 1, 0)
+        seen = order.setdefault(style, [])
+        if subj and (blocked or (gap and subj in seen[-gap:])):
             log.info("same_subject_held_back", item_id=item.id, subject=subj,
                      held_by=prior[0] if blocked and prior else "this batch", days=round(days, 2),
                      slot=at.isoformat() if at else None)
             continue
         if subj:
-            order.append(subj)
+            seen.append(subj)
         out.append(item)
     return out
+
+
+def _style_shares(slug: str) -> dict[str, float]:
+    """style -> its share of the campaign's nightly renders (studio/nightly.yaml per_night, paused targets left out),
+    so a style that makes 3 of a page's 13 a night rotates its subjects over ~3 posts a day. {} with no targets."""
+    counts: dict[str, float] = {}
+    for t in _nightly_targets(slug):
+        if t.get("paused"):
+            continue
+        n = float(int(t.get("per_night") or 0))
+        if n > 0:
+            counts[str(t.get("style"))] = counts.get(str(t.get("style")), 0.0) + n
+    total = sum(counts.values())
+    return {k: v / total for k, v in counts.items()} if total else {}
 
 
 def _cancel_retired(queue: Queue, config: CampaignConfig, log: StructuredLogger) -> int:

@@ -8,6 +8,9 @@ name: clock
 # This job stays up for about 5 h 45 min. On every 5-minute mark it looks for a publish run from the last 4 minutes
 # and starts one only if there is none, so while the Worker is healthy it starts nothing. Its cron restarts it when
 # GitHub gets round to it; start it by hand (gh workflow run clock.yml) after the Worker goes quiet.
+# Its own cron is no more reliable than publish.yml's (2026-12-21: the 08:20 run ended at 14:06, no cron run
+# followed, and nothing published from 14:10 to 16:05), so the last step starts the next clock run itself; the
+# concurrency group holds it until this one ends, so there is always exactly one clock running.
 on:
   workflow_dispatch:
   schedule:
@@ -30,7 +33,7 @@ jobs:
     steps:
       - name: Start publish.yml when the Worker has not
         run: |
-          end=$(( $(date -u +%s) + 345 * 60 ))
+          end=$(( $(date -u +%s) + 340 * 60 ))
           while [ "$(date -u +%s)" -lt "$end" ]; do
             now=$(date -u +%s)
             # sleep to 20 s past the next 5-minute mark, so the Worker (which fires on the mark) goes first
@@ -43,3 +46,7 @@ jobs:
               for i in 1 2 3; do gh workflow run publish.yml --repo "$REPO" --ref main -f dry_run=false && break; sleep 10; done
             fi
           done
+      - name: Start the next clock run
+        if: always()
+        run: |
+          for i in 1 2 3; do gh workflow run clock.yml --repo "$REPO" --ref main && break; sleep 15; done

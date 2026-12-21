@@ -463,3 +463,7 @@ minutes (:08/:23/:38/:53) never start a daily job, so the 06:30 metrics and 06:4
 would have gone out hours late. Started by hand at 08:08. Backup added: `clock.yml` stays up ~5 h 45 min and, 20 s after
 each 5-minute mark, starts `publish.yml` only if no publish run exists from the last 4 minutes (so it is idle while the
 Worker works). The Worker itself needs Dylan's Cloudflare sign-in to check (its GitHub token is the usual suspect).
+The clock's own cron (`17 */2 * * *`) did not fire either: the 08:20 run ended at 14:06 and nothing published from
+14:10 to 16:05 (no posts were due in that gap). Restarted by hand at 16:05; `clock.yml` now starts its next run as
+its last step (`if: always()`), held by the `clock` concurrency group until the current one ends, so the backup
+clock no longer depends on GitHub's cron while the Worker is down.

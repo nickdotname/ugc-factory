@@ -69,7 +69,7 @@ posting:
   posts_per_day: 12 # 2026-12-19 experiments: + 1 illusion (1.62x, n=115). Was 11: 2026-12-16: motion retired (-2). Was 13: # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").           # 2026-12-15 (evening): + 1 still + 1 lift, the two reels Dylan sent rebuilt; he saw the samples ("They're all good"). 10 earlier that day: + 1 ghost (words hidden in noise, a trial reel). 9 the same day: + 1 for the motion illusion (3 a night, trending). 8 from the 2026-12-14 audit: illusion 6 + depth 1 + angle 1 (trials). 6 from 12-06 held ~1,760 median and took the week from 60k to 76k views; 8 in 12-23 NY is one every ~82 min
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
-  max_buffer_queue: 13
+  max_buffer_queue: 24   # 2026-12-21: 2 x posts_per_day. At 10 an account with more than ~8 a day never got its full day booked (physics/petri/illusions posted 6-9 of 12-13)
   max_backlog_days: 1
   # Keeps these posts off the minute another campaign uses on the same
   # accounts.

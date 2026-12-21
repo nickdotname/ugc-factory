@@ -2522,8 +2522,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-25f09266-9d42-4b8c-b1a9-cae274652f2b",
+      "post_ids": {
+        "nostalgia_ig": "igo-25f09266-9d42-4b8c-b1a9-cae274652f2b"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -2555,8 +2557,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-7276ac07-ecbe-4591-853a-815176ffe309",
+      "post_ids": {
+        "nostalgia_ig": "igo-7276ac07-ecbe-4591-853a-815176ffe309"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -2588,8 +2592,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-60f8b152-e081-401f-bea3-f9722e500928",
+      "post_ids": {
+        "nostalgia_ig": "igo-60f8b152-e081-401f-bea3-f9722e500928"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -2621,8 +2627,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-06e74872-6c35-463f-a97c-7804c65f1bf0",
+      "post_ids": {
+        "nostalgia_ig": "igo-06e74872-6c35-463f-a97c-7804c65f1bf0"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},

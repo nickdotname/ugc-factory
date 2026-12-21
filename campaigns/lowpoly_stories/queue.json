@@ -38,10 +38,20 @@
         "kw": "brackets"
       },
       "cover_at_ms": 21000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "lowpoly_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-026ba7da-cdcc-4bf6-8356-7370d839a95f",
+          "last_error": null,
+          "scheduled_for": "2026-12-22T12:29:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -83,10 +93,20 @@
         "kw": "line"
       },
       "cover_at_ms": 12000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "lowpoly_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-06fc92ea-206f-4ccb-ab6d-50360de74c03",
+          "last_error": null,
+          "scheduled_for": "2026-12-22T16:09:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -126,10 +146,20 @@
       "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "lowpoly_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-9069fa84-31bb-4a24-9432-e12ed39b436c",
+          "last_error": null,
+          "scheduled_for": "2026-12-22T19:49:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

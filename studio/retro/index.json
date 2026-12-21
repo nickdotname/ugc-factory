@@ -1967,6 +1967,186 @@
    "steps": 25,
    "batch": "20261217-110729",
    "motion": 0.17
+  },
+  {
+   "asset": "3e2f7967a0352baa.mp4",
+   "theme": "impossible",
+   "scene": 2,
+   "look": "fmv",
+   "seed": 1998369028,
+   "prompt": "camera glides across a quiet suburban street at dusk where the road ends in calm sea water. pre-rendered CGI cutscene from a 2002 video game, glossy early 3D render, clean surfaces, soft global illumination, cinematic steady camera move, sharp focus",
+   "model": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+   "steps": 25,
+   "batch": "20261221-120012",
+   "motion": 1.38
+  },
+  {
+   "asset": "94674c047a77f7bd.mp4",
+   "theme": "mall",
+   "scene": 2,
+   "look": "fmv",
+   "seed": 767994489,
+   "prompt": "camera rises in a glass elevator through a mall atrium full of plants and hanging lights. pre-rendered CGI cutscene from a 2002 video game, glossy early 3D render, clean surfaces, soft global illumination, cinematic steady camera move, sharp focus",
+   "model": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+   "steps": 25,
+   "batch": "20261221-120012",
+   "motion": 0.54
+  },
+  {
+   "asset": "17a62d189565abcd.mp4",
+   "theme": "impossible",
+   "scene": 2,
+   "look": "ps2",
+   "seed": 814038690,
+   "prompt": "camera glides across a quiet suburban street at dusk where the road ends in calm sea water. early 2000s console game level, clean simple low-poly geometry with crisp flat textures, baked warm lighting, light distance fog, soft bloom, steady in-game camera, sharp and clear",
+   "model": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+   "steps": 25,
+   "batch": "20261221-120012",
+   "motion": 1.72
+  },
+  {
+   "asset": "f0f0234b25f02e47.mp4",
+   "theme": "snow",
+   "scene": 1,
+   "look": "ps2",
+   "seed": 2086540005,
+   "prompt": "camera circles a small glowing cabin on a frozen lake under green northern lights. early 2000s console game level, clean simple low-poly geometry with crisp flat textures, baked warm lighting, light distance fog, soft bloom, steady in-game camera, sharp and clear",
+   "model": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+   "steps": 25,
+   "batch": "20261221-120012",
+   "motion": 0.36
+  },
+  {
+   "asset": "dd906a7079a925ca.mp4",
+   "theme": "racing",
+   "scene": 0,
+   "look": "ps2",
+   "seed": 140094143,
+   "prompt": "camera races low and fast down an empty street circuit at night through a neon city, wet asphalt reflecting the lights, light trails streaking past. early 2000s console game level, clean simple low-poly geometry with crisp flat textures, baked warm lighting, light distance fog, soft bloom, steady in-game camera, sharp and clear",
+   "model": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+   "steps": 25,
+   "batch": "20261221-120012",
+   "motion": 0.95
+  },
+  {
+   "asset": "a1e50bd07d47f744.mp4",
+   "theme": "space",
+   "scene": 1,
+   "look": "ps2",
+   "seed": 565575773,
+   "prompt": "camera circles a white rocket on a launch pad at night, floodlights, steam rising. early 2000s console game level, clean simple low-poly geometry with crisp flat textures, baked warm lighting, light distance fog, soft bloom, steady in-game camera, sharp and clear",
+   "model": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+   "steps": 25,
+   "batch": "20261221-120012",
+   "motion": 0.81
+  },
+  {
+   "asset": "e8f60fe659aad65f.mp4",
+   "theme": "city",
+   "scene": 1,
+   "look": "y2k",
+   "seed": 1447312117,
+   "prompt": "camera moves across a rooftop at night past water towers and vents, a city skyline glowing in the fog. late 1990s CGI render, glossy plastic and polished chrome, aqua and white, soft global illumination, bloom, Y2K aesthetic, saturated candy colours, smooth steady camera move, sharp focus",
+   "model": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+   "steps": 25,
+   "batch": "20261221-120012",
+   "motion": 0.18
+  },
+  {
+   "asset": "70785d327e031606.mp4",
+   "theme": "water",
+   "scene": 1,
+   "look": "dream",
+   "seed": 705016754,
+   "prompt": "camera moves through an underwater glass tunnel as glowing jellyfish drift past. dreamy early 2000s 3D game level, pastel haze, empty and quiet, soft bloom, consistent soft lighting with no flicker, very slow steady camera move",
+   "model": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+   "steps": 25,
+   "batch": "20261221-120012",
+   "motion": 1.15
+  },
+  {
+   "asset": "3ea344383aa55a46.mp4",
+   "theme": "subject-chameleon",
+   "scene": 0,
+   "look": "subject",
+   "seed": 960437043,
+   "prompt": "a green and turquoise chameleon walking slowly along a twig, its textured skin catching the light, dark background. glossy high-detail 3D render, dramatic soft key light from above, rich saturated colour, deep dark background, shallow depth of field, the subject fills the tall frame, slow graceful motion, locked-off camera",
+   "model": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+   "steps": 25,
+   "batch": "20261221-120012",
+   "motion": 0.81
+  },
+  {
+   "asset": "cc6f6dada9b46d9d.mp4",
+   "theme": "subject-jellyfish",
+   "scene": 0,
+   "look": "subject",
+   "seed": 1663790403,
+   "prompt": "a single glowing jellyfish pulsing upward in black deep-sea water, translucent bell lit from inside in pink and violet, long ribbon tentacles. glossy high-detail 3D render, dramatic soft key light from above, rich saturated colour, deep dark background, shallow depth of field, the subject fills the tall frame, slow graceful motion, locked-off camera",
+   "model": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+   "steps": 25,
+   "batch": "20261221-120012",
+   "motion": 0.62
+  },
+  {
+   "asset": "2e8e9ad44f08eef0.mp4",
+   "theme": "subject-koi",
+   "scene": 0,
+   "look": "subject",
+   "seed": 988319052,
+   "prompt": "a single large orange and white koi fish swimming slowly toward the camera through dark green water, light rippling over its scales, fins trailing like silk. glossy high-detail 3D render, dramatic soft key light from above, rich saturated colour, deep dark background, shallow depth of field, the subject fills the tall frame, slow graceful motion, locked-off camera",
+   "model": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+   "steps": 25,
+   "batch": "20261221-120012",
+   "motion": 2.93
+  },
+  {
+   "asset": "6364cfe044b7426e.mp4",
+   "theme": "subject-parrot",
+   "scene": 0,
+   "look": "subject",
+   "seed": 1902162368,
+   "prompt": "a scarlet macaw perched on a branch turning its head, every red, yellow and blue feather sharp, dark jungle background. glossy high-detail 3D render, dramatic soft key light from above, rich saturated colour, deep dark background, shallow depth of field, the subject fills the tall frame, slow graceful motion, locked-off camera",
+   "model": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+   "steps": 25,
+   "batch": "20261221-120012",
+   "motion": 0.49
+  },
+  {
+   "asset": "3fa02daa6e5fa340.mp4",
+   "theme": "subject-flower",
+   "scene": 0,
+   "look": "subject",
+   "seed": 1953321588,
+   "prompt": "a single red rose opening in slow motion, water drops on the petals, black background. glossy high-detail 3D render, dramatic soft key light from above, rich saturated colour, deep dark background, shallow depth of field, the subject fills the tall frame, slow graceful motion, locked-off camera",
+   "model": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+   "steps": 25,
+   "batch": "20261221-120012",
+   "motion": 0.62
+  },
+  {
+   "asset": "e86b90b251fde164.mp4",
+   "theme": "subject-owl",
+   "scene": 0,
+   "look": "subject",
+   "seed": 431656844,
+   "prompt": "a snowy owl turning its head toward the camera, white feathers with black flecks, yellow eyes, night background. glossy high-detail 3D render, dramatic soft key light from above, rich saturated colour, deep dark background, shallow depth of field, the subject fills the tall frame, slow graceful motion, locked-off camera",
+   "model": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+   "steps": 25,
+   "batch": "20261221-120012",
+   "motion": 0.24
+  },
+  {
+   "asset": "ff0cd1f3e9f88f36.mp4",
+   "theme": "subject-flower",
+   "scene": 1,
+   "look": "subject",
+   "seed": 623327439,
+   "prompt": "a sunflower head filling the frame, turning slowly toward the light, seeds in a golden spiral. glossy high-detail 3D render, dramatic soft key light from above, rich saturated colour, deep dark background, shallow depth of field, the subject fills the tall frame, slow graceful motion, locked-off camera",
+   "model": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+   "steps": 25,
+   "batch": "20261221-120012",
+   "motion": 0.34
   }
  ],
  "batches": [
@@ -1979,6 +2159,7 @@
   "20261207-154446",
   "20261210-195901",
   "20261214-211200",
-  "20261217-110729"
+  "20261217-110729",
+  "20261221-120012"
  ]
 }

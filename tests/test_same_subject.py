@@ -206,3 +206,33 @@ def test_cinema_has_no_subject_hold():
             break
     else:
         raise AssertionError("SUBJECT not found")
+
+
+def test_each_style_rotates_its_own_subjects(tmp_path, monkeypatch) -> None:
+    """2026-12-21: physics.bounce.lab's 2 ring/circle scenes were counted with ~20 subjects of its other styles, so a
+    rings video waited the full 3 days (10 rendered rings piled up). Two scenes of one style at its share of the page
+    rotate within the day; the other style's many subjects keep their own, longer wait."""
+    config = _config(tmp_path, monkeypatch)
+    subj = {"hook_01.mp4": "physics scene=rings", "hook_02.mp4": "physics scene=circle", "hook_03.mp4": "physics scene=rings"}
+    subj.update({f"hook_{10 + k}.mp4": f"marble animal=a{k}" for k in range(20)})
+    monkeypatch.setattr(cli, "_clip_subjects", lambda cfg, subject: {"talk": subj})
+    monkeypatch.setattr(cli, "_style_shares", lambda slug: {"physics": 0.5, "marble": 0.5})
+    config = config.model_copy(update={"posting": config.posting.model_copy(update={"posts_per_day": 8})})
+    outbox = tmp_path / "outbox"
+    hist = History(entries=[
+        _booked(outbox, "talk", "hook_01.mp4", "igo-1", "published", NOW - timedelta(hours=12)),
+        _booked(outbox, "talk", "hook_10.mp4", "igo-2", "published", NOW - timedelta(hours=12)),
+    ])
+    ready = [_item("talk", h) for h in ("hook_03.mp4", "hook_10.mp4", "hook_11.mp4")]
+    got = cli._without_repeats(ready, 3, "ascii_ig", config, hist, NOW, _log()[0], outbox)
+    # rings 12 h ago is past its 6 h window (2 scenes at 4 a day); marble a0 12 h ago is inside its 3-day one
+    assert [i.parts["hook"] for i in got] == ["hook_03.mp4", "hook_11.mp4"]
+
+
+def test_style_shares_follow_nightly_per_night(monkeypatch) -> None:
+    monkeypatch.setattr(cli, "_nightly_targets", lambda slug: [
+        {"style": "physics", "per_night": 3}, {"style": "stopit", "per_night": 6}, {"style": "fluid", "per_night": 0},
+        {"style": "physics", "per_night": 1, "paused": True}, {"style": "tubes", "per_night": 3}])
+    assert cli._style_shares("x") == {"physics": 0.25, "stopit": 0.5, "tubes": 0.25}
+    monkeypatch.setattr(cli, "_nightly_targets", lambda slug: [])
+    assert cli._style_shares("x") == {}
