@@ -66,10 +66,10 @@ accounts:
   names: [ascii_ig]
 
 posting:
-  posts_per_day: 10 # 2026-12-18 experiments: + 1 cover_ascii (1.87x, n=21). Was 9: 2026-12-17 experiments: + 1 cover_ascii (winning, 1.32x). Was 8: 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-15: 5 + 2 trial reels a day (the trial lane on cover_ascii's unproven scenes)
+  posts_per_day: 5 # 2026-12-21 VOLUME TEST (Dylan: "do all"): half volume for 7 days, back to 10 on 2026-12-28 unless views per post rise enough to beat the lost posts. Was 10: 2026-12-18 experiments: + 1 cover_ascii (1.87x, n=21). Was 9: 2026-12-17 experiments: + 1 cover_ascii (winning, 1.32x). Was 8: 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-15: 5 + 2 trial reels a day (the trial lane on cover_ascii's unproven scenes)
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
-  max_buffer_queue: 20   # 2026-12-21: 2 x posts_per_day. At 10 an account with more than ~8 a day never got its full day booked (physics/petri/illusions posted 6-9 of 12-13)
+  max_buffer_queue: 10   # 2026-12-21: 2 x posts_per_day. At 10 an account with more than ~8 a day never got its full day booked (physics/petri/illusions posted 6-9 of 12-13)
   max_backlog_days: 1
   # Keeps these posts off the minute another campaign uses on the same
   # accounts.
@@ -163,7 +163,7 @@ funnel:
   end_card_sec: 2.0
 
 selection:
-  style_quota: {ascii: 1, cover_ascii: 9}    # 2026-12-14 audit: four code scenes a day (median 450, best 1,767) and one classic. Before: 2026-12-09: three of the five posts a day are the fine-grid 3D code scenes (two since 12-08)
+  style_quota: {ascii: 1, cover_ascii: 4}   # 2026-12-21 volume test (was cover_ascii 9)    # 2026-12-14 audit: four code scenes a day (median 450, best 1,767) and one classic. Before: 2026-12-09: three of the five posts a day are the fine-grid 3D code scenes (two since 12-08)
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0
