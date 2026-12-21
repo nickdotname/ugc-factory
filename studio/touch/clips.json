@@ -1,0 +1,5 @@
+{"_": "First-person phone clips a hand touches something in (Dylan's own, filmed for @glitch.archive.exe from 2026-12-21). touch = the second of contact, at = where on the frame (0-1), from = earliest usable second (nobody in shot), to = last usable second.",
+ "clips": [
+  {"id": "door", "asset": "touch_door.mp4", "from": 1.0, "touch": 2.47, "at": [0.70, 0.50], "to": 6.4},
+  {"id": "chalk", "asset": "touch_chalk.mp4", "from": 3.0, "touch": 5.95, "at": [0.53, 0.09], "to": 10.38}
+ ]}
