@@ -14,8 +14,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {style: spirit, seed: '21', song: talk, win: '30,120', name: spirit_replay_jelly_beach, voices: 'af_sky am_puck am_fenrir', knobs: '{"script":"replay","being":"jelly","place":"beach","spirit":"cyan","spiritvoice":"sky"}'}
-          - {style: tripintro, seed: '45', song: fixation, win: '40,64', name: trip_funeral_replay, voices: 'am_michael af_sarah', knobs: '{"place":"funeral","plot":"replay","talk":"on","voice":"on","duo":"santa"}'}
+          - {style: spirit, seed: '21', song: talk, win: '30,120', name: spirit_computable_jelly_beach, voices: 'af_sky am_puck am_fenrir', knobs: '{"script":"computable","being":"jelly","place":"beach","spirit":"cyan","spiritvoice":"sky"}'}
+          - {style: tripintro, seed: '45', song: suspended, win: '40,64', name: trip_classroom_program, voices: 'am_michael bm_george', knobs: '{"place":"classroom","plot":"program","talk":"on","voice":"on","duo":"santa"}'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
