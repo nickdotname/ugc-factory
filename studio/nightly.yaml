@@ -853,6 +853,33 @@ targets:
     per_night: 2               # 5 until 2026-11-26
     join: 12
     retire: {look: [asphalt], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no dark asphalt look, no beat reveal, no Remotion page)
+  # 2026-12-21 (Dylan: "make the song the punchline"): a setup on the page's card, the sung line answers it on a cue
+  # (studio/punchline_video.py; moments and setups in studio/punchlines.json; nightly picks a line the page has not posted).
+  # Paused until Dylan has seen the samples. The renderer sets its own window (the line ~2-4 s in, 1.5 s after it).
+  - campaign: notes_her
+    style: punch_her
+    paused: false
+    per_night: 1
+    join: 12
+    trial_share: 0.5           # half go to non-followers first (these pages have no trial_graduation, so not `trial: true`)
+  - campaign: notes_him
+    style: punch_him
+    paused: false
+    per_night: 1
+    join: 12
+    trial_share: 0.5           # half go to non-followers first (these pages have no trial_graduation, so not `trial: true`)
+  - campaign: notes_date
+    style: punch_date
+    paused: false
+    per_night: 1
+    join: 12
+    trial_share: 0.5           # half go to non-followers first (these pages have no trial_graduation, so not `trial: true`)
+  - campaign: notes_college
+    style: punch_college
+    paused: false
+    per_night: 1
+    join: 12
+    trial_share: 0.5           # half go to non-followers first (these pages have no trial_graduation, so not `trial: true`)
   - campaign: circle_atlas     # @fourier.reveal (from 2026-11-26): countries drawn by Fourier circles (studio/reveal_video.py)
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: reveal              # 2026-12-19: knob `length` long 3 : short 1. long = 30-45 s, circles doubling 1..256, ghost outline, error %, "No. 045"; hard subjects 3 : 1; countries and US states take turns; no subject twice in 60 days (nightly.py REPEAT_DAYS)

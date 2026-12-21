@@ -133,6 +133,10 @@ VISUAL['notes_her'] = 'text_her_video.py'   # crying.in.trader.joes: the same ca
 VISUAL['notes_him'] = 'text_him_video.py'   # grip.tape.thoughts: the same card in a skater guy's voice
 VISUAL['notes_date'] = 'text_date_video.py'       # situationship page: the same card, talking stages and mixed signals
 VISUAL['notes_college'] = 'text_college_video.py' # broke-college-kid page: the same card, dorms, deadlines and the dining hall
+# 2026-12-21 (Dylan: "make the song the punchline"): a setup on the page's card, the sung line answers it on a cue
+# (studio/punchline_video.py; the moments and setups in studio/punchlines.json). One style per notes page.
+PUNCH = {'punch_her': 'her', 'punch_him': 'him', 'punch_date': 'date', 'punch_college': 'college'}
+for _s, _p in PUNCH.items(): VISUAL[_s] = 'punch_%s_video.py' % _p
 VISUAL['lowpoly'] = 'town_video.py'     # what.if.town: a "what if" rule changes a low-poly town step by step on the beat (Blender, studio/lowpoly/town.py; the classic lowpoly_video.py is its fallback)
 VISUAL['toon'] = 'toon_video.py'       # rubber-hose page: cartoons from before 1931 cut as a modern edit (footage theme toons)
 VISUAL['stare'] = 'stare_video.py'    # stare.lab (planned): afterimages, a spiral's aftereffect, the lilac chaser
@@ -284,6 +288,29 @@ def fresh_line(style, recent, r):
         left = sorted(ids, key=lambda i: last.get(i, -1))[:max(1, len(ids) // 2)]
         left = [i for i in left if i not in recent[-len(ids) // 2:]] or left
     return r.choice(left)
+
+
+def punch_moments(style, slug):
+    """The punchline moment ids of a song that have setups for the style's page (studio/punchlines.json)."""
+    try:
+        with open(os.path.join(HERE, 'punchlines.json'), encoding='utf-8') as fh: ms = json.load(fh)['moments']
+    except (OSError, ValueError): return []
+    return [m['id'] for m in ms if m['slug'] == slug and (m.get('setups') or {}).get(PUNCH[style])]
+
+
+def punch_moment(style, slug, past, learned, r):
+    """Which of the song's lines a punch video uses: one the page has not posted (or the one posted longest ago), the
+    learner's favourite among those (knob:moment). A moment is per song, so it is chosen here and not by choose(),
+    whose menu spans every song's lines."""
+    ids = punch_moments(style, slug)
+    if not ids: return None
+    used = [x for x in past if x]
+    fresh = [i for i in ids if i not in used]
+    if not fresh:
+        last = {v: k for k, v in enumerate(used)}
+        fresh = [min(ids, key=lambda i: last.get(i, -1))]
+    st, ret = learned.get('stats') or {}, learned.get('retired') or {}
+    return thompson(fresh, st.get('knob:moment') or {}, r, ret.get('knob:moment') or ())
 
 
 # 2026-12-19, fourier.reveal: "never repeat a subject within 60 days" (the 12-18 audit: reused subjects fell from 1,346
@@ -615,7 +642,7 @@ SPEAKS = {'tripintro', 'lowpoly', 'zd', 'blox', 'mind', 'spirit'}   # mind: its 
 # 2026-12-19: styles that make their own sound, whatever their target says. stare is ALWAYS instrumental (its renderer
 # mixes the stems itself, drums held low until the switch: the page's stare winner sat on a calm continuous sound, its
 # losers had a rap vocal under "hold still"), so the vocals/instrumental dice below never touch it.
-OWN_SOUND = {'stare', 'lyricworld', 'kickgame'}   # kickgame: its mix is the game (muffled between kicks)   # lyricworld (2026-12-19): the words on screen are the sung ones, so the vocal always stays in
+OWN_SOUND = {'stare', 'lyricworld', 'kickgame', 'punch_her', 'punch_him', 'punch_date', 'punch_college'}   # kickgame: its mix is the game (muffled between kicks)   # lyricworld (2026-12-19): the words on screen are the sung ones, so the vocal always stays in
 # Styles whose on-screen wording turns with each video instead of being learned: the renderer gets CQ_TURN (how many
 # videos of the style the account has made, tonight's included) and takes the next line of its bank, so a headline
 # comes round again only after every other one has been out (hue's question and payoff, stare's instruction).
@@ -646,7 +673,7 @@ def instrumental(out, song_dir):
 
 # Styles that already put the song on screen at the end (or all through): end_credit leaves them alone.
 # stare (2026-12-19): the card's band (y 36-56 %) would sit on the dot for the last 2.2 s, right where the afterimage is.
-OWN_CREDIT = {'spirit', 'holo', 'kickgame', 'memorytake', 'mind', 'fight', 'lyricworld', 'onetake', 'notes', 'notes_her', 'notes_him', 'notes_date', 'notes_college', 'blox', 'feel', 'bassspot', 'memory', 'lowpoly', 'cs', 'breakdown', 'cutout', 'lyric', 'type', 'mv', 'stare', 'hue'}   # hue (Dylan 2026-12-19): the card covered its payoff   # notes pages (Dylan 2026-12-19): no song card at the end, "too much ... doesn't look like the actual content"
+OWN_CREDIT = {'punch_her', 'punch_him', 'punch_date', 'punch_college', 'spirit', 'holo', 'kickgame', 'memorytake', 'mind', 'fight', 'lyricworld', 'onetake', 'notes', 'notes_her', 'notes_him', 'notes_date', 'notes_college', 'blox', 'feel', 'bassspot', 'memory', 'lowpoly', 'cs', 'breakdown', 'cutout', 'lyric', 'type', 'mv', 'stare', 'hue'}   # hue (Dylan 2026-12-19): the card covered its payoff   # notes pages (Dylan 2026-12-19): no song card at the end, "too much ... doesn't look like the actual content"
 
 
 def end_credit(out, song_dir, seed, forced=None):
@@ -835,6 +862,7 @@ def run_target(t):
         if not any(os.path.exists(os.path.join(sd, 'master' + e)) for e in ('.wav', '.flac', '.ogg')): continue
         if style in NEEDS_PROJECT and not os.path.exists(os.path.join(sd, 'project_hits.json')): continue
         if style == 'sides' and not sides_ok(sd): print('   skip %s for sides: no stretch where the drums and the bass both play for a whole game' % slug); continue
+        if style in PUNCH and not punch_moments(style, slug): continue      # only songs with a line written up for this page
         if style == 'breakdown' and not breakdown_ok(sd): print('   skip %s for breakdown: no stretch where the drums and the bass both play alone' % slug); continue
         lv = levels(sd)
         sure = stretches(song, t.get('join', 0), sync=_sync.sections_ok(sd)); every = dict(sure)     # lyrics only where they measure as in sync
@@ -892,6 +920,7 @@ def run_target(t):
             if c not in picked and per_song.get(c[0], 0) < lap: picked.append(c); per_song[c[0]] = per_song.get(c[0], 0) + 1
     jobs, meta, tonight = [], [], []
     tonight_knobs = []                                        # every knob set tonight, for `cap:`
+    tonight_moments = []                                      # punch styles: the lines picked tonight
     sib_scenes = sibling_scenes(camp, today) if SUBJECT.get(style) == 'scene' else []   # scenes a linked ASCII page just showed
     shown = os.path.join(cdir, 'shown.json')                 # footage shown before recipes kept the record (filled once by hand, from the posted videos)
     past_shown = json.load(open(shown)) if os.path.exists(shown) else []
@@ -916,6 +945,10 @@ def run_target(t):
         if kn is None: continue                                 # nothing fresh left tonight: one video fewer, not a repeat
         if style == 'math': kn = own_fresh(menu, kn, rec.get('nightly', []) + [dict(style='math', knobs=k) for k in tonight_knobs], L, random.Random(seed + 3))
         if style in BANKED: kn = dict(kn, **{sub: fresh_line(style, recent, random.Random(seed + 3))})
+        if style in PUNCH:                                        # the line is the subject: one of this song's, fresh on the page (punch_moment)
+            past_m = [(e.get('knobs') or {}).get('moment') for e in rec.get('nightly', []) if e.get('style') == style]
+            kn = {k: v for k, v in kn.items() if k not in ('moment', 'setup')}
+            kn['moment'] = punch_moment(style, slug, past_m + tonight_moments, L, random.Random(seed + 5)); tonight_moments.append(kn['moment'])
         kn = dict(kn, **mix_for(t.get('mix'), len(jobs), L, random.Random(seed + 4), sub, recent, tonight))   # the night's fixed share of a knob (nightly.yaml `mix:`)
         if style == 'sides':                                     # pick a side: each page only ever draws in its own skins (studio/sideskins/ CAMPAIGN)
             own = sides_skins(t['campaign'])
@@ -995,7 +1028,8 @@ def run_target(t):
             rec.setdefault('offers', {}).setdefault(style, {})[name] = list(opts)
         for name, w in (r.get('weights') or {}).items():                  # the renderer's own odds, latest wins (choose() starts from them)
             rec.setdefault('odds', {}).setdefault(style, {})[name] = w
-        rec.setdefault('nightly', []).append(dict(date=today, creative=cr, file=os.path.basename(out), song=slug, section=sid, style=style, seed=job[2], window=list(job[4]), plan=lane(t, r.get('plan'), kn), knobs=kn, chosen=how, playing=playing(LV.get(slug, {}), job[4]), lyrics_proven=bool(job[6]), **({'series': r['series']} if r.get('series') else {}), **_used.of_recipe(r))); done.add(cr)
+        win_rec = [(r.get('plan') or {})['t0'], (r.get('plan') or {})['t1']] if style in PUNCH and (r.get('plan') or {}).get('t0') is not None else list(job[4])   # a punch video cuts its own window
+        rec.setdefault('nightly', []).append(dict(date=today, creative=cr, file=os.path.basename(out), song=slug, section=sid, style=style, seed=job[2], window=win_rec, plan=lane(t, r.get('plan'), kn), knobs=kn, chosen=how, playing=playing(LV.get(slug, {}), job[4]), lyrics_proven=bool(job[6]), **({'series': r['series']} if r.get('series') else {}), **_used.of_recipe(r))); done.add(cr)
     if not a.no_ingest:
         for cr in sorted(done):
             rep = os.path.join(REPO, 'work', 'ingest-%s-%s.json' % (camp, cr)); os.makedirs(os.path.dirname(rep), exist_ok=True)

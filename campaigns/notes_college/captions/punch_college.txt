@@ -1,0 +1,19 @@
+# @dining.hall.philosopher, the song-as-punchline videos (style punch_college, studio/punchline_video.py). The caption opens on the setup
+# on the card (src/cli.py TEXT_CARD_STYLES); this is the rest: the song credit and three or four real hashtags. No asks.
+---
+🎧 {name} – @close__quarters #collegelife #relatable #lyrics
+
+---
+🎧 {name} – @close__quarters #dormlife #songlyrics #relatable
+
+---
+🎧 {name} – @close__quarters #collegehumor #collegelife #lyrics
+
+---
+🎧 {name} – @close__quarters #relatable #finalsweek #songlyrics
+
+---
+🎧 {name} – @close__quarters #collegelife #dormlife #relatable #lyrics
+
+---
+🎧 {name} – @close__quarters #collegehumor #relatable #rap

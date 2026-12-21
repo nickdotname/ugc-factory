@@ -102,7 +102,7 @@ def test_the_length_is_kept_one_beat_7s_two_beats_9s():
 def test_nightly_retires_the_old_text_cards():
     import yaml
     cfg = yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))
-    by = {t["campaign"]: t.get("retire") or {} for t in cfg["targets"] if t.get("campaign") in PAGES}
+    by = {t["campaign"]: t.get("retire") or {} for t in cfg["targets"] if t.get("campaign") in PAGES and str(t.get("style", "")).startswith("notes")}   # not the punch_* targets on the same pages
     assert set(by) == set(PAGES)
     for slug, retire in by.items():
         assert "beat" in retire.get("reveal", []) and "remotion" in retire.get("engine", []), slug
