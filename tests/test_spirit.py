@@ -131,3 +131,56 @@ def test_duo_names():
     src = _rd('studio', 'spirit', 'scripts.py')
     assert not re.search(r"'[^'\n]*\b(Red|Blue)\b[^'\n]*'", src.split('\n', 3)[-1])
     assert 'Dylan' in src and 'Nick' in src
+
+
+def test_beings_and_places():
+    """Dylan 2026-12-21: "the spirit should be different. Sometimes it should be a mushroom in the woods etc." Two knobs,
+    `being` and `place`, each option built in spirit.html, with its own words for the scripts, voices and light colours."""
+    v = _load('spirit_video', 'studio', 'spirit_video.py')
+    S = _load('spirit_scripts', 'studio', 'spirit', 'scripts.py')
+    h = _rd('studio', 'animkit', 'skills', 'sims', 'spirit.html')
+    assert len(v.BEINGS) >= 5 and len(v.PLACES) >= 5 and 'face' in v.BEINGS and 'room' in v.PLACES
+    body = lambda name, section: re.search(r'^const %s = \{(.*?)^\};' % section, h, re.M | re.S).group(1)
+    for b in v.BEINGS: assert re.search(r'^  %s\(\) \{' % b, body('x', 'BEINGS'), re.M), b
+    for p in v.PLACES: assert re.search(r'^  %s\(\) \{' % p, body('x', 'PLACES'), re.M), p
+    hues = body('x', 'HUES')
+    for b in v.BEINGS:
+        assert set(v.BEING_VOICES[b]) <= set(v.SPIRIT_VOICES), b
+        assert all(re.search(r'^  %s: \{' % c, hues, re.M) for c in v.HUES[b]), b
+        assert b in v.SPIRIT_FX and b in S.BEING_WORDS
+        w = v.PAIRS[b]
+        assert len(w) == len(v.PLACES) and all(x > 0 for x in w), b          # any pair can happen
+    best = {b: v.PLACES[max(range(len(v.PLACES)), key=lambda i: v.PAIRS[b][i])] for b in v.BEINGS}
+    assert best['mushroom'] == 'forest' and best['cactus'] == 'desert' and best['frog'] == 'lake' and best['moon'] in ('rooftop', 'beach', 'desert')
+    assert set(S.PLACE_WORDS) == set(v.PLACES)
+    for voice, (kokoro, speed) in v.SPIRIT_VOICES.items():
+        assert re.match(r'^[ab][fm]_[a-z]+$', kokoro) and 0.8 <= speed <= 1.0
+        assert kokoro not in v.VOICES.values()                                 # never one of the duo's voices
+    src = _rd('studio', 'spirit_video.py')
+    assert "K.pick('being'" in src and "K.pick('place'" in src and 'weights=list(PAIRS' in src
+    assert "'being', 'place'" in re.search(r"'spirit': \[[^\]]*\]", _rd('scripts', 'dash_data.py')).group(0)
+    low = h.lower()
+    assert '.glb' not in low and '.gltf' not in low and '.obj' not in low and '.fbx' not in low and 'http' not in low.replace('http-equiv', '')
+
+
+def test_tokens_resolve_everywhere():
+    S = _load('spirit_scripts', 'studio', 'spirit', 'scripts.py')
+    v = _load('spirit_video', 'studio', 'spirit_video.py')
+    used = set()
+    for key, s in S.SCRIPTS.items():
+        for _w, text, _m in s['lines']: used |= set(re.findall(r'\{(\w+)\}', text))
+        for b in v.BEINGS:
+            for p in v.PLACES:
+                f = S.fill(s, b, p)
+                assert len(f['lines']) == len(s['lines']) and f['turn'] == s['turn']
+                for _w, text, _m in f['lines']:
+                    assert '{' not in text and '}' not in text, (key, b, p, text)
+                    assert not BAD.search(text), (key, b, p, text)
+                    assert not re.search(r'\b(Red|Blue)\b', text), (key, text)
+    assert used <= set(S.TOKENS) and {'me', 'seat'} <= used
+    for words in list(S.BEING_WORDS.values()) + list(S.PLACE_WORDS.values()):
+        assert all(isinstance(x, str) and x and not BAD.search(x) for x in words.values())
+    assert set(k for w in S.BEING_WORDS.values() for k in w) | set(k for w in S.PLACE_WORDS.values() for k in w) == set(S.TOKENS)
+    # the room-only words are gone from the bank: the lines work anywhere
+    src = _rd('studio', 'spirit', 'scripts.py')
+    assert not re.search(r"'[^'\n]*\b(couch|wall|living room|apartment)\b[^'\n]*'", src.split('SCRIPTS = {', 1)[1].split('WHO = ')[0])

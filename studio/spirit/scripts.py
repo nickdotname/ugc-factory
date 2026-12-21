@@ -1,5 +1,7 @@
-"""The spirit conversations (style `spirit`, @psychedelic.station). Dylan (red Santa hat) and Nick (blue elf hat) on their couch,
-a huge spirit face in the room. Each script has a setup, a turn and a callback ending that re-reads the opening.
+"""The spirit conversations (style `spirit`, @psychedelic.station). Dylan (red Santa hat) and Nick (blue elf hat) at night,
+talking with a spirit (a fur face, a mushroom, an old tree, the moon, ...) wherever they are (their living room, a forest,
+the desert, ...). The few words that depend on what the spirit is or where they sit are tokens ({me}, {bits}, {seat},
+{place}, {in_place}, {in_here}, {flood}) that fill() fills for the video's `being` and `place`. Each script has a setup, a turn and a callback ending that re-reads the opening.
 Funny and kind: no drug instructions, no amounts, nothing that makes harm look good (tests/test_spirit.py checks words).
 
 A line is (who, text, mood). who: RED, BLUE, SPIRIT. mood (the face): calm, warm, smile, smirk, wow, sad, think, laugh.
@@ -9,7 +11,7 @@ A line that starts with '...' gets a longer pause before it (the comic beat); th
 SCRIPTS = {
     'ficus': dict(title='The Ficus', turn=13, lines=[
         ('SPIRIT', 'Hello, Dylan.', 'warm'),
-        ('RED', 'Nick. Nick. There is a face. In the wall.', 'wow'),
+        ('RED', 'Nick. Nick. That {me} just said my name.', 'wow'),
         ('BLUE', "I see it. I see it. Don't make eye contact.", 'wow'),
         ('SPIRIT', 'Too late. I have very large eyes.', 'smile'),
         ('RED', 'Are you... a god?', 'think'),
@@ -67,11 +69,11 @@ SCRIPTS = {
         ('SPIRIT', "...Ten. I'm in the group chat.", 'smirk'),
     ]),
     'moon': dict(title='The Moon', turn=10, lines=[
-        ('BLUE', 'Dylan. Dylan. The wall has a face.', 'wow'),
+        ('BLUE', 'Dylan. Dylan. The {me} is talking.', 'wow'),
         ('RED', "I know. We've been talking. This is my friend.", 'smile'),
         ('SPIRIT', 'Hello, Nick. I like your hat.', 'warm'),
-        ('BLUE', 'Thank you. You have... so much hair.', 'wow'),
-        ('SPIRIT', 'Forty thousand strands. Each one a memory. This one is a very good soup.', 'smile'),
+        ('BLUE', 'Thank you. You have... so many {bits}.', 'wow'),
+        ('SPIRIT', 'Forty thousand {bits}. Each one a memory. This one is a very good soup.', 'smile'),
         ('RED', 'Can I ask you anything?', 'think'),
         ('SPIRIT', 'Anything.', 'warm'),
         ('RED', 'Why does the moon follow the car?', 'think'),
@@ -88,9 +90,9 @@ SCRIPTS = {
         ('RED', 'Anything. Ask us anything.', 'wow'),
         ('SPIRIT', 'Why are you wearing those hats?', 'think'),
         ('BLUE', "It's December.", 'smile'),
-        ('SPIRIT', "It's been December in this room for a very long time.", 'think'),
+        ('SPIRIT', "It's been December {in_place} for a very long time.", 'think'),
         ('RED', 'How long?', 'wow'),
-        ('SPIRIT', 'Since you put the hats on. Time is different in here.', 'calm'),
+        ('SPIRIT', 'Since you put the hats on. Time is different {in_here}.', 'calm'),
         ('BLUE', 'Wait. Is he Santa? Am I an elf?', 'wow'),
         ('SPIRIT', "You tell me. You've been carrying his snacks all night.", 'smirk'),
         ('BLUE', '...I have been carrying his snacks.', 'sad'),
@@ -154,7 +156,7 @@ SCRIPTS = {
         ('RED', 'Do you want one?', 'think'),
         ('SPIRIT', '...A nice thing? For me?', 'wow'),
         ('BLUE', 'You have really nice eyes.', 'smile'),
-        ('SPIRIT', "...I'm going to cry. I'm going to flood your apartment.", 'sad'),
+        ('SPIRIT', "...I'm going to cry. I'm going to flood {flood}.", 'sad'),
     ]),
     'time': dict(title='What Time Is It', turn=9, lines=[
         ('RED', 'Spirit. What time is it?', 'think'),
@@ -163,7 +165,7 @@ SCRIPTS = {
         ('SPIRIT', 'The river says... eleven forty.', 'think'),
         ('BLUE', "It's been eleven forty for like an hour.", 'wow'),
         ('SPIRIT', 'Yes. The river is slow tonight.', 'smirk'),
-        ('RED', "I feel like we've been on this couch for a thousand years.", 'sad'),
+        ('RED', "I feel like we've been on this {seat} for a thousand years.", 'sad'),
         ('SPIRIT', 'Twenty minutes. I counted.', 'warm'),
         ('BLUE', 'Can you make it go faster?', 'think'),
         ('SPIRIT', "No. But I can keep you company while it doesn't.", 'warm'),
@@ -202,15 +204,15 @@ SCRIPTS = {
         ('SPIRIT', 'Sit down more.', 'smirk'),
         ('BLUE', "Okay. So everything is math. Atoms, music, the way pinecones spiral. It's all numbers.", 'wow'),
         ('RED', "And it doesn't care if anyone's watching. Two plus two is four even when nobody's home.", 'think'),
-        ('SPIRIT', 'True. Math was here before the couch. Before the building. Before the dinosaurs.', 'calm'),
+        ('SPIRIT', 'True. Math was here before the {seat}. Before the {place}. Before the dinosaurs.', 'calm'),
         ('BLUE', 'So math is god.', 'wow'),
         ('SPIRIT', 'Then what am I?', 'think'),
-        ('RED', '...A really big face?', 'think'),
+        ('RED', '...A really big {me}?', 'think'),
         ('SPIRIT', "I'm a priest. Candles, humming, a big voice. All ritual, no revelation. I don't write the rules. I just read them out loud.", 'smirk'),
         ('BLUE', 'Wait. Then who wrote the rules?', 'wow'),
         ('SPIRIT', "Nobody wrote them. That's the wild part. They were just true.", 'calm'),
         ('RED', "That's kind of lonely.", 'sad'),
-        ('SPIRIT', "Is it? You two found some of them. On a couch. On a Tuesday. That's the universe reading itself.", 'warm'),
+        ('SPIRIT', "Is it? You two found some of them. On a {seat}. On a Tuesday. That's the universe reading itself.", 'warm'),
         ('BLUE', "Dude. We're the universe reading itself.", 'wow'),
         ('RED', "Then why can't I do my taxes?", 'sad'),
         ('SPIRIT', '...Even god has limits, Dylan.', 'laugh'),
@@ -230,9 +232,9 @@ SCRIPTS = {
         ('RED', "That's not an answer.", 'sad'),
         ('SPIRIT', "It's the best one anyone has. Nobody has a test that tells the two apart. Not yet.", 'calm'),
         ('BLUE', 'So we just... don\'t know?', 'sad'),
-        ('SPIRIT', "You get to not know together. On a very comfortable couch. That's most of philosophy.", 'warm'),
+        ('SPIRIT', "You get to not know together. On a very comfortable {seat}. That's most of philosophy.", 'warm'),
         ('RED', 'Okay, but between us. Filter or generator?', 'smirk'),
-        ('SPIRIT', "I'm a giant face in your wall, Dylan. Choose your evidence carefully.", 'laugh'),
+        ('SPIRIT', "I'm a giant talking {me}, Dylan. Choose your evidence carefully.", 'laugh'),
     ]),
     'precision': dict(title='Low Precision', turn=12, lines=[
         ('SPIRIT', 'Before we start, I should warn you. My precision is very low tonight.', 'calm'),
@@ -241,7 +243,7 @@ SCRIPTS = {
         ('RED', 'Is that bad?', 'sad'),
         ('SPIRIT', 'Carhart-Harris and Friston would say it lets new things in. Less guessing from the top. More listening from the bottom.', 'think'),
         ('BLUE', 'So you believe nothing?', 'wow'),
-        ('SPIRIT', 'I believe things. Just not hard. For example, I used to believe I was a wall.', 'calm'),
+        ('SPIRIT', 'I believe things. Just not hard. For example, I used to believe I was a {me}.', 'calm'),
         ('RED', 'And now?', 'think'),
         ('SPIRIT', '...Now I think I might be a very old carpet.', 'smirk'),
         ('BLUE', "That's not better.", 'laugh'),
@@ -258,7 +260,7 @@ SCRIPTS = {
         ('BLUE', "Not you. The universe. It's all math, and math doesn't care. It's a cold god.", 'think'),
         ('SPIRIT', '...Cold?', 'sad'),
         ('BLUE', 'No commandments. No mercy. Just rules, running.', 'think'),
-        ('SPIRIT', 'I have been floating in this living room for three hours making sure you drink water.', 'sad'),
+        ('SPIRIT', 'I have been {in_place} for three hours making sure you drink water.', 'sad'),
         ('RED', "He's got a point, Nick.", 'smile'),
         ('BLUE', "I don't mean you. I mean the stuff under everything. Gravity doesn't love you.", 'think'),
         ('SPIRIT', 'Gravity holds you to the ground every single second and never asks for anything back.', 'calm'),
@@ -296,6 +298,34 @@ SCRIPTS = {
 
 WHO = ('RED', 'BLUE', 'SPIRIT')
 MOODS = ('calm', 'warm', 'smile', 'smirk', 'wow', 'sad', 'think', 'laugh')
+
+
+# the words each being and place put into the lines
+BEING_WORDS = {
+    'face':     dict(me='face', bits='strands'),
+    'mushroom': dict(me='mushroom', bits='spores'),
+    'tree':     dict(me='tree', bits='leaves'),
+    'moon':     dict(me='moon', bits='craters'),
+    'cactus':   dict(me='cactus', bits='spines'),
+    'jelly':    dict(me='jellyfish', bits='tentacles'),
+    'frog':     dict(me='frog', bits='spots'),
+}
+PLACE_WORDS = {
+    'room':    dict(seat='couch', place='building', in_place='in this living room', in_here='in here', flood='your apartment'),
+    'forest':  dict(seat='log', place='forest', in_place='in this forest', in_here='out here', flood='the whole forest'),
+    'desert':  dict(seat='log', place='desert', in_place='in this desert', in_here='out here', flood='the whole desert'),
+    'rooftop': dict(seat='couch', place='building', in_place='on this roof', in_here='up here', flood='the whole roof'),
+    'lake':    dict(seat='dock', place='lake', in_place='over this lake', in_here='out here', flood='the lake. Again'),
+    'cave':    dict(seat='rock', place='cave', in_place='in this cave', in_here='in here', flood='the whole cave'),
+    'beach':   dict(seat='log', place='beach', in_place='on this beach', in_here='out here', flood='the ocean'),
+}
+TOKENS = ('me', 'bits', 'seat', 'place', 'in_place', 'in_here', 'flood')
+
+
+def fill(script, being='face', place='room'):
+    """The script with its tokens filled for this being and place (a copy; the bank is not changed)."""
+    words = dict(BEING_WORDS.get(being, BEING_WORDS['face']), **PLACE_WORDS.get(place, PLACE_WORDS['room']))
+    return dict(script, lines=[(w, t.format(**words), m) for w, t, m in script['lines']])
 
 
 def spoken(text):

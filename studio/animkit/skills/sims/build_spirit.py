@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The spirit conversation (spirit.html, style `spirit`, psychedelic.station, 2026-12-20): the duo on their couch at night
-talking with a huge hallucinated spirit face. The sims kit is not copied: it is taken out of trip.html (between its STYLE
+talking with a spirit (knobs being, place: spirit_video.py). The sims kit is not copied: it is taken out of trip.html (between its STYLE
 KIT banners, as build_mind.py does) and put into spirit.html at /*@@SIMS_KIT@@*/, so every trip page runs the same kit.
 
     python build_spirit.py <spec.json> [--snap 1.5,8,20]       (studio/spirit_video.py writes the spec)"""
@@ -9,7 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / 'kit'))
 
-DEFAULTS = dict(dur=60.0, lines=[], shots=[], title='', credit='', end=0.0, hue='jade', paper='teal', seed=1, lead='red')
+DEFAULTS = dict(dur=60.0, lines=[], shots=[], title='', credit='', end=0.0, hue='jade', paper='teal', seed=1, lead='red', being='face', place='room')
 MARK = '/*@@SIMS_KIT@@*/'
 
 
