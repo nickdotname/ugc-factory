@@ -150,9 +150,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-48435561-971d-41c2-825d-984be040b627",
           "last_error": null,
           "scheduled_for": "2026-12-23T19:50:00-05:00"
         }
@@ -161,7 +161,7 @@
         "instagram": "take Hair of the Dog apart and put it back together in 20 seconds\nHair of the Dog – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Hair of the Dog — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
