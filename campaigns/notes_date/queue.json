@@ -93,16 +93,16 @@
         {
           "account": "date_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2559d5b5-b5c5-4cfe-835e-a417252ebdb1",
           "last_error": null,
           "scheduled_for": "2026-12-22T12:04:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
