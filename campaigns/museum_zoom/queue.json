@@ -529,16 +529,16 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-38b3d5be-96b9-4932-a82c-93e332340cb0",
           "last_error": null,
           "scheduled_for": "2026-12-21T12:12:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
