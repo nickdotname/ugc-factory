@@ -308,6 +308,18 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "lead": [
+    "train7",
+    "coffee",
+    "busker",
+    "dominoes",
+    "pizza",
+    "coney",
+    "steamstack",
+    "halal",
+    "ferry",
+    "laundromat"
    ]
   }
  },
@@ -3142,6 +3154,211 @@
    },
    "lyrics_proven": true,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_nycroute_760126.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "nycroute",
+   "seed": 760126,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": {
+    "t0": 0.42,
+    "t1": 7.42
+   },
+   "knobs": {
+    "skill": "map-route",
+    "area": "east-village",
+    "place": "Tompkins Square Park",
+    "hook": "your walk to {d}",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_postcard_470606.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "postcard",
+   "seed": 470606,
+   "window": [
+    22.92,
+    36.03
+   ],
+   "plan": {
+    "caption": "how new york must feel at night...",
+    "moments": [
+     "ferry",
+     "halal",
+     "laundromat",
+     "pizza",
+     "coney"
+    ],
+    "shots": [
+     {
+      "moment": "ferry",
+      "turn": 0,
+      "variant": {
+       "time": "dusk",
+       "cam": "deck"
+      }
+     },
+     {
+      "moment": "halal",
+      "turn": 0,
+      "variant": {
+       "weather": "dry",
+       "canopy": "yellow",
+       "people": 2,
+       "cam": "line"
+      }
+     },
+     {
+      "moment": "laundromat",
+      "turn": 0,
+      "variant": {
+       "walls": "mint",
+       "people": 2,
+       "cam": "door"
+      }
+     },
+     {
+      "moment": "pizza",
+      "turn": 0,
+      "variant": {
+       "cam": "counter"
+      }
+     },
+     {
+      "moment": "coney",
+      "turn": 0,
+      "variant": {
+       "time": "golden",
+       "cam": "rail"
+      }
+     }
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "format": "postcard",
+    "lead": "ferry",
+    "shots": 5,
+    "line": "how new york must feel at night...",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.34,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_postcard_752487.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "postcard",
+   "seed": 752487,
+   "window": [
+    149.34,
+    172.11
+   ],
+   "plan": {
+    "caption": "how nyc must feel like...",
+    "moments": [
+     "halal",
+     "dominoes",
+     "pizza",
+     "train7",
+     "coney"
+    ],
+    "shots": [
+     {
+      "moment": "halal",
+      "turn": 1,
+      "variant": {
+       "weather": "rain",
+       "canopy": "blue",
+       "people": 1,
+       "cam": "corner"
+      }
+     },
+     {
+      "moment": "dominoes",
+      "turn": 6,
+      "variant": {
+       "time": "dusk",
+       "cam": "door"
+      }
+     },
+     {
+      "moment": "pizza",
+      "turn": 1,
+      "variant": {
+       "cam": "side"
+      }
+     },
+     {
+      "moment": "train7",
+      "turn": 7,
+      "variant": {
+       "time": "day",
+       "cam": "across"
+      }
+     },
+     {
+      "moment": "coney",
+      "turn": 1,
+      "variant": {
+       "time": "day",
+       "cam": "along"
+      }
+     }
+    ]
+   },
+   "knobs": {
+    "format": "postcard",
+    "lead": "halal",
+    "shots": 5,
+    "line": "how nyc must feel like...",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.66,
+    "bass": 0.32,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -3409,6 +3626,18 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "lead": [
+    "train7",
+    "coffee",
+    "busker",
+    "dominoes",
+    "pizza",
+    "coney",
+    "steamstack",
+    "halal",
+    "ferry",
+    "laundromat"
    ]
   }
  }
