@@ -33,6 +33,8 @@ Back to [[README]]. Source of truth: `accounts.yaml` (channels) and `campaigns/*
 `clubs` is the Clubs app's own campaign: blocked from every Close Quarters account. `knick_creates_*` are
 Nick's older Buffer channels (not Close Quarters).
 
+**2026-12-21 winners review** ([[reviews/2026-12-21-winners]]): no page's daily count changed (petri 13, illusions 12, tiny.code 9, eye.trick 6). Built and paused: `cane` for digital.petri.dish, `hollow` and `spinodd` for rotation.illusions.
+
 **2026-12-17 experiments** ([[reviews/2026-12-17-experiments]]): one more a day of each winning format: ascii.terminal.dreams 9 (cover_ascii 7), digital.petri.dish 10 (satisfy 5), physics.bounce.lab 12 (stopit 3), eye.trick.lab 6 (hue 3), nostalgia.hub.vhs 4 (dream 2) + fact reels.
 
 **2026-12-14 audit** ([[reviews/2026-12-14]]): digital.petri.dish 6 a day (satisfy 4 + turing 1 + ebru 1; ferro and alife off),

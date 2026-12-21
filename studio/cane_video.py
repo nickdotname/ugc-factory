@@ -101,7 +101,7 @@ def picture(roll, C, u):
                 p.poly(q([(-.15, .03), (.17, .03), (.1, -.09), (-.09, -.09)]), C[1]); p.poly(q([(.0, .06), (.0, .33), (.15, .06)]), C[4]); p.poly(q([(-.03, .06), (-.03, .27), (-.13, .06)]), C[6])
     elif roll == 'eye':                                            # it looks left, right, blinks, and the iris breathes
         gaze = 0.17 * (smooth((u - .08) / .08) * -1 + 2 * smooth((u - .28) / .1) - smooth((u - .5) / .08))
-        lid = 1 - 0.97 * max(max(0, 1 - abs(u - k) / 0.045) for k in (0.62, 0.74, 0.97 if u > .9 else 0.62)); up = 0.03 * math.sin(T * 2 * u)
+        lid = 1 - 0.97 * max(max(0, 1 - abs(u - k) / 0.045) for k in (0.62, 0.74, 0.92)); up = 0.03 * math.sin(T * 2 * u)
         for k in range(14):                                        # lashes, as rays
             a = T * k / 14 + 0.1 * math.sin(T * u); p.poly(petal(0.62 * math.cos(a), 0.5 * math.sin(a), a, 0.3, 0.05), C[1 if k % 2 else 5], 0.004)
         t = np.linspace(0, np.pi, 50); open_ = 0.44 * max(0.03, lid); shp = np.r_[np.stack([-0.72 * np.cos(t), open_ * np.sin(t) ** 0.9], 1), np.stack([0.72 * np.cos(t), -open_ * 0.92 * np.sin(t) ** 0.9], 1)]

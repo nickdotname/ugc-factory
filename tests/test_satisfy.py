@@ -84,9 +84,10 @@ class Stub:
         self.kick = np.zeros(self.n); self.bass = np.full(self.n, 0.5)
 
 
-@pytest.mark.parametrize('disturb', ['scoop', 'swirl', 'pour'])
-def test_groove_heals_to_its_first_state_by_the_last_frame(SV, monkeypatch, disturb):
-    monkeypatch.setenv('CQ_KNOBS', '{"disturb": "%s", "material": "foam", "bar": "comb"}' % disturb)
+@pytest.mark.parametrize('disturb, pattern, acts', [('scoop', 'rings', 'one'), ('swirl', 'rings', 'one'), ('pour', 'rings', 'one'),
+                                                    ('stamp', 'petals', 'two'), ('poke', 'star', 'one'), ('scoop', 'petals', 'two')])
+def test_groove_heals_to_its_first_state_by_the_last_frame(SV, monkeypatch, disturb, pattern, acts):
+    monkeypatch.setenv('CQ_KNOBS', '{"disturb": "%s", "material": "lava", "bar": "comb", "pattern": "%s", "acts": "%s"}' % (disturb, pattern, acts))
     import knobs; importlib.reload(knobs); SV.K = knobs
     import random
     v = Stub(SV)
@@ -94,6 +95,7 @@ def test_groove_heals_to_its_first_state_by_the_last_frame(SV, monkeypatch, dist
     turn_frames = g.rev / 2 * SV.FPS
     assert abs(v.n / turn_frames - round(v.n / turn_frames)) < 0.02         # whole (half) turns: the loop closes
     assert 8.0 <= v.n / SV.FPS <= 16.6
+    assert (g.act2 is not None) == (acts == 'two') and knobs.CHOSEN['acts'] == acts     # the tool comes back once, and it is recorded as made
     g.step_to(int((g.tb + 0.6) * SV.FPS))
     assert np.abs(g.h - g.prof2).max() > 5                          # something happened
     g.step_to(v.n - 1)
@@ -101,6 +103,13 @@ def test_groove_heals_to_its_first_state_by_the_last_frame(SV, monkeypatch, dist
     # the tool is entering at both ends at the same place: the end runs into frame 0
     a, _ = g.tool_at(0.0); b, _ = g.tool_at(v.n / SV.FPS)
     assert a is not None and b is not None and math.hypot(a[0] - b[0], a[1] - b[1]) < 1.0
+
+
+def test_every_material_has_odds_and_a_stamp_reads_as_a_shape(SV):
+    assert set(SV.MATERIAL_ODDS) == set(SV.MATERIALS) and SV.MATERIAL_ODDS['black'] == 0
+    for name in SV.STAMPS:
+        d = SV.stamp_sdf(name); inside = (d < 0).mean()
+        assert 0.15 < inside < 0.75 and d[0, 0] > 0 and d[-1, -1] > 0, name      # a shape, clear of its box's corners
 
 
 def test_sisyphus_lands_a_petal_on_every_beat(SV):

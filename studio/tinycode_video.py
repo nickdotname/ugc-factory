@@ -234,6 +234,27 @@ for _ in range(7):
     u, v, s = u * q, v * q, s * q
 C = .13 * log(s) + .06 * t
 F = exp(-9*abs(v) / s**.7) + .3*k""",
+    # ... and two that end as something with a name (the scout's note of 2026-12-21: abstract loops stay small, a result people
+    # recognise travels): a night city that goes up block by block, and a sun coming up out of the sea.
+    'city': """g = linspace(0, 1, 960)
+u, v = meshgrid(g, 1 - g)
+b = u * 12 // 1
+h = .2 + .65 * (sin(b*9) * 99 % 1)
+h *= clip(1.4*t - b/5, 0, 1) ** .4
+w = sin(u*48//1*9+v*32//1*7)*99%1
+q = (u*48%1 > .4) * (v*32%1 > .45)
+F = (v < h) * (.07 + q*(w > .6-.3*k))
+F = F + (v >= h) * .5 * (1 - v) ** 2
+C = .8 + .07*w - .45*(v >= h)""",
+    'sunrise': """g = linspace(-1, 1, 1000)
+u, v = meshgrid(g, -g)
+s = .95 * clip(t / 5, 0, 1)**.7 - .5
+y = abs(v)
+x = u + (v<0)*.05*sin(9/(.1+y)+5*t)
+d = hypot(x, y - s)
+F = 1.1*(d < .4) + .8*exp(-2.5*d)
+F = F * (1 - .4*(v<0)) + .06 + .1*k
+C = .22 * tanh(2 * d) + .1 * y""",
     'planet': """g = linspace(-1.1, 1.1, 1000)
 u, v = meshgrid(g, g)
 z = sqrt(clip(1 - u*u - v*v, 0, 1))
@@ -268,7 +289,7 @@ class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
         r = random.Random(seed)
-        self.prog = K.pick('program', sorted(PROGRAMS), r, weights=[2 if p in ('tunnel', 'rose', 'metaballs', 'plasma', 'attractor', 'tiles', 'seeds', 'julia', 'voronoi', 'kaleido', 'flow', 'sort', 'heart', 'mandelbrot', 'lace', 'planet', 'truchet') else 1 for p in sorted(PROGRAMS)])   # the dense, fast ones x2 (review 2026-11-26); the satisfying two x2 (2026-12-02)
+        self.prog = K.pick('program', sorted(PROGRAMS), r, weights=[2 if p in ('tunnel', 'rose', 'metaballs', 'plasma', 'attractor', 'tiles', 'seeds', 'julia', 'voronoi', 'kaleido', 'flow', 'sort', 'heart', 'mandelbrot', 'lace', 'planet', 'truchet', 'city', 'sunrise') else 1 for p in sorted(PROGRAMS)])   # the dense, fast ones x2 (review 2026-11-26); the satisfying two x2 (2026-12-02)
         self.pal = K.pick('palette', sorted(PALETTES), r)
         self.glow = float(K.pick('glow', [0.6, 1.0, 1.5], r))
         self.trail = float(K.pick('trail', [0.0, 0.55, 0.8], r, weights=[1, 2, 1]))
@@ -296,7 +317,7 @@ class Video:
         self.land = min(kicks[0] if kicks else beats[0] if beats else int(done), max(0, n - 1))
         # 'live' (2026-12-21): the picture runs from frame 0 while the program types itself in over the first second. The page
         # is skipped more than any other winner (57-60% against petri's 33%), and frame 0 was an empty box; the page's
-        # bauhaus clips, which open on the running picture, are skipped 50-54% (n=4, a hint).
+        # bauhaus clips, which open on the running picture, are skipped 50-55% on three of four posts (a hint).
         self.start = 0 if self.opener.kind == 'live' else self.land
         self.kick_frames = set(int(f) for f in a['kicks'])
         self._editor = {}
@@ -405,6 +426,7 @@ class Video:
         tmp = out[:-4] + '.part.mp4'
         p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
                               '-c:v', 'libx264', '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-crf', os.environ.get('CQ_CRF', '19'),
+                              '-maxrate', os.environ.get('CQ_MAXRATE', '9M'), '-bufsize', os.environ.get('CQ_BUFSIZE', '18M'),        # the fine fractals ran to 15 Mb/s
                               '-pix_fmt', 'yuv420p', '-movflags', '+faststart', tmp], stdin=subprocess.PIPE)
         for i in range(self.n): p.stdin.write(self.frame(i).tobytes())
         p.stdin.close(); p.wait()

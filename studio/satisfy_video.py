@@ -556,7 +556,7 @@ class Groove:
         self.mat = MATERIALS[self.mat_name]
         self.bar = K.pick('bar', BARS, r, weights=[2, 1])
         self.disturb = K.pick('disturb', DISTURB, r, weights=DISTURB_ODDS)
-        r6 = random.Random(v.seed * 23 + 11)                                   # the 2026-12-21 knobs, on their own dice
+        r6 = random.Random(getattr(v, 'seed', 0) * 23 + 11)                                   # the 2026-12-21 knobs, on their own dice
         self.pattern = K.pick('pattern', PATTERNS, r6, weights=PATTERN_ODDS)
         if self.pattern != 'rings': self.bar = 'comb'; K.drop('bar')
         self.stamp = K.pick('stamp', STAMPS, r6)
