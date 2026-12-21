@@ -205,9 +205,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-5cca9d1c-6358-4006-91f8-1c8c1e7f53f8",
           "last_error": null,
           "scheduled_for": "2026-12-24T12:30:00-05:00"
         }
@@ -216,7 +216,7 @@
         "instagram": "what is actually making you move in Prologue: Before. one part at a time\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
