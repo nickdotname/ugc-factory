@@ -192,8 +192,8 @@ def test_a_night_is_spread_over_the_scenes():
     mix = earth["mix"]["scene"]
     assert max(mix.values()) <= 2 and sum(mix.values()) == earth["per_night"]
     named = {s for k in mix for s in k.split("|")}
-    assert set(NEW) <= named and {"satellites", "quakes"} <= named
-    assert len(mix) == earth["per_night"]                                        # every video of a night a different slot
+    assert set(NEW) == named and not named & set(earth["retire"]["scene"])        # 2026-12-21: one globe a night, from the new scenes
+    assert conf["selection"]["style_quota"] == {t["style"]: t["per_night"] for t in mine if t["per_night"]}
     assert sum(t["per_night"] for t in mine) == conf["posting"]["posts_per_day"]
 
 
