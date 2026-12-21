@@ -1,0 +1,16 @@
+name: pipe-try
+on:
+  push:
+    branches: [pipe-try]
+permissions:
+  contents: read
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests pyyaml
+      - env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python scripts/pipe_try.py
