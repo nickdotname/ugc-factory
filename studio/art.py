@@ -2,6 +2,7 @@
 
     python studio/art.py fetch [--max N]     (GitHub Actions: find, download and upload new works)
     python studio/art.py pull                (download the library into studio/art/cache)
+    python studio/art.py details             (GitHub Actions: the paintings of studio/detail/works.json that the release lacks)
 
 Only works their museum releases as public domain / CC0, at full size:
   nga        The National Gallery of Art, Washington (open data on GitHub; open-access images over IIIF)
@@ -337,8 +338,26 @@ def pull():
     return [e for e in want if os.path.exists(os.path.join(CACHE, e['asset']))]
 
 
+def details():
+    """The `detail` style's paintings (studio/detail/fetch.py, from Wikimedia Commons), uploaded as detail_<key>.jpg. One
+    already in the release is left alone."""
+    sys.path.insert(0, os.path.join(HERE, 'detail'))
+    import fetch as D
+    with open(os.path.join(HERE, 'detail', 'works.json')) as f: works = json.load(f)['works']
+    rid, there = release(); work = os.path.join(DIR, 'new'); os.makedirs(work, exist_ok=True); bad = []
+    for w in works:
+        name = 'detail_%s.jpg' % w['key']
+        if name in there: continue
+        p = D.fetch(w, work)
+        if not p: bad.append(w['key']); continue
+        with open(p, 'rb') as fh: _gh('POST', 'https://uploads.github.com/repos/%s/releases/%d/assets?name=%s' % (REPO, rid, name), fh.read(), 'image/jpeg')
+        print('+ ' + name, flush=True)
+    if bad: sys.exit('not fetched: ' + ', '.join(bad))
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     if cmd == 'fetch': fetch(int(sys.argv[sys.argv.index('--max') + 1]) if '--max' in sys.argv else 60)
+    elif cmd == 'details': details()
     elif cmd == 'pull': print(len(pull()), 'works cached')
     else: sys.exit(__doc__)
