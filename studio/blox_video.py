@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """what.if.town, rebuilt (style `blox`, 2026-12-19): an "in this town" story told in a Roblox-like world. A rule with a
 cost, somebody who wants something, a detail planted early, a twist near the end; narrated fast in the first person
-with one big word of caption at a time, the two characters' own lines in their own voices, a cut on every beat.
+with one big word of caption at a time, the two characters' own lines in their own voices, a cut every second or two. Since 2026-12-21 (after a scout measured shots of ~1.7 s in the pages that work): the world has nine
+sets, things (blox_stories.P: a piano, a bus, a volcano, a dog) and cameras of its own (C), a phrase of caption at a time with
+the mouth of whoever speaks moving, sound effects (studio/sfx.py) and the mix at -11 LUFS.
 
     python studio/blox_video.py SONG_DIR SEED OUT.mp4                 (CQ_WINDOW="t0,t1": where the music bed starts)
     python studio/blox_video.py SONG_DIR SEED X --frames 1,5,9        (snapshots; no voice needed)
@@ -31,7 +33,7 @@ GAP = 0.12
 TAIL = 2.0                                         # the last picture, with the song named (2.6 until 2026-12-21: too long a wait on a still frame)
 
 
-def S(set_, cam, **kw): return dict(set=set_, cam=cam, **kw)
+S, P, C = B.S, B.P, B.C                             # a shot, a prop, a camera of its own (blox_stories.py)
 
 
 STORIES = {
@@ -65,14 +67,14 @@ STORIES = {
         ('n', "In this town, something *falls from the sky* every time you say bro.",
          [S('town', 'wide', extras=6, acts={'red': 'talk', 'blue': 'look'}), S('town', 'board', who=[], card='B WORD:|4,379 TIMES')], {'n': 4379}),
         ('n', "My brother Blue is building me a *house*. If I can shut up for one week.", [S('town', 'two', acts={'blue': 'talk', 'red': 'look'}, moods={'blue': 'worried', 'red': 'grin'})], {}),
-        ('red', "*Bro*. Watch this.", [S('town', 'two', acts={'red': 'point'}, moods={'red': 'grin', 'blue': 'worried'}, fx='fall')], {'n': 4380}),
-        ('n', "A fridge. A piano. Mrs. Kim's *car*.", [S('town', 'sky', fx='fall', extras=6, crowdact='run', crowdmood='shock')], {'n': 4383}),
+        ('red', "*Bro*. Watch this.", [S('town', C((1, 3.2, 14), (0, 2.6, 2)), pos={'red': [-1.8, 4, 20], 'blue': [1.9, 4.4, -20]}, moods={'blue': 'shock'}, fx='hit', hitat=.5, props=[P('fridge', (0, 22, 1), to=(0, 0, 1), ease='drop', land=.5)])], {'n': 4380, 'sfx': [('crash', .7)]}),
+        ('n', "A fridge. A piano. Mrs. Kim's *car*.", [S('town', C((-2, 3.4, 15), (0, 3, 0)), who=[], extras=6, crowdact='run', crowdmood='shock', fx='hit', hitat=.45, props=[P('fridge', (-3, 0, 0), rz=14), P('piano', (.8, 24, 1), to=(.8, 0, 1), rz=8, ease='drop', land=.45)]), S('town', C((3, 3.6, 15), (0, 2.6, 0)), who=['kim'], pos={'kim': [-2, 4, 20]}, moods={'kim': 'shock'}, fx='hit', hitat=.45, props=[P('piano', (3, 0, -2), rz=20), P('car', (.6, 24, 0), to=(.6, .3, 0), rz=-16, ry=20, ease='drop', land=.45)])], {'n': 4383, 'sfx': [('crash', .7), ('crash', 2.2)]}),
         ('n', "So. Seven days. Not one word.", [S('classroom', 'board', who=[], card='7 DAYS|NO B WORD')], {}),
         ('n', "I made it six.", [S('bedroom', 'bed', night=True, who=['red'], acts={'red': 'sleep'}, moods={'red': 'worried'})], {}),
-        ('n', "On the seventh, he showed me.", [S('town', 'wide', acts={'red': 'cheer', 'blue': 'wave'}, moods={'red': 'grin', 'blue': 'grin'}, extras=4, crowdact='cheer')], {}),
+        ('n', "On the seventh, he showed me.", [S('town', C((-2, 3.4, 19), (0, 3.6, -4)), pos={'red': [-1.6, 6, 160], 'blue': [1.6, 5, -20]}, acts={'red': 'cheer', 'blue': 'wave'}, moods={'blue': 'grin'}, props=[P('house', (0, 0, -8), k=2, text='FOR RED')])], {'sfx': [('chime', .8)]}),
         ('n', "I opened my mouth to say *thank you*.", [S('town', 'close', who=['red'], moods={'red': 'grin'})], {}),
         ('red', "*Bro*...", [S('town', 'close2', who=['red'], acts={'red': 'talk'}, moods={'red': 'shock'})], {'n': 4384}),
-        ('n', "A house fell on the house.", [S('town', 'sky', fx='fall'), S('town', 'two', fx='shake', moods={'red': 'shock', 'blue': 'blank'})], {}),
+        ('n', "A house fell on the house.", [S('town', C((2, 4, 24), (0, 5, -8)), who=[], fx='hit', hitat=.6, props=[P('house', (0, 0, -8), k=2), P('house', (0, 40, -8), to=(0, 6.8, -8), rz=7, k=3, ease='drop', land=.6)]), S('town', C((0, 3.4, 17), (0, 4.4, -4)), pos={'red': [-1.1, 6, 175], 'blue': [1.1, 6, 185]}, acts={'red': 'still', 'blue': 'still'}, props=[P('house', (0, 0, -8), k=2, rx=0), P('house', (0, 6.8, -8), rz=7, k=3)])], {'sfx': [('boom', .75), ('crash', .8)]}),
         ('blue', "...bro.", [S('town', 'close', who=['blue'], focusOn='blue', moods={'blue': 'blank'}, fx='fall')], {'n': 4385}),
     ]),
     # lies (7: an exact height where "maybe one lie left" was, and the humming planted so "it was actually good" is a re-read)
@@ -98,7 +100,7 @@ STORIES = {
     'chalk': dict(counter=None, beats=[
         ('n', "In this town, whatever is written on the chalkboard is *true*. For one day.",
          [S('town', 'wide', extras=6, acts={'red': 'look'}), S('town', 'board', who=[], card='TODAY:|FREE ICE CREAM')], {}),
-        ('n', "Monday somebody wrote no gravity. We lost the *mailman*.", [S('town', 'wide', who=[], extras=6, crowdact='run', crowdmood='shock', fx='shake')], {}),
+        ('n', "Monday somebody wrote no gravity. We lost the *mailman*.", [S('town', 'board', who=[], card='NO GRAVITY'), S('town', C((0, 1.4, 15), (0, 6, -2)), who=['mail', 'kim'], pos={'mail': [0, 0, 10, 3], 'kim': [-2.4, -2, 20, 1]}, go={'mail': [.6, 0, 12], 'kim': [-2.2, -2, 5]}, acts={'mail': 'fall', 'kim': 'float'}, moods={'mail': 'shock', 'kim': 'shock'}, props=[P('car', (3, 2, -5), to=(3.2, 6, -5), rz=20, spin=.2), P('dog', (-1, 1, 3), to=(-1.2, 4.4, 3), rz=30)])], {'sfx': [('whoosh', 1.4)]}),
         ('n', "My brother Blue is up before everyone. Every single morning.", [S('bedroom', 'bed', night=True, who=['red'], acts={'red': 'sleep'}, moods={'red': 'smile'})], {}),
         ('n', "I thought he just liked the *quiet*.", [S('town', 'two', acts={'blue': 'look'}, moods={'blue': 'smile', 'red': 'smile'})], {}),
         ('n', "Today I woke up early. And I followed him.", [S('town', 'wide', night=True, who=['red'], acts={'red': 'walk'}, moods={'red': 'worried'})], {}),
@@ -114,12 +116,12 @@ STORIES = {
     'dream': dict(counter=None, beats=[
         ('n', "In this town, whoever falls asleep *first* gets the other one's dreams.",
          [S('bedroom', 'bed', night=True, acts={'blue': 'sleep', 'red': 'look'}), S('town', 'board', night=True, who=[], card='FIRST ASLEEP|GETS THE|DREAMS')], {}),
-        ('n', "I have *nightmares*. Teeth. Falling. The one with the stairs.", [S('town', 'close', night=True, who=['red'], moods={'red': 'worried'})], {}),
+        ('n', "I have *nightmares*. Teeth. Falling. The one with the stairs.", [S('basement', C((0, 2.6, 13), (0, 3.2, 0)), night=True, who=['red'], pos={'red': [0, 4, 180]}, acts={'red': 'still'}, props=[P('teeth', (0, 0, 0))]), S('town', C((0, 8, 14), (0, 7, 0)), night=True, who=['red'], pos={'red': [0, 1, 0, 11]}, go={'red': [0, 1, 3]}, acts={'red': 'fall'}, moods={'red': 'shock'}), S('hill', C((0, 3, 12), (0, 6.5, -14)), night=True, who=['red'], pos={'red': [0, 3, 180]}, acts={'red': 'still'}, props=[P('stairs', (0, .4, 1))])], {'sfx': [('boom', .4), ('whoosh', 1.4), ('boom', 2.6)]}),
         ('n', "But I haven't had one in years.", [S('town', 'two', moods={'red': 'grin', 'blue': 'blank'})], {}),
         ('n', "Blue is asleep by eight. Every night. I thought he was just *boring*.", [S('bedroom', 'top', night=True, acts={'blue': 'sleep', 'red': 'look'}, moods={'red': 'blank'})], {}),
         ('n', "He wakes up tired. I never asked why.", [S('classroom', 'two', acts={'blue': 'down', 'red': 'look'}, moods={'blue': 'sad', 'red': 'smile'})], {}),
         ('n', "Last night I fell asleep first. By accident.", [S('bedroom', 'bed', night=True, who=['red'], acts={'red': 'sleep'}, moods={'red': 'blank'})], {}),
-        ('n', "I got *his* dream. A beach. A dog. Me, laughing.", [S('town', 'wide', extras=4, crowdact='cheer', acts={'red': 'cheer', 'blue': 'wave'}, moods={'red': 'grin', 'blue': 'grin'})], {}),
+        ('n', "I got *his* dream. A beach. A dog. Me, laughing.", [S('beach', C((-3, 3, 14), (0, 2, 0)), who=['blue'], pos={'blue': [-1, 1, 20]}, go={'blue': [1.4, 3]}, acts={'blue': 'run'}, moods={'blue': 'grin'}, props=[P('dog', (-2.4, 0, 2), to=(2.8, 0, 4), ry=-30)]), S('beach', 'close', who=['red'], acts={'red': 'cheer'}, moods={'red': 'grin'})], {'sfx': [('rain', 0, .4), ('bark', 1.0)]}),
         ('n', "Then I did the math. Asleep by eight. Since I was *six*.", [S('town', 'close', who=['red'], moods={'red': 'shock'})], {}),
         ('red', "You've been taking my *nightmares*.", [S('town', 'two', acts={'red': 'talk'}, moods={'red': 'sad', 'blue': 'blank'})], {}),
         ('blue', "Somebody has to do the *stairs* one.", [S('town', 'close', who=['blue'], focusOn='blue', acts={'blue': 'talk'}, moods={'blue': 'smile'})], {}),
@@ -174,7 +176,7 @@ def build(story, tmp, speak):
                               stop=1 if (src[i] if len(src) == len(ws) else word)[-1:] in '.,?!:' else 0))
         if 'n' in extra: counter.append([round(t + (0.0 if k == 0 else d * 0.5), 2), extra['n']])
         sounds += [(x[0], round(t + x[1], 3)) + tuple(x[2:]) for x in extra.get('sfx') or []]
-        end = t + d + GAP; n = min(len(shs), max(1, int(d / 0.95)))
+        end = t + d + GAP; n = min(len(shs), max(1, int(d / 0.85)))
         for j in range(n):
             a, b = t + (end - t) * j / n, t + (end - t) * (j + 1) / n
             shots.append(dict(shs[j if n == len(shs) else j - n], t0=round(a, 3), t1=round(b, 3)))
