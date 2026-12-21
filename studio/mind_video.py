@@ -10,8 +10,8 @@ Scripts: studio/mind/scripts.py (kind `mind` = no drug, `drug` = psychedelic sci
 studio/animkit/skills/sims/mind.html on the shared sims kit (build_mind.py takes the kit out of trip.html). The song is
 the bed; with voice on a narrator reads the captions over it (ducked).
 
-Knobs: kind (mind 3 : drug 1 : mystery 2; nightly.yaml `dice:` sets the share by hand, 0 turns a kind off), topic (a script
-of that kind; a forced topic of another kind is redrawn), pace (snap: shorter beats, calm), voice (on: Kokoro reads every
+Knobs: kind (mind 2 : drug 2 : mystery 1, 2026-12-20; nightly.yaml `dice:` sets the share by hand, 0 turns a kind off), topic (a script
+of that kind, trippy=True topics weighted 2; a forced topic of another kind is redrawn), pace (snap: shorter beats, calm), voice (on: Kokoro reads every
 caption; off), look (sims 2 : stick 1: the duo in the sims rooms, or as big-eyed stick figures on flat sets with a crowd
 and light beams, the 3D inserts shown in a circle). kind `mystery` (2026-12-20): "why does X happen" told as a case with
 three steps along the top that tick to SOLVED (or stay a HYPOTHESIS), molecules that snap together, an enzyme blob, a
@@ -120,17 +120,24 @@ def narrate(beats, speed, cache):
     return out
 
 
+def trip_w(name):
+    """A topic's weight in the draw: 2 for the trippy ones (Dylan 2026-12-20), 1 for the rest."""
+    return 2 if S.TOPICS[name].get('trippy') else 1
+
+
 def choose(rng):
     """kind, then a topic of that kind (a forced topic of the other kind is redrawn), then pace."""
-    kind = K.pick('kind', list(S.KINDS), rng, weights=[3, 1, 2])        # mind 3 : drug 1 : mystery 2 (2026-12-20)
+    kind = K.pick('kind', list(S.KINDS), rng, weights=[2, 2, 1])        # mind 2 : drug 2 : mystery 1 (2026-12-20, Dylan: "actual trippy subjects")
     names = list(S.TOPICS)
     # every topic on the menu with even odds (a weight of 0 would tell nightly never to choose it); one of the other kind
     # is redrawn within this kind
-    topic = K.pick('topic', names, rng)
+    # trippy topics (trippy=True) twice as often as the ordinary ones
+    topic = K.pick('topic', names, rng, weights=[trip_w(n) for n in names])
     if S.TOPICS[topic]['kind'] != kind:
         if K.FORCED.get('topic') == topic:
             print('mind: topic %s is %s, kind is %s: drew another' % (topic, S.TOPICS[topic]['kind'], kind), file=sys.stderr)
-        topic = rng.choice(S.of_kind(kind)); K.CHOSEN['topic'] = topic
+        pool = S.of_kind(kind)
+        topic = rng.choices(pool, weights=[trip_w(n) for n in pool])[0]; K.CHOSEN['topic'] = topic
     pace = K.pick('pace', ['calm', 'snap'], rng)
     return kind, topic, pace
 

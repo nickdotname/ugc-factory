@@ -14,12 +14,12 @@ SIMS = Path(ROOT) / 'studio' / 'animkit' / 'skills' / 'sims'
 BANKS = Path(ROOT) / 'campaigns' / 'psy_station' / 'captions'
 SCENES = {'room', 'brain', 'receptor', 'molecule', 'meters', 'stat', 'eeg', 'notes', 'popout', 'magnets', 'layout', 'pattern', 'end', 'enzyme', 'twist', 'stamp'}
 SCIENCE = {'brain', 'receptor', 'molecule', 'meters', 'eeg', 'magnets', 'layout', 'pattern', 'enzyme', 'twist', 'stamp'}      # always a claim: always a source
-STORY_STATS = {'?', 'FEELING ≠ FACT', '1846 → NOW', 'SOLVED', 'MOSTLY SOLVED'}                                               # stat cards that are a question or a turn, not a claim
+STORY_STATS = {'?', 'FEELING ≠ FACT', '1846 → NOW', 'SOLVED', 'MOSTLY SOLVED', 'IDEA, NOT FACT'}                                               # stat cards that are a question or a turn, not a claim
 PLACES = {'couch', 'bedroom', 'desk', 'kitchen', 'street', 'ward'}
 ACTS = {'sit', 'stand', 'lie', 'wake', 'walk', 'talk', 'read', 'laptop', 'phone', 'panic', 'comfort', 'wave', 'fly', 'jerk', 'flinch', 'think', 'sneeze'}
-FX = {'colour', 'letters', 'notes', 'zzz', 'figure', 'shapes', 'tetris', 'trail', 'breathe', 'dim', 'blur', 'pulse', 'glow', 'voice', 'fade', 'fireflies'}
+FX = {'colour', 'letters', 'notes', 'zzz', 'figure', 'shapes', 'tetris', 'trail', 'breathe', 'dim', 'blur', 'pulse', 'glow', 'voice', 'fade', 'fireflies', 'snow'}
 REGIONS = {'visual', 'prefrontal', 'dlpfc', 'mpfc', 'temporal', 'fusiform', 'amygdala', 'striatum', 'broca', 'touch', 'brainstem', 'rhinal', 'dmn', 'all'}
-MOLS = {'serotonin', 'psilocin', 'psilocybin', 'dmt', 'dopamine', 'caffeine', 'propofol', 'melatonin', 'propanethial', 'allicin', 'catechol', 'quinone', 'capsaicin', 'luciferin'}
+MOLS = {'serotonin', 'psilocin', 'psilocybin', 'dmt', 'dopamine', 'caffeine', 'propofol', 'melatonin', 'propanethial', 'allicin', 'catechol', 'quinone', 'capsaicin', 'luciferin', 'mescaline', 'ketamine'}
 # The drug kind's hard rules (and the network's: no engagement bait) as words that must never appear in its scripts or captions.
 DRUG_BANNED = re.compile(r"\b(doses?|dosage|dosing|microdos\w*|mg|milligrams?|micrograms?|µg|ug|grams?|tabs?|hits?|gummies|buy\w*|bought|order\w*|dealers?|"
                          r"vendors?|plugs?|dark ?web|darknet|grow\w*|spores?|forag\w*|pick\w*|brew\w*|tea|recipe|price|cheap|how much|how to|where to|"
@@ -36,8 +36,10 @@ def texts(beat):
 def test_topics_and_kinds():
     assert set(S.KINDS) == {'mind', 'drug', 'mystery'} and S.KINDS[:2] == ('mind', 'drug')
     assert all(t['kind'] in S.KINDS for t in S.TOPICS.values())
-    assert len(S.of_kind('mind')) >= 8 and 2 <= len(S.of_kind('drug')) <= 3 and len(S.of_kind('mystery')) >= 6
-    assert set(S.of_kind('drug')) == {'lsd', 'psilocybin'}
+    assert len(S.of_kind('mind')) >= 14 and len(S.of_kind('drug')) >= 6 and len(S.of_kind('mystery')) >= 6
+    trippy = [n for n, t in S.TOPICS.items() if t.get('trippy')]
+    assert len(trippy) >= 6 and all(S.TOPICS[n]['kind'] == 'mind' for n in trippy)
+    assert {'lsd', 'psilocybin', 'dmt', 'mescaline', 'ketamine', 'patterns'} <= set(S.of_kind('drug'))
     for name, t in S.TOPICS.items():
         assert t.get('next') in S.TOPICS and t['next'] != name, name
         assert re.fullmatch(r'#[0-9a-f]{6}', t['accent']), name
@@ -117,8 +119,13 @@ def test_kind_share_and_dice(monkeypatch):
     monkeypatch.setattr(K, 'FORCED', {}); monkeypatch.setattr(K, 'EXCLUDE', {}); monkeypatch.setattr(K, 'DICE', {})
     kinds = [mv.choose(random.Random(s))[0] for s in range(800)]
     share = kinds.count('drug') / len(kinds)
-    assert 0.1 < share < 0.24, share                                           # mind 3 : drug 1 : mystery 2
-    assert 0.26 < kinds.count('mystery') / len(kinds) < 0.41
+    assert 0.33 < share < 0.47, share                                          # mind 2 : drug 2 : mystery 1 (2026-12-20)
+    assert 0.13 < kinds.count('mystery') / len(kinds) < 0.27
+    minds = [t for s in range(3000) for k, t, _ in [mv.choose(random.Random(s))] if k == 'mind']
+    trippy = sum(S.TOPICS[t].get('trippy', False) for t in minds) / len(minds)
+    n_t = sum(1 for n in S.of_kind('mind') if S.TOPICS[n].get('trippy')); n_o = len(S.of_kind('mind')) - n_t
+    want = 2 * n_t / (2 * n_t + n_o)                                           # trippy topics weighted x2
+    assert abs(trippy - want) < 0.07, (trippy, want)
     for s in range(200):
         kind, topic, _ = mv.choose(random.Random(s))
         assert S.TOPICS[topic]['kind'] == kind
@@ -165,7 +172,7 @@ def test_registered():
     cfg = yml.safe_load((Path(ROOT) / 'studio' / 'nightly.yaml').read_text(encoding='utf-8'))
     t = [x for x in cfg['targets'] if x.get('style') == 'mind']
     assert len(t) == 1 and t[0]['campaign'] == 'psy_station' and not t[0].get('paused') and t[0]['per_night'] == 1   # live 2026-12-20
-    assert t[0]['dice'] == {'kind': {'mind': 3, 'drug': 1, 'mystery': 2}}
+    assert t[0]['dice'] == {'kind': {'mind': 2, 'drug': 2, 'mystery': 1}}
     assert 'mind' in (Path(ROOT) / '.github' / 'workflows' / 'studio.yml').read_text(encoding='utf-8').split('tripintro|memory|tubes|blox|onetake|lyricworld|')[1][:6]
     assert "'mind': ['topic', 'kind', 'pace', 'voice', 'look']" in (Path(ROOT) / 'scripts' / 'dash_data.py').read_text(encoding='utf-8')
     assert "SPEAKS = {'tripintro', 'lowpoly', 'zd', 'blox', 'mind'}" in nightly
@@ -264,3 +271,21 @@ def test_look_knob(monkeypatch):
     sys.path.insert(0, str(SIMS)); sys.path.insert(0, str(SIMS.parent.parent / 'kit'))
     bm = pytest.importorskip('build_mind')
     assert {'look', 'question', 'steps'} <= set(bm.DEFAULTS)                   # anim.build keeps only known fields
+
+
+def test_non_drug_topics_pass_the_drug_word_filter():
+    """2026-12-20: the trippy no-drug topics and their caption banks stay clear of the drug kind's banned words: no doses,
+    getting, preparing or trying anything."""
+    for name, t in S.TOPICS.items():
+        if t['kind'] == 'drug' or not t.get('trippy'): continue
+        for b in t['beats']:
+            for x in texts(b):
+                assert not DRUG_BANNED.search(x), (name, x)
+        bank = (BANKS / ('mind-%s.txt' % name)).read_text(encoding='utf-8').replace('{name}', '')
+        assert not DRUG_BANNED.search(bank), name
+
+
+def test_dmt_explains_mao_only_as_why_it_works():
+    words = ' '.join(x for b in S.TOPICS['dmt']['beats'] for x in texts(b)).lower()
+    assert 'antidepressants' in words and 'serotonin syndrome' in words and 'fatal' in words   # the interaction risk is stated
+    assert 'bladder' in ' '.join(x for b in S.TOPICS['ketamine']['beats'] for x in texts(b)).lower()
