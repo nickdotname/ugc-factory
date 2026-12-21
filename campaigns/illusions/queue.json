@@ -148,16 +148,16 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e1e48295-5e78-4099-a79b-3efefb6f060c",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-22T19:40:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -203,16 +203,16 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-30527dbd-cc3c-4d34-b9b1-48101402ca88",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-22T21:30:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -258,16 +258,16 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e194794c-76c6-45c9-ac19-253d9fe9ee74",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-23T12:20:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -574,7 +574,17 @@
         "kw": "none"
       },
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -619,7 +629,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 2500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -664,7 +684,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -709,7 +739,17 @@
         "kw": "none"
       },
       "cover_at_ms": 3000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -754,7 +794,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -799,7 +849,17 @@
         "kw": "none"
       },
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -844,7 +904,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 3000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "illusions_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",

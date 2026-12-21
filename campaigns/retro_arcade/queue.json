@@ -40,16 +40,16 @@
         {
           "account": "retro_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-f13f48ef-bb74-47a4-bfb3-842cb2a82d06",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-22T12:50:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -93,16 +93,16 @@
         {
           "account": "retro_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-3ac6f40e-3400-4b51-99ef-d1df579bf37e",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-22T14:24:17.142857-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -146,16 +146,16 @@
         {
           "account": "retro_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-918128c5-26e4-401d-8b79-93055d87a29a",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-22T15:58:34.285714-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -305,16 +305,16 @@
         {
           "account": "retro_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7bec3fbe-3c43-41ad-828c-7fbb5de7463a",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-22T17:32:51.428571-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -411,16 +411,16 @@
         {
           "account": "retro_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-376d5ea9-b8a6-427e-9fc9-f1ec362f9699",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-22T19:07:08.571428-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

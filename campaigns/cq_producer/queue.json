@@ -91,7 +91,17 @@
       "first_comment": "🎧 Full Ride by @close__quarters, off EDUCATION — save the full album in bio so it comes back",
       "caption_knobs": {},
       "cover_at_ms": 6500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "one half at a time, then every beat, then a freeze\nFull Ride – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic\n\n🎧 Full Ride — Close Quarters · EDUCATION"
       },
@@ -136,7 +146,17 @@
       "first_comment": "Talk – @close__quarters. EDUCATION is out now — save it, link in bio",
       "caption_knobs": {},
       "cover_at_ms": 12500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "the same 20 seconds of Talk, with everything but one part taken away\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Talk — Close Quarters · EDUCATION"
       },
@@ -181,12 +201,22 @@
       "first_comment": "🎧 Evil Close Quarters by @close__quarters, off EDUCATION — save the full album in bio so it comes back",
       "caption_knobs": {},
       "cover_at_ms": 8500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-175ad2be-bf36-4fcd-b4b8-243acffabf09",
+          "last_error": null,
+          "scheduled_for": "2026-12-24T16:10:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "i produced this. here's one part of it on its own\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\n🎧 Evil Close Quarters — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -226,7 +256,17 @@
       "first_comment": "Full Ride – @close__quarters. EDUCATION is out now — save it, link in bio",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "you never get to hear a song this way: Full Ride, one instrument at a time\nFull Ride – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Full Ride — Close Quarters · EDUCATION"
       },
@@ -271,7 +311,17 @@
       "first_comment": "🎧 Evil Close Quarters by @close__quarters, off EDUCATION — save the full album in bio so it comes back",
       "caption_knobs": {},
       "cover_at_ms": 8500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "four stems. one song\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\n🎧 Evil Close Quarters — Close Quarters · EDUCATION"
       },
@@ -316,7 +366,17 @@
       "first_comment": "Evil Close Quarters – @close__quarters. EDUCATION is out now — save it, link in bio",
       "caption_knobs": {},
       "cover_at_ms": 10500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "hear one part alone, then the whole song\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\n🎧 Evil Close Quarters — Close Quarters · EDUCATION"
       },

@@ -40,16 +40,16 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d9614a4b-52bf-482c-bd98-840c35e032c2",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-22T16:25:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -93,16 +93,16 @@
         {
           "account": "nyc_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-5d4a37d7-788f-45c4-ae30-a4517d10b7a7",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-22T20:05:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

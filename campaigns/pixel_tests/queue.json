@@ -95,16 +95,16 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b6045c69-a143-47ba-b51a-f890872ab8ec",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-21T17:15:51.428571-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -150,16 +150,16 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-577acc70-b583-41bc-aa68-0315b7b7c85f",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-21T18:50:08.571428-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -205,16 +205,16 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-3bdc217f-bc43-4c13-b63a-57885e877fd2",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-21T21:58:42.857142-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -260,16 +260,16 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-840fdf26-f9a9-4e90-bd8f-ccaeda4c8e1c",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-22T12:33:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -366,16 +366,16 @@
         {
           "account": "tests8_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9d0691e2-2a9a-4d53-bc7a-2f541cabe8ec",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-22T14:07:17.142857-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

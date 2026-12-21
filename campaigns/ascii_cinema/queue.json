@@ -42,16 +42,16 @@
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-93b96e1f-8578-46f3-8e21-e7ec9ed72bd8",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-21T19:25:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

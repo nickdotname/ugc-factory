@@ -1994,8 +1994,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-9812f7f9-df98-42f3-902f-64bf2b305635",
+      "post_ids": {
+        "zoom_ig": "igo-9812f7f9-df98-42f3-902f-64bf2b305635"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -2029,8 +2031,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-ae5771fe-f76b-474a-a82b-f784ee761391",
+      "post_ids": {
+        "zoom_ig": "igo-ae5771fe-f76b-474a-a82b-f784ee761391"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -2253,8 +2257,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-4101423a-5bb2-42ed-973b-48a9888a1830",
+      "post_ids": {
+        "zoom_ig": "igo-4101423a-5bb2-42ed-973b-48a9888a1830"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -2401,8 +2407,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-9f2c149e-3f46-479b-953d-133dd53a3cf5",
+      "post_ids": {
+        "zoom_ig": "igo-9f2c149e-3f46-479b-953d-133dd53a3cf5"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -2611,8 +2619,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-53ba20a4-e066-4783-9ae1-572b1d8bcb60",
+      "post_ids": {
+        "zoom_ig": "igo-53ba20a4-e066-4783-9ae1-572b1d8bcb60"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -2718,8 +2728,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-c867c06d-608c-4cd9-9afc-57677dfb23d7",
+      "post_ids": {
+        "zoom_ig": "igo-c867c06d-608c-4cd9-9afc-57677dfb23d7"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},

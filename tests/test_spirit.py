@@ -34,7 +34,7 @@ def test_wired_live_on_the_page():
     yaml = pytest.importorskip('yaml')
     t = [x for x in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if x.get('style') in STYLES]
     assert sorted(x['style'] for x in t) == sorted(STYLES)
-    for x in t: assert x['campaign'] == 'psy_station' and not x.get('paused') and x['per_night'] == 1
+    for x in t: assert x['campaign'] == 'psy_station' and not x.get('paused') and x['per_night'] >= 1
     assert [x for x in t if x['style'] == 'spirit'][0]['join'] >= 90
 
 

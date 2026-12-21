@@ -95,18 +95,18 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9812f7f9-df98-42f3-902f-64bf2b305635",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-21T17:42:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the name is at the end\n🎧 Fixation – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nstream Fixation: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -150,18 +150,18 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ae5771fe-f76b-474a-a82b-f784ee761391",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-21T20:27:00-05:00"
         }
       ],
       "captions": {
         "instagram": "how fast did you get it?\n🎧 Prologue: Before – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nPrologue: Before is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -260,18 +260,18 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-4101423a-5bb2-42ed-973b-48a9888a1830",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-22T14:57:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the name is at the end\n🎧 Evil Close Quarters – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -315,16 +315,16 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9f2c149e-3f46-479b-953d-133dd53a3cf5",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-22T17:42:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -474,16 +474,16 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-53ba20a4-e066-4783-9ae1-572b1d8bcb60",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-22T20:27:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -582,16 +582,16 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c867c06d-608c-4cd9-9afc-57677dfb23d7",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-23T12:12:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

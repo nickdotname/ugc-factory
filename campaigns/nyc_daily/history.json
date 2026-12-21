@@ -2274,8 +2274,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-d9614a4b-52bf-482c-bd98-840c35e032c2",
+      "post_ids": {
+        "nyc_ig": "igo-d9614a4b-52bf-482c-bd98-840c35e032c2"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -2307,8 +2309,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-5d4a37d7-788f-45c4-ae30-a4517d10b7a7",
+      "post_ids": {
+        "nyc_ig": "igo-5d4a37d7-788f-45c4-ae30-a4517d10b7a7"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
