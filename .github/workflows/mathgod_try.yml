@@ -1,0 +1,53 @@
+# Samples of the Math is God / REBUS set for psychedelic.station (spirit script mathgod, mind topics rebus and mathgod)
+# for review. Runs on pushes to the mathgod-try branch; videos go to the anim-try-out branch (mathgod/).
+name: mathgod-try
+on:
+  push:
+    branches: [mathgod-try]
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {style: spirit, seed: '21', song: talk, win: '30,120', knobs: '{"script":"mathgod","spirit":"violet","spiritvoice":"fable"}', name: spirit_mathgod}
+          - {style: mind, seed: '61', song: talk, win: '23,112', knobs: '{"kind":"drug","topic":"rebus","pace":"calm","voice":"on","look":"sims"}', name: mind_rebus_voice}
+          - {style: mind, seed: '62', song: talk, win: '23,112', knobs: '{"kind":"mind","topic":"mathgod","pace":"calm","voice":"on","look":"stick"}', name: mind_mathgod_voice_stick}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 espeak-ng
+          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          bash studio/animkit/setup.sh
+          pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro>=0.9"
+          pip uninstall -y -q spacy-curated-transformers curated-transformers curated-tokenizers || true
+          echo "HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - name: render
+        run: |
+          mkdir -p out
+          start=$(date +%s)
+          CQ_KNOBS='${{ matrix.knobs }}' CQ_WINDOW=${{ matrix.win }} timeout 8400 python studio/${{ matrix.style }}_video.py studio/songs/${{ matrix.song }} ${{ matrix.seed }} out/${{ matrix.name }}.mp4 2>&1 | tail -20
+          echo "render seconds: $(( $(date +%s) - start ))" | tee out/${{ matrix.name }}.time.txt
+          f=out/${{ matrix.name }}.mp4
+          if [ -f "$f" ] && [ $(stat -c %s "$f") -gt 95000000 ]; then
+            ffmpeg -v error -y -i "$f" -c:v libx264 -crf 21 -preset veryfast -maxrate 9M -bufsize 18M -pix_fmt yuv420p -c:a copy -movflags +faststart out/small.mp4 && mv out/small.mp4 "$f"
+          fi
+          ls -la out
+      - name: publish to the anim-try-out branch
+        run: |
+          ls out/*.mp4 >/dev/null 2>&1 || exit 1
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8; do
+            rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
+            mkdir -p "$RUNNER_TEMP/o/mathgod" && cp out/*.mp4 out/*.json out/*.txt "$RUNNER_TEMP/o/mathgod/" 2>/dev/null; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "mathgod samples (${{ matrix.name }})" && git push -q origin anim-try-out) && break
+            sleep $((i * 7))
+          done
