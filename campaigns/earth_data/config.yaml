@@ -64,10 +64,10 @@ accounts:
   names: [earth_ig]
 
 posting:
-  posts_per_day: 8 # 2026-12-16: + 1 duel (state map; Dylan saw the sample). # 2026-12-16: + 1 track (new format, Dylan saw the sample). # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").
+  posts_per_day: 9 # 2026-12-21 experiments: + 1 track (winning 8.78x). # 2026-12-16: + 1 duel (state map; Dylan saw the sample). # 2026-12-16: + 1 track (new format, Dylan saw the sample). # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
-  max_buffer_queue: 16   # 2026-12-21: 2 x posts_per_day. At 10 an account with more than ~8 a day never got its full day booked (physics/petri/illusions posted 6-9 of 12-13)
+  max_buffer_queue: 18   # 2026-12-21: 2 x posts_per_day. At 10 an account with more than ~8 a day never got its full day booked (physics/petri/illusions posted 6-9 of 12-13)
   max_backlog_days: 1
   # Keeps these posts off the minute another campaign uses on the same
   # accounts.
