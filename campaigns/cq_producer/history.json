@@ -4437,6 +4437,111 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-21T09:33:57.713225Z",
+      "item_id": "df58231e-47ff-487e-9969-dd85f62b6d7b",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "one half at a time, then every beat, then a freeze\nFull Ride – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic",
+      "title": null,
+      "creative": "full_ride",
+      "captions": {
+        "instagram": "one half at a time, then every beat, then a freeze\nFull Ride – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic\n\n🎧 Full Ride — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.542,
+        "anchor_y": 0.419,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
+      "timestamp": "2026-12-21T09:33:57.713225Z",
+      "item_id": "27fc9c93-849b-4dfa-a4c7-efb28ecabcd6",
+      "hook": "hook_07.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the same 20 seconds of Talk, with everything but one part taken away\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "the same 20 seconds of Talk, with everything but one part taken away\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Talk — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.413,
+        "anchor_y": 0.379,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "3c0304390fa4ceef14409bd66065b3762a93937bf5cf1849ad50b220bf178b51",
+      "timestamp": "2026-12-21T09:33:57.713225Z",
+      "item_id": "e9f5cb40-ea43-48cb-8e45-2767186b1bb8",
+      "hook": "hook_23.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "i produced this. here's one part of it on its own\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "i produced this. here's one part of it on its own\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\n🎧 Evil Close Quarters — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.358,
+        "anchor_y": 0.699,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
