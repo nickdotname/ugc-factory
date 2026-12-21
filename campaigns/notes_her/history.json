@@ -2423,8 +2423,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-6249e5a6-e692-4612-a6ee-8bc4d9f1258e",
+      "post_ids": {
+        "her_ig": "igo-6249e5a6-e692-4612-a6ee-8bc4d9f1258e"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
