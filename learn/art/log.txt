@@ -1,0 +1,9 @@
+ambassadors  30000 x 29560 -> 3840 x 3784, 4.3 MB, Public domain, https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg
+arnolfini    4386 x 6000 -> 4386 x 6000, 4.3 MB, Public domain, https://commons.wikimedia.org/wiki/File:Van_Eyck_-_Arnolfini_Portrait.jpg
+bar          3419 x 2553 -> 3419 x 2553, 3.2 MB, Public domain, https://commons.wikimedia.org/wiki/File:Edouard_Manet,_A_Bar_at_the_Folies-Berg%C3%A8re.jpg
+icarus       2000 x 1278 -> 2000 x 1278, 1.2 MB, Public domain, https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_de_Oude_-_De_val_van_Icarus.jpg
+pearl        12285 x 14550 -> 7599 x 9000, 13.3 MB, Public domain, https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg
+meninas      26065 x 30000 -> 3840 x 4420, 4.6 MB, Public domain, https://commons.wikimedia.org/wiki/File:Las_Meninas,_by_Diego_Vel%C3%A1zquez,_from_Prado_in_Google_Earth.jpg
+nightwatch   57813 x 48438 -> 3840 x 3217, 2.3 MB, Public domain, https://commons.wikimedia.org/wiki/File:The_Night_Watch_-_HD.jpg
+jatte        20000 x 13313 -> 9000 x 5991, 27.4 MB, Public domain, https://commons.wikimedia.org/wiki/File:A_Sunday_on_La_Grande_Jatte,_Georges_Seurat,_1884.jpg
+proverbs     5649 x 4000 -> 5649 x 4000, 7.1 MB, Public domain, https://commons.wikimedia.org/wiki/File:Pieter_Brueghel_the_Elder_-_The_Dutch_Proverbs_-_Google_Art_Project.jpg
