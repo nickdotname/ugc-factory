@@ -77,7 +77,7 @@ NEEDS_PROJECT = {'physics'}
 SHOWS_FOOTAGE = {'glitch', 'cinema', 'nyc', 'toon', 'zoom', 'artplay', 'rocket', 'retro', 'lofi', 'mv', 'spot', 'years', 'nycfeel'}             # styles whose hits come from the song's Ableton project (project_hits.json)
 VISUAL['collage'] = 'collage_video.py'
 STORY = {'lowpoly', 'blox'}   # a premise, 3-5 steps and a payoff need 10-20 s: never the 6-9 s loop (2026-12-01: 2 of 4 posted stories were cut before their payoff)
-WHOLE = {'spirit', 'holo', 'triptake', 'memorytake', 'arcadetake', 'mind', 'fight', 'lyricworld', 'onetake', 'blox', 'memory', 'postcard', 'sandart', 'soapfilm', 'math', 'race', 'race2', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'reveal', 'defrag', 'harmo', 'track', 'morph', 'brick', 'duel', 'hose', 'spot', 'years', 'listen', 'familiar', 'cs', 'arcade3d', 'nycroute', 'tripintro', 'feel', 'bassspot', 'tubes'}      # styles choreographed to a fixed number of beats: never cut shorter
+WHOLE = {'spirit', 'holo', 'kickgame', 'triptake', 'memorytake', 'arcadetake', 'mind', 'fight', 'lyricworld', 'onetake', 'blox', 'memory', 'postcard', 'sandart', 'soapfilm', 'math', 'race', 'race2', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'reveal', 'defrag', 'harmo', 'track', 'morph', 'brick', 'duel', 'hose', 'spot', 'years', 'listen', 'familiar', 'cs', 'arcade3d', 'nycroute', 'tripintro', 'feel', 'bassspot', 'tubes'}      # styles choreographed to a fixed number of beats: never cut shorter
 EXPLORE = 0.1         # share of videos whose look is left entirely to chance (0.2 until 2026-11-26: with retirement now automatic, less re-testing of known losers)
 # Cosmetic knobs held at one value so the posts go to what can be learned at 2-5 posts a night: subject x cut x hook.
 # Set 2026-11-26 for two weeks (the review found 1,565 option weights all within 0.87-1.13: a dozen knobs varying at once
@@ -196,9 +196,11 @@ VISUAL['listen'] = 'listen_video.py'  # retro.vibes.arcade (2026-12-16, paused t
 VISUAL['triptake'] = 'triptake_video.py'      # psychedelic.station: the duo through the page's places in the sims trip kit, the perception pass coming on place by place
 VISUAL['memorytake'] = 'memorytake_video.py'  # nostalgia.hub.vhs: a childhood day in one move through the PS2-sims suburb, camcorder stamp, 15-bit dither
 VISUAL['arcadetake'] = 'arcadetake_video.py'  # retro.vibes.arcade: the duo through the listen/familiar PS2 sets in Blender (needs bpy), ps2look finish
+VISUAL['mind'] = 'mind_video.py'   # psychedelic.station (live 2026-12-20, Dylan: "These are strong but let's do some w voiceovers"; knob voice on/off): captioned brain-science explainers told as a day with a clock, the duo in the sims look (studio/animkit/skills/sims/mind.html); kind mind (no drug) 2 : drug 2 : mystery 1 (trippy topics x2), target `dice:`; knob look sims 2 : stick 1 (2026-12-20)
+VISUAL['kickgame'] = 'kickgame_video.py'  # 8bit.tests (2026-12-20, paused target until Dylan has seen the samples): PAUSE ON THE KICK, a party with sound only on the song's real kicks (the mix muffled between them), levels bar / faster / traps
 VISUAL['mind'] = 'mind_video.py'   # psychedelic.station (live 2026-12-20, Dylan: "These are strong but let's do some w voiceovers"; knob voice on/off): captioned brain-science explainers told as a day with a clock, the duo in the sims look (studio/animkit/skills/sims/mind.html); kind mind (no drug) 3 : drug 1, target `dice:`
-VISUAL['spirit'] = 'spirit_video.py'   # psychedelic.station (2026-12-20, paused until Dylan has seen the sample): the duo talk with a huge spirit face on their trip, every line voiced (Kokoro), studio/animkit/skills/sims/spirit.html
-VISUAL['holo'] = 'holo_video.py'      # psychedelic.station (2026-12-20, paused until Dylan has seen the sample): an iridescent ornate figure, worlds dissolving behind it on the bars (studio/animkit/skills/sims/holo.html)
+VISUAL['spirit'] = 'spirit_video.py'   # psychedelic.station (live 2026-12-20; Red is Dylan, Blue is Nick, by name in the lines): the duo talk with a huge spirit face on their trip, every line voiced (Kokoro), studio/animkit/skills/sims/spirit.html
+VISUAL['holo'] = 'holo_video.py'      # psychedelic.station (live 2026-12-20): an iridescent ornate figure, worlds dissolving behind it on the bars (studio/animkit/skills/sims/holo.html)
 
 def lofi_cover(slug, win):
     """How much of a stretch the band's dance footage covers (0..1)."""
@@ -241,7 +243,7 @@ def thompson(options, stats, r, retired=()):
 # The knob that says what a video is about, for each style. The learner would happily show a winning subject night
 # after night (math posted Fourier four times running), so whatever the knobs come out as, a video's subject is never
 # one the account showed in its last REPEAT_NIGHTS nights (see freshen).
-SUBJECT = {'spirit': 'script', 'holo': 'figure', 'triptake': 'open', 'memorytake': 'open', 'arcadetake': 'open', 'mind': 'topic', 'fight': 'lineup', 'lyricworld': 'open', 'onetake': 'open', 'blox': 'story', 'tubes': 'palette', 'feel': 'ask', 'bassspot': 'room', 'memory': 'script', 'tripintro': 'message', 'arcade3d': 'skill', 'nycroute': 'place', 'cs': 'topic', 'postcard': 'lead', 'spot': 'work', 'race2': 'topic', 'hose': 'stage', 'harmo': 'ratio', 'morph': 'country', 'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
+SUBJECT = {'spirit': 'script', 'holo': 'figure', 'kickgame': 'device', 'triptake': 'open', 'memorytake': 'open', 'arcadetake': 'open', 'mind': 'topic', 'fight': 'lineup', 'lyricworld': 'open', 'onetake': 'open', 'blox': 'story', 'tubes': 'palette', 'feel': 'ask', 'bassspot': 'room', 'memory': 'script', 'tripintro': 'message', 'arcade3d': 'skill', 'nycroute': 'place', 'cs': 'topic', 'postcard': 'lead', 'spot': 'work', 'race2': 'topic', 'hose': 'stage', 'harmo': 'ratio', 'morph': 'country', 'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
            'retro': 'theme', 'cursor': 'world', 'fluid': 'obstacle', 'growth': 'look',
            'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'familiar': 'line', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'marble': 'animal', 'planet': 'world', 'escalate': 'story', 'nycfeel': 'format', 'sides': 'script', 'breakdown': 'ask', 'ghost': 'script', 'still': 'cast', 'lift': 'palette', 'oddone': 'kind', 'smoke': 'palette', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern', 'cover': 'scene', 'cover_band': 'scene', 'cover_ascii': 'scene', 'dream': 'scene', 'artplay': 'play', 'strings': 'palette', 'bauhaus': 'look', 'sandart': 'scene', 'listen': 'first', 'arcade3d': 'skill', 'nycroute': 'place', 'tripintro': 'message'}
 REPEAT_NIGHTS = 3                                     # a subject is not shown again on an account for this many nights
@@ -613,7 +615,7 @@ SPEAKS = {'tripintro', 'lowpoly', 'zd', 'blox', 'mind', 'spirit'}   # mind: its 
 # 2026-12-19: styles that make their own sound, whatever their target says. stare is ALWAYS instrumental (its renderer
 # mixes the stems itself, drums held low until the switch: the page's stare winner sat on a calm continuous sound, its
 # losers had a rap vocal under "hold still"), so the vocals/instrumental dice below never touch it.
-OWN_SOUND = {'stare', 'lyricworld'}   # lyricworld (2026-12-19): the words on screen are the sung ones, so the vocal always stays in
+OWN_SOUND = {'stare', 'lyricworld', 'kickgame'}   # kickgame: its mix is the game (muffled between kicks)   # lyricworld (2026-12-19): the words on screen are the sung ones, so the vocal always stays in
 # Styles whose on-screen wording turns with each video instead of being learned: the renderer gets CQ_TURN (how many
 # videos of the style the account has made, tonight's included) and takes the next line of its bank, so a headline
 # comes round again only after every other one has been out (hue's question and payoff, stare's instruction).
@@ -644,7 +646,7 @@ def instrumental(out, song_dir):
 
 # Styles that already put the song on screen at the end (or all through): end_credit leaves them alone.
 # stare (2026-12-19): the card's band (y 36-56 %) would sit on the dot for the last 2.2 s, right where the afterimage is.
-OWN_CREDIT = {'spirit', 'holo', 'memorytake', 'mind', 'fight', 'lyricworld', 'onetake', 'notes', 'notes_her', 'notes_him', 'notes_date', 'notes_college', 'blox', 'feel', 'bassspot', 'memory', 'lowpoly', 'cs', 'breakdown', 'cutout', 'lyric', 'type', 'mv', 'stare', 'hue'}   # hue (Dylan 2026-12-19): the card covered its payoff   # notes pages (Dylan 2026-12-19): no song card at the end, "too much ... doesn't look like the actual content"
+OWN_CREDIT = {'spirit', 'holo', 'kickgame', 'memorytake', 'mind', 'fight', 'lyricworld', 'onetake', 'notes', 'notes_her', 'notes_him', 'notes_date', 'notes_college', 'blox', 'feel', 'bassspot', 'memory', 'lowpoly', 'cs', 'breakdown', 'cutout', 'lyric', 'type', 'mv', 'stare', 'hue'}   # hue (Dylan 2026-12-19): the card covered its payoff   # notes pages (Dylan 2026-12-19): no song card at the end, "too much ... doesn't look like the actual content"
 
 
 def end_credit(out, song_dir, seed, forced=None):

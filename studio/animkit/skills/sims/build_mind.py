@@ -8,7 +8,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / 'kit'))
 import anim
 
-DEFAULTS = dict(dur=60.0, beats=[], accent='#ff6fb5', lead='red', topic='', kind='mind', series='', next_title='', credit='', wallpaper='teal')
+DEFAULTS = dict(dur=60.0, beats=[], accent='#ff6fb5', lead='red', topic='', kind='mind', series='', next_title='', credit='', wallpaper='teal', look='sims', question='', steps=[])
 
 
 def kit():

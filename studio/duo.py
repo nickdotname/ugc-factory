@@ -2,6 +2,8 @@
 content across the accounts just in different styles... two guys wearing Santa/elf hats, red and blue", after the
 EDUCATION cover art).
 
+Names (Dylan, 2026-12-20): when a script calls them by name, Red (Santa hat) is Dylan and Blue (elf hat) is Nick.
+
 They are characters, never people: a red one in a floppy Santa hat and a blue one in a pointed elf hat, each in a shirt
 of his colour open over a white one. No faces from photos, no likeness: a renderer draws them in its own style (neon
 line, chibi, low poly, sims). This module holds the palette, a cairo hat any 2D style can put on a head, and the same

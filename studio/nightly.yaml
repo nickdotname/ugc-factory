@@ -280,17 +280,17 @@ targets:
     per_night: 1              # Live 2026-12-20 (Dylan saw anim-try-out/mind/: "These are strong but let's do some w voiceovers to see what perform better"):
                               # knob voice on/off (Kokoro narrator am_michael, song -15 dB under it). One 70-88 s HyperFrames render (20-30 min).
                               # Vocals in (Dylan prefers vocal layers in new formats); the singer is muted only under the narration.
-    dice: {kind: {mind: 3, drug: 1}}   # Instagram limits reach on drug content (studio/post_factreel.py DRUGS): drug 0 turns those topics off
+    dice: {kind: {mind: 2, drug: 2, mystery: 1}}   # Instagram limits reach on drug content (studio/post_factreel.py DRUGS): drug 0 turns those topics off (2026-12-20 Dylan: "actual trippy subjects": mind 2 : drug 2 : mystery 1); mystery (2026-12-20): everyday "why does X happen" cases
+                              # knob look (sims 2 : stick 1, 2026-12-20): the duo in sims rooms or as big-eyed stick figures
     join: 100
   - campaign: psy_station     # studio/spirit_video.py (2026-12-20): the duo on their couch talk with a huge spirit face that has
     style: spirit             # appeared on their trip (strand mane, eyes that look and blink, a mouth on the word timings), every
-    paused: true              # line voiced by Kokoro (one voice each; the song -15 dB under it, the singer muted under the words).
-    per_night: 1              # 45-90 s, 10 scripts in studio/spirit/scripts.py. Paused until Dylan has seen the sample.
+                                # line voiced by Kokoro (one voice each; the song -15 dB under it, the singer muted under the words).
+    per_night: 1              # 45-90 s, 10 scripts in studio/spirit/scripts.py. Live 2026-12-20 (Dylan: "keep these and post them"); Red is Dylan, Blue is Nick.
     join: 95
   - campaign: psy_station     # studio/holo_video.py (2026-12-20): an iridescent ornate figure (sage, caduceus, the duo as statues),
     audio: instrumental       # thin-film + contour-line surface, worlds dissolving behind it on the bars, colours stepping on the
-    style: holo               # beat. 15-30 s of whole bars. Paused until Dylan has seen the sample.
-    paused: true
+    style: holo               # beat. 15-30 s of whole bars. Live 2026-12-20.
     per_night: 1
     join: 30
   - campaign: earth_data     # studio/track_video.py: one day of the ISS ground track, a lap a beat
@@ -773,6 +773,11 @@ targets:
   - campaign: pixel_tests   # 2026-12-15: one in the grid breaks the beat's rule (studio/oddone_video.py), after screenshots Dylan sent
     style: oddone           # (@looppuzzle, @mglitchlab). The answer is never shown and the video loops without a seam (his call); no
     per_night: 2            # "comment the square" line (no engagement bait). He saw the sample.
+    join: 16
+  - campaign: pixel_tests   # 2026-12-20: PAUSE ON THE KICK (studio/kickgame_video.py), after a reel Dylan sent: the party only has sound
+    style: kickgame         # on the song's real kicks; levels every bar / faster / traps; the win held on the last downbeat, loops.
+    per_night: 1            # Paused until Dylan has seen the samples.
+    # live 2026-12-20 (Dylan: "the 8bit tests are good for posting")
     join: 16
   - campaign: notes_app     # moth.ate.my.notes: one thought on a gradient (studio/text_video.py); short, so nothing is joined
     style: notes

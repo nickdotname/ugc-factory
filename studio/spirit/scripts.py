@@ -1,4 +1,4 @@
-"""The spirit conversations (style `spirit`, @psychedelic.station). Red (Santa hat) and Blue (elf hat) on their couch,
+"""The spirit conversations (style `spirit`, @psychedelic.station). Dylan (red Santa hat) and Nick (blue elf hat) on their couch,
 a huge spirit face in the room. Each script has a setup, a turn and a callback ending that re-reads the opening.
 Funny and kind: no drug instructions, no amounts, nothing that makes harm look good (tests/test_spirit.py checks words).
 
@@ -8,8 +8,8 @@ A line that starts with '...' gets a longer pause before it (the comic beat); th
 
 SCRIPTS = {
     'ficus': dict(title='The Ficus', turn=13, lines=[
-        ('SPIRIT', 'Hello, Red.', 'warm'),
-        ('RED', 'Blue. Blue. There is a face. In the wall.', 'wow'),
+        ('SPIRIT', 'Hello, Dylan.', 'warm'),
+        ('RED', 'Nick. Nick. There is a face. In the wall.', 'wow'),
         ('BLUE', "I see it. I see it. Don't make eye contact.", 'wow'),
         ('SPIRIT', 'Too late. I have very large eyes.', 'smile'),
         ('RED', 'Are you... a god?', 'think'),
@@ -60,16 +60,16 @@ SCRIPTS = {
         ('SPIRIT', "You don't know that.", 'smirk'),
         ('BLUE', 'Can I see it?', 'smile'),
         ('RED', 'No.', 'sad'),
-        ('SPIRIT', 'Red. Saying love you first is brave. Most people wait for someone else to go first. Forever.', 'warm'),
+        ('SPIRIT', 'Dylan. Saying love you first is brave. Most people wait for someone else to go first. Forever.', 'warm'),
         ('RED', "That's... actually really nice.", 'smile'),
         ('BLUE', 'Oh. Dude. I just checked. Everybody replied. You have nine hearts.', 'wow'),
         ('RED', 'Nine?', 'wow'),
         ('SPIRIT', "...Ten. I'm in the group chat.", 'smirk'),
     ]),
     'moon': dict(title='The Moon', turn=10, lines=[
-        ('BLUE', 'Red. Red. The wall has a face.', 'wow'),
+        ('BLUE', 'Dylan. Dylan. The wall has a face.', 'wow'),
         ('RED', "I know. We've been talking. This is my friend.", 'smile'),
-        ('SPIRIT', 'Hello, Blue. I like your hat.', 'warm'),
+        ('SPIRIT', 'Hello, Nick. I like your hat.', 'warm'),
         ('BLUE', 'Thank you. You have... so much hair.', 'wow'),
         ('SPIRIT', 'Forty thousand strands. Each one a memory. This one is a very good soup.', 'smile'),
         ('RED', 'Can I ask you anything?', 'think'),
@@ -94,7 +94,7 @@ SCRIPTS = {
         ('BLUE', 'Wait. Is he Santa? Am I an elf?', 'wow'),
         ('SPIRIT', "You tell me. You've been carrying his snacks all night.", 'smirk'),
         ('BLUE', '...I have been carrying his snacks.', 'sad'),
-        ('RED', "You're a good elf, Blue.", 'smile'),
+        ('RED', "You're a good elf, Nick.", 'smile'),
         ('SPIRIT', "That's the secret. It isn't the hat. It's who brings the snacks.", 'warm'),
         ('BLUE', "That's beautiful.", 'smile'),
         ('RED', "So what's your hat?", 'think'),
@@ -144,8 +144,8 @@ SCRIPTS = {
         ('BLUE', 'Oh no.', 'sad'),
         ('RED', 'Can we do a quest instead?', 'sad'),
         ('SPIRIT', "I'll wait. I'm very old. I have time.", 'smirk'),
-        ('BLUE', 'Okay. Red. You always text back. Even at three in the morning.', 'think'),
-        ('RED', 'Blue. You laugh at my jokes before I get to the end. Even the bad ones.', 'smile'),
+        ('BLUE', 'Okay. Dylan. You always text back. Even at three in the morning.', 'think'),
+        ('RED', 'Nick. You laugh at my jokes before I get to the end. Even the bad ones.', 'smile'),
         ('BLUE', 'Especially the bad ones.', 'smile'),
         ('SPIRIT', 'There. Was that so hard?', 'warm'),
         ('RED', 'Yes.', 'sad'),
@@ -175,7 +175,7 @@ SCRIPTS = {
         ('SPIRIT', '...Eleven forty one. Big night.', 'smirk'),
     ]),
     'soup': dict(title='Word Travels', turn=6, lines=[
-        ('SPIRIT', "Red. Blue. I've come a very long way to tell you something.", 'warm'),
+        ('SPIRIT', "Dylan. Nick. I've come a very long way to tell you something.", 'warm'),
         ('RED', 'Is it bad?', 'wow'),
         ('SPIRIT', 'On Tuesday, you carried an old woman\'s groceries up four flights of stairs.', 'calm'),
         ('BLUE', 'Mrs. Petrov?', 'think'),
