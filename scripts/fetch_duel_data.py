@@ -13,13 +13,14 @@ Sources (each file records its own source line, the date it was fetched and the 
   lighthouses, ski areas, volcanoes
               OpenStreetMap through the Overpass API (ODbL: credited on screen "© OpenStreetMap contributors").
   earthquakes USGS ComCat (public domain): M2.5+ in the ten calendar years before this one, located in a state.
+  north_pole  NOAA NCEI: the north magnetic pole a year at a time since 1590 (studio/data/north_pole.json, for `track`).
   tornadoes   NOAA Storm Prediction Center's tornado database (public domain), the ten latest years it has.
 
 Never writes a file it does not trust: a matchup whose total is under its floor, or whose stores sit in fewer
 states than expected, is reported and left as it was (the renderer then keeps the older file, or has none).
 Hand-checked files (national_parks, pharmacy, dollar) are not touched by this script.
 """
-import csv, datetime, io, json, os, sys, time, urllib.parse, urllib.request
+import csv, datetime, io, json, os, re, sys, time, urllib.parse, urllib.request
 import numpy as np
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -30,10 +31,10 @@ TODAY = datetime.date.today().isoformat()
 ATP = 'All The Places (alltheplaces.xyz, CC0), each company\'s store locator'
 
 
-def side(key, name, spiders, mapc, bg, fg, text=None, font='Montserrat-ExtraBold', border=None, floor=50, ceiling=10 ** 6):
+def side(key, name, spiders, mapc, bg, fg, text=None, font='Montserrat-ExtraBold', border=None, floor=50, ceiling=10 ** 6, fuel=False):
     b = dict(bg=bg, fg=fg, text=text or name, font=font)
     if border: b['border'] = border
-    return dict(key=key, name=name, spiders=spiders, map=mapc, badge=b, floor=floor, ceiling=ceiling)
+    return dict(key=key, name=name, spiders=spiders, map=mapc, badge=b, floor=floor, ceiling=ceiling, fuel=fuel)
 
 
 BRANDS = {
@@ -55,12 +56,78 @@ BRANDS = {
     'home': ('Does your state have more Home Depot or Lowe\'s?', [
         side('home_depot', 'Home Depot', ['home_depot'], '#F96302', '#F96302', '#FFFFFF', 'THE HOME DEPOT', floor=1800),
         side('lowes', 'Lowe\'s', ['lowes_us'], '#004990', '#004990', '#FFFFFF', 'LOWE\'S', floor=1500)]),
-    'groceries': ('Does your state have more Trader Joe\'s or Whole Foods?', [
-        side('trader_joes', 'Trader Joe\'s', ['trader_joes_us'], '#BA0C2F', '#FFFFFF', '#BA0C2F', 'Trader Joe\'s', 'Fraunces', '#BA0C2F', floor=450, ceiling=650),
-        side('whole_foods', 'Whole Foods', ['whole_foods'], '#00674B', '#00674B', '#FFFFFF', 'WHOLE FOODS', floor=450, ceiling=600)]),
     'big_box': ('Does your state have more Walmart or Target?', [
         side('walmart', 'Walmart', ['walmart_us'], '#0071CE', '#0071CE', '#FFFFFF', 'Walmart', 'Poppins-Bold', floor=4000),
         side('target', 'Target', ['target_us'], '#CC0000', '#FFFFFF', '#CC0000', 'TARGET', border='#CC0000', floor=1700)]),
+    # 2026-12-21 review: the page's second-best style (median 1,320, n=7) had nine subjects for two a day. Every spider
+    # below was counted in All The Places' own stats of the 2026-12-05 run; the floors sit a little under those counts.
+    'chicken': ('Does your state have more Chick-fil-A or Popeyes?', [
+        side('chick_fil_a', 'Chick-fil-A', ['chick_fil_a'], '#DD0031', '#FFFFFF', '#DD0031', 'Chick-fil-A', 'Poppins-Bold', '#DD0031', floor=2700),
+        side('popeyes', 'Popeyes', ['popeyes'], '#F28C00', '#F28C00', '#FFFFFF', 'POPEYES', floor=2700)]),
+    'chicken2': ('Does your state have more KFC or Popeyes?', [
+        side('kfc', 'KFC', ['kfc_us'], '#B5121B', '#B5121B', '#FFFFFF', 'KFC', floor=3000),
+        side('popeyes', 'Popeyes', ['popeyes'], '#F28C00', '#F28C00', '#FFFFFF', 'POPEYES', floor=2700)]),
+    'tacos': ('Does your state have more Taco Bell or Chipotle?', [
+        side('taco_bell', 'Taco Bell', ['taco_bell_us'], '#702082', '#702082', '#FFFFFF', 'TACO BELL', floor=6500),
+        side('chipotle', 'Chipotle', ['chipotle'], '#A3401B', '#FFFFFF', '#A3401B', 'CHIPOTLE', border='#A3401B', floor=3300)]),
+    'diners': ('Does your state have more Waffle House or IHOP?', [
+        side('waffle_house', 'Waffle House', ['waffle_house_us'], '#E0B000', '#FFD400', '#111111', 'WAFFLE HOUSE', floor=1700),
+        side('ihop', 'IHOP', ['ihop'], '#00558C', '#00558C', '#FFFFFF', 'IHOP', 'Poppins-Bold', floor=1400)]),
+    'diners2': ('Does your state have more IHOP or Denny\'s?', [
+        side('ihop', 'IHOP', ['ihop'], '#00558C', '#00558C', '#FFFFFF', 'IHOP', 'Poppins-Bold', floor=1400),
+        side('dennys', 'Denny\'s', ['dennys_us'], '#E0A800', '#FFC72C', '#C8102E', 'Denny\'s', 'Poppins-Bold', floor=1050)]),
+    'corner': ('Does your state have more 7-Eleven or Circle K?', [
+        side('seven_eleven', '7-Eleven', ['seven_eleven_ca_us'], '#008061', '#008061', '#FFFFFF', '7-ELEVEN', floor=8000, fuel=True),
+        side('circle_k', 'Circle K', ['circle_k'], '#DA291C', '#DA291C', '#FFFFFF', 'CIRCLE K', floor=4500, fuel=True)]),
+    'subs': ('Does your state have more Starbucks or Subway?', [
+        side('starbucks', 'Starbucks', ['starbucks_us'], '#00704A', '#00704A', '#FFFFFF', 'STARBUCKS', floor=12000),
+        side('subway', 'Subway', ['subway_us'], '#E5B300', '#FFC600', '#00703C', 'SUBWAY', floor=15000)]),
+    'icecream': ('Does your state have more Dairy Queen or Baskin-Robbins?', [
+        side('dairy_queen', 'Dairy Queen', ['dairy_queen'], '#C8102E', '#C8102E', '#FFFFFF', 'DQ', floor=3500),
+        side('baskin_robbins', 'Baskin-Robbins', ['baskin_robbins_us'], '#E4458F', '#FFFFFF', '#E4458F', 'baskin robbins', 'Poppins-Bold', '#E4458F', floor=1700)]),
+    'dinner': ('Does your state have more Olive Garden or Texas Roadhouse?', [
+        side('olive_garden', 'Olive Garden', ['olive_garden'], '#6B7F2A', '#6B7F2A', '#FFFFFF', 'Olive Garden', 'Fraunces', floor=850),
+        side('texas_roadhouse', 'Texas Roadhouse', ['texas_roadhouse'], '#A6192E', '#A6192E', '#FFFFFF', 'Texas Roadhouse', 'Poppins-Bold', floor=620)]),
+    'dinner2': ('Does your state have more Applebee\'s or Chili\'s?', [
+        side('applebees', 'Applebee\'s', ['applebees'], '#4F8A10', '#4F8A10', '#FFFFFF', 'Applebee\'s', 'Poppins-Bold', floor=1200),
+        side('chilis', 'Chili\'s', ['chilis'], '#C8102E', '#C8102E', '#FFFFFF', 'chili\'s', 'Poppins-Bold', floor=1000)]),
+    'wings': ('Does your state have more Wingstop or Buffalo Wild Wings?', [
+        side('wingstop', 'Wingstop', ['wingstop'], '#006938', '#006938', '#FFFFFF', 'WINGSTOP', floor=2000),
+        side('buffalo_wild_wings', 'Buffalo Wild Wings', ['buffalo_wild_wings_us'], '#E0A800', '#FFC600', '#111111', 'B-DUBS', floor=1100)]),
+    'drivein': ('Does your state have more Sonic or Arby\'s?', [
+        side('sonic', 'Sonic', ['sonic_drivein_us'], '#0B5CAB', '#0B5CAB', '#FFFFFF', 'SONIC', floor=2800),
+        side('arbys', 'Arby\'s', ['arbys_us'], '#D71920', '#D71920', '#FFFFFF', 'Arby\'s', 'Poppins-Bold', floor=2800)]),
+    'bowls': ('Does your state have more Panda Express or Chipotle?', [
+        side('panda_express', 'Panda Express', ['panda_express'], '#D02B2E', '#D02B2E', '#FFFFFF', 'PANDA EXPRESS', floor=2000),
+        side('chipotle', 'Chipotle', ['chipotle'], '#6B3A1E', '#FFFFFF', '#6B3A1E', 'CHIPOTLE', border='#6B3A1E', floor=3300)]),
+    'cheap_groceries': ('Does your state have more Aldi or Trader Joe\'s?', [
+        side('aldi', 'Aldi', ['aldi_sud_us'], '#00549F', '#00549F', '#FFFFFF', 'ALDI', floor=2200),
+        side('trader_joes', 'Trader Joe\'s', ['trader_joes_us'], '#BA0C2F', '#FFFFFF', '#BA0C2F', 'Trader Joe\'s', 'Fraunces', '#BA0C2F', floor=500, ceiling=750)]),
+    'groceries': ('Does your state have more Trader Joe\'s or Whole Foods?', [
+        side('trader_joes', 'Trader Joe\'s', ['trader_joes_us'], '#BA0C2F', '#FFFFFF', '#BA0C2F', 'Trader Joe\'s', 'Fraunces', '#BA0C2F', floor=500, ceiling=750),
+        side('whole_foods', 'Whole Foods', ['whole_foods'], '#00674B', '#00674B', '#FFFFFF', 'WHOLE FOODS', floor=450, ceiling=620)]),
+    'electronics': ('Does your state have more Best Buy or GameStop?', [
+        side('best_buy', 'Best Buy', ['best_buy'], '#0046BE', '#FFE000', '#0A0A0A', 'BEST BUY', floor=800),
+        side('gamestop', 'GameStop', ['gamestop_us'], '#D0021B', '#111111', '#FFFFFF', 'GameStop', 'Poppins-Bold', floor=1200)]),
+    'makeup': ('Does your state have more Ulta or Sephora?', [
+        side('ulta', 'Ulta', ['ulta_beauty_us'], '#E8590C', '#E8590C', '#FFFFFF', 'ULTA', floor=1250),
+        side('sephora', 'Sephora', ['sephora_us_ca'], '#222222', '#111111', '#FFFFFF', 'SEPHORA', floor=300)]),
+    'car_parts': ('Does your state have more AutoZone or O\'Reilly?', [
+        side('autozone', 'AutoZone', ['autozone'], '#D52B1E', '#D52B1E', '#FFFFFF', 'AutoZone', 'Poppins-Bold', floor=5800),
+        side('oreilly', 'O\'Reilly', ['oreilly_auto'], '#007A3D', '#007A3D', '#FFFFFF', 'O\'Reilly', 'Poppins-Bold', floor=5500)]),
+    'truck_stops': ('Does your state have more Love\'s or Pilot Flying J?', [
+        side('loves', 'Love\'s', ['loves_us'], '#E0A800', '#FFD100', '#D2232A', 'Love\'s', 'Poppins-Bold', floor=600, fuel=True),
+        side('pilot', 'Pilot Flying J', ['pilot_flying_j'], '#C8102E', '#C8102E', '#FFFFFF', 'PILOT', floor=580, fuel=True)]),
+    'dollar2': ('Does your state have more Dollar General or Family Dollar?', [
+        side('dollar_general', 'Dollar General', ['dollar_general'], '#E0B400', '#FFD400', '#111111', 'DOLLAR GENERAL', floor=18000),
+        side('family_dollar', 'Family Dollar', ['family_dollar_us'], '#D8232A', '#D8232A', '#FFFFFF', 'FAMILY DOLLAR', floor=5800)]),
+}
+# "Which state has the most ...?": one chain, the same source. (question, the thing counted, unit, spiders, colour, floor, fuel)
+MOST = {
+    'most_waffle_house': ('Which state has the most Waffle Houses?', 'Waffle House', '', ['waffle_house_us'], '#D9A400', 1700, False),
+    'most_dairy_queen': ('Which state has the most Dairy Queens?', 'Dairy Queen', '', ['dairy_queen'], '#C8102E', 3500, False),
+    'most_costco': ('Which state has the most Costcos?', 'Costco', '', ['costco_ca_gb_us'], '#005DAA', 450, False),
+    'most_ihop': ('Which state has the most IHOPs?', 'IHOP', '', ['ihop'], '#00558C', 1400, False),
 }
 
 OSM = {   # key: (name, overpass filter, map colour, floor for the US total)
@@ -69,6 +136,7 @@ OSM = {   # key: (name, overpass filter, map colour, floor for the US total)
     'volcanoes': ('Volcanoes', 'node["natural"="volcano"]', '#C0392B', 100),
 }
 OPEN = {
+    'lighthouses_volcanoes': ('Does your state have more lighthouses or volcanoes?', 'lighthouses', 'volcanoes'),
     'lighthouses_ski': ('Does your state have more lighthouses or ski areas?', 'lighthouses', 'ski_areas'),
     'quakes_tornadoes': ('Does your state get more earthquakes or tornadoes?', 'earthquakes', 'tornadoes'),
 }
@@ -137,18 +205,23 @@ def is_store(pr):
     for k, bad in SKIP_TAGS.items():
         if pr.get(k) in bad: return False
     nm = ' '.join(str(pr.get(k) or '') for k in ('name', 'branch', '@spider_category')).lower()
-    return not any(w in nm for w in SKIP_WORDS)
+    # whole words: until 2026-12-21 'gas' was looked for inside words, and a branch called Las Vegas was thrown away
+    return not any(re.search(r'\b%s\b' % re.escape(w), nm) for w in SKIP_WORDS)
 
 
-def atp_points(base, spider):
-    g = json.loads(get('%s/output/%s.geojson' % (base, spider)))
+_CACHE = {}
+
+
+def atp_points(base, spider, fuel=False):
+    if spider not in _CACHE: _CACHE[spider] = get('%s/output/%s.geojson' % (base, spider))
+    g = json.loads(_CACHE[spider])
     pts = []; seen = set()
     for f in g.get('features', []):
         geo = f.get('geometry') or {}; pr = f.get('properties') or {}
         if geo.get('type') != 'Point': continue
         cc = (pr.get('addr:country') or 'US').upper()
         if cc not in ('US', 'USA'): continue
-        if not is_store(pr): continue
+        if not fuel and not is_store(pr): continue                # a corner shop with pumps is the shop itself
         lon, lat = geo['coordinates'][:2]
         key = (round(float(lon), 4), round(float(lat), 4))
         if key in seen: continue                               # the same store listed twice
@@ -161,7 +234,7 @@ def fetch_brand(mid, run, base):
     for s in sides:
         pts = None
         for sp in s['spiders']:
-            try: pts = atp_points(base, sp); used = sp
+            try: pts = atp_points(base, sp, s.get('fuel')); used = sp
             except Exception as e: print('  ', sp, 'failed:', e); pts = None; continue
             if pts: break
             print('  ', sp, 'is empty'); pts = None
@@ -171,10 +244,46 @@ def fetch_brand(mid, run, base):
         if not s['floor'] <= tot <= s['ceiling']: print('SKIP', mid, s['key'], 'total %d is outside %d-%d' % (tot, s['floor'], s['ceiling'])); return None
         counts[s['key']] = c; meta[s['key']] = dict(spider=used, total=tot, states=n_st)
     return dict(kind='duel', question=q, unit='stores',
-                sides=[{k: v for k, v in s.items() if k not in ('spiders', 'floor', 'ceiling')} for s in sides], counts=counts,
+                sides=[{k: v for k, v in s.items() if k not in ('spiders', 'floor', 'ceiling', 'fuel')} for s in sides], counts=counts,
                 source=ATP + '; All The Places run ' + run + '.', source_short='All The Places (CC0), %s' % run[:10],
                 dates={k: '%s (ATP run %s, fetched %s)' % (run[:10], run, TODAY) for k in counts}, atp=meta,
                 checked='scripts/fetch_duel_data.py %s: totals over each side\'s floor; counted by the store\'s point in the state polygons.' % TODAY)
+
+
+def fetch_most(mid, run, base):
+    q, name, unit, spiders, col, floor, fuel = MOST[mid]
+    pts = next((p for p in (atp_points(base, sp, fuel) for sp in spiders) if p), [])
+    c, off = count_points(pts); tot = sum(c.values()); print('  %s: %d in %d states (%d outside)' % (mid, tot, sum(1 for v in c.values() if v), off))
+    if tot < floor: print('SKIP', mid, 'total %d under %d' % (tot, floor)); return None
+    return dict(kind='most', question=q, subject=name, unit=unit, measure='total', colour=col, counts=c, source=ATP + '; All The Places run ' + run + '.',
+                source_short='All The Places (CC0), %s' % run[:10], dates={'all': '%s (ATP run %s, fetched %s)' % (run[:10], run, TODAY)},
+                checked='scripts/fetch_duel_data.py %s: total over the floor; counted by the store\'s point in the state polygons.' % TODAY)
+
+
+def fetch_natural(mid):
+    """Which state has the most tornadoes / earthquakes, over the same ten years as the quakes_tornadoes duel."""
+    if mid == 'most_tornadoes':
+        c, span, u = tornadoes(); q, name, col, src, short = 'Which state gets the most tornadoes?', 'tornadoes', '#4A6FA5', 'NOAA SPC tornado database (%s), %s' % (u.rsplit('/', 1)[-1], span), 'NOAA SPC, tornadoes %s' % span
+    else:
+        pts, span = quakes(); c, _ = count_points(pts); q, name, col, src, short = 'Which state gets the most earthquakes?', 'earthquakes', '#8E5A2B', 'USGS ComCat, M2.5+, %s' % span, 'USGS, M2.5+ earthquakes %s' % span
+    print('  %s: %d' % (mid, sum(c.values())))
+    if sum(c.values()) < 3000: print('SKIP', mid); return None
+    return dict(kind='most', question=q, subject=name, unit='', measure='total', colour=col, counts=c, source=src + '.', source_short=short,
+                dates={'all': '%s, fetched %s' % (span, TODAY)}, checked='scripts/fetch_duel_data.py %s: total over the floor.' % TODAY)
+
+
+def north_pole():
+    """The north magnetic pole, a position a year since 1590 (NOAA NCEI's model track), for the `track` style."""
+    rows = []
+    for l in get('https://www.ngdc.noaa.gov/geomag/data/poles/NP.xy').decode().splitlines():
+        v = l.split()
+        if len(v) == 3: rows.append((int(float(v[2])), round(float(v[1]), 3), round((float(v[0]) + 180) % 360 - 180, 3)))
+    rows = [r for r in rows if r[0] <= datetime.date.today().year]                  # nothing forecast
+    if len(rows) < 400 or rows[0][0] != 1590 or not all(60 < r[1] < 90 for r in rows): print('SKIP north_pole: not the file we know'); return
+    with open(os.path.join(REPO, 'studio', 'data', 'north_pole.json'), 'w') as fh:
+        json.dump(dict(source='NOAA NCEI, Wandering of the Geomagnetic Poles: modelled north dip pole (gufm1 to 1890, then IGRF), NP.xy',
+                       url='https://www.ngdc.noaa.gov/geomag/data/poles/NP.xy', fetched=TODAY, columns=['year', 'lat', 'lon'], rows=rows), fh)
+    print('wrote north_pole', len(rows))
 
 
 # ------------------------------------------------------------ open data
@@ -246,9 +355,11 @@ def main(which):
     run = base = None
     for mid in which:
         try:
-            if mid in BRANDS:
+            if mid in BRANDS or mid in MOST:
                 if run is None: run, base = atp_run(); print('ATP run', run)
-                d = fetch_brand(mid, run, base)
+                d = (fetch_brand if mid in BRANDS else fetch_most)(mid, run, base)
+            elif mid in ('most_tornadoes', 'most_quakes'): d = fetch_natural(mid)
+            elif mid == 'north_pole': north_pole(); continue
             elif mid in OPEN: d = fetch_open(mid)
             else: print('unknown matchup', mid); continue
         except Exception as e:
@@ -260,4 +371,4 @@ def main(which):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:] or list(BRANDS) + list(OPEN))
+    main(sys.argv[1:] or list(BRANDS) + list(MOST) + list(OPEN) + ['most_tornadoes', 'most_quakes', 'north_pole'])
