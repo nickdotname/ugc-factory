@@ -384,9 +384,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-bd8e34bd-18e9-418f-9e1f-eda310d604e1",
           "last_error": null,
           "scheduled_for": "2026-12-21T21:47:00-05:00"
         }
@@ -395,7 +395,7 @@
         "instagram": "take the surroundings away and only one colour is left\nbezold effect · color illusion · color assimilation · optical illusion\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
