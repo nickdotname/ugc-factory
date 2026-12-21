@@ -101,7 +101,7 @@ def test_setups_ask_for_nothing_and_name_no_band_or_song():
                     assert "?" not in s, s                            # grip.tape.thoughts puts no questions to the viewer
 
 
-def test_wired_but_paused():
+def test_wired_and_live():
     n = _rd("studio", "nightly.py")
     assert "PUNCH = {'punch_her': 'her', 'punch_him': 'him', 'punch_date': 'date', 'punch_college': 'college'}" in n
     for name in ("OWN_CREDIT", "OWN_SOUND"):
@@ -112,7 +112,7 @@ def test_wired_but_paused():
     yaml = pytest.importorskip("yaml")
     ts = [t for t in yaml.safe_load(_rd("studio", "nightly.yaml"))["targets"] if str(t.get("style", "")).startswith("punch_")]
     assert {(t["campaign"], t["style"]) for t in ts} == {(c, "punch_" + p) for p, c in PAGES.items()}
-    assert all(t.get("paused") is True for t in ts)                   # live only after Dylan has seen samples
+    assert not any(t.get("paused") for t in ts)                       # live 2026-12-21 (Dylan saw the samples: "these are all great")
     assert "notes_app" not in {t["campaign"] for t in ts}             # moth.ate.my.notes is restricted
     assert all("'punch_%s': ['moment'" % p in _rd("scripts", "dash_data.py") for p in PAGES)
     assert all('"punch_%s"' % p in _rd("src", "cli.py") for p in PAGES)
