@@ -9,7 +9,7 @@ import io, json, os, sys, time, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UA = {'User-Agent': 'CloseQuartersArt/1.0 (https://closequarters.vip) python-urllib/3'}
-MAX = 9000
+MAX = 8000
 
 
 def _open(url, raw=False):
@@ -42,13 +42,13 @@ def fetch(work, out):
     if not ('public domain' in lic.lower() or lic.lower().startswith(('pd', 'cc0'))): print('%-12s NOT PD: %s' % (work['key'], lic)); return None
     os.environ['OPENCV_IO_MAX_IMAGE_PIXELS'] = str(1 << 34)
     url = i['url']
-    if i['width'] * i['height'] > 5e8:                      # a gigapixel scan: Commons' own 1/n copy is enough
-        q = urllib.parse.urlencode(dict(action='query', format='json', titles='File:' + work['file'], prop='imageinfo', iiprop='url', iiurlwidth=7680))
-        url = next(iter(_open('https://commons.wikimedia.org/w/api.php?' + q)['query']['pages'].values()))['imageinfo'][0]['thumburl']
-    img = cv2.imdecode(np.frombuffer(_open(url, raw=True), np.uint8), cv2.IMREAD_COLOR)
+    big = max(i['width'], i['height']) / MAX               # a gigapixel scan is decoded straight at 1/2, 1/4 or 1/8 of its size
+    how = cv2.IMREAD_REDUCED_COLOR_8 if big >= 8 else cv2.IMREAD_REDUCED_COLOR_4 if big >= 4 else cv2.IMREAD_REDUCED_COLOR_2 if big >= 2 else cv2.IMREAD_COLOR
+    img = cv2.imdecode(np.frombuffer(_open(url, raw=True), np.uint8), how)
+    if img is None: print('%-12s could not be decoded' % work['key']); return None
     s = MAX / max(img.shape[:2])
     if s < 1: img = cv2.resize(img, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
-    p = os.path.join(out, work['key'] + '.jpg'); cv2.imwrite(p, img, [cv2.IMWRITE_JPEG_QUALITY, 90])
+    p = os.path.join(out, work['key'] + '.jpg'); cv2.imwrite(p, img, [cv2.IMWRITE_JPEG_QUALITY, 87])
     print('%-12s %s x %s -> %d x %d, %.1f MB, %s, %s' % (work['key'], i['width'], i['height'], img.shape[1], img.shape[0], os.path.getsize(p) / 1e6, lic, i.get('descriptionurl')))
     return p
 

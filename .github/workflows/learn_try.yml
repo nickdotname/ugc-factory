@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install -q numpy opencv-python-headless
-      - run: mkdir -p out/art && python studio/detail/fetch.py out/art 2>&1 | tee out/art/log.txt
+      - run: mkdir -p out/art && python studio/detail/fetch.py out/art ambassadors meninas nightwatch icarus 2>&1 | tee out/art/log2.txt
       - name: publish
         run: |
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
