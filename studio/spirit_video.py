@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Style `spirit` (@psychedelic.station, 2026-12-20): the duo, Red in the Santa hat and Blue in the elf hat, at night,
-talking with a spirit that has come to them during the trip: what it is (a fur face, a mushroom, an old tree, the moon, a
+talking with a spirit that has come to them during the trip.
+2026-12-21 (Dylan: "vary the spirit conversations even more so something crazy happens at first", rabbit hole, Gulliver): every
+episode is filmed in acts (S.stage): an impossible thing is already happening on frame one, the place under the talk changes
+three to five times, the camera never holds long, a glowing line drawing acts out the hardest line, and every frame is repainted
+with brush strokes (studio/paint: brush.c, inserts.py, film.py). The being: what it is (a fur face, a mushroom, an old tree, the moon, a
 cactus, a jellyfish, a frog) and where they sit (their living room, a forest clearing, the desert at dusk, a city rooftop,
 a lake dock, a crystal cave, a beach) are knobs, so consecutive posts look different. A quiet, funny, kind two-way
 conversation: the being has big eyes that blink and look at whoever is talking, brows that move with the mood, a mouth
@@ -35,7 +39,7 @@ SPIRIT_VOICES = {'fable': ('bm_fable', 0.9), 'emma': ('bf_emma', 0.92), 'george'
                  'lewis': ('bm_lewis', 0.86), 'nicole': ('af_nicole', 0.95), 'onyx': ('am_onyx', 0.9), 'michael': ('am_michael', 0.92),
                  'sky': ('af_sky', 0.92), 'aoede': ('af_aoede', 0.92), 'daniel': ('bm_daniel', 0.92), 'echo': ('am_echo', 0.94)}
 BEINGS = ('face', 'mushroom', 'tree', 'moon', 'cactus', 'jelly', 'frog')
-PLACES = ('room', 'forest', 'desert', 'rooftop', 'lake', 'cave', 'beach')
+PLACES = ('room', 'forest', 'desert', 'rooftop', 'lake', 'cave', 'beach')      # where it starts and ends; between, the acts go anywhere (S.stage: also space, doors)
 BEING_VOICES = {'face': ('fable', 'emma'), 'mushroom': ('george', 'isabella'), 'tree': ('lewis', 'fable'), 'moon': ('nicole', 'emma'),
                 'cactus': ('onyx', 'michael'), 'jelly': ('sky', 'aoede'), 'frog': ('daniel', 'echo')}
 HUES = {'face': ('jade', 'jade', 'teal', 'violet'), 'mushroom': ('amber', 'violet', 'teal'), 'tree': ('moss', 'amber'), 'moon': ('silver', 'silver', 'gold'),
@@ -100,27 +104,57 @@ def plan(script, said, speed_of=None):
     return lines, end, round(end + ENDCARD, 2)
 
 
-def shots(lines, turn, end):
-    """The cut list: a wide to open; then the speaker's close-up on every line (the spirit alternating straight on / from
-    the duo's side, with a wide or a side view every so often and the big close-up on the turn); a long line cuts to the
-    listener at 60%; the duo's reaction after the last line; the end card over the spirit's mane."""
-    out, sp = [], 0
+EST = ('far', 'orbit', 'top', 'wide')                            # how an act opens: where are we now
+EST_AT = {'lilliput': ('far', 'feet'), 'hole': ('top', 'far', 'wide'), 'table': ('far', 'orbit', 'wide'), 'space': ('far', 'orbit', 'wide')}      # places with a view of their own
+POOL = {'SPIRIT': ('spirit', 'spirit2', 'eyes', 'low', 'side'), 'RED': ('RED', 'REDside', 'REDx'), 'BLUE': ('BLUE', 'BLUEside', 'BLUEx')}
+REACT = {'SPIRIT': ('duolow', 'duo', 'far'), 'RED': ('eyes', 'BLUEside', 'far'), 'BLUE': ('spirit2', 'REDside', 'far')}
+EVENT_SHOT = {'heads': 'duo', 'wire': 'orbit', 'frozen': 'orbit'}      # the others open on their own camera, `ev` (spirit.html setCam), `ev2` its other side
+
+
+def shots(lines, turn, end, acts=((0, 'room', 'sit'),), events=(), rng=None):
+    """The cut list. Every act opens on a view of the place it has jumped to; then whoever talks, from an angle not used just
+    before; nothing is held past ~3.4 s (a long line cuts at a phrase to the listener and back); the big close-up on the turn."""
+    rng = rng or random.Random(1); out = []; starts = {k for k, _p, _q in acts}; est = list(EST); rng.shuffle(est); ne = 0
+    in_ev = {k: kind for a, b, kind in events for k in range(a, b + 1)}
+
+    def pick(pool):
+        prev = [o['name'] for o in out[-3:]]; c = [n for n in pool if n not in prev] or [n for n in pool if not prev or n != prev[-1]] or list(pool); return rng.choice(c)
+
+    def cut(at, name, push=.06):
+        if out and at - out[-1]['t0'] < .55: return
+        out.append(dict(t0=round(max(0.0, at), 3), name=name, push=push))
     for i, l in enumerate(lines):
-        at = max(0.0, l['t0'] - 0.12) if i else 0.0
-        if i == 0: name = 'wide'
-        elif l['who'] == 'SPIRIT':
-            sp += 1
-            name = 'spiritx' if l['k'] == turn else ('wide' if sp % 5 == 0 else 'side' if sp % 7 == 3 else 'spirit2' if sp % 2 == 0 else 'spirit')
-        else: name = l['who']
-        if out and out[-1]['name'] == name and name in ('RED', 'BLUE') and i > 0 and lines[i - 1]['who'] == l['who']: pass
-        else: out.append(dict(t0=round(at, 3), name=name, push=0.1 if name == 'spiritx' else 0.06))
-        if l['t1'] - l['t0'] > 4.6 and i:
-            other = 'duo' if l['who'] == 'SPIRIT' else 'spirit'
-            out.append(dict(t0=round(l['t0'] + 0.6 * (l['t1'] - l['t0']), 3), name=other, push=0.04))
-    last = lines[-1]
-    out.append(dict(t0=round(last['t1'] + 0.25, 3), name='duo' if last['who'] == 'SPIRIT' else 'spirit', push=0.05))
-    out.append(dict(t0=round(end, 3), name='end', push=0.12))
+        at = max(0.0, l['t0'] - .12) if i else 0.0; k = l['k']
+        if k in in_ev:
+            wide = EVENT_SHOT.get(in_ev[k], 'ev')
+            if k - 1 not in in_ev or k in starts: cut(at, wide)
+            elif in_ev[k] in ('copies', 'eye'): cut(at, 'ev' if wide == 'ev' and out[-1]['name'] != 'ev' else 'ev2')
+            else: cut(at, ('spirit2' if in_ev[k] == 'flip' else 'ev2' if wide == 'ev' else 'duolow') if l['who'] == 'SPIRIT' else pick((l['who'], l['who'] + 'x')))
+            if l['t1'] - l['t0'] > 3.6 and l['subs'][1:]: cut(l['subs'][len(l['subs']) // 2]['t0'] - .06, 'ev2' if wide == 'ev' else 'duo')
+            continue
+        if k == turn and l['who'] == 'SPIRIT': cut(at, 'spiritx', .12); first = False
+        elif k in starts:
+            pl = dict((a, p) for a, p, _q in acts)[k]; own = EST_AT.get(pl); cut(at, own[sum(o['name'] in own for o in out) % 2] if own else est[ne % len(est)], .05); ne += 1; first = True
+        else: cut(at, pick(POOL[l['who']])); first = False
+        last, n = at, 0
+        for s in l['subs'][1:]:
+            hold = 1.9 if first and not n else 2.9
+            if s['t0'] - last > hold and l['t1'] - s['t0'] > .8:
+                cut(s['t0'] - .06, pick(POOL[l['who']] if n % 2 == 0 and first or n % 2 == 1 else REACT[l['who']])); last = s['t0']; n += 1
+    lt = lines[-1]
+    if 'foot' in lt['text'] and acts[-1][1] == 'lilliput': cut(lt['t0'] + .9, 'shoe', .1)
+    elif lt['k'] not in in_ev: cut(lt['t1'] + .2, 'duolow' if lt['who'] == 'SPIRIT' else 'eyes', .05)
+    out.append(dict(t0=round(end, 3), name='end', push=.12))
     return out
+
+
+TINT = {'jade': (190, 255, 226), 'teal': (176, 244, 255), 'violet': (228, 204, 255), 'amber': (255, 226, 168), 'moss': (222, 248, 176), 'silver': (226, 234, 255), 'gold': (255, 230, 170),
+        'rose': (255, 206, 224), 'cyan': (184, 244, 255), 'lime': (222, 255, 176)}      # the spirit's words, in its own light
+
+
+def np_frame(b, F):
+    import numpy as np
+    return np.frombuffer(b, np.uint8).reshape(F.H, F.W, 3).copy()
 
 
 def song_len(song_dir):
@@ -145,7 +179,8 @@ def main():
     paper = K.pick('paper', ['teal', 'mustard', 'rose', 'sky'], rng)
     if place != 'room': K.drop('paper')                           # only the living room has wallpaper
     K.pick('voice', ['on'], rng)                                   # every line is voiced: the AI-voice label goes on the post
-    script = S.fill(S.SCRIPTS[key], being, place)
+    acts, events, inserts = S.stage(key, place, random.Random(seed * 31 + 5))
+    script = S.fill_acts(S.SCRIPTS[key], being, acts)
     try: song = json.load(open(os.path.join(song_dir, 'song.json')))
     except (OSError, ValueError): song = {}
     credit = '%s · %s' % (song.get('title') or os.path.basename(song_dir.rstrip('/')).replace('-', ' ').title(), song.get('artist') or 'Close Quarters')
@@ -186,23 +221,51 @@ def main():
     if n and t0 + dur > n - 0.5:                                    # the song ends first: start earlier, on a beat
         t0 = max(0.0, n - 0.5 - dur)
         if grid: t0 = max([g for g in grid if g <= t0] or [0.0])
-    sp = dict(dur=dur, end=end, lines=lines, shots=shots(lines, script['turn'], end), title=script['title'], credit=credit, hue=hue, paper=paper, seed=seed, being=being, place=place)
-    sj = os.path.join(tmp, 'spirit.json'); sp['out'] = os.path.join(tmp, 'spirit.mp4')
-    json.dump(sp, open(sj, 'w'), ensure_ascii=False)
+    cl = shots(lines, script['turn'], end, acts, events, random.Random(seed * 17 + 3))
+    f = lambda t: round(t * 30) / 30                                # acts are cut on whole frames
+    ev = [dict(k=kind, t0=0.0 if a == 0 else round(lines[a]['t0'] - .1, 3), t1=round(max(lines[b]['t1'] + (.25 if b < len(lines) - 1 else 99), 2.6 if a == 0 else 0), 3)) for a, b, kind in events]
+    for e in ev: e['t1'] = min(e['t1'], round(end + (.5 if e['k'] in ('flop', 'heads', 'behind') else 0), 3)) if e['t1'] > end else e['t1']
+    edge = [0.0] + [f(lines[k]['t0'] - .12) for k, _p, _q in acts[1:]] + [f(dur)]
+    base = dict(total=f(dur), end=end, lines=lines, shots=cl, title=script['title'], credit=credit, hue=hue, paper=paper, seed=seed, being=being, events=ev, painted=True)
+    takes = []
+    for i, (_k, pl, pose) in enumerate(acts):
+        sj = os.path.join(tmp, 'act%d.json' % i); o = os.path.join(tmp, 'act%d.mp4' % i)
+        with open(sj, 'w', encoding='utf-8') as fh: json.dump(dict(base, off=edge[i], dur=round(edge[i + 1] - edge[i], 4), place=pl, pose=pose, out=o), fh, ensure_ascii=False)
+        takes.append((sj, o, pl))
+    ins = []
+    for k, name in inserts:                                         # the drawing: from the line's first second to its end, 3-6 s
+        l = lines[k]; a = l['t0'] + min(.9, .2 * (l['t1'] - l['t0'])); z = min(l['t1'] + .15, a + 6.2)
+        if z - a > 2.2: ins.append((round(a, 3), round(z, 3), name))
     env = dict(os.environ)
     if not env.get('HYPERFRAMES_BROWSER_PATH') and shutil.which('google-chrome'): env['HYPERFRAMES_BROWSER_PATH'] = shutil.which('google-chrome')
     build = os.path.join(HERE, 'animkit', 'skills', 'sims', 'build_spirit.py')
-    if snap:
-        if snap == 'auto': snap = ','.join('%.2f' % (s['t0'] + 0.5) for s in sp['shots'])
-        r = subprocess.run([sys.executable, build, sj, '--snap', snap], env=env, capture_output=True, text=True)
-        os.makedirs(out, exist_ok=True); sd = os.path.join(tmp, 'spirit.snaps')
-        for f in sorted(os.listdir(sd)) if os.path.isdir(sd) else []: shutil.copy(os.path.join(sd, f), os.path.join(out, f))
-        print(r.stdout[-1500:], r.stderr[-1500:]); print('script', key, being, place, hue, sv, 'dur', dur, 'shots', [(s['t0'], s['name']) for s in sp['shots']])
-        if not os.environ.get('CQ_KEEP'): shutil.rmtree(tmp, ignore_errors=True)
-        else: print('kept', tmp)
-        return
-    r = subprocess.run([sys.executable, build, sj], env=env, capture_output=True, text=True)
-    if not os.path.exists(sp['out']): sys.exit('spirit scene failed:\n' + r.stdout[-2500:] + r.stderr[-2500:])
+    if snap:                                                        # stills: auto = the middle of every shot, painted like the film
+        from paint import film as F, inserts as I
+        import cv2
+        ts = [min(c['t0'] + .5, (cl[n + 1]['t0'] if n + 1 < len(cl) else dur) - .05) for n, c in enumerate(cl)] + [.2] + [a + (z - a) * .7 for a, z, _n in ins] if snap == 'auto' else [float(x) for x in snap.split(',')]
+        os.makedirs(out, exist_ok=True); brush = F.brush_bin(); words = F.Words(TINT.get(hue, (200, 240, 230)))
+        for i, (sj, o, pl) in enumerate(takes):
+            mine = sorted({round(t, 2) for t in ts if edge[i] <= t < edge[i + 1]})
+            if not mine: continue
+            r = subprocess.run([sys.executable, build, sj, '--snap', ','.join('%.2f' % (t - edge[i]) for t in mine)], env=env, capture_output=True, text=True); sd = o[:-4] + '.snaps'
+            if not os.path.isdir(sd): print(r.stdout[-1200:], r.stderr[-1200:]); continue
+            for t, fn in zip(mine, sorted(os.listdir(sd))):
+                im = cv2.cvtColor(cv2.resize(cv2.imread(os.path.join(sd, fn)), (F.W, F.H)), cv2.COLOR_BGR2RGB)
+                if brush: im = np_frame(subprocess.run([brush] + F.brush_args(pl, seed + i), input=im.tobytes(), capture_output=True).stdout, F)
+                for a, z, name in ins:
+                    if a <= t < z: im = I.over(im, name, (t - a) / (z - a), t - a, 1.0)
+                q = F.sub_at(lines, t)
+                if q and t < end: words.put(im, *q)
+                if t >= end: words.end(im, script['title'], credit, 1.0)
+                cv2.imwrite(os.path.join(out, '%06.2f.jpg' % t), cv2.cvtColor(im, cv2.COLOR_RGB2BGR))
+        print('script', key, being, place, hue, sv, 'dur', dur, 'acts', [(edge[i], a[1], a[2]) for i, a in enumerate(acts)], 'events', ev, 'inserts', ins, 'shots', len(cl), [(c['t0'], c['name']) for c in cl])
+        shutil.rmtree(tmp, ignore_errors=True); return
+    for sj, o, pl in takes:
+        r = subprocess.run([sys.executable, build, sj], env=env, capture_output=True, text=True)
+        if not os.path.exists(o): sys.exit('spirit act in %s failed:\n' % pl + r.stdout[-2500:] + r.stderr[-2500:])
+    from paint import film as F
+    silent = os.path.join(tmp, 'spirit.mp4')
+    F.film([(o, pl) for _s, o, pl in takes], silent, lines, ins, end, f(dur), script['title'], credit, TINT.get(hue, (200, 240, 230)), seed=seed)
     song_wav = os.path.join(tmp, 'song.wav')
     r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % t0, '-t', '%.3f' % dur, '-i', os.path.join(song_dir, 'master.ogg'),
                         '-af', 'afade=t=in:d=0.6,afade=t=out:st=%.2f:d=1.5' % max(0.0, dur - 1.5), song_wav], capture_output=True, text=True)
@@ -215,12 +278,12 @@ def main():
         if subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', audio, '-af', 'loudnorm=I=-11:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', lifted], capture_output=True).returncode == 0: audio = lifted
     except Exception as exc:
         print('spirit: voice mix failed (%s): nothing made' % str(exc)[:300], file=sys.stderr); shutil.rmtree(tmp, ignore_errors=True); sys.exit(3)
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sp['out'], '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264',
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', silent, '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264',
                         '-crf', os.environ.get('CQ_CRF', '20'), '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-maxrate', '9M', '-bufsize', '18M', '-pix_fmt', 'yuv420p',
                         '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], capture_output=True, text=True)
     if r.returncode: sys.exit('mux failed: ' + r.stderr[-800:])
     rec = K.record()
-    rec['spec'] = dict(script=key, being=being, place=place, title=script['title'], dur=dur, speed=used, lines=len(lines), shots=len(sp['shots']))
+    rec['spec'] = dict(script=key, being=being, place=place, title=script['title'], dur=dur, speed=used, lines=len(lines), shots=len(cl), acts=[p for _k, p, _q in acts], events=[e['k'] for e in ev], inserts=[n_ for _a, _z, n_ in ins])
     json.dump(dict(rec, plan=dict(t0=round(t0, 3), t1=round(t0 + dur, 3), script=key)), open(out[:-4] + '.json', 'w'), ensure_ascii=False)
     shutil.rmtree(tmp, ignore_errors=True)
     print('done', out, rec['knobs'], '%.1f s' % dur)

@@ -45,7 +45,7 @@ int main(int c, char **v) {
     for (int o = 0; o < N * 3; o++) in[o] = lut[in[o]];
     for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) {                    /* shadows: a slow marbling of the two colours */
       uint8_t *p = in + (y * W + x) * 3; int m = p[0] > p[1] ? p[0] : p[1]; if (p[2] > m) m = p[2]; if (m > 120) continue;
-      float q = 1 - m / 120.f; q *= q; static float *mar; if (!mar) { mar = malloc(N * 4); for (int i = 0; i < N; i++) { float X = (i % W) / (float)W * 4, Y = (i / W) / (float)W * 4; mar[i] = .5f + .5f * sinf(X * 1.4f + 1.7f * sinf(Y * 1.1f + .6f * sinf(X * 2.1f)) + 1.3f * cosf(Y * 1.7f)); } }
+      float q = 1 - m / 120.f; q *= q * (.32f + .8f * cl(m / 46.f, 0, 1));                   /* the blackest things take less, so a tree still stands against its sky */ static float *mar; if (!mar) { mar = malloc(N * 4); for (int i = 0; i < N; i++) { float X = (i % W) / (float)W * 4, Y = (i / W) / (float)W * 4; mar[i] = .5f + .5f * sinf(X * 1.4f + 1.7f * sinf(Y * 1.1f + .6f * sinf(X * 2.1f)) + 1.3f * cosf(Y * 1.7f)); } }
       float k = mar[y * W + x]; for (int i = 0; i < 3; i++) p[i] = cl(p[i] + q * (SA[i] + (SB[i] - SA[i]) * k), 0, 255); }
     for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) { int r = 0, g = 0, b = 0;
       for (int j = 0; j < D; j++) { uint8_t *p = in + ((y * D + j) * W + x * D) * 3; for (int i = 0; i < D; i++) { r += p[i * 3]; g += p[i * 3 + 1]; b += p[i * 3 + 2]; } }
