@@ -3678,8 +3678,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-c056bb4d-36bb-469c-ae74-52210e95c93e",
+      "post_ids": {
+        "eyetrick_ig": "igo-c056bb4d-36bb-469c-ae74-52210e95c93e"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
