@@ -6,20 +6,50 @@ on:
 permissions:
   contents: write
 jobs:
-  art:
+  sample:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {style: detail, seed: '5', song: talk, win: '40,60', name: detail_ambassadors, knobs: '{"work":"ambassadors"}'}
+          - {style: detail, seed: '6', song: suspended, win: '40,60', name: detail_arnolfini, knobs: '{"work":"arnolfini"}'}
+          - {style: detail, seed: '7', song: notta-problem, win: '40,62', name: detail_proverbs, knobs: '{"work":"proverbs"}'}
+          - {style: math3d, seed: '5', song: talk, win: '40,60', name: math3d_hexcut, knobs: '{"topic":"hexcut","look":"ink"}'}
+          - {style: math3d, seed: '6', song: full-ride, win: '40,60', name: math3d_third, knobs: '{"topic":"third","look":"cream"}'}
+          - {style: math3d, seed: '7', song: fixation, win: '40,60', name: math3d_holes, knobs: '{"topic":"holes","look":"plum"}'}
+          - {style: math3d, seed: '8', song: hair-of-the-dog, win: '40,60', name: math3d_cubes, knobs: '{"topic":"cubes","look":"ink"}'}
+          - {style: math3d, seed: '9', song: suspended, win: '40,60', name: math3d_mobius, knobs: '{"topic":"mobius","look":"plum"}'}
+          - {style: math, seed: '8', song: talk, win: '40,60', name: math_shapes, knobs: '{"topic":"shapes","theme":"midnight"}'}
+          - {style: portrait, seed: '5', song: talk, win: '40,60', name: portrait_vangogh, knobs: '{"work":"aic:80607"}'}
+          - {style: reveal, seed: '5', song: talk, win: '40,60', name: reveal_mid_italy, knobs: '{"length":"mid","country":"Italy","finish":"flood"}'}
+          - {style: feel, seed: '5', song: wont-be-the-same-again, win: '40,56', name: feel_fixed, knobs: '{"accent":"duo"}'}
+          - {style: bassspot, seed: '5', song: hair-of-the-dog, win: '40,56', name: bassspot_fixed, knobs: '{}'}
+          - {style: spot, seed: '5', song: talk, win: '40,60', name: spot_no_answer, knobs: '{}'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
-      - run: pip install -q numpy opencv-python-headless
-      - run: mkdir -p out/art && python studio/detail/fetch.py out/art ambassadors meninas nightwatch icarus 2>&1 | tee out/art/log2.txt
-      - name: publish
+      - name: setup
         run: |
+          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 libcairo2
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          if [ "${{ matrix.style }}" = math3d ]; then sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null; bash studio/animkit/setup.sh; fi
+          if [ "${{ matrix.style }}" = detail ]; then mkdir -p studio/art/cache /tmp/d && python studio/detail/fetch.py /tmp/d $(echo '${{ matrix.name }}' | sed 's/detail_//') && for f in /tmp/d/*.jpg; do cp $f studio/art/cache/detail_$(basename $f); done; fi
+      - name: render
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out; start=$(date +%s)
+          CQ_KNOBS='${{ matrix.knobs }}' CQ_WINDOW=${{ matrix.win }} HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome) timeout 4800 python studio/${{ matrix.style }}_video.py studio/songs/${{ matrix.song }} ${{ matrix.seed }} out/${{ matrix.name }}.mp4 2>&1 | tail -20
+          echo "render seconds: $(( $(date +%s) - start ))" | tee out/${{ matrix.name }}.time.txt; ls -la out
+      - name: publish to the anim-try-out branch
+        run: |
+          ls out/*.mp4 >/dev/null 2>&1 || exit 1
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for i in 1 2 3 4 5 6 7 8; do
+          for i in 1 2 3 4 5 6 7 8 9 10; do
             rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
-            mkdir -p "$RUNNER_TEMP/o/learn/art" && cp out/art/* "$RUNNER_TEMP/o/learn/art/"; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "learn art" && git push -q origin anim-try-out) && break
+            mkdir -p "$RUNNER_TEMP/o/learn" && cp out/*.mp4 out/*.json out/*.txt "$RUNNER_TEMP/o/learn/" 2>/dev/null; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "learn samples (${{ matrix.name }})" && git push -q origin anim-try-out) && break
             sleep $((i * 7))
           done
