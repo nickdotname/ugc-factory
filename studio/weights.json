@@ -6935,7 +6935,7 @@
      ],
      "full_ride/fullride_b1-4": [
       3,
-      2.18,
+      2.17,
       0.916
      ],
      "notta_problem/notta_a1-0": [
@@ -11068,7 +11068,7 @@
     "knob:palette": {
      "ice": [
       5,
-      2.69,
+      2.68,
       0.961
      ],
      "rainbow": [
@@ -13883,7 +13883,7 @@
      ],
      "pick a half before it starts switching": [
       1,
-      0.9,
+      0.89,
       1.071
      ],
      "scratch a hole in it and the same rule fills it back in. nothing remembers the old pattern": [
@@ -14025,7 +14025,7 @@
     "knob:kw": {
      "line": [
       26,
-      19.02,
+      19.01,
       0.966
      ],
      "none": [
@@ -14263,7 +14263,7 @@
     "knob:script": {
      "go": [
       1,
-      0.9,
+      0.89,
       1.071
      ],
      "choose": [
@@ -15602,7 +15602,7 @@
     "style": {
      "illusion": [
       120,
-      78.22,
+      78.21,
       0.936
      ],
      "depth": [
@@ -16860,7 +16860,7 @@
      ],
      "bike": [
       4,
-      2.8,
+      2.79,
       0.992
      ],
      "fish": [
@@ -18613,7 +18613,7 @@
      ],
      "myth_of_sisyphus": [
       8,
-      5.3,
+      5.29,
       0.896
      ],
      "wont_be_the_same_again": [
@@ -18965,7 +18965,7 @@
      ],
      "silver_and_gold/s03": [
       1,
-      0.63,
+      0.62,
       0.841
      ],
      "evil_close_quarters/s01": [
@@ -19157,7 +19157,7 @@
      ],
      "under 10s": [
       54,
-      38.18,
+      38.17,
       0.971
      ]
     },
@@ -19748,7 +19748,7 @@
      "Beijing": [
       1,
       0.56,
-      0.983
+      0.982
      ],
      "Frankfurt": [
       3,
@@ -25636,7 +25636,7 @@
      ],
      "evil_close_quarters": [
       14,
-      10.94,
+      10.93,
       0.936
      ],
      "wont_be_the_same_again": [
@@ -26578,7 +26578,7 @@
      ],
      "tight": [
       69,
-      48.06,
+      48.05,
       0.953
      ]
     },
@@ -26804,7 +26804,7 @@
      ],
      "bridge": [
       12,
-      7.47,
+      7.46,
       0.938
      ],
      "galaxy": [
@@ -28077,7 +28077,7 @@
      ],
      "wont_be_the_same_again": [
       14,
-      11.06,
+      11.05,
       0.995
      ],
      "notta_problem": [
@@ -28930,7 +28930,7 @@
      ],
      "seeds": [
       8,
-      6.1,
+      6.09,
       1.0
      ],
      "tiles": [
@@ -31901,7 +31901,7 @@
      ],
      "two circles make a blob. a hundred and fifty make a country": [
       9,
-      6.31,
+      6.3,
       0.814
      ],
      "every outline is just circles turning inside circles": [
@@ -32132,7 +32132,7 @@
      ],
      "brackets": [
       9,
-      6.46,
+      6.45,
       0.889
      ],
      "line": [
@@ -33498,7 +33498,7 @@
      ],
      "anton": [
       10,
-      6.69,
+      6.68,
       0.833
      ],
      "poppins": [
@@ -35561,7 +35561,7 @@
      ],
      "brackets": [
       24,
-      18.04,
+      18.03,
       0.944
      ],
      "line": [
@@ -35573,7 +35573,7 @@
     "knob:page": {
      "dark": [
       12,
-      8.69,
+      8.68,
       0.96
      ],
      "light": [

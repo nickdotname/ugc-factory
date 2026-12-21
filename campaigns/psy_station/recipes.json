@@ -8747,6 +8747,342 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_tripintro_926488.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "tripintro",
+   "seed": 926488,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "t0": 17.88,
+    "t1": 40.379999999999995
+   },
+   "knobs": {
+    "place": "classroom",
+    "plot": "question14",
+    "message": "Pop quiz: NOW / reality: optional",
+    "wallpaper": "mustard",
+    "flavor": "mandala",
+    "angle": "game",
+    "entities": "place",
+    "duo": "elf",
+    "talk": "on",
+    "voice": "on",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_tripintro_710262.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "tripintro",
+   "seed": 710262,
+   "window": [
+    130.4,
+    149.97
+   ],
+   "plan": {
+    "t0": 130.4,
+    "t1": 145.4,
+    "trial": true
+   },
+   "knobs": {
+    "place": "classroom",
+    "plot": "question14",
+    "message": "You take a huge hit / before the math test",
+    "wallpaper": "teal",
+    "flavor": "tunnel",
+    "angle": "close",
+    "entities": "jesters",
+    "duo": "elf",
+    "talk": "off",
+    "voice": "on",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_tripintro_159479.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "tripintro",
+   "seed": 159479,
+   "window": [
+    101.28,
+    123.57
+   ],
+   "plan": {
+    "t0": 101.28,
+    "t1": 123.78
+   },
+   "knobs": {
+    "place": "funeral",
+    "plot": "eulogy",
+    "message": "You take a huge hit / at grandma's funeral",
+    "wallpaper": "teal",
+    "flavor": "mandala",
+    "angle": "game",
+    "entities": "place",
+    "duo": "elf",
+    "talk": "on",
+    "voice": "on",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.75,
+    "bass": 0.55,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_triptake_980455.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "triptake",
+   "seed": 980455,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "t0": 52.9763,
+    "t1": 71.1243,
+    "route": [
+     "bedroom",
+     "classroom",
+     "home",
+     "funeral",
+     "street"
+    ],
+    "stunts": [
+     "roll",
+     "loop",
+     "orbit",
+     "whip"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "open": "bedroom",
+    "pace": "five",
+    "duo": "elf",
+    "message": "Third eye: OPEN / please do not disturb",
+    "wallpaper": "rose",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_harmo_89818.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "harmo",
+   "seed": 89818,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": {
+    "caption": "let the pendulums run down",
+    "freqs": [
+     0.71209,
+     1.42419,
+     0.71553,
+     1.45167
+    ],
+    "phases": [
+     0.0,
+     0.208,
+     1.571,
+     1.778
+    ],
+    "damping": 0.004953,
+    "seconds": 14.13
+   },
+   "knobs": {
+    "ratio": "1:2",
+    "palette": "neon",
+    "credit": "both",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01-s02_mind_52225.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01-s02",
+   "style": "mind",
+   "seed": 52225,
+   "window": [
+    42.02,
+    86.37
+   ],
+   "plan": {
+    "t0": 42.02,
+    "t1": 120.637,
+    "topic": "flicker",
+    "kind": "mind",
+    "sources": [
+     "ALLEFELD 2011 \u00b7 CONSCIOUS COGN",
+     "BARTOSSEK 2021 \u00b7 PLOS ONE",
+     "BILLOCK & TSOU 2007 \u00b7 PNAS",
+     "FISHER 2005 \u00b7 EPILEPSIA",
+     "GEIGER 2003 \u00b7 CHAPEL OF EXTREME EXPERIENCE",
+     "HERRMANN 2001 \u00b7 EXP BRAIN RES",
+     "IACCARINO 2016 \u00b7 NATURE",
+     "WALTER 1953 \u00b7 THE LIVING BRAIN"
+    ]
+   },
+   "knobs": {
+    "kind": "mind",
+    "topic": "flicker",
+    "pace": "calm",
+    "voice": "off",
+    "look": "sims",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.55,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01-s04_spirit_59666.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01-s04",
+   "style": "spirit",
+   "seed": 59666,
+   "window": [
+    42.02,
+    131.05
+   ],
+   "plan": {
+    "t0": 42.02,
+    "t1": 87.34,
+    "script": "socks",
+    "trial": true
+   },
+   "knobs": {
+    "script": "socks",
+    "spirit": "violet",
+    "spiritvoice": "emma",
+    "paper": "teal",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.68,
+    "bass": 0.6,
+    "other": 0.42
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "talk",
+   "file": "talk_s03-s04_holo_532195.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "holo",
+   "seed": 532195,
+   "window": [
+    67.6,
+    94.91
+   ],
+   "plan": {
+    "t0": 68.237,
+    "t1": 89.876,
+    "figure": "duo",
+    "trial": true
+   },
+   "knobs": {
+    "figure": "duo",
+    "grade": "acid",
+    "pace": "beat2",
+    "open": "temple",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.83,
+    "bass": 0.73,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -9035,7 +9371,163 @@
     "mirror",
     "question14",
     "slides",
-    "attendance"
+    "attendance",
+    "eulogy",
+    "casket",
+    "hymn"
+   ]
+  },
+  "triptake": {
+   "open": [
+    "bedroom",
+    "classroom",
+    "dinner",
+    "funeral",
+    "home"
+   ],
+   "pace": [
+    "five",
+    "six"
+   ],
+   "duo": [
+    "santa",
+    "elf"
+   ],
+   "message": [
+    "You take a huge hit / off to the DMT realm",
+    "Fun +1000 / reality: loading...",
+    "Third eye: OPEN / please do not disturb",
+    "Vibes: maxed out / everything is music",
+    "Reality -100 / the walls are dancing"
+   ],
+   "wallpaper": [
+    "teal",
+    "mustard",
+    "rose",
+    "sky"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ]
+  },
+  "mind": {
+   "kind": [
+    "mind",
+    "drug",
+    "mystery"
+   ],
+   "topic": [
+    "synesthesia",
+    "sleepdep",
+    "lucid",
+    "paralysis",
+    "dejavu",
+    "flow",
+    "anesthesia",
+    "schizophrenia",
+    "panic",
+    "lsd",
+    "psilocybin",
+    "ganzfeld",
+    "flicker",
+    "alice",
+    "bonnet",
+    "nde",
+    "visualsnow",
+    "dmt",
+    "mescaline",
+    "ketamine",
+    "patterns",
+    "onion",
+    "apple",
+    "pepper",
+    "firefly",
+    "sunsneeze",
+    "brainfreeze",
+    "bluing"
+   ],
+   "pace": [
+    "calm",
+    "snap"
+   ],
+   "voice": [
+    "on",
+    "off"
+   ],
+   "look": [
+    "sims",
+    "stick"
+   ]
+  },
+  "spirit": {
+   "script": [
+    "ficus",
+    "first",
+    "gary",
+    "groupchat",
+    "hats",
+    "moon",
+    "nice",
+    "socks",
+    "soup",
+    "time"
+   ],
+   "spirit": [
+    "jade",
+    "teal",
+    "violet"
+   ],
+   "spiritvoice": [
+    "emma",
+    "fable"
+   ],
+   "paper": [
+    "teal",
+    "mustard",
+    "rose",
+    "sky"
+   ],
+   "voice": [
+    "on"
+   ]
+  },
+  "holo": {
+   "figure": [
+    "sage",
+    "caduceus",
+    "duo"
+   ],
+   "grade": [
+    "acid",
+    "pearl",
+    "solar"
+   ],
+   "pace": [
+    "bar",
+    "twobar",
+    "beat2"
+   ],
+   "open": [
+    "ocean",
+    "temple",
+    "pyramid",
+    "space",
+    "eye",
+    "rainbow",
+    "burst"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
    ]
   }
  },
@@ -9096,6 +9588,56 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   }
+  },
+  "triptake": {
+   "message": {
+    "You take a huge hit / off to the DMT realm": 3.0,
+    "Fun +1000 / reality: loading...": 1.0,
+    "Third eye: OPEN / please do not disturb": 1.0,
+    "Vibes: maxed out / everything is music": 1.0,
+    "Reality -100 / the walls are dancing": 1.0
+   }
+  },
+  "mind": {
+   "kind": {
+    "mind": 2.0,
+    "drug": 2.0,
+    "mystery": 1.0
+   },
+   "topic": {
+    "synesthesia": 1.0,
+    "sleepdep": 1.0,
+    "lucid": 1.0,
+    "paralysis": 1.0,
+    "dejavu": 1.0,
+    "flow": 1.0,
+    "anesthesia": 1.0,
+    "schizophrenia": 1.0,
+    "panic": 1.0,
+    "lsd": 1.0,
+    "psilocybin": 1.0,
+    "ganzfeld": 2.0,
+    "flicker": 2.0,
+    "alice": 2.0,
+    "bonnet": 2.0,
+    "nde": 2.0,
+    "visualsnow": 2.0,
+    "dmt": 1.0,
+    "mescaline": 1.0,
+    "ketamine": 1.0,
+    "patterns": 1.0,
+    "onion": 1.0,
+    "apple": 1.0,
+    "pepper": 1.0,
+    "firefly": 1.0,
+    "sunsneeze": 1.0,
+    "brainfreeze": 1.0,
+    "bluing": 1.0
+   },
+   "look": {
+    "sims": 2.0,
+    "stick": 1.0
    }
   }
  },
@@ -9303,9 +9845,9 @@
     "home"
    ],
    "message": [
-    "You take a huge hit / before the math test",
-    "Focus -100 / the board is breathing",
-    "Pop quiz: NOW / reality: optional"
+    "You take a huge hit / at grandma's funeral",
+    "Mood: Inappropriate / grandma: awake?",
+    "Respect -100 / vibes +100"
    ],
    "wallpaper": [
     "teal",
@@ -9345,9 +9887,162 @@
     "jesters"
    ],
    "plot": [
-    "question14",
-    "slides",
-    "attendance"
+    "eulogy",
+    "casket",
+    "hymn"
+   ]
+  },
+  "triptake": {
+   "open": [
+    "bedroom",
+    "classroom",
+    "dinner",
+    "funeral",
+    "home"
+   ],
+   "pace": [
+    "five",
+    "six"
+   ],
+   "duo": [
+    "santa",
+    "elf"
+   ],
+   "message": [
+    "You take a huge hit / off to the DMT realm",
+    "Fun +1000 / reality: loading...",
+    "Third eye: OPEN / please do not disturb",
+    "Vibes: maxed out / everything is music",
+    "Reality -100 / the walls are dancing"
+   ],
+   "wallpaper": [
+    "teal",
+    "mustard",
+    "rose",
+    "sky"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ],
+   "endcard": [
+    "on",
+    "off"
+   ]
+  },
+  "mind": {
+   "kind": [
+    "mind",
+    "drug",
+    "mystery"
+   ],
+   "topic": [
+    "synesthesia",
+    "sleepdep",
+    "lucid",
+    "paralysis",
+    "dejavu",
+    "flow",
+    "anesthesia",
+    "schizophrenia",
+    "panic",
+    "lsd",
+    "psilocybin",
+    "ganzfeld",
+    "flicker",
+    "alice",
+    "bonnet",
+    "nde",
+    "visualsnow",
+    "dmt",
+    "mescaline",
+    "ketamine",
+    "patterns",
+    "onion",
+    "apple",
+    "pepper",
+    "firefly",
+    "sunsneeze",
+    "brainfreeze",
+    "bluing"
+   ],
+   "pace": [
+    "calm",
+    "snap"
+   ],
+   "voice": [
+    "on",
+    "off"
+   ],
+   "look": [
+    "sims",
+    "stick"
+   ]
+  },
+  "spirit": {
+   "script": [
+    "ficus",
+    "first",
+    "gary",
+    "groupchat",
+    "hats",
+    "moon",
+    "nice",
+    "socks",
+    "soup",
+    "time"
+   ],
+   "spirit": [
+    "jade",
+    "teal",
+    "violet"
+   ],
+   "spiritvoice": [
+    "emma",
+    "fable"
+   ],
+   "paper": [
+    "teal",
+    "mustard",
+    "rose",
+    "sky"
+   ],
+   "voice": [
+    "on"
+   ]
+  },
+  "holo": {
+   "figure": [
+    "sage",
+    "caduceus",
+    "duo"
+   ],
+   "grade": [
+    "acid",
+    "pearl",
+    "solar"
+   ],
+   "pace": [
+    "bar",
+    "twobar",
+    "beat2"
+   ],
+   "open": [
+    "ocean",
+    "temple",
+    "pyramid",
+    "space",
+    "eye",
+    "rainbow",
+    "burst"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
    ]
   }
  }
