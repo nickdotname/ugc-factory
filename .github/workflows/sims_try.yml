@@ -1,0 +1,58 @@
+# Samples for the 2026-12-21 sims review (earth, physics, races, tests). Runs on pushes to sims-try only (never on main);
+# videos go to the anim-try-out branch (sims/).
+name: sims-try
+on:
+  push:
+    branches: [sims-try]
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {style: marblerace, seed: '5', song: talk, win: '23,45', name: marblerace_talk, knobs: '{"palette":"midnight"}'}
+          - {style: marblerace, seed: '12', song: evil-close-quarters, win: '40,62', name: marblerace_evil, knobs: '{"palette":"dusk","first":"pegs"}'}
+          - {style: mazerun, seed: '9', song: talk, win: '23,45', name: mazerun_talk, knobs: '{}'}
+          - {style: mazerun, seed: '14', song: fixation, win: '30,52', name: mazerun_fixation, knobs: '{"size":"31","palette":"neon"}'}
+          - {style: stopit, seed: '6', song: evil-close-quarters, win: '30,46', name: stopit_neon, knobs: '{"world":"neon","mode":"three","opener":"none","credit":"none"}'}
+          - {style: stopit, seed: '7', song: talk, win: '23,38', name: stopit_snow, knobs: '{"world":"snow","mode":"three","opener":"count","credit":"none","thing":"snowman"}'}
+          - {style: track, seed: '5', song: notta-problem, win: '30,46', name: track_stations, knobs: '{"subject":"stations","palette":"night","credit":"persistent"}'}
+          - {style: track, seed: '6', song: talk, win: '23,39', name: track_sun, knobs: '{"subject":"sun","palette":"night","ink":"rainbow","credit":"persistent"}'}
+          - {style: track, seed: '7', song: silver-and-gold, win: '30,46', name: track_pole, knobs: '{"subject":"pole","palette":"blueprint","ink":"rainbow","credit":"persistent"}'}
+          - {style: track, seed: '8', song: fixation, win: '30,46', name: track_michibiki, knobs: '{"subject":"michibiki","palette":"paper","ink":"rainbow","credit":"persistent"}'}
+          - {style: duel, seed: '5', song: talk, win: '23,45', name: duel_chicken, knobs: '{"pair":"chicken","order":"suspense","palette":"paper","credit":"persistent"}'}
+          - {style: duel, seed: '6', song: evil-close-quarters, win: '30,52', name: duel_waffle, knobs: '{"pair":"most_waffle_house","palette":"paper","credit":"persistent"}'}
+          - {style: tests8, seed: '5', song: prologue, win: '30,60', name: tests8_memory, knobs: '{"test":"memory","world":"cave","opener":"none"}'}
+          - {style: race2, seed: '5', song: subway-maintenance, win: '23,45', name: race2_pi, knobs: '{"topic":"pi","beats":"24"}'}
+          - {style: fluid, seed: '5', song: talk, win: '23,38', name: fluid_pour, knobs: '{"scene":"pour","vessel":"bulb"}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1
+          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
+          pip install -q -r requirements.txt -r studio/requirements.txt
+      - name: render
+        run: |
+          mkdir -p out; start=$(date +%s)
+          CQ_KNOBS='${{ matrix.knobs }}' CQ_WINDOW=${{ matrix.win }} python studio/${{ matrix.style }}_video.py studio/songs/${{ matrix.song }} ${{ matrix.seed }} out/${{ matrix.name }}.mp4 2>&1 | tail -20
+          echo "render seconds: $(( $(date +%s) - start ))" | tee out/${{ matrix.name }}.time.txt; ls -la out
+      - name: publish to the anim-try-out branch
+        run: |
+          ls out/*.mp4 >/dev/null 2>&1 || exit 1
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
+            mkdir -p "$RUNNER_TEMP/o/sims" && cp out/*.mp4 out/*.json out/*.txt "$RUNNER_TEMP/o/sims/" 2>/dev/null; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "sims samples (${{ matrix.name }})" && git push -q origin anim-try-out) && exit 0
+            sleep $((i * 5 + RANDOM % 9))
+          done
+          exit 1
