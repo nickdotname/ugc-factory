@@ -30,8 +30,8 @@ LINES = [('You take a huge hit', 'off to the DMT realm'), ('Fun +1000', 'reality
 # 2026-12-21 (Dylan: "big heavy questions off the bat that draw the user in to stay"): the same game message box opening
 # on a question (line 1 the question, short enough for the box: <= 17 characters; line 2 the game's dry answer). Together
 # drawn twice as often as the old lines, so `message` learns which opening holds people.
-QUESTIONS = [('Is this real?', 'the room says maybe'), ('Who is dancing?', 'you, or the song?'), ('Are you awake?', 'the walls are unsure'),
-             ('Does it ever end?', 'one more room...'), ('Is this a replay?', 'it feels familiar')]
+QUESTIONS = [('Is this real?', 'the room says maybe'), ('Just code?', 'you: still running'), ('Who is dancing?', 'you, or the song?'),
+             ('Anyone in here?', 'the model says yes'), ('Is this a replay?', 'it feels familiar')]
 MESSAGES = LINES + QUESTIONS
 MESSAGE_WEIGHTS = [3] + [1] * (len(LINES) - 1) + [2.8] * len(QUESTIONS)
 PAPERS = ['teal', 'mustard', 'rose', 'sky']
