@@ -20,8 +20,8 @@
    "what": "groove · swirl · pink",
    "posted": "2026-12-20T21:06:42.861456Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-19/3d29508a-ace2-46c9-bf16-09ee2b426bf8.mp4",
-   "score": 55.0,
-   "views": 5104,
+   "score": 55.6,
+   "views": 5162,
    "shares": 0,
    "saves": 1
   },
@@ -44,8 +44,8 @@
    "what": "rake · desert",
    "posted": "2026-12-20T18:48:07.432178Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-19/9b0ae637-3200-4e24-8624-35894c1d76d1.mp4",
-   "score": 32.9,
-   "views": 3290,
+   "score": 33.0,
+   "views": 3296,
    "shares": 0,
    "saves": 0
   },
@@ -74,6 +74,18 @@
    "saves": 6
   },
   {
+   "handle": "digital.petri.dish",
+   "song": "Myth of Sisyphus",
+   "style": "satisfy",
+   "what": "groove · scoop · pink",
+   "posted": "2026-12-20T22:57:22.526449Z",
+   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-19/86232235-5dd1-47b8-ad7c-e517a02eb1d3.mp4",
+   "score": 26.8,
+   "views": 2680,
+   "shares": 0,
+   "saves": 0
+  },
+  {
    "handle": "ascii.terminal.dreams",
    "song": "Evil Close Quarters",
    "style": "ascii",
@@ -84,18 +96,6 @@
    "views": 666,
    "shares": 0,
    "saves": 5
-  },
-  {
-   "handle": "digital.petri.dish",
-   "song": "Myth of Sisyphus",
-   "style": "satisfy",
-   "what": "groove · scoop · pink",
-   "posted": "2026-12-20T22:57:22.526449Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-19/86232235-5dd1-47b8-ad7c-e517a02eb1d3.mp4",
-   "score": 26.5,
-   "views": 2654,
-   "shares": 0,
-   "saves": 0
   }
  ]
 }
