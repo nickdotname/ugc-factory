@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T12:29:46.958231Z",
+  "generated_at": "2026-12-21T12:48:57.860374Z",
   "items": [
     {
       "id": "2267f71f-de6a-44dd-afce-60565981d6d0",
@@ -1117,6 +1117,186 @@
       "first_comment": "this one is set to Suspended by @close__quarters, off EDUCATION",
       "caption_knobs": {
         "kw": "none"
+      },
+      "cover_at_ms": 3500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c09d7ce0-d72f-4c87-ac90-9ff3780e0ffe",
+      "scheduled_for": "2026-12-22T12:37:00-05:00",
+      "rendered_at": "2026-12-21T12:48:57.860374Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-21/c09d7ce0-d72f-4c87-ac90-9ff3780e0ffe.mp4",
+      "caption": "an afterimage is your eyes still answering a picture that has gone\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "parts": {
+        "hook": "hook_28.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.711,
+        "anchor_y": 0.548,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Epilogue: Dismissal by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "43c9bf4d-28f1-415e-b380-8bba36d173d3",
+      "scheduled_for": "2026-12-22T14:27:00-05:00",
+      "rendered_at": "2026-12-21T12:48:57.860374Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-21/43c9bf4d-28f1-415e-b380-8bba36d173d3.mp4",
+      "caption": "these two are the same colour. your brain disagrees\n[confetti illusion] [color illusion] [same color illusion] [optical illusion]\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "parts": {
+        "hook": "hook_17.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.346,
+        "anchor_y": 0.556,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Passage (Waiting) · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 3500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "eaa032b0-edc3-4ba5-9bdf-31ad82df17db",
+      "scheduled_for": "2026-12-22T16:17:00-05:00",
+      "rendered_at": "2026-12-21T12:48:57.860374Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-21/eaa032b0-edc3-4ba5-9bdf-31ad82df17db.mp4",
+      "caption": "nothing in the dots moves. only what's around them\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "parts": {
+        "hook": "hook_29.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.47,
+        "anchor_y": 0.701,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Epilogue: Dismissal by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 6500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "d8064ac9-f162-4f5d-9e1e-cec005ef5121",
+      "scheduled_for": "2026-12-22T18:07:00-05:00",
+      "rendered_at": "2026-12-21T12:48:57.860374Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-21/d8064ac9-f162-4f5d-9e1e-cec005ef5121.mp4",
+      "caption": "the colour around a thing changes the colour you see. not the colour it is\n[munker illusion] [color illusion] [same color illusion] [optical illusion]\n🎧 Myth of Sisyphus – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "parts": {
+        "hook": "hook_13.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.385,
+        "anchor_y": 0.738,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Myth of Sisyphus by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
       },
       "cover_at_ms": 3500,
       "posts": [],
