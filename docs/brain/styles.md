@@ -1027,7 +1027,7 @@ Looked at and left alone: marble (8,192 one-cell marbles), smoke (already has it
   `studio/data/north_pole.json`). Satellites are flown with SGP4 on the day's CelesTrak elements over the 24 h up to when
   they were taken; date and source on screen. No elements: only the ISS, on the worked-out orbit, and it says so.
   North is towards the camera now (Antarctica was). `subject` is in nightly's SUBJECT.
-- **duel** has 32 subjects (`scripts/fetch_duel_data.py`), drawn 5 / 3 / 1 by how close the result is; `most` works
+- **duel** has 33 subjects (`scripts/fetch_duel_data.py`), drawn 5 / 3 / 1 by how close the result is; `most` works
   for any count. `pair` is in SUBJECT. The fetch threw away every shop whose branch name held "Las Vegas" ("gas" inside a
   word): Walmart in Nevada read 18, now 35; all counts refetched 2026-12-21. `dollar` (2024) replaced by `dollar2`.
 - **stopit**: 23 things (car retired), `world` (town, desert, neon, snow, moon), `mode` (loop / three: a new thing every time round).
