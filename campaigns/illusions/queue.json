@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T11:33:34.248325Z",
+  "generated_at": "2026-12-21T12:30:22.636037Z",
   "items": [
     {
       "id": "e10d46b7-db2b-4f5a-8804-fc902ab3d4e4",
@@ -799,6 +799,51 @@
         "kw": "none"
       },
       "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7af4e966-467c-4535-aced-bd568138cce0",
+      "scheduled_for": "2026-12-21T21:30:00-05:00",
+      "rendered_at": "2026-12-21T12:30:22.636037Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-21/7af4e966-467c-4535-aced-bd568138cce0.mp4",
+      "caption": "you are not seeing what is on the screen\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Notta Problem – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_20.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.383,
+        "anchor_y": 0.44,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Notta Problem, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 3000,
       "posts": [],
       "captions": {},
       "titles": {},
