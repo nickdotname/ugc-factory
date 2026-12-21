@@ -58,7 +58,7 @@ posting:
   posts_per_day: 13 # 2026-12-19: + 1 tubes (the marble plays the melody, Dylan saw the sample). Was 12: 2026-12-17 experiments: + 1 stopit (winning, 1.36x). Was 11: 2026-12-16: + 1 strings (new format, Dylan saw the sample). # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-15 review: + 1 physics (rings and circle are the page's best). 8 from the 2026-12-14 audit: the night makes physics 2 + fluid 2 + stopit 2 + marble 1 + smoke 1 (5 slots left three unposted a night)
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
-  max_buffer_queue: 10
+  max_buffer_queue: 26   # 2026-12-21: 2 x posts_per_day. At 10 an account with more than ~8 a day never got its full day booked (physics/petri/illusions posted 6-9 of 12-13)
   max_backlog_days: 1
   # Keeps these posts off the minute another campaign uses on the same
   # accounts.
