@@ -115,6 +115,29 @@ def sticker(im, width):
     return out
 
 
+def phrases(lines, t0, t1, chars=15, most=4):
+    """The sung lines in pieces that fit two rows: [(start, end, [(word, time)])]. lines: [(end, [(word, time)])]. One word at a time ("MAD ... NEW ...
+    STRESSOR") never said what the line was; for a rap verse the line is the point (2026-12-21). A piece holds until the
+    next one starts, at most 0.9 s past its last word. A line whose words are all given one time (sync_check: untrusted)
+    is spread evenly over its span, so its pieces still come in order."""
+    out = []
+    for stop, ws in lines:
+        ws = [(w.strip(',.?!"').upper(), t) for w, t in ws if w.strip(',.?!"')]
+        if not ws: continue
+        whole = len(ws) > 1 and ws[-1][1] - ws[0][1] < 0.05
+        if whole:
+            end = max(float(stop), ws[0][1] + 0.1 * len(ws))
+            ws = [(w, ws[0][1] + (end - ws[0][1]) * k / len(ws)) for k, (w, _) in enumerate(ws)]
+        piece = []
+        for w, t in ws:
+            if piece and (len(piece) >= most or sum(len(x) + 1 for x, _ in piece) + len(w) > 2 * chars): out.append(piece); piece = []
+            piece.append((w, t))
+        if piece: out.append(piece)
+    out = [p for p in out if t0 <= p[0][1] < t1]
+    ends = [min(p[-1][1] + 0.9, out[k + 1][0][1] if k + 1 < len(out) else 1e9) for k, p in enumerate(out)]
+    return [(p[0][1], e, p) for p, e in zip(out, ends)]
+
+
 class Video:
     def __init__(self, seed):
         for c in LIB.clips_for(LV.SLUG): LV.CLIPS.setdefault(c['who'], []).append((c['id'], c['offset'], c['frames'], c['fps']))
@@ -128,7 +151,7 @@ class Video:
         self.pal = PALETTES[K.pick('palette', sorted(PALETTES), r)]
         self.trip = K.pick('trip', ['none', 'melt', 'glitch', 'split'], r, weights=[4, 2, 2, 2])
         self.outline = int(K.pick('outline', [0, 8, 14], r, weights=[1, 2, 2]))
-        self.words = K.pick('words', ['big', 'none'], r, weights=[4, 1]) if LV.SHOW_LYRICS else 'none'
+        self.words = K.pick('words', ['line', 'big', 'none'], r, weights=[4, 1, 1]) if LV.SHOW_LYRICS else 'none'
         self.bg = K.pick('bg', list(BGS), r, weights=[2, 3, 2, 2, 1])
         self.tone = K.pick('tone', ['duo', 'soft'], r)
         outside = any(c.get('outdoors') and c['offset'] < self.T1 and self.T0 < c['offset'] + c['frames'] / c['fps'] for c in LIB.clips_for(LV.SLUG))
@@ -153,6 +176,7 @@ class Video:
             t += 4 * spb; bar += 1
         # word timings inside the window
         self.wordlist = [(t, wd) for _, ws in LV.LINES for wd, t in ws if self.T0 <= t < self.T1] if self.words == 'big' else []
+        self.phrases = phrases(LV.LINES, self.T0, self.T1) if self.words == 'line' else []
         y, sr = None, None
         self.kick = np.zeros(int((self.T1 - self.T0) * FPS) + 2); self.snare = np.zeros_like(self.kick); self.bass = np.zeros_like(self.kick)
         try:
@@ -291,11 +315,31 @@ class Video:
             t0 = next(t for t, wd in reversed(self.wordlist) if t <= T and wd == word); age = T - t0
             s = 1.0 + 0.35 * math.exp(-age * 10); f = self.f_word.font_variant(size=int(190 * s))
             d.text((W / 2, H * (0.13 if sc['kind'] == 'grid' else WORD_Y)), word.strip(',.?!"').upper(), font=f, fill=(255, 255, 255), anchor='mm', stroke_width=12, stroke_fill=(0, 0, 0))
+        ph_ = None if held else next((p for p in self.phrases if p[0] - 0.05 <= T < p[1]), None)
+        if ph_: self.draw_phrase(d, ph_[2], T, 0.13 if sc['kind'] == 'grid' else WORD_Y)
         # the credit just above Instagram's caption area (bottom 420 px); it used to sit at H - 110, under the UI
         d.text((W / 2, H - 450), self.credit, font=self.f_credit, fill=(255, 255, 255), anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0))
         a = np.asarray(out)
         if held: a = _hook.draw(a, self.hook, T - self.T0, y=HOOK_Y)
         return a
+
+    def draw_phrase(self, d, ws, T, y):
+        """The piece of the line in one or two rows, words not sung yet faint, the one being sung in yellow and bigger."""
+        rows = [[]]
+        for w, t in ws:
+            if rows[-1] and sum(len(x) + 1 for x, _ in rows[-1]) + len(w) > 11 and len(rows) < 2: rows.append([])
+            rows[-1].append((w, t))
+        now = max((t for _, t in ws if t <= T + 0.02), default=ws[0][1])
+        for k, row in enumerate(rows):
+            size = 170; gap = 0.24
+            f = self.f_word.font_variant(size=size); wide = sum(f.getlength(w) for w, _ in row) + gap * size * (len(row) - 1)
+            if wide > W * 0.86: size = int(size * W * 0.86 / wide); f = self.f_word.font_variant(size=size); wide = sum(f.getlength(w) for w, _ in row) + gap * size * (len(row) - 1)
+            x = (W - wide) / 2; yy = H * y + (k - (len(rows) - 1) / 2) * 190
+            for w, t in row:
+                lw = f.getlength(w); on = t == now; sung = t <= T + 0.02
+                g = self.f_word.font_variant(size=int(size * (1 + 0.12 * math.exp(-max(0, T - t) * 10)))) if on else f
+                d.text((x + lw / 2, yy), w, font=g, fill=(255, 226, 40) if on else (255, 255, 255) if sung else (150, 150, 150), anchor='mm', stroke_width=11, stroke_fill=(0, 0, 0))
+                x += lw + gap * size
 
     def render(self, out):
         LV.forget_looks((set(), {}))                      # only the footage the frames below draw goes in the recipe

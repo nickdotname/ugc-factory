@@ -8,6 +8,7 @@
 //   https://<worker>/stats              the last 7 days as JSON (?days=14 for more, 14 at most):
 //      { "<yyyy-mm-dd>": { "<source>": taps },          one entry per day, {} when nobody tapped
 //        "week": { "<source>": taps in the window },
+//        "instagram": { "<source>": of those, the taps opened inside the Instagram app },
 //        "out":  { "<source>": { "<svc>": presses in the window } },   listen buttons pressed after the tap
 //        "last": { "<source>": { "at": "<iso time>", "app": "instagram" | "browser" } } }
 //
@@ -19,6 +20,7 @@ const SOURCES = new Set([
   "cq", "dc", "psy", "nostalgia", "math", "glitch", "ascii", "physics", "earth", "retro", "rocket", "loose",
   "vintage", "nyc", "tinycode", "cinema", "petri", "illusions", "races", "8bit", "notes", "toon", "zoom", "date",
   "lowpoly", "college", "eyetrick", "fourier", "her", "him",
+  "instagram",                      // only from closequarters.vip's own track.js: came from Instagram, page not named in the bio
 ]);
 // The listen buttons, in page order; the first is the big one. `site` is the band's own page.
 const SERVICES = {
@@ -43,12 +45,13 @@ async function bump(env, key) {
 async function countTap(env, src, ua) {
   await bump(env, `${day(Date.now())}|${src}`);
   const app = /instagram/i.test(ua) ? "instagram" : "browser";
+  if (app === "instagram") await bump(env, `ig|${day(Date.now())}|${src}`);     // a person in the app, not a scanner
   await env.CLICKS.put(`last|${src}`, JSON.stringify({ at: new Date().toISOString(), app }), { expirationTtl: KEEP });
 }
 
 async function stats(env, url) {
   const days = Math.min(MAX_DAYS, Math.max(1, Number(url.searchParams.get("days")) || 7));
-  const out = {}, week = {}, presses = {};
+  const out = {}, week = {}, presses = {}, ig = {};
   for (let k = days - 1; k >= 0; k--) {
     const d = day(Date.now() - k * 86400e3);
     out[d] = {};
@@ -57,6 +60,10 @@ async function stats(env, url) {
       const n = Number(await env.CLICKS.get(key.name)) || 0;
       out[d][src] = n;
       week[src] = (week[src] || 0) + n;
+    }
+    for (const key of (await env.CLICKS.list({ prefix: `ig|${d}|` })).keys) {
+      const src = key.name.split("|")[2];
+      ig[src] = (ig[src] || 0) + (Number(await env.CLICKS.get(key.name)) || 0);
     }
     for (const key of (await env.CLICKS.list({ prefix: `out|${d}|` })).keys) {
       const [, , src, svc] = key.name.split("|");
@@ -69,7 +76,7 @@ async function stats(env, url) {
   for (const key of (await env.CLICKS.list({ prefix: "last|" })).keys) {
     try { last[key.name.slice(5)] = JSON.parse(await env.CLICKS.get(key.name)); } catch (e) { /* an old or odd value */ }
   }
-  return new Response(JSON.stringify({ ...out, week, out: presses, last }, null, 1), {
+  return new Response(JSON.stringify({ ...out, week, instagram: ig, out: presses, last }, null, 1), {
     headers: { "content-type": "application/json", "cache-control": "no-store", "access-control-allow-origin": "*" },
   });
 }

@@ -52,3 +52,8 @@ Back to [[README]].
 Adding an account: add its handle to `HANDLES`, its bio-link path to `LINKS` (and `link/worker.js` SOURCES,
 `link/README.md`, `studio/learn.py` LINK_NAMES; `tests/test_dash_data.py` checks the first two agree) and its
 style's subject knobs to `WHAT`.
+
+## Bio taps, and what they can say (2026-12-21)
+- `taps7` = taps on the page's own link in 7 days, `taps_ig` = those opened inside the Instagram app (from the worker deployed after 2026-12-21), `listens7` = what they opened next (closequarters.vip's `track.js`, or the worker's own page).
+- `bio_tracked: false` = the page's bio opens closequarters.vip or another page's path, so its taps are counted under nobody.
+- Baseline 12-12 to 12-21: 38 taps with a page's name on them across the network; `direct` (46) and `other` (10) belong to no page. Too few to rank pages: compare months, not days.
