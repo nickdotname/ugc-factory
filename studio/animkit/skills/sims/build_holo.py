@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent.parent / 'kit'))
 import build_spirit as BS
 
-DEFAULTS = dict(dur=20.0, beats=[], down=[], env=[], cuts=[], worlds=[0, 1, 2, 3], figure='sage', grade='acid', credit='', seed=1,
+DEFAULTS = dict(dur=20.0, beats=[], down=[], env=[], cuts=[], worlds=[0, 1, 2, 3], figure='sage', grade='acid', credit='', ask='', seed=1,
                 hue0=0.0, melt=0.45, d0=5.2, d1=3.6, az=0.0)
 
 

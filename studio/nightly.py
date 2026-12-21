@@ -342,11 +342,13 @@ def same_kind(kinds, opts, recent):
     return [o for o in fresh if kinds[o] == last]
 
 
-def freshen(style, menu, kn, recent, learned, r, first=True):
+def freshen(style, menu, kn, recent, learned, r, first=True, odds=None):
     """kn with its subject knob moved off everything the account showed in its recent videos (recent, oldest first:
     the last REPEAT_NIGHTS nights plus tonight). A subject the account showed in the last few days did half the views
     of a fresh one (median 61 vs 119, 2026-11-25). When every subject has been shown, the first video of the night
-    takes the one shown longest ago; any further video that night is skipped (None): posting less beats repeating."""
+    takes the one shown longest ago; any further video that night is skipped (None): posting less beats repeating.
+    odds: the renderer's own odds (as choose() takes them); the fresh pick starts from them where the learner has no numbers
+    yet (2026-12-21: the spirit's deep scripts are drawn 4 : 1 against the light ones, and a forced pick ignored that)."""
     name = SUBJECT.get(style); opts = list(menu.get(name) or [])
     gone = set((learned.get('retired') or {}).get('knob:' + (name or ''), ()))
     opts = [o for o in opts if o not in gone] or opts      # a retired subject is not fresh either
@@ -359,7 +361,8 @@ def freshen(style, menu, kn, recent, learned, r, first=True):
         fresh = [min(opts, key=lambda o: last.get(o, -1))]
     if kn.get(name) in fresh: return kn
     st, ret = learned.get('stats') or {}, learned.get('retired') or {}
-    return dict(kn, **{name: thompson(fresh, st.get('knob:' + name) or {}, r, ret.get('knob:' + name) or ())})
+    belief = {**odds_prior((odds or {}).get(name))[0], **(st.get('knob:' + name) or {})}
+    return dict(kn, **{name: thompson(fresh, belief, r, ret.get('knob:' + name) or ())})
 
 def math_menu(menu, odds=None):
     """The math style's menu and renderer odds with every live topic of studio/math_topics.py on them. recipes.json
@@ -367,6 +370,15 @@ def math_menu(menu, odds=None):
     added to the renderer was never asked for (2026-12-19: 14 six-bar topics; the page's menu had 5)."""
     topics = [t for t in list(menu.get('topic') or []) if t in _mt.TOPICS] + [t for t in _mt.LIVE if t not in (menu.get('topic') or [])]
     return dict(menu, topic=topics), dict(odds or {}, topic={t: float(w) for t, w in _mt.TOPICS.items()})
+
+
+def spirit_menu(menu, odds=None):
+    """The spirit style's menu and renderer odds with every script of studio/spirit/scripts.py on them, weighted by its
+    depth (deep 4 : light 1, scripts.DEPTH_WEIGHT): recipes.json only learns a script once a video with it is recorded,
+    so the new ones would not be asked for until then (2026-12-21: fourteen big-question scripts)."""
+    from spirit import scripts as _ss
+    keys = sorted(_ss.SCRIPTS)
+    return dict(menu, script=keys), dict(odds or {}, script=dict(zip(keys, map(float, _ss.weights(keys)))))
 
 
 def own_fresh(menu, kn, entries, learned, r):
@@ -894,6 +906,7 @@ def run_target(t):
     menu = offered(rec, style)                                # every knob this style's renderer offers now (not ones it dropped)
     odds = (rec.get('odds') or {}).get(style)
     if style == 'math': menu, odds = math_menu(menu, odds)   # every live topic of studio/math_topics.py, before its first render
+    if style == 'spirit': menu, odds = spirit_menu(menu, odds)   # every spirit script, weighted by depth, before its first render
     if style == 'reveal' and reveal_shapes(): menu = dict(menu, country=sorted(reveal_shapes()))   # every outline in shapes.json, before the renderer has recorded its new menu
     if style == 'postcard':                                   # every moment that may lead, before the renderer has recorded its menu (2026-12-19: the menu had no `lead`, so nothing kept leads fresh)
         import postcard_plan as _pp
@@ -941,7 +954,7 @@ def run_target(t):
             if not [o for o in (menu.get(sub) or []) if o not in recent]:
                 print('   %s: every %s was shown in the last %d days: one video fewer, not a repeat' % (style, sub, REPEAT_DAYS[style]), flush=True); continue
             if style == 'reveal': recent = recent + same_kind(reveal_shapes(), menu.get(sub) or [], recent)
-        kn = freshen(style, menu, kn, recent, L, random.Random(seed + 2), first=not tonight)
+        kn = freshen(style, menu, kn, recent, L, random.Random(seed + 2), first=not tonight, odds=odds)
         if kn is None: continue                                 # nothing fresh left tonight: one video fewer, not a repeat
         if style == 'math': kn = own_fresh(menu, kn, rec.get('nightly', []) + [dict(style='math', knobs=k) for k in tonight_knobs], L, random.Random(seed + 3))
         if style in BANKED: kn = dict(kn, **{sub: fresh_line(style, recent, random.Random(seed + 3))})

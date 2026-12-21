@@ -15,7 +15,8 @@ No voice; the song (nightly's `audio: instrumental` may swap the vocal out). The
     python studio/triptake_video.py SONG_DIR SEED X --frames auto --sheet OUT.png
     CQ_TAKE_ROUTE="home,funeral,street" CQ_TAKE_STUNTS="push,loop"     (force a route / stunts)
 
-Knobs: open (the first place; SUBJECT), pace (five / six places), duo (who leads: santa / elf), message, wallpaper."""
+Knobs: open (the first place; SUBJECT), pace (five / six places), duo (who leads: santa / elf), message (the opening box:
+the old game lines or, twice as often, a question: QUESTIONS), wallpaper."""
 import os, random, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -26,6 +27,13 @@ WORLDS = {'home': {}, 'funeral': {}, 'classroom': {}, 'dinner': {}, 'bedroom': {
 STUNTS = {'whip': 0.36, 'push': 0.5, 'roll': 0.62, 'loop': 0.9, 'orbit': 1.0}
 LINES = [('You take a huge hit', 'off to the DMT realm'), ('Fun +1000', 'reality: loading...'), ('Third eye: OPEN', 'please do not disturb'),
          ('Vibes: maxed out', 'everything is music'), ('Reality -100', 'the walls are dancing')]
+# 2026-12-21 (Dylan: "big heavy questions off the bat that draw the user in to stay"): the same game message box opening
+# on a question (line 1 the question, short enough for the box: <= 17 characters; line 2 the game's dry answer). Together
+# drawn twice as often as the old lines, so `message` learns which opening holds people.
+QUESTIONS = [('Is this real?', 'the room says maybe'), ('Who is dancing?', 'you, or the song?'), ('Are you awake?', 'the walls are unsure'),
+             ('Does it ever end?', 'one more room...'), ('Is this a replay?', 'it feels familiar')]
+MESSAGES = LINES + QUESTIONS
+MESSAGE_WEIGHTS = [3] + [1] * (len(LINES) - 1) + [2.8] * len(QUESTIONS)
 PAPERS = ['teal', 'mustard', 'rose', 'sky']
 BUILDER = os.path.join(HERE, 'animkit', 'skills', 'sims', 'build_triptake.py')
 
@@ -36,7 +44,7 @@ def main():
     opening = K.pick('open', sorted(w for w in WORLDS if not WORLDS[w].get('last')), r)
     pace = K.pick('pace', sorted(PT.PACES), r)
     lead = K.pick('duo', ['santa', 'elf'], r)
-    line = K.pick('message', [a + ' / ' + b for a, b in LINES], r, weights=[3] + [1] * (len(LINES) - 1)).split(' / ')
+    line = K.pick('message', [a + ' / ' + b for a, b in MESSAGES], r, weights=MESSAGE_WEIGHTS).split(' / ')
     paper = K.pick('wallpaper', PAPERS, r)
     song = PT.song_of(song_dir); fr, fs = PT.forced_lists()
     p = PT.plan(song, t0, PT.PACES[pace], r, opening, WORLDS, STUNTS, forced_route=fr, forced_stunts=fs)
