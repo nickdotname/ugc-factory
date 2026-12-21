@@ -16,22 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {style: marblerace, seed: '5', song: talk, win: '23,45', name: marblerace_talk, knobs: '{"palette":"midnight"}'}
-          - {style: marblerace, seed: '12', song: evil-close-quarters, win: '40,62', name: marblerace_evil, knobs: '{"palette":"dusk","first":"pegs"}'}
-          - {style: mazerun, seed: '9', song: talk, win: '23,45', name: mazerun_talk, knobs: '{}'}
-          - {style: mazerun, seed: '14', song: fixation, win: '30,52', name: mazerun_fixation, knobs: '{"size":"31","palette":"neon"}'}
-          - {style: stopit, seed: '6', song: evil-close-quarters, win: '30,46', name: stopit_neon, knobs: '{"world":"neon","mode":"three","opener":"none","credit":"none"}'}
-          - {style: stopit, seed: '7', song: talk, win: '23,38', name: stopit_snow, knobs: '{"world":"snow","mode":"three","opener":"count","credit":"none","thing":"snowman"}'}
-          - {style: track, seed: '5', song: notta-problem, win: '30,46', name: track_stations, knobs: '{"subject":"stations","palette":"night","credit":"persistent"}'}
-          - {style: track, seed: '6', song: talk, win: '23,39', name: track_sun, knobs: '{"subject":"sun","palette":"night","ink":"rainbow","credit":"persistent"}'}
-          - {style: track, seed: '7', song: silver-and-gold, win: '30,46', name: track_pole, knobs: '{"subject":"pole","palette":"blueprint","ink":"rainbow","credit":"persistent"}'}
-          - {style: track, seed: '8', song: fixation, win: '30,46', name: track_michibiki, knobs: '{"subject":"michibiki","palette":"paper","ink":"rainbow","credit":"persistent"}'}
-          - {style: duel, seed: '5', song: talk, win: '23,45', name: duel_chicken, knobs: '{"pair":"chicken","order":"suspense","palette":"paper","credit":"persistent"}'}
-          - {style: duel, seed: '6', song: evil-close-quarters, win: '30,52', name: duel_waffle, knobs: '{"pair":"most_waffle_house","palette":"paper","credit":"persistent"}'}
-          - {style: tests8, seed: '5', song: prologue, win: '30,60', name: tests8_memory, knobs: '{"test":"memory","world":"cave","opener":"none"}'}
-          - {style: race2, seed: '5', song: subway-maintenance, win: '23,45', name: race2_pi, knobs: '{"topic":"pi","beats":"24"}'}
-          - {style: fluid, seed: '5', song: talk, win: '23,38', name: fluid_pour, knobs: '{"scene":"pour","vessel":"bulb"}'}
+        part: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,16 +28,39 @@ jobs:
           pip install -q -r requirements.txt -r studio/requirements.txt
       - name: render
         run: |
-          mkdir -p out; start=$(date +%s)
-          CQ_KNOBS='${{ matrix.knobs }}' CQ_WINDOW=${{ matrix.win }} python studio/${{ matrix.style }}_video.py studio/songs/${{ matrix.song }} ${{ matrix.seed }} out/${{ matrix.name }}.mp4 2>&1 | tail -20
-          echo "render seconds: $(( $(date +%s) - start ))" | tee out/${{ matrix.name }}.time.txt; ls -la out
+          mkdir -p out
+          n=0
+          while IFS='|' read -r style seed song win name knobs; do
+            n=$((n + 1)); [ $((n % 4)) = ${{ matrix.part }} ] || continue
+            start=$(date +%s)
+            CQ_KNOBS="$knobs" CQ_WINDOW=$win python studio/${style}_video.py studio/songs/$song $seed out/$name.mp4 < /dev/null 2>&1 | tail -8 || true
+            echo "$name render seconds: $(( $(date +%s) - start ))" | tee out/$name.time.txt
+          done <<'LIST'
+          marblerace|5|talk|23,45|marblerace_talk|{"palette":"midnight"}
+          marblerace|12|evil-close-quarters|40,62|marblerace_evil|{"palette":"dusk","first":"pegs"}
+          mazerun|9|talk|23,45|mazerun_talk|{}
+          mazerun|14|fixation|30,52|mazerun_fixation|{"size":"31","palette":"neon"}
+          stopit|6|evil-close-quarters|30,46|stopit_neon|{"world":"neon","mode":"three","opener":"none","credit":"none"}
+          stopit|7|talk|23,38|stopit_snow|{"world":"snow","mode":"three","opener":"count","credit":"none","thing":"snowman"}
+          track|5|notta-problem|30,46|track_stations|{"subject":"stations","palette":"night","credit":"persistent"}
+          track|6|talk|23,39|track_sun|{"subject":"sun","palette":"night","ink":"rainbow","credit":"persistent"}
+          track|7|silver-and-gold|30,46|track_pole|{"subject":"pole","palette":"blueprint","ink":"rainbow","credit":"persistent"}
+          track|8|fixation|30,46|track_michibiki|{"subject":"michibiki","palette":"paper","ink":"rainbow","credit":"persistent"}
+          duel|5|talk|23,45|duel_chicken|{"pair":"chicken","order":"suspense","palette":"paper","credit":"persistent"}
+          tests8|5|prologue|30,60|tests8_memory|{"test":"memory","world":"cave","opener":"none"}
+          race2|5|subway-maintenance|23,45|race2_pi|{"topic":"pi","beats":"24"}
+          fluid|5|talk|23,38|fluid_pour|{"scene":"pour","vessel":"bulb"}
+          LIST
+          ls -la out
       - name: publish to the anim-try-out branch
         run: |
           ls out/*.mp4 >/dev/null 2>&1 || exit 1
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git clone -q --depth 1 --filter=blob:none --sparse --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
+          cd "$RUNNER_TEMP/o" && git sparse-checkout set sims
           for i in 1 2 3 4 5 6 7 8 9 10; do
-            rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
-            mkdir -p "$RUNNER_TEMP/o/sims" && cp out/*.mp4 out/*.json out/*.txt "$RUNNER_TEMP/o/sims/" 2>/dev/null; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "sims samples (${{ matrix.name }})" && git push -q origin anim-try-out) && exit 0
-            sleep $((i * 5 + RANDOM % 9))
+            git fetch -q --depth 1 origin anim-try-out && git reset -q --hard origin/anim-try-out
+            mkdir -p sims && cp "$GITHUB_WORKSPACE"/out/*.mp4 "$GITHUB_WORKSPACE"/out/*.json "$GITHUB_WORKSPACE"/out/*.txt sims/; git add sims && git commit -qm "sims samples (${{ matrix.part }})" && git push -q origin HEAD:anim-try-out && exit 0
+            sleep $((i * 3 + RANDOM % 9))
           done
           exit 1
