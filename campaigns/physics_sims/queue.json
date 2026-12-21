@@ -498,18 +498,18 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-21T20:52:41.538460-05:00"
         }
       ],
       "captions": {
         "instagram": "a street made of boxes, something in the air, one red outline\nsatisfying animation · low poly · loop · procedural animation\n🎧 Subway Maintenance – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly\n\nlink in bio to stream Subway Maintenance"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
