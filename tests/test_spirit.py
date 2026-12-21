@@ -226,14 +226,12 @@ def test_nightly_offers_every_script_with_its_depth():
     renderer's odds, so the 4 : 1 holds when nightly chooses the script, not only on the renderer's own dice."""
     import ast, random
     src = _rd('studio', 'nightly.py')
-    ns = {'__name__': 'nightly_defs', '__file__': os.path.join(REPO, 'studio', 'nightly.py')}
-    for node in ast.parse(src).body:
-        keep = isinstance(node, (ast.Import, ast.ImportFrom, ast.FunctionDef)) or (
-            isinstance(node, ast.Assign) and all(isinstance(t, ast.Name) and t.id.isupper() for t in node.targets))
-        if not keep: continue
-        try: exec(compile(ast.Module([node], []), 'nightly.py', 'exec'), ns)
-        except (NameError, ImportError): pass
     sys.path.insert(0, os.path.join(REPO, 'studio'))
+    ns = {'__name__': 'nightly_defs'}                       # only the pieces under test: no imports, no files opened
+    want = {'spirit_menu', 'freshen', 'thompson', 'odds_prior', 'SUBJECT', 'REPEAT_NIGHTS'}
+    for node in ast.parse(src).body:
+        name = node.name if isinstance(node, ast.FunctionDef) else (node.targets[0].id if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name) else None)
+        if name in want: exec(compile(ast.Module([node], []), 'nightly.py', 'exec'), ns)
     S = _load('spirit_scripts', 'studio', 'spirit', 'scripts.py')
     menu, odds = ns['spirit_menu']({'script': ['ficus', 'gary'], 'being': ['face', 'moon']}, {'being': {'face': 1.0}})
     assert menu['script'] == sorted(S.SCRIPTS) and menu['being'] == ['face', 'moon'] and odds['being'] == {'face': 1.0}

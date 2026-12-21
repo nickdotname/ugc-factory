@@ -71,7 +71,7 @@ TRIP_PLOT = {
         (12.2, 'INNER', 'if i write anything, it counts as a confession.'),
         (17.4, 'TEACHER', 'question fourteen was a trick. nobody got it.'), (19.8, 'INNER', 'i left it blank.')]),
     'dinner': dict(npc=('MOM', 'af_nicole'), beats=[
-        (0.4, 'INNER', 'do my parents know who i actually am?'),
+        (0.4, 'INNER', 'is the me they love even the real one?'),
         (3.6, 'MOM', 'so. the job. tell us everything.'), (5.4, 'OUTER', "it's... going."),
         (6.8, 'INNER', "it's coming to me. everything at this table comes to me eventually."),
         (12.2, 'MOM', 'you seem different tonight.'), (14.4, 'OUTER', 'new... haircut.'),
@@ -90,8 +90,10 @@ NPC_VOICE = {'AUNT': 'af_sarah', 'TEACHER': 'bm_george', 'MOM': 'af_nicole', 'DA
 # five beats (sober 0-3 s, onset, escalation, the peak line at 12.2 after a silence, the comedown from 17.4 with a last
 # line that re-reads the first). TRIP_PLOT's own plot is each place's first; knob `plot` picks one.
 # 2026-12-21 Dylan: "trippier subject matters about existence ... big heavy questions off the bat that draw the user in to
-# stay": every plot's first line (0.4 s) is now a heavy question (can the people we lose still see us? what does it even
-# mean to be here?), the trip goes into it and the last line lands on it again with a twist; two new plots per place.
+# stay": every plot's first line (0.4 s) is now a heavy question (can the people we lose still see us? is my mind just a
+# program?), the trip goes into it and the last line lands on it again, sharper; two new plots per place on the hard
+# questions (recurrence, mind after death, computable mind, reality as numbers, prediction, the self as a model, a world
+# made a second ago, something rather than nothing).
 MORE_PLOTS = {
     'funeral': [
         dict(name='casket', npc=('AUNT', 'af_sarah'), beats=[
@@ -111,17 +113,17 @@ MORE_PLOTS = {
             (3.6, 'AUNT', 'you remember uncle ray, sweetheart?'), (5.0, 'OUTER', 'every time. i mean. yes.'),
             (6.8, 'INNER', 'same lilies. same cough in the back. i know the next word.'),
             (12.2, 'INNER', "if it comes around again, i'll hug her longer."), (14.6, 'OUTER', 'can i get one more hug?'),
-            (17.4, 'AUNT', 'of course, honey. come here.'), (19.6, 'INNER', 'next time around, even longer.')]),
+            (17.4, 'AUNT', 'of course, honey. come here.'), (19.6, 'INNER', "i've said that before. exactly that.")]),
         dict(name='gone', npc=('AUNT', 'af_sarah'), beats=[
-            (0.4, 'INNER', 'where does a whole person go?'),
+            (0.4, 'INNER', 'where does a mind go when the brain stops?'),
             (3.6, 'AUNT', 'she kept every one of your drawings.'), (5.0, 'OUTER', 'all of them? even the horse?'),
-            (6.8, 'INNER', 'the room is full of her. she is in the curtains.'),
-            (12.2, 'INNER', 'maybe nobody leaves. maybe they just change rooms.'), (14.6, 'OUTER', "she's in the drawings."),
-            (17.4, 'AUNT', "she'd want you to keep drawing."), (19.6, 'INNER', "so that's where she went.")]),
+            (6.8, 'INNER', 'the room is full of her. or full of my copy of her.'),
+            (12.2, 'INNER', 'was she a person, or a pattern?'), (14.6, 'OUTER', "she's in the drawings."),
+            (17.4, 'AUNT', 'keep drawing, honey.'), (19.6, 'INNER', 'patterns copy. where did she go?')]),
     ],
     'classroom': [
         dict(name='slides', npc=('TEACHER', 'bm_george'), beats=[
-            (0.4, 'INNER', 'is anyone listening, or just waiting to talk?'),
+            (0.4, 'INNER', 'is anyone actually conscious, or just acting it?'),
             (3.6, 'TEACHER', "whenever you're ready."), (5.0, 'OUTER', 'born ready. so ready.'),
             (6.8, 'INNER', 'slide two is looking back at me. do not make eye contact with slide two.'),
             (12.2, 'INNER', 'there is no report. there is only the volcano.'), (14.6, 'OUTER', 'any... questions?'),
@@ -132,18 +134,18 @@ MORE_PLOTS = {
             (6.8, 'INNER', "what if he calls my name and i don't recognize it."),
             (12.2, 'INNER', 'here. what a thing to say. as if anyone knows.'),
             (17.4, 'TEACHER', "that's everyone. all present."), (19.8, 'INNER', 'he never called my name.')]),
-        dict(name='infinity', npc=('TEACHER', 'bm_george'), beats=[
-            (0.4, 'INNER', 'how big is infinity, really?'),
-            (3.6, 'TEACHER', 'today: limits. as x goes to infinity.'), (5.0, 'OUTER', 'it goes so far.'),
-            (6.8, 'INNER', 'the line keeps going. past the board, past the window, past the town.'),
-            (12.2, 'INNER', "there's always one more. that's kind of nice."), (14.6, 'OUTER', 'can we stop at ten?'),
-            (17.4, 'TEACHER', 'correct. it never stops.'), (19.8, 'INNER', 'infinity is this class. confirmed.')]),
-        dict(name='choice', npc=('TEACHER', 'bm_george'), beats=[
-            (0.4, 'INNER', 'did i choose any of this, really?'),
-            (3.6, 'TEACHER', 'pick a partner for the project.'), (5.0, 'OUTER', 'i choose... him. or he chose me.'),
-            (6.8, 'INNER', 'every choice was already in the desk. carved in, like initials.'),
-            (12.2, 'INNER', 'maybe choosing is just what being sure feels like.'), (14.6, 'OUTER', 'we pick the volcano.'),
-            (17.4, 'TEACHER', 'great. you two, the volcano.'), (19.8, 'INNER', 'i definitely chose the volcano.')]),
+        dict(name='program', npc=('TEACHER', 'bm_george'), beats=[
+            (0.4, 'INNER', 'is my mind just a program?'),
+            (3.6, 'TEACHER', 'today: algorithms. step by step.'), (5.0, 'OUTER', 'step. by. step.'),
+            (6.8, 'INNER', 'every thought is one more line of code. somebody wrote line one.'),
+            (12.2, 'INNER', "if i'm a program, who pressed run?"), (14.6, 'OUTER', 'can i see the source code?'),
+            (17.4, 'TEACHER', "that's next semester."), (19.8, 'INNER', "it's still running.")]),
+        dict(name='number', npc=('TEACHER', 'bm_george'), beats=[
+            (0.4, 'INNER', 'what if this world is just numbers, projected?'),
+            (3.6, 'TEACHER', 'today: coordinates. every point is a number.'), (5.0, 'OUTER', 'every point. got it.'),
+            (6.8, 'INNER', 'the desk is a number. the window is a number. so is my hand.'),
+            (12.2, 'INNER', 'we are the shadow of a bigger math.'), (14.6, 'OUTER', 'what casts the shadow?'),
+            (17.4, 'TEACHER', 'good question. not on the test.'), (19.8, 'INNER', 'it is the test.')]),
     ],
     'dinner': [
         dict(name='grace', npc=('MOM', 'af_nicole'), beats=[
@@ -153,22 +155,22 @@ MORE_PLOTS = {
             (12.2, 'MOM', 'that was... very specific.'), (14.4, 'OUTER', 'the potatoes earned it.'),
             (17.4, 'DAD', "amen. best one we've had."), (19.2, 'INNER', 'the potatoes said amen first.')]),
         dict(name='seconds', npc=('MOM', 'af_nicole'), beats=[
-            (0.4, 'INNER', 'how much of anything is ever enough?'),
+            (0.4, 'INNER', 'does infinity really exist, or only in math?'),
             (3.6, 'MOM', 'more potatoes?'), (5.4, 'OUTER', "yes. no. what's the normal amount."),
             (6.8, 'INNER', 'she keeps scooping. the spoon has no bottom. the bowl goes all the way down.'),
             (12.2, 'MOM', "you've barely touched it."), (14.4, 'OUTER', "i've touched all of it."),
-            (17.4, 'DAD', 'leave him be. he cleaned his plate.'), (19.2, 'INNER', 'it was never my plate.')]),
-        dict(name='before', npc=('MOM', 'af_nicole'), beats=[
-            (0.4, 'INNER', 'who was i before i was born?'),
-            (3.6, 'MOM', 'you were such a quiet baby.'), (5.4, 'OUTER', 'i was... thinking.'),
-            (6.8, 'INNER', 'before the baby there was nothing. or there was this table, waiting.'),
-            (12.2, 'MOM', 'you always asked where you came from.'), (14.4, 'OUTER', 'still asking.'),
-            (17.4, 'DAD', 'eat up, philosopher.'), (19.2, 'INNER', 'before i was born? probably hungry.')]),
-        dict(name='thoughts', npc=('MOM', 'af_nicole'), beats=[
-            (0.4, 'INNER', 'who is listening to my thoughts right now?'),
-            (3.6, 'MOM', 'penny for your thoughts?'), (5.4, 'OUTER', "they're... not for sale."),
-            (6.8, 'INNER', 'she heard that. everyone heard that. the gravy heard that.'),
-            (12.2, 'INNER', 'maybe thoughts are the house talking to itself.'), (14.4, 'OUTER', 'great gravy, mom.'),
+            (17.4, 'DAD', 'leave him be. he cleaned his plate.'), (19.2, 'INNER', 'the bowl was infinite.')]),
+        dict(name='prediction', npc=('MOM', 'af_nicole'), beats=[
+            (0.4, 'INNER', "what if i'm just my brain's best guess?"),
+            (3.6, 'MOM', 'so what are you thinking about?'), (5.4, 'OUTER', 'guessing. mostly.'),
+            (6.8, 'INNER', 'my brain guesses the table before i see it. the guesses are winning.'),
+            (12.2, 'INNER', "if i'm the guess, who is guessing?"), (14.4, 'OUTER', 'pass the... yes.'),
+            (17.4, 'DAD', 'he gets that from you.'), (19.2, 'INNER', 'nobody gets it. it just runs.')]),
+        dict(name='selfmodel', npc=('MOM', 'af_nicole'), beats=[
+            (0.4, 'INNER', "what if there's no me, just a model?"),
+            (3.6, 'MOM', 'penny for your thoughts?'), (5.4, 'OUTER', "they're... not mine."),
+            (6.8, 'INNER', 'she heard that. the model heard that. the gravy heard that.'),
+            (12.2, 'INNER', 'the model thinks it has thoughts. cute.'), (14.4, 'OUTER', 'great gravy, mom.'),
             (17.4, 'DAD', "leave him be. he's thinking."), (19.2, 'INNER', "something is. not sure it's me.")]),
     ],
     'home': [
@@ -189,13 +191,13 @@ MORE_PLOTS = {
             (3.8, 'INNER', 'the lamp is something. the rug is something. i am something, apparently.'),
             (6.8, 'INNER', 'stare at the empty corner long enough and it starts to hum.'),
             (12.2, 'INNER', 'even nothing has to be somewhere.'),
-            (17.6, 'INNER', 'okay. something. good. snacks are something.')]),
-        dict(name='awake', npc=(None, None), beats=[
-            (0.4, 'INNER', "how do i know i'm awake right now?"),
-            (3.8, 'INNER', 'count your fingers. five. five. okay.'),
-            (6.8, 'INNER', 'the clock said nine. now it says frog.'),
-            (12.2, 'INNER', "if it's a dream, it's a nice one. stay."),
-            (17.6, 'INNER', 'awake. probably. six fingers.')]),
+            (17.6, 'INNER', 'okay. something. but why?')]),
+        dict(name='second', npc=(None, None), beats=[
+            (0.4, 'INNER', 'what if i appeared one second ago?'),
+            (3.8, 'INNER', 'memories and all. the couch. the rent. this exact thought.'),
+            (6.8, 'INNER', "i can't prove yesterday happened. nobody can."),
+            (12.2, 'INNER', 'every second could be the first one.'),
+            (17.6, 'INNER', 'okay. this one. also brand new.')]),
     ],
 }
 FIRST_PLOT = {'funeral': 'eulogy', 'classroom': 'question14', 'dinner': 'gravy', 'home': 'breathing'}

@@ -29,10 +29,11 @@ TARGET, LO, HI = 22.0, 15.0, 30.0
 FPS = 30
 # knob q (2026-12-21, Dylan: "big heavy questions off the bat that draw the user in to stay"): on = one of these questions
 # over the first ~2.5 s (small, readable, then gone); none = the old silent open. Even odds, so learning can test it.
-ASKS = ['Who is watching your thoughts right now?', 'What was there before the first thing?',
-        'Is the you who wakes up tomorrow the same one?', 'Why is there something instead of nothing?',
-        'Are you remembering this moment, or living it?', 'What if you are the universe looking at itself?',
-        'What if you already died and this is the replay?', 'If your memories were gone, would you still be you?']
+ASKS = ['Is consciousness computable?', 'What if reality is just a projection of numbers?',
+        'What if your mind is a guess your brain is making?', 'Why is there something instead of nothing?',
+        'What if there is no self, only a model of one?', 'What if you are the universe looking at itself?',
+        'What if you appeared one second ago?', 'Could a machine ever feel anything?',
+        'What if we already died and this is the replay?', 'How does a mind come out of matter?']
 CAMERA = {'sage': dict(d0=5.8, d1=4.3, az=0.0), 'caduceus': dict(d0=5.6, d1=4.0, az=-.12), 'duo': dict(d0=6.2, d1=4.6, az=0.0)}
 
 
