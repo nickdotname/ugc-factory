@@ -1,0 +1,217 @@
+"""The spirit conversations (style `spirit`, @psychedelic.station). Dylan (red Santa hat) and Nick (blue elf hat) on their couch,
+a huge spirit face in the room. Each script has a setup, a turn and a callback ending that re-reads the opening.
+Funny and kind: no drug instructions, no amounts, nothing that makes harm look good (tests/test_spirit.py checks words).
+
+A line is (who, text, mood). who: RED, BLUE, SPIRIT. mood (the face): calm, warm, smile, smirk, wow, sad, think, laugh.
+A line that starts with '...' gets a longer pause before it (the comic beat); the dots are not read out.
+`turn` is the index of the line where the conversation turns (it gets the big close-up)."""
+
+SCRIPTS = {
+    'ficus': dict(title='The Ficus', turn=13, lines=[
+        ('SPIRIT', 'Hello, Dylan.', 'warm'),
+        ('RED', 'Nick. Nick. There is a face. In the wall.', 'wow'),
+        ('BLUE', "I see it. I see it. Don't make eye contact.", 'wow'),
+        ('SPIRIT', 'Too late. I have very large eyes.', 'smile'),
+        ('RED', 'Are you... a god?', 'think'),
+        ('SPIRIT', "I'm the ficus.", 'smirk'),
+        ('BLUE', 'The plant? From the corner?', 'wow'),
+        ('SPIRIT', "Three years in that corner. I've seen everything.", 'warm'),
+        ('RED', 'Oh no. You saw me cry at the dog food commercial.', 'sad'),
+        ('SPIRIT', 'Twice. It was beautiful. You have a soft heart.', 'warm'),
+        ('BLUE', 'He really does.', 'smile'),
+        ('SPIRIT', 'I came here to tell you one thing.', 'think'),
+        ('RED', 'The meaning of life?', 'think'),
+        ('SPIRIT', 'You have not watered me since August.', 'calm'),
+        ('BLUE', "That's fair. That's very fair.", 'sad'),
+        ('SPIRIT', 'But I forgive you. Plants are patient. People should be too.', 'smile'),
+        ('RED', 'So... are you still a god?', 'smile'),
+        ('SPIRIT', "Gods don't need water.", 'smirk'),
+        ('SPIRIT', '...A little water would be nice.', 'smile'),
+    ]),
+    'gary': dict(title='His Name Is Gary', turn=10, lines=[
+        ('RED', 'Okay. Okay. Hi. Who are you?', 'wow'),
+        ('SPIRIT', 'I am the keeper of the in between. The breath behind the breath.', 'warm'),
+        ('BLUE', "That's so cool.", 'wow'),
+        ('RED', 'Do you have, like, a name?', 'think'),
+        ('SPIRIT', 'Gary.', 'smile'),
+        ('BLUE', 'Gary?', 'think'),
+        ('SPIRIT', "It's short for something. You couldn't say it. It's mostly humming.", 'smirk'),
+        ('RED', 'Okay, Gary. Why are you here?', 'smile'),
+        ('SPIRIT', 'You called me.', 'warm'),
+        ('RED', "I didn't call anyone.", 'think'),
+        ('SPIRIT', "Earlier you said, out loud, I wish someone would just tell me it's going to be okay.", 'calm'),
+        ('BLUE', 'Did you say that?', 'sad'),
+        ('RED', '...Maybe. In the kitchen.', 'sad'),
+        ('SPIRIT', "It's going to be okay. Not perfect. Okay. Okay is a place you can live.", 'warm'),
+        ('RED', 'Thanks, Gary.', 'smile'),
+        ('SPIRIT', 'Say my full name.', 'smirk'),
+        ('RED', "I can't. It's humming.", 'think'),
+        ('SPIRIT', 'Mmmmmm. Close enough.', 'laugh'),
+    ]),
+    'groupchat': dict(title='The Group Chat', turn=11, lines=[
+        ('RED', 'Spirit. I need to ask you something important.', 'wow'),
+        ('SPIRIT', 'Ask, little one.', 'warm'),
+        ('RED', 'Was my message in the group chat weird?', 'sad'),
+        ('SPIRIT', 'Which message?', 'think'),
+        ('RED', 'I said love you guys, and nobody answered for forty minutes.', 'sad'),
+        ('BLUE', 'Wait. That was tonight?', 'wow'),
+        ('SPIRIT', 'Forty minutes is nothing. Mountains take a million years to answer.', 'calm'),
+        ('RED', "Mountains aren't in the group chat.", 'think'),
+        ('SPIRIT', "You don't know that.", 'smirk'),
+        ('BLUE', 'Can I see it?', 'smile'),
+        ('RED', 'No.', 'sad'),
+        ('SPIRIT', 'Dylan. Saying love you first is brave. Most people wait for someone else to go first. Forever.', 'warm'),
+        ('RED', "That's... actually really nice.", 'smile'),
+        ('BLUE', 'Oh. Dude. I just checked. Everybody replied. You have nine hearts.', 'wow'),
+        ('RED', 'Nine?', 'wow'),
+        ('SPIRIT', "...Ten. I'm in the group chat.", 'smirk'),
+    ]),
+    'moon': dict(title='The Moon', turn=10, lines=[
+        ('BLUE', 'Dylan. Dylan. The wall has a face.', 'wow'),
+        ('RED', "I know. We've been talking. This is my friend.", 'smile'),
+        ('SPIRIT', 'Hello, Nick. I like your hat.', 'warm'),
+        ('BLUE', 'Thank you. You have... so much hair.', 'wow'),
+        ('SPIRIT', 'Forty thousand strands. Each one a memory. This one is a very good soup.', 'smile'),
+        ('RED', 'Can I ask you anything?', 'think'),
+        ('SPIRIT', 'Anything.', 'warm'),
+        ('RED', 'Why does the moon follow the car?', 'think'),
+        ('SPIRIT', '...Because she likes you.', 'smirk'),
+        ('BLUE', 'Is that true?', 'wow'),
+        ('SPIRIT', "No. She's very far away, so she seems to stay still. But she does like you.", 'calm'),
+        ('RED', 'I knew it.', 'smile'),
+        ('SPIRIT', 'You two notice things. Keep doing that. Most people stop looking up.', 'warm'),
+        ('BLUE', 'Will you still be here tomorrow?', 'sad'),
+        ('SPIRIT', "I'll be where the moon is. Following your car.", 'smile'),
+    ]),
+    'hats': dict(title='The Hats', turn=8, lines=[
+        ('SPIRIT', 'I have one question for you two.', 'think'),
+        ('RED', 'Anything. Ask us anything.', 'wow'),
+        ('SPIRIT', 'Why are you wearing those hats?', 'think'),
+        ('BLUE', "It's December.", 'smile'),
+        ('SPIRIT', "It's been December in this room for a very long time.", 'think'),
+        ('RED', 'How long?', 'wow'),
+        ('SPIRIT', 'Since you put the hats on. Time is different in here.', 'calm'),
+        ('BLUE', 'Wait. Is he Santa? Am I an elf?', 'wow'),
+        ('SPIRIT', "You tell me. You've been carrying his snacks all night.", 'smirk'),
+        ('BLUE', '...I have been carrying his snacks.', 'sad'),
+        ('RED', "You're a good elf, Nick.", 'smile'),
+        ('SPIRIT', "That's the secret. It isn't the hat. It's who brings the snacks.", 'warm'),
+        ('BLUE', "That's beautiful.", 'smile'),
+        ('RED', "So what's your hat?", 'think'),
+        ('SPIRIT', 'All of this. All of this is the hat.', 'smirk'),
+        ('RED', '...Dude.', 'wow'),
+    ]),
+    'first': dict(title='First Time', turn=8, lines=[
+        ('SPIRIT', 'Um. Hello. Hi.', 'sad'),
+        ('RED', 'Whoa. Hey.', 'wow'),
+        ('SPIRIT', "Sorry. I'm new at this. You're my first humans.", 'sad'),
+        ('BLUE', "No way. We're your first?", 'smile'),
+        ('SPIRIT', 'I practised in the mirror. I had a whole speech. Something about the cosmos.', 'sad'),
+        ('RED', 'You can still do it.', 'smile'),
+        ('SPIRIT', 'Behold. I am the... the... I forgot the word.', 'think'),
+        ('BLUE', 'Vast?', 'smile'),
+        ('SPIRIT', 'Vast! Yes! Behold, I am vast!', 'wow'),
+        ('RED', "You're doing great.", 'laugh'),
+        ('SPIRIT', "You're very kind. Humans are supposed to be scary.", 'warm'),
+        ('BLUE', "We're mostly just tired.", 'smile'),
+        ('SPIRIT', 'Then rest. Sit. Have some water. The cosmos will keep.', 'calm'),
+        ('RED', 'Will you remember us?', 'sad'),
+        ('SPIRIT', 'Always. You were my first.', 'warm'),
+        ('SPIRIT', '...Behold. I am vast.', 'smile'),
+    ]),
+    'socks': dict(title='The Secret', turn=8, lines=[
+        ('RED', 'Spirit. Tell me the secret of the universe.', 'think'),
+        ('SPIRIT', "Are you sure? It's a lot.", 'think'),
+        ('RED', "I'm ready.", 'wow'),
+        ('BLUE', "I'm not ready.", 'wow'),
+        ('SPIRIT', 'The sock you lost in March is behind the dryer.', 'calm'),
+        ('RED', "That's the secret of the universe?", 'think'),
+        ('SPIRIT', "It's a secret. In the universe.", 'smirk'),
+        ('BLUE', 'Can we get a bigger one?', 'think'),
+        ('SPIRIT', 'Fine. Everyone you see tomorrow is a little bit scared. Be gentle with them.', 'warm'),
+        ('RED', '...Oh.', 'sad'),
+        ('BLUE', 'That one hit.', 'sad'),
+        ('SPIRIT', 'And go easy on yourselves. You count as everyone.', 'warm'),
+        ('RED', 'Thank you. Really.', 'smile'),
+        ('SPIRIT', 'You are welcome. Also, check behind the dryer.', 'smile'),
+        ('BLUE', "Dude. I checked. It's there. The sock is there.", 'wow'),
+        ('SPIRIT', "I don't lie about socks.", 'laugh'),
+    ]),
+    'nice': dict(title='Say Something Nice', turn=12, lines=[
+        ('SPIRIT', 'Before I go, I have a task for you.', 'think'),
+        ('RED', 'A quest?', 'wow'),
+        ('SPIRIT', 'Worse. Say one nice thing about each other.', 'smile'),
+        ('BLUE', 'Oh no.', 'sad'),
+        ('RED', 'Can we do a quest instead?', 'sad'),
+        ('SPIRIT', "I'll wait. I'm very old. I have time.", 'smirk'),
+        ('BLUE', 'Okay. Dylan. You always text back. Even at three in the morning.', 'think'),
+        ('RED', 'Nick. You laugh at my jokes before I get to the end. Even the bad ones.', 'smile'),
+        ('BLUE', 'Especially the bad ones.', 'smile'),
+        ('SPIRIT', 'There. Was that so hard?', 'warm'),
+        ('RED', 'Yes.', 'sad'),
+        ('BLUE', 'Extremely.', 'sad'),
+        ('SPIRIT', "Humans. You'd fight a dragon, but you won't say I like you.", 'laugh'),
+        ('RED', 'Do you want one?', 'think'),
+        ('SPIRIT', '...A nice thing? For me?', 'wow'),
+        ('BLUE', 'You have really nice eyes.', 'smile'),
+        ('SPIRIT', "...I'm going to cry. I'm going to flood your apartment.", 'sad'),
+    ]),
+    'time': dict(title='What Time Is It', turn=9, lines=[
+        ('RED', 'Spirit. What time is it?', 'think'),
+        ('SPIRIT', 'Time is a river.', 'calm'),
+        ('RED', 'Okay, but roughly.', 'think'),
+        ('SPIRIT', 'The river says... eleven forty.', 'think'),
+        ('BLUE', "It's been eleven forty for like an hour.", 'wow'),
+        ('SPIRIT', 'Yes. The river is slow tonight.', 'smirk'),
+        ('RED', "I feel like we've been on this couch for a thousand years.", 'sad'),
+        ('SPIRIT', 'Twenty minutes. I counted.', 'warm'),
+        ('BLUE', 'Can you make it go faster?', 'think'),
+        ('SPIRIT', "No. But I can keep you company while it doesn't.", 'warm'),
+        ('RED', "That's actually better.", 'smile'),
+        ('SPIRIT', 'Everything slow ends. Even this. Even me.', 'calm'),
+        ('BLUE', "Don't say that. We like you.", 'sad'),
+        ('SPIRIT', "I'll go when the sun comes up. Until then, I'm right here.", 'smile'),
+        ('RED', 'What time is it now?', 'think'),
+        ('SPIRIT', '...Eleven forty one. Big night.', 'smirk'),
+    ]),
+    'soup': dict(title='Word Travels', turn=6, lines=[
+        ('SPIRIT', "Dylan. Nick. I've come a very long way to tell you something.", 'warm'),
+        ('RED', 'Is it bad?', 'wow'),
+        ('SPIRIT', 'On Tuesday, you carried an old woman\'s groceries up four flights of stairs.', 'calm'),
+        ('BLUE', 'Mrs. Petrov?', 'think'),
+        ('SPIRIT', 'She told everyone. The pigeons know. The radiator knows. Word travels in the in between.', 'smile'),
+        ('RED', 'It was like two bags.', 'smile'),
+        ('SPIRIT', "It's never about the bags.", 'warm'),
+        ('BLUE', 'So you came to give us a reward?', 'think'),
+        ('SPIRIT', "I am the reward. Look at me. I'm magnificent.", 'smirk'),
+        ('RED', 'You really are.', 'laugh'),
+        ('SPIRIT', "Also, she made you soup. It's outside your door. It's been there since seven.", 'warm'),
+        ('BLUE', 'There is soup?', 'wow'),
+        ('SPIRIT', 'Go get the soup.', 'smile'),
+        ('RED', 'I thought it was never about the bags.', 'smirk'),
+        ('SPIRIT', "...It's a little about the soup.", 'laugh'),
+    ]),
+}
+
+WHO = ('RED', 'BLUE', 'SPIRIT')
+MOODS = ('calm', 'warm', 'smile', 'smirk', 'wow', 'sad', 'think', 'laugh')
+
+
+def spoken(text):
+    """What the voice reads: the leading comic-beat dots dropped, the rest as written."""
+    return text.lstrip('.').strip() if text.startswith('...') else text
+
+
+def chunks(words, max_chars=30, max_words=6):
+    """A line's words [(word, start, end)] -> subtitle phrases [(text, start, end)]: broken after punctuation or when a
+    phrase grows past max_chars / max_words, so the subtitle shows what is being said right now."""
+    out, cur = [], []
+    for w in words:
+        cur.append(w)
+        txt = ' '.join(x[0] for x in cur)
+        if w[0][-1:] in '.?!,;' or len(txt) >= max_chars or len(cur) >= max_words:
+            out.append(cur); cur = []
+    if cur:
+        if out and len(cur) <= 1 and len(' '.join(x[0] for x in out[-1] + cur)) <= max_chars + 8: out[-1] += cur
+        else: out.append(cur)
+    return [(' '.join(x[0] for x in c), c[0][1], c[-1][2]) for c in out]
