@@ -54,6 +54,21 @@ def test_the_line_lands_on_its_measured_attack(monkeypatch):
         assert p["dur"] <= 14, (mid, p["dur"])
 
 
+def test_a_skit_reacts_by_two_seconds_and_answers_on_the_line(monkeypatch):
+    V = _mod("skit_video", monkeypatch)
+    page = _rd("studio", "animkit", "skills", "sims", "skit.html")
+    for mid, scripts in V.S.SKITS.items():
+        m = MOMENTS[mid]
+        for sk in scripts:
+            for cam, text, by, red, blue in sk["before"] + sk["after"]:
+                assert cam in ("red", "blue", "two") and by in ("red", "blue") and {red, blue} <= set(V.S.ACTS)
+                assert len(text) <= 26 and text == text.lower() and not BAIT.search(text), text
+            p = V.plan(m, sk, [m["hit"] - 0.5 * k for k in range(28, -1, -1)])
+            assert p["shots"][0]["t0"] == 0 and p["shots"][1]["cam"] != p["shots"][0]["cam"] and p["shots"][1]["t0"] <= 2.3, mid
+            assert abs(p["t0"] + p["hit"] - m["hit"]) < 0.002 and p["dur"] <= 14.5
+    assert all("'%s'" % a in page for a in V.S.ACTS)
+
+
 def test_the_show_is_always_the_last_place(monkeypatch):
     import random
     B = _mod("bandtake_video", monkeypatch)
@@ -66,18 +81,26 @@ def test_wired_and_paused():
     n = _rd("studio", "nightly.py")
     for name in ("WHOLE", "SUBJECT", "OWN_CREDIT", "OWN_SOUND"):
         line = re.search(r"^%s = \{[^\n]*" % name, n, re.M).group(0)
-        assert "'receipt'" in line and "'bandtake'" in line, name
+        assert all("'%s'" % x in line for x in ("receipt", "bandtake", "skit")), name
     assert "'bandtake'" in re.search(r"^NEEDS_WORDS = [^\n]*", n, re.M).group(0)
     yaml = pytest.importorskip("yaml")
-    ts = {t["style"]: t for t in yaml.safe_load(_rd("studio", "nightly.yaml"))["targets"] if t["style"] in ("receipt", "bandtake")}
+    ts = {t["style"]: t for t in yaml.safe_load(_rd("studio", "nightly.yaml"))["targets"] if t["style"] in ("receipt", "bandtake", "skit")}
     assert ts["receipt"]["campaign"] == "nick_studio" and ts["bandtake"]["campaign"] == "cq_band"
     for t in ts.values():
         if t.get("paused"):
             assert t["style"] not in (yaml.safe_load(_rd("campaigns", t["campaign"], "config.yaml"))["selection"].get("style_quota") or {})
-    assert "|bandtake|receipt)" in _rd(".github", "workflows", "studio.yml")
-    for f in ("campaigns/nick_studio/captions/receipt.txt", "campaigns/cq_band/captions/bandtake.txt"):
+    assert "|bandtake|receipt|skit)" in _rd(".github", "workflows", "studio.yml")
+    for f in ("campaigns/nick_studio/captions/receipt.txt", "campaigns/nick_studio/captions/skit.txt", "campaigns/cq_band/captions/bandtake.txt"):
         blocks = _rd(*f.split("/")).split("\n---\n")
         assert len(blocks) >= 8 and all("{name}" in b and not BAIT.search(b) for b in blocks)
+
+
+def test_the_skit_page_splices(monkeypatch):
+    monkeypatch.syspath_prepend(str(STUDIO / "animkit" / "skills" / "sims"))
+    import build_skit
+    page = build_skit.page()
+    for n in ("build_skit", "build_bandtake"): sys.modules.pop(n, None)
+    assert "/*__" not in page and page.count("function dance(") == 1 and page.count("function playing(") == 1
 
 
 def test_the_bands_take_is_in_its_own_look(monkeypatch):
