@@ -50,7 +50,7 @@ def test_every_moment_is_well_formed():
         assert m["id"].startswith(m["slug"] + ".")
         t0, t1 = m["window"]
         assert t0 < m["hit"] < m["t_end"] < t1 and 0 <= t0
-        assert 5.0 <= t1 - t0 <= 13.0, m["id"]                        # 2-4 s of setup, the line, 1.5 s after it
+        assert 4.5 <= t1 - t0 <= 13.0, m["id"]                        # 2-3 s of setup, the line, 1.5 s after it
         assert m["t_end"] - m["t"] <= 8.0, m["id"]
         assert isinstance(m["explicit"], bool) and m["note"].strip()
         assert set(m["setups"]) <= set(PAGES) and len(m["setups"]) >= 2, m["id"]
@@ -93,6 +93,7 @@ def test_setups_ask_for_nothing_and_name_no_band_or_song():
             for s in setups:
                 low = s.lower()
                 assert s.strip() and len(s) <= 120 and s == s.lower(), (m["id"], s)
+                assert len(s.split()) <= 9, (m["id"], s)                 # read by the time the line lands (2-3 s in)
                 assert not BAIT.search(s), (m["id"], s)
                 assert not re.search(r"close quarters|education|\bcq\b|@", low), (m["id"], s)
                 assert not re.search(r"\b%s\b" % re.escape(titles[m["slug"]]), low), (m["id"], s)
@@ -145,8 +146,8 @@ def test_kind_and_cue():
     assert P.kind_of("me walking into my 9am at 9:40") == "me"
     assert P.kind_of("it ended before it even had a name") == "statement"
     m = dict(hit=50.0, min_cue=3.3)
-    assert P.cue_for("one two", m) == 3.3 and P.cue_for("one two", dict(hit=50.0)) == 2.2
-    assert P.cue_for(" ".join(["w"] * 30), dict(hit=50.0)) == 4.0 and P.cue_for("a b", dict(hit=1.5)) == 1.5
+    assert P.cue_for("one two", m) == 3.3 and P.cue_for("one two", dict(hit=50.0)) == 1.8
+    assert P.cue_for(" ".join(["w"] * 30), dict(hit=50.0)) == 3.0 and P.cue_for("a b", dict(hit=1.5)) == 1.5
 
 
 @pytest.mark.parametrize("page", sorted(PAGES))

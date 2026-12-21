@@ -14,7 +14,7 @@ answers. Only lines that pass studio/sync_check.py are in it (tests/test_punchli
 
 The video: the setup sits on the card from frame 0 (the page's own gradients, inks and faces, the same still card as
 studio/text_video.py, or its `block` setting); the audio window is cut so the line's first attack lands at `cue`
-seconds (2.2-4 s, longer for a longer setup: time to read it; at least the moment's `min_cue`), and the video ends
+seconds (1.8-3 s, longer for a longer setup: time to read it; at least the moment's `min_cue`), and the video ends
 1.5 s after the line. Vocals in (the master). Knob `react`, what the card does the frame the line hits: `punch` (a
 hard 7 % punch-in, held), `lyric` (the sung line appears small under the setup), `none` (still). No song name, band or
 end card on screen; the caption opens on the setup and keeps the bank's normal credit line.
@@ -34,8 +34,8 @@ K = T.K
 DATA = os.path.join(HERE, 'punchlines.json')
 PAGE = 'her'                        # set by the page's wrapper (punch_her_video.py, ...): her, him, date, college
 PAGES = ('her', 'him', 'date', 'college')
-CUE = (2.2, 4.0)                    # where the line hits: never before the setup can be read, never a long wait
-READ = (1.0, 0.28)                  # seconds to read a setup: 1 s to find it, 0.28 s a word
+CUE = (1.8, 3.0)                    # where the line hits: never before the setup can be read, never a long wait (4 s until 2026-12-21: most setups sat at the cap)
+READ = (0.7, 0.24)                  # seconds to read a setup: 0.7 s to find it, 0.24 s a word; setups are nine words at most
 TAIL = 1.5                          # the video runs this long after the line
 ZOOM = 1.07                         # react punch: how far the card punches in on the hit
 REACT_W = {'punch': 2, 'lyric': 1, 'none': 1}
@@ -68,9 +68,9 @@ def kind_of(text):
 
 def cue_for(setup, m):
     """Seconds into the video where the line's first attack lands: long enough to read the setup, at least the moment's
-    min_cue (so the sung lead-in is heard), within CUE, and never before the song starts."""
+    min_cue (so the sung lead-in is heard; it may pass CUE), within CUE otherwise, and never before the song starts."""
     n = len(setup.replace('\n', ' ').split())
-    c = min(CUE[1], max(CUE[0], READ[0] + READ[1] * n, float(m.get('min_cue') or 0)))
+    c = max(min(CUE[1], max(CUE[0], READ[0] + READ[1] * n)), float(m.get('min_cue') or 0))
     return round(min(c, m['hit']), 2)
 
 

@@ -287,7 +287,14 @@ def fresh_line(style, recent, r):
         last = {i: k for k, i in enumerate(used)}
         left = sorted(ids, key=lambda i: last.get(i, -1))[:max(1, len(ids) // 2)]
         left = [i for i in left if i not in recent[-len(ids) // 2:]] or left
-    return r.choice(left)
+    lists = {i for i, b in zip(['%s%03d' % (pre, k + 1) for k in range(len(blocks))], blocks) if ROLE_LIST.search(b.strip('\n'))}
+    rare = [i for i in left if i in lists]
+    if rare and len(rare) < len(left) and r.random() < 0.4: return r.choice(rare)   # role lists 2 in 5 while they last (they are ~1 in 8 of a bank), so they get a read
+    return r.choice([i for i in left if i not in lists] or left)
+
+
+# a header, a blank line, three rows or more: studio/text_video.py roster(), told apart here without its numpy
+ROLE_LIST = re.compile(r'\A[^\n]+\n\n(?:[^\n]+\n){2,}[^\n]+\Z')
 
 
 def punch_moments(style, slug):

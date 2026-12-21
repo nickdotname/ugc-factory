@@ -34,7 +34,7 @@ import beat as audio
 import knobs as K
 
 W, H, FPS = 1080, 1920, 30
-MAX_SEC = {'one': 7.0, 'two': 9.0}      # a text post is read in a few seconds: short, so a re-read is a second loop
+MAX_SEC = {'one': 7.0, 'two': 9.0, 'roster': 11.0}      # a text post is read in a few seconds: short, so a re-read is a second loop
 SAFE_X = (90, 990)                      # the text's column: centred, clear of the frame's edges
 SAFE_Y = (250, 1500)                    # and its band: clear of Instagram's header and its caption and buttons
 BANK = os.path.join(HERE, 'notes', 'lines.txt'); RECIPES = os.path.join(REPO, 'campaigns', 'notes_app', 'recipes.json')
@@ -104,11 +104,30 @@ def unused(lines):
     return sorted(ids, key=lambda i: last.get(i, -1))[:max(1, len(ids) // 2)]
 
 
+class Hang(str):
+    """A wrapped row of a role list's item, drawn past the width of the item's number (`lead`)."""
+    lead = ''
+
+
+def hang(text, lead):
+    h = Hang(text); h.lead = lead; return h
+
+
+def roster(text):
+    """(header, items) of a role list: a header, a blank line, then three or more rows ("1. the one with the car"),
+    else None. 2026-12-21: single thoughts were flat on every page (100-216 views whatever the line), so the banks
+    carry lists where everyone in the chat is one of the rows: the thing a friend answers with a number. Set flush left."""
+    if '\n\n' not in text.strip('\n'): return None
+    a, b = text.strip('\n').split('\n\n', 1)
+    items = [x for x in b.split('\n')]
+    return (a, items) if '\n' not in a and len(items) >= 3 and all(x.strip() for x in items) else None
+
+
 def kind_of(text):
     """What sort of writing a block is: a list, a line about the sound (song), a card written with a pause (two-beat),
     a line about someone else (friend), or about oneself (self). Read off the line, so the learner can compare kinds."""
     rows = [r for r in text.split('\n') if r.strip()]
-    if sum(bool(re.match(r'\s*(-|\d+[.)])\s', r)) for r in rows) >= 2: return 'list'
+    if sum(bool(re.match(r'\s*(-|\d+[.)])\s', r)) for r in rows) >= 2 or roster(text): return 'list'
     low = text.lower()
     if SONG_RE.search(low): return 'song'
     if '\n\n' in text.strip(): return 'two-beat'
@@ -214,10 +233,12 @@ class Video:
         # the duo (studio/duo.py, 2026-12-19): the network's two drawn characters as one small sticker under the thought,
         # the only picture on the card. Its own dice; four cards in five. Not on the poster setting (its words fill the band).
         self.duo = K.pick('duo', ['sticker', 'none'], random.Random(seed * 7919 + 19), weights=[0, 1])   # off (Dylan 2026-12-01: plain cards, no extras); CQ_KNOBS can still draw it
+        self.roster = roster(self.text)
+        if self.roster and self.set != 'card': self.set = K.CHOSEN['set'] = 'card'      # the other settings run the rows together
         if self.set == 'poster': K.drop('duo'); self.duo = 'none'
         if self.set == 'block': self.paper = K.pick('paper', ['white', 'black', 'tint', 'lime'], random.Random(seed * 37 + 3), weights=[3, 1, 1, 2])
         self.written = '\n' in self.text.strip('\n') or ' / ' in self.text   # a pause the writer put in: the payoff goes under a gap
-        self.t1 = min(t1, t0 + MAX_SEC['one' if self.tail is None else 'two'])
+        self.t1 = min(t1, t0 + MAX_SEC['roster' if self.roster else 'one' if self.tail is None else 'two'])
         self.n = int(round((self.t1 - t0) * FPS))
         self.caption = caption_of(self.text)
         self.card = None
@@ -234,17 +255,26 @@ class Video:
             return f
         def lay(sz):
             f = font(sz)
+            if getattr(self, 'roster', None):                    # a role list: each row under the last, a wrapped row indented past its number
+                rows = wrap(self.roster[0], f, width) + ['']
+                for item in self.roster[1]:
+                    m = re.match(r'(\d+\. |[^ :]+: )', item); lead = m.group(1) if m and m.group(1)[0].isdigit() else ''
+                    got = wrap(item[len(lead):], f, width - f.getlength(lead)); rows += [lead + got[0]] + [hang(g, lead) for g in got[1:]]
+                return f, rows
             if self.tail is None or not self.written: return f, wrap(self.text, f, width)
             return f, wrap(self.head, f, width) + [''] + wrap(self.tail, f, width)
-        def height(sz, rows): return sum(sz * pitch * (1 if row else GAP) for row in rows)
+        ros = bool(getattr(self, 'roster', None)); most = 15 if ros else 11
+        def tall(rows, sz):                                      # each row's height; a role list's items stand a little apart
+            return [sz * pitch * ((1 if row else GAP) + (0.2 if ros and not isinstance(row, Hang) and row and '' in rows[:k] else 0)) for k, row in enumerate(rows)]
+        def height(sz, rows): return sum(tall(rows, sz))
         f, rows = lay(size)
         big = int(size * 1.2); fb, rb = lay(big)
         if len([x for x in rb if x]) <= 4: size, f, rows = big, fb, rb                 # a short thought is set larger
-        while (len(rows) > 11 or height(size, rows) > SAFE_Y[1] - SAFE_Y[0] - size * 0.4) and size > 44:   # a long one: smaller, never off the band
+        while (len(rows) > most or height(size, rows) > SAFE_Y[1] - SAFE_Y[0] - size * 0.4) and size > 44:   # a long one: smaller, never off the band
             size -= 4; f, rows = lay(size)
-        heights = [size * pitch * (1 if row else GAP) for row in rows]
+        heights = tall(rows, size)
         top = (SAFE_Y[0] + SAFE_Y[1]) / 2 - sum(heights) / 2
-        ys = [top + sum(heights[:k]) + size * 0.82 for k in range(len(rows))]          # baselines
+        ys = [top + sum(heights[:k + 1]) - size * (pitch - 0.82) for k in range(len(rows))]          # baselines
         return f, rows, ys, size
 
     def ink_rgb(self):
@@ -281,8 +311,15 @@ class Video:
                 y += hgt
         else:
             f, rows, ys, _ = self.layout()
+            left = None
+            if getattr(self, 'roster', None):                    # flush left, the block centred in the column
+                wide = max(f.getlength(row) + f.getlength(getattr(row, 'lead', '')) for row in rows); left = x - wide / 2
             for row, y in zip(rows, ys):
-                if row:
+                if row and left is not None:
+                    ind = f.getlength(getattr(row, 'lead', ''))
+                    d.text((left + ind, y), row, font=f, fill=self.ink_rgb() + (255,), anchor='ls')
+                    ds.text((left + ind, y + 4), row, font=f, fill=255, anchor='ls')
+                elif row:
                     d.text((x, y), row, font=f, fill=self.ink_rgb() + (255,), anchor='ms')
                     ds.text((x, y + 4), row, font=f, fill=255, anchor='ms')
         if self.ink == 'white':                                                     # a soft dark halo under white text
