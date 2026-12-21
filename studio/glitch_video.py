@@ -93,7 +93,7 @@ ACCENTS = ['rgb', 'blocks', 'none']
 TONES = ['natural', 'thermal', 'mono', 'duotone', 'xray', 'night']
 TONE_ODDS = [6, 1, 1, 0, 1, 2]                             # natural first; duotone only when nightly forces it
 MODES = ['transition', 'bed', 'full']
-MODE_ODDS = [1, 0, 4]                                     # full since 2026-12-08 (the reference pages: the mosh is the picture); bed only when forced (the band)
+MODE_ODDS = [1, 0, 2]                                     # full 2 : 1 since 2026-12-21 (skip rate: full median 76%, n=8, transition 58%, n=14; views level). 1 : 4 before: full since 2026-12-08 (the reference pages: the mosh is the picture); bed only when forced (the band)
 FULL_CLEAN = 21                                            # frames of plain picture before a `full` video starts to melt (0.7 s)
 TRANSITION = 15                                            # frames a cut melts for in mode `transition` (0.5 s)
 MIN_SHOT, FIRST_SHOT = 60, 90                              # frames: no shot under 2 s, the first at least 3 s

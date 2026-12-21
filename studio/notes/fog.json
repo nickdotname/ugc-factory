@@ -1,0 +1,51 @@
+{
+ "about": "What a finger writes on fogged glass (studio/fog_video.py, styles fog_date / fog_college / fog_him). [setup, sting]: the setup is on the glass at frame 0, the sting is written while you watch. Things a person would really write on a car window, a bathroom mirror, a dorm window; 14 words at most in all, no song or band, no asks, no questions on grip.tape.thoughts. Add at the end: ids are positions.",
+ "date": [
+  ["don't text him", "(texted him)"],
+  ["he showers here", "he doesn't live here"],
+  ["this is the last time", "number 9"],
+  ["i'm over him", "i'm in his shower"],
+  ["we're just friends", "with one towel"],
+  ["be normal", "he's here in 5"],
+  ["his toothbrush is here", "he isn't"],
+  ["delete his number", "you know it by heart"],
+  ["you deserve better", "but he's outside"],
+  ["good morning", "it's 2pm"],
+  ["she was here", "don't ask which one"],
+  ["do not go upstairs", "ok but take the wine"],
+  ["we need to talk", "after"],
+  ["one night only", "since march"]
+ ],
+ "college": [
+  ["whoever's in there", "it's been 40 minutes"],
+  ["library by 8", "it's 11"],
+  ["8am tomorrow", "it's 3:40"],
+  ["no boys", "hi kyle"],
+  ["one drink", "four drinks ago"],
+  ["you have a final", "in what"],
+  ["hot water's gone", "it was me"],
+  ["call your mom", "she knows"],
+  ["clean this mirror", "not it"],
+  ["rent is due", "so is the essay"],
+  ["lock in", "after this nap"],
+  ["roommate meeting", "about you"],
+  ["i was here", "for two years undecided"],
+  ["good luck today", "it was yesterday"]
+ ],
+ "him": [
+  ["you good", "yeah"],
+  ["one more try", "try 46"],
+  ["sorry about the window", "kickflip"],
+  ["landed it", "nobody was looking"],
+  ["it's raining", "we're going anyway"],
+  ["no skating", "back in 5"],
+  ["we were here", "security was faster"],
+  ["doctor said six weeks", "day two"],
+  ["text her", "that was tuesday"],
+  ["wash me", "it's the only way i find the car"],
+  ["borrowed your board", "borrowed your car too"],
+  ["she's too good for you", "marry her"],
+  ["gas money", "i got you next time"],
+  ["home by 10", "it's light out"]
+ ]
+}

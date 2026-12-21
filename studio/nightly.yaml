@@ -25,8 +25,17 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: nycroute            # live 2026-12-18 (Dylan saw the sample). Learnable: place, hook (incl. none)
     experiment: true
-    per_night: 1
+    # 2026-12-21: retired. The city is random blocks with real names on them ("Astor Place" two blocks from "East River"),
+    # which a New Yorker spots at once; 1 and 25 views. Its slot waits for `nyclight`. Needs a real street map to come back.
+    per_night: 0
     join: 8
+  - campaign: nyc_daily        # studio/nyclight_video.py: tonight's sunset in New York (computed, dated) over the city going from sunset to morning
+    audio: instrumental
+    style: nyclight
+    paused: true               # until Dylan has seen the sample AND the footage theme nyc_now has new clips (every clip in it was shown by 12-16)
+    experiment: true
+    per_night: 1
+    join: 12
   - campaign: retro_arcade     # studio/familiar_video.py: one held PS2 vista (someone on a rooftop at dusk, back to us) and a nostalgia line ("this feels familiar...")
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: familiar            # live 2026-12-17 (Dylan: "good enough to post but ... continue to improve": more places, better characters, more animation)
@@ -447,6 +456,12 @@ targets:
     cap: {source: {options: [band], every: 4}}
     per_night: 2               # 2026-12-19 experiments: winning (88 vs 23.5, n=42) and the retired pick-a-side slot was unfilled (2 a day, 1 rendered; the queue ran dry 12-19): +1. The band cap stays 1 in 4. 1 from 2026-12-06 review: median 82; 2 until 12-06, 5 until 2026-11-26
     join: 20                   # 30 until 2026-11-27: <=10 s completed 0.35, 20-35 s 0.13
+  - campaign: glitch_archive   # studio/unmosh_video.py: wreckage that repairs itself on the drop, our goals and NASA launches
+    style: unmosh
+    paused: true               # until Dylan has seen the samples
+    experiment: true
+    per_night: 1
+    join: 12
   - campaign: rocket_league  # rocket.league.lit: our Rocket League clips to the songs, straight or as montages (studio/rocket_lib.py for the clips)
     style: rocket
     # 2026-11-28: footage is never shown twice (studio/used.py; campaigns/rocket_league/shown.json is what the 27 library
@@ -880,6 +895,26 @@ targets:
     per_night: 1
     join: 12
     trial_share: 0.5           # half go to non-followers first (these pages have no trial_graduation, so not `trial: true`)
+  # 2026-12-21: a line written on fogged glass (studio/fog_video.py, bank studio/notes/fog.json): an extra beside the cards.
+  # Paused until Dylan has seen the samples. crying.in.trader.joes and moth.ate.my.notes left out (not reachable / restricted).
+  - campaign: notes_date
+    style: fog_date
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 12
+  - campaign: notes_college
+    style: fog_college
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 12
+  - campaign: notes_him
+    style: fog_him
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 12
   - campaign: circle_atlas     # @fourier.reveal (from 2026-11-26): countries drawn by Fourier circles (studio/reveal_video.py)
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: reveal              # 2026-12-19: knob `length` long 3 : short 1. long = 30-45 s, circles doubling 1..256, ghost outline, error %, "No. 045"; hard subjects 3 : 1; countries and US states take turns; no subject twice in 60 days (nightly.py REPEAT_DAYS)

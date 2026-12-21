@@ -349,6 +349,12 @@ TOON_NOT = re.compile(r'collection|compil|\b(19[0-9]{2})\s*[-–]\s*(19[0-9]{2})
                       r'subtit|how to use|dial phone|best of|top \d+|\d{2,} cartoons', re.I)
 
 
+# Other places Pexels returns for a New York query. 2026-12-13: a Philadelphia skyline went out on nyc.daily.aesthetic.
+ELSEWHERE = re.compile(r'philadelphia|chicago|boston|toronto|london|tokyo|paris|hong kong|shanghai|singapore|dubai|los angeles|san francisco|seattle|miami|'
+                       r'atlanta|houston|dallas|denver|detroit|pittsburgh|baltimore|washington dc|jersey city|sydney|melbourne|berlin|istanbul|seoul|sao paulo|'
+                       r'mexico city|vancouver|montreal|las vegas|minneapolis|cleveland|moscow|bangkok|kuala lumpur|frankfurt', re.I)
+
+
 def fits(e):
     """Whether an index entry belongs in its theme (nyc: a New York place, not news; toons: one cartoon from 1930 or
     before, nobody's live trademark, no compilation or remix). Our own clips always do."""
@@ -357,8 +363,9 @@ def fits(e):
         if (e.get('year') or 0) > 1930: return False                   # indexed with a year past the PD line (Aristocr1940 said 1930)
         t = '%s %s' % (e.get('title', ''), e.get('key', ''))
         return not TRADEMARK.search(t) and not TOON_NOT.search(t)
-    if e.get('theme') != 'nyc': return True
     t = e.get('title', '')
+    if e.get('theme') == 'nyc_now': return not ELSEWHERE.search(t)         # Pexels answers "manhattan skyline" with Philadelphia too
+    if e.get('theme') != 'nyc': return True
     return bool(NYC_WORDS.search(t)) and not NYC_NOT.search(t)
 
 
@@ -485,6 +492,7 @@ def fetch(maximum, themes=()):
                 if key in seen: continue
                 took += 1
                 if theme == 'nyc' and not fits(dict(theme=theme, title=title)): seen.add(key); SEEN.add(key); continue   # not New York, or news
+                if theme == 'nyc_now' and not fits(dict(theme=theme, title=title)): seen.add(key); SEEN.add(key); continue   # another city
                 if theme == 'toons' and not fits(dict(theme=theme, title=title, key=key)): continue                       # a live character, a compilation, a remix
                 if theme == 'bright' and src == 'nasa' and (not BRIGHT_NASA.search(title) or BRIGHT_NOT.search(title)): seen.add(key); SEEN.add(key); continue   # b-roll of people, commentary
                 try: pieces = cut(url, dur, work, key, **({'now': True} if theme in NOW else {}))
