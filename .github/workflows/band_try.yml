@@ -1,0 +1,46 @@
+name: band-try
+on:
+  push:
+    branches: [review-band-try]
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: bandtake_wont-be, style: bandtake, song: wont-be-the-same-again, seed: 5, win: '42,64', knobs: '{"open":"hallway","pace":"six","palette":"edu"}'}
+          - {name: bandtake_full-ride, style: bandtake, song: full-ride, seed: 12, win: '15,37', knobs: '{"open":"subway","pace":"five","palette":"ember","duo":"elf"}'}
+          - {name: receipt_work-all-day, style: receipt, song: evil-close-quarters, seed: 3, win: '20,30', knobs: '{"moment":"evil-close-quarters.1","night":"red","paper":"white","coins":"kicks"}'}
+          - {name: receipt_boulder, style: receipt, song: myth-of-sisyphus, seed: 8, win: '20,30', knobs: '{"moment":"myth-of-sisyphus.1","night":"blue","paper":"white"}'}
+          - {name: receipt_blue-hat, style: receipt, song: suspended, seed: 9, win: '20,30', knobs: '{"moment":"suspended.1","night":"green","paper":"yellow"}'}
+          - {name: cutout_line, style: cutout, song: full-ride, seed: 21, win: '33.59,44.17', knobs: '{"words":"line","stage":"mix","bg":"color","trip":"none"}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1
+          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          bash studio/animkit/setup.sh
+      - name: render
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p out
+          export HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)
+          CQ_KNOBS='${{ matrix.knobs }}' CQ_WINDOW=${{ matrix.win }} timeout 5000 python studio/${{ matrix.style }}_video.py studio/songs/${{ matrix.song }} ${{ matrix.seed }} out/${{ matrix.name }}.mp4 2>&1 | tail -25
+          ls -la out
+      - name: publish
+        run: |
+          ls out/*.mp4 >/dev/null 2>&1 || exit 1
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8; do
+            rm -rf o && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o
+            mkdir -p o/band && cp out/*.mp4 out/*.json o/band/ && cd o && git add -A && git commit -qm "band samples (${{ matrix.name }})" && git push -q origin anim-try-out && cd .. && break
+            cd ..; sleep $((i * 7))
+          done
