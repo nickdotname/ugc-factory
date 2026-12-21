@@ -14,7 +14,7 @@ def test_dream_is_off_and_defrag_takes_its_slot():
     (t,) = [x for x in plan["targets"] if x["campaign"] == "nostalgia" and x["style"] == "dream"]
     assert t["per_night"] == 0                                             # 2026-12-20: 47 median (n=12), off; 1 from 2026-12-18, 2 from 12-17
     (defrag,) = [x for x in plan["targets"] if x["campaign"] == "nostalgia" and x["style"] == "defrag"]
-    assert defrag["per_night"] == 2                                          # dream's slot (defrag 202 median)
+    assert defrag["per_night"] == 3                                          # dream's slot (defrag 202 median)
     (old,) = [x for x in plan["targets"] if x["campaign"] == "nostalgia" and x["style"] == "liminal"]
     assert old["per_night"] == 0                                             # the old tapes stay unbooked now auto_fill is on again
     cfg = yaml.safe_load((REPO / "campaigns" / "nostalgia" / "config.yaml").read_text(encoding="utf-8"))
