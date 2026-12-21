@@ -260,18 +260,18 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-22T14:57:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the name is at the end\n🎧 Evil Close Quarters – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nEvil Close Quarters is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
