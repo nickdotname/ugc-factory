@@ -8,10 +8,10 @@
    "what": "tunnel",
    "posted": "2026-12-21T01:21:11.191280Z",
    "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/7fd275f5-f6ea-4204-a44d-3247e37571ac.mp4",
-   "score": 58.1,
-   "views": 1408,
+   "score": 63.0,
+   "views": 1500,
    "shares": 2,
-   "saves": 7
+   "saves": 8
   },
   {
    "handle": "digital.petri.dish",
@@ -38,6 +38,18 @@
    "saves": 7
   },
   {
+   "handle": "ascii.terminal.dreams",
+   "song": "Epilogue: Dismissal",
+   "style": "cover_ascii",
+   "what": "station",
+   "posted": "2026-12-20T23:11:08.744522Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/53e2c2f9-6717-4e15-945d-14feeb74900a.mp4",
+   "score": 36.3,
+   "views": 834,
+   "shares": 1,
+   "saves": 5
+  },
+  {
    "handle": "digital.petri.dish",
    "song": "Prologue: Before",
    "style": "sandart",
@@ -48,6 +60,18 @@
    "views": 3296,
    "shares": 0,
    "saves": 0
+  },
+  {
+   "handle": "ascii.terminal.dreams",
+   "song": "Fixation",
+   "style": "cover_ascii",
+   "what": "nighttrain",
+   "posted": "2026-12-20T22:07:01.450132Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/0aaa59d1-5a81-46a4-a4d3-5c6058924587.mp4",
+   "score": 31.9,
+   "views": 385,
+   "shares": 0,
+   "saves": 7
   },
   {
    "handle": "earth.data.live",
@@ -63,39 +87,15 @@
   },
   {
    "handle": "ascii.terminal.dreams",
-   "song": "Fixation",
-   "style": "cover_ascii",
-   "what": "nighttrain",
-   "posted": "2026-12-20T22:07:01.450132Z",
-   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/0aaa59d1-5a81-46a4-a4d3-5c6058924587.mp4",
-   "score": 27.6,
-   "views": 365,
-   "shares": 0,
-   "saves": 6
-  },
-  {
-   "handle": "digital.petri.dish",
-   "song": "Myth of Sisyphus",
-   "style": "satisfy",
-   "what": "groove · scoop · pink",
-   "posted": "2026-12-20T22:57:22.526449Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-19/86232235-5dd1-47b8-ad7c-e517a02eb1d3.mp4",
-   "score": 26.8,
-   "views": 2680,
-   "shares": 0,
-   "saves": 0
-  },
-  {
-   "handle": "ascii.terminal.dreams",
    "song": "Evil Close Quarters",
    "style": "ascii",
    "what": "galaxy",
    "posted": "2026-12-20T18:55:47.050606Z",
    "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-08/0e2a6731-675b-4d4b-8584-18103a843036.mp4",
-   "score": 26.7,
-   "views": 666,
+   "score": 31.0,
+   "views": 701,
    "shares": 0,
-   "saves": 5
+   "saves": 6
   }
  ]
 }
