@@ -14,9 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {style: spirit, seed: '11', song: talk, win: '30,120', tag: mushroom-forest, knobs: '{"script":"time","being":"mushroom","place":"forest","spirit":"amber","spiritvoice":"george"}'}
-          - {style: spirit, seed: '12', song: fixation, win: '20,110', tag: moon-rooftop, knobs: '{"script":"moon","being":"moon","place":"rooftop","spirit":"silver","spiritvoice":"nicole"}'}
-          - {style: spirit, seed: '13', song: suspended, win: '25,115', tag: frog-lake, knobs: '{"script":"nice","being":"frog","place":"lake","spirit":"lime","spiritvoice":"daniel"}'}
+          - {style: spirit, seed: '13', song: suspended, win: '25,115', tag: frog-lake-v2, knobs: '{"script":"nice","being":"frog","place":"lake","spirit":"lime","spiritvoice":"daniel"}'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
