@@ -907,6 +907,7 @@ function setCam(t) {
   else if (nm === 'spiritx') { const kx = KF * Math.max(1, (SPI.frame || 1) * .92); tgt = at(0, -.08, 0, kx); pos = at(.04, -.06, 2.05, kx); fov = 42; }
   else if (nm === 'end') { tgt = at(0, .05, 0, KF); pos = at(0, 0, 1.7, KF); fov = 52; }
   else { tgt = at(0, -.04 + up / fr * .5, 0); pos = at(.1, -.05 + up / fr * .5, 2.75); fov = 46; }
+  if (/^spirit/.test(nm) && pos.y < 1.75 + SY && pos.z > SEAT_Z - .45) { const k = (SEAT_Z - .45 - tgt.z) / Math.max(.01, pos.z - tgt.z); pos.lerp(tgt, 1 - k); fov = Math.min(80, 2 * Math.atan(Math.tan(fov * Math.PI / 360) / Math.max(.2, k)) * 180 / Math.PI); }   // a wide framing must not put the camera behind the duo's seat
   pos.lerp(tgt, push * u); pos.add(hand);
   camera.position.copy(pos); camera.fov = fov; camera.near = .05; camera.far = 120; camera.updateProjectionMatrix(); camera.lookAt(tgt); camera.updateMatrixWorld();
 }
@@ -955,7 +956,7 @@ function update(t) {
     p.sim.pose(P);
   }
 }
-const subEl = el('sub'); const endEl = el('end', '<div class="t"></div><div class="c"></div>'); endEl.querySelector('.t').textContent = String(SPEC.title || '').toUpperCase(); endEl.querySelector('.c').textContent = SPEC.credit || '';
+const subEl = el('sub'); const endEl = el('end', '<div class="t"></div><div class="c"></div>'); endEl.querySelector('.t').textContent = String(SPEC.title || '').toUpperCase(); if (String(SPEC.title || '').length > 13) Object.assign(endEl.querySelector('.t').style, { fontSize: '50px', letterSpacing: '.14em' }); endEl.querySelector('.c').textContent = SPEC.credit || '';
 endEl.style.background = `radial-gradient(ellipse at 50% 46%,${tone(HU.dark, .8, .55)},rgba(3,6,10,.94) 70%)`; endEl.querySelector('.c').style.color = HU.lite;
 function subsAt(t) {
   let txt = '', a = 0;
