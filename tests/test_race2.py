@@ -23,6 +23,8 @@ def test_pi_race_is_true(scenes):
     assert pi.FIRST["nilakantha"] == 46 and pi.FIRST["leibniz"] is None
     assert pi.PLACE == {"archimedes": 1, "nilakantha": 2}
     assert abs(pi.FIN["nilakantha"] - pi.NILA_AT) < 1e-9 and pi.NILA_AT % 4 == 0      # lands on a bar line
+    half = (pi.FIN['archimedes'] - pi.RACE0) / (pi.NILA_AT - pi.RACE0)
+    assert abs(half - 0.5) < 1e-9 and pi.steps_at(pi.FIN['archimedes'] + 1e-6) == 8   # first place half way, not a beat after GO
     f = pi.frame(200); assert f.shape == (1920, 1080, 3)
 
 

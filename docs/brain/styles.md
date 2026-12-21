@@ -1020,3 +1020,24 @@ Looked at and left alone: marble (8,192 one-cell marbles), smoke (already has it
 
 ## tubes (physics.bounce.lab, 2026-12-19)
 `studio/tubes_video.py` + `studio/animkit/skills/marble/tubes.html`. After @marblemusic4d's First Note Challenge. A red-and-white marble bounces down and back and forth through dark metal tubes; each hit lights a tube (rainbow, neon or warm) on a melody note of the song, read from the vocal stem (else the lead stem) with pyin, octave slips folded; a beat fills rests over 1.5 beats. Sound: the song alone (no piano, Dylan). Frame one: 'This marble plays “<song>”'; a note counter; the credit. Knobs: palette, turns (zigzag | wander). 12-18 s, trial lane.
+
+## The 2026-12-21 sims review: track, duel, stopit, tests8, races, and two new formats
+- **track** (earth.data.live) has a `subject`: ISS, Hubble, Tiangong, both stations at once, Landsat 9, Michibiki (a figure
+  8), the point under the noon sun through a year (computed), the north magnetic pole 1590-2025 (NOAA NCEI,
+  `studio/data/north_pole.json`). Satellites are flown with SGP4 on the day's CelesTrak elements over the 24 h up to when
+  they were taken; date and source on screen. No elements: only the ISS, on the worked-out orbit, and it says so.
+  North is towards the camera now (Antarctica was). `subject` is in nightly's SUBJECT.
+- **duel** has 32 subjects (`scripts/fetch_duel_data.py`), drawn 5 / 3 / 1 by how close the result is; `most` works
+  for any count. `pair` is in SUBJECT. The fetch threw away every shop whose branch name held "Las Vegas" ("gas" inside a
+  word): Walmart in Nevada read 18, now 35; all counts refetched 2026-12-21. `dollar` (2024) replaced by `dollar2`.
+- **stopit**: 23 things (car retired), `world` (town, desert, neon, snow, moon), `mode` (loop / three: a new thing every time round).
+- **tests8**: pause, memory and count end on the question; no answer is shown.
+- **race2 pi**: the clock speeds up for all four alike, so first place lands half way instead of one beat after GO.
+- **mazerun** (`studio/mazerun_video.py`, algorithm.races, paused target): one maze carved for a quarter and turned four
+  times, one algorithm a corner, first to the middle, on a bar line. BFS, DFS, A*, greedy, wall follower, random frontier;
+  one step each a tick. The seed is chosen for a close finish and lead changes, the winner drawn from the line-up first.
+- **marblerace** (`studio/marblerace_video.py`, physics.bounce.lab, paused target): six equal marbles, a course of pegs,
+  ramps, spinners (a quarter turn a beat), bumpers (they fire while a kick sounds), gates, islands; numba, 960 steps a
+  second. The finish line is where the leader is on the closing bar; the drop is chosen for a close, late-changing race.
+- The burned-in SONG end card shrinks to fit a long title, and is off on track, duel, race, race2, tests8, oddone (it sat on the
+  winner or the question).
