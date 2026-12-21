@@ -1,0 +1,4 @@
+ambassadors  30000 x 29560 -> 8000 x 7883, 13.1 MB, Public domain, https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg
+icarus       1143 x 755 -> 1143 x 755, 0.3 MB, Public domain, https://commons.wikimedia.org/wiki/File:Bruegel,_Pieter_de_Oude_-_De_val_van_icarus_-_hi_res.jpg
+meninas      26065 x 30000 -> 6951 x 8000, 10.0 MB, Public domain, https://commons.wikimedia.org/wiki/File:Las_Meninas,_by_Diego_Vel%C3%A1zquez,_from_Prado_in_Google_Earth.jpg
+nightwatch   57813 x 48438 -> 8000 x 6703, 6.9 MB, Public domain, https://commons.wikimedia.org/wiki/File:The_Night_Watch_-_HD.jpg
