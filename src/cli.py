@@ -20,6 +20,7 @@ campaign's assets Release.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from collections import Counter
 from dataclasses import dataclass, replace
@@ -29,7 +30,7 @@ import sys
 import uuid
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from typing import Any, Callable, Mapping, Sequence
+from typing import Any, Callable, Collection, Mapping, Sequence
 
 from src.keys import read_env
 from src.accounts import (
@@ -54,6 +55,7 @@ from src.assets import (
 from src.captions import cap_post, keyword_key, load_keywords, pick_keywords, with_keywords
 from src.clips import filter_library, kind_of, load_roster, roster_path, save_roster
 from src.config import (
+    INSTAGRAM_TOKEN_SLOTS,
     CampaignConfig,
     CreativeConfig,
     NotifyEvent,
@@ -180,6 +182,7 @@ from src.queue import (
 from src.render import FfmpegRenderer, Renderer
 from src.selector import (
     AssetLibrary,
+    opening_line,
     pick_by_recency,
     Relaxation,
     Selector,
@@ -362,6 +365,70 @@ def _caption_last_used(
         if prior is None or entry.timestamp > prior:
             seen[text] = entry.timestamp
     return seen
+
+
+#: One caption line belongs to one account, and does not come back on it for this long.
+CAPTION_REST = timedelta(days=30)
+
+
+def _said_elsewhere(slug: str, now: datetime) -> set[str]:
+    """Opening lines this campaign must leave alone: another campaign posted them in the last CAPTION_REST, or another
+    live campaign has the same line in its banks and the line is that one's.
+
+    Two pages' renders run at the same moment and cannot see each other's picks, so a line in several banks has one
+    fixed owner (the lowest hash of line and campaign), whoever renders first."""
+    out: set[str] = set()
+    mine: set[str] = set()
+    theirs: dict[str, list[str]] = {}
+    for folder in sorted(CAMPAIGNS_DIR.iterdir()) if CAMPAIGNS_DIR.is_dir() else []:
+        if folder.name.startswith("_") or not (folder / "config.yaml").is_file():
+            continue
+        try:
+            if folder.name != slug:
+                for e in load_history(folder / "history.json").entries:
+                    if e.timestamp > now - CAPTION_REST:
+                        out.update(opening_line(c) for c in (e.caption, *e.captions.values()) if c)
+                if load_campaign(CAMPAIGNS_DIR, folder.name).posting.paused:
+                    continue
+            for bank in [folder / "captions.txt", *sorted((folder / BANK_DIR).glob("*.txt")),
+                         *sorted(folder.glob("creatives/*/captions.txt"))]:
+                if not bank.is_file():
+                    continue
+                for d in parse_bank(bank.read_text(encoding="utf-8")):
+                    line = opening_line(d.body)
+                    if "{" in line:
+                        continue                              # "{name} – Close Quarters" is another line per song
+                    if folder.name == slug:
+                        mine.add(line)
+                    elif folder.name not in theirs.setdefault(line, []):
+                        theirs[line].append(folder.name)
+        except (UgcError, OSError, ValueError):
+            continue                                          # a file that cannot be read never holds up a render
+    for line in mine & set(theirs):
+        owner = min((slug, *theirs[line]), key=lambda c: hashlib.sha256(f"{line}|{c}".encode()).hexdigest())
+        if owner != slug:
+            out.add(line)
+    return out
+
+
+def _fresh_caption(
+    bodies: Sequence[str], said: Mapping[str, datetime], elsewhere: Collection[str], now: datetime, rng: Rng,
+    log: StructuredLogger, where: str,
+) -> str:
+    """One caption from a bank whose opening line is no other account's and has rested CAPTION_REST on this one.
+
+    When the bank has none, the lines this account has gone longest without (the oldest quarter, so the order varies);
+    when every line is another account's too, the same over the whole bank. A post never waits for a caption."""
+    floor = datetime.min.replace(tzinfo=now.tzinfo)
+    def last(body: str) -> datetime:
+        return said.get(opening_line(body), floor)
+    free = [b for b in bodies if opening_line(b) not in elsewhere] or list(bodies)
+    rested = [b for b in free if last(b) <= now - CAPTION_REST]
+    if not rested:
+        log.warning("caption_bank_dry", bank=where, lines=len({opening_line(b) for b in bodies}),
+                    longest_rest_days=round((now - min(map(last, free))).total_seconds() / 86400, 1))
+        rested = sorted(free, key=last)[: max(1, len(free) // 4)]
+    return pick_by_recency(rested, {b: last(b) for b in rested if last(b) > floor}, now, rng)
 
 
 def _resolve_creative(config: CampaignConfig, name: str | None) -> CreativeConfig:
@@ -942,10 +1009,14 @@ def _render(
                     path, config.buffer.service, config.buffer.title_strategy,
                     _caption_names(config, res.creative),
                 )
-    style_last_used: dict[str, datetime] = {}
+    # One caption line, one account, not again for 30 days (_fresh_caption). Lines, not whole captions: the same line
+    # under another song's credit counted as a new caption, so 113 of rotation.illusions' posts in a month repeated one.
+    line_said: dict[str, datetime] = {}
     for e in full_history.entries:
-        if e.caption and (e.caption not in style_last_used or e.timestamp > style_last_used[e.caption]):
-            style_last_used[e.caption] = e.timestamp
+        for text in (e.caption, *e.captions.values()):
+            if text and e.timestamp > line_said.get(opening_line(text), datetime.min.replace(tzinfo=e.timestamp.tzinfo)):
+                line_said[opening_line(text)] = e.timestamp
+    elsewhere = _said_elsewhere(config.slug, today) if config.buffer.service is Service.INSTAGRAM else set()
 
     # Fill the next free slots rather than deferring the whole batch a day.
     # SPEC §4.2 wanted the render->push gap as a review window, but the review
@@ -1059,13 +1130,19 @@ def _render(
         clip_style = clip_styles.get(creative_name, {}).get(selection.hook)
         style_bank = style_banks.get((creative_name, clip_style or "")) if pinned is None else None
         if style_bank:
-            chosen = pick_by_recency(
-                [d.body for d in style_bank], style_last_used, today, rng,
-                config.selection.caption_cooldown_days,
+            chosen = _fresh_caption(
+                [d.body for d in style_bank], line_said, elsewhere, today, rng, log, f"{BANK_DIR}/{clip_style}.txt",
             )
-            style_last_used[chosen] = today + timedelta(microseconds=index + 1)
+            line_said[opening_line(chosen)] = today + timedelta(microseconds=index + 1)
             selection = selection.model_copy(update={"caption": chosen})
             log.info("caption_by_style", creative=creative_name, clip=selection.hook, style=clip_style)
+        elif pinned is None and config.buffer.service is Service.INSTAGRAM and res.descriptions:
+            line = opening_line(selection.caption)
+            if line in elsewhere or line_said.get(line, datetime.min.replace(tzinfo=today.tzinfo)) > today - CAPTION_REST:
+                selection = selection.model_copy(update={"caption": _fresh_caption(
+                    [d.body for d in res.descriptions], line_said, elsewhere, today, rng, log, "captions.txt",
+                )})
+            line_said[opening_line(selection.caption)] = today + timedelta(microseconds=index + 1)
         record = (
             next((d for d in style_bank if d.body == selection.caption), None) if style_bank
             else res.record_for(selection.caption)
@@ -1712,7 +1789,14 @@ def _topup_fanout(
             save_queue(queue_path, queue)
 
         state = publisher.queue_state(channel)
-        need = depth_needed(state.depth, account.max_buffer_queue)
+        # An account we post to directly has no ten-post limit: that is Buffer's free plan, and what is held is our own
+        # outbox. Its cap is the campaign's posting.max_buffer_queue, which until 2026-12-21 this never read (#489 raised
+        # it on the busy pages and nothing changed). How far ahead it books is limited by the slots below.
+        depth_cap = (
+            max(account.max_buffer_queue, config.posting.max_buffer_queue)
+            if account.provider is Provider.INSTAGRAM else account.max_buffer_queue
+        )
+        need = depth_needed(state.depth, depth_cap)
         # A channel two campaigns feed: this one stops at its own share of the
         # queue, so the other is not left reading "full" on every run.
         share = config.posting.buffer_share
@@ -1721,16 +1805,23 @@ def _topup_fanout(
             need = min(need, max(0, share - own))
         ready = claimable_for(queue, account.name)
         # never the same subject twice on one account within REPEAT_NIGHTS days (_without_repeats)
-        # the hold is measured from the slot each clip will go out at, not from now (_without_repeats `slots`)
-        slots = _free_slots(config, account, clock.now(), [at for _, at in state.scheduled], len(ready) + 1)
-        to_push = _without_repeats(ready, need, account.name, config, load_history(history_path), clock.now(), alog,
-                                   slots=slots)
+        # the hold is measured from the slot each clip will go out at, not from now (_match_slots)
+        booked_for: dict[str, datetime] = {}
+        if account.provider is Provider.INSTAGRAM:
+            open_slots = _open_slots(config, account, publisher, channel, queue, clock.now(), alog)
+            to_push, booked_for = _match_slots(
+                ready, need, open_slots, account.name, config, load_history(history_path), clock.now(), alog,
+            )
+        else:
+            slots = _free_slots(config, account, clock.now(), [at for _, at in state.scheduled], len(ready) + 1)
+            to_push = _without_repeats(ready, need, account.name, config, load_history(history_path), clock.now(), alog,
+                                       slots=slots)
         gap = state.gap_hours(clock.now())
         held[account.name] = [(pid, at) for pid, at in state.scheduled if pid in own_post_ids]
 
         alog.info(
             "topup_plan",
-            buffer_depth=state.depth, cap=account.max_buffer_queue, need=need,
+            buffer_depth=state.depth, cap=depth_cap, need=need,
             own=own, share=share,
             available=len(ready), pushing=len(to_push),
             next_due_in_hours=None if gap is None else round(gap, 1),
@@ -1761,7 +1852,7 @@ def _topup_fanout(
 
         pushed_total += _push_to_account(
             to_push, account, publisher, channel, config, queue, queue_path,
-            history_path, clock, notifier, alog, vcs,
+            history_path, clock, notifier, alog, vcs, booked_for,
         )
 
     _record_backend_queue(campaign_dir, held, queue, clock, vcs, log)
@@ -1904,6 +1995,58 @@ def _free_slots(
     return [s for s in grid if s.replace(second=0, microsecond=0) not in taken][:count]
 
 
+def _subject_style(subj: str | None) -> str:
+    """'physics scene=rings' -> 'physics' (a bare subject: one group)."""
+    return subj.split(" ", 1)[0] if subj and " " in subj else ""
+
+
+def _live_subjects(config: CampaignConfig, subjects: Mapping[str, Mapping[str, str]]) -> dict[str, set[str]]:
+    """style -> the subjects a clip that nightly.yaml has not retired can still bring."""
+    retired = _retired_clips(config)
+    live: dict[str, set[str]] = {}
+    for creative, hooks in subjects.items():
+        for clip, v in hooks.items():
+            if clip not in (retired.get(creative) or {}):
+                live.setdefault(_subject_style(v), set()).add(v)
+    return live
+
+
+def _hold_days(config: CampaignConfig, subjects: Mapping[str, Mapping[str, str]], nights: int) -> dict[str, float]:
+    """style -> how many days a subject of that style waits before it comes round again (_without_repeats says why)."""
+    live = _live_subjects(config, subjects)
+    per_day = max(1, int(getattr(config.posting, "posts_per_day", 1) or 1))
+    share = _style_shares(config.slug)
+    everyone = len({v for vs in live.values() for v in vs})
+    campaign_days = min(float(nights), max(everyone - 1, 0) / per_day)
+
+    def _days(style: str) -> float:
+        distinct = len(live.get(style) or ())
+        if distinct <= 1:               # one subject so far (a new style): it waits as the whole page's would, as before
+            return campaign_days
+        style_per_day = max(1.0, per_day * share.get(style, 1.0)) if share else float(per_day)
+        return min(float(nights), max(distinct - 1, 0) / style_per_day)
+
+    return {st: _days(st) for st in live}
+
+
+def _subject_times(
+    history: History, account: str, subjects: Mapping[str, Mapping[str, str]], since: datetime, outbox_dir: Path,
+) -> dict[str, list[datetime]]:
+    """subject -> every time this account showed it since `since` or is booked to."""
+    out: dict[str, list[datetime]] = {}
+    for entry in history.entries:
+        pid = entry.post_ids.get(account)
+        hook = (entry.variants.get(account) or {}).get("hook") or entry.hook
+        if not pid or not (subjects.get(entry.creative) or {}).get(hook):
+            continue
+        for subj, (_, when) in _held_subjects(
+            History(entries=[entry]), account, subjects, since, outbox_dir, with_times=True
+        ).items():
+            if when is not None:
+                out.setdefault(subj, []).append(when)
+    return out
+
+
 #: A post goes out a few minutes after its slot; a subject whose last post is this close to a full hold before the
 #: slot counts as clear (2026-12-07: hoops posted 17:52 held tonight's 17:50 slot).
 _HOLD_GRACE = timedelta(hours=1)
@@ -1940,30 +2083,9 @@ def _without_repeats(
     # marble, smoke, strings and tube subjects, so rings (1,350-1,870 views every post) waited the full 3 days while 10
     # rendered ring videos piled up and the losers took their slots; the same held stopit's 3 things and eye.trick.lab's
     # 3 hue kinds. A one-style campaign (text pages, ascii) comes out exactly as before.
-    retired = _retired_clips(config)
-
-    def _style_of(subj: str) -> str:                # 'physics scene=rings' -> 'physics' (a bare subject: one group)
-        return subj.split(" ", 1)[0] if " " in subj else ""
-
-    live: dict[str, set[str]] = {}
-    for creative, hooks in subjects.items():
-        for clip, v in hooks.items():
-            if clip not in (retired.get(creative) or {}):
-                live.setdefault(_style_of(v), set()).add(v)
-    per_day = max(1, int(getattr(config.posting, "posts_per_day", 1) or 1))
-    share = _style_shares(config.slug)
-
+    days_by_style = _hold_days(config, subjects, nights)
+    live = _live_subjects(config, subjects)
     everyone = len({v for vs in live.values() for v in vs})
-    campaign_days = min(float(nights), max(everyone - 1, 0) / per_day)
-
-    def _days(style: str) -> float:
-        distinct = len(live.get(style) or ())
-        if distinct <= 1:               # one subject so far (a new style): it waits as the whole page's would, as before
-            return campaign_days
-        style_per_day = max(1.0, per_day * share.get(style, 1.0)) if share else float(per_day)
-        return min(float(nights), max(distinct - 1, 0) / style_per_day)
-
-    days_by_style = {st: _days(st) for st in live}
     widest = max(days_by_style.values(), default=0.0)
     last = _held_subjects(history, account, subjects, now - timedelta(days=widest), outbox_dir or REPO_ROOT / OUTBOX_DIR,
                           with_times=True) if widest > 0 else {}
@@ -1976,7 +2098,7 @@ def _without_repeats(
         hook = (variant.parts.get("hook") if variant else None) or item.parts.get("hook", "")
         subj = (subjects.get(item.creative) or {}).get(hook)
         at = slots[len(out)] if slots and len(out) < len(slots) else None
-        style = _style_of(subj) if subj else ""
+        style = _subject_style(subj) if subj else ""
         days = days_by_style.get(style, 0.0)
         window = timedelta(days=days)
         prior = last.get(subj) if subj and days > 0 else None
@@ -1995,6 +2117,122 @@ def _without_repeats(
             seen.append(subj)
         out.append(item)
     return out
+
+
+#: Two posts of one account are never booked closer than this (the publisher's own MIN_GAP holds the second back).
+_SLOT_GAP = timedelta(minutes=60)
+
+
+def _slots_a_day(config: CampaignConfig) -> int:
+    """posts_per_day, or as many as the posting window holds an hour apart when that is fewer.
+
+    2026-12-21: 12 a day in 12:00-23:00 is a slot every 55 minutes, and every second one was then dropped for being
+    under an hour from the last, so rotation.illusions booked 6 of 12 and petri and physics 7 of 13, 110 minutes apart."""
+    p = config.posting
+    window = ((p.end_hour - p.start_hour) % 24 or 24) * 60
+    return max(1, min(p.posts_per_day, window // int(_SLOT_GAP.total_seconds() // 60)))
+
+
+def _open_slots(
+    config: CampaignConfig, account: AccountConfig, publisher: Publisher, channel: str, queue: Queue,
+    now: datetime, log: StructuredLogger,
+) -> list[datetime]:
+    """The account's slots from now to the end of tomorrow that nothing holds, an hour clear of everything it has posted
+    or booked, and never more than its day's posts on one day: what a top-up may fill, in order."""
+    local = now.astimezone(config.zone)
+    midnight = local.replace(hour=0, minute=0, second=0, microsecond=0)
+    direct = isinstance(publisher, InstagramPublisher)
+    # The outbox says what a direct account holds and has sent; the queue may still list a post cancelled there since.
+    holding = (QueueStatus.CLAIMED,) if direct else (QueueStatus.CLAIMED, QueueStatus.PUSHED)
+    taken = {
+        p.scheduled_for for i in queue.items for p in i.posts
+        if p.account == account.name and p.scheduled_for is not None and p.status in holding
+    }
+    try:
+        taken |= set(publisher.scheduled_slots(channel))
+        if isinstance(publisher, InstagramPublisher):
+            taken |= set(publisher.published_since(channel, midnight))
+    except Exception as exc:  # noqa: BLE001 - never let the guard stop the top-up
+        log.warning("scheduled_slots_unavailable", error=str(exc)[:200])
+    a_day = _slots_a_day(config)
+    shared = config.posting.buffer_share is not None      # two campaigns on one channel: its day is not only this one's
+    # a window that runs past midnight belongs to the day it started on
+    start = timedelta(hours=config.posting.start_hour)
+    def cycle(t: datetime) -> date:
+        return (t.astimezone(config.zone) - start).date()
+    per_day = Counter(cycle(t) for t in taken)
+    last_day = local.date() + timedelta(days=1)
+    out: list[datetime] = []
+    for slot in upcoming_slots(
+        now, 4 * a_day + 4, config.posting.start_hour, config.posting.end_hour, a_day, config.zone,
+        offset_min=config.posting.slot_offset_min + account.slot_offset_min,
+    ):
+        if cycle(slot) > last_day:
+            break
+        if (not shared and per_day[cycle(slot)] >= a_day) or any(abs(slot - t) < _SLOT_GAP for t in taken):
+            continue
+        out.append(slot)
+        taken.add(slot)
+        per_day[cycle(slot)] += 1
+    return out
+
+
+def _match_slots(
+    ready: Sequence[QueueItem], need: int, slots: Sequence[datetime], account: str, config: CampaignConfig,
+    history: History, now: datetime, log: StructuredLogger, outbox_dir: Path | None = None,
+) -> tuple[list[QueueItem], dict[str, datetime]]:
+    """Which rendered clip goes out at which open slot: for each slot in turn, the first clip whose subject the account
+    does not show within the hold (_hold_days) on either side of that slot. Returns the clips and item id -> slot.
+
+    A slot no clip is clear for takes the one whose subject is furthest away, when that is at least half the hold and 20
+    hours: it is what the page has gone longest without, and better than an empty slot. Under that the slot stays open for
+    the next top-up. (Before 2026-12-21 a clip was tried against the first open slot only and any later booking of its
+    subject blocked it, so ascii.terminal.dreams booked 0 of 16 waiting clips and physics.bounce.lab 1 of 19.)"""
+    pinned = [i for i in ready if i.lineup_id is not None]
+    waiting = [i for i in ready if i.lineup_id is None]
+    out = list(pinned[:need])                              # hand-timed posts keep their own time
+    subject, nights = _studio_subjects()
+    subjects = _clip_subjects(config, subject) if subject and nights > 0 else {}
+    hold = _hold_days(config, subjects, nights)
+    longest = max(hold.values(), default=0.0)
+    times = _subject_times(history, account, subjects, now - timedelta(days=longest + 1), outbox_dir or REPO_ROOT / OUTBOX_DIR)
+
+    def about(item: QueueItem) -> str | None:
+        variant = item.variants.get(account)
+        hook = (variant.parts.get("hook") if variant else None) or item.parts.get("hook", "")
+        return (subjects.get(item.creative) or {}).get(hook)
+
+    booked: dict[str, datetime] = {}
+    for slot in slots:
+        if len(out) >= need or not waiting:
+            break
+        chosen: QueueItem | None = None
+        spare: tuple[timedelta, QueueItem] | None = None
+        for item in waiting:
+            subj = about(item)
+            days = hold.get(_subject_style(subj), 0.0) if subj else 0.0
+            near = min((abs(slot - t) for t in times.get(subj or "", ())), default=None)
+            if near is None or near > timedelta(days=days) - _HOLD_GRACE:
+                chosen = item
+                break
+            floor = max(timedelta(days=days / 2), timedelta(hours=20))
+            if near >= floor and (spare is None or near > spare[0]):
+                spare = (near, item)
+        if chosen is None and spare is not None:
+            chosen = spare[1]
+            log.info("same_subject_early", item_id=chosen.id, subject=about(chosen), slot=slot.isoformat(),
+                     hours=round(spare[0].total_seconds() / 3600, 1))
+        if chosen is None:
+            log.info("slot_left_open", slot=slot.isoformat(), waiting=len(waiting),
+                     subjects=sorted({about(i) or "-" for i in waiting})[:6])
+            continue
+        waiting.remove(chosen)
+        out.append(chosen)
+        booked[chosen.id] = slot
+        subj = about(chosen)
+        if subj:
+            times.setdefault(subj, []).append(slot)
+    return out, booked
 
 
 def _style_shares(slug: str) -> dict[str, float]:
@@ -2086,6 +2324,7 @@ def _push_to_account(
     notifier: Notifier,
     log: StructuredLogger,
     vcs: Vcs,
+    booked_for: Mapping[str, datetime] | None = None,
 ) -> int:
     """Push a batch of items to one account, claiming each before it goes."""
     offset = timedelta(minutes=account.slot_offset_min)
@@ -2154,7 +2393,9 @@ def _push_to_account(
         post = post_for(item, account.name)
         assert post is not None  # claimable_for only returns items with one
 
-        due = item.scheduled_for + offset
+        # The slot top-up matched this clip to (_match_slots), already clear of everything booked.
+        matched = (booked_for or {}).get(item.id)
+        due = matched or item.scheduled_for + offset
         # A slot can need reassigning for two different reasons: it has aged
         # into the past, or — since this account's own natural due time is
         # computed independently per item — it happens to already match a
@@ -2165,7 +2406,7 @@ def _push_to_account(
         # no check at all, and both went out on the same minute.
         # A hand-timed post keeps the time it was given, however full its day is.
         pinned = item.lineup_id is not None
-        if due <= now + lead or due in taken or (not pinned and (full(due) or near(due))):
+        if matched is None and (due <= now + lead or due in taken or (not pinned and (full(due) or near(due)))):
             while fresh and (full(fresh[0]) or near(fresh[0])):
                 fresh.pop(0)
             if not fresh:
@@ -2723,7 +2964,8 @@ def cmd_preflight(args: argparse.Namespace, env: dict[str, str]) -> int:
         problems.append(str(exc))
         descriptions = []
 
-    if env.get("GITHUB_REPOSITORY") and _secret("GITHUB_TOKEN", env):
+    offline = bool(getattr(args, "offline", False))
+    if env.get("GITHUB_REPOSITORY") and _secret("GITHUB_TOKEN", env) and not offline:
         campaign_dir = _campaign_dir(config.slug)
         total_weight = sum(c.weight for c in config.creatives)
         fanout_targets = (
@@ -2864,9 +3106,14 @@ def cmd_preflight(args: argparse.Namespace, env: dict[str, str]) -> int:
                         f"{config.selection.min_runway_days}"
                     )
             except (UgcError, SelectionError) as exc:
+                if isinstance(exc, MediaStoreError) and "rate limit exhausted" in str(exc):
+                    # Nothing about the campaign: the repo's hourly allowance is spent, and every further library asks it too.
+                    log.warning("preflight_library_skipped", reason=str(exc))
+                    print(f"::warning::{config.slug}: libraries not checked, {exc}")
+                    break
                 problems.append(f"{prefix}library: {exc}")
     else:
-        log.warning("preflight_library_skipped", reason="no GitHub credentials")
+        log.warning("preflight_library_skipped", reason="offline" if offline else "no GitHub credentials")
 
     for problem in problems:
         print(f"FAIL {problem}", file=sys.stderr)
@@ -3700,6 +3947,30 @@ def _print_diagnosis(name: str, network: str, posts: list[dict[str, Any]]) -> No
 # ----------------------------------------------------------------- command: metrics
 
 
+#: How far back the three-hourly Instagram-only run reads: a Reel's numbers have settled long before this, and the
+#: daily full run still reads every post. Reading everything every time took the run its whole three hours.
+RECENT_POSTS = timedelta(days=10)
+
+
+def _read_publicly(publisher: object, registry: AccountsConfig, env: Mapping[str, str]) -> None:
+    """Give an Instagram publisher a way to read public figures: through the first of our accounts on the shared
+    Facebook login (IG_TOKEN), whose token carries what Business Discovery asks for."""
+    if not isinstance(publisher, InstagramPublisher):
+        return                                                # a stand-in, or a network with its own figures
+    asker = next(
+        (a for a in registry.live
+         if a.provider is Provider.INSTAGRAM and a.api_key_secret == INSTAGRAM_TOKEN_SLOTS[0] and a.channel_id),
+        None,
+    )
+    token = env.get(INSTAGRAM_TOKEN_SLOTS[0]) or ""
+    if asker is None or not token:
+        return
+    publisher.read_publicly(
+        str(asker.channel_id), token,
+        {str(a.channel_id): a.handle for a in registry.accounts if a.channel_id and a.handle},
+    )
+
+
 def cmd_metrics(args: argparse.Namespace, env: dict[str, str]) -> int:
     """Fetch performance metrics and append today's snapshot to the cache.
 
@@ -3723,10 +3994,8 @@ def cmd_metrics(args: argparse.Namespace, env: dict[str, str]) -> int:
         # Buffer for its campaign channel's windows only spent the Buffer
         # budget the one Buffer account (Loose Change) posts with. Its numbers
         # are the per-post figures below, straight from Instagram.
-        reached = (
-            list(accounts_for(load_accounts(REPO_ROOT / ACCOUNTS_FILE), config.accounts))
-            if config.posting.fan_out else []
-        )
+        registry = load_accounts(REPO_ROOT / ACCOUNTS_FILE) if config.posting.fan_out else AccountsConfig()
+        reached = list(accounts_for(registry, config.accounts))
         direct = bool(reached) and all(
             a.provider in DIRECT_PROVIDERS for a in reached
         )
@@ -3737,6 +4006,11 @@ def cmd_metrics(args: argparse.Namespace, env: dict[str, str]) -> int:
             a.provider in DIRECT_PROVIDERS for a in reached
         ):
             print(f"{config.slug} posts to no account directly — nothing to fetch")
+            return 0
+        if instagram_only and config.posting.paused:
+            # Its accounts are read for the campaign that posts to them now; the daily full run still refreshes it.
+            # Reading four paused campaigns again took half an hour of every three-hourly run (2026-12-21).
+            print(f"{config.slug} is paused — left to the daily run")
             return 0
         windows_wanted = not instagram_only and not direct
 
@@ -3838,6 +4112,7 @@ def cmd_metrics(args: argparse.Namespace, env: dict[str, str]) -> int:
                         )
                         continue
                     publishers[slot] = _real_publisher(account, key, log, env=env)
+                    _read_publicly(publishers[slot], registry, env)
                 sources.append(
                     (account.name, publishers[slot], _account_channel(account, env))
                 )
@@ -3851,7 +4126,11 @@ def cmd_metrics(args: argparse.Namespace, env: dict[str, str]) -> int:
             fresh: list[Any] = []
             for account_name, source, source_channel in sources:
                 try:
-                    rows_ = source.fetch_post_metrics(source_channel)
+                    rows_ = (
+                        source.fetch_post_metrics(source_channel, since=now - RECENT_POSTS)
+                        if instagram_only and isinstance(source, InstagramPublisher)
+                        else source.fetch_post_metrics(source_channel)
+                    )
                 except UgcError as exc:
                     # One login failing must not cost the others their day.
                     log.warning(
@@ -3864,6 +4143,17 @@ def cmd_metrics(args: argparse.Namespace, env: dict[str, str]) -> int:
                     # A paused campaign posts nothing, so a refusal is not actionable: its account may be gone
                     # (math.explainers was deleted 2026-11-27). Logged, never red.
                     log.warning("insights_denied_paused", account=account_name, campaign=config.slug, **denied)
+                elif denied and (public := getattr(source, "public_figures_used", {}).get(source_channel)):
+                    # Views, likes and comments came in from the public side: the page is not blind, but watch time, skip
+                    # rate, shares and saves still need a token with the insights permission.
+                    log.warning(
+                        "insights_denied_public_figures_only", account=account_name, campaign=config.slug, **denied,
+                    )
+                    print(
+                        f"::warning::{config.slug}: {account_name}'s token has no insights permission; read "
+                        f"{public} posts' public views, likes and comments "
+                        f"instead (no watch time, shares or saves). See docs/brain/playbooks/insights-tokens.md."
+                    )
                 elif denied:
                     log.warning(
                         "insights_denied", account=account_name, campaign=config.slug, **denied,
@@ -5003,6 +5293,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     preflight = sub.add_parser("preflight", help="validate config, secrets, library")
     common(preflight)
+    preflight.add_argument("--offline", action="store_true", help="skip the clip libraries (no GitHub requests)")
 
     ingest = sub.add_parser(
         "ingest", help="upload files from inbox/ to a creative's assets Release"
