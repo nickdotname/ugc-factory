@@ -456,3 +456,10 @@ the 21:00/03:00/09:00 top-ups or the night's studio. `vcs.py` (and the web panel
 (`origin +refs/heads/main:refs/remotes/origin/main`); `tests/test_vcs_record.py` checks a PR branch is not fetched.
 Never add a bare `git fetch`/`git pull` to a job that runs on a shallow checkout: name the branch. The same outage showed the daily-jobs step in `publish.yml` was skipped whenever the publish step failed; it now
 runs unless the run was cancelled (`!cancelled()`), so a broken publisher no longer also starves the queue.
+
+## The Worker clock went silent (2026-12-21)
+`ugc-publish-timer` stopped starting `publish.yml` after 05:10 UTC; GitHub's backup cron fired only every ~3 h, and its
+minutes (:08/:23/:38/:53) never start a daily job, so the 06:30 metrics and 06:45 studio were skipped and the day's posts
+would have gone out hours late. Started by hand at 08:08. Backup added: `clock.yml` stays up ~5 h 45 min and, 20 s after
+each 5-minute mark, starts `publish.yml` only if no publish run exists from the last 4 minutes (so it is idle while the
+Worker works). The Worker itself needs Dylan's Cloudflare sign-in to check (its GitHub token is the usual suspect).
