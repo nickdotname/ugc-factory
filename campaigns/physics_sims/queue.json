@@ -213,9 +213,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9872aa42-0d53-4395-93fc-6002025f3bf1",
           "last_error": null,
           "scheduled_for": "2026-12-21T19:11:09.230768-05:00"
         }
@@ -224,7 +224,7 @@
         "instagram": "watch the last bounce\n[ball in a circle] [bouncing ball] [physics simulation] [satisfying physics]\n🎧 Prologue: Before – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nstream Prologue: Before: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
