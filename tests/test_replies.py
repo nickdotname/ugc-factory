@@ -233,3 +233,18 @@ def test_a_refused_shared_token_does_not_stop_pages_with_their_own(tmp_path, mon
     monkeypatch.setenv("IG_TOKEN", "shared"); monkeypatch.setenv("IG_TOKEN_3", "own3")
     R.run()
     assert "own3" in seen and seen.count("shared") == 1
+
+
+def test_never_answers_itself():
+    """2026-12-20 (Dylan: "some of the accounts are now replying to themselves"): a comment by one of our pages, told by
+    username or by from{id}, or with no author at all, is never answered."""
+    import importlib, sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'studio'))
+    R = importlib.import_module('replies')
+    uid, handle = R.ACCOUNTS['toon_ig']
+    assert R.ours({'username': handle}, uid)
+    assert R.ours({'username': 'Close__Quarters'}, uid)
+    assert R.ours({'from': {'id': uid}}, uid)
+    assert R.ours({'from': {'id': R.ACCOUNTS['math_ig'][0]}}, uid)
+    assert R.ours({'text': '🎧 Talk – @close__quarters'}, uid)          # no author: left alone
+    assert not R.ours({'username': 'someone.else', 'from': {'id': '123', 'username': 'someone.else'}}, uid)
