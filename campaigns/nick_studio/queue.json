@@ -1,61 +1,6 @@
 {
-  "generated_at": "2026-12-20T20:24:45.655332Z",
+  "generated_at": "2026-12-21T09:38:29.910938Z",
   "items": [
-    {
-      "id": "37f82bd4-4797-4050-8436-3f14841c7298",
-      "scheduled_for": "2026-12-20T18:00:00-05:00",
-      "rendered_at": "2026-12-19T10:20:17.059187Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-19/37f82bd4-4797-4050-8436-3f14841c7298.mp4",
-      "caption": "type that moves when the vocal does.\nEvil Close Quarters by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.397,
-        "anchor_y": 0.656,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this is Evil Close Quarters from EDUCATION. save it so it finds you later 🎧",
-      "caption_knobs": {},
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "nickdotname_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "6b28ed65a4df03cada6c0b6a",
-          "last_error": null,
-          "scheduled_for": "2026-12-22T18:00:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "type that moves when the vocal does.\nEvil Close Quarters by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\n🎧 Evil Close Quarters — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "bd9503ec-1f35-4525-b63b-ba01da7d4f7d",
       "scheduled_for": "2026-12-21T12:30:00-05:00",
@@ -159,6 +104,51 @@
       ],
       "captions": {
         "instagram": "left gets one part of the song, right gets another. then they trade\nTalk – @close__quarters · EDUCATION out now #newmusic #jam #rhythm #indiemusic #animation\n\n🎧 Talk — Close Quarters · EDUCATION"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e4ae7352-2ba3-4196-b926-ac99afb76cdd",
+      "scheduled_for": "2026-12-22T12:30:00-05:00",
+      "rendered_at": "2026-12-21T09:38:29.910938Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-21/e4ae7352-2ba3-4196-b926-ac99afb76cdd.mp4",
+      "caption": "it starts slow. by the end it switches on every beat\nTalk – @close__quarters · EDUCATION out now #newmusic #jam #rhythm #indiemusic #animation",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.683,
+        "anchor_y": 0.44,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "Talk — off EDUCATION by @close__quarters. save the album in bio so it comes back",
+      "caption_knobs": {},
+      "cover_at_ms": 9000,
+      "posts": [],
+      "captions": {
+        "instagram": "it starts slow. by the end it switches on every beat\nTalk – @close__quarters · EDUCATION out now #newmusic #jam #rhythm #indiemusic #animation\n\n🎧 Talk — Close Quarters · EDUCATION"
       },
       "titles": {},
       "status": "pending",
