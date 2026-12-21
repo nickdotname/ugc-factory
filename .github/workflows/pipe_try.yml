@@ -13,4 +13,15 @@ jobs:
       - run: pip install -q requests pyyaml
       - env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_PAGE_TOKENS: ${{ secrets.IG_PAGE_TOKENS }}
+          IG_TOKEN_2: ${{ secrets.IG_TOKEN_2 }}
+          IG_TOKEN_3: ${{ secrets.IG_TOKEN_3 }}
+          IG_TOKEN_4: ${{ secrets.IG_TOKEN_4 }}
+          IG_TOKEN_5: ${{ secrets.IG_TOKEN_5 }}
+          IG_TOKEN_6: ${{ secrets.IG_TOKEN_6 }}
+          IG_TOKEN_7: ${{ secrets.IG_TOKEN_7 }}
+          IG_TOKEN_8: ${{ secrets.IG_TOKEN_8 }}
+          IG_TOKEN_9: ${{ secrets.IG_TOKEN_9 }}
+          IG_TOKEN_10: ${{ secrets.IG_TOKEN_10 }}
+          IG_TOKEN_11: ${{ secrets.IG_TOKEN_11 }}
         run: python scripts/pipe_try.py
