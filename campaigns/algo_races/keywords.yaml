@@ -19,3 +19,6 @@ race2-pi:
 race2-primes:
   - [prime numbers, sieve of eratosthenes, algorithms, math]
   - [primes, trial division, computer science, algorithm visualization]
+mazerun:
+  - [maze solving, pathfinding, algorithms, computer science]
+  - [maze algorithm, algorithm visualization, coding, simulation]

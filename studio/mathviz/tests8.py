@@ -2,21 +2,20 @@
 
 Every test is made of the song's own hits (the beat map and the drum hits from its stems, studio/mathviz/beat.py), so
 the answer is exact and every move lands on the music. Each has the instruction on screen from the first frame, a
-tense middle and a reveal:
+tense middle and an ending that sends you round again:
 
   pause   PAUSE WHEN IT FITS: a shape hops around a stone tablet with a hole its shape in it, landing on the hits.
           It sits exactly in the hole only once a round (on a snare where the round has one, else on a hit), for 4,
           then 2, then 1 frame; near misses (a few pixels off, or mirrored) come just before. A frame counter runs so a paused viewer can check,
           and a stamp over the tablet says what a paused frame shows: FIT on the fit frames only, MISSED BY N PX (art
-          pixels, measured from the shape to the hole) or MIRRORED on a near miss. Reveal: the frozen fit and how many
-          frames each round fit for.
+          pixels, measured from the shape to the hole) or MIRRORED on a near miss. It ends on DID YOU GET ALL 3?
   cups    FOLLOW THE GEM: three identical pots, a gem under one, swapped on the song's hits (slow, then on every
           hit). WHICH POT? with a three-beat countdown, then they lift.
-  memory  WATCH THE ORDER: six crystals light one at a time on the hits; then one question (WHICH LIT 4TH?) and the
-          whole order replayed with numbers.
+  memory  WATCH THE ORDER: six crystals light one at a time on the hits; then one question (WHICH LIT 4TH?), a
+          countdown, and the loop. No answer: the page's puzzles never tell (Dylan; until 2026-12-21 this one did).
   count   COUNT THE FIREWORKS: one bursts on every snare of the stretch (each rocket launched so it bursts exactly on
           the snare), high in the sky only; while you count, the world's small lights (window lights, string lights,
-          antenna blinks, dust) are turned down so nothing else looks like a burst. HOW MANY? then a replay that tallies them.
+          antenna blinks, dust) are turned down so nothing else looks like a burst. HOW MANY? and the loop, no answer.
   tap     TAP ALONG (2026-12-08, half the videos): the song's kicks fall down a left lane and its snares down a right
           one, each reaching the line on the frame it sounds; level 1 left hand (kicks), level 2 both, level 3 the notes
           vanish halfway down; a running tally of hits, then DID YOU KEEP UP?
@@ -44,7 +43,7 @@ WORLD_NAME = K.pick('world', ['city', 'forest', 'cave'], _r)
 if TEST == 'count' and WORLD_NAME == 'cave':            # fireworks need a sky: the cave gets the city instead
     WORLD_NAME = 'city'; K.CHOSEN['world'] = 'city'
 CRT = K.flag('crt', 0.6, _r)
-BEATS = {'pause': 26, 'cups': 25, 'memory': 28, 'count': 28, 'beat': 25, 'tap': 28, 'code': 28}[TEST]
+BEATS = {'pause': 20, 'cups': 25, 'memory': 21, 'count': 24, 'beat': 25, 'tap': 28, 'code': 28}[TEST]
 
 
 class HalfClock(Clock):
@@ -286,18 +285,10 @@ class Pause:
         if sq > 0: burst(c, x + sm.shape[1] / 2, y + sm.shape[0], 3 - 3 * sq, (220, 210, 240), n=10, speed=1.6, life=6, seed=int(f), g=0)
 
     def stage(self, c, i, k, e):
-        f = float(i); reveal = k >= 18
-        if reveal: f = float(self.fits[2][0])
+        f = float(min(i, fr(18) - 1))                             # after the last round the shape rests where it is
         j, R, x, y, mir, moving, sq, fit = self.state(f)
-        good = max(0.0, 1 - (k - 18) / 2) if reveal else 0.0
-        self.tablet(c, R, k, e, 1.0 if reveal else 0.0)
-        self.draw_shape(c, R, x, y, mir, sq if not reveal else 0, f, moving and not reveal)
-        if reveal:
-            cx, cy = R['hole'][0] + R['sm'].shape[1] / 2, R['hole'][1] + R['sm'].shape[0] / 2
-            dt = (k - 18) * CL.spb * FPS
-            burst(c, cx, cy, dt, MINT, n=40, speed=3.2, life=24, seed=7, g=0.04)
-            burst(c, cx, cy, dt - 4, GOLD, n=30, speed=2.2, life=24, seed=8, g=0.04)
-            glow(c, cx, cy, 40, MINT, 0.6 * good)
+        self.tablet(c, R, k, e, 0.0)
+        if k < 18 or not fit: self.draw_shape(c, R, x, y, mir, sq, f, moving)
 
     def stamp(self, i):
         """What a viewer paused on frame i would be told: FIT on a fit frame, MISSED BY N PX or MIRRORED while the
@@ -321,16 +312,8 @@ class Pause:
             title(c, 'FRAME %04d' % i, XC, 162, 1, (170, 176, 210))
             st = self.stamp(i)
             if st: title(c, st[0], XC, 176, 2, WHITE, st[1], plate=(20, 14, 34))
-        else:
-            D = self.rounds[2]['D']
-            header(c, 'IT FIT FOR', '1 FRAME' if D == 1 else '%d FRAMES' % D, col=MINT)
-            for q in range(3):
-                if k >= 19 + q * 0.75:
-                    Dq = self.rounds[q]['D']
-                    title(c, 'R%d  %d FRAME%s' % (q + 1, Dq, '' if Dq == 1 else 'S'), XC, 128 + q * 17, 2, WHITE if q == 2 else (200, 206, 240))
-            if k >= 21.5:
-                a, b = self.fits[2]
-                title(c, 'FRAME %04d' % a if a == b else 'FRAMES %04d-%04d' % (a, b), XC, 182, 1, MINT)
+        else:                                                     # 2026-12-21: no frame numbers, no frozen fit: whoever missed it goes round again
+            header(c, 'DID YOU', 'GET ALL 3?', col=MINT)
 
 
 # ================================================================ FOLLOW THE GEM
@@ -466,12 +449,12 @@ class Memory:
         c[by - 2:by + 1, x - 3:x + 3] = np.array(col, np.float32) * (0.3 + 0.7 * lit)            # the rune
         h, w = 40, 11
         m = poly_mask([(x - w, by - 6), (x - w, by - h + 8), (x, by - h - 2), (x + w, by - h + 8), (x + w, by - 6)])
-        b = 0.42 + 0.06 * math.sin(k * 1.5 + j) + 0.58 * lit
+        b = 0.34 + 0.05 * math.sin(k * 1.5 + j) + 0.66 * lit
         base = np.minimum(255, np.array(col, np.float32) * min(1.0, b) + 30 * lit * lit)
         solid(c, m, base, np.minimum(255, base * 1.25 + 50), base * 0.6)
         right = m & (np.arange(LW)[None, :] > x); c[right] = c[right] * 0.78
         c[m & (np.abs(np.arange(LW)[None, :] - (x - 4)) < 1) & (np.arange(LH)[:, None] < by - 14)] = np.minimum(255, base * 1.4 + 60)
-        glow(c, x, by - 20, 16 + 10 * lit, col, 0.18 + 0.9 * lit)
+        glow(c, x, by - 20, 16 + 30 * lit, col, 0.12 + 1.3 * lit)
         if lit > 0.3:                                          # a beam of light up out of it
             bw = int(3 + 4 * lit); y0 = 170
             c[y0:by - h, x - bw:x + bw] += np.array(col, np.float32) * 0.35 * lit * (BY[y0:by - h, x - bw:x + bw] > 0.4)[..., None]
@@ -482,24 +465,12 @@ class Memory:
         f = float(i)
         for j in range(6):
             lit = 0.0; badge = None
-            if k < self.kr:
-                for q, F in enumerate(self.flash):
-                    if self.order[q] == j and f >= F: lit = max(lit, math.exp(-(f - F) / 7.0))
-            else:
-                for q in range(6):
-                    kb = self.kr + 0.5 * q
-                    if self.order[q] == j and k >= kb:
-                        lit = max(0.35 if q + 1 != self.q or k < self.kr + 3 else 0.6 + 0.4 * abs(math.sin(k * 3)), math.exp(-(k - kb) * 3)); badge = q + 1
+            for q, F in enumerate(self.flash):
+                if self.order[q] == j and f >= F: lit = max(lit, math.exp(-(f - F) / 9.0))
             self.crystal(c, j, lit, k, e, badge)
             for q, F in enumerate(self.flash):
-                if self.order[q] == j and k < self.kr:
+                if self.order[q] == j:
                     x, by = self.POS[j]; burst(c, x, by - 24, f - F, CRYSTALS[j][1], n=22, speed=2.4, life=16, seed=q, g=0.03)
-        if k >= self.kr + 3:
-            j = self.order[self.q - 1]; x, by = self.POS[j]
-            dt = (k - self.kr - 3) * CL.spb * FPS; rr = 27 + 2 * math.sin(k * 6)
-            ring = disc_mask(x, by - 22, rr) & ~disc_mask(x, by - 22, rr - 2)
-            c[ring] = CRYSTALS[j][1]
-            burst(c, x, by - 22, dt, GOLD, n=34, speed=2.6, life=24, seed=11)
 
     def hud(self, c, i, k):
         if k < self.kq:
@@ -508,13 +479,9 @@ class Memory:
             for q in range(6):
                 px = XC - 41 + q * 14; c[136:144, px:px + 10] = INK
                 c[137:143, px + 1:px + 9] = (255, 255, 255) if q < n else (60, 52, 90)
-        elif k < self.kr:
-            header(c, 'WHICH LIT', ordinal(self.q) + '?'); countdown(c, k, self.kq, y=124)
-        elif k >= self.kr + 3:
-            name, col = CRYSTALS[self.order[self.q - 1]]
-            header(c, ordinal(self.q) + ': ' + name, col=col)
-        else:
-            header(c, 'THE ORDER')
+        else:                                                     # the question, a countdown, and round again: the answer is never shown (2026-12-21)
+            header(c, 'WHICH LIT', ordinal(self.q) + '?')
+            if k < self.kr: countdown(c, k, self.kq, y=124)
 
 
 # ================================================================ COUNT THE FIREWORKS
@@ -586,26 +553,14 @@ class Count:
 
     def stage(self, c, i, k, e):
         f = float(i)
-        if k < self.kr:
-            for B in self.bursts: self.firework(c, B, f)
-        else:
-            for q, B in enumerate(self.bursts):                   # the tally: each one again, fast, with its number
-                kb = self.kr + 2.6 * q / max(1, self.n)
-                if k >= kb:
-                    dt = min((k - kb) * CL.spb * FPS, 12)
-                    self.firework(c, dict(B, f=0), dt, 0.55, flash=False)
-                    title(c, str(q + 1), B['x'], B['y'] - 4, 1, WHITE)
+        for B in self.bursts: self.firework(c, B, f)
 
     def hud(self, c, i, k):
         if k < self.kq:
             header(c, 'COUNT THE', 'FIREWORKS', sub='NO PAUSING' if k > 2 else 'SOUND ON')
-        elif k < self.kr:
-            header(c, 'HOW MANY?'); countdown(c, k, self.kq, y=104)
-        else:
-            done = k >= self.kr + 3
-            q = self.n if done else min(self.n, int((k - self.kr) / 2.6 * self.n) + 1)
-            title(c, str(q), XC, 66, 8, WHITE, MINT if done else GOLD)
-            if done: title(c, self.what, XC, 136, 2, WHITE, MINT)
+        else:                                                     # asked, never told (2026-12-21): the loop is the only way to check
+            header(c, 'HOW MANY?')
+            if k < self.kr: countdown(c, k, self.kq, y=104)
 
 
 # ================================================================ EARLY OR LATE

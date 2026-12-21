@@ -18,7 +18,7 @@ Sources (each file records its own source line, the date it was fetched and the 
 
 Never writes a file it does not trust: a matchup whose total is under its floor, or whose stores sit in fewer
 states than expected, is reported and left as it was (the renderer then keeps the older file, or has none).
-Hand-checked files (national_parks, pharmacy, dollar) are not touched by this script.
+Hand-checked files (national_parks, pharmacy) are not touched by this script.
 """
 import csv, datetime, io, json, os, re, sys, time, urllib.parse, urllib.request
 import numpy as np
@@ -109,9 +109,6 @@ BRANDS = {
     'electronics': ('Does your state have more Best Buy or GameStop?', [
         side('best_buy', 'Best Buy', ['best_buy'], '#0046BE', '#FFE000', '#0A0A0A', 'BEST BUY', floor=800),
         side('gamestop', 'GameStop', ['gamestop_us'], '#D0021B', '#111111', '#FFFFFF', 'GameStop', 'Poppins-Bold', floor=1200)]),
-    'makeup': ('Does your state have more Ulta or Sephora?', [
-        side('ulta', 'Ulta', ['ulta_beauty_us'], '#E8590C', '#E8590C', '#FFFFFF', 'ULTA', floor=1250),
-        side('sephora', 'Sephora', ['sephora_us_ca'], '#222222', '#111111', '#FFFFFF', 'SEPHORA', floor=300)]),
     'car_parts': ('Does your state have more AutoZone or O\'Reilly?', [
         side('autozone', 'AutoZone', ['autozone'], '#D52B1E', '#D52B1E', '#FFFFFF', 'AutoZone', 'Poppins-Bold', floor=5800),
         side('oreilly', 'O\'Reilly', ['oreilly_auto'], '#007A3D', '#007A3D', '#FFFFFF', 'O\'Reilly', 'Poppins-Bold', floor=5500)]),

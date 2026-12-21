@@ -77,7 +77,7 @@ NEEDS_PROJECT = {'physics'}
 SHOWS_FOOTAGE = {'glitch', 'cinema', 'nyc', 'toon', 'zoom', 'artplay', 'rocket', 'retro', 'lofi', 'mv', 'spot', 'years', 'nycfeel'}             # styles whose hits come from the song's Ableton project (project_hits.json)
 VISUAL['collage'] = 'collage_video.py'
 STORY = {'lowpoly', 'blox'}   # a premise, 3-5 steps and a payoff need 10-20 s: never the 6-9 s loop (2026-12-01: 2 of 4 posted stories were cut before their payoff)
-WHOLE = {'spirit', 'holo', 'kickgame', 'triptake', 'memorytake', 'arcadetake', 'mind', 'fight', 'lyricworld', 'onetake', 'blox', 'memory', 'postcard', 'sandart', 'soapfilm', 'math', 'race', 'race2', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'reveal', 'defrag', 'harmo', 'track', 'morph', 'brick', 'duel', 'hose', 'spot', 'years', 'listen', 'familiar', 'cs', 'arcade3d', 'nycroute', 'tripintro', 'feel', 'bassspot', 'tubes'}      # styles choreographed to a fixed number of beats: never cut shorter
+WHOLE = {'marblerace', 'mazerun', 'spirit', 'holo', 'kickgame', 'triptake', 'memorytake', 'arcadetake', 'mind', 'fight', 'lyricworld', 'onetake', 'blox', 'memory', 'postcard', 'sandart', 'soapfilm', 'math', 'race', 'race2', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'reveal', 'defrag', 'harmo', 'track', 'morph', 'brick', 'duel', 'hose', 'spot', 'years', 'listen', 'familiar', 'cs', 'arcade3d', 'nycroute', 'tripintro', 'feel', 'bassspot', 'tubes'}      # styles choreographed to a fixed number of beats: never cut shorter
 EXPLORE = 0.1         # share of videos whose look is left entirely to chance (0.2 until 2026-11-26: with retirement now automatic, less re-testing of known losers)
 # Cosmetic knobs held at one value so the posts go to what can be learned at 2-5 posts a night: subject x cut x hook.
 # Set 2026-11-26 for two weeks (the review found 1,565 option weights all within 0.87-1.13: a dozen knobs varying at once
@@ -204,6 +204,8 @@ VISUAL['mind'] = 'mind_video.py'   # psychedelic.station (live 2026-12-20, Dylan
 VISUAL['kickgame'] = 'kickgame_video.py'  # 8bit.tests (2026-12-20, paused target until Dylan has seen the samples): PAUSE ON THE KICK, a party with sound only on the song's real kicks (the mix muffled between them), levels bar / faster / traps
 VISUAL['mind'] = 'mind_video.py'   # psychedelic.station (live 2026-12-20, Dylan: "These are strong but let's do some w voiceovers"; knob voice on/off): captioned brain-science explainers told as a day with a clock, the duo in the sims look (studio/animkit/skills/sims/mind.html); kind mind (no drug) 3 : drug 1, target `dice:`
 VISUAL['spirit'] = 'spirit_video.py'   # psychedelic.station (live 2026-12-20; Red is Dylan, Blue is Nick, by name in the lines): the duo talk with a huge spirit face on their trip, every line voiced (Kokoro), studio/animkit/skills/sims/spirit.html
+VISUAL['mazerun'] = 'mazerun_video.py'        # algorithm.races (2026-12-21, paused target until Dylan has seen the sample): one maze turned four ways, four algorithms, first to the middle
+VISUAL['marblerace'] = 'marblerace_video.py'  # physics.bounce.lab (2026-12-21, paused target until Dylan has seen the sample): six marbles down a course whose spinners and bumpers run on the beat
 VISUAL['holo'] = 'holo_video.py'      # psychedelic.station (live 2026-12-20): an iridescent ornate figure, worlds dissolving behind it on the bars (studio/animkit/skills/sims/holo.html)
 
 def lofi_cover(slug, win):
@@ -247,8 +249,8 @@ def thompson(options, stats, r, retired=()):
 # The knob that says what a video is about, for each style. The learner would happily show a winning subject night
 # after night (math posted Fourier four times running), so whatever the knobs come out as, a video's subject is never
 # one the account showed in its last REPEAT_NIGHTS nights (see freshen).
-SUBJECT = {'spirit': 'script', 'holo': 'figure', 'kickgame': 'device', 'triptake': 'open', 'memorytake': 'open', 'arcadetake': 'open', 'mind': 'topic', 'fight': 'lineup', 'lyricworld': 'open', 'onetake': 'open', 'blox': 'story', 'tubes': 'palette', 'feel': 'ask', 'bassspot': 'room', 'memory': 'script', 'tripintro': 'message', 'arcade3d': 'skill', 'nycroute': 'place', 'cs': 'topic', 'postcard': 'lead', 'spot': 'work', 'race2': 'topic', 'hose': 'stage', 'harmo': 'ratio', 'morph': 'country', 'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
-           'retro': 'theme', 'cursor': 'world', 'fluid': 'obstacle', 'growth': 'look',
+SUBJECT = {'marblerace': 'palette', 'mazerun': 'lineup', 'duel': 'pair', 'track': 'subject', 'spirit': 'script', 'holo': 'figure', 'kickgame': 'device', 'triptake': 'open', 'memorytake': 'open', 'arcadetake': 'open', 'mind': 'topic', 'fight': 'lineup', 'lyricworld': 'open', 'onetake': 'open', 'blox': 'story', 'tubes': 'palette', 'feel': 'ask', 'bassspot': 'room', 'memory': 'script', 'tripintro': 'message', 'arcade3d': 'skill', 'nycroute': 'place', 'cs': 'topic', 'postcard': 'lead', 'spot': 'work', 'race2': 'topic', 'hose': 'stage', 'harmo': 'ratio', 'morph': 'country', 'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
+           'retro': 'theme', 'cursor': 'world', 'fluid': 'vessel', 'growth': 'look',
            'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'familiar': 'line', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'marble': 'animal', 'planet': 'world', 'escalate': 'story', 'nycfeel': 'format', 'sides': 'script', 'breakdown': 'ask', 'ghost': 'script', 'still': 'cast', 'lift': 'palette', 'oddone': 'kind', 'smoke': 'palette', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern', 'cover': 'scene', 'cover_band': 'scene', 'cover_ascii': 'scene', 'dream': 'scene', 'artplay': 'play', 'strings': 'palette', 'bauhaus': 'look', 'sandart': 'scene', 'listen': 'first', 'arcade3d': 'skill', 'nycroute': 'place', 'tripintro': 'message'}
 REPEAT_NIGHTS = 3                                     # a subject is not shown again on an account for this many nights
 # glitch is not in SUBJECT (2026-12-09): its subject was `source`, and with nyc offering no clips and band capped to 1 in 4,
@@ -685,7 +687,7 @@ def instrumental(out, song_dir):
 
 # Styles that already put the song on screen at the end (or all through): end_credit leaves them alone.
 # stare (2026-12-19): the card's band (y 36-56 %) would sit on the dot for the last 2.2 s, right where the afterimage is.
-OWN_CREDIT = {'punch_her', 'punch_him', 'punch_date', 'punch_college', 'spirit', 'holo', 'kickgame', 'memorytake', 'mind', 'fight', 'lyricworld', 'onetake', 'notes', 'notes_her', 'notes_him', 'notes_date', 'notes_college', 'blox', 'feel', 'bassspot', 'memory', 'lowpoly', 'cs', 'breakdown', 'cutout', 'lyric', 'type', 'mv', 'stare', 'hue'}   # hue (Dylan 2026-12-19): the card covered its payoff   # notes pages (Dylan 2026-12-19): no song card at the end, "too much ... doesn't look like the actual content"
+OWN_CREDIT = {'marblerace', 'mazerun', 'duel', 'track', 'race', 'race2', 'tests8', 'oddone', 'punch_her', 'punch_him', 'punch_date', 'punch_college', 'spirit', 'holo', 'kickgame', 'memorytake', 'mind', 'fight', 'lyricworld', 'onetake', 'notes', 'notes_her', 'notes_him', 'notes_date', 'notes_college', 'blox', 'feel', 'bassspot', 'memory', 'lowpoly', 'cs', 'breakdown', 'cutout', 'lyric', 'type', 'mv', 'stare', 'hue'}   # hue (Dylan 2026-12-19): the card covered its payoff   # notes pages (Dylan 2026-12-19): no song card at the end, "too much ... doesn't look like the actual content"   # duel, track, race, race2, tests8, oddone (2026-12-21): each credits the song all through, and the card covered the winner, the finished line or the question
 
 
 def end_credit(out, song_dir, seed, forced=None):
@@ -707,12 +709,15 @@ def end_credit(out, song_dir, seed, forced=None):
                 fd, t2 = _tf.mkstemp(suffix='.txt'); os.write(fd, ('%s \u00b7 EDUCATION' % song.get('artist', 'Close Quarters')).encode('utf-8')); os.close(fd)
                 fd, t3 = _tf.mkstemp(suffix='.txt'); os.write(fd, b'SONG'); os.close(fd)
                 fb = os.path.join(REPO, 'fonts', 'Montserrat-ExtraBold.ttf'); fm = os.path.join(REPO, 'fonts', 'JetBrainsMono-Bold.ttf')
+                from PIL import ImageFont as _IF
+                fs = 0.05                                         # the title's height, a share of the frame's: a long one shrinks until it fits ("Won't Be the Same Again" ran off both sides until 2026-12-21)
+                while fs > 0.02 and _IF.truetype(fb, max(1, int(1920 * fs))).getlength(song.get('title', '')) > 940: fs -= 0.002
                 st = d - 2.2; a = "alpha='min(1,max(0,(t-%.2f)/0.3))'" % st
                 vf = ("drawbox=x=0:y=ih*0.36:w=iw:h=ih*0.2:color=black@0.55:t=fill:enable='gte(t,%.2f)',"
                       "drawtext=fontfile=%s:textfile=%s:fontcolor=0xb8bcc8:fontsize=h*0.022:x=(w-tw)/2:y=h*0.385:%s,"
-                      "drawtext=fontfile=%s:textfile=%s:fontcolor=white:fontsize=h*0.05:x=(w-tw)/2:y=h*0.42:%s,"
+                      "drawtext=fontfile=%s:textfile=%s:fontcolor=white:fontsize=h*%.3f:x=(w-tw)/2:y=h*0.42:%s,"
                       "drawtext=fontfile=%s:textfile=%s:fontcolor=0xffd84a:fontsize=h*0.022:x=(w-tw)/2:y=h*0.505:%s"
-                      ) % (st, fm, t3, a, fb, t1, a, fm, t2, a)
+                      ) % (st, fm, t3, a, fb, t1, fs, a, fm, t2, a)
                 tmp = out[:-4] + '.card.mp4'
                 r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-vf', vf, '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '21'), '-preset', 'veryfast',
                                     '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', tmp], capture_output=True, text=True)

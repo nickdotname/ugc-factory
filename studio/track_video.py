@@ -21,7 +21,7 @@ Earth 1:110m (public domain), studio/earthdata/110m_land.geojson.
 
 **2026-12-21 review: `subject`.** The page's best style (median 1,765 views, n=9, every post over 1,600) was one
 satellite over and over at four a night. The same picture now follows whatever draws a line on the planet (SUBJECTS):
-the ISS, Hubble, China's station, both stations at once, Landsat 9 (pole to pole), Japan's Michibiki (a figure 8), Russia's Meridian (it hangs over the north), the point under the noon sun
+the ISS, Hubble, China's station, both stations at once, Landsat 9 (pole to pole), Japan's Michibiki (a figure 8), the point under the noon sun
 through a year (another figure 8) and magnetic north since 1590. Satellites are flown with SGP4 on CelesTrak's elements
 (studio/earthdata.py, fetched daily) over the 24 hours up to the moment the elements were taken, so every line has
 already happened; date and source are on screen. Without the elements (a test, a dead release) only the ISS is offered,
@@ -67,7 +67,6 @@ SUBJECTS = {
     'stations':  dict(sats=[[25544], [48274]], names=['ISS', 'Tiangong'], view='space', lines=['both space stations, one full day', 'ISS vs Tiangong, one full day'], end='ISS reaches {n} N, Tiangong {n2} N'),
     'landsat':   dict(sats=[[49260]], names=['Landsat 9'], view='space', lines=['this satellite photographs all of Earth', 'one day of a satellite that maps the Earth'], end='16 days of this covers the planet'),
     'michibiki': dict(sats=[[42738, 49336, 42965]], names=['Michibiki'], view=(10, 133), lines=['Japan to Australia: a satellite drawing an 8', 'why does this satellite draw an 8?'], end='one lap takes one day, so the line closes'),
-    'meridian':  dict(sats=[[45254, 44453, 40296]], names=['Meridian'], view=(84, None), lines=['this satellite hangs over the north', 'watch where this satellite slows down'], end='{north} of 24 hours spent north of 45° N'),
     'sun':       dict(sats=[], names=['noon sun'], view=(2, 3), zoom=1.6, lines=['where the noon sun is straight overhead', 'the sun at noon UTC, every day of a year'], end='the tilt and the oval orbit draw this 8'),
     'pole':      dict(sats=[], names=['magnetic north'], view=(74, -100), zoom=1.9, lines=['magnetic north will not stay still', 'where magnetic north has been since {y0}'], end='{km} km of wandering since {y0}'),
 }
@@ -203,7 +202,7 @@ class Video:
                 self.period = DAY / float(two[0][1][52:63]); self.pts = [flown(t, self.begin, self.ts) for t in two]
             else: self.pts = [ground(self.ts, self.lon0)]
             la = self.pts[0][0]
-            self.facts = dict(n='%.1f°' % la.max(), s='%.1f°' % -la.min(), n2='%.1f°' % self.pts[-1][0].max(), north='%d h' % round((la > 45).mean() * 24))
+            self.facts = dict(n='%.1f°' % la.max(), s='%.1f°' % -la.min(), n2='%.1f°' % self.pts[-1][0].max())
         self.view = self.S['view']; self.R = R * self.S.get('zoom', 1.0); self.tilt = TILT; self.mid = None
         if self.view != 'space':
             la, lo = self.view
