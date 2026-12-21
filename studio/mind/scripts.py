@@ -483,6 +483,89 @@ TOPICS['visualsnow'] = dict(kind='mind', trippy=True, title='What visual snow lo
     b(None, 'end', 'Next in the series:', 'the Ganzfeld effect'),
 ])
 
+# ------------------------------------------------------------------------------------------------ Math is God / REBUS (2026-12-21)
+# Dylan: "what if we look into our math is god and rebus conversations for inspiration for psychedelic station". Ideas
+# he and Nick worked through, told as the science and philosophy they lean on: the brain as filter (James, Bergson,
+# Huxley: an idea, stamped as one), Gödel and minds (Lucas, Penrose and the standard objections: stamped debated),
+# Wigner's unreasonable effectiveness and Tegmark's mathematical universe (one idea, with the counter). Claims I could
+# not pin to a real author, year and venue were left out.
+TOPICS['filter'] = dict(kind='mind', trippy=True, title='Is your brain a filter for the mind?', accent='#7fffd4', next='godel', beats=[
+    b('11:00 PM', 'room', 'Is your brain a', 'filter for the mind?', place='bedroom', act='lie', who='blue', title=True),
+    b(None, 'room', '11 PM. A big question', 'right before sleep', place='bedroom', act='think', who='blue', cam='close'),
+    b(None, 'stat', 'The usual answer:', 'the brain makes the mind', src='CRICK 1994 · THE ASTONISHING HYPOTHESIS', big='GENERATOR'),
+    b(None, 'brain', 'Damage one area,', 'lose one ability', src='BROCA 1861', region='broca', label="BROCA'S AREA · SPEECH"),
+    b(None, 'stat', 'But some thinkers', 'flipped it around', big='?'),
+    b('11:20 PM', 'stat', '1898: William James', 'gives a lecture', src='JAMES 1898 · HUMAN IMMORTALITY', big='1898'),
+    b(None, 'notes', 'The brain might', 'pass the mind through', src='JAMES 1898 · HUMAN IMMORTALITY', text=['production theory:', 'the brain makes mind', 'transmission theory:', 'the brain lets it through']),
+    b(None, 'room', 'Like coloured glass', 'tinting the light', src='JAMES 1898 · HUMAN IMMORTALITY', place='bedroom', act='think', who='blue', fx=['glow']),
+    b(None, 'stat', 'Henri Bergson had', 'a similar idea', src='BERGSON 1896 · MATTER AND MEMORY', big='BERGSON'),
+    b('8:00 AM', 'room', 'Next morning.', 'Reading Aldous Huxley', place='desk', act='read', who='blue'),
+    b(None, 'stat', '1954: the brain as a', '"reducing valve"', src='HUXLEY 1954 · THE DOORS OF PERCEPTION', big='VALVE'),
+    b(None, 'notes', '"Mind at Large"', 'squeezed to a trickle', src='HUXLEY 1954 · THE DOORS OF PERCEPTION', text=['"Mind at Large"', '→ the reducing valve', '→ "a measly trickle"']),
+    b(None, 'stat', 'He took it from', 'philosopher C. D. Broad', src='HUXLEY 1954 · THE DOORS OF PERCEPTION', big='BROAD'),
+    b('9:00 AM', 'room', 'Your friend:', '"how would you test it?"', place='kitchen', act='talk', who='both'),
+    b(None, 'brain', 'Some brain states show', 'less activity in hubs', src='FMRI · CARHART-HARRIS 2012 · PNAS', region='dmn', label='DEFAULT MODE HUBS ↓'),
+    b(None, 'stat', 'A filter fan says:', 'the valve opened', big='IDEA, NOT FACT'),
+    b(None, 'brain', 'A generator fan says:', 'the brain rewired', src='TAGLIAZUCCHI 2016 · CURRENT BIOLOGY', region='all', net=True, label='GLOBAL CONNECTIVITY ↑'),
+    b(None, 'stamp', 'Filter or generator?', 'No test settles it', src='JAMES 1898 · HUXLEY 1954', big='HYPOTHESIS', sub='the filter is a philosophy, not a finding'),
+    b('10:00 PM', 'room', 'Night again.', 'Same question', place='bedroom', act='lie', who='blue', fx=['dim']),
+    b(None, 'stat', 'Mainstream science:', 'the brain makes the mind', src='CRICK 1994 · THE ASTONISHING HYPOTHESIS', big='MAINSTREAM'),
+    b(None, 'stat', 'The filter idea:', 'still just an idea', big='IDEA, NOT FACT'),
+    b(None, 'room', 'Either way, the light', 'is on tonight', place='bedroom', act='lie', who='blue', fx=['glow']),
+    b(None, 'end', 'Next in the series:', 'can a mind beat Gödel?'),
+])
+
+TOPICS['godel'] = dict(kind='mind', trippy=True, title='Can a mind beat Gödel?', accent='#ffd1a1', next='mathgod', beats=[
+    b('1:00 AM', 'room', 'Can maths prove', 'everything that is true?', place='desk', act='laptop', who='red', title=True),
+    b(None, 'room', '1 AM. A proof that', 'will not close', place='desk', act='laptop', who='red', fx=['glow'], cam='close'),
+    b(None, 'stat', '1931: a young logician', 'named Kurt Gödel', src='GÖDEL 1931 · MONATSH MATH PHYS', big='1931'),
+    b(None, 'notes', 'He built a sentence', 'that says this:', src='GÖDEL 1931 · MONATSH MATH PHYS', text=['"This statement', 'cannot be proved', 'in this system."']),
+    b(None, 'stat', 'If the system proves it,', 'the system is broken', src='GÖDEL 1931 · MONATSH MATH PHYS', big='CONTRADICTION'),
+    b(None, 'stat', 'If not, it is true', 'and can never be proved', src='GÖDEL 1931 · MONATSH MATH PHYS', big='TRUE, UNPROVABLE'),
+    b(None, 'stat', 'Any consistent system', 'with basic arithmetic', src='GÖDEL 1931 · MONATSH MATH PHYS', big='INCOMPLETE'),
+    b('2:00 AM', 'room', '2 AM. You can see', 'the sentence is true', place='desk', act='think', who='red'),
+    b(None, 'room', 'The system', "can't prove it", place='desk', act='laptop', who='red', fx=['glow']),
+    b(None, 'stat', '1961: so minds beat', 'machines, said Lucas', src='LUCAS 1961 · PHILOSOPHY', big='LUCAS'),
+    b(None, 'stat', '1989: Roger Penrose', 'made the same case', src="PENROSE 1989 · THE EMPEROR'S NEW MIND", big='PENROSE'),
+    b(None, 'stat', 'His claim: thinking', "isn't just computing", src="PENROSE 1989 · THE EMPEROR'S NEW MIND", big='NOT COMPUTABLE?'),
+    b('9:00 AM', 'room', 'Morning. Your friend', 'pushes back', place='kitchen', act='talk', who='both'),
+    b(None, 'notes', 'Objection one:', 'are you consistent?', src='BENACERRAF 1967 · THE MONIST', text=['to "see" it is true', 'you must know you', 'are consistent.', 'do you?']),
+    b(None, 'stat', 'Objection two:', 'people make mistakes', src='TURING 1947 · LMS LECTURE', big='FALLIBLE'),
+    b(None, 'stat', 'Gödel himself, 1951:', 'one of two must hold', src='GÖDEL 1951 · GIBBS LECTURE', big='EITHER / OR'),
+    b(None, 'notes', 'Minds beat machines,', 'or some maths is unknowable', src='GÖDEL 1951 · GIBBS LECTURE', text=['either the mind', 'beats any machine,', 'or some problems', 'can never be decided']),
+    b(None, 'stamp', 'Most logicians:', 'the argument fails', src="FEFERMAN 1995 · PSYCHE", big='DEBATED', sub='Lucas and Penrose still have defenders'),
+    b('3:00 PM', 'room', '3 PM. Still stuck', 'on the same proof', place='desk', act='read', who='red'),
+    b(None, 'stat', 'Maybe a mind is a', "system that can't see itself", big='?'),
+    b(None, 'stat', '...or the one thing', 'that sees past systems', big='?'),
+    b('11:00 PM', 'room', '11 PM. Some truths', 'just sit there, true', place='bedroom', act='lie', who='red', fx=['dim']),
+    b(None, 'end', 'Next in the series:', 'why maths fits the universe'),
+])
+
+TOPICS['mathgod'] = dict(kind='mind', trippy=True, title='Why does maths fit the universe?', accent='#8fb8ff', next='filter', beats=[
+    b('10:00 PM', 'room', 'Why does maths', 'fit the universe?', place='street', act='stand', who='both', title=True),
+    b(None, 'room', '10 PM. Looking up.', 'Everything orbits', place='street', act='stand', who='both', cam='close'),
+    b(None, 'stat', 'Newton: one law', 'for apples and moons', src='NEWTON 1687 · PRINCIPIA', big='1687'),
+    b(None, 'stat', '1846: maths found', 'a planet first', src='LE VERRIER 1846 · NEPTUNE', big='NEPTUNE'),
+    b(None, 'stat', 'Maths predicted', 'antimatter. Then it showed up', src='DIRAC 1931 · ANDERSON 1932', big='POSITRON'),
+    b(None, 'stat', '1960: physicist', 'Eugene Wigner asks why', src='WIGNER 1960 · COMM PURE APPL MATH', big='1960'),
+    b(None, 'notes', 'He called it', '"unreasonable effectiveness"', src='WIGNER 1960 · COMM PURE APPL MATH', text=['"a wonderful gift', 'which we neither', 'understand', 'nor deserve"']),
+    b('11:00 PM', 'room', 'Your friend:', '"so why does it work?"', place='couch', act='talk', who='both'),
+    b(None, 'stat', 'One wild answer:', 'the universe IS maths', src='TEGMARK 2008 · FOUND PHYS', big='MUH'),
+    b(None, 'notes', 'Max Tegmark calls it', 'the maths universe idea', src='TEGMARK 2008 · FOUND PHYS', text=['reality exists', 'apart from us', '→ and it is a', 'mathematical structure']),
+    b(None, 'stat', 'No one home? Two plus', 'two is still four', src='TEGMARK 2008 · FOUND PHYS', big='NO OBSERVER'),
+    b(None, 'room', 'Then us: maths', 'noticing itself', place='couch', act='think', who='blue', fx=['glow']),
+    b(None, 'stamp', 'Maths is god?', 'One idea, not a fact', src='TEGMARK 2008 · FOUND PHYS', big='HYPOTHESIS', sub='bold, and very hard to test'),
+    b('1:00 AM', 'room', '1 AM. Your friend', 'has a counter', place='couch', act='talk', who='red'),
+    b(None, 'stat', 'Maybe we keep only', 'the maths that works', src='HAMMING 1980 · AMER MATH MONTHLY', big='SELECTION'),
+    b(None, 'stat', 'Or minds are just good', 'at squeezing patterns', big='IDEA, NOT FACT'),
+    b(None, 'stat', 'Plenty of maths', 'describes nothing real', src='HAMMING 1980 · AMER MATH MONTHLY', big='NOT ALL OF IT'),
+    b('2:00 AM', 'room', '2 AM. Same sky,', 'two answers', place='street', act='stand', who='both', fx=['dim']),
+    b(None, 'stat', 'Maths is the universe,', 'or how we see it', big='?'),
+    b(None, 'stat', 'The same evidence', 'fits both', big='?'),
+    b(None, 'room', 'Either way, the moon', 'is right on time', place='street', act='stand', who='both', cam='close'),
+    b(None, 'end', 'Next in the series:', 'is your brain a filter?'),
+])
+
 # ------------------------------------------------------------------------------------------------ more psychedelic science (2026-12-20)
 # Same hard rules as lsd/psilocybin: education only, no doses or amounts, nothing on getting or preparing anything, no
 # "try it"; psychosis and the law are in every one (tests/test_mind.py).
@@ -592,6 +675,35 @@ TOPICS['patterns'] = dict(kind='drug', title='Why trips share the same patterns'
     b('10:30 PM', 'room', 'Flicker, sleep, migraine:', 'the same tunnels', place='bedroom', act='lie', who='red', fx=['shapes']),
     b(None, 'room', 'Eyes closed.', 'Just V1, talking', place='bedroom', act='lie', who='red', fx=['dim']),
     b(None, 'end', 'Next in the series:', 'why DMT is so short'),
+])
+
+# REBUS (2026-12-21, Math is God / REBUS set): psychedelic science, so the drug kind's hard rules hold (no doses or
+# amounts, nothing on getting or preparing anything, no "try it"; psychosis and the law are in).
+TOPICS['rebus'] = dict(kind='drug', title='Why psychedelics loosen your beliefs', accent='#e08cff', next='patterns', beats=[
+    b('9:00 PM', 'room', 'Why psychedelics', 'loosen your beliefs', place='couch', act='think', who='both', title=True),
+    b(None, 'room', 'Your brain is always', 'guessing what comes next', src='FREE ENERGY · FRISTON 2010 · NAT REV NEUROSCI', place='couch', act='sit', who='red', cam='close'),
+    b(None, 'brain', 'Guesses flow down,', 'signals flow up', src='FRISTON 2010 · NAT REV NEUROSCI', region='prefrontal', net=True, label='GUESSES ↓  SIGNALS ↑'),
+    b(None, 'meters', 'Each guess has a', 'confidence: "precision"', src='FRISTON 2010 · NAT REV NEUROSCI', bars=[['CONFIDENCE IN THE GUESS', .2, .85], ['WEIGHT OF NEW SIGNALS', .6, .3]]),
+    b('9:30 PM', 'stat', '2019: a theory', 'called REBUS', src='CARHART-HARRIS & FRISTON 2019 · PHARMACOL REV', big='REBUS'),
+    b(None, 'notes', 'Relaxed Beliefs Under', 'Psychedelics', src='CARHART-HARRIS & FRISTON 2019 · PHARMACOL REV', text=['RE-laxed', 'B-eliefs', 'U-nder', 'pS-ychedelics']),
+    b(None, 'receptor', 'It starts at 5-HT2A', 'receptors in the cortex', src='CARHART-HARRIS & FRISTON 2019 · PHARMACOL REV', kind='gpcr', mol='psilocin', label='5-HT2A RECEPTOR'),
+    b(None, 'meters', 'The idea: high-level', 'beliefs lose confidence', src='CARHART-HARRIS & FRISTON 2019 · PHARMACOL REV', bars=[['PRECISION OF BELIEFS', .85, .3], ['BOTTOM-UP FLOW', .3, .85]]),
+    b('10:00 PM', 'room', '10 PM. The ceiling', 'is doing something', place='couch', act='sit', who='red', fx=['shapes', 'breathe']),
+    b(None, 'room', 'Signals usually tuned', 'out get through', src='CARHART-HARRIS & FRISTON 2019 · PHARMACOL REV', place='couch', act='sit', who='red', fx=['colour'], cam='close'),
+    b(None, 'stat', 'Before that, 2014:', 'the "entropic brain"', src='CARHART-HARRIS 2014 · FRONT HUM NEUROSCI', big='ENTROPY'),
+    b(None, 'eeg', 'Brain signals get', 'less predictable', src='SCHARTNER 2017 · SCI REP', wave='gamma', label='SIGNAL DIVERSITY ↑'),
+    b(None, 'brain', 'The "self" network', 'loosens its grip', src='FMRI · CARHART-HARRIS 2012 · PNAS', region='dmn', label='DEFAULT MODE HUBS ↓'),
+    b('11:00 PM', 'room', '11 PM. Old ideas', 'feel up for debate', place='couch', act='talk', who='both'),
+    b(None, 'stat', 'The pitch: loosen beliefs', 'that got stuck', src='CARHART-HARRIS & FRISTON 2019 · PHARMACOL REV', big='RIGID PRIORS'),
+    b(None, 'stamp', 'REBUS is a model,', 'not a settled fact', src='CARHART-HARRIS & FRISTON 2019 · PHARMACOL REV', big='HYPOTHESIS', sub='a framework still being tested'),
+    b('11:40 PM', 'room', '11:40. Loose beliefs', 'cut both ways', place='couch', act='panic', who='red', fx=['dim', 'breathe']),
+    b(None, 'stat', 'A huge realisation', "isn't always true", big='FEELING ≠ FACT'),
+    b(None, 'stat', 'Psychedelics can trigger', 'psychosis in some', src='JOHNSON 2008 · J PSYCHOPHARMACOL', big='RISK'),
+    b(None, 'stat', 'Psychosis in the family?', 'Studies exclude you', src='JOHNSON 2008 · J PSYCHOPHARMACOL', big='EXCLUDED'),
+    b(None, 'stat', "They're illegal in most", 'of the world', src='UN CONVENTION 1971', big='SCHEDULE I'),
+    b('2:00 AM', 'room', '2 AM. The ceiling', 'is just a ceiling', place='bedroom', act='lie', who='red', fx=['dim']),
+    b('9:00 AM', 'room', 'Morning. The beliefs', 'are back. Mostly', place='kitchen', act='sit', who='both'),
+    b(None, 'end', 'Next in the series:', 'why trips share patterns'),
 ])
 
 # ------------------------------------------------------------------------------------------------ science mysteries
