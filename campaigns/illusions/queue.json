@@ -40,18 +40,18 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-22T14:10:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the Penrose triangle can't exist. this one does, as long as you stand exactly here\n🎧 Talk – @close__quarters #impossibleobject #penrosetriangle #opticalillusion #geometry #3d\n\nstream Talk: link in bio"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
