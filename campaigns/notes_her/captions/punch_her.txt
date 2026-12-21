@@ -1,0 +1,19 @@
+# @crying.in.trader.joes, the song-as-punchline videos (style punch_her, studio/punchline_video.py). The caption opens on the setup
+# on the card (src/cli.py TEXT_CARD_STYLES); this is the rest: the song credit and three or four real hashtags. No asks.
+---
+🎧 {name} – @close__quarters #relatable #girlhumor #songlyrics
+
+---
+🎧 {name} – @close__quarters #relatable #lyrics #girlythings #mood
+
+---
+🎧 {name} – @close__quarters #girlhumor #relatable #overthinking
+
+---
+🎧 {name} – @close__quarters #lyrics #relatable #latenightthoughts
+
+---
+🎧 {name} – @close__quarters #girlythings #songlyrics #mood
+
+---
+🎧 {name} – @close__quarters #relatable #girlhumor #lyrics #thoughts

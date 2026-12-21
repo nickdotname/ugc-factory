@@ -1,0 +1,1351 @@
+{
+ "about": "Song-as-punchline moments for the notes pages (studio/punchline_video.py). Each moment is a sung line (text exactly as in the song's lines.json, from its first word at `t` to `t_end`, the next word or the line's end) and the on-screen setups, per page, that it answers. `hit` is the line's first sung attack measured in the vocal stem (the nearest onset to the word's lines.json time + lead, never more than 100 ms off); `window` is the default audio window (the hit 3.0 s in, 1.5 s after the line); the renderer moves the start so the hit lands at its own cue (`min_cue`: at least this much of the song before the line, so its setup line is heard). Only lines that pass studio/sync_check.py (their section passes and the line is trusted). `explicit`: the window's audio has swears, drugs or sex in it (fine on these pages; recorded). Pages: her (crying.in.trader.joes), him (grip.tape.thoughts), date (situationship.notes), college (dining.hall.philosopher). No band or song name on screen, no asks.",
+ "lead": 0.04,
+ "moments": [
+  {
+   "id": "evil-close-quarters.1",
+   "slug": "evil-close-quarters",
+   "line": "Work all day so I can play all night.",
+   "t": 23.79,
+   "t_end": 26.14,
+   "hit": 23.754,
+   "window": [
+    20.75,
+    27.64
+   ],
+   "explicit": true,
+   "note": "the grind-then-go-out creed: the job is only there to pay for the night",
+   "sync": {
+    "words": 9,
+    "median_ms": 37,
+    "first_word_ms": -76,
+    "lines": [
+     5
+    ]
+   },
+   "setups": {
+    "college": [
+     "my parents: you have a job, why are you always broke\nme:",
+     "work study at 8am, the function at 11pm. i call it balance"
+    ],
+    "him": [
+     "clocked out at 6, at the ledge by 6:15. the only schedule i've ever kept",
+     "my boss asking why i never pick up the late shift"
+    ],
+    "her": [
+     "pov: you worked a double and you're still going out",
+     "me after a 10 hour shift promising myself a quiet night in"
+    ]
+   }
+  },
+  {
+   "id": "evil-close-quarters.2",
+   "slug": "evil-close-quarters",
+   "line": "Sittin' here studyin' basic algos, tryin' to cope",
+   "t": 133.71,
+   "t_end": 135.88,
+   "hit": 133.706,
+   "window": [
+    130.71,
+    137.38
+   ],
+   "explicit": false,
+   "note": "stuck in the library with the coding homework, just getting through it",
+   "sync": {
+    "words": 8,
+    "median_ms": 32,
+    "first_word_ms": -44,
+    "lines": [
+     64
+    ]
+   },
+   "setups": {
+    "college": [
+     "pov: 2am on the library's quiet floor and the exam is at 9",
+     "my friends posting the party on their stories while i'm"
+    ],
+    "him": [
+     "she said she likes smart guys so now i'm",
+     "board's in the closet till finals are over. current status:"
+    ]
+   }
+  },
+  {
+   "id": "evil-close-quarters.3",
+   "slug": "evil-close-quarters",
+   "line": "I'm in your girl's notes, sad with the comment that I'm the best",
+   "t": 180.51,
+   "t_end": 183.31,
+   "hit": 180.506,
+   "window": [
+    177.51,
+    184.81
+   ],
+   "explicit": true,
+   "note": "cocky: he's sure he's the one she writes about (meta on a notes page)",
+   "sync": {
+    "words": 13,
+    "median_ms": 15,
+    "first_word_ms": -44,
+    "lines": [
+     96,
+     97,
+     98
+    ]
+   },
+   "setups": {
+    "him": [
+     "she says i'm just a friend but somewhere on her phone",
+     "she left me on read but i know for a fact"
+    ],
+    "her": [
+     "the confidence of a man i've talked to twice:",
+     "the guy i ghosted in october, still telling his friends"
+    ]
+   }
+  },
+  {
+   "id": "evil-close-quarters.4",
+   "slug": "evil-close-quarters",
+   "line": "I'm so fuckin' aggro right now, I should probably go get neutered",
+   "t": 169.03,
+   "t_end": 171.47,
+   "hit": 169.082,
+   "window": [
+    166.08,
+    172.97
+   ],
+   "explicit": true,
+   "note": "so wound up he jokes he should be neutered: rage turned into a self-own",
+   "sync": {
+    "words": 12,
+    "median_ms": 22,
+    "first_word_ms": 12,
+    "lines": [
+     87,
+     88
+    ]
+   },
+   "setups": {
+    "him": [
+     "the 40th try on the same kickflip and the curb is winning",
+     "security kicked us out of the third spot today and my homie is"
+    ],
+    "college": [
+     "me in the group project chat when nobody has done their slide"
+    ]
+   }
+  },
+  {
+   "id": "fixation.1",
+   "slug": "fixation",
+   "line": "They only visit me when I'm sleeping, talking to me on my shoulder like damn its a demon",
+   "t": 96.75,
+   "t_end": 100.49,
+   "hit": 96.833,
+   "window": [
+    93.83,
+    101.99
+   ],
+   "explicit": true,
+   "note": "the thoughts that only show up when you try to sleep, like a demon on your shoulder",
+   "sync": {
+    "words": 18,
+    "median_ms": 13,
+    "first_word_ms": 43,
+    "lines": [
+     13,
+     14,
+     15
+    ]
+   },
+   "setups": {
+    "her": [
+     "my intrusive thoughts the second i close my eyes",
+     "every embarrassing thing i said in 7th grade at 3am:"
+    ],
+    "college": [
+     "my unfinished assignments the moment i lie down"
+    ],
+    "him": [
+     "the trick i bailed on today, replaying all night like"
+    ]
+   }
+  },
+  {
+   "id": "fixation.2",
+   "slug": "fixation",
+   "line": "Can't go outside it be freezing,",
+   "t": 107.81,
+   "t_end": 109.39,
+   "hit": 107.833,
+   "window": [
+    104.83,
+    110.89
+   ],
+   "explicit": true,
+   "note": "winter excuse: it's too cold to go out",
+   "sync": {
+    "words": 6,
+    "median_ms": 20,
+    "first_word_ms": -17,
+    "lines": [
+     20
+    ]
+   },
+   "setups": {
+    "him": [
+     "skate season's over and the indoor park is 40 minutes away. my december:",
+     "everyone asking why i stopped posting clips"
+    ],
+    "college": [
+     "the email i didn't send my professor about why i skipped the 9am",
+     "pov: the walk from your dorm to the dining hall in december"
+    ],
+    "her": [
+     "reasons i cancelled plans:\n1. i'm tired\n2. i'm broke\n3."
+    ]
+   }
+  },
+  {
+   "id": "fixation.3",
+   "slug": "fixation",
+   "line": "Too busy, too focused on rapping",
+   "t": 167.81,
+   "t_end": 169.69,
+   "hit": 167.857,
+   "window": [
+    164.86,
+    171.19
+   ],
+   "explicit": true,
+   "note": "the all-purpose excuse: too locked in on the music for anything else",
+   "sync": {
+    "words": 6,
+    "median_ms": 3,
+    "first_word_ms": 7,
+    "lines": [
+     26
+    ]
+   },
+   "setups": {
+    "him": [
+     "she asked why i never text back",
+     "the boys asking where i've been for two weeks"
+    ],
+    "college": [
+     "my advisor asking why i'm failing two classes"
+    ],
+    "date": [
+     "what he'll say when i ask why he went quiet for 9 days"
+    ]
+   }
+  },
+  {
+   "id": "full-ride.1",
+   "slug": "full-ride",
+   "line": "I'm sharing food with all my day ones. That's Thanksgiving",
+   "t": 18.49,
+   "t_end": 21.29,
+   "hit": 18.535,
+   "window": [
+    15.54,
+    22.79
+   ],
+   "explicit": false,
+   "note": "friendsgiving: sharing what you have with the people who were there from day one",
+   "sync": {
+    "words": 10,
+    "median_ms": 22,
+    "first_word_ms": 5,
+    "lines": [
+     5,
+     6
+    ]
+   },
+   "setups": {
+    "college": [
+     "friendsgiving in a dorm with one microwave and seven people",
+     "couldn't afford the flight home so"
+    ],
+    "him": [
+     "one pizza, six of us on the curb after the session"
+    ],
+    "her": [
+     "my girls and a rotisserie chicken on my bedroom floor"
+    ]
+   }
+  },
+  {
+   "id": "full-ride.2",
+   "slug": "full-ride",
+   "line": "That girl go through my insta yeah she stalking",
+   "t": 60.91,
+   "t_end": 64.49,
+   "hit": 60.906,
+   "window": [
+    57.91,
+    65.99
+   ],
+   "explicit": true,
+   "note": "she says she's not interested but she's deep in his profile",
+   "sync": {
+    "words": 9,
+    "median_ms": 38,
+    "first_word_ms": -44,
+    "lines": [
+     24
+    ]
+   },
+   "setups": {
+    "him": [
+     "she liked my post from three years ago at 1am",
+     "she says she doesn't care but she watched my story four minutes after i posted it"
+    ],
+    "date": [
+     "me knowing his mom's birthday, his ex's dog and his 2019 haircut",
+     "accidentally liked his cousin's wedding photo while"
+    ],
+    "her": [
+     "deep in his tagged photos at 2am with a shaking thumb"
+    ]
+   }
+  },
+  {
+   "id": "full-ride.3",
+   "slug": "full-ride",
+   "line": "Like to keep it cool, 68 degrees up in this bitch",
+   "t": 77.67,
+   "t_end": 80.95,
+   "hit": 77.717,
+   "window": [
+    74.72,
+    82.45
+   ],
+   "explicit": true,
+   "note": "thermostat wars: he keeps it cold",
+   "sync": {
+    "words": 11,
+    "median_ms": 20,
+    "first_word_ms": 7,
+    "lines": [
+     33,
+     34
+    ]
+   },
+   "setups": {
+    "college": [
+     "my roommate who keeps the dorm at 80 degrees\nme:",
+     "the one thing my roommate and i will never agree on"
+    ],
+    "him": [
+     "my mom yelling about the thermostat\nme, who pays for nothing:"
+    ]
+   }
+  },
+  {
+   "id": "full-ride.4",
+   "slug": "full-ride",
+   "line": "I already tried to tell her once she don't listen.",
+   "t": 15.87,
+   "t_end": 18.49,
+   "hit": 15.906,
+   "window": [
+    12.91,
+    19.99
+   ],
+   "explicit": true,
+   "note": "you warned her once and she did it anyway",
+   "sync": {
+    "words": 10,
+    "median_ms": 11,
+    "first_word_ms": -4,
+    "lines": [
+     4,
+     5
+    ]
+   },
+   "setups": {
+    "him": [
+     "told her not to try the drop-in. she tried the drop-in",
+     "my homie's girl asking why he's on crutches again"
+    ],
+    "her": [
+     "my group chat after i said 'i'm not texting him' and texted him"
+    ],
+    "date": [
+     "my best friend explaining to the group chat why i'm at his place again"
+    ]
+   }
+  },
+  {
+   "id": "hair-of-the-dog.1",
+   "slug": "hair-of-the-dog",
+   "line": "Hair of the dog bright and early, getting the worm take flight and soar free",
+   "t": 39.87,
+   "t_end": 43.09,
+   "hit": 39.927,
+   "window": [
+    36.93,
+    44.59
+   ],
+   "explicit": true,
+   "note": "the morning-after cure (a drink to fix the hangover) and getting back up early anyway",
+   "sync": {
+    "words": 15,
+    "median_ms": 27,
+    "first_word_ms": 17,
+    "lines": [
+     17,
+     18
+    ]
+   },
+   "setups": {
+    "college": [
+     "sunday 9am brunch after a saturday that never ended",
+     "my plan for the morning after the darty:"
+    ],
+    "her": [
+     "mimosas at 10am because last night isn't over yet"
+    ],
+    "him": [
+     "morning after the party and the boys are already at the spot"
+    ]
+   }
+  },
+  {
+   "id": "hair-of-the-dog.2",
+   "slug": "hair-of-the-dog",
+   "line": "Mile left and you wouldn't admit it, so just take a minute",
+   "t": 23.21,
+   "t_end": 25.53,
+   "hit": 23.261,
+   "window": [
+    20.26,
+    27.03
+   ],
+   "explicit": true,
+   "note": "someone out of breath pretending they're fine: just take a minute",
+   "sync": {
+    "words": 12,
+    "median_ms": 18,
+    "first_word_ms": 11,
+    "lines": [
+     6,
+     7
+    ]
+   },
+   "setups": {
+    "her": [
+     "him on the 'easy' hike i picked, red in the face, saying he's chilling",
+     "my boyfriend pretending he's not dying on the stairs to my apartment"
+    ],
+    "him": [
+     "me pushing my board up the hill i said was 'nothing'"
+    ],
+    "college": [
+     "the walk to my 8am from the other side of campus"
+    ]
+   }
+  },
+  {
+   "id": "myth-of-sisyphus.1",
+   "slug": "myth-of-sisyphus",
+   "line": "I'm not alright, I ain't pushing up this boulder by tonight,",
+   "t": 55.97,
+   "t_end": 59.67,
+   "hit": 55.954,
+   "window": [
+    52.95,
+    61.17
+   ],
+   "explicit": true,
+   "note": "Sisyphus giving up: not pushing the boulder up tonight",
+   "sync": {
+    "words": 11,
+    "median_ms": 19,
+    "first_word_ms": -56,
+    "lines": [
+     6,
+     7
+    ]
+   },
+   "setups": {
+    "college": [
+     "the 12 page paper is due at midnight. it's 9pm. i have the title",
+     "my professor: you've had three weeks for this\nme:"
+    ],
+    "her": [
+     "my to-do list at 4pm on a sunday"
+    ]
+   }
+  },
+  {
+   "id": "myth-of-sisyphus.2",
+   "slug": "myth-of-sisyphus",
+   "line": "And that's okay",
+   "t": 48.23,
+   "t_end": 49.85,
+   "hit": 48.234,
+   "window": [
+    45.23,
+    51.35
+   ],
+   "explicit": false,
+   "note": "soft reassurance: it is what it is, and that's fine",
+   "sync": {
+    "words": 3,
+    "median_ms": 36,
+    "first_word_ms": -36,
+    "lines": [
+     5
+    ]
+   },
+   "setups": {
+    "her": [
+     "i didn't do anything productive today",
+     "he didn't text back so i'm going to bed early"
+    ],
+    "date": [
+     "it ended before it even had a name"
+    ],
+    "college": [
+     "got a c on the midterm i stayed up all night for"
+    ]
+   }
+  },
+  {
+   "id": "myth-of-sisyphus.3",
+   "slug": "myth-of-sisyphus",
+   "line": "But when I'm in heaven or hell, don't wanna forget you,",
+   "t": 179.51,
+   "t_end": 181.69,
+   "hit": 179.583,
+   "window": [
+    176.58,
+    183.19
+   ],
+   "explicit": false,
+   "note": "wherever I end up, I don't want to forget you",
+   "sync": {
+    "words": 11,
+    "median_ms": 23,
+    "first_word_ms": 33,
+    "lines": [
+     61,
+     62
+    ]
+   },
+   "setups": {
+    "her": [
+     "to the friend who's been here since middle school",
+     "no matter where we all end up"
+    ],
+    "date": [
+     "we didn't work out but",
+     "it's over and i'd still do it all again because"
+    ]
+   }
+  },
+  {
+   "id": "myth-of-sisyphus.4",
+   "slug": "myth-of-sisyphus",
+   "line": "Just a hug, and a heads up,",
+   "t": 141.47,
+   "t_end": 142.73,
+   "hit": 141.537,
+   "window": [
+    138.54,
+    144.23
+   ],
+   "explicit": true,
+   "note": "all I want is simple: a hug and a heads up",
+   "sync": {
+    "words": 7,
+    "median_ms": 30,
+    "first_word_ms": 27,
+    "lines": [
+     32
+    ]
+   },
+   "setups": {
+    "her": [
+     "what i need after a bad day isn't advice. it's",
+     "my love language is honestly so simple:"
+    ],
+    "date": [
+     "i don't need flowers or a paragraph. i need"
+    ]
+   }
+  },
+  {
+   "id": "notta-problem.1",
+   "slug": "notta-problem",
+   "line": "and now I'm just mourning something that I've never even had.",
+   "t": 106.61,
+   "t_end": 109.69,
+   "hit": 106.597,
+   "window": [
+    103.6,
+    111.19
+   ],
+   "explicit": true,
+   "note": "grieving a relationship that never happened",
+   "sync": {
+    "words": 11,
+    "median_ms": 22,
+    "first_word_ms": -53,
+    "lines": [
+     28,
+     29
+    ]
+   },
+   "setups": {
+    "date": [
+     "we never dated. we never even kissed. and yet",
+     "the talking stage lasted three weeks and the grieving has lasted three months"
+    ],
+    "her": [
+     "crying over a man i went on zero dates with",
+     "me grieving the future i planned with a guy from my 10am"
+    ],
+    "college": [
+     "the guy from my lecture switched seats and"
+    ]
+   }
+  },
+  {
+   "id": "notta-problem.2",
+   "slug": "notta-problem",
+   "line": "oh, we've never even touched, and now my stomach's in my chest,",
+   "t": 140.35,
+   "t_end": 143.28,
+   "hit": 140.399,
+   "window": [
+    137.4,
+    144.78
+   ],
+   "explicit": true,
+   "note": "never even touched and you're already sick in love",
+   "sync": {
+    "words": 12,
+    "median_ms": 31,
+    "first_word_ms": 9,
+    "lines": [
+     48,
+     49
+    ]
+   },
+   "setups": {
+    "date": [
+     "he looked at me across the party once",
+     "we've been texting for a week and i'm already sick about it"
+    ],
+    "her": [
+     "he said 'hey' in the lecture hall and"
+    ],
+    "him": [
+     "she sat next to me on the curb for ten minutes and"
+    ]
+   }
+  },
+  {
+   "id": "notta-problem.3",
+   "slug": "notta-problem",
+   "line": "I've gotten too tired with the games",
+   "t": 83.17,
+   "t_end": 85.21,
+   "hit": 83.197,
+   "window": [
+    80.2,
+    86.71
+   ],
+   "explicit": false,
+   "note": "done with the mind games",
+   "sync": {
+    "words": 7,
+    "median_ms": 20,
+    "first_word_ms": -13,
+    "lines": [
+     22
+    ]
+   },
+   "setups": {
+    "date": [
+     "'wyd' at 2am after four days on delivered",
+     "the 'u up' text after a week of silence. no thanks"
+    ],
+    "her": [
+     "dating in your 20s is just a guy who 'doesn't know what he wants'"
+    ]
+   }
+  },
+  {
+   "id": "prologue.1",
+   "slug": "prologue",
+   "line": "Your music is trash, buddy, why you pursuing it?",
+   "t": 191.85,
+   "t_end": 194.25,
+   "hit": 191.919,
+   "window": [
+    188.92,
+    195.75
+   ],
+   "explicit": false,
+   "note": "the doubter: why are you even still doing this",
+   "sync": {
+    "words": 9,
+    "median_ms": 13,
+    "first_word_ms": 29,
+    "lines": [
+     59
+    ]
+   },
+   "setups": {
+    "him": [
+     "my dad when i said i'm taking a year off to skate",
+     "my uncle at thanksgiving when i said i'm filming a part"
+    ],
+    "college": [
+     "my family when i said i'm switching to a music major"
+    ]
+   }
+  },
+  {
+   "id": "prologue.2",
+   "slug": "prologue",
+   "line": "Can't go to class today, I'm feelin' too sick",
+   "t": 177.81,
+   "t_end": 179.94,
+   "hit": 177.865,
+   "window": [
+    174.87,
+    181.44
+   ],
+   "explicit": true,
+   "note": "calling out sick from class",
+   "sync": {
+    "words": 9,
+    "median_ms": 27,
+    "first_word_ms": 15,
+    "lines": [
+     50
+    ]
+   },
+   "setups": {
+    "college": [
+     "the email i send my professor every thursday",
+     "the sun came out and the whole quad is outside"
+    ],
+    "her": [
+     "my 9am when the bed is this warm"
+    ]
+   }
+  },
+  {
+   "id": "prologue.3",
+   "slug": "prologue",
+   "line": "I feel like I'm struggling Spend the day together End the night no cuddling",
+   "t": 140.47,
+   "t_end": 144.51,
+   "hit": 140.51,
+   "window": [
+    137.51,
+    146.01
+   ],
+   "explicit": true,
+   "note": "the situationship in one line: all day together, no cuddling at night",
+   "sync": {
+    "words": 14,
+    "median_ms": 32,
+    "first_word_ms": 0,
+    "lines": [
+     26,
+     27,
+     28
+    ]
+   },
+   "setups": {
+    "date": [
+     "whole day together, he paid for lunch, then at 11pm",
+     "we're not dating, we just do everything couples do except the part i want"
+    ],
+    "her": [
+     "my situationship summed up:"
+    ]
+   }
+  },
+  {
+   "id": "prologue.4",
+   "slug": "prologue",
+   "line": "Maybe love was never my way",
+   "t": 130.89,
+   "t_end": 134.69,
+   "hit": 130.972,
+   "window": [
+    127.97,
+    136.19
+   ],
+   "explicit": false,
+   "note": "giving up on love, half joking",
+   "sync": {
+    "words": 6,
+    "median_ms": 28,
+    "first_word_ms": 42,
+    "lines": [
+     24
+    ]
+   },
+   "setups": {
+    "her": [
+     "three talking stages, two almosts and an ex who still watches my stories",
+     "me deleting the dating app for the sixth time"
+    ],
+    "date": [
+     "my roster went 0 for 4 this month"
+    ],
+    "him": [
+     "she picked the guy with the car. the board and i have each other"
+    ]
+   }
+  },
+  {
+   "id": "silver-and-gold.1",
+   "slug": "silver-and-gold",
+   "line": "but I knew you since we're just kids.",
+   "t": 50.95,
+   "t_end": 54.43,
+   "hit": 51.014,
+   "min_cue": 3.3,
+   "window": [
+    48.01,
+    55.93
+   ],
+   "explicit": false,
+   "note": "hate you, love you: the friend you've had since you were kids",
+   "sync": {
+    "words": 8,
+    "median_ms": 23,
+    "first_word_ms": 24,
+    "lines": [
+     10
+    ]
+   },
+   "setups": {
+    "her": [
+     "my best friend after she ate my leftovers again",
+     "my sister borrowing my top without asking for the 400th time"
+    ],
+    "him": [
+     "my oldest homie after he snaked my line"
+    ],
+    "college": [
+     "my hometown best friend who ended up at the same school as me"
+    ]
+   }
+  },
+  {
+   "id": "silver-and-gold.2",
+   "slug": "silver-and-gold",
+   "line": "Make new friends, but keep the old Some are silver, and some are gold",
+   "t": 71.85,
+   "t_end": 79.49,
+   "hit": 71.883,
+   "window": [
+    68.88,
+    80.99
+   ],
+   "explicit": false,
+   "note": "the nursery rhyme: new friends are silver, old friends are gold",
+   "sync": {
+    "words": 14,
+    "median_ms": 27,
+    "first_word_ms": -7,
+    "lines": [
+     15,
+     16
+    ]
+   },
+   "setups": {
+    "her": [
+     "new city, new friends, and the high school group chat is still going",
+     "my college friends meeting my hometown friends for the first time"
+    ],
+    "college": [
+     "freshman year friends vs the ones who've known me since kindergarten"
+    ],
+    "him": [
+     "new crew at the park but i'll always call my first skate buddy"
+    ]
+   }
+  },
+  {
+   "id": "silver-and-gold.3",
+   "slug": "silver-and-gold",
+   "line": "if you don't come for me, you better not miss.",
+   "t": 28.35,
+   "t_end": 31.73,
+   "hit": 28.381,
+   "window": [
+    25.38,
+    33.23
+   ],
+   "explicit": false,
+   "note": "a warning: if you come for me, don't miss",
+   "sync": {
+    "words": 10,
+    "median_ms": 17,
+    "first_word_ms": -9,
+    "lines": [
+     0,
+     1
+    ]
+   },
+   "setups": {
+    "him": [
+     "the homie talking trash about my kickflip and he can't even ollie",
+     "he challenged me to a game of skate in front of everyone"
+    ],
+    "her": [
+     "when the group chat starts roasting me at midnight"
+    ],
+    "college": [
+     "my roommate who started the passive aggressive sticky note war"
+    ]
+   }
+  },
+  {
+   "id": "subway-maintenance.1",
+   "slug": "subway-maintenance",
+   "line": "but I'm in love",
+   "t": 74.29,
+   "t_end": 75.09,
+   "hit": 74.344,
+   "min_cue": 1.6,
+   "window": [
+    71.34,
+    76.59
+   ],
+   "explicit": false,
+   "note": "love at first sight with a stranger",
+   "sync": {
+    "words": 4,
+    "median_ms": 22,
+    "first_word_ms": 14,
+    "lines": [
+     20
+    ]
+   },
+   "setups": {
+    "date": [
+     "the guy who held the door at the coffee shop for two seconds",
+     "the bartender called me 'trouble' once and"
+    ],
+    "her": [
+     "the guy on the train reading an actual paper book"
+    ],
+    "college": [
+     "the guy in the back of my 10am who brings a thermos"
+    ],
+    "him": [
+     "the girl at the skatepark who landed a heelflip in jeans"
+    ]
+   }
+  },
+  {
+   "id": "subway-maintenance.2",
+   "slug": "subway-maintenance",
+   "line": "I'm the meme show, yeah, I show up to the set late",
+   "t": 59.59,
+   "t_end": 61.86,
+   "hit": 59.64,
+   "window": [
+    56.64,
+    63.36
+   ],
+   "explicit": false,
+   "note": "always the last one to show up",
+   "sync": {
+    "words": 12,
+    "median_ms": 18,
+    "first_word_ms": 10,
+    "lines": [
+     11,
+     12,
+     13
+    ]
+   },
+   "setups": {
+    "him": [
+     "the boys filmed the whole clip and i rolled in after",
+     "me arriving at the session when everyone's packing up"
+    ],
+    "college": [
+     "me walking into my 9am at 9:40"
+    ]
+   }
+  },
+  {
+   "id": "subway-maintenance.3",
+   "slug": "subway-maintenance",
+   "line": "Like how can I hit when I'm all fading?",
+   "t": 43.77,
+   "t_end": 45.81,
+   "hit": 43.799,
+   "window": [
+    40.8,
+    47.31
+   ],
+   "explicit": false,
+   "note": "running on empty: how can I hit it when I'm this drained",
+   "sync": {
+    "words": 9,
+    "median_ms": 50,
+    "first_word_ms": -11,
+    "lines": [
+     1
+    ]
+   },
+   "setups": {
+    "him": [
+     "me trying to land a trick after five hours at the park",
+     "my legs on the 80th try"
+    ],
+    "college": [
+     "me trying to go out after three exams in one week"
+    ]
+   }
+  },
+  {
+   "id": "suspended.1",
+   "slug": "suspended",
+   "line": "Text sent, can you remind me your name?",
+   "t": 27.53,
+   "t_end": 29.23,
+   "hit": 27.58,
+   "window": [
+    24.58,
+    30.73
+   ],
+   "explicit": false,
+   "note": "the morning-after text: who are you again",
+   "sync": {
+    "words": 8,
+    "median_ms": 23,
+    "first_word_ms": 10,
+    "lines": [
+     11
+    ]
+   },
+   "setups": {
+    "date": [
+     "he texted 'miss u' and i don't even have him saved",
+     "pov: a 'hey stranger' from a number you deleted"
+    ],
+    "her": [
+     "the guy from saturday texting 'last night was fun'"
+    ],
+    "college": [
+     "me replying to the guy from the party who 'had the best time'"
+    ]
+   }
+  },
+  {
+   "id": "suspended.2",
+   "slug": "suspended",
+   "line": "Now you coming back trying to remain friends.",
+   "t": 16.37,
+   "t_end": 18.45,
+   "hit": 16.417,
+   "window": [
+    13.42,
+    19.95
+   ],
+   "explicit": true,
+   "note": "the ex who comes back asking to be friends",
+   "sync": {
+    "words": 8,
+    "median_ms": 23,
+    "first_word_ms": 7,
+    "lines": [
+     5
+    ]
+   },
+   "setups": {
+    "date": [
+     "he blocked me in march and just liked my story",
+     "my ex after he saw me glowing at the party"
+    ],
+    "her": [
+     "the 'i hope we can still be friends' text two months later"
+    ]
+   }
+  },
+  {
+   "id": "suspended.3",
+   "slug": "suspended",
+   "line": "Not gonna write me when you wake up tomorrow. It's all a game.",
+   "t": 33.05,
+   "t_end": 35.99,
+   "hit": 33.083,
+   "window": [
+    30.08,
+    37.49
+   ],
+   "explicit": false,
+   "note": "you won't text me tomorrow: it's all a game",
+   "sync": {
+    "words": 13,
+    "median_ms": 18,
+    "first_word_ms": -7,
+    "lines": [
+     14,
+     15
+    ]
+   },
+   "setups": {
+    "date": [
+     "him at 1am: you're different\nme, who knows better:",
+     "he said 'text me when you get home' and i already know how this ends"
+    ],
+    "her": [
+     "the 2am 'i miss you' he'll pretend he never sent"
+    ]
+   }
+  },
+  {
+   "id": "suspended.4",
+   "slug": "suspended",
+   "line": "Youre socially inept, you never learned to take a hint",
+   "t": 70.27,
+   "t_end": 73.2,
+   "hit": 70.322,
+   "window": [
+    67.32,
+    74.7
+   ],
+   "explicit": true,
+   "note": "you never learned to take a hint",
+   "sync": {
+    "words": 10,
+    "median_ms": 19,
+    "first_word_ms": 12,
+    "lines": [
+     35,
+     36,
+     37
+    ]
+   },
+   "setups": {
+    "her": [
+     "i replied 'haha' six times and he's still going",
+     "the guy who keeps asking for my number after i said i have a boyfriend (i don't)"
+    ],
+    "college": [
+     "my roommate's boyfriend who's been on our couch since september"
+    ],
+    "date": [
+     "left him on read three times and he just double texted 'hello??'"
+    ]
+   }
+  },
+  {
+   "id": "talk.1",
+   "slug": "talk",
+   "line": "Yeah I'm talkin', but I'm not afraid to rap Talk so much they call me mr yap,",
+   "t": 102.65,
+   "t_end": 106.63,
+   "hit": 102.708,
+   "window": [
+    99.71,
+    108.13
+   ],
+   "explicit": false,
+   "note": "talks so much they call him mr yap",
+   "sync": {
+    "words": 17,
+    "median_ms": 18,
+    "first_word_ms": 18,
+    "lines": [
+     25,
+     26
+    ]
+   },
+   "setups": {
+    "her": [
+     "me at brunch giving a 40 minute update on a man i met twice",
+     "my friends after i said 'okay quick story'"
+    ],
+    "college": [
+     "me in office hours when the professor asks one question"
+    ],
+    "him": [
+     "me telling the story of my slam for the tenth time"
+    ]
+   }
+  },
+  {
+   "id": "talk.2",
+   "slug": "talk",
+   "line": "talk to her it feels just like a trap",
+   "t": 106.63,
+   "t_end": 108.99,
+   "hit": 106.661,
+   "window": [
+    103.66,
+    110.49
+   ],
+   "explicit": false,
+   "note": "talking to her feels like walking into a trap",
+   "sync": {
+    "words": 9,
+    "median_ms": 16,
+    "first_word_ms": -9,
+    "lines": [
+     27
+    ]
+   },
+   "setups": {
+    "him": [
+     "she asked 'what are we' at 1am",
+     "she said 'do whatever you want' and i know better"
+    ],
+    "date": [
+     "him after i texted 'we need to have a conversation'"
+    ]
+   }
+  },
+  {
+   "id": "wont-be-the-same-again.1",
+   "slug": "wont-be-the-same-again",
+   "line": "Yeah you won't catch me in my feels. Yeah, this shit won't be the same again.",
+   "t": 44.73,
+   "t_end": 48.35,
+   "hit": 44.751,
+   "window": [
+    41.75,
+    49.85
+   ],
+   "explicit": true,
+   "note": "moved on and not looking back: this won't be the same again",
+   "sync": {
+    "words": 16,
+    "median_ms": 32,
+    "first_word_ms": -19,
+    "lines": [
+     1,
+     2
+    ]
+   },
+   "setups": {
+    "her": [
+     "new hair, new playlist, blocked his number",
+     "i'm in my villain era and the bangs are not up for discussion"
+    ],
+    "date": [
+     "pov: you finally deleted his number and stopped checking his story",
+     "after the breakup i'm moving different"
+    ],
+    "him": [
+     "she left and i got new bearings"
+    ]
+   }
+  },
+  {
+   "id": "wont-be-the-same-again.2",
+   "slug": "wont-be-the-same-again",
+   "line": "I'm too busy rhyming too busy rizzing,",
+   "t": 112.49,
+   "t_end": 114.45,
+   "hit": 112.483,
+   "window": [
+    109.48,
+    115.95
+   ],
+   "explicit": true,
+   "note": "too busy rhyming and flirting for anything else",
+   "sync": {
+    "words": 7,
+    "median_ms": 8,
+    "first_word_ms": -47,
+    "lines": [
+     37
+    ]
+   },
+   "setups": {
+    "him": [
+     "my mom asking why my grades dropped",
+     "the boys asking why i haven't been to the park all week"
+    ],
+    "college": [
+     "my advisor asking why i dropped to 12 credits"
+    ]
+   }
+  },
+  {
+   "id": "wont-be-the-same-again.3",
+   "slug": "wont-be-the-same-again",
+   "line": "I seen the hinge, aw fuck that made me cringe,",
+   "t": 130.75,
+   "t_end": 133.39,
+   "hit": 130.879,
+   "window": [
+    127.88,
+    134.89
+   ],
+   "explicit": true,
+   "note": "saw the dating-app profile and cringed",
+   "sync": {
+    "words": 10,
+    "median_ms": 26,
+    "first_word_ms": 89,
+    "lines": [
+     46
+    ]
+   },
+   "setups": {
+    "date": [
+     "his dating profile prompt: 'looking for my partner in crime'",
+     "found out he's on the apps while he's 'not ready for a relationship'"
+    ],
+    "her": [
+     "my friend made me look at my ex's new dating profile"
+    ],
+    "him": [
+     "my homie's dating profile is all fish pics"
+    ]
+   }
+  },
+  {
+   "id": "wont-be-the-same-again.4",
+   "slug": "wont-be-the-same-again",
+   "line": "can't even listen to my thoughts anymore.",
+   "t": 83.11,
+   "t_end": 85.53,
+   "hit": 83.087,
+   "window": [
+    80.09,
+    87.03
+   ],
+   "explicit": true,
+   "note": "so loud in your head you can't hear yourself think",
+   "sync": {
+    "words": 7,
+    "median_ms": 54,
+    "first_word_ms": -63,
+    "lines": [
+     20
+    ]
+   },
+   "setups": {
+    "her": [
+     "3am and my brain is replaying something i said in class",
+     "me trying to sleep after one coffee at 6pm"
+    ],
+    "college": [
+     "2am in finals week, four tabs open and the room next door is having a party"
+    ]
+   }
+  }
+ ]
+}

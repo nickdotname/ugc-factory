@@ -25,8 +25,8 @@ Back to [[README]]. Source of truth: `accounts.yaml` (channels) and `campaigns/*
 | @algorithm.races ("Algorithm Races", no Page: Unified login, token `IG_TOKEN_2`) | races_ig | algo_races | race (sorting algorithms on the same shuffled numbers; search algorithms through one maze); race2, cs; fight (algorithms fight for one arena; live 2026-12-20, 1 a day) | 3 | 12–23 |
 | @8bit.tests ("8-Bit Tests", no Page, token `IG_TOKEN_3`) | tests8_ig | pixel_tests | tests8 (play-along pixel tests: pause when it fits, follow the gem, watch the order, count the fireworks, early or late); oddone; kickgame (pause on the kick, paused target 2026-12-20) | 3 | 12–23 |
 | @moth.ate.my.notes (no Page, token `IG_TOKEN_4`) | notes_ig | notes_app | notes (one thought on a gradient, like an Instagram text post; no song label on the card) | 2 | 12–23 |
-| @crying.in.trader.joes (no Page, token `IG_TOKEN_6`) | her_ig | notes_her | notes_her (one thought on a gradient in a girl's voice; bank studio/notes/her.txt) | 2 | 12–23 |
-| @grip.tape.thoughts (no Page, token `IG_TOKEN_5`) | him_ig | notes_him | notes_him (one thought on a gradient in a skater guy's voice; bank studio/notes/him.txt) | 2 | 12–23 |
+| @crying.in.trader.joes (no Page, token `IG_TOKEN_6`) | her_ig | notes_her | notes_her (one thought on a gradient in a girl's voice; bank studio/notes/her.txt); punch_her (the song as the punchline, paused target 2026-12-21) | 2 | 12–23 |
+| @grip.tape.thoughts (no Page, token `IG_TOKEN_5`) | him_ig | notes_him | notes_him (one thought on a gradient in a skater guy's voice; bank studio/notes/him.txt); punch_him (the song as the punchline, paused target 2026-12-21) | 2 | 12–23 |
 
 **closequarters memes** (when un-paused): the six songs share one clip pool, so a clip's 21-day cooldown is kept across every song and every account version (`Selector.select_batch_multi(visual_pools=...)`); Instagram and TikTok each get their own clip (`variation.per_account`), and with `repeats: false` an empty slot beats a repeat.
 
@@ -68,11 +68,11 @@ Each campaign's `brand/profile.jpg` is the account picture; the dashboard shows 
 ## Added 2026-11-25 (own tokens from connect.closequarters.vip, Business login; never expire)
 - @rubberhose.radio: toon_edits (toon), IG_TOKEN_7
 - @zoom.into.art: museum_zoom (zoom), IG_TOKEN_8
-- @situationship.notes: notes_date (notes_date), IG_TOKEN_9
+- @situationship.notes: notes_date (notes_date; + punch_date, the song as the punchline, paused target 2026-12-21), IG_TOKEN_9
 - @what.if.town: lowpoly_stories (lowpoly 2 a day + planet 1 a day since 2026-12-15), IG_TOKEN_11. Niche since 2026-12-06: music-industry "what if" stories (making and Paused target since 2026-12-19: `lyricworld` (lyrics built into the blox town; also paused on close__quarters) until Dylan has seen the sample.
   marketing music: streaming pay, mixes, gear, labels, the algorithm) for musicians, producers and fans; tags
   #producerlife #musicproducer #indieartist #musicindustry #whatif
-- @dining.hall.philosopher: notes_college (notes_college), IG_TOKEN_10
+- @dining.hall.philosopher: notes_college (notes_college; + punch_college, paused target 2026-12-21), IG_TOKEN_10
 New accounts post 2 a day for their first week. situationship.notes is **paused** since 2026-11-27 (its bank overlapped
 crying.in.trader.joes and carried the recommendation-guideline risk; the clean lines moved to the other banks).
 
