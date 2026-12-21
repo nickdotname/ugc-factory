@@ -18,7 +18,7 @@ def _load(name, *path):
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 
 
-def test_wired_paused_on_the_page():
+def test_wired_live_on_the_page():
     n = _rd('studio', 'nightly.py')
     for st in STYLES:
         assert "VISUAL['%s'] = '%s_video.py'" % (st, st) in n
@@ -34,7 +34,7 @@ def test_wired_paused_on_the_page():
     yaml = pytest.importorskip('yaml')
     t = [x for x in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if x.get('style') in STYLES]
     assert sorted(x['style'] for x in t) == sorted(STYLES)
-    for x in t: assert x['campaign'] == 'psy_station' and x['paused'] is True and x['per_night'] == 1
+    for x in t: assert x['campaign'] == 'psy_station' and not x.get('paused') and x['per_night'] == 1
     assert [x for x in t if x['style'] == 'spirit'][0]['join'] >= 90
 
 
@@ -124,3 +124,10 @@ def test_caption_banks(style):
         hook, credit = b.split('\n')[:2]
         assert credit.startswith('🎧 {name} – @close__quarters')
         assert not re.search(r'\b(comment|tag|follow|link in bio|save|like)\b', b, re.I), b
+
+
+def test_duo_names():
+    """Dylan 2026-12-20: Red is Dylan, Blue is Nick; the lines call them by those names, never by colour."""
+    src = _rd('studio', 'spirit', 'scripts.py')
+    assert not re.search(r"'[^'\n]*\b(Red|Blue)\b[^'\n]*'", src.split('\n', 3)[-1])
+    assert 'Dylan' in src and 'Nick' in src
