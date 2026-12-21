@@ -579,12 +579,204 @@ SCRIPTS = {
         ('RED', 'When?', 'wow'),
         ('SPIRIT', '...Every time.', 'calm'),
     ]),
+    # ---- the trips (2026-12-21, Dylan: "vary the spirit conversations even more so something crazy happens at first"): an
+    # impossible thing is already happening when the video starts, nobody explains it, and it IS the question. Plain talk, jokes,
+    # few names. acts: [(first line, place or None for the post's own place, pose)]; events: [(first line, last line, what happens)]
+    # (spirit.html EVENTS); insert: [(line, drawing)] (studio/paint/inserts.py).
+    'upside': dict(title='Which Way Up', depth='trip', turn=9, acts=[(0, None, 'sit'), (5, 'space', 'float'), (10, 'doors', 'stand'), (13, None, 'sit')],
+                   events=[(0, 2, 'flip'), (14, 14, 'flop')], insert=[(5, 'globe')], lines=[
+        ('BLUE', 'Dylan. Why are we upside down?', 'wow'),
+        ('RED', "I don't know. My hat is holding on better than I am.", 'wow'),
+        ('SPIRIT', "You're not upside down. You just lost the floor.", 'smirk'),
+        ('BLUE', "Okay. Good. We're the right way up again.", 'calm'),
+        ('SPIRIT', 'The right way according to what?', 'think'),
+        ('SPIRIT', "Right now, someone on the other side of the planet is standing with their feet pointing at yours. Which one of you is upside down?", 'smirk'),
+        ('RED', 'Neither. Down is just toward the middle of the Earth.', 'think'),
+        ('SPIRIT', 'And out here? With no Earth under you?', 'think'),
+        ('BLUE', '...There is no down.', 'wow'),
+        ('SPIRIT', 'So the thing you were most sure of this morning was a local habit.', 'calm'),
+        ('RED', 'Fine. But some things are just real. Colour. Time. Me.', 'think'),
+        ('SPIRIT', 'Colour is how your brain sorts light. Now depends on how fast you are moving. So. Do the last one.', 'smirk'),
+        ('RED', "...I'm the one standing here.", 'think'),
+        ('SPIRIT', 'Standing. Which way up?', 'smirk'),
+        ('BLUE', "Dylan. It's happening again.", 'wow'),
+    ]),
+    'copies': dict(title='The Main One', depth='trip', turn=9, acts=[(0, None, 'stand'), (3, None, 'sit'), (6, 'doors', 'stand'), (10, 'space', 'float'), (13, None, 'stand')],
+                   events=[(0, 2, 'copies'), (14, 15, 'copies')], insert=[(5, 'branch')], lines=[
+        ('RED', 'Nick. Why are there hundreds of us?', 'wow'),
+        ('BLUE', 'Which Nick are you talking to?', 'wow'),
+        ('SPIRIT', 'Every one of them just said that.', 'smirk'),
+        ('BLUE', 'Where did they go?', 'think'),
+        ('SPIRIT', "Nowhere. You just stopped being able to see them. Some physicists think that's all that ever happens.", 'think'),
+        ('RED', 'Many worlds. Hugh Everett, 1957. Everything that can happen at the smallest scale does. The world keeps branching.', 'think'),
+        ('BLUE', "So there's one where I stayed home tonight.", 'think'),
+        ('SPIRIT', "If Everett was right. One where you two never met. One where he's asking, and you're the one who's scared.", 'calm'),
+        ('BLUE', '...Do they feel as real as me?', 'sad'),
+        ('SPIRIT', "Every one of them thinks he's the main one.", 'calm'),
+        ('RED', 'Then why am I this one?', 'think'),
+        ('SPIRIT', 'Say that slowly. Which one would be the wrong one to be?', 'think'),
+        ('RED', '...None of them. They all ask it.', 'wow'),
+        ('BLUE', 'So right now, somewhere, hundreds of us just went quiet at the same time.', 'wow'),
+        ('SPIRIT', '...Not all of them. One of you is about to wave.', 'smirk'),
+        ('RED', 'Nobody move.', 'wow'),
+    ]),
+    'necks': dict(title='Behind My Eyes', depth='trip', turn=10, acts=[(0, None, 'sit'), (5, 'cave', 'stand'), (9, 'space', 'float'), (12, None, 'sit')],
+                  events=[(0, 3, 'heads'), (14, 14, 'heads')], insert=[(8, 'hand')], lines=[
+        ('BLUE', 'Dylan, why is your neck three feet long?', 'wow'),
+        ('RED', 'You should see yours.', 'wow'),
+        ('SPIRIT', 'Interesting. Where are you two right now? Up there, or down there?', 'smirk'),
+        ('RED', 'Up here. Behind my eyes.', 'think'),
+        ('SPIRIT', 'Why there?', 'think'),
+        ('BLUE', "Because that's where the brain is.", 'calm'),
+        ('SPIRIT', "Your brain can't feel itself. If nobody had told you, you'd never know it was there. Aristotle thought it was for cooling the blood.", 'smirk'),
+        ('RED', 'So I only feel like I live in my head because my eyes are there?', 'wow'),
+        ('SPIRIT', "They hid people's real hand, and stroked a rubber one in front of them. In a few minutes the rubber hand felt like theirs.", 'calm'),
+        ('BLUE', 'So my whole body is a guess.', 'wow'),
+        ('SPIRIT', 'A guess your brain makes all day, and never mentions.', 'calm'),
+        ('RED', 'Then where am I really?', 'think'),
+        ('SPIRIT', 'Look for it. Right now. The one who is looking.', 'think'),
+        ('BLUE', '...I keep finding the looking. I never find the one.', 'think'),
+        ('SPIRIT', '...Keep the neck. It suits you.', 'smirk'),
+    ]),
+    'falling': dict(title='Jump', depth='trip', turn=8, acts=[(0, None, 'sit'), (6, 'lake', 'stand'), (10, 'desert', 'sit'), (14, None, 'sit')],
+                    events=[(0, 1, 'drop'), (15, 15, 'drop')], insert=[(8, 'dominos')], lines=[
+        ('RED', 'Nick, did we jump, or were we pushed?', 'wow'),
+        ('BLUE', 'Does it matter right now?', 'wow'),
+        ('SPIRIT', "It's the only thing that matters.", 'calm'),
+        ('RED', 'I jumped. I remember deciding to.', 'think'),
+        ('SPIRIT', 'Why did you decide to?', 'think'),
+        ('RED', 'Because I wanted to.', 'calm'),
+        ('SPIRIT', 'Did you pick the wanting?', 'smirk'),
+        ('RED', '...No. It was just there.', 'wow'),
+        ('SPIRIT', "Everything you ever chose, you chose because of something you didn't.", 'calm'),
+        ('BLUE', "What about quantum randomness? That's not decided.", 'think'),
+        ('SPIRIT', 'Then you were pushed by dice. Is that more free?', 'smirk'),
+        ('BLUE', "So nobody's ever to blame for anything?", 'sad'),
+        ('SPIRIT', 'Or maybe choosing is just what being pushed feels like from the inside. People have fought over that for two thousand years.', 'think'),
+        ('BLUE', 'Who won?', 'think'),
+        ('RED', 'I still think I jumped.', 'think'),
+        ('SPIRIT', '...Then do it again. Differently.', 'calm'),
+    ]),
+    'lines': dict(title='What It Is Written In', depth='trip', turn=8, acts=[(0, None, 'stand'), (5, None, 'sit'), (9, 'space', 'float'), (14, None, 'stand')],
+                  events=[(0, 2, 'wire'), (15, 15, 'wire')], insert=[(11, 'flatland')], lines=[
+        ('RED', 'Nick. Why did the whole world just turn into lines?', 'wow'),
+        ('BLUE', '...Dylan, I can see through you.', 'wow'),
+        ('SPIRIT', "Sorry. You weren't meant to see that yet.", 'smirk'),
+        ('RED', 'See what?', 'wow'),
+        ('SPIRIT', "What it's written in.", 'calm'),
+        ('SPIRIT', "Take an electron. It has a charge, a mass, a spin. Three numbers. Take those away. What's left?", 'think'),
+        ('BLUE', 'The actual thing. The stuff.', 'think'),
+        ('RED', 'What stuff?', 'think'),
+        ('SPIRIT', 'Physics has never described the stuff. Only the numbers.', 'calm'),
+        ('RED', "So maybe there isn't any. Maybe we're not described by numbers. We're made of them.", 'wow'),
+        ('BLUE', 'Then what are we a picture of?', 'think'),
+        ('SPIRIT', 'Push a ball through a flat world. The flat people see a dot. It grows into a circle. It shrinks. It vanishes. They would call that a life.', 'think'),
+        ('BLUE', "...What's passing through us?", 'wow'),
+        ('SPIRIT', "You're asking from the flat side.", 'calm'),
+        ('RED', 'Can we see the lines again?', 'think'),
+        ('SPIRIT', '...They never went away. You just stopped noticing.', 'smirk'),
+    ]),
+    'behind': dict(title="Don't Turn Around", depth='trip', turn=9, acts=[(0, 'forest', 'stand'), (3, None, 'sit'), (8, 'rooftop', 'stand'), (13, 'doors', 'stand')],
+                   events=[(0, 2, 'behind'), (15, 16, 'behind')], insert=[(8, 'moon')], lines=[
+        ('BLUE', 'Dylan. Do not turn around.', 'wow'),
+        ('RED', "Why? What's behind me?", 'wow'),
+        ('SPIRIT', "Good question. What is behind you, when nobody's looking?", 'smirk'),
+        ('RED', 'The same thing as when I am looking.', 'think'),
+        ('SPIRIT', "You're sure?", 'smirk'),
+        ('RED', 'Nick can check.', 'calm'),
+        ('SPIRIT', "And who's checking behind Nick?", 'smirk'),
+        ('BLUE', "...I don't love that.", 'sad'),
+        ('RED', 'Einstein hated this. He once asked a friend if he really believed the moon is only there when you look at it.', 'think'),
+        ('SPIRIT', 'For very small things, the experiments keep giving a strange answer. Before you measure, there may be no fact to find.', 'calm'),
+        ('BLUE', "That's atoms. I'm not an atom.", 'think'),
+        ('SPIRIT', 'What are you made of?', 'smirk'),
+        ('BLUE', '...Right.', 'sad'),
+        ('RED', "So is the world there when I'm not looking?", 'think'),
+        ('SPIRIT', 'Turn around and check.', 'calm'),
+        ('RED', "That's looking.", 'wow'),
+        ('SPIRIT', "...Yes. That's the problem.", 'smirk'),
+    ]),
+    'thumb': dict(title='Rent', depth='trip', turn=7, acts=[(0, None, 'sit'), (4, 'forest', 'stand'), (9, 'rooftop', 'sit'), (12, 'space', 'float'), (14, None, 'sit')],
+                  events=[(0, 3, 'tiny'), (14, 15, 'tiny')], insert=[(4, 'cells')], lines=[
+        ('RED', 'Nick, why are we standing on its face?', 'wow'),
+        ('BLUE', 'Why are we the size of a thumb?', 'wow'),
+        ('SPIRIT', 'Hold still. You tickle.', 'smile'),
+        ('RED', "Do you even know we're here?", 'think'),
+        ('SPIRIT', 'Do you know yours? There are about thirty trillion cells in you. Not one of them knows your name.', 'calm'),
+        ('BLUE', "They're cells. They don't know anything.", 'think'),
+        ('SPIRIT', "Each one just follows its little rules. And somehow, all together, they're worried about rent.", 'smirk'),
+        ('RED', 'So where does the me start? At how many cells?', 'wow'),
+        ('SPIRIT', 'Nobody can tell you the number.', 'calm'),
+        ('BLUE', "What if it keeps going? What if we're the cells?", 'wow'),
+        ('SPIRIT', 'Eight billion of you. Passing messages all day. Following little rules.', 'think'),
+        ('RED', "...And something's awake up there that none of us can see.", 'wow'),
+        ('SPIRIT', 'Would you know?', 'calm'),
+        ('BLUE', "No. The cells don't.", 'think'),
+        ('RED', 'What would it be thinking about?', 'think'),
+        ('SPIRIT', '...Rent, probably.', 'smirk'),
+    ]),
+    # down the rabbit hole (after Lewis Carroll, 1865) and two sizes of wrong (after Jonathan Swift, 1726): public domain books, our own pictures and words
+    'rabbit': dict(title='Still Falling', depth='trip', turn=6, acts=[(0, 'hole', 'fall'), (9, 'table', 'stand'), (15, 'hole', 'fall')], events=[], insert=[(6, 'orbit')], lines=[
+        ('BLUE', 'Dylan, how long have we been falling?', 'wow'),
+        ('RED', 'I stopped screaming an hour ago. I got bored.', 'calm'),
+        ('SPIRIT', 'Most people do.', 'smirk'),
+        ('BLUE', 'Is there a bottom?', 'think'),
+        ('SPIRIT', 'Why do you want one?', 'smirk'),
+        ('BLUE', 'So I know it ends.', 'sad'),
+        ('SPIRIT', 'The Earth has been falling around the sun for four and a half billion years. Nobody on it screams.', 'calm'),
+        ('RED', "...We're always falling?", 'wow'),
+        ('SPIRIT', 'Always. You only call it falling when you can see the ground coming.', 'calm'),
+        ('RED', 'Okay. We landed. Why is that teacup the size of a house?', 'wow'),
+        ('SPIRIT', 'Is the cup big, or are you small?', 'smirk'),
+        ('BLUE', 'How would we even tell?', 'think'),
+        ('SPIRIT', "You'd need one thing that didn't change. Have you got one?", 'think'),
+        ('BLUE', 'I knew who I was this morning. I think I have changed a few times since then.', 'sad'),
+        ('SPIRIT', '...Then who is it that keeps falling?', 'smirk'),
+        ('RED', 'Nick, how long have we been falling?', 'wow'),
+    ]),
+    'giants': dict(title='The Right Size', depth='trip', turn=6, acts=[(0, 'lilliput', 'stand'), (7, 'table', 'stand'), (11, 'space', 'float'), (14, 'lilliput', 'stand')], events=[], insert=[(11, 'scales')], lines=[
+        ('RED', 'Nick, why is there a town around our feet?', 'wow'),
+        ('BLUE', "Don't move. They're tying your shoe to a church.", 'wow'),
+        ('SPIRIT', "They've had three meetings about you. They think you're weather.", 'smirk'),
+        ('RED', "We're not weather! We're people!", 'wow'),
+        ('SPIRIT', "That's what they've been shouting at you.", 'calm'),
+        ('BLUE', "...They're talking to us?", 'wow'),
+        ('SPIRIT', "The whole time. You're just too big and too slow to hear it.", 'calm'),
+        ('RED', 'Okay, now everything is huge. Is something moving up there?', 'wow'),
+        ('BLUE', "Hey! Down here! ...It can't hear us.", 'wow'),
+        ('SPIRIT', "To it, you're a noise near the teacup.", 'smirk'),
+        ('RED', 'So is anybody the right size?', 'think'),
+        ('SPIRIT', 'Go down, and there are whole worlds in a drop of water. Go up, and your galaxy is a dot. Who is standing in the middle?', 'think'),
+        ('BLUE', 'Us?', 'think'),
+        ('SPIRIT', "Everyone who ever looked has said that.", 'smirk'),
+        ('RED', 'What if something small is trying to talk to us right now?', 'think'),
+        ('BLUE', '...Dylan. Lift your foot.', 'wow'),
+    ]),
+    'stopped': dict(title='Between Two Words', depth='trip', turn=6, acts=[(0, None, 'stand'), (4, None, 'sit'), (8, 'space', 'float'), (12, 'doors', 'stand'), (15, None, 'stand')],
+                    events=[(0, 1, 'frozen'), (15, 15, 'frozen')], insert=[(12, 'pages')], lines=[
+        ('BLUE', 'Dylan, why did everything stop?', 'wow'),
+        ('RED', "Even the air stopped. It's just us.", 'wow'),
+        ('SPIRIT', 'Why are you two looking at me like that?', 'think'),
+        ('BLUE', 'You froze. Everything froze. For like five seconds.', 'wow'),
+        ('SPIRIT', "Did it? I didn't notice anything.", 'think'),
+        ('RED', 'How could you not notice?', 'wow'),
+        ('SPIRIT', 'What would I notice it with?', 'calm'),
+        ('BLUE', '...Oh no.', 'sad'),
+        ('SPIRIT', 'If the whole universe stopped for a billion years and then carried on, no clock would know. No memory would know.', 'calm'),
+        ('RED', 'So it could have happened. Just now.', 'wow'),
+        ('SPIRIT', '...It could be happening between every two words I say.', 'smirk'),
+        ('BLUE', 'Then what is time even doing?', 'think'),
+        ('SPIRIT', "Maybe nothing. Some physicists think it's all already there. Yesterday, tonight, your last day. Like pages in a book.", 'think'),
+        ('RED', "Then why does it feel like it's moving?", 'think'),
+        ('SPIRIT', 'Nobody knows.', 'calm'),
+        ('BLUE', '...Dylan. It stopped again.', 'wow'),
+    ]),
 }
 
 # How often each script is drawn (spirit_video.py: K.pick('script', ..., weights=weights())). Dylan 2026-12-21: "make the
 # psychedelic videos trippier, subject matters about existence etc. ... big heavy questions off the bat": the deep ones
 # (the big questions and the Math is God five) come up four times as often as the older light ones, which stay in.
-DEPTH_WEIGHT = {'deep': 4, 'light': 1}
+DEPTH_WEIGHT = {'trip': 10, 'deep': 4, 'light': 1}
 
 
 def weights(keys=None):
@@ -614,6 +806,11 @@ PLACE_WORDS = {
     'lake':    dict(seat='dock', place='lake', in_place='over this lake', in_here='out here', flood='the lake. Again'),
     'cave':    dict(seat='rock', place='cave', in_place='in this cave', in_here='in here', flood='the whole cave'),
     'beach':   dict(seat='log', place='beach', in_place='on this beach', in_here='out here', flood='the ocean'),
+    'space':   dict(seat='rock', place='sky', in_place='out here', in_here='out here', flood='the stars'),
+    'hole':    dict(seat='armchair', place='hole', in_place='down this hole', in_here='down here', flood='the whole hole'),
+    'table':   dict(seat='coin', place='table', in_place='on this table', in_here='up here', flood='the saucer'),
+    'lilliput': dict(seat='hill', place='town', in_place='in this town', in_here='out here', flood='the whole town'),
+    'doors':   dict(seat='rock', place='field', in_place='in this field', in_here='out here', flood='the whole field'),
 }
 TOKENS = ('me', 'bits', 'seat', 'place', 'in_place', 'in_here', 'flood')
 
@@ -642,3 +839,43 @@ def chunks(words, max_chars=30, max_words=6):
         if out and len(cur) <= 1 and len(' '.join(x[0] for x in out[-1] + cur)) <= max_chars + 8: out[-1] += cur
         else: out.append(cur)
     return [(' '.join(x[0] for x in c), c[0][1], c[-1][2]) for c in out]
+
+
+# ------------------------------------------------------------ staging (2026-12-21, after studying the reference account reel by reel)
+# Every episode is filmed in acts: the talk goes on, the place under it changes. The trips say where and how themselves; the others get
+# it from here: an impossible opening that fits the subject, a drawing over the longest explanation, and three or four places.
+OPENERS = dict(computable='wire', prediction='eye', emergence='tiny', number='wire', hard='heads', simulation='wire', boltzmann='frozen', freewill='drop',
+               teleporter='copies', nothing='eye', selfmodel='heads', observer='behind', machine='eye', replay='frozen', meaning='drop',
+               mathgod='flip', valve='eye', precision='flip', coldgod='behind', prophet='behind')
+DRAWINGS = dict(computable='sentence', prediction='guess', emergence='life', number='flatland', hard='eyes', simulation='nest', boltzmann='pages', freewill='dominos',
+                teleporter='teleport', nothing='nothing', selfmodel='hand', observer='eyes', machine='nest', replay='loop', meaning='loop',
+                mathgod='flatland', valve='guess', precision='guess', coldgod='eyes', prophet='sentence')
+ALL_PLACES = ('room', 'forest', 'desert', 'rooftop', 'lake', 'cave', 'beach', 'space', 'doors', 'hole', 'table', 'lilliput')
+
+
+def stage(key, place, rng):
+    """-> (acts [(first line, place, pose)], events [(first line, last line, kind)], inserts [(line, drawing)]) for a script."""
+    sc = SCRIPTS[key]; n = len(sc['lines'])
+    if sc.get('acts'):
+        acts = [(k, p or place, pose) for k, p, pose in sc['acts']]; own = [p for _k, p, _q in sc['acts']]
+        acts = [(k, ('beach' if place != 'beach' else 'desert') if own[i] == place else p, q) for i, (k, p, q) in enumerate(acts)]      # an act meant to be elsewhere is elsewhere
+        return acts, list(sc.get('events') or []), list(sc.get('insert') or [])
+    room_only = '{seat}' in ' '.join(t for _w, t, _m in sc['lines'])          # a line that points at the seat: they are sitting on it
+    others = [p for p in ALL_PLACES if p != place and p != 'room']; rng.shuffle(others)
+    cuts = sorted({max(3, round(n * .3)), sc['turn'] if 5 < sc['turn'] < n - 4 else round(n * .58), n - 3})
+    acts = [(0, place, 'sit')]
+    for i, k in enumerate(cuts):
+        p = place if i == len(cuts) - 1 else others[i % len(others)]
+        acts.append((k, p, 'float' if p == 'space' else 'fall' if p == 'hole' else 'sit' if room_only else ('sit', 'stand')[rng.random() < .5]))
+    longest = max(range(2, n - 2), key=lambda k: len(sc['lines'][k][1].split()))
+    d = DRAWINGS.get(key)
+    return acts, [(0, 0, OPENERS.get(key) or rng.choice(['flip', 'tiny', 'behind', 'eye', 'heads']))], [(longest, d)] if d else []
+
+
+def fill_acts(script, being, acts):
+    """The script with every line's tokens filled for the place it is said in."""
+    out = []
+    for i, (w, t, m) in enumerate(script['lines']):
+        pl = [p for k, p, _q in acts if k <= i][-1]
+        out.append((w, t.format(**dict(BEING_WORDS.get(being, BEING_WORDS['face']), **PLACE_WORDS[pl])), m))
+    return dict(script, lines=out)

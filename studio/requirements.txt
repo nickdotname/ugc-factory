@@ -14,3 +14,5 @@ onnxruntime      # studio/salient.py: U²-Netp subject masks for ascii.cinema.tt
 # torch's default Linux wheel is the multi-GB CUDA build, so .github/workflows/studio.yml installs the CPU wheel and
 # kokoro only on nights that render the low-poly page, and caches the model (~/.cache/huggingface) by kokoro version.
 cairocffi>=1.6        # studio/csviz (algorithm.races `cs`): vector drawing
+fonttools             # studio/paint/film.py: the page fonts (woff2) opened by Pillow for the painted episodes' subtitles
+brotli

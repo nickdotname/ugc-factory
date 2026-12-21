@@ -9,7 +9,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / 'kit'))
 
-DEFAULTS = dict(dur=60.0, lines=[], shots=[], title='', credit='', end=0.0, hue='jade', paper='teal', seed=1, lead='red', being='face', place='room')
+DEFAULTS = dict(dur=60.0, lines=[], shots=[], title='', credit='', end=0.0, hue='jade', paper='teal', seed=1, lead='red', being='face', place='room',
+                off=0.0, total=0.0, pose='sit', events=[], painted=False)
 MARK = '/*@@SIMS_KIT@@*/'
 
 

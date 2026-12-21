@@ -75,12 +75,14 @@ def test_cut_list():
     s = S.SCRIPTS['ficus']
     lines, end, dur = v.plan(s, lambda k: (v.estimate(S.spoken(s['lines'][k][1])), []))
     sh = v.shots(lines, s['turn'], end)
-    assert sh[0] == dict(t0=0.0, name='wide', push=0.06) and sh[-1]['name'] == 'end' and sh[-1]['t0'] == end
+    assert sh[0]['t0'] == 0.0 and sh[-1]['name'] == 'end' and sh[-1]['t0'] == end
     assert [x['t0'] for x in sh] == sorted(x['t0'] for x in sh)
     turn = lines[s['turn']]
     assert any(x['name'] == 'spiritx' and abs(x['t0'] - (turn['t0'] - .12)) < .01 for x in sh)
     for l in lines:
-        if l['who'] != 'SPIRIT': assert any(x['name'] == l['who'] and x['t0'] <= l['t0'] for x in sh)
+        if l['who'] != 'SPIRIT' and l['k']: assert any(x['name'].startswith(l['who']) and x['t0'] <= l['t0'] for x in sh)
+    gaps = [b['t0'] - a['t0'] for a, b in zip(sh, sh[1:])]
+    assert max(gaps) < 6 and sum(gaps) / len(gaps) < 3.6                      # it keeps moving
 
 
 def test_align_keeps_the_written_words():
@@ -152,7 +154,8 @@ def test_beings_and_places():
         assert len(w) == len(v.PLACES) and all(x > 0 for x in w), b          # any pair can happen
     best = {b: v.PLACES[max(range(len(v.PLACES)), key=lambda i: v.PAIRS[b][i])] for b in v.BEINGS}
     assert best['mushroom'] == 'forest' and best['cactus'] == 'desert' and best['frog'] == 'lake' and best['moon'] in ('rooftop', 'beach', 'desert')
-    assert set(S.PLACE_WORDS) == set(v.PLACES)
+    assert set(S.PLACE_WORDS) == set(S.ALL_PLACES) and set(v.PLACES) < set(S.ALL_PLACES)
+    for p in S.ALL_PLACES: assert re.search(r'^  %s\(\) \{' % p, body('x', 'PLACES'), re.M), p
     for voice, (kokoro, speed) in v.SPIRIT_VOICES.items():
         assert re.match(r'^[ab][fm]_[a-z]+$', kokoro) and 0.8 <= speed <= 1.0
         assert kokoro not in v.VOICES.values()                                 # never one of the duo's voices
@@ -195,7 +198,8 @@ def test_every_script_opens_on_a_question():
         for b in v.BEINGS:
             for p in v.PLACES:
                 first = S.spoken(S.fill(s, b, p)['lines'][0][1])
-                assert first.endswith('?'), (key, first)
+                if s['depth'] == 'trip': assert any(t.rstrip().endswith('?') for _w, t, _m in s['lines'][:3]), key      # mid-crisis first, the question inside three lines
+                else: assert first.endswith('?'), (key, first)
         assert len(s['lines'][0][1].split()) <= 16, key                       # a hook, not a speech
     new = [k for k, s in S.SCRIPTS.items() if s.get('depth') == 'deep' and k not in ('mathgod', 'valve', 'precision', 'coldgod', 'prophet')]
     assert len(new) >= 12
@@ -206,19 +210,18 @@ def test_every_script_opens_on_a_question():
 
 def test_deep_scripts_are_drawn_four_to_one():
     S = _load('spirit_scripts', 'studio', 'spirit', 'scripts.py')
-    assert S.DEPTH_WEIGHT == {'deep': 4, 'light': 1}
+    assert S.DEPTH_WEIGHT == {'trip': 10, 'deep': 4, 'light': 1}
     assert all(s.get('depth') in S.DEPTH_WEIGHT for s in S.SCRIPTS.values())
     for k in ('mathgod', 'valve', 'precision', 'coldgod', 'prophet'): assert S.SCRIPTS[k]['depth'] == 'deep'
     for k in ('ficus', 'gary', 'groupchat', 'moon', 'hats', 'first', 'socks', 'nice', 'time', 'soup'): assert S.SCRIPTS[k]['depth'] == 'light'
     keys = sorted(S.SCRIPTS); w = S.weights(keys)
-    assert all(x == (4 if S.SCRIPTS[k]['depth'] == 'deep' else 1) for k, x in zip(keys, w))
+    assert all(x == S.DEPTH_WEIGHT[S.SCRIPTS[k]['depth']] for k, x in zip(keys, w))
     src = _rd('studio', 'spirit_video.py')
     assert "K.pick('script', sorted(S.SCRIPTS), rng, weights=S.weights())" in src
     import random
     rng = random.Random(7); draws = rng.choices(keys, weights=w, k=20000)
     light = sum(S.SCRIPTS[k]['depth'] == 'light' for k in draws) / len(draws)
-    n_l = sum(1 for s in S.SCRIPTS.values() if s['depth'] == 'light'); n_d = len(S.SCRIPTS) - n_l
-    assert abs(light - n_l / (n_l + 4 * n_d)) < 0.02
+    assert abs(light - sum(x for k, x in zip(keys, w) if S.SCRIPTS[k]['depth'] == 'light') / sum(w)) < 0.02 and light < .08
 
 
 def test_nightly_offers_every_script_with_its_depth():
@@ -238,7 +241,7 @@ def test_nightly_offers_every_script_with_its_depth():
     assert odds['script']['replay'] == 4.0 and odds['script']['ficus'] == 1.0
     assert "if style == 'spirit': menu, odds = spirit_menu(menu, odds)" in src and 'first=not tonight, odds=odds)' in src
     got = [ns['freshen']('spirit', menu, {}, ['mathgod'], {}, random.Random(s), odds=odds)['script'] for s in range(400)]
-    deep = sum(S.SCRIPTS[k]['depth'] == 'deep' for k in got) / len(got)
+    deep = sum(S.SCRIPTS[k]['depth'] != 'light' for k in got) / len(got)
     assert deep > 0.8 and 'mathgod' not in got
 
 
@@ -261,3 +264,30 @@ def test_holo_and_triptake_open_on_a_question():
     assert 1.8 <= q / old <= 2.2
     BAIT = re.compile(r'\b(comment|tag|follow|link in bio|save|like)\b', re.I)
     assert not any(BAIT.search(x) for x in hv.ASKS + [a + ' ' + b for a, b in ns['QUESTIONS']])
+
+
+def test_acts_events_and_drawings():
+    """Dylan 2026-12-21, after the source account was studied reel by reel: something impossible is already happening on frame one,
+    the place keeps changing, a drawing explains the hard line. Everything a script asks for exists in the page or in inserts.py."""
+    import random
+    S = _load('spirit_scripts', 'studio', 'spirit', 'scripts.py'); v = _load('spirit_video', 'studio', 'spirit_video.py')
+    h = _rd('studio', 'animkit', 'skills', 'sims', 'spirit.html'); ins = _rd('studio', 'paint', 'inserts.py'); film = _rd('studio', 'paint', 'film.py')
+    trips = [k for k, s in S.SCRIPTS.items() if s['depth'] == 'trip']
+    assert len(trips) >= 10 and {'rabbit', 'giants'} <= set(trips)
+    for key, s in S.SCRIPTS.items():
+        n = len(s['lines'])
+        for place in v.PLACES:
+            for seed in range(4):
+                acts, events, drawings = S.stage(key, place, random.Random(seed))
+                assert acts[0][0] == 0 and [a[0] for a in acts] == sorted({a[0] for a in acts}) and len(acts) >= 3, (key, acts)
+                assert len({p for _k, p, _q in acts}) >= 2 and all(p in S.ALL_PLACES and q in ('sit', 'stand', 'float', 'fall') for _k, p, q in acts), (key, acts)
+                assert events or acts[0][1] in ('hole', 'lilliput'), key                      # never a quiet start
+                assert all(0 <= a <= b < n and "evAt('%s'" % kind in h or kind == 'frozen' for a, b, kind in events), (key, events)
+                assert all(0 < k < n and re.search(r'^def %s\(k, u, t\)' % d, ins, re.M) for k, d in drawings), (key, drawings)
+                f = S.fill_acts(s, 'moon', acts)
+                lines, end, dur = v.plan(f, lambda k: (v.estimate(S.spoken(f['lines'][k][1])), []))
+                names = {c['name'] for c in v.shots(lines, s['turn'], end, acts, events, random.Random(seed))}
+                assert len(names) >= 8, (key, names)
+                for c in names: assert "nm === '%s'" % c in h or c in ('spirit',), c
+        assert os.path.exists(os.path.join(REPO, 'campaigns', 'psy_station', 'captions', 'spirit-%s.txt' % key)), key
+    assert all("'%s':" % p in film for p in S.ALL_PLACES)
