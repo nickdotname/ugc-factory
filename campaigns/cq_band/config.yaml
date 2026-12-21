@@ -144,8 +144,8 @@ funnel:
   # Posted by the account itself under each reel right after it goes out (Instagram only;
   # Buffer's free plan refuses posts that carry one). Rotates; no asks for likes or tags.
   first_comment:
-    - "{name} is on EDUCATION, our album about college at NYU — out now. save it so it finds you later 🎧"
-    - "EDUCATION is out now — {name} is one of 15. save it, link in bio"
+    - "{name} is on EDUCATION, our album about college at NYU 🎧"
+    - "🎧 {name}, one of the 15 songs on EDUCATION"
   # What each reel's sound is called on Instagram instead of "Original audio".
   audio_name: "{name} – Close Quarters"
   end_card: ""               # the render loops cleanly; a card would break the loop
