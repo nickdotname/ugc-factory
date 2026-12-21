@@ -411,16 +411,16 @@
         {
           "account": "retro_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-376d5ea9-b8a6-427e-9fc9-f1ec362f9699",
           "last_error": null,
           "scheduled_for": "2026-12-22T19:07:08.571428-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
