@@ -14,7 +14,7 @@ its singer muted under the words (voice.mix with the stems). No voice (Kokoro mi
 reachable) = no video (exit 3): the conversation is the format. Snapshots (--snap) time the lines from their length.
 
 Scripts: studio/spirit/scripts.py. Page: studio/animkit/skills/sims/spirit.html on the shared sims kit (build_spirit.py).
-Knobs: script (SUBJECT); being (what the spirit is: face, mushroom, tree, moon, cactus, jelly, frog; Dylan 2026-12-21 "the
+Knobs: script (SUBJECT; drawn deep 4 : light 1 by the script's `depth`, scripts.DEPTH_WEIGHT); being (what the spirit is: face, mushroom, tree, moon, cactus, jelly, frog; Dylan 2026-12-21 "the
 spirit should be different, sometimes a mushroom in the woods"); place (where: room, forest, desert, rooftop, lake, cave,
 beach; drawn with PAIRS so fitting pairs come up more but any pair can); spirit (the being's light colour: its own menu per
 being, HUES); spiritvoice (a Kokoro voice from the being's own short list, BEING_VOICES); paper (the wallpaper, room only);
@@ -137,7 +137,7 @@ def main():
         i = a.index('--snap'); snap = a[i + 1]; a = a[:i] + a[i + 2:]
     song_dir, seed, out = a[0], int(a[1]), os.path.abspath(a[2])
     rng = random.Random(seed * 7919 + 61)
-    key = K.pick('script', sorted(S.SCRIPTS), rng)
+    key = K.pick('script', sorted(S.SCRIPTS), rng, weights=S.weights())        # deep 4 : light 1 (S.DEPTH_WEIGHT)
     being = K.pick('being', list(BEINGS), rng)
     place = K.pick('place', list(PLACES), rng, weights=list(PAIRS.get(being, PAIRS['face'])))
     hue = K.pick('spirit', list(HUES.get(being, HUES['face'])), rng)

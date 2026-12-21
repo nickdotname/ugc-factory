@@ -50,6 +50,7 @@ def test_script_shape(name):
     T = S.TOPICS[name]; beats = T['beats']
     assert 22 <= len(beats) <= 32, (name, len(beats))
     assert beats[0].get('title') and beats[0]['clock'], name                   # the hook, with the day's first time
+    if T['kind'] in ('mind', 'drug'): assert beats[0]['cap'][1].endswith('?'), (name, beats[0]['cap'])   # 2026-12-21: the hook is a heavy question
     assert beats[-1]['scene'] == 'end' and all(b['scene'] != 'end' for b in beats[:-1])
     clocks = [b['clock'] for b in beats if b['clock']]
     assert len(set(clocks)) >= 4, (name, clocks)                               # the story moves through the day

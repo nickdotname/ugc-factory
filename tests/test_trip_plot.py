@@ -43,7 +43,7 @@ def run(monkeypatch, place, per_word, pause):
 
 
 def test_every_place_has_a_peak_and_a_comedown():
-    assert len(PLACES) == 12
+    assert len(PLACES) == 20
     for place in PLACES:
         ts = [b[0] for b in BEATS(place)]
         assert ts == sorted(ts)
@@ -84,6 +84,17 @@ def test_at_the_measured_pace_the_video_keeps_its_length_and_most_lines(monkeypa
     sp, lines, subs = run(monkeypatch, place, 0.38, 0.0)
     assert sp['dur'] == 22.5
     assert len(subs) >= len(BEATS(place)) - 1
+
+
+def test_every_plot_opens_on_a_heavy_question():
+    """Dylan 2026-12-21: "big heavy questions off the bat": the first line of every plot (said at 0.4 s, captioned) is a
+    question, and the drug words stay out of the plots (the game message says what happened; the story never does)."""
+    bad = re.compile(r'\b(dose|mg|tabs?|acid|lsd|dmt|shrooms|mushrooms|buy|dealer|take more|redose)\b', re.I)
+    for key in PLACES:
+        beats = BEATS(key)
+        assert beats[0][0] < 1.0 and beats[0][1] == 'INNER' and beats[0][2].endswith('?'), key
+        assert len(beats[0][2].split()) <= 9, key                 # said inside the sober beat
+        assert not any(bad.search(b[2]) for b in beats), key
 
 
 def test_a_long_comedown_stretches_the_video_not_past_the_cap():
