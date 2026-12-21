@@ -42,16 +42,16 @@
         {
           "account": "petri_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-17bf2bc8-1ac0-4e9b-8ff9-baaa8ea2ab5c",
           "last_error": null,
           "scheduled_for": "2026-12-22T17:28:36.923076-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
