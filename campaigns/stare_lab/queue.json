@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T09:37:18.854293Z",
+  "generated_at": "2026-12-21T11:35:24.586437Z",
   "items": [
     {
       "id": "2267f71f-de6a-44dd-afce-60565981d6d0",
@@ -939,6 +939,186 @@
         "kw": "line"
       },
       "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "426709d3-cae8-4451-a1eb-4d6fb1ada1ce",
+      "scheduled_for": "2026-12-21T16:17:00-05:00",
+      "rendered_at": "2026-12-21T11:35:24.586437Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-21/426709d3-cae8-4451-a1eb-4d6fb1ada1ce.mp4",
+      "caption": "a quiet one. keep the dot in view and let the numbers run out\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "parts": {
+        "hook": "hook_27.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.26,
+        "anchor_y": 0.505,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Epilogue: Dismissal by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 35500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "2fb40c2c-73d5-488d-b7cd-76686015099d",
+      "scheduled_for": "2026-12-21T18:07:00-05:00",
+      "rendered_at": "2026-12-21T11:35:24.586437Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-21/2fb40c2c-73d5-488d-b7cd-76686015099d.mp4",
+      "caption": "the colour around a thing changes the colour you see. not the colour it is\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "parts": {
+        "hook": "hook_16.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.319,
+        "anchor_y": 0.401,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Passage (Waiting) by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 6500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "30682ea0-1a28-4199-9a8e-c723feb5b004",
+      "scheduled_for": "2026-12-21T19:57:00-05:00",
+      "rendered_at": "2026-12-21T11:35:24.586437Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-21/30682ea0-1a28-4199-9a8e-c723feb5b004.mp4",
+      "caption": "the background is the whole trick\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "parts": {
+        "hook": "hook_27.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.405,
+        "anchor_y": 0.497,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Prologue: Before · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 3500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "44cc7d5d-f9b3-4202-92f5-aada68ec4335",
+      "scheduled_for": "2026-12-21T21:47:00-05:00",
+      "rendered_at": "2026-12-21T11:35:24.586437Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-21/44cc7d5d-f9b3-4202-92f5-aada68ec4335.mp4",
+      "caption": "the dots are all the same shade. look again\n🎧 Suspended – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "parts": {
+        "hook": "hook_13.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.475,
+        "anchor_y": 0.317,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Suspended by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 3500,
       "posts": [],
       "captions": {},
       "titles": {},
