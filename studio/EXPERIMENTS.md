@@ -6,9 +6,9 @@ against trials). A verdict needs 5 posts: winning is 1.3x the others or better, 
 
 | page | style | lane | posts | median views | others | ratio | sends/1k | verdict |
 |---|---|---|---|---|---|---|---|---|
-| ascii_art | ascii | normal | 82 | 214.5 | 429.5 | 0.50x | 2.29 | **losing** |
-| ascii_art | cover_ascii (new) | normal | 37 | 447.0 | 313.25 | 1.43x | 1.72 | **winning** |
-| ascii_art | sides (new) | normal | 3 | 412.0 | 330.75 | 1.25x | 0.0 | **running** |
+| ascii_art | ascii | normal | 82 | 214.5 | 431.0 | 0.50x | 2.29 | **losing** |
+| ascii_art | cover_ascii (new) | normal | 37 | 450.0 | 313.25 | 1.44x | 1.71 | **winning** |
+| ascii_art | sides (new) | normal | 3 | 412.0 | 332.25 | 1.24x | 0.0 | **running** |
 | circle_atlas | morph (new) | normal | 2 | 145.5 | 175.0 | 0.83x | 0.0 | **running** |
 | circle_atlas | reveal | normal | 43 | 175.0 | 145.5 | 1.20x | 0.22 | **level** |
 | cq_band | band | normal | 37 | 104.0 | 112.0 | 0.93x | 2.91 | **level** |
@@ -34,7 +34,7 @@ against trials). A verdict needs 5 posts: winning is 1.3x the others or better, 
 | illusions | lift (new) | normal | 3 | 1751.0 | 1442.5 | 1.21x | 0.0 | **running** |
 | illusions | sides (new) | normal | 2 | 771.0 | 1520.5 | 0.51x | 0.0 | **running** |
 | illusions | still (new) | normal | 3 | 1393.0 | 1520.5 | 0.92x | 0.59 | **running** |
-| nick_studio | type | normal | 33 | 25.0 | None | - | 1.01 | **running** |
+| nick_studio | type | normal | 37 | 25.0 | None | - | 0.9 | **running** |
 | nostalgia | defrag (new) | normal | 3 | 203.0 | 47.0 | 4.32x | 17.65 | **running** |
 | nostalgia | dream (new) | normal | 12 | 47.0 | 51.0 | 0.92x | 0.0 | **level** |
 | nostalgia | liminal | normal | 39 | 29.0 | 51.0 | 0.57x | 0.14 | **losing** |
@@ -44,13 +44,13 @@ against trials). A verdict needs 5 posts: winning is 1.3x the others or better, 
 | nyc_daily | nycroute (new) | normal | 1 | 25.0 | 46.5 | 0.54x | 0.0 | **running** |
 | nyc_daily | postcard (new) | normal | 3 | 3.0 | 90.0 | 0.03x | 5.9 | **running** |
 | nyc_daily | sides (new) | normal | 1 | 7.0 | 46.5 | 0.15x | 0.0 | **running** |
-| petri_dish | alife | normal | 33 | 198.0 | 1715.25 | 0.12x | 0.95 | **losing** |
-| petri_dish | ebru (new) | normal | 3 | 1325.0 | 1715.25 | 0.77x | 0.0 | **running** |
-| petri_dish | sandart (new) | normal | 1 | 1606.0 | 1683.5 | 0.95x | 0.0 | **running** |
-| petri_dish | satisfy (new) | normal | 56 | 2569.0 | 1504.25 | 1.71x | 0.01 | **winning** |
-| petri_dish | sides (new) | normal | 2 | 1683.5 | 1536.0 | 1.10x | 0.0 | **running** |
-| petri_dish | soapfilm (new) | normal | 1 | 294.0 | 1683.5 | 0.17x | 0.0 | **running** |
-| petri_dish | turing (new) | normal | 4 | 1747.0 | 1504.25 | 1.16x | 0.0 | **running** |
+| petri_dish | alife | normal | 33 | 198.0 | 1716.5 | 0.12x | 0.95 | **losing** |
+| petri_dish | ebru (new) | normal | 3 | 1325.0 | 1716.5 | 0.77x | 0.0 | **running** |
+| petri_dish | sandart (new) | normal | 1 | 1607.0 | 1684.0 | 0.95x | 0.0 | **running** |
+| petri_dish | satisfy (new) | normal | 56 | 2569.0 | 1504.5 | 1.71x | 0.01 | **winning** |
+| petri_dish | sides (new) | normal | 2 | 1684.0 | 1537.0 | 1.10x | 0.0 | **running** |
+| petri_dish | soapfilm (new) | normal | 1 | 294.0 | 1684.0 | 0.17x | 0.0 | **running** |
+| petri_dish | turing (new) | normal | 4 | 1749.0 | 1504.5 | 1.16x | 0.0 | **running** |
 | physics_sims | fluid | normal | 68 | 166.0 | 168.25 | 0.99x | 0.87 | **level** |
 | physics_sims | marble (new) | normal | 5 | 150.0 | 176.25 | 0.85x | 0.0 | **level** |
 | physics_sims | physics | normal | 38 | 186.5 | 158.0 | 1.18x | 1.18 | **level** |
@@ -62,7 +62,7 @@ against trials). A verdict needs 5 posts: winning is 1.3x the others or better, 
 | psy_station | harmo (new) | normal | 1 | 1406.0 | 78.0 | 18.03x | 0.0 | **running** |
 | psy_station | psy | normal | 70 | 50.0 | 180.25 | 0.28x | 8.54 | **losing** |
 | psy_station | sides (new) | normal | 2 | 282.5 | 64.0 | 4.41x | 0.0 | **running** |
-| psy_station | tripintro (new) | normal | 1 | 347.0 | 78.0 | 4.45x | 25.45 | **running** |
+| psy_station | tripintro (new) | normal | 1 | 348.0 | 78.0 | 4.46x | 25.36 | **running** |
 | retro_arcade | arcade3d (new) | normal | 2 | 142.0 | 108.0 | 1.31x | 0.0 | **running** |
 | retro_arcade | brick (new) | normal | 4 | 141.0 | 108.0 | 1.31x | 0.0 | **running** |
 | retro_arcade | familiar (new) | normal | 1 | 122.0 | 124.5 | 0.98x | 8.77 | **running** |
@@ -72,9 +72,9 @@ against trials). A verdict needs 5 posts: winning is 1.3x the others or better, 
 | stare_lab | hue | normal | 20 | 1553.5 | 1038.0 | 1.50x | 0.19 | **winning** |
 | stare_lab | measure (new) | normal | 5 | 1502.0 | 1063.75 | 1.41x | 0.0 | **winning** |
 | stare_lab | stare | normal | 43 | 574.0 | 1527.75 | 0.38x | 0.14 | **losing** |
-| tiny_code | bauhaus (new) | normal | 3 | 957.0 | 904.75 | 1.06x | 0.4 | **running** |
-| tiny_code | sides (new) | normal | 3 | 659.0 | 1053.75 | 0.63x | 0.0 | **running** |
-| tiny_code | tinycode | normal | 96 | 1150.5 | 808.0 | 1.42x | 1.7 | **winning** |
+| tiny_code | bauhaus (new) | normal | 3 | 971.0 | 905.25 | 1.07x | 0.4 | **running** |
+| tiny_code | sides (new) | normal | 3 | 660.0 | 1060.75 | 0.62x | 0.0 | **running** |
+| tiny_code | tinycode | normal | 96 | 1150.5 | 815.5 | 1.41x | 1.7 | **winning** |
 | vintage_archive | bassspot (new) | normal | 1 | 321.0 | None | - | 0.0 | **running** |
 | vintage_archive | feel (new) | normal | 1 | 168.0 | None | - | 0.0 | **running** |
 
@@ -89,20 +89,20 @@ thresholds as above; `retired` = learn.py stopped choosing it.
 | circle_atlas | morph | country | Norway | normal | 1 | 144.0 | 145.5 | 0.99x | **running** |
 | circle_atlas | morph | credit | end | normal | 1 | 144.0 | 145.5 | 0.99x | **retired** |
 | circle_atlas | morph | credit | none | normal | 1 | 147.0 | 145.5 | 1.01x | **retired** |
-| earth_data | duel | credit | end | normal | 2 | 2389.5 | 1484.0 | 1.61x | **running** |
+| earth_data | duel | credit | end | normal | 2 | 2390.0 | 1484.0 | 1.61x | **running** |
 | earth_data | duel | credit | persistent | normal | 1 | 1256.0 | 1484.0 | 0.85x | **running** |
 | earth_data | duel | kw | brackets | normal | 1 | 1256.0 | 1484.0 | 0.85x | **running** |
-| earth_data | duel | kw | none | normal | 2 | 2389.5 | 1484.0 | 1.61x | **running** |
+| earth_data | duel | kw | none | normal | 2 | 2390.0 | 1484.0 | 1.61x | **running** |
 | earth_data | duel | order | shuffle | normal | 1 | 1256.0 | 1484.0 | 0.85x | **running** |
-| earth_data | duel | order | suspense | normal | 1 | 3295.0 | 1484.0 | 2.22x | **running** |
+| earth_data | duel | order | suspense | normal | 1 | 3296.0 | 1484.0 | 2.22x | **running** |
 | earth_data | duel | order | sweep | normal | 1 | 1484.0 | 1484.0 | 1.00x | **running** |
-| earth_data | duel | pair | big_box | normal | 2 | 2389.5 | 1484.0 | 1.61x | **running** |
+| earth_data | duel | pair | big_box | normal | 2 | 2390.0 | 1484.0 | 1.61x | **running** |
 | earth_data | duel | pair | quakes_tornadoes | normal | 1 | 1256.0 | 1484.0 | 0.85x | **running** |
 | earth_data | duel | palette | night | normal | 1 | 1256.0 | 1484.0 | 0.85x | **retired** |
-| earth_data | duel | palette | paper | normal | 2 | 2389.5 | 1484.0 | 1.61x | **running** |
+| earth_data | duel | palette | paper | normal | 2 | 2390.0 | 1484.0 | 1.61x | **running** |
 | earth_data | track | credit | both | normal | 1 | 1909.0 | 1764.0 | 1.08x | **running** |
-| earth_data | track | credit | end | normal | 1 | 1639.0 | 1764.0 | 0.93x | **running** |
-| earth_data | track | credit | none | normal | 1 | 3394.0 | 1764.0 | 1.92x | **running** |
+| earth_data | track | credit | end | normal | 1 | 1644.0 | 1764.0 | 0.93x | **running** |
+| earth_data | track | credit | none | normal | 1 | 3401.0 | 1764.0 | 1.93x | **running** |
 | earth_data | track | credit | persistent | normal | 2 | 1714.5 | 1764.0 | 0.97x | **running** |
 | earth_data | track | ink | rainbow | normal | 3 | 1764.0 | 1764.0 | 1.00x | **running** |
 | earth_data | track | ink | single | normal | 2 | 1787.0 | 1764.0 | 1.01x | **running** |
@@ -158,13 +158,13 @@ thresholds as above; `retired` = learn.py stopped choosing it.
 | retro_arcade | listen | title | every | normal | 2 | 89.0 | 108.0 | 0.82x | **running** |
 | retro_arcade | listen | title | speakers | normal | 2 | 122.0 | 108.0 | 1.13x | **running** |
 | retro_arcade | listen | title | year | normal | 2 | 77.5 | 108.0 | 0.72x | **running** |
-| tiny_code | bauhaus | credit | both | normal | 2 | 920.0 | 957.0 | 0.96x | **running** |
-| tiny_code | bauhaus | credit | persistent | normal | 1 | 1122.0 | 957.0 | 1.17x | **running** |
-| tiny_code | bauhaus | look | cylinders | normal | 1 | 957.0 | 957.0 | 1.00x | **running** |
-| tiny_code | bauhaus | look | pack | normal | 1 | 1122.0 | 957.0 | 1.17x | **running** |
-| tiny_code | bauhaus | look | routes | normal | 1 | 883.0 | 957.0 | 0.92x | **running** |
-| tiny_code | bauhaus | palette | bauhaus | normal | 1 | 883.0 | 957.0 | 0.92x | **running** |
-| tiny_code | bauhaus | palette | neon | normal | 2 | 1039.5 | 957.0 | 1.09x | **running** |
+| tiny_code | bauhaus | credit | both | normal | 2 | 927.0 | 971.0 | 0.95x | **running** |
+| tiny_code | bauhaus | credit | persistent | normal | 1 | 1122.0 | 971.0 | 1.16x | **running** |
+| tiny_code | bauhaus | look | cylinders | normal | 1 | 971.0 | 971.0 | 1.00x | **running** |
+| tiny_code | bauhaus | look | pack | normal | 1 | 1122.0 | 971.0 | 1.16x | **running** |
+| tiny_code | bauhaus | look | routes | normal | 1 | 883.0 | 971.0 | 0.91x | **running** |
+| tiny_code | bauhaus | palette | bauhaus | normal | 1 | 883.0 | 971.0 | 0.91x | **running** |
+| tiny_code | bauhaus | palette | neon | normal | 2 | 1046.5 | 971.0 | 1.08x | **running** |
 
 ## nycfeel coverage (nyc.daily.aesthetic)
 
