@@ -213,9 +213,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-2c9dda12-abd4-4cbe-bb7e-b757746920d6",
           "last_error": null,
           "scheduled_for": "2026-12-21T19:57:00-05:00"
         }
@@ -224,7 +224,7 @@
         "instagram": "one pixel from each side. same hex code\nconfetti illusion · color illusion · same color illusion · optical illusion\n🎧 Myth of Sisyphus – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nMyth of Sisyphus is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
