@@ -1,0 +1,54 @@
+# Samples for the culture pages (PR review-culture). Runs on pushes to culture-try only (never on main); videos go to anim-try-out, culture/.
+name: culture-try
+on:
+  push:
+    branches: [culture-try]
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {style: fog_date, seed: '4', song: talk, win: '20,32', name: fog_date, knobs: '{"fog":"date2","glass":"street","hand":"brush"}'}
+          - {style: fog_college, seed: '6', song: silver-and-gold, win: '30,42', name: fog_college, knobs: '{"fog":"college2","glass":"rain","hand":"pen"}'}
+          - {style: fog_him, seed: '7', song: prologue, win: '20,32', name: fog_him, knobs: '{"fog":"him3","glass":"dusk","hand":"brush"}'}
+          - {style: nyclight, seed: '9', song: recess-rewind, win: '30,45', name: nyclight_dec22, knobs: '{"face":"serif","order":"week","closer":"we''re so back"}'}
+          - {style: nyclight, seed: '14', song: passage-waiting, win: '30,45', name: nyclight_b, knobs: '{"face":"round","order":"back"}'}
+          - {style: unmosh, seed: '5', song: notta-problem, win: '60,75', name: unmosh_heal_goal, knobs: '{"source":"rocket"}'}
+          - {style: unmosh, seed: '8', song: evil-close-quarters, win: '40,55', name: unmosh_heal_launch, knobs: '{"source":"space"}'}
+          - {style: text_date, seed: '3', song: talk, win: '20,32', name: list_date, knobs: '{"line":"d071","set":"card"}'}
+          - {style: text_him, seed: '3', song: hair-of-the-dog, win: '20,32', name: list_him, knobs: '{"line":"m117","set":"card"}'}
+          - {style: punch_date, seed: '4', song: suspended, win: '20,32', name: punch_date, knobs: '{}'}
+          - {style: punch_him, seed: '6', song: prologue, win: '20,32', name: punch_him, knobs: '{}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core libsndfile1
+          pip install -q -r requirements.txt -r studio/requirements.txt
+      - name: render
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CQ_KNOBS: ${{ matrix.knobs }}
+          CQ_WINDOW: ${{ matrix.win }}
+          CQ_DATE: '2026-12-22'
+          CQ_AUDIO: ${{ matrix.style == 'nyclight' && 'instrumental' || '' }}
+        run: |
+          mkdir -p out; start=$(date +%s)
+          python studio/${{ matrix.style }}_video.py studio/songs/${{ matrix.song }} ${{ matrix.seed }} out/${{ matrix.name }}.mp4 2>&1 | tail -20
+          echo "render seconds: $(( $(date +%s) - start ))" | tee out/${{ matrix.name }}.time.txt
+          ffprobe -v error -show_entries format=duration,bit_rate -of csv=p=0 out/${{ matrix.name }}.mp4 | tee -a out/${{ matrix.name }}.time.txt
+      - name: publish to the anim-try-out branch
+        run: |
+          ls out/*.mp4 >/dev/null 2>&1 || exit 1
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
+            mkdir -p "$RUNNER_TEMP/o/culture" && cp out/*.mp4 out/*.json out/*.txt "$RUNNER_TEMP/o/culture/" 2>/dev/null; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "culture samples (${{ matrix.name }})" && git push -q origin anim-try-out) && break
+            sleep $((i * 5 + RANDOM % 9))
+          done
