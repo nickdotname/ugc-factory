@@ -49,7 +49,7 @@ def test_the_stylus_and_slumping_keep_the_material(SV):
         SV._plough(h, loose, rr, 150 + 3 * k, 60.0, 12.0, 8.0, 10.0)
     assert volume(SV, rr, h) == pytest.approx(v0, rel=1e-6)
     assert h.min() < 15 and h.max() > 31                                  # a trench, and berms beside it
-    prof = np.full(SV.NR, 30.0)
+    prof = np.full((SV.NR, SV.NT), 30.0)
     SV._relax(h, loose, rr, prof, SV.REPOSE, 6)
     assert volume(SV, rr, h) == pytest.approx(v0, rel=1e-4)
 
@@ -64,7 +64,7 @@ def test_the_ball_keeps_the_sand(SV):
 
 def test_a_pass_of_the_comb_fills_all_but_settle_of_a_dent(SV):
     rr, h, loose = polar(SV)
-    prof = np.full(SV.NR, 30.0)
+    prof = np.full((SV.NR, SV.NT), 30.0)
     h[200:220, 100:140] = 20.0                                             # a dent 10 deep
     c = np.full(SV.NR, 100.0)
     SV._sweep(h, loose, c, prof, 150, 151, rr, 0.5)                        # the bar crosses columns 150..0
@@ -95,9 +95,9 @@ def test_groove_heals_to_its_first_state_by_the_last_frame(SV, monkeypatch, dist
     assert abs(v.n / turn_frames - round(v.n / turn_frames)) < 0.02         # whole (half) turns: the loop closes
     assert 8.0 <= v.n / SV.FPS <= 16.6
     g.step_to(int((g.tb + 0.6) * SV.FPS))
-    assert np.abs(g.h - g.prof[:, None]).max() > 5                          # something happened
+    assert np.abs(g.h - g.prof2).max() > 5                          # something happened
     g.step_to(v.n - 1)
-    assert np.abs(g.h - g.prof[:, None]).max() < 1.0                        # and the dish is perfect again
+    assert np.abs(g.h - g.prof2).max() < 1.0                        # and the dish is perfect again
     # the tool is entering at both ends at the same place: the end runs into frame 0
     a, _ = g.tool_at(0.0); b, _ = g.tool_at(v.n / SV.FPS)
     assert a is not None and b is not None and math.hypot(a[0] - b[0], a[1] - b[1]) < 1.0

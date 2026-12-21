@@ -212,6 +212,46 @@ x = s * sin(a) ** 3
 y = 13 * cos(a) - 5 * cos(2 * a)
 y = s*(y - 2*cos(3*a) - cos(4*a))/17
 c = i / N / 2 + .9 + .03 * t""",
+    # 2026-12-21 (network review): the winners are dense fields and things that finish; thin lines never win. Three more
+    # worlds and one more process: a dive into the Mandelbrot set, a lace of circles folded into itself, a banded
+    # planet turning, and quarter-circle tiles that turn one by one, corner to corner, into a wall of rings.
+    'mandelbrot': """g = linspace(-1.5, 1.5, 420)
+c = (g + 1j*g[:,None]) * exp(-t/2)
+c += -.7436439 + .1318259j
+z, F = 0 * c, 0 * g
+for _ in range(110):
+    z = where(abs(z)<9, z*z+c, z)
+    F = F + (abs(z) < 9)
+C = F / 24 + .1 * t
+F = (F < 110) * (.8 + .4 * k)""",
+    'lace': """g = linspace(-1.1, 1.1, 900)
+u, v = meshgrid(g, g)
+s = 1
+for _ in range(7):
+    u = (u + 1 + .02 * t) % 2 - 1
+    v = (v + 1) % 2 - 1
+    q = 1.1 / (u*u + v*v + .02)
+    u, v, s = u * q, v * q, s * q
+C = .13 * log(s) + .06 * t
+F = exp(-9*abs(v) / s**.7) + .3*k""",
+    'planet': """g = linspace(-1.1, 1.1, 1000)
+u, v = meshgrid(g, g)
+z = sqrt(clip(1 - u*u - v*v, 0, 1))
+a = arctan2(u, z) + .5 * t
+w = v + .05*sin(5*a + 2*sin(9*v+t))
+C = .3 * sin(14*w) + .12*sin(33*w)
+F = clip(.8*z - .6*u - .3*v, .04, 1)
+F = F * (z > 0) * (1.1 + .4 * k)""",
+    'truchet': """g = linspace(0, 8, 1000)
+u, v = meshgrid(g, g)
+n = u // 1 + v // 1
+w = sin(9*(u//1) + 7*(v//1))*99%1<.5
+w = w * clip(1 + n/3 - 1.1*t, 0, 1)
+a = pi/2 * (n % 2 + w)
+h = .5 + .5j
+z = (u%1 + 1j*(v%1) - h)*exp(1j*a)
+d = minimum(abs(z + h), abs(z - h))
+F, C = abs(d-.5) < .15+.05*k, n/20""",
 }
 PALETTES = {                                    # iq's cosine palettes: colour(h) = a + b * cos(2π(c * h + d))
     'neon': ([.5, .5, .5], [.5, .5, .5], [1, 1, 1], [0, .33, .67]),
@@ -219,7 +259,7 @@ PALETTES = {                                    # iq's cosine palettes: colour(h
     'ice': ([.5, .5, .5], [.5, .5, .5], [1, 1, .5], [.8, .9, .3]),
     'acid': ([.5, .5, .5], [.5, .5, .5], [2, 1, 0], [.5, .2, .25]),
 }
-NS = {k: getattr(np, k) for k in ('arange', 'sqrt', 'sin', 'cos', 'exp', 'hypot', 'linspace', 'meshgrid', 'pi', 'round', 'abs', 'tanh', 'arctan2', 'clip', 'minimum', 'where')}
+NS = {k: getattr(np, k) for k in ('arange', 'sqrt', 'sin', 'cos', 'exp', 'hypot', 'linspace', 'meshgrid', 'pi', 'round', 'abs', 'tanh', 'arctan2', 'clip', 'minimum', 'where', 'log')}
 NS['round'] = round
 NS['range'] = range
 
@@ -228,7 +268,7 @@ class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
         r = random.Random(seed)
-        self.prog = K.pick('program', sorted(PROGRAMS), r, weights=[2 if p in ('tunnel', 'rose', 'metaballs', 'plasma', 'attractor', 'tiles', 'seeds', 'julia', 'voronoi', 'kaleido', 'flow', 'sort', 'heart') else 1 for p in sorted(PROGRAMS)])   # the dense, fast ones x2 (review 2026-11-26); the satisfying two x2 (2026-12-02)
+        self.prog = K.pick('program', sorted(PROGRAMS), r, weights=[2 if p in ('tunnel', 'rose', 'metaballs', 'plasma', 'attractor', 'tiles', 'seeds', 'julia', 'voronoi', 'kaleido', 'flow', 'sort', 'heart', 'mandelbrot', 'lace', 'planet', 'truchet') else 1 for p in sorted(PROGRAMS)])   # the dense, fast ones x2 (review 2026-11-26); the satisfying two x2 (2026-12-02)
         self.pal = K.pick('palette', sorted(PALETTES), r)
         self.glow = float(K.pick('glow', [0.6, 1.0, 1.5], r))
         self.trail = float(K.pick('trail', [0.0, 0.55, 0.8], r, weights=[1, 2, 1]))
@@ -254,6 +294,10 @@ class Video:
         done = self.typed_at[-1]; soon = lambda fs: [int(f) for f in fs if done - 2 <= f <= done + min(a['spb'] * FPS, 15)]
         kicks, beats = soon(a['kicks']), soon(f for _b, f in a.get('beats') or [])
         self.land = min(kicks[0] if kicks else beats[0] if beats else int(done), max(0, n - 1))
+        # 'live' (2026-12-21): the picture runs from frame 0 while the program types itself in over the first second. The page
+        # is skipped more than any other winner (57-60% against petri's 33%), and frame 0 was an empty box; the page's
+        # bauhaus clips, which open on the running picture, are skipped 50-54% (n=4, a hint).
+        self.start = 0 if self.opener.kind == 'live' else self.land
         self.kick_frames = set(int(f) for f in a['kicks'])
         self._editor = {}
         # the `opener` knob (studio/opener.py), both drawn here: 'none' is the typing as it was; 'peek' shows the finished
@@ -302,7 +346,7 @@ class Video:
         self._editor[key] = np.asarray(im); return self._editor[key]
 
     def canvas(self, i):
-        t = (i - self.land) / FPS; S = self.S
+        t = (i - self.start) / FPS; S = self.S
         ns = dict(NS, t=t, k=float(self.kick[i]), b=float(self.bass[i]), N=60000)
         exec(self.compiled, ns)
         if 'F' in ns:
@@ -331,7 +375,7 @@ class Video:
         e = self.draw_editor(chars, i in self.kick_frames or self.kick[i] > 0.85); ey = self.ey
         out[ey:ey + e.shape[0], 40:40 + e.shape[1]] = e
         S = self.S; cy = self.cy; x0 = (W - S) // 2
-        if i >= self.land: out[cy:cy + S, x0:x0 + S] = self.canvas(i)
+        if i >= self.start: out[cy:cy + S, x0:x0 + S] = self.canvas(i)
         elif self.opener.kind == 'peek' and i < 6:                                   # the result first: what these lines will draw
             if self._peek is None:
                 keep = self.prev.copy(); self.prev = np.zeros_like(self.prev)
@@ -339,12 +383,12 @@ class Video:
             out[cy:cy + S, x0:x0 + S] = self._peek * (1 - 0.5 * max(0, i - 3) / 3)
         else: out[cy:cy + S, x0:x0 + S] = (14, 15, 20)                               # the empty square the program is about to draw in
         im = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
-        if i < self.land: d.rectangle((x0, cy, x0 + S - 1, cy + S - 1), outline=(40, 44, 56), width=2)
+        if i < self.start: d.rectangle((x0, cy, x0 + S - 1, cy + S - 1), outline=(40, 44, 56), width=2)
         d.text((40, 290), '%d lines of python. this is all of it.' % len(self.lines), font=self.f_head, fill=(235, 236, 242), anchor='lm')
-        run = i >= self.land
+        run = i >= self.start
         d.text((40, 1442), '%s.py · %d chars · %s' % (self.prog, len(self.code), 'running' if run else 'typing'), font=self.f_ui,
                fill=((126, 231, 135) if (i // 15) % 2 == 0 else (80, 160, 95)) if run else (200, 205, 215), anchor='lm')
-        d.text((930, 1442), 't = %5.2f   k = %.2f' % (max(0, i - self.land) / FPS, self.kick[i]), font=self.f_ui, fill=(120, 124, 136), anchor='rm')
+        d.text((930, 1442), 't = %5.2f   k = %.2f' % (max(0, i - self.start) / FPS, self.kick[i]), font=self.f_ui, fill=(120, 124, 136), anchor='rm')
         d.text((40, 1478), self.credit, font=self.f_credit, fill=(225, 225, 232), anchor='lm')
         return np.asarray(im)
 
@@ -354,7 +398,7 @@ class Video:
             ims = []
             for f in range(max(fs) + 1):
                 if f in fs: ims.append(Image.fromarray(self.frame(f)).resize((360, 640)))
-                elif self.trail and f >= self.land: self.canvas(f)              # keep the trail honest
+                elif self.trail and f >= self.start: self.canvas(f)              # keep the trail honest
             sheet = Image.new('RGB', (360 * len(ims), 640))
             for j, im in enumerate(ims): sheet.paste(im, (360 * j, 0))
             sheet.save(out); print('sheet', out, K.record()['knobs'], 'land', self.land, 'square', self.S); return

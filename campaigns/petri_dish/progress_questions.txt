@@ -10,7 +10,7 @@ can the comb fix all of it?
 will every groove come back?
 does it get back to 100%?
 can one bar undo the damage?
-will the rings line up again?
+will the lines line up again?
 does it heal before the end?
 is the damage permanent?
 can it be put back exactly?
@@ -27,6 +27,12 @@ swirl: can it erase the scribble?
 swirl: will the spiral smooth out?
 swirl: can the comb undo a swirl?
 swirl: does the scratch ever fade?
+stamp: can it erase the print?
+stamp: will the shape disappear?
+stamp: does the print ever fade?
+poke: will the holes close up?
+poke: can it fill all of them?
+poke: every beat, one more hole. fixable?
 pour: can it level the pile?
 pour: will the ridge flatten out?
 pour: too much sand. fixable?

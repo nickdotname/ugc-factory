@@ -56,7 +56,7 @@ TEXT_STYLES = ('notes', 'notes_her', 'notes_him', 'notes_date', 'notes_college')
 
 # Each style's openers ('none' is the control and always first). Two or three of its own, chosen for its format.
 MENU = {
-    'tinycode': ['none', 'peek', 'fast'],         # native: peek = the finished picture first, then the typing; fast = typed in 0.6 s
+    'tinycode': ['none', 'peek', 'fast', 'live'],  # live (2026-12-21) = the picture running from frame 0 under the typing; native: peek = the finished picture first, then the typing; fast = typed in 0.6 s
     'physics':  ['none', 'typed', 'punch'],       # the run command for this scene typed in
     'fluid':    ['none', 'typed', 'punch'],       # "$ solve navier-stokes --shape guitar"
     'stopit':   ['none', 'count', 'punch'],       # 3-2-1 before the thing flies at the line

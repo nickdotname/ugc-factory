@@ -75,7 +75,8 @@ CX, CY, S = W / 2, H * 0.47, 480.0
 PALETTES = {'bone': [(245, 240, 225)], 'acid': [(190, 255, 90), (90, 255, 200)], 'ember': [(255, 150, 70), (255, 80, 120)],
             'ice': [(130, 215, 255), (200, 170, 255)], 'candy': [(255, 110, 200), (120, 220, 255), (255, 225, 90)]}
 SHAPES = ['mug', 'knot', 'helix', 'cube', 'guitar', 'planet', 'stair', 'chair', 'key', 'hourglass', 'rocket', 'donut',
-          'teapot', 'umbrella', 'heart', 'house', 'fish', 'star', 'note', 'bike', 'dancer']
+          'teapot', 'umbrella', 'heart', 'house', 'fish', 'star', 'note', 'bike', 'dancer',
+          'cat', 'elephant', 'dino', 'swan', 'sailboat', 'cactus', 'windmill']   # 2026-12-21: seven more, all with a front, a back and a side of their own (animals first: nothing alive but the dancer until then)
 KINDS = ['cloud', 'shadow', 'cone', 'wheel', 'group', 'stripes', 'necker', 'walker', 'ames', 'axis', 'feet', 'pinna', 'binding', 'motion']
 WALKER_LINES = os.path.join(REPO, 'campaigns', 'illusions', 'walker_lines.txt')   # `question | closer` pairs, ' / ' = a line break
 WALKER_LEN = (12.0, 17.0)         # the walker's clip, seconds (whole bars)
@@ -215,6 +216,73 @@ def ames_window(step=.028):
     return np.vstack(pts)
 
 
+def limbs(r, n, parts):
+    """n points shared by size over parts: ('e', centre, radii[, tilt about z]) an ellipsoid's skin; ('t', points, radii)
+    a tube through points whose radius runs through radii; ('f', four corners) a flat sail or blade. Points of one part
+    inside another part's ellipsoid are dropped, so a body has one clean skin."""
+    def size(q):
+        if q[0] == 'e': a, b, c = q[2]; return 4 * np.pi * (((a * b) ** 1.6 + (a * c) ** 1.6 + (b * c) ** 1.6) / 3) ** (1 / 1.6)
+        P = np.array(q[1], float)
+        if q[0] == 't': return 2 * np.pi * np.mean(q[2]) * np.linalg.norm(np.diff(P, axis=0), axis=1).sum()
+        return np.linalg.norm(np.cross(P[1] - P[0], P[2] - P[0])) / 2 + np.linalg.norm(np.cross(P[2] - P[0], P[3] - P[0])) / 2
+    A = np.array([size(q) for q in parts]); out = []; ell = [q for q in parts if q[0] == 'e']
+    def turn(p, t): c, s_ = math.cos(t), math.sin(t); return p @ np.array([[c, s_, 0], [-s_, c, 0], [0, 0, 1]])
+    for q, m in zip(parts, np.ceil(1.6 * n * A / A.sum()).astype(int)):
+        if q[0] == 'e':
+            v = r.normal(size=(m, 3)); v /= np.linalg.norm(v, axis=1, keepdims=True); p = turn(v * q[2], q[3] if len(q) > 3 else 0.0) + q[1]
+        elif q[0] == 't':
+            P = np.array(q[1], float); ln = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; ln /= ln[-1]
+            f = lambda t: np.stack([np.interp(t, ln, P[:, k]) for k in range(3)], 1); t = r.random(m)
+            c = (f(np.clip(t - .06, 0, 1)) + 2 * f(t) + f(np.clip(t + .06, 0, 1))) / 4; d = f(np.clip(t + .03, 0, 1)) - f(np.clip(t - .03, 0, 1)); d /= np.linalg.norm(d, axis=1, keepdims=True) + 1e-9
+            u = np.cross(d, [0.31, .2, 1.0]); u /= np.linalg.norm(u, axis=1, keepdims=True) + 1e-9; w = np.cross(d, u); a = r.uniform(0, 2 * np.pi, m)[:, None]
+            p = c + np.interp(t, np.linspace(0, 1, len(q[2])), q[2])[:, None] * (np.cos(a) * u + np.sin(a) * w)
+        else:
+            P = np.array(q[1], float); u, w = r.random(m)[:, None], r.random(m)[:, None]
+            p = (P[0] * (1 - u) + P[1] * u) * (1 - w) + (P[3] * (1 - u) + P[2] * u) * w
+        for o in ell:
+            if o is not q: p = p[(((turn(p - np.array(o[1]), -(o[3] if len(o) > 3 else 0.0))) / np.array(o[2])) ** 2).sum(1) > .94]
+        out.append(p)
+    out = np.vstack(out); return out[r.permutation(len(out))[:n]] if len(out) >= n else out[r.integers(0, len(out), n)]
+
+
+def creature(name, r, n):
+    """The 2026-12-21 shapes (ours, from ellipsoids and tubes), facing +x, upright along y."""
+    two = lambda f: [f(1), f(-1)]
+    if name == 'cat':                                              # sitting, tail curled up behind
+        return limbs(r, n, [('e', (0, -.35, 0), (.34, .46, .3), .16), ('e', (.12, .12, 0), (.24, .3, .22)), ('e', (.24, .52, 0), (.23, .21, .22)), ('e', (.43, .46, 0), (.09, .07, .1)),
+                            ('e', (-.02, -.66, 0), (.36, .2, .34))] + two(lambda k: ('t', [(.22, .62, .12 * k), (.2, .78, .16 * k), (.18, .9, .18 * k)], [.085, .05, .008]))
+                     + two(lambda k: ('t', [(.26, -.1, .1 * k), (.3, -.5, .1 * k), (.33, -.82, .1 * k), (.42, -.83, .1 * k)], [.085, .065, .055, .05]))
+                     + [('t', [(-.32, -.75, 0), (-.62, -.7, .05), (-.76, -.42, .06), (-.68, -.1, .02), (-.52, .06, 0)], [.06, .06, .055, .05, .035])])
+    if name == 'elephant':
+        return limbs(r, n, [('e', (-.12, .1, 0), (.5, .36, .33)), ('e', (.44, .3, 0), (.24, .27, .22))]
+                     + two(lambda k: ('e', (.33, .26, .27 * k), (.17, .26, .045), -.15)) + two(lambda k: ('t', [(.2, -.05, .17 * k), (.2, -.45, .17 * k), (.21, -.8, .17 * k)], [.12, .1, .11]))
+                     + two(lambda k: ('t', [(-.42, -.05, .17 * k), (-.44, -.45, .17 * k), (-.42, -.8, .17 * k)], [.13, .1, .11]))
+                     + [('t', [(.58, .26, 0), (.76, .06, 0), (.8, -.25, 0), (.82, -.5, 0), (.94, -.56, 0)], [.12, .095, .07, .055, .045]), ('t', [(-.6, .2, 0), (-.72, 0, 0), (-.74, -.25, 0)], [.03, .02, .03])]
+                     + two(lambda k: ('t', [(.58, .12, .11 * k), (.78, .0, .13 * k), (.95, .06, .12 * k)], [.035, .028, .006])))
+    if name == 'dino':                                             # a long-necked one
+        return limbs(r, n, [('e', (-.05, -.15, 0), (.4, .27, .25)), ('t', [(.2, -.02, 0), (.42, .22, 0), (.5, .52, 0), (.58, .74, 0)], [.17, .1, .07, .065]), ('e', (.68, .77, 0), (.15, .08, .075), -.12),
+                            ('t', [(-.32, -.12, 0), (-.62, -.25, .02), (-.86, -.3, .08), (-1.0, -.22, .14)], [.17, .09, .045, .01])]
+                     + two(lambda k: ('t', [(.17, -.25, .15 * k), (.18, -.55, .16 * k), (.2, -.8, .16 * k)], [.1, .075, .085])) + two(lambda k: ('t', [(-.27, -.25, .15 * k), (-.29, -.55, .16 * k), (-.27, -.8, .16 * k)], [.11, .08, .09])))
+    if name == 'swan':
+        return limbs(r, n, [('e', (-.1, -.4, 0), (.52, .24, .27), .08), ('t', [(.3, -.35, 0), (.5, -.12, 0), (.42, .2, 0), (.34, .5, 0), (.46, .72, 0), (.6, .68, 0)], [.13, .085, .065, .06, .065, .07]),
+                            ('t', [(.62, .68, 0), (.8, .58, 0)], [.05, .012]), ('t', [(-.52, -.34, 0), (-.72, -.18, 0), (-.8, -.06, 0)], [.12, .07, .01])]
+                     + two(lambda k: ('e', (-.16, -.2, .22 * k), (.42, .22, .07), .32)))
+    if name == 'sailboat':
+        hull = [('f', [(-.62, -.45, .2 * k), (.45, -.45, .2 * k), (.38, -.75, .06 * k), (-.5, -.75, .08 * k)]) for k in (1, -1)] + [('f', [(.45, -.45, .2 * k), (.85, -.38, 0), (.6, -.7, 0), (.38, -.75, .06 * k)]) for k in (1, -1)]
+        return limbs(r, n, hull + [('f', [(-.62, -.45, .2), (-.62, -.45, -.2), (-.5, -.75, -.08), (-.5, -.75, .08)]), ('t', [(.1, -.45, 0), (.1, .95, 0)], [.022, .016]), ('t', [(.1, -.28, 0), (-.6, -.3, .16)], [.018, .018]),
+                                   ('f', [(.08, -.24, 0), (-.58, -.26, .16), (.08, .9, 0), (.08, .9, 0)]), ('f', [(.14, .8, 0), (.82, -.36, 0), (.2, -.3, .16), (.14, .2, .08)])])
+    if name == 'cactus':
+        arm = lambda k, z, y, h: ('t', [(0, y, 0), (.3 * k, y, z), (.36 * k, y + .08, z * 1.1), (.36 * k, y + h, z * 1.1)], [.1, .1, .1, .085])
+        return limbs(r, n, [('t', [(0, -.55, 0), (0, .72, 0)], [.19, .17]), ('e', (0, .72, 0), (.17, .16, .17)), arm(1, .1, -.12, .5), arm(-1, -.12, .1, .42), ('e', (.36, .38, .11), (.085, .08, .085)), ('e', (-.36, .52, -.13), (.085, .08, .085)),
+                            ('t', [(0, -.92, 0), (0, -.58, 0)], [.24, .34]), ('t', [(0, -.6, 0), (0, -.54, 0)], [.37, .37])])
+    a0 = .35                                                       # a windmill: a tapering tower, a cap, four sails set forward
+    blades = []
+    for k in range(4):
+        a = a0 + k * math.pi / 2; d = np.array((0, math.sin(a), math.cos(a))); e = np.array((0, math.cos(a), -math.sin(a))); c = np.array((.3, .36, 0))
+        blades += [('t', [tuple(c), tuple(c + .62 * d)], [.018, .014]), ('f', [tuple(c + .14 * d), tuple(c + .6 * d), tuple(c + .6 * d + .15 * e), tuple(c + .14 * d + .15 * e)])]
+    return limbs(r, n, [('t', [(0, -.92, 0), (0, .3, 0)], [.36, .2]), ('e', (0, .32, 0), (.23, .2, .22)), ('t', [(.1, .36, 0), (.32, .36, 0)], [.04, .04]), ('t', [(-.18, .34, 0), (-.5, .1, 0)], [.02, .015]), ('e', (.34, -.72, 0), (.03, .16, .1))] + blades)
+
+
 def shape(name, n, seed):
     """n points on one of our shapes, inside the unit cube, upright along y. Each is lopsided on purpose: a shape
     that looks the same all the way round would not seem to turn at all."""
@@ -316,6 +384,7 @@ def shape(name, n, seed):
         nh = n // 12; hd = r.normal(size=(nh, 3)); hd = .1 * hd / np.linalg.norm(hd, axis=1, keepdims=True) + [0, .77, 0]   # a round head clear of the hands
         torso = lathe(r, n - int(k.sum()) - nh, [(.06, .6), (.11, .46), (.075, .24), (.09, .12), (.25, -.12)])   # chest, waist, a short flared skirt
         return np.r_[np.vstack(body), hd, torso]
+    if name in ('cat', 'elephant', 'dino', 'swan', 'sailboat', 'cactus', 'windmill'): return creature(name, r, n)
     return np.r_[lathe(r, n * 2 // 3, [(0, .95), (.18, .6), (.24, .1), (.24, -.6), (.14, -.7)]),               # a rocket with three fins, one longer
                  np.vstack([box(r, (n - n * 2 // 3) // 3 + 1, (.22, -.9, -.03), (.36 + .2 * (k == 0), -.3, .03)) @ np.array([[math.cos(k * T / 3), 0, -math.sin(k * T / 3)], [0, 1, 0], [math.sin(k * T / 3), 0, math.cos(k * T / 3)]]) for k in range(3)])]
 

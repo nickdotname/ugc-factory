@@ -122,7 +122,7 @@ def test_the_counter_is_measured_falls_once_climbs_to_100_and_the_dish_is_held(m
     assert g.phi(g.t_slow) - g.phi(g.t_slow - 1.0) == pytest.approx(g.omega)
     # measured, not drawn: stepping the real simulation to the end leaves the comb's own profile
     g.step_to(v.n - 1)
-    assert np.abs(g.h - g.prof[:, None]).max() < 0.5
+    assert np.abs(g.h - g.prof2).max() < 0.5
     assert g.tool_at(T - 0.5)[0] is None                                   # no tool comes back in during the hold
 
 
