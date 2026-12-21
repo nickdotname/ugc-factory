@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Myth of Sisyphus \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "Wheat Field with Cypresses (1889), Vincent van Gogh, in ASCII\nthe painting set in letters by code, the code is underneath\n\ud83c\udfa7 Myth of Sisyphus \u2013 @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+  "channel_id": "17841474330049873",
+  "cover_at_ms": 8000,
+  "created_at": "2026-12-21T14:18:46.919033+00:00",
+  "first_comment": "\u266a Myth of Sisyphus \u2014 @close__quarters. fifteen songs on EDUCATION; this is one of them",
+  "id": "igo-20546231-d2e9-403c-8009-016abba178cf",
+  "scheduled_for": "2026-12-21T12:05:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": false,
+  "trial_graduation": null,
+  "trial_optional": false,
+  "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-21/21fe02bf-919f-4cf6-9c2a-ac65067d6456.mp4",
+  "video_volume": null
+}
