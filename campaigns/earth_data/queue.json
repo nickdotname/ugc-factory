@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T09:33:59.466925Z",
+  "generated_at": "2026-12-21T11:34:58.211409Z",
   "items": [
     {
       "id": "d25f8ee6-9877-4ce7-a563-cab4833796a0",
@@ -208,6 +208,141 @@
       "first_comment": "song: Won't Be the Same Again by @close__quarters, off the album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "feef424e-3967-4b14-9f45-997a0ad73481",
+      "scheduled_for": "2026-12-21T19:27:30-05:00",
+      "rendered_at": "2026-12-21T11:34:58.211409Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-21/feef424e-3967-4b14-9f45-997a0ad73481.mp4",
+      "caption": "most of these dots are Starlink\n🎧 Full Ride – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.591,
+        "anchor_y": 0.575,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "full_ride",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Full Ride. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "8f206f27-8445-4cf2-9e13-15d366c7ac42",
+      "scheduled_for": "2026-12-21T20:50:00-05:00",
+      "rendered_at": "2026-12-21T11:34:58.211409Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-21/8f206f27-8445-4cf2-9e13-15d366c7ac42.mp4",
+      "caption": "how long the sun is up depends on how far north or south you are\nlength of day · sunrise sunset · earth tilt · data visualization\n🎧 Evil Close Quarters – @close__quarters #dataviz #datavisualization #earth #daylight #sun",
+      "title": null,
+      "parts": {
+        "hook": "hook_21.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.391,
+        "anchor_y": 0.687,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 3500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e36a5e57-f12f-4e5a-afed-bd564edafbd7",
+      "scheduled_for": "2026-12-21T22:12:30-05:00",
+      "rendered_at": "2026-12-21T11:34:58.211409Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-21/e36a5e57-f12f-4e5a-afed-bd564edafbd7.mp4",
+      "caption": "the ground moves more often than you think\n🎧 Won't Be the Same Again – @close__quarters #dataviz #datavisualization #earth #earthquake #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_22.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.393,
+        "anchor_y": 0.472,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Won't Be the Same Again by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 3000,
       "posts": [],
       "captions": {},
       "titles": {},
