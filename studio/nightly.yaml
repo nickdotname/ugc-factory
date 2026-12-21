@@ -772,6 +772,13 @@ targets:
     experiment: true
     per_night: 1
     join: 24
+  - campaign: illusions     # 2026-12-21: 64 or 81 little printed animals turning, one the wrong way; the answer is never shown (studio/spinodd_video.py)
+    style: spinodd          # paused until Dylan has seen the sample. When un-pausing: spinodd: 1 in campaigns/illusions/config.yaml style_quota, from depth's 1
+    paused: true
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 16
   - campaign: algo_races    # algorithm.races: sorting and pathfinding algorithms racing each other (studio/race_video.py)
     style: race
     # 2026-12-15 review (docs/brain/reviews/2026-12-15.md), numbers read off the profile (its token cannot read them, so the

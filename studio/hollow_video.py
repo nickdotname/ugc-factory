@@ -101,10 +101,10 @@ def _at(A, x, y):
 
 
 @njit(cache=True, parallel=True, fastmath=True)
-def trace(Z, IN, NX, NY, C, th, el, ball, jit, y0, y1, w):
+def trace(Z, IN, NX, NY, C, th, el, ball, dim, jit, y0, y1, w):
     """The mask turned by th and seen from el above: (colour, cover) of rows y0..y1. ball 0..1: how much of the rod and ball is there."""
     out = np.zeros((y1 - y0, w, 4), np.float32); spp = jit.shape[0]; ct, st, ce, se = math.cos(th), math.sin(th), math.cos(el), math.sin(el)
-    ZMAX = 0.95; bx, br = 1.13, 0.10 * ball
+    ZMAX = 0.95; bx, br = 1.04, 0.09 * ball
     for py in prange(y0, y1):
         for px in range(w):
             for s in range(spp):
@@ -140,6 +140,7 @@ def trace(Z, IN, NX, NY, C, th, el, ball, jit, y0, y1, w):
                                 # light from the viewer's side only, a shade left of the lens: it favours neither reading
                                 lx, ly, lz = -dx, -dy, -dz; nl = max(0.0, nx * lx + ny * ly + nz * lz); i = int((0.5 - y / 2.2) * (C.shape[0] - 1) + 0.5); j = int((x / 2.2 + 0.5) * (C.shape[1] - 1) + 0.5)
                                 sh = 0.16 + 0.92 * nl ** 1.25; sp = 0.20 * nl ** 40
+                                if pf < 0: sh *= dim; sp *= dim            # the inside: in its own shade while the camera looks in
                                 r, g, b = C[i, j, 0] * sh + sp, C[i, j, 1] * sh + sp, C[i, j, 2] * sh + sp; best = t; hit = True; break
                         pf, pt, pin = f, t, inn
                 if br > 0.005:
@@ -191,7 +192,7 @@ class Video:
 
     def frame(self, i):
         t = i / FPS; th, el, ball = self.view(t); y0, y1 = 380, 1440
-        p = trace(self.Z, self.IN, self.NX, self.NY, self.C, th, el, ball, self.jit, y0, y1, W)
+        p = trace(self.Z, self.IN, self.NX, self.NY, self.C, th, el, ball, 1 - 0.62 * min(1.0, el / 0.8), self.jit, y0, y1, W)
         out = self.bg * (1 + 0.25 * float(self.kick[min(i, len(self.kick) - 1)])); m = p[..., 3:]; out[y0:y1] = out[y0:y1] * (1 - m) + p[..., :3]
         out = np.where(out < 0.75, out, 0.75 + 0.25 * (1 - np.exp(-(out - 0.75) / 0.25))); x = np.clip(out, 0, 1) ** (1 / 2.2) + np.random.default_rng(self.seed + i).standard_normal((H, W, 1)).astype(np.float32) * 0.008
         im = Image.fromarray((np.clip(x, 0, 1) * 255 + 0.5).astype(np.uint8)); d = ImageDraw.Draw(im)

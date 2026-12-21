@@ -32,7 +32,7 @@ stamp: will the shape disappear?
 stamp: does the print ever fade?
 poke: will the holes close up?
 poke: can it fill all of them?
-poke: every beat, one more hole. fixable?
+poke: a hole on every beat. fixable?
 pour: can it level the pile?
 pour: will the ridge flatten out?
 pour: too much sand. fixable?

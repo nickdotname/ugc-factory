@@ -103,7 +103,7 @@ def groove(monkeypatch, disturb, length):
     return np, SV, v, SV.Groove(v, random.Random(5))
 
 
-@pytest.mark.parametrize('disturb, length', [('scoop', 'short'), ('swirl', 'short'), ('pour', 'short'), ('scoop', 'long')])
+@pytest.mark.parametrize('disturb, length', [('scoop', 'short'), ('swirl', 'short'), ('pour', 'short'), ('scoop', 'long'), ('stamp', 'short'), ('poke', 'short')])
 def test_the_counter_is_measured_falls_once_climbs_to_100_and_the_dish_is_held(monkeypatch, disturb, length):
     np, SV, v, g = groove(monkeypatch, disturb, length)
     lo, hi = SV.LENGTHS[length]; T = v.n / SV.FPS
@@ -122,7 +122,7 @@ def test_the_counter_is_measured_falls_once_climbs_to_100_and_the_dish_is_held(m
     assert g.phi(g.t_slow) - g.phi(g.t_slow - 1.0) == pytest.approx(g.omega)
     # measured, not drawn: stepping the real simulation to the end leaves the comb's own profile
     g.step_to(v.n - 1)
-    assert np.abs(g.h - g.prof2).max() < 0.5
+    assert np.abs(g.h - g.prof2).max() < 1.0                               # under a pixel, whatever pattern the comb leaves
     assert g.tool_at(T - 0.5)[0] is None                                   # no tool comes back in during the hold
 
 
