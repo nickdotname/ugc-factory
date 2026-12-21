@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-21: volume test on ascii.terminal.dreams: posts_per_day 10 -> 5 for 7 days (Dylan OK'd). Compare views per post and total views/day against 12-14..12-20; decide on 2026-12-28. Experiments: leave this page's posts_per_day alone until then.
 - 2026-12-21: punch_* live on the four notes pages (Dylan saw the samples).
 - 2026-12-21 · **New format: the song as the punchline on the four notes pages (targets paused until Dylan has seen the samples)**: studio/punchline_video.py + punch_her/him/date/college_video.py; studio/punchlines.json holds 40 quotable sung lines (2-4 per vocal song, sync-checked, cued on the measured vocal onset, explicit flagged) and 152 setups written per page so the line is the payoff. nightly.yaml punch_* targets paused (trial: true), nightly.py PUNCH/punch_moment, OWN_CREDIT/OWN_SOUND, TEXT_CARD_STYLES, dash WHAT, captions/punch_<page>.txt, tests/test_punchline.py. moth.ate.my.notes left out (restricted).
 - 2026-12-21 · **spirit: beings and places** (Dylan: "the spirit should be different. Sometimes it should be a mushroom in the woods etc."): knobs `being` (face, mushroom, tree, moon, cactus, jelly, frog) and `place` (room, forest, desert, rooftop, lake, cave, beach), PAIRS weights for fitting pairs, per-being hues and Kokoro voices, script tokens filled per being/place, softer spirit light on the duo; dashboard WHAT gets being/place. [[styles]]
