@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests pyyaml
+      - run: pip install -q -r requirements.txt
       - env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_PAGE_TOKENS: ${{ secrets.IG_PAGE_TOKENS }}
@@ -24,4 +24,10 @@ jobs:
           IG_TOKEN_9: ${{ secrets.IG_TOKEN_9 }}
           IG_TOKEN_10: ${{ secrets.IG_TOKEN_10 }}
           IG_TOKEN_11: ${{ secrets.IG_TOKEN_11 }}
-        run: python scripts/pipe_try.py
+        run: |
+          for c in algo_races notes_him ascii_cinema notes_her stare_lab; do python -m src.cli metrics --campaign $c --days 30 --instagram-only; echo "EXIT $c $?"; done 2>&1 | grep -vE "instagram_(insights_unavailable|fan|extra|page_token)" | cut -c1-400
+          python - <<'P'
+          import json
+          for c in ('algo_races','notes_him','ascii_cinema','notes_her','stare_lab'):
+              p=json.load(open(f'campaigns/{c}/posts.json'))['posts'].values(); print('RESULT',c,len(p),'posts',sum(any(m['type']=='views' for m in x['metrics']) for x in p),'with views')
+          P
