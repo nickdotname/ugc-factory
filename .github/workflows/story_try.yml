@@ -1,0 +1,66 @@
+# Samples and stills for the story pages' review (PR review-story). Runs on pushes to the story-try branch only (never on main);
+# results go to the anim-try-out branch (story/). try_jobs.json lists what to make.
+name: story-try
+on:
+  push:
+    branches: [story-try]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {jobs: '${{ steps.j.outputs.jobs }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - id: j
+        run: echo "jobs=$(python3 -c "import json;print(json.dumps(json.load(open('try_jobs.json'))))")" >> "$GITHUB_OUTPUT"
+  make:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 espeak-ng imagemagick
+          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          bash studio/animkit/setup.sh
+          if [ "${{ matrix.job.bpy }}" = "1" ]; then pip install -q "bpy>=4.2,<5"; fi
+      - name: Install the narrator (Kokoro)
+        if: matrix.job.voices != ''
+        run: |
+          pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro>=0.9"
+          pip uninstall -y -q spacy-curated-transformers curated-transformers curated-tokenizers || true
+          python -c "import sys; sys.path.insert(0, 'studio'); import voice; [voice.warm(v) for v in '${{ matrix.job.voices }}'.split()]; print('voices ready')"
+      - name: make
+        env:
+          CQ_KNOBS: ${{ matrix.job.knobs }}
+          CQ_WINDOW: ${{ matrix.job.win }}
+          CMD: ${{ matrix.job.cmd }}
+          NAME: ${{ matrix.job.name }}
+        run: |
+          mkdir -p out snaps; export HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome) O=out/$NAME
+          start=$(date +%s); eval "timeout 11000 $CMD" 2>&1 | tail -40 | tee out/$NAME.log.txt
+          d=$(grep -o '/tmp/[^ ]*snaps' out/$NAME.log.txt | tail -1); [ -n "$d" ] && [ -d "$d" ] && cp "$d"/* snaps/ 2>/dev/null
+          if ls snaps/* >/dev/null 2>&1; then montage $(ls -v snaps/*) -resize 270x480 -tile 7x -geometry +3+3 out/$NAME.jpg; fi
+          echo "seconds: $(( $(date +%s) - start ))" >> out/$NAME.log.txt
+          f=out/$NAME.mp4; if [ -f "$f" ]; then ffprobe -v error -show_entries format=duration,bit_rate -of csv=p=0 "$f" >> out/$NAME.log.txt; ffmpeg -hide_banner -nostats -i "$f" -af ebur128=peak=true -f null - 2>&1 | tail -14 >> out/$NAME.log.txt; fi
+          ls -la out
+      - name: publish
+        if: always()
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
+            mkdir -p "$RUNNER_TEMP/o/story" && cp out/* "$RUNNER_TEMP/o/story/" 2>/dev/null; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "story samples (${{ matrix.job.name }})" && git push -q origin anim-try-out) && break
+            sleep $((RANDOM % 20 + i * 4))
+          done
