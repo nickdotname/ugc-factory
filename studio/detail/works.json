@@ -1,4 +1,5 @@
 {
+ "note": "The `detail` style (studio/detail_video.py): famous public-domain paintings, each with stops where something true and easy to miss is. x, y: the stop's centre as a share of the picture; w: the width shown, as a share of the picture; `src` is where the words were checked (2026-12-21). Say only what the source says.",
  "works": [
   {
    "key": "ambassadors",
@@ -6,7 +7,31 @@
    "artist": "Hans Holbein the Younger",
    "date": "1533",
    "museum": "National Gallery, London",
-   "file": "Hans Holbein the Younger - The Ambassadors - Google Art Project.jpg"
+   "file": "Hans Holbein the Younger - The Ambassadors - Google Art Project.jpg",
+   "src": "https://en.wikipedia.org/wiki/The_Ambassadors_(Holbein)",
+   "hook": "there is a skull hidden in this painting",
+   "at": [
+    0.5,
+    0.62
+   ],
+   "stops": [
+    {
+     "x": 0.475,
+     "y": 0.875,
+     "w": 0.6,
+     "say": "this smear is not a mistake"
+    },
+    {
+     "turn": "skull",
+     "say": "look at it from the side"
+    },
+    {
+     "x": 0.034,
+     "y": 0.075,
+     "w": 0.075,
+     "say": "and a crucifix, behind the curtain"
+    }
+   ]
   },
   {
    "key": "arnolfini",
@@ -14,7 +39,33 @@
    "artist": "Jan van Eyck",
    "date": "1434",
    "museum": "National Gallery, London",
-   "file": "Van Eyck - Arnolfini Portrait.jpg"
+   "file": "Van Eyck - Arnolfini Portrait.jpg",
+   "src": "https://en.wikipedia.org/wiki/Arnolfini_Portrait",
+   "hook": "there are four people in this room",
+   "at": [
+    0.5,
+    0.4
+   ],
+   "stops": [
+    {
+     "x": 0.505,
+     "y": 0.3,
+     "w": 0.24,
+     "say": "look in the mirror on the back wall"
+    },
+    {
+     "x": 0.505,
+     "y": 0.297,
+     "w": 0.085,
+     "say": "two more, standing in the doorway"
+    },
+    {
+     "x": 0.52,
+     "y": 0.215,
+     "w": 0.17,
+     "say": "it says: Jan van Eyck was here, 1434"
+    }
+   ]
   },
   {
    "key": "bar",
@@ -22,23 +73,33 @@
    "artist": "Édouard Manet",
    "date": "1882",
    "museum": "The Courtauld, London",
-   "file": "Edouard Manet, A Bar at the Folies-Bergère.jpg"
-  },
-  {
-   "key": "icarus",
-   "title": "Landscape with the Fall of Icarus",
-   "artist": "after Pieter Bruegel the Elder",
-   "date": "c. 1560",
-   "museum": "Royal Museums of Fine Arts, Brussels",
-   "file": "Bruegel, Pieter de Oude - De val van icarus - hi res.jpg"
-  },
-  {
-   "key": "pearl",
-   "title": "Girl with a Pearl Earring",
-   "artist": "Johannes Vermeer",
-   "date": "c. 1665",
-   "museum": "Mauritshuis, The Hague",
-   "file": "1665 Girl with a Pearl Earring.jpg"
+   "file": "Edouard Manet, A Bar at the Folies-Bergère.jpg",
+   "src": "https://en.wikipedia.org/wiki/A_Bar_at_the_Folies-Berg%C3%A8re",
+   "hook": "everyone looks at her. look top left",
+   "at": [
+    0.36,
+    0.42
+   ],
+   "stops": [
+    {
+     "x": 0.085,
+     "y": 0.075,
+     "w": 0.17,
+     "say": "the green shoes of a trapeze artist"
+    },
+    {
+     "x": 0.82,
+     "y": 0.24,
+     "w": 0.36,
+     "say": "everything behind her is a mirror. this is her back"
+    },
+    {
+     "x": 0.075,
+     "y": 0.86,
+     "w": 0.12,
+     "say": "and he signed a bottle label"
+    }
+   ]
   },
   {
    "key": "meninas",
@@ -46,23 +107,101 @@
    "artist": "Diego Velázquez",
    "date": "1656",
    "museum": "Museo del Prado, Madrid",
-   "file": "Las Meninas, by Diego Velázquez, from Prado in Google Earth.jpg"
+   "file": "Las Meninas, by Diego Velázquez, from Prado in Google Earth.jpg",
+   "src": "https://en.wikipedia.org/wiki/Las_Meninas",
+   "hook": "the king and queen are in this painting",
+   "at": [
+    0.47,
+    0.66
+   ],
+   "stops": [
+    {
+     "x": 0.42,
+     "y": 0.565,
+     "w": 0.13,
+     "say": "there. in the mirror at the back"
+    },
+    {
+     "x": 0.245,
+     "y": 0.55,
+     "w": 0.2,
+     "say": "and that is the painter, painting"
+    },
+    {
+     "x": 0.243,
+     "y": 0.585,
+     "w": 0.075,
+     "say": "he got this red cross 3 years after he finished it"
+    }
+   ]
   },
   {
-   "key": "nightwatch",
-   "title": "The Night Watch",
-   "artist": "Rembrandt van Rijn",
-   "date": "1642",
-   "museum": "Rijksmuseum, Amsterdam",
-   "file": "The Night Watch - HD.jpg"
+   "key": "pearl",
+   "title": "Girl with a Pearl Earring",
+   "artist": "Johannes Vermeer",
+   "date": "c. 1665",
+   "museum": "Mauritshuis, The Hague",
+   "file": "1665 Girl with a Pearl Earring.jpg",
+   "src": "https://mauritshuis.nl/en/press-releases/closer-to-vermeer-and-the-girl",
+   "hook": "the pearl in this painting is not there",
+   "at": [
+    0.5,
+    0.45
+   ],
+   "stops": [
+    {
+     "x": 0.6,
+     "y": 0.565,
+     "w": 0.24,
+     "say": "get closer. there is no hook"
+    },
+    {
+     "x": 0.605,
+     "y": 0.572,
+     "w": 0.1,
+     "say": "it is only touches of white paint"
+    },
+    {
+     "x": 0.4,
+     "y": 0.345,
+     "w": 0.3,
+     "say": "and scans found eyelashes you cannot see"
+    }
+   ]
   },
   {
    "key": "jatte",
    "title": "A Sunday on La Grande Jatte",
    "artist": "Georges Seurat",
    "date": "1884–86",
-   "museum": "Art Institute of Chicago",
-   "file": "A Sunday on La Grande Jatte, Georges Seurat, 1884.jpg"
+   "museum": "The Art Institute of Chicago",
+   "file": "A Sunday on La Grande Jatte, Georges Seurat, 1884.jpg",
+   "src": "https://en.wikipedia.org/wiki/A_Sunday_Afternoon_on_the_Island_of_La_Grande_Jatte",
+   "hook": "someone brought a monkey to the park",
+   "at": [
+    0.66,
+    0.55
+   ],
+   "stops": [
+    {
+     "x": 0.735,
+     "y": 0.845,
+     "w": 0.19,
+     "say": "there. on a leash"
+    },
+    {
+     "x": 0.453,
+     "y": 0.45,
+     "w": 0.12,
+     "say": "she is the one looking at you"
+    },
+    {
+     "x": 0.4535,
+     "y": 0.405,
+     "w": 0.035,
+     "say": "and up close, she is only dots"
+    }
+   ]
   },
   {
    "key": "proverbs",
@@ -70,7 +209,39 @@
    "artist": "Pieter Bruegel the Elder",
    "date": "1559",
    "museum": "Gemäldegalerie, Berlin",
-   "file": "Pieter Brueghel the Elder - The Dutch Proverbs - Google Art Project.jpg"
+   "file": "Pieter Brueghel the Elder - The Dutch Proverbs - Google Art Project.jpg",
+   "src": "https://en.wikipedia.org/wiki/Netherlandish_Proverbs",
+   "hook": "over 100 sayings are hidden in this painting",
+   "at": [
+    0.42,
+    0.62
+   ],
+   "stops": [
+    {
+     "x": 0.18,
+     "y": 0.84,
+     "w": 0.15,
+     "say": "banging your head against a brick wall"
+    },
+    {
+     "x": 0.61,
+     "y": 0.765,
+     "w": 0.16,
+     "say": "throwing roses to the pigs"
+    },
+    {
+     "x": 0.55,
+     "y": 0.865,
+     "w": 0.16,
+     "say": "filling the well after the calf has drowned"
+    },
+    {
+     "x": 0.865,
+     "y": 0.43,
+     "w": 0.12,
+     "say": "holding an eel by the tail"
+    }
+   ]
   }
  ]
 }

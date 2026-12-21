@@ -27,8 +27,8 @@ assert all(len(border(j)) == 2 * j + 1 for j in range(N)) and sum(len(border(j))
 def frame(i):
     k, kick, c = begin(CL, BG, i)
     show = shown(k)
-    if show < 1:                                           # the cover: the whole square, dim, behind the question
-        for j in range(N): dots(c, [cell(*p) for p in border(j)], R, mix(ST.bg, COLS[j % 4], 0.30), 1 - show)
+    if k < SUM:                                            # the whole square, dim: behind the question, then the empty places still to fill (never a blank frame)
+        for j in range(N): dots(c, [cell(*p) for p in border(j)], R, mix(ST.bg, COLS[j % 4], 0.30), 1 - 0.55 * show)
     n = int(min(N, max(0, math.floor(k - GO) + 1))) if k >= GO else 0
     for j in range(n):
         since = k - (GO + j); e = float(ease_back(since / 0.4)) if j == n - 1 else 1.0

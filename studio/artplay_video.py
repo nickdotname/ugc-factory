@@ -116,7 +116,7 @@ class Video:
         r = random.Random(seed); self.r = r; self.seed = seed
         works = art.pull()
         if not works: sys.exit('the art library is empty: run the art workflow first')
-        by = {w['key']: w for w in works if w['key'] not in Z.SKIP}
+        by = {w['key']: w for w in works if w['key'] not in Z.LEFT_OUT}
         U = _used.load(); shown = Z.shown_works()
         fresh = {k: w for k, w in by.items() if not _used.seen(U, k) and k not in shown}
         self.play = K.pick('play', PLAYS, r)

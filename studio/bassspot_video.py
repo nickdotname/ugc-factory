@@ -50,6 +50,13 @@ def note_of(f):
     m = int(round(69 + 12 * math.log2(f / 440.0))); return '%s%d' % (NOTES[m % 12], m // 12 - 1)
 
 
+def pitch(f):
+    """'61 Hz (B1)'; the note is named only when the peak is within a quarter of a semitone of it (Hair of the Dog's 38 Hz
+    sits between two notes, and a wrong name is worse than none)."""
+    m = 69 + 12 * math.log2(f / 440.0)
+    return '%d Hz%s' % (round(f), ' (%s)' % note_of(f) if abs(m - round(m)) <= 0.25 else '')
+
+
 def bass_note(y, sr):
     """The strongest 30-160 Hz peak of the stretch (Hz)."""
     m = y.mean(1) if y.ndim > 1 else y
@@ -216,8 +223,8 @@ class Run:
 
     def picture(self, i):
         b = float(self.bpos[i]); c = self.frame.begin(); kick = float(self.kick[i])
-        end = self.nb - 2.2 * self.song['tempo'] / 60.0
-        dim = 1.0 - 0.86 * smooth((b - end) / 1.0); a = dim * smooth(b / 0.5)
+        end = self.nb - 1.8 * self.song['tempo'] / 60.0
+        a = 1.0            # whole from frame 0 (it opened on black) and to the end: the credit takes the bottom line, not the floor
         text(c, BRAND, W / 2, 150 * S, 'jb', 14 * S, GREY, a, 'c', track=3)
         c.set_source_rgba(*rgb((70, 74, 96), a)); c.rectangle(110 * S, 170 * S, 500 * S, 1.2 * S); c.fill()
         q1, q2 = ASKS[self.ask]
@@ -269,7 +276,7 @@ class Run:
         if phase == 'B' or b > nb * 0.6: self.tag(c, self.B, 'B', PINK, a * smooth((b - nb * 0.6) / 1.0))
         # legend, status, meter
         ly = FY + FW + 26 * S
-        text(c, '%s FIELD \u00b7 %d Hz (%s)' % (self.title.upper(), round(self.f), note_of(self.f)), W / 2, ly, 'semi', 15 * S, GREY, a, 'c')
+        text(c, 'THIS SONG\u2019S BASS IN THIS ROOM (SIMULATED) \u00b7 %s' % pitch(self.f), W / 2, ly, 'semi', 15 * S, GREY, a, 'c')
         text(c, 'WEAKER', 245 * S, ly + 24 * S, 'semi', 14 * S, CYAN, a, 'r')
         gx0, gx1 = 258 * S, 462 * S
         grd = cairo.LinearGradient(gx0, 0, gx1, 0); grd.add_color_stop_rgba(0, *rgb((46, 64, 92), a)); grd.add_color_stop_rgba(1, *rgb((236, 58, 138), a))
@@ -288,12 +295,10 @@ class Run:
             colm = PINK if lvl >= 8 else CYAN
             c.set_source_rgba(*rgb(colm if on else (52, 56, 76), a)); c.fill()
         line = 'SAME SONG. DIFFERENT SPOT.' if phase != 'B' else 'STAND WHERE IT HITS.'
-        text(c, line, W / 2, ly + 150 * S, 'bold', 23 * S, WHITE, a, 'c')
-        o = smooth((b - end - 0.4) / 1.0)
+        o = smooth((b - end) / 0.8)
+        text(c, line, W / 2, ly + 150 * S, 'bold', 23 * S, WHITE, a * (1 - smooth((b - end + 0.5) / 0.5)), 'c')
         if o > 0:
-            text(c, 'SONG', W / 2, 560 * S, 'jb', 18 * S, GREY, o, 'c', track=4)
-            text(c, self.title.upper(), W / 2, 625 * S, 'bold', 64 * S, WHITE, o, 'c')
-            text(c, '%s \u00b7 EDUCATION' % self.artist.upper(), W / 2, 685 * S, 'jb', 19 * S, CYAN, o, 'c', track=2)
+            text(c, '\u201c%s\u201d \u00b7 %s \u00b7 EDUCATION' % (self.title, self.artist), W / 2, ly + 150 * S, 'semi', 21 * S, WHITE, o, 'c')
         self._lead_v = v
         return self.frame.finish(i, bloom=0.35)
 
