@@ -7558,6 +7558,306 @@
    },
    "lyrics_proven": false,
    "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_tubes_643318.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "tubes",
+   "seed": 643318,
+   "window": [
+    92.6,
+    118.77
+   ],
+   "plan": {
+    "t0": 92.981,
+    "t1": 110.981,
+    "notes": 42,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "rainbow",
+    "turns": "zigzag",
+    "duo": "elf",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.54,
+    "bass": 0.49,
+    "other": 0.71
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "full_ride",
+   "file": "full-ride_s03_strings_785446.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "strings",
+   "seed": 785446,
+   "window": [
+    56.17,
+    63.81
+   ],
+   "plan": {
+    "land": 25,
+    "doubles": [
+     36,
+     48,
+     71,
+     93,
+     116,
+     162
+    ],
+    "counts": [
+     1,
+     2,
+     4,
+     8,
+     16,
+     32,
+     64
+    ],
+    "strings": 1049,
+    "layers": [
+     20,
+     43,
+     40,
+     43,
+     117,
+     186,
+     600
+    ],
+    "snaps": 473,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "ice",
+    "ask": "none",
+    "start": "left",
+    "duo": "elf",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.7,
+    "bass": 0.87,
+    "other": 0.54
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "suspended",
+   "file": "suspended_s04_physics_883736.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "physics",
+   "seed": 883736,
+   "window": [
+    76.37,
+    85.6
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "rings",
+    "hits": "melody",
+    "palette": "neon",
+    "trail": "ribbon",
+    "hook": "none",
+    "duo": "santa",
+    "opener": "typed",
+    "credit": "none",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.83,
+    "bass": 0.57,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "fixation",
+   "file": "fixation_s03_physics_404556.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "physics",
+   "seed": 404556,
+   "window": [
+    103.81,
+    113.79
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "rings",
+    "hits": "melody",
+    "palette": "neon",
+    "trail": "short",
+    "hook": "none",
+    "duo": "santa",
+    "opener": "punch",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.89,
+    "bass": 0.77,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_stopit_828750.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "stopit",
+   "seed": 828750,
+   "window": [
+    213.49,
+    222.38
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "thing": "cone",
+    "sky": "overcast",
+    "ask": "pause",
+    "duo": "elf",
+    "opener": "none",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.58,
+    "bass": 0.78,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_29.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "prologue",
+   "file": "prologue_s02_stopit_437537.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "stopit",
+   "seed": 437537,
+   "window": [
+    27.33,
+    33.88
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "thing": "bollard",
+    "sky": "golden",
+    "ask": "pause",
+    "duo": "santa",
+    "opener": "none",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.04,
+    "drums": 0.05,
+    "bass": 0.01,
+    "other": 0.19
+   },
+   "lyrics_proven": false,
+   "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_marble_161281.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "marble",
+   "seed": 161281,
+   "window": [
+    46.05,
+    54.1
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "animal": "duck",
+    "board": "forest",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.35,
+    "bass": 0.25,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_smoke_656565.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "smoke",
+   "seed": 656565,
+   "window": [
+    45.85,
+    54.74
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "palette": "warm",
+    "snow": "calm",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.61,
+    "bass": 0.77,
+    "other": 0.69
+   },
+   "lyrics_proven": true,
+   "clip": "hook_30.mp4"
   }
  ],
  "odds": {

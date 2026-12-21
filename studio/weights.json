@@ -6935,7 +6935,7 @@
      ],
      "full_ride/fullride_b1-4": [
       3,
-      2.17,
+      2.18,
       0.916
      ],
      "notta_problem/notta_a1-0": [
@@ -13883,7 +13883,7 @@
      ],
      "pick a half before it starts switching": [
       1,
-      0.89,
+      0.9,
       1.071
      ],
      "scratch a hole in it and the same rule fills it back in. nothing remembers the old pattern": [
@@ -14263,7 +14263,7 @@
     "knob:script": {
      "go": [
       1,
-      0.89,
+      0.9,
       1.071
      ],
      "choose": [
@@ -15602,7 +15602,7 @@
     "style": {
      "illusion": [
       120,
-      78.21,
+      78.22,
       0.936
      ],
      "depth": [
@@ -18613,7 +18613,7 @@
      ],
      "myth_of_sisyphus": [
       8,
-      5.29,
+      5.3,
       0.896
      ],
      "wont_be_the_same_again": [
@@ -18965,7 +18965,7 @@
      ],
      "silver_and_gold/s03": [
       1,
-      0.62,
+      0.63,
       0.841
      ],
      "evil_close_quarters/s01": [
@@ -19157,7 +19157,7 @@
      ],
      "under 10s": [
       54,
-      38.17,
+      38.18,
       0.971
      ]
     },
@@ -20939,7 +20939,7 @@
      "full_ride/s04": [
       1,
       0.4,
-      0.988
+      0.987
      ],
      "prologue/s05": [
       1,
@@ -25636,7 +25636,7 @@
      ],
      "evil_close_quarters": [
       14,
-      10.93,
+      10.94,
       0.936
      ],
      "wont_be_the_same_again": [
@@ -26804,7 +26804,7 @@
      ],
      "bridge": [
       12,
-      7.46,
+      7.47,
       0.938
      ],
      "galaxy": [
@@ -35573,7 +35573,7 @@
     "knob:page": {
      "dark": [
       12,
-      8.68,
+      8.69,
       0.96
      ],
      "light": [
