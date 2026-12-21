@@ -1,0 +1,27 @@
+# Probe of data sources for earth.data.live. Runs on the sims-probe branch only.
+name: sims-probe
+on:
+  push:
+    branches: [sims-probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - run: |
+          python3 - <<'P'
+          import json,re,urllib.request
+          def get(u):
+              r=urllib.request.Request(u,headers={'User-Agent':'ugc-factory duel-data (github actions)'})
+              return urllib.request.urlopen(r,timeout=90).read()
+          d=json.loads(get('https://data.alltheplaces.xyz/runs/latest.json')); print(d)
+          st=json.loads(get(d['stats_url']))
+          pat=re.compile('starbucks|dunkin|mcdonald|burger_king|wendys|chipotle|taco_bell|chick_fil|popeyes|kfc|subway|five_guys|in_n_out|whataburger|waffle_house|ihop|dennys|cracker_barrel|aldi|trader_joe|whole_foods|kroger|publix|safeway|cvs|walgreens|rite_aid|seven_eleven|circle_k|wawa|sheetz|bucees|buc_ee|autozone|oreilly|home_depot|lowes|ikea|best_buy|gamestop|^apple|barnes|planet_fitness|anytime_fit|dairy_queen|baskin|krispy|petsmart|petco|ulta|sephora|ups_store|fedex|chase|bank_of_america|dollar|family_dollar|walmart|target|costco|sams_club|bjs|dominos|pizza_hut|papa_johns|little_caesars|panera|jimmy_john|jersey_mike|sonic|arbys|wingstop|buffalo_wild|panda_express|culvers|jack_in|hardees|carls_jr|texas_roadhouse|olive_garden|applebees|chilis|outback|tim_hortons|dutch_bros|menards|tractor_supply|ace_hardware|racetrac|quiktrip|love|pilot|shell|exxon|chevron|h_and_m|starbucks|public_storage|goodwill|cinemark|amc|regal|wells_fargo|tesla|usps')
+          for r in sorted(st['results'],key=lambda r:r['spider']):
+              if pat.search(r['spider']): print(r['spider'],r.get('features'),r.get('errors'))
+          P
+      - if: always()
+        run: |
+          for u in https://www.ngdc.noaa.gov/geomag/data/poles/NP.xy https://www.ncei.noaa.gov/products/wandering-geomagnetic-poles "https://www.ngdc.noaa.gov/geomag/data/poles/WMM2025_NP.xy"; do echo "== $u"; curl -sL -m 40 -w '\n%{http_code}\n' "$u" | head -c 1200; echo; curl -sL -m 40 "$u" | tail -c 400; done
