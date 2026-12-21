@@ -1,112 +1,6 @@
 {
-  "generated_at": "2026-12-20T20:24:37.123692Z",
+  "generated_at": "2026-12-21T09:33:56.851255Z",
   "items": [
-    {
-      "id": "294e1e78-fcad-4963-98c2-d4e321de3f08",
-      "scheduled_for": "2026-12-20T16:08:00-05:00",
-      "rendered_at": "2026-12-20T20:24:37.123692Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/294e1e78-fcad-4963-98c2-d4e321de3f08.mp4",
-      "caption": "side A, in ASCII\nabout fifty lines of numpy, running under the picture\n🎧 Hair of the Dog – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.481,
-        "anchor_y": 0.454,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "hair_of_the_dog",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Hair of the Dog – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-aaa3db3e-b342-4980-a0ea-7a2bb16ac2a7",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T12:50:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "5799e7e3-5c4f-482c-9f0b-72fc57a9c0c2",
-      "scheduled_for": "2026-12-20T17:14:00-05:00",
-      "rendered_at": "2026-12-20T17:43:30.591590Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/5799e7e3-5c4f-482c-9f0b-72fc57a9c0c2.mp4",
-      "caption": "The Great Wave off Kanagawa (c. 1831), Katsushika Hokusai, in ASCII\nthe foam is the letter w\n🎧 Silver and Gold – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.483,
-        "anchor_y": 0.658,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "silver_and_gold",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Silver and Gold – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-35ba8602-a735-4385-8ead-be8d3f5ac99c",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T16:08:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "d83c82ae-a960-48bb-b370-120b889b17d0",
       "scheduled_for": "2026-12-20T18:20:00-05:00",
@@ -320,75 +214,22 @@
       "last_error": null
     },
     {
-      "id": "d20ef66f-569d-470a-bf42-736527067378",
-      "scheduled_for": "2026-12-20T22:44:00-05:00",
-      "rendered_at": "2026-12-20T17:43:30.591590Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/d20ef66f-569d-470a-bf42-736527067378.mp4",
-      "caption": "a dragon curve in ASCII, folding once more every two beats\nthe same line, copied and swung a quarter turn, thirteen times; the code is underneath\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #fractal",
-      "title": null,
-      "parts": {
-        "hook": "hook_17.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.638,
-        "anchor_y": 0.47,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 3500,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-86974d71-eb5b-4e1b-9179-99ee17196c99",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T17:14:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "0e413cd5-5983-4535-8b14-04d0a7939954",
+      "id": "a02c7ab7-e7f6-42ff-98a9-d450c97fd047",
       "scheduled_for": "2026-12-21T12:50:00-05:00",
-      "rendered_at": "2026-12-20T20:24:37.123692Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/0e413cd5-5983-4535-8b14-04d0a7939954.mp4",
-      "caption": "a lighthouse at night, in ASCII\nabout sixty lines of numpy, running under the picture\n🎧 Evil Close Quarters – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "rendered_at": "2026-12-21T09:33:56.851255Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-21/a02c7ab7-e7f6-42ff-98a9-d450c97fd047.mp4",
+      "caption": "a tennis court drawn in letters, in ASCII\nabout a hundred lines of numpy play the rally; it is running under the picture\n🎧 Recess (Rewind) – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
       "title": null,
       "parts": {
-        "hook": "hook_18.mp4",
+        "hook": "hook_13.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.746,
-        "anchor_y": 0.617,
+        "anchor_x": 0.393,
+        "anchor_y": 0.483,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -397,136 +238,20 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "recess_rewind",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "first_comment": "🎧 Recess (Rewind) – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
-      "cover_at_ms": 3500,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-453be0b6-e670-4200-963f-d3948d5b64f7",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T13:56:00-05:00"
-        }
-      ],
+      "cover_at_ms": 8500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "27716af7-93ad-478c-ae77-816604682a7d",
-      "scheduled_for": "2026-12-21T13:56:00-05:00",
-      "rendered_at": "2026-12-20T20:24:37.123692Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/27716af7-93ad-478c-ae77-816604682a7d.mp4",
-      "caption": "a ball dropped into a page of code, in ASCII\nevery letter it touches falls and piles up; the page is the program that draws it\n🎧 Won't Be the Same Again – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
-      "title": null,
-      "parts": {
-        "hook": "hook_19.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.299,
-        "anchor_y": 0.589,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Won't Be the Same Again – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-05ab9ca2-6f73-463b-8576-ae68ed53e6dd",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T15:02:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "d0100a88-d6fa-442a-8c85-7a2fed32f297",
-      "scheduled_for": "2026-12-21T15:02:00-05:00",
-      "rendered_at": "2026-12-20T20:24:37.123692Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/d0100a88-d6fa-442a-8c85-7a2fed32f297.mp4",
-      "caption": "The Starry Night (1889), Vincent van Gogh, in ASCII\nredrawn in about sixty lines of numpy, the code is underneath\n🎧 Full Ride – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.56,
-        "anchor_y": 0.579,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "full_ride",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Full Ride · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {},
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-84e20958-4a0c-4744-82ac-fe0eeec35beb",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T18:20:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
