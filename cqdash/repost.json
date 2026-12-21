@@ -2,6 +2,18 @@
  "day": "2026-12-20",
  "posts": [
   {
+   "handle": "ascii.terminal.dreams",
+   "song": "Full Ride",
+   "style": "cover_ascii",
+   "what": "tunnel",
+   "posted": "2026-12-21T01:21:11.191280Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/7fd275f5-f6ea-4204-a44d-3247e37571ac.mp4",
+   "score": 58.1,
+   "views": 1408,
+   "shares": 2,
+   "saves": 7
+  },
+  {
    "handle": "digital.petri.dish",
    "song": "Notta Problem",
    "style": "satisfy",
@@ -12,18 +24,6 @@
    "views": 5104,
    "shares": 0,
    "saves": 1
-  },
-  {
-   "handle": "ascii.terminal.dreams",
-   "song": "Full Ride",
-   "style": "cover_ascii",
-   "what": "tunnel",
-   "posted": "2026-12-21T01:21:11.191280Z",
-   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/7fd275f5-f6ea-4204-a44d-3247e37571ac.mp4",
-   "score": 49.0,
-   "views": 1295,
-   "shares": 1,
-   "saves": 7
   },
   {
    "handle": "tiny.code.loops",
@@ -69,9 +69,21 @@
    "posted": "2026-12-20T22:07:01.450132Z",
    "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/0aaa59d1-5a81-46a4-a4d3-5c6058924587.mp4",
    "score": 27.6,
-   "views": 356,
+   "views": 365,
    "shares": 0,
    "saves": 6
+  },
+  {
+   "handle": "ascii.terminal.dreams",
+   "song": "Evil Close Quarters",
+   "style": "ascii",
+   "what": "galaxy",
+   "posted": "2026-12-20T18:55:47.050606Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-08/0e2a6731-675b-4d4b-8584-18103a843036.mp4",
+   "score": 26.7,
+   "views": 666,
+   "shares": 0,
+   "saves": 5
   },
   {
    "handle": "digital.petri.dish",
@@ -84,18 +96,6 @@
    "views": 2654,
    "shares": 0,
    "saves": 0
-  },
-  {
-   "handle": "ascii.terminal.dreams",
-   "song": "Evil Close Quarters",
-   "style": "ascii",
-   "what": "galaxy",
-   "posted": "2026-12-20T18:55:47.050606Z",
-   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-08/0e2a6731-675b-4d4b-8584-18103a843036.mp4",
-   "score": 26.5,
-   "views": 652,
-   "shares": 0,
-   "saves": 5
   }
  ]
 }
